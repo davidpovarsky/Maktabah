@@ -1,0 +1,200 @@
+{
+  "app_ui_acceptance": "NOT_RUN",
+  "architecture": "arm64",
+  "baseline_defects_reproduced": [
+    {
+      "name": "scene_deactivated",
+      "stale_dispatch_reproduced": true
+    },
+    {
+      "name": "scene_disconnected",
+      "stale_dispatch_reproduced": true
+    },
+    {
+      "name": "window_resigned_key",
+      "stale_dispatch_reproduced": true
+    },
+    {
+      "name": "window_hidden",
+      "stale_dispatch_reproduced": true
+    }
+  ],
+  "baseline_reproduction_passed": true,
+  "candidate_checks": [
+    {
+      "name": "scene_deactivated_old_action_stays_retired",
+      "passed": true
+    },
+    {
+      "name": "scene_deactivated_fresh_menu_only",
+      "passed": true
+    },
+    {
+      "name": "scene_disconnected_old_action_stays_retired",
+      "passed": true
+    },
+    {
+      "name": "scene_disconnected_fresh_menu_only",
+      "passed": true
+    },
+    {
+      "name": "window_resigned_key_old_action_stays_retired",
+      "passed": true
+    },
+    {
+      "name": "window_resigned_key_fresh_menu_only",
+      "passed": true
+    },
+    {
+      "name": "window_hidden_old_action_stays_retired",
+      "passed": true
+    },
+    {
+      "name": "window_hidden_fresh_menu_only",
+      "passed": true
+    },
+    {
+      "name": "scene_deactivated_other_owner_isolated",
+      "passed": true
+    },
+    {
+      "name": "scene_disconnected_other_owner_isolated",
+      "passed": true
+    },
+    {
+      "name": "window_resigned_key_other_owner_isolated",
+      "passed": true
+    },
+    {
+      "name": "window_hidden_other_owner_isolated",
+      "passed": true
+    },
+    {
+      "name": "present_without_annotation_source",
+      "passed": true
+    },
+    {
+      "name": "replacement_menu_rejects_old_action",
+      "passed": true
+    },
+    {
+      "name": "explicit_retirement_cancels_subscriptions",
+      "passed": true
+    },
+    {
+      "name": "prior_owner_events_do_not_retire_replacement",
+      "passed": true
+    },
+    {
+      "name": "missing_window_capture_retired",
+      "passed": true
+    },
+    {
+      "name": "missing_scene_capture_retired",
+      "passed": true
+    }
+  ],
+  "candidate_failed": 0,
+  "candidate_passed": 18,
+  "execution_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "manifest_sha256": "ec880b6ae21e81fba46569258962074162fb5a893785fee22335a15ab4bd861a",
+  "miniapps44": "NOT_RUN",
+  "notification_center": "Apple Foundation",
+  "phases": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "launcher_reaped": true,
+      "name": "toolchain",
+      "owned_process_group": 6783,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "duration_seconds": 0.177,
+      "exit_code": 0,
+      "launcher_reaped": true,
+      "name": "swift-version",
+      "owned_process_group": 6784,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphoneos",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios18.0",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/candidate-original.swift"
+      ],
+      "duration_seconds": 0.091,
+      "exit_code": 0,
+      "launcher_reaped": true,
+      "name": "ios-source-parse",
+      "owned_process_group": 6789,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/result02/module-cache",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/UIKitPorts.swift",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/Lifetime.swift",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/Baseline.swift",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/Candidate.swift",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/inputs/Fixture.swift",
+        "-o",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/result02/miniapps-lifetime-controls"
+      ],
+      "duration_seconds": 3.366,
+      "exit_code": 0,
+      "launcher_reaped": true,
+      "name": "compile",
+      "owned_process_group": 6794,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Users/m1/builds/otz-tamar-miniapps-lifetime-d6a5d86b/result02/miniapps-lifetime-controls"
+      ],
+      "duration_seconds": 0.151,
+      "exit_code": 0,
+      "launcher_reaped": true,
+      "name": "component",
+      "owned_process_group": 6812,
+      "timed_out": false
+    }
+  ],
+  "publisher": "Apple Combine",
+  "scope": "Exact source MiniApps capture/action/lifetime component; UIKit dispatch ports",
+  "sdk_pin_changed": false,
+  "share55": "NOT_RUN",
+  "source_pins": {
+    "baseline": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5",
+    "baseline_commit": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+    "candidate": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b",
+    "lifetime": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+    "lifetime_path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+    "wrapper_path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+  }
+}
