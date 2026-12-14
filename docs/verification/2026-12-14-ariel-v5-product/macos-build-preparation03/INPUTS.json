@@ -1,0 +1,55 @@
+{
+  "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "scope": "original_private_macos_graalvm_dmg_build",
+  "sourceFiles": {
+    "BuildFiles.py": "70e821a4b7e72ecdb390716d839ed3c617a030c1793e5257ecc80b7fe7f01584",
+    "BuildLifecycle.py": "6fa031a3506025fd9b0165e4e7e8054ffe18014c39101681ea7f62f537bf8b5e",
+    "NpmProvenance.py": "f07a0314f8ee2457a6b50017cf99d22a5081b07aa80cc1b33fcd3453f6638715",
+    "private-build.init.gradle": "44d2e19ae219b516464006fc0b53fd377b300cee5f30535ef4d550f583b33c98",
+    "ORIGINAL-SOURCE-OBJECTS.json": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+  },
+  "toolchainSourcePins": [
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/EXTRACTED-jbr.json",
+      "sha256": "01ab9f91ffac47c3987c2e3ba0169e6de966a75d2f7e498932a360e4da7dd635"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/jbr/jbrsdk-25.0.2-osx-aarch64-b329.66/Contents/Home/bin/java",
+      "sha256": "cb22d9b33ddb48c599d123ff708fbe5f2e46ebc9d75d303b0756c47be74ccb74"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/jbr/jbrsdk-25.0.2-osx-aarch64-b329.66/Contents/Home/release",
+      "sha256": "3ca5429d8174838b02b470ca693c030e4b430e4d8a92574ccde7e39f914a4249"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/EXTRACTED-nik.json",
+      "sha256": "83c0bab8dfc526135db3b69cf03907fa3394b19657985d1ebc9e7af260eed6aa"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/nik/bellsoft-liberica-vm-openjdk25-25.0.4/Contents/Home/bin/java",
+      "sha256": "afb3f6a22441413bb9036760b368fb2d938820f762508180c6b3274fd27e8960"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/nik/bellsoft-liberica-vm-openjdk25-25.0.4/Contents/Home/release",
+      "sha256": "4e2cdd595a5b911f2b64e55483645aa9814e32a8ea12eb9ce3971b055b987970"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/EXTRACTED-node.json",
+      "sha256": "d182cf03a0ea7b43404d8041b9c647e37966217716e369f0504ec3df1355307d"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/node/node-v24.23.0-darwin-arm64/bin/node",
+      "sha256": "894ae01870116658d6b7e55b0af48100b27f2929cd42a9da3b75be23efa7197e"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/INDEPENDENT-CLOSURE.json",
+      "sha256": "13da3feb5032f1394f7457979c78f8498a7a153c9573d534ad3f435d1604b6cc"
+    },
+    {
+      "path": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/RESULT.json",
+      "sha256": "958a31e94dd1ac156f2cc9d1886156221a09f626b38600fcdc6638314590c7cb"
+    }
+  ],
+  "originalSetupRunner": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da",
+  "nucleusBinarySha256": "a727b235c22350fe97c2048c8e11d810654408453c0bedb159ff644737111713"
+}

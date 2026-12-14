@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T21:47:02.565179+00:00",
+  "full_staged_diff_check_exit": 2,
+  "diagnostics": [
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/BuildFiles.py.diff:6: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/BuildFiles.py.diff:53: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/BuildFiles.py.diff:53: new blank line at EOF.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/RUNNER.diff:103: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/RUNNER.diff:104: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/RUNNER.diff:117: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/RUNNER.diff:118: trailing whitespace.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/run_original_macos_build.py:362: new blank line at EOF.",
+    "docs/verification/2026-12-14-ariel-v5-product/macos-build-preparation03/stage_original_macos_build.py:113: new blank line at EOF."
+  ],
+  "preserved_exact_inputs": [
+    {
+      "path": "macos-build-preparation03/BuildFiles.py.diff",
+      "sha256": "eb3722afd2645e1ca7ef620e4aa2e254efc6d38a7076611344ace811108b26a4"
+    },
+    {
+      "path": "macos-build-preparation03/RUNNER.diff",
+      "sha256": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+    },
+    {
+      "path": "macos-build-preparation03/run_original_macos_build.py",
+      "sha256": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659"
+    },
+    {
+      "path": "macos-build-preparation03/stage_original_macos_build.py",
+      "sha256": "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c"
+    }
+  ],
+  "scope": "Nine formatting observations in exact retained raw diff context and two prepared controller EOFs. Original source bytes and reviewed hash pins are intentionally preserved; no product files changed.",
+  "all_other_staged_files_diff_check_exit": 0,
+  "all_other_output": ""
+}

@@ -1,0 +1,121 @@
+--- original_setup_runner.py
++++ run_original_macos_build.py
+@@ -2,12 +2,12 @@
+ root = pathlib.Path(sys.argv[1]).resolve()
+ admission = json.loads((root / "ADMISSION.json").read_text())
+ assert admission["agent_id"] == "agent-f9f5e97be4914298805813b89af55a4b"
+-assert root.name == "zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01"
++assert root.name == "zayit-noam-v5-macos-6f82546a-7f1757a3-build01"
+ deadline = admission["deadline_epoch"]
+ terminal_reserve_seconds = 15
+ work_deadline = deadline - terminal_reserve_seconds
+-budget_new = 4 * 2**30
+-budget_rss = 1024 * 2**20
++budget_new = 24 * 2**30
++budget_rss = 26 * 2**30
+ swiftc = admission["swiftc"]
+ sdk = admission["sdk"]
+ result = {"owner": admission["agent_id"], "operator_agent_id": admission["operator_agent_id"], "operator_run_id": admission["operator_run_id"], "terminal_reserve_seconds": terminal_reserve_seconds, "entry_utc": admission["entry_utc"], "runner_pid": os.getpid(), "phases": [], "observed_peak_aggregate_rss_bytes": 0, "maximum_budgeted_new_bytes": 0, "status": "ENTERED"}
+@@ -17,7 +17,7 @@
+ controller_group = os.getpgrp()
+ active = None
+ preferences_root = pathlib.Path("/Users/m1/Library/Preferences")
+-preferences_prefix = "org.zayit.noam.macos-toolchains."
++preferences_prefix = "org.zayit.noam.macos-build."
+ preferences_safety_allowance = 1024 * 1024
+ terminal_result_reserve = 1024 * 1024
+ def now():
+@@ -282,48 +282,36 @@
+     unjoined=[r for r in compilers if (r["pid"],r["started"],r["comm"]) not in joined and r["pid"] not in descendants]
+     if unjoined:raise RuntimeError("unidentified_foreign_compiler_requires_join:"+json.dumps(unjoined))
+     result["foreign_compiler_join_at_start"]=compilers
+-    manifest=json.loads((root/"INPUTS.json").read_text())
+-    assert manifest["revision"]=="6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+-    assert manifest["scope"]=="private_original_toolchain_setup_only"
+-    result["source_manifest_sha256"]=hashlib.sha256((root/"INPUTS.json").read_bytes()).hexdigest()
+-    for name,pin in manifest["sourceFiles"].items():
+-        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==pin, "Prepared setup input differs: "+name
+-    tools=json.loads((root/"TOOLCHAINS.json").read_text())
+-    assert tools["source_revision"]==manifest["revision"]
+-    assert tools["package_order"]==["jbr","node","nik"]
+-    assert set(tools["packages"])=={"jbr","node","nik"}
+-    result["scope"]="Exact private upstream JBR/Node/NIK setup and version checks only; no Gradle, application compilation, signing, installation or release"
+-    result["product_build"]="NOT_ENTERED"
+-    for key in tools["package_order"]:
+-        spec=tools["packages"][key]
+-        archive=root/"downloads"/(key+".tar.gz")
+-        download=run_phase(key+"-download",["/usr/bin/curl","--fail","--location","--proto","=https","--proto-redir","=https","--connect-timeout","10","--max-time",str(spec["download_seconds"]),"--output",str(archive),spec["url"]],spec["download_seconds"])
+-        if download["returncode"]!=0:raise RuntimeError("toolchain_download_failed:"+key)
+-        extracted=run_phase(key+"-extract",[sys.executable,str(root/"ToolchainFiles.py"),key],spec["extract_seconds"])
+-        if extracted["returncode"]!=0:raise RuntimeError("toolchain_digest_or_extraction_failed:"+key)
+-    receipts={key:json.loads((root/("EXTRACTED-"+key+".json")).read_text()) for key in tools["package_order"]}
+-    homes={key:pathlib.Path(value["tool_home"]) for key,value in receipts.items()}
+-    for key in tools["package_order"]:
+-        executable=homes[key]/"bin"/("node" if key=="node" else "java")
+-        assert executable.resolve().is_relative_to(root/"toolchains"/key)
+-        architecture=run_phase(key+"-architecture",["/usr/bin/file","-L","-b",str(executable)],5)
+-        assert architecture["returncode"]==0 and "arm64" in (root/(key+"-architecture.stdout.log")).read_text(), "Original ARM64 archive executable mismatch"
+-    version_env=["/usr/bin/env","JAVA_TOOL_OPTIONS=-XX:-UsePerfData -Djava.io.tmpdir="+str(root/"tmp")]
+-    version_checks=[
+-        ("jbr-version",version_env+[str(homes["jbr"]/"bin/java"),"--version"],"329.66"),
+-        ("node-version",[str(homes["node"]/"bin/node"),"--version"],"v24.23.0"),
+-        ("nik-java-version",version_env+[str(homes["nik"]/"bin/java"),"--version"],"Liberica-NIK-25.0.4-1"),
+-        ("nik-native-image-version",version_env+[str(homes["nik"]/"bin/native-image"),"--version"],"25.0.4"),
++    manifest=json.loads((root/'INPUTS.json').read_text())
++    assert manifest['revision']=='6f82546ad71828c91cb900f7fb3ef7fd416a7e3d'
++    assert manifest['scope']=='original_private_macos_graalvm_dmg_build'
++    result['source_manifest_sha256']=hashlib.sha256((root/'INPUTS.json').read_bytes()).hexdigest()
++    for name,pin in manifest['sourceFiles'].items():
++        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==pin, 'Prepared build input differs: '+name
++    for item in manifest['toolchainSourcePins']:
++        assert hashlib.sha256(pathlib.Path(item['path']).read_bytes()).hexdigest()==item['sha256'], 'Existing private toolchain input differs'
++    result['scope']='Exact original local GraalVM macOS DMG task, original runtime flags and 4G Gradle/4G Kotlin heaps; local ad-hoc signing intrinsic to original task only. No Developer ID, notarization, publication, installation or application launch.'
++    result['product_build']='ENTERED_SOURCE_PREPARATION'
++    git_env=['/usr/bin/env','GIT_TERMINAL_PROMPT=0','GIT_CONFIG_GLOBAL='+str(root/'gitconfig')]
++    phases=[
++      ('clone',git_env+['/usr/bin/git','-c','core.hooksPath='+str(root/'empty-hooks'),'clone','--no-checkout','--filter=blob:none','--','https://github.com/davidpovarsky/Zayit.git',str(root/'source')],180),
++      ('checkout',git_env+['/usr/bin/git','-C',str(root/'source'),'checkout','--detach',manifest['revision']],120),
++      ('submodules',git_env+['/usr/bin/git','-C',str(root/'source'),'submodule','update','--init','--recursive'],240),
++      ('source-before',[sys.executable,str(root/'BuildFiles.py'),str(root),'BEFORE'],90),
++      ('gradle-package',[sys.executable,str(root/'BuildLifecycle.py'),str(root)],2820),
++      ('source-after',[sys.executable,str(root/'BuildFiles.py'),str(root),'AFTER'],90),
++      ('artifacts',[sys.executable,str(root/'BuildFiles.py'),str(root),'artifacts'],45),
+     ]
+-    for name,command,expected in version_checks:
+-        phase=run_phase(name,command,10)
+-        output=(root/(name+".stdout.log")).read_text()+(root/(name+".stderr.log")).read_text()
+-        assert phase["returncode"]==0 and expected in output, "Original toolchain version mismatch: "+name
+-    for rec in result["phases"]:
+-        rec["new_bytes_scope"]="Private setup root, original archive downloads and extracted trees, inode deduplicated; inherited1MiB preference allowance and1MiB RESULT reserve inside4GiB"
+-    result["toolchains"]=receipts
+-    result["effective_build_environment_proposed"]={"JAVA_HOME":str(homes["nik"]),"GRAALVM_HOME":str(homes["nik"]),"PATH_prefix":[str(homes["nik"]/"bin"),str(homes["node"]/"bin"),str(homes["jbr"]/"bin")]}
+-    result["status"]="TOOLCHAINS_PREPARED"
++    for name,command,seconds in phases:
++        rec=run_phase(name,command,seconds)
++        if rec['returncode']!=0:raise RuntimeError('original_build_phase_failed:'+name)
++    result['product_build']='LOCAL_DMG_PACKAGED'
++    result['artifact_receipt_sha256']=hashlib.sha256((root/'ARTIFACTS.json').read_bytes()).hexdigest()
++    result['effective_graph_sha256']=hashlib.sha256((root/'EFFECTIVE-GRADLE-GRAPH.json').read_bytes()).hexdigest()
++    result['lifecycle_receipt_sha256']=hashlib.sha256((root/'GRADLE-LIFECYCLE.json').read_bytes()).hexdigest()
++    for rec in result['phases']:
++        rec['new_bytes_scope']='Private build source/Git/submodules/output, Gradle/Maven/Kotlin/npm caches, Java user.home and TMP; inode allocated bytes deduplicated; original1MiB private preferences allowance and1MiB RESULT reserve inside24GiB. Existing pinned1.85GB toolchains retained outside NEW.'
++    result['status']='ORIGINAL_LOCAL_DMG_PACKAGED'
+ 
+ 
+ except BaseException as exc:
+@@ -354,7 +342,7 @@
+     except BaseException as exc:terminal_errors.append("input_hash_readback_failed:"+str(exc))
+     result["closure_observation_2"]=closure_observation()
+     result["completed_utc"]=now()
+-    result["whole_budget_seconds"]=900
++    result["whole_budget_seconds"]=3600
+     result["completed_within_whole_budget"]=time.time()<=deadline
+     result["component_execution_status"]=result["status"]
+     result["terminal_errors"]=terminal_errors
+@@ -370,4 +358,5 @@
+             print("COMPILER_DIAGNOSTIC",phase["name"],(root/(phase["name"]+".stderr.log")).read_text()[:8000],flush=True)
+ 
+ 
+-sys.exit(0 if result.get("status")=="TOOLCHAINS_PREPARED" else 1)
++sys.exit(0 if result.get("status")=="ORIGINAL_LOCAL_DMG_PACKAGED" else 1)
++

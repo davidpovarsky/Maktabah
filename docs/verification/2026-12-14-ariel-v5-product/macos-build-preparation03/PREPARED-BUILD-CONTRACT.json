@@ -1,0 +1,112 @@
+{
+  "owner_agent": "agent-f9f5e97be4914298805813b89af55a4b",
+  "run": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "status": "PREPARED_FOR_SOURCE_REVIEW_NOT_ENTERED",
+  "source_revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "target": ":SeforimApp:packageGraalvmDmg --no-daemon",
+  "private_root": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-build01",
+  "budgets": {
+    "rss_bytes": 27917287424,
+    "new_allocated_bytes": 25769803776,
+    "whole_seconds": 3600,
+    "terminal_seconds_inside_whole": 15,
+    "gradle_heap_original_bytes": 4294967296,
+    "kotlin_heap_original_bytes": 4294967296,
+    "native_builder_heap_bytes": 10737418240,
+    "native_and_jvm_overhead_forecast_bytes": 4294967296,
+    "original_runtime_R_MaxHeapSize": 2147483648,
+    "kotlin_daemons_possible": 2,
+    "theoretical_all_max_heaps_plus_4GiB_overhead_bytes": 27917287424,
+    "aggregate_bound_qualification": "26GiB aggregate forecast/cap covers Gradle4G, two distinct Kotlin4G daemons, native builder10G and4GiB overhead. Original PID/birth descendant monitor charges every process; all original resource guards preserved."
+  },
+  "phase_caps_seconds": [
+    180,
+    120,
+    240,
+    90,
+    2820,
+    90,
+    45
+  ],
+  "lineage": {
+    "outer_guard_functions_byte_exact": {
+      "now": true,
+      "process_rows": true,
+      "owned_rows": true,
+      "assert_no_ambiguous_phase_groups": true,
+      "private_preferences": true,
+      "allocation_snapshot": true,
+      "allocated": true,
+      "write_result": true,
+      "capacity": true,
+      "assert_foreign_compiler_join": true,
+      "stop_owned": true,
+      "run_phase": true
+    },
+    "driver_original_ownership_functions_byte_exact": {
+      "now": true,
+      "process_rows": true,
+      "owned_rows": true,
+      "assert_no_ambiguous_phase_groups": true,
+      "stop_owned": true
+    },
+    "life_cycle_adaptation": "Private driver stays alive after original Gradle command returns, authenticates all remembered PID/birth descendants, settles them with original stop_owned, takes two absence snapshots. Outer run_phase remains byte-exact and still refuses any lingering descendant."
+  },
+  "scope": {
+    "local_ad_hoc_original": true,
+    "developer_id": false,
+    "notarization": false,
+    "publication": false,
+    "installation_or_launch": false,
+    "original_product_source_modified": false,
+    "sentry_telemetry": false,
+    "sentry_auto_upload": false,
+    "sentry_local_source_generation_unchanged": true
+  },
+  "containment": {
+    "os_HOME": "retained, never reassigned",
+    "java_user_home": "private via JAVA_TOOL_OPTIONS applied by every JVM",
+    "maven_local": "private via maven.repo.local, repository order unchanged",
+    "gradle_home": "private",
+    "kotlin_daemon_registry": "Verified original kotlin.daemon.options=runFilesPath private; JAVA_TOOL_OPTIONS inherited by original Kotlin ProcessBuilder. Idle7200s/strategy/heaps unchanged.",
+    "npm": "original Nucleus per-output isolation plus private fallback",
+    "tmp": "private TMPDIR and java.io.tmpdir",
+    "resource_monitor": "sampled original controller, not a continuous hard kernel ceiling"
+  },
+  "pending_acceptance": [
+    "Fresh route, UID/host, pressure, disk, named peer source/physical closure and entry window under300s",
+    "Source review of concrete runner/stage/driver/init before any native entry",
+    "Original exact submodule hydration and source hashes before and after",
+    "Effective Gradle graph/privacy controls and resolved Nucleus binary a727b235 match",
+    "Actual native-image log shows builder10GiB setting; original runtime-R unchanged",
+    "Actual electron-builder version, private npm lock integrity and --publish never",
+    "DMG produced; private daemon and outer physical closure verified; no UI or release acceptance"
+  ],
+  "files": {
+    "original_setup_stage.py": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b",
+    "NpmProvenance.py": "f07a0314f8ee2457a6b50017cf99d22a5081b07aa80cc1b33fcd3453f6638715",
+    "stage_original_macos_build.py": "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c",
+    "BuildFiles.py.diff": "eb3722afd2645e1ca7ef620e4aa2e254efc6d38a7076611344ace811108b26a4",
+    "original_setup_runner.py": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da",
+    "ORIGINAL-SOURCE-OBJECTS.json": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a",
+    "OBSERVER-CONTROLS-RESULT.json": "e40582cc1b6d12bffcafb6cdddbf4400e0d578a70835d823a3f1aa66847fa228",
+    "launch_build_via_original_ssh.py": "69fe455c1f304e6186a01aa68d3f3fafb4ad959dc5cdde8097d63af3d3ce2010",
+    "STAGE.diff": "a25bc14ee33f23a47b44721e5f476316742d4aae8b34a174dcf174eca0eb90b5",
+    "BuildLifecycle.py.diff": "52648ca67dc9d3be8d800cf0d85b74cce3f41f097dd5e15f47e757711a8a2cfd",
+    "STAGE-FROM-PREP02.diff": "a4c81e843816c0019817fda3d355d8787b53757f0ad15358c946ad5e958d3e2d",
+    "OBSERVER-PREPARATION.json": "d2fc5e2c7b78c566bc014fdfb0d7430638fc1f0ba4b7644cdcfadbbe56ff8528",
+    "private-build.init.gradle": "44d2e19ae219b516464006fc0b53fd377b300cee5f30535ef4d550f583b33c98",
+    "BuildFiles.py": "70e821a4b7e72ecdb390716d839ed3c617a030c1793e5257ecc80b7fe7f01584",
+    "test_npm_provenance.py": "d004e499ffe85055a78cedb47ab40fc25628ba63e223e4534f574108228ec731",
+    "INPUTS.json": "bdb6e82b7403845d052ba4fe9e7c0d2a75c4950edf121f207f5c8fda421a89e8",
+    "run_original_macos_build.py": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659",
+    "private-build.init.gradle.diff": "d35fd2e321173020bd141eb255ac577c41a772fa1564ef03af981bfab93bb90e",
+    "BuildLifecycle.py": "6fa031a3506025fd9b0165e4e7e8054ffe18014c39101681ea7f62f537bf8b5e",
+    "CARRIER-FROM-PREP02.diff": "668139f1061198391cb33c59774226808fd9e77fc95328abb5102db132fbe234",
+    "RUNNER.diff": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+  },
+  "prepared_at": "2026-12-14T21:30:45.207729+00:00",
+  "supersedes_preparation_only": "4b3d2d19352d6428f22cd31ea2ea32efdf9f7cbdfc05e9836ada3de1385c9af2",
+  "npm_provenance": "Read-only capture from original destinationDir before original cleanup, with exact bytes/hash/integrity and actual --info version/--publish never validation; bounded8MiB inside24GiB."
+}

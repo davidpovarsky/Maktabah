@@ -1,0 +1,11 @@
+--- preparation02/stage_original_macos_build.py
++++ preparation03/stage_original_macos_build.py
+@@ -77,7 +77,7 @@
+  b=v['content'].encode()
+  assert hashlib.sha256(b).hexdigest()==v['sha256'],k
+  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v['git_blob_sha'],k
+-assert set(p['inputs'])=={'BuildFiles.py','BuildLifecycle.py','private-build.init.gradle','ORIGINAL-SOURCE-OBJECTS.json','INPUTS.json'}
++assert set(p['inputs'])=={'BuildFiles.py','BuildLifecycle.py','NpmProvenance.py','private-build.init.gradle','ORIGINAL-SOURCE-OBJECTS.json','INPUTS.json'}
+ for pin in p['foreign_source_pins']:
+  assert hashlib.sha256(pathlib.Path(pin['path']).read_bytes()).hexdigest()==pin['sha256'], 'Foreign source forecast pin changed'
+ preferences_root=pathlib.Path('/Users/m1/Library/Preferences')

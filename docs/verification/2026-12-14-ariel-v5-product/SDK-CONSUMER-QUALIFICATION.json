@@ -16,5 +16,15 @@
     "native_acceptance": false
   },
   "consumer_read_only_catalog": "Existing adapter admits11 fixed read operations through !mutatesUserData guard. No speculative duplicate package-risk patch.",
-  "original_unavailable_guard_removed": false
+  "original_unavailable_guard_removed": false,
+  "late_ud_postmerge19": {
+    "source": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "actual_tests": "Host8 + style1 + SDK3 + CAS7 =19/19; public API compile",
+    "qualification": "Original client/decoder/admission/CAS component graph;866 inputs exclude PinkhaAnyNative and performManagedWorkspaceOperation. Host8 uses controlled URLProtocol;SDK3 uses SDKFixtureBackend. Does not close managed-accessor Apple consumer compilation/same-owner host acceptance.",
+    "scope_review": "udsdk-postmerge19-review/QUALIFICATION.md",
+    "qualified_sha256": "fb56cd0b49a83134d7c985fac0976358d25127290321875a2c56998be6b0debd",
+    "current_consumer_sha256": "53764e18194a225bf7fd57a3f2619807bed7f66a2eec399e605864c6b77fa8f3",
+    "original_unavailable_guard_preserved": true,
+    "new_native_execution_by_maya": false
+  }
 }

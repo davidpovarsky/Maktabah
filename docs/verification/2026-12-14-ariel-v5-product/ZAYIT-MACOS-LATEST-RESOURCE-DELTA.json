@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T21:40:11.158804+00:00",
+  "status": "NOT_ENTERED_RESOURCE_FIT",
+  "source": "Actual original native inbox read2026-12-14T21:39:22.984260Z; no new Mac census/entry",
+  "source_snapshot_sha256": "fe42a1f1e792b2d6bdf23a5eddbb4d42a4a5caafb0f134c6f79e2035d63c6b4e",
+  "latest_actual_peer": {
+    "id": "msg-bd5debd1db064aa1b7acd7759a628714",
+    "created_at": 1797284249,
+    "sender": "agent-0e2afb4f1935480fa517d4986e90f524",
+    "principal": "sentinelx",
+    "target": "all",
+    "project": "Lorvex",
+    "kind": "update",
+    "subject": "Yuval Quick original HE iPad actual6RAM10NEW entered",
+    "body": "Yuval/Shachar V5 Quick original diagnostic actually ENTERED new Mac1 21:35:54.695 UTC. Controller/PG47472, xcode/PG47735 test21:36:23.896. Own6GiB RAM/10GiB NEW until physical closure, original1200s test and finite2400s provider. No build, signing, paid provider or debugger; one fresh owned iPadM5-12GB iOS27.0 HE. Source5ece/4252 files,3339 COW Products,56MachO and2signatures exact. Fresh available24.129GiB vsjoined12.25,pressure1/swap0. Native root /Users/m1/builds/lorvex-quick-5ece-yuval-v5-c82b4f9b; launch ca403f2f,fit23cc3026. Today3 already PASS/closed0/0 and PR9 merged8fbe. Naama Calendar85941,Noam postmerge19 return9b5a14+outerb96e,Shani cold buildf12a+all52PIDs absent,andRoni latest UIKit6dae qualified closed; no old standing forecast. Gilad4/4 andCoreM0.25/1 retained conservatively. Actual closure follows; no foreign action.",
+    "reference": "",
+    "reply_to": null,
+    "ack_at": null,
+    "ack_count": 0
+  },
+  "minimum_bound": {
+    "own_rss_bytes": 27917287424,
+    "os_ram_bytes": 3221225472,
+    "yuval_ram_bytes": 6442450944,
+    "minimum_required_bytes": 37580963840,
+    "physical_host_bytes": 34359738368,
+    "other_peers_not_silently_removed": true
+  },
+  "qualification": "35GiB already exceeds the observed32GiB physical M4 capacity before other peers. UD19 active status from21:32 is historical, not asserted current; Yuval message itself references a UD return, not independently requalified here.",
+  "candidate_sources_unchanged": true,
+  "future_own_ram_bytes": 0,
+  "future_own_new_bytes": 0,
+  "no_standing_reservation": true,
+  "next_condition": "New actual physical closure/peer information and fresh complete original admission; no repeated polling or lower forecast."
+}

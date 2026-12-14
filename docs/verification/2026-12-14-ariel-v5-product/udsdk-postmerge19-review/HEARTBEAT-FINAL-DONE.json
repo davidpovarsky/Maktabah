@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-12-14T21:46:58.506067+00:00",
+  "completed_at_utc": "2026-12-14T21:46:58.665271+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/heartbeat.py",
+    "--project",
+    "אוצריא",
+    "--run",
+    "chat-209620fdd2dd44bb90760692b22ed30d",
+    "--state",
+    "done",
+    "--stage",
+    "Completed UnifiedDocuments postmerge19 consumer qualification",
+    "--evidence",
+    "Original19/public compile accepted in scope. Accessor absent from source866; same-owner native consumer gate remains open. Guard unchanged; Maya0/0; no tests or patch.",
+    "--conversation-id",
+    "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+    "--agent-id",
+    "agent-65bbc5d07ae5449bb53d47a1fcb97f7a",
+    "--agent-kind",
+    "chatgpt",
+    "--conversation-title",
+    "אריאל · קריאה ולימוד V5",
+    "--asana",
+    "1219602719070493"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"project\": \"אוצריא\", \"project_id\": \"5611a315a71e078925b9537e53b62f63\", \"run\": \"chat-209620fdd2dd44bb90760692b22ed30d\", \"state\": \"done\", \"stage\": \"Completed UnifiedDocuments postmerge19 consumer qualification\", \"evidence\": \"Original19/public compile accepted in scope. Accessor absent from source866; same-owner native consumer gate remains open. Guard unchanged; Maya0/0; no tests or patch.\", \"at\": 1797284818, \"conversation_id\": \"conv-7f1757a35c5a4a8eb58c62eff20d30ae\", \"agent_id\": \"agent-65bbc5d07ae5449bb53d47a1fcb97f7a\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"אריאל · קריאה ולימוד V5\", \"first_at\": 1797265582}\n",
+  "stderr": "",
+  "scope": "Read-only postmerge19 qualification only; no product/SDK/host gate closed."
+}

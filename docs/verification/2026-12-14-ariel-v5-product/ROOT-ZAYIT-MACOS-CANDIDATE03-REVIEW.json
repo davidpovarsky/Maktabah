@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-14T21:35:12.945311+00:00",
+  "reviewer_agent": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "status": "SOURCE_REVIEW_CLEAR_NO_ENTRY_GRANT",
+  "contract_sha256": "702d1b17355a98933494653dc3b3e886d0d24440719de41f00c737c9cbd0bf97",
+  "files_rehashed": [
+    {
+      "name": "original_setup_stage.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "name": "NpmProvenance.py",
+      "bytes": 4915,
+      "sha256": "f07a0314f8ee2457a6b50017cf99d22a5081b07aa80cc1b33fcd3453f6638715"
+    },
+    {
+      "name": "stage_original_macos_build.py",
+      "bytes": 9160,
+      "sha256": "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c"
+    },
+    {
+      "name": "BuildFiles.py.diff",
+      "bytes": 4318,
+      "sha256": "eb3722afd2645e1ca7ef620e4aa2e254efc6d38a7076611344ace811108b26a4"
+    },
+    {
+      "name": "original_setup_runner.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "name": "ORIGINAL-SOURCE-OBJECTS.json",
+      "bytes": 181918,
+      "sha256": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+    },
+    {
+      "name": "OBSERVER-CONTROLS-RESULT.json",
+      "bytes": 1310,
+      "sha256": "e40582cc1b6d12bffcafb6cdddbf4400e0d578a70835d823a3f1aa66847fa228"
+    },
+    {
+      "name": "launch_build_via_original_ssh.py",
+      "bytes": 2404,
+      "sha256": "69fe455c1f304e6186a01aa68d3f3fafb4ad959dc5cdde8097d63af3d3ce2010"
+    },
+    {
+      "name": "STAGE.diff",
+      "bytes": 7584,
+      "sha256": "a25bc14ee33f23a47b44721e5f476316742d4aae8b34a174dcf174eca0eb90b5"
+    },
+    {
+      "name": "BuildLifecycle.py.diff",
+      "bytes": 1928,
+      "sha256": "52648ca67dc9d3be8d800cf0d85b74cce3f41f097dd5e15f47e757711a8a2cfd"
+    },
+    {
+      "name": "STAGE-FROM-PREP02.diff",
+      "bytes": 813,
+      "sha256": "a4c81e843816c0019817fda3d355d8787b53757f0ad15358c946ad5e958d3e2d"
+    },
+    {
+      "name": "OBSERVER-PREPARATION.json",
+      "bytes": 1281,
+      "sha256": "d2fc5e2c7b78c566bc014fdfb0d7430638fc1f0ba4b7644cdcfadbbe56ff8528"
+    },
+    {
+      "name": "private-build.init.gradle",
+      "bytes": 5095,
+      "sha256": "44d2e19ae219b516464006fc0b53fd377b300cee5f30535ef4d550f583b33c98"
+    },
+    {
+      "name": "BuildFiles.py",
+      "bytes": 6358,
+      "sha256": "70e821a4b7e72ecdb390716d839ed3c617a030c1793e5257ecc80b7fe7f01584"
+    },
+    {
+      "name": "test_npm_provenance.py",
+      "bytes": 3179,
+      "sha256": "d004e499ffe85055a78cedb47ab40fc25628ba63e223e4534f574108228ec731"
+    },
+    {
+      "name": "INPUTS.json",
+      "bytes": 3086,
+      "sha256": "bdb6e82b7403845d052ba4fe9e7c0d2a75c4950edf121f207f5c8fda421a89e8"
+    },
+    {
+      "name": "run_original_macos_build.py",
+      "bytes": 23138,
+      "sha256": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659"
+    },
+    {
+      "name": "private-build.init.gradle.diff",
+      "bytes": 992,
+      "sha256": "d35fd2e321173020bd141eb255ac577c41a772fa1564ef03af981bfab93bb90e"
+    },
+    {
+      "name": "BuildLifecycle.py",
+      "bytes": 11174,
+      "sha256": "6fa031a3506025fd9b0165e4e7e8054ffe18014c39101681ea7f62f537bf8b5e"
+    },
+    {
+      "name": "CARRIER-FROM-PREP02.diff",
+      "bytes": 903,
+      "sha256": "668139f1061198391cb33c59774226808fd9e77fc95328abb5102db132fbe234"
+    },
+    {
+      "name": "RUNNER.diff",
+      "bytes": 8912,
+      "sha256": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+    }
+  ],
+  "outer_guard_functions_byte_exact": [
+    "now",
+    "process_rows",
+    "owned_rows",
+    "assert_no_ambiguous_phase_groups",
+    "private_preferences",
+    "allocation_snapshot",
+    "allocated",
+    "write_result",
+    "capacity",
+    "assert_foreign_compiler_join",
+    "stop_owned",
+    "run_phase"
+  ],
+  "driver_ownership_functions_byte_exact": [
+    "now",
+    "process_rows",
+    "owned_rows",
+    "assert_no_ambiguous_phase_groups",
+    "stop_owned"
+  ],
+  "scope": "Reviewed original setup to build changes,26GiB forecast, original local packageGraalvmDmg task, private toolchain/cache paths, effective Gradle graph, original Sentry Property API opt-outs, lifecycle/physical closure and bounded npm provenance observer. Source review is not product build or acceptance.",
+  "observer_qualification": "Exact package/lock metadata and resolved integrity are sampled before original cleanup and compared with actual logged electron-builder version. This is dependency resolution provenance, not a hash of the full installed npm tree.",
+  "resource_status": "NOT_ENTERED; at21:32 original route showed31,610,959,298B available,26GiB build+3GiB OS+2GiB UnifiedDocuments peer alone cannot fit. Other peers are not removed. No original safety threshold or product source changed.",
+  "remaining": [
+    "Exact fresh entry payload/window and original route/capacity/peer gate",
+    "Actual original Gradle/DMG result and artifact hashes",
+    "Independent physical process/group closure",
+    "Full UI/current corpus/release acceptance remain separate"
+  ]
+}

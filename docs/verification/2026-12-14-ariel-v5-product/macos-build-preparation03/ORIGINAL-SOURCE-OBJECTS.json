@@ -1,0 +1,5074 @@
+{
+  "at": "2026-12-14T21:00:26.089293+00:00",
+  "head": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "tree": "8cba6f445a21ac2ee48c25b7a70d537f4b745c1d",
+  "trackedStatus": "",
+  "entries": [
+    {
+      "path": ".editorconfig",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e8498801a35e95d1b8189a812c6b3bcf3df3418"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b3936b9595a91f87c722ed37547eb1ed94dfd63c"
+    },
+    {
+      "path": ".github/code-atlas/MODULES.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "62b72fa925a1ecaf3a3c4dffa57cc6904e7197fe"
+    },
+    {
+      "path": ".github/code-atlas/TREE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "98ea27f4d44792026196ddc1db666f1ed111d996"
+    },
+    {
+      "path": ".github/code-atlas/paths.tsv",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ee97072113b65f3b587191da265e2a143f44632e"
+    },
+    {
+      "path": ".github/code-atlas/symbols.tsv",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "66326e9e72c4e408a48dc285126a71f22c918233"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3a792e7ecbb47ddffffc35b988dbad1627c7255c"
+    },
+    {
+      "path": ".github/workflows/ci.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "34e48dd882b7038d030592167fdb194e3ed75a79"
+    },
+    {
+      "path": ".github/workflows/dco.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "92b0ccd3c215235181da2457ecace920c81ef4a9"
+    },
+    {
+      "path": ".github/workflows/deploy.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6224d0759016938fc9194543034a60bfbf730bc7"
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "522b62cd817482f36ac47be927bfa57ef3c29e49"
+    },
+    {
+      "path": ".github/workflows/pages.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "91edfcf363f87791c9478bd38708aad4923ba363"
+    },
+    {
+      "path": ".github/workflows/update-download-count.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "deb145955a7ede324b9f1fbaba94694ac2ccd899"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aba81386dfbbd0f43713bd96ea02feefc13b26c3"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3bee8d2a9de95e12de3a4aa95fc141d7a907e497"
+    },
+    {
+      "path": ".run/SeforimApp [run].run.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "91d7c84e79fc91583a604a3c4b715b5bddc2daa1"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b4671bc4dd91aabf0e85d83a27a50d0a3392c7c7"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "865012dfc07a8b4caaf216b3eab9e758eb7d74ba"
+    },
+    {
+      "path": "CODE_ATLAS.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d7db46711afef27b38f812712e42294069347aba"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c63bf853281b87471b1102dc3256fefd1ce506e1"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ae11b39765389f80c835c3ac85b1a9cc967cd857"
+    },
+    {
+      "path": "LINE_SELECTION_README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c60d64568faa44b0b2f594ce44014699bb112d04"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "de76d48a774b8adc6c7f78f6d2850e085bf0c1cf"
+    },
+    {
+      "path": "README.MD",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "40923a25fe07995088caf211bdbece72682ffb28"
+    },
+    {
+      "path": "README_HE.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b8973c7bee4b6f52185a803db60977fb87beaad3"
+    },
+    {
+      "path": "SeforimAcronymizer",
+      "mode": "160000",
+      "type": "commit",
+      "oid": "dea83b3ded9cd75648f3fc7c400b7ffce88dfaea"
+    },
+    {
+      "path": "SeforimApp/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fb19cb950d7cfe1082e5a4f56ba05bdffe171345"
+    },
+    {
+      "path": "SeforimApp/desktopAppIcons/LinuxIcon.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2ee29b00adca77b33ac52bed4b39641d04951467"
+    },
+    {
+      "path": "SeforimApp/desktopAppIcons/MacosIcon.icns",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "12806f8ad58a3730e2b7dc4eac587775738a8821"
+    },
+    {
+      "path": "SeforimApp/desktopAppIcons/WindowsIcon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63c5beb62b7b1b25978f2e4d985d76ccd5de56c1"
+    },
+    {
+      "path": "SeforimApp/detekt-baseline-commonMainSourceSet.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c3178cd50ef0bf57d899a5dc12f79d18e06c9b4"
+    },
+    {
+      "path": "SeforimApp/detekt-baseline-jvmMainSourceSet.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ab3e64d1123c103c66b1721c2fb18e526e97ea4b"
+    },
+    {
+      "path": "SeforimApp/detekt-baseline-jvmTestSourceSet.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "98c427056fcfad0c689a51cb145039d5e10a9868"
+    },
+    {
+      "path": "SeforimApp/proguard-rules.pro",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "15f51510d2d55ceafb9414eeab12f93725c22331"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/AndroidManifest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc47a030d9a6a35841ca6316742cac6be60fad9c"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/kotlin/io/github/kdroidfilter/seforimapp/App.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "58ea632be7be7272ab8a7ff4f877ef7d70c8a67a"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/kotlin/io/github/kdroidfilter/seforimapp/theme/Theme.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f1499848554a831721eb13bdea6148265782b5e4"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "345888d26e662baa7c5ae78589829dca8cf5b4f0"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-hdpi/ic_launcher.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fe557d6f20e08bf16bd04284278e7036899c1dd9"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-hdpi/ic_launcher_background.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b4e1e47ed7559cf5e452a8044062fd4466d6975"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b602b9f22b4994ac201cf3b655c80e23c73102e"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-hdpi/ic_launcher_monochrome.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d8491850868e9ff27c1df8bded7426521cb7fa7a"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-mdpi/ic_launcher.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c079af28a3ee3c155398ef3f399ea69666a47854"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-mdpi/ic_launcher_background.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fac44bde7fdfd30435cba1f23d658973261bdf72"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6823e999a388b36bbb992c48a44b1b1141f4cdc7"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-mdpi/ic_launcher_monochrome.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b63c843ff261271d5b25720678b7005c6b5873e"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xhdpi/ic_launcher.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3ef239653fd50d80d7caad960d331b14ee939806"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xhdpi/ic_launcher_background.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "efe105a11356432b94146099bffa403b22c7d4b2"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "98f4eeb50525d767ac6c558c6966075ff8f5900d"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xhdpi/ic_launcher_monochrome.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ee450d82b97bb4b7ad2dfac29b5e55dede36e250"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxhdpi/ic_launcher.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "883db5191be7c80d05331c5959e491e521a19b18"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxhdpi/ic_launcher_background.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c42d5da0998875063119e7ca5d762fd6f94ccf2f"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "791b76044df2598add7bb037b625e92f88ec0a11"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxhdpi/ic_launcher_monochrome.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7bf2180526c88ed6b2be07de4d7f796471540c5d"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxxhdpi/ic_launcher.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "857d804665c924fb7c2df1976c73745048d28ea7"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxxhdpi/ic_launcher_background.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f542a43b65dfac856fbe0ea9c8fe2ecdc3f59171"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7a102af32d8b117bcee0910b3db2a267458949f6"
+    },
+    {
+      "path": "SeforimApp/src/androidMain/res/mipmap-xxxhdpi/ic_launcher_monochrome.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76fbc419c6dfe6e041d40d4d6f36c0af87e5fc7f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/AppIcon.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2ee29b00adca77b33ac52bed4b39641d04951467"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_dark_large.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a29b25f8a895379c8c4d616c5715752228c7a560"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_dark_medium.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "de82ae4227198bc65db1e0331e19ff02b280885f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_dark_small.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6a5ab992fa27519961ee543a5c26da6a491828d9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_large.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a035b09d6ec4904606a94023e7c80d0d334f2000"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_medium.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "48589d5e948bf66d115673403e16cd6dcca65283"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/homepage_wallpaper_small.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "759317f68c2c2770e6b7820cf697296fa4f78b08"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/temple_jerusalem_in_fire_large.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "56946dc5365945758f40df1a8fe9341cb9eeae6d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/temple_jerusalem_in_fire_medium.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7cbc3383da675cc7e7154dd1970331a7c4224787"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/temple_jerusalem_in_fire_small.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "616bcc8a618e50ca57c75d3ba364fefa8a5a83c7"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/zayit_new_logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "19aec7a511abb8cfa04cc943576f1a11caf9936b"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/zayit_new_logo_text.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1c304ae9d03eaa2b1509ce2c3e0d8d175e76d323"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/drawable/zayit_transparent.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a658d32a9e7c214589f72419ad1ad079e13cf0ea"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/files/ABOUT.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ca04068347ca7bc13134e2b234ab9ddd29bbae77"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/files/CONDITIONS.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ff0ae192509173fd2ddb4b7d1ceb9059ad320e08"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/AharoniCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b4c119c160546399f4dde0f636e5dec99e32561f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/AharoniCLM-BoldOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c87a5fdcc71f052e812a3920ee66c943106df084"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/AharoniCLM-Book.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b458512c0f9be42764d0cad3140c9d6d0eb3fc3"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/AharoniCLM-BookOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a5db2851a68bb87bb8a473ca42541c354f3f767e"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/BonaNovaSC-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f2aaea732918d2c24406864bd02920eb0947ace1"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/BonaNovaSC-Italic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b3e82dbe32ffc9d3511005f7911ead4346b9d955"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/BonaNovaSC-Regular.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9bb7ab50907d1d8b5a0b38db082e4446cf82a787"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/CaladingsCLM.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9c56ff5e1cb7e10fc7044839996d16a435c85df3"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Cardo-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bbc41e6952d8f508b9cc56f94dc238889063de25"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Cardo-Italic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "79593eb838e9d81ec293e6701ce992d6602b85fe"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Cardo-Regular.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3dc6319b54057e98322075fd84c7d6506a8a59e9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/DavidCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6059428c19fed5cc40860e601987ce5d4a232e79"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/DavidCLM-BoldItalic.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dcae86998934508875b2fd0c78bca5b90d3a00cd"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/DavidCLM-Medium.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5f9a369e961328dd935ff91884f329488b3d32b0"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/DavidCLM-MediumItalic.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "180aab7634de7509df6fde81eb2bbd75c961919d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/DrugulinCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "327c71978addc07d1141a6f08de80ebb8237eb86"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ElliniaCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "74da0f2fee2f3d53155f0920128c62963817c52a"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ElliniaCLM-BoldItalic.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "206837e07d87b28f453bf58e2126ecf546739494"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ElliniaCLM-Light.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e75785674793c026d2cf5814f55223d95515e39"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ElliniaCLM-LightItalic.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1a6f589dae3e92cafb31e1a90b64d56663d4910f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/FrankRuehlCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "30771c0efb846b705bcd8b39db89ea1620fb9889"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/FrankRuehlCLM-BoldOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "12d93a0dce548ac8f0b182ec9f900ae1e80660e9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/FrankRuehlCLM-Medium.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7003a5e96f2ac0b17ac7209752cd284bc6e8de73"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/FrankRuehlCLM-MediumOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e78c133ac233281192f5d190832f9adb6627d140"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/HadasimCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "25269663ca62d94c02a7fc71a158c105cdd431c2"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/HadasimCLM-BoldOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6337dc12cc8eab21952ab7c361e929dbb98bdb8a"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/HadasimCLM-Regular.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ddee35b7b962afd2254a7757d57dc87ac992118f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/HadasimCLM-RegularOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "223ec3dc599ffb4b7f1df7c824e767d14f702556"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/KeterAramTsova.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f995c04a5dac238a534903e058508783d922a702"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/KeterYG-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "551f5583f150858b770992a739df17c0e6a3eaa6"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/KeterYG-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dbbf83e5ac4ab805cb3898826967a0603ee8ca92"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/KeterYG-Medium.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "33a3eba088123d58f8c6969f7fa4b2bc08cfd149"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/KeterYG-MediumOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d0e61f33395f03a0d5dd4fed15dfcdf6cf7efb4a"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "18276806cb250175f238eb37d45b2028362555b5"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-BoldItalic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2ad9c5ea960540bfd6a9542d42aef63b164d7815"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-Italic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3174df7b56e6bc9ee4595e7d9a953e30190f5434"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-Regular.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dbdcb44ec218c84b45882c7c671f1d6aff6cac76"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-SemiBold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "23925eebcca413fc4027aec5e0de62944d778036"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/LibertinusSerif-SemiBoldItalic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "db51f2d1dfda1ca25415d8600239e8a1931216d9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2624b40688b0eb9c1793ca3b03b1230a1ecc31c9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamCLM-Book.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "753670e0c9c0ba85c4d7332d89fbb05343171702"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamLibre-VariableFont_wght.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c6b5fd2bccd395afea99ef54d5acd1feba2c81e"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamMonoCLM-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6b75cb61064b783a48cceb33b14bb0864e189f61"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamMonoCLM-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d28f4c655d8d727448d191c56c477d212f1ba13"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamMonoCLM-Book.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ccdff90d69986b542307584abb655980e298efad"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/MiriamMonoCLM-BookOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "135d632a785271981ce85bc11eb7c61200d6645f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/NachlieliCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b7956aac0a20d496b442fef113770e3666ce2be"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/NachlieliCLM-BoldOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86e3e99526a5cf80ddb283a07ad56fbe1353598f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/NachlieliCLM-Light.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b6fd2724b1c57dbfd15e186991d3ec22f2e6c42"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/NachlieliCLM-LightOblique.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "590d25a9b7bdf1db42c3cf7d6ac5148cc6afc58f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/OpenSans-Italic-VariableFont_wdth,wght.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a2c9d9aedfbbcfd30c002b3bd5d9ffc7a454428"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/OpenSans-VariableFont_wdth,wght.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9c57fbdb0556a73fc3d7b34b44101a005f4772d0"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/RashiAmiti.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dcc7a2433cb984ebfa39badae1e64a5b1bcdb8ce"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ShofarDemi-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ef2a7c673e2e6ff8122b4d1994812e446cf33139"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ShofarDemi-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b20ae13ae87139de0004518ec65d9391f0b90be5"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ShofarRegular.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8232b9ff7b4db00a6904919908d90fb6764c0c95"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/ShofarRegularOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "14e4e36777724ad403100b0d0fa163106b7961a0"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/SimpleCLM-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7b7e67d7978ae181ea7472389f1a30babed50033"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/SimpleCLM-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "46b31b2a0bc40487c6a751aea8e83ec1218c9995"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/SimpleCLM-Medium.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a7aa26be080b4b3cce0bdb65ae88186e37bc601d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/SimpleCLM-MediumOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2289cdbbcdec0d8d160237c06110871ee195af8f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/StamAshkenazCLM.ttf",
+      "mode": "100755",
+      "type": "blob",
+      "oid": "453eacc8a1da449d53032a8f3ec9fb7145e45251"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/StamSefaradCLM.ttf",
+      "mode": "100755",
+      "type": "blob",
+      "oid": "019fe85483191ba20b36eeaffc303f487eb6c64e"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyAshkenaz-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "13e2c6cc7cc5fc67be99cf52e98fad29437de31d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyAshkenaz-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6663866574fa9aed82bf4ddab80ee68a52f42a10"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyAshkenaz-Medium.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c0b2ce39de737105ddae369932e54ae0880d961c"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyAshkenaz-MediumOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "13383ef219c0472d139f02821930a4c33bb05eba"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyDavidCLM-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "829107ebbf0614e099712f08f422bbb02a3e513b"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyDavidCLM-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b26d00e2702af82ab91e8832728684c6d18d4093"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyDavidCLM-Medium.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2aed6f85e2395c837ab20a4768fb1e2f6d8f2b51"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyDavidCLM-MediumOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1f6933131a72d354ee76363dd18ece00cb5d9026"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyFrankCLM-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b7428e0517fa43259016b3892dfd53ddbf80c909"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyFrankCLM-BoldOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8bed8d63016c2146dcd3958ca52b69549f8cfed9"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyFrankCLM-Medium.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "06927f9220e204dbef83cc81ae6b707da975e84c"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/TaameyFrankCLM-MediumOblique.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5d1f006de7a448b430fdf5bf4787858ed1874ff0"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Tinos-Bold.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d6cbae0b35245de00b5b3e0b0fd65eb547b512be"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Tinos-BoldItalic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "085a859ea5a28817a280c679d5035719af8f0a92"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Tinos-Italic.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "136f704397a05046e8d97d5a097bbcae6137196a"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/Tinos-Regular.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ac28a190652ddbfcff811ffe6b2446b71e2e47d4"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/YehudaCLM-Bold.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cfdd7fd8c4e2ac266147e027a1b2c7bd7cf08b2d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/YehudaCLM-Light.otf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a94d40047ab218bbd6347dac543545d50333355f"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/frankruhllibre.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fda446d95518a3690e75e223f467b31336f6cb06"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/notorashihebrew.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "03bf17b4ead6906830bd96f7ab114dd03f8f1f79"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/font/notoserifhebrew.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d11c7179baab9f5dc62b5b6bccf92cb326feed85"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/composeResources/values/strings.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ffc05e54971fb674629a530545e1d6ce59aed97c"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/catalog/CatalogPresets.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2a56a14143eb92063142e0568fe2e3ca8cb1e29d"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/sqldelight/io/github/kdroidfilter/seforimapp/db/CategoryDisplaySettings.sq",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f17ac0643ec0e8502440b9b59b3f0e4eb0454d82"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/sqldelight/io/github/kdroidfilter/seforimapp/db/UserHighlights.sq",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e00b4e9439b41935c408ff3e3ab1e47579bd295"
+    },
+    {
+      "path": "SeforimApp/src/commonMain/sqldelight/io/github/kdroidfilter/seforimapp/db/UserNotes.sq",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "07d982eeebee008c950727b3b1a52aee1cf24715"
+    },
+    {
+      "path": "SeforimApp/src/graalvm/reachability-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6ec1858c23dd5becc3e4910fd329f97c35f73a26"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/assets/common/splash.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dae2fb1ffb384b3d2aaa2407d0a917907ccc2787"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/java/io/github/kdroidfilter/seforimapp/graalvm/AttributeFactorySubstitution.java",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "688a10bb1bce0e7f6362c05ff0e5d834a76381ef"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/java/io/github/kdroidfilter/seforimapp/graalvm/HotspotVMOptionsSubstitution.java",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e5e4da851686e5850d71a0cfe1f5d08cec8e56dc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/java/io/github/kdroidfilter/seforimapp/graalvm/MMapDirectorySubstitution.java",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "db95be71f0d2123051e640167b89b62df1eb9fe1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d2baacac375ac73d39a7989314c2c3c59a692b8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/MainAppState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3613b582dcc2b8625a25b92b8d24102c9bcf88db"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/annotations/HighlightSelectionResolver.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2157c2feb34d8f9da6a09c2169ce84faba3976ab"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/annotations/HighlightStore.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "83d1d3690eac815bda4b6bf50af8de7ee142be9e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/annotations/NoteStore.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ecdec028ad7cd42254286b0a78c81a47cb05c102"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccess.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "85fd0a3f38481d825f7b8d64d7a14ca2998d3f24"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/coroutines/CoroutineUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "17d5c19606bd92d8251c4f25d01679ca02c626cd"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/coroutines/EfficiencyCoreDispatcher.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1f493516ae990e69d82d6b1c587e5c473e03268a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/deeplink/ContentDeepLinkHandler.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1c27f3614833dbc71c3073508348aa251b2d55a1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/deeplink/ZayitDeepLink.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b2f41208a3af0bfee344fde81358adbb2cd452e5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AccentMarkdownView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0642f19e91a272e0e7b5a27352d12c17f87ad4bd"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AnimatedHorizontalProgressBar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1e656baee55b14348c14ef1c81a87833c1315fcf"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AppDockMenu.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6fd2d97d6093ee55dc5279659623f3b4bec92749"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AppJumpList.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3bfcc335e0c5ad12926461e051ae40c34eb2c933"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AppLinuxQuicklist.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "51dd610c550a568219218e0fd65ec92110bd71c6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/AppNativeMenuBar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "343ff9915446e4785df36715d563a17048f483e6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/CatalogDropdown.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "93a8c88e7c1a7a389ec1fe13e09ae15d30201d7d"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/ChevronIcon.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "03f36f63b5f29f5f97bc348682469972c8a4252f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/CountBadge.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b58784237a0cb7d8011ce0d54bf74564f547170"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/DesktopSwitcher.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b01147330179f99f13ca1c45b8e35fba36ff159"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/Dividers.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bed841c5d2c345d6102c3c2bdc75d0bc02aa63ec"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/DropdownButton.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01cadce2308ead52eecd158db9a31e14a778fe67"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/ExpandCollapseIcon.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8ec194413117ed358bcb0a5c397467bc84776919"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/FindInPageBar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4ab7c970b11f5830773fc66531c82acbfba4a289"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/HardDriveUpload.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "176fa78ed65baf82a2fbd394372b3de60bf83eab"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/InstallerWindow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8f53c52b8b6b8d8c3c8871e8463d6d9710a84cd7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/MainTitleBar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4630ac762c76a2509280c0bc5086e964f16ff3f9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/ProgressBarController.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eb4ef08de83082d14e42bd54a546dabd4713330b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/SearchToggleChip.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0fbd1fbcdbdd3fc549b9fd7457ba66bda3532ce6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/SelectableActionButtonWithTooltip.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "31ca7604e6e4c552fc746d4950bc18339636b184"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/SelectableRow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7176499bc41f2dc6d157e2e286dc469985817a22"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/TextWithLink.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f09c89aca04a611e122f5083737b2a7d36b636e8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/TitleBarActionButton.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "70ca23c9b0b6abc6fbdb50346a2aa6955291fbb5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/TitleBarActionsButtonsView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9ed0d2f1fef2923271149b27ae2348e743bf41eb"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/TocJumpDropdown.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8fc0ff6cddac766b76e74b4d47be30eb40e8a1e0"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/VerticalLateralBar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b28e26d1162dae94719e817d90e6c291f6c07bc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/navigation/NoAnimatedComposable.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b7462cd4a2ba8b3da4d91ee80ed5f2747b55b404"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/tabs/TabsContent.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f8a751330fd486d91beab938eb0f7135b8f9d0da"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/tabs/TabsView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "67d81e3a3fc8ce6cea3c01a4f9bc084d898debb6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/text/HebrewSearch.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cdb32c10f8291468c56ee02d7ab2e47c927fcf03"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/text/Highlighting.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1f4f97fae133be53b209b38b5180776c29596469"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/text/Notes.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4e986f4fd9a41465a0354866107d19078eaacbbc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/AccentButtonColors.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "803ad8b9b707c3ea8cba84ee76f831e923d058d2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/AccentColor.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7bdfb7774408e41cb817c8707d4fa8b8c9ff97fb"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/ClassicComponentStyling.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d9d0dd3cb331dc76933695a2e759e76dbf8088c2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/IntUiThemes.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "553fe6e48950184b6ba41d25710b62f6503ba96b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/IslandsComponentStyling.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c209c5e0519b5a49190ffc3ac36c1ff8eb43301f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/ThemeStyle.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "83f42ee204f0c5bc226fbd684ae39dbf318a3ed7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/ThemeUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d8cb132181b65a208091344e90234337ce4a759"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/typography/FontCatalog.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aaff108744d55440188b14d0bb2b4bb4cc0f8a09"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/CliTerminalLauncher.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b126f652611370787e74c90f8caf3b3b72a0916f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/FormatUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "076333764ca4ebba7184967c552d4dd5a091eef7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/PointerTools.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63c3e15021b3896335d9ddeefd9d32a67f443f4a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/TouchMode.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f63650bebe305c46efacfec6002121c2b733ea66"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/UrlOpener.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d94b53ae5df7d0f79487e4eb405a05e74b9c3bce"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/WindowUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dfc8104e753335f675c5b9007dc4079df9c3508c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/utils/WindowViewModelOwner.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "94d97e1de2a38496f554ec8be4c1108582340567"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/selection/SelectionContext.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "738f193b9c4d7253897f2d4ea2f35286399fb51b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/settings/AppSettings.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b1eb7d88c4b0f29aad324929fa4eb5e556f54c3b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/settings/CategoryDisplaySettingsStore.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f47783eb82d6b9a7eb9a4e90d5b9a0753f248a3e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentEvent.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9ab8be96a7123729fdfd7d1d34c2e0663ebb8384"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ddf7631835fbfe1245b5ac03defe1ecfeb8032ef"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ff4f241e64c139b1675af1a83f5d070488db4b2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookContentState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "95ba1f6604a341f4899d73857e96c7c0efdfeece"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookContentStateManager.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ec0c40daba62b36b035fe40c83aca1a6f5a5bfd6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookOpenSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "65624fdfb6a67850e1d0d1dbb47f63af600566b5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/CommentatorGroup.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ac035f89b4c4ce1ae9fd1f4648f3fba70d9935f8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/LineConnectionsSnapshot.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8130932a3865ccaaaaab47244b80e30e5abc98ca"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/SplitDefaults.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a9c22184e4520ce3ae99f39ece6f3b4cefe4b84a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/StateKeys.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a00421a3202dc389383316094816c34a5e746502"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/components/PaneHeader.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "09ac843d28da7f08fe3744fdb2b86658ed708809"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/components/SelectionWorkarounds.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "183aab64781a2c4223b5978524c1c234d5efe6f0"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/components/SplitPanes.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c13c283de7fa027c0dfa4804238dab7d0ea0e9d9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/components/VerticalBars.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c37e3dfb1c55bde12ade4933dbc57f31450a8d50"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/BookContentPanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc8d74fe5e2804910b6a36022eee3521e7c1f70e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/components/CatalogRow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7a371db7da7d1dd5a11cdee4dbe9b37363028ecc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/AsyncHtmlAnnotation.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e2412008a002c9f8cc8b279542adb8c2491ea768"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/BookContentView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1bb947e18819c6069be8cc028e1e4bd4c86bc2a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/BookContentZoomInteraction.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "42e5d7050dc7924ef20a7bcada60ae7c87fa2cf5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/BreadcrumbView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d1ebe36bbf72fa1776850d5e9df58eccdb9920fa"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/CommentariesScrollbar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3983c0a90934a7b320b9272e03db62faa81e0ce7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/CommentatorsGrid.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4befdf76dea5cc6c0b3c8d6857c821e4de47cbcf"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/ContentAwareScrollbarShell.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3cf62c1113e76048fabd269ffd5eed810c6e2c53"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/ContentScrollbar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d32ebd1c0fadc92cc9944547cc0b448f4619b343"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/HomeCelestialWidgets.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6e60049fde23e100c61e31983cdfd3d2ebe31f23"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/HomeCelestialWidgetsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9f4b1b49f1f07f82f0e5c63d2ec648914fa7e1b6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/HomeTempleCountdownWidget.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2effc108ed5958743e40283d9ff2eec7555dc561"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/HomeView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1a38e2b1597a9420b60be871a832ee88cdd37094"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/LineCommentsView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b05655479b57f0f776e33debb1cfb5db9cd3a8da"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/LineTargumView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "73f4eed7ffe6bf7c31f2b0dae80827c650cd71ed"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/ScrollbarMetrics.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e960dffde5bacd13de66e3029f219fc2f33ee225"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/SelectionBarLogic.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ffdfc5ca6c61d6a354ab858beb99a3e077e720a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/TargumScrollbar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d8d99e343d8c56bcecff34efb2e8a1c1afd38101"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/booktoc/BookTocPanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "55c4294ba1a84ed7c0185d1c9d727d73ef69719d"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/booktoc/BookTocView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b4191cbc90757633d0a756542619267cb1a1302c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/categorytree/CategoryBookTreeView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eda80b2ff02dfe709432a8074bebd710a5c9e193"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/categorytree/CategoryTreePanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "efab13f41f4032126f2958786b9f466f141dc598"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/notes/NotesPanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a25bdfbde3e5424119cce51129e552ef721f4eda"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/AltTocUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d3c91dd0f059b3108e84629dc0535de3cb8646c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/BookContentUseCaseFactory.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3399bd58889dec1e1b2bb8bd81066e4723aed803"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CategoryDisplaySettingsUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "44da13011501a8651afd3e8682e9ffe25bb54d11"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d206a8f04fa30ad10bf0b6f3157d47934f19a507"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/ContentUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f097444f8a7c6088ecc7afc558a26eedf58fe5de"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/NavigationUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "60a80fa5359c38ef0f8078b775467003fa2bcf78"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/NotesUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f725a227f1630d87bd745e5abb9018cbf5b84d0b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/TocUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "05244b2d1da020517b0c93b8c879043fea8bae79"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/DatabaseCleanupUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "959b490429c8121eead434643145a84dc9bbc978"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/DatabasePreparationUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b0840e7c29d28a8a32021ed39440440e1e8afb8e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/DatabaseUpdateWindow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eca496db4a4c1fd40b3718d55a225363b42534f9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/navigation/DatabaseUpdateDestination.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "228d7a739c017d27629b83bfb866d7d5efeb1b36"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/navigation/DatabaseUpdateNavHost.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aa8ce8683a2e83ea77528c88e486447bcbb1407e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/navigation/DatabaseUpdateProgressBarState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b25d97d148fc2132219e565d1b864449ee9f5db"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/screens/CompletionScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6934d1ff28e93c617503192a6349a726c5dac66b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/screens/OfflineUpdateScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "633c5c0b39653a5002ee5c2bd9f78aa75d216983"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/screens/OnlineUpdateScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "39213b4033dd0fc6e4734f103093563fecfcb9b2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/screens/UpdateOptionsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "30035c26eb98dba13982f00b1363cfc5f18e8067"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/screens/VersionCheckScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4aa083df4276909461b360b8e83c7de955e88e03"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/OnBoardingWindow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a709b5a9f7145542e46e6f233c34397e337f3f90"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/data/DatabaseFetcher.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c57e01f8da88fe0572cbef388b678ea40f40cb2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/data/OnboardingProcessRepository.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "da38f4fa9dcebb4da7933c2a5d3001031c08146b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "367430d54528123589cb2acffcd5b80b7438505b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f27e63de07f4d4c9a62bffd7155d6a37749671e1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5061b474b1bc1e4abe31cfaa78abb077b6d5cddc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "118753ecfdd5948da2d904bd98acb0f08a5dfe1a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e8c55272c9586fe493356d7640f7418ec25e0800"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d80f4924dc7ff2a5323cf8b9f5382edd8584ae60"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadProgressDetails.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ce6858765c957bfa719768a980eb63100da9a3f9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0f62e7a2d1f9f32903cdc233b414220af95dd15c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "44f669fc9f40bb35457c9dbe4101155bd1ff5301"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f1bd3afdaa35eb5db8657d03ae881f10c3b9beb4"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9c48ea29c00bdcea1c53a0e41d25d6d3d12e3ce5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c38b74a26c80ef8fcd8e09dd67eb58253c0963a3"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bff747220ecf18507806d09f0f18c511db4a2976"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "28ec6390cb432c682b361754fcdb55daa8b7c770"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c73e39ecc491e107a22e0b7d1094a611ed63c36a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "645ede1a3250330f869d74421d27b1f28623490b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/finish/FinishScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5608233e306ceb762640b0d330c3ab9499816c04"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/init/InitScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5d3d52ec00ba321633484d19a567b3fea89f660d"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/licence/LicenceScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "16ca57ce5090ec64bd37bf365f4f97b551c87e3a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/navigation/OnBoardingDestination.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f32faffb77410ebd0997ec28a45c66c29f733ce3"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/navigation/OnBoardingNavHost.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc928f0d6f2b0cba796505a89a98931f60fc8516"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/navigation/ProgressBarState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4660535ab292994150b414096d5ee53fa4cf445a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/offline/DatabasePartsPicker.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "87050e1d38446d6b48aac50c44a8a88aaad9505f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/offline/OfflineFileSelectionScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a8310c2c3fd0bfe404d2f5f2db47b5233c2db2e6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "95d26f478d66e54cbf5083de0e4ee8ade3c67924"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9de8650e44515046b51dc6c760a3efa7e4f98b1c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a7f017b441a0b580f706752c2b4aaf1c9f4f6f17"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "753cee6e3af0f8c347fe5e4e28ecd977539dab4e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ea9c5f87e839036b6d432191a9623faa1a3ba7b4"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2918c9f8e271c11a5ebd31772d77d6c2dfde5b6d"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3930b95cd00177aad30839d7492e198b04450ac8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f01a171b358af2e6fd7fe0a74d5bfa3c0de13f7d"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0274c153618424cf4fb6373b2bcc28475f48bd0b"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/ui/components/OnBoardingScaffold.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6db06dd42b114556df3ee81235f52d9420b77fec"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/Community.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c255b4f63a57a316b07ceb188eb8a54f8cfb0af1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ba1846b773cdaec7e6301ac20eac312c3926d37"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b61392cef82f15cc9b04891443e210b611a25f03"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4de37009ff153eec3f78739cddef79404b62d110"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "57bc64156c15a24c37f064036f9d0c00d3948afc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f60b2a17096c9e69e02d781f78698cbb7f6efb05"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/version/VersionVerificationScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b8175147ddb23ef6ddd0caf2adfde89dfacda148"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchFilter.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eab33f3b1981754c5481a1c1be995a1e4634e517"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchHomeViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4faa90dfec2d75986a78f655fa7489f2b36b8290"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchResultScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "af31289b5c19d756579dffebe9459253a3bf2400"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchResultViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b75d3d74a6a8edb23cc1915ba57b2b8e6d0ab8b1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchTabCache.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "90c974aa2fea233589a9acb07652235a728a2c91"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "818edbedabb8156873e0d93965dde947dde65689"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "943ab1ae338cc9f1fff80496032212b2636bad75"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/ExecuteSearchUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc38455a083ac10385e3c42d62ad20793bb30445"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "74601ac91b58d4fae50b397cc29764fd0d04c0f5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/ResultsIndexingUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "47d36686de3614ced07749086ea201e34f16fce7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchStatePersistenceUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d5dc090ca84f1c4028c4059e51c1bbd5edf0d08"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ae75f8ca464db4393c2000507e6aea24c11cb635"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1a2103486b74acfda619f29c71b280984c612fcd"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "77fbfbc14b101b9dd335a78746525802c83d3487"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "efc550ce69d48a5b1faf6470215dafb3f80d2a99"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8317bb24e09dbcf5969d66cd1e4b2c9e4adf92d1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/data/DataSettingsState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01476549a9a3bb0fb452a43b33cca3b5244b4e30"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/data/DataSettingsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "be02d1fe0059bd554225b611f2e0f0042b314de0"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/dbupdate/DbDeltaUpdateEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86d98a7f5fe4d04e3736b4fb027a5f6dee9c141e"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/dbupdate/DbDeltaUpdateSection.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cd2c57a012f9520b7c675ef0c5fb0728f9f540f9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/dbupdate/DbDeltaUpdateState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2239b738824385365dc9fb8eb671c5112415cbed"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/dbupdate/DbDeltaUpdateViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f10eb137a9123ac1ad8efaa84a5ba0ff3d7818e8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/display/DisplaySettingsEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d2bd3a840cf039d22ca64baaf029b72b80af09c1"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/display/DisplaySettingsState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cff86907a0ea15ab700ba7ec972a3190431dc151"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/display/DisplaySettingsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "802af3a39962e7be9f4120c7da155567cb365ff5"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/fonts/FontsSettingsEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b087df7edf19b9fcb385a8689d23a90dc0a28431"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/fonts/FontsSettingsState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7b1f391fcce22aa21303ec4726eab29b5c670fcc"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/fonts/FontsSettingsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8cb63403a858973b653ce99e501ac52ceeef96b8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/general/GeneralSettingsEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e4d6d8ea36db9dcd2ad082a5f9098ce3c771c155"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/general/GeneralSettingsState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f42e0740f8afb39b55b1400b8347d9630a3a59e0"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/general/GeneralSettingsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76c12d09185ef34b04904f641d65042a0c990b04"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/navigation/SettingsDestination.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b76e9af4498dd3948bd99f8142eccca42e95747f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/navigation/SettingsNavHost.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2301dc6771d73ae271e2d893ae02abd751103049"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/AboutSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b22f9fc141d3d71fa5e6b78e55fa1e5439b569c8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/ConditionsSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8e2cd8d40fb9b6d5d7c4c3dfee2224283a67dc09"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/DataSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "084412e98a29b364134ed544142b50b4bcc5a4d8"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/DisplaySettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "17a9c53c1f1957b30afdeedc1c6fca86a8b65741"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/FontsSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cfdf61e874f1a5d68c4880a59c5ebf6153edace2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/GeneralSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "41fc3ecfc6383b145241664e38ee86cc1dd29a5c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/ProfileSettingsScreen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ab91fa22ee78aca69fa64cd16b0bfcd714cb1d49"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/SettingsComponents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e117802ae710e824a9d71454a9c1b8831d06be73"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/settings/ui/SettingsSidebar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "db917decb0de1631c42f3d9ebc0294c2fcc06f10"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/update/UpdateDialog.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a1c1214c3e0801caea801e577922a79be9b16422"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/zmanim/data/Cities.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "05eae0b0ddf11be6faeaabd8e7a86d896d5fb8a6"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/database/DatabaseUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "65e9f90d80f0d8a27aa1e2d55b7ccca683da3134"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/database/DatabaseVersionManager.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7dd1ec87aec5bff2d705052318e63b2ccfa95182"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/database/PendingDbCleanup.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f0a38c4ea7cd76fcdfa8da57dc7694783517da83"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/database/PersistentSqliteDriver.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "17379c812d6b5057685d8d0494de047b201ef9de"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/database/UserSettingsDatabase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "24c95869729fb146f9e9e16a3eaff2b4f5ad7708"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/desktop/DesktopManager.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4287ab1decc60a4ea5464a067c7741acb51fa0c7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/AppGraph.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "07d4876a5cf0769c41d7455d0e80f6768c283fbe"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/AppMetroViewModelFactory.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "762ceb33384061a047c0ccc9607a6e6cdc0a5e36"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/AppScope.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6832c76422364a2cf39ad3b5823ce4aec9bc30d2"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/LocalAppGraph.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc4be0710ea9c9253e38ebb4679cf9249f43a1d7"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/modules/AppCoreBindings.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3745ba0ea06a00f8a28e6c8da246c2a0b4407e96"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/di/modules/OnboardingBindings.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7c31ebc5abb232fd054daaaba85f6bb1449f7ad9"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/platform/PlatformInfo.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2e0104dedc5e3ead17e6096bb98c95b5118075b3"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/search/AcronymFrequencyCache.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e9fc6e0e9c14fa3e4bb67f0f191d02074d9ad790"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/search/LuceneLookupSearchService.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c6b2a158dd2e7aa4c3cf7cc654bc94c4f71ce298"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/search/RepositorySnippetSourceProvider.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "be11a27018946f1d1333268c245a36907a750046"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/session/SessionManager.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7bf48ea9e73e22c5e42555d003504c0b3728f77"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/session/SessionModels.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f54a020959bb5c7e61e12177e15c14d02958a6ce"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/session/TabPersistedStateStore.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "62717b7b67be95f6eb3c04ba1474929d19f8e30f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/update/AppUpdateService.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0fbf036201a54628844b1a3ec4a842ebba43224c"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/update/DbDeltaRecoveryBootstrap.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc5cc0d1a1d601b3a5c3e695a33ed86d6001a90a"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/framework/update/DbDeltaUpdateService.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7d345d57e4d6e82c5b9fb384003aaf9c8a05472f"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/main.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c144dbab61d2f12b5ff06e99bc38c292ab9dd2ee"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/theme/Theme.jvm.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d11ff70c639ab3d925d143798e491efa779e501"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/resources/icons/lucide_text_search.svg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5366ac240b71dc935a33ddae13ca42c522b13791"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/resources/icons/system_theme.svg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "64913c1726fd9dc36ad398d26a270a69aceb87ed"
+    },
+    {
+      "path": "SeforimApp/src/jvmMain/resources/icons/system_theme_dark.svg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e319b408656b6509855c792ca532f5b3cdcf8b05"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/catalog/CatalogPresetsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "37d351ce4de79ace7858a711eae07ebdeebaffad"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceE2ETest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d24e8f77912d48865edb8b668f021ebd248543fe"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "46673da8438912f388670b85d682d2bf699b0d7c"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/annotations/AnnotationStoresTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "011dc9218529f3dd45ab73083785991363115927"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/annotations/HighlightSelectionResolverTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "761abe30becfc231c0633e2a2a8b999d78f507c0"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccessTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5bf8ab2f4e2d8d88d89a730374e8af249b5affd9"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/TocQuickLinkTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f04b9313f4c56d54c18b71259afb50aeed1b5b45"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/components/VerticalLateralBarPositionTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "add387857b6b2e210278ba2d0b227a6401aa97c4"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/text/HebrewSearchTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8df68f8239ac11be7eb4c54166eb9b9cb0af4bbb"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/theme/IntUiThemesTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b0edaf3a5fc301b043ab908450f8ee87d6ab1ede"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/presentation/typography/FontCatalogTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cfa865cd1ec5a902ff61dc2cce08eb49765fda7d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/selection/SelectionContextTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e6505a4027b48fe4f77db415d82ddfcefe08d3a0"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/settings/AppSettingsConstantsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63c9a028e9ebbb4a67b9cb0b77ba4d70a99c1b3d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentEventTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eb3f54823de3ba523578174c30323728804f6b6d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentKeyboardUiTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "03d733799bf7373133bc4ce565d932883d29980c"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentViewLogicTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f05bb0a35ca97bb0f95bd96cd16d6f0f257a8c57"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookContentViewModelTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "56bd6d4b4e2f34499d95c01d55c39522f5feffad"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/BookTocViewAutoCenterUiTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "980f117786cbe36c6774d33c6027f273bd7726fb"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/LineSelectionIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f897fd7ba3e3027e7fea8068aab418bdf369850e"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/PostSelectLineTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d94672762757c38095c8abd6dec667d7598933cb"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/SelectionBarLogicTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01b03d786ad04e1f4279280ae28023164c3d17a3"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/TestFactories.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d603151ce629e4977b003d4dd731104776655dbe"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookContentStateManagerPersistenceTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5821c2cfc6a366b769bdcd7c31d319ad8d5d59a5"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookContentStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01b6ff5ff1841c9d6d443edfec5cad0099af32e1"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/BookOpenSourceTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fce405f1b4d472e17c6311b616a6b94d4ebe8a18"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/CommentatorGroupTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a02bc9fc1109b9acd123aad36a830241622dda67"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/LineConnectionsSnapshotTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ebdfefae0fefd58f6e1639db3728abb797f1d92d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/SplitDefaultsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "269f26953c552fd1ad5042a04ae19e755dd47e31"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/SplitPaneInitializationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "10c76aad400a5be047f4299bd6d7581d4bdd1c96"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/state/StateKeysTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0f70bebbbec64f2d247346511791a9e4b9d4f22b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/BreadcrumbItemTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c6e36d89d51a44bd1d6748861b92f859fb25c61a"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/HomeCelestialWidgetsStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "008a6474b451958c451243e60c619ac8952fff63"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/ui/panels/bookcontent/views/LineCommentsGridLayoutTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ad80d3b960760198a22dc8d95382e21a27918a19"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/BookContentUseCaseFactoryTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "16cd9582a813483fb7ea637a1ad92af52a72619f"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCaseReapplyTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dd015bbf83dcc4156dbf6a1a83bd8d679c9a27f0"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentatorGroupingIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "62a22b5f81b96be4206e5600717e06783f6a401b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/ContentUseCaseLineSelectionTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c8e83b899bba3700d1468187fe7385052d92d4e"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/navigation/DatabaseUpdateDestinationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9a5512441977d530febe7cad49473a163de397ce"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/database/update/navigation/DatabaseUpdateProgressBarStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ac6354e727e5300f026b974863c45802c8806009"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/OnboardingEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d9485237ae67f3073eafe431c14f3d5e14bcd79b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "803a43c03bb117ed7f30e7dee21f34acd4121936"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e7016c5b67aac65cf23c82f292e518cab327ce9a"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/diskspace/AvailableDiskSpaceUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b1078cbb6ee64e7a9ab217ee01d5b5ba266ed1a9"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4309e135900b081a57feb64b007584bb0215196e"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/download/DownloadStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0fa69c572fef40585b0ad305b8e3f0f5531ab367"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35dcfb08e29515c11e744100433f30b81a1e1586"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/extract/ExtractStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ea35b7c11b207e7e5691940951a447698e2c99d1"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/navigation/OnBoardingDestinationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e8afd4097f411886c91995388e16e386c94bfa1c"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/navigation/ProgressBarStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7d6cd34960d15582644bc41d5dfafb12706bdce6"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1c216c28cbbc789331db02d5a796f9331d08c868"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5bb03ff658aea57e7a7f6f08a484fcbc81c2e176"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/region/RegionConfigUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e4b87e6f91716c7196da9373454ec60c6a47660"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "77eba3e4cc5b1419d61e4152c1dfe4b60ddb00cc"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/typeofinstall/TypeOfInstallationStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "13727758212c2c82c1d1fb6c61350ee92f5f06f9"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/CommunityTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6b7da189946784b7e844cfc0d46a0c78bf3cb3a6"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "23ac869b999012b37875a33fd6850dad02bcf055"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a97952d5bbc964480c19032f424779078726aadd"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/onboarding/userprofile/UserProfileUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "62882643e7d3844a90b14e87f3d5f2bfe425ffe6"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchFilterTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a10f9b359f560c4f809efe978f7b8d8f6dfde8ed"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchHomeModelsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7dba8068dc5086a17b1a56975b40981751eca837"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchShellActionsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5d593452aed6ce8e9b585c9955595d42d25a558c"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchTabCacheTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8083b752a5971490980664d305f3edbff776ebcd"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/SearchUiStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f1d43168ab936ad3f0eea7975f18fe427914b5c4"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d974d6014d0745e55210f69f8c91ee917291f905"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3ba1cb9964eb244005ffb79d1bc4bd73d681037"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/ExecuteSearchUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "20e0ab79a39bd61a11747042bbd44da5b7cbbe9e"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8f758374ad1333ea9a5727130e68c624324486aa"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/ResultsIndexingUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fb52c6c800c7bc771ea62c2a4c4cf04f3fed45f1"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchIntegrationTestBase.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "77a9174c1fd26d95e81e3116bef8cec163f619a2"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchStatePersistenceUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b8cde67d4775b832163ef44946fbb3cb625b015"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCaseTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d771eb8128d91c6e71b636e339a5672c576188d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "28efe052ce9def976868f3fc416eba50acc75cc9"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4e2eecf1b9ef9dee3786d5920574e298fecef43b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "df585d6ec25a3bce22b5d1ede494854d0f50c719"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/SettingsWindowViewModelTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "09b415a3beeb888c3377c671d19f62b35d88278b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/dbupdate/DbDeltaUpdateViewModelTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9da99e2ca8962b2471e24773f657c72785dfc25d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/fonts/FontsSettingsEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c60428138b0dd88fbfd880bc61aa2a35407ca85e"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/fonts/FontsSettingsStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d975bddc493551091645cda5dc2f688bf2c1040b"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/general/GeneralSettingsEventsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b3e6259cdfeb96ef38286e150d384b2f0376e877"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/general/GeneralSettingsStateTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8591d15a10cf6a31b60767bfacf5c92003501e41"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/settings/navigation/SettingsDestinationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3fa8b2ffb542848fce6e171f413ec7cf36b55eed"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/zmanim/data/CitiesTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eef550d59d0cb15722f314ee08a62288a209cd95"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/database/DatabaseVersionManagerTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4fc650fb81c12f46563db2c2a97002e4a74c7480"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/platform/PlatformInfoTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1fe1df2136763f8826fa5ff8d18d81f94d43f7dc"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/session/SessionModelsTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8ec1208a83fa0799f90ca7a31011968921684570"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/update/AppUpdateServiceTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c673b265e32295bf7d86d7d6ac049729b0b60460"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/update/UpdateDecisionTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6e903012a112ce3a184541f01674adca5bae822c"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/framework/update/UpdateFeedIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ae7b8d1dd85f7d66a80ff7a9383ee5d70ffd2f46"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/DesktopManagerIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a1f5b22082599d90d1c2a889b888cf6b1c963036"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/HebrewTextProcessingIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "618e25c5c2418ba062bf1093ee576d03f9eba4e1"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/OnboardingFlowIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "239e2104e63d3700be0d9fafcd97b803b7605b40"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/SearchDomainIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4585faa9273b670f8d00e3b402995cac98f2a89a"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/SearchHighlightingIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c806fbbb28da29d25a2868ee726e9b7e56e9d7f1"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/SessionPersistenceIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6161a62f3492a25f6e0b90f5329b45dc198f116d"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/SettingsAndDownloadStateIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9efa6e018ece2b616ba9308dc31e5e19b38ecd63"
+    },
+    {
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/integration/TabsViewModelIntegrationTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6d86430baff848ebc597d337430cb3121d26a762"
+    },
+    {
+      "path": "SeforimLibrary",
+      "mode": "160000",
+      "type": "commit",
+      "oid": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5"
+    },
+    {
+      "path": "TAB_SYSTEM_README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e9e0f08902705fcca5f81852f833747bea0e3b3f"
+    },
+    {
+      "path": "art/BOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc8f8e93d25a0349d3923c6dd9d97e3520fcc027"
+    },
+    {
+      "path": "art/BOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b23d05288f24af3ebd943c6ff1e3828d02bf3cf"
+    },
+    {
+      "path": "art/CLIPBOARD-DEMO-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1279a13102cd4cb4d21e7ab4fec3e017c202a438"
+    },
+    {
+      "path": "art/CLIPBOARD-DEMO-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d0a3b1bf5d38b6c97906039997aceac8c4bbcc2"
+    },
+    {
+      "path": "art/DB-SEARCH-ADVANCED-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "70c6205c7b25fed1e5e13132a74872375e25dd82"
+    },
+    {
+      "path": "art/DB-SEARCH-ADVANCED-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "493c165b18ef8efee4a493bbc104854aec082c6d"
+    },
+    {
+      "path": "art/DB-SEARCH-SIMPLE-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8cf9aad3b7b9ebab6945ea193e91ca0e0e9f1fba"
+    },
+    {
+      "path": "art/DB-SEARCH-SIMPLE-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e783e1f568e1bd4cadf1d2b67f9922bb7ef52cf1"
+    },
+    {
+      "path": "art/HOME-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0306250020b8d5514b3393ef6cabc3ad67b55bdf"
+    },
+    {
+      "path": "art/HOME-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "966787a709127bc35c54b25da1ebe6407ce1315d"
+    },
+    {
+      "path": "art/HomepageWallpaper.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d19896ba87e075563947cd7d3af44465877d12c"
+    },
+    {
+      "path": "art/HomepageWallpaperDark.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "68006c19440d24771be686b45a24254c2a494501"
+    },
+    {
+      "path": "art/INBOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "73808622714d616af68e3e60333d758c5a3aed1f"
+    },
+    {
+      "path": "art/INBOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1d2ad60fa889cb74f7f63ab760ea6f7958a0bff"
+    },
+    {
+      "path": "art/MEKOR-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cfb1fe21cc0a02e332a214595a8d7ddd5d41b82a"
+    },
+    {
+      "path": "art/MEKOR-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "52fa9da2e4fd99bf4ef38260552e574b46c60748"
+    },
+    {
+      "path": "art/PIRUSHIM-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9af8d1144738282675547f3a20d0d8f47021541d"
+    },
+    {
+      "path": "art/PIRUSHIM-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "29216cba137c49da22c73a32a15588c187713570"
+    },
+    {
+      "path": "art/PIRUSHIM-TARGUMIM-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "691151e88e54587a80ba304c48f4ce0d0ba102d3"
+    },
+    {
+      "path": "art/PIRUSHIM-TARGUMIM-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "713f43015f201b9c65f8c38014176c3a8c7807c2"
+    },
+    {
+      "path": "art/TOC-BOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "16212dcedebf34b702fd9cac89c257f1a6cd3aa7"
+    },
+    {
+      "path": "art/TOC-BOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35d7fdbbfb2ab38db970439c880e44a1aa2c42be"
+    },
+    {
+      "path": "art/ZayitNewLogo.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a64e166e198014002fa6911a62a09422cb5525e9"
+    },
+    {
+      "path": "art/button-download.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0e1ca99b1706b1ee0abf4403564f46400ef06a5b"
+    },
+    {
+      "path": "art/button-koffe.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c23f7cfd0ceb24226995570baa493d54d02cfa5"
+    },
+    {
+      "path": "art/splash.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dae2fb1ffb384b3d2aaa2407d0a917907ccc2787"
+    },
+    {
+      "path": "build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "088241d66f6fa1e71ba13fc06e47a8e63c134337"
+    },
+    {
+      "path": "buildSrc/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e4a377cb50c8aa6c871ce15883c32c5230b43f7e"
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/io/github/kdroidfilter/buildsrc/Versioning.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7d0ba3fdf3c183d286ad70f46191fb6fa01f43ab"
+    },
+    {
+      "path": "cataloggen/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "334da9db890a9eac1ff6c4c8965523326bfa1898"
+    },
+    {
+      "path": "cataloggen/detekt-baseline.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2f21af6d81691e8ac72f07b0cb2ec69233c02068"
+    },
+    {
+      "path": "cataloggen/src/main/kotlin/io/github/kdroidfilter/seforimapp/cataloggen/Generate.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "989d92500ed0cb8fe02fe4eaaa8805ee7c854bab"
+    },
+    {
+      "path": "detekt.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7586f48013cee4979455b735747beb7dab57f90e"
+    },
+    {
+      "path": "docs/screenshots/issue-415-bartenura-order.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b1f8edb4024b81a238a096ba42caa500f809faa"
+    },
+    {
+      "path": "docs/verification/2026-12-14-integrated-development/INTAKE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "91481e8a629faec10d0288916c25fd7fa9ef57e2"
+    },
+    {
+      "path": "docs/verification/2026-12-14-integrated-development/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f08f2389ce9d41ef889703dd003e5d1e6c231590"
+    },
+    {
+      "path": "docs/verification/2026-12-14-integrated-development/original-ci-QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1615cda4825b022178c04e1c805fe66c8620c8fb"
+    },
+    {
+      "path": "docs/verification/2026-12-14-integrated-development/original-ci-windows-x64-151959288976.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aaf36963c558cc5a74f56b6e06ef4863f0ff9ffb"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/151924571344.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dca6c7ffb5fe8e2d2d54745833847cdf281552a9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/151924571482.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "47e547498f7f5c9dde10cee56cf7aed844827cf9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/151924571591.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cd6442bc199a31b7e7dfecee910116fadd78d4b9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/151924571696.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "426210abb6299ec056c3de62cb25c7f46fb26b0e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/ARTIFACT-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4f621e9fc26f25017bd6d87cf766782f4613d696"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/BASELINE-CI.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "efd74120317b7c50528e1980db2405c1cf46cf60"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d6e908ff0b1da7d0780161774019e8210df8c07"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dccb5acf4227641583641853cc954c24f05f4cae"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5647014b16f947f56c7ee6d144ec11772571590e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/icons.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eb1e7506769ab589dd8e67bdac7a41ebadb4d766"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-foundation.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a330537a336bfddf2b26e5ee189b3e37fa774d18"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-int-ui-standalone.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2558b2cfbb9f25f6c3a66662f4910c1d360526c2"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-markdown-core.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "642603069bdc03fcf2d0b8916973eaba1734aebe"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-markdown-extensions-autolink.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f3f72f12516d53434298e9ad35b9147a7e8c3028"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-markdown-int-ui-standalone-styling.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f670743c5457ab8e39b69aa8cdaca94493126277"
+    },
+    {
+      "path": "docs/verification/2026-12-14-jewel-artifacts/jewel-ui.pom",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "97f3c23e1fa5d61fdc5898d8acbb12e7e2614aa9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ab113ba2772091fdc2c7beb1d579d2ad35887546"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/PRODUCER-ACTION-SOURCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ffae71482580cb756e942260b51bc70e8c8be8d4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/PRODUCER-ACTION.yaml.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "46f5adbccaab027a639aa8f74d532856b36b16db"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/PRODUCER-LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b795d0c3ce287bc4c1b1d4e5a8f2fdea375fbf4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fa75e9ccb97178846a699ef3c3bc18ed397d9396"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a0d5eb493a28e6cd13fafa64328694daec98790c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/WORKFLOW-DELTA.diff.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7d5fee4218a340f59af07505880f005350281d1f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/WORKFLOW-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4cd1a8025d8b2dc2541d885c252242078b65b08d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/jvm-original-ci.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f555e902cca62d48008939dfaf560577aa7695a1"
+    },
+    {
+      "path": "docs/verification/2026-12-14-windows-toolchain/windows-original-ci.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3a814bedd7ff7e955ef1676fad4365a93b8e9476"
+    },
+    {
+      "path": "earthwidget/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a9c64a2488a68572540013f88bbf986960ccfac9"
+    },
+    {
+      "path": "earthwidget/src/androidMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/GpuSceneRendererFactory.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "54ab54659ac213d67e88ab093bb19b5c05c11ce5"
+    },
+    {
+      "path": "earthwidget/src/androidMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/PlatformImageBitmapFactory.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fa85b1c954def6b520dcab174522fc9bd819a2a5"
+    },
+    {
+      "path": "earthwidget/src/commonMain/composeResources/drawable/earthmap.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "93870bf44fdb41838e68c30a51e73ef4cb888fa0"
+    },
+    {
+      "path": "earthwidget/src/commonMain/composeResources/drawable/moonmap.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a71af3166c02dcd4ee1176cde3d449ed7a2a6d4f"
+    },
+    {
+      "path": "earthwidget/src/commonMain/composeResources/values/strings.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e7d35f3fb9b560c8baf8f86fa0b919fdd146ad17"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthEphemeris.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2a9bba20c24bb5a8d3900f952cfba874f82e7af4"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthRenderingConstants.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1dc239668a53388ba3c83bd1def30f031678ba55"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthRenderingGeometry.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f4acad318851a30c36e6785aaefbcee1dd3a2b7b"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthRenderingMath.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d7fe179d38f08245575081d6699ea023a399a66"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthRenderingTypes.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c9496301b4dfe77966687fb3ced4ebbb826b9ae"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthTextureSphereRenderer.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d0ae175af1893df3ad20e040b30d14a0a8166c8"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthWidgetRenderer.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "41af06b42d238f134940a9f5031239ac5022cf34"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthWidgetView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ded341abc4ca7ad0304e6d4fa7c5f6d838a7471"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/KiddushLevanaData.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "10567982d41126080169f200b5f89de11a826a0a"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/PixelBufferPool.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f9bf34d713be5cd37af49037a342535a796120d3"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/PlatformImageBitmapFactory.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9117c032c6d5fa88a2559e4a0489bffd3a8e139b"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/SolarPositionCalculator.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7b4bc817485dd884c740cbe51bb4f7874b71a499"
+    },
+    {
+      "path": "earthwidget/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/StarfieldCache.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "27182d82778d06951d7cb276077fd2ad8f2a3783"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthShaderPipeline.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3ed7cd993d079a3f6298dc8bec8eb3aa33fab67"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthShaderRenderer.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cf06e2a716e5f41e40440f2cbce40eb80e3761ba"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthShaders.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4e08ea85ecc8f5832fcfc5a160f235c854aa2062"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthWidgetZmanimView.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "21954615bd18c0914261d04c4a283f90d6c665c9"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/GpuSceneRendererFactory.jvm.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "24131bcf074a946de4f40be9feb2f62e92a42682"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/PlatformImageBitmapFactory.jvm.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "00f5b0b95be074c8fed7b59e46d3d1d47c583cf6"
+    },
+    {
+      "path": "earthwidget/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/ROZmanimCalendar.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2841b342166960b8efd02138c60145316c993b71"
+    },
+    {
+      "path": "earthwidget/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/EarthShaderPipelineTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "719f9c6bac79e9549a87f1fb650b4fae89815caa"
+    },
+    {
+      "path": "earthwidget/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/KiddushLevanaOrbitAlignmentTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "04922a3c42a33b9e63ef58af4d4e3e7144f15caa"
+    },
+    {
+      "path": "earthwidget/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/earthwidget/SolarPositionCalculatorTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "372a6f351b1cea17ff187d985ab3584f10e04fdd"
+    },
+    {
+      "path": "gradle.properties",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "22ed0218bbebd6cf0a726d4f268972e227c7d0b2"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8c2d63d7640961911346d83ef4daf6a277e2c404"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e6441136f3d4ba8a0da8d277868979cfbc8ad796"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dbc3ce4a040fbaca00399f5957709871c2086d7e"
+    },
+    {
+      "path": "gradlew",
+      "mode": "100755",
+      "type": "blob",
+      "oid": "1aa94a4269074199e6ed2c37e8db3e0826030965"
+    },
+    {
+      "path": "gradlew.bat",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "25da30dbdeee93f6eaceea674c3b635de168ce06"
+    },
+    {
+      "path": "hebrewcalendar/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "719428a76499f8387287b93c1be4be97d08ec780"
+    },
+    {
+      "path": "hebrewcalendar/src/commonMain/composeResources/values/strings.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ee0a2a25879d2c266cc40113fcd8e4665802448"
+    },
+    {
+      "path": "hebrewcalendar/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/hebrewcalendar/HebrewCalendarPicker.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ab55f335adfcbd75dbe3e289c34471281445376"
+    },
+    {
+      "path": "hebrewcalendar/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/hebrewcalendar/HebrewCalendarTypes.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c6ce3bd56dfe497bc69d9eb25ee0de4b383097e"
+    },
+    {
+      "path": "hebrewcalendar/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/hebrewcalendar/HebrewCalendarUtils.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b29614b1f1ded1c2ba514b12bcf95ff550ef2060"
+    },
+    {
+      "path": "htmlparser/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7307ea3ca717874b2b9a3edcbc69fa009a2e6148"
+    },
+    {
+      "path": "htmlparser/src/commonMain/kotlin/io/github/kdroidfilter/seforim/htmlparser/HtmlCompose.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5860665d5b23d459c68dacf1eabf1d47129d72b7"
+    },
+    {
+      "path": "htmlparser/src/commonMain/kotlin/io/github/kdroidfilter/seforim/htmlparser/HtmlParser.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d7ff092819d522ccf7fd39ed361c1c14e4a0db1a"
+    },
+    {
+      "path": "htmlparser/src/commonTest/kotlin/io/github/kdroidfilter/seforim/htmlparser/HtmlParserTest.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b9f15181311a4967d871f3e25ed308aa6d4adf12"
+    },
+    {
+      "path": "htmlparser/src/jvmMain/kotlin/io/github/kdroidfilter/seforim/htmlparser/SkiaHtmlImageBuilder.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a216c7c81bdc05b059278269adbb000b3dfcb838"
+    },
+    {
+      "path": "icons/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e31d6c10c571fcf954f2cfb425cdf3f1c517e83d"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/AlignBottom.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6abbac50a7530e0406deed911c0a787bac0a80d5"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/AlignEnd.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "30e4dcd22b4294aab4a673e37d77c11892549908"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/AlignHorizontalRight.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "914a5f62c0786ebd864f7923600ccf464879f699"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Article.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8945eed89bf2b563d2e5197e00cec80fa2ecb6d1"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Book.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2573eb1caeaace96b9617988f7273bbcb8d1187f"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Book2.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "205c34d63465be83a58643f8368a1f04c5e92487"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/BookOpenTabs.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a67a429be6e0d33f5c388395b511d842623c648b"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Bookmark.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4e205b595e5bf6ee702b921828b59948310a343c"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/BookmarkFilled.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3e29da47bdfbc380af6eb68d13f88cb07f0f079"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/BootstrapPersonLines.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "12ff6b94950a9ec9f3c1c6e38a5d5381e4ca3e76"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Check2Circle.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5fa552a2a001d52c6342a937f32fdecac3d83e84"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/CheckCircle.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4143e050fbfa745a2135eb4c626718a40b250821"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ChevronDown.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a71c21b4754e0c9b132e58b9fa5df12e1a32b626"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ChevronRight.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86a6b775ed7350e589bdef4f8ccb7e4fc97ad81e"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/CloseAll.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4eb525d3a8c33bec546344979f0ee733056e83e6"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ColorMode.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b8ea7f00448233cbde7a4278c88eeb1744a88938"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ColumnsGap.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a9ff95af485b7b06082bf3e3c546257295428b0"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ContextualToken.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "52c7a6eabdd7d8c7fbcd26eddaf0091681ca54a5"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DarkMode.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3965b0f463ae7d91905d226280f698b435718521"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DeployedCodeUpdate.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4e2879ce525904a99ceedc075e4e62d317940c12"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DesktopLandscape.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e85553c5eb9de936855f89a3df30e14f48239030"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DesktopLandscapeAdd.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "572186d58d6ca631aa497fbcd4cfb2dd2abe777c"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DisplaySettings.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9efec33396a64aee24b9587ca3a1eea1e7573f64"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/DownloadForOffline.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "71fbabfaf5ea4fc791a9d48e4f5d91c6532acf3d"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/FileArrowDown.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "34e4edd3ddcc253899bdb34a2627d44288e07416"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/FileWarning.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "539f7b8c1c4d215de059e3716ba8bb7852b210d1"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Filter.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "46074980e34ff250a06d66d34d2162c0993222d6"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/FilterFilled.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "22f4f9371abac53a2c3be3d7037bd4beca7c2b69"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/FormatLetterSpacing.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b3569ebdb3fa0e27a45b6cd5e1c3de34a0a2a4d"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Github.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dec22489554bec0ec533c0f7be0cfcd83698989b"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/HdrAuto.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cee40dc8848a9948acde478fd7fa3a4fa1e2bcd1"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Home.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "71fb6d0f5278ef6f628fb221a48e3bea580abd07"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/InkPen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9f51399c69b2260d16657de501e72a2747da9361"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/InstallDesktop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5ee0462c4fb6053f4e152f126def43b6d7c97d7d"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/JournalBookmark.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "030942817c0ee58ed6ec23dc30c97d8c371f86f9"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/JournalText.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35a2cb1cd5624e2b8d08579352b1562fe2462f1d"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/LayoutSidebarRight.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "65413f0d2d5e5db9c7b7375e72b7fb07d03fbefb"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/LayoutSidebarRightOff.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8f4117c2c6f9675d1f8571577727b548e611cfae"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Library.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "81e4c8af61b81722e25a4d58f8020342a1d30217"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/LibraryBooks.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "96608142d240db536d94b9684cc86cca3e2f0395"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/License.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "960bb8591a476712d87f818cd9f70af62bb2663f"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/LightMode.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86d94ffd884ee6daa12e96924018fe489d2fd478"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Link.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1da27b6761348789ed61d5844acdecc7cee1820a"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ListColumnsReverse.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb529ba36409d749568699f33b60c691eca62ecc"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ListTree.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bdc5b88d6b095435b0c41ac6f9d0f55a890dcced"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/LucideInspectionPanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "498f454aa9e27fc38c5c5292fce272ce66631980"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/MagicButton.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "90648d85a402b23630ada8d420f5b2e6c1217634"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ManageSearch.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "294b039e34dd601ea3b4c45a9cb17f9f10d2e3a2"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Map.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ebb0f0edd78f38dab9916c1ebc04b30a2f24e23"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/NotebookPen.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3060ce212893726fbe094ff4037473d472e7479b"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Print.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6583619ae61309c23e843439ffce20bf0c994317"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/RadixFontRoman.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cf4f556aaee83be8a0f6c2b423800795070bd9ce"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/References.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f60dda68a84674c63b94e7970b52aac7658e2039"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Speed.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "720c6b8c1a6bd048e1d3cfd302d23c9f69c32d3b"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/TabClose.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "458e1d140f95e98f56f1a5183a1558daf48cc02f"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/TabCloseRight.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f0055d8e7b5ae6064a85ca3722e0e518adba6abd"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/TableOfContents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "30129ab8bbedc42b293b600b45acd33171cbefc4"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/TablerInfoSquare.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b413c48838b0903a83c8643f41f4da76291fbd0"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Target.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b448d03111e9a190b3af8eded9edf6927382672f"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Telescope.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "196e360dfb9eb17d2780d2ca0d5d146a662369fb"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/TextDiacritics.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a83027ef978545e9f5ffccb6fc71772559bb3887"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Timer.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4df32338c1de2394bd3503e3d09c6c6765e1ddb7"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/Unarchive.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c0423fbcf4f48d5bafd13f99a897315b3c013606"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ZoomIn.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "39b008c29dbbefc2dafa69dceaa2510e8ed224f6"
+    },
+    {
+      "path": "icons/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/icons/ZoomOut.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c8b256ad4582446a55e5b5a0477b9945815787cc"
+    },
+    {
+      "path": "installer/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8553541d248e95ecc540b7d0fba08e00a464c150"
+    },
+    {
+      "path": "installer/Cargo.lock",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "255b88e6aecef371c265ca81cfa59125d04798fe"
+    },
+    {
+      "path": "installer/Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3e5eb2054e18990e9cb47e5dd9a1be5f561d715b"
+    },
+    {
+      "path": "installer/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "797e22938723066d36c9877a1ce749d102f51846"
+    },
+    {
+      "path": "installer/build.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "274e5da8c113ede6b970af7227209c78e8fe8784"
+    },
+    {
+      "path": "installer/build.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6b6ec4caebd8adc35416283e27d95c3368a24989"
+    },
+    {
+      "path": "installer/resources/app.manifest",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b848832c5a694fbb6ddc1f1f629ec4268c1fbab"
+    },
+    {
+      "path": "installer/resources/app.rc",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2ffce2e11ab141858051abbd032dbdf6538d0344"
+    },
+    {
+      "path": "installer/src/main.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dc67395e5dbe0b287b529ffd6a1d4c8686cd92e4"
+    },
+    {
+      "path": "jewel/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "47f8d45e0fbaf43fd0fef8a502e0238b6cc5c57a"
+    },
+    {
+      "path": "logger/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "510fb2852f3e99634659d3e9e896e0a0101b4b9f"
+    },
+    {
+      "path": "logger/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/logger/Logger.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1130a5408b7714c85b7f6a4b2fd25cc210894452"
+    },
+    {
+      "path": "navigation/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1eb67f6d71988a8542806f478a21331d3f2ac0d8"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/desktop/VirtualDesktop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b9fd4bef7d6c82b6a36a69ca1cf29464a14ca46"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/navigation/NavigationAnimations.jvm.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "335c5bf7ed340136116ed6174deafcade05c86e4"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/tabs/TabTitleUpdateManager.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bde225ed8d03aa3e12a786ceff96b0bdf41b7c39"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/tabs/TabsDestination.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "71b4f011230937aa2813feaee6308675894e2077"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/tabs/TabsEvents.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bd535de8ec258d8160d3219ceeccc5e107f02a75"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/tabs/TabsState.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d2e9ac4192c0c6706cc81bbf7b3b354b14a57ddd"
+    },
+    {
+      "path": "navigation/src/commonMain/kotlin/io/github/kdroidfilter/seforim/tabs/TabsViewModel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1253c86155eac5ef971a065a468d90e51ecdb40f"
+    },
+    {
+      "path": "network/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "33c077099f5114f9f4cf2f2b511d36a795dbbd26"
+    },
+    {
+      "path": "network/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/network/HttpsConnectionFactory.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "409a295080461ca99b815fa20fff029f1704e131"
+    },
+    {
+      "path": "network/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/network/KtorConfig.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7c1124dda826d3fc631062e54ef6eef16adb03d5"
+    },
+    {
+      "path": "network/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/network/TrustedRootsSSL.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "02afc1b61925244162f07121063ee347f7fc37fb"
+    },
+    {
+      "path": "pagination/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f1bd30ee7a6d8534dcf8a1130dba498126da08a9"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/CommentsForLineOrTocPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b8a3a278e03503ad954d5e35197da310b4a0b8fd"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/LineCommentsPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e64fcfc23a362e7316fb584d548744262334662"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/LineTargumPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "279e6023aba1838470b8290c54855223495d70c5"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/LinesPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cab7d1af753ce0b1013c15af2e6224f36ad9583b"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/MultiLineCommentsPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1e51f2a985379ce3b399584ebbba116d04f5572"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/MultiLineLinksPagingSource.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e3df746a56a5ebe829b7599734232b1dcd6756a4"
+    },
+    {
+      "path": "pagination/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/pagination/PagingDefaults.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b02e5d551b1f43dc2453f474f797548f7618cd0"
+    },
+    {
+      "path": "releasefetcher/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d0f053517e3e61bdc1d3488acadd02f42e14b30f"
+    },
+    {
+      "path": "releasefetcher/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/releasefetcher/github/GitHubReleaseFetcher.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aa5b4cb95b2d366026c24f619364a75bb8c7cbff"
+    },
+    {
+      "path": "releasefetcher/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/releasefetcher/github/model/Asset.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7174fe101f2624550e93e4e10c5fbc708de375db"
+    },
+    {
+      "path": "releasefetcher/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/releasefetcher/github/model/Author.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5008588e38ee843d1118d65f58c36103eb7f3948"
+    },
+    {
+      "path": "releasefetcher/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/releasefetcher/github/model/Release.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "12d31e5f87c8bbfd9645b75a8520585d63837ea9"
+    },
+    {
+      "path": "releasefetcher/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/releasefetcher/github/model/Uploader.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b517787671de1c98c7a9d64c11a5c57357836166"
+    },
+    {
+      "path": "scripts/throttled-feed-server.py",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f792b533e8d0b7e0de352457aff19880fa9224db"
+    },
+    {
+      "path": "scripts/update-e2e-feed.sh",
+      "mode": "100755",
+      "type": "blob",
+      "oid": "7ec8b0c5fa42abff08fa72dee69e53304b14cdaa"
+    },
+    {
+      "path": "scripts/validate-project-board.sh",
+      "mode": "100755",
+      "type": "blob",
+      "oid": "830231a8479d23b1b6cc86c17317d73b11289f81"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "47f4a53751c950df6646ece7807b5b3414b2b111"
+    },
+    {
+      "path": "texteffects/build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "66088b7f54fcb54b0e9816ffbb9af3264709bd2f"
+    },
+    {
+      "path": "texteffects/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/texteffects/TypewriterPlaceholder.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "488a1cee46f9ced9efc015e8016ac8bb9e9f4e3e"
+    },
+    {
+      "path": "texteffects/src/commonMain/kotlin/io/github/kdroidfilter/seforimapp/texteffects/TypingText.kt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a1dd0fa6bf571546c485c052930a69133744ba2"
+    },
+    {
+      "path": "website/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a547bf36d8d11a4f89c59c144f24795749086dd1"
+    },
+    {
+      "path": "website/CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "68d6122a4a9ba37aea78534ede8e9508b7b4bf67"
+    },
+    {
+      "path": "website/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d2e77611fd3d959fee0487c41bd27b318be32b04"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/BASELINE-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "55d69e03753cbc37d939eaf2930eb17946b1a8e2"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/COMPARISON.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4cbbce643fecb64250c078503be860315b8caec8"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/COMPATIBLE-ATTEMPT01.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8fc09243dddefd3f944fdae8a09ba3cd55c54974"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/COMPATIBLE-UPDATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ff4c390e552ee6c7fa70b0078fea22e4fa7f8753"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/COMPATIBLE-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4d0f0b2839745f9bdcf2ba53d209c96ff145f0ca"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/DCO-SIGNOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6a5155e4a16d7ddb39c65dd03b93e30d7cabe0ca"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/EVIDENCE-MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6dcc0078e3afb35bcca5d3a1af1bd8c889992d45"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/FINAL-LOCK-DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2f5c1ffacb88e20e2a97697d318c59cf8e601509"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/I18NEXT-REGISTRY.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cdd78bdb71b871aa753fa5c22d22efc1e6bef71c"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/I18NEXT-VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a8533f31dcb1e3f9e510bcdd56be2843712284d1"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/PREVALIDATION-SETUP-FAILURE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1819a6d7cdf2732a39160934883e0f7d26f0b515"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9fb36a3d8a4669854a6d7ce12a8e2626584249d2"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/STAGING-NOTE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8e2a4acab07a4ed9f0474204a86be6e3b9d6d7be"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/UPDATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ef18cbc7972c7f17da05d36b8ab6fd36365a384"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-audit.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-audit.stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "db90775e5d665138f75273e8554c7208d6ff50a9"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-frozen-install.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-frozen-install.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "00c0c1508b7ecb6df1bce72674465602fa997b86"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-i18n.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-i18n.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b101f2abca3f9562e3e250dbd1c97f73dc148088"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-lint.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-lint.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3a10a820e042f80ade67ac8904b5d383fab8eefb"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/baseline-lock.sha256",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0e2d0e7f1adacf5e9aaf93ed24b121b3f6bebe47"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/build.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/build.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3bfd90db50354649bf87e7576a35f18cad0a39f4"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/candidate-audit.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/candidate-audit.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "98e5aa5077ad1a05cd7450ef4c1a67a56d7b3e6e"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/compatible-attempt02.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/compatible-attempt02.stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "925c9bc102b551dafe4b61a9e5081587b7e7328a"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/compatible-audit-fix.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/compatible-audit-fix.stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/compatible-lock-before-i18next.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "21018561a7984c916f154c7c5ba88b2a7dfd5a74"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/frozen-install.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/frozen-install.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0304a865d067865307b8e98c16ae87699b277e49"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-audit.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-audit.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e4770d1da98b58fd51dc8578c793f1c4388534ba"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-build.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "738171077f0edbbdbe49e273eb2d7dc5f606cff1"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-build.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "535568c117cad3c19aa016d5760d465b6eaf6aa0"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-compatibility.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-compatibility.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1d61be964da3ee8c70a3f983aa44580724ffb3df"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-frozen-install.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-frozen-install.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc490e0b3d9173a5cc319689a4791e14a9274cb8"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-lint.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-lint.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "85559845d9956bd8a6f199b05df349dab3a56adf"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-update.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/i18next-update.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d21e5ed0014b5bd067333b326ac324921b9da12"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/lint.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/lint.stdout.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "feb3ffe743f627bf59afa1cf24688ff99bed41df"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/npm-resolved-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bd2ef5f4db6f54bc1209e75d362c42968063c684"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/scoped-minimized-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "680dd12366235adc1110231628fa426740c58bc9"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/scoped-update.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-dependency-watch/scoped-update.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d21e5ed0014b5bd067333b326ac324921b9da12"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/INDEPENDENT-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7a77d6b1d0d1b1286cc52172f38a7b6a3d5fe723"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/PRODUCT.diff.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9277a4ee2252a57f8fd0c3f027a7eed02cf08b98"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "69ee27031f22dd3d8bd57be8bd20f626c17263ef"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "83446762a5c688637a6f1284e1d6e0ac1087a2a6"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/TESTED-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6c8ac30fd86feb461629138a924c60318747d41c"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/VALIDATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3898cf6b4bad60669dc7130b2efcf1c2165a176c"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/build.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "06fc0a5ce32e0585355bb5803b5784f4a61bf8ea"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/build.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63e546751a5e1ed79e92cea92901a0faae313b88"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/i18n-compatibility.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/i18n-compatibility.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1d61be964da3ee8c70a3f983aa44580724ffb3df"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/lint.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "website/docs/verification/2026-12-14-website-lint/lint.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35dd3bd9dd47b7c27af2a6ae1f64121d8047a37c"
+    },
+    {
+      "path": "website/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5e6b472f583e34a1cca751440d4f241495475723"
+    },
+    {
+      "path": "website/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e9baacd79b50fc553add08db065dfc1692bacce1"
+    },
+    {
+      "path": "website/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5d2859e255ca0d1c4fbd5f4155c34c2cc4e26eb3"
+    },
+    {
+      "path": "website/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ba865394822f84c4932d432fbf8e55fd9d5e0a47"
+    },
+    {
+      "path": "website/public/apple-touch-icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bbee40c3c04f6e252da1b1afeef570be892de57b"
+    },
+    {
+      "path": "website/public/art/BOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc8f8e93d25a0349d3923c6dd9d97e3520fcc027"
+    },
+    {
+      "path": "website/public/art/BOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b23d05288f24af3ebd943c6ff1e3828d02bf3cf"
+    },
+    {
+      "path": "website/public/art/CLIPBOARD-DEMO-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1279a13102cd4cb4d21e7ab4fec3e017c202a438"
+    },
+    {
+      "path": "website/public/art/CLIPBOARD-DEMO-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d0a3b1bf5d38b6c97906039997aceac8c4bbcc2"
+    },
+    {
+      "path": "website/public/art/DB-SEARCH-ADVANCED-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "70c6205c7b25fed1e5e13132a74872375e25dd82"
+    },
+    {
+      "path": "website/public/art/DB-SEARCH-ADVANCED-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "493c165b18ef8efee4a493bbc104854aec082c6d"
+    },
+    {
+      "path": "website/public/art/DB-SEARCH-SIMPLE-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8cf9aad3b7b9ebab6945ea193e91ca0e0e9f1fba"
+    },
+    {
+      "path": "website/public/art/DB-SEARCH-SIMPLE-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e783e1f568e1bd4cadf1d2b67f9922bb7ef52cf1"
+    },
+    {
+      "path": "website/public/art/HOME-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0306250020b8d5514b3393ef6cabc3ad67b55bdf"
+    },
+    {
+      "path": "website/public/art/HOME-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "966787a709127bc35c54b25da1ebe6407ce1315d"
+    },
+    {
+      "path": "website/public/art/INBOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "73808622714d616af68e3e60333d758c5a3aed1f"
+    },
+    {
+      "path": "website/public/art/INBOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1d2ad60fa889cb74f7f63ab760ea6f7958a0bff"
+    },
+    {
+      "path": "website/public/art/MEKOR-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cfb1fe21cc0a02e332a214595a8d7ddd5d41b82a"
+    },
+    {
+      "path": "website/public/art/MEKOR-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "52fa9da2e4fd99bf4ef38260552e574b46c60748"
+    },
+    {
+      "path": "website/public/art/PIRUSHIM-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9af8d1144738282675547f3a20d0d8f47021541d"
+    },
+    {
+      "path": "website/public/art/PIRUSHIM-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "29216cba137c49da22c73a32a15588c187713570"
+    },
+    {
+      "path": "website/public/art/PIRUSHIM-TARGUMIM-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "691151e88e54587a80ba304c48f4ce0d0ba102d3"
+    },
+    {
+      "path": "website/public/art/PIRUSHIM-TARGUMIM-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "713f43015f201b9c65f8c38014176c3a8c7807c2"
+    },
+    {
+      "path": "website/public/art/TOC-BOOK-SEARCH-DARK.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "16212dcedebf34b702fd9cac89c257f1a6cd3aa7"
+    },
+    {
+      "path": "website/public/art/TOC-BOOK-SEARCH-LIGHT.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35d7fdbbfb2ab38db970439c880e44a1aa2c42be"
+    },
+    {
+      "path": "website/public/art/button-download.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0e1ca99b1706b1ee0abf4403564f46400ef06a5b"
+    },
+    {
+      "path": "website/public/art/button-koffe.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c23f7cfd0ceb24226995570baa493d54d02cfa5"
+    },
+    {
+      "path": "website/public/art/splash.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dae2fb1ffb384b3d2aaa2407d0a917907ccc2787"
+    },
+    {
+      "path": "website/public/download-count.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4326184e19853733b656ac9e4e2dd60f452a16b2"
+    },
+    {
+      "path": "website/public/download/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5699f60ecc74911bf6327406a3103fd13980d82b"
+    },
+    {
+      "path": "website/public/download/launch.linux",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76138617530e6c73d8f773353e565a4fccba3aa7"
+    },
+    {
+      "path": "website/public/download/launch.mac",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bae94dd2d0d8b57bf7520bdfb4d6c1f781562c15"
+    },
+    {
+      "path": "website/public/favicon-96x96.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "18b08a9511cfa3eae56fa5eb2211bc4023ea3b9c"
+    },
+    {
+      "path": "website/public/favicon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b57c31ffd700fa01a130736105c669857e8e96a3"
+    },
+    {
+      "path": "website/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ec7a0512404edac90451ba2c6945c54e2c817364"
+    },
+    {
+      "path": "website/public/humans.txt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e85230222bbde164e65ed1afed8c400acd55d08c"
+    },
+    {
+      "path": "website/public/icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "61ba81346886475e271fbfdbdba4d1b53e7c1c47"
+    },
+    {
+      "path": "website/public/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0d4f477ab0fefd4f383bff2ed7b87b1272fc9662"
+    },
+    {
+      "path": "website/public/robots.txt",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "11c141093344aaa89aea8384bf7428b6d70fa67b"
+    },
+    {
+      "path": "website/public/sitemap.xml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f8687f338b9c8c3c72ac1f7295b8a10b4f9110e0"
+    },
+    {
+      "path": "website/scripts/verify-i18n-compatibility.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5af65da9df3372b30f4224b93431ff30e3b65b53"
+    },
+    {
+      "path": "website/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6666da14998cfacbf4e7119779bbb02bfda36bc6"
+    },
+    {
+      "path": "website/src/AppWithModal.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "89609baec6f5cd8f3400af08166e1a41c9174832"
+    },
+    {
+      "path": "website/src/components/CrystalParticles.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bfa602c71402c34c58e9a4fe90390cf02d9b7e90"
+    },
+    {
+      "path": "website/src/components/CrystalParticlesGL.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "50439fd81e1f6788144f471f610c450d43dc234d"
+    },
+    {
+      "path": "website/src/components/ImageComparison.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f5ef06b95952113260a48e8f00cef49309c90fa0"
+    },
+    {
+      "path": "website/src/components/Navigation.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b0e560968544d25306d2fc37524dada9aecf3ead"
+    },
+    {
+      "path": "website/src/contexts/ThemeContext.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d33e64c592fc9ce011b87fdc067c6e9beac9cec"
+    },
+    {
+      "path": "website/src/hooks/useSEO.ts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a6f7513d173baf02221ac7659c493d30678a4f80"
+    },
+    {
+      "path": "website/src/hooks/useTheme.ts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c61f01e36b17332d7045a99cd4bd2f2c4cee3a2a"
+    },
+    {
+      "path": "website/src/i18n/en.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b927dbd62bc9fa199a5088e2b8727c4b02294aeb"
+    },
+    {
+      "path": "website/src/i18n/he.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7c1afbd52b851f229a3be08b11090940df3f62c"
+    },
+    {
+      "path": "website/src/i18n/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "214c217cbca5955f1b3238883ea1050327430910"
+    },
+    {
+      "path": "website/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cbf81ef7cdbb57219de579315c8a62acd54048c1"
+    },
+    {
+      "path": "website/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "beb17ee78b91955bdaa9799a4a694054c8be9acb"
+    },
+    {
+      "path": "website/src/pages/DownloadPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e571b42a1138ee8164cd96c9d4f50bbc155d14d1"
+    },
+    {
+      "path": "website/tsconfig.app.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a9b5a59ca647ca0102d2501b56cedd83ad7b6818"
+    },
+    {
+      "path": "website/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8"
+    },
+    {
+      "path": "website/tsconfig.node.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a67f62f4ceebff3424e6e8cd4b3c25b17347546"
+    },
+    {
+      "path": "website/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "035eaff06ac0a0b04f5aa812d5ac4a77b1b08f22"
+    }
+  ],
+  "gitmodules": "[submodule \"SeforimLibrary\"]\n\tpath = SeforimLibrary\n\turl = https://github.com/kdroidFilter/SeforimLibrary.git\n\n[submodule \"SeforimAcronymizer\"]\n\tpath = SeforimAcronymizer\n\turl = https://github.com/kdroidFilter/SeforimAcronymizer.git\n",
+  "qualification": "Git object identity manifest only; no broad blob hydration, submodule checkout, Mac source transport, app build or acceptance claimed."
+}

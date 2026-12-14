@@ -1,0 +1,13 @@
+--- preparation02/launch_build_via_original_ssh.py
++++ preparation03/launch_build_via_original_ssh.py
+@@ -1,8 +1,8 @@
+ import os, sys, pathlib, hashlib, json, time, shlex, datetime
+-preparation = pathlib.Path("/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/build-scope-preparation02")
++preparation = pathlib.Path("/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/build-scope-preparation03")
+ stage_path = preparation / "stage_original_macos_build.py"
+ stage_bytes = stage_path.read_bytes()
+-stage_sha = "b9d44f257267a5ec0d4864e09af8805b18416b32f5fb2578bc7a661474b6f1c5"
++stage_sha = "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c"
+ assert hashlib.sha256(stage_bytes).hexdigest() == stage_sha
+ payload_path = pathlib.Path(sys.argv[1]).resolve()
+ assert payload_path.parent == preparation and payload_path.name.startswith("PAYLOAD-")

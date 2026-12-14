@@ -1,0 +1,45 @@
+[
+  {
+    "revision": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "path": "Modules/PinkhaAnyNative/EMBEDDABLE-MANAGED-EDITOR.md",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-source/Modules/PinkhaAnyNative/EMBEDDABLE-MANAGED-EDITOR.md",
+    "sha256": "701b5bfbdae63ce71f7e630b37a0691acf03cd21b4525764caf482b4fd019cf0",
+    "bytes": 10358
+  },
+  {
+    "revision": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "path": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeRootView.swift",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-source/Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeRootView.swift",
+    "sha256": "ea3de1a5f3ed2ae73385f9c4a7d0159069d50e1ed9bc2941b7a6b1e5154e18f4",
+    "bytes": 69807
+  },
+  {
+    "revision": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+    "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01",
+    "bytes": 18850
+  },
+  {
+    "revision": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-source/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+    "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3",
+    "bytes": 33946
+  },
+  {
+    "revision": "ac19a83f054a96e3daf8db83817ef729614aae5b",
+    "path": "Tools/Validation/UnifiedDocumentsRichReadOnly12V5/SELECTORS-POSTMERGE19.json",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-source/Tools/Validation/UnifiedDocumentsRichReadOnly12V5/SELECTORS-POSTMERGE19.json",
+    "sha256": "d2095ef8dbb9e6f70a695457694562747d1ab171cf426b2c5bd0a7088a34963a",
+    "bytes": 6807
+  },
+  {
+    "revision": "70023d3d16954e7b21e13a91ca5cd03beb55a8cb",
+    "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+    "absolute_path": "/mnt/development/projects/otz-ariel-v5-7f1757a3/product/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+    "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/consumer-source/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+    "sha256": "53764e18194a225bf7fd57a3f2619807bed7f66a2eec399e605864c6b77fa8f3",
+    "bytes": 5273
+  }
+]

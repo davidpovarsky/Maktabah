@@ -1,0 +1,1348 @@
+{
+  "at_utc": "2026-12-14T21:29:51.181936+00:00",
+  "agent_id": "agent-65bbc5d07ae5449bb53d47a1fcb97f7a",
+  "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "app_revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "library_revision": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+  "operation": "source read and hash inventory only; no compiler, test, native, patch, Ignore change or corpus generation",
+  "app_sources": [
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccessTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccessTest.kt",
+      "git_blob": "5bf8ab2f4e2d8d88d89a730374e8af249b5affd9",
+      "bytes": 4761,
+      "sha256": "532d2c8fd93f61f26915be7d38c103cc72a23e0917ffd656f5a3b96036a87e6e",
+      "classes": [
+        {
+          "name": "CatalogAccessTest",
+          "line": 21,
+          "tests": [
+            {
+              "name": "categoryTitle prepends Talmud for Bavli",
+              "annotation_line": 46
+            },
+            {
+              "name": "categoryTitle prepends Talmud for Yerushalmi",
+              "annotation_line": 57
+            },
+            {
+              "name": "booksFor Mishneh Torah excludes Mefarshim",
+              "annotation_line": 68
+            },
+            {
+              "name": "booksFor Shulchan Aruch excludes Hakdama and Pri Megadim",
+              "annotation_line": 78
+            },
+            {
+              "name": "booksFor strips ancestor category label prefixes",
+              "annotation_line": 92
+            },
+            {
+              "name": "bookTitle returns raw title for known book",
+              "annotation_line": 106
+            },
+            {
+              "name": "unknown category returns null and empty list",
+              "annotation_line": 114
+            }
+          ],
+          "test_count": 7
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 30,
+          "text": "if (Files.exists(catalogCandidate) && Files.exists(dbCandidate)) {"
+        },
+        {
+          "line": 38,
+          "text": "private fun requireAccess(): CatalogAccess {"
+        },
+        {
+          "line": 39,
+          "text": "Assume.assumeTrue("
+        },
+        {
+          "line": 48,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 59,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 70,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 80,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 94,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 108,
+          "text": "val ca = requireAccess()"
+        },
+        {
+          "line": 116,
+          "text": "val ca = requireAccess()"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceE2ETest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceE2ETest.kt",
+      "git_blob": "d24e8f77912d48865edb8b668f021ebd248543fe",
+      "bytes": 23875,
+      "sha256": "d5e7f73debbf321a87f32a468d5122d4a24098ce767d2d58085a7c4a2c2abfe2",
+      "classes": [
+        {
+          "name": "CopyWithSourceE2ETest",
+          "line": 33,
+          "tests": [
+            {
+              "name": "catalog_walk_resolves_root_for_sample_books_under_each_root",
+              "annotation_line": 133
+            },
+            {
+              "name": "tanakh_payload_keeps_full_line_heref",
+              "annotation_line": 152
+            },
+            {
+              "name": "talmud_payload_drops_in_page_line_segment",
+              "annotation_line": 176
+            },
+            {
+              "name": "tanakh_multi_line_selection_produces_range",
+              "annotation_line": 222
+            },
+            {
+              "name": "talmud_multi_line_selection_trims_both_ends",
+              "annotation_line": 245
+            },
+            {
+              "name": "unmatched_selection_falls_back_to_book_ref_only",
+              "annotation_line": 281
+            },
+            {
+              "name": "empty_loaded_lines_falls_back_to_book_ref_only",
+              "annotation_line": 302
+            },
+            {
+              "name": "consecutive_lines_with_identical_heref_collapse_to_single_ref",
+              "annotation_line": 323
+            },
+            {
+              "name": "book_with_blank_heref_uses_title_in_payload",
+              "annotation_line": 357
+            },
+            {
+              "name": "halakha_payload_keeps_seif_segment",
+              "annotation_line": 391
+            },
+            {
+              "name": "stress_test_at_least_100_books_across_all_roots",
+              "annotation_line": 418
+            }
+          ],
+          "test_count": 11
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 45,
+          "text": "if (Files.exists(dbCandidate) && Files.exists(catalogCandidate)) {"
+        },
+        {
+          "line": 72,
+          "text": "private fun skipIfNoData() {"
+        },
+        {
+          "line": 74,
+          "text": "org.junit.Assume.assumeTrue("
+        },
+        {
+          "line": 136,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 155,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 179,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 225,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 248,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 284,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 305,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 326,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 360,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 394,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 421,
+          "text": "skipIfNoData()"
+        },
+        {
+          "line": 442,
+          "text": "actual = samples.size >= MIN_STRESS_SAMPLES,"
+        },
+        {
+          "line": 443,
+          "text": "message = \"Expected at least $MIN_STRESS_SAMPLES sampled books, got ${samples.size}\","
+        },
+        {
+          "line": 537,
+          "text": "private const val MIN_STRESS_SAMPLES = 100"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentatorGroupingIntegrationTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentatorGroupingIntegrationTest.kt",
+      "git_blob": "62a22b5f81b96be4206e5600717e06783f6a401b",
+      "bytes": 12070,
+      "sha256": "5cb73646325d0ca670e05df7381fc69d3f6cb00e8ed438549b6667d0efb1a23a",
+      "classes": [
+        {
+          "name": "CommentatorGroupingIntegrationTest",
+          "line": 26,
+          "tests": [
+            {
+              "name": "Bereshit 1_1 — Tanakh Rishonim group exists and contains Rashi-Ramban-Ibn Ezra",
+              "annotation_line": 87
+            },
+            {
+              "name": "Bereshit 1_1 — Targums collapsed into a single תרגומים group",
+              "annotation_line": 128
+            },
+            {
+              "name": "Bereshit 1_1 — Midrash subgroups merge under a single מדרש group",
+              "annotation_line": 152
+            },
+            {
+              "name": "Bereshit 1_1 — group order respects editorial rank",
+              "annotation_line": 174
+            },
+            {
+              "name": "Berakhot 2a — cross-corpus commentators excluded",
+              "annotation_line": 206
+            },
+            {
+              "name": "Berakhot 2a — Talmud Rishonim group exists and is non-empty",
+              "annotation_line": 238
+            }
+          ],
+          "test_count": 6
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 35,
+          "text": "const val BERESHIT_BOOK_ID = 1L"
+        },
+        {
+          "line": 36,
+          "text": "const val BERESHIT_1_1_LINE_ID = 3L"
+        },
+        {
+          "line": 37,
+          "text": "const val BERAKHOT_BOOK_ID = 103L"
+        },
+        {
+          "line": 38,
+          "text": "const val BERAKHOT_2A_LINE_ID = 28957L"
+        },
+        {
+          "line": 48,
+          "text": "if (Files.exists(Path.of(p))) return p"
+        },
+        {
+          "line": 71,
+          "text": "private fun skipIfNoDb() {"
+        },
+        {
+          "line": 73,
+          "text": "org.junit.Assume.assumeTrue(\"Generated DB not available\", false)"
+        },
+        {
+          "line": 90,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 91,
+          "text": "val uc = buildUseCase(BERESHIT_BOOK_ID)"
+        },
+        {
+          "line": 93,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERESHIT_1_1_LINE_ID))"
+        },
+        {
+          "line": 131,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 132,
+          "text": "val uc = buildUseCase(BERESHIT_BOOK_ID)"
+        },
+        {
+          "line": 134,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERESHIT_1_1_LINE_ID))"
+        },
+        {
+          "line": 155,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 156,
+          "text": "val uc = buildUseCase(BERESHIT_BOOK_ID)"
+        },
+        {
+          "line": 158,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERESHIT_1_1_LINE_ID))"
+        },
+        {
+          "line": 177,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 178,
+          "text": "val uc = buildUseCase(BERESHIT_BOOK_ID)"
+        },
+        {
+          "line": 180,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERESHIT_1_1_LINE_ID))"
+        },
+        {
+          "line": 209,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 210,
+          "text": "val uc = buildUseCase(BERAKHOT_BOOK_ID)"
+        },
+        {
+          "line": 211,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERAKHOT_2A_LINE_ID))"
+        },
+        {
+          "line": 241,
+          "text": "skipIfNoDb()"
+        },
+        {
+          "line": 242,
+          "text": "val uc = buildUseCase(BERAKHOT_BOOK_ID)"
+        },
+        {
+          "line": 244,
+          "text": "val groups = uc.getCommentatorGroupsForLines(listOf(BERAKHOT_2A_LINE_ID))"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCaseTest.kt",
+      "git_blob": "d974d6014d0745e55210f69f8c91ee917291f905",
+      "bytes": 5362,
+      "sha256": "a67373d03071f029ebfdca906b1e0fda6575a0d7d62546ffc84eb0fb21248e81",
+      "classes": [
+        {
+          "name": "BuildSearchTreeUseCaseTest",
+          "line": 12,
+          "tests": [
+            {
+              "name": "returns empty list for empty results",
+              "annotation_line": 13
+            },
+            {
+              "name": "builds tree from search results",
+              "annotation_line": 24
+            },
+            {
+              "name": "builds tree from facet counts",
+              "annotation_line": 81
+            },
+            {
+              "name": "tree categories are sorted by order",
+              "annotation_line": 119
+            }
+          ],
+          "test_count": 4
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 16,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 27,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 84,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 122,
+          "text": "skipIfNoIndex()"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCaseTest.kt",
+      "git_blob": "a3ba1cb9964eb244005ffb79d1bc4bd73d681037",
+      "bytes": 8060,
+      "sha256": "353e696a87ab266ea3d83766e10dc40975c9b4aa141bd9ccc8d76f38d829ca5b",
+      "classes": [
+        {
+          "name": "CategoryNavigationUseCaseTest",
+          "line": 12,
+          "tests": [
+            {
+              "name": "buildCategoryPath returns path from root to category",
+              "annotation_line": 13
+            },
+            {
+              "name": "buildCategoryPath caches results",
+              "annotation_line": 62
+            },
+            {
+              "name": "buildCategoryPath returns empty for non-existent category",
+              "annotation_line": 85
+            },
+            {
+              "name": "collectBookIdsUnderCategory returns books in category tree",
+              "annotation_line": 96
+            },
+            {
+              "name": "collectBookIdsUnderCategory caches results",
+              "annotation_line": 121
+            },
+            {
+              "name": "collectBookIdsUnderCategory returns empty for non-existent category",
+              "annotation_line": 144
+            },
+            {
+              "name": "getCategory returns category by ID",
+              "annotation_line": 155
+            },
+            {
+              "name": "getCategory caches results",
+              "annotation_line": 176
+            },
+            {
+              "name": "clearCache invalidates all caches",
+              "annotation_line": 199
+            }
+          ],
+          "test_count": 9
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 16,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 65,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 88,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 99,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 124,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 147,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 158,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 179,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 202,
+          "text": "skipIfNoIndex()"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCaseTest.kt",
+      "git_blob": "8f758374ad1333ea9a5727130e68c624324486aa",
+      "bytes": 5649,
+      "sha256": "834583d7c23670d7445477911df6dc6a33732564c825a1017b9a1e29a4fa0e54",
+      "classes": [
+        {
+          "name": "GetBreadcrumbPiecesUseCaseTest",
+          "line": 11,
+          "tests": [
+            {
+              "name": "returns breadcrumb pieces for search result",
+              "annotation_line": 12
+            },
+            {
+              "name": "caches book and category lookups",
+              "annotation_line": 57
+            },
+            {
+              "name": "returns empty list for invalid result",
+              "annotation_line": 131
+            }
+          ],
+          "test_count": 3
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 15,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 60,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 134,
+          "text": "skipIfNoIndex()"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCaseTest.kt",
+      "git_blob": "9d771eb8128d91c6e71b636e339a5672c576188d",
+      "bytes": 12497,
+      "sha256": "ff277a50e9d84a266f0689f9b245ed499c5624f27171457d043f4f41dc0ef73b",
+      "classes": [
+        {
+          "name": "SearchTocUseCaseTest",
+          "line": 12,
+          "tests": [
+            {
+              "name": "buildTocTreeForBook returns tree with root entries",
+              "annotation_line": 13
+            },
+            {
+              "name": "buildTocTreeForBook returns empty tree for book without TOC",
+              "annotation_line": 42
+            },
+            {
+              "name": "ensureTocLineIndex caches results",
+              "annotation_line": 55
+            },
+            {
+              "name": "ensureTocLineIndex creates valid index with line mappings",
+              "annotation_line": 87
+            },
+            {
+              "name": "collectLineIdsForTocSubtree returns lines for TOC entry",
+              "annotation_line": 119
+            },
+            {
+              "name": "getSubtreeLineIds returns LongArray",
+              "annotation_line": 156
+            },
+            {
+              "name": "computeTocCountsForLines returns counts with ancestor propagation",
+              "annotation_line": 192
+            },
+            {
+              "name": "clearCache removes cached indexes",
+              "annotation_line": 232
+            }
+          ],
+          "test_count": 8
+        },
+        {
+          "name": "TocLineIndexTest",
+          "line": 271,
+          "tests": [
+            {
+              "name": "subtreeLineIds returns self lines for leaf TOC entry",
+              "annotation_line": 272
+            },
+            {
+              "name": "subtreeLineIds includes descendant lines",
+              "annotation_line": 288
+            },
+            {
+              "name": "subtreeLineIds caches results",
+              "annotation_line": 314
+            },
+            {
+              "name": "subtreeLineIds returns empty for non-existent TOC",
+              "annotation_line": 332
+            },
+            {
+              "name": "lineIdToTocId maps lines to TOC entries",
+              "annotation_line": 347
+            },
+            {
+              "name": "mergeLongArrays merges and deduplicates",
+              "annotation_line": 365
+            },
+            {
+              "name": "mergeLongArrays handles empty input",
+              "annotation_line": 380
+            },
+            {
+              "name": "mergeLongArrays handles single array",
+              "annotation_line": 386
+            }
+          ],
+          "test_count": 8
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 16,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 45,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 58,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 90,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 122,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 159,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 195,
+          "text": "skipIfNoIndex()"
+        },
+        {
+          "line": 235,
+          "text": "skipIfNoIndex()"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchIntegrationTestBase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchIntegrationTestBase.kt",
+      "git_blob": "77a9174c1fd26d95e81e3116bef8cec163f619a2",
+      "bytes": 4132,
+      "sha256": "5951de9f86ebafea7231f62d2a0304815a7859bf52e55b1df9454e986c55152d",
+      "classes": [
+        {
+          "name": "SearchIntegrationTestBase",
+          "line": 32,
+          "tests": [],
+          "test_count": 0
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": [
+        {
+          "line": 26,
+          "text": "*         skipIfNoIndex()"
+        },
+        {
+          "line": 44,
+          "text": "if (Files.exists(lucenePath) && Files.exists(Path.of(dbPath))) {"
+        },
+        {
+          "line": 51,
+          "text": "private val resolvedPaths: Pair<Path, String>? by lazy { findDataPath() }"
+        },
+        {
+          "line": 53,
+          "text": "val luceneIndexPath: Path? get() = resolvedPaths?.first"
+        },
+        {
+          "line": 54,
+          "text": "val dbPath: String? get() = resolvedPaths?.second"
+        },
+        {
+          "line": 69,
+          "text": "get() = resolvedPaths != null"
+        },
+        {
+          "line": 103,
+          "text": "protected fun skipIfNoIndex() {"
+        },
+        {
+          "line": 107,
+          "text": "org.junit.Assume.assumeTrue(\"Test data not available\", false)"
+        },
+        {
+          "line": 115,
+          "text": "protected fun requireSearchEngine(): SearchEngine = searchEngine ?: error(\"SearchEngine not initialized. Call skipIfNoIndex() first.\")"
+        },
+        {
+          "line": 121,
+          "text": "protected fun requireRepository(): SeforimRepository = repository ?: error(\"Repository not initialized. Call skipIfNoIndex() first.\")"
+        }
+      ]
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccess.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccess.kt",
+      "git_blob": "85fd0a3f38481d825f7b8d64d7a14ca2998d3f24",
+      "bytes": 6961,
+      "sha256": "48644f04b8e68bf90528bc1fc2f7d674a3683ea06665e11fbe644a0970300535"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSource.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSource.kt",
+      "git_blob": "3d2baacac375ac73d39a7989314c2c3c59a692b8",
+      "bytes": 4641,
+      "sha256": "fd41ed801efa83b517b34dc04a82b3fa941445e1064cb0416f56d160ef36922a"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceTest.kt",
+      "git_blob": "46673da8438912f388670b85d682d2bf699b0d7c",
+      "bytes": 10675,
+      "sha256": "2a00fed663551c3c515a923393481ccbb2d54711a6ff82c891fe592a0b69a02e",
+      "classes": [
+        {
+          "name": "CopyWithSourceTest",
+          "line": 13,
+          "tests": [
+            {
+              "name": "selection that does not overlap any loaded line returns null",
+              "annotation_line": 44
+            },
+            {
+              "name": "empty inputs return null",
+              "annotation_line": 50
+            },
+            {
+              "name": "single-line selection matches when fully contained in one line",
+              "annotation_line": 56
+            },
+            {
+              "name": "multi-line selection picks first and last by lineIndex",
+              "annotation_line": 67
+            },
+            {
+              "name": "diacritics-stripped selection still matches diacritized line content",
+              "annotation_line": 79
+            },
+            {
+              "name": "null heRef on both lines falls back to book ref",
+              "annotation_line": 92
+            },
+            {
+              "name": "book with null heRef uses title as fallback",
+              "annotation_line": 99
+            },
+            {
+              "name": "embedded prefix is preserved verbatim",
+              "annotation_line": 106
+            },
+            {
+              "name": "non-embedded heRef is prefixed with book ref",
+              "annotation_line": 113
+            },
+            {
+              "name": "talmud trim removes only the last segment",
+              "annotation_line": 124
+            },
+            {
+              "name": "talmud trim is a no-op when heRef has no comma",
+              "annotation_line": 134
+            },
+            {
+              "name": "non-talmud root keeps every segment",
+              "annotation_line": 141
+            },
+            {
+              "name": "unknown root title behaves like non-talmud",
+              "annotation_line": 151
+            },
+            {
+              "name": "range collapses when first and last share the same heRef",
+              "annotation_line": 163
+            },
+            {
+              "name": "range with distinct heRefs produces dash-separated output",
+              "annotation_line": 174
+            },
+            {
+              "name": "talmud range trims both ends",
+              "annotation_line": 185
+            },
+            {
+              "name": "range with one null heRef falls back to the non-null end",
+              "annotation_line": 196
+            },
+            {
+              "name": "payload appends reference in trailing parens after blank line",
+              "annotation_line": 211
+            },
+            {
+              "name": "payload falls back to book ref when selection cannot be matched",
+              "annotation_line": 225
+            },
+            {
+              "name": "payload falls back to book title when both heRefs are absent",
+              "annotation_line": 239
+            },
+            {
+              "name": "payload uses talmud trim end-to-end",
+              "annotation_line": 253
+            }
+          ],
+          "test_count": 21
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": []
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCase.kt",
+      "git_blob": "d206a8f04fa30ad10bf0b6f3157d47934f19a507",
+      "bytes": 63822,
+      "sha256": "bee3778b5f98e1c13fa24e39ef365f683ab148c6bf25f05f4db04c85910b7c8b"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCaseReapplyTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentariesUseCaseReapplyTest.kt",
+      "git_blob": "dd015bbf83dcc4156dbf6a1a83bd8d679c9a27f0",
+      "bytes": 8202,
+      "sha256": "493e30be57ac4c2a95a9abb728151a3f2cba02ed011ff1814411778b3279ef4c",
+      "classes": [
+        {
+          "name": "CommentariesUseCaseReapplyTest",
+          "line": 19,
+          "tests": [
+            {
+              "name": "selectedCommentatorsByBook persists sticky commentators",
+              "annotation_line": 40
+            },
+            {
+              "name": "selectedCommentatorsByLine tracks per-line selections",
+              "annotation_line": 55
+            },
+            {
+              "name": "empty selectedCommentatorsByBook returns empty set for book",
+              "annotation_line": 80
+            },
+            {
+              "name": "selectedLinkSourcesByBook persists remembered sources",
+              "annotation_line": 91
+            },
+            {
+              "name": "selectedLinkSourcesByLine tracks per-line sources",
+              "annotation_line": 106
+            },
+            {
+              "name": "selectedSourcesByBook persists remembered sources",
+              "annotation_line": 124
+            },
+            {
+              "name": "selectedSourcesByLine tracks per-line sources",
+              "annotation_line": 139
+            },
+            {
+              "name": "intersection of sticky and available commentators",
+              "annotation_line": 157
+            },
+            {
+              "name": "intersection with empty sticky returns empty",
+              "annotation_line": 170
+            },
+            {
+              "name": "intersection with no overlap returns empty",
+              "annotation_line": 183
+            },
+            {
+              "name": "resetForNewBook clears per-line selections",
+              "annotation_line": 198
+            },
+            {
+              "name": "resetForNewBook clears current selection IDs",
+              "annotation_line": 219
+            }
+          ],
+          "test_count": 12
+        }
+      ],
+      "ignore_annotations": [],
+      "guard_lines": []
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCase.kt",
+      "git_blob": "818edbedabb8156873e0d93965dde947dde65689",
+      "bytes": 6008,
+      "sha256": "1e6d7bc55fca935ae9c7c760915d9dfdfd3c2d444d33e326953fcbaa084ecf22"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCase.kt",
+      "git_blob": "943ab1ae338cc9f1fff80496032212b2636bad75",
+      "bytes": 3146,
+      "sha256": "e24ada7022d2bda7e262068f9d34b0bdb9fea8851811af032595cffdae18f4c4"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCase.kt",
+      "git_blob": "74601ac91b58d4fae50b397cc29764fd0d04c0f5",
+      "bytes": 3046,
+      "sha256": "00cf7a28fa9195d4d84275d9e6f17e33000ce44c4785ad9d5a3bef190055de34"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCase.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmMain/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCase.kt",
+      "git_blob": "ae75f8ca464db4393c2000507e6aea24c11cb635",
+      "bytes": 8134,
+      "sha256": "5c9d339db1c6f1712059e1cf437f8d67932f8873798f1265ace99bf9da9bd698"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": ".github/workflows/ci.yaml",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/.github/workflows/ci.yaml",
+      "git_blob": "34e48dd882b7038d030592167fdb194e3ed75a79",
+      "bytes": 12986,
+      "sha256": "6dea7648717732deb611777a9c04ab4d0a5cffcdeadf74562cf331cc7893e2fb"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "SeforimApp/build.gradle.kts",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/build.gradle.kts",
+      "git_blob": "fb19cb950d7cfe1082e5a4f56ba05bdffe171345",
+      "bytes": 14470,
+      "sha256": "440a1a7fe2703bddec1b182db47c82a7a416b2b436007b105deca3b3e23065ff"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "settings.gradle.kts",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/settings.gradle.kts",
+      "git_blob": "47f4a53751c950df6646ece7807b5b3414b2b111",
+      "bytes": 1729,
+      "sha256": "596f307608e13df91793f6a59431d333adcf8b241b560a95414952b8111671fc"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "AGENTS.md",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/AGENTS.md",
+      "git_blob": "b4671bc4dd91aabf0e85d83a27a50d0a3392c7c7",
+      "bytes": 3950,
+      "sha256": "369bfc3258e856ed64368bac5b1d9047671767fe9e1d610a033cedeb1962969c"
+    },
+    {
+      "repository_worktree": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3",
+      "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "path": "PROJECT_BOARD.md",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/PROJECT_BOARD.md",
+      "git_blob": "de76d48a774b8adc6c7f78f6d2850e085bf0c1cf",
+      "bytes": 3025,
+      "sha256": "00c7b5519874e313d5fc068bbfcfe931f44cb166ae1c1add3e39c739330c5141"
+    }
+  ],
+  "producer_sources": [
+    {
+      "repository": "kdroidFilter/SeforimLibrary",
+      "revision": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "path": "AGENTS.md",
+      "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/zayit-skipped48-review/producer-source/AGENTS.md",
+      "git_blob": "22ef4be59642b0bdbf0cc7402f1c309a20ea2a1a",
+      "bytes": 3385,
+      "sha256": "df726e7750b7ecce629e58f97278579388e16f80b6c88587d030b9b062994337",
+      "url": "https://github.com/kdroidFilter/SeforimLibrary/blob/1e503013039fe96e21b122aa7930a1a5a7d0b1f5/AGENTS.md"
+    },
+    {
+      "repository": "kdroidFilter/SeforimLibrary",
+      "revision": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "path": "dao/src/commonMain/kotlin/io/github/kdroidfilter/seforimlibrary/dao/CatalogLoader.kt",
+      "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/zayit-skipped48-review/producer-source/dao/src/commonMain/kotlin/io/github/kdroidfilter/seforimlibrary/dao/CatalogLoader.kt",
+      "git_blob": "cd9990a35c0431a6fe6d1102f9da3ca962e06f21",
+      "bytes": 2938,
+      "sha256": "8b7eb733eb0450bb9247671940641eaac97f134c2708f6141821959ad4f23839",
+      "url": "https://github.com/kdroidFilter/SeforimLibrary/blob/1e503013039fe96e21b122aa7930a1a5a7d0b1f5/dao/src/commonMain/kotlin/io/github/kdroidfilter/seforimlibrary/dao/CatalogLoader.kt"
+    },
+    {
+      "repository": "kdroidFilter/SeforimLibrary",
+      "revision": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "path": "search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/LuceneSearchEngine.kt",
+      "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/zayit-skipped48-review/producer-source/search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/LuceneSearchEngine.kt",
+      "git_blob": "5bb3bbb9b101f863d7329d0ef54a29c3e358b313",
+      "bytes": 49953,
+      "sha256": "1879346a78c2a1ec482303d30dea6587f543f630962c0b22909b7fc97cf70f59",
+      "url": "https://github.com/kdroidFilter/SeforimLibrary/blob/1e503013039fe96e21b122aa7930a1a5a7d0b1f5/search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/LuceneSearchEngine.kt"
+    },
+    {
+      "repository": "kdroidFilter/SeforimLibrary",
+      "revision": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "path": "search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/SearchEngine.kt",
+      "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/zayit-skipped48-review/producer-source/search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/SearchEngine.kt",
+      "git_blob": "827b639bc1eeac30882868921820fd2b1090d4fd",
+      "bytes": 5333,
+      "sha256": "bd745071ab4823859b5dc6d5a745823379cb3b2a1342d5090201abc26c7377ff",
+      "url": "https://github.com/kdroidFilter/SeforimLibrary/blob/1e503013039fe96e21b122aa7930a1a5a7d0b1f5/search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/SearchEngine.kt"
+    }
+  ],
+  "skipped_classes": [
+    {
+      "name": "CatalogAccessTest",
+      "line": 21,
+      "tests": [
+        {
+          "name": "categoryTitle prepends Talmud for Bavli",
+          "annotation_line": 46
+        },
+        {
+          "name": "categoryTitle prepends Talmud for Yerushalmi",
+          "annotation_line": 57
+        },
+        {
+          "name": "booksFor Mishneh Torah excludes Mefarshim",
+          "annotation_line": 68
+        },
+        {
+          "name": "booksFor Shulchan Aruch excludes Hakdama and Pri Megadim",
+          "annotation_line": 78
+        },
+        {
+          "name": "booksFor strips ancestor category label prefixes",
+          "annotation_line": 92
+        },
+        {
+          "name": "bookTitle returns raw title for known book",
+          "annotation_line": 106
+        },
+        {
+          "name": "unknown category returns null and empty list",
+          "annotation_line": 114
+        }
+      ],
+      "test_count": 7,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccessTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/catalog/CatalogAccessTest.kt",
+      "sha256": "532d2c8fd93f61f26915be7d38c103cc72a23e0917ffd656f5a3b96036a87e6e"
+    },
+    {
+      "name": "CopyWithSourceE2ETest",
+      "line": 33,
+      "tests": [
+        {
+          "name": "catalog_walk_resolves_root_for_sample_books_under_each_root",
+          "annotation_line": 133
+        },
+        {
+          "name": "tanakh_payload_keeps_full_line_heref",
+          "annotation_line": 152
+        },
+        {
+          "name": "talmud_payload_drops_in_page_line_segment",
+          "annotation_line": 176
+        },
+        {
+          "name": "tanakh_multi_line_selection_produces_range",
+          "annotation_line": 222
+        },
+        {
+          "name": "talmud_multi_line_selection_trims_both_ends",
+          "annotation_line": 245
+        },
+        {
+          "name": "unmatched_selection_falls_back_to_book_ref_only",
+          "annotation_line": 281
+        },
+        {
+          "name": "empty_loaded_lines_falls_back_to_book_ref_only",
+          "annotation_line": 302
+        },
+        {
+          "name": "consecutive_lines_with_identical_heref_collapse_to_single_ref",
+          "annotation_line": 323
+        },
+        {
+          "name": "book_with_blank_heref_uses_title_in_payload",
+          "annotation_line": 357
+        },
+        {
+          "name": "halakha_payload_keeps_seif_segment",
+          "annotation_line": 391
+        },
+        {
+          "name": "stress_test_at_least_100_books_across_all_roots",
+          "annotation_line": 418
+        }
+      ],
+      "test_count": 11,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceE2ETest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/core/CopyWithSourceE2ETest.kt",
+      "sha256": "d5e7f73debbf321a87f32a468d5122d4a24098ce767d2d58085a7c4a2c2abfe2"
+    },
+    {
+      "name": "CommentatorGroupingIntegrationTest",
+      "line": 26,
+      "tests": [
+        {
+          "name": "Bereshit 1_1 — Tanakh Rishonim group exists and contains Rashi-Ramban-Ibn Ezra",
+          "annotation_line": 87
+        },
+        {
+          "name": "Bereshit 1_1 — Targums collapsed into a single תרגומים group",
+          "annotation_line": 128
+        },
+        {
+          "name": "Bereshit 1_1 — Midrash subgroups merge under a single מדרש group",
+          "annotation_line": 152
+        },
+        {
+          "name": "Bereshit 1_1 — group order respects editorial rank",
+          "annotation_line": 174
+        },
+        {
+          "name": "Berakhot 2a — cross-corpus commentators excluded",
+          "annotation_line": 206
+        },
+        {
+          "name": "Berakhot 2a — Talmud Rishonim group exists and is non-empty",
+          "annotation_line": 238
+        }
+      ],
+      "test_count": 6,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentatorGroupingIntegrationTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/bookcontent/usecases/CommentatorGroupingIntegrationTest.kt",
+      "sha256": "5cb73646325d0ca670e05df7381fc69d3f6cb00e8ed438549b6667d0efb1a23a"
+    },
+    {
+      "name": "BuildSearchTreeUseCaseTest",
+      "line": 12,
+      "tests": [
+        {
+          "name": "returns empty list for empty results",
+          "annotation_line": 13
+        },
+        {
+          "name": "builds tree from search results",
+          "annotation_line": 24
+        },
+        {
+          "name": "builds tree from facet counts",
+          "annotation_line": 81
+        },
+        {
+          "name": "tree categories are sorted by order",
+          "annotation_line": 119
+        }
+      ],
+      "test_count": 4,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/BuildSearchTreeUseCaseTest.kt",
+      "sha256": "a67373d03071f029ebfdca906b1e0fda6575a0d7d62546ffc84eb0fb21248e81"
+    },
+    {
+      "name": "CategoryNavigationUseCaseTest",
+      "line": 12,
+      "tests": [
+        {
+          "name": "buildCategoryPath returns path from root to category",
+          "annotation_line": 13
+        },
+        {
+          "name": "buildCategoryPath caches results",
+          "annotation_line": 62
+        },
+        {
+          "name": "buildCategoryPath returns empty for non-existent category",
+          "annotation_line": 85
+        },
+        {
+          "name": "collectBookIdsUnderCategory returns books in category tree",
+          "annotation_line": 96
+        },
+        {
+          "name": "collectBookIdsUnderCategory caches results",
+          "annotation_line": 121
+        },
+        {
+          "name": "collectBookIdsUnderCategory returns empty for non-existent category",
+          "annotation_line": 144
+        },
+        {
+          "name": "getCategory returns category by ID",
+          "annotation_line": 155
+        },
+        {
+          "name": "getCategory caches results",
+          "annotation_line": 176
+        },
+        {
+          "name": "clearCache invalidates all caches",
+          "annotation_line": 199
+        }
+      ],
+      "test_count": 9,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/CategoryNavigationUseCaseTest.kt",
+      "sha256": "353e696a87ab266ea3d83766e10dc40975c9b4aa141bd9ccc8d76f38d829ca5b"
+    },
+    {
+      "name": "GetBreadcrumbPiecesUseCaseTest",
+      "line": 11,
+      "tests": [
+        {
+          "name": "returns breadcrumb pieces for search result",
+          "annotation_line": 12
+        },
+        {
+          "name": "caches book and category lookups",
+          "annotation_line": 57
+        },
+        {
+          "name": "returns empty list for invalid result",
+          "annotation_line": 131
+        }
+      ],
+      "test_count": 3,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/GetBreadcrumbPiecesUseCaseTest.kt",
+      "sha256": "834583d7c23670d7445477911df6dc6a33732564c825a1017b9a1e29a4fa0e54"
+    },
+    {
+      "name": "SearchTocUseCaseTest",
+      "line": 12,
+      "tests": [
+        {
+          "name": "buildTocTreeForBook returns tree with root entries",
+          "annotation_line": 13
+        },
+        {
+          "name": "buildTocTreeForBook returns empty tree for book without TOC",
+          "annotation_line": 42
+        },
+        {
+          "name": "ensureTocLineIndex caches results",
+          "annotation_line": 55
+        },
+        {
+          "name": "ensureTocLineIndex creates valid index with line mappings",
+          "annotation_line": 87
+        },
+        {
+          "name": "collectLineIdsForTocSubtree returns lines for TOC entry",
+          "annotation_line": 119
+        },
+        {
+          "name": "getSubtreeLineIds returns LongArray",
+          "annotation_line": 156
+        },
+        {
+          "name": "computeTocCountsForLines returns counts with ancestor propagation",
+          "annotation_line": 192
+        },
+        {
+          "name": "clearCache removes cached indexes",
+          "annotation_line": 232
+        }
+      ],
+      "test_count": 8,
+      "path": "SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCaseTest.kt",
+      "absolute_path": "/mnt/development/projects/zayit-ariel-v5-dependencies-7f1757a3/SeforimApp/src/jvmTest/kotlin/io/github/kdroidfilter/seforimapp/features/search/domain/SearchTocUseCaseTest.kt",
+      "sha256": "ff277a50e9d84a266f0689f9b245ed499c5624f27171457d043f4f41dc0ef73b"
+    }
+  ],
+  "skipped_total": 48,
+  "observed_status": "?? website/docs/verification/2026-12-14-website-lint/PRODUCT.diff\n",
+  "local_library_submodule_populated": false,
+  "ci_report_counts_from_parent": {
+    "tests": 1023,
+    "executed_passes": 975,
+    "skipped": 48,
+    "failures": 0
+  },
+  "ci_xml_or_html_locally_rechecked": false
+}

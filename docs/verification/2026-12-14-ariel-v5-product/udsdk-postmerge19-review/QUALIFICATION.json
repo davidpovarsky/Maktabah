@@ -1,0 +1,102 @@
+{
+  "at_utc": "2026-12-14T21:46:58.505259+00:00",
+  "reviewer": "Maya",
+  "agent_id": "agent-65bbc5d07ae5449bb53d47a1fcb97f7a",
+  "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "status": "PRODUCER_COMPONENT19_ACCEPTED_WITHIN_ORIGINAL_SCOPE_CONSUMER_ACCESSOR_GATE_UNCHANGED",
+  "producer_source": "54f64c3f931b510524698badb4f60cd2451130f5",
+  "producer_control": "ac19a83f054a96e3daf8db83817ef729614aae5b",
+  "original_message_ids": [
+    "msg-01935e0841cc4c49a61b99de0c88f20d",
+    "msg-bd5debd1db064aa1b7acd7759a628714"
+  ],
+  "producer_owner_agent": "agent-1f52697d54344dd9aa6a7ca42e490a25",
+  "accepted": {
+    "host_owner_client_decoder": 8,
+    "typed_style_drift": 1,
+    "sdk_admission": 3,
+    "captured_outbox_cas": 7,
+    "total": 19,
+    "public_sdk_compile": true,
+    "current_graph_866": true,
+    "source_and_dependencies_unchanged": true
+  },
+  "qualification": [
+    "This is real new post-merge coverage on source54f64c3f, including the original captured-outbox CAS7. It is not merely a repeated claim about the older9287 graph.",
+    "All19 original selector starts and passed terminals were independently matched against the retained logs; no failures, skips, extra cases or error lines were observed in those cohort receipts.",
+    "The866 source manifest includes PinkhaAnyEngine, PinkhaAnyHost, PinkhaAnyIntegration, PinkhaKit and UnifiedDocumentsSDK. It does not include PinkhaAnyNative, which defines AnyNativePresentationSession.performManagedWorkspaceOperation.",
+    "Host8 uses original owner/client/decoder code with controlled URLProtocol responses. It does not launch the native engine or exercise a real UI owner/service.",
+    "SDK3 uses SDKFixtureBackend and verifies unavailable service, wrong scope/logical identity and revoked admission before dispatch.",
+    "CAS7 exercises the original offline queue/protected journal and exact original intent/CAS semantics against test backends; it is not native storage or application-owner acceptance.",
+    "The public530-byte compile witness accepts a ManagedDocumentsAdapter argument and calls readNativeRichDocument. It does not import PinkhaAnyNative or call the managed accessor.",
+    "The producer EMBEDDABLE-MANAGED-EDITOR contract at54f explicitly keeps Apple consumer compilation and same-owner host acceptance of the later accessor pending. R10/R12 older native receipts do not cover that later accessor."
+  ],
+  "consumer": {
+    "source": {
+      "revision": "70023d3d16954e7b21e13a91ca5cd03beb55a8cb",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+      "absolute_path": "/mnt/development/projects/otz-ariel-v5-7f1757a3/product/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+      "snapshot_path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/consumer-source/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+      "sha256": "53764e18194a225bf7fd57a3f2619807bed7f66a2eec399e605864c6b77fa8f3",
+      "bytes": 5273
+    },
+    "unchanged_after_review": true,
+    "unavailable_guard_preserved": true,
+    "reason": "makeUnselectedReview constructs long-lived storage/session around supplied adapter and queue. The original scoped borrower requires re-entering per operation, awaiting all work inside the operation, no escaping service/adapter and original owner cancellation/drain. New component19 does not qualify that host integration.",
+    "action": "NO_PRODUCT_EDIT_JUSTIFIED_BY_NEW_RECEIPT",
+    "new_shared_engine": false,
+    "new_tests": false,
+    "new_native_phase": false
+  },
+  "remaining": "Original accessor Apple consumer compilation plus same-owner native host acceptance, followed by qualified original Notebook/Otzaria consumer integration. No HOLD activation or producer work takeover.",
+  "physical_return": {
+    "producer_finished_at": "2026-12-14T21:32:28.486795+00:00",
+    "independent_at": "2026-12-14T21:32:29.098691+00:00",
+    "caller_observations": [
+      "2026-12-14T21:35:38.653470+00:00",
+      "2026-12-14T21:35:38.896927+00:00"
+    ],
+    "producer_future_ram_bytes": 0,
+    "producer_future_new_bytes": 0,
+    "maya_native_ram_bytes": 0,
+    "maya_native_new_bytes": 0
+  },
+  "original_receipt_pins": [
+    {
+      "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-receipts/RESULT.json",
+      "bytes": 966462,
+      "sha256": "7fcfe2298d0bc9087a0e75ae9dfd9f81cec4e7d8a8de20af21c9371ebb75e9a6"
+    },
+    {
+      "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-receipts/SOURCE-MANIFEST.json",
+      "bytes": 260417,
+      "sha256": "dd2474d0d5b2d4da721a0211ca17e66f88383413799910fa5fe6649948c8064d"
+    },
+    {
+      "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-receipts/INDEPENDENT-RETURN.json",
+      "bytes": 9075,
+      "sha256": "9b5a14d8620ebc6348760d59eb40712597a75f61b3a2c46d1aa7d0c40ba8f9e6"
+    },
+    {
+      "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-receipts/CALLER-INDEPENDENT-RETURN.json",
+      "bytes": 3180,
+      "sha256": "8579a9fd7997d5481dfc27c3e934a5e5d7b42c825e46a97b6d0b474d41e1177e"
+    },
+    {
+      "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/producer-receipts/OUTER-RESULT.json",
+      "bytes": 1456,
+      "sha256": "b96e07ef3aaa8bd505e253cbed1c9140edd500c004c51796d5b9bf43a05e442b"
+    }
+  ],
+  "scope_readback": {
+    "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/EXACT-SCOPE-READBACK.json",
+    "bytes": 3800,
+    "sha256": "aed972f1d8a94ae20ac9e0c31d3ec9727a2e00db1caf4be6f824dc766e687e68"
+  },
+  "source_pins": {
+    "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/udsdk-postmerge19-review/CONTRACT-SOURCE-PINS.json",
+    "bytes": 2880,
+    "sha256": "1447755ec9e4a7b53c43b77a5409980962bb3cc456d77dde566c07bada5e094b"
+  },
+  "privacy": "Native inbox payload and full raw result are retained privately in this review directory. Only the clean qualification should be copied into product Git."
+}

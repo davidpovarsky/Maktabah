@@ -1,0 +1,384 @@
+{
+  "reviewer": {
+    "name": "עומר",
+    "role": "Ariel V5 VReader subdomain; independent Zayit controller source reviewer",
+    "agent_id": "agent-26eb42eaf81c44739e2c70ec8cf8e218",
+    "run_id": "chat-89b83ec89c5c4d83b03636a53161adec",
+    "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae"
+  },
+  "status": "CLEAR_SOURCE_ONLY_NOT_ENTRY_OR_BUILD_ACCEPTANCE",
+  "scope": "Read-only independent review of Noam candidate03 private original macOS GraalVM DMG invocation; no Gradle, dry-run, Apple execution, product edit, or toolchain mutation by reviewer.",
+  "source": {
+    "repository": "https://github.com/davidpovarsky/Zayit",
+    "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+    "tree": "8cba6f445a21ac2ee48c25b7a70d537f4b745c1d",
+    "original_target": ":SeforimApp:packageGraalvmDmg",
+    "preparation": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/build-scope-preparation03"
+  },
+  "candidate_files": [
+    {
+      "name": "BuildFiles.py",
+      "bytes": 6358,
+      "sha256": "70e821a4b7e72ecdb390716d839ed3c617a030c1793e5257ecc80b7fe7f01584"
+    },
+    {
+      "name": "BuildFiles.py.diff",
+      "bytes": 4318,
+      "sha256": "eb3722afd2645e1ca7ef620e4aa2e254efc6d38a7076611344ace811108b26a4"
+    },
+    {
+      "name": "BuildLifecycle.py",
+      "bytes": 11174,
+      "sha256": "6fa031a3506025fd9b0165e4e7e8054ffe18014c39101681ea7f62f537bf8b5e"
+    },
+    {
+      "name": "BuildLifecycle.py.diff",
+      "bytes": 1928,
+      "sha256": "52648ca67dc9d3be8d800cf0d85b74cce3f41f097dd5e15f47e757711a8a2cfd"
+    },
+    {
+      "name": "CARRIER-FROM-PREP02.diff",
+      "bytes": 903,
+      "sha256": "668139f1061198391cb33c59774226808fd9e77fc95328abb5102db132fbe234"
+    },
+    {
+      "name": "INPUTS.json",
+      "bytes": 3086,
+      "sha256": "bdb6e82b7403845d052ba4fe9e7c0d2a75c4950edf121f207f5c8fda421a89e8"
+    },
+    {
+      "name": "NpmProvenance.py",
+      "bytes": 4915,
+      "sha256": "f07a0314f8ee2457a6b50017cf99d22a5081b07aa80cc1b33fcd3453f6638715"
+    },
+    {
+      "name": "OBSERVER-CONTROLS-RESULT.json",
+      "bytes": 1310,
+      "sha256": "e40582cc1b6d12bffcafb6cdddbf4400e0d578a70835d823a3f1aa66847fa228"
+    },
+    {
+      "name": "OBSERVER-PREPARATION.json",
+      "bytes": 1281,
+      "sha256": "d2fc5e2c7b78c566bc014fdfb0d7430638fc1f0ba4b7644cdcfadbbe56ff8528"
+    },
+    {
+      "name": "ORIGINAL-SOURCE-OBJECTS.json",
+      "bytes": 181918,
+      "sha256": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+    },
+    {
+      "name": "PREPARED-BUILD-CONTRACT.json",
+      "bytes": 6310,
+      "sha256": "702d1b17355a98933494653dc3b3e886d0d24440719de41f00c737c9cbd0bf97"
+    },
+    {
+      "name": "RUNNER.diff",
+      "bytes": 8912,
+      "sha256": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+    },
+    {
+      "name": "STAGE-FROM-PREP02.diff",
+      "bytes": 813,
+      "sha256": "a4c81e843816c0019817fda3d355d8787b53757f0ad15358c946ad5e958d3e2d"
+    },
+    {
+      "name": "STAGE.diff",
+      "bytes": 7584,
+      "sha256": "a25bc14ee33f23a47b44721e5f476316742d4aae8b34a174dcf174eca0eb90b5"
+    },
+    {
+      "name": "launch_build_via_original_ssh.py",
+      "bytes": 2404,
+      "sha256": "69fe455c1f304e6186a01aa68d3f3fafb4ad959dc5cdde8097d63af3d3ce2010"
+    },
+    {
+      "name": "original_setup_runner.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "name": "original_setup_stage.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "name": "private-build.init.gradle",
+      "bytes": 5095,
+      "sha256": "44d2e19ae219b516464006fc0b53fd377b300cee5f30535ef4d550f583b33c98"
+    },
+    {
+      "name": "private-build.init.gradle.diff",
+      "bytes": 992,
+      "sha256": "d35fd2e321173020bd141eb255ac577c41a772fa1564ef03af981bfab93bb90e"
+    },
+    {
+      "name": "run_original_macos_build.py",
+      "bytes": 23138,
+      "sha256": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659"
+    },
+    {
+      "name": "stage_original_macos_build.py",
+      "bytes": 9160,
+      "sha256": "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c"
+    },
+    {
+      "name": "test_npm_provenance.py",
+      "bytes": 3179,
+      "sha256": "d004e499ffe85055a78cedb47ab40fc25628ba63e223e4534f574108228ec731"
+    }
+  ],
+  "budget": {
+    "aggregate_rss_gib": 26,
+    "new_allocated_gib": 24,
+    "whole_seconds": 3600,
+    "terminal_seconds_inside_whole": 15,
+    "os_floor_gib": 3,
+    "heap_breakdown_gib": {
+      "gradle": 4,
+      "kotlin_2_3_0": 4,
+      "kotlin_2_3_21": 4,
+      "native_image_builder": 10,
+      "overhead_forecast": 4
+    },
+    "qualification": "Source-bound forecast and abort cap, not measurement, resource reservation, or permission to overlap peers. Fresh original route, current capacity and source-bound peer admission remain required."
+  },
+  "original_guard_proof": {
+    "outer": [
+      {
+        "name": "now",
+        "equal": true,
+        "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+      },
+      {
+        "name": "process_rows",
+        "equal": true,
+        "sha256": "00fa1d155d136e3a36bd7ae2e1bff220fcf2e3e148366f59be22acb84a981f17"
+      },
+      {
+        "name": "owned_rows",
+        "equal": true,
+        "sha256": "98db83d5caa910c6126e2fd325f3954b9d62629d92c67208de174b73cfb74ce6"
+      },
+      {
+        "name": "assert_no_ambiguous_phase_groups",
+        "equal": true,
+        "sha256": "7438319dbe4c2ff33fe53ebd4fb38ee672f9a0d9a6d7d4311468abde87740a55"
+      },
+      {
+        "name": "private_preferences",
+        "equal": true,
+        "sha256": "458239e6bc2abc895b8319590cb7b27819276dad5433c69a4ba1586b7b2bf0e1"
+      },
+      {
+        "name": "allocation_snapshot",
+        "equal": true,
+        "sha256": "70aa425d77c79be0164f50e74fb1d50fd6f7e49eda3e2dac656834b6f7cb76ed"
+      },
+      {
+        "name": "allocated",
+        "equal": true,
+        "sha256": "fcd2b33b32895a1b969c4c0ff21c8decff5f2d98c6f982198e609b6e640e3d49"
+      },
+      {
+        "name": "write_result",
+        "equal": true,
+        "sha256": "e239e707c7c025cd7c88925df0c33eb851250fafc623796600ebe565245ac555"
+      },
+      {
+        "name": "capacity",
+        "equal": true,
+        "sha256": "0c8c9158bf1697ceaf208d65d953fe4b6dca5729b83dfe60fbc2360bbed5990c"
+      },
+      {
+        "name": "assert_foreign_compiler_join",
+        "equal": true,
+        "sha256": "fc0dbe00acba140a40dd06cb57cbfd808d29cbc19b2e12a609817ff188237bc6"
+      },
+      {
+        "name": "stop_owned",
+        "equal": true,
+        "sha256": "f80067541547e836d3235964ae3b7d4c8e9b684133ce323eb6e4f4a2025b6fd5"
+      },
+      {
+        "name": "run_phase",
+        "equal": true,
+        "sha256": "a824f8169163e239f47264697a0126ad41133fd4f319151808c71e9a45bff271"
+      }
+    ],
+    "driver": [
+      {
+        "name": "now",
+        "equal": true,
+        "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+      },
+      {
+        "name": "process_rows",
+        "equal": true,
+        "sha256": "00fa1d155d136e3a36bd7ae2e1bff220fcf2e3e148366f59be22acb84a981f17"
+      },
+      {
+        "name": "owned_rows",
+        "equal": true,
+        "sha256": "98db83d5caa910c6126e2fd325f3954b9d62629d92c67208de174b73cfb74ce6"
+      },
+      {
+        "name": "assert_no_ambiguous_phase_groups",
+        "equal": true,
+        "sha256": "7438319dbe4c2ff33fe53ebd4fb38ee672f9a0d9a6d7d4311468abde87740a55"
+      },
+      {
+        "name": "stop_owned",
+        "equal": true,
+        "sha256": "f80067541547e836d3235964ae3b7d4c8e9b684133ce323eb6e4f4a2025b6fd5"
+      }
+    ],
+    "stageOriginal": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+  },
+  "reviewed_findings": [
+    {
+      "area": "Ownership and closure",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Outer runner retains all 12 original setup functions byte-exact; driver retains all five process/ownership/ambiguity/stop functions byte-exact. PID/start identities authenticate remembered children and phase groups; a group alone is not adopted or signaled. Driver remains alive after original Gradle returns, authenticates and stops only owned leftovers, then requires two empty observations. Outer original resource/deadline/closure guard remains in force.",
+      "limits": "No physical process absence is claimed for a build that has not entered. Kotlin normal client-flag cleanup is not substituted for actual PID closure."
+    },
+    {
+      "area": "Kotlin daemon child environment",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Exact 2.3.0 and 2.3.21 KotlinCompilerClient and DaemonParams sources are byte-identical for the reviewed behavior. ProcessBuilder inherits its parent environment; Kotlin does not clear it and explicitly reads JAVA_TOOL_OPTIONS. The normal path does not provide the test-only custom environment. JAVA_TOOL_OPTIONS therefore carries private user.home, java.io.tmpdir, maven.repo.local and kotlin.daemon.options=runFilesPath into the child without changing either original -Xmx4G heap or compiler strategy.",
+      "limits": "Gradle JVM -D arguments alone would not prove forwarding, because the KGP configuration uses inheritOtherJvmOptions=false. No test-only runFilesPath controls are used."
+    },
+    {
+      "area": "Kotlin lifecycle",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The normal KGP client flag is created in java.io.tmpdir with deleteOnExit. Both daemon server versions schedule shutdown when live client flags reach zero. Default idle/unused/shutdown settings remain unchanged. Distinct compiler classpaths can yield both 2.3.0 and 2.3.21 daemons, so both original 4G heaps are included in the 26GiB forecast.",
+      "limits": "The controller uses original identity-bound owned-process cleanup after command return; it does not claim a default idle timer has elapsed."
+    },
+    {
+      "area": "Gradle and private state",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Original --no-daemon allows a single-use Gradle daemon when JVM requirements differ, and Gradle documents its shutdown after the build. Gradle9.4 DefaultLocalMavenRepositoryLocator checks maven.repo.local before Maven settings/default paths. Candidate keeps the OS HOME unchanged while Java user.home, Maven, Gradle, Kotlin registry, npm config/cache, XDG and TMP paths are private. No global Gradle --stop, installation or shared cache deletion is introduced."
+    },
+    {
+      "area": "Sentry",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The original 6.10.0 extension API sets telemetry=false and autoUploadSourceContext=false in beforeProject/withPlugin and disallows later changes. includeSourceContext=true is preserved. Source review shows telemetry disabled uses the no-op path and autoUploadSourceContext=false adds the original CLI no-upload behavior. Credential absence is supplementary, not the proof of opt-out.",
+      "reference_report": "OMER-SENTRY-OPTOUT-AND-GRAPH-REVIEW.json SHA4071981308c85d86943b1f47ff6e625e71846cb9d008bed9be5e94b4895f86cb"
+    },
+    {
+      "area": "Graph and configuration cache",
+      "result": "CLEAR_FOR_THIS_FRESH_INVOCATION",
+      "evidence": "Gradle9.4 still exposes StartParameter.isConfigurationCacheRequested (deprecated, not removed). TaskExecutionGraph.whenReady is a graph-population callback; the documented prohibition names execution listeners. The stage refuses an existing build namespace and uses a new private Gradle home/source, so this reviewed invocation has no prior local configuration-cache entry to bypass the graph callback. The init receipt records the actual request; source review does not claim future cache-hit behavior.",
+      "limits": "Original project org.gradle.configuration-cache=true is unchanged. No Gradle dry-run was used. Actual graph receipt must exist and all assertions pass before accepting output."
+    },
+    {
+      "area": "Nucleus identity, signing and publication",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Candidate requires the original resolved plugin2.0.0-alpha-202606161353 jar digest a727b235c22350fe97c2048c8e11d810654408453c0bedb159ff644737111713 in the private cache and records the applied implementation class/code source. Original explicit compose.desktop.mac.sign=false and publishMode=never plus NUCLEUS_PUBLISH_MODE=never are asserted. Requested graph rejects notarize/publish tasks. Original intrinsic ad-hoc signing is preserved; no Developer ID, notarization or publication is requested.",
+      "reference_report": "OMER-PACKAGING-SIGNING-REVIEW.json SHA66632385a89bddbcbe08f13b021eff0b6d7b23ccf0319dca2fb8442ed8efff48",
+      "limits": "Recorded Gradle-instrumented loadedCodeSource is not asserted byte-equal to the original untransformed jar; resolved original artifact identity is checked separately."
+    },
+    {
+      "area": "Concrete corrected issue: original npm cleanup",
+      "result": "RESOLVED_IN_PREPARATION03",
+      "evidence": "Original AbstractElectronBuilderPackageTask bccb10ac709571b1a98751587ddd89fa5498e17f724f2e72cc956b7fa86f4d3b calls cleanupBuildTemporaries after electron-builder succeeds and deletes its npm/prefix/electron-builder caches. Candidate01/02 end-only scans therefore could not require these files to survive. Candidate03 observes and retains bounded metadata while the unchanged original command is active; cleanup itself is unchanged."
+    },
+    {
+      "area": "Npm observer containment and stable reads",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Full 4915B helper f07a0314 was read. It reads the resolved original packageGraalvmDmg.destinationDir recorded by the init graph, only within private source. O_NOFOLLOW and regular-file checks reject substituted leaf links/nonfiles; reads are bounded to 1MiB. Same-descriptor inode/size/mtime are checked before and after reading. Missing or partially written JSON is not accepted. It writes exact hash-addressed copies only in private npm-provenance and its receipt; 0.5s sampling, 64 invocation directories,64 records,8MiB copied-data limits remain inside the existing outer bounds.",
+      "limits": "A stable snapshot is the exact opened inode content observed during this attempt, not a claim that npm cannot replace a path later. Missing samples fail acceptance rather than infer a version."
+    },
+    {
+      "area": "Npm provenance and produced output",
+      "result": "CLEAR_METADATA_PROVENANCE_SCOPE",
+      "evidence": "BuildFiles rehashes retained copies, verifies electron-builder package and lock entries, requires HTTPS resolved URL and integrity metadata, matches package and lock version sets, requires the actual logged electron-builder version to appear in preserved packages, and requires original invocation logs --publish never plus BUILD SUCCESSFUL. Nonempty private DMG files are hashed. The original npx command remains unversioned as defined by the plugin.",
+      "limits": "This records actual manifest/lock resolution, integrity metadata and reported executable version. It is not independent hashing or attestation of every executable/module in the npm tree. Runtime/package correctness remains the original build's result."
+    }
+  ],
+  "upstream_sources": {
+    "kotlin_source_artifacts": [
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-daemon-client:2.3.21:sources",
+        "sha256": "130e946436f3244b1fdc83b9c7d7b21c57319f50ed9deac110e16116beed55bd"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-daemon-client:2.3.0:sources",
+        "sha256": "f5d5f456c2b37c7378dfb97b63030635179f92aa2cab8cd7b3601937d68a22e2"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21:sources",
+        "sha256": "092c67c3ff8261d61ae46cb6695b0c0dfa65906e21c1d8e09b9670428e26ea0d"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0:sources",
+        "sha256": "5ab0c9b05827c0ab7e8ce4d3d52de126b6d53d2a9b15d8340e5994aaed723980"
+      }
+    ],
+    "kotlin_file_pins": {
+      "DaemonParams_both": "28fb59c77fc9e72e6ce1f78fd270d436f14320e8e0a38d39f78df9a26d18c4b9",
+      "KotlinCompilerClient_both": "d09bc8c3f5c0cc22df2e8dc31d72ed4ef1ab8f36e44ba351e093725e95963925",
+      "CompileServiceImpl_2_3_21": "7f69cd361ad6cfd287c2a26470b7eeb8cbebd0bb5a7aa3adc03e239f5c8863fa",
+      "CompileServiceImpl_2_3_0": "3efab3cd54b13ef3c382734ba26b60d023c4f0636afee12a968566ad4a60d19a"
+    },
+    "docs": [
+      {
+        "url": "https://docs.gradle.org/9.4.0/javadoc/org/gradle/StartParameter.html",
+        "sha256": "367511540cc6017e0e8509187a27703ec9797e84cd2963dd4676d225aeffd67b",
+        "path": "/mnt/development/projects/vreader-omer-v5-7f1757a3-evidence/peer-reviews/nucleus-packaging-6f82546a/build-review-support/gradle-start-parameter.html"
+      },
+      {
+        "url": "https://docs.gradle.org/9.4.0/userguide/configuration_cache_requirements.html",
+        "sha256": "743b6540059955a554495276fd08d5209760e2595f3f72956fd80cb33327733e",
+        "path": "/mnt/development/projects/vreader-omer-v5-7f1757a3-evidence/peer-reviews/nucleus-packaging-6f82546a/build-review-support/gradle-configuration-cache-requirements.html"
+      },
+      {
+        "url": "https://docs.gradle.org/9.4.0/javadoc/org/gradle/api/execution/TaskExecutionGraph.html",
+        "sha256": "f97cbbcd5ae7e6535e79896a2bc40f319203c5b942d1bd4cd7dd32fd6ef45f4b",
+        "path": "/mnt/development/projects/vreader-omer-v5-7f1757a3-evidence/peer-reviews/nucleus-packaging-6f82546a/build-review-support/gradle-task-execution-graph.html"
+      }
+    ],
+    "gradle_maven_locator": {
+      "url": "https://raw.githubusercontent.com/gradle/gradle/v9.4.0/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/mvnsettings/DefaultLocalMavenRepositoryLocator.java",
+      "sha256": "441fd4a114ab17f8c91221490acf98a3ad2934794656eb35822cdc092a1399b6"
+    },
+    "gradle_daemon": {
+      "url": "https://docs.gradle.org/9.4.0/userguide/gradle_daemon.html",
+      "sha256": "bb09f1068ffda73625a4e39a061850700d02ff9e06383e96cd47f7898168d8e9"
+    },
+    "gradle_embedded_kotlin": {
+      "url": "https://docs.gradle.org/9.4.0/userguide/compatibility.html",
+      "sha256": "d53e0d8e9d31b0bab8868133c8bef1c1d0dedef7312947a9fea2b79023d3b3ba"
+    },
+    "jdk_processbuilder": {
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ProcessBuilder.html",
+      "sha256": "e28c977103a77e9a91a0b445a5c742e16f3c024db0b0566961d5827c7a66322f"
+    },
+    "custody_root": "/mnt/development/projects/vreader-omer-v5-7f1757a3-evidence/peer-reviews/nucleus-packaging-6f82546a/build-review-support/kotlin-daemon-source"
+  },
+  "validation": {
+    "reviewer_execution": "Python AST parsing and source/hash/delta inspection only; no native or Gradle execution",
+    "observer_controls_read": {
+      "receipt": "e40582cc1b6d12bffcafb6cdddbf4400e0d578a70835d823a3f1aa66847fa228",
+      "result": "Noam's Linux synthetic observer controls6/6; receipt and all test source read by reviewer, not rerun",
+      "scope": "Controller-only, not application/native packaging acceptance"
+    }
+  },
+  "natural_check": {
+    "native_inbox_read_at": "2026-12-14T21:33:14.848422+00:00",
+    "bounded_records": 200,
+    "full_private_receipt_sha256": "fd3bbc0b1bd4608e063a8486269abb56fdb01fa3e128bd6f0f7bfd7e92441507",
+    "qualification": "200 unread limit is not global inbox exhaustion; private message bodies are not included in this public review",
+    "general_latest_story": "1221500753740741",
+    "general_modified_at": "2026-12-14T21:30:39.797Z",
+    "vreader_project_delta_since": "2026-12-14T21:13:00Z",
+    "vreader_project_delta_count": 0,
+    "peer_updates_delivered_to_root_and_noam": true
+  },
+  "no_product_or_acceptance_change": true,
+  "reviewer_future_apple_allocation": {
+    "ram_bytes": 0,
+    "new_bytes": 0
+  },
+  "next_owner": "Noam/Ariel: fresh original route and exact peer admission, then one finite original build; retain actual success/failure and independent physical closure. No grant is supplied by this source review.",
+  "reviewed_at": "2026-12-14T21:35:21.120097+00:00"
+}

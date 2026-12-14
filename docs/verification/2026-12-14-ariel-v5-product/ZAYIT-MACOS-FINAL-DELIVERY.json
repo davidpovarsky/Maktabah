@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T21:40:11.443304+00:00",
+  "status": "NOT_ENTERED_RESOURCE_FIT",
+  "archive": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-SOURCE-RECOVERY-02.tar.gz",
+  "bytes": 2782347,
+  "sha256": "cb63f3a05e8e1f80d61384f9622025c88044e3277222c783bbde902e50c2d871",
+  "files": 100,
+  "all_source_hashes_readback_verified": true,
+  "final_handoff_sha256": "d3d2459d2983cc31ff71bc6620b1ef76635d4fcaa2664c909c41278eb81d7d20",
+  "latest_delta_sha256": "00d12799c75feeb1529c81093c5c710e493e2727d5e78c6752b85c6b37f10648",
+  "manifest_sha256": "8159ee67579f1a809f678d78631be0a3dee9b91d430bd7e5a932d89e31383a4a",
+  "candidate_contract_sha256": "702d1b17355a98933494653dc3b3e886d0d24440719de41f00c737c9cbd0bf97",
+  "future_own_ram_bytes": 0,
+  "future_own_new_bytes": 0
+}

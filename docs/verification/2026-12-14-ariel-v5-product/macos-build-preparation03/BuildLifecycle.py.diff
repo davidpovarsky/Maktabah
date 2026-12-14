@@ -1,0 +1,30 @@
+--- preparation02/BuildLifecycle.py
++++ preparation03/BuildLifecycle.py
+@@ -108,6 +108,8 @@
+         try: os.killpg(group,signal.SIGKILL)
+         except ProcessLookupError: pass
+     proc.wait(timeout=2)
++from NpmProvenance import NpmProvenance
++npm_provenance = NpmProvenance(root)
+ setup = pathlib.Path('/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01')
+ assert hashlib.sha256((setup/'RESULT.json').read_bytes()).hexdigest() == '958a31e94dd1ac156f2cc9d1886156221a09f626b38600fcdc6638314590c7cb'
+ assert hashlib.sha256((setup/'INDEPENDENT-CLOSURE.json').read_bytes()).hexdigest() == '13da3feb5032f1394f7457979c78f8498a7a153c9573d534ad3f435d1604b6cc'
+@@ -150,7 +152,9 @@
+   rows=process_rows();owned_rows(rows,active.pid);assert_no_ambiguous_phase_groups(rows)
+   if time.time()>admission['deadline_epoch']-45:
+    raise RuntimeError('driver_deadline_before_original_terminal_reserve')
++  npm_provenance.sample()
+   time.sleep(0.1)
++ npm_provenance.sample(force=True)
+  result['original_gradle_returncode']=active.returncode
+  # Single-use Gradle and Kotlin daemons remain our private descendants, never
+  # another build's processes. Keep the phase parent alive while authenticating
+@@ -174,6 +178,8 @@
+   except BaseException as exc:result['cleanup_error']=str(exc)
+  result['known_owned_pid_start']=known_owned;result['owned_phase_groups']=owned_groups
+  result['completed_utc']=now()
++ try:result['npm_provenance_records']=len(npm_provenance.finish()['records'])
++ except BaseException as exc:result['npm_provenance_error']=str(exc);result['status']='DRIVER_REFUSED_OR_ABORTED'
+  (root/'GRADLE-LIFECYCLE.json').write_text(json.dumps(result,indent=2)+'\n')
+ print(json.dumps({'driver_status':result['status'],'original_gradle_returncode':result.get('original_gradle_returncode'),'receipt':str(root/'GRADLE-LIFECYCLE.json')}),flush=True)
+ sys.exit(0 if result['status']=='ORIGINAL_COMMAND_CLOSED' else 1)

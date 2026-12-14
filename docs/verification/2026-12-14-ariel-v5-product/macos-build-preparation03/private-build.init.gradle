@@ -1,0 +1,77 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+// Private invocation policy. No tracked source, task implementation or acceptance
+// threshold is replaced. Sentry's original Property API controls external effects.
+def ownedRoot = new File(System.getenv('ZAYIT_BUILD_ROOT')).canonicalFile
+def digest = { File f ->
+    def md = MessageDigest.getInstance('SHA-256')
+    f.withInputStream { stream ->
+        byte[] buffer = new byte[65536]
+        int count
+        while ((count = stream.read(buffer)) > 0) md.update(buffer, 0, count)
+    }
+    md.digest().encodeHex().toString()
+}
+gradle.beforeProject { p ->
+    if (p.path == ':SeforimApp') {
+        p.pluginManager.withPlugin('io.sentry.jvm.gradle') {
+            def sentry = p.extensions.getByName('sentry')
+            sentry.telemetry.set(false)
+            sentry.autoUploadSourceContext.set(false)
+            sentry.telemetry.disallowChanges()
+            sentry.autoUploadSourceContext.disallowChanges()
+        }
+    }
+}
+gradle.taskGraph.whenReady { graph ->
+    // Included builds can load this init script. Only the exact original root
+    // graph writes the acceptance receipt; all Sentry hooks above remain active.
+    if (gradle.rootProject.projectDir.canonicalFile != new File(ownedRoot, 'source').canonicalFile) return
+    def app = gradle.rootProject.project(':SeforimApp')
+    def sentry = app.extensions.getByName('sentry')
+    assert !sentry.telemetry.get()
+    assert !sentry.autoUploadSourceContext.get()
+    assert sentry.includeSourceContext.get()
+    assert gradle.startParameter.taskNames == [':SeforimApp:packageGraalvmDmg']
+    assert app.findProperty('compose.desktop.mac.sign').toString() == 'false'
+    assert app.findProperty('compose.electronBuilder.publishMode').toString() == 'never'
+    assert System.getenv('NUCLEUS_PUBLISH_MODE') == 'never'
+    assert System.getenv('NATIVE_IMAGE_OPTIONS') == '-J-Xmx10g'
+    assert System.getenv('SENTRY_AUTH_TOKEN') == null
+    assert new File(System.getProperty('user.home')).canonicalFile == new File(ownedRoot, 'user-home').canonicalFile
+    assert new File(System.getProperty('maven.repo.local')).canonicalFile == new File(ownedRoot, 'maven-local').canonicalFile
+    assert new File(System.getProperty('java.io.tmpdir')).canonicalFile == new File(ownedRoot, 'tmp').canonicalFile
+    assert gradle.gradleUserHomeDir.canonicalFile == new File(ownedRoot, 'gradle-home').canonicalFile
+    assert app.findProperty('org.gradle.jvmargs').toString() == '-Xmx4G'
+    assert app.findProperty('kotlin.daemon.jvmargs').toString() == '-Xmx4G'
+    def tasks = graph.allTasks.collect { it.path }
+    assert tasks.contains(':SeforimApp:packageGraalvmDmg')
+    assert !tasks.any { it.toLowerCase().contains('notarize') }
+    assert !tasks.any { it.toLowerCase().contains('publish') && !it.endsWith('ToMavenLocal') }
+    def pluginDir = new File(gradle.gradleUserHomeDir, 'caches/modules-2/files-2.1/dev.nucleusframework/plugin/2.0.0-alpha-202606161353')
+    def binaries = []
+    if (pluginDir.isDirectory()) pluginDir.eachFileRecurse { f ->
+        if (f.isFile() && f.name == 'plugin-2.0.0-alpha-202606161353.jar') binaries << [path: f.canonicalPath, bytes: f.length(), sha256: digest(f)]
+    }
+    assert binaries.size() == 1
+    assert binaries[0].sha256 == 'a727b235c22350fe97c2048c8e11d810654408453c0bedb159ff644737111713'
+    def plugin = app.plugins.findPlugin('dev.nucleusframework')
+    assert plugin != null
+    def packagingOutput = app.tasks.named('packageGraalvmDmg').get().destinationDir.get().asFile.canonicalFile
+    assert packagingOutput.toPath().startsWith(new File(ownedRoot, 'source').canonicalFile.toPath())
+    def receipt = [
+        packagingOutputDir: packagingOutput.canonicalPath,
+        originalTask: gradle.startParameter.taskNames, tasks: tasks,
+        sentry: [telemetry: sentry.telemetry.get(), autoUploadSourceContext: sentry.autoUploadSourceContext.get(), includeSourceContext: sentry.includeSourceContext.get(), authTokenPresent: System.getenv('SENTRY_AUTH_TOKEN') != null],
+        signing: [developerId: false, notarization: false, localAdHocOriginalTask: true],
+        publishMode: System.getenv('NUCLEUS_PUBLISH_MODE'), nativeImageOptions: System.getenv('NATIVE_IMAGE_OPTIONS'),
+        gradleJvmArgs: app.findProperty('org.gradle.jvmargs'), kotlinDaemonJvmArgs: app.findProperty('kotlin.daemon.jvmargs'),
+        paths: [userHome: System.getProperty('user.home'), mavenLocal: System.getProperty('maven.repo.local'), temporary: System.getProperty('java.io.tmpdir'), gradleUserHome: gradle.gradleUserHomeDir.canonicalPath, kotlinDaemonOptions: System.getProperty('kotlin.daemon.options')],
+        nucleus: [binaries: binaries, implementationClass: plugin.class.name, loadedCodeSource: plugin.class.protectionDomain.codeSource.location.toString()],
+        configurationCacheRequested: gradle.startParameter.isConfigurationCacheRequested()
+    ]
+    def output = new File(ownedRoot, 'EFFECTIVE-GRADLE-GRAPH.json')
+    assert !output.exists()
+    output.text = JsonOutput.prettyPrint(JsonOutput.toJson(receipt)) + '\n'
+}

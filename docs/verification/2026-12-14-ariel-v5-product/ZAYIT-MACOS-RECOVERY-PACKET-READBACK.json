@@ -1,0 +1,512 @@
+{
+  "at": "2026-12-14T21:41:52.352241+00:00",
+  "source_archive": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-SOURCE-RECOVERY-02.tar.gz",
+  "bytes": 2782347,
+  "sha256": "cb63f3a05e8e1f80d61384f9622025c88044e3277222c783bbde902e50c2d871",
+  "regular_files": 100,
+  "candidate03_files_byte_matched": 27,
+  "extraction_performed": false,
+  "qualification": "Ariel independently rehashed archive and each regular member, checked safe names and exact candidate03 source matches. Full raw archive remains private at original GCP custody; this Git receipt carries the file manifest, not unrelated raw process output.",
+  "files": [
+    {
+      "path": ".storage-pin",
+      "bytes": 255,
+      "sha256": "9ac54891df0869fb425741cbfe4c74ce307af88c4116835ef2cc81d6a906bd10"
+    },
+    {
+      "path": "FINAL-COPY-RECEIPT.json",
+      "bytes": 788,
+      "sha256": "19ae05d15e6a1318c4075b904fe4da7d11402de77a78fa5041d04dd7a3f32991"
+    },
+    {
+      "path": "FINAL-NATIVE-INBOX-SNAPSHOT.json",
+      "bytes": 9851,
+      "sha256": "fe42a1f1e792b2d6bdf23a5eddbb4d42a4a5caafb0f134c6f79e2035d63c6b4e"
+    },
+    {
+      "path": "FINAL-SOURCE-MANIFEST.json",
+      "bytes": 17207,
+      "sha256": "083da03b6b771e701f99fac5fad13f85646c31236e8813543f78d006022171f5"
+    },
+    {
+      "path": "HANDOFF-FINAL.md",
+      "bytes": 6547,
+      "sha256": "d3d2459d2983cc31ff71bc6620b1ef76635d4fcaa2664c909c41278eb81d7d20"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 5894,
+      "sha256": "afaecb620c59fdebc9534d3d5df6e576d9401404c7a54c0e15b6c560840adc28"
+    },
+    {
+      "path": "LATEST-RESOURCE-DELTA.json",
+      "bytes": 2346,
+      "sha256": "00d12799c75feeb1529c81093c5c710e493e2727d5e78c6752b85c6b37f10648"
+    },
+    {
+      "path": "READONLY-BUILD-FEASIBILITY-20261214T2132Z.json",
+      "bytes": 34300,
+      "sha256": "09803a668bbd99297bc6c0701f79c4b3a5d842cebf6f6794cb00bf1f2f4b3909"
+    },
+    {
+      "path": "SETUP-QUALIFICATION.json",
+      "bytes": 2149,
+      "sha256": "d5c0746df48ff0c66f4d2eb256112d06d76409b38e14399d980c7eeed647d54f"
+    },
+    {
+      "path": "attempt01-pre-admission-failure/.storage-pin",
+      "bytes": 108,
+      "sha256": "9c28aeb71979bfc66c999a18ba2bcfc47bfe47a8ca334018200530ae717bd5bc"
+    },
+    {
+      "path": "attempt01-pre-admission-failure/RAW-PACKET.json.gz",
+      "bytes": 24491,
+      "sha256": "c57d8c472d1be9b349dda55150246917726727227fdd9f5463acb525726a266b"
+    },
+    {
+      "path": "attempt01-pre-admission-failure/RECEIPT.json",
+      "bytes": 399,
+      "sha256": "451da4a94a475fc41b0e726e5652f3d2a95e2faf21c472e09eb485ee5ccbe0d4"
+    },
+    {
+      "path": "attempt02-ssh-success/.storage-pin",
+      "bytes": 92,
+      "sha256": "02aaa4149769dad445ab119df8c47cd960510ad9c0e71d520c587b776e44deba"
+    },
+    {
+      "path": "attempt02-ssh-success/COPY-RECEIPT.json",
+      "bytes": 393,
+      "sha256": "c2210c98e893c1cbbbfdcec9303f8a640fa073352e8a2050eccad6812302dacd"
+    },
+    {
+      "path": "attempt02-ssh-success/RAW-PACKET.json.gz",
+      "bytes": 35595,
+      "sha256": "442ccaa19dc9fdf57f2261a93ce38457920927dd79c673266866c21c23431aaf"
+    },
+    {
+      "path": "build-scope-preparation01/.storage-pin",
+      "bytes": 109,
+      "sha256": "8c5b57f9b2015790c633ae61cb2fd4c54625f72cdcd0637891dc55c30969b71a"
+    },
+    {
+      "path": "build-scope-preparation01/BuildFiles.py",
+      "bytes": 6034,
+      "sha256": "baeaa3dba97b98c3e8a2102eddf3515be01a63871a8941b1c8d1201ef231ed95"
+    },
+    {
+      "path": "build-scope-preparation01/BuildLifecycle.py",
+      "bytes": 10844,
+      "sha256": "08c28ae942fe01923fe1d809c6f098f83f2285e01d5b078a870488741087f29f"
+    },
+    {
+      "path": "build-scope-preparation01/INPUTS.json",
+      "bytes": 2994,
+      "sha256": "f05bb692abc35f74c139c2d5f0501a097f0e1387c1b5b65078a83ee290ec062b"
+    },
+    {
+      "path": "build-scope-preparation01/ORIGINAL-SOURCE-OBJECTS.json",
+      "bytes": 181918,
+      "sha256": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+    },
+    {
+      "path": "build-scope-preparation01/PREPARED-BUILD-CONTRACT.json",
+      "bytes": 4785,
+      "sha256": "599314f3f0b4256b6408e58129a9b4052cabdc014cf1c572678cdef5f700dccb"
+    },
+    {
+      "path": "build-scope-preparation01/RUNNER.diff",
+      "bytes": 8912,
+      "sha256": "8521ad7c0c56953e9a0cc9563bd52c214568a5f8dc4a116bc3890a9094ab6181"
+    },
+    {
+      "path": "build-scope-preparation01/SOURCE-PREPARATION-RECEIPT.json",
+      "bytes": 1880,
+      "sha256": "0228a1264825f243d59f4faf5b0ff9650a5e7608f18561a02711bdbe0c4318ad"
+    },
+    {
+      "path": "build-scope-preparation01/STAGE.diff",
+      "bytes": 7565,
+      "sha256": "fed66cdb2ba5831678d52fcc523012341f29b6e392114e036485437975379e37"
+    },
+    {
+      "path": "build-scope-preparation01/original_setup_runner.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "path": "build-scope-preparation01/original_setup_stage.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "path": "build-scope-preparation01/private-build.init.gradle",
+      "bytes": 4824,
+      "sha256": "3d78a3922b0072d8a8ee957f058d30afcbbc1aa48fb3e3ba3dcd88cbf025cdcd"
+    },
+    {
+      "path": "build-scope-preparation01/run_original_macos_build.py",
+      "bytes": 23138,
+      "sha256": "421753cdc04dc7d07dea09ff36698fae12e355fc61f3b16a05d227090b1ac491"
+    },
+    {
+      "path": "build-scope-preparation01/stage_original_macos_build.py",
+      "bytes": 9141,
+      "sha256": "8a4d39f03367b6348cb91eed28ab465394e91dabffa97d4a50ed44f624f7c37d"
+    },
+    {
+      "path": "build-scope-preparation02/.storage-pin",
+      "bytes": 214,
+      "sha256": "733d3adf716f599e5b7acefa430983a0eb8f3c58a4fa7dc1c0536c22b2cae7aa"
+    },
+    {
+      "path": "build-scope-preparation02/BuildFiles.py",
+      "bytes": 6034,
+      "sha256": "baeaa3dba97b98c3e8a2102eddf3515be01a63871a8941b1c8d1201ef231ed95"
+    },
+    {
+      "path": "build-scope-preparation02/BuildLifecycle.py",
+      "bytes": 10844,
+      "sha256": "08c28ae942fe01923fe1d809c6f098f83f2285e01d5b078a870488741087f29f"
+    },
+    {
+      "path": "build-scope-preparation02/CARRIER.diff",
+      "bytes": 2702,
+      "sha256": "206a9688d8934099042ddae706e1825675bfdbabbf08cab5cce8ae0a480ae5ea"
+    },
+    {
+      "path": "build-scope-preparation02/INPUTS.json",
+      "bytes": 2994,
+      "sha256": "f05bb692abc35f74c139c2d5f0501a097f0e1387c1b5b65078a83ee290ec062b"
+    },
+    {
+      "path": "build-scope-preparation02/ORIGINAL-SOURCE-OBJECTS.json",
+      "bytes": 181918,
+      "sha256": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+    },
+    {
+      "path": "build-scope-preparation02/PREPARED-BUILD-CONTRACT.json",
+      "bytes": 5497,
+      "sha256": "4b3d2d19352d6428f22cd31ea2ea32efdf9f7cbdfc05e9836ada3de1385c9af2"
+    },
+    {
+      "path": "build-scope-preparation02/RUNNER-FROM-PREP01.diff",
+      "bytes": 692,
+      "sha256": "fe0523671d9329f5557037870cc9dd85372970c71fa87eb4476d5c3da4d484d1"
+    },
+    {
+      "path": "build-scope-preparation02/RUNNER.diff",
+      "bytes": 8912,
+      "sha256": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+    },
+    {
+      "path": "build-scope-preparation02/STAGE-FROM-PREP01.diff",
+      "bytes": 5486,
+      "sha256": "a2e8d76d25b20725cebff1cf75efe03d35c7f62596c392cf2ec65d5bb44bf61e"
+    },
+    {
+      "path": "build-scope-preparation02/STAGE.diff",
+      "bytes": 7565,
+      "sha256": "a38d56698309ee551e0c7e763bd49d212af6c1fae2677c8f02e8654a3ec5d290"
+    },
+    {
+      "path": "build-scope-preparation02/launch_build_via_original_ssh.py",
+      "bytes": 2404,
+      "sha256": "6f2780b405372cf02554fab492655d3948ee950e60a7fea0cd72244e16b93845"
+    },
+    {
+      "path": "build-scope-preparation02/original_setup_runner.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "path": "build-scope-preparation02/original_setup_stage.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "path": "build-scope-preparation02/private-build.init.gradle",
+      "bytes": 4824,
+      "sha256": "3d78a3922b0072d8a8ee957f058d30afcbbc1aa48fb3e3ba3dcd88cbf025cdcd"
+    },
+    {
+      "path": "build-scope-preparation02/run_original_macos_build.py",
+      "bytes": 23138,
+      "sha256": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659"
+    },
+    {
+      "path": "build-scope-preparation02/stage_original_macos_build.py",
+      "bytes": 9141,
+      "sha256": "b9d44f257267a5ec0d4864e09af8805b18416b32f5fb2578bc7a661474b6f1c5"
+    },
+    {
+      "path": "build-scope-preparation03/.storage-pin",
+      "bytes": 129,
+      "sha256": "70f655ff106cd15e336dfefe522eeadcdc345eaeb33f5a6ba4397dd765c3ab7b"
+    },
+    {
+      "path": "build-scope-preparation03/BuildFiles.py",
+      "bytes": 6358,
+      "sha256": "70e821a4b7e72ecdb390716d839ed3c617a030c1793e5257ecc80b7fe7f01584"
+    },
+    {
+      "path": "build-scope-preparation03/BuildFiles.py.diff",
+      "bytes": 4318,
+      "sha256": "eb3722afd2645e1ca7ef620e4aa2e254efc6d38a7076611344ace811108b26a4"
+    },
+    {
+      "path": "build-scope-preparation03/BuildLifecycle.py",
+      "bytes": 11174,
+      "sha256": "6fa031a3506025fd9b0165e4e7e8054ffe18014c39101681ea7f62f537bf8b5e"
+    },
+    {
+      "path": "build-scope-preparation03/BuildLifecycle.py.diff",
+      "bytes": 1928,
+      "sha256": "52648ca67dc9d3be8d800cf0d85b74cce3f41f097dd5e15f47e757711a8a2cfd"
+    },
+    {
+      "path": "build-scope-preparation03/CARRIER-FROM-PREP02.diff",
+      "bytes": 903,
+      "sha256": "668139f1061198391cb33c59774226808fd9e77fc95328abb5102db132fbe234"
+    },
+    {
+      "path": "build-scope-preparation03/FINAL-HANDOFF.json",
+      "bytes": 1014,
+      "sha256": "02323b753fc05228d0c601528c78680af60b69f2c15d07b4887d1ffee03cc816"
+    },
+    {
+      "path": "build-scope-preparation03/INPUTS.json",
+      "bytes": 3086,
+      "sha256": "bdb6e82b7403845d052ba4fe9e7c0d2a75c4950edf121f207f5c8fda421a89e8"
+    },
+    {
+      "path": "build-scope-preparation03/NOT-ENTERED-RESOURCE-FIT.json",
+      "bytes": 2329,
+      "sha256": "4e44fe76d8b6f4e21aab5d4a8acf43f07bb8ef57bafe642439942de6d7edf0aa"
+    },
+    {
+      "path": "build-scope-preparation03/NpmProvenance.py",
+      "bytes": 4915,
+      "sha256": "f07a0314f8ee2457a6b50017cf99d22a5081b07aa80cc1b33fcd3453f6638715"
+    },
+    {
+      "path": "build-scope-preparation03/OBSERVER-CONTROLS-RESULT.json",
+      "bytes": 1310,
+      "sha256": "e40582cc1b6d12bffcafb6cdddbf4400e0d578a70835d823a3f1aa66847fa228"
+    },
+    {
+      "path": "build-scope-preparation03/OBSERVER-PREPARATION.json",
+      "bytes": 1281,
+      "sha256": "d2fc5e2c7b78c566bc014fdfb0d7430638fc1f0ba4b7644cdcfadbbe56ff8528"
+    },
+    {
+      "path": "build-scope-preparation03/OMER-PRIVATE-BUILD-SOURCE-REVIEW.json",
+      "bytes": 20271,
+      "sha256": "3b0a3a7ed8e99ba54bab9ab66f95203a233043d7be2192a1ac10bbbcd400fe5c"
+    },
+    {
+      "path": "build-scope-preparation03/ORIGINAL-SOURCE-OBJECTS.json",
+      "bytes": 181918,
+      "sha256": "a52c5713a3fd3fb692111acab1509aab5afaa977c263f7b2a7cb71b1587fa93a"
+    },
+    {
+      "path": "build-scope-preparation03/PAYLOAD-TEMPLATE.json",
+      "bytes": 82108,
+      "sha256": "26de17537f1034ccfe7bfa360abe5cbbebc1f4658ccb7ff4349784e00dccf267"
+    },
+    {
+      "path": "build-scope-preparation03/PREPARED-BUILD-CONTRACT.json",
+      "bytes": 6310,
+      "sha256": "702d1b17355a98933494653dc3b3e886d0d24440719de41f00c737c9cbd0bf97"
+    },
+    {
+      "path": "build-scope-preparation03/RUNNER.diff",
+      "bytes": 8912,
+      "sha256": "8de5c4a621b1ced8fd431f0fdaa529bfc837bc982b3b2059dbf368a6d44c7297"
+    },
+    {
+      "path": "build-scope-preparation03/STAGE-FROM-PREP02.diff",
+      "bytes": 813,
+      "sha256": "a4c81e843816c0019817fda3d355d8787b53757f0ad15358c946ad5e958d3e2d"
+    },
+    {
+      "path": "build-scope-preparation03/STAGE.diff",
+      "bytes": 7584,
+      "sha256": "a25bc14ee33f23a47b44721e5f476316742d4aae8b34a174dcf174eca0eb90b5"
+    },
+    {
+      "path": "build-scope-preparation03/launch_build_via_original_ssh.py",
+      "bytes": 2404,
+      "sha256": "69fe455c1f304e6186a01aa68d3f3fafb4ad959dc5cdde8097d63af3d3ce2010"
+    },
+    {
+      "path": "build-scope-preparation03/original_setup_runner.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "path": "build-scope-preparation03/original_setup_stage.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "path": "build-scope-preparation03/private-build.init.gradle",
+      "bytes": 5095,
+      "sha256": "44d2e19ae219b516464006fc0b53fd377b300cee5f30535ef4d550f583b33c98"
+    },
+    {
+      "path": "build-scope-preparation03/private-build.init.gradle.diff",
+      "bytes": 992,
+      "sha256": "d35fd2e321173020bd141eb255ac577c41a772fa1564ef03af981bfab93bb90e"
+    },
+    {
+      "path": "build-scope-preparation03/run_original_macos_build.py",
+      "bytes": 23138,
+      "sha256": "466e50289e6a951e714030f0d830c3e11dc82756406885f887f8ec95067ec659"
+    },
+    {
+      "path": "build-scope-preparation03/stage_original_macos_build.py",
+      "bytes": 9160,
+      "sha256": "d0b83f6172522767fe662e9b4b65588015ece9509d3001e9e57ecde0fd09612c"
+    },
+    {
+      "path": "build-scope-preparation03/test_npm_provenance.py",
+      "bytes": 3179,
+      "sha256": "d004e499ffe85055a78cedb47ab40fc25628ba63e223e4534f574108228ec731"
+    },
+    {
+      "path": "nucleus-original-plugin/.storage-pin",
+      "bytes": 113,
+      "sha256": "ad0dc401cffaa62d10283ff8e45515db181acf06dcf53fa8a5c8df56c7064ae4"
+    },
+    {
+      "path": "nucleus-original-plugin/BINARY-RECEIPT.json",
+      "bytes": 650,
+      "sha256": "33166f0e6fac1fc09943f164e8bfb6c82142222c9c24127a98eaee72e819ac63"
+    },
+    {
+      "path": "nucleus-original-plugin/ENVIRONMENT-INHERITANCE.json",
+      "bytes": 2284,
+      "sha256": "3f482e5ffaa578597973bac5789ee6c79477c3e4acfa82343172aa5277cefca7"
+    },
+    {
+      "path": "nucleus-original-plugin/Gradle-9.4.0-Exec.html",
+      "bytes": 73614,
+      "sha256": "32bf4e30480e357f2f19b94e255cb236b318e6325fc1a2896a984d73f6775cb0"
+    },
+    {
+      "path": "nucleus-original-plugin/SOURCE-RECEIPT.json",
+      "bytes": 17788,
+      "sha256": "3e58989d9cb6725f5925c0a84342c9e25a49829b7a6bb3d8f3840f440f9edd64"
+    },
+    {
+      "path": "nucleus-original-plugin/configureGraalvmApplication.kt",
+      "bytes": 75284,
+      "sha256": "11f78e31bafc8104f380d2e8f8a6490bae2a1045b7e49daa9dd16fe15d91d4e5"
+    },
+    {
+      "path": "nucleus-original-plugin/plugin-2.0.0-alpha-202606161353-sources.jar",
+      "bytes": 792492,
+      "sha256": "d317ed73657a7cdbbb7aeed6dcd8cd0b2d137eac66700f92287b8c36d0cb9671"
+    },
+    {
+      "path": "nucleus-original-plugin/plugin-2.0.0-alpha-202606161353.jar",
+      "bytes": 1690199,
+      "sha256": "a727b235c22350fe97c2048c8e11d810654408453c0bedb159ff644737111713"
+    },
+    {
+      "path": "nucleus-original-plugin/plugin-2.0.0-alpha-202606161353.pom",
+      "bytes": 1751,
+      "sha256": "47b39e96bd2ad45dea1f85737afffcf5169f0fa1cef3fed751545403d97bf101"
+    },
+    {
+      "path": "preparation01/.storage-pin",
+      "bytes": 133,
+      "sha256": "ebef0081ce42c5740ec31e95b6c2c53f6d4780911714f13896c9a8e7ac700516"
+    },
+    {
+      "path": "preparation01/INDEPENDENT-CLOSURE.diff",
+      "bytes": 3992,
+      "sha256": "29ddd9ca5f78900fd0fe5a60882855f21107388d67cb9ce5176f3aca8e41178c"
+    },
+    {
+      "path": "preparation01/INPUTS.json",
+      "bytes": 320,
+      "sha256": "99dd659591bb9e48146c5e6967c18bdf365bfb2af0610019091181e59ae47b48"
+    },
+    {
+      "path": "preparation01/ORIGINAL-RUNNER.py",
+      "bytes": 22590,
+      "sha256": "7e46ed766e408184afc9b55cbcefa27c7e62f45f5aa2fa1cdb1167af8aebd4d3"
+    },
+    {
+      "path": "preparation01/ORIGINAL-STAGE.py",
+      "bytes": 8674,
+      "sha256": "c858b695c495b9a522ecdfd21a9922a43df04aba9e312c4410975816b4b9cc45"
+    },
+    {
+      "path": "preparation01/PAYLOAD-20261214T204927Z.json",
+      "bytes": 34712,
+      "sha256": "48ddabf0e4af04d2ee6da3e599ecd4f397c55d95eb3cc7539568f9ad5e779a8e"
+    },
+    {
+      "path": "preparation01/PAYLOAD-20261214T210609Z.json",
+      "bytes": 37134,
+      "sha256": "c71b7c20366ce667fd809fb226d025f615d362e9a4c1d490be43c82da5f1f095"
+    },
+    {
+      "path": "preparation01/PREPARED-CONTRACT.json",
+      "bytes": 6054,
+      "sha256": "9a49ae320863afb3b7853f23be9563d2e768cf69d018fa4fa2b19093c3823dfc"
+    },
+    {
+      "path": "preparation01/RUNNER.diff",
+      "bytes": 9443,
+      "sha256": "4f192b5c09c76dabb773ed434966ddf8ceef548a6e50fddbf021715376d18b81"
+    },
+    {
+      "path": "preparation01/SSH-CARRIER-PREPARATION.json",
+      "bytes": 701,
+      "sha256": "48fb4870454d0461233bb8ed60d5eb69727619543cb96e711ff4d5c0edad28f8"
+    },
+    {
+      "path": "preparation01/STAGE.diff",
+      "bytes": 7768,
+      "sha256": "d44b0ddad3f73bf1429d41412e71703fb9a4694922959d5717182e2fe606d160"
+    },
+    {
+      "path": "preparation01/TOOLCHAINS.json",
+      "bytes": 2398,
+      "sha256": "c078528ce8aeb863113d4a99e2cb6bf93b2d5a4be1bb19f6701ca0b6576e5426"
+    },
+    {
+      "path": "preparation01/ToolchainFiles.py",
+      "bytes": 8820,
+      "sha256": "ab141135713fd0750c27b9799544ea3bc0e7c749d074e89bb4a196b2a9ed5851"
+    },
+    {
+      "path": "preparation01/independent_setup_closure.py",
+      "bytes": 3291,
+      "sha256": "e35f2abf084bd1b140b67e6c0ce44bdd5cfbe365bcf3a0d156853d5a26c299dc"
+    },
+    {
+      "path": "preparation01/launch_setup_via_original_ssh.py",
+      "bytes": 2354,
+      "sha256": "8b0d176b383412d1d41ccfda2f16881694c5d3103620734bb0788e60b982f000"
+    },
+    {
+      "path": "preparation01/run_toolchain_setup.py",
+      "bytes": 23857,
+      "sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da"
+    },
+    {
+      "path": "preparation01/stage_toolchain_setup.py",
+      "bytes": 8736,
+      "sha256": "a4a1a15582e50cbf362d18a03fc73585ef8976fa8447574b9cdb3250637bc79b"
+    },
+    {
+      "path": "FINAL-SOURCE-MANIFEST-02.json",
+      "bytes": 17962,
+      "sha256": "8159ee67579f1a809f678d78631be0a3dee9b91d430bd7e5a932d89e31383a4a"
+    }
+  ]
+}
