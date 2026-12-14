@@ -19,3 +19,7 @@ This is a carrier repair, not an Actions product fix or an acceptance PASS. Pyth
 Original bounds remain 1 GiB aggregate owned RSS, 512 MiB NEW, 600 seconds from staging through independent closure; compile 75 seconds and each selected case 25 seconds. Original no-compiler gate, OS 2.5 GiB RAM / 7 GiB disk, oldOTZ 6 GiB disk and UNKNOWN 0.5 GiB RAM / 8 MiB disk remain, plus real current peer forecasts.
 
 Historical 14/14, ActionCore52 and resolver10 are not replayed. App/native/physical/signing/TestFlight acceptance is outside this scope.
+
+## Diagnostic continuation
+
+The failed original attempt is closed. [CONTINUATION.md](CONTINUATION.md) preserves the exact diagnostic proposal and current foreign-scope blocker. No additional selector or compiler was dispatched.
