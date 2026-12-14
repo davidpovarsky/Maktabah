@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_a237b9478d1a",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797207154.4269211,
+    "started_at": "2026-12-14T00:12:34.703713+00:00",
+    "finished_at": "2026-12-14T00:12:41.613216+00:00",
+    "duration_s": 6.91,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 135,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fafea15dc72245a2a7b7dde2be84eaca/script.py\", line 4, in probe\n    try:output,error=observer.communicate(timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,comm=']' timed out after 2 seconds\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fafea15dc72245a2a7b7dde2be84eaca/script.py\", line 8, in probe\n    try:observer.communicate(timeout=1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,comm=']' timed out after 1 seconds\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fafea15dc72245a2a7b7dde2be84eaca/script.py\", line 37, in <module>\n    ps=probe(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,lstart=,comm='],2)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fafea15dc72245a2a7b7dde2be84eaca/script.py\", line 9, in probe\n    except subprocess.TimeoutExpired as exc:raise RuntimeError('owned_probe_could_not_be_reaped:'+str(observer.pid)) from exc\nRuntimeError: owned_probe_could_not_be_reaped:1874"
+  }
+}
+

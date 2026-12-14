@@ -1,0 +1,34 @@
+--- prior_runner.py
++++ owned_namespace_runner.py
+@@ -2,7 +2,7 @@
+ root = pathlib.Path(sys.argv[1]).resolve()
+ admission = json.loads((root / "ADMISSION.json").read_text())
+ assert admission["agent_id"] == "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
+-assert root.name == "otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont01"
++assert root.name == "otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont02"
+ deadline = admission["deadline_epoch"]
+ terminal_reserve_seconds = 15
+ work_deadline = deadline - terminal_reserve_seconds
+@@ -266,7 +266,21 @@
+     write_result()
+     return rec
+ try:
+-    assert not admission["private_preferences_before"], "Entry must not adopt an existing synthetic preferences namespace"
++    reviewed_preferences = admission['reviewed_prior_preferences']
++    assert len(reviewed_preferences) == 15
++    assert len(admission['private_preferences_before']) == 15
++    assert set(admission['private_preferences_before']) == {row['path'] for row in reviewed_preferences}
++    assert admission['prior_preferences_ownership_review']['closure_sha256'] == 'cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1'
++    assert admission['prior_preferences_ownership_review']['result_sha256'] == 'aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19'
++    for row in reviewed_preferences:
++        path = pathlib.Path(row['path'])
++        info = path.lstat()
++        assert path.is_file() and not path.is_symlink() and info.st_uid == row['uid'] == 501
++        assert info.st_dev == row['device'] and info.st_ino == row['inode']
++        raw = path.read_bytes()
++        assert len(raw) == row['bytes'] == 42
++        assert hashlib.sha256(raw).hexdigest() == row['sha256'] == '9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1'
++    assert {row["path"] for row in private_preferences()} == {row["path"] for row in reviewed_preferences}, "Unknown namespace entry before candidate execution"
+     result["runner_capacity"]=capacity()
+     if time.time()>=work_deadline:raise RuntimeError("whole_deadline_expired")
+     compilers=[r for r in process_rows() if pathlib.Path(r["comm"]).name in {"swiftc","swift-frontend","swift-driver","xcodebuild","clang","clang++"}]

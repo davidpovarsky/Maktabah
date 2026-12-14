@@ -1,0 +1,260 @@
+{
+  "owner_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "operator_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "verifier_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1",
+  "independent_verification_utc": "2026-12-14T00:40:23.283815+00:00",
+  "controller_sha256": "311e533f6f938c4292ec43c5b6d0d317f99ad84636a0d6c85af7091a02a3b8ab",
+  "admission_sha256": "f4cf72ba5f94cd7933ecd425a2c7439ab1069bcef64ea47be2b141bd2be30cac",
+  "result_sha256": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19",
+  "actual_status": "REFUSED_OR_ABORTED",
+  "component_execution_status": "REFUSED_OR_ABORTED",
+  "variants": {
+    "baseline": {
+      "cases": 17,
+      "assertions": 112,
+      "passed": 6,
+      "failed": 11,
+      "producer_pid": 42186,
+      "restart_pid": 42202,
+      "combined_run_elapsed_seconds": 3.999012499999999
+    }
+  },
+  "source_input_readback": [
+    {
+      "path": "SQLiteDatabase.swift",
+      "bytes": 30263,
+      "expected_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "admission_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "terminal_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "observed_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "expected_git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+      "observed_git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+      "exact": true
+    },
+    {
+      "path": "SyncPendingStore.swift",
+      "bytes": 3534,
+      "expected_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "admission_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "terminal_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "observed_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "expected_git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8",
+      "observed_git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8",
+      "exact": true
+    },
+    {
+      "path": "ReadingEntry.swift",
+      "bytes": 1340,
+      "expected_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "admission_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "terminal_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "observed_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "expected_git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54",
+      "observed_git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54",
+      "exact": true
+    },
+    {
+      "path": "Array+Chunked.swift",
+      "bytes": 324,
+      "expected_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "admission_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "terminal_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "observed_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "expected_git_blob": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "observed_git_blob": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "exact": true
+    },
+    {
+      "path": "HistoryProduct_baseline.txt",
+      "bytes": 14158,
+      "expected_sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "admission_sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "terminal_sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "observed_sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "expected_git_blob": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "observed_git_blob": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "exact": true
+    },
+    {
+      "path": "HistoryProduct_candidate.txt",
+      "bytes": 16229,
+      "expected_sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "admission_sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "terminal_sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "observed_sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "expected_git_blob": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a",
+      "observed_git_blob": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a",
+      "exact": true
+    },
+    {
+      "path": "HistoryDatabaseManager_baseline.swift",
+      "bytes": 14446,
+      "expected_sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "admission_sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "terminal_sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "observed_sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "expected_git_blob": "64f5c6bb920e492e336b8600b18a6ffb87b2d447",
+      "observed_git_blob": "64f5c6bb920e492e336b8600b18a6ffb87b2d447",
+      "exact": true
+    },
+    {
+      "path": "HistoryDatabaseManager_candidate.swift",
+      "bytes": 16517,
+      "expected_sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "admission_sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "terminal_sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "observed_sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "expected_git_blob": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2",
+      "observed_git_blob": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2",
+      "exact": true
+    },
+    {
+      "path": "FixturePorts.swift",
+      "bytes": 4955,
+      "expected_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "admission_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "terminal_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "observed_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "expected_git_blob": "3198a0487c928f938ec22678e781558f9352e52b",
+      "observed_git_blob": "3198a0487c928f938ec22678e781558f9352e52b",
+      "exact": true
+    },
+    {
+      "path": "Driver.swift",
+      "bytes": 27688,
+      "expected_sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "admission_sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "terminal_sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "observed_sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "expected_git_blob": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1",
+      "observed_git_blob": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1",
+      "exact": true
+    }
+  ],
+  "all_ten_inputs_exact": true,
+  "controller_pid": 41890,
+  "known_pid_birth_count": 22,
+  "known_phase_group_count": 20,
+  "process_observations": [
+    {
+      "utc": "2026-12-14T00:40:22.986076+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T00:40:23.282829+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    }
+  ],
+  "allocation_before_receipt": {
+    "workspace_allocated_bytes": 38096896,
+    "private_preferences_allocated_bytes": 61440,
+    "actual_allocated_bytes": 38158336,
+    "private_preferences": [
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.B73808F6-5DB7-484E-B1E1-1ADCC7F4476B.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6BE1724A-437B-4998-B5B6-C6885EE57216.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.28B17316-1A03-41DB-A616-1E173E8FD837.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.8D36E855-6AEC-45F7-A058-C9A03FEC485F.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.2EC960EE-4479-4F23-8873-984506CDFDFF.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.E4C8CC78-4A5D-4965-B944-0174441CD0A0.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.AA6A90C9-C0EC-4C30-B59E-085C36EF540C.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.65E232AA-9150-40F3-98B3-694AB19436F3.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6603EF34-0E26-43AA-8291-53F0D0D1913A.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3D2729FC-C3E9-4BE8-8023-55BAED52A279.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C376154C-8E4A-466A-9194-970B76E3DE96.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6068C81C-68A5-4019-A117-7BDE8BB6CB13.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3F4045E4-1898-4F17-8C88-8278998E7ABF.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.1569301D-7F54-4B7D-A861-671ACE61F58F.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      },
+      {
+        "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C9ADE0DF-AF2F-4B64-89D4-CDAC58B7B8A0.plist",
+        "bytes": 42,
+        "allocated_bytes": 4096,
+        "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1"
+      }
+    ]
+  },
+  "allocation_allowances_retained_bytes": 2097152,
+  "budgeted_new_before_receipt_bytes": 40255488,
+  "physical_process_closure_proven": true,
+  "own_future_ram_bytes": 0,
+  "own_future_new_bytes": 0,
+  "foreign_resources_released": false,
+  "fixture_runs_started_by_verifier": 0,
+  "qualification": "Independent process/input/evidence closure only, not physical-device or native UI acceptance. Controller PID checked absent conservatively without a saved birth stamp; observed child identities include births. Synthetic private Foundation preferences are only read and retained, never synchronized or removed here. Resource admission is not inferred from functional tests."
+}

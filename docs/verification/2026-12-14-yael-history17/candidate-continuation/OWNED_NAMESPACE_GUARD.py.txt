@@ -1,0 +1,26 @@
+# Explicit ownership-review branch for this closed predecessor only. Unknown,
+# changed, replaced or nonempty preferences still refuse before allocation.
+prior_scope = pathlib.Path('/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1')
+scope_closure_bytes = (prior_scope/'INDEPENDENT_CLOSURE.json').read_bytes()
+scope_result_bytes = (prior_scope/'RESULT.json').read_bytes()
+assert hashlib.sha256(scope_closure_bytes).hexdigest() == 'cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1'
+assert hashlib.sha256(scope_result_bytes).hexdigest() == 'aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19'
+closed_scope = json.loads(scope_closure_bytes)
+assert closed_scope['physical_process_closure_proven'] is True
+expected_preferences = {v['path']:v for v in closed_scope['allocation_before_receipt']['private_preferences']}
+expected_identities = {v['path']:v for v in json.loads(scope_result_bytes)['private_preferences_retained']}
+assert len(expected_preferences) == 15 and set(expected_preferences) == set(expected_identities)
+assert len(preferences_before) == 15 and set(preferences_before) == set(expected_preferences), 'Unknown or missing prior preference identity'
+reviewed_prior_preferences = []
+for name in preferences_before:
+    path = pathlib.Path(name)
+    info = path.lstat()
+    prior = expected_preferences[name]
+    identity = expected_identities[name]
+    assert path.is_file() and not path.is_symlink() and info.st_uid == 501
+    assert info.st_dev == identity['device'] and info.st_ino == identity['inode']
+    data = path.read_bytes()
+    assert len(data) == prior['bytes'] == 42
+    digest = hashlib.sha256(data).hexdigest()
+    assert digest == prior['sha256'] == '9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1'
+    reviewed_prior_preferences.append({'path':name,'bytes':42,'sha256':digest,'uid':501,'device':info.st_dev,'inode':info.st_ino})

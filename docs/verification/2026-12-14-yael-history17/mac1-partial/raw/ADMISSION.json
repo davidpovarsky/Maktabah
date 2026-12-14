@@ -1,0 +1,140 @@
+{
+  "agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "entry_utc": "2026-12-14T00:38:05.255621+00:00",
+  "deadline_epoch": 1797208805.2556212,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 50,
+    "estimated_available_ram": 8589934592,
+    "required_ram": 8589934592,
+    "disk_free": 18019053568,
+    "required_disk": 15166603264,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "f63536e4d3e58704626b5f9d6294ef3b27f45ada",
+  "integrated_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "sqlite": {
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "pending": {
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob_sha": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "reading": {
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "chunked": {
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob_sha": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "history_product_baseline": {
+      "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "git_blob_sha": "9a81ee066a5776861bc8e8adef6279c37d638516"
+    },
+    "history_product_candidate": {
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob_sha": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    "history_baseline": {
+      "sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "git_blob_sha": "64f5c6bb920e492e336b8600b18a6ffb87b2d447"
+    },
+    "history_candidate": {
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob_sha": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    "ports": {
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob_sha": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "driver": {
+      "sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "git_blob_sha": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1"
+    }
+  },
+  "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Yael V4 operator and owner for original History migration component; no app/simulator/release",
+  "operator_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "operator_run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "grant_ref": "DEVELOPMENT-ONLY-V4; Ariel root conv-d6a5d86b81754bb3adec6ba9b7762ceb technical grants for exact Mac1 host/path successor and one History17 run; BIND1221450350307015 / ACK1221450350896305; source-based 8GiB RAM/14.125GiB NEW cofit approved 2026-12-14, no release.",
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Original unchanged History17 OS reserves; 2.5GiB RAM /7GiB disk"
+      },
+      {
+        "owner": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Original unchanged History17 own512MiB/128MiB/120s; actual Yael V4 Mac1 grant"
+      },
+      {
+        "owner": "mac1-offload-pid52927-birth-Sun-Dec13-21:39:41-2026",
+        "ram_bytes": 1073741824,
+        "disk_bytes": 3221225472,
+        "source_ref": "Source163242c99a9697279a0a054b8261ebd091190aaaac8d3295832445f2a62527d7; frozen descending DU queue; serial current source896284KiB, archive~533MiB,200MiB parts; source archive deleted before uploads; one joinedrestore+onepart. Current conservative1GiB RAM/3GiB incremental disk forecast, not enforcedcap. Exact source/receipts retained."
+      },
+      {
+        "owner": "niv-amit-resume-38775",
+        "ram_bytes": 4294967296,
+        "disk_bytes": 4294967296,
+        "source_ref": "Original completed forecast4GiB/4GiB retained conservatively for resumed unchangedproducttree7da89f2; resume scriptb9d1372aca23cf664bbba5fdf2dba74d04dbf8031aa2a91f607595afec7eaa31 uses same original runner. Not an enforced cap onresume. PID38775 absent at00:37:27 but no owner release inferred; no unknown successor admitted."
+      }
+    ],
+    "source_readback_utc": "2026-12-14T00:37:27.996685+00:00"
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [
+    {
+      "pid": 52927,
+      "ppid": 52919,
+      "pgid": 52911,
+      "rss": 39534592,
+      "started": "Sun Dec 13 21:39:41 2026",
+      "comm": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "controller_sha256": "311e533f6f938c4292ec43c5b6d0d317f99ad84636a0d6c85af7091a02a3b8ab",
+  "source_files": {
+    "SQLiteDatabase.swift": "sqlite",
+    "SyncPendingStore.swift": "pending",
+    "ReadingEntry.swift": "reading",
+    "Array+Chunked.swift": "chunked",
+    "HistoryProduct_baseline.txt": "history_product_baseline",
+    "HistoryProduct_candidate.txt": "history_product_candidate",
+    "HistoryDatabaseManager_baseline.swift": "history_baseline",
+    "HistoryDatabaseManager_candidate.swift": "history_candidate",
+    "FixturePorts.swift": "ports",
+    "Driver.swift": "driver"
+  },
+  "private_preferences_before": [],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.avner.history-migration.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "producer_case_count": 16,
+  "producer_assertions": 108,
+  "restart_case_count": 1,
+  "restart_assertions": 4,
+  "combined_cases_per_variant": 17,
+  "combined_assertions_per_variant": 112,
+  "run_budget_contract": "Producer plus post-exit restart combined within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Root/directory/file blocks with device/inode deduplication, private preferences actual files,1MiB preference temporary-file allowance and1MiB RESULT write reserve, all inside128MiB. Runtime subtracts only observed owned allocations from own future forecast; OS and foreign forecasts unchanged."
+}

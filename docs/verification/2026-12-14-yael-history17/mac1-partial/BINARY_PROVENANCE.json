@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-14T00:42:45.534342+00:00",
+  "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1",
+  "files": {
+    "ADMISSION.json": {
+      "sha256": "f4cf72ba5f94cd7933ecd425a2c7439ab1069bcef64ea47be2b141bd2be30cac",
+      "bytes": 7156,
+      "uid": 501,
+      "mode": "0o600",
+      "modified_utc": "2026-12-14T00:38:05.305805+00:00"
+    },
+    "RESULT.json": {
+      "sha256": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19",
+      "bytes": 26334,
+      "uid": 501,
+      "mode": "0o600",
+      "modified_utc": "2026-12-14T00:38:50.511670+00:00"
+    },
+    "INDEPENDENT_CLOSURE.json": {
+      "sha256": "cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1",
+      "bytes": 12801,
+      "uid": 501,
+      "mode": "0o644",
+      "modified_utc": "2026-12-14T00:40:23.301035+00:00"
+    },
+    "candidate-migration": {
+      "sha256": "87faf45fdd1f1fe18907b91d90f3816d851a8d5c1c7acfe4aa6637ecca49c184",
+      "bytes": 615536,
+      "uid": 501,
+      "mode": "0o700",
+      "modified_utc": "2026-12-14T00:38:49.361451+00:00"
+    },
+    "candidate-compile.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "uid": 501,
+      "mode": "0o600",
+      "modified_utc": "2026-12-14T00:38:35.814335+00:00"
+    },
+    "candidate-compile.stderr.log": {
+      "sha256": "9b59c1b68cccb42925200b4aaa6723e558130c895dda7dbbd6c4be689fc01a97",
+      "bytes": 611,
+      "uid": 501,
+      "mode": "0o600",
+      "modified_utc": "2026-12-14T00:38:43.884262+00:00"
+    }
+  }
+}

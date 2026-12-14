@@ -1,0 +1,7 @@
+HistoryDatabaseManager_baseline.swift:31:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'DispatchSpecificKey<Bool>', consider removing it
+ 29 | 
+ 30 |     // Initialized once; Dispatch only compares this immutable key identity.
+ 31 |     nonisolated(unsafe) private let writeQueueKey = DispatchSpecificKey<Bool>()
+    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'DispatchSpecificKey<Bool>', consider removing it
+ 32 |     private let writeQueue = DispatchQueue(label: "org.maktabah.history.writeQueue", qos: .utility)
+ 33 | 

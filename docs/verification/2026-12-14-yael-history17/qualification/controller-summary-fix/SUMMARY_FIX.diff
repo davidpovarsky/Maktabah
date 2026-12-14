@@ -1,0 +1,28 @@
+--- executed-controller9b6d20c7.py
++++ summary-fix-NOT-RUN.py
+@@ -296,11 +296,11 @@
+     unjoined=[r for r in compilers if (r["pid"],r["started"],r["comm"]) not in joined and r["pid"] not in descendants]
+     if unjoined:raise RuntimeError("unidentified_foreign_compiler_requires_join:"+json.dumps(unjoined))
+     result["foreign_compiler_join_at_start"]=compilers
+-    prior=admission["continuation_provenance"]
+-    assert hashlib.sha256((root/"candidate-migration").read_bytes()).hexdigest()==prior["files"]["candidate-migration"]["sha256"]
+-    result["retained_candidate_binary_sha256"]=prior["files"]["candidate-migration"]["sha256"]
+-    result["prior_result_sha256"]=prior["files"]["RESULT.json"]["sha256"]
+-    result["prior_baseline"]=prior["baseline"]
++    continuation_provenance=admission["continuation_provenance"]
++    assert hashlib.sha256((root/"candidate-migration").read_bytes()).hexdigest()==continuation_provenance["files"]["candidate-migration"]["sha256"]
++    result["retained_candidate_binary_sha256"]=continuation_provenance["files"]["candidate-migration"]["sha256"]
++    result["prior_result_sha256"]=continuation_provenance["files"]["RESULT.json"]["sha256"]
++    result["prior_baseline"]=continuation_provenance["baseline"]
+     result["continuation_scope"]="Only missing original candidate producer and actual post-exit restart; prior baseline and compiles are referenced, never rerun or reclassified."
+     for label in ["candidate"]:
+         group_start=time.monotonic()
+@@ -331,7 +331,7 @@
+         if time.monotonic()-group_start>5: raise RuntimeError("combined_producer_restart_5s_budget_exceeded")
+         result.setdefault("variants",{})[label]={"cases":value["caseCount"]+reopened["caseCount"],"assertions":value["assertions"]+reopened["assertions"],"passed":value["passed"]+reopened["passed"],"failed":value["failed"]+reopened["failed"],"producer_pid":producer["pid"],"restart_pid":restart["pid"],"combined_run_elapsed_seconds":time.monotonic()-group_start}
+     else:
+-        b=prior["baseline"];c=result["variants"]["candidate"]
++        b=continuation_provenance["baseline"];c=result["variants"]["candidate"]
+         result["status"]="CANDIDATE17_PASS_PRIOR_BASELINE_RED" if b["failed"]>0 and c["failed"]==0 and b["cases"]==c["cases"]==17 and b["assertions"]==c["assertions"]==112 else "RESULT_REQUIRES_REVIEW"
+ 
+ except BaseException as exc:

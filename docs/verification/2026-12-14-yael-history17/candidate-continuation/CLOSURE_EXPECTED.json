@@ -1,0 +1,66 @@
+{
+  "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont01",
+  "owner_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "operator_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "controller_sha256": "d9fbac19f87e644588bf51f79138e4aa43560d800645a359fee21174113d76cc",
+  "stage_sha256": "689b8f7b3b319f1ff5c63704d28e5c4f9aaba6d05bf73c5ec8fc78f33415680d",
+  "expected_files": {
+    "SQLiteDatabase.swift": {
+      "input_key": "sqlite",
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "SyncPendingStore.swift": {
+      "input_key": "pending",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob_sha": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "ReadingEntry.swift": {
+      "input_key": "reading",
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "Array+Chunked.swift": {
+      "input_key": "chunked",
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob_sha": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "HistoryProduct_baseline.txt": {
+      "input_key": "history_product_baseline",
+      "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "git_blob_sha": "9a81ee066a5776861bc8e8adef6279c37d638516"
+    },
+    "HistoryProduct_candidate.txt": {
+      "input_key": "history_product_candidate",
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob_sha": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    "HistoryDatabaseManager_baseline.swift": {
+      "input_key": "history_baseline",
+      "sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "git_blob_sha": "64f5c6bb920e492e336b8600b18a6ffb87b2d447"
+    },
+    "HistoryDatabaseManager_candidate.swift": {
+      "input_key": "history_candidate",
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob_sha": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    "FixturePorts.swift": {
+      "input_key": "ports",
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob_sha": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "Driver.swift": {
+      "input_key": "driver",
+      "sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "git_blob_sha": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1"
+    }
+  },
+  "prepared_at_utc": "2026-12-14T00:09:07.441291+00:00",
+  "status": "PREPARED_NOT_RUN_NO_GRANT",
+  "compiled_candidate": {
+    "sha256": "87faf45fdd1f1fe18907b91d90f3816d851a8d5c1c7acfe4aa6637ecca49c184",
+    "bytes": 615536
+  },
+  "prior_result_sha256": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19"
+}
