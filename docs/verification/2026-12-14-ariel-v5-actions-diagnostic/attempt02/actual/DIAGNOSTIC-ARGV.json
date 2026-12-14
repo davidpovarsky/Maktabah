@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/lldb",
+    "--batch",
+    "--no-lldbinit",
+    "--no-use-colors",
+    "--one-line-before-file",
+    "settings set target.disable-aslr false",
+    "--one-line-on-crash",
+    "thread backtrace all",
+    "--one-line-on-crash",
+    "process kill",
+    "--one-line",
+    "run",
+    "--",
+    "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/CancellationControls",
+    "snapshot-package",
+    "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02/cases/snapshot-package/store",
+    "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/fixtures",
+    "49845"
+  ],
+  "HQ_EVENTS": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02/cases/snapshot-package/events",
+  "no_attach": true,
+  "no_permission_changes": true,
+  "selector_invocations": 1
+}

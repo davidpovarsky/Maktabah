@@ -1,0 +1,73 @@
+{
+  "source_only": true,
+  "diagnostic_not_acceptance": true,
+  "all_custodian_methods_byte_exact": true,
+  "method_count": 19,
+  "method_names": [
+    "__init__",
+    "alarm",
+    "remaining",
+    "rows",
+    "owned",
+    "allocated",
+    "sample",
+    "digest",
+    "write_json",
+    "write_metadata",
+    "command",
+    "capacity",
+    "git",
+    "validate_source",
+    "validate_zip",
+    "prepare",
+    "execute_original",
+    "stop_owned",
+    "finish"
+  ],
+  "candidate_sha256": "8f125031dd82c8ab1c511a5d79046f1c332acc818ece49fdf6d017210c2c6298",
+  "original_sha256": "d52b2dca9343a4c1d73e2dc652870320341c91d9d5b1249913540b075566566e",
+  "global_rebindings": [
+    [
+      "AGENT = \"agent-fdf37b4d838c4488840bf300ee76892b\"",
+      "AGENT = \"agent-6027374d897d47c5aa75e0999c9d0177\""
+    ],
+    [
+      "RUN = \"chat-3fb9057b5620473aa780e0eeabf27546\"",
+      "RUN = \"chat-de7e89c35f414928b66b2dee8887caaf\""
+    ],
+    [
+      "CONVERSATION = \"conv-d6a5d86b81754bb3adec6ba9b7762ceb\"",
+      "CONVERSATION = \"conv-7f1757a35c5a4a8eb58c62eff20d30ae\""
+    ],
+    [
+      "OPERATOR_AGENT = \"agent-fdf37b4d838c4488840bf300ee76892b\"",
+      "OPERATOR_AGENT = \"agent-6027374d897d47c5aa75e0999c9d0177\""
+    ],
+    [
+      "OPERATOR_RUN = \"chat-3fb9057b5620473aa780e0eeabf27546\"",
+      "OPERATOR_RUN = \"chat-de7e89c35f414928b66b2dee8887caaf\""
+    ],
+    [
+      "ROOT_NAME = \"otz-noam-actions5-d6a5d86b-attempt01\"",
+      "ROOT_NAME = \"otz-ariel-v5-actions-diagnostic-7f1757a3-attempt01\""
+    ],
+    [
+      "CURRENT_REFERENCE = \"ab9cd74cd4d4fc37e4333110427c751adf93c022\"",
+      "CURRENT_REFERENCE = \"0ed410dc59bab1499a376f963c4ed5f94e92c408\""
+    ],
+    [
+      "SELECTORS = [\"snapshot-package\", \"snapshot-work\", \"successor-work\", \"latecancel-package\", \"latecancel-work\"]",
+      "SELECTORS = [\"snapshot-package\"]"
+    ],
+    [
+      "WHOLE_SECONDS = 600",
+      "WHOLE_SECONDS = 120"
+    ]
+  ],
+  "status": "PREPARED_NOT_DISPATCHED",
+  "finite_RAM": 1073741824,
+  "finite_NEW": 536870912,
+  "whole_seconds": 120,
+  "independent_review": "Noam found HTTP-thread drain gap in first adapter; exact original handlers now tracked before start and joined within12s and existing whole deadline.",
+  "http_closure_required": true
+}

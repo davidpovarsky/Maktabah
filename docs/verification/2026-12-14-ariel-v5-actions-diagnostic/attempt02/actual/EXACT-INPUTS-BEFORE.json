@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/CancellationControls",
+      "bytes": 919896,
+      "sha256": "276d7f7e13c2fbe1760f1aa9c8636f754b4a965e86c4dee121a09074ee9424e1"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/modules/libZIPFoundation.dylib",
+      "bytes": 520344,
+      "sha256": "c85af8f3fd56277a9387e20c9141dd416ed1da78d9a26468ac4a9b623b086a0a"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/modules/libMaktabahBackgroundCore.dylib",
+      "bytes": 143792,
+      "sha256": "b81e72ef9dd6732e5078460adc1540f8700aaf06b601b9ec4b1f7b3c74f4b498"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/run_controls_rebound.py",
+      "bytes": 21604,
+      "sha256": "15ac6fe9de9f44ee9a6b2976cce438102859fb72dffb756418fff793b5216805"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/fixtures/new-ExistingWork.zip",
+      "bytes": 187,
+      "sha256": "0d97066b03b52bfe80f95361e25efb33e1202b20d1c7f3a57e2687c98fdcc56a"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/fixtures/new-NewWork.zip",
+      "bytes": 172,
+      "sha256": "f97f34ecff9cb000b5f3b108756d85f41172cba64199ab5eb0bea457520c9401"
+    },
+    {
+      "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/fixtures/old-ExistingWork.zip",
+      "bytes": 187,
+      "sha256": "626589df82f7a6046c6ec2b06f4e5690f480acb2a61883c8d35a3d2f3e8f7780"
+    }
+  ],
+  "lldb_sha256": "5e6e3e58b72965d939d0712282f691f2c08e95b79f0785d754166053676d0226"
+}

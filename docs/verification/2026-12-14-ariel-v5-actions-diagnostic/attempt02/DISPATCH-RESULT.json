@@ -1,0 +1,7 @@
+{
+  "rc": 0,
+  "out": "{\"status\": \"STAGED_REAL_CONTROLLER\", \"root\": \"/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02\", \"pid\": 70682, \"birth\": \"Mon Dec 14 18:35:46 2026\", \"entry_epoch\": 1797269746.950379, \"deadline_epoch\": 1797269866.950379}\n{\"status\": \"DIAGNOSTIC_CAPTURED\", \"utc\": \"2026-12-14T17:35:51.779038+00:00\", \"result_sha256\": \"beffcf1511adb2e662241fbddc86a3c6982e19ec8f1df12a8df9a88ddd6d44d9\", \"independent_closure\": \"REQUIRED_AFTER_EXIT\"}\n",
+  "err": "",
+  "seconds": 6.634134769439697,
+  "controller_sha256": "859c9339385d6ff1141b1108622890b899525bb82af8a7ab2b3c33a1813cc6f3"
+}

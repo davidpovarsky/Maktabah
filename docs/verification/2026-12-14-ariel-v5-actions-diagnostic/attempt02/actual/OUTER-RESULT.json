@@ -1,0 +1,525 @@
+{
+  "schema": "otzaria.actions-startup-diagnostic/1",
+  "owner": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "run": "chat-de7e89c35f414928b66b2dee8887caaf",
+  "conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "operator_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_run_id": "chat-de7e89c35f414928b66b2dee8887caaf",
+  "operator_conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "source_revision": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+  "current_reference": "0ed410dc59bab1499a376f963c4ed5f94e92c408",
+  "controller_pid": 70682,
+  "controller_entry_utc": "2026-12-14T17:35:47.051212+00:00",
+  "admission_entry_epoch": 1797269746.950379,
+  "deadline_epoch": 1797269866.950379,
+  "status": "DIAGNOSTIC_CAPTURED",
+  "selectors": [
+    "snapshot-package"
+  ],
+  "phases": [
+    {
+      "label": "pressure",
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:47.051793+00:00",
+      "timeout_seconds": 5,
+      "pid": 70691,
+      "pgid": 70691,
+      "returncode": 0,
+      "seconds": 0.20673616699999997,
+      "finished_utc": "2026-12-14T17:35:47.260677+00:00",
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "memory",
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:47.359305+00:00",
+      "timeout_seconds": 5,
+      "pid": 70695,
+      "pgid": 70695,
+      "returncode": 0,
+      "seconds": 0.21459541699999996,
+      "finished_utc": "2026-12-14T17:35:47.576095+00:00",
+      "stdout_sha256": "866e1f51db0225e2acb9dc9261414d66a617450cc1abebc158a188bebe2ff1b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ram-total",
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:47.689758+00:00",
+      "timeout_seconds": 5,
+      "pid": 70699,
+      "pgid": 70699,
+      "returncode": 0,
+      "seconds": 0.22529699999999997,
+      "finished_utc": "2026-12-14T17:35:47.917541+00:00",
+      "stdout_sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "vm-stat",
+      "argv": [
+        "/usr/bin/vm_stat"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:48.014697+00:00",
+      "timeout_seconds": 5,
+      "pid": 70707,
+      "pgid": 70707,
+      "returncode": 0,
+      "seconds": 0.20597370800000014,
+      "finished_utc": "2026-12-14T17:35:48.222721+00:00",
+      "stdout_sha256": "513419b0ca6598a3e90525a8d73b02365bd819dd81987fa6f9bdbe5facd6aca9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "hostname",
+      "argv": [
+        "/bin/hostname"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:48.410129+00:00",
+      "timeout_seconds": 5,
+      "pid": 70713,
+      "pgid": 70713,
+      "returncode": 0,
+      "seconds": 0.2068967909999999,
+      "finished_utc": "2026-12-14T17:35:48.619030+00:00",
+      "stdout_sha256": "86d7944c7967e879a307c4724f4c6205ab039199fd5cdcd112a42d32def6a449",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "one-startup-diagnostic",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/lldb",
+        "--batch",
+        "--no-lldbinit",
+        "--no-use-colors",
+        "--one-line-before-file",
+        "settings set target.disable-aslr false",
+        "--one-line-on-crash",
+        "thread backtrace all",
+        "--one-line-on-crash",
+        "process kill",
+        "--one-line",
+        "run",
+        "--",
+        "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/CancellationControls",
+        "snapshot-package",
+        "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02/cases/snapshot-package/store",
+        "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/fixtures",
+        "49845"
+      ],
+      "cwd": "/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt02",
+      "started_utc": "2026-12-14T17:35:48.822775+00:00",
+      "timeout_seconds": 25,
+      "pid": 70718,
+      "pgid": 70718,
+      "returncode": 0,
+      "seconds": 2.245777792,
+      "finished_utc": "2026-12-14T17:35:51.070833+00:00",
+      "stdout_sha256": "bef09365b4857429dfae24cec192295078e2af2d9a5bb7795f6d161244906d93",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "samples": 22,
+  "observed_peak_aggregate_rss_bytes": 1046298624,
+  "maximum_new_allocated_bytes": 172032,
+  "budget_rss_bytes": 1073741824,
+  "budget_new_bytes": 536870912,
+  "terminal_headroom_inside_new_budget_bytes": 12582912,
+  "scope": "one exact original snapshot-package under LLDB; diagnostic only",
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "resource_enforcement": "sampled recursive descendants plus continuously witnessed PG membership and PID/birth identities",
+  "entry_accounting": "full own + full current foreign + OS",
+  "runtime_accounting": "own remaining=max(0,budget-currently-counted own); full foreign + OS remain",
+  "behavioral_acceptance": "NOT_CLAIMED",
+  "original_five": "NOT_REPLAYED",
+  "compile": "NOT_RUN",
+  "entry_capacity": {
+    "utc": "2026-12-14T17:35:48.409600+00:00",
+    "entry_full_own": true,
+    "pressure": 1,
+    "memory_free_percent": 52,
+    "available_ram_estimate_bytes": 8933531975,
+    "reclaimable_ram_bytes": 4915593216,
+    "disk_free_bytes": 29888073728,
+    "required_ram_bytes": 4429185024,
+    "required_disk_bytes": 14508097536,
+    "own_rss_already_counted_bytes": 30294016,
+    "own_allocated_already_counted_bytes": 86016,
+    "own_remaining_ram_bytes": 1073741824,
+    "own_remaining_new_bytes": 536870912
+  },
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "original_http_segments_exact": true,
+  "diagnostic_started_utc": "2026-12-14T17:35:48.807863+00:00",
+  "http_handler_closure": {
+    "count": 4,
+    "remaining": [],
+    "accept_thread_alive": false,
+    "observed_at": "2026-12-14T17:35:51.329062+00:00"
+  },
+  "http_requests": 4,
+  "http_errors": [],
+  "original_inputs_unchanged_after": true,
+  "acceptance_qualification": "Debugger may alter timing. No product PASS or five-case acceptance.",
+  "closure1": {
+    "utc": "2026-12-14T17:35:51.511540+00:00",
+    "remaining": []
+  },
+  "closure2": {
+    "utc": "2026-12-14T17:35:51.596791+00:00",
+    "remaining": []
+  },
+  "resource_status": "SAMPLED_WITHIN_OWN_ENVELOPE",
+  "allocated_before_terminal_receipt_bytes": 172032,
+  "seen_identities": [
+    {
+      "pid": 70682,
+      "ppid": 70680,
+      "pgid": 70682,
+      "rss": 21053440,
+      "birth": "Mon Dec 14 18:35:46 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 70691,
+      "ppid": 70682,
+      "pgid": 70691,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "<defunct>"
+    },
+    {
+      "pid": 70695,
+      "ppid": 70682,
+      "pgid": 70695,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "<defunct>"
+    },
+    {
+      "pid": 70699,
+      "ppid": 70682,
+      "pgid": 70699,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "<defunct>"
+    },
+    {
+      "pid": 70707,
+      "ppid": 70682,
+      "pgid": 70707,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "<defunct>"
+    },
+    {
+      "pid": 70713,
+      "ppid": 70682,
+      "pgid": 70713,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "<defunct>"
+    },
+    {
+      "pid": 70718,
+      "ppid": 70682,
+      "pgid": 70718,
+      "rss": 557056,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/lldb"
+    },
+    {
+      "pid": 70744,
+      "ppid": 70718,
+      "pgid": 70718,
+      "rss": 2834432,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "(zsh)"
+    },
+    {
+      "pid": 70745,
+      "ppid": 70744,
+      "pgid": 70718,
+      "rss": 0,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "(bash)"
+    },
+    {
+      "pid": 70752,
+      "ppid": 70753,
+      "pgid": 70752,
+      "rss": 1949696,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/original-evidence/CancellationControls"
+    },
+    {
+      "pid": 70753,
+      "ppid": 70718,
+      "pgid": 70753,
+      "rss": 14663680,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Resources/debugserver"
+    }
+  ],
+  "reaped_probe_identities": [
+    {
+      "pid": 70692,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70694,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70696,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70698,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70700,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70706,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:47 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70708,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70710,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70712,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70714,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70715,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70716,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70719,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:48 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70727,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:49 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70728,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2654208,
+      "birth": "Mon Dec 14 18:35:49 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70741,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2654208,
+      "birth": "Mon Dec 14 18:35:49 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70742,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:49 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70749,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70755,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70757,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70759,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:50 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70760,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70761,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70762,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70763,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70764,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70765,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2637824,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 70766,
+      "ppid": 70682,
+      "pgid": 70682,
+      "rss": 2621440,
+      "birth": "Mon Dec 14 18:35:51 2026",
+      "comm": "/bin/ps"
+    }
+  ],
+  "remaining_known_groups": {},
+  "known_process_groups": [
+    70691,
+    70695,
+    70699,
+    70707,
+    70713,
+    70718,
+    70752,
+    70753
+  ],
+  "counted_external_original_paths": [],
+  "completed_utc": "2026-12-14T17:35:51.779038+00:00",
+  "whole_seconds_from_stage": 4.828665256500244,
+  "independent_controller_closure": "REQUIRED_AFTER_EXIT"
+}

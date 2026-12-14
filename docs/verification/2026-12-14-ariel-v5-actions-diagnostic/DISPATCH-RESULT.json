@@ -1,0 +1,6 @@
+{
+  "returncode": 1,
+  "stdout": "{\"status\": \"STAGED_REAL_CONTROLLER\", \"root\": \"/Users/m1/builds/otz-ariel-v5-actions-diagnostic-7f1757a3-attempt01\", \"pid\": 69503, \"birth\": \"Mon Dec 14 18:30:51 2026\", \"entry_epoch\": 1797269451.848344, \"deadline_epoch\": 1797269571.848344}\n{\"status\": \"REFUSED_OR_ABORTED\", \"utc\": \"2026-12-14T17:30:52.746323+00:00\", \"result_sha256\": \"a160a38ad9e3101ea06011b2929464efa788a4ffc0580e7582b3b4ca7ab35daf\", \"independent_closure\": \"REQUIRED_AFTER_EXIT\"}\n",
+  "stderr": "",
+  "seconds": 2.613926410675049
+}
