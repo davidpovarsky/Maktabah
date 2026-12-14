@@ -1,0 +1,134 @@
+{
+  "head": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "run": {
+    "id": 49381300104,
+    "run_attempt": 2,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "updated_at": "2026-12-14T20:36:53Z",
+    "html_url": "https://github.com/davidpovarsky/Zayit/actions/runs/49381300104"
+  },
+  "artifacts": [
+    {
+      "id": 16807496458,
+      "name": "coverage-reports",
+      "bytes": 2805495,
+      "digest": "sha256:b5795c77b2a04771c0772f1d5b2f81e60b2c0b92643506979eb09d65ae08d477",
+      "created_at": "2026-12-14T20:36:48Z",
+      "head_sha": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+    },
+    {
+      "id": 16806332564,
+      "name": "test-reports",
+      "bytes": 305342,
+      "digest": "sha256:b5182cfc842353cb1b7217f286560e62ad0e300707b52a9955f7c4f9398826de",
+      "created_at": "2026-12-14T20:36:43Z",
+      "head_sha": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+    },
+    {
+      "id": 16806155207,
+      "name": "linux-deb-amd64",
+      "bytes": 87380906,
+      "digest": "sha256:988fb62a5df23ddcd4c134819c729bffde606ebddefd96faf4de18631810bb16",
+      "created_at": "2026-12-14T20:20:35Z",
+      "head_sha": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+    },
+    {
+      "id": 16805766474,
+      "name": "windows-exe-arm64",
+      "bytes": 101396635,
+      "digest": "sha256:bd1ebf944e5cfd3ce26b762c60c2cd5ca8d3bc6694f2634bc2f469775f964a01",
+      "created_at": "2026-12-14T20:27:29Z",
+      "head_sha": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+    },
+    {
+      "id": 16804028182,
+      "name": "windows-exe-amd64",
+      "bytes": 73127988,
+      "digest": "sha256:d9de11bd4c87aa18b5aa5a4ff866bf54923ffd77d46644840b67139d8652265d",
+      "created_at": "2026-12-14T20:20:15Z",
+      "head_sha": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d"
+    }
+  ],
+  "scope": "Requested rerun of failed test job only. Initial failure and later availability observations preserved; macOS hosted cancellation remains separate.",
+  "dependency_availability_readback": "GITLINKS 160000 commit dea83b3ded9cd75648f3fc7c400b7ffce88dfaea\tSeforimAcronymizer\n160000 commit 1e503013039fe96e21b122aa7930a1a5a7d0b1f5\tSeforimLibrary\n\nARTIFACTS [\n  {\n    \"url\": \"https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom\",\n    \"status\": 200,\n    \"final_url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom\",\n    \"bytes\": 2299,\n    \"sha256\": \"4d5256d3e4844e656b0ca405f6350d6f21795c24375b3452526c5467dd99b5a2\",\n    \"date\": \"Mon, 14 Dec 2026 20:17:29 GMT\",\n    \"content_type\": \"text/xml\"\n  },\n  {\n    \"url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom\",\n    \"status\": 200,\n    \"final_url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.pom\",\n    \"bytes\": 2299,\n    \"sha256\": \"4d5256d3e4844e656b0ca405f6350d6f21795c24375b3452526c5467dd99b5a2\",\n    \"date\": \"Mon, 14 Dec 2026 20:17:29 GMT\",\n    \"content_type\": \"text/xml\"\n  },\n  {\n    \"url\": \"https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.3.0/kotlin-gradle-plugins-bom-2.3.0.pom\",\n    \"status\": 200,\n    \"final_url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.3.0/kotlin-gradle-plugins-bom-2.3.0.pom\",\n    \"bytes\": 4588,\n    \"sha256\": \"7186092a69f3688432c5c0acb90b4a671fd8ee800d84fe584fae8fd533babf8a\",\n    \"date\": \"Mon, 14 Dec 2026 20:17:29 GMT\",\n    \"content_type\": \"text/xml\"\n  },\n  {\n    \"url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.3.0/kotlin-gradle-plugin-api-2.3.0.pom\",\n    \"status\": 200,\n    \"final_url\": \"https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.3.0/kotlin-gradle-plugin-api-2.3.0.pom\",\n    \"bytes\": 6405,\n    \"sha256\": \"19e4f0abfb5cbf011d2593f565157c8ebf4592f3008614ba2edb048a7851175d\",\n    \"date\": \"Mon, 14 Dec 2026 20:17:29 GMT\",\n    \"content_type\": \"text/xml\"\n  }\n]",
+  "failed_job_log_custody": {
+    "uncompressed_bytes": 144041,
+    "sha256": "472c5f4a09e252aa8ef37d02b1df781fc8e39e3fd5e6bb8258803b15391e3627",
+    "gzip_sha256": "8e206fc2188e25dcfff33f69a5e574f68339767da5818777b486dcbb448497ed"
+  },
+  "passed_retry_job_log_custody": {
+    "uncompressed_bytes": 177320,
+    "sha256": "ec5e32055634b08f44698ea6a256b3614542b5d50378d5748322c14033b076e7",
+    "gzip_sha256": "cbd1628ee96e0b3c750dc6caced03e62719b59313e6dbb24f7861752271ed462"
+  },
+  "jobs": [
+    {
+      "id": 151995898333,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151995902176,
+      "name": "build (windows-latest, amd64, :SeforimApp:packageGraalvmNsis, true, x86_64-pc-windows-msvc)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151995902298,
+      "name": "build (macos-26, arm64, :SeforimApp:packageGraalvmDmg, true)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151995902943,
+      "name": "website",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151995973925,
+      "name": "lint",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151995995382,
+      "name": "build (windows-11-arm, arm64, :SeforimApp:createReleaseDistributable :SeforimApp:packageReleaseNs...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    },
+    {
+      "id": 151996019980,
+      "name": "build (ubuntu-latest, amd64, :SeforimApp:packageGraalvmDeb, true)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49381300104
+    }
+  ],
+  "test_report_totals": {
+    "tests": 1023,
+    "failures": 0,
+    "skipped": 48
+  },
+  "test_report_executed_passed": 975,
+  "initial_test_job": {
+    "id": 151980382240,
+    "name": "test",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 49381300104
+  },
+  "actual_scope_notes": [
+    "Only the failed JVM test job was explicitly rerun. Other latest-attempt entries may be carried results.",
+    "The original macOS attempt was cancelled before a hosted runner was acquired; latest carried annotations do not establish execution.",
+    "Artifact digests and original report totals were verified. Installer artifacts were not installed or published."
+  ]
+}

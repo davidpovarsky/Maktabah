@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T21:17:30.960139+00:00",
+  "kind": "Draft report accuracy correction before publication",
+  "reviewer": "Maya",
+  "changed_claims": [
+    "EffectiveUID501/console503 in both routes; difference is launchctl manager0/System versus501/Background",
+    "Attachments Coordinator compilation is macOS; iOS-only caller source review only",
+    "SavedResults fixes mutation-cache refresh as well as applied-query debounce behavior"
+  ],
+  "source": "docs/verification/2026-12-14-noam-v5-actions5/HANDOFF.md",
+  "prior_published_root_actions_documents": "No same UID misstatement found in63 files at8498cd66",
+  "raw_evidence_modified": false,
+  "runtime_results_changed": false,
+  "resulting_readme_sha256": "2f492b10aa1f11864c2746bb7cd0f7e9974da4f1d08b8196c158848f94355c53"
+}

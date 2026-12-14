@@ -1,0 +1,211 @@
+{
+  "identity": {
+    "reviewer": "Omer",
+    "agent_id": "agent-26eb42eaf81c44739e2c70ec8cf8e218",
+    "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae"
+  },
+  "scope": "Read-only source review of :SeforimApp:packageGraalvmDmg. No Gradle/build/signing/installation/product edits.",
+  "zayit": {
+    "revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+    "current_head_matched": true,
+    "build_file": "SeforimApp/build.gradle.kts",
+    "build_file_sha256": "440a1a7fe2703bddec1b182db47c82a7a416b2b436007b105deca3b3e23065ff",
+    "versions_sha256": "2f4ef3b1f250e91d8d27fccf3bd1a481ce0f8b86692bad20d3010e539a043869",
+    "settings_sha256": "596f307608e13df91793f6a59431d333adcf8b241b560a95414952b8111671fc"
+  },
+  "plugin": {
+    "id": "dev.nucleusframework",
+    "version": "2.0.0-alpha-202606161353",
+    "marker_sha256": "4d667c0e223c29da22a436510dbc030c3dd0c9aafe96c86a538f5c46a6d27495",
+    "resolved_module": "dev.nucleusframework:plugin:2.0.0-alpha-202606161353",
+    "pom_sha256": "47b39e96bd2ad45dea1f85737afffcf5169f0fa1cef3fed751545403d97bf101",
+    "sources_bytes": 792492,
+    "sources_sha256": "d317ed73657a7cdbbb7aeed6dcd8cd0b2d137eac66700f92287b8c36d0cb9671",
+    "sources_url": "https://plugins.gradle.org/m2/dev/nucleusframework/plugin/2.0.0-alpha-202606161353/plugin-2.0.0-alpha-202606161353-sources.jar",
+    "official_redirect": "https://plugins-artifacts.gradle.org/dev.nucleusframework/plugin/2.0.0-alpha-202606161353/d317ed73657a7cdbbb7aeed6dcd8cd0b2d137eac66700f92287b8c36d0cb9671/plugin-2.0.0-alpha-202606161353-sources.jar",
+    "action_pin_is_not_plugin_source_pin": "789704a9b63c5b2a0ff4d6e1cd85711ab2e4286b"
+  },
+  "conclusion": "With the reviewed Zayit DSL and absent signing/publishing overrides, packageGraalvmDmg packages locally and performs built-in ad-hoc signing. It is not a no-codesign task. The Gradle task does not depend on notarizeGraalvmDmg; Developer ID signing and publishing remain conditional.",
+  "task_graph": [
+    {
+      "from": "packageGraalvmDmg",
+      "to": "packageGraalvmNative",
+      "source": "configureGraalvmApplication.kt",
+      "lines": [
+        1558,
+        1636
+      ],
+      "kind": "dependsOn"
+    },
+    {
+      "from": "packageGraalvmNative",
+      "to": "codesignGraalvmDylibs",
+      "source": "configureGraalvmApplication.kt",
+      "lines": [
+        1011,
+        1020,
+        1252,
+        1271
+      ],
+      "kind": "dependsOn; explicit ad-hoc --sign -"
+    },
+    {
+      "from": "packageGraalvmNative",
+      "to": "codesignGraalvmBundle",
+      "source": "configureGraalvmApplication.kt",
+      "lines": [
+        1240,
+        1271
+      ],
+      "kind": "dependsOn; explicit ad-hoc --deep --sign -"
+    },
+    {
+      "from": "packageGraalvmDmg action",
+      "to": "task-private app image signing then electron-builder",
+      "source": "AbstractElectronBuilderPackageTask.kt",
+      "lines": [
+        209,
+        303,
+        668,
+        710
+      ],
+      "kind": "ensureMacAdHocSigning; Developer ID iff configured"
+    },
+    {
+      "from": "notarizeGraalvmDmg",
+      "to": "packageGraalvmDmg",
+      "source": "configureGraalvmApplication.kt",
+      "lines": [
+        1638,
+        1647
+      ],
+      "kind": "separate task dependsOn package; inverse dependency absent"
+    }
+  ],
+  "defaults_and_overrides": [
+    {
+      "setting": "macOS.signing.sign",
+      "default": false,
+      "property": "compose.desktop.mac.sign",
+      "condition": "ProviderFactory.gradleProperty; exact literal true activates configured signer."
+    },
+    {
+      "setting": "Developer ID identity",
+      "property": "compose.desktop.mac.signing.identity",
+      "related": [
+        "compose.desktop.mac.signing.keychain",
+        "compose.desktop.mac.signing.prefix"
+      ],
+      "behavior": "MacSignerImpl finds certificate and signs with timestamp/hardened runtime only if sign=true; NoCertificateSigner has no certificate settings."
+    },
+    {
+      "setting": "macOS.dmg.sign",
+      "default": false,
+      "behavior": "ElectronBuilder config writes dmg.sign=false from reviewed DSL."
+    },
+    {
+      "setting": "ElectronBuilder Mac certificate auto-discovery",
+      "effective": "CSC_IDENTITY_AUTO_DISCOVERY=false",
+      "behavior": "Plugin sets this environment override on macOS; with signing disabled config includes identity:null, hardenedRuntime:false, gatekeeperAssess:false."
+    },
+    {
+      "setting": "publishMode",
+      "default": "never",
+      "precedence": [
+        "NUCLEUS_PUBLISH_MODE environment variable",
+        "compose.electronBuilder.publishMode Gradle property",
+        "DSL PublishMode.Never"
+      ],
+      "behavior": "Zayit enables GitHub provider metadata but does not override default publish mode. ToolManager passes explicit --publish <resolved-mode>."
+    },
+    {
+      "setting": "Gradle notarization",
+      "behavior": "Only separate notarize task. Credentials gate recognizes complete Apple ID/password/team, keychain profile, or complete API key/id/issuer. Other aggregate packaging tasks can include notarize tasks; this conclusion concerns exact requested GraalvmDmg task."
+    }
+  ],
+  "source_paths": [
+    {
+      "path": "dev/nucleusframework/desktop/application/dsl/MacOSNotarizationSettings.kt",
+      "bytes": 3739,
+      "sha256": "206984caf307672ccd0fd5012dcb64ce5a81e1208b4ce831ca3af9dca573a0b7"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/dsl/MacOSSigningSettings.kt",
+      "bytes": 1681,
+      "sha256": "f18651d9c4df964170f04345112b7e068cb892df5ee69edab8fd2b766b784ffa"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/MacSigner.kt",
+      "bytes": 5896,
+      "sha256": "c12f89c3bf56c8bfa560eea2e0f1d4033260cc7f88928bd37bec2a57f4d96e6c"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/MacSigningHelper.kt",
+      "bytes": 1450,
+      "sha256": "b1e2a3876de259dcf03a0d60e6c844972a090cf058dc916ebde3fdbe8d03558d"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/tasks/AbstractNativeMacApplicationPackageAppDirTask.kt",
+      "bytes": 5777,
+      "sha256": "6e68edc90fd3c701cf6fa554468338e6a4614bcf0092b7766151cf60334c0bbd"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/tasks/AbstractNativeMacApplicationPackageDmgTask.kt",
+      "bytes": 13343,
+      "sha256": "6b85d9cb68afa0e862b2b08c0b8e110f5de99d9fd962ad48b9685450fab876e8"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/tasks/AbstractNativeMacApplicationPackageTask.kt",
+      "bytes": 1650,
+      "sha256": "9034102cd5ac41ecec7b4ad0bc89493ea8dc6b51b425870d00f600e674a117e2"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/NucleusProjectProperties.kt",
+      "sha256": "137380e6f130b484e026487e3c6d2a2e8669b4e89b294471f0b637c58f73b9d4"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/configureGraalvmApplication.kt",
+      "sha256": "11f78e31bafc8104f380d2e8f8a6490bae2a1045b7e49daa9dd16fe15d91d4e5"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/electronbuilder/ElectronBuilderConfigGenerator.kt",
+      "sha256": "fd35c9c807f88207e01dc8e52bae8c3d48d697bbabb9c7ac171fbfbe75eb09f3"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/tasks/AbstractElectronBuilderPackageTask.kt",
+      "sha256": "bccb10ac709571b1a98751587ddd89fa5498e17f724f2e72cc956b7fa86f4d3b"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/dsl/TargetFormat.kt",
+      "sha256": "fb70b9c1e991644e6d29dcb436946c731d2ef627505ee9ffa4e15c737cccb1e8"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/internal/electronbuilder/ElectronBuilderToolManager.kt",
+      "sha256": "93e968898701dbd83e9956df93f31ebcf386b60334baf5f6b73165d2f04e0f98"
+    },
+    {
+      "path": "dev/nucleusframework/internal/utils/providerUtils.kt",
+      "sha256": "da9a11e941fad28cd253cf53e641e406eebe29305911492923dc7090bddb5cdd"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/dsl/DmgSettings.kt",
+      "sha256": "a4bd0a337cb596e7b7c532f9925277fdf79d887ee7b57e790f3a3d72e5fd05e9"
+    },
+    {
+      "path": "dev/nucleusframework/desktop/application/dsl/PublishSettings.kt",
+      "sha256": "597ee4fdec9a5629f9ea503cefd1be50f6100bc999b2b1ab45155d3b1d890f35"
+    }
+  ],
+  "source_reference_check": {
+    "all_kotlin_members_scanned": true,
+    "finalizedBy_hits": 0,
+    "receipt_sha256": "6df711c37ebad477c3d93fc5c16a053d9082b24a63b7508c77da63caf8dd815d"
+  },
+  "runtime_limits": [
+    "Actual host/Gradle/initialization-script/environment values were not inspected by this review; Noam separately owns those checks.",
+    "Zayit pluginManagement places mavenLocal before the plugin portal. Future execution must retain actual resolved module provenance; this report describes the exact published artifact whose bytes were read.",
+    "ElectronBuilderToolManager invokes npx --yes electron-builder with no package version. The future npm binary/transitive implementation is not pinned by this Nucleus version or this review. No independent assertion about its eventual runtime is made.",
+    "No Developer ID, notarization, upload, certificate access, build task or application was executed during this review."
+  ],
+  "recorded_at": "2026-12-14T20:58:52.570171+00:00"
+}

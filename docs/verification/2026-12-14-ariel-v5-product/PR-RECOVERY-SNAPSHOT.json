@@ -1,0 +1,110 @@
+[
+  {
+    "number": 138,
+    "head": "2967e776b7f5843110169d3c7b70e0da08fadc68",
+    "base": "otz/testflight-candidate-be762f5c",
+    "base_sha": "d6de9d1925533d11f1415f16d62af4cf42889778",
+    "title": "Core Reader recovery, identity/favorites fixes, and live study capture",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "merge": "80584669684fd8f8dd98fecdfcd2c2aa9777216d",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/138"
+  },
+  {
+    "number": 139,
+    "head": "e86aa4502de6db68c064c6abe5ad2a9d449d062e",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "c02b16f3a19feb6ddb34e33805ccd6e5a871f026",
+    "title": "Restore original Zayit schema 3 source for isolated Apple acceptance",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "5f910b2261e1f96b389d51c5e7038eec3d0b954e",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/139"
+  },
+  {
+    "number": 140,
+    "head": "f82a30e182bd86ff0c851a0ce1d8be62decf6494",
+    "base": "otz/testflight-8a6813be-20261211",
+    "base_sha": "a367cbc450d6b0e9f3f3861fd13ac8b7ed01202b",
+    "title": "[P0] Reader edge-to-edge: reveal the original native system tabs on demand",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "merge": "615fdf9ca1644e9e9a95e16e359cdd8d52c7f12e",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/140"
+  },
+  {
+    "number": 141,
+    "head": "b053bbc211158ebaff963226feca827ad0de8cf5",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "bdda7d47260908c708649731849a050ed89734cc",
+    "title": "Fix read-only SQLite WAL visibility",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "5305efcdda686ca16e78642c73f0e724a7929fb3",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/141"
+  },
+  {
+    "number": 142,
+    "head": "ce43429796227c55f89872beaf90964b3406afca",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+    "title": "Retire MiniApps menus with their original scene and window",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "ce43429796227c55f89872beaf90964b3406afca",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/142"
+  },
+  {
+    "number": 143,
+    "head": "30fb10d1532f962a766b2ae496d9b627cab55356",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+    "title": "feat(study): map original reader source and bridge CommunicationKit",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "505b452c01a3953888507dd65cc582b19e8640d2",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/143"
+  },
+  {
+    "number": 144,
+    "head": "127dafd7a2e0b29ce04f06d826ef92dede431297",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+    "title": "History: keep rows, pending sync and order on one connection",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "127dafd7a2e0b29ce04f06d826ef92dede431297",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/144"
+  },
+  {
+    "number": 145,
+    "head": "d156becd7b1be1148d9a5b80a80712c35e1d3dfa",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+    "title": "Preserve Actions5 V4 carrier repair and closed runtime failure evidence",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "merge": "e64dcad48919f3a3f8e9512f5e74e7d0ec7c679c",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/145"
+  },
+  {
+    "number": 146,
+    "head": "12b668206b111c1698357a556f28748c650428c4",
+    "base": "otz/ariel-core-v2-1e6cdadf-20261213",
+    "base_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+    "title": "fix: refresh saved-results search after tree changes",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "merge": "12b668206b111c1698357a556f28748c650428c4",
+    "url": "https://github.com/davidpovarsky/Maktabah/pull/146"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-14T21:20:12.206361+00:00",
+  "reviewed_report_sha256": "2f492b10aa1f11864c2746bb7cd0f7e9974da4f1d08b8196c158848f94355c53",
+  "published_report_sha256": "aa89fbef6c685e9f4e8d0481e2b774ccf980f4ce3c6bc5c0ad343331b867f13a",
+  "change": "Remove exactly one extra newline at EOF in root-authored report. Appending one newline reproduces Maya-reviewed report byte-for-byte. No source/controller/raw evidence changes.",
+  "original_staged_check": "One new blank line at README EOF; commit/push had not run."
+}

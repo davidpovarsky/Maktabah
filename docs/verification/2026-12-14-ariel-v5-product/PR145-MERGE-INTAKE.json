@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-14T21:14:21.022134+00:00",
+  "operation": "ordinary-history-preserving-development-merge",
+  "before_head": "2967e776b7f5843110169d3c7b70e0da08fadc68",
+  "pr145_head": "d156becd7b1be1148d9a5b80a80712c35e1d3dfa",
+  "merged_head": "8498cd660c43a934fd75d4791cdb6cc8a5015cb5",
+  "parents": [
+    "2967e776b7f5843110169d3c7b70e0da08fadc68",
+    "d156becd7b1be1148d9a5b80a80712c35e1d3dfa"
+  ],
+  "source_tree_unchanged": "9533ce72c4b03c690499d804261f50b167eb85a5",
+  "added_evidence_files": 71,
+  "all_pr145_added_blobs_exact": true,
+  "historical_result": "FAIL0/5 retained; separate V5 success5/5 not relabeled",
+  "independent_qualifier_sha256": "c076540e2213f4cfc3bdb6e10685319ab94058d67dd2efa93204ed2458ab3633",
+  "original_diff_check": {
+    "exit": 2,
+    "stdout": "docs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:32: trailing whitespace.\n+ \ndocs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:58: trailing whitespace.\n+ \ndocs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:59: trailing whitespace.\n+ \n",
+    "excluding_original_patch_exit": 0
+  },
+  "before_remote": {
+    "refs/heads/otz/ariel-core-v2-1e6cdadf-20261213": "2967e776b7f5843110169d3c7b70e0da08fadc68",
+    "refs/heads/otz/ariel-v5-product-7f1757a3": "2967e776b7f5843110169d3c7b70e0da08fadc68"
+  },
+  "after_remote": {
+    "refs/heads/otz/ariel-core-v2-1e6cdadf-20261213": "8498cd660c43a934fd75d4791cdb6cc8a5015cb5",
+    "refs/heads/otz/ariel-v5-product-7f1757a3": "8498cd660c43a934fd75d4791cdb6cc8a5015cb5"
+  },
+  "push_stdout": "",
+  "push_stderr": "To https://github.com/davidpovarsky/Maktabah.git\n   2967e776b..8498cd660  8498cd660c43a934fd75d4791cdb6cc8a5015cb5 -> otz/ariel-core-v2-1e6cdadf-20261213\n   2967e776b..8498cd660  8498cd660c43a934fd75d4791cdb6cc8a5015cb5 -> otz/ariel-v5-product-7f1757a3\n",
+  "native_tests_run": false,
+  "release_branch_changed": false
+}

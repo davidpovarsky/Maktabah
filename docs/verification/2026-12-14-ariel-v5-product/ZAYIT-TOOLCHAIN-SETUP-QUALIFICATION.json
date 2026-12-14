@@ -1,0 +1,195 @@
+{
+  "at": "2026-12-14T21:19:48.648522+00:00",
+  "scope": "Exact private upstream JBR/Node/NIK setup and version checks only; no Gradle, application compilation, signing, installation or release",
+  "source_head": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+  "raw_packet": {
+    "path": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/attempt02-ssh-success/RAW-PACKET.json.gz",
+    "bytes": 35595,
+    "sha256": "442ccaa19dc9fdf57f2261a93ce38457920927dd79c673266866c21c23431aaf",
+    "verified_files": 37
+  },
+  "original_result_sha256": "958a31e94dd1ac156f2cc9d1886156221a09f626b38600fcdc6638314590c7cb",
+  "entry_utc": "2026-12-14T21:06:22.514728+00:00",
+  "completed_utc": "2026-12-14T21:06:49.706420+00:00",
+  "status": "TOOLCHAINS_PREPARED",
+  "product_build": "NOT_ENTERED",
+  "phases": [
+    {
+      "name": "jbr-download",
+      "returncode": 0,
+      "elapsed_seconds": 4.236988042,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0b8055b29ef07537165e32b3c6593434ff15c42f79a93b2c93bca8dcf8dae1e0"
+    },
+    {
+      "name": "jbr-extract",
+      "returncode": 0,
+      "elapsed_seconds": 1.59467025,
+      "stdout_sha256": "f9097bda63192e43b6392aabfa81a73758c81a8da828fe148ec890dc80e52214",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node-download",
+      "returncode": 0,
+      "elapsed_seconds": 0.24516762499999967,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ee5eaaa1d3a3647846d5fb87fec22448f01640e3bc6c0904ecc9e442df35c7ab"
+    },
+    {
+      "name": "node-extract",
+      "returncode": 0,
+      "elapsed_seconds": 1.5288668329999995,
+      "stdout_sha256": "c4d4b26176998e37a04e9b050682fbdce8da22a49fd4ae5f9b7e795e051fb8e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "nik-download",
+      "returncode": 0,
+      "elapsed_seconds": 10.518113000000001,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6d450d59193cca0fc29db002036848c66b95e204f0db0c1e4d2d21bf3c7b7dd0"
+    },
+    {
+      "name": "nik-extract",
+      "returncode": 0,
+      "elapsed_seconds": 2.365921958999998,
+      "stdout_sha256": "866cbe43ab120c2956183391b2856c6ac47300701c4fdd173e7526036d7ac8d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "jbr-architecture",
+      "returncode": 0,
+      "elapsed_seconds": 0.20244958299999993,
+      "stdout_sha256": "643cc5d2dac8a288bdceeae0d8057fecf55ce5eb10dd5ea30d2d48cc957c662b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node-architecture",
+      "returncode": 0,
+      "elapsed_seconds": 0.1994724579999989,
+      "stdout_sha256": "643cc5d2dac8a288bdceeae0d8057fecf55ce5eb10dd5ea30d2d48cc957c662b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "nik-architecture",
+      "returncode": 0,
+      "elapsed_seconds": 0.20041133299999814,
+      "stdout_sha256": "643cc5d2dac8a288bdceeae0d8057fecf55ce5eb10dd5ea30d2d48cc957c662b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "jbr-version",
+      "returncode": 0,
+      "elapsed_seconds": 0.6540640000000018,
+      "stdout_sha256": "2c1768f279a4cf85ec0a0ac643c5e0c837d14dde2f5058f066f5d5dde5026ed6",
+      "stderr_sha256": "fe39c4b5f64661b53db7ed1f9fee7622655805deb22f5f335d5a019c38e5d17c"
+    },
+    {
+      "name": "node-version",
+      "returncode": 0,
+      "elapsed_seconds": 1.0135651249999995,
+      "stdout_sha256": "4057c539e8b54b7ea49b65711a75488a959ea9c6979c6254e3ba9868b69fa928",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "nik-java-version",
+      "returncode": 0,
+      "elapsed_seconds": 1.9701442500000006,
+      "stdout_sha256": "642273c2d2653e1aaa57e9a0e7d1ca3b3ec296dcb224019d30541b4475bba6a9",
+      "stderr_sha256": "fe39c4b5f64661b53db7ed1f9fee7622655805deb22f5f335d5a019c38e5d17c"
+    },
+    {
+      "name": "nik-native-image-version",
+      "returncode": 0,
+      "elapsed_seconds": 0.21087229100000116,
+      "stdout_sha256": "838a404e03ad308b1f7ca30541c0f39e291b62aa401ee6945a3c2a8544abfbb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sampled_peak_rss_bytes": 51019776,
+  "rss_measurement_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "maximum_budgeted_new_bytes": 1844617216,
+  "actual_workspace_allocated_bytes": 1842520064,
+  "original_limits": {
+    "rss_bytes": 1073741824,
+    "new_bytes": 4294967296,
+    "whole_seconds": 900
+  },
+  "toolchains": {
+    "jbr": {
+      "key": "jbr",
+      "source_revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "official_archive_digest": "d74b9f054d045441cdcce1a7c0f46ea176e25dbd17e0b049f377b749130bb0533878c0338e6fd4db65b32cc8d341614c528d1018ed4b0ac99c8928a524fe7bf4",
+      "official_hash_algorithm": "sha512",
+      "archive_sha256": "aa2efbea23979e6a72f187772eb0c4afbe01b2868a8dc2ff6c8d62f1f60d5d12",
+      "archive_bytes": 240991894,
+      "original_archive_retained": true,
+      "unpacked_file_bytes": 332047180,
+      "member_count": 574,
+      "original_top_level": "jbrsdk-25.0.2-osx-aarch64-b329.66",
+      "tool_home": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/jbr/jbrsdk-25.0.2-osx-aarch64-b329.66/Contents/Home",
+      "primary_executable": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/jbr/jbrsdk-25.0.2-osx-aarch64-b329.66/Contents/Home/bin/java",
+      "primary_executable_sha256": "cb22d9b33ddb48c599d123ff708fbe5f2e46ebc9d75d303b0756c47be74ccb74",
+      "release_sha256": "3ca5429d8174838b02b470ca693c030e4b430e4d8a92574ccde7e39f914a4249",
+      "scope": "Private exact original upstream archive extraction only; no global installation, shell-profile or Xcode selection change"
+    },
+    "node": {
+      "key": "node",
+      "source_revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "official_archive_digest": "fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6",
+      "official_hash_algorithm": "sha256",
+      "archive_sha256": "fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6",
+      "archive_bytes": 53173205,
+      "original_archive_retained": true,
+      "unpacked_file_bytes": 197820627,
+      "member_count": 5889,
+      "original_top_level": "node-v24.23.0-darwin-arm64",
+      "tool_home": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/node/node-v24.23.0-darwin-arm64",
+      "primary_executable": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/node/node-v24.23.0-darwin-arm64/bin/node",
+      "primary_executable_sha256": "894ae01870116658d6b7e55b0af48100b27f2929cd42a9da3b75be23efa7197e",
+      "release_sha256": null,
+      "scope": "Private exact original upstream archive extraction only; no global installation, shell-profile or Xcode selection change"
+    },
+    "nik": {
+      "key": "nik",
+      "source_revision": "6f82546ad71828c91cb900f7fb3ef7fd416a7e3d",
+      "official_archive_digest": "8efa31fa67930ede711f120844cae34cb6feeaa7af6e57746d3a506a28bd48cd",
+      "official_hash_algorithm": "sha256",
+      "archive_sha256": "8efa31fa67930ede711f120844cae34cb6feeaa7af6e57746d3a506a28bd48cd",
+      "archive_bytes": 330237679,
+      "original_archive_retained": true,
+      "unpacked_file_bytes": 656475565,
+      "member_count": 692,
+      "original_top_level": "bellsoft-liberica-vm-openjdk25-25.0.4",
+      "tool_home": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/nik/bellsoft-liberica-vm-openjdk25-25.0.4/Contents/Home",
+      "primary_executable": "/Users/m1/builds/zayit-noam-v5-macos-6f82546a-7f1757a3-toolchains01/toolchains/nik/bellsoft-liberica-vm-openjdk25-25.0.4/Contents/Home/bin/java",
+      "primary_executable_sha256": "afb3f6a22441413bb9036760b368fb2d938820f762508180c6b3274fd27e8960",
+      "release_sha256": "4e2cdd595a5b911f2b64e55483645aa9814e32a8ea12eb9ce3971b055b987970",
+      "scope": "Private exact original upstream archive extraction only; no global installation, shell-profile or Xcode selection change"
+    }
+  },
+  "versions": {
+    "jbr-architecture.stdout.log": "Mach-O 64-bit executable arm64\n",
+    "jbr-version.stdout.log": "openjdk 25.0.2 2026-01-20\nOpenJDK Runtime Environment JBR-25.0.2+10-329.66-nomod (build 25.0.2+10-b329.66)\nOpenJDK 64-Bit Server VM JBR-25.0.2+10-329.66-nomod (build 25.0.2+10-b329.66, mixed mode, sharing)\n",
+    "nik-architecture.stdout.log": "Mach-O 64-bit executable arm64\n",
+    "nik-java-version.stdout.log": "openjdk 25.0.4 2026-07-21 LTS\nOpenJDK Runtime Environment Liberica-NIK-25.0.4-1 (build 25.0.4+10-LTS)\nOpenJDK 64-Bit Server VM Liberica-NIK-25.0.4-1 (build 25.0.4+10-LTS, mixed mode, sharing)\n",
+    "nik-native-image-version.stdout.log": "native-image 25.0.4 2026-07-21\nGraalVM Runtime Environment Liberica-NIK-25.0.4-1 (build 25.0.4+10-LTS)\nSubstrate VM Liberica-NIK-25.0.4-1 (build 25.0.4+10-LTS, serial gc)\n",
+    "node-architecture.stdout.log": "Mach-O 64-bit executable arm64\n",
+    "node-version.stdout.log": "v24.23.0\n"
+  },
+  "source_input_sha256": {
+    "ToolchainFiles.py": "ab141135713fd0750c27b9799544ea3bc0e7c749d074e89bb4a196b2a9ed5851",
+    "TOOLCHAINS.json": "c078528ce8aeb863113d4a99e2cb6bf93b2d5a4be1bb19f6701ca0b6576e5426",
+    "INPUTS.json": "99dd659591bb9e48146c5e6967c18bdf365bfb2af0610019091181e59ae47b48"
+  },
+  "controller_sha256": "c51d08c92985990157cb058ebb7c3b176289ff96d402d1066a07d169d11066da",
+  "closure_sha256": "13da3feb5032f1394f7457979c78f8498a7a153c9573d534ad3f435d1604b6cc",
+  "closure_scope": "14 own recorded PIDs absent in two complete snapshots;13 known phase groups absent. Runner birth/PG was not sampled, so the original closure requires its PID absent regardless of birth. No foreign/global idle claim.",
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "original_failed_attempt_preserved": {
+    "path": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/attempt01-pre-admission-failure/RAW-PACKET.json.gz",
+    "outcome": "Original ps2s timeout before namespace/allocation; no setup/download/build performed"
+  },
+  "projection_note": "Selected original setup fields and exact version logs. Complete37 payloads remain private and were all independently decoded/length/hash verified. No original record changed."
+}

@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "at": "2026-12-14T21:10:37.905394+00:00",
+  "reviewer": "Maya /root/maya_sdk",
+  "pr": 145,
+  "head": "d156becd7b1be1148d9a5b80a80712c35e1d3dfa",
+  "against": "2967e776b7f5843110169d3c7b70e0da08fadc68",
+  "merge_base": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+  "status": "CLEAR_HISTORICAL_EVIDENCE_INTAKE",
+  "files": 71,
+  "bytes": 592806,
+  "scope": "All changes add docs/verification/2026-12-14-noam-actions5; source tree unchanged; no target overlap with current development additions.",
+  "four_commit_scope": [
+    {
+      "commit": "d2954cf4afc4041824f197af30e49a378636236a",
+      "paths": 62,
+      "only_evidence": true
+    },
+    {
+      "commit": "a6231f88fd883bb6bca219a14a40f00808cbf3c5",
+      "paths": 6,
+      "only_evidence": true
+    },
+    {
+      "commit": "ae9d7442b12ddc5e33c51b10aeb2a6b1d9d90247",
+      "paths": 1,
+      "only_evidence": true
+    },
+    {
+      "commit": "d156becd7b1be1148d9a5b80a80712c35e1d3dfa",
+      "paths": 5,
+      "only_evidence": true
+    }
+  ],
+  "declared_carrier_repairs": [
+    {
+      "file": "CURRENT-18-INPUTS.json",
+      "historical_sha256": "6f16eb0981e82b00d9034bdb5a925ed87dcd5aab422db48e1a7a30a2770c3a8c",
+      "successor_sha256": "df72c0777d33170a9634b3049e7cb9d82a51ac076b21007ddc2b61ab612cc9fb",
+      "exact_declared_delta": true
+    },
+    {
+      "file": "ZIP-OBJECT-MANIFEST.json",
+      "historical_sha256": "f6d868872ff61b55aee01122c392333d4e84b38c64b943c34d05153d5d82ea81",
+      "successor_sha256": "f6d868872ff61b55aee01122c392333d4e84b38c64b943c34d05153d5d82ea81",
+      "exact_declared_delta": true
+    },
+    {
+      "file": "run_controls_rebound.py",
+      "historical_sha256": "f8d284146794c9c62da335c0e76af695532a895467454fd24cc417e6ac0f8f5f",
+      "successor_sha256": "15ac6fe9de9f44ee9a6b2976cce438102859fb72dffb756418fff793b5216805",
+      "exact_declared_delta": true
+    },
+    {
+      "file": "run_original_observer_bounded.py",
+      "historical_sha256": "105a741fe70e83b647709208c758168d81c3466b6f3f740fad7309cfc85e185b",
+      "successor_sha256": "d52b2dca9343a4c1d73e2dc652870320341c91d9d5b1249913540b075566566e",
+      "exact_declared_delta": true
+    },
+    {
+      "file": "independent_observer_closure.py",
+      "historical_sha256": "e709f7b07f86f471828faacaa9cc9d5b8d0728c0cac50ac4d3a22831e54099e6",
+      "successor_sha256": "18141370a878a78d4cfbf015d3ced5243a0b116304de4ba639201b9f29e88557",
+      "exact_declared_delta": true
+    }
+  ],
+  "source_pin_comparisons": [
+    {
+      "revision": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+      "inputs": 18,
+      "matches": 18,
+      "mismatches": []
+    },
+    {
+      "revision": "ab9cd74cd4d4fc37e4333110427c751adf93c022",
+      "inputs": 18,
+      "matches": 18,
+      "mismatches": []
+    },
+    {
+      "revision": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+      "inputs": 18,
+      "matches": 18,
+      "mismatches": []
+    },
+    {
+      "revision": "d156becd7b1be1148d9a5b80a80712c35e1d3dfa",
+      "inputs": 18,
+      "matches": 18,
+      "mismatches": []
+    },
+    {
+      "revision": "2967e776b7f5843110169d3c7b70e0da08fadc68",
+      "inputs": 18,
+      "matches": 18,
+      "mismatches": []
+    }
+  ],
+  "compiled_input_reconstruction": 12,
+  "dependency_pin_count": 26,
+  "same44bindings_as_accepted_v5": true,
+  "transfer_files": [
+    {
+      "path": "BOOTSTRAP-PREFLIGHT.json",
+      "location": "protected GCP raw",
+      "matches": true
+    },
+    {
+      "path": "CURRENT-18-INPUTS.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "ORIGINAL-STORAGE-PLAN.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "OUTER-CAPACITY.jsonl",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "OUTER-RESULT.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "OUTER-SAMPLES.jsonl",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "OWNER-ADMISSION.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "POST-FAILURE-SOURCE-CHECK.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "SOURCE-VERIFIED-before.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "ZIP-OBJECT-MANIFEST.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/ADMISSION.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/COMMANDS.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/COMPILED-INPUTS.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/EXCERPTS.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/HTTP-OBSERVATION.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/LEASE-CLOSED.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/RESULT.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/SOURCE-BINDINGS.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/case-latecancel-package.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/case-latecancel-work.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/case-snapshot-package.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/case-snapshot-work.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/case-successor-work.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/latecancel-package/ACCEPTANCE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/latecancel-package/events/BEFORE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/latecancel-work/ACCEPTANCE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/latecancel-work/events/BEFORE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/snapshot-package/ACCEPTANCE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/snapshot-package/events/BEFORE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/snapshot-work/ACCEPTANCE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/snapshot-work/events/BEFORE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/successor-work/ACCEPTANCE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/cases/successor-work/events/BEFORE.json",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/compile-background.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/compile-controls.log",
+      "location": "PR Git blob",
+      "matches": true
+    },
+    {
+      "path": "original-evidence/compile-zip.log",
+      "location": "PR Git blob",
+      "matches": true
+    }
+  ],
+  "bootstrap_projection_note": {
+    "raw_sha256": "54288734a1f4b37887a98c3819b623c722eb37cf6e6809fce41a58d78714f95b",
+    "raw_bytes": 648474,
+    "omitted_fields": [
+      "process_rows"
+    ],
+    "omitted_row_count": 1947,
+    "qualification": "This projection is not the raw preflight. All original bytes are retained at the paths in RAW-RETENTION.json."
+  },
+  "historical_outcome": {
+    "inner_status": "FAIL",
+    "outer_status": "REFUSED_OR_ABORTED",
+    "compile_exits": [
+      0,
+      0,
+      0
+    ],
+    "selector_exits": [
+      -5,
+      -5,
+      -5,
+      -5,
+      -5
+    ],
+    "accepted": 0,
+    "selected": 5,
+    "behavioral_receipts": 0,
+    "HTTP_requests": 0,
+    "driver_http_absence_checks": 5,
+    "inner_sha256": "97c3ecde9ef34e047257da086a251f74056af12a9fef9f45db8fc3a3a2b6c69e",
+    "closure_sha256": "412ff5cd7543ade59bc733ef509ae8eb278c791c3b935adec0d3da4805ddd11c"
+  },
+  "v5_successor": {
+    "qualification_path": "docs/verification/2026-12-14-noam-v5-actions5/QUALIFICATION.json",
+    "qualification_sha256": "9a4693d41861612e6be610e6e56af7229b056ab1bf5d801428eef538c3ae84b8",
+    "source_bindings_sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5",
+    "accepted": 5,
+    "assertions": 48,
+    "http_requests": 18,
+    "status": "CURRENT_COMPONENT_PASS_REMAINS_SEPARATE"
+  },
+  "secret_pattern_matches": [],
+  "privacy_scope": "Broad bootstrap process rows excluded in Git and exact raw privately retained. Fleet captures include only four scoped process rows per host; existing routing story is historical evidence, not copied into this review report.",
+  "not_executed": [
+    "archived scripts",
+    "compiler",
+    "native tests",
+    "LLDB",
+    "merge",
+    "push"
+  ],
+  "checks": {
+    "71 evidence files,592806B,only100644": true,
+    "all JSON/JSONL parses": true,
+    "historical seed digest CURRENT-18-INPUTS.json": true,
+    "successor seed digest CURRENT-18-INPUTS.json": true,
+    "declared change count CURRENT-18-INPUTS.json:\"mode\": \"100755\"": true,
+    "exact declared-only delta CURRENT-18-INPUTS.json": true,
+    "historical seed digest ZIP-OBJECT-MANIFEST.json": true,
+    "successor seed digest ZIP-OBJECT-MANIFEST.json": true,
+    "exact declared-only delta ZIP-OBJECT-MANIFEST.json": true,
+    "historical seed digest run_controls_rebound.py": true,
+    "successor seed digest run_controls_rebound.py": true,
+    "declared change count run_controls_rebound.py:agent-ade3b7aacce14f4e92ed832ec572302e": true,
+    "declared change count run_controls_rebound.py:chat-32d247efd87847a5aa7d332560450cfb": true,
+    "declared change count run_controls_rebound.py:conv-1e6cdadff974452ebeaf152dab0f0728": true,
+    "exact declared-only delta run_controls_rebound.py": true,
+    "historical seed digest run_original_observer_bounded.py": true,
+    "successor seed digest run_original_observer_bounded.py": true,
+    "declared change count run_original_observer_bounded.py:agent-ade3b7aacce14f4e92ed832ec572302e": true,
+    "declared change count run_original_observer_bounded.py:chat-32d247efd87847a5aa7d332560450cfb": true,
+    "declared change count run_original_observer_bounded.py:conv-1e6cdadff974452ebeaf152dab0f0728": true,
+    "declared change count run_original_observer_bounded.py:otz-shahar-current-manager-32d247ef-20261213-attempt01": true,
+    "declared change count run_original_observer_bounded.py:agent-e05932c2d32d4525bb21bfab0958aed7": true,
+    "declared change count run_original_observer_bounded.py:chat-e6c95c25d5424517b8777a2e9d3334a3": true,
+    "declared change count run_original_observer_bounded.py:6f16eb0981e82b00d9034bdb5a925ed87dcd5aab422db48e1a7a30a2770c3a8c": true,
+    "declared change count run_original_observer_bounded.py:f8d284146794c9c62da335c0e76af695532a895467454fd24cc417e6ac0f8f5f": true,
+    "exact declared-only delta run_original_observer_bounded.py": true,
+    "historical seed digest independent_observer_closure.py": true,
+    "successor seed digest independent_observer_closure.py": true,
+    "declared change count independent_observer_closure.py:agent-ade3b7aacce14f4e92ed832ec572302e": true,
+    "declared change count independent_observer_closure.py:chat-32d247efd87847a5aa7d332560450cfb": true,
+    "declared change count independent_observer_closure.py:conv-1e6cdadff974452ebeaf152dab0f0728": true,
+    "declared change count independent_observer_closure.py:otz-shahar-current-manager-32d247ef-20261213-attempt01": true,
+    "exact declared-only delta independent_observer_closure.py": true,
+    "review patch pinned": true,
+    "diagnostic runner exact successor input": true,
+    "18 source pins 4d0d4305913813133af8b64cdf1ed5768a57fc5d": true,
+    "18 source pins ab9cd74cd4d4fc37e4333110427c751adf93c022": true,
+    "18 source pins bac73d06ff259e82f985f1448f8faeb51e98a897": true,
+    "18 source pins d156becd7b1be1148d9a5b80a80712c35e1d3dfa": true,
+    "18 source pins 2967e776b7f5843110169d3c7b70e0da08fadc68": true,
+    "ZIP binding LICENSE": true,
+    "ZIP binding Package.swift": true,
+    "ZIP binding Sources/CZLib/module.modulemap": true,
+    "ZIP binding Sources/CZLib/shim.h": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+BackingConfiguration.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+Deprecated.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+Helpers.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+MemoryFile.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+Progress.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+Reading.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+ReadingDeprecated.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+Writing.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+WritingDeprecated.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive+ZIP64.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Archive.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Data+Compression.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Data+CompressionDeprecated.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Data+Serialization.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Date+ZIP.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Entry+Serialization.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Entry+ZIP64.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Entry.swift": true,
+    "ZIP binding Sources/ZIPFoundation/FileManager+ZIP.swift": true,
+    "ZIP binding Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift": true,
+    "ZIP binding Sources/ZIPFoundation/Resources/PrivacyInfo.xcprivacy": true,
+    "ZIP binding Sources/ZIPFoundation/URL+ZIP.swift": true,
+    "current Package.resolved ZIP pin": true,
+    "all44 same as accepted V5 bytes": true,
+    "single original HTTP decode observation": true,
+    "compiled source bytes compiled/Boundary.swift": true,
+    "compiled source bytes compiled/CancellationControls.swift": true,
+    "compiled source bytes compiled/OriginalOfflineContracts.swift": true,
+    "compiled source bytes compiled/SefariaArchiveValidator.swift": true,
+    "compiled source bytes compiled/SefariaBundleDownloadService.swift": true,
+    "compiled source bytes compiled/SefariaExportContractAndState.swift": true,
+    "compiled source bytes compiled/SefariaHTTPClient.swift": true,
+    "compiled source bytes compiled/SefariaNetworkConfiguration.swift": true,
+    "compiled source bytes compiled/SefariaOfflinePaths.swift": true,
+    "compiled source bytes compiled/SefariaPackageManager.swift": true,
+    "compiled source bytes compiled/SefariaPackagePolicy.swift": true,
+    "compiled source bytes compiled/SefariaUpdateManager.swift": true,
+    "retained transfer BOOTSTRAP-PREFLIGHT.json": true,
+    "retained transfer CURRENT-18-INPUTS.json": true,
+    "retained transfer INDEPENDENT-CLOSURE.json": true,
+    "retained transfer ORIGINAL-STORAGE-PLAN.json": true,
+    "retained transfer OUTER-CAPACITY.jsonl": true,
+    "retained transfer OUTER-RESULT.json": true,
+    "retained transfer OUTER-SAMPLES.jsonl": true,
+    "retained transfer OWNER-ADMISSION.json": true,
+    "retained transfer POST-FAILURE-SOURCE-CHECK.json": true,
+    "retained transfer SOURCE-VERIFIED-before.json": true,
+    "retained transfer ZIP-OBJECT-MANIFEST.json": true,
+    "retained transfer original-evidence/ADMISSION.json": true,
+    "retained transfer original-evidence/COMMANDS.json": true,
+    "retained transfer original-evidence/COMPILED-INPUTS.json": true,
+    "retained transfer original-evidence/EXCERPTS.json": true,
+    "retained transfer original-evidence/HTTP-OBSERVATION.json": true,
+    "retained transfer original-evidence/LEASE-CLOSED.json": true,
+    "retained transfer original-evidence/RESULT.json": true,
+    "retained transfer original-evidence/SOURCE-BINDINGS.json": true,
+    "retained transfer original-evidence/case-latecancel-package.log": true,
+    "retained transfer original-evidence/case-latecancel-work.log": true,
+    "retained transfer original-evidence/case-snapshot-package.log": true,
+    "retained transfer original-evidence/case-snapshot-work.log": true,
+    "retained transfer original-evidence/case-successor-work.log": true,
+    "retained transfer original-evidence/cases/latecancel-package/ACCEPTANCE.json": true,
+    "retained transfer original-evidence/cases/latecancel-package/events/BEFORE.json": true,
+    "retained transfer original-evidence/cases/latecancel-work/ACCEPTANCE.json": true,
+    "retained transfer original-evidence/cases/latecancel-work/events/BEFORE.json": true,
+    "retained transfer original-evidence/cases/snapshot-package/ACCEPTANCE.json": true,
+    "retained transfer original-evidence/cases/snapshot-package/events/BEFORE.json": true,
+    "retained transfer original-evidence/cases/snapshot-work/ACCEPTANCE.json": true,
+    "retained transfer original-evidence/cases/snapshot-work/events/BEFORE.json": true,
+    "retained transfer original-evidence/cases/successor-work/ACCEPTANCE.json": true,
+    "retained transfer original-evidence/cases/successor-work/events/BEFORE.json": true,
+    "retained transfer original-evidence/compile-background.log": true,
+    "retained transfer original-evidence/compile-controls.log": true,
+    "retained transfer original-evidence/compile-zip.log": true,
+    "raw bootstrap remains exact": true,
+    "published projection only excludes broad process rows": true,
+    "original result FAIL accepted0 selected5": true,
+    "three compiles pass five SIGTRAP": true,
+    "original result same commands": true,
+    "command log compile-zip.log": true,
+    "command log compile-background.log": true,
+    "command log compile-controls.log": true,
+    "command log case-snapshot-package.log": true,
+    "command log case-snapshot-work.log": true,
+    "command log case-successor-work.log": true,
+    "command log case-latecancel-package.log": true,
+    "command log case-latecancel-work.log": true,
+    "case preserved snapshot-package": true,
+    "case preserved snapshot-work": true,
+    "case preserved successor-work": true,
+    "case preserved latecancel-package": true,
+    "case preserved latecancel-work": true,
+    "outer failure remains": true,
+    "closure binds outer": true,
+    "two empty closure observations and locks": true,
+    "closure no signals": true,
+    "all limits retained": true,
+    "275 samples with exact peaks": true,
+    "finished lease and exact inner digest": true,
+    "diagnostic HTTP source make_zip": true,
+    "diagnostic HTTP source mark": true,
+    "diagnostic HTTP source wait": true,
+    "diagnostic HTTP source Handler": true,
+    "Fleet source digest MAC1": true,
+    "Fleet source digest MAC2": true,
+    "separate V5 actual acceptance": true,
+    "commit scope d2954cf4afc4041824f197af30e49a378636236a": true,
+    "commit scope a6231f88fd883bb6bca219a14a40f00808cbf3c5": true,
+    "commit scope ae9d7442b12ddc5e33c51b10aeb2a6b1d9d90247": true,
+    "commit scope d156becd7b1be1148d9a5b80a80712c35e1d3dfa": true
+  },
+  "failed_checks": []
+}

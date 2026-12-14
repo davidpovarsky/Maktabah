@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-14T21:20:12.206957+00:00",
+  "scope": "All checkpoint files except this self-manifest.",
+  "files": [
+    {
+      "path": "CHECKPOINT.json",
+      "bytes": 4705,
+      "sha256": "b5cbf6a9e586d4f995dbcd1bb432d5c15de8a0cced39153952b3271c6f09a180"
+    },
+    {
+      "path": "CORE-REMAINING-ASSESSMENT.json",
+      "bytes": 17044,
+      "sha256": "1f06d7a3e9daa4e58aebe792893ca6d9d2eaf26fcdc09f0651c14f1fc88256b1"
+    },
+    {
+      "path": "INPUT-MANIFEST.json",
+      "bytes": 2250,
+      "sha256": "c405554273693c272795aaf2eb61387c21a6908f38b83017a6b094d49d2feae5"
+    },
+    {
+      "path": "JVM-TEST-REPORT-SUMMARY.json",
+      "bytes": 3008,
+      "sha256": "7bb57f74972809bf21c35b2033cb2a7d597a20e1a6b8e4040a738b7a27b6cf25"
+    },
+    {
+      "path": "MAYA-REPORT-REVIEW.json",
+      "bytes": 2024,
+      "sha256": "8f9e85eb6fb575d00e2d3d43852ee4b5bb91fc8d89a227ee46252f9c6ec2fbd5"
+    },
+    {
+      "path": "MAYA-REVIEW-CLOSURE.json",
+      "bytes": 2662,
+      "sha256": "65bea1d0154f442d9a3af7e3b0bf7399edd1179ce25197e99641725278634371"
+    },
+    {
+      "path": "NUCLEUS-PACKAGING-SOURCE-REVIEW.json",
+      "bytes": 9365,
+      "sha256": "66632385a89bddbcbe08f13b021eff0b6d7b23ccf0319dca2fb8442ed8efff48"
+    },
+    {
+      "path": "PR-RECOVERY-SNAPSHOT.json",
+      "bytes": 4105,
+      "sha256": "bf9ca55412ee07e6da0d54e80c51bc0ce2d9a7e21951a013ba87999fd3507d40"
+    },
+    {
+      "path": "PR145-INTAKE-QUALIFICATION.md",
+      "bytes": 7774,
+      "sha256": "c076540e2213f4cfc3bdb6e10685319ab94058d67dd2efa93204ed2458ab3633"
+    },
+    {
+      "path": "PR145-MERGE-INTAKE.json",
+      "bytes": 1899,
+      "sha256": "41b4140765b7412228924d814445c946148c0fbe03eb7a7be796205f62a3186a"
+    },
+    {
+      "path": "PR145-REVIEW.json",
+      "bytes": 19963,
+      "sha256": "acc8b626f1e14630b676e8b3d8cfe9f7c32c390c054a9465d7e177c67a672e88"
+    },
+    {
+      "path": "PR145-TARGET-CHECK.json",
+      "bytes": 2915,
+      "sha256": "397a6bce76f3824c03ac76d0ebc14da2175c9afd67d1a5d429727766ff7bc568"
+    },
+    {
+      "path": "QL23-CURRENT-GITLINK-QUALIFICATION.json",
+      "bytes": 632,
+      "sha256": "2ba45ae954d56d40ad17d5f3fc5b9ecd5ba1461f0ed74b24a06a75e7607734c0"
+    },
+    {
+      "path": "QL23-HISTORICAL-AUDIT.json",
+      "bytes": 10542,
+      "sha256": "926f37b4c4f7e2c4a9c5981eeefd6ede6edbdcfd0fc45289968a9498669303de"
+    },
+    {
+      "path": "QL23-HISTORICAL-QUALIFICATION.md",
+      "bytes": 10830,
+      "sha256": "87a288d2efa52c190243aefe3e9170c0b746967a8ae9c8685a3e5e25e9ce74b6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 19436,
+      "sha256": "aa89fbef6c685e9f4e8d0481e2b774ccf980f4ce3c6bc5c0ad343331b867f13a"
+    },
+    {
+      "path": "REPORT-FORMATTING-QUALIFICATION.json",
+      "bytes": 521,
+      "sha256": "6ea0c33c4ddeb019dd6d8363c36f00f316d79922e8d9b7773991d3b5f4de6355"
+    },
+    {
+      "path": "REPORT-REVIEW-CORRECTIONS.json",
+      "bytes": 790,
+      "sha256": "543073f110869704853253ada3497fc8b16889fede8169e56e63958f74261e8a"
+    },
+    {
+      "path": "SDK-CONSUMER-QUALIFICATION.json",
+      "bytes": 1084,
+      "sha256": "3cd957c83484917ff21ed0dc9f4194ed42260ae93bb351973360113333f120f9"
+    },
+    {
+      "path": "SENTRY-BUILD-PRIVACY-SOURCE-REVIEW.json",
+      "bytes": 6082,
+      "sha256": "4071981308c85d86943b1f47ff6e625e71846cb9d008bed9be5e94b4895f86cb"
+    },
+    {
+      "path": "SOURCE-COMMIT-LINEAGE.json",
+      "bytes": 2417,
+      "sha256": "1c5afe0d19110f6b352fa88add250fcf1f24762ba3dcff9478d261cae0a21412"
+    },
+    {
+      "path": "VREADER-REMAINING-GATES.json",
+      "bytes": 11793,
+      "sha256": "0d15e1676af3db9185633893698e14deb2240e7a42701a481ed34bf80a7d89a3"
+    },
+    {
+      "path": "ZAYIT-CURRENT-CI.json",
+      "bytes": 6663,
+      "sha256": "6f7d096976245fdef3b9f92ed00e34bfb91739f927f51fcc312bb60feeed72e7"
+    },
+    {
+      "path": "ZAYIT-MACOS-ORIGINAL-ANNOTATIONS.json",
+      "bytes": 1164,
+      "sha256": "7694bacddd439f3eab438db82fdfcca6981bd0c6220e99a79eb68ca15e963ac5"
+    },
+    {
+      "path": "ZAYIT-TOOLCHAIN-INDEPENDENT-CLOSURE.json",
+      "bytes": 2251,
+      "sha256": "13da3feb5032f1394f7457979c78f8498a7a153c9573d534ad3f435d1604b6cc"
+    },
+    {
+      "path": "ZAYIT-TOOLCHAIN-RAW-MANIFEST.json",
+      "bytes": 8490,
+      "sha256": "fd831c8132ec13c3b13bd6443d0417a59c6752686ac288f373f8c656c584b67a"
+    },
+    {
+      "path": "ZAYIT-TOOLCHAIN-SETUP-QUALIFICATION.json",
+      "bytes": 10910,
+      "sha256": "2608b8acefa59dabb36bd34b2babb3aa0e7443e31e8cfe4963379f39b0fe67b4"
+    }
+  ]
+}

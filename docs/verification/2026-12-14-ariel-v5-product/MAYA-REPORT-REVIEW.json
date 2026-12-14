@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-14T21:18:37.704903+00:00",
+  "status": "CLEAR_CORRECTED_REPORT_READBACK",
+  "reviewer": "Maya /root/maya_sdk",
+  "source": {
+    "path": "/mnt/development/projects/otz-ariel-v5-7f1757a3/product/docs/verification/2026-12-14-ariel-v5-product/README.md",
+    "sha256": "2f492b10aa1f11864c2746bb7cd0f7e9974da4f1d08b8196c158848f94355c53",
+    "rows": [
+      {
+        "line": 29,
+        "text": "| MiniApps attachments |67053f5b streams retained attachments in64KiB chunks |9/9 including exact64MiB+37 bytes; full Coordinator Swift6 compilation on macOS. The iOS-only caller is source-review-only; caller UI responsiveness and crash durability are outside this scope |"
+      },
+      {
+        "line": 30,
+        "text": "| Saved results |0cb9b2b5 / PR146 refreshes cached results after tree mutations while retaining the applied query during a later debounce |8/24 →24/24 plus4 qualifications; whole manager with explicit AppKit ports |"
+      },
+      {
+        "line": 46,
+        "text": "Actions5's direct Sentinel and original SSH routes both had effective UID501 and console UID503. Their measured launchctl managers differed: UID0/System for Sentinel and UID501/Background for SSH. The Sentinel selectors terminated with AppSSO SIGTRAP before behavioral receipts and first HTTP; the unchanged original selectors later passed through the authorized SSH route. This is an observed launch-context difference, not a claim that the test processes ran as root or a general causal repair to AppSSO."
+      }
+    ]
+  },
+  "checked_lines": [
+    29,
+    30,
+    46
+  ],
+  "conclusion": "All three accepted accuracy corrections now match the original source-bound handoffs. Effective UID and launchctl manager UID are distinguished; macOS helper acceptance excludes iOS-only caller; Saved Results retains applied query while refreshing mutations.",
+  "scope": "Final draft report accuracy only; no broad product/release acceptance.",
+  "source_or_raw_changed": false,
+  "tests_or_native_executed": false
+}
