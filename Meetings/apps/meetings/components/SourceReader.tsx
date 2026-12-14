@@ -184,15 +184,52 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
     {(error||searchError)&&<p className="inline-error" role="alert">{error||searchError}</p>}
     {pdf?<div className="pdf-page" data-pointer-surface style={{direction:'ltr'}}><canvas ref={canvas} aria-label={t('page')+' '+(anchor.page??1)}/><div ref={textLayer} className="textLayer"/>{pointer}</div>:imageURL?<div className="shared-image-wrap" data-pointer-surface><img key={imageURL} className="shared-image" src={imageURL} alt={share.title} onLoad={event=>{if(event.currentTarget.naturalHeight>0)markLayoutReady(layoutKey);}} onError={()=>setError(safeMessage(new Error('content-unavailable'),locale))}/>{pointer}</div>:text?<article ref={article} data-pointer-surface className={'source-text '+(!share.rights.canCopy?'no-copy':'')} dir="auto" style={{fontSize,lineHeight:leading}} onMouseUp={selection} onTouchEnd={selection}>{share.segments?share.segments.map(segment=><section key={segment.locationID} id={'segment-'+segment.locationID}><small className="segment-label">{segment.locationID}</small><p data-source-location={segment.locationID}>{marked(segment.text,segment.locationID)}</p></section>):<p data-source-location={share.anchor.locationID}>{marked(text,share.anchor.locationID)}</p>}{pointer}</article>:!loading&&!error&&<div className="panel-empty"><BookOpen size={40}/><p>{t('noSource')}</p></div>}
    </div>
-   {showNotes&&<NotesPanel session={session} share={share} locale={locale}/>}
+   {showNotes&&<NotesPanel key={JSON.stringify([session.roomID,session.identity,session.sessionToken,share.id])} session={session} share={share} locale={locale}/>}
   </div>
   <footer className="source-footer"><span>{share.rights.license}</span><span>{share.rights.canCopy?t('allowCopy'):t('noCopy')}</span>{share.rights.sourceURL&&<a href={share.rights.sourceURL} target="_blank" rel="noopener noreferrer"><Link size={12}/>{t('sourceInfo')}</a>}</footer>
  </section>;
 }
 function NotesPanel({session,share,locale}:{session:Session;share:Share;locale:Locale}){
- const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);const [notes,setNotes]=useState<Note[]>([]),[text,setText]=useState(''),[editing,setEditing]=useState<Note|null>(null),[error,setError]=useState('');
+ const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);
+ const [notes,setNotes]=useState<Note[]>([]),[text,setText]=useState(''),[editing,setEditing]=useState<Note|null>(null),[error,setError]=useState(''),[saving,setSaving]=useState(false);
+ const pendingSave=useRef<AbortController|null>(null),draftRevision=useRef(0),currentEditor=useRef(editing),currentLocale=useRef(locale);
+ currentEditor.current=editing;currentLocale.current=locale;
  const path=roomPath(session.roomID,'shares/'+share.id+'/notes');
- useEffect(()=>{const controller=new AbortController();const load=()=>request<{notes:Note[]}>(path,session.sessionToken,undefined,undefined,controller.signal).then(value=>setNotes(value.notes)).catch(err=>{if(!controller.signal.aborted)setError(safeMessage(err,locale));});void load();const timer=setInterval(load,4000);return()=>{controller.abort();clearInterval(timer);};},[path,session.sessionToken,locale]);
- async function save(event:React.FormEvent){event.preventDefault();if(!text.trim())return;try{await request(path+(editing?'/'+editing.id:''),session.sessionToken,editing?{text,expectedVersion:editing.version}:{text},editing?'PATCH':'POST');setText('');setEditing(null);setNotes((await request<{notes:Note[]}>(path,session.sessionToken)).notes);setError('');}catch(err){setError(safeMessage(err,locale));}}
- return <aside className="notes-panel"><h3>{t('notes')}</h3><p className="muted">{t('noteHint')}</p>{error&&<p role="alert">{error}</p>}{!notes.length&&<p className="muted">{t('noNotes')}</p>}{notes.filter(note=>!note.deleted).map(note=><article className="note" key={note.id}><p dir="auto">{note.body}</p>{note.author===session.identity&&<button className="text-button" onClick={()=>{setEditing(note);setText(note.body);}}>{t('edit')}</button>}</article>)}<form onSubmit={save}><textarea value={text} onChange={e=>setText(e.target.value)} maxLength={8000} aria-label={t('addNote')} rows={3} dir="auto"/><button className="button primary" disabled={!text.trim()}>{editing?t('save'):t('addNote')}</button>{editing&&<button type="button" onClick={()=>{setEditing(null);setText('');}}>{t('cancel')}</button>}</form></aside>;
+ function change(value:string){draftRevision.current++;setText(value);}
+ function mergeNotes(rows:Note[]){
+  setNotes(previous=>{
+   const merged=new Map(previous.map(note=>[note.id,note]));
+   for(const note of rows){const old=merged.get(note.id);if(!old||note.version>=old.version)merged.set(note.id,note);}
+   return [...merged.values()].sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id));
+  });
+ }
+ useEffect(()=>{
+  const controller=new AbortController();let loading=false;
+  const load=async()=>{
+   if(loading||controller.signal.aborted)return;loading=true;
+   try{const value=await request<{notes:Note[]}>(path,session.sessionToken,undefined,undefined,controller.signal);if(!controller.signal.aborted)mergeNotes(value.notes);}
+   catch(err){if(!controller.signal.aborted)setError(safeMessage(err,currentLocale.current));}
+   finally{loading=false;}
+  };
+  void load();const timer=setInterval(load,4000);
+  return()=>{controller.abort();clearInterval(timer);pendingSave.current?.abort();};
+ },[path,session.sessionToken]);
+ async function save(event:React.FormEvent){
+  event.preventDefault();if(!text.trim()||pendingSave.current)return;
+  const controller=new AbortController(),revision=draftRevision.current,note=editing;
+  pendingSave.current=controller;setSaving(true);
+  try{
+   const row=await request<Note>(path+(note?'/'+note.id:''),session.sessionToken,note?{text,expectedVersion:note.version}:{text},note?'PATCH':'POST',controller.signal);
+   if(controller.signal.aborted)return;
+   // Apply the original server receipt directly. An older poll may not replace
+   // this revision, and the response consumes only the draft that submitted it.
+   mergeNotes([row]);setError('');
+   if(draftRevision.current===revision){draftRevision.current++;setText('');setEditing(null);}
+   else if(note&&currentEditor.current?.id===note.id){
+    setEditing(value=>value?.id===note.id&&value.version<row.version?row:value);
+   }
+  }catch(err){if(!controller.signal.aborted&&draftRevision.current===revision)setError(safeMessage(err,currentLocale.current));}
+  finally{if(pendingSave.current===controller){pendingSave.current=null;if(!controller.signal.aborted)setSaving(false);}}
+ }
+ return <aside className="notes-panel"><h3>{t('notes')}</h3><p className="muted">{t('noteHint')}</p>{error&&<p role="alert">{error}</p>}{!notes.filter(note=>!note.deleted).length&&<p className="muted">{t('noNotes')}</p>}{notes.filter(note=>!note.deleted).map(note=><article className="note" key={note.id}><p dir="auto">{note.body}</p>{note.author===session.identity&&<button className="text-button" onClick={()=>{setEditing(note);change(note.body);}}>{t('edit')}</button>}</article>)}<form onSubmit={save} aria-busy={saving}><textarea value={text} onChange={e=>change(e.target.value)} maxLength={8000} aria-label={t('addNote')} rows={3} dir="auto"/><button className="button primary" disabled={saving||!text.trim()}>{editing?t('save'):t('addNote')}</button>{editing&&<button type="button" onClick={()=>{setEditing(null);change('');}}>{t('cancel')}</button>}</form></aside>;
 }

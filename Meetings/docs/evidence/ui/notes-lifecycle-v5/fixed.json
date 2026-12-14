@@ -1,0 +1,96 @@
+{
+  "kind": "Notes lifecycle component regression",
+  "startedAt": "2026-12-14T16:47:04.638Z",
+  "sourceSHA256": "3c3f1069587c887ed74c6d50d6c972e1f3bae148959b22752d2d4f40814968a8",
+  "driverSHA256": "1f2010f2cbf420a44ae307f7a7187b9036cb39f0f3c0772237bf96c78f592bf5",
+  "fixtureSHA256": "36ebe4d390245d49c9f154fc64d22045b7589c3b191afadcfcc2bb1c1bbc631b",
+  "actualSourceReader": true,
+  "actualReact": true,
+  "originalRequestAPI": true,
+  "syntheticHTTPOnly": true,
+  "liveRoom": false,
+  "sharedWrites": false,
+  "tests": [
+    {
+      "name": "new typing survives an earlier note creation acknowledgement",
+      "status": "PASS",
+      "ms": 998,
+      "evidence": {
+        "draft": "New unsaved draft",
+        "requests": 1
+      }
+    },
+    {
+      "name": "source replacement isolates note history and draft from a late save",
+      "status": "PASS",
+      "ms": 646,
+      "evidence": {
+        "sourceBoundaryDraft": "",
+        "draft": "Private B draft",
+        "notes": [
+          "Original B"
+        ]
+      }
+    },
+    {
+      "name": "a second submit cannot duplicate an in-flight note creation",
+      "status": "PASS",
+      "ms": 622,
+      "evidence": {
+        "requests": 1
+      }
+    },
+    {
+      "name": "continued edit uses the acknowledgement version while retaining newer text",
+      "status": "PASS",
+      "ms": 610,
+      "evidence": {
+        "versions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "a stale polling response cannot roll back a committed note revision",
+      "status": "PASS",
+      "ms": 4535,
+      "evidence": {
+        "notes": [
+          "Committed version two"
+        ],
+        "writes": 1,
+        "staleSnapshotVersion": 1
+      }
+    },
+    {
+      "name": "current save failure preserves the draft and reports the canonical error",
+      "status": "PASS",
+      "ms": 436,
+      "evidence": {
+        "draft": "Preserve failed draft",
+        "requests": 1
+      }
+    },
+    {
+      "name": "unmount fences a late save without another history request",
+      "status": "PASS",
+      "ms": 590,
+      "evidence": {
+        "readsBeforeUnmount": 1,
+        "readsAfterResponse": 1
+      }
+    }
+  ],
+  "pageErrors": [],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "browser": "160.0.8195.19",
+  "mediaRequests": [],
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T16:47:16.007Z",
+  "status": "PASS"
+}
