@@ -1,0 +1,57 @@
+{
+  "kind": "lifecycle",
+  "baseDriverCommit": "52ba527408703ca41e353e062fde0198b19e2eea",
+  "baseDriverSHA256": "5177ea4da1f3e0139e1abc019f5941fdcd9c96496ada9d058ae28ad1945a046c",
+  "executedDriverSHA256": "280b2750867059bdaab3dda0c20f22230970c01cfe71a0258aaed65d64c494d0",
+  "sourceSHA256": "bc24cbf21f51069372670da9a7b402fbbcf9ac894ba7cc04da60f561e078a2ca",
+  "sourceUnchanged": true,
+  "exit": 0,
+  "durationSeconds": 11.265683889389038,
+  "processGroupAbsent": true,
+  "onlyChanges": [
+    "{chromium}=require('playwright') -> {firefox}=require('playwright')",
+    "chromium.launch( -> firefox.launch("
+  ],
+  "roomOrRTC": false,
+  "fullApp": false,
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "StrictMode effect replay preserves pending PDF scroll restore",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "changed query discards old results and automatic navigation",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "newer search keeps its results after older request completes",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "navigation during pending search preserves independent reading",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "active extraction failure is handled without an unhandled rejection",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "ordinary successful search still navigates and exposes result buttons",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "unmount invalidates a pending search callback",
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "browser": "162.0",
+  "pageErrors": []
+}
