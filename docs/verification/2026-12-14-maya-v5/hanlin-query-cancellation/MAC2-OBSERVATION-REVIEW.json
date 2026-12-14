@@ -1,0 +1,7 @@
+{
+  "before_sha256": "7185f19682b89b4dabee800f6dd1a75d53ff8d2961d232059d084d57b08b90cd",
+  "after_sha256": "9c037e8c6198b88cfd282372f6f0203ceaec6bd2c375a54008be2590775f4de1",
+  "inverse_byte_exact": true,
+  "model": "Original Mac2 memory_pressure-Q percentage * hw.memsize, identical metric to Mini44; live host assertion added",
+  "unchanged": "own2GiB NEW512MiB; OS3GiB runtime, disk13GiB runtime; ps3s, compile45s/runtime5s/typecheck50s;150work/180whole; exact9inputs/16oracle"
+}

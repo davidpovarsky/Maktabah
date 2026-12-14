@@ -1,0 +1,24 @@
+{
+  "id": "job_2410ff20b020",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1797272492.225083,
+  "started_at": "2026-12-14T18:21:32.275745+00:00",
+  "finished_at": "2026-12-14T18:21:55.589587+00:00",
+  "duration_s": 23.31,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 245,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"exit\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 19, in <module>\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 507, in run\\n    stdout, stderr = process.communicate(input, timeout=timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1134, in communicate\\n    stdout, stderr = self._communicate(input, endtime, timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1980, in _communicate\\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1178, in _check_timeout\\n    raise TimeoutExpired(\\nsubprocess.TimeoutExpired: Command '['ps', '-p', '86014,86290,88131,88350', '-o', 'pid=,ppid=,pgid=,lstart=,comm=']' timed out after 5 seconds\\n\"}"
+}

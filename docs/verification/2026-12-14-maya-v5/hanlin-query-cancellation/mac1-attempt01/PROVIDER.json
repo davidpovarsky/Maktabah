@@ -1,0 +1,24 @@
+{
+  "id": "job_4a51472d311d",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1797271358.9524097,
+  "started_at": "2026-12-14T18:02:38.998883+00:00",
+  "finished_at": "2026-12-14T18:02:41.162270+00:00",
+  "duration_s": 2.16,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 245,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"exit\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 12, in <module>\\nAssertionError: Fresh cofit refused\\n\"}"
+}

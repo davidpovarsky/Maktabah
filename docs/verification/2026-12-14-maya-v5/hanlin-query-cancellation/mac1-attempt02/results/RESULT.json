@@ -1,0 +1,373 @@
+{
+  "scope": "EXACT_QUERY_COMPONENT_AND_REAL_IOS_APPINTENTS_TYPECHECK",
+  "started_at": "2026-12-14T18:14:09.636252+00:00",
+  "budget": {
+    "RAM": 1073741824,
+    "NEW": 536870912,
+    "whole_seconds": 180
+  },
+  "native_runtime": "NOT_RUN",
+  "keychain": "NOT_OPENED",
+  "network": "NOT_USED",
+  "steps": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "xcrun",
+        "swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/results/ModuleCache",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/inputs/HanlinQueryBoundary.swift",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/inputs/HanlinQueryCancellationChecks.swift",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/inputs/MaktabahHanlinRequestPolicy.swift",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/inputs/baseline/OriginalQuery.swift",
+        "-o",
+        "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-attempt02/results/baseline-checks"
+      ],
+      "pid": 85964
+    }
+  ],
+  "samples": [
+    {
+      "elapsed": 0.11176975,
+      "owned_RSS": 14991360,
+      "owned_NEW": 1118208,
+      "available_RAM": 24280137728,
+      "free_disk": 817917272064,
+      "pressure": 1
+    },
+    {
+      "elapsed": 0.13015716700000002,
+      "owned_RSS": 17072128,
+      "owned_NEW": 1118208,
+      "available_RAM": 24270667776,
+      "free_disk": 817916973056,
+      "pressure": 1
+    },
+    {
+      "elapsed": 0.35514029199999997,
+      "owned_RSS": 162578432,
+      "owned_NEW": 1302528,
+      "available_RAM": 24138235904,
+      "free_disk": 817916772352,
+      "pressure": 1
+    },
+    {
+      "elapsed": 0.579281917,
+      "owned_RSS": 196132864,
+      "owned_NEW": 1302528,
+      "available_RAM": 24516395008,
+      "free_disk": 817915559936,
+      "pressure": 1
+    },
+    {
+      "elapsed": 0.804604958,
+      "owned_RSS": 221855744,
+      "owned_NEW": 1302528,
+      "available_RAM": 24302469120,
+      "free_disk": 817915342848,
+      "pressure": 1
+    },
+    {
+      "elapsed": 1.0299463750000002,
+      "owned_RSS": 243449856,
+      "owned_NEW": 1302528,
+      "available_RAM": 24226267136,
+      "free_disk": 817916981248,
+      "pressure": 1
+    },
+    {
+      "elapsed": 1.254767583,
+      "owned_RSS": 259637248,
+      "owned_NEW": 1302528,
+      "available_RAM": 24135335936,
+      "free_disk": 817914920960,
+      "pressure": 1
+    },
+    {
+      "elapsed": 1.479544417,
+      "owned_RSS": 266878976,
+      "owned_NEW": 1302528,
+      "available_RAM": 24267636736,
+      "free_disk": 817911918592,
+      "pressure": 1
+    },
+    {
+      "elapsed": 1.7038431250000001,
+      "owned_RSS": 272809984,
+      "owned_NEW": 1302528,
+      "available_RAM": 24364482560,
+      "free_disk": 817909387264,
+      "pressure": 1
+    },
+    {
+      "elapsed": 1.928327292,
+      "owned_RSS": 278200320,
+      "owned_NEW": 1302528,
+      "available_RAM": 24321589248,
+      "free_disk": 817908498432,
+      "pressure": 1
+    },
+    {
+      "elapsed": 2.1528023750000003,
+      "owned_RSS": 283361280,
+      "owned_NEW": 1302528,
+      "available_RAM": 24297914368,
+      "free_disk": 817907400704,
+      "pressure": 1
+    },
+    {
+      "elapsed": 2.378105042,
+      "owned_RSS": 288407552,
+      "owned_NEW": 1302528,
+      "available_RAM": 24213225472,
+      "free_disk": 817907011584,
+      "pressure": 1
+    },
+    {
+      "elapsed": 2.603640458,
+      "owned_RSS": 292585472,
+      "owned_NEW": 1302528,
+      "available_RAM": 24194170880,
+      "free_disk": 817904615424,
+      "pressure": 1
+    },
+    {
+      "elapsed": 2.8252054170000003,
+      "owned_RSS": 312049664,
+      "owned_NEW": 1302528,
+      "available_RAM": 24317263872,
+      "free_disk": 817903386624,
+      "pressure": 1
+    },
+    {
+      "elapsed": 3.0636415,
+      "owned_RSS": 348520448,
+      "owned_NEW": 1302528,
+      "available_RAM": 24164433920,
+      "free_disk": 817901981696,
+      "pressure": 1
+    },
+    {
+      "elapsed": 3.353527708,
+      "owned_RSS": 428146688,
+      "owned_NEW": 1302528,
+      "available_RAM": 23994777600,
+      "free_disk": 817902596096,
+      "pressure": 1
+    },
+    {
+      "elapsed": 3.6075941670000002,
+      "owned_RSS": 432635904,
+      "owned_NEW": 1302528,
+      "available_RAM": 23977967616,
+      "free_disk": 817902587904,
+      "pressure": 1
+    },
+    {
+      "elapsed": 3.8463885,
+      "owned_RSS": 460259328,
+      "owned_NEW": 1302528,
+      "available_RAM": 23922835456,
+      "free_disk": 817902440448,
+      "pressure": 1
+    },
+    {
+      "elapsed": 4.104040667,
+      "owned_RSS": 526761984,
+      "owned_NEW": 1302528,
+      "available_RAM": 23683710976,
+      "free_disk": 817902432256,
+      "pressure": 1
+    },
+    {
+      "elapsed": 4.35514,
+      "owned_RSS": 653213696,
+      "owned_NEW": 1302528,
+      "available_RAM": 23458512896,
+      "free_disk": 817902358528,
+      "pressure": 1
+    },
+    {
+      "elapsed": 4.61320425,
+      "owned_RSS": 793788416,
+      "owned_NEW": 1302528,
+      "available_RAM": 23189454848,
+      "free_disk": 817902317568,
+      "pressure": 1
+    },
+    {
+      "elapsed": 4.8813587919999994,
+      "owned_RSS": 923353088,
+      "owned_NEW": 1302528,
+      "available_RAM": 22965288960,
+      "free_disk": 817902252032,
+      "pressure": 1
+    },
+    {
+      "elapsed": 5.159654333,
+      "owned_RSS": 1032437760,
+      "owned_NEW": 1302528,
+      "available_RAM": 22852468736,
+      "free_disk": 817902235648,
+      "pressure": 1
+    },
+    {
+      "elapsed": 5.438844542,
+      "owned_RSS": 1034403840,
+      "owned_NEW": 1302528,
+      "available_RAM": 22796451840,
+      "free_disk": 817902161920,
+      "pressure": 1
+    },
+    {
+      "elapsed": 5.702128417,
+      "owned_RSS": 1035091968,
+      "owned_NEW": 1302528,
+      "available_RAM": 22794092544,
+      "free_disk": 817901838336,
+      "pressure": 1
+    },
+    {
+      "elapsed": 5.951128,
+      "owned_RSS": 1035452416,
+      "owned_NEW": 1302528,
+      "available_RAM": 22931456000,
+      "free_disk": 817901445120,
+      "pressure": 1
+    }
+  ],
+  "comparisons": {},
+  "source_before": {
+    "CAPTURE.json": {
+      "bytes": 960,
+      "sha256": "24cddda59f01a4eca82894ac81bcf1071b67d812e4154f3e5035f0c4c7d6a44f"
+    },
+    "HanlinQueryBoundary.swift": {
+      "bytes": 2996,
+      "sha256": "0c1b64f3b7eb8b0bd095e5faad38416e9fa66c6f806cacbcebc8c9195f2c927a"
+    },
+    "HanlinQueryCancellationChecks.swift": {
+      "bytes": 5086,
+      "sha256": "1d6d0932ca5119a4b387764088164680434978ad0878c806da67c424fe08f1b3"
+    },
+    "MaktabahHanlinRequestPolicy.swift": {
+      "bytes": 4911,
+      "sha256": "c7412297bcd547bdbd4497576b8ebded80bc649d3fec6b6d870c9d15e2e92dfc"
+    },
+    "ORACLE.json": {
+      "bytes": 1073,
+      "sha256": "15c118b92029b4f6c43b36c1d2342eb6a04f85705b5111225354353da89350ed"
+    },
+    "baseline/CompleteOriginal.swift": {
+      "bytes": 2192,
+      "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+    },
+    "baseline/OriginalQuery.swift": {
+      "bytes": 1357,
+      "sha256": "6544c80b47399508342ab0977f2ed164fe8cb6d68bbffb5c5b6eef8a0e4fd14e"
+    },
+    "candidate/CompleteOriginal.swift": {
+      "bytes": 2733,
+      "sha256": "cad126aff01d0a1ec1759374e6243eb3f9c7403bb99497d197973c9b2fd416f3"
+    },
+    "candidate/OriginalQuery.swift": {
+      "bytes": 1898,
+      "sha256": "9dacbc7215b228a1c30494101fbdf2a1aee5840b9820d5c28e0de8d2e86cf05c"
+    }
+  },
+  "toolchain": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0\n",
+  "status": "FAILED",
+  "error": "TimeoutExpired(['ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,comm='], 3)",
+  "closure": [
+    {
+      "owned": [],
+      "ambiguous_groups": []
+    },
+    {
+      "owned": [],
+      "ambiguous_groups": []
+    }
+  ],
+  "forced_cleanup": [
+    {
+      "pid": 85964,
+      "ppid": 85958,
+      "pgid": 85964,
+      "rss": 1048576,
+      "birth": "Mon Dec 14 19:14:09 2026"
+    },
+    {
+      "pid": 85966,
+      "ppid": 85964,
+      "pgid": 85964,
+      "rss": 36569088,
+      "birth": "Mon Dec 14 19:14:09 2026"
+    },
+    {
+      "pid": 85969,
+      "ppid": 85966,
+      "pgid": 85969,
+      "rss": 1132576768,
+      "birth": "Mon Dec 14 19:14:09 2026"
+    }
+  ],
+  "owned_identities": {
+    "85964": "Mon Dec 14 19:14:09 2026",
+    "85966": "Mon Dec 14 19:14:09 2026",
+    "85969": "Mon Dec 14 19:14:09 2026"
+  },
+  "owned_groups": [
+    85964
+  ],
+  "source_after": {
+    "CAPTURE.json": {
+      "bytes": 960,
+      "sha256": "24cddda59f01a4eca82894ac81bcf1071b67d812e4154f3e5035f0c4c7d6a44f"
+    },
+    "HanlinQueryBoundary.swift": {
+      "bytes": 2996,
+      "sha256": "0c1b64f3b7eb8b0bd095e5faad38416e9fa66c6f806cacbcebc8c9195f2c927a"
+    },
+    "HanlinQueryCancellationChecks.swift": {
+      "bytes": 5086,
+      "sha256": "1d6d0932ca5119a4b387764088164680434978ad0878c806da67c424fe08f1b3"
+    },
+    "MaktabahHanlinRequestPolicy.swift": {
+      "bytes": 4911,
+      "sha256": "c7412297bcd547bdbd4497576b8ebded80bc649d3fec6b6d870c9d15e2e92dfc"
+    },
+    "ORACLE.json": {
+      "bytes": 1073,
+      "sha256": "15c118b92029b4f6c43b36c1d2342eb6a04f85705b5111225354353da89350ed"
+    },
+    "baseline/CompleteOriginal.swift": {
+      "bytes": 2192,
+      "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+    },
+    "baseline/OriginalQuery.swift": {
+      "bytes": 1357,
+      "sha256": "6544c80b47399508342ab0977f2ed164fe8cb6d68bbffb5c5b6eef8a0e4fd14e"
+    },
+    "candidate/CompleteOriginal.swift": {
+      "bytes": 2733,
+      "sha256": "cad126aff01d0a1ec1759374e6243eb3f9c7403bb99497d197973c9b2fd416f3"
+    },
+    "candidate/OriginalQuery.swift": {
+      "bytes": 1898,
+      "sha256": "9dacbc7215b228a1c30494101fbdf2a1aee5840b9820d5c28e0de8d2e86cf05c"
+    }
+  },
+  "seconds": 20.247901125,
+  "finished_at": "2026-12-14T18:14:29.883976+00:00",
+  "future_RAM": 0,
+  "future_NEW": 0
+}

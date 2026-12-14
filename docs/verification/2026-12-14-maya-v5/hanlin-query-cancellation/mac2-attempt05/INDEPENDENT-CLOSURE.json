@@ -1,0 +1,38 @@
+{
+  "scope": "INDEPENDENT_EXTERNAL_CLOSURE",
+  "root": "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-mac2-attempt05",
+  "controller": {
+    "pid": 91176,
+    "pgid": 91176,
+    "birth": "Mon Dec 14 19:30:07 2026",
+    "root": "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-mac2-attempt05",
+    "started": "2026-12-14T18:30:07.133839+00:00"
+  },
+  "observations": [
+    {
+      "at": 1797273217.5764842,
+      "present": []
+    },
+    {
+      "at": 1797273217.8947892,
+      "present": []
+    }
+  ],
+  "source_pins_exact": true,
+  "source_files": 9,
+  "result_sha256": "99b709294c96e077c98ebb9db1df5ff73e3d78eaa44f7c1d17500ba95dd948f9",
+  "retained_binaries": {
+    "baseline-checks": {
+      "sha256": "4e054f3f908ca7e3a26f839bc5d4741ddaec03b006a72239be75c9c3334bfea4",
+      "bytes": 219328,
+      "retained_path": "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-mac2-attempt05/results/baseline-checks"
+    },
+    "candidate-checks": {
+      "sha256": "66a1a786981a9282c69865f658c86ab4a379255a6ecd2c12d419935eb23c1485",
+      "bytes": 219328,
+      "retained_path": "/Users/m1/builds/otz-maya-v5-hanlin-query-7f1757a3-mac2-attempt05/results/candidate-checks"
+    }
+  },
+  "future_RAM": 0,
+  "future_NEW": 0
+}
