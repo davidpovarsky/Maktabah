@@ -1,0 +1,16 @@
+PASS Hebrew literal brackets
+PASS English literal brackets
+PASS Encoded closing tag
+PASS Encoded break stays literal
+PASS Literal inside highlight
+PASS Uppercase encoded text
+PASS Actual highlighted Hebrew
+PASS Nested actual markup
+PASS Real line breaks
+PASS Named entities
+PASS No recursive entity decode
+PASS Unicode source and whitespace
+PASS Empty input
+PASS Markup-only input
+PASS Plain source
+SNIPPET_LITERAL_TEXT total=15 passed=15 failed=0

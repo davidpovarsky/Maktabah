@@ -54,7 +54,7 @@ final class OtzariaMagicDictionaryManager {
     var validatedDatabaseURL: URL? { nil }
 }
 enum OtzariaIndexFileLogger { static func log(_ value: String) {} }
-enum OtzariaSearchSnippetRenderer { static func plainText(fromHTML value: String) -> String { value } }
+enum OtzariaSearchSnippetRenderer { static func plainText(fromHTML value: String, trimmingBoundaryWhitespace: Bool = true) -> String { value } }
 
 @main struct CachedIndexReadinessFixtures {
     static var assertions = 0
