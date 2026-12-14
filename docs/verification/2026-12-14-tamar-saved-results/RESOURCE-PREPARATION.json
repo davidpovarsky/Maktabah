@@ -1,6 +1,27 @@
 {
   "status": "NOT_DISPATCHED",
-  "captured_observations": {},
+  "captured_observations": {
+    "mac1": {
+      "at_unix": 1797212812.1076999,
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "available_RAM": 5244059648,
+      "df": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 415228952  19487084    96% 8272371 194870840    4%   /System/Volumes/Data",
+      "pressure": 1,
+      "source_script_pins": {
+        "/tmp/mac1_offload_200m.py": "163242c99a9697279a0a054b8261ebd091190aaaac8d3295832445f2a62527d7"
+      }
+    },
+    "mac2": {
+      "at_unix": 1797212809.782644,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "available_RAM": 4297326592,
+      "df": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 413918284  22881756    95% 9451863 228817560    4%   /System/Volumes/Data",
+      "pressure": 1,
+      "source_script_pins": {
+        "/tmp/mac2_offload_200m.py": "585ed87690d25c2e332d7a48bb8b5ca48e429b9e0d00010c2bb0fae20ace9c5e"
+      }
+    }
+  },
   "owned_forecast": {
     "RAM": 1073741824,
     "NEW": 268435456,
@@ -28,5 +49,6 @@
     "Do not reuse this past observation as live admission."
   ],
   "own_current_allocation_RAM": 0,
-  "own_current_allocation_NEW": 0
+  "own_current_allocation_NEW": 0,
+  "documentation_correction": "Original observation files survived the runtime store reset; exact captured values restored without a new host observation or any dispatch."
 }
