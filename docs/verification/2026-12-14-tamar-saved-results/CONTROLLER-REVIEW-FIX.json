@@ -1,0 +1,28 @@
+{
+  "product_unchanged": true,
+  "controls_unchanged": true,
+  "oracle_unchanged": true,
+  "changed_frozen_inputs": [
+    "run.py"
+  ],
+  "original_controller_sha256": "f037275f58cefb36407e608a3e6ba9e2709f8e71e0e7fe32af1d36b125190f7e",
+  "corrected_controller_sha256": "cb7eef820452617494f6019e18f362542d3165886a0ab5bd4ad68b0bb1abfe62",
+  "prepare": {
+    "output": "/mnt/development/projects/otz-ariel-v4-d6a5d86b/saved-results-acceptance02/inputs",
+    "manifest_sha256": "583ae3ca2e60256c576cfac53323e2ea63200693631bb5b71e94d394ac36ee67",
+    "candidate_sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157",
+    "files": 21,
+    "executed": false
+  },
+  "review_findings": [
+    "directory_transport_receipt_NEW",
+    "reparented_owned_RSS",
+    "central_descendant_cleanup_and_positive_unreaped_handle_fallback",
+    "closure_status_gate",
+    "absolute_remaining_deadlines"
+  ],
+  "native": "NOT_RUN",
+  "dispatched": false,
+  "allocation_RAM": 0,
+  "allocation_NEW": 0
+}
