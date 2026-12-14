@@ -1,0 +1,225 @@
+{
+  "kind": "ChatPanel query ownership and canonical permission UI regression",
+  "startedAt": "2026-12-14T00:32:09.419Z",
+  "sourceSHA256": "7d4323a1e7d0d741e5c026be35fda6ce429089c68b3825df540055ba2effe7b2",
+  "serverSHA256": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+  "driverSHA256": "e67ca5a4fcfc411cc6a4fb1ac840bfcf020e9bb954dfaf661aebebf184b2ccf4",
+  "harnessSHA256": "29fff080e5e78b46c4a1363634d54c6214bc9b6523d4db8e3e8c81d9b67663e7",
+  "actualComponent": true,
+  "actualReact": true,
+  "actualVirtuoso": true,
+  "actualLiveKitRoomContext": true,
+  "roomConnection": false,
+  "api": "Loopback HTTP fixtures through the original request function; no live authority or user messages",
+  "fullApp": false,
+  "physicalDevice": false,
+  "tests": [
+    {
+      "name": "older search snapshot cannot overwrite a newer revision or source location",
+      "status": "FAIL",
+      "ms": 1140,
+      "error": "A late older snapshot replaced the accepted newer row\n\n0 !== 1\n",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/chat",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/chat",
+          "query": null,
+          "before": null,
+          "after": "100"
+        },
+        {
+          "method": "POST",
+          "path": "/api/meetings/v2/rooms/component-room/chat/read",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/typing",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "POST",
+          "path": "/api/meetings/v2/rooms/component-room/chat/read",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/chat",
+          "query": "alpha",
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/typing",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "POST",
+          "path": "/api/meetings/v2/rooms/component-room/chat/read",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/chat",
+          "query": "alpha",
+          "before": "90",
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/chat",
+          "query": "alpha",
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/meetings/v2/rooms/component-room/typing",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "POST",
+          "path": "/api/meetings/v2/rooms/component-room/chat/read",
+          "query": null,
+          "before": null,
+          "after": null
+        },
+        {
+          "method": "POST",
+          "path": "/api/meetings/v2/rooms/component-room/chat/read",
+          "query": null,
+          "before": null,
+          "after": null
+        }
+      ]
+    }
+  ],
+  "onlyCase": "older search snapshot cannot overwrite a newer revision or source location",
+  "pageErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/chat",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/chat",
+      "query": null,
+      "before": null,
+      "after": "100"
+    },
+    {
+      "method": "POST",
+      "path": "/api/meetings/v2/rooms/component-room/chat/read",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/typing",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/meetings/v2/rooms/component-room/chat/read",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/chat",
+      "query": "alpha",
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/typing",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/meetings/v2/rooms/component-room/chat/read",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/chat",
+      "query": "alpha",
+      "before": "90",
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/chat",
+      "query": "alpha",
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/meetings/v2/rooms/component-room/typing",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/meetings/v2/rooms/component-room/chat/read",
+      "query": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/meetings/v2/rooms/component-room/chat/read",
+      "query": null,
+      "before": null,
+      "after": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "bundleSHA256": "fe616379f7ccd5b712c597b84425bec38d87c72c611484b283235853f5423a8e",
+  "browser": "160.0.8195.19",
+  "mediaRequests": [],
+  "sourceUnchanged": true,
+  "serverUnchanged": true,
+  "finishedAt": "2026-12-14T00:32:11.892Z",
+  "mutationRequests": [],
+  "status": "FAIL"
+}

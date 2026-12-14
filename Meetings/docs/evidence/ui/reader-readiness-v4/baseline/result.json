@@ -1,0 +1,107 @@
+{
+  "kind": "SourceReader component regression",
+  "startedAt": "2026-12-14T00:11:01.077Z",
+  "sourceSHA256": "3f0e057078c4ca650426ea87c4cb490322734e422b4ecdde966363c7bd11b1f4",
+  "driverSHA256": "2d7058319912b48bec447700993fb9ee7df2ce9a7228d4f932d61f9eda75efd8",
+  "harnessSHA256": "e53e7bfbc2e12b361fe90ae6b084e657731e05c17351ee3a2da6bd56eeaf6670",
+  "actualComponent": true,
+  "actualReact": true,
+  "actualPDFJS": true,
+  "syntheticSelectedFiles": true,
+  "roomOrRTC": false,
+  "fullApp": false,
+  "physicalDevice": false,
+  "tests": [
+    {
+      "name": "image initial restore waits for native image dimensions without echo",
+      "status": "FAIL",
+      "ms": 624,
+      "error": "Expected fraction 0.65, observed {\"top\":0,\"height\":2250,\"client\":582,\"fraction\":0}"
+    },
+    {
+      "name": "PDF initial restore waits for actual worker, page paint and text layer",
+      "status": "FAIL",
+      "ms": 998,
+      "error": "Expected fraction 0.65, observed {\"top\":0,\"height\":2690,\"client\":582,\"fraction\":0}"
+    },
+    {
+      "name": "new remote PDF page restores against new page height",
+      "status": "FAIL",
+      "ms": 433,
+      "error": "Expected fraction 0.3, observed {\"top\":632,\"height\":3890,\"client\":582,\"fraction\":0.19105199516324062}"
+    },
+    {
+      "name": "private scroll then local zoom does not replay a consumed remote restore",
+      "status": "PASS",
+      "ms": 1029,
+      "evidence": {
+        "before": {
+          "top": 450,
+          "height": 3890,
+          "client": 582,
+          "fraction": 0.13603385731559856
+        },
+        "after": {
+          "top": 450,
+          "height": 4370,
+          "client": 582,
+          "fraction": 0.1187961985216473
+        }
+      }
+    },
+    {
+      "name": "latest navigation wins while the original PDF worker is still loading",
+      "status": "FAIL",
+      "ms": 1318,
+      "error": "Expected fraction 0.2, observed {\"top\":0,\"height\":3890,\"client\":582,\"fraction\":0}"
+    },
+    {
+      "name": "unmount cancels a PDF load without later DOM writes or errors",
+      "status": "PASS",
+      "ms": 817,
+      "evidence": {
+        "readerCount": 0,
+        "newPageErrors": 0
+      }
+    },
+    {
+      "name": "navigation without scroll cancels an earlier pending image restore",
+      "status": "PASS",
+      "ms": 384,
+      "evidence": {
+        "top": 0,
+        "height": 2250,
+        "client": 582,
+        "fraction": 0
+      }
+    },
+    {
+      "name": "PDF view with copying disabled restores after paint without requiring a text layer",
+      "status": "FAIL",
+      "ms": 1163,
+      "error": "Expected fraction 0.4, observed {\"top\":0,\"height\":2690,\"client\":582,\"fraction\":0}"
+    }
+  ],
+  "pageErrors": [],
+  "networkErrors": [],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "bundleSHA256": "d1a02ec61b5d87efdc41e41ed2e6c4fb6cd8e273af7bd31148eea16029853c5f",
+  "fixtures": {
+    "pdf": {
+      "bytes": 938,
+      "sha256": "52d23d0406d6cba253c226d6135cb2b45170c4e44fb44140391e240e87924945"
+    },
+    "image": {
+      "bytes": 10510,
+      "sha256": "533b897d5f240abbd5eaba2da41e05142bca127931c96bc9a206467ff53e4f55"
+    }
+  },
+  "browser": "160.0.8195.19",
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T00:11:10.374Z",
+  "status": "FAIL"
+}

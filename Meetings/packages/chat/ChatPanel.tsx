@@ -15,10 +15,28 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
  const room=useRoomContext();
  const [messages,setMessages]=useState<Message[]>([]),[searchMessages,setSearchMessages]=useState<Message[]>([]),[next,setNext]=useState<string|null>(null),[searchNext,setSearchNext]=useState<string|null>(null),[recipient,setRecipient]=useState(''),[draft,setDraft]=useState(''),[query,setQuery]=useState(''),[pinned,setPinned]=useState(false),[reply,setReply]=useState<Message|null>(null),[editing,setEditing]=useState<Message|null>(null),[attach,setAttach]=useState(false),[pending,setPending]=useState<Pending[]>([]),[typing,setTyping]=useState<string[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[unread,setUnread]=useState(0),[emojiFor,setEmojiFor]=useState<string|null>(null);
  const bottom=useRef(true),virtuoso=useRef<VirtuosoHandle>(null),typingAt=useRef(0),alive=useRef(true),revisionCursor=useRef<number|null>(null),refreshNow=useRef<()=>void>(()=>{});
+ const self=members.find(member=>member.identity===session.identity),canModerate=self?.admission==='admitted'&&(self.role==='host'||self.role==='cohost');
+ const historyScope=JSON.stringify([session.roomID,session.sessionToken,session.identity,query]);
+ const latestHistoryScope=useRef(historyScope);latestHistoryScope.current=historyScope;
+ const earlierRequest=useRef<{scope:string;controller:AbortController}|null>(null),searchSnapshot=useRef<{scope:string;revision:number}|null>(null);
  const name=(id:string)=>members.find(m=>m.identity===id)?.displayName??(id===session.identity?t('you'):t('participant'));
  const draftKey='itorah.draft.'+session.roomID+'.'+session.identity+'.'+(recipient||'room');
+ const draftGeneration=useRef(new Map<string,number>()),composerState=useRef({draftKey,draft,editing,session});
+ composerState.current={draftKey,draft,editing,session};
+ function touchDraft(){draftGeneration.current.set(draftKey,(draftGeneration.current.get(draftKey)??0)+1);}
  useEffect(()=>{try{setDraft(sessionStorage.getItem(draftKey)??'');}catch{setDraft('');}setReply(null);setEditing(null);setAttach(false);},[draftKey]);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
+ useEffect(()=>{
+  searchSnapshot.current=null;setBusy(false);
+  return()=>{earlierRequest.current?.controller.abort();earlierRequest.current=null;};
+ },[historyScope]);
+ function acceptSearchSnapshot(scope:string,revision:number|undefined){
+  if(!Number.isSafeInteger(revision)||revision!<0)throw new Error('history-cursor');
+  if(latestHistoryScope.current!==scope)return false;
+  const previous=searchSnapshot.current;
+  if(previous?.scope===scope&&revision!<previous.revision)return false;
+  searchSnapshot.current={scope,revision:revision!};return true;
+ }
  const merge=useCallback((rows:Message[],delta=false)=>setMessages(previous=>{
   const map=new Map(previous.map(message=>[message.id,message])),earliest=previous[0]?.sequence??0;
   for(const row of rows){const old=map.get(row.id);if(delta&&!old&&row.sequence<earliest)continue;if(!old||row.revision>=old.revision)map.set(row.id,row);}
@@ -31,7 +49,7 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
    try{
     if(query){
      const result=await request<ChatPage>(roomPath(session.roomID,'chat?limit=50&query='+encodeURIComponent(query)),session.sessionToken,undefined,undefined,controller.signal);
-     if(!controller.signal.aborted){setSearchMessages(result.messages);setSearchNext(result.nextCursor);}
+     if(!controller.signal.aborted&&acceptSearchSnapshot(historyScope,result.revisionCursor)){setSearchMessages(result.messages);setSearchNext(result.nextCursor);}
     }else{
      if(revisionCursor.current===null){
       const initial=await request<ChatPage>(roomPath(session.roomID,'chat?limit=50'),session.sessionToken,undefined,undefined,controller.signal);
@@ -88,22 +106,55 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
  }),[messages,searchMessages,query,recipient,session.identity,pinned]);
  useEffect(()=>{const latest=visible.at(-1);if(latest&&bottom.current){void request(roomPath(session.roomID,'chat/read'),session.sessionToken,{messageID:latest.id}).then(()=>setUnread(0)).catch(()=>{});}},[visible,session.roomID,session.sessionToken]);
  async function earlier(){
-  if(!cursor)return;try{
+  if(!cursor||earlierRequest.current)return;
+  const ticket={scope:historyScope,controller:new AbortController()};earlierRequest.current=ticket;
+  const current=()=>alive.current&&!ticket.controller.signal.aborted&&latestHistoryScope.current===ticket.scope;
+  try{
    setBusy(true);
-   const data=await request<ChatPage>(roomPath(session.roomID,'chat?limit=50&before='+encodeURIComponent(cursor)+(query?'&query='+encodeURIComponent(query):'')),session.sessionToken);
-   if(query){setSearchMessages(previous=>{const map=new Map(previous.map(message=>[message.id,message]));for(const row of data.messages)map.set(row.id,row);return [...map.values()].sort((a,b)=>a.sequence-b.sequence);});setSearchNext(data.nextCursor);}
-   else{merge(data.messages);setNext(data.nextCursor);}
-   // Older-page/search responses never advance the live mutation cursor.
-  }catch(err){setError(safeMessage(err,locale));}finally{setBusy(false);}
+   const data=await request<ChatPage>(roomPath(session.roomID,'chat?limit=50&before='+encodeURIComponent(cursor)+(query?'&query='+encodeURIComponent(query):'')),session.sessionToken,undefined,undefined,ticket.controller.signal);
+   if(!current()||earlierRequest.current!==ticket)return;
+   if(query){
+    if(!acceptSearchSnapshot(ticket.scope,data.revisionCursor))return;
+    setSearchMessages(previous=>{
+     if(!current())return previous;
+     const map=new Map(previous.map(message=>[message.id,message]));
+     for(const row of data.messages){const old=map.get(row.id);if(!old||row.revision>=old.revision)map.set(row.id,row);}
+     return [...map.values()].sort((a,b)=>a.sequence-b.sequence);
+    });setSearchNext(data.nextCursor);
+   }else{merge(data.messages);setNext(data.nextCursor);}
+   // Search snapshots are scoped separately; they never advance the live
+   // mutation cursor or let an older response replace a newer source card.
+  }catch(err){if(current()&&earlierRequest.current===ticket)setError(safeMessage(err,locale));}
+  finally{if(earlierRequest.current===ticket){earlierRequest.current=null;if(current())setBusy(false);}}
  }
- function change(value:string){setDraft(value);try{sessionStorage.setItem(draftKey,value);}catch{}if(!recipient&&Date.now()-typingAt.current>2000){typingAt.current=Date.now();void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:!!value}).catch(()=>{});}}
+ function change(value:string){touchDraft();setDraft(value);try{sessionStorage.setItem(draftKey,value);}catch{}if(!recipient&&Date.now()-typingAt.current>2000){typingAt.current=Date.now();void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:!!value}).catch(()=>{});}}
  async function dispatch(item:Pending){
   setPending(previous=>previous.map(p=>p.clientID===item.clientID?{...p,failed:false}:p));
   try{const {failed,...body}=item;const row=await request<Message>(roomPath(session.roomID,'chat'),session.sessionToken,body);if(alive.current){merge([row]);changed(row);setPending(previous=>previous.filter(p=>p.clientID!==item.clientID));setError('');}}
   catch(err){if(alive.current){setPending(previous=>previous.map(p=>p.clientID===item.clientID?{...p,failed:true}:p));setError(safeMessage(err,locale));}}
  }
  async function submit(event?:React.FormEvent){event?.preventDefault();if(!draft.trim()&&!(attach&&currentShare))return;
-  if(editing){try{const row=await request<Message>(roomPath(session.roomID,'chat/'+editing.id+'/edit'),session.sessionToken,{text:draft,expectedRevision:editing.revision});merge([row]);changed(row);setEditing(null);change('');}catch(err){setError(safeMessage(err,locale));}return;}
+  if(editing){
+   const message=editing,text=draft,generation=draftGeneration.current.get(draftKey)??0;
+   const sameSession=()=>alive.current&&composerState.current.session.roomID===session.roomID&&composerState.current.session.identity===session.identity&&composerState.current.session.sessionToken===session.sessionToken;
+   const ownsEditor=()=>sameSession()&&composerState.current.draftKey===draftKey&&composerState.current.editing?.id===message.id;
+   try{
+    const row=await request<Message>(roomPath(session.roomID,'chat/'+message.id+'/edit'),session.sessionToken,{text,expectedRevision:message.revision});
+    if(!sameSession())return;merge([row]);changed(row);
+    // A committed edit still updates history. It may consume only the draft
+    // generation that submitted it, never newer typing or another recipient.
+    if((draftGeneration.current.get(draftKey)??0)===generation){
+     try{if(sessionStorage.getItem(draftKey)===text)sessionStorage.removeItem(draftKey);}catch{}
+     if(composerState.current.draftKey===draftKey&&composerState.current.draft===text){
+      setEditing(value=>value?.id===message.id?null:value);change('');return;
+     }
+    }
+    // Keep a newer edit open, but use the canonical acknowledgement revision
+    // for its next save instead of the stale revision that began this request.
+    if(ownsEditor())setEditing(value=>ownsEditor()&&value?.id===message.id&&value.revision===message.revision?row:value);
+   }catch(err){if(ownsEditor()&&(draftGeneration.current.get(draftKey)??0)===generation)setError(safeMessage(err,locale));}
+   return;
+  }
   const item:Pending={clientID:crypto.randomUUID(),text:draft.trim(),...(recipient?{recipientIdentity:recipient}:{}),...(reply?{replyTo:reply.id}:{}),...(attach&&currentShare?{source:{shareID:currentShare.id,anchor:currentAnchor??currentShare.anchor},...(currentShare.fileID?{attachments:[currentShare.fileID]}:{})}:{}),failed:false};
   setPending(previous=>[...previous,item]);change('');setReply(null);setAttach(false);if(!recipient)void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:false}).catch(()=>{});void dispatch(item);
  }
@@ -123,11 +174,12 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
      {!message.deleted&&message.reactions.length>0&&<div className="message-reactions">{message.reactions.map(r=><button key={r.emoji} className={r.identities.includes(session.identity)?'selected':''} onClick={()=>void action(message,'reaction',{emoji:r.emoji,active:!r.identities.includes(session.identity)})}>{r.emoji} {r.identities.length}</button>)}</div>}
     </div>
     {!message.deleted&&<div className="message-actions">
-     <button title={t('reply')} aria-label={t('reply')} onClick={()=>{setReply(message);setRecipient(message.recipientIdentity?(mine?message.recipientIdentity:message.senderIdentity):'');}}><CornerUpLeft size={14}/></button>
+     <button title={t('reply')} aria-label={t('reply')} onClick={()=>{touchDraft();setReply(message);setRecipient(message.recipientIdentity?(mine?message.recipientIdentity:message.senderIdentity):'');}}><CornerUpLeft size={14}/></button>
      <button title={t('copy')} aria-label={t('copy')} onClick={()=>void navigator.clipboard.writeText(message.text).catch(()=>{})}><Copy size={14}/></button>
      <button title={t('reaction')} aria-label={t('reaction')} onClick={()=>setEmojiFor(emojiFor===message.id?null:message.id)}><Smile size={14}/></button>
-     {mine&&<><button title={t('edit')} aria-label={t('edit')} onClick={()=>{setEditing(message);change(message.text);}}><Pencil size={14}/></button><button title={t('delete')} aria-label={t('delete')} onClick={()=>void action(message,'delete',{})}><Trash2 size={14}/></button></>}
-     <button title={message.pinned?t('unpin'):t('pin')} aria-label={message.pinned?t('unpin'):t('pin')} onClick={()=>void action(message,'pin',{pinned:!message.pinned})}><Pin size={14}/></button>
+     {mine&&<button title={t('edit')} aria-label={t('edit')} onClick={()=>{setEditing(message);change(message.text);}}><Pencil size={14}/></button>}
+     {(mine||(canModerate&&message.recipientIdentity===null))&&<button title={t('delete')} aria-label={t('delete')} onClick={()=>void action(message,'delete',{})}><Trash2 size={14}/></button>}
+     {canModerate&&message.recipientIdentity===null&&<button title={message.pinned?t('unpin'):t('pin')} aria-label={message.pinned?t('unpin'):t('pin')} onClick={()=>void action(message,'pin',{pinned:!message.pinned})}><Pin size={14}/></button>}
      {emojiFor===message.id&&<div className="emoji-picker">{['👍','❤️','💡','👏','🙏'].map(emoji=><button key={emoji} onClick={()=>void action(message,'reaction',{emoji,active:true})}>{emoji}</button>)}</div>}
     </div>}
    </article>;
@@ -136,9 +188,9 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
   {pending.filter(item=>(item.recipientIdentity??'')===recipient).map(item=><div className="pending-message" key={item.clientID}><span dir="auto">{item.text}</span><small>{item.failed?t('failed'):t('loading')}</small>{item.failed&&<button onClick={()=>void dispatch(item)}><RotateCcw size={14}/>{t('retry')}</button>}</div>)}
   <div className="typing" aria-live="polite">{!recipient&&typing.length>0&&typing.map(name).join(', ')+' '+t('typing')}</div>
   <form className="composer" onSubmit={submit}>
-   {(reply||editing||attach)&&<div className="composer-context"><span>{editing?t('edit'):reply?t('replying'):t('attachSource')}{reply&&' · '+name(reply.senderIdentity)}</span><button type="button" className="icon-button" aria-label={t('cancel')} onClick={()=>{setReply(null);setEditing(null);setAttach(false);}}><X size={14}/></button></div>}
+   {(reply||editing||attach)&&<div className="composer-context"><span>{editing?t('edit'):reply?t('replying'):t('attachSource')}{reply&&' · '+name(reply.senderIdentity)}</span><button type="button" className="icon-button" aria-label={t('cancel')} onClick={()=>{touchDraft();setReply(null);setEditing(null);setAttach(false);}}><X size={14}/></button></div>}
    <textarea value={draft} onChange={e=>change(e.target.value)} placeholder={t('message')} aria-label={t('message')} rows={2} maxLength={8000} dir="auto" onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void submit();}}}/>
-   <div className="composer-actions"><button type="button" className="icon-button" title={t('share')} aria-label={t('share')} onClick={()=>onShare(recipient||undefined)}><Paperclip size={18}/></button><button type="button" className={'icon-button '+(attach?'selected':'')} title={t('attachSource')} aria-label={t('attachSource')} disabled={!currentShare} onClick={()=>setAttach(!attach)}><BookOpen size={18}/></button><button className="send-button" type="submit" disabled={!draft.trim()&&!(attach&&currentShare)} aria-label={editing?t('save'):t('send')}>{editing?<Check size={19}/>:<ArrowUp size={20}/>}</button></div>
+   <div className="composer-actions"><button type="button" className="icon-button" title={t('share')} aria-label={t('share')} onClick={()=>onShare(recipient||undefined)}><Paperclip size={18}/></button><button type="button" className={'icon-button '+(attach?'selected':'')} title={t('attachSource')} aria-label={t('attachSource')} disabled={!currentShare} onClick={()=>{touchDraft();setAttach(!attach);}}><BookOpen size={18}/></button><button className="send-button" type="submit" disabled={!draft.trim()&&!(attach&&currentShare)} aria-label={editing?t('save'):t('send')}>{editing?<Check size={19}/>:<ArrowUp size={20}/>}</button></div>
   </form>
  </section>;
 }
