@@ -1,6 +1,6 @@
 {
   "schema": "OTZ-V4-TAMAR-BACKLOG-106/1",
-  "recorded_at_utc": "2026-12-14T02:28:35.304495+00:00",
+  "recorded_at_utc": "2026-12-14T02:44:22.350955+00:00",
   "parent_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
   "agent_id": "agent-090dfdb5118444ab8b7e447ffb7eee7d",
   "scope": "106 original task/handoff/dependency records; not106 newly discovered code defects",
@@ -13,7 +13,7 @@
     "records": 141,
     "sha256": "d063d883a0cc081aeb4696f81cd93b0f13cbfc06dc42d30ef45d65c2ba4ca5a2"
   },
-  "current_direct_reads": 42,
+  "current_direct_reads": 43,
   "reconciled_source_task_ids": 106,
   "missing_current_record_ids": [],
   "prior_classification_counts": {
@@ -25,10 +25,10 @@
   "dependency_type_counts": {
     "none_internal_ownership_wait_superseded": 3,
     "acceptance": 52,
-    "external_producer_contract_or_coordinated_release": 34,
+    "external_producer_contract_or_coordinated_release": 33,
     "codex_integration_release": 4,
-    "external_producer_contract": 2,
-    "external_producer_contract_and_acceptance": 4,
+    "authenticated_target_binding_and_original_runtime_acceptance": 4,
+    "external_producer_contract_and_acceptance": 3,
     "none_for_this_bounded_record": 2,
     "external_service_or_delivery_contract": 1,
     "external_service_contract": 1,
@@ -281,16 +281,25 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221057340829918",
       "current_read_source": "direct_task_read_this_run",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "ORIGINAL_UD_CONTRACT_ACCEPTANCE_OPEN",
-      "current_evidence_sha": null,
-      "current_evidence_sha_kind": null,
-      "retained_original_evidence_scope": "b849ee4 original0.1.6 managed APIs already published; do not revive missingAPI assumption.",
+      "current_evidence_status": "ORIGINAL_MANAGED_RICH_QUOTE_APIS_PRESENT_COHORT_AND_TARGET_BINDING_OPEN",
+      "current_evidence_sha": "74af11991e595e39188e835d03ab8c62fec77bf7",
+      "current_evidence_sha_kind": "additional_original_producer_source_contract_not_consumer_pin",
+      "retained_original_evidence_scope": "b849ee4 original0.1.6 managed APIs remain published. Current74af1199 additionally exposes original native rich and quote prepare/commit/status/retained journal APIs; Notebook9cb2532c has the original borrowed rich facade. API source does not qualify shared Save or replace the accepted SDK cohort.",
       "latest_direct_comment_id": "1221154461955011",
-      "concrete_remaining_gate": "Qualified original versioned source/modules/resources/runtime tuple, atomic document+source-association writer and durable correlated receipt. Independent consumer development is authorized under V4.",
-      "dependency_type": "external_producer_contract",
+      "concrete_remaining_gate": "Qualify the complete original versioned source/modules/resources/runtime tuple and authenticated target authority; bind original consent/source witness and one capture/operation/outcome journal before native host acceptance. Original writer and receipt primitives exist. No internal ownership handoff is required.",
+      "dependency_type": "authenticated_target_binding_and_original_runtime_acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "additional_original_rich_quote_contract": {
+        "producer_commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+        "consumer_commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+        "source_story_id": "1221452103763195",
+        "evidence_file": "MEET-D-CONTRACT-DELTA.json",
+        "consumer_pin_changed": false,
+        "native_acceptance": false
+      },
+      "evidence_update_recorded_at_utc": "2026-12-14T02:44:22.350955+00:00"
     },
     {
       "source_task_id": "1221057425264044",
@@ -319,13 +328,13 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221057425238990",
       "current_read_source": "direct_task_read_this_run",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "PINKHA_UD_ARTIFACT_AND_WRITER_OPEN",
+      "current_evidence_status": "ORIGINAL_RICH_QUOTE_SOURCE_PRESENT_PINKHA_ARTIFACT_AND_TARGET_ACCEPTANCE_OPEN",
       "current_evidence_sha": "58a3ade7353cc083263124730e246560eeb14daa",
       "current_evidence_sha_kind": "source_or_evidence_commit",
-      "retained_original_evidence_scope": "G3 original managedEditorWorkspace/performEditorOperation already in b849ee4; f34 input-only C5 is not native qualification; no real cache race reproduction.",
+      "retained_original_evidence_scope": "G3 managedEditorWorkspace/performEditorOperation already exist in b849ee4; f34 input-only C5 is not native qualification. Preserve Shira v11 SDK58 evidence and original PR9 prerequisite. Separate current74af1199 native rich/quote source and Notebook9cb2532c facade are present; they do not repin or qualify the Otzaria SDK cohort.",
       "latest_direct_comment_id": "1221442986345303",
-      "concrete_remaining_gate": "Qualified managed workspace and registered lifetime, per-operation atomic quote/association, durable correlated outcome, retained assets and genuine rich-draft importer. Shira v11 SDK source is not a new accepted Otzaria consumer pin.",
-      "dependency_type": "external_producer_contract",
+      "concrete_remaining_gate": "Qualify the original managed workspace, registered lifetime, complete artifact/runtime cohort and authenticated target mapping; connect original quote/rich capture and operation journal through the existing APIs. Accept retained assets and the genuine rich-draft importer separately. Shira v11 SDK source and source-only74af/9cb are not new accepted Otzaria consumer pins.",
+      "dependency_type": "authenticated_target_binding_and_original_runtime_acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
       "task_closed_by_this_run": false,
@@ -334,7 +343,16 @@
         "pr": 9,
         "repo": "davidpovarsky/anytype-swift",
         "scope": "Original DocumentPicker terminal callback7scenarios/15assertions; no current SDK repin or UD writer qualification"
-      }
+      },
+      "additional_original_rich_quote_contract": {
+        "producer_commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+        "consumer_commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+        "source_story_id": "1221452103763195",
+        "evidence_file": "MEET-D-CONTRACT-DELTA.json",
+        "consumer_pin_changed": false,
+        "native_acceptance": false
+      },
+      "evidence_update_recorded_at_utc": "2026-12-14T02:44:22.350955+00:00"
     },
     {
       "source_task_id": "1221057624104943",
@@ -363,16 +381,25 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057322526987",
       "current_read_source": "shared_current_project_inventory_141",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "LOCAL_SOURCE_PROOF_SHARED_WRITER_PENDING",
+      "current_evidence_status": "LOCAL_SOURCE_AND_RECEIPT_PROOF_PRESENT_SHARED_TARGET_BINDING_OPEN",
       "current_evidence_sha": "92e40d9dd028baacc128c96233f1e9d9e1afd68f",
       "current_evidence_sha_kind": "source_or_evidence_commit",
-      "retained_original_evidence_scope": "Existing quick/notebook components accepted; target rich-import/durable receipt still absent.",
+      "retained_original_evidence_scope": "Preserve local92e40d9 and original Inspector35/NoteDraft45 receipts. Original producer74af1199 quote prepare/commit/status/retained APIs and durable same-journal observations exist. Current Otzaria ledger/carrier retain local intent and immutable unselected receipts; authenticated Meetings rich-write binding and whole-document import acceptance are not established.",
       "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "Preserve local original35/45 proof. Shared acceptance still needs original atomic document+source-association writer/importer and durable correlated receipt.",
-      "dependency_type": "external_producer_contract_and_acceptance",
+      "concrete_remaining_gate": "Preserve the original35/45 proofs. Connect the actual authenticated target and original source-consent witness to the delivered native capture/operation/journal APIs with revoke and outcome-before-fence semantics; qualify the full original cohort and native operation. Genuine rich-draft import remains a distinct gate, not evidence that all writer/receipt APIs are absent.",
+      "dependency_type": "authenticated_target_binding_and_original_runtime_acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "additional_original_rich_quote_contract": {
+        "producer_commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+        "consumer_commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+        "source_story_id": "1221452103763195",
+        "evidence_file": "MEET-D-CONTRACT-DELTA.json",
+        "consumer_pin_changed": false,
+        "native_acceptance": false
+      },
+      "evidence_update_recorded_at_utc": "2026-12-14T02:44:22.350955+00:00"
     },
     {
       "source_task_id": "1221057628470394",
@@ -1390,21 +1417,30 @@
     {
       "source_task_id": "1221442080223323",
       "current_name": "[MEET-D] צ׳אט עשיר, היסטוריה קנונית ומסמכים משותפים",
-      "current_modified_at": "2026-12-13T04:17:49.597Z",
+      "current_modified_at": "2026-12-14T02:00:03.365Z",
       "current_completed": false,
       "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442080223323",
-      "current_read_source": "shared_current_project_inventory_141",
+      "current_read_source": "direct_task_and_exact_original_story_read_this_run",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "ORIGINAL_PRODUCER_OR_RELEASE_PREREQUISITE_OPEN",
-      "current_evidence_sha": null,
-      "current_evidence_sha_kind": null,
-      "retained_original_evidence_scope": "PR130 historicaldraftdivergent; PR137 source/native↔web components accepted scoped; fullapp/physical/live/UD not accepted.",
-      "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "Receive original atomic document+source-association writer, durable correlated receipt, retained target and rich importer. Published local Capture/Snapshot do not implement shared editor/UD integration.",
-      "dependency_type": "external_producer_contract_or_coordinated_release",
+      "current_evidence_status": "ORIGINAL_RICH_AND_QUOTE_APIS_PRESENT_MEETINGS_TARGET_BINDING_AND_QUALIFICATION_OPEN",
+      "current_evidence_sha": "74af11991e595e39188e835d03ab8c62fec77bf7",
+      "current_evidence_sha_kind": "original_producer_source_contract_not_consumer_pin",
+      "retained_original_evidence_scope": "Original PR130/PR137 and local component receipts remain scoped. Original rich/quote writer and durable journal APIs are now directly read at74af1199; Notebook bridge9cb2532c is source/syntax only. Current Otzaria93639f34 has exact original local consent/intent/unselected carrier receipts, with shared authority disabled.",
+      "latest_direct_comment_id": "1221452103763195",
+      "concrete_remaining_gate": "Provide the authenticated original Meetings owner/provider and target document/sourceID; connect the original consent/source witness to target capture and one operation/journal with retained outcome and revoke/drain; qualify the complete original source/modules/resources/runtime cohort and Apple/native/UI operation. The APIs already exist; no former Ariel/Maya ownership release is required. Whole-document rich import and batch/sync acceptance remain separate.",
+      "dependency_type": "authenticated_target_binding_and_original_runtime_acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "additional_original_rich_quote_contract": {
+        "producer_commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+        "consumer_commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+        "source_story_id": "1221452103763195",
+        "evidence_file": "MEET-D-CONTRACT-DELTA.json",
+        "consumer_pin_changed": false,
+        "native_acceptance": false
+      },
+      "evidence_update_recorded_at_utc": "2026-12-14T02:44:22.350955+00:00"
     },
     {
       "source_task_id": "1220940180760874",
@@ -2082,7 +2118,7 @@
     "status": "ORIGINAL_CANONICAL_SDK_BRIDGE_CONTRACT_AND_HOST_ROUNDTRIP_PENDING",
     "remaining_gate": "Original stages01–06 and canonical qualified SDK descriptor/request/result/cancel/same-run contract, then original app-owned host adapter and real native roundtrip/security/unsupported acceptance. No parallel registry/renderer/dispatcher or credential form."
   },
-  "revision": 3,
+  "revision": 4,
   "original44_prepared_snapshot": {
     "head": "8be7753f3f3d5f163853d092c4cf9e0ca919944b",
     "tree": "065a97ae32de1a3f62d8bcc4134f91585446b73a",
@@ -2103,5 +2139,20 @@
     "source_recovery_106_not_repeated": true,
     "broad_tasks_closed": 0,
     "scope": "Only verified Settings intake, descriptor+original adapter delivery and Saved Results prepared source facts."
+  },
+  "revision4_delta": {
+    "source_task_ids": [
+      "1221442080223323",
+      "1221057340829918",
+      "1221057425238990",
+      "1221057322526987"
+    ],
+    "count": 4,
+    "all_other102_rows_unchanged": true,
+    "previous_document_sha256": "a0e09d90fddef7186efe4d8bb4ada33c3d785cc4e101f1015ea8c15f79c00341",
+    "direct_task_newly_read": "1221442080223323",
+    "original_classifications_preserved": true,
+    "broad_tasks_closed": 0,
+    "scope": "Precise original API-present correction and remaining authenticated target/cohort/runtime call-site gates only."
   }
 }
