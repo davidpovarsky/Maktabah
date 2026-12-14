@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-14T00:20:46.953181+00:00",
+  "baseCommit": "71d19514c810fa964b9fd11c3ecaedeeb51eb6bd",
+  "branch": "fix/meetings-canonical-reader-dedupe-v4-20261214",
+  "conversation": "conv-472ffadb60a4481babd2e9e6b11a03e8",
+  "agent": "agent-e414e84c56cf42eda5b7519a068e73f1",
+  "run": "chat-ae5cf04737984f7eacd272418e7badfb",
+  "runner": {
+    "host": "host_a7a5c99a2800101b",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "harness": "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+    "harnessDiskBytes": 128651264
+  },
+  "scope": "Exact canonical Foundation DTO/reducer completion predicates with XCTest, plus syntax-only parse of native adapter; no LiveKit typecheck/RTC/app",
+  "testedFileSHA256": {
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Sources/iTorahCommunicationKit/StudyCanonicalState.swift": "f8efde2d241032ea6781a70efe27419940760ec6003ada4b3c14d293cd73cded",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1",
+    "Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803"
+  },
+  "unchangedMovedDTOsSHA256": "6106dbe1bda02d32bd5eb14896a660d0966463fd6138f15c3b9d6c25e166f1a6",
+  "fixtureSHA256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+  "red": {
+    "phase": "selection-pre-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyCanonicalStateTests"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 6.344,
+    "freeBytesBefore": 25125908480,
+    "freeBytesAfter": 25121435648,
+    "logSHA256": "277e1a2ee6db5c80fd5202424b0459884913b77c45cd1b9a47579f67095694ab",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/selection-pre-fix-swift-test.log",
+    "scope": "Exact extracted canonical Foundation DTOs and original continuation checks; no LiveKit/app compile"
+  },
+  "green": {
+    "phase": "selection-post-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyCanonicalStateTests"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 3.283,
+    "freeBytesBefore": 25144094720,
+    "freeBytesAfter": 25143828480,
+    "logSHA256": "05d2f892db3d017de6dc639146e5111fb93ee42d2ab9d74ce0880bf7790b731e",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/selection-post-fix-swift-test.log",
+    "scope": "Exact canonical Foundation DTOs with corrected selection continuation checks; no LiveKit/app compile"
+  },
+  "redCounts": {
+    "executed": 8,
+    "failedCases": 5,
+    "failedAssertions": 7,
+    "passed": 3
+  },
+  "greenCounts": {
+    "executed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preFixFileSHA256": {
+    "Sources/iTorahCommunicationKit/StudyCanonicalState.swift": "98fea71087ff9fccd76c19582ab88588a2ee8c2d95bcd5f6e3aeaf5232f32f56",
+    "Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803"
+  },
+  "adapterSyntaxOnly": {
+    "command": [
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "-swift-version",
+      "5",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/StudySharingTransport.swift"
+    ],
+    "exitCode": 0,
+    "output": "",
+    "sourceSHA256": "568363355e01a1d4f8ef6511f55567f217dec257775410757d3c7767363ef54a",
+    "scope": "Adapter syntax only, no LiveKit module typecheck"
+  },
+  "freeBytesAtEvidenceRead": 25316511744
+}

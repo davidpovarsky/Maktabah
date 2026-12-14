@@ -1,0 +1,13 @@
+--- a/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyCanonicalState.swift
++++ b/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyCanonicalState.swift
+@@ -54,3 +54 @@
+-        return roomID == previous.roomID && presenterIdentity == previous.presenterIdentity &&
+-            presenterEpoch == previous.presenterEpoch && studySequence == previous.studySequence &&
+-            study == expected
++        return study?.event.anchor == expected.event.anchor
+@@ -60,2 +58,3 @@
+-        guard hasSameStudySelection(as: previous), let expected = previous.study else { return false }
+-        return state?.following == true && state?.visibleAnchor == expected.event.anchor
++        guard let expected = previous.study else { return false }
++        return state?.following == true && state?.visibleAnchor == expected.event.anchor &&
++            study?.shareID == expected.shareID && study?.event.anchor == expected.event.anchor

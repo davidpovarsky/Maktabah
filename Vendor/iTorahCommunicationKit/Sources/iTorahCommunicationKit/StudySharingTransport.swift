@@ -7,54 +7,6 @@ public enum StudySharingFailure: String, Error, Sendable {
     case refused, serviceUnavailable, invalidResponse, invalidAnchor, invalidShare
     case sharingNotEnabled, sequenceExhausted, publicationInProgress, realtimeUnavailable
 }
-public struct StudyCanonicalMember: Codable, Equatable, Sendable {
-    public let identity: String
-    public let role: String
-    public let admission: String
-    public init(identity: String, role: String, admission: String) {
-        self.identity = identity; self.role = role; self.admission = admission
-    }
-}
-public struct StudyPersistedShare: Codable, Equatable, Sendable {
-    public let event: StudyShareEvent
-    public let shareID: String
-    public init(event: StudyShareEvent, shareID: String) { self.event = event; self.shareID = shareID }
-    public var isValid: Bool {
-        StudyShareContract.encode(event) != nil && StudyShareContract.isBoundedID(shareID)
-    }
-}
-public struct StudyCanonicalRoomState: Codable, Equatable, Sendable {
-    public let roomID: String
-    public let presenterIdentity: String
-    public let presenterEpoch: String
-    public let studySequence: String
-    public let study: StudyPersistedShare?
-    public let ended: Bool
-    /// Unix milliseconds, matching the canonical service.
-    public let expiresAt: Double
-    public let member: StudyCanonicalMember
-    enum CodingKeys: String, CodingKey {
-        case roomID, presenterIdentity, presenterEpoch, studySequence, study, ended, expiresAt
-        case member = "self"
-    }
-    public init(roomID: String, presenterIdentity: String, presenterEpoch: String, studySequence: String,
-                study: StudyPersistedShare?, ended: Bool, expiresAt: Double, member: StudyCanonicalMember) {
-        self.roomID = roomID; self.presenterIdentity = presenterIdentity; self.presenterEpoch = presenterEpoch
-        self.studySequence = studySequence; self.study = study; self.ended = ended; self.expiresAt = expiresAt; self.member = member
-    }
-    public func permits(roomID: String, identity: String, now: Date = Date()) -> Bool {
-        guard self.roomID == roomID, member.identity == identity, member.admission == "admitted", !ended,
-              expiresAt.isFinite, expiresAt > now.timeIntervalSince1970 * 1000,
-              StudyShareContract.isBoundedID(roomID), StudyShareContract.isBoundedID(presenterIdentity),
-              StudyShareContract.isUInt64Decimal(presenterEpoch), StudyShareContract.isUInt64Decimal(studySequence) else { return false }
-        if let study {
-            return study.isValid && study.event.roomID == roomID &&
-                study.event.presenterID == presenterIdentity && study.event.presenterEpoch == presenterEpoch &&
-                study.event.sequence == studySequence
-        }
-        return true
-    }
-}
 /// The original iTorah account/meeting service supplies the scoped bearer session.
 /// A media JWT is not a canonical service credential.
 public protocol StudyCanonicalService: Sendable {
@@ -378,7 +330,7 @@ public final class StudySharingTransport: ObservableObject {
         let response = try await room.localParticipant.performRpc(destinationIdentity: Participant.Identity(from: identity),
             method: Self.capabilityMethod, payload: String(decoding: bytes, as: UTF8.self), responseTimeout: 15)
         try ensureCurrent(id)
-        guard self.canonical?.study?.event.anchor == selected.event.anchor else { throw StudySharingFailure.refused }
+        guard self.canonical?.hasSameStudySelection(as: canonical) == true else { throw StudySharingFailure.refused }
         guard let answer = StudyShareContract.decodeCapabilityResponse(Data(response.utf8), requestID: request.requestID) else {
             throw StudySharingFailure.invalidResponse
         }
@@ -397,7 +349,9 @@ public final class StudySharingTransport: ObservableObject {
         if capabilityConsent {
             let resolution = try await resolver.resolve(anchor)
             try ensureCurrent(id)
-            guard capabilityConsent, self.canonical?.study?.event.anchor == anchor else { throw StudySharingFailure.refused }
+            guard capabilityConsent, self.canonical?.hasSameStudySelection(as: canonical) == true else {
+                throw StudySharingFailure.refused
+            }
             let status: StudyShareAvailability
             switch resolution { case .local: status = .exact; case .mapped: status = .mapped; default: status = .missing }
             answer = StudyShareCapabilityResponse(requestID: request.requestID, status: status,
@@ -466,11 +420,10 @@ public final class StudySharingTransport: ObservableObject {
         if navigate, let anchor = next.visibleAnchor { try await resolveForReader(anchor, generation: id) }
     }
     private func resolveForReader(_ anchor: StudyShareAnchor, generation id: UUID) async throws {
-        let shareID = canonical?.study?.shareID
+        guard let selected = canonical, selected.study?.event.anchor == anchor else { return }
         let resolution = try await resolver.resolve(anchor)
         try ensureCurrent(id)
-        guard state?.following == true, state?.visibleAnchor == anchor,
-              canonical?.study?.shareID == shareID, canonical?.study?.event.anchor == anchor else { return }
+        guard canonical?.permitsReaderResolution(from: selected, state: state) == true else { return }
         await onResolvedSource?(anchor, resolution)
     }
     private func ensureCurrent(_ id: UUID) throws {

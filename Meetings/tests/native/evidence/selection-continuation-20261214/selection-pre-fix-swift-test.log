@@ -1,0 +1,47 @@
+Building for debugging...
+[Pre-planning 1 / 96]
+[Planning deferred tasks]
+[8 / 30]
+[9 / 31] iTorahCommunicationKit
+[11 / 33] iTorahCommunicationKit
+[16 / 30] iTorahCommunicationKit
+[20 / 29] iTorahCommunicationKitTests-product
+[22 / 32] iTorahCommunicationKitTests-product
+[23 / 32] iTorahCommunicationKitTests-product
+[27 / 31] iTorahCommunicationKitTests-product
+[29 / 31] iTorahCommunicationKitTests-product
+Build complete! (3,75 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:19:08.321.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:19:08.325.
+Test Suite 'StudyCanonicalStateTests' started at 2026-12-14 01:19:08.325.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCanonicalWireRoundTripAndAdmissionRemainUnchanged]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCanonicalWireRoundTripAndAdmissionRemainUnchanged]' passed (0.005 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:41: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges] : XCTAssertFalse failed - The same presenter and anchor do not preserve the original authority epoch
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:44: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges]' failed (0.053 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsShareReplacementAndRevocation]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:49: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsShareReplacementAndRevocation] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsShareReplacementAndRevocation]' failed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:31: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor] : XCTAssertFalse failed - A capability result started for the previous event must not attach to its replacement
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:34: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor]' failed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testIdenticalSelectionSurvivesCanonicalExpiryRefresh]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testIdenticalSelectionSurvivesCanonicalExpiryRefresh]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsNewEventAtSameAnchor]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:64: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsNewEventAtSameAnchor] : XCTAssertFalse failed - A delayed reader resolution belongs to the exact selected event that started it
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsNewEventAtSameAnchor]' failed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsPresenterEpochChangeAtSameAnchor]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift:77: error: -[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsPresenterEpochChangeAtSameAnchor] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsPresenterEpochChangeAtSameAnchor]' failed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRespectsCurrentFollowAndPrivateReading]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRespectsCurrentFollowAndPrivateReading]' passed (0.001 seconds).
+Test Suite 'StudyCanonicalStateTests' failed at 2026-12-14 01:19:08.395.
+	 Executed 8 tests, with 7 failures (0 unexpected) in 0.069 (0.070) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' failed at 2026-12-14 01:19:08.395.
+	 Executed 8 tests, with 7 failures (0 unexpected) in 0.069 (0.070) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 01:19:08.395.
+	 Executed 8 tests, with 7 failures (0 unexpected) in 0.069 (0.074) seconds
+Note: Some test targets reported failures:
+  - iTorahCommunicationKitTests (XCTest)
