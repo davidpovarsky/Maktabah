@@ -1,0 +1,12 @@
+{
+  "run_baseline_mac1.py": {
+    "sha256": "7e46ed766e408184afc9b55cbcefa27c7e62f45f5aa2fa1cdb1167af8aebd4d3",
+    "functionsExact": 12,
+    "diff": "--- run_baseline.py\n+++ run_baseline_mac1.py\n@@ -2,7 +2,7 @@\n root = pathlib.Path(sys.argv[1]).resolve()\n admission = json.loads((root / \"ADMISSION.json\").read_text())\n assert admission[\"agent_id\"] == \"agent-f9f5e97be4914298805813b89af55a4b\"\n-assert root.name == \"otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac2\"\n+assert root.name == \"otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac1\"\n deadline = admission[\"deadline_epoch\"]\n terminal_reserve_seconds = 15\n work_deadline = deadline - terminal_reserve_seconds\n"
+  },
+  "stage_baseline_mac1.py": {
+    "sha256": "c858b695c495b9a522ecdfd21a9922a43df04aba9e312c4410975816b4b9cc45",
+    "functionsExact": 2,
+    "diff": "--- stage_baseline.py\n+++ stage_baseline_mac1.py\n@@ -20,8 +20,8 @@\n assert time.time()<p['entry_before_epoch'], 'Explicit new entry window expired'\n assert p['own_new_bytes_budget']==256*2**20 and p['own_aggregate_rss_budget']==1024*2**20 and p['whole_seconds_budget']==240\n assert os.getuid()==501 and os.getgid()==20\n-assert probe(['/bin/hostname']).strip()=='b9c3396a-d75c-4700-870e-9cb7387c97ae'\n-root=pathlib.Path('/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac2')\n+assert probe(['/bin/hostname']).strip()=='1f624907-58ac-4503-b147-02480113b67a'\n+root=pathlib.Path('/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac1')\n if root.exists(): raise SystemExit('REFUSED_existing_owned_namespace')\n pressure=int(probe(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']))\n m=probe(['/usr/bin/memory_pressure','-Q'])\n"
+  }
+}

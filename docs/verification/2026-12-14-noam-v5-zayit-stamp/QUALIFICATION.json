@@ -1,0 +1,210 @@
+{
+  "schema": "zayit-configuration-stamp-precision-qualification-v1",
+  "identity": {
+    "conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+    "agent": "agent-f9f5e97be4914298805813b89af55a4b",
+    "run": "chat-f2fe07f03b0942bc81f3fcc060643833"
+  },
+  "status": "SOURCE_BOUND_COMPONENT_RED_GREEN",
+  "source": {
+    "base": "e7857e277e1575fde9ef22b181eef5c610a4f796",
+    "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+    "baselineSHA256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+    "candidateSHA256": "8f2a6a878e5f19016b25c184b1ef3743871afa89dda22e88f0e951bd416e3871",
+    "delta": "Only exact Foundation modification Date bit pattern in existing private readiness stamp; path/size/schema/managed receipt/restore ownership unchanged",
+    "generatedMethods": [
+      {
+        "marker": "__ORIGINAL_RESTORE_IF_NEEDED__",
+        "startUTF8": 2217,
+        "endUTF8": 2899,
+        "SHA256": "70f01770f805a32ceea2d19b53ed1272201d0ad7ad62a2ee4deaa2326762cf2a"
+      },
+      {
+        "marker": "__ORIGINAL_ENQUEUE__",
+        "startUTF8": 3060,
+        "endUTF8": 3635,
+        "SHA256": "ce412bdad93126fb9d26017920334a86a785d5def097999c7db8c09126dc67ae"
+      },
+      {
+        "marker": "__ORIGINAL_CONFIGURATION_STAMP__",
+        "startUTF8": 27737,
+        "endUTF8": 29713,
+        "SHA256": "c3446cb07d2f342afd466e581a9f0d4ff64603bc184a045afcedbcd70d79508e"
+      },
+      {
+        "marker": "__ORIGINAL_MANAGED_IDENTITY__",
+        "startUTF8": 29713,
+        "endUTF8": 31062,
+        "SHA256": "fae5db009e5179c21ac250887c450d93a67810570ae638720f390f94854921a0"
+      }
+    ],
+    "unchangedFixtureSHA256": "edc38b793376e45b5274dcc944d9d76a731c9ed0c5050870de7bd47096ffea7a",
+    "unchangedControlsSHA256": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082"
+  },
+  "variants": {
+    "baseline": {
+      "host": "M4 / macOS27.2.1",
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0\n",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "entryUTC": "2026-12-14T19:50:13.582587+00:00",
+      "terminalUTC": "2026-12-14T19:50:15.607962+00:00",
+      "status": "BASELINE_DEFECT_REPRODUCED",
+      "passedCases": 3,
+      "failedCases": 9,
+      "assertions": 24,
+      "compileExit": 0,
+      "runtimeExit": 0,
+      "fixtureErrors": [],
+      "RESULT": {
+        "path": "baseline01-mac1/RESULT.json",
+        "SHA256": "2e9c2dcd20cf44261b7e4deaf12812c3c7947290d58aef3ef3af2a7e4e9da1f1"
+      },
+      "stdout": {
+        "path": "baseline01-mac1/baseline-run.stdout.log",
+        "SHA256": "e33277e100974708ac5b6805f22f182f10e098cc14d3a63ef8c6ff844776122f"
+      },
+      "closure": {
+        "path": "baseline01-mac1/INDEPENDENT-CLOSURE.json",
+        "SHA256": "2c5427e3662119143f032644adf4ec96b3f278c35ecb85f62a1828430598c275",
+        "observations": [
+          "2026-12-14T19:50:53.083496+00:00",
+          "2026-12-14T19:50:53.365827+00:00"
+        ],
+        "observedRemaining": [
+          [],
+          []
+        ],
+        "controllerIdentityQualification": "Runner PID from original RESULT; birth/PG were not sampled. Both independent snapshots require this PID absent regardless of birth.",
+        "futureRAMBytes": 0,
+        "futureNEWBytes": 0
+      },
+      "samplePeakAggregateRSSBytes": 332988416,
+      "finalBudgetedNEWBytes": 33546240,
+      "rawTransfer": {
+        "files": 119,
+        "bytes": 74250,
+        "packetSHA256": "95cd86998d1c3bdc72c355911ccd2e019d258bdb9b4d862931b1a052e850b03b",
+        "packetBytes": 29973,
+        "allReadbackExact": true
+      },
+      "retainedBinary": {
+        "path": "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac1/baseline-stamp",
+        "bytes": 301008,
+        "sha256": "10a19f3fb8152df361f60311a5a53cee80823200ea8a2b258a979bf94fed08c1"
+      }
+    },
+    "candidate": {
+      "host": "M2Pro / macOS27.0",
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "entryUTC": "2026-12-14T19:58:59.204975+00:00",
+      "terminalUTC": "2026-12-14T19:59:04.194971+00:00",
+      "status": "CANDIDATE_ALL_CASES_PASS",
+      "passedCases": 12,
+      "failedCases": 0,
+      "assertions": 24,
+      "compileExit": 0,
+      "runtimeExit": 0,
+      "fixtureErrors": [],
+      "RESULT": {
+        "path": "candidate01-mac2/RESULT.json",
+        "SHA256": "50db84a5f5c43c85f46903dd604d08dc31490d11a13200b0a8a10e8f1ffed63d"
+      },
+      "stdout": {
+        "path": "candidate01-mac2/candidate-run.stdout.log",
+        "SHA256": "be30329aa792dba8dff9b0bec9afd3d194acdba1408f8dd6c17597b27d68962e"
+      },
+      "closure": {
+        "path": "candidate01-mac2/INDEPENDENT-CLOSURE.json",
+        "SHA256": "e8cf1de45da7966855cb6d5899c000962ddfbde599525469414b5f79ee3adc98",
+        "observations": [
+          "2026-12-14T19:59:26.615981+00:00",
+          "2026-12-14T19:59:26.974698+00:00"
+        ],
+        "observedRemaining": [
+          [],
+          []
+        ],
+        "controllerIdentityQualification": "Runner PID from original RESULT; birth/PG were not sampled. Both independent snapshots require this PID absent regardless of birth.",
+        "futureRAMBytes": 0,
+        "futureNEWBytes": 0
+      },
+      "samplePeakAggregateRSSBytes": 341901312,
+      "finalBudgetedNEWBytes": 34439168,
+      "rawTransfer": {
+        "files": 119,
+        "bytes": 71589,
+        "packetSHA256": "1b63659d67fc5db42bf2850d41be0e639a7f025fd20ae98a8ff52fcbc6a0ea69",
+        "packetBytes": 29397,
+        "allReadbackExact": true
+      },
+      "retainedBinary": {
+        "path": "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-candidate01-mac2/candidate-stamp",
+        "bytes": 301328,
+        "sha256": "c160f192cc0435e4634d8bf5617fc106bca68a0f57f1d84cbe821a30cfa06eb3"
+      }
+    }
+  },
+  "limits": {
+    "RAM": 1073741824,
+    "NEW": 268435456,
+    "whole": 240,
+    "compile": 60,
+    "runtime": 15,
+    "terminal": 15
+  },
+  "coverage": {
+    "casesPerVariant": 12,
+    "assertionsPerVariant": 24,
+    "changedFiles": 9,
+    "sameSizeSameSecondRealFiles": true,
+    "actualDatesAndSizesIdenticalAcrossMachines": true,
+    "sameCaseOrderAndExpectedAssertions": true,
+    "controls": [
+      "unchanged files reuse readiness",
+      "size change preserves timestamp",
+      "missing file appears"
+    ],
+    "compiledOriginalMethods": [
+      "configurationStamp",
+      "managedDatabaseIdentityStamp",
+      "restoreIfNeeded",
+      "enqueue"
+    ],
+    "realFrameworks": [
+      "Foundation Date",
+      "FileManager",
+      "FileHandle"
+    ],
+    "boundaries": [
+      "Selected source/profile/revision and storage path configuration",
+      "Package validation/configuration represented only by restoreCalls; no engine or permission grant"
+    ]
+  },
+  "notClaimed": [
+    "Whole ZayitSearchSessionController or app compilation",
+    "Package validation, permissions or engine execution",
+    "Kotlin app or live corpus correctness/performance",
+    "Same hardware or same OS baseline/candidate run",
+    "Same-size content changes with deliberately preserved mtime for ordinary database/index files",
+    "UI, simulator, physical device, soak, release or TestFlight acceptance"
+  ],
+  "noRetestOfAcceptedBaseline": true,
+  "noCurrentAppleAllocation": true,
+  "originalFailuresPreserved": true,
+  "variantsDifferentHostsRationale": "Original route sent baseline to restored M4. Later M4 peer phase prevented candidate admission, so actual fresh original route selected Mac2; same Apple Swift6.4 and exact controls/date bits/file sizes. Only source-bound component result is claimed.",
+  "admissionRefusals": [
+    {
+      "provider": "job_7053be85286e",
+      "timeUTC": "2026-12-14T19:49:15.255680+00:00",
+      "scope": "Baseline M4",
+      "result": "Unknown short foreign clang; no owned root or compiler allocated; later absence read before retry"
+    },
+    {
+      "provider": "job_76c788266e78",
+      "timeUTC": "2026-12-14T19:57:00.164281+00:00",
+      "scope": "Candidate M4",
+      "result": "New Cherri UI xcodebuild unjoined; no owned root or compiler allocated; later route selected free Mac2"
+    }
+  ]
+}

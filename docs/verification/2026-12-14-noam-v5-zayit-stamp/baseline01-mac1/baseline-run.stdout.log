@@ -1,0 +1,300 @@
+{
+  "FAIL" : 9,
+  "NOT_RUN" : 0,
+  "PASS" : 3,
+  "SKIP" : 0,
+  "assertions" : 24,
+  "cases" : [
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "selected database",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "selected lexical",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "configured database",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "configured lexical",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "configured Tantivy metadata",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "configured Zayit metadata",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "installed manifest",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "managed Tantivy metadata",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995141910528",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : false
+        },
+        {
+          "actual" : "1",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : false
+        }
+      ],
+      "name" : "managed Zayit metadata",
+      "status" : "FAIL"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995135619072",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "false",
+          "expected" : "false",
+          "name" : "source stamp changes",
+          "passed" : true
+        },
+        {
+          "actual" : "1",
+          "expected" : "1",
+          "name" : "original consumer restore count",
+          "passed" : true
+        }
+      ],
+      "name" : "unchanged files reuse readiness",
+      "status" : "PASS"
+    },
+    {
+      "afterBytes" : 15,
+      "afterDateBits" : "4740152995135619072",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 8,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "true",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : true
+        },
+        {
+          "actual" : "2",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : true
+        }
+      ],
+      "name" : "size change preserves timestamp",
+      "status" : "PASS"
+    },
+    {
+      "afterBytes" : 8,
+      "afterDateBits" : "4740152995135619072",
+      "afterDisplay" : "2026-12-14 12:00:00 +0000",
+      "beforeBytes" : 0,
+      "beforeDateBits" : "4740152995135619072",
+      "beforeDisplay" : "2026-12-14 12:00:00 +0000",
+      "checks" : [
+        {
+          "actual" : "true",
+          "expected" : "true",
+          "name" : "source stamp changes",
+          "passed" : true
+        },
+        {
+          "actual" : "2",
+          "expected" : "2",
+          "name" : "original consumer restore count",
+          "passed" : true
+        }
+      ],
+      "name" : "missing file appears",
+      "status" : "PASS"
+    }
+  ],
+  "fixtureErrors" : [
+
+  ]
+}
