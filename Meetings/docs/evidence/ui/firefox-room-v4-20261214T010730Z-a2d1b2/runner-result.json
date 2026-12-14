@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "run": "firefox-room-v4-20261214T010730Z-a2d1b2",
+  "startedAtUTC": "2026-12-14T01:07:30.688811+00:00",
+  "executeRequested": true,
+  "status": "DIAGNOSED_NOT_ACCEPTED",
+  "roomCreated": true,
+  "issuerInvoked": true,
+  "publicDeployment": false,
+  "newBuild": false,
+  "ownedProcesses": [
+    {
+      "pid": 1471258,
+      "start": "9979986",
+      "state": "R",
+      "parent": 1471230,
+      "group": 1471258,
+      "name": "livekit",
+      "commandSHA256": "dfee6e95aa3735890d52c42e1786072ed7d009b68a6f6acc96a520e7249c288e",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1471259,
+      "start": "9979986",
+      "state": "R",
+      "parent": 1471230,
+      "group": 1471259,
+      "name": "tls",
+      "commandSHA256": "53df4aef6ab01954e6da3b842c8243071f6ef16842af808d75ec9b71d38fd8aa",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1471260,
+      "start": "9979986",
+      "state": "R",
+      "parent": 1471230,
+      "group": 1471260,
+      "name": "broker",
+      "commandSHA256": "ebafa4f9893941808cde2451e5220a26976870fa6a4af08d1337b4112f036df0",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1471261,
+      "start": "9979986",
+      "state": "R",
+      "parent": 1471230,
+      "group": 1471261,
+      "name": "web",
+      "commandSHA256": "90cdd2f0529991421016552d1f593684329aa43e03f87052921173558075e74f",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1471284,
+      "start": "9980085",
+      "state": "R",
+      "parent": 1471230,
+      "group": 1471284,
+      "name": "driver"
+    }
+  ],
+  "cleanupSignals": [
+    {
+      "pid": 1471258,
+      "start": "9979986",
+      "signal": 19
+    },
+    {
+      "pid": 1471259,
+      "start": "9979986",
+      "signal": 19
+    },
+    {
+      "pid": 1471260,
+      "start": "9979986",
+      "signal": 19
+    },
+    {
+      "pid": 1471261,
+      "start": "9979986",
+      "signal": 19
+    },
+    {
+      "pid": 1471261,
+      "start": "9979986",
+      "signal": 15
+    },
+    {
+      "pid": 1471261,
+      "start": "9979986",
+      "signal": 18
+    },
+    {
+      "pid": 1471260,
+      "start": "9979986",
+      "signal": 15
+    },
+    {
+      "pid": 1471260,
+      "start": "9979986",
+      "signal": 18
+    },
+    {
+      "pid": 1471259,
+      "start": "9979986",
+      "signal": 15
+    },
+    {
+      "pid": 1471259,
+      "start": "9979986",
+      "signal": 18
+    },
+    {
+      "pid": 1471258,
+      "start": "9979986",
+      "signal": 15
+    },
+    {
+      "pid": 1471258,
+      "start": "9979986",
+      "signal": 18
+    }
+  ],
+  "sourceRoot": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+  "candidate": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/.runtime/recovered-final410485-v4",
+  "sealedBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityBefore": {
+    "observedUnix": 1797210452,
+    "used": 10,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 6,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "sourceInputsVerified": 39,
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "runnerSHA256": "87ce70748155d05555d9c712b989387f3e1de32fea5ec037477e0f458f5b1d18",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "resources": {
+    "MemAvailable": 9127739392,
+    "diskFree": 12947259392
+  },
+  "executionBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "driverTimedOut": false,
+  "driverExit": 1,
+  "browserResult": {
+    "path": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/docs/evidence/ui/study-sync-firefox-v4-firefox-1797210455860/result.json",
+    "sha256": "eba08ae5c0cca51f7f64f2435befb7b2fd91b13f595fbb75ae0dad35b0e56c42",
+    "status": "FAIL",
+    "steps": [
+      {
+        "name": "authorized two-client join establishes real RTC with both devices off",
+        "status": "FAIL",
+        "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText('Connected', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Connected', { exact: true }) with timeout 20000ms\n  - waiting for getByText('Connected', { exact: true })\n"
+      }
+    ],
+    "error": "Join/RTC gate failed; later gates were not executed"
+  },
+  "ownerTicketRequestRecorded": true,
+  "remainingOwnedIdentities": [],
+  "allOwnedProcessesStopped": true,
+  "sealedAfter": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityAfter": {
+    "observedUnix": 1797210486,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "finishedAtUTC": "2026-12-14T01:08:06.456602+00:00",
+  "durationSeconds": 35.768
+}

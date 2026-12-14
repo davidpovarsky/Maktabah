@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "run": "firefox-room-v4-20261214T013520Z-d742a4",
+  "startedAtUTC": "2026-12-14T01:35:20.785556+00:00",
+  "executeRequested": true,
+  "rtcMDNSEnabled": true,
+  "rtcInterfaceRequested": "ens4",
+  "rtcDebugLogging": true,
+  "networkIsolationClaimed": false,
+  "publicInternetAcceptanceClaimed": false,
+  "status": "PASS",
+  "roomCreated": true,
+  "issuerInvoked": true,
+  "publicDeployment": false,
+  "newBuild": false,
+  "ownedProcesses": [
+    {
+      "pid": 1488687,
+      "start": "10147240",
+      "state": "R",
+      "parent": 1488664,
+      "group": 1488687,
+      "name": "livekit",
+      "commandSHA256": "b77cddd0c8e649a494976eb309d8fa29632060a27037562e9a2d66f07e2542a2",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1488688,
+      "start": "10147240",
+      "state": "R",
+      "parent": 1488664,
+      "group": 1488688,
+      "name": "tls",
+      "commandSHA256": "40ae03d9b98ee5e22222c04fb4f61194c5f06b1de64d1dc0b44797388336207a",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1488689,
+      "start": "10147240",
+      "state": "R",
+      "parent": 1488664,
+      "group": 1488689,
+      "name": "broker",
+      "commandSHA256": "b05734e11a749a5d3f5fb91a8c4afccd9f7dfe73ddb05f3008237370386046c8",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1488691,
+      "start": "10147240",
+      "state": "R",
+      "parent": 1488664,
+      "group": 1488691,
+      "name": "web",
+      "commandSHA256": "90cdd2f0529991421016552d1f593684329aa43e03f87052921173558075e74f",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1488713,
+      "start": "10147330",
+      "state": "R",
+      "parent": 1488664,
+      "group": 1488713,
+      "name": "driver"
+    }
+  ],
+  "cleanupSignals": [
+    {
+      "pid": 1488687,
+      "start": "10147240",
+      "signal": 19
+    },
+    {
+      "pid": 1488688,
+      "start": "10147240",
+      "signal": 19
+    },
+    {
+      "pid": 1488689,
+      "start": "10147240",
+      "signal": 19
+    },
+    {
+      "pid": 1488691,
+      "start": "10147240",
+      "signal": 19
+    },
+    {
+      "pid": 1488691,
+      "start": "10147240",
+      "signal": 15
+    },
+    {
+      "pid": 1488691,
+      "start": "10147240",
+      "signal": 18
+    },
+    {
+      "pid": 1488689,
+      "start": "10147240",
+      "signal": 15
+    },
+    {
+      "pid": 1488689,
+      "start": "10147240",
+      "signal": 18
+    },
+    {
+      "pid": 1488688,
+      "start": "10147240",
+      "signal": 15
+    },
+    {
+      "pid": 1488688,
+      "start": "10147240",
+      "signal": 18
+    },
+    {
+      "pid": 1488687,
+      "start": "10147240",
+      "signal": 15
+    },
+    {
+      "pid": 1488687,
+      "start": "10147240",
+      "signal": 18
+    }
+  ],
+  "sourceRoot": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+  "candidate": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/.runtime/recovered-final410485-v4",
+  "sealedBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityBefore": {
+    "observedUnix": 1797212124,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "sourceInputsVerified": 39,
+  "rtcBinding": {
+    "interface": "ens4",
+    "addressClass": "private-ipv4",
+    "addressSelection": "exactly-one-active-interface-global-ipv4"
+  },
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "runnerSHA256": "6be819f678a932c9a4a85af85b23f0487d4b17c51d5a2282e05743a2211d9a04",
+  "rtcMetadataSHA256": "bedaa849c18e8e38a67ec09434c90a7f39adb85622d7bdc2b32ecf5681eecc29",
+  "livekitBinarySHA256": "5d8ed93ce31a93b8bb27c9f84a299844c59f85ec47bed3b685332943c6b6eed9",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "resources": {
+    "MemAvailable": 8939372544,
+    "diskFree": 11453956096
+  },
+  "executionBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "driverTimedOut": false,
+  "driverExit": 0,
+  "browserResult": {
+    "path": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/docs/evidence/ui/study-sync-firefox-v4-firefox-1797212128359/result.json",
+    "sha256": "fea6d6baca51803d937b40e54f62efa3dec2e1fa29e05f413bd2b27134d80ceb",
+    "status": "PASS",
+    "steps": [
+      {
+        "name": "authorized two-client join establishes real RTC with both devices off",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "selected file sources and explicitly presented tabs reach the following reader",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "presenter scroll is applied to the following source without a receiver echo",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "an explicit study pointer appears at the canonical location for the follower",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "opt-out preserves private scrolling and returns to the latest presented source and place",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "quiet canonical polling does not echo events or run away the sequence",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "public chat round-trip and an exact source card open through the UI",
+        "status": "PASS",
+        "error": null
+      }
+    ],
+    "error": null
+  },
+  "ownerTicketRequestRecorded": true,
+  "remainingOwnedIdentities": [],
+  "allOwnedProcessesStopped": true,
+  "sealedAfter": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityAfter": {
+    "observedUnix": 1797212162,
+    "used": 12,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 4,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "finishedAtUTC": "2026-12-14T01:36:02.635504+00:00",
+  "durationSeconds": 41.85
+}

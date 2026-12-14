@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "run": "firefox-room-v4-20261214T013252Z-193b97",
+  "startedAtUTC": "2026-12-14T01:32:52.813432+00:00",
+  "executeRequested": false,
+  "rtcMDNSEnabled": true,
+  "rtcInterfaceRequested": "ens4",
+  "rtcDebugLogging": true,
+  "networkIsolationClaimed": false,
+  "publicInternetAcceptanceClaimed": false,
+  "status": "PREFLIGHT_PASS",
+  "roomCreated": false,
+  "issuerInvoked": false,
+  "publicDeployment": false,
+  "newBuild": false,
+  "ownedProcesses": [],
+  "cleanupSignals": [],
+  "sourceRoot": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+  "candidate": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/.runtime/recovered-final410485-v4",
+  "sealedBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityBefore": {
+    "observedUnix": 1797211976,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "sourceInputsVerified": 39,
+  "rtcBinding": {
+    "interface": "ens4",
+    "addressClass": "private-ipv4"
+  },
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "runnerSHA256": "5c857d47682d437f0f51e2e7e5d6c6cb5fa17423ef05cf3b52af3fff59ebd616",
+  "rtcMetadataSHA256": "bedaa849c18e8e38a67ec09434c90a7f39adb85622d7bdc2b32ecf5681eecc29",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "resources": {
+    "MemAvailable": 8169185280,
+    "diskFree": 11840147456
+  },
+  "executionReady": true,
+  "remainingOwnedIdentities": [],
+  "allOwnedProcessesStopped": true,
+  "sealedAfter": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityAfter": {
+    "observedUnix": 1797211978,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "finishedAtUTC": "2026-12-14T01:32:58.933299+00:00",
+  "durationSeconds": 6.12,
+  "rawEvidenceSHA256": "3006d6c73ebf90636fd476f1710344c6cc7099cb60b2805f609e76486eda35d9",
+  "projection": "Private node IP omitted; original raw preflight retained under .runtime/firefox-interface-binding-v4."
+}

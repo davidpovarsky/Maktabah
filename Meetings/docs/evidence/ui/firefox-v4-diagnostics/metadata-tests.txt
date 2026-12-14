@@ -1,0 +1,10 @@
+✔ RTC metadata projects safe enums/counts and never retains raw addresses, IDs, URLs or unknown fields (2.449915ms)
+✔ unavailable statistics preserve a bounded failure count without copying exception details (0.481563ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.980205

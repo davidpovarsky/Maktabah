@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "run": "firefox-room-v4-20261214T010352Z-0e2e89",
+  "startedAtUTC": "2026-12-14T01:03:52.344457+00:00",
+  "executeRequested": true,
+  "status": "DIAGNOSED_NOT_ACCEPTED",
+  "roomCreated": null,
+  "issuerInvoked": null,
+  "publicDeployment": false,
+  "newBuild": false,
+  "ownedProcesses": [
+    {
+      "pid": 1469107,
+      "start": "9958588",
+      "state": "D",
+      "parent": 1469068,
+      "group": 1469107,
+      "name": "livekit",
+      "commandSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "pid": 1469108,
+      "start": "9958588",
+      "state": "R",
+      "parent": 1469068,
+      "group": 1469108,
+      "name": "tls",
+      "commandSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "pid": 1469109,
+      "start": "9958588",
+      "state": "R",
+      "parent": 1469068,
+      "group": 1469109,
+      "name": "broker",
+      "commandSHA256": "c00bd3cf58fa544ab35b29cfec409793a80407633da9942451f30df33e686e99"
+    },
+    {
+      "pid": 1469110,
+      "start": "9958589",
+      "state": "R",
+      "parent": 1469068,
+      "group": 1469110,
+      "name": "web",
+      "commandSHA256": "101165582a9c3c648bc5520efa82c70f7fc915b6834e35c04add57d9c7ef1cfb"
+    },
+    {
+      "pid": 1469159,
+      "start": "9958781",
+      "state": "R",
+      "parent": 1469068,
+      "group": 1469159,
+      "name": "driver",
+      "commandSHA256": "725d8decf2472a74815611394615f05d0b0f08f022d96c331d78cd2059e224bc"
+    }
+  ],
+  "cleanupSignals": [
+    {
+      "pid": 1469107,
+      "start": "9958588",
+      "signal": 19
+    },
+    {
+      "pid": 1469108,
+      "start": "9958588",
+      "signal": 19
+    },
+    {
+      "pid": 1469109,
+      "start": "9958588",
+      "signal": 19
+    },
+    {
+      "pid": 1469110,
+      "start": "9958589",
+      "signal": 19
+    },
+    {
+      "pid": 1469110,
+      "start": "9958589",
+      "signal": 15
+    },
+    {
+      "pid": 1469110,
+      "start": "9958589",
+      "signal": 18
+    },
+    {
+      "pid": 1469109,
+      "start": "9958588",
+      "signal": 15
+    },
+    {
+      "pid": 1469109,
+      "start": "9958588",
+      "signal": 18
+    },
+    {
+      "pid": 1469108,
+      "start": "9958588",
+      "signal": 15
+    },
+    {
+      "pid": 1469108,
+      "start": "9958588",
+      "signal": 18
+    },
+    {
+      "pid": 1469107,
+      "start": "9958588",
+      "signal": 15
+    },
+    {
+      "pid": 1469107,
+      "start": "9958588",
+      "signal": 18
+    }
+  ],
+  "sourceRoot": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+  "candidate": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/.runtime/recovered-final410485-v4",
+  "sealedBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityBefore": {
+    "observedUnix": 1797210237,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "sourceInputsVerified": 39,
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "runnerSHA256": "5550ca71f803275a764d90fea617a811b585e5c7a4fd76919c2243b3a05dbf1f",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "resources": {
+    "MemAvailable": 8951853056,
+    "diskFree": 13037633536
+  },
+  "executionBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "driverTimedOut": false,
+  "driverExit": 1,
+  "browserResult": {
+    "path": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/docs/evidence/ui/study-sync-firefox-v4-firefox-1797210243383/result.json",
+    "sha256": "e103328dd31421f2deef9914ac1a7cb2b133a5f27a3b3c4fbe8c5fde8fda8641",
+    "status": "FAIL",
+    "steps": [],
+    "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'dea5a5ac6ce010eb1f47150a6ce510e63f4b609a5614d205e0fc22108984e685'\n- 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n"
+  },
+  "ownerTicketRequestRecorded": false,
+  "remainingOwnedIdentities": [],
+  "allOwnedProcessesStopped": true,
+  "sealedAfter": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityAfter": {
+    "observedUnix": 1797210245,
+    "used": 11,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 5,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "finishedAtUTC": "2026-12-14T01:04:05.982228+00:00",
+  "durationSeconds": 13.638
+}
