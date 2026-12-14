@@ -67,7 +67,7 @@ def main():
   log=(private/(name+'.log')).open('wb');logs.append(log)
   proc=subprocess.Popen(command,cwd=source,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
   row=info(proc.pid);require(row is not None,name+' vanished on launch')
-  row.update({'name':name,'commandSHA256':hashlib.sha256((P('/proc')/str(proc.pid)/'cmdline').read_bytes()).hexdigest()})
+  row.update({'name':name})
   jobs.append(proc);report['ownedProcesses'].append(row);return proc
  def healthy(ports,seconds):
   pending=set(ports);deadline=time.monotonic()+seconds
@@ -128,6 +128,15 @@ def main():
   start('web',['/usr/local/bin/node',str(execution/'web/apps/meetings/server.js')],env)
   healthy((4317,4318,18496,18497),12)
   with urllib.request.urlopen('http://127.0.0.1:4317/',timeout=5) as response:require(response.status==200,'original frontend HTTP readiness failed')
+  # /proc/cmdline can briefly be empty while exec is still settling.
+  # Bind it only after the exact owned services reached readiness, and retain
+  # the mandatory nonempty digest comparison in the browser driver.
+  for row in report['ownedProcesses']:
+   require(alive(row),'owned process identity changed before cmdline binding')
+   command_bytes=(P('/proc')/str(row['pid'])/'cmdline').read_bytes()
+   require(command_bytes and alive(row),'empty cmdline or changed owned process after readiness')
+   row['commandSHA256']=hashlib.sha256(command_bytes).hexdigest()
+   row['commandBoundAfterReadiness']=True
   proof={'kind':'orly-v4-owned-firefox-stack','state':'active','createdAtUTC':now(),'sourceRoot':str(source),'artifactRoot':str(artifact),'databasePath':str(db),'roomLimit':16,'windowSeconds':86400,'driverSHA256':sha(driver),'processes':report['ownedProcesses'].copy()}
   write(private/'owned-stack.json',proof)
   binding={k:v for k,v in binding.items() if k not in ('loadedWebReceipt','loadedBrokerReceipt','readOnlyPreparation','expectedUsedRoomReservationsBeforeEngine','preparedAt')}
