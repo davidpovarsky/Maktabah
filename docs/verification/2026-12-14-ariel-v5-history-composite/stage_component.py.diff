@@ -1,0 +1,71 @@
+--- original/stage_component.py
++++ v5/stage_component.py
+@@ -12,13 +12,13 @@
+  return output
+ p=json.loads(sys.argv[1])
+ assert p['admission_authorized'] is True, 'Explicit new root grant required'
+-assert p['operator_agent_id']=='agent-cfb3fbf4cb3d4e55a600079c057abe9e'
+-assert p['operator_run_id']=='chat-2fd96381d31342e4b50663834ee8f435'
++assert p['operator_agent_id']=='agent-6027374d897d47c5aa75e0999c9d0177'
++assert p['operator_run_id']=='chat-de7e89c35f414928b66b2dee8887caaf'
+ assert time.time()<p['entry_before_epoch'], 'Explicit new entry window expired'
+ assert p['own_new_bytes_budget']==128*2**20 and p['own_aggregate_rss_budget']==512*2**20 and p['whole_seconds_budget']==120
+ assert os.getuid()==501 and os.getgid()==20
+-assert probe(['/bin/hostname']).strip()=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+-root=pathlib.Path('/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt02-mac1')
++assert probe(['/bin/hostname']).strip()=='1f624907-58ac-4503-b147-02480113b67a'
++root=pathlib.Path('/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1')
+ if root.exists(): raise SystemExit('REFUSED_existing_owned_namespace')
+ pressure=int(probe(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']))
+ m=probe(['/usr/bin/memory_pressure','-Q'])
+@@ -30,7 +30,7 @@
+ assert all(f['source_ref'] and isinstance(f['ram_bytes'],int) and f['ram_bytes']>=0 and isinstance(f['disk_bytes'],int) and f['disk_bytes']>=0 for f in owners)
+ by_owner={f['owner']:f for f in owners}
+ assert by_owner['OS']['ram_bytes']>=int(2.5*2**30) and by_owner['OS']['disk_bytes']>=7*2**30
+-assert by_owner['agent-cfb3fbf4cb3d4e55a600079c057abe9e']['ram_bytes']>=512*2**20 and by_owner['agent-cfb3fbf4cb3d4e55a600079c057abe9e']['disk_bytes']>=128*2**20
++assert by_owner['agent-6027374d897d47c5aa75e0999c9d0177']['ram_bytes']>=512*2**20 and by_owner['agent-6027374d897d47c5aa75e0999c9d0177']['disk_bytes']>=128*2**20
+ required_ram=sum(f['ram_bytes'] for f in owners)
+ required_disk=sum(f['disk_bytes'] for f in owners)
+ rows=[];seen=set()
+@@ -73,12 +73,12 @@
+  b=v['content'].encode()
+  assert hashlib.sha256(b).hexdigest()==v['sha256'],k
+  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v['git_blob_sha'],k
+-assert len(p['inputs'])==10 and sum(len(v['content'].encode()) for v in p['inputs'].values())==118556
+-assert p['inputs']['history_product_baseline']['git_blob_sha']=='46ad77f29292f16ca540f75636ea7c86cbbc2e1a'
+-assert p['inputs']['history_product_candidate']['git_blob_sha']=='2fe70866deb7eb4b7b0334186bcc6849ac990c0d'
++assert len(p['inputs'])==12 and sum(len(v['content'].encode()) for v in p['inputs'].values())==148962
++assert p['inputs']['history_product_baseline']['git_blob_sha']=='2fe70866deb7eb4b7b0334186bcc6849ac990c0d'
++assert p['inputs']['history_product_candidate']['git_blob_sha']=='b7dbe27ae9e1e72586e4dfb8998454ad2c1298a5'
+ assert p['inputs']['sqlite']['git_blob_sha']=='ede7b0ba1553ddf7a68791a96dad27c43c91a5cd'
+ assert p['inputs']['pending']['git_blob_sha']=='52f4039c55aac40b8cccb9cf01441cecda1ef3a8'
+-assert p['inputs']['driver']['sha256']=='70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296'
++assert p['inputs']['driver']['sha256']=='a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510'
+ assert p['inputs']['ports']['sha256']=='fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1'
+ suffixes=[]
+ for label in ['baseline','candidate']:
+@@ -86,8 +86,9 @@
+  assembled=p['inputs']['history_'+label]['content']
+  assert assembled.startswith(original)
+  suffixes.append(assembled[len(original):])
+-assert suffixes[0]==suffixes[1]
+-assert hashlib.sha256(suffixes[0].encode()).hexdigest()=='b5212ac0bb667cf006cdecac33ffda1ee285a9e9a3bbb2357b79a683711a2b4f'
++assert [hashlib.sha256(s.encode()).hexdigest() for s in suffixes]==['32d7d9be88cf4e000aa52b7f7515f90faebeaf74bcad22c850a375ca88d32d36', 'c069f3302bbf8cc2eb264e0309c149a72a50a1b3156bad0cfb4b70b6b39431a9']
++assert p['inputs']['core_baseline']['git_blob_sha']=='49c264d9ba6948e00d589cdaf585378884ba2c15'
++assert p['inputs']['core_candidate']['git_blob_sha']=='b1150e9c9092b8a1851e52e86e14b3667f183de4'
+ preferences_root=pathlib.Path('/Users/m1/Library/Preferences')
+ preferences_prefix='org.otzaria.yael.history-crud.'
+ preferences_before=[]
+@@ -107,10 +108,10 @@
+ os.umask(0o077)
+ root.mkdir(mode=0o700)
+ for n in ['cache','tmp']:(root/n).mkdir(mode=0o700)
+-files={'SQLiteDatabase.swift':'sqlite','SyncPendingStore.swift':'pending','ReadingEntry.swift':'reading','Array+Chunked.swift':'chunked','HistoryProduct_baseline.txt':'history_product_baseline','HistoryProduct_candidate.txt':'history_product_candidate','HistoryDatabaseManager_baseline.swift':'history_baseline','HistoryDatabaseManager_candidate.swift':'history_candidate','FixturePorts.swift':'ports','Driver.swift':'driver'}
++files={'SQLiteDatabase.swift':'sqlite','SyncPendingStore.swift':'pending','ReadingEntry.swift':'reading','Array+Chunked.swift':'chunked','HistoryProduct_baseline.txt':'history_product_baseline','HistoryProduct_candidate.txt':'history_product_candidate','HistoryDatabaseManager_baseline.swift':'history_baseline','HistoryDatabaseManager_candidate.swift':'history_candidate','FixturePorts.swift':'ports','Driver.swift':'driver','HistoryCore_baseline.txt':'core_baseline','HistoryCore_candidate.txt':'core_candidate'}
+ for name,key in files.items():(root/name).write_bytes(p['inputs'][key]['content'].encode())
+ (root/'run_mac_component.py').write_text(p['runner'])
+-admission={'agent_id':'agent-cfb3fbf4cb3d4e55a600079c057abe9e','run_id':'chat-2fd96381d31342e4b50663834ee8f435','conversation_id':'conv-d6a5d86b81754bb3adec6ba9b7762ceb','entry_utc':datetime.datetime.fromtimestamp(entry,datetime.timezone.utc).isoformat(),'deadline_epoch':entry+120,'gate':gate,'source_head':p['source_head'],'integrated_head':p['integrated_head'],'swiftc':swiftc,'swift_version':version,'sdk':sdk,'sqlite_header':str(header),'sqlite_header_sha256':hashlib.sha256(header.read_bytes()).hexdigest(),'inputs':{k:{a:v[a] for a in ['sha256','git_blob_sha']} for k,v in p['inputs'].items()},'root':str(root),'new_bytes_budget':128*2**20,'aggregate_rss_budget':512*2**20,'whole_seconds_budget':120,'compiler_owner':'Yael V4 operator and owner for independent History CRUD component; no app/simulator/release','operator_agent_id':p['operator_agent_id'],'operator_run_id':p['operator_run_id'],'grant_ref':p['grant_ref'],'joined_forecasts':p['forecasts'],'joined_compilers':compilers,'joined_foreign_ancestors':joined_roots,'controller_sha256':p['controller_sha256'],'source_files':files,'private_preferences_before':preferences_before,'preferences_root':str(preferences_root),'preferences_prefix':preferences_prefix,'preferences_safety_allowance_bytes':1024*1024,'producer_case_count':9,'producer_assertions':39,'restart_case_count':0,'restart_assertions':0,'combined_cases_per_variant':9,'combined_assertions_per_variant':39,'run_budget_contract':'Independent CRUD9 fixture within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation'}
++admission={'agent_id':'agent-6027374d897d47c5aa75e0999c9d0177','run_id':'chat-de7e89c35f414928b66b2dee8887caaf','conversation_id':'conv-7f1757a35c5a4a8eb58c62eff20d30ae','entry_utc':datetime.datetime.fromtimestamp(entry,datetime.timezone.utc).isoformat(),'deadline_epoch':entry+120,'gate':gate,'source_head':p['source_head'],'integrated_head':p['integrated_head'],'swiftc':swiftc,'swift_version':version,'sdk':sdk,'sqlite_header':str(header),'sqlite_header_sha256':hashlib.sha256(header.read_bytes()).hexdigest(),'inputs':{k:{a:v[a] for a in ['sha256','git_blob_sha']} for k,v in p['inputs'].items()},'root':str(root),'new_bytes_budget':128*2**20,'aggregate_rss_budget':512*2**20,'whole_seconds_budget':120,'compiler_owner':'Ariel V5 operator and owner for original History order/composite component; no app/simulator/release','operator_agent_id':p['operator_agent_id'],'operator_run_id':p['operator_run_id'],'grant_ref':p['grant_ref'],'joined_forecasts':p['forecasts'],'joined_compilers':compilers,'joined_foreign_ancestors':joined_roots,'controller_sha256':p['controller_sha256'],'source_files':files,'private_preferences_before':preferences_before,'preferences_root':str(preferences_root),'preferences_prefix':preferences_prefix,'preferences_safety_allowance_bytes':1024*1024,'producer_case_count':17,'producer_assertions':82,'restart_case_count':0,'restart_assertions':0,'combined_cases_per_variant':17,'combined_assertions_per_variant':82,'run_budget_contract':'Original composite17/82 including unchanged CRUD9 controls within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation'}
+ admission['terminal_result_payload_reserve_bytes']=1024*1024
+ admission['allocation_accounting']='Root/directory/file blocks with device/inode deduplication, private preferences actual files,1MiB preference temporary-file allowance and1MiB RESULT write reserve, all inside128MiB. Runtime subtracts only observed owned allocations from own future forecast; OS and foreign forecasts unchanged.'
+ (root/'ADMISSION.json').write_text(json.dumps(admission,indent=2)+'\n')

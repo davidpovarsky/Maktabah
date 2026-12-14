@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "source_commit": "aff5222b2ac577cd3337db892a0c119737a0d79b",
+  "source_head": "127dafd7a2e0b29ce04f06d826ef92dede431297",
+  "controller_sha256": "5391bde3a32a906264c2577ea47993175fc87e0d5f8b0a752d731fe9ecc5dab4",
+  "stage_sha256": "2a93086f24e809f361e3a9d3591c379d7dd76eb59a10f61c2c250199f1ee3c29",
+  "closure_sha256": "78f442ea8dc2954c283a4fa8e0bbdbf267d6dfe18f215e4b8f7ecc54bbe3eb12",
+  "input_count": 12,
+  "input_bytes": 148962,
+  "all_fixture_inputs_unchanged": true,
+  "original_crud9_prefix_bytes_exact": 10673,
+  "planned_cases": 17,
+  "planned_assertions": 82,
+  "bounds": {
+    "RAM": 536870912,
+    "NEW": 134217728,
+    "whole_s": 120,
+    "compile_each_s": 45,
+    "run_each_s": 5,
+    "terminal_reserve_s": 15
+  },
+  "raw_whitespace_observation": "git diff --check reports literal blank context lines in preserved .diff artifacts and the unchanged runner final blank line. Reviewed controller bytes are retained; not a product-source defect."
+}
