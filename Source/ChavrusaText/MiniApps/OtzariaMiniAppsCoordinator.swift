@@ -1,4 +1,97 @@
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+
+/// Retains a plain-file result without loading the complete attachment into RAM.
+/// Hanlin permits attachments of any size; this buffer is not a payload limit.
+/// Publication remains atomic, so an incomplete copy never replaces a retained file.
+enum OtzariaMiniAppsAttachmentRetention {
+    static func copy(from source: URL, to destination: URL) throws {
+        guard source.isFileURL, destination.isFileURL else {
+            throw CocoaError(.fileReadUnsupportedScheme)
+        }
+        let input = open(source.path, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC)
+        guard input >= 0 else { throw posixError() }
+        defer { close(input) }
+        var before = stat()
+        guard fstat(input, &before) == 0 else { throw posixError() }
+        guard (before.st_mode & S_IFMT) == S_IFREG, before.st_size >= 0 else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+
+        let temporary = destination.deletingLastPathComponent()
+            .appendingPathComponent(".miniapps-" + UUID().uuidString + ".tmp")
+        let output = open(temporary.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC,
+                          S_IRUSR | S_IWUSR)
+        guard output >= 0 else { throw posixError() }
+        defer {
+            close(output)
+            // This name was created exclusively by this copy. A successful
+            // rename has already removed it; other retained files are untouched.
+            unlink(temporary.path)
+        }
+
+        var buffer = [UInt8](repeating: 0, count: 64 * 1024)
+        var copied: off_t = 0
+        while true {
+            let count = buffer.withUnsafeMutableBytes { bytes in
+                read(input, bytes.baseAddress, bytes.count)
+            }
+            if count < 0 {
+                if errno == EINTR { continue }
+                throw posixError()
+            }
+            if count == 0 { break }
+            guard off_t(count) <= before.st_size - copied else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            try buffer.withUnsafeBytes { bytes in
+                var written = 0
+                while written < count {
+                    let amount = write(output, bytes.baseAddress!.advanced(by: written), count - written)
+                    if amount < 0 {
+                        if errno == EINTR { continue }
+                        throw posixError()
+                    }
+                    guard amount > 0 else { throw POSIXError(.EIO) }
+                    written += amount
+                }
+            }
+            copied += off_t(count)
+        }
+
+        var after = stat()
+        guard fstat(input, &after) == 0 else { throw posixError() }
+        guard copied == before.st_size, sameSnapshot(before, after) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        guard fsync(output) == 0 else { throw posixError() }
+        guard rename(temporary.path, destination.path) == 0 else { throw posixError() }
+    }
+
+    private static func posixError() -> POSIXError {
+        POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+    }
+
+    private static func sameSnapshot(_ before: stat, _ after: stat) -> Bool {
+        guard before.st_dev == after.st_dev, before.st_ino == after.st_ino,
+              before.st_size == after.st_size else { return false }
+        #if canImport(Darwin)
+        return before.st_mtimespec.tv_sec == after.st_mtimespec.tv_sec
+            && before.st_mtimespec.tv_nsec == after.st_mtimespec.tv_nsec
+            && before.st_ctimespec.tv_sec == after.st_ctimespec.tv_sec
+            && before.st_ctimespec.tv_nsec == after.st_ctimespec.tv_nsec
+        #else
+        return before.st_mtim.tv_sec == after.st_mtim.tv_sec
+            && before.st_mtim.tv_nsec == after.st_mtim.tv_nsec
+            && before.st_ctim.tv_sec == after.st_ctim.tv_sec
+            && before.st_ctim.tv_nsec == after.st_ctim.tv_nsec
+        #endif
+    }
+}
 
 /// Suppresses repeated failure UI without making a wrong-library result
 /// permanently unreachable. Eligibility here never authorizes a write:
@@ -543,28 +636,32 @@ final class OtzariaMiniAppsCoordinator {
     }
 
     private func retainAttachments(_ result: MiniAppResult, store: MiniAppBridgeStore) throws -> [UUID: URL] {
-        let attachments = result.items.compactMap(\.attachmentID)
-        guard !attachments.isEmpty else { return [:] }
         var saved: [UUID: URL] = [:]
-        for id in attachments {
+        for item in result.items {
+            guard let id = item.attachmentID, saved[id] == nil else { continue }
             let source = try store.attachmentURL(id: id)
-            let name = result.items.first(where: { $0.attachmentID == id })?.name.map {
+            let name = item.name.map {
                 URL(fileURLWithPath: $0).lastPathComponent
             } ?? source.lastPathComponent
-            saved[id] = try retainAttachment(Data(contentsOf: source), id: id,
-                name: name, requestID: result.requestID)
+            let destination = try retainedAttachmentURL(id: id, name: name, requestID: result.requestID)
+            try OtzariaMiniAppsAttachmentRetention.copy(from: source, to: destination)
+            saved[id] = destination
         }
         return saved
     }
 
     private func retainAttachment(_ bytes: Data, id: UUID, name: String, requestID: UUID) throws -> URL {
+        let destination = try retainedAttachmentURL(id: id, name: name, requestID: requestID)
+        try bytes.write(to: destination, options: .atomic)
+        return destination
+    }
+
+    private func retainedAttachmentURL(id: UUID, name: String, requestID: UUID) throws -> URL {
         let folder = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask,
             appropriateFor: nil, create: true).appendingPathComponent("MiniApps", isDirectory: true)
             .appendingPathComponent(requestID.uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let destination = folder.appendingPathComponent(id.uuidString + "-" + URL(fileURLWithPath: name).lastPathComponent)
-        try bytes.write(to: destination, options: .atomic)
-        return destination
+        return folder.appendingPathComponent(id.uuidString + "-" + URL(fileURLWithPath: name).lastPathComponent)
     }
 
     private func enqueuePresentation(requestID: UUID, scene: UIWindowScene?,
