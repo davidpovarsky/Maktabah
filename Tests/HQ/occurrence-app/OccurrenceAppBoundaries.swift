@@ -102,7 +102,7 @@ enum ITorahStorageLock {
 
 // Unexecuted UI-rendering shells needed by the whole repository source.
 enum OtzariaSearchSnippetRenderer {
-    static func plainText(fromHTML value: String) -> String { fatalError("No UI rendering in occurrence fixture") }
+    static func plainText(fromHTML value: String, trimmingBoundaryWhitespace: Bool = true) -> String { fatalError("No UI rendering in occurrence fixture") }
 }
 enum OccurrenceFixtureBackend { case otzaria }
 enum OccurrenceFixturePosition { case legacyLine(Int) }
