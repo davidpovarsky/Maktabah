@@ -25,9 +25,11 @@ final class OtzariaSQLiteConnection: @unchecked Sendable {
         }
 
         var opened: OpaquePointer?
-        let sqliteURI = url.absoluteString + "?mode=ro&immutable=1"
-        let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX | SQLITE_OPEN_URI
-        let result = sqlite3_open_v2(sqliteURI, &opened, flags, nil)
+        // Read-only does not imply immutable. A Files-selected database may
+        // contain committed WAL pages or change through another connection.
+        // Preserve SQLite locking and change detection for every caller.
+        let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX
+        let result = sqlite3_open_v2(url.path, &opened, flags, nil)
 
         guard result == SQLITE_OK, let opened else {
             let message = otzariaSQLiteMessage(opened)
