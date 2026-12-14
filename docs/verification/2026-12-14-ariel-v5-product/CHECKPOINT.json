@@ -1,7 +1,7 @@
 {
   "schema": "ariel-product-v5-checkpoint/1",
-  "status": "ACTIVE_MACOS_RESOURCE_COORDINATION",
-  "recorded_at_utc": "2026-12-14T21:53:34.387332+00:00",
+  "status": "DELIVERED_WITH_OPEN_ACCEPTANCE_GATES",
+  "recorded_at_utc": "2026-12-14T22:00:12.535059+00:00",
   "display_timezone": "Asia/Jerusalem",
   "identity": {
     "name": "Ariel",
@@ -46,7 +46,7 @@
     "release_conversation": "conv-d404d861e2554fb39a0033a79335103f",
     "latest_handoff_message": "msg-4eaa4dd8aeeb48f8938155a521192f05",
     "release_actions_performed": false,
-    "published_head": "70023d3d16954e7b21e13a91ca5cd03beb55a8cb",
+    "published_head": "93b2dfd2b501860f6e1c741c7f93c2854bec741d",
     "pr145": {
       "state": "merged",
       "merge": "8498cd660c43a934fd75d4791cdb6cc8a5015cb5",
@@ -90,7 +90,10 @@
     "macos_candidate_source_review": "CLEAR_SOURCE_ONLY; original26GiB candidate03",
     "skipped48_qualification": "48 original corpus assumptions independently read; no new execution or product defect demonstrated",
     "macos_latest_readonly_census_utc": "2026-12-14T21:50:29.486558+00:00",
-    "macos_live_yuval_blocker_removed": true
+    "macos_live_yuval_blocker_removed": true,
+    "macos_final_resource_receipt": "ZAYIT-MACOS-FINAL-RESOURCE-QUALIFICATION-03.json",
+    "macos_valid_payload_or_dispatch": false,
+    "macos_source_preparation_delivered": true
   },
   "remaining_files": [
     "CORE-REMAINING-ASSESSMENT.json",
@@ -123,15 +126,16 @@
     "original_route": "sudo -u d_povarsky SSH fleet-mac1/fleet-mac2; original route_probe.py",
     "mac1_host": "host_ad3ff7114858ff16",
     "mac2_host": "host_a7a5c99a2800101b",
-    "last_project_delta_read_at": "2026-12-14T21:45:00Z",
+    "last_project_delta_read_at": "2026-12-14T21:57:29Z",
     "all_six_delta_pages_terminal": true,
     "last_status_email_id": "1a2767c8350a0325",
-    "active_work_remains": [
-      "One original macOS candidate may enter only if the current coordinated finite resource window and unchanged original gate fit; otherwise preserve latest NOT_ENTERED",
-      "Publish source-qualified checkpoint and scope closures"
-    ],
+    "active_work_remains": [],
     "standing_apple_allocation_claimed": false,
-    "last_native_inbox_read_at": "2026-12-14T21:49:01.822498+00:00"
+    "last_native_inbox_read_at": "2026-12-14T21:49:01.822498+00:00",
+    "remaining_product_and_acceptance_work": "Listed in CORE-REMAINING-ASSESSMENT, VREADER-REMAINING-GATES, SDK-CONSUMER-QUALIFICATION and README; broad task acceptance remains open.",
+    "own_current_and_future_apple_allocation": "0/0",
+    "deferred_or_scheduled_work": false,
+    "completion_scope": "This active development-and-delivery run, not full-product acceptance or release."
   },
   "recovery_checkpoint": {
     "sentinel_id": "sxc_DAYT7JEB",

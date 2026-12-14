@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "utc": "2026-12-14T21:58:39.002817+00:00",
+  "scope": "Final resource qualification delta; full candidate source remains in prior100-file packetcb63f3a0 and root development publication93b2dfd2",
+  "files": [
+    {
+      "path": "READONLY-BUILD-FEASIBILITY-AFTER-YUVAL-CLOSURE.json",
+      "bytes": 31370,
+      "sha256": "02e217cdaada5bdd1e1d4b1556024f002acabeed8a66227208b98eac50f3d45e"
+    },
+    {
+      "path": "RESOURCE-UPDATE-AFTER-YUVAL-CLOSURE.json",
+      "bytes": 4833,
+      "sha256": "4a14ae9f728f55d656fc4bc4a43e6a9c6146a16e41a72a688f34d2f0dd5ce3ca"
+    },
+    {
+      "path": "NATIVE-FINITE-TURN-20261214T215445Z.json",
+      "bytes": 27204,
+      "sha256": "abf6983783ae690c0e3852830f24cd10141ccc98fae7e93e3ca7861570dd6021"
+    },
+    {
+      "path": "RESOURCE-UPDATE-NATIVE-215445.json",
+      "bytes": 1928,
+      "sha256": "1b5dfae85e485e1035cde53662c9f602be1da7eef0ea55bf529dc6dbcae86bdb"
+    },
+    {
+      "path": "FINAL-RESOURCE-QUALIFICATION-03.json",
+      "bytes": 8490,
+      "sha256": "61a96d0fd34c6e4f561faa855a4bf52e514b7a170a6b5437ae15cb179d264934"
+    },
+    {
+      "path": "FINAL-RESOURCE-HANDOFF-03.md",
+      "bytes": 2313,
+      "sha256": "20772e46a86d7654432e3507f3ef7675215f2dba37afb1a1c27b5306bef77135"
+    },
+    {
+      "path": "NATIVE-CLARIFICATION-AND-HEARTBEAT-2156.json",
+      "bytes": 1134,
+      "sha256": "6a11567381adc6d1c885b8b673cd0bdbf2f374c7ece2f4a50489879d0f3de9fe"
+    },
+    {
+      "path": "FINAL-RESOURCE-ASANA-03.json",
+      "bytes": 1873,
+      "sha256": "427d35b4769fc510661e182180040ba62e015473d79989eea6f478387861d135"
+    },
+    {
+      "path": "FINAL-RESOURCE-NATIVE-03.json",
+      "bytes": 1264,
+      "sha256": "58b2baf20ad0290ade578b20112ff6754b81cb1cbdd97cf149875dd7aba84fe8"
+    },
+    {
+      "path": "FINAL-RESOURCE-HEARTBEAT-03.json",
+      "bytes": 781,
+      "sha256": "904c8fcc5fe0508c11b0aec08d6d6ef9fddbe5fa0e16cb43782c0ad44b7a697c"
+    }
+  ]
+}

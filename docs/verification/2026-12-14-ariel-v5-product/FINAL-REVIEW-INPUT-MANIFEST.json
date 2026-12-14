@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T21:53:34.423717+00:00",
+  "at": "2026-12-14T22:00:12.529106+00:00",
   "files": [
     {
       "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/build-scope-preparation03/original_setup_stage.py",
@@ -258,6 +258,36 @@
       "destination": "ZAYIT-MACOS-LATEST-RESOURCE-DELTA.json",
       "bytes": 2346,
       "sha256": "00d12799c75feeb1529c81093c5c710e493e2727d5e78c6752b85c6b37f10648"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-RESOURCE-HANDOFF-03.md",
+      "destination": "ZAYIT-MACOS-FINAL-RESOURCE-HANDOFF-03.md",
+      "bytes": 2313,
+      "sha256": "20772e46a86d7654432e3507f3ef7675215f2dba37afb1a1c27b5306bef77135"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-RESOURCE-DELIVERY-03.json",
+      "destination": "ZAYIT-MACOS-FINAL-RESOURCE-DELIVERY-03.json",
+      "bytes": 1880,
+      "sha256": "c7ffc71adba1d8d71508d4b3e7c0c8842598c715da8cfd4fc1d15f3a34a39550"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-RESOURCE-QUALIFICATION-03.json",
+      "destination": "ZAYIT-MACOS-FINAL-RESOURCE-QUALIFICATION-03.json",
+      "bytes": 8490,
+      "sha256": "61a96d0fd34c6e4f561faa855a4bf52e514b7a170a6b5437ae15cb179d264934"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-RESOURCE-DELTA-03-MANIFEST.json",
+      "destination": "ZAYIT-MACOS-FINAL-RESOURCE-DELTA-03-MANIFEST.json",
+      "bytes": 1946,
+      "sha256": "518445d02260ccdecfb5cffc15a06db4a2f13bd7e076b24cf66880a3b38e69f2"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/zayit-noam-v5-macos-packaging-7f1757a3/FINAL-RESOURCE-HEARTBEAT-03.json",
+      "destination": "ZAYIT-MACOS-FINAL-RESOURCE-HEARTBEAT-03.json",
+      "bytes": 781,
+      "sha256": "904c8fcc5fe0508c11b0aec08d6d6ef9fddbe5fa0e16cb43782c0ad44b7a697c"
     }
   ]
 }

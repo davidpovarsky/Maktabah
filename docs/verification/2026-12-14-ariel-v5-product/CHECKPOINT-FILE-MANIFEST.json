@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-14T21:53:34.424708+00:00",
+  "at": "2026-12-14T22:00:12.535824+00:00",
   "scope": "All checkpoint files except this self-manifest.",
   "files": [
     {
       "path": "CHECKPOINT.json",
-      "bytes": 5534,
-      "sha256": "8493ecee283500f9c638e498ec59c73b7f005424aec4a2720aea7a77ec574729"
+      "bytes": 5865,
+      "sha256": "33858a17fd36d194a148b598264f49c570b6f387a0601d21f07ab0aa41ab6ff7"
     },
     {
       "path": "CORE-REMAINING-ASSESSMENT.json",
@@ -19,8 +19,8 @@
     },
     {
       "path": "FINAL-REVIEW-INPUT-MANIFEST.json",
-      "bytes": 13809,
-      "sha256": "39a82773ce00855c4c2ac9290d053bdad97ce81e6282dc6873fea6db1c53e5e4"
+      "bytes": 15376,
+      "sha256": "f3342e229ae14de5895c5ea46be83f62358eecb8d056e27ba2cf4a430f40b202"
     },
     {
       "path": "INPUT-MANIFEST.json",
@@ -99,8 +99,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 22517,
-      "sha256": "267a06d5ea5b5ed830e338ffcff45d8f2d95d6c1927d0f7244ee75d5738d506c"
+      "bytes": 23654,
+      "sha256": "29d63a67df6594b554d2bdde86ede398b98748f7597a539b0bf611c62b5bc617"
     },
     {
       "path": "REPORT-FORMATTING-QUALIFICATION.json",
@@ -148,6 +148,36 @@
       "sha256": "00670fc0388c5fc710c8e56cb2cce6bf8f0c4a800442944da59b6ad570b7b992"
     },
     {
+      "path": "ZAYIT-MACOS-FINAL-DELTA-READBACK.json",
+      "bytes": 387,
+      "sha256": "bab9042b7e7b245b13b3c8e62900594eb7cf2e62f328e10258f028073bacd4d8"
+    },
+    {
+      "path": "ZAYIT-MACOS-FINAL-RESOURCE-DELIVERY-03.json",
+      "bytes": 1880,
+      "sha256": "c7ffc71adba1d8d71508d4b3e7c0c8842598c715da8cfd4fc1d15f3a34a39550"
+    },
+    {
+      "path": "ZAYIT-MACOS-FINAL-RESOURCE-DELTA-03-MANIFEST.json",
+      "bytes": 1946,
+      "sha256": "518445d02260ccdecfb5cffc15a06db4a2f13bd7e076b24cf66880a3b38e69f2"
+    },
+    {
+      "path": "ZAYIT-MACOS-FINAL-RESOURCE-HANDOFF-03.md",
+      "bytes": 2313,
+      "sha256": "20772e46a86d7654432e3507f3ef7675215f2dba37afb1a1c27b5306bef77135"
+    },
+    {
+      "path": "ZAYIT-MACOS-FINAL-RESOURCE-HEARTBEAT-03.json",
+      "bytes": 781,
+      "sha256": "904c8fcc5fe0508c11b0aec08d6d6ef9fddbe5fa0e16cb43782c0ad44b7a697c"
+    },
+    {
+      "path": "ZAYIT-MACOS-FINAL-RESOURCE-QUALIFICATION-03.json",
+      "bytes": 8490,
+      "sha256": "61a96d0fd34c6e4f561faa855a4bf52e514b7a170a6b5437ae15cb179d264934"
+    },
+    {
       "path": "ZAYIT-MACOS-HANDOFF-FINAL.md",
       "bytes": 6547,
       "sha256": "d3d2459d2983cc31ff71bc6620b1ef76635d4fcaa2664c909c41278eb81d7d20"
@@ -169,8 +199,8 @@
     },
     {
       "path": "ZAYIT-MACOS-RESOURCE-QUALIFICATION.json",
-      "bytes": 4090,
-      "sha256": "dc47b4e894f6d03df2f3e5a7022dd4f6981d6a9b3a3bbf926b5275953fc3d0f3"
+      "bytes": 4867,
+      "sha256": "bae812355004b1067d8cd1201c0ea8cc4427371712fc9bc853ea6929938751c2"
     },
     {
       "path": "ZAYIT-TOOLCHAIN-INDEPENDENT-CLOSURE.json",

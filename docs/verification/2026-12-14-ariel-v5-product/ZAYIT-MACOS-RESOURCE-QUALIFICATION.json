@@ -80,5 +80,17 @@
     "root_conditional_authority": "One source-reviewed candidate03 attempt during this active run only if a genuinely coordinated finite window and complete fresh original gate pass. No forecast/heap/guard weakening.",
     "coordination_message": "msg-71ba44aa273543c3ab1361d96cbfe9b9"
   },
-  "latest_status_at": "2026-12-14T21:50:29.486558+00:00"
+  "latest_status_at": "2026-12-14T21:58:39.012537+00:00",
+  "final_disposition": {
+    "at": "2026-12-14T21:58:39.012537+00:00",
+    "status": "NOT_ENTERED_RESOURCE_FIT",
+    "qualification_file": "ZAYIT-MACOS-FINAL-RESOURCE-QUALIFICATION-03.json",
+    "sha256": "61a96d0fd34c6e4f561faa855a4bf52e514b7a170a6b5437ae15cb179d264934",
+    "latest_original_owner_message": "msg-5fac89233ff24ab094c6860664da4227",
+    "read_at": "2026-12-14T21:54:45Z",
+    "roni_reported_entry_at": "2026-12-14T21:52:03.500Z",
+    "minimum_required_gib": 33,
+    "physical_gib": 32,
+    "qualification": "26GiB original build+OS3GiB+Roni4GiB reported actual scope; owner-message evidence, not a new independent Roni census. Yuval return remains qualified0. No current-or-future allocation, valid payload, dispatch or deferred execution for our scope."
+  }
 }
