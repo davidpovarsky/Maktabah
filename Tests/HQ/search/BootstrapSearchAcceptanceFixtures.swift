@@ -6,7 +6,10 @@ import Foundation
 struct Report {
     var profileID = "miniTest10"
     var profileVersion = 6
-    var actualSHA256: String? = "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+    var phase = "install"
+    var actualSHA256: String? = "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    var expectedSHA256: String? = "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    var installedDatabaseSHA256: String?
     var bookCount = 10
     var lineCount = 18_879
     var expectedOtzariaIndexDocuments: UInt64?
@@ -17,6 +20,10 @@ struct Report {
     var zayitSearchResults: UInt64 = 0
 }
 enum FixtureFailure: Error { case expected }
+@MainActor enum ZayitSearchArtifactValidation {
+    static var databaseDigest = "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+    static func digest(_ url: URL) throws -> String { databaseDigest }
+}
 enum ZayitSearchDistributionError: Error { case validationFailed(String) }
 struct OtzariaSearchRequest {
     enum Mode { case advanced }; enum Order { case relevance }; enum Match { case all }

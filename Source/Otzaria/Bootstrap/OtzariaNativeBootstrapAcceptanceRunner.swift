@@ -40,6 +40,7 @@ enum OtzariaNativeBootstrapAcceptanceRunner {
         var resumeFromBytes: Int64 = 0
         var expectedSHA256: String?
         var actualSHA256: String?
+        var installedDatabaseSHA256: String?
         var shaMatched = false
         var downloadElapsedSeconds: TimeInterval = 0
         var verificationElapsedSeconds: TimeInterval = 0
@@ -381,10 +382,16 @@ private extension OtzariaNativeBootstrapAcceptanceRunner {
             try ITorahStorageLock.withLock(name: "database-mutation-\(profile.id)") {
                 try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profile.id)") {
                     let manager = OtzariaSearchIndexManager.shared
+                    // The verified download is a compressed archive. The index identifies
+                    // the extracted SQLite file, which must also survive relaunch unchanged.
+                    let databaseDigest = try ZayitSearchArtifactValidation.digest(databaseURL)
                     guard let manifest = try manager.validateCurrentIndexSource(databasePath: databaseURL.path),
                           manifest.effectiveProfileID == profile.id,
                           manifest.effectiveProfileVersion == profile.version,
-                          manifest.sourceDatabase.databaseSHA256 == report.actualSHA256,
+                          let archiveDigest = report.actualSHA256,
+                          archiveDigest == report.expectedSHA256,
+                          manifest.sourceDatabase.databaseSHA256 == databaseDigest,
+                          report.installedDatabaseSHA256 == nil || report.installedDatabaseSHA256 == databaseDigest,
                           manifest.sourceDatabase.bookCount == report.bookCount,
                           manifest.sourceDatabase.documentCount == lineCount,
                           manifest.lexicalArtifact.documentCount == lineCount,
@@ -397,6 +404,7 @@ private extension OtzariaNativeBootstrapAcceptanceRunner {
                             throw OtzariaSearchError.invalidEngineResponse("miniTest10-v6 document count changed")
                         }
                     }
+                    report.installedDatabaseSHA256 = databaseDigest
                     let otzaria = try OtzariaSearchEngineBridge(indexURL: manager.indexURL(for: databaseURL.path))
                     defer { otzaria.close() }
                     let count = try otzaria.documentCount()
