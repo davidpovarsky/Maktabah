@@ -39,13 +39,14 @@ def main():
  ap.add_argument('--source-root',required=True,type=P);ap.add_argument('--candidate',required=True,type=P)
  ap.add_argument('--playwright-package',required=True,type=P);ap.add_argument('--livekit-client-license',required=True,type=P)
  ap.add_argument('--execute',action='store_true')
+ ap.add_argument('--rtc-mdns',action='store_true',help='Enable original LiveKit mDNS support for this private diagnostic attempt only')
  args=ap.parse_args()
  source=args.source_root.resolve(strict=True);candidate=args.candidate.resolve(strict=True)
  package=args.playwright_package.resolve(strict=True);licensefile=args.livekit_client_license.resolve(strict=True)
  run='firefox-room-v4-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+secrets.token_hex(3)
  out=ROOT/'docs/evidence/ui'/run;out.mkdir(parents=True,exist_ok=False)
  private=ROOT/'.runtime/firefox-v4'/run
- report={'schemaVersion':1,'run':run,'startedAtUTC':now(),'executeRequested':args.execute,'status':'PREPARING','roomCreated':False,'issuerInvoked':False,'publicDeployment':False,'newBuild':False,'ownedProcesses':[],'cleanupSignals':[]}
+ report={'schemaVersion':1,'run':run,'startedAtUTC':now(),'executeRequested':args.execute,'rtcMDNSEnabled':args.rtc_mdns,'networkIsolationClaimed':False,'publicInternetAcceptanceClaimed':False,'status':'PREPARING','roomCreated':False,'issuerInvoked':False,'publicDeployment':False,'newBuild':False,'ownedProcesses':[],'cleanupSignals':[]}
  started=time.monotonic();jobs=[];known={};logs=[];proof=None;binding=None
  def track():
   queue=[r for r in [*report['ownedProcesses'],*known.values()] if alive(r)];seen=set()
@@ -99,6 +100,7 @@ def main():
   db=source/'.runtime/acceptance/meetings.sqlite3'
   report['capacityBefore']=capacity(db);report['sourceInputsVerified']=39
   report['driverSHA256']=sha(driver);report['runnerSHA256']=sha(P(__file__))
+  report['rtcMetadataSHA256']=sha(ROOT/'tests/e2e/rtc-stats-metadata.mjs')
   report['packagerSHA256']=EXPECTED_PACKAGER;report['backendSource']=EXPECTED_BACKEND
   mem=int(next(x.split()[1] for x in P('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
   report['resources']={'MemAvailable':mem,'diskFree':shutil.disk_usage(ROOT).free}
@@ -119,7 +121,7 @@ def main():
   key='test_'+secrets.token_hex(12);secret=secrets.token_urlsafe(36)
   config={'mode':'private-staging','key':key,'secret':secret,'url':'wss://localhost:18496','adminURL':'http://127.0.0.1:18497','allowLocalhost':True,'origins':['http://127.0.0.1:4317','http://localhost:4317'],'pathPrefix':'','maxFileBytes':20971520,'maxRoomBytes':104857600,'roomTTL':86400}
   write(private/'broker.json',config)
-  (private/'livekit.yaml').write_text('port: 18497\nbind_addresses:\n  - 127.0.0.1\nrtc:\n  tcp_port: 18498\n  udp_port: 18499\n  use_external_ip: false\n  node_ip: 127.0.0.1\n  enable_loopback_candidate: true\nkeys:\n  '+key+': '+secret+'\nlogging:\n  level: error\n')
+  (private/'livekit.yaml').write_text('port: 18497\nbind_addresses:\n  - 127.0.0.1\nrtc:\n  tcp_port: 18498\n  udp_port: 18499\n  use_external_ip: false\n  node_ip: 127.0.0.1\n  enable_loopback_candidate: true\n  use_mdns: '+str(args.rtc_mdns).lower()+'\nkeys:\n  '+key+': '+secret+'\nlogging:\n  level: error\n')
   subprocess.run(['openssl','req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256','-nodes','-keyout',str(private/'tls-key.pem'),'-out',str(private/'tls-cert.pem'),'-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost,IP:127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=10)
   start('livekit',[str(source/'.runtime/bin/livekit-1.14.0/livekit-server'),'--config',str(private/'livekit.yaml')])
   start('tls',[sys.executable,str(source/'tests/e2e/tls-proxy.py'),str(private/'tls-cert.pem'),str(private/'tls-key.pem')])
