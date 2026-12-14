@@ -1,0 +1,24 @@
+{
+  "buildID": "3YYHewe4TirIupfOLZLam",
+  "buildLogSHA256": "31b4fc63fa36fc32dfc66d444b44ac0796c48d45195c0f771fb64077d2fdd9de",
+  "buildPID": 1911131,
+  "command": [
+    "/usr/local/bin/node",
+    "/opt/sentinelx-cloud-core/.npm/_npx/27a6cec73a281694/node_modules/pnpm/bin/pnpm.cjs",
+    "build"
+  ],
+  "dependencies": 20,
+  "durationSeconds": 181.52,
+  "finishedAt": "2026-12-14T17:23:49.541522+00:00",
+  "pristineUpstream": true,
+  "resourcesBefore": {
+    "diskFree": 42609917952,
+    "memAvailable": 8516128768
+  },
+  "returncode": 0,
+  "sourceCommit": "74b5eb679642e4495cb064bde3aaf001b7480784",
+  "sourceFiles": 39,
+  "sourceUnchanged": true,
+  "startedAt": "2026-12-14T17:20:48.021093+00:00",
+  "timedOut": false
+}

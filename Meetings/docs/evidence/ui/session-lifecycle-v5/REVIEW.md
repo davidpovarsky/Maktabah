@@ -2,7 +2,7 @@
 
 After integrating the first V5 product cohort at `5de2b3c16a228abb67c7c8fa7d9462944137311b`, source review found that MeetingsApp unmount disconnected RTC without calling the original canonical leave route. Explicit leave awaited two SDK disconnects before that route, so a rejected disconnect skipped canonical cleanup and produced an unhandled rejection.
 
-The fix adds one stable releaseSession callback for both paths. It drains the existing owned connection chain between two bounded-by-SDK disconnect attempts, catches a rejected disconnect, and then attempts the original room/session-bearer leave request. Unmount captures and clears the original active session before cleanup. This preserves one membership release and fences a late connection via the existing generation checks. The server API, original account, media consent and issuer are unchanged. A failed HTTP leave is still handled as it was previously; these component results do not claim cleanup after browser termination or loss of the network.
+The fix adds one stable releaseSession callback for both paths. It drains the existing owned connection chain between two disconnect attempts, catches a rejected disconnect, and then attempts the original room/session-bearer leave request. Unmount captures and clears the original active session before cleanup. This preserves one membership release and fences a late connection via the existing generation checks. The server API, original account, media consent and issuer are unchanged. A failed HTTP leave is still handled as it was previously; these component results do not claim cleanup after browser termination or loss of the network.
 
 ## Actual regression
 
