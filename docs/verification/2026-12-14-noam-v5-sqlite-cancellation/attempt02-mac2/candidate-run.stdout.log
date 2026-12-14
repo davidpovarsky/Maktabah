@@ -1,0 +1,200 @@
+{
+  "checks" : [
+    {
+      "details" : {
+
+      },
+      "name" : "ordinary read",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "original SQLite error survives",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "closed connection refuses read",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "pre-cancelled read throws CancellationError",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "executions" : 0
+      },
+      "name" : "pre-cancelled read never executes caller",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "pre-cancellation leaves connection usable",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation returns before active owner releases",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation does not change active owner",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued caller receives CancellationError",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "executions" : 0
+      },
+      "name" : "cancelled queued closure never executes",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queue remains usable after discarded read",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "sqliteError" : 0
+      },
+      "name" : "queued cancellation never interrupts another running SQLite owner",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation while SQLite is busy is retained",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancelled SQL does not execute after real owner",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "duration" : "2.5084e-05 seconds"
+      },
+      "name" : "running SQL receives CancellationError",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "sqliteError" : 9
+      },
+      "name" : "running SQL actually reports SQLITE_INTERRUPT",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "next read survives active cancellation",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "late cancellation cannot interrupt later reads",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "cancellation before SQL remains CancellationError",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "sqliteError" : 9
+      },
+      "name" : "cancellation before SQL interrupts its later SQLite work",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "per-read progress handler is removed before successor",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "cancelled result is not published",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "successor succeeds after cancelled publication",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "concurrent close preserves CancellationError",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "sqliteError" : 9
+      },
+      "name" : "cancelled SQL is interrupted before close completes",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "explicit close joins after cancellation",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "read after cancel and close preserves closed error",
+      "passed" : true
+    }
+  ],
+  "count" : 27,
+  "failed" : 0,
+  "fixtureErrors" : 0,
+  "longQueryRows" : 2000001,
+  "passed" : 27,
+  "scope" : "original Otzaria SQLite connection\/statement\/error; real owned SQLite fixtures",
+  "sqliteVersion" : "3.54.0"
+}

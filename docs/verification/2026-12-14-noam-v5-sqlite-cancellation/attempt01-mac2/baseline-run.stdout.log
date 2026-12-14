@@ -1,0 +1,200 @@
+{
+  "checks" : [
+    {
+      "details" : {
+
+      },
+      "name" : "ordinary read",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "original SQLite error survives",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "closed connection refuses read",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "pre-cancelled read throws CancellationError",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "executions" : 1
+      },
+      "name" : "pre-cancelled read never executes caller",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "pre-cancellation leaves connection usable",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation returns before active owner releases",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation does not change active owner",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued caller receives CancellationError",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "executions" : 1
+      },
+      "name" : "cancelled queued closure never executes",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queue remains usable after discarded read",
+      "passed" : true
+    },
+    {
+      "details" : {
+        "sqliteError" : 0
+      },
+      "name" : "queued cancellation never interrupts another running SQLite owner",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancellation while SQLite is busy is retained",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "queued cancelled SQL does not execute after real owner",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "duration" : "0.288045875 seconds"
+      },
+      "name" : "running SQL receives CancellationError",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "sqliteError" : 0
+      },
+      "name" : "running SQL actually reports SQLITE_INTERRUPT",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "next read survives active cancellation",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "late cancellation cannot interrupt later reads",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "cancellation before SQL remains CancellationError",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "sqliteError" : 0
+      },
+      "name" : "cancellation before SQL interrupts its later SQLite work",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "per-read progress handler is removed before successor",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "cancelled result is not published",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "successor succeeds after cancelled publication",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "concurrent close preserves CancellationError",
+      "passed" : false
+    },
+    {
+      "details" : {
+        "sqliteError" : 0
+      },
+      "name" : "cancelled SQL is interrupted before close completes",
+      "passed" : false
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "explicit close joins after cancellation",
+      "passed" : true
+    },
+    {
+      "details" : {
+
+      },
+      "name" : "read after cancel and close preserves closed error",
+      "passed" : true
+    }
+  ],
+  "count" : 27,
+  "failed" : 14,
+  "fixtureErrors" : 0,
+  "longQueryRows" : 2000001,
+  "passed" : 13,
+  "scope" : "original Otzaria SQLite connection\/statement\/error; real owned SQLite fixtures",
+  "sqliteVersion" : "3.54.0"
+}
