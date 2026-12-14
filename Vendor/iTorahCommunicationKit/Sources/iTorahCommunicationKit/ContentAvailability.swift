@@ -2,6 +2,8 @@ import Foundation
 
 /// Engine adapters answer only about the explicitly chosen source.
 /// Implementations must not enumerate or export private library inventories.
+/// Return currently revalidated reader observations; the original reader still
+/// authorizes handle use. Source/location identity is exact UTF-8, without normalization.
 public protocol StudyContentEngineLookup: Sendable {
     func availability(for anchor: StudyShareAnchor) async throws -> StudySourceAvailability
 }
@@ -119,8 +121,8 @@ public struct StudyContentAvailabilityResolver: Sendable {
            matches(map.from, map.fromLocationID, anchor), validHandle(map.mappingID),
            map.to.readable, map.to.source.isValid, validHandle(map.to.handle),
            StudyShareContract.isBoundedID(map.to.locationID, maxBytes: 512),
-           map.to.source.contentEngineID == anchor.contentEngineID,
-           map.to.source.bookID == anchor.bookID, map.to.source.editionID != anchor.editionID,
+           sameUTF8(map.to.source.contentEngineID, anchor.contentEngineID),
+           sameUTF8(map.to.source.bookID, anchor.bookID), !sameUTF8(map.to.source.editionID, anchor.editionID),
            map.fromSelection == anchor.selection,
            (anchor.selection == nil || map.mappedSelection?.isValid == true) {
             return .mapped(map.to, mappingID: map.mappingID, mappedSelection: map.mappedSelection)
@@ -140,7 +142,13 @@ public struct StudyContentAvailabilityResolver: Sendable {
         return .unavailable(.noAuthorizedMatchingSource)
     }
     private static func matches(_ source: StudySharedSource, _ location: String, _ anchor: StudyShareAnchor) -> Bool {
-        source.isValid && source == anchor.source && location == anchor.locationID
+        source.isValid && sameUTF8(source.contentEngineID, anchor.contentEngineID) &&
+            sameUTF8(source.bookID, anchor.bookID) && sameUTF8(source.editionID, anchor.editionID) &&
+            sameUTF8(source.sourceVersion, anchor.sourceVersion) && sameUTF8(source.contentHash, anchor.contentHash) &&
+            sameUTF8(location, anchor.locationID)
+    }
+    private static func sameUTF8(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
     }
     private static func validHandle(_ value: String) -> Bool {
         StudyShareContract.isBoundedID(value, maxBytes: 2048)

@@ -115,4 +115,112 @@ final class ContentAvailabilityTests: XCTestCase {
         catch is CancellationError {}
         let count = await lookup.count(); XCTAssertEqual(count, 0)
     }
+    func testLocalSourceIdentityRequiresExactUTF8() throws {
+        let base = try anchor()
+        let composed = "selected-\u{00e9}"
+        let decomposed = "selected-e\u{0301}"
+        XCTAssertEqual(composed, decomposed, "Swift String equality is canonically equivalent")
+        XCTAssertFalse(composed.utf8.elementsEqual(decomposed.utf8))
+        for field in 0..<4 {
+            func source(_ value: String) -> StudySharedSource {
+                var fields = [base.contentEngineID, base.bookID, base.editionID, base.sourceVersion]
+                fields[field] = value
+                return StudySharedSource(contentEngineID: fields[0], bookID: fields[1],
+                    editionID: fields[2], sourceVersion: fields[3], contentHash: base.contentHash)
+            }
+            let chosen = StudyShareAnchor(source: source(composed), locationID: base.locationID, contentType: .text)
+            let normalized = StudyLocalContent(source: source(decomposed), locationID: chosen.locationID,
+                readable: true, handle: "different-identity")
+            XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen, availability: .init(local: normalized),
+                policy: policy, now: now), .unavailable(.noAuthorizedMatchingSource),
+                "Source identity field \(field) has different UTF-8 bytes")
+            let exact = StudyLocalContent(source: chosen.source, locationID: chosen.locationID,
+                readable: true, handle: "exact-identity")
+            XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen, availability: .init(local: exact),
+                policy: policy, now: now), .local(exact))
+        }
+    }
+
+    func testAvailabilityLocationsRequireExactUTF8() throws {
+        let base = try anchor()
+        let chosen = StudyShareAnchor(source: base.source, locationID: "line-\u{00e9}", contentType: .text)
+        let differentLocation = "line-e\u{0301}"
+        XCTAssertEqual(chosen.locationID, differentLocation)
+        XCTAssertFalse(chosen.locationID.utf8.elementsEqual(differentLocation.utf8))
+        let local = StudyLocalContent(source: chosen.source, locationID: differentLocation,
+            readable: true, handle: "local")
+        let target = StudySharedSource(contentEngineID: chosen.contentEngineID, bookID: chosen.bookID,
+            editionID: "mapped-edition", sourceVersion: chosen.sourceVersion, contentHash: chosen.contentHash)
+        let mapped = StudyLocalContent(source: target, locationID: "mapped-line", readable: true, handle: "mapped")
+        let mapping = StudyExactEditionMapping(from: chosen.source, fromLocationID: differentLocation,
+            to: mapped, mappingID: "verified-map", verifiedExact: true)
+        let remote = StudyAuthorizedRemoteContent(source: chosen.source, locationID: differentLocation,
+            url: URL(string: "https://api.itorah.pp.ua/meetings/selected-source")!,
+            authorized: true, expiresAt: now.addingTimeInterval(60))
+        let transfer = StudyConsentedContentTransfer(source: chosen.source, locationID: differentLocation,
+            transferID: "selected-transfer", byteLength: 878, expiresAt: now.addingTimeInterval(60),
+            senderConsented: true, receiverConsented: true, licenseAllowsTransfer: true, scope: .file)
+        let cases: [(String, StudySourceAvailability)] = [
+            ("local", .init(local: local)), ("mapping", .init(editionMapping: mapping)),
+            ("remote", .init(remote: remote)), ("transfer", .init(transfer: transfer))
+        ]
+        for (name, facts) in cases {
+            XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen, availability: facts,
+                policy: policy, now: now), .unavailable(.noAuthorizedMatchingSource), name)
+        }
+    }
+
+    func testEditionMappingRequiresExactEngineAndBookIDs() throws {
+        let base = try anchor()
+        for field in 0..<2 {
+            func source(_ value: String, edition: String) -> StudySharedSource {
+                var fields = [base.contentEngineID, base.bookID]
+                fields[field] = value
+                return StudySharedSource(contentEngineID: fields[0], bookID: fields[1],
+                    editionID: edition, sourceVersion: base.sourceVersion, contentHash: base.contentHash)
+            }
+            let chosen = StudyShareAnchor(source: source("selected-\u{00e9}", edition: "original"),
+                locationID: base.locationID, contentType: .text)
+            let different = StudyLocalContent(source: source("selected-e\u{0301}", edition: "mapped"),
+                locationID: chosen.locationID, readable: true, handle: "mapped")
+            let mapping = StudyExactEditionMapping(from: chosen.source, fromLocationID: chosen.locationID,
+                to: different, mappingID: "verified-map", verifiedExact: true)
+            XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen, availability: .init(editionMapping: mapping),
+                policy: policy, now: now), .unavailable(.noAuthorizedMatchingSource),
+                "Verified mapping cannot silently change engine or book UTF-8 identity")
+        }
+    }
+
+    func testEditionMappingDistinguishesExactUTF8EditionIDs() throws {
+        let base = try anchor()
+        let source = StudySharedSource(contentEngineID: base.contentEngineID, bookID: base.bookID,
+            editionID: "edition-\u{00e9}", sourceVersion: base.sourceVersion, contentHash: base.contentHash)
+        let chosen = StudyShareAnchor(source: source, locationID: base.locationID, contentType: .text)
+        let target = StudySharedSource(contentEngineID: chosen.contentEngineID, bookID: chosen.bookID,
+            editionID: "edition-e\u{0301}", sourceVersion: chosen.sourceVersion, contentHash: chosen.contentHash)
+        let local = StudyLocalContent(source: target, locationID: chosen.locationID, readable: true, handle: "mapped")
+        let mapping = StudyExactEditionMapping(from: chosen.source, fromLocationID: chosen.locationID,
+            to: local, mappingID: "explicit-map", verifiedExact: true)
+        XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen, availability: .init(editionMapping: mapping),
+            policy: policy, now: now), .mapped(local, mappingID: "explicit-map", mappedSelection: nil))
+    }
+
+    func testLocalOnlyPolicyNeverFallsBackToRemoteOrTransfer() throws {
+        let chosen = try anchor()
+        let localOnly = StudyContentResolutionPolicy(maxTransferBytes: 0, allowedRemoteOrigins: [])
+        let exact = StudyLocalContent(source: chosen.source, locationID: chosen.locationID,
+            readable: true, handle: "current-local-reader")
+        let remote = StudyAuthorizedRemoteContent(source: chosen.source, locationID: chosen.locationID,
+            url: URL(string: "https://api.itorah.pp.ua/meetings/selected-source")!,
+            authorized: true, expiresAt: now.addingTimeInterval(60))
+        let unknownRights = StudyConsentedContentTransfer(source: chosen.source, locationID: chosen.locationID,
+            transferID: "not-authorized", byteLength: 878, expiresAt: now.addingTimeInterval(60),
+            senderConsented: true, receiverConsented: true, licenseAllowsTransfer: false, scope: .file)
+        let local = StudyContentAvailabilityResolver.resolve(chosen,
+            availability: .init(local: exact, remote: remote, transfer: unknownRights), policy: localOnly, now: now)
+        XCTAssertEqual(local, .local(exact)); XCTAssertEqual(local.transferBytes, 0)
+        XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen,
+            availability: .init(remote: remote, transfer: unknownRights), policy: localOnly, now: now),
+            .unavailable(.noAuthorizedMatchingSource))
+    }
 }

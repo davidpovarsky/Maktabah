@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-14T00:28:35.155320+00:00",
+  "baseCommit": "2825c6d841b40ce75a5d3cebd22cd16c01410785",
+  "branch": "fix/meetings-canonical-reader-dedupe-v4-20261214",
+  "conversation": "conv-472ffadb60a4481babd2e9e6b11a03e8",
+  "agent": "agent-e414e84c56cf42eda5b7519a068e73f1",
+  "run": "chat-ae5cf04737984f7eacd272418e7badfb",
+  "contractACK": "Asana story 1221450477915217, proposal 1221443177865409; original Reader source 1e86615768bcd526af02363c9c4b2355c293469e",
+  "runner": {
+    "host": "host_a7a5c99a2800101b",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "harness": "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+    "harnessDiskBytes": 129744896
+  },
+  "scope": "Exact Foundation ContentAvailability implementation and XCTest; no live reader/provider, network, LiveKit or app",
+  "testedFileSHA256": {
+    "Sources/iTorahCommunicationKit/ContentAvailability.swift": "637166849a70a1c02ae3410f6d8fad17f4e9fb9791e7c305a36d3f807dddd7d5",
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Sources/iTorahCommunicationKit/StudyCanonicalState.swift": "f8efde2d241032ea6781a70efe27419940760ec6003ada4b3c14d293cd73cded",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1",
+    "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift": "473635748a7469c9db2648ef156be16ee0f959cd0200c6330859f5fe604622bc",
+    "Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803"
+  },
+  "fixtureSHA256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+  "red": {
+    "phase": "identity-pre-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "ContentAvailabilityTests"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 8.926,
+    "freeBytesBefore": 23487717376,
+    "freeBytesAfter": 23406522368,
+    "logSHA256": "696efa78b45fdf4d96e696a051436811a1350e348c2ab4741d8326edb344182f",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/identity-pre-fix-swift-test.log",
+    "scope": "Unmodified original ContentAvailability resolver plus UTF-8 identity regression tests; no LiveKit/app compile"
+  },
+  "green": {
+    "phase": "identity-post-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "ContentAvailabilityTests"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 4.215,
+    "freeBytesBefore": 23775227904,
+    "freeBytesAfter": 23770558464,
+    "logSHA256": "b953314f718c29554e20a6fcb4ed7d92daa66481b5b845735fb340741860fe4d",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/identity-post-fix-swift-test.log",
+    "scope": "Exact updated ContentAvailability resolver and all existing plus UTF-8 identity regression tests; no LiveKit/app compile"
+  },
+  "redCounts": {
+    "executed": 13,
+    "failedCases": 4,
+    "failedAssertions": 11,
+    "passed": 9
+  },
+  "greenCounts": {
+    "executed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preFixFileSHA256": {
+    "Sources/iTorahCommunicationKit/ContentAvailability.swift": "dbcbbc1eb0c47a5a975dbe878ca806bd649b1b8ed9338efae7dcf62c61a5e7f5",
+    "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift": "473635748a7469c9db2648ef156be16ee0f959cd0200c6330859f5fe604622bc"
+  },
+  "freeBytesAtEvidenceRead": 23735197696
+}
