@@ -12,7 +12,6 @@ struct iOSReaderBottomToolbarView: View {
     var onShowTableOfContents: (() -> Void)? = nil
     var tableOfContentsIsPresented = false
     @Binding var showingAnnotationsList: Bool
-    var onNavigateToGlobalDestination: ((iOSTab) -> Void)? = nil
     var textViewState = TextViewState.shared
     @State private var showingNavigation = false
     @State private var showingOptions = false
@@ -135,23 +134,6 @@ struct iOSReaderBottomToolbarView: View {
                     Label("Display by", systemImage: "text.badge.checkmark")
                 }
                 .accessibilityIdentifier("reader-display-unit-menu")
-            }
-
-            // Keep the existing More control as the escape to application
-            // destinations; do not add a replacement tab strip or lose books.
-            if MaktabahApp.isIpad, let onNavigateToGlobalDestination {
-                Section {
-                    ForEach(iOSTab.allCases.filter {
-                        $0 != .viewer && $0.isAvailable(for: BackendCoordinator.shared.activeCapabilities)
-                    }) { destination in
-                        Button {
-                            onNavigateToGlobalDestination(destination)
-                        } label: {
-                            Label(destination.title, systemImage: destination.icon)
-                        }
-                        .accessibilityIdentifier("reader-global-destination-\(destination.rawValue)")
-                    }
-                }
             }
         } label: {
             Label("More Reader Actions", systemImage: "ellipsis")

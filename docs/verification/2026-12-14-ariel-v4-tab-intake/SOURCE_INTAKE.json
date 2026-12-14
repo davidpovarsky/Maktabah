@@ -1,0 +1,39 @@
+{
+  "at_utc": "2026-12-14T00:11:39.487044+00:00",
+  "operator": "agent-5825c837e44b4244a90dcd86eebe1b4a",
+  "conversation": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "source_base": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+  "retired_delta": "cc02ebaa897ad646e7b778ea1f3816e3aa211a3f",
+  "accepted_source_base": "a367cbc450d6b0e9f3f3861fd13ac8b7ed01202b",
+  "accepted_source_pr140": "f82a30e182bd86ff0c851a0ce1d8be62decf6494",
+  "reverse_old_patch_sha256": "f6d9c401ee8859077f0fdc3ccbfcf2c8caf16f55f6b3b4bad4b1af2f4878d63d",
+  "forward_source_patch_sha256": "701aed2cba2680c42ba5daee9b9d044945e46519501e3ff21c7b82585bb4d80c",
+  "before_blobs": {
+    "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift": "2d6290d261b57bf07059a1cd80cc6e96ec14d8d7",
+    "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+    "Source/UI/iOS/Views/iPadLayout.swift": "a3b2a76f95bc3c68e62a6cbbbbc86934c5bd036c",
+    "Source/Features/Reader/iOS/iOSReaderView.swift": "221b9eccc1ba82fca2e8cb0b3ec09349afccfac0",
+    "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift": "50f553d680df00e02145ef48a9611c05f151a57d",
+    "Source/ChavrusaText/ReaderHost/ReaderNavigationChromeState.swift": "135f75bfdd1d28df0341f82ff4315e09d4fa4e0d"
+  },
+  "after_blobs": {
+    "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift": "6571a36c314109d58539930c77277f488b7dbdbc",
+    "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "c6fc0ae2786cceae79c5546d7f182156e2513493",
+    "Source/UI/iOS/Views/iPadLayout.swift": "15b58d8c71daa830198b3923be60a4ad345c1ab7",
+    "Source/Features/Reader/iOS/iOSReaderView.swift": "dea2bf9851d0164a958a93ad6ba135d1b3cc9e86",
+    "docs/hq-integration/20261213-reader-native-tab-reveal/HANDOFF.md": "306235d5750128b76c03c43994044431404a29f0",
+    "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift": "875b36bd84ca95ec7525961eb0d12082b7902937",
+    "Source/ChavrusaText/ReaderHost/ReaderNavigationChromeState.swift": "a09556cbfdc297cdd752209e38778c32b01412ff"
+  },
+  "checks": {
+    "reverse_patch_exact": true,
+    "restored_base_files_exact": true,
+    "all_seven_accepted_postimages_exact": true,
+    "original_bottom_toolbar_exact": true,
+    "diff_check": true
+  },
+  "native_ui": "NOT_RUN",
+  "full_app": "NOT_RUN",
+  "release": "NOT_RUN",
+  "other_pr138_source_unchanged": true
+}
