@@ -1,0 +1,142 @@
+{
+  "status": "ORIGINAL_DRIVER_COMPLETED",
+  "phases": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-swift-version",
+        "5",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+      ],
+      "pid": 60694,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 0.079,
+      "log": "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/parse.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "5",
+        "-parse-as-library",
+        "-j",
+        "1",
+        "-module-name",
+        "OtzariaReaderViewWitnessFixture",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/module-cache",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/BaselineShareConsumer.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/CandidateShareConsumer.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalComponentObservation.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalLifetime.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalNativeObservation.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalReaderSelectionSetters.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalViewModelState.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/generated/OriginalViewWitnessBody.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/LibraryBackendModelFragments.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/OtzariaReaderSourceAnchor.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/OtzariaReaderStudySnapshot.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/BooksData.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/ReaderContentLoadCoordinator.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/ReaderInitialContentRequest.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/OriginalRenderModels.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/OriginalRenderPreparation.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/OriginalCaptureBody.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/original/Reader+Citation.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/FixtureBackendPorts.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/FixtureReader.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/FixturePorts.swift",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/acceptance/Driver.swift",
+        "-o",
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/view-witness-fixture",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+      ],
+      "pid": 60701,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 7.415,
+      "log": "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/view-witness-fixture"
+      ],
+      "pid": 60799,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 0.272,
+      "log": "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2/evidence/run.log",
+      "sha256": "c4f82db7bfff8c2c017fca3db929f4dc21635779ac1c669801f0a02a36482050"
+    }
+  ],
+  "recorded_groups": [
+    60694,
+    60701,
+    60799
+  ],
+  "launch_pending": false,
+  "fixture_oracles_changed": false,
+  "barriers": [
+    {
+      "stage": "before_parse",
+      "utc": "2026-12-14T17:05:06.508704+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "after_parse",
+      "utc": "2026-12-14T17:05:06.680950+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "before_compile",
+      "utc": "2026-12-14T17:05:06.774946+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "after_compile",
+      "utc": "2026-12-14T17:05:14.279085+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "before_run",
+      "utc": "2026-12-14T17:05:14.366216+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "after_run",
+      "utc": "2026-12-14T17:05:14.726117+00:00",
+      "remaining_recorded_groups": []
+    },
+    {
+      "stage": "before_driver_exit",
+      "utc": "2026-12-14T17:05:14.815887+00:00",
+      "remaining_recorded_groups": []
+    }
+  ],
+  "launches": [
+    {
+      "pid": 60694,
+      "pgid": 60694,
+      "utc": "2026-12-14T17:05:06.511968+00:00"
+    },
+    {
+      "pid": 60701,
+      "pgid": 60701,
+      "utc": "2026-12-14T17:05:06.778243+00:00"
+    },
+    {
+      "pid": 60799,
+      "pgid": 60799,
+      "utc": "2026-12-14T17:05:14.369165+00:00"
+    }
+  ],
+  "completed_utc": "2026-12-14T17:05:14.816679+00:00"
+}

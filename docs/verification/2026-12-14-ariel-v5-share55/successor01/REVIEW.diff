@@ -1,0 +1,84 @@
+--- V4/acceptance/entry.py
++++ V5/acceptance/entry.py
+@@ -2,8 +2,8 @@
+ import base64,datetime,hashlib,json,os,re,shutil,socket,subprocess,sys,time
+ from pathlib import Path
+ 
+-AGENT = "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
+-ROOT = Path("/Users/m1/builds/otz-yael-share-v4-d6a5d86b-20261214-attempt01-mac1")
++AGENT = "agent-6027374d897d47c5aa75e0999c9d0177"
++ROOT = Path("/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2")
+ COMPILERS = {"swiftc","swift-frontend","swift-driver","xcodebuild","clang","clang++"}
+ 
+ def now():
+@@ -27,7 +27,7 @@
+     return rows
+ 
+ def requirements(join):
+-    assert join["reference"] and join["coordinator"]=="agent-5825c837e44b4244a90dcd86eebe1b4a"
++    assert join["reference"] and join["coordinator"]=="agent-6027374d897d47c5aa75e0999c9d0177"
+     forecasts=join["forecasts"]
+     owners=[f["owner"] for f in forecasts]
+     assert len(set(owners))==len(owners)
+@@ -73,10 +73,10 @@
+ def main():
+     started=time.time()
+     payload=json.loads(sys.argv[1]);join=payload["resource_join"]
+-    assert os.getuid()==501 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
++    assert os.getuid()==501 and socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
+     assert not ROOT.exists(),"A unique attempt directory is required"
+-    assert payload["agent_id"]==AGENT and payload["conversation_id"]=="conv-d6a5d86b81754bb3adec6ba9b7762ceb"
+-    assert payload["operator_agent_id"] == "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
++    assert payload["agent_id"]==AGENT and payload["conversation_id"]=="conv-7f1757a35c5a4a8eb58c62eff20d30ae"
++    assert payload["operator_agent_id"] == "agent-6027374d897d47c5aa75e0999c9d0177"
+     assert time.time()<join["entry_before_epoch"],"Coordinator entry window expired"
+     measured=capacity(join)
+     processes=output(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,lstart=,comm="])
+--- V4/acceptance/independent_closure.py
++++ V5/acceptance/independent_closure.py
+@@ -12,9 +12,9 @@
+ import socket
+ import sys
+ 
+-ROOT = Path('/Users/m1/builds/otz-yael-share-v4-d6a5d86b-20261214-attempt01-mac1')
+-OWNER = 'agent-cfb3fbf4cb3d4e55a600079c057abe9e'
+-OPERATOR = 'agent-cfb3fbf4cb3d4e55a600079c057abe9e'
++ROOT = Path('/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2')
++OWNER = 'agent-6027374d897d47c5aa75e0999c9d0177'
++OPERATOR = 'agent-6027374d897d47c5aa75e0999c9d0177'
+ receipt_written = False
+ last_observations = []
+ 
+@@ -80,7 +80,7 @@
+             or expected['operator_agent_id'] != OPERATOR:
+         raise ClosureRefusal('unexpected namespace or owner')
+     if os.getuid() != 501 or os.getgid() != 20 \
+-            or socket.gethostname() != '109bcd84-6a7a-475f-9c53-0cf427912d04':
++            or socket.gethostname() != 'b9c3396a-d75c-4700-870e-9cb7387c97ae':
+         raise ClosureRefusal('unexpected original host identity')
+     receipt_path = ROOT / 'INDEPENDENT-CLOSURE.json'
+     if receipt_path.exists() or receipt_path.is_symlink():
+@@ -91,7 +91,7 @@
+     result = json.loads(result_bytes)
+     require_terminal(result)
+     if admission['agent_id'] != OWNER or admission['operator_agent_id'] != OPERATOR \
+-            or admission['conversation_id'] != 'conv-d6a5d86b81754bb3adec6ba9b7762ceb':
++            or admission['conversation_id'] != 'conv-7f1757a35c5a4a8eb58c62eff20d30ae':
+         raise ClosureRefusal('admission ownership mismatch')
+     if admission['input_sha256'] != expected['input_sha256']:
+         raise ClosureRefusal('admission differs from the exact dispatched input set')
+--- V4/acceptance/mac_guard.py
++++ V5/acceptance/mac_guard.py
+@@ -13,9 +13,9 @@
+ 
+ root = Path(sys.argv[1]).resolve()
+ admission = json.loads((root / 'ADMISSION.json').read_text())
+-assert admission['agent_id'] == 'agent-cfb3fbf4cb3d4e55a600079c057abe9e'
+-assert admission['operator_agent_id'] == 'agent-cfb3fbf4cb3d4e55a600079c057abe9e'
+-assert root.name == 'otz-yael-share-v4-d6a5d86b-20261214-attempt01-mac1'
++assert admission['agent_id'] == 'agent-6027374d897d47c5aa75e0999c9d0177'
++assert admission['operator_agent_id'] == 'agent-6027374d897d47c5aa75e0999c9d0177'
++assert root.name == 'otz-ariel-share-v5-7f1757a3-attempt01-mac2'
+ assert os.getuid() == 501
+ assert admission['controller_identity']['pid'] == os.getpid()
+ deadline = admission['deadline_epoch']

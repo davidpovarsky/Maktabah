@@ -1,0 +1,369 @@
+{
+  "owner_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "verifier_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "root": "/Users/m1/builds/otz-ariel-share-v5-7f1757a3-attempt01-mac2",
+  "independent_verification_utc": "2026-12-14T17:06:51.325289+00:00",
+  "controller_pid": 60673,
+  "controller_birth": "Mon Dec 14 18:05:05 2026",
+  "admission_sha256": "fa8d0b75cffb8201347958d24163c34395938338a4d69e37464c255c111e5bf3",
+  "result_sha256": "2eea9403f00f89f01bc44d6e176d2f11c03f030370d2fcc468cb5e87dc8f0de8",
+  "actual_status": "COMPONENT_PASS",
+  "component_execution_status": "COMPONENT_PASS",
+  "process_observations": [
+    {
+      "utc": "2026-12-14T17:06:51.235770+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_recorded_process_groups_absent": true,
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T17:06:51.324909+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_recorded_process_groups_absent": true,
+      "remaining": []
+    }
+  ],
+  "source_input_readback": [
+    {
+      "path": "acceptance/Driver.swift",
+      "bytes": 30295,
+      "sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab",
+      "expected_sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab",
+      "terminal_sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab",
+      "exact": true
+    },
+    {
+      "path": "acceptance/FixtureBackendPorts.swift",
+      "bytes": 7303,
+      "sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0",
+      "expected_sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0",
+      "terminal_sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0",
+      "exact": true
+    },
+    {
+      "path": "acceptance/FixturePorts.swift",
+      "bytes": 4527,
+      "sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9",
+      "expected_sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9",
+      "terminal_sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9",
+      "exact": true
+    },
+    {
+      "path": "acceptance/FixtureReader.swift",
+      "bytes": 4159,
+      "sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939",
+      "expected_sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939",
+      "terminal_sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939",
+      "exact": true
+    },
+    {
+      "path": "acceptance/PINS.json",
+      "bytes": 6059,
+      "sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4",
+      "expected_sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4",
+      "terminal_sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4",
+      "exact": true
+    },
+    {
+      "path": "acceptance/SOURCE-MANIFEST.json",
+      "bytes": 5605,
+      "sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264",
+      "expected_sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264",
+      "terminal_sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264",
+      "exact": true
+    },
+    {
+      "path": "acceptance/entry.py",
+      "bytes": 8655,
+      "sha256": "b972deb9d8d392a3f7dbdf0f897a4f9f3ae40e4de8ce7a83b3e3cf4b17a32f61",
+      "expected_sha256": "b972deb9d8d392a3f7dbdf0f897a4f9f3ae40e4de8ce7a83b3e3cf4b17a32f61",
+      "terminal_sha256": "b972deb9d8d392a3f7dbdf0f897a4f9f3ae40e4de8ce7a83b3e3cf4b17a32f61",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/BaselineShareConsumer.swift",
+      "bytes": 1352,
+      "sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442",
+      "expected_sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442",
+      "terminal_sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/CandidateShareConsumer.swift",
+      "bytes": 1809,
+      "sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35",
+      "expected_sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35",
+      "terminal_sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalComponentObservation.swift",
+      "bytes": 1534,
+      "sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38",
+      "expected_sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38",
+      "terminal_sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalLifetime.swift",
+      "bytes": 6216,
+      "sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d",
+      "expected_sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d",
+      "terminal_sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalNativeObservation.swift",
+      "bytes": 3101,
+      "sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e",
+      "expected_sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e",
+      "terminal_sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalReaderSelectionSetters.swift",
+      "bytes": 1206,
+      "sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e",
+      "expected_sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e",
+      "terminal_sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002",
+      "expected_sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002",
+      "terminal_sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002",
+      "exact": true
+    },
+    {
+      "path": "acceptance/generated/OriginalViewWitnessBody.swift",
+      "bytes": 11940,
+      "sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7",
+      "expected_sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7",
+      "terminal_sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7",
+      "exact": true
+    },
+    {
+      "path": "acceptance/independent_closure.py",
+      "bytes": 11148,
+      "sha256": "4bd5417384e08114aa4bc30bbeda002e50578dcf5c8dfe9a456e3ef5cbc63247",
+      "expected_sha256": "4bd5417384e08114aa4bc30bbeda002e50578dcf5c8dfe9a456e3ef5cbc63247",
+      "terminal_sha256": "4bd5417384e08114aa4bc30bbeda002e50578dcf5c8dfe9a456e3ef5cbc63247",
+      "exact": true
+    },
+    {
+      "path": "acceptance/mac_guard.py",
+      "bytes": 10767,
+      "sha256": "aee18e1f0fe77cd24f1d92e5480b9f1a691cb9f8991e0b5af83c6bd179265a89",
+      "expected_sha256": "aee18e1f0fe77cd24f1d92e5480b9f1a691cb9f8991e0b5af83c6bd179265a89",
+      "terminal_sha256": "aee18e1f0fe77cd24f1d92e5480b9f1a691cb9f8991e0b5af83c6bd179265a89",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "expected_sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "terminal_sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "expected_sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "terminal_sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/LibraryBackendModelFragments.swift",
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "expected_sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "terminal_sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/MaktabahNativeComponentBinding.swift",
+      "bytes": 8386,
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "expected_sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "terminal_sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "expected_sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "terminal_sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/OriginalCaptureBody.swift",
+      "bytes": 15377,
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c",
+      "expected_sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c",
+      "terminal_sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/OriginalRenderModels.swift",
+      "bytes": 13578,
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22",
+      "expected_sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22",
+      "terminal_sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/OriginalRenderPreparation.swift",
+      "bytes": 497,
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888",
+      "expected_sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888",
+      "terminal_sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "expected_sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "terminal_sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/OtzariaReaderStudySnapshot.swift",
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "expected_sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "terminal_sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/Reader+Citation.swift",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+      "expected_sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+      "terminal_sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "expected_sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "terminal_sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "expected_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "terminal_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "exact": true
+    },
+    {
+      "path": "acceptance/original/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95",
+      "expected_sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95",
+      "terminal_sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95",
+      "exact": true
+    },
+    {
+      "path": "acceptance/phase_driver.py",
+      "bytes": 4773,
+      "sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25",
+      "expected_sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25",
+      "terminal_sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25",
+      "exact": true
+    },
+    {
+      "path": "acceptance/prepare_inputs.py",
+      "bytes": 7138,
+      "sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0",
+      "expected_sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0",
+      "terminal_sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0",
+      "exact": true
+    },
+    {
+      "path": "acceptance/process_custody.py",
+      "bytes": 6215,
+      "sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c",
+      "expected_sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c",
+      "terminal_sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c",
+      "exact": true
+    },
+    {
+      "path": "acceptance/run_checks.py",
+      "bytes": 4559,
+      "sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0",
+      "expected_sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0",
+      "terminal_sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0",
+      "exact": true
+    },
+    {
+      "path": "acceptance/verify_preimages.py",
+      "bytes": 3231,
+      "sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8",
+      "expected_sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8",
+      "terminal_sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8",
+      "exact": true
+    },
+    {
+      "path": "baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59622,
+      "sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "expected_sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "terminal_sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "exact": true
+    },
+    {
+      "path": "baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74564,
+      "sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b",
+      "expected_sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b",
+      "terminal_sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b",
+      "exact": true
+    },
+    {
+      "path": "candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+      "bytes": 11982,
+      "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+      "expected_sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+      "terminal_sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+      "exact": true
+    },
+    {
+      "path": "candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59900,
+      "sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3",
+      "expected_sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3",
+      "terminal_sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3",
+      "exact": true
+    },
+    {
+      "path": "candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 88998,
+      "sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5",
+      "expected_sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5",
+      "terminal_sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5",
+      "exact": true
+    }
+  ],
+  "all_inputs_exact": true,
+  "known_pid_birth_count": 81,
+  "known_process_group_count": 23,
+  "physical_process_closure_proven": true,
+  "own_future_ram_bytes": 0,
+  "own_future_new_bytes": 0,
+  "budgeted_new_before_receipt_bytes": 36167680,
+  "fixture_runs_started_by_verifier": 0,
+  "foreign_resources_released": false,
+  "qualification": "Original process/input closure only; no retrospective resource admission, app, native, physical-device or TestFlight acceptance. Retained data is not deleted."
+}
