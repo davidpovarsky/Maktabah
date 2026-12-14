@@ -451,14 +451,8 @@ public final class StudySharingTransport: ObservableObject {
         canonical = authoritative
         var navigate = false
         if let study = authoritative.study {
-            if next.presenterID == identity {
-                let privateAnchor = next.visibleAnchor
-                _ = next.recordLocal(study.event)
-                if !next.following, let privateAnchor { _ = next.setPrivateAnchor(privateAnchor) }
-                navigate = next.following
-            } else {
-                navigate = next.receive(study.event, authenticatedSenderID: authoritative.presenterIdentity).applied
-            }
+            navigate = next.receiveCanonical(study.event,
+                authenticatedSenderID: authoritative.presenterIdentity).applied
         } else {
             // Only the authenticated canonical response may revoke a selected
             // share. Preserve private reading and replay/sequence barriers.

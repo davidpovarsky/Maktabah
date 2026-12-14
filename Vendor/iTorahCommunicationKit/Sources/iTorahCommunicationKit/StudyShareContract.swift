@@ -277,6 +277,12 @@ public struct StudyShareSyncState: Sendable {
     public mutating func recordLocal(_ event: StudyShareEvent) -> StudyShareReceiveResult {
         apply(event, authenticatedSenderID: localIdentity, local: true)
     }
+    /// Apply only an authenticated canonical server snapshot. A refresh respects
+    /// follow opt-out even when the local participant is the presenter.
+    public mutating func receiveCanonical(_ event: StudyShareEvent, authenticatedSenderID: String) -> StudyShareReceiveResult {
+        apply(event, authenticatedSenderID: authenticatedSenderID,
+              local: authenticatedSenderID == localIdentity, navigateLocal: false)
+    }
     public mutating func setFollowing(_ following: Bool) {
         self.following = following
         if following, let sharedAnchor { visibleAnchor = sharedAnchor }
@@ -304,7 +310,8 @@ public struct StudyShareSyncState: Sendable {
         lastSequence = nil; seenEventIDs.removeAll(); sharedAnchor = nil
         return true
     }
-    private mutating func apply(_ event: StudyShareEvent, authenticatedSenderID: String, local: Bool) -> StudyShareReceiveResult {
+    private mutating func apply(_ event: StudyShareEvent, authenticatedSenderID: String,
+                                local: Bool, navigateLocal: Bool = true) -> StudyShareReceiveResult {
         func refused(_ reason: String) -> StudyShareReceiveResult {
             StudyShareReceiveResult(accepted: false, applied: false, reason: reason)
         }
@@ -319,7 +326,7 @@ public struct StudyShareSyncState: Sendable {
            let incoming = UInt64(event.sequence), incoming <= previousNumber { return refused("stale-sequence") }
         lastSequence = event.sequence; sharedAnchor = event.anchor
         seenEventIDs = Array(seenEventIDs.suffix(255)); seenEventIDs.append(event.eventID)
-        let navigate = local || following
+        let navigate = (local && navigateLocal) || following
         if navigate { visibleAnchor = event.anchor }
         return StudyShareReceiveResult(accepted: true, applied: navigate, reason: navigate ? "applied" : "following-paused")
     }
