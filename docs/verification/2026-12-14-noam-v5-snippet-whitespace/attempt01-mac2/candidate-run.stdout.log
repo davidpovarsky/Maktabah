@@ -1,0 +1,907 @@
+{
+  "FAIL" : 0,
+  "NOT_RUN" : 0,
+  "PASS" : 24,
+  "SKIP" : 0,
+  "assertions" : 72,
+  "cases" : [
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "לפני מילה אחרי"
+          ],
+          "expected" : [
+            "לפני מילה אחרי"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "מילה"
+          ],
+          "expected" : [
+            "מילה"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "5:4"
+          ],
+          "expected" : [
+            "5:4"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Hebrew surrounding spaces",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "one two three"
+          ],
+          "expected" : [
+            "one two three"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "two"
+          ],
+          "expected" : [
+            "two"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "4:3"
+          ],
+          "expected" : [
+            "4:3"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "English surrounding spaces",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "one two"
+          ],
+          "expected" : [
+            "one two"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "two"
+          ],
+          "expected" : [
+            "two"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "4:3"
+          ],
+          "expected" : [
+            "4:3"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Leading separator",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "one two"
+          ],
+          "expected" : [
+            "one two"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "one"
+          ],
+          "expected" : [
+            "one"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "0:3"
+          ],
+          "expected" : [
+            "0:3"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Trailing separator",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "abcdef"
+          ],
+          "expected" : [
+            "abcdef"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "cd"
+          ],
+          "expected" : [
+            "cd"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:2"
+          ],
+          "expected" : [
+            "2:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Highlight within a word",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "abcd"
+          ],
+          "expected" : [
+            "abcd"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "ab",
+            "cd"
+          ],
+          "expected" : [
+            "ab",
+            "cd"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "0:4"
+          ],
+          "expected" : [
+            "0:4"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Adjacent highlights within a word",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "ab cd"
+          ],
+          "expected" : [
+            "ab cd"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "ab",
+            "cd"
+          ],
+          "expected" : [
+            "ab",
+            "cd"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "0:2",
+            "3:2"
+          ],
+          "expected" : [
+            "0:2",
+            "3:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Separated highlights",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a b c"
+          ],
+          "expected" : [
+            "a b c"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "b"
+          ],
+          "expected" : [
+            "b"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:2"
+          ],
+          "expected" : [
+            "2:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Cross-fragment whitespace collapse",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a b c"
+          ],
+          "expected" : [
+            "a b c"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "b"
+          ],
+          "expected" : [
+            "b"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:1"
+          ],
+          "expected" : [
+            "2:1"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Nonbreaking space entities",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "<b> c & d"
+          ],
+          "expected" : [
+            "<b> c & d"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "c"
+          ],
+          "expected" : [
+            "c"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "4:1"
+          ],
+          "expected" : [
+            "4:1"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Encoded tags remain literal",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a &lt;word&gt; z"
+          ],
+          "expected" : [
+            "a &lt;word&gt; z"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "lt",
+            "word",
+            "gt"
+          ],
+          "expected" : [
+            "lt",
+            "word",
+            "gt"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:12"
+          ],
+          "expected" : [
+            "2:12"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Single entity decode",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "x אב, אב. גד! y"
+          ],
+          "expected" : [
+            "x אב, אב. גד! y"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "אב",
+            "גד"
+          ],
+          "expected" : [
+            "אב",
+            "גד"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:11"
+          ],
+          "expected" : [
+            "2:11"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Punctuation and term order",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "אָב בְּרֵאשִׁית סוף"
+          ],
+          "expected" : [
+            "אָב בְּרֵאשִׁית סוף"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "בְּרֵאשִׁית"
+          ],
+          "expected" : [
+            "בְּרֵאשִׁית"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "4:11"
+          ],
+          "expected" : [
+            "4:11"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Niqqud preserved",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "😀 מילה סוף"
+          ],
+          "expected" : [
+            "😀 מילה סוף"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "מילה"
+          ],
+          "expected" : [
+            "מילה"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "3:4"
+          ],
+          "expected" : [
+            "3:4"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Emoji UTF-16 prefix",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "é Å z"
+          ],
+          "expected" : [
+            "é Å z"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "Å"
+          ],
+          "expected" : [
+            "Å"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "3:2"
+          ],
+          "expected" : [
+            "3:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Combining scalar preservation",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "x y z"
+          ],
+          "expected" : [
+            "x y z"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "y"
+          ],
+          "expected" : [
+            "y"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:1"
+          ],
+          "expected" : [
+            "2:1"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Uppercase highlight tags",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            ""
+          ],
+          "expected" : [
+            ""
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Empty input",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            ""
+          ],
+          "expected" : [
+            ""
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Whitespace-only input",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a b"
+          ],
+          "expected" : [
+            "a b"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Empty highlight preserves separator",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a b c"
+          ],
+          "expected" : [
+            "a b c"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Unterminated highlight preserves text",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a b"
+          ],
+          "expected" : [
+            "a b"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Unmatched closing tag",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "a x z"
+          ],
+          "expected" : [
+            "a x z"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "x"
+          ],
+          "expected" : [
+            "x"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "2:2"
+          ],
+          "expected" : [
+            "2:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Nested ordinary markup",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "אב 😀"
+          ],
+          "expected" : [
+            "אב 😀"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "אב"
+          ],
+          "expected" : [
+            "אב"
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+            "0:2"
+          ],
+          "expected" : [
+            "0:2"
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Emoji UTF-16 suffix",
+      "status" : "PASS"
+    },
+    {
+      "checks" : [
+        {
+          "actual" : [
+            "א ב <ג>"
+          ],
+          "expected" : [
+            "א ב <ג>"
+          ],
+          "name" : "text scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "highlight terms scalars",
+          "passed" : true
+        },
+        {
+          "actual" : [
+
+          ],
+          "expected" : [
+
+          ],
+          "name" : "bold UTF-16 ranges",
+          "passed" : true
+        }
+      ],
+      "name" : "Plain unhighlighted markup",
+      "status" : "PASS"
+    }
+  ],
+  "qualification" : [
+    {
+      "actual" : [
+        "3"
+      ],
+      "expected" : [
+        "3"
+      ],
+      "name" : "native UTF-16 length",
+      "passed" : true
+    },
+    {
+      "actual" : [
+        "2:1"
+      ],
+      "expected" : [
+        "2:1"
+      ],
+      "name" : "native attributed range",
+      "passed" : true
+    }
+  ]
+}

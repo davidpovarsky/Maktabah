@@ -1,0 +1,51 @@
+{
+  "base": "69678551958ec5e6835379270837c54ed3d98056",
+  "controllerAncestry": "Accepted Noam index-owner run_index_owner.py and stage_index_owner.py; all top-level function bodies byte-exact",
+  "deltas": {
+    "run_snippet_boundary.py": {
+      "sha256": "3c977c06a0dd4e21b56068486ba3744af8b5660e5c89cb183303270954dfc517",
+      "bytes": 23812,
+      "functionsByteExact": 12,
+      "changedFunctions": []
+    },
+    "stage_snippet_boundary.py": {
+      "sha256": "b96aa1a7ef7934732144509dd93b638de25a8d05e13acdc3ec83de7037c012d1",
+      "bytes": 8759,
+      "functionsByteExact": 2,
+      "changedFunctions": []
+    }
+  },
+  "scope": "Only unique attempt identity, source pins/input names and test-loop binding; whole240s,1GiB RSS,256MiB allocated NEW,compile60/runtime15/terminal15 and source/resource/ownership/cleanup guards unchanged",
+  "manifestSHA": "9dbbcadd4e6a793c20eb94f8c4488fd547da229d6d7f9d118d10802e6f5cbb0c",
+  "sources": {
+    "baseline": {
+      "repositorySHA256": "fd47449a9c62a2395991d95817bb6bf2cf47b8d17f552347143774209a0e897d",
+      "repositoryGitBlob": "fff34e3fcd591f9b13c2dd6e827873e32393c739",
+      "rendererSHA256": "473641fb026acff4374778ea106b0b384bf5f49cf62ff9be424defa000f5d075",
+      "rendererGitBlob": "c064e5fe4c4ea327dddc95b04a06f697d0191cf9",
+      "methodRangeUTF8": [
+        35711,
+        38041
+      ],
+      "completeMethodsSHA256": "b9799060fad0d928f4446716f71a651f951734f052c37ff12497e56b3228f3c1",
+      "generatedSHA256": "d14639e52266677e6b2eebcaf0746dfdf1cd15ec8622f04adf2b4649741d9b7e",
+      "highlightedTextSHA256": "5ee8d276d3bac416ffc5e5e66939a549ac05d34b49b72b15f0e0c3835099ada4",
+      "highlightAttributesSHA256": "8b7dc8ef8a7c422f3772dc24991812e80107bb51d58111674e368c89ff04d0c4"
+    },
+    "candidate": {
+      "repositorySHA256": "b0d8dfdf196c39cefde6f577aa63322476719f42d4173ab2763db07a05946467",
+      "repositoryGitBlob": "57f3e6ba9ff10b85e0799e76c1e6b695c5b0ca7f",
+      "rendererSHA256": "9efde2554f5488daa7f510a51d48051fd4e0541c730b38ca45fd0cd82c00f638",
+      "rendererGitBlob": "5345fda298d5e2a3afdd5532d0a6c11ad7b2c778",
+      "methodRangeUTF8": [
+        35711,
+        39180
+      ],
+      "completeMethodsSHA256": "c0e80d3c1258890c7d0c0a12f88b52b94be9f6af910d8ce3cdbe331e1ba4f48e",
+      "generatedSHA256": "0ddb3e7e265dd0670e28929c574bb2cf760df931efa1e5926845ee210c54b785",
+      "highlightedTextSHA256": "47ac7826ddeb6a1a0c75ae1a659ab2f5d01a79f87875427cd4f1fabc03400ed9",
+      "highlightAttributesSHA256": "8b7dc8ef8a7c422f3772dc24991812e80107bb51d58111674e368c89ff04d0c4"
+    }
+  },
+  "dispatch": false
+}
