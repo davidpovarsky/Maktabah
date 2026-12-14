@@ -1,0 +1,34 @@
+{
+  "scope": "Study descriptor compile attempt01, no runtime",
+  "owner_agent_id": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "parent_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "utc": "2026-12-14T01:35:15.908960+00:00",
+  "controller_sha256": "ff73686b994db77a51e74d0e035967cda270fdc7191863a1a2e7fc1933179c70",
+  "result_sha256": "37cbd4ff487b0c989a3fdf438e426ebbe5ebfcd570221d1a0aa812c0a42cd1b9",
+  "known_identities": {
+    "55152": "Mon Dec 14 02:34:49 2026",
+    "55155": "Mon Dec 14 02:34:49 2026",
+    "55190": "Mon Dec 14 02:34:52 2026",
+    "55200": "Mon Dec 14 02:34:52 2026",
+    "55136": "Mon Dec 14 02:34:49 2026"
+  },
+  "groups": [
+    55152
+  ],
+  "observations": [
+    {
+      "utc": "2026-12-14T01:35:15.802968+00:00",
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T01:35:15.905322+00:00",
+      "remaining": []
+    }
+  ],
+  "all_12_source_inputs_exact": true,
+  "remaining_owned_processes": [],
+  "own_future_RAM": 0,
+  "own_future_NEW": 0,
+  "foreign_return_claim": false,
+  "fixture_runs_started_by_verifier": 0
+}

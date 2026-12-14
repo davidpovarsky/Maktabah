@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 5837,
+      "sha256": "7dd3e03e8936cf45b6d1fa1eec77941142853d460303c2b5c5b544571372e385"
+    },
+    {
+      "path": "NODE-CROSSCHECK.json",
+      "bytes": 1275,
+      "sha256": "07545d7086ba76f6809fa429eb4e8b1815f6c1383b5031ef04d5a4e12814e3db"
+    },
+    {
+      "path": "ORIGINAL-ADAPTER-INTAKE.json",
+      "bytes": 6502,
+      "sha256": "95e8a6e560a9619f1073516de3fbf0a83f41f9fd5fdd1a746e931abf27fe0697"
+    },
+    {
+      "path": "REVIEW-DIFF.patch",
+      "bytes": 2984,
+      "sha256": "3bfc8c386359ff6fab11753497af56133534c218f38c5c23b67f9a7e60bc1e7e"
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 4393,
+      "sha256": "aecfe853a14eb517d9389563cd4ade4818df1c829e96271a4c13f1c93b5f063c"
+    },
+    {
+      "path": "ROOT-QUALIFICATION.json",
+      "bytes": 1702,
+      "sha256": "45616b9d0d93530d7c15e639542ed5dc92f56a2f8269c75691d9dde30e02f8d7"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 483,
+      "sha256": "d57b351e676ce2c8e2c0731589e8155998857757b44f2bff166bfa0640418b64"
+    },
+    {
+      "path": "raw/attempt01-mac1/BOOTSTRAP-ADMISSION.json",
+      "bytes": 14718,
+      "sha256": "ad24213fa43123b28cce8b6e7117ddacb3e69abf401f7d25bfe505b688e90c62"
+    },
+    {
+      "path": "raw/attempt01-mac1/INDEPENDENT_CLOSURE.json",
+      "bytes": 1065,
+      "sha256": "201cc9c267b50df46f0599301e6662dd1fbd1b0f19bc451d2dbcc438c7d2e1dc"
+    },
+    {
+      "path": "raw/attempt01-mac1/PROVIDER.json",
+      "bytes": 2370,
+      "sha256": "4235b8cb08d3e7705ec71f0769908f1e998c3159300d378bbc8c02a9a80f03e8"
+    },
+    {
+      "path": "raw/attempt01-mac1/RESULT.json",
+      "bytes": 8790,
+      "sha256": "37cbd4ff487b0c989a3fdf438e426ebbe5ebfcd570221d1a0aa812c0a42cd1b9"
+    },
+    {
+      "path": "raw/attempt01-mac1/SOURCE-PINS.json",
+      "bytes": 1614,
+      "sha256": "a8fd64ebc3c6fee66eed4395ac08dbe8591c35283cb70e8dbb416f71126e6282"
+    },
+    {
+      "path": "raw/attempt01-mac1/controller.py",
+      "bytes": 10864,
+      "sha256": "ff73686b994db77a51e74d0e035967cda270fdc7191863a1a2e7fc1933179c70"
+    },
+    {
+      "path": "raw/attempt01-mac1/dispatch.py",
+      "bytes": 3441,
+      "sha256": "3f468f9e489680252ec51ae1b1dd396bd8ce405adb45f2a38b152b226667e292"
+    },
+    {
+      "path": "raw/attempt01-mac1/logs/descriptor-compile.stderr",
+      "bytes": 6993,
+      "sha256": "910e07a14ae64d833d03d20d4dfaf7e64249f44b6c1a11c7eb1a1fdb22c76a98"
+    },
+    {
+      "path": "raw/attempt01-mac1/logs/descriptor-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/attempt02-mac1/BOOTSTRAP-ADMISSION.json",
+      "bytes": 12943,
+      "sha256": "17686e71c495513c00b8e1b76bc247c9bbf5a2e5fcee72b652f53fbfde507909"
+    },
+    {
+      "path": "raw/attempt02-mac1/INDEPENDENT_CLOSURE.json",
+      "bytes": 1374,
+      "sha256": "7e9dd1032f46c5162cbd9684fa3ba789a98e5b707be0e50d8eccc0a8c8b3b98d"
+    },
+    {
+      "path": "raw/attempt02-mac1/PROVIDER.json",
+      "bytes": 3058,
+      "sha256": "505325eea81bb830b3045a839f574a2a57fd4795cf776ff83524f0c9d50c28aa"
+    },
+    {
+      "path": "raw/attempt02-mac1/RESULT.json",
+      "bytes": 12727,
+      "sha256": "53ff3ab9d8064c77fbc3bf68b7cee7203d966930ae400b9b7f5294ef1407cce2"
+    },
+    {
+      "path": "raw/attempt02-mac1/SOURCE-PINS.json",
+      "bytes": 1614,
+      "sha256": "c2951bf36f3d60df254c725b2ec47063a174d985ac9ca815f003611a8246b3d7"
+    },
+    {
+      "path": "raw/attempt02-mac1/SWIFT-OUTPUT.json",
+      "bytes": 26529,
+      "sha256": "03c855ab5a4e834eb6bcfec0fc02567329d6bc68aa50a1d2dbffc8865b47cb71"
+    },
+    {
+      "path": "raw/attempt02-mac1/TRANSFER.json",
+      "bytes": 1671,
+      "sha256": "dd4fe464220dded9455b06b0e828c697e3f549a265aa089615cc42a45c7a57cd"
+    },
+    {
+      "path": "raw/attempt02-mac1/controller.py",
+      "bytes": 10874,
+      "sha256": "7f126df491c716cdbb2a64de0054023a267a1a1fa894cee84b7760c7bb8835b5"
+    },
+    {
+      "path": "raw/attempt02-mac1/dispatch.py",
+      "bytes": 3451,
+      "sha256": "aa8086ecb59e3a472f0b9baa6490d8715b2790d72feefc5150c4599bab38b93b"
+    },
+    {
+      "path": "raw/attempt02-mac1/logs/descriptor-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/attempt02-mac1/logs/descriptor-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/attempt02-mac1/logs/descriptor-run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/attempt02-mac1/logs/descriptor-run.stdout",
+      "bytes": 85,
+      "sha256": "0a1d016b36fa470a8ef6571b9a38f3b44cd5aeca39a06b6a1b59fdfd57dafb01"
+    }
+  ],
+  "scope": "Source component evidence only; no binaries/cache/full-app"
+}

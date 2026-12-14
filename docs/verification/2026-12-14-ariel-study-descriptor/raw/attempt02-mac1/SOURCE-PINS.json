@@ -1,0 +1,14 @@
+{
+  "source/Meetings/packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+  "source/Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+  "source/Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+  "source/Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+  "source/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+  "source/Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7",
+  "source/Tests/HQ/study-source-descriptor/DescriptorChecks.swift": "be544faac4d419e11d6ef016f2bfcc4c0676fcd9a83adc2783e6bcc506354781",
+  "source/Tests/HQ/study-source-descriptor/README.md": "4190fc364f681e81ac977456d9170a0950d69089e2558d4c6b0779290fd71bd2",
+  "source/Tests/HQ/study-source-descriptor/SOURCE-INPUTS.json": "349c1ea3f5115d5dd7530e972d8456ce19e7f802ed196c165e229466ffecdfa9",
+  "source/Tests/HQ/study-source-descriptor/VECTORS.json": "e73f32d3293d48fbaa8eab520791dbe5f6a85e9e3909bdfc9516f54cba1cf508",
+  "source/Tests/HQ/study-source-descriptor/verify_vectors.mjs": "24ca0285a9438aec6c2c440a02eaa57c648bbacf463ae15fa1991f2d5ef8e780",
+  "source/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0"
+}
