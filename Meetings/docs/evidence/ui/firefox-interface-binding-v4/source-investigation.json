@@ -1,0 +1,41 @@
+{
+  "reviewer": "Avigail / agent-bbc15f16811848218f616f208fa50af9",
+  "binaryVersion": "1.14.0",
+  "binaryVCSRevision": "d9e5f945b954786e9885ae439c4ce7da3eac1185",
+  "binarySHA256": "5d8ed93ce31a93b8bb27c9f84a299844c59f85ec47bed3b685332943c6b6eed9",
+  "goModSHA256": "c405a145c1cf3d3d7cd14eaa485de5c2a4dba5bec31f97971726014caf3313b6",
+  "mediatransportutil": "v0.0.0-20261116220501-6af81419a977",
+  "iceReplacement": "github.com/livekit/ice/v4 v4.4.8-warp.5",
+  "webrtcReplacement": "github.com/livekit/webrtc-pion/v4 v4.2.25-warp.5",
+  "sources": [
+    {
+      "url": "https://github.com/livekit/mediatransportutil/blob/6af81419a977/pkg/rtcconfig/webrtc_config.go",
+      "sha256": "dd1042e571c9b831ce81101a695ef0aa0657ca1fc0ec7b2f58953325232f1456"
+    },
+    {
+      "url": "https://github.com/livekit/mediatransportutil/blob/6af81419a977/pkg/rtcconfig/config.go",
+      "sha256": "59d7cfffc9f4e330f39c2656fae21af6d9705a82a8d9a79f1a52dd9e6d1cb191"
+    },
+    {
+      "url": "https://github.com/livekit/mediatransportutil/blob/6af81419a977/pkg/transport/createmux.go",
+      "sha256": "7f966f08fd4b29b3c3e5ca7fd07c306302bab9d7e198d9dbb1204aaf4309c07b"
+    },
+    {
+      "url": "https://github.com/livekit/mediatransportutil/blob/6af81419a977/pkg/transport/ip.go",
+      "sha256": "a020b506c270cca1a3f7596619d24d31989271cfefbeb5f1fe7350dae981c088"
+    },
+    {
+      "url": "https://github.com/livekit/ice/blob/v4.4.8-warp.5/gather.go",
+      "sha256": "04c93dbfb83454e61e30428f4120bacbd7872cd9e916079418ad9f35f4a39b6f"
+    },
+    {
+      "url": "https://github.com/livekit/livekit/blob/v1.14.0/pkg/config/config.go",
+      "sha256": "ae8e85f55111f47696e5fa1aec5f867d173cb5cb1f0d427735f6c0f2a82594cd"
+    }
+  ],
+  "peerReviewedRunnerSHA256": "5c857d47682d437f0f51e2e7e5d6c6cb5fa17423ef05cf3b52af3fff59ebd616",
+  "finalRunnerSHA256": "6be819f678a932c9a4a85af85b23f0487d4b17c51d5a2282e05743a2211d9a04",
+  "changesAfterPeerReview": "Only public report projection of private node IP and binary SHA provenance; no runtime/control/gate change.",
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "gateBlockSHA256": "506f83dbb1820c89bedc566d3985a8fe0ed58d5fef7c4cf74d1f736842e22214"
+}

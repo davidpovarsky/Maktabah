@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Finite original-build Firefox/LiveKit diagnosis; no alternate issuer or room quota."""
-import argparse,datetime,hashlib,json,os,pathlib,secrets,shutil,signal,socket,sqlite3,subprocess,sys,time,urllib.request
+import argparse,datetime,hashlib,ipaddress,json,os,pathlib,re,secrets,shutil,signal,socket,sqlite3,subprocess,sys,time,urllib.request
 P=pathlib.Path
 os.umask(0o077)
 ROOT=P(__file__).resolve().parents[2]
@@ -24,10 +24,21 @@ def capacity(db):
  with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as c:
   t=int(time.time());used,oldest=c.execute('SELECT count(*),min(issued) FROM rooms WHERE issued>=?',(t-86400,)).fetchone()
  return {'observedUnix':t,'used':used,'limit':16,'windowSeconds':86400,'remaining':16-used,'nextNaturalSlotUnix':oldest+86401 if used>=16 and oldest else None,'readOnly':True}
-def probe(port,udp=False):
+def rtc_interface_binding(name):
+ if name is None:return {'interface':None,'nodeIP':'127.0.0.1'}
+ require(re.fullmatch(r'[A-Za-z0-9_.:-]{1,32}',name) is not None,'invalid RTC interface name')
+ result=subprocess.run(['ip','-j','-4','address','show','dev',name],capture_output=True,text=True,check=True,timeout=5)
+ rows=json.loads(result.stdout)
+ require(len(rows)==1 and rows[0].get('ifname')==name and 'UP' in rows[0].get('flags',[]),'RTC interface is not uniquely active')
+ addresses=[x['local'] for x in rows[0].get('addr_info',[]) if x.get('family')=='inet' and x.get('scope')=='global']
+ require(len(addresses)==1,'RTC interface needs exactly one global-scope IPv4 address')
+ address=ipaddress.IPv4Address(addresses[0])
+ require(address.is_private and not address.is_loopback and not address.is_link_local and not address.is_multicast and not address.is_unspecified,'RTC comparison requires a private non-loopback interface address')
+ return {'interface':name,'nodeIP':str(address)}
+def probe(port,udp=False,address='127.0.0.1'):
  with socket.socket(socket.AF_INET,socket.SOCK_DGRAM if udp else socket.SOCK_STREAM) as s:
   if not udp:s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-  s.bind(('127.0.0.1',port))
+  s.bind((address,port))
 def verify_package(source,candidate):
  result=subprocess.run([sys.executable,str(source/'deploy/package-candidate.py'),'verify','--candidate',str(candidate)],cwd=source,capture_output=True,text=True,timeout=20)
  require(result.returncode==0,'original candidate verifier failed')
@@ -40,13 +51,15 @@ def main():
  ap.add_argument('--playwright-package',required=True,type=P);ap.add_argument('--livekit-client-license',required=True,type=P)
  ap.add_argument('--execute',action='store_true')
  ap.add_argument('--rtc-mdns',action='store_true',help='Enable original LiveKit mDNS support for this private diagnostic attempt only')
+ ap.add_argument('--rtc-interface',help='Align original RTC advertisement with one measured private local interface')
+ ap.add_argument('--rtc-debug',action='store_true',help='Keep private original LiveKit/Pion diagnostic logs; no raw trace publication')
  args=ap.parse_args()
  source=args.source_root.resolve(strict=True);candidate=args.candidate.resolve(strict=True)
  package=args.playwright_package.resolve(strict=True);licensefile=args.livekit_client_license.resolve(strict=True)
  run='firefox-room-v4-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+secrets.token_hex(3)
  out=ROOT/'docs/evidence/ui'/run;out.mkdir(parents=True,exist_ok=False)
  private=ROOT/'.runtime/firefox-v4'/run
- report={'schemaVersion':1,'run':run,'startedAtUTC':now(),'executeRequested':args.execute,'rtcMDNSEnabled':args.rtc_mdns,'networkIsolationClaimed':False,'publicInternetAcceptanceClaimed':False,'status':'PREPARING','roomCreated':False,'issuerInvoked':False,'publicDeployment':False,'newBuild':False,'ownedProcesses':[],'cleanupSignals':[]}
+ report={'schemaVersion':1,'run':run,'startedAtUTC':now(),'executeRequested':args.execute,'rtcMDNSEnabled':args.rtc_mdns,'rtcInterfaceRequested':args.rtc_interface,'rtcDebugLogging':args.rtc_debug,'networkIsolationClaimed':False,'publicInternetAcceptanceClaimed':False,'status':'PREPARING','roomCreated':False,'issuerInvoked':False,'publicDeployment':False,'newBuild':False,'ownedProcesses':[],'cleanupSignals':[]}
  started=time.monotonic();jobs=[];known={};logs=[];proof=None;binding=None
  def track():
   queue=[r for r in [*report['ownedProcesses'],*known.values()] if alive(r)];seen=set()
@@ -99,8 +112,10 @@ def main():
   subprocess.run(['/usr/local/bin/node','--check',str(driver)],check=True,capture_output=True,timeout=5)
   db=source/'.runtime/acceptance/meetings.sqlite3'
   report['capacityBefore']=capacity(db);report['sourceInputsVerified']=39
+  rtc_binding=rtc_interface_binding(args.rtc_interface);report['rtcBinding']={'interface':rtc_binding['interface'],'addressClass':'private-ipv4' if rtc_binding['interface'] else 'loopback-ipv4','addressSelection':'exactly-one-active-interface-global-ipv4' if rtc_binding['interface'] else 'original-loopback-default'}
   report['driverSHA256']=sha(driver);report['runnerSHA256']=sha(P(__file__))
   report['rtcMetadataSHA256']=sha(ROOT/'tests/e2e/rtc-stats-metadata.mjs')
+  report['livekitBinarySHA256']=sha(source/'.runtime/bin/livekit-1.14.0/livekit-server')
   report['packagerSHA256']=EXPECTED_PACKAGER;report['backendSource']=EXPECTED_BACKEND
   mem=int(next(x.split()[1] for x in P('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
   report['resources']={'MemAvailable':mem,'diskFree':shutil.disk_usage(ROOT).free}
@@ -113,6 +128,8 @@ def main():
   require(not (source/'.runtime/acceptance/processes.json').exists(),'another original stack receipt exists')
   for port in (4317,4318,18496,18497,18498):probe(port)
   probe(18499,True)
+  if rtc_binding['interface'] is not None:
+   probe(18498,address=rtc_binding['nodeIP']);probe(18499,True,rtc_binding['nodeIP'])
   private.mkdir(parents=True,exist_ok=False)
   (private/'.storage-pin').write_text('Orly finite Firefox diagnostics; original source/cap preserved.\n')
   execution=private/'execution';shutil.copytree(candidate,execution,symlinks=True)
@@ -121,7 +138,7 @@ def main():
   key='test_'+secrets.token_hex(12);secret=secrets.token_urlsafe(36)
   config={'mode':'private-staging','key':key,'secret':secret,'url':'wss://localhost:18496','adminURL':'http://127.0.0.1:18497','allowLocalhost':True,'origins':['http://127.0.0.1:4317','http://localhost:4317'],'pathPrefix':'','maxFileBytes':20971520,'maxRoomBytes':104857600,'roomTTL':86400}
   write(private/'broker.json',config)
-  (private/'livekit.yaml').write_text('port: 18497\nbind_addresses:\n  - 127.0.0.1\nrtc:\n  tcp_port: 18498\n  udp_port: 18499\n  use_external_ip: false\n  node_ip: 127.0.0.1\n  enable_loopback_candidate: true\n  use_mdns: '+str(args.rtc_mdns).lower()+'\nkeys:\n  '+key+': '+secret+'\nlogging:\n  level: error\n')
+  (private/'livekit.yaml').write_text('port: 18497\nbind_addresses:\n  - 127.0.0.1\nrtc:\n  tcp_port: 18498\n  udp_port: 18499\n  use_external_ip: false\n  node_ip: '+rtc_binding['nodeIP']+'\n  enable_loopback_candidate: true\n  use_mdns: '+str(args.rtc_mdns).lower()+('\n  interfaces:\n    includes:\n      - '+rtc_binding['interface'] if rtc_binding['interface'] else '')+'\nkeys:\n  '+key+': '+secret+'\nlogging:\n  level: '+('debug' if args.rtc_debug else 'error')+'\n  pion_level: '+('debug' if args.rtc_debug else 'error')+'\n')
   subprocess.run(['openssl','req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256','-nodes','-keyout',str(private/'tls-key.pem'),'-out',str(private/'tls-cert.pem'),'-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost,IP:127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=10)
   start('livekit',[str(source/'.runtime/bin/livekit-1.14.0/livekit-server'),'--config',str(private/'livekit.yaml')])
   start('tls',[sys.executable,str(source/'tests/e2e/tls-proxy.py'),str(private/'tls-cert.pem'),str(private/'tls-key.pem')])
