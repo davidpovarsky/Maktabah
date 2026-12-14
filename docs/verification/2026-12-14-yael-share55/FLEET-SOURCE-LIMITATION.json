@@ -1,0 +1,35 @@
+{
+  "state": "COMPLETE_FUTURE_BOUND_NOT_ESTABLISHED",
+  "source_reader": "Noam / agent-fdf37b4d838c4488840bf300ee76892b",
+  "source_task_stories": ["1221452375991473", "1221452478091492", "1221452627319379"],
+  "mac1": {
+    "raw_file": "fleet-turbo-source/FLEET-TURBO-MAC1-RAW.json",
+    "raw_sha256": "bdba9c62511f6fb563a696f10c70d3277dc3f5d0b91de95fab39514d081e3200",
+    "source_path": "/tmp/mac1_wave2_turbo.py",
+    "source_sha256": "8db4697b51ff3e806fd123e04d83bfab0940b8fe837d3176b38a137afdec7be8",
+    "observed_at_utc": "2026-12-14T02:19:57.410585+00:00",
+    "pid": 61987,
+    "ppid": 61975,
+    "pgid": 61967,
+    "birth_host_local": "Mon Dec 14 03:12:15 2026"
+  },
+  "mac2": {
+    "raw_file": "fleet-turbo-source/FLEET-TURBO-MAC2-RAW.json",
+    "raw_sha256": "4bafa16aabc5fad636f25c73c400f1127c93736347d6bbec366e5e1b0fad451d",
+    "source_path": "/tmp/mac2_wave2_turbo.py",
+    "source_sha256": "4c0c6a7f66d65c78cd205038889ae269e64e6636592a202a13cc18ecf9f1fe69",
+    "observed_at_utc": "2026-12-14T02:19:53.590290+00:00"
+  },
+  "source_findings": [
+    "Both controllers dynamically rescan and sort queues for up to three passes.",
+    "No persisted remaining-queue manifest or archive/source-size ceiling was found.",
+    "An entire archive can coexist with its entire split copy before archive removal.",
+    "Two simultaneous upload transfers are permitted; a200MiB part is not a total NEW bound.",
+    "Observed stdout/stderr are pipes, not a persisted bounded queue receipt."
+  ],
+  "interpretation": "The prior Mac1 offload1GiBRAM/3GiBNEW forecast is not qualified over a new120s Share interval after this transition. These observations are not a current allocation or terminal receipt.",
+  "share_dispatches": 0,
+  "host_polling_loop": false,
+  "gate_changes": false,
+  "owner_route_order": "1221452632596196 additionally prohibits new Mac1 work. Any future Mac2 rebind requires separate source/identity/resource review."
+}

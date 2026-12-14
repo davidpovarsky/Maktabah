@@ -1,0 +1,211 @@
+{
+  "assertions" : 108,
+  "caseCount" : 16,
+  "cases" : [
+    {
+      "assertions" : 6,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "malformed_reading_payload",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 6,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "malformed_upload_list",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 6,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "malformed_delete_list",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 6,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "existing_non_data_value",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 10,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged",
+        "Retry must recover every row, including the formerly rejected row"
+      ],
+      "name" : "sql_failure_after_first_50_rows",
+      "observations" : {
+        "actual_sqlite_total_changes_delta" : "156"
+      }
+    },
+    {
+      "assertions" : 7,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "sql_failure_in_second_pending_chunk",
+      "observations" : {
+        "actual_sqlite_total_changes_delta" : "304"
+      }
+    },
+    {
+      "assertions" : 7,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false"
+      ],
+      "name" : "actual_commit_rejection_pending_only",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 7,
+      "failures" : [
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false"
+      ],
+      "name" : "nested_outer_transaction_rollback",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 10,
+      "failures" : [
+        "A retired captured handle must be refused before the first migration write",
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "retired_after_payload_read_before_write",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 11,
+      "failures" : [
+        "A replaced captured handle must be refused before writing",
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ],
+      "name" : "replaced_after_payload_read_before_write",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 11,
+      "failures" : [
+        "All migration phases must stay on the captured handle and never spill into its replacement",
+        "Every original preference value and flag must remain byte\/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection"
+      ],
+      "name" : "handle_replaced_during_original_sql_write",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 7,
+      "failures" : [
+
+      ],
+      "name" : "success_delete_wins_and_process_restart",
+      "observations" : {
+        "restart_status" : "PENDING_SEPARATE_PROCESS_AFTER_PRODUCER_EXIT"
+      }
+    },
+    {
+      "assertions" : 4,
+      "failures" : [
+
+      ],
+      "name" : "unrelated_public_crud_error_contract",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 6,
+      "failures" : [
+
+      ],
+      "name" : "disconnected_does_not_consume_source",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 2,
+      "failures" : [
+
+      ],
+      "name" : "missing_keys_are_a_valid_noop",
+      "observations" : {
+
+      }
+    },
+    {
+      "assertions" : 2,
+      "failures" : [
+
+      ],
+      "name" : "already_migrated_preserves_new_values",
+      "observations" : {
+
+      }
+    }
+  ],
+  "failed" : 11,
+  "passed" : 5,
+  "restart" : {
+    "expected" : "\/Users\/m1\/builds\/otz-yael-history-v4-d6a5d86b-20261214-mac1\/migration-fixture-baseline\/success_delete_wins_and_process_restart\/restart-expected.json",
+    "folder" : "\/Users\/m1\/builds\/otz-yael-history-v4-d6a5d86b-20261214-mac1\/migration-fixture-baseline\/success_delete_wins_and_process_restart",
+    "root" : "\/Users\/m1\/builds\/otz-yael-history-v4-d6a5d86b-20261214-mac1\/migration-fixture-baseline",
+    "suite" : "org.otzaria.avner.history-migration.2EC960EE-4479-4F23-8873-984506CDFDFF"
+  },
+  "scope" : "Original SQLite\/History\/SyncPending component; private real Foundation preferences boundary port; original app\/shared-folder\/native UI not executed. Restart verification is a separate invocation required after this producer exits; only the fixture preference suite is explicitly synchronized before that invocation."
+}

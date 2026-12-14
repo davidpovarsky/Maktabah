@@ -1,0 +1,19 @@
+{
+  "assertions" : 4,
+  "caseCount" : 1,
+  "cases" : [
+    {
+      "assertions" : 4,
+      "failures" : [
+
+      ],
+      "name" : "independent_process_restart",
+      "observations" : {
+        "pid" : "51127"
+      }
+    }
+  ],
+  "failed" : 0,
+  "passed" : 1,
+  "scope" : "Original SQLite\/History\/SyncPending component; private real Foundation preferences boundary port; original app\/shared-folder\/native UI not executed. Restart verification is a separate invocation required after this producer exits; only the fixture preference suite is explicitly synchronized before that invocation."
+}

@@ -1,0 +1,342 @@
+{
+  "agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "entry_utc": "2026-12-14T01:14:56.191423+00:00",
+  "deadline_epoch": 1797211016.191423,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 60,
+    "estimated_available_ram": 10307921510,
+    "required_ram": 5905580032,
+    "disk_free": 18104336384,
+    "required_disk": 11408506880,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "f63536e4d3e58704626b5f9d6294ef3b27f45ada",
+  "integrated_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "sqlite": {
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "pending": {
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob_sha": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "reading": {
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "chunked": {
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob_sha": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "history_product_baseline": {
+      "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "git_blob_sha": "9a81ee066a5776861bc8e8adef6279c37d638516"
+    },
+    "history_product_candidate": {
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob_sha": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    "history_baseline": {
+      "sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "git_blob_sha": "64f5c6bb920e492e336b8600b18a6ffb87b2d447"
+    },
+    "history_candidate": {
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob_sha": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    "ports": {
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob_sha": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "driver": {
+      "sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "git_blob_sha": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1"
+    }
+  },
+  "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont02",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Yael V4 operator and owner for original History migration component; no app/simulator/release",
+  "operator_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "operator_run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "grant_ref": "Ariel root review approved stage99ae6f4d/runner9b6d20c7/closure12cc6f29 and exact15 immutable owned prior preferences; BIND1221450350307015/ACK1221450350896305; one candidate-only execution under original guards/budgets, no foreign compiler.",
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Original unchanged History17 OS reserves; 2.5GiB RAM /7GiB disk"
+      },
+      {
+        "owner": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Original unchanged History17 own512MiB/128MiB/120s; actual Yael V4 Mac1 grant"
+      },
+      {
+        "owner": "mac1-offload-pid52927-birth-Sun-Dec13-21:39:41-2026",
+        "ram_bytes": 1073741824,
+        "disk_bytes": 3221225472,
+        "source_ref": "Source163242c99a9697279a0a054b8261ebd091190aaaac8d3295832445f2a62527d7; frozen descending DU queue; serial current source896284KiB, archive~533MiB,200MiB parts; source archive deleted before uploads; one joinedrestore+onepart. Current conservative1GiB RAM/3GiB incremental disk forecast, not enforcedcap. Exact source/receipts retained."
+      },
+      {
+        "owner": "Aviv-current-conservative-forecast",
+        "ram_bytes": 1610612736,
+        "disk_bytes": 536870912,
+        "source_ref": "Owner fleet story1221451327234878 2026-12-14T01:04:50 forecast retained conservatively; actual /Users/m1/builds/nim-rich-aviv-v4-472ffadb/rich-consumer-swift-test-2.json SHA08ee85d680b12c09ddf0cee8b545998d3d38e72410ec59d14e4d7cc1b14afcf7 completed01:04:45,remainingOwnedProcesses empty. No active scope asserted; any new unknown compiler refuses."
+      }
+    ],
+    "source_readback_utc": "2026-12-14T01:13:36.917776+00:00",
+    "completed_peer_receipts": "Amit246 e3d6f8bd completed00:48:58 and targeted4ca4ebf2 completed01:06:14; original identities absent01:11 and01:13. Aviv08ee85d6/0be20d82 actual terminal/closure. No inferred release of future successors."
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [
+    {
+      "pid": 52927,
+      "ppid": 52919,
+      "pgid": 52911,
+      "rss": 219398144,
+      "started": "Sun Dec 13 21:39:41 2026",
+      "comm": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "controller_sha256": "9b6d20c7db0fd67a607a9e7bc4dd3dc1a9ffe867b4421c12c8c8d3771ab177e6",
+  "source_files": {
+    "SQLiteDatabase.swift": "sqlite",
+    "SyncPendingStore.swift": "pending",
+    "ReadingEntry.swift": "reading",
+    "Array+Chunked.swift": "chunked",
+    "HistoryProduct_baseline.txt": "history_product_baseline",
+    "HistoryProduct_candidate.txt": "history_product_candidate",
+    "HistoryDatabaseManager_baseline.swift": "history_baseline",
+    "HistoryDatabaseManager_candidate.swift": "history_candidate",
+    "FixturePorts.swift": "ports",
+    "Driver.swift": "driver"
+  },
+  "private_preferences_before": [
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.B73808F6-5DB7-484E-B1E1-1ADCC7F4476B.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6BE1724A-437B-4998-B5B6-C6885EE57216.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.28B17316-1A03-41DB-A616-1E173E8FD837.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.8D36E855-6AEC-45F7-A058-C9A03FEC485F.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.2EC960EE-4479-4F23-8873-984506CDFDFF.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.E4C8CC78-4A5D-4965-B944-0174441CD0A0.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.AA6A90C9-C0EC-4C30-B59E-085C36EF540C.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.65E232AA-9150-40F3-98B3-694AB19436F3.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6603EF34-0E26-43AA-8291-53F0D0D1913A.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3D2729FC-C3E9-4BE8-8023-55BAED52A279.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C376154C-8E4A-466A-9194-970B76E3DE96.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6068C81C-68A5-4019-A117-7BDE8BB6CB13.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3F4045E4-1898-4F17-8C88-8278998E7ABF.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.1569301D-7F54-4B7D-A861-671ACE61F58F.plist",
+    "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C9ADE0DF-AF2F-4B64-89D4-CDAC58B7B8A0.plist"
+  ],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.avner.history-migration.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "producer_case_count": 16,
+  "producer_assertions": 108,
+  "restart_case_count": 1,
+  "restart_assertions": 4,
+  "combined_cases_per_variant": 17,
+  "combined_assertions_per_variant": 112,
+  "run_budget_contract": "Producer plus post-exit restart combined within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Root/directory/file blocks with device/inode deduplication, private preferences actual files,1MiB preference temporary-file allowance and1MiB RESULT write reserve, all inside128MiB. Runtime subtracts only observed owned allocations from own future forecast; OS and foreign forecasts unchanged.",
+  "continuation_provenance": {
+    "utc": "2026-12-14T00:42:45.534342+00:00",
+    "root": "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1",
+    "files": {
+      "ADMISSION.json": {
+        "sha256": "f4cf72ba5f94cd7933ecd425a2c7439ab1069bcef64ea47be2b141bd2be30cac",
+        "bytes": 7156,
+        "uid": 501,
+        "mode": "0o600",
+        "modified_utc": "2026-12-14T00:38:05.305805+00:00"
+      },
+      "RESULT.json": {
+        "sha256": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19",
+        "bytes": 26334,
+        "uid": 501,
+        "mode": "0o600",
+        "modified_utc": "2026-12-14T00:38:50.511670+00:00"
+      },
+      "INDEPENDENT_CLOSURE.json": {
+        "sha256": "cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1",
+        "bytes": 12801,
+        "uid": 501,
+        "mode": "0o644",
+        "modified_utc": "2026-12-14T00:40:23.301035+00:00"
+      },
+      "candidate-migration": {
+        "sha256": "87faf45fdd1f1fe18907b91d90f3816d851a8d5c1c7acfe4aa6637ecca49c184",
+        "bytes": 615536,
+        "uid": 501,
+        "mode": "0o700",
+        "modified_utc": "2026-12-14T00:38:49.361451+00:00"
+      },
+      "candidate-compile.stdout.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "uid": 501,
+        "mode": "0o600",
+        "modified_utc": "2026-12-14T00:38:35.814335+00:00"
+      },
+      "candidate-compile.stderr.log": {
+        "sha256": "9b59c1b68cccb42925200b4aaa6723e558130c895dda7dbbd6c4be689fc01a97",
+        "bytes": 611,
+        "uid": 501,
+        "mode": "0o600",
+        "modified_utc": "2026-12-14T00:38:43.884262+00:00"
+      }
+    },
+    "baseline": {
+      "cases": 17,
+      "assertions": 112,
+      "passed": 6,
+      "failed": 11,
+      "producer_pid": 42186,
+      "restart_pid": 42202,
+      "combined_run_elapsed_seconds": 3.999012499999999
+    }
+  },
+  "continuation_scope": "Retained original candidate binary only; same17cases112assertions and combined5s producer/restart. Prior baseline and compiles are separate unchanged evidence.",
+  "reviewed_prior_preferences": [
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.B73808F6-5DB7-484E-B1E1-1ADCC7F4476B.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538877
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6BE1724A-437B-4998-B5B6-C6885EE57216.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538734
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.28B17316-1A03-41DB-A616-1E173E8FD837.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538781
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.8D36E855-6AEC-45F7-A058-C9A03FEC485F.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538822
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.2EC960EE-4479-4F23-8873-984506CDFDFF.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538933
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.E4C8CC78-4A5D-4965-B944-0174441CD0A0.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538796
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.AA6A90C9-C0EC-4C30-B59E-085C36EF540C.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538908
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.65E232AA-9150-40F3-98B3-694AB19436F3.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538857
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6603EF34-0E26-43AA-8291-53F0D0D1913A.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538837
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3D2729FC-C3E9-4BE8-8023-55BAED52A279.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538807
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C376154C-8E4A-466A-9194-970B76E3DE96.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538929
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.6068C81C-68A5-4019-A117-7BDE8BB6CB13.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538917
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.3F4045E4-1898-4F17-8C88-8278998E7ABF.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538766
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.1569301D-7F54-4B7D-A861-671ACE61F58F.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538718
+    },
+    {
+      "path": "/Users/m1/Library/Preferences/org.otzaria.avner.history-migration.C9ADE0DF-AF2F-4B64-89D4-CDAC58B7B8A0.plist",
+      "bytes": 42,
+      "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+      "uid": 501,
+      "device": 16777232,
+      "inode": 166538750
+    }
+  ],
+  "prior_preferences_ownership_review": {
+    "closure_sha256": "cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1",
+    "result_sha256": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19",
+    "scope": "Only15 immutable predecessor empty42B plist files, exact UID/device/inode/hash; no removal or mutation. Original fresh UUID suites remain unchanged."
+  }
+}

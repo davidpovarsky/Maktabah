@@ -1,0 +1,26 @@
+{
+  "parent": "c8c24f139695e7368722f7e3840e22630aa1e191",
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "source_packet_sha256": "6e5e6d0a8b862dba476f57da1384bf5eb1abb5810b3dc5d60b442478c7cdc2de",
+  "product_blobs": {
+    "core": "2000d8f05f13b084a6e1654391bf1cfbe6ea61e6",
+    "ui": "2057eec16f511bef11d9faf5ac68d54763ede1d4",
+    "manager": "8102df7e0137b92904578f30289e62c550b3a6bb",
+    "pbx": "b13c346187bac731b1a36e07d774f877fa9fbd33"
+  },
+  "original_preimages_read": true,
+  "pbx_inverse_exact": true,
+  "scope": "Source integration in Ariel isolated PR138 only. Existing four restoration/session hunks and MiniApps/annotation bodies preserved. New core app-only.",
+  "source_review": "PASS_SCOPED",
+  "pbx_apple_plutil": "PASS_SCOPED",
+  "swift_component_55": "NOT_RUN",
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "release_owners_unchanged": [
+    "Eitan",
+    "Codex"
+  ],
+  "runtime_blocker": "Run44/Run43 original resource joins remain unknown; no host-wide idle assumption or new Mac grant"
+}

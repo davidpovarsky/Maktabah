@@ -1,0 +1,34 @@
+--- original_mac1_closure.py
++++ candidate_continuation_closure.py
+@@ -8,7 +8,7 @@
+ 
+ expected = json.loads(sys.argv[1])
+ root = pathlib.Path(expected["root"])
+-assert str(root) == "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1"
++assert str(root) == "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont01"
+ assert expected["owner_agent_id"] == "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
+ assert os.getuid() == 501 and os.getgid() == 20
+ assert socket.gethostname() == "109bcd84-6a7a-475f-9c53-0cf427912d04"
+@@ -110,6 +110,14 @@
+     terminal=result.get("source_input_sha256",{}).get(name)
+     input_rows.append({"path":name,"bytes":len(data),"expected_sha256":pin["sha256"],"admission_sha256":admitted["sha256"],"terminal_sha256":terminal,"observed_sha256":current_sha,"expected_git_blob":pin["git_blob_sha"],"observed_git_blob":current_blob,"exact":current_sha==pin["sha256"]==admitted["sha256"]==terminal and current_blob==pin["git_blob_sha"]==admitted["git_blob_sha"]})
+ 
++binary_pin = expected["compiled_candidate"]
++binary_path = root/"candidate-migration"
++assert not binary_path.is_symlink() and binary_path.is_file()
++binary_readback = {"path":str(binary_path),"bytes":binary_path.stat().st_size,"sha256":file_sha(binary_path)}
++assert binary_readback["sha256"] == binary_pin["sha256"] == admission["continuation_provenance"]["files"]["candidate-migration"]["sha256"]
++assert binary_readback["bytes"] == binary_pin["bytes"]
++assert result["retained_candidate_binary_sha256"] == binary_pin["sha256"]
++assert result["prior_result_sha256"] == expected["prior_result_sha256"]
+ runner=int(result["runner_pid"])
+ known={int(pid):birth for pid,birth in result["known_owned_pid_start"].items()}
+ groups=set(map(int,result["owned_phase_groups"]))
+@@ -135,6 +143,7 @@
+ scope_with_allowance=allocation["actual_allocated_bytes"]+2*2**20
+ receipt={
+     "owner_agent_id":expected["owner_agent_id"],"operator_agent_id":expected["operator_agent_id"],
++    "compiled_binary_readback":binary_readback,"prior_result_sha256":expected["prior_result_sha256"],
+     "verifier_agent_id":expected["owner_agent_id"],"root":str(root),
+     "independent_verification_utc":utc(),"controller_sha256":expected["controller_sha256"],
+     "admission_sha256":sha(admission_bytes),"result_sha256":sha(result_bytes),

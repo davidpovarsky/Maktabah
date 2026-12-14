@@ -1,0 +1,71 @@
+{
+  "base_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+  "runtime": "RED_GREEN",
+  "expected_cases": 9,
+  "expected_assertions": 39,
+  "inputs": {
+    "baseline/HistoryDatabaseManager.swift": {
+      "bytes": 16229,
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    "candidate/HistoryDatabaseManager.swift": {
+      "bytes": 16412,
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "git_blob": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d"
+    },
+    "Driver.swift": {
+      "bytes": 12282,
+      "sha256": "70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296",
+      "git_blob": "d04b1319361f8debfaaafa7190f23047b1afab87"
+    },
+    "SOURCE.patch": {
+      "bytes": 2996,
+      "sha256": "57ff656804149d79e07f5686de0ac59aa2c87499205b16d6b2f9e8c6ba63cba1",
+      "git_blob": "59e0d2a3bd2800b4a916a089d550690592480eae"
+    },
+    "README.md": {
+      "bytes": 5909,
+      "sha256": "2de94ca315b9850885e2872fbd5885402581c8971e31607097915445aa15fda5",
+      "git_blob": "10403d0e974dc07ceaabb179e20b78296550e8d0"
+    },
+    "inputs/SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "inputs/SyncPendingStore.swift": {
+      "bytes": 3534,
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "inputs/ReadingEntry.swift": {
+      "bytes": 1340,
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "inputs/Array+Chunked.swift": {
+      "bytes": 324,
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "inputs/FixturePorts.swift": {
+      "bytes": 4955,
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "inputs/HistoryDatabaseManager_baseline.swift": {
+      "bytes": 16517,
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    "inputs/HistoryDatabaseManager_candidate.swift": {
+      "bytes": 16700,
+      "sha256": "ba0352f0f571d1211e8b6d23bed45957d17321948627ef13989ffba64aef666d",
+      "git_blob": "8e211497610b78e291367a45ca2868feeb7144e2"
+    }
+  },
+  "result_sha256": "03457354d7bba86723224dbc35a5751a7ce3b15dd144eeaab9e868aa1a3aea9a",
+  "closure_sha256": "274e1eadf75097c8bf5255b0021ac6ed6416c337b28731724063c1304ec17857",
+  "first_attempt": "controller-mac1/raw; retained RESULT_REQUIRES_REVIEW; original preparation PINS in fixture-order-correction/PINS-attempt01.json"
+}

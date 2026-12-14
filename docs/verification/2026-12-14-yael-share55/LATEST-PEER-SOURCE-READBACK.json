@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-14T01:48:16.493524+00:00",
+  "argmax": {
+    "returncode": 0,
+    "stdout": "1048576\n",
+    "stderr": ""
+  },
+  "offload_identity": {
+    "returncode": 0,
+    "stdout": "52911 52910 52911    528 Sun Dec 13 21:39:41 2026     zsh -c base64 -d | zsh\n52927 52919 52911 309008 Sun Dec 13 21:39:41 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python -u /tmp/mac1_offload_200m.py\n",
+    "stderr": ""
+  },
+  "/tmp/mac1_offload_stage": [],
+  "/tmp/mac1_offload_restore": [],
+  "mapper_files": [
+    {
+      "name": "descriptor-checks",
+      "bytes": 1730960
+    },
+    {
+      "name": "INDEPENDENT_CLOSURE.json",
+      "bytes": 1374
+    },
+    {
+      "name": ".storage-pin",
+      "bytes": 153
+    },
+    {
+      "name": "controller.py",
+      "bytes": 10874
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 12727
+    },
+    {
+      "name": "SOURCE-PINS.json",
+      "bytes": 1614
+    },
+    {
+      "name": "SWIFT-OUTPUT.json",
+      "bytes": 26529
+    },
+    {
+      "name": "BOOTSTRAP-ADMISSION.json",
+      "bytes": 12943
+    }
+  ],
+  "mapper_closures": [
+    {
+      "path": "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/INDEPENDENT_CLOSURE.json",
+      "sha256": "7e9dd1032f46c5162cbd9684fa3ba789a98e5b707be0e50d8eccc0a8c8b3b98d",
+      "content": {
+        "scope": "Study descriptor attempt02 component only",
+        "owner_agent_id": "agent-fdf37b4d838c4488840bf300ee76892b",
+        "parent_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+        "utc": "2026-12-14T01:45:09.394861+00:00",
+        "controller_sha256": "7f126df491c716cdbb2a64de0054023a267a1a1fa894cee84b7760c7bb8835b5",
+        "result_sha256": "53ff3ab9d8064c77fbc3bf68b7cee7203d966930ae400b9b7f5294ef1407cce2",
+        "swift_output_sha256": "03c855ab5a4e834eb6bcfec0fc02567329d6bc68aa50a1d2dbffc8865b47cb71",
+        "binary_sha256": "6199083f5d56cc5412f4e3a38b59e935a4643aa8d8ddc6a4be5e5e868e64bd7c",
+        "known_identities": {
+          "56818": "Mon Dec 14 02:44:41 2026",
+          "56842": "Mon Dec 14 02:44:42 2026",
+          "56852": "Mon Dec 14 02:44:42 2026",
+          "56995": "Mon Dec 14 02:44:45 2026",
+          "57001": "Mon Dec 14 02:44:45 2026",
+          "57007": "Mon Dec 14 02:44:45 2026",
+          "57021": "Mon Dec 14 02:44:46 2026",
+          "57037": "Mon Dec 14 02:44:47 2026"
+        },
+        "groups": [
+          56842,
+          57037
+        ],
+        "observations": [
+          {
+            "utc": "2026-12-14T01:45:09.281585+00:00",
+            "remaining": []
+          },
+          {
+            "utc": "2026-12-14T01:45:09.391448+00:00",
+            "remaining": []
+          }
+        ],
+        "all_12_source_inputs_exact": true,
+        "remaining_owned_processes": [],
+        "own_future_RAM": 0,
+        "own_future_NEW": 0,
+        "foreign_return_claim": false,
+        "fixture_runs_started_by_verifier": 0
+      }
+    }
+  ]
+}

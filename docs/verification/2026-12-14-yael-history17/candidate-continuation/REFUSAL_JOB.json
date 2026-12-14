@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_c7e34b75ad4a",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797209351.936355,
+    "started_at": "2026-12-14T00:49:12.071149+00:00",
+    "finished_at": "2026-12-14T00:49:12.941364+00:00",
+    "duration_s": 0.87,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 135,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_20b44f3f608b46bab0daccc8b139a487/script.py\", line 97, in <module>\n    assert not preferences_before, 'Existing private preferences namespace requires ownership review; never delete to gain admission'\nAssertionError: Existing private preferences namespace requires ownership review; never delete to gain admission"
+  }
+}

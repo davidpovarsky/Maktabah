@@ -119,9 +119,14 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func replaceHistoryOrder(_ order: [Int]) throws {
-        try exec("DELETE FROM history_order;")
+        guard let database = _db else { return }
+        try replaceHistoryOrder(order, database: database)
+    }
+
+    private func replaceHistoryOrder(_ order: [Int], database: SQLiteDatabase) throws {
+        try database.execute(query: "DELETE FROM history_order;")
         for (position, bookId) in order.enumerated() {
-            try exec("INSERT INTO history_order (position, book_id) VALUES (?, ?);", parameters: [position, bookId])
+            try database.execute(query: "INSERT INTO history_order (position, book_id) VALUES (?, ?);", parameters: [position, bookId])
         }
     }
 
@@ -144,18 +149,24 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool = true) throws {
-        guard let _db, !entries.isEmpty else { return }
-        try transaction {
-            try writeEntries(entries, database: _db) { entry in
+        guard let database = _db else { return }
+        try upsertEntries(entries, trackPending: trackPending, database: database)
+    }
+
+    private func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool, database: SQLiteDatabase) throws {
+        guard !entries.isEmpty else { return }
+        let pendingStore = SyncPendingStore(database: database)
+        try database.transaction {
+            try writeEntries(entries, database: database) { entry in
                 if trackPending, let ckId = entry.ckRecordId {
-                    try self.addPendingSync(ckRecordId: ckId, operation: "upload")
+                    try pendingStore.addPendingSync(ckRecordId: ckId, operation: "upload")
                 }
             }
         }
     }
 
-    /// The caller owns the transaction and the pending-sync connection. Normal
-    /// writes retain their existing wrapper; migration pins both to one handle.
+    /// The caller owns the transaction and the pending-sync connection. Keep
+    /// every row and pending record on that same captured handle.
     private func writeEntries(
         _ entries: [ReadingEntry],
         database: SQLiteDatabase,
@@ -182,8 +193,24 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func deleteEntries(bookIds: [Int], trackPending: Bool = true) throws {
-        guard let _db, !bookIds.isEmpty else { return }
-        try transaction {
+        guard let database = _db else { return }
+        try deleteEntries(bookIds: bookIds, trackPending: trackPending, database: database)
+    }
+
+    /// A local removal keeps its pending delete and final order on the same
+    /// captured connection, even if another store is published during the write.
+    func deleteEntries(bookIds: [Int], replacingHistoryOrder order: [Int]) throws {
+        guard let database = _db else { return }
+        try database.transaction {
+            try deleteEntries(bookIds: bookIds, trackPending: true, database: database)
+            try replaceHistoryOrder(order, database: database)
+        }
+    }
+
+    private func deleteEntries(bookIds: [Int], trackPending: Bool, database: SQLiteDatabase) throws {
+        guard !bookIds.isEmpty else { return }
+        let pendingStore = SyncPendingStore(database: database)
+        try database.transaction {
             for chunk in bookIds.chunked(into: 500) {
                 let placeholders = String(repeating: "?,", count: chunk.count).dropLast()
 
@@ -191,17 +218,17 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
                 var ckIds: [String] = []
                 if trackPending {
                     let ckIdSql = "SELECT ck_record_id FROM reading_entries WHERE book_id IN (" + String(placeholders) + ");"
-                    ckIds = try _db.fetch(query: ckIdSql, parameters: chunk, mapping: { $0.string(at: 0) }).compactMap(\.self)
+                    ckIds = try database.fetch(query: ckIdSql, parameters: chunk, mapping: { $0.string(at: 0) }).compactMap(\.self)
                 }
 
-                try _db.execute(
+                try database.execute(
                     query: "DELETE FROM reading_entries WHERE book_id IN (" + String(placeholders) + ");",
                     parameters: chunk
                 )
 
                 if trackPending {
                     for ckId in ckIds {
-                        try self.addPendingSync(ckRecordId: ckId, operation: "delete")
+                        try pendingStore.addPendingSync(ckRecordId: ckId, operation: "delete")
                     }
                 }
             }
@@ -222,9 +249,10 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func saveHistoryOrder(_ order: [Int]) {
+        guard let database = _db else { return }
         do {
-            try transaction {
-                try replaceHistoryOrder(order)
+            try database.transaction {
+                try replaceHistoryOrder(order, database: database)
             }
         } catch {
             Logger.history.error("HistoryDatabaseManager: saveHistoryOrder failed: \(error.localizedDescription, privacy: .public)")
@@ -232,23 +260,26 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func saveCloudKitChanges(deletedIds: [Int], upsertedEntries: [ReadingEntry], finalOrder: [Int]) throws {
-        try transaction {
-            try deleteEntries(bookIds: deletedIds, trackPending: false)
-            try upsertEntries(upsertedEntries, trackPending: false)
-            try replaceHistoryOrder(finalOrder)
+        guard let database = _db else { return }
+        try database.transaction {
+            try deleteEntries(bookIds: deletedIds, trackPending: false, database: database)
+            try upsertEntries(upsertedEntries, trackPending: false, database: database)
+            try replaceHistoryOrder(finalOrder, database: database)
         }
     }
 
     func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {
-        try transaction {
-            try upsertEntries(newEntries)
-            try replaceHistoryOrder(finalOrder)
+        guard let database = _db else { return }
+        try database.transaction {
+            try upsertEntries(newEntries, trackPending: true, database: database)
+            try replaceHistoryOrder(finalOrder, database: database)
         }
     }
 
     func saveUpsertedEntries(_ entries: [ReadingEntry]) throws {
-        try transaction {
-            try upsertEntries(entries)
+        guard let database = _db else { return }
+        try database.transaction {
+            try upsertEntries(entries, trackPending: true, database: database)
         }
     }
 

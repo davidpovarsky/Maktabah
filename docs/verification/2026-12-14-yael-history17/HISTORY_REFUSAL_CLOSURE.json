@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8136602d88fc48bd8e7fd3b32d4b1574/script.py"
+  ],
+  "output": "{\"status\": \"POST_REFUSAL_READ_ONLY_OBSERVATION\", \"root\": \"/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214\", \"root_exists\": false, \"component_result_exists\": false, \"component_admission_exists\": false, \"process_observations\": [{\"utc\": \"2026-12-14T00:16:20.843637+00:00\", \"owned_probe_pid\": 1874, \"state\": \"PID_ABSENT\"}, {\"utc\": \"2026-12-14T00:16:21.009855+00:00\", \"owned_probe_pid\": 1874, \"state\": \"PID_ABSENT\"}], \"fixture_runs_started_by_observer\": 0, \"foreign_resources_released\": false}",
+  "duration": 9.73,
+  "returncode": 0
+}
+

@@ -1,0 +1,412 @@
+{
+  "qualification": "ORIGINAL_COMPONENT_PHASES_AND_CLOSURE_VERIFIED_WITH_OUTER_BOOKKEEPING_FAILURE",
+  "read_only_checks_passed": true,
+  "raw_outer_results_unchanged": {
+    "baseline": "REFUSED_OR_ABORTED",
+    "candidate": "REFUSED_OR_ABORTED"
+  },
+  "candidate_bookkeeping_error": "list indices must be integers or slices, not str",
+  "diagnosis": "The existing restart process snapshot assigned a list to prior. The continuation summary later indexed prior as provenance after recording both successful phase results. This qualifier does not rewrite or reclassify either outer receipt.",
+  "baseline": {
+    "cases": 17,
+    "assertions": 112,
+    "passed": 6,
+    "failed": 11,
+    "producer_pid": 42186,
+    "restart_pid": 42202,
+    "combined_run_elapsed_seconds": 3.999012499999999
+  },
+  "candidate": {
+    "cases": 17,
+    "assertions": 112,
+    "passed": 17,
+    "failed": 0,
+    "producer_pid": 51113,
+    "restart_pid": 51127,
+    "combined_run_elapsed_seconds": 1.5847757919999998
+  },
+  "original_case_contract": [
+    {
+      "name": "malformed_reading_payload",
+      "assertions": 6
+    },
+    {
+      "name": "malformed_upload_list",
+      "assertions": 6
+    },
+    {
+      "name": "malformed_delete_list",
+      "assertions": 6
+    },
+    {
+      "name": "existing_non_data_value",
+      "assertions": 6
+    },
+    {
+      "name": "sql_failure_after_first_50_rows",
+      "assertions": 10
+    },
+    {
+      "name": "sql_failure_in_second_pending_chunk",
+      "assertions": 7
+    },
+    {
+      "name": "actual_commit_rejection_pending_only",
+      "assertions": 7
+    },
+    {
+      "name": "nested_outer_transaction_rollback",
+      "assertions": 7
+    },
+    {
+      "name": "retired_after_payload_read_before_write",
+      "assertions": 10
+    },
+    {
+      "name": "replaced_after_payload_read_before_write",
+      "assertions": 11
+    },
+    {
+      "name": "handle_replaced_during_original_sql_write",
+      "assertions": 11
+    },
+    {
+      "name": "success_delete_wins_and_process_restart",
+      "assertions": 7
+    },
+    {
+      "name": "unrelated_public_crud_error_contract",
+      "assertions": 4
+    },
+    {
+      "name": "disconnected_does_not_consume_source",
+      "assertions": 6
+    },
+    {
+      "name": "missing_keys_are_a_valid_noop",
+      "assertions": 2
+    },
+    {
+      "name": "already_migrated_preserves_new_values",
+      "assertions": 2
+    },
+    {
+      "name": "independent_process_restart",
+      "assertions": 4
+    }
+  ],
+  "baseline_case_failures": [
+    {
+      "name": "malformed_reading_payload",
+      "assertions": 6,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "malformed_upload_list",
+      "assertions": 6,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "malformed_delete_list",
+      "assertions": 6,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "existing_non_data_value",
+      "assertions": 6,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "sql_failure_after_first_50_rows",
+      "assertions": 10,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged",
+        "Retry must recover every row, including the formerly rejected row"
+      ]
+    },
+    {
+      "name": "sql_failure_in_second_pending_chunk",
+      "assertions": 7,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "actual_commit_rejection_pending_only",
+      "assertions": 7,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false"
+      ]
+    },
+    {
+      "name": "nested_outer_transaction_rollback",
+      "assertions": 7,
+      "failures": [
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false"
+      ]
+    },
+    {
+      "name": "retired_after_payload_read_before_write",
+      "assertions": 10,
+      "failures": [
+        "A retired captured handle must be refused before the first migration write",
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "replaced_after_payload_read_before_write",
+      "assertions": 11,
+      "failures": [
+        "A replaced captured handle must be refused before writing",
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection",
+        "The entire original history order must remain unchanged",
+        "Every pending row and original queued_at must remain unchanged"
+      ]
+    },
+    {
+      "name": "handle_replaced_during_original_sql_write",
+      "assertions": 11,
+      "failures": [
+        "All migration phases must stay on the captured handle and never spill into its replacement",
+        "Every original preference value and flag must remain byte/value-identical",
+        "An unset migration flag must remain absent, not merely false",
+        "All reading rows must roll back and remain visible from a new SQLite connection"
+      ]
+    },
+    {
+      "name": "success_delete_wins_and_process_restart",
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "unrelated_public_crud_error_contract",
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "disconnected_does_not_consume_source",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "missing_keys_are_a_valid_noop",
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "already_migrated_preserves_new_values",
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "independent_process_restart",
+      "assertions": 4,
+      "failures": []
+    }
+  ],
+  "candidate_case_failures": [
+    {
+      "name": "malformed_reading_payload",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "malformed_upload_list",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "malformed_delete_list",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "existing_non_data_value",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "sql_failure_after_first_50_rows",
+      "assertions": 10,
+      "failures": []
+    },
+    {
+      "name": "sql_failure_in_second_pending_chunk",
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "actual_commit_rejection_pending_only",
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "nested_outer_transaction_rollback",
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "retired_after_payload_read_before_write",
+      "assertions": 10,
+      "failures": []
+    },
+    {
+      "name": "replaced_after_payload_read_before_write",
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "handle_replaced_during_original_sql_write",
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "success_delete_wins_and_process_restart",
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "unrelated_public_crud_error_contract",
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "disconnected_does_not_consume_source",
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "missing_keys_are_a_valid_noop",
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "already_migrated_preserves_new_values",
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "independent_process_restart",
+      "assertions": 4,
+      "failures": []
+    }
+  ],
+  "receipts": {
+    "baseline_admission": "f4cf72ba5f94cd7933ecd425a2c7439ab1069bcef64ea47be2b141bd2be30cac",
+    "baseline_result": "aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19",
+    "baseline_closure": "cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1",
+    "candidate_admission": "e96edcdc82b6b8d393cf44df1baeeac2a2cf484569b65b2a57b31e17f822cbf9",
+    "candidate_result": "b834ff58dcd134f8f46fb2c8e13ed2c1393fe48c7a906680245669c8cdd71fef",
+    "candidate_closure": "572b1c1ee829094c8a15609662531d6450cb9465e0bab0888ae5353290dd7505"
+  },
+  "source_manifest": [
+    {
+      "path": "SQLiteDatabase.swift",
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    {
+      "path": "SyncPendingStore.swift",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    {
+      "path": "ReadingEntry.swift",
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    {
+      "path": "Array+Chunked.swift",
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    {
+      "path": "HistoryProduct_baseline.txt",
+      "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+      "git_blob": "9a81ee066a5776861bc8e8adef6279c37d638516"
+    },
+    {
+      "path": "HistoryProduct_candidate.txt",
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    {
+      "path": "HistoryDatabaseManager_baseline.swift",
+      "sha256": "97a71e98d550f0b0bf258a322590210aaf7723d8110a5dbf39bfb27a100381c7",
+      "git_blob": "64f5c6bb920e492e336b8600b18a6ffb87b2d447"
+    },
+    {
+      "path": "HistoryDatabaseManager_candidate.swift",
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    {
+      "path": "FixturePorts.swift",
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    {
+      "path": "Driver.swift",
+      "sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+      "git_blob": "6671fe93df83054c3b2eb3b057d2c44f3abc67e1"
+    }
+  ],
+  "retained_candidate_binary_sha256": "87faf45fdd1f1fe18907b91d90f3816d851a8d5c1c7acfe4aa6637ecca49c184",
+  "binary_hash_first_observed_after_original_compile_and_closure": "2026-12-14T00:42:45.534342+00:00",
+  "resource_and_custody_functions_byte_exact": [
+    "allocated",
+    "allocation_snapshot",
+    "assert_foreign_compiler_join",
+    "assert_no_ambiguous_phase_groups",
+    "capacity",
+    "closure_observation",
+    "live_groups",
+    "now",
+    "owned_rows",
+    "private_preferences",
+    "process_rows",
+    "run_phase",
+    "stop_owned",
+    "write_result"
+  ],
+  "runtime_scope": "Real SQLite and private Foundation suites; both original compiles, baseline17/112 and candidate17/112 plus actual producer-exit/restart. No app, device, shared-folder or native UI acceptance.",
+  "fixture_executions_started_by_qualifier": 0,
+  "controller_or_receipt_files_modified_by_qualifier": 0,
+  "measurement_limit": "RSS/process guards are the original sampled observations, not a continuous hardware maximum."
+}

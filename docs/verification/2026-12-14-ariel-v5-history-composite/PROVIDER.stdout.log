@@ -1,0 +1,1392 @@
+{
+  "agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "run_id": "chat-de7e89c35f414928b66b2dee8887caaf",
+  "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "entry_utc": "2026-12-14T16:40:58.778894+00:00",
+  "deadline_epoch": 1797266578.7788942,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 94,
+    "estimated_available_ram": 32298154065,
+    "required_ram": 5368709120,
+    "disk_free": 887157055488,
+    "required_disk": 8187281408,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "aff5222b2ac577cd3337db892a0c119737a0d79b",
+  "integrated_head": "127dafd7a2e0b29ce04f06d826ef92dede431297",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "sqlite": {
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "pending": {
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob_sha": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "reading": {
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "chunked": {
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob_sha": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "ports": {
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob_sha": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "driver": {
+      "sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+      "git_blob_sha": "24d76701e65170b94cce5342d239469c337e28df"
+    },
+    "history_baseline": {
+      "sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+      "git_blob_sha": "52990f42589b9f50e552ac59b1725cd9104d7870"
+    },
+    "history_candidate": {
+      "sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+      "git_blob_sha": "1baa91be4096df09d79700f6376513dc830ef1b5"
+    },
+    "history_product_baseline": {
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "git_blob_sha": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d"
+    },
+    "history_product_candidate": {
+      "sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+      "git_blob_sha": "b7dbe27ae9e1e72586e4dfb8998454ad2c1298a5"
+    },
+    "core_baseline": {
+      "sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "git_blob_sha": "49c264d9ba6948e00d589cdaf585378884ba2c15"
+    },
+    "core_candidate": {
+      "sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41",
+      "git_blob_sha": "b1150e9c9092b8a1851e52e86e14b3667f183de4"
+    }
+  },
+  "root": "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Ariel V5 operator and owner for original History order/composite component; no app/simulator/release",
+  "operator_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_run_id": "chat-de7e89c35f414928b66b2dee8887caaf",
+  "grant_ref": "V5 explicit owner development authority; Noam source review CLEAR; original fresh entry capacity guard",
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Unchanged original History reserve2.5GiB RAM/7GiBdisk; newM4 livecapacity checked at entry"
+      },
+      {
+        "owner": "agent-6027374d897d47c5aa75e0999c9d0177",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Original History bounds frozen controller5391bde3/12inputs/17cases82assertions/120seconds"
+      },
+      {
+        "owner": "agent-26eb42eaf81c44739e2c70ec8cf8e218",
+        "ram_bytes": 2147483648,
+        "disk_bytes": 536870912,
+        "source_ref": "Omer actual tokenizerbaseline01 job_db9ac308648a controllera732bd94 finite180s; rootPID13488 verified16:39:32"
+      }
+    ],
+    "source_readback_utc": "2026-12-14T16:40:56.735630+00:00",
+    "current_peer_note": "Root fresh Mac1 process read saw only Omer compiler ancestry. Maya and Noam preparation, not entered; informed of finite original guard scope. OldMac1 peers are not present on new host."
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [],
+  "controller_sha256": "5391bde3a32a906264c2577ea47993175fc87e0d5f8b0a752d731fe9ecc5dab4",
+  "source_files": {
+    "SQLiteDatabase.swift": "sqlite",
+    "SyncPendingStore.swift": "pending",
+    "ReadingEntry.swift": "reading",
+    "Array+Chunked.swift": "chunked",
+    "HistoryProduct_baseline.txt": "history_product_baseline",
+    "HistoryProduct_candidate.txt": "history_product_candidate",
+    "HistoryDatabaseManager_baseline.swift": "history_baseline",
+    "HistoryDatabaseManager_candidate.swift": "history_candidate",
+    "FixturePorts.swift": "ports",
+    "Driver.swift": "driver",
+    "HistoryCore_baseline.txt": "core_baseline",
+    "HistoryCore_candidate.txt": "core_candidate"
+  },
+  "private_preferences_before": [],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.yael.history-crud.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "producer_case_count": 17,
+  "producer_assertions": 82,
+  "restart_case_count": 0,
+  "restart_assertions": 0,
+  "combined_cases_per_variant": 17,
+  "combined_assertions_per_variant": 82,
+  "run_budget_contract": "Original composite17/82 including unchanged CRUD9 controls within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Root/directory/file blocks with device/inode deduplication, private preferences actual files,1MiB preference temporary-file allowance and1MiB RESULT write reserve, all inside128MiB. Runtime subtracts only observed owned allocations from own future forecast; OS and foreign forecasts unchanged."
+}
+{
+  "owner": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_run_id": "chat-de7e89c35f414928b66b2dee8887caaf",
+  "terminal_reserve_seconds": 15,
+  "entry_utc": "2026-12-14T16:40:58.778894+00:00",
+  "runner_pid": 15162,
+  "phases": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/cache",
+        "SQLiteDatabase.swift",
+        "SyncPendingStore.swift",
+        "ReadingEntry.swift",
+        "Array+Chunked.swift",
+        "HistoryDatabaseManager_baseline.swift",
+        "FixturePorts.swift",
+        "Driver.swift",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/baseline-order-composite"
+      ],
+      "started_utc": "2026-12-14T16:40:58.855316+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:40:58.846544+00:00",
+        "pressure": 1,
+        "memory_free_percent": 94,
+        "available_memory_estimate_bytes": 32298154065,
+        "full_forecast_memory_bytes": 5368709120,
+        "required_memory_bytes": 5351424000,
+        "disk_free_bytes": 887156813824,
+        "full_forecast_disk_bytes": 8187281408,
+        "required_disk_bytes": 8187068416,
+        "own_observed_rss_bytes": 17285120,
+        "own_observed_allocated_disk_bytes": 212992,
+        "own_remaining_ram_bytes": 519585792,
+        "own_remaining_disk_bytes": 134004736,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 45,
+      "pid": 15182,
+      "pgid": 15182,
+      "maximum_observed_owned_process_count": 5,
+      "returncode": 0,
+      "elapsed_seconds": 2.305018625,
+      "completed_utc": "2026-12-14T16:41:01.160352+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "434256a956224aa2ace099ba7e718fe2d6b23a0a232736c130468addac312c7a"
+    },
+    {
+      "name": "baseline-producer-run",
+      "command": [
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/baseline-order-composite",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/migration-fixture-order-composite-baseline"
+      ],
+      "started_utc": "2026-12-14T16:41:01.206532+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:41:01.196309+00:00",
+        "pressure": 1,
+        "memory_free_percent": 94,
+        "available_memory_estimate_bytes": 32298154065,
+        "full_forecast_memory_bytes": 5368709120,
+        "required_memory_bytes": 5349474304,
+        "disk_free_bytes": 887124422656,
+        "full_forecast_disk_bytes": 8187281408,
+        "required_disk_bytes": 8154931200,
+        "own_observed_rss_bytes": 19234816,
+        "own_observed_allocated_disk_bytes": 32350208,
+        "own_remaining_ram_bytes": 517636096,
+        "own_remaining_disk_bytes": 101867520,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 5,
+      "pid": 15217,
+      "pgid": 15217,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 1,
+      "elapsed_seconds": 0.3859889999999999,
+      "completed_utc": "2026-12-14T16:41:01.592531+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "48207a0c4a2ccee8fd098f5471c92ad0cd50097e179e18c2d40e777473f02215",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "assertions": 82,
+        "cases": 17,
+        "compositeAssertions": 43,
+        "compositeCases": 8,
+        "compositeResults": [
+          {
+            "assertions": 5,
+            "failures": [
+              "Every order row must stay on the helper's original connection",
+              "A direct order write must leave the replacement's rows and order unchanged"
+            ],
+            "name": "order_direct_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  3
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90,
+                  4
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [
+              "The public saved order must commit wholly in its captured store",
+              "The public saved order must not append to another store"
+            ],
+            "name": "save_order_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  3
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90,
+                  4
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [
+              "No order row may escape rollback into the replacement"
+            ],
+            "name": "outer_order_rollback_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90,
+                  4
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [
+              "CloudKit delete, upsert and order must commit together without pending writes",
+              "A CloudKit composite must not touch replacement entries or order"
+            ],
+            "name": "cloudkit_composite_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  3,
+                  90
+                ],
+                "order": [
+                  2,
+                  3
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [
+              "KVS composite entry, pending upload and order must remain one transaction",
+              "A KVS composite must leave replacement entries, pending and order unchanged"
+            ],
+            "name": "migration_composite_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2,
+                  3
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": [
+                  "record-3:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  1,
+                  2,
+                  3
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [
+              "An original order-table failure must reach the public throwing CloudKit API",
+              "An order failure must roll back the earlier original delete and upsert",
+              "A failed CloudKit composite must not leak writes to a replacement"
+            ],
+            "name": "cloudkit_composite_order_failure",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  3,
+                  90
+                ],
+                "order": [
+                  2,
+                  3
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [
+              "An original order-table failure must reach the public throwing KVS composite API",
+              "An order failure must roll back the earlier entry and pending upload",
+              "A failed KVS composite must not write into its replacement"
+            ],
+            "name": "migration_composite_order_failure",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2,
+                  3
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": [
+                  "record-3:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  1,
+                  2,
+                  3
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [
+              "The actual nonfavorite removal caller must retain pending deletion and final order on its original store",
+              "The actual nonfavorite removal caller must not replace the newly published store's order"
+            ],
+            "name": "nonfavorite_removal_original_caller",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": [
+                  "record-1:delete"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  2
+                ],
+                "pending": []
+              }
+            }
+          }
+        ],
+        "failed": 8,
+        "passed": 9,
+        "regressionAssertions": 39,
+        "regressionCases": 9,
+        "regressionResults": [
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "upsert_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1
+                ],
+                "pending": [
+                  "record-1:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "delete_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [],
+                "pending": [
+                  "record-2:delete"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "upsert_two_chunks_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51
+                ],
+                "pending": [
+                  "record-1:upload",
+                  "record-10:upload",
+                  "record-11:upload",
+                  "record-12:upload",
+                  "record-13:upload",
+                  "record-14:upload",
+                  "record-15:upload",
+                  "record-16:upload",
+                  "record-17:upload",
+                  "record-18:upload",
+                  "record-19:upload",
+                  "record-2:upload",
+                  "record-20:upload",
+                  "record-21:upload",
+                  "record-22:upload",
+                  "record-23:upload",
+                  "record-24:upload",
+                  "record-25:upload",
+                  "record-26:upload",
+                  "record-27:upload",
+                  "record-28:upload",
+                  "record-29:upload",
+                  "record-3:upload",
+                  "record-30:upload",
+                  "record-31:upload",
+                  "record-32:upload",
+                  "record-33:upload",
+                  "record-34:upload",
+                  "record-35:upload",
+                  "record-36:upload",
+                  "record-37:upload",
+                  "record-38:upload",
+                  "record-39:upload",
+                  "record-4:upload",
+                  "record-40:upload",
+                  "record-41:upload",
+                  "record-42:upload",
+                  "record-43:upload",
+                  "record-44:upload",
+                  "record-45:upload",
+                  "record-46:upload",
+                  "record-47:upload",
+                  "record-48:upload",
+                  "record-49:upload",
+                  "record-5:upload",
+                  "record-50:upload",
+                  "record-51:upload",
+                  "record-6:upload",
+                  "record-7:upload",
+                  "record-8:upload",
+                  "record-9:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "upsert_pending_failure_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "delete_pending_failure_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  4
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "ordinary_delete_precedence",
+            "observations": {}
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "track_pending_false",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  7
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "outer_rollback",
+            "observations": {}
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "ordinary_pending_failure",
+            "observations": {}
+          }
+        ],
+        "scope": "Original nine bulk CRUD controls plus eight actual SQLite order/composite replacement cases; no app/native or legacy migration17 acceptance claim"
+      }
+    },
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/cache",
+        "SQLiteDatabase.swift",
+        "SyncPendingStore.swift",
+        "ReadingEntry.swift",
+        "Array+Chunked.swift",
+        "HistoryDatabaseManager_candidate.swift",
+        "FixturePorts.swift",
+        "Driver.swift",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/candidate-order-composite"
+      ],
+      "started_utc": "2026-12-14T16:41:01.649888+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:41:01.639254+00:00",
+        "pressure": 1,
+        "memory_free_percent": 94,
+        "available_memory_estimate_bytes": 32298154065,
+        "full_forecast_memory_bytes": 5368709120,
+        "required_memory_bytes": 5349326848,
+        "disk_free_bytes": 887122636800,
+        "full_forecast_disk_bytes": 8187281408,
+        "required_disk_bytes": 8152875008,
+        "own_observed_rss_bytes": 19382272,
+        "own_observed_allocated_disk_bytes": 34406400,
+        "own_remaining_ram_bytes": 517488640,
+        "own_remaining_disk_bytes": 99811328,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 45,
+      "pid": 15227,
+      "pgid": 15227,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 1.2311317919999998,
+      "completed_utc": "2026-12-14T16:41:02.881033+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9b59c1b68cccb42925200b4aaa6723e558130c895dda7dbbd6c4be689fc01a97"
+    },
+    {
+      "name": "candidate-producer-run",
+      "command": [
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/candidate-order-composite",
+        "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1/migration-fixture-order-composite-candidate"
+      ],
+      "started_utc": "2026-12-14T16:41:02.918813+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:41:02.909707+00:00",
+        "pressure": 1,
+        "memory_free_percent": 94,
+        "available_memory_estimate_bytes": 32298154065,
+        "full_forecast_memory_bytes": 5368709120,
+        "required_memory_bytes": 5349261312,
+        "disk_free_bytes": 887122026496,
+        "full_forecast_disk_bytes": 8187281408,
+        "required_disk_bytes": 8152285184,
+        "own_observed_rss_bytes": 19447808,
+        "own_observed_allocated_disk_bytes": 34996224,
+        "own_remaining_ram_bytes": 517423104,
+        "own_remaining_disk_bytes": 99221504,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 5,
+      "pid": 15253,
+      "pgid": 15253,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.25183291700000066,
+      "completed_utc": "2026-12-14T16:41:03.170653+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "1956615f6cf23f9e5fe11e129b43edcc57d4a12c9dcb8ccc079f9cb6fb3b4bc5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "assertions": 82,
+        "cases": 17,
+        "compositeAssertions": 43,
+        "compositeCases": 8,
+        "compositeResults": [
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "order_direct_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  3,
+                  4
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "save_order_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  3,
+                  4
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "outer_order_rollback_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "cloudkit_composite_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  2,
+                  3
+                ],
+                "order": [
+                  2,
+                  3
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "migration_composite_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2,
+                  3
+                ],
+                "order": [
+                  1,
+                  2,
+                  3
+                ],
+                "pending": [
+                  "record-3:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "cloudkit_composite_order_failure",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "migration_composite_order_failure",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2
+                ],
+                "order": [
+                  1,
+                  2
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "nonfavorite_removal_original_caller",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  2
+                ],
+                "order": [
+                  2
+                ],
+                "pending": [
+                  "record-1:delete"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [
+                  90
+                ],
+                "order": [
+                  90
+                ],
+                "pending": []
+              }
+            }
+          }
+        ],
+        "failed": 0,
+        "passed": 17,
+        "regressionAssertions": 39,
+        "regressionCases": 9,
+        "regressionResults": [
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "upsert_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1
+                ],
+                "pending": [
+                  "record-1:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "delete_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [],
+                "pending": [
+                  "record-2:delete"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "upsert_two_chunks_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51
+                ],
+                "pending": [
+                  "record-1:upload",
+                  "record-10:upload",
+                  "record-11:upload",
+                  "record-12:upload",
+                  "record-13:upload",
+                  "record-14:upload",
+                  "record-15:upload",
+                  "record-16:upload",
+                  "record-17:upload",
+                  "record-18:upload",
+                  "record-19:upload",
+                  "record-2:upload",
+                  "record-20:upload",
+                  "record-21:upload",
+                  "record-22:upload",
+                  "record-23:upload",
+                  "record-24:upload",
+                  "record-25:upload",
+                  "record-26:upload",
+                  "record-27:upload",
+                  "record-28:upload",
+                  "record-29:upload",
+                  "record-3:upload",
+                  "record-30:upload",
+                  "record-31:upload",
+                  "record-32:upload",
+                  "record-33:upload",
+                  "record-34:upload",
+                  "record-35:upload",
+                  "record-36:upload",
+                  "record-37:upload",
+                  "record-38:upload",
+                  "record-39:upload",
+                  "record-4:upload",
+                  "record-40:upload",
+                  "record-41:upload",
+                  "record-42:upload",
+                  "record-43:upload",
+                  "record-44:upload",
+                  "record-45:upload",
+                  "record-46:upload",
+                  "record-47:upload",
+                  "record-48:upload",
+                  "record-49:upload",
+                  "record-5:upload",
+                  "record-50:upload",
+                  "record-51:upload",
+                  "record-6:upload",
+                  "record-7:upload",
+                  "record-8:upload",
+                  "record-9:upload"
+                ]
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "upsert_pending_failure_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 6,
+            "failures": [],
+            "name": "delete_pending_failure_after_replacement",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  4
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "ordinary_delete_precedence",
+            "observations": {}
+          },
+          {
+            "assertions": 5,
+            "failures": [],
+            "name": "track_pending_false",
+            "observations": {
+              "original_independently_reopened": {
+                "entries": [
+                  7
+                ],
+                "pending": []
+              },
+              "replacement_independently_reopened": {
+                "entries": [],
+                "pending": []
+              }
+            }
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "outer_rollback",
+            "observations": {}
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "name": "ordinary_pending_failure",
+            "observations": {}
+          }
+        ],
+        "scope": "Original nine bulk CRUD controls plus eight actual SQLite order/composite replacement cases; no app/native or legacy migration17 acceptance claim"
+      }
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 360087552,
+  "maximum_budgeted_new_bytes": 37093376,
+  "status": "RED_GREEN",
+  "maximum_observed_workspace_allocated_bytes": 37048320,
+  "maximum_observed_private_preferences_bytes": 0,
+  "runner_capacity": {
+    "utc": "2026-12-14T16:40:58.816489+00:00",
+    "pressure": 1,
+    "memory_free_percent": 94,
+    "available_memory_estimate_bytes": 32298154065,
+    "full_forecast_memory_bytes": 5368709120,
+    "required_memory_bytes": 5351800832,
+    "disk_free_bytes": 887156813824,
+    "full_forecast_disk_bytes": 8187281408,
+    "required_disk_bytes": 8187068416,
+    "own_observed_rss_bytes": 16908288,
+    "own_observed_allocated_disk_bytes": 212992,
+    "own_remaining_ram_bytes": 519962624,
+    "own_remaining_disk_bytes": 134004736,
+    "foreign_forecasts_unchanged": true
+  },
+  "foreign_compiler_join_at_start": [],
+  "result_write_preflight": {
+    "utc": "2026-12-14T16:41:03.213117+00:00",
+    "scope": {
+      "workspace_allocated_bytes": 37048320,
+      "private_preferences_allocated_bytes": 0,
+      "actual_allocated_bytes": 37048320,
+      "budgeted_bytes": 39145472
+    },
+    "reserved_payload_bytes": 1048576,
+    "filesystem_unit_bytes": 4096,
+    "directory_growth_allowance_bytes": 4096,
+    "required_payload_allocation_bytes": 45056
+  },
+  "variants": {
+    "baseline": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 9,
+      "failed": 8,
+      "pid": 15217
+    },
+    "candidate": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 17,
+      "failed": 0,
+      "pid": 15253
+    }
+  },
+  "closure_observation_1": {
+    "utc": "2026-12-14T16:41:03.188069+00:00",
+    "remaining": []
+  },
+  "final_budgeted_new_bytes": 39145472,
+  "private_preferences_retained": [],
+  "preferences_safety_allowance_bytes": 1048576,
+  "terminal_result_reserve_bytes": 1048576,
+  "disk_free_after_bytes": 887119912960,
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "15182": "Mon Dec 14 17:40:58 2026",
+    "15184": "Mon Dec 14 17:40:58 2026",
+    "15195": "Mon Dec 14 17:41:00 2026",
+    "15197": "Mon Dec 14 17:41:00 2026",
+    "15200": "Mon Dec 14 17:41:00 2026",
+    "15203": "Mon Dec 14 17:41:00 2026",
+    "15205": "Mon Dec 14 17:41:00 2026",
+    "15208": "Mon Dec 14 17:41:00 2026",
+    "15209": "Mon Dec 14 17:41:00 2026",
+    "15217": "Mon Dec 14 17:41:01 2026",
+    "15227": "Mon Dec 14 17:41:01 2026",
+    "15229": "Mon Dec 14 17:41:01 2026",
+    "15232": "Mon Dec 14 17:41:01 2026",
+    "15234": "Mon Dec 14 17:41:02 2026",
+    "15237": "Mon Dec 14 17:41:02 2026",
+    "15240": "Mon Dec 14 17:41:02 2026",
+    "15242": "Mon Dec 14 17:41:02 2026",
+    "15253": "Mon Dec 14 17:41:02 2026"
+  },
+  "owned_phase_groups": [
+    15182,
+    15184,
+    15195,
+    15197,
+    15200,
+    15203,
+    15205,
+    15208,
+    15217,
+    15227,
+    15229,
+    15232,
+    15234,
+    15237,
+    15240,
+    15242,
+    15253
+  ],
+  "source_input_sha256": {
+    "SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+    "ReadingEntry.swift": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+    "Array+Chunked.swift": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+    "HistoryProduct_baseline.txt": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+    "HistoryProduct_candidate.txt": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+    "HistoryDatabaseManager_baseline.swift": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+    "HistoryDatabaseManager_candidate.swift": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+    "FixturePorts.swift": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+    "Driver.swift": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+    "HistoryCore_baseline.txt": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+    "HistoryCore_candidate.txt": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-14T16:41:03.201137+00:00",
+    "remaining": []
+  },
+  "completed_utc": "2026-12-14T16:41:03.209579+00:00",
+  "whole_budget_seconds": 120,
+  "completed_within_whole_budget": true,
+  "component_execution_status": "RED_GREEN",
+  "terminal_errors": []
+}

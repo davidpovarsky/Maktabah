@@ -1,0 +1,109 @@
+{
+  "head": "64ce67d7df3d448a235f6d6be78d5f4569b6b389",
+  "files": [
+    {
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "git_blob": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d",
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "matches": [
+        {
+          "line": 121,
+          "context": "        try _db.execute(query: sql, parameters: parameters)\n    }\n\n    func replaceHistoryOrder(_ order: [Int]) throws {\n        try exec(\"DELETE FROM history_order;\")\n        for (position, bookId) in order.enumerated() {\n            try exec(\"INSERT INTO history_order (position, book_id) VALUES (?, ?);\", parameters: [position, bookId])\n        }"
+        },
+        {
+          "line": 226,
+          "context": "        ]\n    }\n\n    func saveHistoryOrder(_ order: [Int]) {\n        do {\n            try transaction {\n                try replaceHistoryOrder(order)\n            }"
+        },
+        {
+          "line": 229,
+          "context": "    func saveHistoryOrder(_ order: [Int]) {\n        do {\n            try transaction {\n                try replaceHistoryOrder(order)\n            }\n        } catch {\n            Logger.history.error(\"HistoryDatabaseManager: saveHistoryOrder failed: \\(error.localizedDescription, privacy: .public)\")\n        }"
+        },
+        {
+          "line": 232,
+          "context": "                try replaceHistoryOrder(order)\n            }\n        } catch {\n            Logger.history.error(\"HistoryDatabaseManager: saveHistoryOrder failed: \\(error.localizedDescription, privacy: .public)\")\n        }\n    }\n\n    func saveCloudKitChanges(deletedIds: [Int], upsertedEntries: [ReadingEntry], finalOrder: [Int]) throws {"
+        },
+        {
+          "line": 236,
+          "context": "        }\n    }\n\n    func saveCloudKitChanges(deletedIds: [Int], upsertedEntries: [ReadingEntry], finalOrder: [Int]) throws {\n        try transaction {\n            try deleteEntries(bookIds: deletedIds, trackPending: false)\n            try upsertEntries(upsertedEntries, trackPending: false)\n            try replaceHistoryOrder(finalOrder)"
+        },
+        {
+          "line": 240,
+          "context": "        try transaction {\n            try deleteEntries(bookIds: deletedIds, trackPending: false)\n            try upsertEntries(upsertedEntries, trackPending: false)\n            try replaceHistoryOrder(finalOrder)\n        }\n    }\n\n    func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {"
+        },
+        {
+          "line": 244,
+          "context": "        }\n    }\n\n    func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {\n        try transaction {\n            try upsertEntries(newEntries)\n            try replaceHistoryOrder(finalOrder)\n        }"
+        },
+        {
+          "line": 247,
+          "context": "    func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {\n        try transaction {\n            try upsertEntries(newEntries)\n            try replaceHistoryOrder(finalOrder)\n        }\n    }\n\n    func saveUpsertedEntries(_ entries: [ReadingEntry]) throws {"
+        },
+        {
+          "line": 251,
+          "context": "        }\n    }\n\n    func saveUpsertedEntries(_ entries: [ReadingEntry]) throws {\n        try transaction {\n            try upsertEntries(entries)\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "git_blob": "49c264d9ba6948e00d589cdaf585378884ba2c15",
+      "sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "matches": [
+        {
+          "line": 45,
+          "context": "            historyOrder = Array(historyOrder.prefix(maxHistoryCount))\n        }\n\n        HistoryDatabaseManager.shared.saveHistoryOrder(historyOrder)\n        saveAndSync(entry: &entry, reloadUI: true)\n    }\n\n    func updateLastContentId(_ contentId: Int, for bookId: Int) {"
+        },
+        {
+          "line": 100,
+          "context": "\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.saveCloudKitChanges(deletedIds: [], upsertedEntries: upserted, finalOrder: order)\n                DispatchQueue.main.async {\n                    self.loadBooksData()\n                }\n                CloudKitSyncManager.shared.uploadHistory(entries: upserted, trackPending: false)"
+        },
+        {
+          "line": 120,
+          "context": "\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.transaction {\n                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)\n                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)\n                }\n                DispatchQueue.main.async {"
+        },
+        {
+          "line": 122,
+          "context": "            do {\n                try HistoryDatabaseManager.shared.transaction {\n                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)\n                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)\n                }\n                DispatchQueue.main.async {\n                    self.loadBooksData()\n                    if let ckId {"
+        }
+      ],
+      "content": "//\n//  History+Core.swift\n//  Maktabah\n//\n\nimport Foundation\nimport OSLog\nimport SwiftUI\n\nextension HistoryViewModel {\n    // MARK: - Core Operations\n\n    func getOrCreateEntry(for bookId: Int) -> ReadingEntry {\n        entriesByBookId[bookId] ?? ReadingEntry(defaultForBookId: bookId)\n    }\n\n    func saveAndSync(entry: inout ReadingEntry, reloadUI: Bool = true) {\n        if entry.ckRecordId == nil {\n            entry.ckRecordId = String(entry.bookId)\n        }\n        entriesByBookId[entry.bookId] = entry\n        HistoryDatabaseManager.shared.upsertEntryAsync(entry)\n        if reloadUI {\n            loadBooksData()\n            notifyHistoryChanged()\n        }\n        CloudKitSyncManager.shared.uploadHistory(entries: [entry], trackPending: false)\n    }\n\n    func addBookToHistory(_ bookId: Int) {\n        guard DatabaseManager.shared.bookExists(id: bookId) else { return }\n\n        var entry = getOrCreateEntry(for: bookId)\n        let now = Date()\n        entry.lastOpenedAt = now\n        entry.updatedAt = now\n\n        historyOrder.removeAll { $0 == bookId }\n        historyOrder.insert(bookId, at: 0)\n\n        if historyOrder.count > maxHistoryCount {\n            historyOrder = Array(historyOrder.prefix(maxHistoryCount))\n        }\n\n        HistoryDatabaseManager.shared.saveHistoryOrder(historyOrder)\n        saveAndSync(entry: &entry, reloadUI: true)\n    }\n\n    func updateLastContentId(_ contentId: Int, for bookId: Int) {\n        if var entry = entriesByBookId[bookId] {\n            let now = Date()\n            entry.lastContentId = contentId\n            entry.positionUpdatedAt = now\n            entry.updatedAt = now\n            // Hanya simpan ke DB — tidak reload UI library (tidak ada perubahan visible)\n            saveAndSync(entry: &entry, reloadUI: false)\n        } else {\n            addBookToHistory(bookId)\n            guard entriesByBookId[bookId] != nil else { return }\n            updateLastContentId(contentId, for: bookId)\n        }\n    }\n\n    func toggleFavorite(_ bookId: Int) {\n        guard DatabaseManager.shared.bookExists(id: bookId) else { return }\n\n        var entry = getOrCreateEntry(for: bookId)\n        entry.isFavorite.toggle()\n        let now = Date()\n        if entry.isFavorite {\n            entry.favoritedAt = now\n        }\n        entry.updatedAt = now\n        saveAndSync(entry: &entry, reloadUI: true)\n    }\n\n    func removeHistory(for bookId: Int) {\n        historyOrder.removeAll { $0 == bookId }\n        notifyHistoryChanged()\n        guard let entry = entriesByBookId[bookId] else { return }\n\n        if entry.isFavorite {\n            handleFavoritedHistoryRemoval(entry: entry, bookId: bookId)\n        } else {\n            handleNonFavoritedHistoryRemoval(entry: entry, bookId: bookId)\n        }\n    }\n\n    func handleFavoritedHistoryRemoval(entry: ReadingEntry, bookId: Int) {\n        var updatedEntry = entry\n        updatedEntry.lastOpenedAt = nil\n        updatedEntry.updatedAt = Date()\n        entriesByBookId[bookId] = updatedEntry\n\n        let upserted = [updatedEntry]\n        let order = historyOrder\n\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.saveCloudKitChanges(deletedIds: [], upsertedEntries: upserted, finalOrder: order)\n                DispatchQueue.main.async {\n                    self.loadBooksData()\n                }\n                CloudKitSyncManager.shared.uploadHistory(entries: upserted, trackPending: false)\n            } catch {\n                Logger.history.error(\"Failed to save removeHistory: \\(error.localizedDescription, privacy: .public)\")\n            }\n        }\n    }\n\n    func handleNonFavoritedHistoryRemoval(entry: ReadingEntry, bookId: Int) {\n        let ckId = entry.ckRecordId\n        entriesByBookId.removeValue(forKey: bookId)\n\n        let order = historyOrder\n        let deletedIds = [bookId]\n\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.transaction {\n                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)\n                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)\n                }\n                DispatchQueue.main.async {\n                    self.loadBooksData()\n                    if let ckId {\n                        self.pendingCloudKitDeletes.insert(ckId)\n                        self.triggerDeleteDebounce()\n                    }\n                }\n            } catch {\n                Logger.history.error(\"Failed to save removeHistory: \\(error.localizedDescription, privacy: .public)\")\n            }\n        }\n    }\n\n    func clearHistory() {\n        let historyIdsToRemove = historyOrder\n        historyOrder.removeAll()\n        notifyHistoryChanged()\n\n        var ckIdsToDelete = [String]()\n        var upserted = [ReadingEntry]()\n        var deletedIds = [Int]()\n\n        for bookId in historyIdsToRemove {\n            if var entry = entriesByBookId[bookId] {\n                if entry.isFavorite {\n                    entry.lastOpenedAt = nil\n                    entry.updatedAt = Date()\n                    entriesByBookId[bookId] = entry\n                    upserted.append(entry)\n                } else {\n                    if let ckId = entry.ckRecordId {\n                        ckIdsToDelete.append(ckId)\n                    }\n                    entriesByBookId.removeValue(forKey: bookId)\n                    deletedIds.append(bookId)\n                }\n            }\n        }\n\n        saveClearedHistoryInDatabase(\n            order: historyOrder,\n            deletedIds: deletedIds,\n            upserted: upserted,\n            ckIdsToDelete: ckIdsToDelete\n        )\n    }\n\n    func isFavorite(_ bookId: Int) -> Bool {\n        entriesByBookId[bookId]?.isFavorite ?? false\n    }\n\n    func toggleFavorite(_ book: BooksData) {\n        guard let locator = book.backendLocator else { toggleFavorite(book.id); return }\n        Task { [weak self] in\n            try? await QualifiedLocatorStore.shared.toggleFavorite(locator, title: book.book)\n            await MainActor.run { self?.loadBooksData() }\n        }\n    }\n\n    func isFavorite(_ book: BooksData) -> Bool {\n        guard let locator = book.backendLocator else { return isFavorite(book.id) }\n        return favoriteBooks.contains { $0.backendLocator?.persistenceKey == locator.persistenceKey }\n    }\n\n    func removeHistory(for book: BooksData) {\n        guard let locator = book.backendLocator else { removeHistory(for: book.id); return }\n        Task { [weak self] in\n            try? await QualifiedLocatorStore.shared.removeHistory(locator)\n            await MainActor.run { self?.loadBooksData() }\n        }\n    }\n}\n"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+      "git_blob": "e4fbffcb6fafb184642b7cccfde8ae5fcd908596",
+      "sha256": "40aed9fa727f1b596cdce342cb264e7420d33add4aa134c1fa9b9a111d7e140d",
+      "matches": [
+        {
+          "line": 32,
+          "context": "        let ckIdsToDeleteSafe = ckIdsToDelete\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.saveCloudKitChanges(\n                    deletedIds: deletedIds,\n                    upsertedEntries: upserted,\n                    finalOrder: order\n                )"
+        }
+      ]
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Migration.swift",
+      "git_blob": "e175916e8a00abcc0bff4e1aaceda18eae9b12d9",
+      "sha256": "1be6640d02e43ee8d951dad8d6a49968a831c57dddc11948d46beb329d3e8ecf",
+      "matches": [
+        {
+          "line": 34,
+          "context": "        if didChange {\n            Task.detached {\n                do {\n                    try HistoryDatabaseManager.shared.saveUpsertedEntries(toUpdateDb)\n                    await MainActor.run {\n                        self.loadBooksData()\n                    }\n                } catch {"
+        },
+        {
+          "line": 76,
+          "context": "\n            Task.detached {\n                do {\n                    try HistoryDatabaseManager.shared.saveMigrationChanges(newEntries: newEntries, finalOrder: finalOrder)\n                    if !migratedEntries.isEmpty {\n                        CloudKitSyncManager.shared.uploadHistory(entries: migratedEntries, debounce: false, trackPending: false)\n                    }\n                } catch {"
+        }
+      ]
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+CloudKit.swift",
+      "git_blob": "7376836fe8cec4b7c73132f9bee523475d69e425",
+      "sha256": "34a4a795b047d8a22e3af227706f3c85aea9d5cfbbc292642ecbcee131da7739",
+      "matches": [
+        {
+          "line": 159,
+          "context": "        let finalDeleted = deletedIds\n        DispatchQueue.global(qos: .background).async {\n            do {\n                try HistoryDatabaseManager.shared.saveCloudKitChanges(deletedIds: finalDeleted, upsertedEntries: upsertedEntries, finalOrder: finalOrder)\n            } catch {\n                Logger.history.error(\"Failed to applyCloudKitChanges: \\(error.localizedDescription, privacy: .public)\")\n            }\n        }"
+        }
+      ]
+    }
+  ]
+}

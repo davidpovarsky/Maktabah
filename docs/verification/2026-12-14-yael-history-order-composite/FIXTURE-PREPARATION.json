@@ -1,0 +1,91 @@
+{
+  "state": "FIXTURE_PREPARED_FOR_SOURCE_REVIEW_APPLE_NOT_RUN",
+  "baseline_commit": "64ce67d7df3d448a235f6d6be78d5f4569b6b389",
+  "original_crud9_driver_sha256": "70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296",
+  "retained_original_prefix_sha256": "fe8429c20fbf85b1d31fcf6af3a9d5b538eb0b61103f9bbb25e5d37c46546b47",
+  "retained_original_prefix_bytes": 10673,
+  "original_9_cases_39_assertions_byte_exact": true,
+  "new_order_composite_cases": 8,
+  "designed_new_assertions": 43,
+  "designed_total_cases": 17,
+  "designed_total_assertions": 82,
+  "counts_are_planned_not_results": true,
+  "new_cases": [
+    {
+      "name": "order_direct_replacement",
+      "assertions": 5
+    },
+    {
+      "name": "save_order_replacement",
+      "assertions": 5
+    },
+    {
+      "name": "outer_order_rollback_after_replacement",
+      "assertions": 6
+    },
+    {
+      "name": "cloudkit_composite_replacement",
+      "assertions": 5
+    },
+    {
+      "name": "migration_composite_replacement",
+      "assertions": 5
+    },
+    {
+      "name": "cloudkit_composite_order_failure",
+      "assertions": 6
+    },
+    {
+      "name": "migration_composite_order_failure",
+      "assertions": 6
+    },
+    {
+      "name": "nonfavorite_removal_original_caller",
+      "assertions": 5
+    }
+  ],
+  "driver_sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+  "driver_bytes": 24880,
+  "new_cases_sha256": "aecfb3312cf0e590a76670ded491c38e1aacfe5a395734da1128877bb713044f",
+  "retained_crud9_inputs": [
+    {
+      "name": "SQLiteDatabase.swift",
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "bytes": 30263,
+      "same_as_executed_crud9": true
+    },
+    {
+      "name": "SyncPendingStore.swift",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "bytes": 3534,
+      "same_as_executed_crud9": true
+    },
+    {
+      "name": "ReadingEntry.swift",
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "bytes": 1340,
+      "same_as_executed_crud9": true
+    },
+    {
+      "name": "Array+Chunked.swift",
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "bytes": 324,
+      "same_as_executed_crud9": true
+    },
+    {
+      "name": "FixturePorts.swift",
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "bytes": 4955,
+      "same_as_executed_crud9": true
+    }
+  ],
+  "reentrant_boundary": "Actual sqlite3_update_hook on original INSERT/DELETE calls setupDatabaseThrowing for a different file, then seeds the replacement through actual APIs. Both files independently reopen; the callback does not mutate or close the original handle.",
+  "negative_oracle": "An original history_order BEFORE INSERT trigger raises SQLITE_ABORT; earlier rows, pending and order must roll back in the original file, while the replacement marker90 remains unchanged.",
+  "caller_case": "Exact original/candidate DB block from History+Core.handleNonFavoritedHistoryRemoval, including original pending delete behavior; UI scheduling is outside component scope.",
+  "source_patch_sha256": "eb0d596c89d54ccd4bbf0982e0bdde4b3cadde3845c3d8762cd8068c99c8a6a2",
+  "legacy_migration17_replayed": false,
+  "apple_parse": "NOT_RUN",
+  "apple_compile": "NOT_RUN",
+  "apple_runtime": "NOT_RUN",
+  "mac_allocation": null
+}

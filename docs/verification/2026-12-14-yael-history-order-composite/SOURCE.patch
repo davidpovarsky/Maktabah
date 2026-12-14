@@ -1,0 +1,120 @@
+--- a/Source/Features/History/Database/HistoryDatabaseManager.swift
++++ b/Source/Features/History/Database/HistoryDatabaseManager.swift
+@@ -119,9 +119,14 @@
+     }
+ 
+     func replaceHistoryOrder(_ order: [Int]) throws {
+-        try exec("DELETE FROM history_order;")
++        guard let database = _db else { return }
++        try replaceHistoryOrder(order, database: database)
++    }
++
++    private func replaceHistoryOrder(_ order: [Int], database: SQLiteDatabase) throws {
++        try database.execute(query: "DELETE FROM history_order;")
+         for (position, bookId) in order.enumerated() {
+-            try exec("INSERT INTO history_order (position, book_id) VALUES (?, ?);", parameters: [position, bookId])
++            try database.execute(query: "INSERT INTO history_order (position, book_id) VALUES (?, ?);", parameters: [position, bookId])
+         }
+     }
+ 
+@@ -144,7 +149,12 @@
+     }
+ 
+     func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool = true) throws {
+-        guard let database = _db, !entries.isEmpty else { return }
++        guard let database = _db else { return }
++        try upsertEntries(entries, trackPending: trackPending, database: database)
++    }
++
++    private func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool, database: SQLiteDatabase) throws {
++        guard !entries.isEmpty else { return }
+         let pendingStore = SyncPendingStore(database: database)
+         try database.transaction {
+             try writeEntries(entries, database: database) { entry in
+@@ -183,7 +193,22 @@
+     }
+ 
+     func deleteEntries(bookIds: [Int], trackPending: Bool = true) throws {
+-        guard let database = _db, !bookIds.isEmpty else { return }
++        guard let database = _db else { return }
++        try deleteEntries(bookIds: bookIds, trackPending: trackPending, database: database)
++    }
++
++    /// A local removal keeps its pending delete and final order on the same
++    /// captured connection, even if another store is published during the write.
++    func deleteEntries(bookIds: [Int], replacingHistoryOrder order: [Int]) throws {
++        guard let database = _db else { return }
++        try database.transaction {
++            try deleteEntries(bookIds: bookIds, trackPending: true, database: database)
++            try replaceHistoryOrder(order, database: database)
++        }
++    }
++
++    private func deleteEntries(bookIds: [Int], trackPending: Bool, database: SQLiteDatabase) throws {
++        guard !bookIds.isEmpty else { return }
+         let pendingStore = SyncPendingStore(database: database)
+         try database.transaction {
+             for chunk in bookIds.chunked(into: 500) {
+@@ -224,9 +249,10 @@
+     }
+ 
+     func saveHistoryOrder(_ order: [Int]) {
++        guard let database = _db else { return }
+         do {
+-            try transaction {
+-                try replaceHistoryOrder(order)
++            try database.transaction {
++                try replaceHistoryOrder(order, database: database)
+             }
+         } catch {
+             Logger.history.error("HistoryDatabaseManager: saveHistoryOrder failed: \(error.localizedDescription, privacy: .public)")
+@@ -234,23 +260,26 @@
+     }
+ 
+     func saveCloudKitChanges(deletedIds: [Int], upsertedEntries: [ReadingEntry], finalOrder: [Int]) throws {
+-        try transaction {
+-            try deleteEntries(bookIds: deletedIds, trackPending: false)
+-            try upsertEntries(upsertedEntries, trackPending: false)
+-            try replaceHistoryOrder(finalOrder)
++        guard let database = _db else { return }
++        try database.transaction {
++            try deleteEntries(bookIds: deletedIds, trackPending: false, database: database)
++            try upsertEntries(upsertedEntries, trackPending: false, database: database)
++            try replaceHistoryOrder(finalOrder, database: database)
+         }
+     }
+ 
+     func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {
+-        try transaction {
+-            try upsertEntries(newEntries)
+-            try replaceHistoryOrder(finalOrder)
++        guard let database = _db else { return }
++        try database.transaction {
++            try upsertEntries(newEntries, trackPending: true, database: database)
++            try replaceHistoryOrder(finalOrder, database: database)
+         }
+     }
+ 
+     func saveUpsertedEntries(_ entries: [ReadingEntry]) throws {
+-        try transaction {
+-            try upsertEntries(entries)
++        guard let database = _db else { return }
++        try database.transaction {
++            try upsertEntries(entries, trackPending: true, database: database)
+         }
+     }
+ 
+--- a/Source/Features/History/ViewModel/Extensions/History+Core.swift
++++ b/Source/Features/History/ViewModel/Extensions/History+Core.swift
+@@ -117,10 +117,7 @@
+ 
+         DispatchQueue.global(qos: .background).async {
+             do {
+-                try HistoryDatabaseManager.shared.transaction {
+-                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)
+-                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)
+-                }
++                try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds, replacingHistoryOrder: order)
+                 DispatchQueue.main.async {
+                     self.loadBooksData()
+                     if let ckId {

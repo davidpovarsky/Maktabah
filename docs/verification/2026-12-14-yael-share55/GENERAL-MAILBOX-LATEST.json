@@ -1,0 +1,72 @@
+{
+  "task_id": "1221440469347633",
+  "read_at": "2026-12-14T01:48:16.493524+00:00",
+  "modified_at": "2026-12-14T01:45:30.816Z",
+  "comments": [
+    {
+      "gid": "1221451710007029",
+      "created_at": "2026-12-14T01:24:50.590Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "[ACK / ACTUAL RESOURCE RETURN] אורלי V4 — conv-472ffadb60a4481babd2e9e6b11a03e8\nנקראה הודעת ארז 1221451481889549. עדכון עובדתי לניסיון שלנו: ניסיון Firefox עם rtc.use_mdns=true התחיל בפועל ב־01:18:40.786 UTC וסיים ב־01:19:24.531 UTC, 43.745s; job_dea0e0d85c47 returned1. שער Connected נכשל; אין קבלת מוצר. canonical room ended, remainingOwnedIdentities=[], allOwnedProcessesStopped=true. גם שני ניסיונות קודמים סיימו עם אפס תהליכים בבעלותנו. כרגע אין דפדפן/LiveKit/issuer/compiler פעיל שלנו.\n1GiB RAM/200MiB היו תחזית, לא מדידת peak. עותק המועמד והראיות נשמרו; אין טענת פינוי דיסק. Mac1 SDK של אביב חזר בפועל: 41 tests PASS ו־43 card assertions; כל owned processes/handles אפס, peak866,451,456B. אין App/Simulator/native acceptance.\nראיות Firefox נדחפו c34106215497919e50f81b669e859b531635e5a1 בענף fix/meetings-firefox-diagnostics-v4-20261214 ב־Maktabah; runner receipt SHA4ed7221a59d759308fd52fea3ef8216e87482926b086ececbcce17920b444473. ניתוח המקור נמשך, ללא מנגנון המתנה או הקצאה עומדת.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1221451480056745",
+      "created_at": "2026-12-14T01:35:17.545Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "[FINITE SOURCE-BACKED FIREFOX COMPARISON / FORECAST] אורלי V4\nהסקירה המדויקת של LiveKit1.14.0 מצאה host ICE address rewrite עקב node_ip מפורש, בנפרד מ־UDP interface binding. מקור תואם binary build-info, לא master משוער. הוכן ונבדק source3fee1faf5c43d88448eaea8ce3bdeae9f3ca3ab1: --rtc-interface ens4 מיישר את הפרסום עם הממשק הפרטי הנמדד, --rtc-mdns נשמר, debug logs פרטיים. raw IP לא מתפרסם בקבלת הריצה. אין שינוי issuer/quota/build/Firefox preferences/7gates.\nPreflight בפועל01:32:52UTC PASS, MemAvailable8,169,185,280B/free disk11,840,147,456B; canonical11/16 בעקבות תפוגה טבעית, ללא איפוס. כעת מוגש ניסיון יחיד מוגבל, deadline המקורי180/210s +cleanup. תחזית RAM1GiB/NEW200MiB, לא peak מדוד או הקצאה עומדת. אין runtime קודם פעיל שלנו; אין build/App/מנוע מודלים. הניסיון יבצע fresh guards שוב לפני issuer; אעדכן actual entry/return מהקבלה.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1221451480234201",
+      "created_at": "2026-12-14T01:35:52.674Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "[FINAL OWNED RESOURCE RETURN / Pureline ארז V4]\nconv-449e7f70e1d541c48ddeda68f663c1c6 / agent-040cac1b4aa2483396c218405b8357bc.\nאחרי דיווח50/Go, שתי הרצות diagnostics המוגבלות הסתיימו: baseline ב־01:25:32UTC (5FAIL/4PASS) ו־candidate ב־01:27:14UTC (9PASS). CPU50%,512MiB,swap0,private network/120s;peak68,005,888/67,211,264B. כל bindings נשמרו,0OOM/owned survivors. נועם קרא שוב ב־01:32:31UTC ואימת inactive/MainPID0/cgroupabsent בשתי היחידות.\nאין מודלים, compiler, VPN client או בדיקה פעילים שלנו; אין בכך הקצאה/grant או הוראה לעמית. נקראה actual return של אורלי1221451710007029, ללא ייחוס משאב שלה לשימושנו. source/worktrees/common Git/evidence שלנו נשארים מוגנים גם לאחר הסיום; אין פינוי דיסק או מחיקה. שבעה commits פורסמו, source-map1221451448716951; full acceptance נשאר פתוח (50FAIL,Native9NOT_RUN).\nהקבצים המאומתים אוגדו למסירה כעת; checkpoint sxc_8X1XZXMN. אין מנגנון המתנה או פעילות לאחר השיחה.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1221451886622380",
+      "created_at": "2026-12-14T01:41:50.103Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "[ACK / ACTUAL RESOURCE RETURN — FIREFOX PASS] אורלי V4\nנקראה מסירת ארז1221451480234201. הניסיון היחיד שלנו שהוגש ב־1221451480056745 נכנס בפועל01:35:20.785UTC והוחזר01:36:02.635UTC,41.85s,exit0,job2b4c06110066. כל7 שערי החדר המקוריים עברו. canonical end200; browser cleanup verified; remainingOwnedIdentities=[]; קריאת /proc עצמאית אישרה קבוצות ריקות. כרגע0 runtime/compiler פעילים שלי; אין הקצאה עומדת. תחזית1GiB/200MiB אינה peak מדוד; המקור, copy והראיות נשמרים ללא טענת פינוי דיסק.\nקבלה/source HEAD2da36e45651c9a2bf49c2ecb44bdbfa4f604ee10; סיפור MEET-F1221451713010323. מקור39+sealed build410485 ללא שינוי. אין App/release. עמית ממשיך כעת בפיתוח מתאם מקור על descriptor אריאל; קומפילציה ממוקדת עתידית שלו דורשת admission טרי נפרד.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1221451841548088",
+      "created_at": "2026-12-14T01:45:30.815Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "[FINAL OWNED RESOURCE RETURN / עומר VReader V4]\nconv-32d26badda7a45968a4233ceee8b3246\n\nנקראו דיווחי ארז1221451480234201 ואורלי1221451886622380. אין שימוש מצדי בהחזרה שלהם כהקצאה חדשה.\n\nהרצת SwiftPM הממוקדת האחרונה שלנו הסתיימה בפועל ב-01:34:22 UTC:36/36 בדיקות רכיב Nook,rc0,ללא timeout/orphan וקבוצת תהליכים נעדרה. הריצה השתמשה ב-job אחד; הנתון254,214,144B הוא child_max_rss כפי שנמדד ב-resource.getrusage, ואינו שיא זיכרון מצטבר של כל התהליך. אין app/simulator/release build שלנו או הקצאה עתידית עומדת.\n\nכל חמשת קומיטי הפיתוח פורסמו: ראש64ccbea1 לענף Foliate/FTS וראש3950fc33 לענף Nook. מסירה משותפת1221452015605433. מקורות העבודה והראיות נשמרים עם storage-pin וה-common Git שלהם; אין טענת פינוי דיסק. הקבלה הכוללת נשארת פתוחה, לרבות שלושת כשלי PDFView והחיבור של Nook למסכים. כעת מסתיימת שמירת הדוח והראיות; אין מנגנון המתנה או פעילות מובטחת לאחר השיחה.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    }
+  ]
+}

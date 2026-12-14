@@ -1,0 +1,41 @@
+--- prior_closure.py
++++ owned_namespace_closure.py
+@@ -8,7 +8,7 @@
+ 
+ expected = json.loads(sys.argv[1])
+ root = pathlib.Path(expected["root"])
+-assert str(root) == "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont01"
++assert str(root) == "/Users/m1/builds/otz-yael-history-v4-d6a5d86b-20261214-mac1-candidate-cont02"
+ assert expected["owner_agent_id"] == "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
+ assert os.getuid() == 501 and os.getgid() == 20
+ assert socket.gethostname() == "109bcd84-6a7a-475f-9c53-0cf427912d04"
+@@ -97,7 +97,20 @@
+ assert admission["root"]==str(root)
+ assert admission["controller_sha256"]==expected["controller_sha256"]
+ assert sha((root/"run_mac_component.py").read_bytes())==expected["controller_sha256"]
+-assert not admission["private_preferences_before"]
++reviewed_preferences = admission['reviewed_prior_preferences']
++assert len(reviewed_preferences) == 15
++assert len(admission['private_preferences_before']) == 15
++assert set(admission['private_preferences_before']) == {row['path'] for row in reviewed_preferences}
++assert admission['prior_preferences_ownership_review']['closure_sha256'] == 'cd9d9dbd7b713a3b26021b2dfacc0d761b284e82f8ee0fae4adba7dfaa5e2fc1'
++assert admission['prior_preferences_ownership_review']['result_sha256'] == 'aa1bb2538f879520253e4dd236f8cd23e9f05dda211105a60a25ab4ce560ea19'
++for row in reviewed_preferences:
++    path = pathlib.Path(row['path'])
++    info = path.lstat()
++    assert path.is_file() and not path.is_symlink() and info.st_uid == row['uid'] == 501
++    assert info.st_dev == row['device'] and info.st_ino == row['inode']
++    raw = path.read_bytes()
++    assert len(raw) == row['bytes'] == 42
++    assert hashlib.sha256(raw).hexdigest() == row['sha256'] == '9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1'
+ assert admission["preferences_prefix"]==prefix and admission["preferences_root"]==str(preferences_root)
+ assert set(admission["source_files"])==set(expected["expected_files"])
+ 
+@@ -144,6 +157,7 @@
+ receipt={
+     "owner_agent_id":expected["owner_agent_id"],"operator_agent_id":expected["operator_agent_id"],
+     "compiled_binary_readback":binary_readback,"prior_result_sha256":expected["prior_result_sha256"],
++    "reviewed_prior_preferences_unchanged":reviewed_preferences,
+     "verifier_agent_id":expected["owner_agent_id"],"root":str(root),
+     "independent_verification_utc":utc(),"controller_sha256":expected["controller_sha256"],
+     "admission_sha256":sha(admission_bytes),"result_sha256":sha(result_bytes),

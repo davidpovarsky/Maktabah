@@ -1,0 +1,26 @@
+--- attempt01/stage_crud_component.py
++++ attempt02/stage_crud_component.py
+@@ -18,7 +18,7 @@
+ assert p['own_new_bytes_budget']==128*2**20 and p['own_aggregate_rss_budget']==512*2**20 and p['whole_seconds_budget']==120
+ assert os.getuid()==501 and os.getgid()==20
+ assert probe(['/bin/hostname']).strip()=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+-root=pathlib.Path('/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt01-mac1')
++root=pathlib.Path('/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt02-mac1')
+ if root.exists(): raise SystemExit('REFUSED_existing_owned_namespace')
+ pressure=int(probe(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']))
+ m=probe(['/usr/bin/memory_pressure','-Q'])
+@@ -73,12 +73,12 @@
+  b=v['content'].encode()
+  assert hashlib.sha256(b).hexdigest()==v['sha256'],k
+  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v['git_blob_sha'],k
+-assert len(p['inputs'])==10 and sum(len(v['content'].encode()) for v in p['inputs'].values())==118540
++assert len(p['inputs'])==10 and sum(len(v['content'].encode()) for v in p['inputs'].values())==118556
+ assert p['inputs']['history_product_baseline']['git_blob_sha']=='46ad77f29292f16ca540f75636ea7c86cbbc2e1a'
+ assert p['inputs']['history_product_candidate']['git_blob_sha']=='2fe70866deb7eb4b7b0334186bcc6849ac990c0d'
+ assert p['inputs']['sqlite']['git_blob_sha']=='ede7b0ba1553ddf7a68791a96dad27c43c91a5cd'
+ assert p['inputs']['pending']['git_blob_sha']=='52f4039c55aac40b8cccb9cf01441cecda1ef3a8'
+-assert p['inputs']['driver']['sha256']=='c7c1ac6bdbc3f20b65021c60fb395e9627f8bf84402109314419822ef2ff2692'
++assert p['inputs']['driver']['sha256']=='70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296'
+ assert p['inputs']['ports']['sha256']=='fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1'
+ suffixes=[]
+ for label in ['baseline','candidate']:
