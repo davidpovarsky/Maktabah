@@ -1,0 +1,82 @@
+--- original/hanlin-controller
++++ candidate/background-query-controller
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+ """Finite original-query comparison and complete-file iOS AppIntents typecheck.
+ 
+-The behavioral component uses exact query bytes and the original failure policy.
+-Storage and framework presentation declarations are explicit ports. The separate
++The behavioral component uses exact six query bodies and original identity codecs.
++Library service, catalog, preferences and presentation declarations are explicit ports. The separate
+ iOS typecheck uses the complete original source and real AppIntents SDK, with
+-only the storage dependency declared by the same boundary. No native UI, actual
++only the library/catalog dependencies declared by the same boundary. No native UI, actual
+ Keychain, shared preferences, provider, signing or network operation is claimed.
+ """
+ import argparse
+@@ -24,7 +24,8 @@
+ args = parser.parse_args()
+ root = args.root.resolve()
+ assert sys.platform == "darwin" and root.parent == Path("/Users/m1/builds")
+-assert root.name.startswith("otz-maya-v5-hanlin-query-7f1757a3-")
++assert root.name.startswith("otz-maya-v5-background-query-7f1757a3-")
++assert subprocess.check_output(["hostname"], text=True, timeout=3).strip() == "1f624907-58ac-4503-b147-02480113b67a"
+ output = root / "results"
+ assert not output.exists()
+ output.mkdir()
+@@ -125,12 +126,15 @@
+     receipt["source_before"] = source_pins()
+     receipt["toolchain"] = subprocess.check_output(["xcrun", "swiftc", "--version"], text=True, stderr=subprocess.STDOUT, timeout=5)
+     cache = output / "ModuleCache"
+-    common = [inputs / "HanlinQueryBoundary.swift", inputs / "HanlinQueryCancellationChecks.swift", inputs / "MaktabahHanlinRequestPolicy.swift"]
++    domain = inputs / "domain"
++    core = [domain / name for name in ("ActionJSON.swift", "ActionRequest.swift", "ActionReferences.swift")]
++    common = [*core, domain / "RuntimeIdentity.swift", domain / "RuntimeBackgroundModels.swift",
++              inputs / "BackgroundQueryBoundary.swift", inputs / "BackgroundQueryCancellationChecks.swift"]
+     for variant in ("baseline", "candidate"):
+         binary = output / (variant + "-checks")
+         step(variant + "-compile", ["/usr/bin/time", "-l", "xcrun", "swiftc", "-j", "1", "-swift-version", "6",
+              "-strict-concurrency=complete", "-parse-as-library", "-module-cache-path", str(cache),
+-             *map(str, common), str(inputs / variant / "OriginalQuery.swift"), "-o", str(binary)], 0, 45)
++             *map(str, common), str(inputs / variant / "OriginalQueries.swift"), "-o", str(binary)], 0, 45)
+         step(variant + "-runtime", ["/usr/bin/time", "-l", str(binary)], 1 if variant == "baseline" else 0, 5)
+         actual = json.loads((output / (variant + "-runtime.stdout")).read_text().splitlines()[0])
+         assert [row["name"] for row in actual] == oracle["names"]
+@@ -138,13 +142,24 @@
+         assert failed == oracle[variant + "_failures"]
+         receipt["comparisons"][variant] = {"passed": len(actual) - len(failed), "failed": len(failed), "cases": actual}
+     sdk = subprocess.check_output(["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"], text=True, timeout=5).strip()
+-    receipt["native_sdk"] = {"path": sdk, "target": "arm64-apple-ios27.0-simulator", "storage": "EXPLICIT_DECLARATION_PORT", "framework": "REAL_APPINTENTS"}
+-    step("ios-appintents-typecheck", ["/usr/bin/time", "-l", "xcrun", "swiftc", "-j", "1", "-swift-version", "6",
+-         "-strict-concurrency=complete", "-parse-as-library", "-typecheck", "-D", "NATIVE_APPINTENTS_TYPECHECK",
+-         "-sdk", sdk, "-target", "arm64-apple-ios27.0-simulator", "-module-cache-path", str(output / "IOSModuleCache"),
+-         str(inputs / "candidate/CompleteOriginal.swift"), str(inputs / "HanlinQueryBoundary.swift"),
+-         str(inputs / "MaktabahHanlinRequestPolicy.swift")], 0, 50)
+-    receipt["status"] = "RED_GREEN_7_TO_16_AND_IOS_TYPECHECK_PASS"
++    receipt["native_sdk"] = {"path": sdk, "target": "arm64-apple-ios27.0-simulator",
++        "library_service": "EXPLICIT_DECLARATION_PORT", "framework": "REAL_APPINTENTS",
++        "core_contracts": "ORIGINAL_COMPLETE_JSON_REQUEST_REFERENCE_FILES_AND_IDENTITY_CODEC"}
++    modules = output / "IOSModules"
++    modules.mkdir()
++    ios = ["/usr/bin/time", "-l", "xcrun", "swiftc", "-j", "1", "-swift-version", "6",
++           "-strict-concurrency=complete", "-parse-as-library", "-sdk", sdk,
++           "-target", "arm64-apple-ios27.0-simulator", "-module-cache-path", str(output / "IOSModuleCache")]
++    step("ios-original-action-contracts", [*ios, "-emit-module", "-module-name", "OtzariaActionCore",
++         "-emit-module-path", str(modules / "OtzariaActionCore.swiftmodule"), *map(str, core)], 0, 45)
++    step("ios-original-background-contracts", [*ios, "-I", str(modules), "-emit-module",
++         "-module-name", "MaktabahBackgroundCore", "-emit-module-path", str(modules / "MaktabahBackgroundCore.swiftmodule"),
++         str(domain / "CompleteIdentity.swift"), str(domain / "IOSBackgroundModels.swift")], 0, 45)
++    step("ios-appintents-typecheck", [*ios, "-I", str(modules), "-typecheck",
++         "-D", "NATIVE_APPINTENTS_TYPECHECK", str(inputs / "candidate/CompleteOriginal.swift"),
++         str(inputs / "BackgroundQueryBoundary.swift")], 0, 50)
++    receipt["status"] = "RED_GREEN_17_TO_30_AND_IOS_TYPECHECK_PASS"
++
+ except BaseException as error:
+     receipt["status"] = "FAILED"
+     receipt["error"] = repr(error)
+@@ -183,4 +198,4 @@
+     print(json.dumps({"status": receipt["status"], "error": receipt.get("error"), "seconds": receipt["seconds"],
+                       "comparisons": {k: {n: v[n] for n in ("passed", "failed")} for k, v in receipt["comparisons"].items()},
+                       "closure": checks, "future_RAM": receipt["future_RAM"], "future_NEW": receipt["future_NEW"]}))
+-sys.exit(0 if receipt["status"] == "RED_GREEN_7_TO_16_AND_IOS_TYPECHECK_PASS" else 1)
++sys.exit(0 if receipt["status"] == "RED_GREEN_17_TO_30_AND_IOS_TYPECHECK_PASS" else 1)

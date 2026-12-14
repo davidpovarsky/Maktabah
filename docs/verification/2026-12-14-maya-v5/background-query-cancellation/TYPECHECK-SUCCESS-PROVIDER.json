@@ -1,0 +1,24 @@
+{
+  "id": "job_730fa6d2eeae",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1797279321.9465353,
+  "started_at": "2026-12-14T20:15:22.002956+00:00",
+  "finished_at": "2026-12-14T20:15:26.689781+00:00",
+  "duration_s": 4.69,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 220,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"started\": \"2026-12-14T20:15:22.061714+00:00\", \"scope\": \"typecheck02 entry02 after original preserved preentry refusal\", \"original_preentry_sha256\": \"06b4a03800dfbdca86a178d045bb62f0e39278143fbfe6154e0a1e0fd9de754a\", \"exit\": 0, \"stdout\": \"{\\\"dispatch\\\": {\\\"pid\\\": 25363, \\\"ppid\\\": 25356, \\\"pgid\\\": 25363, \\\"rss\\\": 1900544, \\\"birth\\\": \\\"Mon Dec 14 21:15:23 2026\\\", \\\"command\\\": \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01\\\", \\\"started\\\": \\\"2026-12-14T20:15:23.757042+00:00\\\", \\\"forecast\\\": {\\\"RAM\\\": 2147483648, \\\"NEW\\\": 536870912}, \\\"whole_seconds\\\": 180}}\\n{\\\"status\\\": \\\"RETURNED\\\", \\\"exit_code\\\": 0, \\\"error\\\": null, \\\"closure_error\\\": null, \\\"seconds\\\": 2.864990459, \\\"physical_process_return\\\": true, \\\"future_RAM\\\": 0, \\\"future_NEW\\\": 0}\\n\", \"stderr\": \"\", \"finished\": \"2026-12-14T20:15:26.677883+00:00\"}"
+}

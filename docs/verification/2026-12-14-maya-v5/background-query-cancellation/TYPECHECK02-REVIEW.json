@@ -1,0 +1,23 @@
+{
+  "inputs": 18,
+  "runtime_inputs_preserved_byte_exact": 16,
+  "new_contract": {
+    "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+    "baseline_commit": "522ac4d0228c6d7c7a513c40ac3581f6301fa4e3",
+    "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+    "bytes": 2353,
+    "whole_source_exact": true
+  },
+  "component_NOT_REPLAYED": {
+    "baseline": 17,
+    "candidate": 30,
+    "case_count": 30
+  },
+  "runner_sha256": "0c8197b55268400f39a1431830c56a23e4f6085d98d21cbf33319da7a585239f",
+  "carrier_sha256": "e04b8514acc7896099606beaa14241f08c3a2824fb8bf5fc11afdec5489d8eb6",
+  "all_original_controller_functions_AST_exact": true,
+  "all_carrier_functions_AST_exact": true,
+  "budgets": "2GiB RAM/512MiB retainedNEW/180s; inner150+30; outer160+20; no threshold/reserve changes",
+  "status": "STAGING_ONLY",
+  "pre_stage_serialization_correction": "Restored exact file-ending newline; no program AST or input/source/oracle changed. Neither serialization executed."
+}

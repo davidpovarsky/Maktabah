@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-14T20:11:47.492560+00:00",
+  "host": "1f624907-58ac-4503-b147-02480113b67a",
+  "route": "original d_povarsky strict SSH fleet-mac1",
+  "available_RAM": 31610959298,
+  "memory_report": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 92%\n",
+  "vm_available_RAM_informational_only": 22744268800,
+  "free_disk": 756173434880,
+  "pressure": 1,
+  "forecast": {
+    "own": {
+      "RAM": 2147483648,
+      "NEW": 536870912
+    },
+    "OS": {
+      "RAM": 3221225472,
+      "NEW": 7516192768
+    },
+    "retained_OTZ": {
+      "RAM": 0,
+      "NEW": 6442450944
+    },
+    "unknown_background": {
+      "RAM": 536870912,
+      "NEW": 8388608
+    },
+    "provider": {
+      "RAM": 134217728,
+      "NEW": 4194304
+    }
+  },
+  "required_RAM": 6039797760,
+  "required_disk": 14508097536,
+  "peers": [],
+  "unknown_compilers": [
+    {
+      "pid": 23258,
+      "ppid": 23256,
+      "pgid": 23256,
+      "rss": 237010944,
+      "birth": "Mon Dec 14 21:11:14 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    },
+    {
+      "pid": 24258,
+      "ppid": 24065,
+      "pgid": 24065,
+      "rss": 148684800,
+      "birth": "Mon Dec 14 21:11:46 2026",
+      "command": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+    },
+    {
+      "pid": 24290,
+      "ppid": 24258,
+      "pgid": 24290,
+      "rss": 11354112,
+      "birth": "Mon Dec 14 21:11:47 2026",
+      "command": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    },
+    {
+      "pid": 24291,
+      "ppid": 24258,
+      "pgid": 24291,
+      "rss": 11354112,
+      "birth": "Mon Dec 14 21:11:47 2026",
+      "command": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    }
+  ],
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   514614.\nPages active:                                 518802.\nPages inactive:                               838543.\nPages speculative:                             35043.\nPages throttled:                                   0.\nPages wired down:                             125015.\nPages purgeable:                               20594.\n\"Translation faults\":                     1740324552.\nPages copy-on-write:                        60110438.\nPages zero filled:                        1328837298.\nPages reactivated:                          14041705.\nPages purged:                                 825768.\nFile-backed pages:                           1199598.\nAnonymous pages:                              192790.\nPages stored in compressor:                    56749.\nPages occupied by compressor:                  18863.\nDecompressions:                              3402754.\nCompressions:                               18227462.\nPageins:                                    25103978.\nPageouts:                                       1185.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+  "original_interesting": [
+    "clang",
+    "clang++",
+    "rclone",
+    "swift-frontend",
+    "swiftc",
+    "tar",
+    "xcodebuild",
+    "zstd"
+  ],
+  "interesting": [
+    "clang",
+    "clang++",
+    "ld",
+    "ld64",
+    "lld",
+    "rclone",
+    "simctl",
+    "swift-build",
+    "swift-frontend",
+    "swift-test",
+    "swiftc",
+    "tar",
+    "xcodebuild",
+    "xctest",
+    "zstd"
+  ],
+  "whole_seconds": 180,
+  "carrier_work_seconds": 160,
+  "carrier_closure_reserve_seconds": 20
+}

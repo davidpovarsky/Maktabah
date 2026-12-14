@@ -1,0 +1,27 @@
+{
+  "original_sha256": "db4516362b98bf2e1c3664cd408122304a81d1b65b2b24772e9ede2ad2c3d057",
+  "candidate_sha256": "109d4d08abf12f2a8bdbb597c8ded28f894f7f336fec8277ce69dbe34b54921d",
+  "change": "Restore original memory_pressure percentage*hw.memsize admission; vm_stat is diagnostic. Original inner vm_stat guard untouched. Add full original SavedResults INTERESTING predicate plus native/linker families, and same-snapshot PPID revalidation during finite phase.",
+  "original_predicate_source": "ec267851d630078895e3fa6529102183ab80cb7e3bf2f0824b6a5b06af4da9d7  coordination/maya-source/run.py",
+  "original_families": [
+    "swiftc",
+    "swift-frontend",
+    "clang",
+    "clang++",
+    "xcodebuild",
+    "rclone",
+    "tar",
+    "zstd"
+  ],
+  "additional_families": [
+    "swift-build",
+    "swift-test",
+    "xctest",
+    "simctl",
+    "ld",
+    "ld64",
+    "lld"
+  ],
+  "budgets_unchanged": "2GiB/512MiB/180s; outer160work+20closure; inner150work+30closure; original OS3GiB/unknown512MiB/provider128MiB/disk13GiB",
+  "status": "NOT_ENTERED"
+}

@@ -1,0 +1,65 @@
+--- carrier109d4d
++++ typecheck-carrier-e04b
+@@ -19,9 +19,9 @@
+ root = Path(sys.argv[1]).resolve()
+ assert root == Path('/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01')
+ assert subprocess.check_output(['hostname'], text=True, timeout=3).strip() == '1f624907-58ac-4503-b147-02480113b67a'
+-controller = root / 'run_background_query.py'
+-assert hashlib.sha256(controller.read_bytes()).hexdigest() == '0565ac3d67ac4f9b7f2539b2e33eb952860f96a43cf42a762c7eef5bdfa8bf62'
+-assert not (root / 'DISPATCH.json').exists() and not (root / 'results').exists()
++controller = root / 'run_background_typecheck.py'
++assert hashlib.sha256(controller.read_bytes()).hexdigest() == '0c8197b55268400f39a1431830c56a23e4f6085d98d21cbf33319da7a585239f'
++assert not (root / 'TYPECHECK02-DISPATCH.json').exists() and not (root / 'typecheck02').exists()
+ GiB, MiB = 1024**3, 1024**2
+ 
+ def now():
+@@ -56,6 +56,14 @@
+     peer_controller = profile.parent / 'run_bft.py'
+     assert hashlib.sha256(peer_controller.read_bytes()).hexdigest() == '6ff76cc50a1c1bf3974092d941b21a1299caaa0ffba51714e2c0f0297584d526'
+     peers.append(dict(anchor=gsd, RAM=6*GiB, NEW=6*GiB, profile=str(profile), descendants=descendants(initial, {gsd['pid']})))
++# Omer's source-backed, finite native01 allocation is distinct from closed BFT04.
++omer = next((r for r in initial if r['pid'] == 22635 and r['birth'] == 'Mon Dec 14 21:07:58 2026'), None)
++if omer:
++    profile = Path('/Users/m1/builds/vreader-omer-v5-epub-anchor-7f1757a3/epub-preimage-native01-profile.json')
++    assert hashlib.sha256(profile.read_bytes()).hexdigest() == 'e71628b9fb0bf583c73b9ae257092a3e5f90b7704fb2c40decfd907911209de9'
++    peer_controller = profile.parent / 'run-epub-preimage-native01.py'
++    assert hashlib.sha256(peer_controller.read_bytes()).hexdigest() == 'f4e433cff4c14199ce3995d0fc41045ca3e59a790a0bbfa3002fdec07fab441c'
++    peers.append(dict(anchor=omer, RAM=4*GiB, NEW=2*GiB, profile=str(profile), descendants=descendants(initial, {omer['pid']})))
+ joined = {r['pid'] for peer in peers for r in peer['descendants']}
+ original_interesting = {'swiftc', 'swift-frontend', 'clang', 'clang++', 'xcodebuild', 'rclone', 'tar', 'zstd'}
+ interesting = original_interesting | {'swift-build', 'swift-test', 'xctest', 'simctl', 'ld', 'ld64', 'lld'}
+@@ -75,7 +83,7 @@
+ required_ram = sum(x['RAM'] for x in forecast.values()) + sum(x['RAM'] for x in peers)
+ required_disk = sum(x['NEW'] for x in forecast.values()) + sum(x['NEW'] for x in peers)
+ admission = dict(at=now(), host='1f624907-58ac-4503-b147-02480113b67a', route='original d_povarsky strict SSH fleet-mac1', available_RAM=available, memory_report=memory_report, vm_available_RAM_informational_only=vm_available, free_disk=free_disk, pressure=pressure, forecast=forecast, required_RAM=required_ram, required_disk=required_disk, peers=peers, unknown_compilers=unknown, vm_stat=vm, original_interesting=sorted(original_interesting), interesting=sorted(interesting), whole_seconds=180, carrier_work_seconds=160, carrier_closure_reserve_seconds=20)
+-(root/'ADMISSION.json').write_text(json.dumps(admission,indent=2)+'\n')
++(root/'TYPECHECK02-ADMISSION.json').write_text(json.dumps(admission,indent=2)+'\n')
+ assert not unknown, 'unqualified live compiler/runtime peer'
+ assert available >= required_ram and free_disk >= required_disk and pressure == 1, 'fresh cofit refusal'
+ 
+@@ -94,14 +102,14 @@
+     return selected
+ 
+ try:
+-    with (root/'controller.stdout').open('wb') as out, (root/'controller.stderr').open('wb') as err:
++    with (root/'typecheck02-controller.stdout').open('wb') as out, (root/'typecheck02-controller.stderr').open('wb') as err:
+         child = subprocess.Popen(['python3',str(controller),'--root',str(root)],stdout=out,stderr=err,start_new_session=True,cwd=root)
+         current = census()
+         matching = own(current)
+         identity = next((r for r in matching if r['pid'] == child.pid),None)
+         assert identity is not None, 'controller identity missing'
+         dispatch = dict(identity, root=str(root), started=record['started'], forecast=forecast['own'], whole_seconds=180)
+-        (root/'DISPATCH.json').write_text(json.dumps(dispatch,indent=2)+'\n')
++        (root/'TYPECHECK02-DISPATCH.json').write_text(json.dumps(dispatch,indent=2)+'\n')
+         print(json.dumps({'dispatch':dispatch}),flush=True)
+         while child.poll() is None:
+             assert time.monotonic()-started < 160, 'outer finite watchdog'
+@@ -165,6 +173,7 @@
+     record['finished']=now()
+     if record['seconds']>=180:
+         record['status']='FAILED'
+-    (root/'PHYSICAL-RETURN.json').write_text(json.dumps(record,indent=2)+'\n')
++    (root/'TYPECHECK02-PHYSICAL-RETURN.json').write_text(json.dumps(record,indent=2)+'\n')
+     print(json.dumps({k:record.get(k) for k in ['status','exit_code','error','closure_error','seconds','physical_process_return','future_RAM','future_NEW']}),flush=True)
+ sys.exit(0 if record['status']=='RETURNED' else 1)
++

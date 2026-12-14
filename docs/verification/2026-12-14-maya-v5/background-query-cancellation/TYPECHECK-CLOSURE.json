@@ -1,0 +1,186 @@
+{
+  "at": "2026-12-14T20:16:59.468126+00:00",
+  "root": "/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01",
+  "observations": [
+    {
+      "at": "2026-12-14T20:16:59.218105+00:00",
+      "matching_identities": [],
+      "remaining_groups": [],
+      "carrier_pid_present": []
+    },
+    {
+      "at": "2026-12-14T20:16:59.464003+00:00",
+      "matching_identities": [],
+      "remaining_groups": [],
+      "carrier_pid_present": []
+    }
+  ],
+  "known_identities": {
+    "25372": "Mon Dec 14 21:15:23 2026",
+    "25374": "Mon Dec 14 21:15:23 2026",
+    "25377": "Mon Dec 14 21:15:23 2026",
+    "25390": "Mon Dec 14 21:15:24 2026",
+    "25396": "Mon Dec 14 21:15:24 2026",
+    "25405": "Mon Dec 14 21:15:25 2026",
+    "25407": "Mon Dec 14 21:15:25 2026",
+    "25412": "Mon Dec 14 21:15:25 2026",
+    "25421": "Mon Dec 14 21:15:25 2026",
+    "25423": "Mon Dec 14 21:15:25 2026",
+    "25426": "Mon Dec 14 21:15:25 2026",
+    "25363": "Mon Dec 14 21:15:23 2026",
+    "25400": "Mon Dec 14 21:15:25 2026",
+    "25417": "Mon Dec 14 21:15:25 2026",
+    "25434": "Mon Dec 14 21:15:25 2026"
+  },
+  "known_groups": [
+    25363,
+    25372,
+    25377,
+    25390,
+    25405,
+    25421,
+    25426,
+    25434
+  ],
+  "source_pins": {
+    "inputs/BackgroundQueryBoundary.swift": {
+      "bytes": 5901,
+      "sha256": "f866c0fadf83a68ad56a8ecc81bd5d3e1f3ae3bb86dae3808c70f32ba92b3a9c"
+    },
+    "inputs/BackgroundQueryCancellationChecks.swift": {
+      "bytes": 9501,
+      "sha256": "711aa11ae077bc6dfdb66976195a83cb223d4d2de40eae56e60db14b84cc44b9"
+    },
+    "inputs/CAPTURE.json": {
+      "bytes": 2492,
+      "sha256": "5ff9520b5f656e820fe6728b0988b10cdfbf1e271af9019897a1394a53915332"
+    },
+    "inputs/ORACLE.json": {
+      "bytes": 2325,
+      "sha256": "9eae234b7ed8a27f6e167a002fa331e54f76c30d0e89e9e085eb0749678ed865"
+    },
+    "inputs/baseline/CompleteOriginal.swift": {
+      "bytes": 7997,
+      "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+    },
+    "inputs/baseline/OriginalQueries.swift": {
+      "bytes": 2646,
+      "sha256": "959f5210eadf673aadeb400e076cb8973fa2314f17781a8a6ab6369d19c28029"
+    },
+    "inputs/candidate/CompleteOriginal.swift": {
+      "bytes": 8912,
+      "sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94"
+    },
+    "inputs/candidate/OriginalQueries.swift": {
+      "bytes": 3561,
+      "sha256": "8e09c9ce240874b00763db7b80b83a734a84d2199c6b7bf09e492005f427b218"
+    },
+    "inputs/domain/ActionJSON.swift": {
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+    },
+    "inputs/domain/ActionReferences.swift": {
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+    },
+    "inputs/domain/ActionRequest.swift": {
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+    },
+    "inputs/domain/CompleteIdentity.swift": {
+      "bytes": 3894,
+      "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a"
+    },
+    "inputs/domain/IOSBackgroundModels.swift": {
+      "bytes": 504,
+      "sha256": "dd4a3e0543af6339cd5a0f9fafe87306f03cbbf8bed1973f1d85fd0050b19d4e"
+    },
+    "inputs/domain/OriginalBackgroundActionSession.swift": {
+      "bytes": 8334,
+      "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5"
+    },
+    "inputs/domain/RuntimeBackgroundModels.swift": {
+      "bytes": 479,
+      "sha256": "8177fff68732f00e9411c8aeebe1a175c06806719ccad8c1f65683c8397e2096"
+    },
+    "inputs/domain/RuntimeIdentity.swift": {
+      "bytes": 3869,
+      "sha256": "756076e91f6dcec732559ec001c792434543f46c63e5f5b653a270a00493dfc8"
+    },
+    "typecheck02-inputs/BackgroundQueryBoundary.swift": {
+      "bytes": 5901,
+      "sha256": "f866c0fadf83a68ad56a8ecc81bd5d3e1f3ae3bb86dae3808c70f32ba92b3a9c"
+    },
+    "typecheck02-inputs/BackgroundQueryCancellationChecks.swift": {
+      "bytes": 9501,
+      "sha256": "711aa11ae077bc6dfdb66976195a83cb223d4d2de40eae56e60db14b84cc44b9"
+    },
+    "typecheck02-inputs/CAPTURE.json": {
+      "bytes": 2492,
+      "sha256": "5ff9520b5f656e820fe6728b0988b10cdfbf1e271af9019897a1394a53915332"
+    },
+    "typecheck02-inputs/ORACLE.json": {
+      "bytes": 2325,
+      "sha256": "9eae234b7ed8a27f6e167a002fa331e54f76c30d0e89e9e085eb0749678ed865"
+    },
+    "typecheck02-inputs/TYPECHECK-CAPTURE.json": {
+      "bytes": 843,
+      "sha256": "6767bd803329a5bf45d344721bc887d5e4a41cdc2a2dcd46f84dd0d53ce6ab38"
+    },
+    "typecheck02-inputs/baseline/CompleteOriginal.swift": {
+      "bytes": 7997,
+      "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+    },
+    "typecheck02-inputs/baseline/OriginalQueries.swift": {
+      "bytes": 2646,
+      "sha256": "959f5210eadf673aadeb400e076cb8973fa2314f17781a8a6ab6369d19c28029"
+    },
+    "typecheck02-inputs/candidate/CompleteOriginal.swift": {
+      "bytes": 8912,
+      "sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94"
+    },
+    "typecheck02-inputs/candidate/OriginalQueries.swift": {
+      "bytes": 3561,
+      "sha256": "8e09c9ce240874b00763db7b80b83a734a84d2199c6b7bf09e492005f427b218"
+    },
+    "typecheck02-inputs/domain/ActionJSON.swift": {
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+    },
+    "typecheck02-inputs/domain/ActionReferences.swift": {
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+    },
+    "typecheck02-inputs/domain/ActionRequest.swift": {
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+    },
+    "typecheck02-inputs/domain/ActionSearch.swift": {
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a"
+    },
+    "typecheck02-inputs/domain/CompleteIdentity.swift": {
+      "bytes": 3894,
+      "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a"
+    },
+    "typecheck02-inputs/domain/IOSBackgroundModels.swift": {
+      "bytes": 504,
+      "sha256": "dd4a3e0543af6339cd5a0f9fafe87306f03cbbf8bed1973f1d85fd0050b19d4e"
+    },
+    "typecheck02-inputs/domain/OriginalBackgroundActionSession.swift": {
+      "bytes": 8334,
+      "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5"
+    },
+    "typecheck02-inputs/domain/RuntimeBackgroundModels.swift": {
+      "bytes": 479,
+      "sha256": "8177fff68732f00e9411c8aeebe1a175c06806719ccad8c1f65683c8397e2096"
+    },
+    "typecheck02-inputs/domain/RuntimeIdentity.swift": {
+      "bytes": 3869,
+      "sha256": "756076e91f6dcec732559ec001c792434543f46c63e5f5b653a270a00493dfc8"
+    }
+  },
+  "physical_process_return": true,
+  "future_RAM": 0,
+  "future_NEW": 0
+}
