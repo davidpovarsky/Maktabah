@@ -35,3 +35,7 @@ OS 2.5 GiB RAM/7 GiB disk, oldOTZ 6 GiB disk, UNKNOWN 512 MiB RAM/8 MiB disk and
 First obtain an authentic source/queue/remaining-budget record for the current foreign scope, or its real terminal and physical closure. Then prepare and independently review the finite diagnostic custody adapter, preserving ownership by PID/birth, accounting for retained descendants, terminal receipt space and the whole deadline. Check a fresh complete host join once before any dispatch. A denial or failed fit is retained as such; it does not authorize a new model, another host context, permission changes or an automatic retry.
 
 If those prerequisites remain unavailable, keep this proposal prepared and continue independent product work. The open acceptance boundary stays Actions5 startup/runtime diagnosis, not an asserted installer product defect. No app, native UI, physical device, signing or TestFlight result is added.
+
+## Later owner routing lead
+
+Fleet story [1221452375991473](https://app.asana.com/0/0/1221440469347633/f), created at 2026-12-14 01:57:39 UTC, identifies the current Mac2 turbo offload provider as `task-9641`. This is a concrete owner routing lead for obtaining the original source/queue and remaining resource forecast. The comment does not supply that forecast or prove the association between the provider record and the observed PID/group. It is not an entry grant, a physical closure or a reason to reuse the earlier allowance. No new diagnostic was dispatched after reading it.
