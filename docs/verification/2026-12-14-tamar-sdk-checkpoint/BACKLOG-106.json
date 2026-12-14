@@ -1,6 +1,6 @@
 {
   "schema": "OTZ-V4-TAMAR-BACKLOG-106/1",
-  "recorded_at_utc": "2026-12-14T01:20:49.451765+00:00",
+  "recorded_at_utc": "2026-12-14T02:28:35.304495+00:00",
   "parent_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
   "agent_id": "agent-090dfdb5118444ab8b7e447ffb7eee7d",
   "scope": "106 original task/handoff/dependency records; not106 newly discovered code defects",
@@ -32,7 +32,7 @@
     "none_for_this_bounded_record": 2,
     "external_service_or_delivery_contract": 1,
     "external_service_contract": 1,
-    "acceptance_and_external_wire_contract": 2,
+    "acceptance_and_live_host_integration": 2,
     "source_review_and_acceptance": 1
   },
   "new_acceptance_this_run": {
@@ -90,16 +90,17 @@
       "url": "https://app.asana.com/1/1219597879016953/task/1220542467495722",
       "current_read_source": "direct_task_read_this_run",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "HANLIN_SETTINGS_SOURCE_PARSE_ONLY",
-      "current_evidence_sha": "84fa76fe64e7446f57fb56c2c261183282813d63",
-      "current_evidence_sha_kind": "source_or_evidence_commit",
-      "retained_original_evidence_scope": "84fa four-file Apple syntax parse only; Codex intake/typecheck/build/native still pending. Guide6/VoiceOver and AppIntents remain independently scoped.",
+      "current_evidence_status": "HANLIN_SETTINGS_SOURCE_ADOPTED_APP_ACCEPTANCE_OPEN",
+      "current_evidence_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "current_evidence_sha_kind": "coordinated_consumer_source_adoption_commit",
+      "retained_original_evidence_scope": "Original84fa four-file Apple syntax parse retained. Its exact source is now adopted in PR138/93639f34; app typecheck/build and original Settings/Guide6/VoiceOver/AppIntents acceptance remain separate.",
       "latest_direct_comment_id": "1221443158760320",
-      "concrete_remaining_gate": "Qualify actual application typecheck/build and native original settings behavior. Existing four-file Apple parse is retained. V4 authorizes source intake immediately; Codex owns coordinated app/release execution.",
+      "concrete_remaining_gate": "Qualify the current application typecheck/build and original same-scene settings behavior. Source intake84fa is complete in93639f34; do not repeat it or its accepted four-file parse. Codex owns coordinated app/release execution.",
       "dependency_type": "acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "evidence_update_recorded_at_utc": "2026-12-14T02:28:35.304495+00:00"
     },
     {
       "source_task_id": "1220542361135050",
@@ -759,18 +760,21 @@
       "current_modified_at": "2026-12-09T14:02:09.295Z",
       "current_completed": false,
       "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210944604",
-      "current_read_source": "shared_current_project_inventory_141",
+      "current_read_source": "direct_task_read_this_run_with_original_story1221188925566605",
       "prior_classification": "requires_acceptance",
-      "current_evidence_status": "CURRENT_ORIGINAL_MANAGER_CACHE_GAP_CONFIRMED_REPAIR_ASSIGNED",
-      "current_evidence_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
-      "current_evidence_sha_kind": "current_source_base_commit_with_confirmed_gap",
-      "retained_original_evidence_scope": "Historic source allocation is not proof of current bug or ownership transfer.",
+      "current_evidence_status": "SAVED_RESULTS_SOURCE_REVIEWED_PREPARED_PACKET_APPLE_NOT_RUN",
+      "current_evidence_sha": "9a5c570d4166b8913bb21cafca6baf3c81a39d3d",
+      "current_evidence_sha_kind": "product_source_commit_with_frozen_prepared_component_packet",
+      "retained_original_evidence_scope": "Historical preparation claim and original source receipts preserved. New source9a5c570d changes only ResultsViewManager (15+/6-); parent reviewed product and Controls24+qualifications4. No Apple execution or broader SYS-R5 completion.",
       "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "Repair ResultsViewManager search caches after tree changes using the last applied query; preserve300ms debounce, pending-query timing, reload-only UI and reset/cancel. Source and focused baseline/candidate controls are assigned to Tamar. PR139 is Zayit and does not contain this fix.",
+      "concrete_remaining_gate": "Complete corrected controller source review and a fresh full300s resource join, then execute the frozen AppKit pair once (baseline8PASS/16FAIL, candidate24PASS, qualification4 each). Product/controls/oracle remain exact. The current publication is APPLE_NOT_RUN; original broader background/store/editor/system acceptance remains open.",
       "dependency_type": "acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "evidence_story_id": "1221188925566605",
+      "current_evidence_url": "https://github.com/davidpovarsky/Maktabah/pull/146",
+      "evidence_update_recorded_at_utc": "2026-12-14T02:28:35.304495+00:00"
     },
     {
       "source_task_id": "1220994970590239",
@@ -1122,16 +1126,17 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221075584014072",
       "current_read_source": "direct_task_read_this_run",
       "prior_classification": "requires_acceptance",
-      "current_evidence_status": "ORIGINAL_SCOPE_RETAINED_NO_NEW_ACCEPTANCE",
-      "current_evidence_sha": null,
-      "current_evidence_sha_kind": null,
-      "retained_original_evidence_scope": "Sharedstrip/settings nativecomponents exist; fourhost realvisual scope not accepted.",
+      "current_evidence_status": "OTZ_SETTINGS_SOURCE_ADOPTED_FOUR_HOST_UI_OPEN",
+      "current_evidence_sha": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "current_evidence_sha_kind": "bounded_otzaria_consumer_source_adoption_commit",
+      "retained_original_evidence_scope": "Original shared-strip/settings source retained. Otzaria84fa is adopted in93639f34; this is not four-host real-visual acceptance.",
       "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "After existing Eitan/Codex intake of84fa, accept same-scene original settings, permissions/revoke, ReduceMotion/RTL/VoiceOver. Do not rerun the qualified four-file syntax parse.",
+      "concrete_remaining_gate": "Source intake84fa is complete for Otzaria at93639f34. Qualify the original same-scene settings, permissions/revoke, ReduceMotion/RTL/VoiceOver and each original host scope; do not infer four-host acceptance from this bounded intake.",
       "dependency_type": "acceptance",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "evidence_update_recorded_at_utc": "2026-12-14T02:28:35.304495+00:00"
     },
     {
       "source_task_id": "1221075720926996",
@@ -1369,16 +1374,18 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442247627692",
       "current_read_source": "shared_current_project_inventory_141",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "COMMUNICATION_HOST_INTEGRATION_OPEN",
-      "current_evidence_sha": null,
-      "current_evidence_sha_kind": null,
-      "retained_original_evidence_scope": "PR130 historicaldraftdivergent; PR137 source/native↔web components accepted scoped; fullapp/physical/live/UD not accepted.",
+      "current_evidence_status": "DESCRIPTOR_AND_ORIGINAL_SDK_ADAPTER_DELIVERED_APP_NATIVE_OPEN",
+      "current_evidence_sha": "30fb10d1532f962a766b2ae496d9b627cab55356",
+      "current_evidence_sha_kind": "consumer_descriptor_and_exact_original_adapter_delivery_commit",
+      "retained_original_evidence_scope": "Original PR137 native/web component receipts retained. New PR143 source preserves the original fda28f12 adapter byte-exact with17postimages/8pins. Descriptor18/12+TS18 and producer adapter3/3 remain distinct; full application/live/native/UD acceptance remains open.",
       "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "Qualify original Reader/Share witness, then original CommunicationKit app/native integration and Orly's namespace/framing decision. Consumer source work is authorized; no prior Ariel/Maya owner handoff is required.",
-      "dependency_type": "acceptance_and_external_wire_contract",
+      "concrete_remaining_gate": "Qualify the current Reader/Share witness and original CommunicationKit app/native host integration. Orly namespace/framing and original source adapter are delivered at30fb10d1; they do not grant selection, availability, permission or navigation authority. No SDK repin or full-app acceptance is inferred.",
+      "dependency_type": "acceptance_and_live_host_integration",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "current_evidence_url": "https://github.com/davidpovarsky/Maktabah/pull/143",
+      "evidence_update_recorded_at_utc": "2026-12-14T02:28:35.304495+00:00"
     },
     {
       "source_task_id": "1221442080223323",
@@ -2034,16 +2041,18 @@
       "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442159062056",
       "current_read_source": "shared_current_project_inventory_141",
       "prior_classification": "depends_on_other_owner",
-      "current_evidence_status": "READER_SHARE_SOURCE_ACCEPTANCE_OPEN",
-      "current_evidence_sha": null,
-      "current_evidence_sha_kind": null,
-      "retained_original_evidence_scope": "Published Snapshot36/Capture25 component PASS remains publication-only/selection=nil. Reut solely writes current view/share witness; manager hunk accepted on currente8e0. Actual new witness/native acceptance still pending.",
+      "current_evidence_status": "NAMESPACE_DESCRIPTOR_AND_ORIGINAL_ADAPTER_DELIVERED_LIVE_HOST_OPEN",
+      "current_evidence_sha": "30fb10d1532f962a766b2ae496d9b627cab55356",
+      "current_evidence_sha_kind": "consumer_descriptor_and_exact_original_adapter_delivery_commit",
+      "retained_original_evidence_scope": "Snapshot36/Capture25 and original Share witnesses remain independently scoped. PR143 delivers the namespace descriptor and original fda28f12 adapter together. Descriptor Apple18vectors/12identity plus TS18 passed; producer adapter3/3 is a separate original receipt, not a replay or aggregate resource qualification.",
       "latest_direct_comment_id": null,
-      "concrete_remaining_gate": "Run original Share55 against its exact original source cohort and qualify original reader/view source. Orly's namespace/framing contract remains a distinct prerequisite for exporter/wire integration. The former Reut/Maya writer wait is superseded by V4.",
-      "dependency_type": "acceptance_and_external_wire_contract",
+      "concrete_remaining_gate": "Qualify frozen original Share55 separately, then connect and accept the real reader/view/capture to original CommunicationKit source/anchor flow. Source namespace/framing and original adapter delivery are complete in PR143/30fb10d1. Actual selection/currentness/rights/navigation and live-host authority must be revalidated; no former writer ownership wait remains.",
+      "dependency_type": "acceptance_and_live_host_integration",
       "prior_ariel_maya_ownership_wait_superseded": true,
       "current_otzaria_development_authority": "Ariel DEVELOPMENT-ONLY-V4; delegated Tamar AI/editors/SDK scope",
-      "task_closed_by_this_run": false
+      "task_closed_by_this_run": false,
+      "current_evidence_url": "https://github.com/davidpovarsky/Maktabah/pull/143",
+      "evidence_update_recorded_at_utc": "2026-12-14T02:28:35.304495+00:00"
     },
     {
       "source_task_id": "1221442247657454",
@@ -2073,11 +2082,26 @@
     "status": "ORIGINAL_CANONICAL_SDK_BRIDGE_CONTRACT_AND_HOST_ROUNDTRIP_PENDING",
     "remaining_gate": "Original stages01–06 and canonical qualified SDK descriptor/request/result/cancel/same-run contract, then original app-owned host adapter and real native roundtrip/security/unsupported acceptance. No parallel registry/renderer/dispatcher or credential form."
   },
-  "revision": 2,
+  "revision": 3,
   "original44_prepared_snapshot": {
     "head": "8be7753f3f3d5f163853d092c4cf9e0ca919944b",
     "tree": "065a97ae32de1a3f62d8bcc4134f91585446b73a",
     "controller_sha256": "93f39fc4fc417a19272d836837a88d39ead06e4c6b1e4ec9b932c4c4b8204b7a",
     "executed": false
+  },
+  "revision3_delta": {
+    "source_task_ids": [
+      "1220542467495722",
+      "1221075584014072",
+      "1221006210944604",
+      "1221442159062056",
+      "1221442247627692"
+    ],
+    "count": 5,
+    "all_other101_rows_unchanged": true,
+    "previous_document_sha256": "0b6e749411f5d464a147452565ef91fe479d4ee3c140a3434e61ea0d276adaaa",
+    "source_recovery_106_not_repeated": true,
+    "broad_tasks_closed": 0,
+    "scope": "Only verified Settings intake, descriptor+original adapter delivery and Saved Results prepared source facts."
   }
 }
