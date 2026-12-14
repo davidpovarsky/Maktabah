@@ -1,0 +1,36 @@
+{
+  "observed_head": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+  "scope": "Pinned source identity read; not a new runtime or fresh all-task acceptance",
+  "files": [
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "git_blob": "b1c1b4a1c0b7d5ad24cf3425142e4f76afcd1a56",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90",
+      "bytes": 6004
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "git_blob": "3c0da17d1b09adac827b35859940fcfbdc575b77",
+      "sha256": "85620f580f9370645008a1d495c9bcd0cfe43a7f21070c0809f3420e47fc4a35",
+      "bytes": 37388
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
+      "git_blob": "8a7271516e6121110798609e635c27342a193516",
+      "sha256": "64d27d83e8ccd0b52a49489c141b7b25c5260910e2040132ffa5dd9c514cc6ff",
+      "bytes": 3752
+    },
+    {
+      "path": "Source/Core/Database/BookConnection.swift",
+      "git_blob": "4cea3c986f76766709e3e81ba92eb736b800a984",
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "bytes": 19327
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "git_blob": "53f9eec23168594a6f3a066cee4f79abe496c407",
+      "sha256": "5612428ebfb757e37382d582c48fb519a5c83de8480a3a78795bb7f1efa085d8",
+      "bytes": 6408
+    }
+  ]
+}

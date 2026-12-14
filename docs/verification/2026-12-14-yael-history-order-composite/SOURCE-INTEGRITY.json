@@ -1,0 +1,18 @@
+{
+  "kind": "read_only_source_and_preparation_integrity",
+  "at_utc": "2026-12-14T02:36:45.929821+00:00",
+  "review_sha256": "356621bc31aba9a7eb60e9411c6f57405a96dca1ecbdb20f299eb8913cc1a2f6",
+  "product_postimages_match_review": true,
+  "original_crud9_prefix_bytes": 10673,
+  "original_crud9_prefix_byte_exact": true,
+  "planned_history_inputs_exact": 8,
+  "share_original_pins_exact": 35,
+  "share_complete_payload_inputs_exact": 41,
+  "share_payload_input_bytes": 531947,
+  "share_entry_deadline_expired": true,
+  "python_sources_parse": true,
+  "apple_parse": "NOT_RUN",
+  "apple_compile": "NOT_RUN",
+  "apple_runtime": "NOT_RUN",
+  "mac_jobs_dispatched": []
+}

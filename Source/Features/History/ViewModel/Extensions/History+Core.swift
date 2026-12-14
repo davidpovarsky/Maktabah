@@ -117,10 +117,7 @@ extension HistoryViewModel {
 
         DispatchQueue.global(qos: .background).async {
             do {
-                try HistoryDatabaseManager.shared.transaction {
-                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)
-                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)
-                }
+                try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds, replacingHistoryOrder: order)
                 DispatchQueue.main.async {
                     self.loadBooksData()
                     if let ckId {
