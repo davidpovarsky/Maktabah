@@ -1,0 +1,44 @@
+{
+  "createdAt": "2026-12-14T17:04:33.929878+00:00",
+  "productSourceCommit": "d3a3534e4161670863ab698b2d488243952fcd9c",
+  "retainedBase": "d0d10e0540553f015df0c5fbdfebebec979d992e",
+  "integrationCommits": [
+    "d3a3534e4161670863ab698b2d488243952fcd9c Fix shared notes draft and source lifetime races",
+    "119c8b9c92910e0356e431061e663b0b2e99139b Integrate original Firefox diagnostics and preserved acceptance for Meetings V5",
+    "9215c3720f2992d26226718f33e7f5b926c7a621 Integrate V4 native canonical reader fixes for Meetings V5",
+    "5a877b41fde9a83f1c7d72a717c63475943024b8 Integrate V4 web reader and chat fixes for Meetings V5"
+  ],
+  "identicalCohorts": [
+    {
+      "name": "native-core",
+      "sourceCommit": "b4e88b876e400cd77da295cce345376fc5b15ad0",
+      "path": "Vendor/iTorahCommunicationKit",
+      "originalGitObject": "3b0e5b5e18c2e55f44bb312871a2a0f76f669e74",
+      "currentGitObject": "3b0e5b5e18c2e55f44bb312871a2a0f76f669e74",
+      "identical": true,
+      "evidenceReuse": "original scope retained; no new execution claimed"
+    },
+    {
+      "name": "chat-panel",
+      "sourceCommit": "4aed19114e37e4de39509e6df619affa425cff04",
+      "path": "Meetings/packages/chat/ChatPanel.tsx",
+      "originalGitObject": "635d252256c0a22676b08f8805584f57236ed1b0",
+      "currentGitObject": "635d252256c0a22676b08f8805584f57236ed1b0",
+      "identical": true,
+      "evidenceReuse": "original scope retained; no new execution claimed"
+    },
+    {
+      "name": "firefox-driver",
+      "sourceCommit": "2da36e45651c9a2bf49c2ecb44bdbfa4f604ee10",
+      "path": "Meetings/tests/e2e/study-sync-firefox-v4.mjs",
+      "originalGitObject": "e33daad163e89909535ce4aec4c5d247acae5bce",
+      "currentGitObject": "e33daad163e89909535ce4aec4c5d247acae5bce",
+      "identical": true,
+      "evidenceReuse": "original scope retained; no new execution claimed"
+    }
+  ],
+  "newChangedProductPath": "Meetings/apps/meetings/components/SourceReader.tsx",
+  "newEvidence": "Meetings/docs/evidence/ui/notes-lifecycle-v5",
+  "newNativeAppAcceptanceClaimed": false,
+  "originalWriterBackendUnchanged": true
+}

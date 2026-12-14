@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "run": "firefox-current-source-v5-20261214T170327Z-ba6995",
+  "startedAtUTC": "2026-12-14T17:03:27.911507+00:00",
+  "executeRequested": true,
+  "rtcMDNSEnabled": true,
+  "rtcInterfaceRequested": "ens4",
+  "rtcDebugLogging": false,
+  "networkIsolationClaimed": false,
+  "publicInternetAcceptanceClaimed": false,
+  "status": "PASS",
+  "roomCreated": true,
+  "issuerInvoked": true,
+  "publicDeployment": false,
+  "newBuild": true,
+  "ownedProcesses": [
+    {
+      "pid": 1885450,
+      "start": "15715796",
+      "state": "R",
+      "parent": 1885357,
+      "group": 1885450,
+      "name": "livekit",
+      "commandSHA256": "a125a76d1677f9c7453e0e8f14ff4e2efba5ed6480a063341cb5b69bf52e40c7",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1885451,
+      "start": "15715796",
+      "state": "R",
+      "parent": 1885357,
+      "group": 1885451,
+      "name": "tls",
+      "commandSHA256": "9ed3d42a0cf63aa87863693fda9dd8dfaea7c3659669571abf2faa64087c8e38",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1885452,
+      "start": "15715796",
+      "state": "R",
+      "parent": 1885357,
+      "group": 1885452,
+      "name": "broker",
+      "commandSHA256": "591da8d320429364c7b9a64a26bdbc786c839d15203fa048ea0bdde4f3acd2a2",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1885455,
+      "start": "15715796",
+      "state": "R",
+      "parent": 1885357,
+      "group": 1885455,
+      "name": "web",
+      "commandSHA256": "481434fd54fac4a207739eadedf5e5444b4a3a3aa02d7f32d282b731fb322273",
+      "commandBoundAfterReadiness": true
+    },
+    {
+      "pid": 1885482,
+      "start": "15715924",
+      "state": "R",
+      "parent": 1885357,
+      "group": 1885482,
+      "name": "driver"
+    }
+  ],
+  "cleanupSignals": [
+    {
+      "pid": 1885450,
+      "start": "15715796",
+      "signal": 19
+    },
+    {
+      "pid": 1885451,
+      "start": "15715796",
+      "signal": 19
+    },
+    {
+      "pid": 1885452,
+      "start": "15715796",
+      "signal": 19
+    },
+    {
+      "pid": 1885455,
+      "start": "15715796",
+      "signal": 19
+    },
+    {
+      "pid": 1885455,
+      "start": "15715796",
+      "signal": 15
+    },
+    {
+      "pid": 1885455,
+      "start": "15715796",
+      "signal": 18
+    },
+    {
+      "pid": 1885452,
+      "start": "15715796",
+      "signal": 15
+    },
+    {
+      "pid": 1885452,
+      "start": "15715796",
+      "signal": 18
+    },
+    {
+      "pid": 1885451,
+      "start": "15715796",
+      "signal": 15
+    },
+    {
+      "pid": 1885451,
+      "start": "15715796",
+      "signal": 18
+    },
+    {
+      "pid": 1885450,
+      "start": "15715796",
+      "signal": 15
+    },
+    {
+      "pid": 1885450,
+      "start": "15715796",
+      "signal": 18
+    }
+  ],
+  "sourceRoot": "/mnt/development/projects/meetings-aviv-v5-0357ceb2/Meetings",
+  "candidate": "/mnt/development/projects/meetings-aviv-v5-0357ceb2/Meetings/.runtime/candidates/meetings-v5-1881239",
+  "sealedBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "Rmui-eoWrysAqOc1KCZhh",
+    "manifestSHA256": "e95b6816dbf917fa68d271150a29b7abfd0ddb14fd74396e4f02cc2f1b3405cc",
+    "payloadInventorySHA256": "63bc4e957f59abd99cc472b64a79a1de18b847d113ba4d6d6f92ee77882da9d0",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90794818
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "buildBinding": {
+    "path": "/mnt/development/projects/meetings-aviv-v5-0357ceb2/Meetings/docs/evidence/build/final1881239/scroll-final-binding.json",
+    "sha256": "82146001971264b6ed6b2f5347a7f3bbd45dd233d0855be2880f07ab65b4ce5e",
+    "buildID": "Rmui-eoWrysAqOc1KCZhh",
+    "sourceCommit": "d3a3534e4161670863ab698b2d488243952fcd9c"
+  },
+  "originalAuthority": {
+    "root": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+    "databasePath": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/acceptance/meetings.sqlite3",
+    "sameFile": true,
+    "databaseCopied": false,
+    "quotaReset": false
+  },
+  "capacityBefore": {
+    "observedUnix": 1797267809,
+    "used": 3,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 13,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "sourceInputsVerified": 39,
+  "rtcBinding": {
+    "interface": "ens4",
+    "addressClass": "private-ipv4",
+    "addressSelection": "exactly-one-active-interface-global-ipv4"
+  },
+  "driverSHA256": "78b7241e5101f5029e7af4bf3b704f7c7cdad23a4df0303db8d5de7a76a70fc8",
+  "runnerSHA256": "62105768350ec51f6f165939ea77f370b46dc5146fb60af1cee09f0c269ac4bd",
+  "rtcMetadataSHA256": "bedaa849c18e8e38a67ec09434c90a7f39adb85622d7bdc2b32ecf5681eecc29",
+  "livekitBinarySHA256": "5d8ed93ce31a93b8bb27c9f84a299844c59f85ec47bed3b685332943c6b6eed9",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "resources": {
+    "MemAvailable": 8708677632,
+    "diskFree": 45800026112
+  },
+  "executionBefore": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "Rmui-eoWrysAqOc1KCZhh",
+    "manifestSHA256": "e95b6816dbf917fa68d271150a29b7abfd0ddb14fd74396e4f02cc2f1b3405cc",
+    "payloadInventorySHA256": "63bc4e957f59abd99cc472b64a79a1de18b847d113ba4d6d6f92ee77882da9d0",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90794818
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "driverTimedOut": false,
+  "driverExit": 0,
+  "browserResult": {
+    "path": "/mnt/development/projects/meetings-aviv-v5-0357ceb2/Meetings/docs/evidence/ui/study-sync-firefox-v4-firefox-1797267814425/result.json",
+    "sha256": "882810d45704b5ba4c7acdd79a39a66670e6b9deb8b02ec216aa714079808166",
+    "status": "PASS",
+    "steps": [
+      {
+        "name": "authorized two-client join establishes real RTC with both devices off",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "selected file sources and explicitly presented tabs reach the following reader",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "presenter scroll is applied to the following source without a receiver echo",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "an explicit study pointer appears at the canonical location for the follower",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "opt-out preserves private scrolling and returns to the latest presented source and place",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "quiet canonical polling does not echo events or run away the sequence",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "name": "public chat round-trip and an exact source card open through the UI",
+        "status": "PASS",
+        "error": null
+      }
+    ],
+    "error": null
+  },
+  "ownerTicketRequestRecorded": true,
+  "remainingOwnedIdentities": [],
+  "allOwnedProcessesStopped": true,
+  "sealedAfter": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "Rmui-eoWrysAqOc1KCZhh",
+    "manifestSHA256": "e95b6816dbf917fa68d271150a29b7abfd0ddb14fd74396e4f02cc2f1b3405cc",
+    "payloadInventorySHA256": "63bc4e957f59abd99cc472b64a79a1de18b847d113ba4d6d6f92ee77882da9d0",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90794818
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "capacityAfter": {
+    "observedUnix": 1797267863,
+    "used": 4,
+    "limit": 16,
+    "windowSeconds": 86400,
+    "remaining": 12,
+    "nextNaturalSlotUnix": null,
+    "readOnly": true
+  },
+  "finishedAtUTC": "2026-12-14T17:04:23.755726+00:00",
+  "durationSeconds": 55.844
+}

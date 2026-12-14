@@ -1,0 +1,22 @@
+
+> itorah-meetings@0.1.0 build /mnt/development/projects/meetings-aviv-v5-0357ceb2/Meetings
+> node scripts/verify-upstream.mjs && next build apps/meetings
+
+{"upstream":"https://github.com/livekit-examples/meet","commit":"489508e43b4a8fb6bce1137b48cd029e20d940b8","tree":"a22afb6589fa6a1de0ac8920b01638aaeac51114","pristine":true}
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+     ✓ externalDir
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 44s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+ ELIFECYCLE  Command failed.
