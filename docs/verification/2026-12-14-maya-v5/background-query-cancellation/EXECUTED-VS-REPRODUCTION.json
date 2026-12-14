@@ -1,0 +1,45 @@
+{
+  "launch_background_query.py": {
+    "bytes": 9435,
+    "sha256": "1fb4ff417af804f7d8827f5a5c164b5d2a72258e7b3ab361243f77fbf8bbe1c8",
+    "executed_raw_sha256": "109d4d08abf12f2a8bdbb597c8ded28f894f7f336fec8277ce69dbe34b54921d",
+    "matches_executed_controller": false,
+    "reproduction_only_correction": "Complete original ActionSearch contract is now included from the outset; the accepted component was not replayed. Original executed versions remain in raw archive."
+  },
+  "run_background_query.py": {
+    "bytes": 10399,
+    "sha256": "53e56c2fc398f181132fef2998b650a74ee2b6767b150e7aba2129f8c9be3f42",
+    "executed_raw_sha256": "0565ac3d67ac4f9b7f2539b2e33eb952860f96a43cf42a762c7eef5bdfa8bf62",
+    "matches_executed_controller": false,
+    "reproduction_only_correction": "Complete original ActionSearch contract is now included from the outset; the accepted component was not replayed. Original executed versions remain in raw archive."
+  },
+  "BackgroundQueryCancellationChecks.swift": {
+    "bytes": 9501,
+    "sha256": "711aa11ae077bc6dfdb66976195a83cb223d4d2de40eae56e60db14b84cc44b9",
+    "runtime_input_sha256": "711aa11ae077bc6dfdb66976195a83cb223d4d2de40eae56e60db14b84cc44b9",
+    "runtime_input_exact": true
+  },
+  "BackgroundQueryBoundary.swift": {
+    "bytes": 5901,
+    "sha256": "f866c0fadf83a68ad56a8ecc81bd5d3e1f3ae3bb86dae3808c70f32ba92b3a9c",
+    "runtime_input_sha256": "f866c0fadf83a68ad56a8ecc81bd5d3e1f3ae3bb86dae3808c70f32ba92b3a9c",
+    "runtime_input_exact": true
+  },
+  "launch_background_typecheck.py": {
+    "bytes": 10293,
+    "sha256": "e04b8514acc7896099606beaa14241f08c3a2824fb8bf5fc11afdec5489d8eb6",
+    "executed_raw_sha256": "e04b8514acc7896099606beaa14241f08c3a2824fb8bf5fc11afdec5489d8eb6",
+    "matches_executed_controller": true
+  },
+  "prepare_background_query.py": {
+    "bytes": 5006,
+    "sha256": "685a44613e60977b24189a45f774498217e77d859def3058ddd38716a4297c82",
+    "reproduction_only_correction": "Complete original ActionSearch contract is now included from the outset; the accepted component was not replayed. Original executed versions remain in raw archive."
+  },
+  "run_background_typecheck.py": {
+    "bytes": 10574,
+    "sha256": "0c8197b55268400f39a1431830c56a23e4f6085d98d21cbf33319da7a585239f",
+    "executed_raw_sha256": "0c8197b55268400f39a1431830c56a23e4f6085d98d21cbf33319da7a585239f",
+    "matches_executed_controller": true
+  }
+}

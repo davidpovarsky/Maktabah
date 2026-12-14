@@ -1,0 +1,24 @@
+{
+  "id": "job_ab9080070a42",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1797278777.3800578,
+  "started_at": "2026-12-14T20:06:17.438472+00:00",
+  "finished_at": "2026-12-14T20:06:40.300558+00:00",
+  "duration_s": 22.86,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 220,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"started\": \"2026-12-14T20:06:17.497006+00:00\", \"route\": \"original strict fleet-mac1\", \"root\": \"/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01\", \"command\": [\"sudo\", \"-n\", \"-u\", \"d_povarsky\", \"ssh\", \"-o\", \"BatchMode=yes\", \"-o\", \"ConnectTimeout=10\", \"fleet-mac1\", \"python3 -u /Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01/launch_background_query.py /Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01\"], \"exit\": 1, \"stdout\": \"{\\\"dispatch\\\": {\\\"pid\\\": 22100, \\\"ppid\\\": 22093, \\\"pgid\\\": 22100, \\\"rss\\\": 2031616, \\\"birth\\\": \\\"Mon Dec 14 21:06:18 2026\\\", \\\"command\\\": \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01\\\", \\\"started\\\": \\\"2026-12-14T20:06:18.801739+00:00\\\", \\\"forecast\\\": {\\\"RAM\\\": 2147483648, \\\"NEW\\\": 536870912}, \\\"whole_seconds\\\": 180}}\\n{\\\"status\\\": \\\"FAILED\\\", \\\"exit_code\\\": 1, \\\"error\\\": null, \\\"closure_error\\\": null, \\\"seconds\\\": 21.428914208000002, \\\"physical_process_return\\\": true, \\\"future_RAM\\\": 0, \\\"future_NEW\\\": 0}\\n\", \"stderr\": \"\", \"finished\": \"2026-12-14T20:06:40.289186+00:00\"}"
+}

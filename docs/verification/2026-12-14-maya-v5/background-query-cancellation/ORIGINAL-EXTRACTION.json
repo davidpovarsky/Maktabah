@@ -1,0 +1,55 @@
+{
+  "baseline_commit": "522ac4d0228c6d7c7a513c40ac3581f6301fa4e3",
+  "product_path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+  "scope": "EXACT_SIX_QUERY_METHODS_AND_ORIGINAL_IDENTITY_WITH_DECLARED_NONCOOPERATIVE_SERVICE",
+  "native_runtime": "NOT_RUN",
+  "original_library_service": "DECLARATION_PORT",
+  "live_app_group": "NOT_OPENED",
+  "network": "NOT_USED",
+  "variants": {
+    "baseline": {
+      "complete_source_sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43",
+      "exact_queries_sha256": "99ded31196b931a5a536928706ea1f7619b16003a60bfde8cc680e3edeb03862",
+      "query_source_start_line": 99,
+      "query_bodies_rewritten": false
+    },
+    "candidate": {
+      "complete_source_sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94",
+      "exact_queries_sha256": "28f3a3c11474878d6323181bd5a5a251c0706449be61d7cae4aea69fea3f4e93",
+      "query_source_start_line": 99,
+      "query_bodies_rewritten": false
+    }
+  },
+  "domain": {
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "whole_source_exact": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "whole_source_exact": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "whole_source_exact": true
+    },
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift": {
+      "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a",
+      "runtime_import_omission_only": true,
+      "runtime_sha256": "756076e91f6dcec732559ec001c792434543f46c63e5f5b653a270a00493dfc8"
+    },
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift": {
+      "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5",
+      "declarations_exact": [
+        {
+          "sha256": "f8cf3a8838f4fe7d5864fa1660cda4ea1a8e46387d73a53582aea6558a4a3646",
+          "bytes": 201
+        },
+        {
+          "sha256": "75e1f1902eb30a58e248b480488ca79d6ab6958a994b09187a6a16c5c93aaf39",
+          "bytes": 256
+        }
+      ]
+    }
+  }
+}

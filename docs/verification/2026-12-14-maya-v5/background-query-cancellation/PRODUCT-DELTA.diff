@@ -1,0 +1,82 @@
+diff --git a/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift b/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift
+index df74d2a91..518a10c17 100644
+--- a/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift
++++ b/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift
+@@ -99,44 +99,70 @@ private enum MaktabahBackgroundPickerSource {
+ struct MaktabahBackgroundBookQuery: EntityStringQuery {
+     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
+     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundBookEntity] {
++        try Task.checkCancellation()
+         guard identifiers.count <= 100 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
+         var result: [MaktabahBackgroundBookEntity] = []
+         for id in identifiers {
+             try Task.checkCancellation()
+             let ref = try BackgroundEntityIdentity.decodeWork(id)
+             let work = try await MaktabahBackgroundLibraryService.shared.work(for: ref)
++            try Task.checkCancellation()
+             result.append(try .init(work: work))
+         }
++        try Task.checkCancellation()
+         return result
+     }
+     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundBookEntity] {
+-        try await MaktabahBackgroundLibraryService.shared
+-            .books(matching: string, backend: MaktabahBackgroundPickerSource.selected).map { try .init(work: $0) }
++        try Task.checkCancellation()
++        let works = try await MaktabahBackgroundLibraryService.shared
++            .books(matching: string, backend: MaktabahBackgroundPickerSource.selected)
++        try Task.checkCancellation()
++        let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
++        try Task.checkCancellation()
++        return result
+     }
+     @MainActor func suggestedEntities() async throws -> [MaktabahBackgroundBookEntity] {
+-        try await MaktabahBackgroundLibraryService.shared
+-            .books(in: MaktabahBackgroundPickerSource.selected, limit: 20).map { try .init(work: $0) }
++        try Task.checkCancellation()
++        let works = try await MaktabahBackgroundLibraryService.shared
++            .books(in: MaktabahBackgroundPickerSource.selected, limit: 20)
++        try Task.checkCancellation()
++        let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
++        try Task.checkCancellation()
++        return result
+     }
+ }
+ 
+ struct MaktabahBackgroundLocationQuery: EntityStringQuery {
+     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
+     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundLocationEntity] {
++        try Task.checkCancellation()
+         guard identifiers.count <= 25 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
+         var result: [MaktabahBackgroundLocationEntity] = []
+         for id in identifiers {
+             try Task.checkCancellation()
+             let ref = try BackgroundEntityIdentity.decodeLocation(id)
+             let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: ref, maximumSegments: 32)
++            try Task.checkCancellation()
+             let segment = section.segments.first(where: { $0.locator == ref }) ?? section.segments.first
+             result.append(try .init(reference: ref, title: section.displayRef, excerpt: segment?.sourceText ?? ""))
+         }
++        try Task.checkCancellation()
+         return result
+     }
+     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundLocationEntity] {
+-        try await MaktabahBackgroundLibraryService.shared.resolveReference(string, backend: MaktabahBackgroundPickerSource.selected)
+-            .map { try .init(reference: $0.reference, title: $0.title ?? string) }
++        try Task.checkCancellation()
++        let locations = try await MaktabahBackgroundLibraryService.shared
++            .resolveReference(string, backend: MaktabahBackgroundPickerSource.selected)
++        try Task.checkCancellation()
++        let result = try locations.map {
++            try MaktabahBackgroundLocationEntity(reference: $0.reference, title: $0.title ?? string)
++        }
++        try Task.checkCancellation()
++        return result
++    }
++    func suggestedEntities() async throws -> [MaktabahBackgroundLocationEntity] {
++        try Task.checkCancellation()
++        return []
+     }
+-    func suggestedEntities() async throws -> [MaktabahBackgroundLocationEntity] { [] }
+ }
+ #endif

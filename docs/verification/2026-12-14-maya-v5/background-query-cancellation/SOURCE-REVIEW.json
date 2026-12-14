@@ -1,0 +1,8 @@
+{
+  "base": "522ac4d0228c6d7c7a513c40ac3581f6301fa4e3",
+  "branch": "otz/maya-v5-background-intents-7f1757a3",
+  "path": "/mnt/development/projects/otz-maya-v5-7f1757a3/background-intent-source/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+  "before_sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43",
+  "after_sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94",
+  "changes": "Consumer cancellation boundaries only; service/query limits/identities/selection/targets unchanged"
+}

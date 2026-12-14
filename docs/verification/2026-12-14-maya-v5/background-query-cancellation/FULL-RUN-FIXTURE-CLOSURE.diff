@@ -1,0 +1,43 @@
+--- before
++++ after
+@@ -42,7 +42,7 @@
+         "query_bodies_rewritten": False}
+ domain = output / "domain"; domain.mkdir()
+ contracts = "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/"
+-for name in ["ActionJSON.swift", "ActionRequest.swift", "ActionReferences.swift"]:
++for name in ["ActionJSON.swift", "ActionRequest.swift", "ActionReferences.swift", "ActionSearch.swift"]:
+     path = contracts + name; raw = original(path); (domain / name).write_bytes(raw)
+     receipt["domain"][path] = {"sha256": sha(raw), "whole_source_exact": True}
+ identity = "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift"
+@@ -75,3 +75,4 @@
+         for p in output.rglob("*") if p.is_file()}
+ (output / "MANIFEST.json").write_text(json.dumps(pins, sort_keys=True, indent=2) + "\n")
+ print(json.dumps({"output": str(output), "files": len(pins), "receipt": receipt}))
++
+--- run_background_query_before
++++ run_background_query_after
+@@ -127,7 +127,7 @@
+     receipt["toolchain"] = subprocess.check_output(["xcrun", "swiftc", "--version"], text=True, stderr=subprocess.STDOUT, timeout=5)
+     cache = output / "ModuleCache"
+     domain = inputs / "domain"
+-    core = [domain / name for name in ("ActionJSON.swift", "ActionRequest.swift", "ActionReferences.swift")]
++    core = [domain / name for name in ("ActionJSON.swift", "ActionRequest.swift", "ActionReferences.swift", "ActionSearch.swift")]
+     common = [*core, domain / "RuntimeIdentity.swift", domain / "RuntimeBackgroundModels.swift",
+               inputs / "BackgroundQueryBoundary.swift", inputs / "BackgroundQueryCancellationChecks.swift"]
+     for variant in ("baseline", "candidate"):
+@@ -199,3 +199,4 @@
+                       "comparisons": {k: {n: v[n] for n in ("passed", "failed")} for k, v in receipt["comparisons"].items()},
+                       "closure": checks, "future_RAM": receipt["future_RAM"], "future_NEW": receipt["future_NEW"]}))
+ sys.exit(0 if receipt["status"] == "RED_GREEN_17_TO_30_AND_IOS_TYPECHECK_PASS" else 1)
++
+--- original-carrier109d4d
++++ reproduction-carrier
+@@ -20,7 +20,7 @@
+ assert root == Path('/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01')
+ assert subprocess.check_output(['hostname'], text=True, timeout=3).strip() == '1f624907-58ac-4503-b147-02480113b67a'
+ controller = root / 'run_background_query.py'
+-assert hashlib.sha256(controller.read_bytes()).hexdigest() == '0565ac3d67ac4f9b7f2539b2e33eb952860f96a43cf42a762c7eef5bdfa8bf62'
++assert hashlib.sha256(controller.read_bytes()).hexdigest() == '53e56c2fc398f181132fef2998b650a74ee2b6767b150e7aba2129f8c9be3f42'
+ assert not (root / 'DISPATCH.json').exists() and not (root / 'results').exists()
+ GiB, MiB = 1024**3, 1024**2
+ 

@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-14T20:07:15.861440+00:00",
+  "root": "/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01",
+  "observations": [
+    {
+      "at": "2026-12-14T20:07:15.616882+00:00",
+      "matching_identities": [],
+      "remaining_groups": [],
+      "carrier_pid_present": []
+    },
+    {
+      "at": "2026-12-14T20:07:15.859608+00:00",
+      "matching_identities": [],
+      "remaining_groups": [],
+      "carrier_pid_present": []
+    }
+  ],
+  "known_identities": {
+    "22108": "Mon Dec 14 21:06:18 2026",
+    "22110": "Mon Dec 14 21:06:18 2026",
+    "22113": "Mon Dec 14 21:06:18 2026",
+    "22378": "Mon Dec 14 21:06:34 2026",
+    "22382": "Mon Dec 14 21:06:34 2026",
+    "22388": "Mon Dec 14 21:06:35 2026",
+    "22394": "Mon Dec 14 21:06:35 2026",
+    "22399": "Mon Dec 14 21:06:35 2026",
+    "22409": "Mon Dec 14 21:06:35 2026",
+    "22411": "Mon Dec 14 21:06:35 2026",
+    "22419": "Mon Dec 14 21:06:35 2026",
+    "22421": "Mon Dec 14 21:06:35 2026",
+    "22426": "Mon Dec 14 21:06:36 2026",
+    "22430": "Mon Dec 14 21:06:36 2026",
+    "22435": "Mon Dec 14 21:06:36 2026",
+    "22443": "Mon Dec 14 21:06:36 2026",
+    "22457": "Mon Dec 14 21:06:37 2026",
+    "22459": "Mon Dec 14 21:06:37 2026",
+    "22468": "Mon Dec 14 21:06:37 2026",
+    "22470": "Mon Dec 14 21:06:37 2026",
+    "22473": "Mon Dec 14 21:06:37 2026",
+    "22487": "Mon Dec 14 21:06:38 2026",
+    "22497": "Mon Dec 14 21:06:38 2026",
+    "22499": "Mon Dec 14 21:06:38 2026",
+    "22504": "Mon Dec 14 21:06:38 2026",
+    "22513": "Mon Dec 14 21:06:39 2026",
+    "22515": "Mon Dec 14 21:06:39 2026",
+    "22518": "Mon Dec 14 21:06:39 2026",
+    "22100": "Mon Dec 14 21:06:18 2026",
+    "22210": "Mon Dec 14 21:06:24 2026",
+    "22269": "Mon Dec 14 21:06:28 2026",
+    "22372": "Mon Dec 14 21:06:34 2026",
+    "22392": "Mon Dec 14 21:06:35 2026",
+    "22424": "Mon Dec 14 21:06:36 2026",
+    "22440": "Mon Dec 14 21:06:36 2026",
+    "22447": "Mon Dec 14 21:06:37 2026",
+    "22478": "Mon Dec 14 21:06:38 2026",
+    "22485": "Mon Dec 14 21:06:38 2026",
+    "22526": "Mon Dec 14 21:06:39 2026"
+  },
+  "known_groups": [
+    22100,
+    22108,
+    22113,
+    22382,
+    22392,
+    22394,
+    22409,
+    22419,
+    22424,
+    22430,
+    22440,
+    22443,
+    22457,
+    22468,
+    22473,
+    22485,
+    22497,
+    22513,
+    22518
+  ],
+  "source_pins": {
+    "BackgroundQueryBoundary.swift": {
+      "bytes": 5901,
+      "sha256": "f866c0fadf83a68ad56a8ecc81bd5d3e1f3ae3bb86dae3808c70f32ba92b3a9c"
+    },
+    "BackgroundQueryCancellationChecks.swift": {
+      "bytes": 9501,
+      "sha256": "711aa11ae077bc6dfdb66976195a83cb223d4d2de40eae56e60db14b84cc44b9"
+    },
+    "CAPTURE.json": {
+      "bytes": 2492,
+      "sha256": "5ff9520b5f656e820fe6728b0988b10cdfbf1e271af9019897a1394a53915332"
+    },
+    "ORACLE.json": {
+      "bytes": 2325,
+      "sha256": "9eae234b7ed8a27f6e167a002fa331e54f76c30d0e89e9e085eb0749678ed865"
+    },
+    "baseline/CompleteOriginal.swift": {
+      "bytes": 7997,
+      "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+    },
+    "baseline/OriginalQueries.swift": {
+      "bytes": 2646,
+      "sha256": "959f5210eadf673aadeb400e076cb8973fa2314f17781a8a6ab6369d19c28029"
+    },
+    "candidate/CompleteOriginal.swift": {
+      "bytes": 8912,
+      "sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94"
+    },
+    "candidate/OriginalQueries.swift": {
+      "bytes": 3561,
+      "sha256": "8e09c9ce240874b00763db7b80b83a734a84d2199c6b7bf09e492005f427b218"
+    },
+    "domain/ActionJSON.swift": {
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+    },
+    "domain/ActionReferences.swift": {
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+    },
+    "domain/ActionRequest.swift": {
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+    },
+    "domain/CompleteIdentity.swift": {
+      "bytes": 3894,
+      "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a"
+    },
+    "domain/IOSBackgroundModels.swift": {
+      "bytes": 504,
+      "sha256": "dd4a3e0543af6339cd5a0f9fafe87306f03cbbf8bed1973f1d85fd0050b19d4e"
+    },
+    "domain/OriginalBackgroundActionSession.swift": {
+      "bytes": 8334,
+      "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5"
+    },
+    "domain/RuntimeBackgroundModels.swift": {
+      "bytes": 479,
+      "sha256": "8177fff68732f00e9411c8aeebe1a175c06806719ccad8c1f65683c8397e2096"
+    },
+    "domain/RuntimeIdentity.swift": {
+      "bytes": 3869,
+      "sha256": "756076e91f6dcec732559ec001c792434543f46c63e5f5b653a270a00493dfc8"
+    }
+  },
+  "physical_process_return": true,
+  "future_RAM": 0,
+  "future_NEW": 0
+}

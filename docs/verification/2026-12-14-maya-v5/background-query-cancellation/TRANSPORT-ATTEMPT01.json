@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-14T20:06:17.497006+00:00",
+  "route": "original strict fleet-mac1",
+  "root": "/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "d_povarsky",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "fleet-mac1",
+    "python3 -u /Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01/launch_background_query.py /Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01"
+  ],
+  "exit": 1,
+  "stdout": "{\"dispatch\": {\"pid\": 22100, \"ppid\": 22093, \"pgid\": 22100, \"rss\": 2031616, \"birth\": \"Mon Dec 14 21:06:18 2026\", \"command\": \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\", \"root\": \"/Users/m1/builds/otz-maya-v5-background-query-7f1757a3-attempt01\", \"started\": \"2026-12-14T20:06:18.801739+00:00\", \"forecast\": {\"RAM\": 2147483648, \"NEW\": 536870912}, \"whole_seconds\": 180}}\n{\"status\": \"FAILED\", \"exit_code\": 1, \"error\": null, \"closure_error\": null, \"seconds\": 21.428914208000002, \"physical_process_return\": true, \"future_RAM\": 0, \"future_NEW\": 0}\n",
+  "stderr": "",
+  "finished": "2026-12-14T20:06:40.289186+00:00"
+}
