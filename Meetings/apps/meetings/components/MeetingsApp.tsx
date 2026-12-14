@@ -117,7 +117,7 @@ function StudyRoom({room,session,locale,setLocale,dark,setDark,onLeave,onReconne
  const connection=useConnectionState(),participants=useParticipants(),tracks=useTracks([{source:Track.Source.Camera,withPlaceholder:true},{source:Track.Source.ScreenShare,withPlaceholder:false}],{onlySubscribed:false}),local=useLocalParticipant();
  const [state,setState]=useState<RoomState|null>(null),[members,setMembers]=useState<Member[]>([]),[shares,setShares]=useState<Share[]>([]),[panel,setPanel]=useState<'chat'|'people'|'sources'|null>('chat'),[layout,setLayout]=useState<'study'|'gallery'|'speaker'>('study'),[dock,setDock]=useState<'side'|'top'|'bottom'|'floating'>('side'),[showVideo,setShowVideo]=useState(true),[panelWidth,setPanelWidth]=useState(330),[expanded,setExpanded]=useState(false),[shareDialog,setShareDialog]=useState(false),[shareRecipient,setShareRecipient]=useState<string|undefined>(),[settings,setSettings]=useState(false),[invite,setInvite]=useState<string|null>(session.inviteCode),[inviteOpen,setInviteOpen]=useState(false),[copied,setCopied]=useState(false),[error,setError]=useState(initialError),[activeID,setActiveID]=useState<string|null>(null),[tabs,setTabs]=useState<string[]>([]),[sync,setSync]=useState<StudySyncState|null>(null),[hand,setHand]=useState(false),[hands,setHands]=useState<Record<string,boolean>>({}),[reactions,setReactions]=useState<{id:string;text:string;name:string}[]>([]);
  const [readerNavigationRevision,setReaderNavigationRevision]=useState(0);
- const cache=useMemo(()=>new SharedContentMemoryCache(24*1024*1024),[]),syncRef=useRef<StudySyncState|null>(null),stateRef=useRef<RoomState|null>(null),sharedID=useRef<string|null>(null),publishQueue=useRef<Promise<void>>(Promise.resolve()),latestGeneration=useRef(0),alive=useRef(true),refreshTicket=useRef(0),rtcRefreshAt=useRef(0),sourceIDs=useRef<string[]>([]);
+ const cache=useMemo(()=>new SharedContentMemoryCache(24*1024*1024),[]),syncRef=useRef<StudySyncState|null>(null),stateRef=useRef<RoomState|null>(null),sharedID=useRef<string|null>(null),publishQueue=useRef<Promise<void>>(Promise.resolve()),latestGeneration=useRef(0),alive=useRef(true),sourceOpenGeneration=useRef(0),refreshTicket=useRef(0),rtcRefreshAt=useRef(0),sourceIDs=useRef<string[]>([]);
 
 
  const roomRoot=useRef<HTMLDivElement>(null),panelButtons=useRef<Partial<Record<'chat'|'people'|'sources',HTMLButtonElement|null>>>({}),shareButton=useRef<HTMLButtonElement>(null),focusSession=useRef({roomID:session.roomID,identity:session.identity});
@@ -202,13 +202,15 @@ function StudyRoom({room,session,locale,setLocale,dark,setDark,onLeave,onReconne
  const self=members.find(m=>m.identity===session.identity),moderator=self?.role==='host'||self?.role==='cohost',isPresenter=state?.presenterIdentity===session.identity;
  function updateSync(next:StudySyncState,navigate=false){syncRef.current=next;setSync(next);if(navigate)setReaderNavigationRevision(previous=>previous+1);}
  const open=useCallback(async(id:string,value?:StudyAnchorV2,remote=false)=>{
+  const ticket=++sourceOpenGeneration.current,current=()=>alive.current&&ticket===sourceOpenGeneration.current;
   let found=shares.find(source=>source.id===id);
-  if(!found){try{const result=await request<{shares:Share[]}>(roomPath(session.roomID,'shares'),session.sessionToken);if(!alive.current)return;setShares(result.shares);found=result.shares.find(source=>source.id===id);}catch(err){setError(safeMessage(err,locale));return;}}
+  if(!found){try{const result=await request<{shares:Share[]}>(roomPath(session.roomID,'shares'),session.sessionToken);if(!current())return;setShares(result.shares);found=result.shares.find(source=>source.id===id);}catch(err){if(current())setError(safeMessage(err,locale));return;}}
+  if(!current())return;
   if(!found){setError(tr(locale,'noSource'));return;}
   if(value&&(value.contentHash!==found.anchor.contentHash||value.bookID!==found.anchor.bookID||value.editionID!==found.anchor.editionID||value.contentEngineID!==found.anchor.contentEngineID)){setError(tr(locale,'noSource'));return;}
   setActiveID(id);setTabs(previous=>previous.includes(id)?previous:[...previous,id]);if(syncRef.current&&!remote)updateSync(setPrivateAnchor(syncRef.current,value??found.anchor),true);
  },[shares,session.roomID,session.sessionToken,locale]);
- useEffect(()=>{alive.current=true;return()=>{alive.current=false;latestGeneration.current++;cache.clear();};},[cache]);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;latestGeneration.current++;sourceOpenGeneration.current++;cache.clear();};},[cache]);
  const refresh=useCallback(async(signal?:AbortSignal)=>{
   const ticket=++refreshTicket.current;
   const [newState,people,sources]=await Promise.all([request<RoomState>(roomPath(session.roomID,'state'),session.sessionToken,undefined,undefined,signal),request<{members:Member[]}>(roomPath(session.roomID,'members'),session.sessionToken,undefined,undefined,signal),request<{shares:Share[]}>(roomPath(session.roomID,'shares'),session.sessionToken,undefined,undefined,signal)]);

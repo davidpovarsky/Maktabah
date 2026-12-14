@@ -1,0 +1,22 @@
+{
+  "baseCommit": "18a741d049ad8ea9ad6e1e0d9fc9de659c19fdaa",
+  "command": [
+    "/usr/local/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--project",
+    "apps/meetings/tsconfig.json",
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "durationSeconds": 12.53,
+  "finishedAt": "2026-12-14T17:50:36.087065+00:00",
+  "kind": "Full existing Web TypeScript project check",
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nodeVersion": "v24.22.0",
+  "returncode": 0,
+  "sourceSHA256": "b9f7381bfb5b0250369086484746c6df1c8684cb77dee63e416c8273a06217bb",
+  "sourceUnchanged": true,
+  "startedAt": "2026-12-14T17:50:23.557194+00:00",
+  "typescriptVersion": "5.9.3"
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "Actual StudyRoom source navigation lifecycle regression",
+  "startedAt": "2026-12-14T17:49:46.750Z",
+  "sourceSHA256": "b9f7381bfb5b0250369086484746c6df1c8684cb77dee63e416c8273a06217bb",
+  "driverSHA256": "7f4d0c8b02f96b9f5f47c394e3a2e5cd2c135143e6c249d4933eba573448e721",
+  "fixtureSHA256": "a5bddf7a63ded03ad70da10d7321debeb3f59329656c36b745447fc095710576",
+  "boundarySHA256": "75076a2b57e53302b43956551e86115774a2963551186d7e3358c9017464b485",
+  "actionsSHA256": "78545673f443eb71f6c1c62de2138e9597928e65bab4272c8d65020900a1aa67",
+  "actualMeetingsApp": true,
+  "actualStudyRoom": true,
+  "controlledReader": true,
+  "controlledChatActions": true,
+  "actualReact": true,
+  "originalRequestAPI": true,
+  "controlledRTC": true,
+  "controlledPrejoin": true,
+  "controlledUnrelatedPanels": true,
+  "syntheticHTTPOnly": true,
+  "liveRoom": false,
+  "sharedWrites": false,
+  "tests": [
+    {
+      "name": "a late lookup cannot replace a newer already-loaded source choice",
+      "status": "PASS",
+      "ms": 977,
+      "evidence": {
+        "selected": "Source A",
+        "obsoleteLookupReleased": true
+      }
+    },
+    {
+      "name": "two pending source choices keep the last choice after responses arrive out of order",
+      "status": "PASS",
+      "ms": 994,
+      "evidence": {
+        "selected": "Source C",
+        "responseOrder": [
+          "C",
+          "B"
+        ]
+      }
+    },
+    {
+      "name": "an obsolete lookup failure cannot put an error on a newer selected source",
+      "status": "PASS",
+      "ms": 857,
+      "evidence": {
+        "selected": "Source A",
+        "lateFailureSuppressed": true
+      }
+    },
+    {
+      "name": "the current source lookup still opens the authorized selected source",
+      "status": "PASS",
+      "ms": 615,
+      "evidence": {
+        "selected": "Source B"
+      }
+    },
+    {
+      "name": "a current source lookup failure still reports its canonical error",
+      "status": "PASS",
+      "ms": 617,
+      "evidence": {
+        "currentErrorVisible": true
+      }
+    }
+  ],
+  "pageErrors": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "browser": "160.0.8195.19",
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T17:49:51.687Z",
+  "status": "PASS"
+}

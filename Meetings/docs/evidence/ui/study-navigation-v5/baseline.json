@@ -1,0 +1,82 @@
+{
+  "kind": "Actual StudyRoom source navigation lifecycle regression",
+  "startedAt": "2026-12-14T17:48:48.776Z",
+  "sourceSHA256": "e2adb1613358c92fbaa4fca586b9b035da4697eae55cf8ceb68174dc1a145629",
+  "driverSHA256": "7f4d0c8b02f96b9f5f47c394e3a2e5cd2c135143e6c249d4933eba573448e721",
+  "fixtureSHA256": "a5bddf7a63ded03ad70da10d7321debeb3f59329656c36b745447fc095710576",
+  "boundarySHA256": "75076a2b57e53302b43956551e86115774a2963551186d7e3358c9017464b485",
+  "actionsSHA256": "78545673f443eb71f6c1c62de2138e9597928e65bab4272c8d65020900a1aa67",
+  "actualMeetingsApp": true,
+  "actualStudyRoom": true,
+  "controlledReader": true,
+  "controlledChatActions": true,
+  "actualReact": true,
+  "originalRequestAPI": true,
+  "controlledRTC": true,
+  "controlledPrejoin": true,
+  "controlledUnrelatedPanels": true,
+  "syntheticHTTPOnly": true,
+  "liveRoom": false,
+  "sharedWrites": false,
+  "tests": [
+    {
+      "name": "a late lookup cannot replace a newer already-loaded source choice",
+      "status": "FAIL",
+      "ms": 3158,
+      "error": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('tab', { name: 'Source A', exact: true })\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  1500ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Source A', exact: true }) with timeout 1500ms\n  - waiting for getByRole('tab', { name: 'Source A', exact: true })\n    16 × locator resolved to <button role=\"tab\" aria-selected=\"false\">Source A</button>\n       - unexpected value \"false\"\n",
+      "state": [
+        "Source B"
+      ],
+      "lookupCount": 1,
+      "pageErrors": []
+    },
+    {
+      "name": "two pending source choices keep the last choice after responses arrive out of order",
+      "status": "FAIL",
+      "ms": 2513,
+      "error": "expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('tab', { name: 'Source C', exact: true })\nExpected: \"true\"\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Source C', exact: true }) with timeout 1500ms\n  - waiting for getByRole('tab', { name: 'Source C', exact: true })\n",
+      "state": [
+        "Source B"
+      ],
+      "lookupCount": 2,
+      "pageErrors": []
+    },
+    {
+      "name": "an obsolete lookup failure cannot put an error on a newer selected source",
+      "status": "FAIL",
+      "ms": 804,
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "state": [
+        "Source A"
+      ],
+      "lookupCount": 1,
+      "pageErrors": []
+    },
+    {
+      "name": "the current source lookup still opens the authorized selected source",
+      "status": "PASS",
+      "ms": 596,
+      "evidence": {
+        "selected": "Source B"
+      }
+    },
+    {
+      "name": "a current source lookup failure still reports its canonical error",
+      "status": "PASS",
+      "ms": 696,
+      "evidence": {
+        "currentErrorVisible": true
+      }
+    }
+  ],
+  "pageErrors": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "browser": "160.0.8195.19",
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T17:48:58.943Z",
+  "status": "FAIL"
+}
