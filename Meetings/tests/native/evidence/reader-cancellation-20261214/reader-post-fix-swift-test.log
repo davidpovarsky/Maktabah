@@ -1,0 +1,26 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 6] iTorahCommunicationKit
+[3 / 7] iTorahCommunicationKit
+[7 / 9] iTorahCommunicationKit
+[10 / 11] iTorahCommunicationKitTests-product
+Build complete! (1,62 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:40:24.538.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:40:24.539.
+Test Suite 'StudyReaderResolutionTests' started at 2026-12-14 01:40:24.539.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCompletionStillRequiresCurrentContinuationContext]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCompletionStillRequiresCurrentContinuationContext]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testParentCancellationStillPropagatesToOwnedLookup]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testParentCancellationStillPropagatesToOwnedLookup]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest]' passed (0.002 seconds).
+Test Suite 'StudyReaderResolutionTests' passed at 2026-12-14 01:40:24.549.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-14 01:40:24.549.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:40:24.549.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds

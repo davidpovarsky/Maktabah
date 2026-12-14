@@ -130,6 +130,7 @@ public final class StudySharingTransport: ObservableObject {
     public var onClearSharedContent: (@MainActor () async -> Void)?
     private let service: any StudyCanonicalService
     private let resolver: StudyContentAvailabilityResolver
+    private let readerResolution = StudyReaderResolution()
     private let supportedContentTypes: [StudyShareContentType]
     private var canonical: StudyCanonicalRoomState?
     private var generation: UUID?
@@ -223,6 +224,7 @@ public final class StudySharingTransport: ObservableObject {
         stopping = true
         defer { stopping = false }
         generation = nil; active = false; sharingEnabled = false; capabilityConsent = false
+        readerResolution.cancel()
         canonicalPollTask?.cancel(); canonicalPollTask = nil
         startTask?.cancel(); refreshTask?.cancel(); publicationTask?.cancel(); eventTask?.cancel()
         if let relay { relay.finish(); room.remove(delegate: relay); self.relay = nil }
@@ -243,10 +245,12 @@ public final class StudySharingTransport: ObservableObject {
         if enabled { try await refreshFromCanonicalState() }
         guard active, let id = generation, var next = state else { throw StudySharingFailure.notStarted }
         next.setFollowing(enabled); state = next
+        if !enabled { readerResolution.cancel() }
         if enabled, let anchor = next.sharedAnchor { try await resolveForReader(anchor, generation: id) }
     }
     public func setPrivateAnchor(_ anchor: StudyShareAnchor) {
         guard var next = state, next.setPrivateAnchor(anchor) else { return }
+        readerResolution.cancel()
         state = next
     }
     public func refreshFromCanonicalState() async throws {
@@ -421,10 +425,14 @@ public final class StudySharingTransport: ObservableObject {
     }
     private func resolveForReader(_ anchor: StudyShareAnchor, generation id: UUID) async throws {
         guard let selected = canonical, selected.study?.event.anchor == anchor else { return }
-        let resolution = try await resolver.resolve(anchor)
-        try ensureCurrent(id)
-        guard canonical?.permitsReaderResolution(from: selected, state: state) == true else { return }
-        await onResolvedSource?(anchor, resolution)
+        try await readerResolution.perform(anchor, using: resolver, validate: { [weak self] in
+            guard let self else { throw CancellationError() }
+            try self.ensureCurrent(id)
+            return self.canonical?.permitsReaderResolution(from: selected, state: self.state) == true
+        }, deliver: { [weak self] resolution in
+            guard let self else { return }
+            await self.onResolvedSource?(anchor, resolution)
+        })
     }
     private func ensureCurrent(_ id: UUID) throws {
         try Task.checkCancellation()
