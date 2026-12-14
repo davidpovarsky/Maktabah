@@ -45,11 +45,12 @@
       "bytes": 6493
     }
   },
-  "current_controller_sha256": "cb7eef820452617494f6019e18f362542d3165886a0ab5bd4ad68b0bb1abfe62",
+  "current_controller_sha256": "4bb3a64d964cc2f036ecd764553913315c4b0cf5fbe621f716f8809ecbd2ab0c",
   "packet02_manifest_sha256": "583ae3ca2e60256c576cfac53323e2ea63200693631bb5b71e94d394ac36ee67",
   "product_source_review": "APPROVED_BY_PARENT",
   "fixture_source_review": "APPROVED_BY_PARENT",
   "corrected_controller_review": "FOLLOW_UP_PENDING",
   "native": "APPLE_NOT_RUN",
-  "dispatches": 0
+  "dispatches": 0,
+  "packet03_manifest_sha256": "72fab4a6d622c06a75703e9e056af4f981edd1c89c87567fb36cdfdfce5ef9aa"
 }

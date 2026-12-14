@@ -443,8 +443,8 @@ def main():
                 final_errors.append("forced owned-process cleanup was required")
         except BaseException as error:
             final_errors.append("closure: "+repr(error))
-        result["duration"] = time.monotonic()-started
-        result["ended_at"] = utc()
+        result["duration_before_receipt"] = time.monotonic()-started
+        result["before_receipt_at"] = utc()
         if time.monotonic() >= closure_deadline:
             final_errors.append("receipt deadline reserve exhausted")
         result["final_errors"] = final_errors
@@ -454,9 +454,78 @@ def main():
             result["status"] = "RED_GREEN"
         result["future_RAM"] = result["future_NEW"] = 0 if closure_complete else None
         target = root/"RESULT.json"
-        target.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
-        print(json.dumps({"result":str(target),"sha256":sha(target.read_bytes()),"status":result["status"],
-                          "duration":result["duration"],"error":result.get("error"),
+        # Serialize the complete receipt once and mechanically keep it within
+        # the reserve already charged to NEW. Leave room for a small failure
+        # diagnostic; an oversized record is never written to bypass the cap.
+        payload = (json.dumps(result,indent=2,sort_keys=True)+"\n").encode()
+        receipt_errors = []
+        actual_usage = None
+
+        def replace_with_failure(raw):
+            nonlocal payload
+            try:
+                if target.write_bytes(raw) != len(raw):
+                    raise RuntimeError("short failure receipt write")
+                payload = raw
+            except BaseException as write_error:
+                receipt_errors.append("failure receipt write: "+repr(write_error)[:512])
+                # Invalidate only our unqualified receipt. All other original
+                # inputs and phase logs remain untouched.
+                try:
+                    target.unlink(missing_ok=True)
+                except BaseException as unlink_error:
+                    receipt_errors.append("receipt invalidation failed: "+repr(unlink_error)[:512])
+
+        try:
+            remaining(closure_deadline)
+            if len(payload) > RECEIPT_RESERVE-4096:
+                raise RuntimeError("encoded receipt exceeds reserved bytes")
+            if target.write_bytes(payload) != len(payload):
+                raise RuntimeError("short receipt write")
+            remaining(hard_deadline)
+            actual = target.read_bytes()
+            if len(actual) != len(payload) or sha(actual) != sha(payload):
+                raise RuntimeError("receipt readback differs")
+            actual_usage = footprint(hard_deadline)
+            if actual_usage["charged"] > NEW_CAP:
+                raise RuntimeError("post-write allocated NEW cap")
+            remaining(hard_deadline)
+        except BaseException as error:
+            receipt_errors.append(repr(error)[:1024])
+            result["status"] = "REFUSED_OR_FAILED"
+            # Never leave a green artifact after failed receipt finalization.
+            # The small terminal record points to the already retained phase
+            # logs/manifest. No oversized full payload is written elsewhere.
+            failure = {"status":"REFUSED_OR_FAILED","receipt_errors":receipt_errors,
+                       "full_receipt_bytes":len(payload),"full_receipt_sha256":sha(payload),
+                       "manifest_sha256":args.manifest_sha256,"join_sha256":args.join_sha256,
+                       "closure_counts":[{"remaining_owned":len(item["remaining_owned"]),
+                            "ambiguous_old_groups":len(item["ambiguous_old_groups"])} for item in result.get("closure",[])],
+                       "future_RAM":result.get("future_RAM"),"future_NEW":result.get("future_NEW"),
+                       "original_error":str(result.get("error"))[:512]}
+            failure_payload = (json.dumps(failure,indent=2,sort_keys=True)+"\n").encode()
+            if len(failure_payload) > 4096:
+                failure_payload = (json.dumps({"status":"REFUSED_OR_FAILED",
+                    "receipt_errors":["failure diagnostic exceeded bounded record"],
+                    "manifest_sha256":args.manifest_sha256},sort_keys=True)+"\n").encode()
+            replace_with_failure(failure_payload)
+        # These terminal values are measured after receipt I/O and post-write
+        # accounting. They are emitted in the provider's actual command
+        # receipt, rather than mislabeled as totals inside an earlier file.
+        actual_duration = time.monotonic()-started
+        actual_end = utc()
+        if actual_duration > TOTAL_SECONDS:
+            result["status"] = "REFUSED_OR_FAILED"
+            if not receipt_errors:
+                receipt_errors.append("actual total deadline after receipt I/O")
+                failure_payload = (json.dumps({"status":"REFUSED_OR_FAILED","receipt_errors":receipt_errors,
+                    "manifest_sha256":args.manifest_sha256,"duration":actual_duration},sort_keys=True)+"\n").encode()
+                replace_with_failure(failure_payload)
+                actual_duration = time.monotonic()-started
+                actual_end = utc()
+        print(json.dumps({"result":str(target),"sha256":sha(payload) if target.exists() else None,"status":result["status"],
+                          "duration":actual_duration,"ended_at":actual_end,"error":result.get("error"),
+                          "receipt_errors":receipt_errors,"receipt_bytes":len(payload),"post_write_usage":actual_usage,
                           "comparisons":{name:{key:value[key] for key in ("passed","failed","exit")}
                                          for name,value in result["comparisons"].items()},
                           "closure":result.get("closure")}))

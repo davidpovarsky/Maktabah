@@ -113,3 +113,12 @@ physical devices, release/signing and TestFlight remain NOT_RUN by this check.
 The parent must review this product/fixture/controller packet before runtime;
 a fresh source-backed join is also required. No Mac allocation is created by
 this source packet.
+
+A separate follow-up review of packet02 found two terminal receipt edges.
+Packet03 serializes the complete result once, checks encoded bytes against
+the16MiB reserve, and checks allocated usage and the actual total deadline
+after writing and reading back the receipt. A failed finalization replaces
+or invalidates only that unqualified result, while phase logs remain. The
+actual post-I/O duration/end timestamp are emitted in the provider command
+receipt; timestamps inside the earlier file are explicitly before-receipt.
+This correction changes no product/control/oracle or resource envelope.

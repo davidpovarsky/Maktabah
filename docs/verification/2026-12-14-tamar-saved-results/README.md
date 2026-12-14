@@ -49,3 +49,13 @@ PREPARED-ARCHIVES.json. They are reproduction evidence, not execution outputs.
 
 Owner: Tamar, child agent090dfdb5118444ab8b7e447ffb7eee7d under Ariel;
 parent conversation conv-d6a5d86b81754bb3adec6ba9b7762ceb.
+
+## Packet03 terminal receipt correction
+
+Noam confirmed that packet02 addresses the earlier process/RSS/cleanup and
+absolute-deadline findings, and identified encoded receipt budgeting and
+post-write accounting/time edges. Packet03 addresses those two edges while
+keeping the same21 inputs except run.py. Packet01/02 remain byte-exact.
+The new controller4bb3a64d remains subject to follow-up source review;
+APPLE_NOT_RUN and zero dispatches remain unchanged. Actual terminal time is
+recorded after receipt I/O in the provider command receipt.
