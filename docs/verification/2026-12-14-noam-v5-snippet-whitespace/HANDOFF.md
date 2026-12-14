@@ -24,7 +24,7 @@ Product SHA-256:
 | Renderer | `9efde2554f5488daa7f510a51d48051fd4e0541c730b38ca45fd0cd82c00f638` |
 | Repository | `b0d8dfdf196c39cefde6f577aa63322476719f42d4173ab2763db07a05946467` |
 
-The existing cached-readiness fixture's unused formatting boundary receives the same defaulted argument. Its body and every readiness assertion are unchanged. This is source compatibility maintenance, not a new readiness run; the snippet tests use the whole real renderer.
+The existing cached-readiness and occurrence-app fixtures' unused formatting boundaries receive the same defaulted argument. Both bodies and every readiness/occurrence assertion are unchanged; the occurrence shell still fails if called. This is source compatibility maintenance, not a new readiness or occurrence run. The snippet tests use the whole real renderer. The second shell was found by searching committed blobs beyond the sparse checkout and is retained in a separate follow-up commit.
 
 ## Actual validation
 

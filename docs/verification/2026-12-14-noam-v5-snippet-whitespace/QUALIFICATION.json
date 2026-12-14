@@ -198,10 +198,18 @@
     "No UIKit visual rendering, application launch, native UI, physical device or TestFlight acceptance",
     "Source-only complete repository comparison outside the affected method; whole repository not compiled in this component"
   ],
-  "testFixtureCompatibility": {
-    "path": "Tests/HQ/search/CachedIndexReadinessFixtures.swift",
-    "sha256": "47f4848c346a70184a9aaaa8896c5d7bf6299ed5ce6ee9d252fff657d728dc2d",
-    "change": "Existing unused plainText boundary gains identical defaulted argument; implementation and assertions unchanged",
-    "notExecutedHere": true
-  }
+  "testFixtureCompatibility": [
+    {
+      "path": "Tests/HQ/search/CachedIndexReadinessFixtures.swift",
+      "sha256": "47f4848c346a70184a9aaaa8896c5d7bf6299ed5ce6ee9d252fff657d728dc2d",
+      "change": "Existing unused plainText boundary gains identical defaulted argument; implementation and assertions unchanged",
+      "notExecutedHere": true
+    },
+    {
+      "path": "Tests/HQ/occurrence-app/OccurrenceAppBoundaries.swift",
+      "sha256": "b43840a456103104aded07639e43202aa310e70ac16f85333c37f76375255a72",
+      "change": "Only defaulted argument in existing unexecuted UI shell; fatalError and all occurrence assertions unchanged",
+      "notExecutedHere": true
+    }
+  ]
 }
