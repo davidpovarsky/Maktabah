@@ -124,7 +124,7 @@ public struct StudyContentAvailabilityResolver: Sendable {
            sameUTF8(map.to.source.contentEngineID, anchor.contentEngineID),
            sameUTF8(map.to.source.bookID, anchor.bookID), !sameUTF8(map.to.source.editionID, anchor.editionID),
            map.fromSelection == anchor.selection,
-           (anchor.selection == nil || map.mappedSelection?.isValid == true) {
+           (anchor.selection == nil ? map.mappedSelection == nil : map.mappedSelection?.isValid == true) {
             return .mapped(map.to, mappingID: map.mappingID, mappedSelection: map.mappedSelection)
         }
         if let remote = availability.remote, remote.authorized, remote.expiresAt > now,

@@ -223,4 +223,22 @@ final class ContentAvailabilityTests: XCTestCase {
             availability: .init(remote: remote, transfer: unknownRights), policy: localOnly, now: now),
             .unavailable(.noAuthorizedMatchingSource))
     }
+    func testEditionMappingCannotInventSelectionForUnselectedAnchor() throws {
+        let original = try anchor()
+        let chosen = StudyShareAnchor(source: original.source, locationID: original.locationID,
+            contentType: original.contentType)
+        XCTAssertNil(chosen.selection)
+        let target = StudySharedSource(contentEngineID: chosen.contentEngineID, bookID: chosen.bookID,
+            editionID: "mapped-edition", sourceVersion: chosen.sourceVersion, contentHash: chosen.contentHash)
+        let local = StudyLocalContent(source: target, locationID: "line:3", readable: true, handle: "mapped")
+        for invented in [StudyShareSelection(startUTF16: 30, endUTF16: 47),
+                         StudyShareSelection(startUTF16: -1, endUTF16: 0)] {
+            let mapping = StudyExactEditionMapping(from: chosen.source, fromLocationID: chosen.locationID,
+                to: local, mappingID: "verified-map", verifiedExact: true, mappedSelection: invented)
+            XCTAssertEqual(StudyContentAvailabilityResolver.resolve(chosen,
+                availability: .init(editionMapping: mapping), policy: policy, now: now),
+                .unavailable(.noAuthorizedMatchingSource),
+                "An absent source selection must not create a mapped range, valid or invalid")
+        }
+    }
 }
