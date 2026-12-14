@@ -9,12 +9,22 @@ import type {PDFDocumentProxy,RenderTask} from 'pdfjs-dist';
 export type ReaderProps={share:Share;anchor:StudyAnchorV2;navigationRevision:number;session:Session;locale:Locale;cache:SharedContentMemoryCache;onAnchor:(anchor:StudyAnchorV2)=>void;onPDFPages?:(sourceHash:string,payloadHash:string,pages:number)=>void};
 export default function SourceReader({share,anchor,navigationRevision,session,locale,cache,onAnchor,onPDFPages}:ReaderProps){
  const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);
- const [bytes,setBytes]=useState<Uint8Array|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[progress,setProgress]=useState(0),[fontSize,setFontSize]=useState(23),[leading,setLeading]=useState(1.9),[query,setQuery]=useState(''),[showContents,setShowContents]=useState(false),[showNotes,setShowNotes]=useState(false),[imageURL,setImageURL]=useState(''),[pdf,setPDF]=useState<PDFDocumentProxy|null>(null),[pages,setPages]=useState(0),[zoom,setZoom]=useState(1.2),[searchPages,setSearchPages]=useState<number[]>([]),[searching,setSearching]=useState(false),[pointing,setPointing]=useState(false);
+ const contentKey=JSON.stringify([session.roomID,share.id,share.fileID??null,share.payloadHash??share.anchor.contentHash,share.anchor.contentType]);
+ const [payload,setPayload]=useState<{key:string;bytes:Uint8Array}|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[progress,setProgress]=useState(0),[fontSize,setFontSize]=useState(23),[leading,setLeading]=useState(1.9),[query,setQuery]=useState(''),[showContents,setShowContents]=useState(false),[showNotes,setShowNotes]=useState(false),[imageContent,setImageContent]=useState<{key:string;url:string}|null>(null),[pdfContent,setPDFContent]=useState<{key:string;document:PDFDocumentProxy}|null>(null),[pages,setPages]=useState(0),[zoom,setZoom]=useState(1.2),[searchPages,setSearchPages]=useState<number[]>([]),[searching,setSearching]=useState(false),[pointing,setPointing]=useState(false);
+ const [readyLayout,setReadyLayout]=useState<string|null>(null);
+ const bytes=payload?.key===contentKey?payload.bytes:null,imageURL=imageContent?.key===contentKey?imageContent.url:'',pdf=pdfContent?.key===contentKey?pdfContent.document:null;
+ const layoutKey=JSON.stringify([contentKey,share.anchor.contentType==='pdf'?anchor.page??1:null,share.anchor.contentType==='pdf'?zoom:null,share.anchor.contentType==='pdf'?share.rights.canCopy:null]);
+ const layoutScope=useRef(layoutKey);layoutScope.current=layoutKey;
+ const layoutReady=share.anchor.contentType==='pdf'?!!pdf&&readyLayout===layoutKey:share.anchor.contentType==='image'?!!imageURL&&readyLayout===layoutKey:!share.fileID||!!bytes;
  const canvas=useRef<HTMLCanvasElement>(null),textLayer=useRef<HTMLDivElement>(null),scroller=useRef<HTMLDivElement>(null),article=useRef<HTMLElement>(null),lastScroll=useRef(0),lastPointer=useRef(0),remoteScroll=useRef(false);
- const readerState=useRef({anchor,onAnchor});
+ const readerState=useRef({anchor,onAnchor,ready:layoutReady});
+ const pendingRestore=useRef<{token:string;scope:string;fraction:number}|null>(null),lastNavigation=useRef<string|null>(null);
+ const remoteScrollTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const trailingScroll=useRef<ReturnType<typeof setTimeout>|null>(null);
  const lastPublishedScroll=useRef<{scope:string;fraction:number}|null>(null);
- readerState.current={anchor,onAnchor};
+ readerState.current={anchor,onAnchor,ready:layoutReady};
+ function markLayoutReady(key:string){if(layoutScope.current===key)setReadyLayout(key);}
+ function cancelRemoteScroll(){if(remoteScrollTimer.current!==null)clearTimeout(remoteScrollTimer.current);remoteScrollTimer.current=null;remoteScroll.current=false;}
  function scrollScope(value:StudyAnchorV2){
   return JSON.stringify([value.contentHash,value.locationID,value.page??null]);
  }
@@ -24,7 +34,7 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
  }
  function publishScroll(scope:string){
   const el=scroller.current,current=readerState.current;
-  if(!el||remoteScroll.current||scope!==scrollScope(current.anchor))return;
+  if(!el||remoteScroll.current||pendingRestore.current||!current.ready||scope!==scrollScope(current.anchor))return;
   const fraction=Math.max(0,Math.min(1,el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)));
   if(lastPublishedScroll.current?.scope===scope&&lastPublishedScroll.current.fraction===fraction)return;
   lastScroll.current=Date.now();
@@ -32,7 +42,7 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
   current.onAnchor({...current.anchor,scroll:{elementID:current.anchor.locationID,fraction}});
  }
  function scrolled(){
-  if(remoteScroll.current||!scroller.current)return;
+  if(remoteScroll.current||pendingRestore.current||!readerState.current.ready||!scroller.current)return;
   const scope=scrollScope(readerState.current.anchor);
   const delay=350-(Date.now()-lastScroll.current);
   if(delay<=0){
@@ -47,10 +57,10 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
   return cancelPendingScroll;
  },[anchor.contentHash,anchor.locationID,anchor.page]);
  useEffect(()=>{
-  const controller=new AbortController();setBytes(null);setError('');setProgress(0);
+  const controller=new AbortController();setPayload(null);setError('');setProgress(0);
   const load=async()=>{if(!share.fileID)return;setLoading(true);try{
    const payloadHash=share.payloadHash??share.anchor.contentHash;if(share.expiresAt<=Date.now())throw new Error('expired');
-   const local=cache.get(payloadHash);if(local){setBytes(local);return;}
+   const local=cache.get(payloadHash);if(local){if(!controller.signal.aborted)setPayload({key:contentKey,bytes:local});return;}
    const response=await fetch('/api/meetings/v2/'+roomPath(session.roomID,'files/'+share.fileID),{headers:{Authorization:'Bearer '+session.sessionToken},cache:'no-store',redirect:'error',signal:controller.signal});
    if(!response.ok)throw new Error('content-unavailable');
    const length=Number(response.headers.get('content-length')??0);if(length>20*1024*1024)throw new Error('content-limit');
@@ -58,45 +68,56 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
    while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>20*1024*1024){await reader.cancel();throw new Error('content-limit');}chunks.push(chunk.value);setProgress(length?Math.round(total/length*100):0);}
    const joined=new Uint8Array(total);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}
    if(await digest(joined)!==payloadHash)throw new Error('integrity');
-   if(controller.signal.aborted)return;await cache.put(payloadHash,joined,share.expiresAt);setBytes(joined);
+   if(controller.signal.aborted)return;await cache.put(payloadHash,joined,share.expiresAt);if(!controller.signal.aborted)setPayload({key:contentKey,bytes:joined});
   }catch(err){if(!controller.signal.aborted)setError(safeMessage(err,locale));}finally{if(!controller.signal.aborted)setLoading(false);}};
   void load();return()=>controller.abort();
- },[share.id,share.fileID,share.payloadHash,share.anchor.contentHash,share.expiresAt,session.roomID,session.sessionToken,cache,locale]);
+ },[contentKey,share.id,share.fileID,share.payloadHash,share.anchor.contentHash,share.expiresAt,session.roomID,session.sessionToken,cache,locale]);
  useEffect(()=>{
-  if(!bytes||share.anchor.contentType!=='image'){setImageURL('');return;}
-  const blob=new Blob([bytes as BlobPart]);const url=URL.createObjectURL(blob);setImageURL(url);return()=>URL.revokeObjectURL(url);
- },[bytes,share.anchor.contentType]);
+  setReadyLayout(null);
+  if(!bytes||share.anchor.contentType!=='image'){setImageContent(null);return;}
+  const blob=new Blob([bytes as BlobPart]);const url=URL.createObjectURL(blob);setImageContent({key:contentKey,url});return()=>URL.revokeObjectURL(url);
+ },[bytes,contentKey,share.anchor.contentType]);
  useEffect(()=>{
-  let destroyed=false;let task:{destroy:()=>Promise<void>}|undefined;setPDF(null);setPages(0);
+  let destroyed=false;let task:{destroy:()=>Promise<void>}|undefined;setPDFContent(null);setPages(0);
   if(!bytes||share.anchor.contentType!=='pdf')return;
   void import('pdfjs-dist').then(async lib=>{
    lib.GlobalWorkerOptions.workerSrc='/pdf-worker?v=6.5.438';
    const loadingTask=lib.getDocument({data:bytes.slice(),useSystemFonts:true});task=loadingTask;
-   const document=await loadingTask.promise;if(destroyed){await loadingTask.destroy();return;}setPDF(document);setPages(document.numPages);onPDFPages?.(share.anchor.contentHash,share.payloadHash??share.anchor.contentHash,document.numPages);
+   const document=await loadingTask.promise;if(destroyed){await loadingTask.destroy();return;}setPDFContent({key:contentKey,document});setPages(document.numPages);onPDFPages?.(share.anchor.contentHash,share.payloadHash??share.anchor.contentHash,document.numPages);
   }).catch(err=>{if(!destroyed)setError(safeMessage(err,locale));});
   return()=>{destroyed=true;void task?.destroy();};
- },[bytes,share.anchor.contentType,share.anchor.contentHash,share.payloadHash,locale,onPDFPages]);
+ },[bytes,contentKey,share.anchor.contentType,share.anchor.contentHash,share.payloadHash,locale,onPDFPages]);
  useEffect(()=>{
+  setReadyLayout(null);
   if(!pdf||!canvas.current)return;let cancelled=false;let render:RenderTask|undefined;let layer:{cancel:()=>void}|undefined;
   const paint=async()=>{const page=await pdf.getPage(Math.max(1,Math.min(anchor.page??1,pdf.numPages)));if(cancelled||!canvas.current)return;
    const view=page.getViewport({scale:zoom});const ratio=Math.min(window.devicePixelRatio||1,2);const element=canvas.current;const context=element.getContext('2d');if(!context)return;element.width=view.width*ratio;element.height=view.height*ratio;element.style.width=view.width+'px';element.style.height=view.height+'px';
    render=page.render({canvasContext:context,canvas:element,viewport:view,transform:ratio!==1?[ratio,0,0,ratio,0,0]:undefined});await render.promise;
    if(cancelled||!textLayer.current)return;textLayer.current.replaceChildren();textLayer.current.style.setProperty('--scale-factor',String(view.scale));textLayer.current.style.width=view.width+'px';textLayer.current.style.height=view.height+'px';
-   if(share.rights.canCopy){const lib=await import('pdfjs-dist');if(cancelled||!textLayer.current)return;const content=await page.getTextContent();layer=new lib.TextLayer({textContentSource:content,container:textLayer.current,viewport:view});await (layer as unknown as {render:()=>Promise<void>}).render();}
+   if(share.rights.canCopy){const lib=await import('pdfjs-dist');if(cancelled||!textLayer.current)return;const content=await page.getTextContent();if(cancelled||!textLayer.current)return;layer=new lib.TextLayer({textContentSource:content,container:textLayer.current,viewport:view});await (layer as unknown as {render:()=>Promise<void>}).render();}
+   if(!cancelled)markLayoutReady(layoutKey);
   };void paint().catch(err=>{if(!cancelled&&!(err instanceof Error&&err.name==='RenderingCancelledException'))setError(safeMessage(err,locale));});
   return()=>{cancelled=true;render?.cancel();layer?.cancel();};
- },[pdf,anchor.page,zoom,share.rights.canCopy,locale]);
+ },[pdf,anchor.page,zoom,share.rights.canCopy,locale,layoutKey]);
  useEffect(()=>{
-  // The parent advances this revision only for explicit navigation or an accepted
-  // remote view. Local scroll echoes and late acknowledgements must not stop a gesture.
-  cancelPendingScroll();lastPublishedScroll.current=null;remoteScroll.current=false;
-  const current=readerState.current.anchor,el=scroller.current;
-  if(!current.scroll||!el||(share.fileID&&!bytes))return;
-  remoteScroll.current=true;
-  el.scrollTop=current.scroll.fraction*Math.max(0,el.scrollHeight-el.clientHeight);
-  const timer=setTimeout(()=>{remoteScroll.current=false;},200);
-  return()=>{clearTimeout(timer);remoteScroll.current=false;};
- },[navigationRevision,bytes,share.fileID]);
+  // A new navigation owns one pending restore. Bytes alone do not establish the
+  // dimensions of an image or PDF; wait for the current renderer to finish.
+  const token=JSON.stringify([contentKey,navigationRevision]),current=readerState.current.anchor;
+  if(lastNavigation.current!==token){
+   lastNavigation.current=token;cancelPendingScroll();lastPublishedScroll.current=null;cancelRemoteScroll();
+   pendingRestore.current=current.scroll?.elementID===current.locationID?{token,scope:scrollScope(current),fraction:current.scroll.fraction}:null;
+  }
+  const pending=pendingRestore.current;
+  if(!pending)return;
+  if(pending.scope!==scrollScope(current)){pendingRestore.current=null;return;}
+  const el=scroller.current;if(!layoutReady||!el)return;
+  // Consume before touching scrollTop so neither its scroll event nor a local
+  // zoom/repaint can echo or replay an already applied remote navigation.
+  pendingRestore.current=null;remoteScroll.current=true;
+  el.scrollTop=pending.fraction*Math.max(0,el.scrollHeight-el.clientHeight);
+  remoteScrollTimer.current=setTimeout(()=>{remoteScrollTimer.current=null;remoteScroll.current=false;},200);
+ },[navigationRevision,contentKey,layoutReady,layoutKey,anchor.contentHash,anchor.locationID,anchor.page]);
+ useEffect(()=>()=>{cancelPendingScroll();cancelRemoteScroll();pendingRestore.current=null;},[]);
  const text=share.text??share.segments?.map(s=>s.text).join('\n\n')??(bytes&&share.anchor.contentType==='text'?new TextDecoder().decode(bytes):'');
  function marked(value:string,locationID:string){
   const marks:{start:number;end:number;kind:'search'|'selection'}[]=[];
@@ -134,7 +155,7 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
    <div className="reader-scroll" ref={scroller} onPointerMove={point} onCopy={e=>{if(!share.rights.canCopy)e.preventDefault();}} onScroll={scrolled}>
     {loading&&<div className="reader-loading"><LoaderCircle className="spin" size={26}/><p>{t('loading')} {progress>0&&progress+'%'}</p></div>}
     {error&&<p className="inline-error" role="alert">{error}</p>}
-    {pdf?<div className="pdf-page" data-pointer-surface style={{direction:'ltr'}}><canvas ref={canvas} aria-label={t('page')+' '+(anchor.page??1)}/><div ref={textLayer} className="textLayer"/>{pointer}</div>:imageURL?<div className="shared-image-wrap" data-pointer-surface><img className="shared-image" src={imageURL} alt={share.title}/>{pointer}</div>:text?<article ref={article} data-pointer-surface className={'source-text '+(!share.rights.canCopy?'no-copy':'')} dir="auto" style={{fontSize,lineHeight:leading}} onMouseUp={selection} onTouchEnd={selection}>{share.segments?share.segments.map(segment=><section key={segment.locationID} id={'segment-'+segment.locationID}><small className="segment-label">{segment.locationID}</small><p data-source-location={segment.locationID}>{marked(segment.text,segment.locationID)}</p></section>):<p data-source-location={share.anchor.locationID}>{marked(text,share.anchor.locationID)}</p>}{pointer}</article>:!loading&&!error&&<div className="panel-empty"><BookOpen size={40}/><p>{t('noSource')}</p></div>}
+    {pdf?<div className="pdf-page" data-pointer-surface style={{direction:'ltr'}}><canvas ref={canvas} aria-label={t('page')+' '+(anchor.page??1)}/><div ref={textLayer} className="textLayer"/>{pointer}</div>:imageURL?<div className="shared-image-wrap" data-pointer-surface><img key={imageURL} className="shared-image" src={imageURL} alt={share.title} onLoad={event=>{if(event.currentTarget.naturalHeight>0)markLayoutReady(layoutKey);}} onError={()=>setError(safeMessage(new Error('content-unavailable'),locale))}/>{pointer}</div>:text?<article ref={article} data-pointer-surface className={'source-text '+(!share.rights.canCopy?'no-copy':'')} dir="auto" style={{fontSize,lineHeight:leading}} onMouseUp={selection} onTouchEnd={selection}>{share.segments?share.segments.map(segment=><section key={segment.locationID} id={'segment-'+segment.locationID}><small className="segment-label">{segment.locationID}</small><p data-source-location={segment.locationID}>{marked(segment.text,segment.locationID)}</p></section>):<p data-source-location={share.anchor.locationID}>{marked(text,share.anchor.locationID)}</p>}{pointer}</article>:!loading&&!error&&<div className="panel-empty"><BookOpen size={40}/><p>{t('noSource')}</p></div>}
    </div>
    {showNotes&&<NotesPanel session={session} share={share} locale={locale}/>}
   </div>

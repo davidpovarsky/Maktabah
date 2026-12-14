@@ -1,0 +1,8 @@
+{
+  "command": "tsc --project isolated/tsconfig.json --noEmit (SourceReader and original imported dependencies)",
+  "typescript": "5.9.3",
+  "exit": 0,
+  "seconds": 3.236,
+  "output": "",
+  "sourceSHA256": "ae216d833ef8f90a186e58b4f76c51bbf9e82756113f911e80e4ca015d7a6453"
+}
