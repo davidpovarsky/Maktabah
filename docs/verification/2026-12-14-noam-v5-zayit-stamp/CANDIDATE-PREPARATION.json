@@ -1,0 +1,112 @@
+{
+  "baseline": {
+    "product": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+    "revision": "e7857e277e1575fde9ef22b181eef5c610a4f796",
+    "productSHA256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+    "fullOriginalMethods": [
+      {
+        "marker": "__ORIGINAL_RESTORE_IF_NEEDED__",
+        "startUTF8": 2217,
+        "endUTF8": 2899,
+        "SHA256": "70f01770f805a32ceea2d19b53ed1272201d0ad7ad62a2ee4deaa2326762cf2a"
+      },
+      {
+        "marker": "__ORIGINAL_ENQUEUE__",
+        "startUTF8": 3060,
+        "endUTF8": 3635,
+        "SHA256": "ce412bdad93126fb9d26017920334a86a785d5def097999c7db8c09126dc67ae"
+      },
+      {
+        "marker": "__ORIGINAL_CONFIGURATION_STAMP__",
+        "startUTF8": 27737,
+        "endUTF8": 29397,
+        "SHA256": "9ba40e8459d843acc7f90e8227ec851e2453598351d5cb97ea09694465e0211e"
+      },
+      {
+        "marker": "__ORIGINAL_MANAGED_IDENTITY__",
+        "startUTF8": 29397,
+        "endUTF8": 30746,
+        "SHA256": "fae5db009e5179c21ac250887c450d93a67810570ae638720f390f94854921a0"
+      }
+    ],
+    "fixtureSHA256": "edc38b793376e45b5274dcc944d9d76a731c9ed0c5050870de7bd47096ffea7a",
+    "controlsSHA256": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082",
+    "generatedSHA256": "02af05774eeb6ea2d974c86da8fca0cc98aa68a80a11ba4e6a5a81cef908e142",
+    "cases": 12,
+    "assertions": 24,
+    "fractionalCases": 9,
+    "wholeControllerCompiled": false,
+    "filesystemAndDateReal": true,
+    "boundaries": [
+      "Selected source/profile/revision and storage path configuration",
+      "Package validation/configuration represented only by restoreCalls; no engine or permission grant"
+    ],
+    "sourceFiles": {
+      "OriginalStamp.swift": "02af05774eeb6ea2d974c86da8fca0cc98aa68a80a11ba4e6a5a81cef908e142",
+      "StampControls.swift": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082"
+    }
+  },
+  "candidate": {
+    "product": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+    "revision": "working-tree",
+    "productSHA256": "8f2a6a878e5f19016b25c184b1ef3743871afa89dda22e88f0e951bd416e3871",
+    "fullOriginalMethods": [
+      {
+        "marker": "__ORIGINAL_RESTORE_IF_NEEDED__",
+        "startUTF8": 2217,
+        "endUTF8": 2899,
+        "SHA256": "70f01770f805a32ceea2d19b53ed1272201d0ad7ad62a2ee4deaa2326762cf2a"
+      },
+      {
+        "marker": "__ORIGINAL_ENQUEUE__",
+        "startUTF8": 3060,
+        "endUTF8": 3635,
+        "SHA256": "ce412bdad93126fb9d26017920334a86a785d5def097999c7db8c09126dc67ae"
+      },
+      {
+        "marker": "__ORIGINAL_CONFIGURATION_STAMP__",
+        "startUTF8": 27737,
+        "endUTF8": 29713,
+        "SHA256": "c3446cb07d2f342afd466e581a9f0d4ff64603bc184a045afcedbcd70d79508e"
+      },
+      {
+        "marker": "__ORIGINAL_MANAGED_IDENTITY__",
+        "startUTF8": 29713,
+        "endUTF8": 31062,
+        "SHA256": "fae5db009e5179c21ac250887c450d93a67810570ae638720f390f94854921a0"
+      }
+    ],
+    "fixtureSHA256": "edc38b793376e45b5274dcc944d9d76a731c9ed0c5050870de7bd47096ffea7a",
+    "controlsSHA256": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082",
+    "generatedSHA256": "87e8243648cf77cf4665f7dbd1b88763ec4b61f8673d006f1845a0d7c06e3cff",
+    "cases": 12,
+    "assertions": 24,
+    "fractionalCases": 9,
+    "wholeControllerCompiled": false,
+    "filesystemAndDateReal": true,
+    "boundaries": [
+      "Selected source/profile/revision and storage path configuration",
+      "Package validation/configuration represented only by restoreCalls; no engine or permission grant"
+    ],
+    "sourceFiles": {
+      "OriginalStamp.swift": "87e8243648cf77cf4665f7dbd1b88763ec4b61f8673d006f1845a0d7c06e3cff",
+      "StampControls.swift": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082"
+    }
+  },
+  "runnerSHA256": "f5f894546504b87ee81610d6eef92a93d12faccf81a2aa8ee712c01af3b02912",
+  "stageSHA256": "999dfd8ca1fd131db5dde8e9ddb42b305eeb2095bf2106cfe5368df6f62bb500",
+  "originalGuardFunctionsExact": {
+    "runner": 12,
+    "stage": 2
+  },
+  "limits": {
+    "RAM": 1073741824,
+    "NEW": 268435456,
+    "whole": 240,
+    "compile": 60,
+    "runtime": 15,
+    "terminal": 15
+  },
+  "actualBaselineResultSHA256": "2e9c2dcd20cf44261b7e4deaf12812c3c7947290d58aef3ef3af2a7e4e9da1f1",
+  "actualBaselineClosureSHA256": "2c5427e3662119143f032644adf4ec96b3f278c35ecb85f62a1828430598c275"
+}

@@ -1,0 +1,847 @@
+{
+  "root": "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac1",
+  "files": [
+    {
+      "path": "ADMISSION.json",
+      "bytes": 7689,
+      "sha256": "75a12ef115c2eb80f91304a67edbf43e77d2d462cde91a0a336c29a204184da4",
+      "mode": 384,
+      "mtime_ns": 1797277813583645102
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE.json",
+      "bytes": 1716,
+      "sha256": "2c5427e3662119143f032644adf4ec96b3f278c35ecb85f62a1828430598c275",
+      "mode": 420,
+      "mtime_ns": 1797277853366798096
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1822,
+      "sha256": "fb62a880dbd976f3af1a675cb46585a9a279a9babbf86ff0bc596a02d3940840",
+      "mode": 384,
+      "mtime_ns": 1797277813582969184
+    },
+    {
+      "path": "OriginalStamp.swift",
+      "bytes": 7050,
+      "sha256": "02af05774eeb6ea2d974c86da8fca0cc98aa68a80a11ba4e6a5a81cef908e142",
+      "mode": 384,
+      "mtime_ns": 1797277813582805600
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 16899,
+      "sha256": "2e9c2dcd20cf44261b7e4deaf12812c3c7947290d58aef3ef3af2a7e4e9da1f1",
+      "mode": 384,
+      "mtime_ns": 1797277815612160671
+    },
+    {
+      "path": "StampControls.swift",
+      "bytes": 7542,
+      "sha256": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082",
+      "mode": 384,
+      "mtime_ns": 1797277813582917975
+    },
+    {
+      "path": "baseline-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384,
+      "mtime_ns": 1797277813659022747
+    },
+    {
+      "path": "baseline-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384,
+      "mtime_ns": 1797277813658972955
+    },
+    {
+      "path": "baseline-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384,
+      "mtime_ns": 1797277815299088818
+    },
+    {
+      "path": "baseline-run.stdout.log",
+      "bytes": 8071,
+      "sha256": "e33277e100974708ac5b6805f22f182f10e098cc14d3a63ef8c6ff844776122f",
+      "mode": 384,
+      "mtime_ns": 1797277815503941379
+    },
+    {
+      "path": "fixture-inputs/0/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/0/selected/database.db",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/0/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/1/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/10/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/managed/index/zayit-index-metadata.json",
+      "bytes": 15,
+      "sha256": "b9da92efc6d16b7215bb2ba0f8f7bc7c8268bb8d22fec67d0915126b94e58465",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/10/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "79159126c7f037a1b22bce34e5463bbf729b3930bd6c73afd8bfc58fcea25a87",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/11/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/configured/database.db",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/2/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/2/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/3/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/3/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/4/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/4/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/5/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/5/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/6/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/6/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/7/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/7/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "6c1aa50442a93e42c0eb2907cf4e017cd19547891fa190f3ea473582b0479290",
+      "mode": 384,
+      "mtime_ns": 1797249600875000000
+    },
+    {
+      "path": "fixture-inputs/8/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/8/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/configured/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/configured/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/configured/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/configured/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/managed/index/meta.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/managed/index/zayit-index-metadata.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/managed/manifest.json",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/selected/database.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "fixture-inputs/9/selected/lexical.db",
+      "bytes": 8,
+      "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+      "mode": 384,
+      "mtime_ns": 1797249600125000000
+    },
+    {
+      "path": "run_mac_component.py",
+      "bytes": 22590,
+      "sha256": "7e46ed766e408184afc9b55cbcefa27c7e62f45f5aa2fa1cdb1167af8aebd4d3",
+      "mode": 384,
+      "mtime_ns": 1797277813583046101
+    }
+  ],
+  "retainedBinary": {
+    "path": "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-baseline01-mac1/baseline-stamp",
+    "bytes": 301008,
+    "sha256": "10a19f3fb8152df361f60311a5a53cee80823200ea8a2b258a979bf94fed08c1"
+  },
+  "cacheDeleted": false,
+  "transportSHA256": "95cd86998d1c3bdc72c355911ccd2e019d258bdb9b4d862931b1a052e850b03b",
+  "transportBytes": 29973,
+  "allReadbackExact": true
+}

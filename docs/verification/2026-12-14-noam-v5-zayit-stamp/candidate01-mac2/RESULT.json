@@ -1,0 +1,474 @@
+{
+  "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "terminal_reserve_seconds": 15,
+  "entry_utc": "2026-12-14T19:58:59.204975+00:00",
+  "runner_pid": 16947,
+  "phases": [
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-candidate01-mac2/cache",
+        "OriginalStamp.swift",
+        "StampControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-candidate01-mac2/candidate-stamp"
+      ],
+      "started_utc": "2026-12-14T19:58:59.711921+00:00",
+      "capacity": {
+        "utc": "2026-12-14T19:58:59.616363+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "full_forecast_memory_bytes": 8187281408,
+        "required_memory_bytes": 8165441536,
+        "disk_free_bytes": 20677406720,
+        "full_forecast_disk_bytes": 11005853696,
+        "required_disk_bytes": 11005800448,
+        "own_observed_rss_bytes": 21839872,
+        "own_observed_allocated_disk_bytes": 53248,
+        "own_remaining_ram_bytes": 1051901952,
+        "own_remaining_disk_bytes": 268382208,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 60,
+      "pid": 16970,
+      "pgid": 16970,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 3.5281603749999997,
+      "completed_utc": "2026-12-14T19:59:03.240079+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-candidate01-mac2/candidate-stamp",
+        "/Users/m1/builds/otz-noam-zayit-stamp-v5-7f1757a3-candidate01-mac2/fixture-inputs"
+      ],
+      "started_utc": "2026-12-14T19:59:03.533071+00:00",
+      "capacity": {
+        "utc": "2026-12-14T19:59:03.437129+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "full_forecast_memory_bytes": 8187281408,
+        "required_memory_bytes": 8159330304,
+        "disk_free_bytes": 20645285888,
+        "full_forecast_disk_bytes": 11005853696,
+        "required_disk_bytes": 10973974528,
+        "own_observed_rss_bytes": 27951104,
+        "own_observed_allocated_disk_bytes": 31879168,
+        "own_remaining_ram_bytes": 1045790720,
+        "own_remaining_disk_bytes": 236556288,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 15,
+      "pid": 16997,
+      "pgid": 16997,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.35304095800000024,
+      "completed_utc": "2026-12-14T19:59:03.886118+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "be30329aa792dba8dff9b0bec9afd3d194acdba1408f8dd6c17597b27d68962e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 12,
+        "SKIP": 0,
+        "assertions": 24,
+        "cases": [
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "selected database",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "selected lexical",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "configured database",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "configured lexical",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "configured Tantivy metadata",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "configured Zayit metadata",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "installed manifest",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "managed Tantivy metadata",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995141910528",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "managed Zayit metadata",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995135619072",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "false",
+                "expected": "false",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "1",
+                "expected": "1",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "unchanged files reuse readiness",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 15,
+            "afterDateBits": "4740152995135619072",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 8,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "size change preserves timestamp",
+            "status": "PASS"
+          },
+          {
+            "afterBytes": 8,
+            "afterDateBits": "4740152995135619072",
+            "afterDisplay": "2026-12-14 12:00:00 +0000",
+            "beforeBytes": 0,
+            "beforeDateBits": "4740152995135619072",
+            "beforeDisplay": "2026-12-14 12:00:00 +0000",
+            "checks": [
+              {
+                "actual": "true",
+                "expected": "true",
+                "name": "source stamp changes",
+                "passed": true
+              },
+              {
+                "actual": "2",
+                "expected": "2",
+                "name": "original consumer restore count",
+                "passed": true
+              }
+            ],
+            "name": "missing file appears",
+            "status": "PASS"
+          }
+        ],
+        "fixtureErrors": []
+      }
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 341901312,
+  "maximum_budgeted_new_bytes": 34029568,
+  "status": "CANDIDATE_ALL_CASES_PASS",
+  "maximum_observed_workspace_allocated_bytes": 32342016,
+  "maximum_observed_private_preferences_bytes": 0,
+  "runner_capacity": {
+    "utc": "2026-12-14T19:58:59.342436+00:00",
+    "pressure": 1,
+    "memory_free_percent": 59,
+    "available_memory_estimate_bytes": 10136122818,
+    "full_forecast_memory_bytes": 8187281408,
+    "required_memory_bytes": 8169979904,
+    "disk_free_bytes": 20677406720,
+    "full_forecast_disk_bytes": 11005853696,
+    "required_disk_bytes": 11005800448,
+    "own_observed_rss_bytes": 17301504,
+    "own_observed_allocated_disk_bytes": 53248,
+    "own_remaining_ram_bytes": 1056440320,
+    "own_remaining_disk_bytes": 268382208,
+    "foreign_forecasts_unchanged": true
+  },
+  "foreign_compiler_join_at_start": [],
+  "source_manifest_sha256": "856c75e44a9bf392b92962d430381f63a473c4b4d047dca9ad15dfb67e24f904",
+  "result_write_preflight": {
+    "utc": "2026-12-14T19:59:04.202966+00:00",
+    "scope": {
+      "workspace_allocated_bytes": 32342016,
+      "private_preferences_allocated_bytes": 0,
+      "actual_allocated_bytes": 32342016,
+      "budgeted_bytes": 34439168
+    },
+    "reserved_payload_bytes": 1048576,
+    "filesystem_unit_bytes": 4096,
+    "directory_growth_allowance_bytes": 4096,
+    "required_payload_allocation_bytes": 24576
+  },
+  "variants": {
+    "candidate": {
+      "count": 12,
+      "passed": 12,
+      "failed": 0,
+      "assertions": 24,
+      "pid": 16997
+    }
+  },
+  "candidate_failed_cases": [],
+  "closure_observation_1": {
+    "utc": "2026-12-14T19:59:03.992846+00:00",
+    "remaining": []
+  },
+  "final_budgeted_new_bytes": 34439168,
+  "private_preferences_retained": [],
+  "preferences_safety_allowance_bytes": 1048576,
+  "terminal_result_reserve_bytes": 1048576,
+  "disk_free_after_bytes": 20644716544,
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "16970": "Mon Dec 14 20:58:59 2026",
+    "16972": "Mon Dec 14 20:58:59 2026",
+    "16983": "Mon Dec 14 20:59:02 2026",
+    "16986": "Mon Dec 14 20:59:02 2026",
+    "16997": "Mon Dec 14 20:59:03 2026"
+  },
+  "owned_phase_groups": [
+    16970,
+    16972,
+    16983,
+    16986,
+    16997
+  ],
+  "source_input_sha256": {
+    "OriginalStamp.swift": "87e8243648cf77cf4665f7dbd1b88763ec4b61f8673d006f1845a0d7c06e3cff",
+    "StampControls.swift": "5928e7a6f92322789b538348a8acc52cb9da389e30bfb8cd546ffa8153c86082",
+    "INPUTS.json": "856c75e44a9bf392b92962d430381f63a473c4b4d047dca9ad15dfb67e24f904"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-14T19:59:04.101919+00:00",
+    "remaining": []
+  },
+  "completed_utc": "2026-12-14T19:59:04.194971+00:00",
+  "whole_budget_seconds": 240,
+  "completed_within_whole_budget": true,
+  "component_execution_status": "CANDIDATE_ALL_CASES_PASS",
+  "terminal_errors": []
+}
