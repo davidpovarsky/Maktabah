@@ -1,0 +1,73 @@
+{
+  "recorded_at_utc": "2026-12-14T02:49:04.110081+00:00",
+  "source_only_handoff": true,
+  "receipts": {
+    "route_ack": {
+      "gid": "1221452719643864",
+      "created_at": "2026-12-14T02:33:45.675Z"
+    },
+    "meet_d_ack": {
+      "gid": "1221452629585228",
+      "created_at": "2026-12-14T02:41:42.312Z"
+    },
+    "final_eitan_receipt": {
+      "gid": "1221452630060625",
+      "created_at": "2026-12-14T02:45:02.070Z"
+    },
+    "final_shared_receipt": {
+      "gid": "1221452630157741",
+      "created_at": "2026-12-14T02:45:48.092Z"
+    },
+    "final_personal_receipt": {
+      "gid": "1221452546859430",
+      "created_at": "2026-12-14T02:46:09.150Z"
+    },
+    "final_meet_d_receipt": {
+      "gid": "1221452965158594",
+      "created_at": "2026-12-14T02:48:10.720Z"
+    },
+    "codex_native": {
+      "ok": true,
+      "id": "msg-1d0e1420badc4d63b49d6982aa8860b2",
+      "created_at": 1797216346,
+      "target": "agent:agent-16b4e8dadb424a52b38f3253b482718b"
+    },
+    "final_email": {
+      "sent_clock": "2026-12-14 02:47:14 UTC",
+      "result": {
+        "id": "1a272727a6951857",
+        "thread_id": "1a272727a6951857",
+        "label_ids": [
+          "UNREAD",
+          "SENT",
+          "INBOX"
+        ],
+        "snippet": null,
+        "history_id": null,
+        "internal_date": null,
+        "payload": null,
+        "size_estimate": null,
+        "classification_label_values": null
+      }
+    },
+    "email5": {
+      "sent_clock": "2026-12-14 02:29:23 UTC",
+      "result": {
+        "id": "1a2726222ad7df50",
+        "thread_id": "1a2726222ad7df50",
+        "label_ids": [
+          "UNREAD",
+          "SENT",
+          "INBOX"
+        ],
+        "snippet": null,
+        "history_id": null,
+        "internal_date": null,
+        "payload": null,
+        "size_estimate": null,
+        "classification_label_values": null
+      }
+    }
+  },
+  "recipient_ack_or_integration_proven": false
+}
