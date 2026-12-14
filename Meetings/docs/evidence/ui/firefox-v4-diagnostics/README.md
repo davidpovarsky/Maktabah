@@ -14,7 +14,7 @@ From Meetings, use Node 24 and the existing exact Playwright 1.66.0 dependency h
 
 ```sh
 node --test tests/e2e/rtc-stats-metadata.test.mjs
-MEETINGS_PLAYWRIGHT_PACKAGE=/absolute/owned/harness/package.json PLAYWRIGHT_BROWSERS_PATH=/absolute/browser-cache node tests/e2e/firefox-peer-diagnostics.mjs
+MEETINGS_PLAYWRIGHT_PACKAGE=/absolute/owned/harness/package.json PLAYWRIGHT_BROWSERS_PATH=/absolute/browser-cache node tests/e2e/firefox-peer-diagnostics.mjs /absolute/owned/evidence/peer-result.json
 ```
 
 Read the driver for its required output/working directory. Use a fresh owned output directory and finite execution bound. The recorded result is the completed run, not a promise of continued activity.

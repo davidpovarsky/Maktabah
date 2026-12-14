@@ -1,0 +1,48 @@
+{
+  "atUTC": "2026-12-14T00:48:08.132787+00:00",
+  "originalCandidate": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final410485-20261213",
+  "recoveredPrivateCandidate": "/mnt/development/projects/meetings-orly-v4-472ffadb/Meetings/.runtime/recovered-final410485-v4",
+  "originalVerifierStatus": "refused candidate_payload_changed",
+  "originalDifferences": [
+    {
+      "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/build/polyfills/polyfill-nomodule.js",
+      "expected": {
+        "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/build/polyfills/polyfill-nomodule.js",
+        "type": "file",
+        "mode": 420,
+        "bytes": 112594,
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+      },
+      "actual": {
+        "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/build/polyfills/polyfill-nomodule.js",
+        "type": "file",
+        "mode": 436,
+        "bytes": 112594,
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+      }
+    }
+  ],
+  "repairInPrivateCopyOnly": {
+    "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/build/polyfills/polyfill-nomodule.js",
+    "modeBefore": 436,
+    "modeAfter": 420,
+    "sha256Unchanged": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+  },
+  "originalCandidateUnchanged": true,
+  "privateVerifier": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "1FesgjSldpo35fyoQir3y",
+    "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "payloadInventorySHA256": "41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90785729
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "newBuild": false,
+  "originalVerifierUnmodified": true,
+  "existingManifestPreserved": true
+}
