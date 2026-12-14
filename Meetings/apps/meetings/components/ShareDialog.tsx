@@ -22,6 +22,11 @@ export default function ShareDialog({session,locale,cache,onClose,onShared,recip
   mounted.current=true;
   return()=>{mounted.current=false;generation.current++;inFlight.current=false;controller.current?.abort();controller.current=null;void discardUploading(upload.current);};
  },[session.roomID,session.sessionToken]);
+ function invalidateUpload(){
+  const previous=upload.current;upload.current=undefined;setProgress(0);
+  // Upload rights are immutable in the original API; a revised choice needs a new upload.
+  void discardUploading(previous);
+ }
  function requestClose(){if(!inFlight.current)onClose();}
  async function cancel(){
   if(cancelling.current)return;cancelling.current=true;
@@ -74,8 +79,8 @@ export default function ShareDialog({session,locale,cache,onClose,onShared,recip
   <div className="segmented"><button type="button" aria-pressed={kind==='text'} className={kind==='text'?'selected':''} disabled={busy} onClick={()=>{setKind('text');clientID.current=undefined;}}><FileText size={16}/>{t('text')}</button><button type="button" aria-pressed={kind==='file'} className={kind==='file'?'selected':''} disabled={busy} onClick={()=>{setKind('file');clientID.current=undefined;}}><FileUp size={16}/>{t('file')}</button></div>
   <label>{t('sourceTitle')}<input autoFocus value={title} onChange={e=>{setTitle(e.target.value);clientID.current=undefined;}} maxLength={200} required disabled={busy}/></label>
   {kind==='text'?<label>{t('sourceText')}<textarea value={body} onChange={e=>{setBody(e.target.value);clientID.current=undefined;}} rows={6} maxLength={200000} dir="auto" required disabled={busy}/></label>:<label className="file-drop"><FileUp size={30}/><span>{file?.name??t('selectFile')}</span><small>PDF · PNG · JPEG · WebP · TXT · 20 MB</small><input type="file" accept="application/pdf,image/png,image/jpeg,image/webp,text/plain" disabled={busy} onChange={e=>{const chosen=e.target.files?.[0]??null;setFile(chosen);if(chosen&&!title)setTitle(chosen.name);upload.current=undefined;clientID.current=undefined;setProgress(0);}} required/></label>}
-  <label>{t('license')}<input value={license} onChange={e=>{setLicense(e.target.value);clientID.current=undefined;}} required maxLength={256} disabled={busy}/></label>
-  <label className="check-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} disabled={busy}/><span>{t('rights')}</span></label><label className="check-row"><input type="checkbox" checked={canCopy} onChange={e=>{setCanCopy(e.target.checked);clientID.current=undefined;}} disabled={busy}/><span>{t('allowCopy')}</span></label>
+  <label>{t('license')}<input value={license} onChange={e=>{const value=e.target.value;setLicense(value);clientID.current=undefined;if(value.trim()!==license.trim())invalidateUpload();}} required maxLength={256} disabled={busy}/></label>
+  <label className="check-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} disabled={busy}/><span>{t('rights')}</span></label><label className="check-row"><input type="checkbox" checked={canCopy} onChange={e=>{setCanCopy(e.target.checked);clientID.current=undefined;invalidateUpload();}} disabled={busy}/><span>{t('allowCopy')}</span></label>
   {busy&&<div className="upload-progress" aria-live="polite"><progress value={progress} max={100}/><span>{t('uploading')} {progress}%</span></div>}{error&&<p className="inline-error" role="alert">{error}</p>}{notice&&<p className="muted share-notice" role="status">{notice}</p>}
   <div className="modal-actions"><button type="button" className="button secondary" onClick={()=>{if(inFlight.current)void cancel();else requestClose();}}>{t('cancel')}</button><button className="button primary" disabled={busy||!consent||!title.trim()||!license.trim()||(kind==='text'?!body.trim():!file)}>{busy?<LoaderCircle className="spin" size={17}/>:error?<RotateCcw size={17}/>:<ShieldCheck size={17}/>} {error?t('retry'):t('share')}</button></div>
  </form></Dialog></Modal></ModalOverlay>;
