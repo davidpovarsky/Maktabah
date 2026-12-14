@@ -1,0 +1,152 @@
+{
+  "schema": "otzaria.ariel.codex-source-adoption.v4/1",
+  "observed_utc": "2026-12-14T00:38:38.921004+00:00",
+  "base": "bdda7d47260908c708649731849a050ed89734cc",
+  "adopted_source": "a367cbc450d6b0e9f3f3861fd13ac8b7ed01202b",
+  "related_integration_merge": "4e3ea1b747f68e913eaa9dcaa47cc8506e775891",
+  "scope": "Only original PR135 11-path source extraction delta; not integration of Codex release candidate",
+  "owner_instruction": "Asana1221445744402425, source instruction1221445468904277; DEVELOPMENT-ONLY-V4",
+  "patch_sha256": "68facfaaf607e076dabbbcc9d31835b43044b3eebdba281bb6e8cae67dcf2aab",
+  "patch_applied_tree": "627e1004ca4d1ad3fb4b32111789fd454b56ba0f",
+  "reverse_restores_exact_base_tree": true,
+  "ten_non_pbx_postimages_match_pr135": true,
+  "pbx": {
+    "previous_blob": "b13c346187bac731b1a36e07d774f877fa9fbd33",
+    "after_blob": "acba040c6286fcb9cb8a9e86d7cf4f29b4e75ec7",
+    "old_definition_count": 4015,
+    "new_definition_count": 4023,
+    "baseline_duplicate_definitions": {
+      "240682637A5169A63619E577": 2,
+      "FB254BD29A50C530E907662A": 2,
+      "FDB5242B5960EB1507BD74A6": 2,
+      "3373C7B02164CDBB77BFFF48": 2,
+      "C2CCE35AFE445BF8BEF37C5F": 2
+    },
+    "after_duplicate_definitions": {
+      "240682637A5169A63619E577": 2,
+      "FB254BD29A50C530E907662A": 2,
+      "FDB5242B5960EB1507BD74A6": 2,
+      "3373C7B02164CDBB77BFFF48": 2,
+      "C2CCE35AFE445BF8BEF37C5F": 2
+    },
+    "new_duplicate_ids": [],
+    "new_object_ids": [
+      "0496C48E8F631F2DC27F663E",
+      "066D91F15564411A9D4F0868",
+      "0DE62D4A893E441398A721C9",
+      "20B09D487C0344749FF38D6B",
+      "40C98AE4C0644FD08A2448CB",
+      "55C170636799D70C124D2236",
+      "BD4C75F0817CD532BFF6368D",
+      "FAA753E5E54E96F8DB0B19BD"
+    ],
+    "all_prior_source_registration_preserved": true,
+    "probe_correction": "Initial broad regex counted five valid TargetAttributes keys plus five preexisting duplicate object definitions. Depth-qualified baseline/candidate comparison proves no new collision. Existing definitions preserved rather than silently normalized.",
+    "plutil": {
+      "result": "PASS",
+      "receipt": "PBX-PLUTIL.original.json",
+      "sha256": "552c38a9960808bc0d375f373987a6745e53cf05bd6da57755eb046142850b0a",
+      "bytes": 1040,
+      "reported_exit_code": 0
+    }
+  },
+  "python_ast_pass": [
+    "Tests/HQ/hanlin-consumer/run-replay-budget-controls.py",
+    "Tests/HQ/hanlin-consumer/run-structured-answer-controls.py"
+  ],
+  "full_app_build": "NOT_RUN",
+  "native_ui": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "release": "NOT_RUN",
+  "code_atlas": "CODE_ATLAS.md absent in PR138 and PR140 base tree; original PR135/136 metadata and exact Git objects used",
+  "postimages": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "git_blob": "acba040c6286fcb9cb8a9e86d7cf4f29b4e75ec7",
+      "sha256": "2041ce5fe80ded80d854d77ad1acc5f3a636a5b875f0c869bbced173a3df080d",
+      "bytes": 1067402,
+      "pr135_blob": "0632566adf4a0dbfc2d1e3606fe3ef008ee1be33",
+      "byte_exact_pr135": false
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "git_blob": "2242670c5bdc4a065c2de2193e94ef9ae7fb743b",
+      "sha256": "477b106acfa45b439e8d2919ae29d69e530a5ce78e884a18dd5935f7381a48dd",
+      "bytes": 105964,
+      "pr135_blob": "2242670c5bdc4a065c2de2193e94ef9ae7fb743b",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift",
+      "git_blob": "e1c5647d08dfaba069a365cf777a460906cd7683",
+      "sha256": "aff41971bd53412d52bd4a864423179c9892f9ab8a7d4d5470e3433082ae8306",
+      "bytes": 5632,
+      "pr135_blob": "e1c5647d08dfaba069a365cf777a460906cd7683",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/Testing/iOSMainViewSmokeAutomation.swift",
+      "git_blob": "1da70a2d3458990924baf26e65be8cf42d668bb3",
+      "sha256": "0acf5baef89347b5d51ec9ea6dc4c0f63c8023d3b3a88bcf8292a0ff6fcebc7f",
+      "bytes": 23984,
+      "pr135_blob": "1da70a2d3458990924baf26e65be8cf42d668bb3",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "git_blob": "b7b8625bc0bef41723dc84136bd2230602bf2b85",
+      "sha256": "57d80638e38600a4b817f6a75f36dd9b8a828f6c95dc83f5f95f7d124604023d",
+      "bytes": 310105,
+      "pr135_blob": "b7b8625bc0bef41723dc84136bd2230602bf2b85",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "git_blob": "b4ed56e77c8f9b13d4bdbfd655da468923cf23b6",
+      "sha256": "11bf882d1fe0f659375bfd57d5be5296e20377659121c310984891733e6c0370",
+      "bytes": 322348,
+      "pr135_blob": "b4ed56e77c8f9b13d4bdbfd655da468923cf23b6",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowAndRootSources.swift",
+      "git_blob": "5d67a6e8333c7cef7a8fd68e535ecea1ad7d7001",
+      "sha256": "b0843cafe36bfc97b85594fe248516854611035b16c0cb32ec71a76128d41af3",
+      "bytes": 10532,
+      "pr135_blob": "5d67a6e8333c7cef7a8fd68e535ecea1ad7d7001",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Testing/MaktabahNativeRoutingAcceptanceProbes.swift",
+      "git_blob": "9061d4fea2a5ae9fc9c31bfc03d41514ab5f0c77",
+      "sha256": "79ad3b77d3746515c43ea9e449454a4fee74621b717ff3e984675b8d19871899",
+      "bytes": 62508,
+      "pr135_blob": "9061d4fea2a5ae9fc9c31bfc03d41514ab5f0c77",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "git_blob": "4fb41f4df323b5cd3b09689a8d6d7608f4ccce34",
+      "sha256": "f8befbd26c31afb2866a427545461657b5815e8c62a080a9baa11c98e65970cd",
+      "bytes": 13060,
+      "pr135_blob": "4fb41f4df323b5cd3b09689a8d6d7608f4ccce34",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Tests/HQ/hanlin-consumer/run-replay-budget-controls.py",
+      "git_blob": "5c1b2eb5ee98bbb99e466228d32425957c196228",
+      "sha256": "909a737266a3df1037661ffd58e7e61fa266e51c62c00bb08992c77c248d3158",
+      "bytes": 13935,
+      "pr135_blob": "5c1b2eb5ee98bbb99e466228d32425957c196228",
+      "byte_exact_pr135": true
+    },
+    {
+      "path": "Tests/HQ/hanlin-consumer/run-structured-answer-controls.py",
+      "git_blob": "d0d7bc071017d98ed01ad35990735b6d598b7d62",
+      "sha256": "f1298ef56b6a343af547ff4f14188b7f690d187ec51b5f7214fea12a64046863",
+      "bytes": 13314,
+      "pr135_blob": "d0d7bc071017d98ed01ad35990735b6d598b7d62",
+      "byte_exact_pr135": true
+    }
+  ]
+}
