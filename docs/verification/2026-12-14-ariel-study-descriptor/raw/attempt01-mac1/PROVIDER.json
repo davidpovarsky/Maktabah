@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "output": "{\"status\": \"ENTERED\", \"utc\": \"2026-12-14T01:34:49.442772+00:00\", \"pid\": 55136, \"root\": \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1\", \"bootstrap_seconds\": 0.10639858300000002}\n{\"path\": \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/RESULT.json\", \"sha256\": \"37cbd4ff487b0c989a3fdf438e426ebbe5ebfcd570221d1a0aa812c0a42cd1b9\", \"status\": \"failed\", \"duration\": 3.8920930830000002, \"error\": \"RuntimeError('descriptor compile failed')\", \"phases\": [{\"name\": \"descriptor-compile\", \"argv\": [\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-swift-version\", \"6\", \"-parse-as-library\", \"-module-name\", \"StudySourceDescriptorChecks\", \"-module-cache-path\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/ModuleCache\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Source/LibraryBackend/LibraryBackendModels.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Source/LibraryBackend/LibraryBackendProtocols.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/source/Tests/HQ/study-source-descriptor/DescriptorChecks.swift\", \"-o\", \"/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-mac1/descriptor-checks\"], \"started_at\": \"2026-12-14T01:34:49.772347+00:00\", \"pid\": 55152, \"exit\": 1, \"duration\": 3.365724084, \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderr_sha256\": \"910e07a14ae64d833d03d20d4dfaf7e64249f44b6c1a11c7eb1a1fdb22c76a98\", \"residual_group\": []}]}\nswift-driver version: 1.168.6",
+  "duration": 4.1,
+  "returncode": 1,
+  "hub_request_id": "hreq_902813e3d8da4b2d"
+}

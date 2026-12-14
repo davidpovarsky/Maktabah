@@ -1,0 +1,12 @@
+{
+  "full_git_diff_check_exit": 2,
+  "raw_evidence_whitespace_preserved": [
+    "docs/verification/2026-12-14-ariel-study-descriptor/REVIEW-DIFF.patch",
+    "docs/verification/2026-12-14-ariel-study-descriptor/raw/attempt01-mac1/logs/descriptor-compile.stderr"
+  ],
+  "original_diagnostic_and_unified_diff_context_bytes_unchanged": true,
+  "warning_count": 21,
+  "other_new_files_diff_check_exit": 0,
+  "hooks_disabled": false,
+  "product_source_changed_by_evidence_commit": false
+}

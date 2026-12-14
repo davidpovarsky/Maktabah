@@ -1,0 +1,308 @@
+{
+  "admission": {
+    "at": "2026-12-14T01:44:41.922728+00:00",
+    "available_RAM": 5070094336,
+    "foreign_compilers": [],
+    "free_disk": 19326443520,
+    "own_NEW": 217088,
+    "own_RSS": 13172736,
+    "pressure": 1
+  },
+  "children": [
+    {
+      "birth": "Mon Dec 14 02:44:42 2026",
+      "pgid": 56842,
+      "pid": 56842
+    },
+    {
+      "birth": "Mon Dec 14 02:44:47 2026",
+      "pgid": 57037,
+      "pid": 57037
+    }
+  ],
+  "component": {
+    "identityComparisons": 12,
+    "liveReader": false,
+    "nativeUI": false,
+    "originalSDKContractExecuted": true,
+    "permissionsGranted": false,
+    "status": "PASS",
+    "swiftProductExecuted": true,
+    "vectors": 18
+  },
+  "duration": 6.014215459,
+  "ended_at": "2026-12-14T01:44:47.753965+00:00",
+  "final_sample": {
+    "at": "2026-12-14T01:44:47.753770+00:00",
+    "available_RAM": 5096243200,
+    "free_disk": 19073019904,
+    "pressure": 1
+  },
+  "foreign_forecast": {
+    "UNKNOWN": {
+      "NEW": 8388608,
+      "RAM": 536870912,
+      "basis": "Original unreturned512MiB/8MiB retained"
+    },
+    "mac1_offload_200m.py": {
+      "NEW": 3221225472,
+      "RAM": 1073741824,
+      "basis": "163242c99a9697279a0a054b8261ebd091190aaaac8d3295832445f2a62527d7; 200MiB parts; single transfer; original archive/chunk and restore phases. Explicit Mac1 successor forecast:1GiB RAM/3GiB NEW, matching Yael original-source join after actual completed Amit/Aviv scopes. Mac1 unchanged source sorts queue descending; prior remaining source896284KiB and current restore200MiB at01:25:42UTC. New peers must be joined before dispatch; no absent-process ownership return inferred. Conservative planning allowance, not a claimed owner return or enforced foreign cap."
+    },
+    "oldOTZ": {
+      "NEW": 6442450944,
+      "RAM": 0,
+      "basis": "Original unreturned6GiB hold retained"
+    },
+    "provider": {
+      "NEW": 4194304,
+      "RAM": 134217728,
+      "basis": "Explicit external provider/bootstrap128MiB/4MiB retained"
+    }
+  },
+  "limits": {
+    "NEW": 134217728,
+    "OS_DISK": 7516192768,
+    "OS_RAM": 2684354560,
+    "RAM": 536870912,
+    "work_seconds": 120
+  },
+  "owned_observed_identities": {
+    "56842": "Mon Dec 14 02:44:42 2026",
+    "56852": "Mon Dec 14 02:44:42 2026",
+    "56995": "Mon Dec 14 02:44:45 2026",
+    "57001": "Mon Dec 14 02:44:45 2026",
+    "57007": "Mon Dec 14 02:44:45 2026",
+    "57021": "Mon Dec 14 02:44:46 2026",
+    "57037": "Mon Dec 14 02:44:47 2026"
+  },
+  "owner": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "parent_conversation": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "phases": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-name",
+        "StudySourceDescriptorChecks",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/ModuleCache",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Tests/HQ/study-source-descriptor/DescriptorChecks.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/descriptor-checks"
+      ],
+      "duration": 4.979526625,
+      "exit": 0,
+      "name": "descriptor-compile",
+      "pid": 56842,
+      "residual_group": [],
+      "started_at": "2026-12-14T01:44:42.038941+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/descriptor-checks",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/source/Tests/HQ/study-source-descriptor/VECTORS.json",
+        "/Users/m1/builds/otz-noam-study-descriptor-d6a5d86b-attempt02-mac1/SWIFT-OUTPUT.json"
+      ],
+      "duration": 0.2923002920000002,
+      "exit": 0,
+      "name": "descriptor-run",
+      "pid": 57037,
+      "residual_group": [],
+      "started_at": "2026-12-14T01:44:47.243232+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0a1d016b36fa470a8ef6571b9a38f3b44cd5aeca39a06b6a1b59fdfd57dafb01"
+    }
+  ],
+  "remaining_owned_groups": [],
+  "run_exit": 0,
+  "samples": [
+    {
+      "at": "2026-12-14T01:44:41.922728+00:00",
+      "available_RAM": 5070094336,
+      "foreign_compilers": [],
+      "free_disk": 19326443520,
+      "own_NEW": 217088,
+      "own_RSS": 13172736,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:42.033474+00:00",
+      "available_RAM": 5041831936,
+      "foreign_compilers": [],
+      "free_disk": 19326443520,
+      "own_NEW": 217088,
+      "own_RSS": 15269888,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:42.155338+00:00",
+      "available_RAM": 5027774464,
+      "foreign_compilers": [],
+      "free_disk": 19326443520,
+      "own_NEW": 217088,
+      "own_RSS": 16760832,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:42.524668+00:00",
+      "available_RAM": 4977983488,
+      "foreign_compilers": [],
+      "free_disk": 19323760640,
+      "own_NEW": 2891776,
+      "own_RSS": 145260544,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:42.893211+00:00",
+      "available_RAM": 5022744576,
+      "foreign_compilers": [],
+      "free_disk": 19316330496,
+      "own_NEW": 10309632,
+      "own_RSS": 238960640,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:43.351948+00:00",
+      "available_RAM": 4968415232,
+      "foreign_compilers": [],
+      "free_disk": 19303784448,
+      "own_NEW": 15523840,
+      "own_RSS": 243695616,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:43.745605+00:00",
+      "available_RAM": 4958715904,
+      "foreign_compilers": [],
+      "free_disk": 19267821568,
+      "own_NEW": 24211456,
+      "own_RSS": 293617664,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:44.132985+00:00",
+      "available_RAM": 4962041856,
+      "foreign_compilers": [],
+      "free_disk": 19232124928,
+      "own_NEW": 32632832,
+      "own_RSS": 332349440,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:44.508091+00:00",
+      "available_RAM": 4958306304,
+      "foreign_compilers": [],
+      "free_disk": 19192279040,
+      "own_NEW": 32632832,
+      "own_RSS": 356941824,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:44.868142+00:00",
+      "available_RAM": 4976214016,
+      "foreign_compilers": [],
+      "free_disk": 19175501824,
+      "own_NEW": 32632832,
+      "own_RSS": 326123520,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:45.218477+00:00",
+      "available_RAM": 5021925376,
+      "foreign_compilers": [],
+      "free_disk": 19157483520,
+      "own_NEW": 33869824,
+      "own_RSS": 159252480,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:45.693603+00:00",
+      "available_RAM": 4966891520,
+      "foreign_compilers": [],
+      "free_disk": 19123601408,
+      "own_NEW": 34250752,
+      "own_RSS": 114114560,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:46.183774+00:00",
+      "available_RAM": 4953358336,
+      "foreign_compilers": [],
+      "free_disk": 19089993728,
+      "own_NEW": 34250752,
+      "own_RSS": 201818112,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:46.674937+00:00",
+      "available_RAM": 5142626304,
+      "foreign_compilers": [],
+      "free_disk": 19073736704,
+      "own_NEW": 34750464,
+      "own_RSS": 98975744,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:47.237586+00:00",
+      "available_RAM": 5132599296,
+      "foreign_compilers": [],
+      "free_disk": 19073073152,
+      "own_NEW": 34365440,
+      "own_RSS": 16367616,
+      "pressure": 1
+    },
+    {
+      "at": "2026-12-14T01:44:47.346613+00:00",
+      "available_RAM": 5129584640,
+      "foreign_compilers": [],
+      "free_disk": 19073073152,
+      "own_NEW": 34365440,
+      "own_RSS": 16400384,
+      "pressure": 1
+    }
+  ],
+  "scope": "Study descriptor and original SDK value contract only, no live reader/app/native UI/release",
+  "source_pins": {
+    "source/Meetings/packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "source/Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "source/Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "source/Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+    "source/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "source/Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7",
+    "source/Tests/HQ/study-source-descriptor/DescriptorChecks.swift": "be544faac4d419e11d6ef016f2bfcc4c0676fcd9a83adc2783e6bcc506354781",
+    "source/Tests/HQ/study-source-descriptor/README.md": "4190fc364f681e81ac977456d9170a0950d69089e2558d4c6b0779290fd71bd2",
+    "source/Tests/HQ/study-source-descriptor/SOURCE-INPUTS.json": "349c1ea3f5115d5dd7530e972d8456ce19e7f802ed196c165e229466ffecdfa9",
+    "source/Tests/HQ/study-source-descriptor/VECTORS.json": "e73f32d3293d48fbaa8eab520791dbe5f6a85e9e3909bdfc9516f54cba1cf508",
+    "source/Tests/HQ/study-source-descriptor/verify_vectors.mjs": "24ca0285a9438aec6c2c440a02eaa57c648bbacf463ae15fa1991f2d5ef8e780",
+    "source/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0"
+  },
+  "source_pins_after": {
+    "source/Meetings/packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "source/Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "source/Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "source/Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+    "source/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "source/Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7",
+    "source/Tests/HQ/study-source-descriptor/DescriptorChecks.swift": "be544faac4d419e11d6ef016f2bfcc4c0676fcd9a83adc2783e6bcc506354781",
+    "source/Tests/HQ/study-source-descriptor/README.md": "4190fc364f681e81ac977456d9170a0950d69089e2558d4c6b0779290fd71bd2",
+    "source/Tests/HQ/study-source-descriptor/SOURCE-INPUTS.json": "349c1ea3f5115d5dd7530e972d8456ce19e7f802ed196c165e229466ffecdfa9",
+    "source/Tests/HQ/study-source-descriptor/VECTORS.json": "e73f32d3293d48fbaa8eab520791dbe5f6a85e9e3909bdfc9516f54cba1cf508",
+    "source/Tests/HQ/study-source-descriptor/verify_vectors.mjs": "24ca0285a9438aec6c2c440a02eaa57c648bbacf463ae15fa1991f2d5ef8e780",
+    "source/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0"
+  },
+  "started_at": "2026-12-14T01:44:41.739765+00:00",
+  "status": "completed",
+  "swift_output_sha256": "03c855ab5a4e834eb6bcfec0fc02567329d6bc68aa50a1d2dbffc8865b47cb71",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+}

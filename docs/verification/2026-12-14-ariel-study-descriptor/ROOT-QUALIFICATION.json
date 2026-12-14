@@ -1,0 +1,38 @@
+{
+  "status": "ORIGINAL_SWIFT_COMPONENT_AND_TYPESCRIPT_CROSSCHECK_VERIFIED",
+  "checked_by": "agent-5825c837e44b4244a90dcd86eebe1b4a",
+  "product_commit": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+  "fixture_dependency_commit": "4a1877551195004ff6ae6d63ec5a47bb609f41fa",
+  "product_sha256": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7",
+  "swift_component": {
+    "identityComparisons": 12,
+    "liveReader": false,
+    "nativeUI": false,
+    "originalSDKContractExecuted": true,
+    "permissionsGranted": false,
+    "status": "PASS",
+    "swiftProductExecuted": true,
+    "vectors": 18
+  },
+  "swift_result_sha256": "53ff3ab9d8064c77fbc3bf68b7cee7203d966930ae400b9b7f5294ef1407cce2",
+  "swift_output_sha256": "03c855ab5a4e834eb6bcfec0fc02567329d6bc68aa50a1d2dbffc8865b47cb71",
+  "closure_sha256": "7e9dd1032f46c5162cbd9684fa3ba789a98e5b707be0e50d8eccc0a8c8b3b98d",
+  "node_record_sha256": "07545d7086ba76f6809fa429eb4e8b1815f6c1383b5031ef04d5a4e12814e3db",
+  "root_readback_assertions": "both original raw attempts; exact source pins; actual compile/run phase exits and time limits; original joined resource inequalities on every sample; independent two-observation closure; actual original TypeScript crosscheck output",
+  "raw_failure_preserved": {
+    "attempt01": "compile1, no runtime, original CoreGraphics overlay missing",
+    "result_sha256": "37cbd4ff487b0c989a3fdf438e426ebbe5ebfcd570221d1a0aa812c0a42cd1b9"
+  },
+  "scope_exclusions": [
+    "live reader capture",
+    "view/action authority",
+    "local availability",
+    "rights",
+    "navigation",
+    "selection mapping",
+    "app build",
+    "native/physical acceptance",
+    "signing",
+    "TestFlight"
+  ]
+}

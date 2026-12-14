@@ -1,0 +1,29 @@
+{
+  "recorded_at_utc": "2026-12-14T01:51:02.044749+00:00",
+  "operator": "agent-5825c837e44b4244a90dcd86eebe1b4a",
+  "execution_evidence": "exec_command chunk 8dc9b0, actual exit0; this record does not replay Swift or Node",
+  "command": [
+    "node",
+    "verify_vectors.mjs",
+    "VECTORS.json",
+    "original Meetings/packages/communication-core/index.ts",
+    "raw/attempt02-mac1/SWIFT-OUTPUT.json"
+  ],
+  "node_version": "v24.24.0",
+  "exit_code": 0,
+  "output": {
+    "status": "PASS",
+    "vectors": 18,
+    "originalTSContractSHA256": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "swiftProductExecuted": true,
+    "liveReader": false,
+    "nativeUI": false,
+    "permissionsGranted": false
+  },
+  "inputs": {
+    "mapper-work/Tests/HQ/study-source-descriptor/verify_vectors.mjs": "24ca0285a9438aec6c2c440a02eaa57c648bbacf463ae15fa1991f2d5ef8e780",
+    "mapper-work/Tests/HQ/study-source-descriptor/VECTORS.json": "e73f32d3293d48fbaa8eab520791dbe5f6a85e9e3909bdfc9516f54cba1cf508",
+    "mapper-inputs/Meetings/packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "mapper-raw/attempt02-mac1/SWIFT-OUTPUT.json": "03c855ab5a4e834eb6bcfec0fc02567329d6bc68aa50a1d2dbffc8865b47cb71"
+  }
+}
