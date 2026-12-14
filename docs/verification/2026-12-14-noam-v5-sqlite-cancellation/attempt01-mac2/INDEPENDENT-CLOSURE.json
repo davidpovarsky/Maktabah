@@ -1,0 +1,26 @@
+{
+  "host": "host_a7a5c99a2800101b",
+  "root": "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2",
+  "observations": [
+    {
+      "utc": "2026-12-14T16:56:50.874978+00:00",
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T16:56:50.967969+00:00",
+      "remaining": []
+    }
+  ],
+  "inputs_unchanged": true,
+  "actual_pins": {
+    "OtzariaSQLiteConnection_baseline.swift": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+    "OtzariaSQLiteConnection_candidate.swift": "bf4ea0e14d937ba3f631ac6bdf0c8589061e1811caa3bd6f0dfc25762d90529c",
+    "OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Driver.swift": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d"
+  },
+  "result_sha256": "fca2855cb89f9911a5c12dec297fce29a1ecb3ff487cdb0d1f08e27d5d5b5ce0",
+  "future_RAM": 0,
+  "future_NEW": 0,
+  "qualification": "actual provider terminal + original two empty closure observations + independent two snapshots; failed candidate compile preserved"
+}

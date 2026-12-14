@@ -1,0 +1,308 @@
+{
+  "utc": "2026-12-14T16:59:00.479412+00:00",
+  "current_dev_head": "cc27ef97acccb854490aa32a7d16c43dc495a4ea",
+  "recovery_source": "docs/hq-integration/20261212-ariel-source-anchor/LIOR-ANCHOR-RECOVERY-ACCEPTANCE.json",
+  "same_fixture": {
+    "commit": "a5e78f73f08738e3bfb1fbcb04f2f2d646c8a90a",
+    "driverSHA256": "e16cfacfac657321c7384c69da3fc753007dc1712df94929df4c3b4db5511a1a",
+    "checksSHA256": "a512f78a5a82b5b8c19849a857b51ef40750d2d3cda7dc2dc4daab2aacd05c77",
+    "baseline": "baseline04",
+    "candidate": "candidate03",
+    "scenarios": 23,
+    "assertionsEach": 296,
+    "baselinePassed": 219,
+    "baselineFailed": 77,
+    "candidatePassed": 296,
+    "candidateFailed": 0,
+    "countQualification": "The baseline77 include22 assertions that the new witness exists plus one explicit baseline-only absence assertion for the new pending-position field. These are not77 independent wrong-source defects. Candidate02 genuinely reproduces the changed-page synchronous Observation overwrite before persistence."
+  },
+  "source_tasks": [
+    "1219602829298459",
+    "1220539610434045",
+    "1219848601160933"
+  ],
+  "open_gates": [
+    "Root integration of exact source10 paths and additive seven-target helper membership into isolated successor; current release owner branch remains untouched.",
+    "Applicable original protected-source and source-bound acceptance for the exact integrated candidate, coordinated with Eitan.",
+    "Actual Apple compilation for common DTO/helper membership in macOS apps and four extensions, and iOS service/app; original Apple parse receipt is not compilation.",
+    "Full original native Reader/Study UI tests, physical/visual acceptance and runtime boundaries remain open.",
+    "Real historical v40 corpus is absent. Synthetic-generation component success does not prove real40to42 migration.",
+    "Full Darwin paired-publication/recovery requires coherent corrected schema3 search package and allocated capacity.",
+    "Encrypted archive upload and fresh restore of the verified17.3MB local raw custody package remain pending."
+  ],
+  "current_source_matches": 44,
+  "total_inputs": 45,
+  "input_comparison": [
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "recorded": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "current": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "recorded": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "current": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "recorded": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "current": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "recorded": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "current": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "recorded": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+      "current": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "recorded": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "current": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "recorded": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "current": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "recorded": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+      "current": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "recorded": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "current": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "recorded": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "current": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "recorded": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "current": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "recorded": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "current": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "equal": true
+    },
+    {
+      "path": "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+      "recorded": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "current": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "recorded": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "current": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "recorded": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "current": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "equal": true
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "recorded": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "current": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "recorded": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "current": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "recorded": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+      "current": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "recorded": "d4b67c124909f0a845779b187505e650b5ea6939175d9600203a6ecb1d39adab",
+      "current": "d4b67c124909f0a845779b187505e650b5ea6939175d9600203a6ecb1d39adab",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+      "recorded": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972",
+      "current": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/SerializedSessionWriter.swift",
+      "recorded": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6",
+      "current": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/AppCoordinator/AppMode.swift",
+      "recorded": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b",
+      "current": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "recorded": "45158628b07a8a76a4487a6e8f923f8d74eea2d4ed9d848e0450646a41044809",
+      "current": "45158628b07a8a76a4487a6e8f923f8d74eea2d4ed9d848e0450646a41044809",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "recorded": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "current": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "recorded": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "current": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "recorded": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "current": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "recorded": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "current": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "recorded": "25c5944830d06ecddca15d0e97c0d205a132ef23aba3741f68498c53e321c545",
+      "current": "25c5944830d06ecddca15d0e97c0d205a132ef23aba3741f68498c53e321c545",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "recorded": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "current": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "recorded": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "current": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "recorded": "cece90f58d062de5c66ee1012af65bcc55fa7758eb1bc9f0bf730ea58b25cfe4",
+      "current": "cece90f58d062de5c66ee1012af65bcc55fa7758eb1bc9f0bf730ea58b25cfe4",
+      "equal": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "recorded": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "current": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3",
+      "equal": false
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "recorded": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8",
+      "current": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "recorded": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+      "current": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+      "equal": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "recorded": "bd2f5237c34a5cc29ccaae291cbff1965544c49a35151d9f4266fd35a1079a82",
+      "current": "bd2f5237c34a5cc29ccaae291cbff1965544c49a35151d9f4266fd35a1079a82",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "recorded": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12",
+      "current": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "recorded": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+      "current": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+      "recorded": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71",
+      "current": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "recorded": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a",
+      "current": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/TargetBackendBookResolver.swift",
+      "recorded": "609d29e370778a8d5e4675de12288f9b7f0636a7a280d3b36ad37f16c98d3b89",
+      "current": "609d29e370778a8d5e4675de12288f9b7f0636a7a280d3b36ad37f16c98d3b89",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "recorded": "205f548c11a22bef0c0957fea8f9c73c873ad3950b3f4ff88f209feba6150425",
+      "current": "205f548c11a22bef0c0957fea8f9c73c873ad3950b3f4ff88f209feba6150425",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "recorded": "bfc54dbf8002900c98bc5b3d3dcec4da64764fa4d1f024caebfbdfc938f6d48f",
+      "current": "bfc54dbf8002900c98bc5b3d3dcec4da64764fa4d1f024caebfbdfc938f6d48f",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift",
+      "recorded": "c47fb3eb526523cd47b3b4e4733e064013261c541df1e8126af24311648b5440",
+      "current": "c47fb3eb526523cd47b3b4e4733e064013261c541df1e8126af24311648b5440",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+      "recorded": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+      "current": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+      "equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift",
+      "recorded": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "current": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "equal": true
+    }
+  ],
+  "qualification": "Source/evidence recovery only, no duplicate test. Do not reuse historical componentPASS for inputs differing today."
+}
