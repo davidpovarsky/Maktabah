@@ -177,11 +177,20 @@ fn build_index(db_path: &Path, output_dir: &Path) -> Result<()> {
     let schema = expected_schema();
     let directory = RetryingDirectory::open(output_dir)?;
     let index = Index::create(directory, schema.clone(), IndexSettings::default())?;
+    let writer_threads = match env::var("ZAYIT_INDEX_WRITER_THREADS") {
+        Ok(value) => value
+            .parse::<usize>()
+            .ok()
+            .filter(|threads| (1..=2).contains(threads))
+            .context("ZAYIT_INDEX_WRITER_THREADS must be 1 or 2")?,
+        Err(env::VarError::NotPresent) => INDEX_WRITER_THREADS,
+        Err(error) => return Err(error).context("read ZAYIT_INDEX_WRITER_THREADS"),
+    };
     eprintln!(
-        "Index writer configuration: threads={INDEX_WRITER_THREADS}, memory_budget_bytes={INDEX_WRITER_MEMORY_BUDGET}"
+        "Index writer configuration: threads={writer_threads}, memory_budget_bytes={INDEX_WRITER_MEMORY_BUDGET}"
     );
     let mut writer =
-        index.writer_with_num_threads(INDEX_WRITER_THREADS, INDEX_WRITER_MEMORY_BUDGET)?;
+        index.writer_with_num_threads(writer_threads, INDEX_WRITER_MEMORY_BUDGET)?;
 
     let f_type = schema.get_field(FIELD_TYPE)?;
     let f_book_id = schema.get_field(FIELD_BOOK_ID)?;
@@ -361,7 +370,7 @@ fn build_index(db_path: &Path, output_dir: &Path) -> Result<()> {
     let metadata = IndexMetadata {
         format: "maktabah-zayit-search-tantivy",
         manifest_schema_version: 1,
-        schema_version: 2,
+        schema_version: INDEX_SCHEMA_VERSION,
         created_unix_seconds: created,
         database_release_tag: env_value("ZAYIT_DATABASE_RELEASE_TAG"),
         database_compressed_asset_sha256: env_value("ZAYIT_DATABASE_ASSET_SHA256"),

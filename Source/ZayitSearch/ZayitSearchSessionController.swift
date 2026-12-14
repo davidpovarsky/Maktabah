@@ -551,7 +551,8 @@ final class ZayitSearchSessionController: ObservableObject {
             let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
             return "\(url.path)|\(attributes?[.size] ?? 0)|\(attributes?[.modificationDate] ?? "missing")"
         }
-        return ([OtzariaDataProfileRegistry.activeProfileID, String(describing: OtzariaDatabaseAccessController.shared.source),
+        return (["zayit-index-schema:\(ZayitSearchArtifactManifest.currentIndexSchemaVersion)",
+                 OtzariaDataProfileRegistry.activeProfileID, String(describing: OtzariaDatabaseAccessController.shared.source),
                  String(ZayitSearchDataController.shared.revision),
                  managedDatabaseIdentityStamp(existingSeforimDB: existingSeforimDB)] + files)
             .joined(separator: "\u{1f}")

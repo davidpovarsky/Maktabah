@@ -1,3 +1,4 @@
+mod database_identity;
 pub mod engine;
 pub mod ffi;
 pub mod hebrew_text_utils;

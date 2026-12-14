@@ -1,0 +1,600 @@
+{
+  "schema": "otzaria.zayit.original-runtime-gitdata/1",
+  "counts": {
+    "product": 14,
+    "originalC": 1,
+    "testOrRunner": 8,
+    "total": 23
+  },
+  "recovery": {
+    "ref": "31becc19f6998f47cf257a716780f708f9bec644",
+    "prefix": "docs/hq-integration/20261212-ariel-zayit-intake/",
+    "manifest": "MANIFEST-COMPLETE-SOURCE-RECOVERY.json",
+    "testInventoryGitBlob": "3a7d8aa341d27b9dbb1000bf45e2522846a8eed5",
+    "testInventorySHA256": "4fc6e3c91187b9812d031e34cb57b04369ab6c689a027b8e9006948276e68764"
+  },
+  "compiledSource": {
+    "ref": "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+    "equivalentRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+    "wholeTree": "74aaa017a9f653e3ba09467340e29cb3ea9498e4",
+    "rustTree": "a41ec40b529c29bda8354350a9cf33c32672b71e"
+  },
+  "product": [
+    {
+      "path": "Scripts/package-zayit-search-artifact.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "36a0796a3bed9c72df6dc86a4b1f6c34a1a996a2",
+      "sha256": "b17d9bda50893a30a001d33c67994f3aed9b186d573ab3df32c74b80b2d5ec3b",
+      "bytes": 8561,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Scripts/package-zayit-search-artifact.py",
+      "base61efBlob": "50c181a99d88f261de4404f6fab509c220f0cfc2",
+      "currentD6deBlob": "50c181a99d88f261de4404f6fab509c220f0cfc2",
+      "kind": "product"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4a3078cc2061bf25aa110e6e5f59babeca8487d4",
+      "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+      "bytes": 52653,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "base61efBlob": "c8f372e0f49c5e55a36fda510d43b5aeea41065b",
+      "currentD6deBlob": "c8f372e0f49c5e55a36fda510d43b5aeea41065b",
+      "kind": "product"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "bad138411b12711fb0f195f539337358c2856e39",
+      "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+      "bytes": 31895,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "base61efBlob": "b5c3dc5066dee51ff064ea473aee9b1e73896356",
+      "currentD6deBlob": "b5c3dc5066dee51ff064ea473aee9b1e73896356",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234",
+      "bytes": 38948,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "base61efBlob": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+      "currentD6deBlob": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "757731c7804821fb86f62de7b19c012c8165eb19",
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b",
+      "bytes": 645,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "base61efBlob": "3de04e337f060cecdb8316010be39102d408276e",
+      "currentD6deBlob": "3de04e337f060cecdb8316010be39102d408276e",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "1a69414c5f058cbc8090ef839561fc43f086541d",
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213",
+      "bytes": 21879,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "base61efBlob": "7dbc4b852e17ad3884187590a6985599efd5472e",
+      "currentD6deBlob": "7dbc4b852e17ad3884187590a6985599efd5472e",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+      "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67",
+      "bytes": 5769,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "base61efBlob": null,
+      "currentD6deBlob": null,
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "de96354971791cfe577308b97cd39e91676bcf4c",
+      "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c",
+      "bytes": 5724,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "base61efBlob": null,
+      "currentD6deBlob": null,
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "22735908baff0836ed2f4589d0c88986b784bd35",
+      "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e",
+      "bytes": 14705,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "base61efBlob": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+      "currentD6deBlob": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a3880400a550b8beea2dbdb643914175d364486c",
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb",
+      "bytes": 5002,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "base61efBlob": "23b8c633575ad696fea4f8746130cf10502290b2",
+      "currentD6deBlob": "23b8c633575ad696fea4f8746130cf10502290b2",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f",
+      "bytes": 1683,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "base61efBlob": "d13d8dac9359e6c080a882dd342413892b86eb06",
+      "currentD6deBlob": "d13d8dac9359e6c080a882dd342413892b86eb06",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+      "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411",
+      "bytes": 303,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "base61efBlob": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+      "currentD6deBlob": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "95f99797e305eafa3b8e311b7168da5c6e952207",
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8",
+      "bytes": 6100,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "base61efBlob": "e104bedc9106499a4a4903c62afb541384fe1280",
+      "currentD6deBlob": "e104bedc9106499a4a4903c62afb541384fe1280",
+      "kind": "product"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "0e999afa7a676f4f292b73a0a38c6d18c4737591",
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+      "bytes": 2649,
+      "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "originAliases": [
+        "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+        "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+        "3faf1eaa236deff7c24a3e76a51340c289089171"
+      ],
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/payload/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "base61efBlob": "ffb402b06f85d413a9099476334b94d85ac520dc",
+      "currentD6deBlob": "ffb402b06f85d413a9099476334b94d85ac520dc",
+      "kind": "product"
+    }
+  ],
+  "originalC": {
+    "path": "Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "3e10f0764f0bf2598dd1a31bd8d1defe57004ed8",
+    "sha256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da",
+    "bytes": 1649,
+    "originRef": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+    "originAliases": [
+      "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+      "3faf1eaa236deff7c24a3e76a51340c289089171"
+    ],
+    "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+    "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+    "kind": "original-c-consumer"
+  },
+  "tests": [
+    {
+      "path": "Tests/HQ/search/ZayitNativeCancellationAcceptance.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "eac05262f53e4ee9356a3c509f19c114ee9a1537",
+      "sha256": "9c5a5bebc2003f5fe57e233ad445efbc0ec6a473c3970bd21a3c3cf172b66ff0",
+      "bytes": 6464,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/ZayitNativeCancellationAcceptance.swift",
+      "kind": "original-test-or-runner",
+      "role": "other-retained-cancellation-source",
+      "note": "Historical cooperative-pool cancellation source; no new acceptance or current Apple claim."
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeCreateObserver.c",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e49414c60805a1eb06b7f6e4568b36fc35f93b20",
+      "sha256": "750ab0e675ac90eb66468f7348137a5cdac7b341509a431974a49ff278c0713a",
+      "bytes": 1887,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/ZayitNativeCreateObserver.c",
+      "kind": "original-test-or-runner",
+      "role": "supporting-prior-observation-boundary",
+      "note": "Original linker observer forwards real native calls and records timestamps/counts. No fake native handle or substituted result."
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "872cf153f80ad8088399cde264c878160d15e69a",
+      "sha256": "a6172e779802f82cf7ef5c187d1ee0e68f0214a982d460cbc4a5d1bcb71ceb1a",
+      "bytes": 7331,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift",
+      "kind": "original-test-or-runner",
+      "role": "supporting-prior-independent-cancellation",
+      "note": "Original independent dispatch/MainActor observation harness; historical bounded sparse two-real-row source."
+    },
+    {
+      "path": "Tests/HQ/search/run_current_zayit_schema3_full.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "6692f62035ee45cf6dae8692551a229daf27e805",
+      "sha256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9",
+      "bytes": 8549,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": true,
+      "blobAt37de": "351e86d7b4976665761bb18a3bcbec9ada7ad503",
+      "sha256At37de": "4dd77077e6391578937518c5bf26274eeb5385c00de670291d2cf830b603f2b6",
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/run_current_zayit_schema3_full.py",
+      "kind": "original-test-or-runner",
+      "role": "direct-producer-evidence",
+      "note": "Same original 7GiB reserve, 3300s bound and hashed prerequisite receipts. Preserved, not executed."
+    },
+    {
+      "path": "Tests/HQ/search/run_current_zayit_schema3_queries.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c",
+      "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+      "bytes": 8063,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+      "kind": "original-test-or-runner",
+      "role": "direct-native19-evidence",
+      "note": "Same original 19 conditions, 120s frame bound and 15s process closure. Preserved, not executed."
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_live_source_changes.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "058b4f11a01bdd627b6756de9bfbd0521d03635d",
+      "sha256": "c383e07b049e5cfb2853daf5540805c5971e46b22b275a456619cc3fba91e04f",
+      "bytes": 4994,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/run_zayit_live_source_changes.py",
+      "kind": "original-test-or-runner",
+      "role": "supporting-prior-live-source-controls",
+      "note": "Producer checks original live-source-02 RESULT hash. Source retained without replay or new acceptance."
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_cancellation.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5c42912bea13027f6b9e829355ab21f1aff60e7c",
+      "sha256": "b3ee3c05f072bef010961c1c43982656718c1838b93a2f18ffaa84472aa6bfde",
+      "bytes": 4917,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/run_zayit_native_cancellation.py",
+      "kind": "original-test-or-runner",
+      "role": "other-retained-cancellation-source",
+      "note": "Historical cancellation runner. Source preservation only; not required to replay native19 and not executed."
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_independent_cancellation.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "495350e499d1d1af3dabcd15d65680ab4f2e30c9",
+      "sha256": "7fab013a095d98f5467f85bfdd48ff702224ab631c16220f403b509ecfc7fa46",
+      "bytes": 4938,
+      "originRef": "3faf1eaa236deff7c24a3e76a51340c289089171",
+      "existsAt37de": false,
+      "blobAt37de": null,
+      "sha256At37de": null,
+      "recoveryRef": "31becc19f6998f47cf257a716780f708f9bec644",
+      "recoveryPath": "docs/hq-integration/20261212-ariel-zayit-intake/evidence/original-source/Tests/HQ/search/run_zayit_native_independent_cancellation.py",
+      "kind": "original-test-or-runner",
+      "role": "supporting-prior-independent-cancellation",
+      "note": "Producer checks cancellation-independent-01 RESULT hash. Its original runner is preserved without replay."
+    }
+  ],
+  "gitTreeEntries": [
+    {
+      "path": "Scripts/package-zayit-search-artifact.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36a0796a3bed9c72df6dc86a4b1f6c34a1a996a2"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a3078cc2061bf25aa110e6e5f59babeca8487d4"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad138411b12711fb0f195f539337358c2856e39"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d512e4cdfa064b85ca08e79f8b37cc011d379882"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "757731c7804821fb86f62de7b19c012c8165eb19"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a69414c5f058cbc8090ef839561fc43f086541d"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3ce5feb2dee4840c3d8ea761847d578306e1974"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de96354971791cfe577308b97cd39e91676bcf4c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22735908baff0836ed2f4589d0c88986b784bd35"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3880400a550b8beea2dbdb643914175d364486c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9caddbe6edcbe31274d0a87560e2260e5c0ce275"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58050e13c0a2286ed567ab03fcf019a854cc41cb"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95f99797e305eafa3b8e311b7168da5c6e952207"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e999afa7a676f4f292b73a0a38c6d18c4737591"
+    },
+    {
+      "path": "Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e10f0764f0bf2598dd1a31bd8d1defe57004ed8"
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeCancellationAcceptance.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eac05262f53e4ee9356a3c509f19c114ee9a1537"
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeCreateObserver.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e49414c60805a1eb06b7f6e4568b36fc35f93b20"
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "872cf153f80ad8088399cde264c878160d15e69a"
+    },
+    {
+      "path": "Tests/HQ/search/run_current_zayit_schema3_full.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6692f62035ee45cf6dae8692551a229daf27e805"
+    },
+    {
+      "path": "Tests/HQ/search/run_current_zayit_schema3_queries.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_live_source_changes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "058b4f11a01bdd627b6756de9bfbd0521d03635d"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_cancellation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c42912bea13027f6b9e829355ab21f1aff60e7c"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_independent_cancellation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "495350e499d1d1af3dabcd15d65680ab4f2e30c9"
+    }
+  ],
+  "metadataCandidate": {
+    "localPath": "/workspace/scratch/da9be22f7c5f/shahar-zayit-metadata/candidate/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+    "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a",
+    "bytes": 3982,
+    "overridesOriginalPath": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+    "testStatus": "NOT_RUN",
+    "gitBlobCreated": false,
+    "requiresSeparateNewBlob": true
+  },
+  "boundaries": [
+    "Original14product+originalC give25/25 source join.",
+    "Eight retained tests are additions/changes from37de to3faf, not all37de aliases.",
+    "Metadata candidate is a new future delta; original source evidence remains unchanged.",
+    "No runtime integration, Apple/native or release acceptance implied."
+  ]
+}
