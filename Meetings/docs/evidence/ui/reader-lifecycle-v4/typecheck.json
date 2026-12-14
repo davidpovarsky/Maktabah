@@ -1,0 +1,48 @@
+{
+  "kind": "Focused SourceReader TypeScript check",
+  "startedAt": "2026-12-14T00:22:21.211798+00:00",
+  "finishedAt": "2026-12-14T00:22:24.568984+00:00",
+  "seconds": 3.357,
+  "exitCode": 0,
+  "output": "",
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/meetings-web-avigail-v4-472ffadb/Meetings/.runtime/readiness-harness/node_modules/typescript/bin/tsc",
+    "--project",
+    "/mnt/development/projects/meetings-web-avigail-v4-472ffadb/Meetings/.runtime/readiness-harness/tsconfig.json"
+  ],
+  "typescriptVersion": "5.9.3",
+  "sourceSHA256": "bc24cbf21f51069372670da9a7b402fbbcf9ac894ba7cc04da60f561e078a2ca",
+  "fullNextBuild": false,
+  "temporaryModuleLinkRemoved": true,
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "/mnt/development/projects/meetings-web-avigail-v4-472ffadb/Meetings",
+    "paths": {
+      "@itorah/core": [
+        "packages/communication-core/index.ts"
+      ],
+      "@itorah/content": [
+        "packages/content-sharing/index.ts"
+      ],
+      "@itorah/web/*": [
+        "packages/communication-web/*"
+      ]
+    }
+  },
+  "checkedFiles": [
+    "/mnt/development/projects/meetings-web-avigail-v4-472ffadb/Meetings/apps/meetings/components/SourceReader.tsx"
+  ]
+}

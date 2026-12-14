@@ -10,7 +10,7 @@ export type ReaderProps={share:Share;anchor:StudyAnchorV2;navigationRevision:num
 export default function SourceReader({share,anchor,navigationRevision,session,locale,cache,onAnchor,onPDFPages}:ReaderProps){
  const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);
  const contentKey=JSON.stringify([session.roomID,share.id,share.fileID??null,share.payloadHash??share.anchor.contentHash,share.anchor.contentType]);
- const [payload,setPayload]=useState<{key:string;bytes:Uint8Array}|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[progress,setProgress]=useState(0),[fontSize,setFontSize]=useState(23),[leading,setLeading]=useState(1.9),[query,setQuery]=useState(''),[showContents,setShowContents]=useState(false),[showNotes,setShowNotes]=useState(false),[imageContent,setImageContent]=useState<{key:string;url:string}|null>(null),[pdfContent,setPDFContent]=useState<{key:string;document:PDFDocumentProxy}|null>(null),[pages,setPages]=useState(0),[zoom,setZoom]=useState(1.2),[searchPages,setSearchPages]=useState<number[]>([]),[searching,setSearching]=useState(false),[pointing,setPointing]=useState(false);
+ const [payload,setPayload]=useState<{key:string;bytes:Uint8Array}|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[progress,setProgress]=useState(0),[fontSize,setFontSize]=useState(23),[leading,setLeading]=useState(1.9),[query,setQuery]=useState(''),[showContents,setShowContents]=useState(false),[showNotes,setShowNotes]=useState(false),[imageContent,setImageContent]=useState<{key:string;url:string}|null>(null),[pdfContent,setPDFContent]=useState<{key:string;document:PDFDocumentProxy}|null>(null),[pages,setPages]=useState(0),[zoom,setZoom]=useState(1.2),[searchPages,setSearchPages]=useState<number[]>([]),[searching,setSearching]=useState(false),[searchError,setSearchError]=useState(''),[pointing,setPointing]=useState(false);
  const [readyLayout,setReadyLayout]=useState<string|null>(null);
  const bytes=payload?.key===contentKey?payload.bytes:null,imageURL=imageContent?.key===contentKey?imageContent.url:'',pdf=pdfContent?.key===contentKey?pdfContent.document:null;
  const layoutKey=JSON.stringify([contentKey,share.anchor.contentType==='pdf'?anchor.page??1:null,share.anchor.contentType==='pdf'?zoom:null,share.anchor.contentType==='pdf'?share.rights.canCopy:null]);
@@ -18,6 +18,8 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
  const layoutReady=share.anchor.contentType==='pdf'?!!pdf&&readyLayout===layoutKey:share.anchor.contentType==='image'?!!imageURL&&readyLayout===layoutKey:!share.fileID||!!bytes;
  const canvas=useRef<HTMLCanvasElement>(null),textLayer=useRef<HTMLDivElement>(null),scroller=useRef<HTMLDivElement>(null),article=useRef<HTMLElement>(null),lastScroll=useRef(0),lastPointer=useRef(0),remoteScroll=useRef(false);
  const readerState=useRef({anchor,onAnchor,ready:layoutReady});
+ const searchRequest=useRef(0),searchContext=useRef({pdf,query,contentKey,navigationRevision});
+ searchContext.current={pdf,query,contentKey,navigationRevision};
  const pendingRestore=useRef<{token:string;scope:string;fraction:number}|null>(null),lastNavigation=useRef<string|null>(null);
  const remoteScrollTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const trailingScroll=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -117,7 +119,11 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
   el.scrollTop=pending.fraction*Math.max(0,el.scrollHeight-el.clientHeight);
   remoteScrollTimer.current=setTimeout(()=>{remoteScrollTimer.current=null;remoteScroll.current=false;},200);
  },[navigationRevision,contentKey,layoutReady,layoutKey,anchor.contentHash,anchor.locationID,anchor.page]);
- useEffect(()=>()=>{cancelPendingScroll();cancelRemoteScroll();pendingRestore.current=null;},[]);
+ useEffect(()=>()=>{cancelPendingScroll();cancelRemoteScroll();pendingRestore.current=null;lastNavigation.current=null;},[]);
+ useEffect(()=>{
+  searchRequest.current++;setSearchPages([]);setSearching(false);setSearchError('');
+  return()=>{searchRequest.current++;};
+ },[pdf,contentKey,query]);
  const text=share.text??share.segments?.map(s=>s.text).join('\n\n')??(bytes&&share.anchor.contentType==='text'?new TextDecoder().decode(bytes):'');
  function marked(value:string,locationID:string){
   const marks:{start:number;end:number;kind:'search'|'selection'}[]=[];
@@ -127,7 +133,28 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
   const bounds=[...new Set([0,value.length,...marks.flatMap(mark=>[mark.start,mark.end])])].sort((a,b)=>a-b);
   return bounds.slice(0,-1).map((start,index)=>{const end=bounds[index+1],selected=marks.some(mark=>mark.start<=start&&mark.end>=end&&mark.kind==='selection'),searched=marks.some(mark=>mark.start<=start&&mark.end>=end&&mark.kind==='search');const text=value.slice(start,end);return selected||searched?<mark key={start} className={selected?'shared-selection':''}>{text}</mark>:text;});
  }
- async function searchPDF(){if(!pdf||!query.trim()){setSearchPages([]);return;}setSearching(true);const hits:number[]=[];try{for(let page=1;page<=pdf.numPages;page++){const value=await (await pdf.getPage(page)).getTextContent();if(value.items.map(item=>'str'in item?item.str:'').join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase()))hits.push(page);}setSearchPages(hits);if(hits[0])onAnchor({...anchor,page:hits[0],locationID:'page:'+hits[0]});}finally{setSearching(false);}}
+ async function searchPDF(){
+  const requestID=++searchRequest.current,document=pdf,term=query;
+  setSearchPages([]);setSearchError('');
+  if(!document||!term.trim()){setSearching(false);return;}
+  const origin=readerState.current.anchor,revision=navigationRevision,scrollTop=scroller.current?.scrollTop;
+  const active=()=>searchRequest.current===requestID&&searchContext.current.pdf===document&&searchContext.current.query===term&&searchContext.current.contentKey===contentKey;
+  setSearching(true);const hits:number[]=[];
+  try{
+   for(let page=1;page<=document.numPages;page++){
+    const value=await document.getPage(page);if(!active())return;
+    const content=await value.getTextContent();if(!active())return;
+    if(content.items.map(item=>'str'in item?item.str:'').join(' ').toLocaleLowerCase().includes(term.toLocaleLowerCase()))hits.push(page);
+   }
+   setSearchPages(hits);
+   // Results remain available, but a late scan must not undo reading or a
+   // navigation that happened after this explicit search was started.
+   if(hits[0]&&readerState.current.anchor===origin&&searchContext.current.navigationRevision===revision&&scroller.current?.scrollTop===scrollTop){
+    readerState.current.onAnchor({...origin,page:hits[0],locationID:'page:'+hits[0]});
+   }
+  }catch(err){if(active())setSearchError(safeMessage(err,locale));}
+  finally{if(active())setSearching(false);}
+ }
  function selection(){
   if(!share.rights.canCopy||!article.current)return;
   const picked=window.getSelection();if(!picked||picked.isCollapsed||!picked.rangeCount)return;
@@ -154,7 +181,7 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
    {showContents&&<nav className="contents" aria-label={t('section')}><h3>{t('section')}</h3>{pdf?Array.from({length:Math.min(pages,1000)},(_,i)=><button key={i} className={anchor.page===i+1?'selected':''} onClick={()=>onAnchor({...anchor,page:i+1,locationID:'page:'+(i+1)})}>{t('page')} {i+1}</button>):share.segments?.map(segment=><button key={segment.locationID} onClick={()=>{document.getElementById('segment-'+segment.locationID)?.scrollIntoView({block:'start',behavior:'smooth'});onAnchor({...anchor,locationID:segment.locationID});}}>{segment.locationID}</button>)??<p>{share.title}</p>}</nav>}
    <div className="reader-scroll" ref={scroller} onPointerMove={point} onCopy={e=>{if(!share.rights.canCopy)e.preventDefault();}} onScroll={scrolled}>
     {loading&&<div className="reader-loading"><LoaderCircle className="spin" size={26}/><p>{t('loading')} {progress>0&&progress+'%'}</p></div>}
-    {error&&<p className="inline-error" role="alert">{error}</p>}
+    {(error||searchError)&&<p className="inline-error" role="alert">{error||searchError}</p>}
     {pdf?<div className="pdf-page" data-pointer-surface style={{direction:'ltr'}}><canvas ref={canvas} aria-label={t('page')+' '+(anchor.page??1)}/><div ref={textLayer} className="textLayer"/>{pointer}</div>:imageURL?<div className="shared-image-wrap" data-pointer-surface><img key={imageURL} className="shared-image" src={imageURL} alt={share.title} onLoad={event=>{if(event.currentTarget.naturalHeight>0)markLayoutReady(layoutKey);}} onError={()=>setError(safeMessage(new Error('content-unavailable'),locale))}/>{pointer}</div>:text?<article ref={article} data-pointer-surface className={'source-text '+(!share.rights.canCopy?'no-copy':'')} dir="auto" style={{fontSize,lineHeight:leading}} onMouseUp={selection} onTouchEnd={selection}>{share.segments?share.segments.map(segment=><section key={segment.locationID} id={'segment-'+segment.locationID}><small className="segment-label">{segment.locationID}</small><p data-source-location={segment.locationID}>{marked(segment.text,segment.locationID)}</p></section>):<p data-source-location={share.anchor.locationID}>{marked(text,share.anchor.locationID)}</p>}{pointer}</article>:!loading&&!error&&<div className="panel-empty"><BookOpen size={40}/><p>{t('noSource')}</p></div>}
    </div>
    {showNotes&&<NotesPanel session={session} share={share} locale={locale}/>}

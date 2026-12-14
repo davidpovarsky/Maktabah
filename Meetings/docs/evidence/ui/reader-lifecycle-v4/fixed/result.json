@@ -1,0 +1,119 @@
+{
+  "kind": "SourceReader async search and StrictMode regression",
+  "startedAt": "2026-12-14T00:21:44.611Z",
+  "sourceSHA256": "bc24cbf21f51069372670da9a7b402fbbcf9ac894ba7cc04da60f561e078a2ca",
+  "driverSHA256": "5177ea4da1f3e0139e1abc019f5941fdcd9c96496ada9d058ae28ad1945a046c",
+  "harnessSHA256": "f077b7f56b7cc6892340905528c197a07930ae5d6336e5b601131852ddca2b4e",
+  "actualComponent": true,
+  "actualReact": true,
+  "reactMode": "development",
+  "actualPDFJS": true,
+  "workerBoundaryInjection": "One GetTextContent request may be held or rejected; no fabricated PDF results",
+  "syntheticSelectedFiles": true,
+  "roomOrRTC": false,
+  "fullApp": false,
+  "physicalDevice": false,
+  "tests": [
+    {
+      "name": "StrictMode effect replay preserves pending PDF scroll restore",
+      "status": "PASS",
+      "ms": 690,
+      "evidence": {
+        "top": 1370,
+        "height": 2690,
+        "client": 582,
+        "fraction": 0.6499051233396584
+      }
+    },
+    {
+      "name": "changed query discards old results and automatic navigation",
+      "status": "PASS",
+      "ms": 966,
+      "evidence": {
+        "query": "missing",
+        "results": [],
+        "page": 1
+      }
+    },
+    {
+      "name": "newer search keeps its results after older request completes",
+      "status": "PASS",
+      "ms": 1151,
+      "evidence": {
+        "results": [
+          "Page 3"
+        ],
+        "publishedPages": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "navigation during pending search preserves independent reading",
+      "status": "PASS",
+      "ms": 1210,
+      "evidence": {
+        "before": {
+          "top": 527,
+          "height": 2690,
+          "client": 582,
+          "fraction": 0.25
+        },
+        "after": {
+          "top": 527,
+          "height": 2690,
+          "client": 552,
+          "fraction": 0.24649204864359214
+        },
+        "results": [
+          "Page 2"
+        ]
+      }
+    },
+    {
+      "name": "active extraction failure is handled without an unhandled rejection",
+      "status": "PASS",
+      "ms": 711,
+      "evidence": {
+        "newPageErrors": 0,
+        "errorShown": true
+      }
+    },
+    {
+      "name": "ordinary successful search still navigates and exposes result buttons",
+      "status": "PASS",
+      "ms": 738,
+      "evidence": {
+        "results": [
+          "Page 2"
+        ],
+        "page": 2
+      }
+    },
+    {
+      "name": "unmount invalidates a pending search callback",
+      "status": "PASS",
+      "ms": 842,
+      "evidence": {
+        "readers": 0,
+        "callbacks": 0,
+        "newPageErrors": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "bundleSHA256": "1eee2edacb5d147351fe9a19875444c96549c1a5219771dc3d6a67d42503cac4",
+  "fixture": {
+    "bytes": 1237,
+    "sha256": "c012a030d860e9bc65680a09d5144d9ea7dbef5337cad07bf362e2e8d71f6dd8"
+  },
+  "browser": "160.0.8195.19",
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T00:21:52.530Z",
+  "status": "PASS"
+}

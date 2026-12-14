@@ -1,0 +1,86 @@
+{
+  "kind": "SourceReader async search and StrictMode regression",
+  "startedAt": "2026-12-14T00:20:07.753Z",
+  "sourceSHA256": "ae216d833ef8f90a186e58b4f76c51bbf9e82756113f911e80e4ca015d7a6453",
+  "driverSHA256": "5177ea4da1f3e0139e1abc019f5941fdcd9c96496ada9d058ae28ad1945a046c",
+  "harnessSHA256": "f077b7f56b7cc6892340905528c197a07930ae5d6336e5b601131852ddca2b4e",
+  "actualComponent": true,
+  "actualReact": true,
+  "reactMode": "development",
+  "actualPDFJS": true,
+  "workerBoundaryInjection": "One GetTextContent request may be held or rejected; no fabricated PDF results",
+  "syntheticSelectedFiles": true,
+  "roomOrRTC": false,
+  "fullApp": false,
+  "physicalDevice": false,
+  "tests": [
+    {
+      "name": "StrictMode effect replay preserves pending PDF scroll restore",
+      "status": "FAIL",
+      "ms": 863,
+      "error": "Expected .65 after StrictMode replay; {\"top\":0,\"height\":2690,\"client\":582,\"fraction\":0}"
+    },
+    {
+      "name": "changed query discards old results and automatic navigation",
+      "status": "FAIL",
+      "ms": 1063,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Page 2'\n+ ]\n- []\n"
+    },
+    {
+      "name": "newer search keeps its results after older request completes",
+      "status": "FAIL",
+      "ms": 1156,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'Page 2'\n-   'Page 3'\n  ]\n"
+    },
+    {
+      "name": "navigation during pending search preserves independent reading",
+      "status": "FAIL",
+      "ms": 1183,
+      "error": "Expected values to be strictly equal:\n\n2 !== 3\n"
+    },
+    {
+      "name": "active extraction failure is handled without an unhandled rejection",
+      "status": "FAIL",
+      "ms": 691,
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "name": "ordinary successful search still navigates and exposes result buttons",
+      "status": "PASS",
+      "ms": 709,
+      "evidence": {
+        "results": [
+          "Page 2"
+        ],
+        "page": 2
+      }
+    },
+    {
+      "name": "unmount invalidates a pending search callback",
+      "status": "PASS",
+      "ms": 874,
+      "evidence": {
+        "readers": 0,
+        "callbacks": 0,
+        "newPageErrors": 0
+      }
+    }
+  ],
+  "pageErrors": [
+    "Synthetic text extraction failure"
+  ],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "serverClosed": true
+  },
+  "bundleSHA256": "86db7368e956966babb99468edd1d5f415a5004d6406c228b8135b631685d11a",
+  "fixture": {
+    "bytes": 1237,
+    "sha256": "c012a030d860e9bc65680a09d5144d9ea7dbef5337cad07bf362e2e8d71f6dd8"
+  },
+  "browser": "160.0.8195.19",
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-14T00:20:17.666Z",
+  "status": "FAIL"
+}
