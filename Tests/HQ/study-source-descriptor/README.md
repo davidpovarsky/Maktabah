@@ -23,6 +23,15 @@ execute the actual reader, a network provider, an entitlement, a permission
 grant, the iOS app, or TestFlight. It does not repeat the prior Snapshot36,
 Capture25, Share55, or full app acceptance suites.
 
+The driver explicitly imports the original CoreGraphics overlay. Its
+CGPoint: Equatable conformance is required by the unrelated restoration DTO
+in the complete original SourceAnchor file. Attempt01 omitted this dependency,
+failed compilation and did not execute the tests. Attempt02 adds only this
+import to the Swift driver; product, original inputs and assertions are
+unchanged. This is the same dependency repair documented in the original
+`docs/verification/2026-12-13-ariel-study-snapshot/SNAPSHOT-RESULT.md` and its
+accepted full-source fixture. No replacement conformance is supplied.
+
 ## Oracle
 
 VECTORS.json contains 18 fixed independent Python reference vectors for the

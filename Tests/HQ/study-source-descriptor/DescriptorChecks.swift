@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 private struct FixtureFile: Decodable {
     let cases: [Fixture]
