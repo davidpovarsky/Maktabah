@@ -1,0 +1,75 @@
+{
+  "state": "PREPARED_NOT_ADMITTED_NOT_EXECUTED",
+  "source_commit": "8891f4e8b8175a0909503c20c4c874865eb6eb09",
+  "product_source_commit": "a059e7e9069097938a7b3a4c4b51ee51b50524e9",
+  "description": "New V4 execution, never a historical pass; identity/host/private path changes only.",
+  "substitutions": {
+    "agent-990c0444b34b44ecadac47683823483d": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+    "agent-e05932c2d32d4525bb21bfab0958aed7": "agent-5825c837e44b4244a90dcd86eebe1b4a",
+    "conv-1e6cdadff974452ebeaf152dab0f0728": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+    "otz-reut-view-d4f84aac-20261213-attempt01": "otz-yael-share-v4-d6a5d86b-20261214-attempt01-mac1",
+    "b9c3396a-d75c-4700-870e-9cb7387c97ae": "109bcd84-6a7a-475f-9c53-0cf427912d04"
+  },
+  "changed_source_files": [
+    {
+      "path": "acceptance/entry.py",
+      "original_sha256": "a5367f15d83b957dd3bf6a6eff496c34251c7c3feceda57bd3f0d272ad4ebc86",
+      "successor_sha256": "aae0fc4e68d6e71f60fc3a3997e8be76c233bbd37328d9ddbe878abd376a16bb",
+      "substitution_counts": {
+        "agent-990c0444b34b44ecadac47683823483d": 1,
+        "agent-e05932c2d32d4525bb21bfab0958aed7": 2,
+        "conv-1e6cdadff974452ebeaf152dab0f0728": 1,
+        "otz-reut-view-d4f84aac-20261213-attempt01": 1,
+        "b9c3396a-d75c-4700-870e-9cb7387c97ae": 1
+      },
+      "inverse_exact": true
+    },
+    {
+      "path": "acceptance/independent_closure.py",
+      "original_sha256": "9b67298d41771952b2254ddb9504d340520a8ead757a9d5d4359b6d5ffbdf14e",
+      "successor_sha256": "baa4878779e42a32891d85d419d2871b1ff478143726697cf0180e7eaf10e6a4",
+      "substitution_counts": {
+        "agent-990c0444b34b44ecadac47683823483d": 1,
+        "agent-e05932c2d32d4525bb21bfab0958aed7": 1,
+        "conv-1e6cdadff974452ebeaf152dab0f0728": 1,
+        "otz-reut-view-d4f84aac-20261213-attempt01": 1,
+        "b9c3396a-d75c-4700-870e-9cb7387c97ae": 1
+      },
+      "inverse_exact": true
+    },
+    {
+      "path": "acceptance/mac_guard.py",
+      "original_sha256": "2932ca2a6fca8e2d4465b8ec99085ad007321be118ba89c05d8ff956c1fbfe45",
+      "successor_sha256": "735ec01fde095702f710129df4f970d452c382f8a44dfd26a7a53fdd69883ce9",
+      "substitution_counts": {
+        "agent-990c0444b34b44ecadac47683823483d": 1,
+        "agent-e05932c2d32d4525bb21bfab0958aed7": 1,
+        "conv-1e6cdadff974452ebeaf152dab0f0728": 0,
+        "otz-reut-view-d4f84aac-20261213-attempt01": 1,
+        "b9c3396a-d75c-4700-870e-9cb7387c97ae": 0
+      },
+      "inverse_exact": true
+    }
+  ],
+  "original_inputs": 41,
+  "successor_inputs": 41,
+  "original_input_bytes": 531920,
+  "successor_input_bytes": 531947,
+  "original_35_pins_exact": true,
+  "pins_sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4",
+  "fixture_cases": 55,
+  "baseline_unsafe_controls": 3,
+  "closure_expected_sha256": "35c6c0d29a35b4e2f89950e58b1e35432bc2577fb4f6cca241a4ca01f753daf3",
+  "limits": {
+    "rss_bytes": 536870912,
+    "new_bytes": 134217728,
+    "whole_seconds": 120,
+    "terminal_reserve_seconds": 15,
+    "parse_seconds": 10,
+    "compile_seconds": 45,
+    "run_seconds": 10
+  },
+  "resource_metric": "unchanged original memory_pressure percentage * hw.memsize with pressure==1; complete source-backed joined forecasts required",
+  "allocation": null,
+  "root_review_required_before_dispatch": true
+}

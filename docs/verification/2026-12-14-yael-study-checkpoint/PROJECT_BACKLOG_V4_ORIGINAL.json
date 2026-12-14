@@ -1,0 +1,3160 @@
+{
+  "project_id": "1219602719070493",
+  "observed_by_agent": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "parent_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "snapshot_utc": "2026-12-13/14 initial V4 intake (see task modified_at)",
+  "project_counts_from_initial_project_response": {
+    "total": 164,
+    "completed": 23,
+    "open": 141
+  },
+  "current_open_records_fetched": 141,
+  "qualification": "141 are open records including coordination mailboxes, not 141 proven code defects. All were fetched from project in two pages. Original classification recovered for71 scoped tasks; detailed direct task reads recorded separately. Owner-only wait instructions superseded by DEVELOPMENT-ONLY-V4; technical source/acceptance contracts remain.",
+  "open_records": [
+    {
+      "source_task_id": "1221443081016854",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221443081016854",
+      "name": "📬 [MAILBOX][OTZ-MAYA-TAHEL-V2] תהל — App Intents ו-Guided Tours",
+      "completed": false,
+      "modified_at": "2026-12-13T06:08:31.415Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221443080971685",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221443080971685",
+      "name": "📬 [MAILBOX][OTZ-MAYA-HADAR-V2] הדר — חוזי SDK ומסירת CommunicationKit",
+      "completed": false,
+      "modified_at": "2026-12-13T06:29:11.977Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442984760874",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442984760874",
+      "name": "📬 [MAILBOX][OTZ-MAYA-RUT-V2] רות — backlog וקבלת מקור",
+      "completed": false,
+      "modified_at": "2026-12-13T06:30:03.894Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221443158329648",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221443158329648",
+      "name": "📬 [MAILBOX][OTZ-ARIEL-V2-REUT] רעות — חוזה קורא מקומי ל-Meetings",
+      "completed": false,
+      "modified_at": "2026-12-13T07:21:28.998Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221443018163778",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221443018163778",
+      "name": "📬 [MAILBOX][OTZ-ARIEL-V2-AVNER] אבנר — יתרת Core, ספרייה ו-SQLite",
+      "completed": false,
+      "modified_at": "2026-12-13T07:31:56.747Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442984688225",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442984688225",
+      "name": "📬 [MAILBOX][OTZ-ARIEL-V2-SHAHAR] שחר — Zayit ו-raw296",
+      "completed": false,
+      "modified_at": "2026-12-13T07:28:22.138Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221441994005179",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221441994005179",
+      "name": "[MEET-F] QA עצמאי, ביצועים וקבלת Native ↔ Web",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.620Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442247627692",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442247627692",
+      "name": "[MEET-E] CommunicationKit ואינטגרציה נייטיבית מתואמת באוצריא",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.760Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442247624761",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442247624761",
+      "name": "[MEET-A] LiveKit, חדרים והזמנות דרך iTorah Services המקורי",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.501Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221441994007748",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221441994007748",
+      "name": "[MEET-G] אינטגרציה, staging, הפצה מבוקרת ותפעול",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.555Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442159062056",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442159062056",
+      "name": "[MEET-C] StudyAnchor משותף, שיתוף תוכן חכם וקורא Web אמיתי",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.504Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442247657454",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442247657454",
+      "name": "[MEET-B] אתר Meetings, LiveKit Meet upstream נקי, עיצוב ונגישות",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.502Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221442080223323",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221442080223323",
+      "name": "[MEET-D] צ׳אט עשיר, היסטוריה קנונית ומסמכים משותפים",
+      "completed": false,
+      "modified_at": "2026-12-13T04:17:49.597Z",
+      "parent_task_id": "1221441993432924",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221441993432924",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221441993432924",
+      "name": "[PLAN][iTorah Meetings] אתר חברותא + שיתוף תוכן חכם + צ׳אט — תוכנית לביצוע PRO",
+      "completed": false,
+      "modified_at": "2026-12-13T05:41:54.587Z",
+      "parent_task_id": "1221353806300524",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440585043175",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440585043175",
+      "name": "📬 [MAILBOX][OTZ-MAYA-DANA] דנה — App Intents, Guided Tours והגדרות מקוריות",
+      "completed": false,
+      "modified_at": "2026-12-12T19:11:52.603Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440523003033",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440523003033",
+      "name": "📬 [MAILBOX][OTZ-GIL] גיל — PRO-03 — קבלות ושערי הפצה",
+      "completed": false,
+      "modified_at": "2026-12-12T18:28:17.232Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440522547267",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440522547267",
+      "name": "📬 [MAILBOX][OTZ-MAYA-OMER] עומר — חוזי יצרנים וצרכני SDK",
+      "completed": false,
+      "modified_at": "2026-12-12T19:00:04.518Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440361206152",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440361206152",
+      "name": "📬 [MAILBOX][OTZ-MAYA-YAEL] יעל — שחזור חמש מסירות מקור",
+      "completed": false,
+      "modified_at": "2026-12-12T19:16:30.420Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440583956816",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440583956816",
+      "name": "📬 [MAILBOX][OTZ-TAMAR] תמר — Zayit וחיפוש — אריאל PRO-01",
+      "completed": false,
+      "modified_at": "2026-12-12T19:32:13.147Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440522475087",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440522475087",
+      "name": "📬 [MAILBOX][OTZ-ARIEL-NOAM] נועם — מיפוי יתרת Core Reader & Study",
+      "completed": false,
+      "modified_at": "2026-12-12T19:23:47.976Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440522458763",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440522458763",
+      "name": "📬 [MAILBOX][OTZ-LIOR] ליאור — עוגני מקור ובדיקת 296/296",
+      "completed": false,
+      "modified_at": "2026-12-12T19:21:51.026Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221440583910090",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221440583910090",
+      "name": "📬 [MAILBOX][OTZ-NADAV] נדב — PRO-03 — בדיקת קליטת מסירות",
+      "completed": false,
+      "modified_at": "2026-12-12T18:21:37.462Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221379792516307",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221379792516307",
+      "name": "[HANDOFF][PRO-03 Group C] בעלות SDK/AI/Editors והמסירה למועמד — 10.12",
+      "completed": false,
+      "modified_at": "2026-12-13T03:47:34.692Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221115300587436",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221115300587436",
+      "name": "[OTZ-PRO-03][02.12 23:37] Integration — מקור חדש, קבלה ושחזור הרצות",
+      "completed": false,
+      "modified_at": "2026-12-03T20:48:09.376Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221097720226568",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221097720226568",
+      "name": "[OTZ-PRO-03][02.12 15:15] Integration — מקור, קבלה והפצה — המשך",
+      "completed": false,
+      "modified_at": "2026-12-03T23:35:18.807Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221082216929607",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221082216929607",
+      "name": "[OTZ-PRO-03][02.12 05:10] App 3a/850 — קבלת SDK, תור Mac והמשך אינטגרציה",
+      "completed": false,
+      "modified_at": "2026-12-02T11:02:33.882Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221080522033008",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221080522033008",
+      "name": "[OTZ-PRO-03][02.12 03:00] קבלת App מקורית, שילוב SDK ומסירות המשך",
+      "completed": false,
+      "modified_at": "2026-12-02T05:13:26.019Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221078755392467",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221078755392467",
+      "name": "[OTZ-PRO-03][02.12] מקור R2 משולב — קבלה מקורית, בנייה והפצה מתואמת",
+      "completed": false,
+      "modified_at": "2026-12-02T03:19:09.424Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221075583891406",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221075583891406",
+      "name": "P2-01 — Shared corpus access and App Group",
+      "completed": false,
+      "modified_at": "2026-12-04T07:56:43.390Z",
+      "parent_task_id": "1221075583825090",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221075720857820",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221075720857820",
+      "name": "P2-00 — Audit existing corpus, providers and installer",
+      "completed": false,
+      "modified_at": "2026-12-02T08:12:03.792Z",
+      "parent_task_id": "1221075583825090",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221075810923970",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221075810923970",
+      "name": "P2-04O — Otzaria consumer and domain tools",
+      "completed": false,
+      "modified_at": "2026-12-03T20:49:59.803Z",
+      "parent_task_id": "1221075583825090",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221074135293128",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221074135293128",
+      "name": "[OTZ-PRO-03] מועמד משולב259 — קליטת SDK, קבלה ותיאום הפצה",
+      "completed": false,
+      "modified_at": "2026-12-02T00:23:30.208Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221057624104943",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057624104943",
+      "name": "UD-G4 | PRO-03 — אוצריא: שלושה עורכים מקוריים ושימור טיוטה",
+      "completed": false,
+      "modified_at": "2026-12-13T04:42:22.020Z",
+      "parent_task_id": "1221057340293893",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221057340948111",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057340948111",
+      "name": "UD-G7 | PRO-03 — מיזוגים, SDK מגורס, חתימה ו-TestFlight",
+      "completed": false,
+      "modified_at": "2026-12-13T13:04:32.830Z",
+      "parent_task_id": "1221057340293893",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221057628470394",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057628470394",
+      "name": "UD-G6 | PRO-03 — קבלת שלוש האפליקציות ו-UI אמיתי",
+      "completed": false,
+      "modified_at": "2026-12-12T19:15:23.030Z",
+      "parent_task_id": "1221057340293893",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221057322526987",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057322526987",
+      "name": "UD-G5 | PRO-03 — Annotation Exchange, מקורות וקישור אחסון הפיך",
+      "completed": false,
+      "modified_at": "2026-12-12T19:15:24.956Z",
+      "parent_task_id": "1221057340293893",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221057340293893",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221057340293893",
+      "name": "MASTER — איחוד מסמכים ועורכים מקוריים: אוצריא × Notebook × Pinkha | PRO-01/02/03",
+      "completed": false,
+      "modified_at": "2026-12-04T20:02:22.391Z",
+      "parent_task_id": null,
+      "sections": [
+        "Untitled section",
+        "To Do",
+        "Untitled section"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221006210944604",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210944604",
+      "name": "[SYS-R5] שחרור5 — הערות וסימניות ברקע ועריכה קומפקטית",
+      "completed": false,
+      "modified_at": "2026-12-09T14:02:09.295Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220996313512450",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996313512450",
+      "name": "[SYS-R4] שחרור4 — Spotlight מלא לעצי ספרים ו־Quick Look",
+      "completed": false,
+      "modified_at": "2026-12-04T04:18:59.573Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221006210942453",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210942453",
+      "name": "[SYS-00] בסיס עדכני, חלוקת בעלות ושער שחרור משותף",
+      "completed": false,
+      "modified_at": "2026-12-10T18:37:23.014Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221006210943541",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210943541",
+      "name": "[SYS-R6] שחרור6 — Hanlin, תוצאות אינטראקטיביות וקבלה סופית",
+      "completed": false,
+      "modified_at": "2026-12-03T23:51:01.368Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220996313512546",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996313512546",
+      "name": "[SYS-R1] שחרור1 — תפריטים מערכתיים עם עץ ספרים ותוכן חי",
+      "completed": false,
+      "modified_at": "2026-12-03T23:50:54.023Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220996313511361",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996313511361",
+      "name": "[SYS-R2] שחרור2 — פעולות קריאה ברקע וישויות קיצורים",
+      "completed": false,
+      "modified_at": "2026-12-03T23:50:55.815Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220994970590239",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220994970590239",
+      "name": "[SYS-R3] שחרור3 — Action/Share קומפקטיים מעל אפליקציות אחרות",
+      "completed": false,
+      "modified_at": "2026-12-03T23:50:57.021Z",
+      "parent_task_id": "1221006210489998",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221006210489998",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210489998",
+      "name": "[IN PROGRESS][SYSTEM INTEGRATION] תפריטים חיים, פעולות רקע, הרחבות שיתוף ו־Spotlight — שחרורי TestFlight מדורגים",
+      "completed": false,
+      "modified_at": "2026-12-07T15:04:42.211Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220996275816832",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275816832",
+      "name": "[STUDY-06] רינדור מקור ומפרשים במנוע הטקסט האמיתי",
+      "completed": false,
+      "modified_at": "2026-12-04T10:17:42.528Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220994933148545",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220994933148545",
+      "name": "[STUDY-13] אינטגרציה, קיבוע מועמד ושערי הגרסה המקוריים",
+      "completed": false,
+      "modified_at": "2026-12-08T22:58:19.256Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "STUDY13/14 integration/signing/Archive/TestFlight remain Eitan/Codex exclusive",
+      "remaining_acceptance_or_dependency": "איתן/Codex: Eitan/Codex original gates; no duplicate build/release",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220997612378852",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612378852",
+      "name": "[STUDY-04] ספריא: חיבור ספק הנתונים הראשון לאותו חוזה וניווט",
+      "completed": false,
+      "modified_at": "2026-12-03T20:52:01.493Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220976317117239",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117239",
+      "name": "[STUDY-14] גרסה חדשה חתומה: Archive, TestFlight ו־Apple processing",
+      "completed": false,
+      "modified_at": "2026-12-08T19:33:58.624Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "STUDY13/14 integration/signing/Archive/TestFlight remain Eitan/Codex exclusive",
+      "remaining_acceptance_or_dependency": "איתן/Codex: Eitan/Codex original gates; no duplicate build/release",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220976317117303",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117303",
+      "name": "[STUDY-11] טעינה מדורגת, ביטול ומדדי ביצועים אמיתיים",
+      "completed": false,
+      "modified_at": "2026-12-06T02:25:18.829Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220992695308985",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695308985",
+      "name": "[STUDY-08] פריסת צורת הדף ומידות פאנלים מותאמות",
+      "completed": false,
+      "modified_at": "2026-11-29T21:06:31.825Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220996275816768",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275816768",
+      "name": "[STUDY-07] פריסת מקראות גדולות עם עמודות RTL ותוכן אמיתי",
+      "completed": false,
+      "modified_at": "2026-11-29T20:47:39.102Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220997612376235",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612376235",
+      "name": "[STUDY-09] פריסה מקבילה וסנכרון סמנטי יציב",
+      "completed": false,
+      "modified_at": "2026-12-05T22:38:20.525Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220992695303228",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695303228",
+      "name": "[STUDY-12] בדיקות חוזים ו־UI משולב לשלושתם, RTL ונגישות",
+      "completed": false,
+      "modified_at": "2026-12-12T18:41:46.092Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים Codex owner Heartbeat at2026-12-13T07:06:54UTC reports a bookmark follow-up failure on f63536e4 while debugging that same app. This is an active owner report; raw failure evidence and its mapping to this task's exact Study acceptance case are not yet recovered. It is not a result for PR138.",
+      "remaining_acceptance_or_dependency": "אריאל Study source; Codex active native diagnosis; איתן/Codex release: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart Preserve Codex's active diagnosis and obtain the original failure trace plus exact candidate/scenario mapping before any coordinated integrated acceptance.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220997612372794",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612372794",
+      "name": "[STUDY-05] ספריא המוטמעת: חיבור הספק השני ושמירת זהות המנוע",
+      "completed": false,
+      "modified_at": "2026-12-03T20:52:03.376Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220996275793778",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275793778",
+      "name": "[STUDY-03] אוצריא: קשרים מעוגנים מדויקים דרך המנוע והמסד המקוריים",
+      "completed": false,
+      "modified_at": "2026-11-30T02:56:10.721Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220992695308913",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695308913",
+      "name": "[STUDY-10] שילוב עיצוב מקורי, הגדרות ושחזור לכל לשונית",
+      "completed": false,
+      "modified_at": "2026-12-12T19:30:59.767Z",
+      "parent_task_id": "1220992695126280",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים Codex owner Heartbeat at2026-12-13T07:06:54UTC reports a two-window follow-up failure on f63536e4 while debugging that same app. This is an active owner report; raw failure evidence and its mapping to this task's exact Study acceptance case are not yet recovered. It is not a result for PR138.",
+      "remaining_acceptance_or_dependency": "אריאל Study source; Codex active native diagnosis; איתן/Codex release: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart Preserve Codex's active diagnosis and obtain the original failure trace plus exact candidate/scenario mapping before any coordinated integrated acceptance.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220942263716015",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220942263716015",
+      "name": "[HANDOFF] גל1 Anytype — D linked sync מקורי, מוצר50e וקבלת Apple15+43",
+      "completed": false,
+      "modified_at": "2026-11-27T09:56:55.720Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220941959967667",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220941959967667",
+      "name": "[גל 1 → גל 3][תיאום ביצוע] SDK ee7b93e7, בניית host חדשה והזנת Hanlin Live פרטית",
+      "completed": false,
+      "modified_at": "2026-11-30T05:17:06.599Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220941240042302",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220941240042302",
+      "name": "[HANDOFF][Wave 1 Hanlin] מקור משותף מקורי + בעלות Anytype + חבילות native מאומתות",
+      "completed": false,
+      "modified_at": "2026-11-27T02:01:18.965Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220940640836945",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220940640836945",
+      "name": "[HANDOFF][גל 1→גל 3] Bootstrap recovery מקורי — מוצר 56ec7acc, 8/8 רכיב",
+      "completed": false,
+      "modified_at": "2026-11-27T00:22:20.319Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220940180760874",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220940180760874",
+      "name": "[HANDOFF] Wave 1 — Guided Tours product a0234064, unit 9/9; native 4 pending",
+      "completed": false,
+      "modified_at": "2026-12-12T18:41:42.953Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220939708773629",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220939708773629",
+      "name": "[HANDOFF][גל 1 MiniApps] קומיטי מוצר, ספק מקורי ו־TextStudio source map מוכנים לקליטה",
+      "completed": false,
+      "modified_at": "2026-12-03T20:53:21.165Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220939536336523",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220939536336523",
+      "name": "[HANDOFF][גל 2 → גל 3] ליבת לימוד — תיקונים וקבלה מאומתים 27.11.2026",
+      "completed": false,
+      "modified_at": "2026-11-30T05:17:06.599Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220939535420506",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220939535420506",
+      "name": "[DECISION][גל 3] בעלות אינטגרציה וקבלת מסירות — 27.11.2026",
+      "completed": false,
+      "modified_at": "2026-12-07T12:47:01.848Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220939535375126",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220939535375126",
+      "name": "[WAVE 1][27.11.2026] המשך מנועים ואינטגרציות — תיאום עם סוכן 3",
+      "completed": false,
+      "modified_at": "2026-11-30T05:17:06.594Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220936597564770",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220936597564770",
+      "name": "[HANDOFF][סוכן 1] TextStudio עבר בהערה המקורית עם החזרה חמה וקרה",
+      "completed": false,
+      "modified_at": "2026-11-26T22:37:30.918Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220935202690536",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220935202690536",
+      "name": "[HANDOFF][סוכן 1] הגירת 5,000 הערות עברה באוצריא המקורית",
+      "completed": false,
+      "modified_at": "2026-11-26T17:42:40.884Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220935040289428",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220935040289428",
+      "name": "[BLOCKED][סוכן 1] פער הגדרות פרטיות ב־Release SDK המשולב",
+      "completed": false,
+      "modified_at": "2026-11-26T18:53:45.490Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220934496602074",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220934496602074",
+      "name": "Anytype · ההמרה התחדשה אחרי 4,162 רשומות שמורות",
+      "completed": false,
+      "modified_at": "2026-11-26T15:48:18.590Z",
+      "parent_task_id": "1220545194715722",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220934194215378",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220934194215378",
+      "name": "[HANDOFF][סוכן 1] SDK העדכני של Hanlin נבנה בתוך אוצריא",
+      "completed": false,
+      "modified_at": "2026-11-26T16:52:06.318Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220934194215218",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220934194215218",
+      "name": "[QUESTION][סוכן 1] הקצאת שטח ל־Anytype ול־MiniApps על ה־Mac",
+      "completed": false,
+      "modified_at": "2026-12-07T14:58:31.361Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220933890509365",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220933890509365",
+      "name": "Hanlin · עשרה מוצרי SDK מקוריים התקמפלו ונקשרו ב־iOS",
+      "completed": false,
+      "modified_at": "2026-11-26T15:22:04.327Z",
+      "parent_task_id": "1220542467495722",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220933759483063",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220933759483063",
+      "name": "[HANDOFF][סוכן 1] File Workshop עבר באפליקציית אוצריא המקורית",
+      "completed": false,
+      "modified_at": "2026-11-26T19:59:19.649Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220933253710763",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220933253710763",
+      "name": "MiniApps · שתי החזרות מקוריות, כולל שמירה לאחר פתיחה קרה",
+      "completed": false,
+      "modified_at": "2026-11-26T14:59:05.184Z",
+      "parent_task_id": "1220828323110690",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220933076708065",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220933076708065",
+      "name": "Hanlin · מקור ה־SDK העדכני ובדיקות החוזים באוצריא",
+      "completed": false,
+      "modified_at": "2026-12-08T19:02:13.025Z",
+      "parent_task_id": "1220542467495722",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220933074483730",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220933074483730",
+      "name": "Anytype · 2,406 המרות מקוריות נשמרו לאחר ההמשך",
+      "completed": false,
+      "modified_at": "2026-11-26T14:40:15.286Z",
+      "parent_task_id": "1220545194715722",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220920672206166",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220920672206166",
+      "name": "Agent 1 · Actual Hanlin Live Gemini and Reader receipt PASS · 7c2e19df",
+      "completed": false,
+      "modified_at": "2026-11-26T05:18:49.007Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220920123101534",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220920123101534",
+      "name": "Agent 1 · Original Core read-only offline packages · 76a6848c",
+      "completed": false,
+      "modified_at": "2026-11-26T04:50:00.875Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220920257761401",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220920257761401",
+      "name": "Agent 1 · Core related references and topics · 451b4e9a",
+      "completed": false,
+      "modified_at": "2026-11-26T04:37:21.690Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220920249743172",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220920249743172",
+      "name": "Agent 1 · Original shared Hanlin source pin · 9565a9e4",
+      "completed": false,
+      "modified_at": "2026-11-26T04:35:16.068Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220919978562679",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220919978562679",
+      "name": "Agent 1 · Hanlin consent history preservation · 0555797b",
+      "completed": false,
+      "modified_at": "2026-11-26T07:29:03.810Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220919884763051",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220919884763051",
+      "name": "Agent 1 · Current Anytype Debug candidate built · bcf95a7d",
+      "completed": false,
+      "modified_at": "2026-11-26T13:44:42.052Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220919823641557",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220919823641557",
+      "name": "Agent 1 · Hanlin/Core reader.relatedSources · 21473037",
+      "completed": false,
+      "modified_at": "2026-11-26T04:19:21.298Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220919105483868",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220919105483868",
+      "name": "סוכן 1 — חשיפת מחברים מקוריים במנוע הפעולות — 0b670d7d",
+      "completed": false,
+      "modified_at": "2026-11-26T02:58:54.416Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220919085175069",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220919085175069",
+      "name": "סוכן 1 — Space חדש ל־C–F עם שני תהליכי Anytype מקוריים",
+      "completed": false,
+      "modified_at": "2026-11-26T02:52:26.794Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918820221558",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918820221558",
+      "name": "סוכן 1 — Bootstrap מקורי ו־Hanlin 9565 ב־Anytype",
+      "completed": false,
+      "modified_at": "2026-11-26T02:30:19.331Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918689995759",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918689995759",
+      "name": "סוכן 1 — כיסוי reader.navigationItems — cff0a5fd",
+      "completed": false,
+      "modified_at": "2026-11-26T02:09:49.514Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918506287776",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918506287776",
+      "name": "סוכן 1 — אימות חוזר Anytype Debug SDK עם שלושת ה־ABI",
+      "completed": false,
+      "modified_at": "2026-11-26T02:09:00.913Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918527647107",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918527647107",
+      "name": "סוכן 1 — הגדרת מצב מנוע Anytype במארח iOS — a6f63ca9",
+      "completed": false,
+      "modified_at": "2026-11-26T02:01:21.579Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918454230247",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918454230247",
+      "name": "סוכן 1 — כיסוי reader.getNavigationStructures — b5852451",
+      "completed": false,
+      "modified_at": "2026-11-26T01:56:17.640Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918206296305",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918206296305",
+      "name": "מסירת סוכן 1 — שלושת יעדי ABI המקוריים עברו בבעלות משותפת",
+      "completed": false,
+      "modified_at": "2026-11-26T01:29:07.383Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220918136641855",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220918136641855",
+      "name": "מסירת סוכן 1 — תיקוני בנייה ואימות בינארי באוצריא",
+      "completed": false,
+      "modified_at": "2026-11-26T01:20:58.899Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220917833100496",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220917833100496",
+      "name": "מסירת סוכן 1 לסוכן 3 — רשימת מהדורות מקוריות דרך מנוע הפעולות",
+      "completed": false,
+      "modified_at": "2026-11-26T00:59:21.734Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220917286942909",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220917286942909",
+      "name": "[HANDOFF][סוכן 1] MiniApps מקור משולב, שלושה מסלולי חלונות ואימות בינארי",
+      "completed": false,
+      "modified_at": "2026-11-26T00:32:07.826Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220917253552259",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220917253552259",
+      "name": "[HANDOFF][סוכן 2 → סוכן 3] קלט v40 מאומת לחבילות החיפוש",
+      "completed": false,
+      "modified_at": "2026-11-26T04:47:59.573Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220917156428682",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220917156428682",
+      "name": "[HANDOFF][סוכן 2 → סוכן 3] תיקוני ליבה בקורא ובהתקנת הספרייה",
+      "completed": false,
+      "modified_at": "2026-11-26T00:12:57.959Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220917069853235",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220917069853235",
+      "name": "[HANDOFF][סוכן 1] פעולת תוכן עניינים דרך הספק המקורי",
+      "completed": false,
+      "modified_at": "2026-11-26T00:12:42.891Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220916863929295",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220916863929295",
+      "name": "[HANDOFF][סוכן 1] סריקת Mach-O מאומתת על SDK292",
+      "completed": false,
+      "modified_at": "2026-11-26T00:20:26.599Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220769157395027",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220769157395027",
+      "name": "[AUDIT][2026-11-22][איתן | ARCH] ביקורת נקיות מקור (Upstream) וארגון קוד — אוצריא (Maktabah)",
+      "completed": false,
+      "modified_at": "2026-12-11T00:23:04.093Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220548969733512",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220548969733512",
+      "name": "[HANDOFF] מנהל יחיד — עצירה מאוחדת 16.11.2026 / 7 סוכנים",
+      "completed": false,
+      "modified_at": "2026-11-15T23:26:53.070Z",
+      "parent_task_id": "1220547779919596",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220120627071765",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220120627071765",
+      "name": "[P1][OTZARIA-READER] סליידר ניווט לא יציג רמת פסקה ללא בחירה מפורשת",
+      "completed": false,
+      "modified_at": "2026-11-15T00:35:45.183Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220120889353811",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220120889353811",
+      "name": "[P1][READER-SEARCH] היסטוריית חיפוש רק בטאב החיפוש הראשי, לא בחיפוש מתוך ספר",
+      "completed": false,
+      "modified_at": "2026-12-10T16:55:13.066Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "3ef8ec51 localization3keys withold819 preserved; source only",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Actual top-level versus in-book search history flows and localized labels",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219702107643331",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219702107643331",
+      "name": "[P1][READER-HEADER][נועם/מיה] לוודא שם ספר קנוני במקום מספר ניווט בקורא — בדיקת iPad",
+      "completed": false,
+      "modified_at": "2026-12-10T19:21:05.363Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219682272017128",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219682272017128",
+      "name": "[P0][BOOT][נועם | DEV] אוצריא production — התקנת מסד מלא בלי חסימה מחבילות חיפוש",
+      "completed": false,
+      "modified_at": "2026-12-10T16:02:41.760Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "Official v42 identity and fullpair driver81d186/prep0b429b08 recovered; actual current pair install not yet accepted.",
+      "remaining_acceptance_or_dependency": "Zayit worker + איתן/Codex: Zayit/fullpair owner completes package/Apple prerequisites; coordinated installer acceptance then settings/rollback/userdata",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219684630509114",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219684630509114",
+      "name": "[P0][TESTFLIGHT][תומר | INT] להעלות בטא חדשה אחרי תיקוני ביצועים — ChavrusaText production",
+      "completed": false,
+      "modified_at": "2026-12-13T22:21:46.620Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1219674938327411",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219674938327411",
+      "name": "[P1][SEARCH-V32][תומר/נועם] חבילות חיפוש production תואמות למסד אוצריא v32",
+      "completed": false,
+      "modified_at": "2026-12-13T04:42:03.857Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "Task title v32 retained; current requirement official v42/schema3. Actual exact original-source PR139 bb1dbf10, metadata correction e86aa450 (39paths); original validator 29+3 checks/variant and16MiB boundary proof, RESULT6ddb6db4. Separate from PR138/schema2; admission timing limitation retained.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Original package/direct-reader join, Apple acceptance and fullpair; do not relabel v40 as v42",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219613714507780",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613714507780",
+      "name": "[P0][PERF-02][איתן/נועם] SQLite concurrency, MainActor, cancellation ומטמונים",
+      "completed": false,
+      "modified_at": "2026-12-13T04:52:01.960Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Registry persistence c02 actual7/7/29; second atomic candidate131afc actual baseline5/6→candidate6/6,19/19,21collision rounds→0 on Mac Swift6.4. RESULT7ee07043, closure669797cf, Asana1221443460309744 verified. Historical SQLite/FTS receipts preserved.",
+      "remaining_acceptance_or_dependency": "אבנר source/component done and published; איתן/Codex Native: Published ab1d7287 in PR138 and product/raw readback exact; Native/MainActor/pendingSQL/corpus acceptance remain open. No rerun first7 or atomic6.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219613602997169",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613602997169",
+      "name": "[P1][PERF-04][רוני | QA] מדידות פיזיות על iPad ומסד אוצריא המלא",
+      "completed": false,
+      "modified_at": "2026-11-26T22:47:27.880Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "חסומה חיצונית",
+      "source_evidence": "Physical iPad availability not established; software/component results cannot be PHYSICAL PASS. Owner permits beta after software before physical.",
+      "remaining_acceptance_or_dependency": "רוני/בעלים; איתן release: רוני/בעלים: provide authorized physical iPad measurement slot; do not make release a circular blocker",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219613714504405",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613714504405",
+      "name": "[P0][PERF-01][נועם | DEV] פתיחת מסכת/ספר אוצריא ללא חסימה — lazy reading & navigation",
+      "completed": false,
+      "modified_at": "2026-12-03T23:27:55.004Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "fa1d/PR35 product4b40fe0a; original content36/navigation18 groups; exact13inputs",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex: Current app native opening/interactive/p95/RSS evidence; groups are not54 methods",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219613651433098",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613651433098",
+      "name": "[P0][PERF-03][נועם/מיה] רינדור פרקים גדולים ב־Reader המקורי בלי hitches",
+      "completed": false,
+      "modified_at": "2026-11-27T09:10:11.876Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "141c original trace exporter/source checks; no current native performance trace",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex: Native original large chapter frame/main-thread trace and ordered publication evidence",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602719070497",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602719070497",
+      "name": "סקירת מצב F01–F10 / R01–R08 — Maktabah (17.10.2026)",
+      "completed": false,
+      "modified_at": "2026-10-25T06:38:27.990Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1219603004720303",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219603004720303",
+      "name": "[P1][F03] להוסיף pagination אמיתי לתוצאות זית מעבר ל־50",
+      "completed": false,
+      "modified_at": "2026-12-10T15:16:08.483Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "Original paging/generation fix27/27 exists; current Zayit package/native intake remains pending.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Exact package integration then native >50 loadmore; no duplicate pagination implementation",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602829298459",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829298459",
+      "name": "[P1][R02] לבטל מזהי שורה מומצאים ב־OtzariaGenericBackendAdapter",
+      "completed": false,
+      "modified_at": "2026-12-13T03:48:13.390Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "3b6 source +775a evidence integrated by root at3b9b4579 on d6de;296 and legacy13 historical receipts remain scoped.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native source anchor acceptance on integrated candidate; no invented IDs and no old-test rerun.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602829324347",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829324347",
+      "name": "[P0][R01] לתקן פתיחת תוצאת זית עם מזהה hit יציב ולא fallback עמום",
+      "completed": false,
+      "modified_at": "2026-12-10T15:16:10.364Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "תלויה בבעלים אחר",
+      "source_evidence": "Stable source hit/generation implementation retained; source27/27 scoped; package/native pending.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Actual source-qualified Zayit hit opens correct original reader after current intake",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602829324283",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829324283",
+      "name": "[P0][R03] לתקן שיוך metadata לתוצאות אוצריא אחרי Load More",
+      "completed": false,
+      "modified_at": "2026-12-07T14:32:48.251Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "R03 76d6c10 original page-ownership13/13; already fixed source.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Native query/loadmore/cancellation metadata under actual current source",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602987688812",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602987688812",
+      "name": "[P2][R05–R08] רגרסיות race, שפה, HTML, נתונים ואופליין",
+      "completed": false,
+      "modified_at": "2026-12-13T07:20:35.181Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Favorites aebbe078: actual baseline2/6 cases,17/27 assertions to candidate6/6,27/27; closure8276e013 and RESULTa0f35c31 read back exactly. Original cold resolver and observation preserved; source-deletion detection is not claimed. History migration46ad77f2 published bcac6e8340116069ced4148ae0da1a5ee47b01eb; whole source and NOT_RUN receipt read back exactly. Source preserves preferences until one successful SQLite commit and rejects nested/retired/replaced connection cases. Its17cases112 assertions remain NOT_RUN. Reut Share/read-witness source2000d8f0/UIKit2057eec1/manager8102df7e published a059e7e9;55 Swift cases remain NOT_RUN. Carrier-only8891f4e8 has source reviewb8e9ff and19 synthetic Python controls; all35 product/test pins and55 oracles unchanged. That receipt is not a Swift or native result.",
+      "remaining_acceptance_or_dependency": "אבנר History source published; רעות Share/read-witness; אריאל component admission/integration; איתן/Codex native diagnosis and release: Next useful bounded acceptance is the prepared original Apple SQLite/Foundation migration:16cases108 plus one actual post-exit restart4. Open only after original Mac owner closure or positive remaining forecast, fresh capacity/process ownership join, and a specific root grant for512MiB/128MiB/120s. No standing own allocation. Share55 needs its separate equivalent admission. App/native acceptance remains.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219602987688876",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602987688876",
+      "name": "[P0][R04/F05] פאנל מפרשים: MainActor hangs, SQL N+1 וטעינת תוכן מוקדמת",
+      "completed": false,
+      "modified_at": "2026-12-13T04:27:58.633Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Inspector filePath defect fixed and published ab9cd74c PR138; actual original SQLite-backed component7PASS/4FAIL to11PASS/0FAIL, producte852 exact. Source stories1221443083140304/1221443318836418 read back.",
+      "remaining_acceptance_or_dependency": "רעות source done; אריאל/איתן native acceptance: No rerun11; current app Native open-new-tab/state restoration, MainActor and original100/500/2000 workloads remain open.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219614315863536",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614315863536",
+      "name": "[RESEARCH] מנוע פעולות אחוד לאוצריא — ארכיטקטורה וסקירת פתרונות קיימים",
+      "completed": false,
+      "modified_at": "2026-12-13T05:52:43.805Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "Actions4d0 intake3b9 exact; historical Core52/resolver10 preserved. Original observer f6325a7b14/14 recovered, but current manager/getter differ. Current five original selectors prepared under Shahar with unchanged assertions/75s/25s; Asana1221443359940069 verified. Preparation published in PR138/c3cabbb31a720868fe12a5182107c61112850159 and read in Asana1221443743457566; no current observer execution.",
+      "remaining_acceptance_or_dependency": "שחר bounded observer; אריאל admission; איתן/Codex Native: Execute only new affected original snapshot/successor/latecancel selectors after fresh source/private workspace/resource join. Current observer NOT_RUN; no Linux substitute or14/52/10 replay.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219614472017979",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614472017979",
+      "name": "[RESEARCH] פעולות חיפוש, ספירה, פתיחת מפרשים והכנת הערות דרך API אחוד",
+      "completed": false,
+      "modified_at": "2026-11-26T12:53:22.506Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "4d0d4305 evidence8 paths; product7+tests3 and74package blobs already61ef; Core52/resolver10 historical",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: קליטת exact source; ManagerObservation NOT_RUN; real installer/facade/scene and semantic native",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219614268854015",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614268854015",
+      "name": "[RESEARCH] איתור סמנטי של ספרים, מפרשים, פרקים ומיקומי טקסט",
+      "completed": false,
+      "modified_at": "2026-11-26T03:43:55.796Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "4d0d4305 evidence8 paths; product7+tests3 and74package blobs already61ef; Core52/resolver10 historical",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: קליטת exact source; ManagerObservation NOT_RUN; real installer/facade/scene and semantic native",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1219643110971002",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219643110971002",
+      "name": "[PLANNED][UX] Maktabah — Native iPadOS 27 Side Sheet ל-TorahInspectorKit בשלושה גבהים",
+      "completed": false,
+      "modified_at": "2026-11-26T21:03:19.154Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220036734107652",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "completed": false,
+      "modified_at": "2026-11-26T17:35:09.058Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220036884173010",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220036884173010",
+      "name": "[PLANNED][P1][UX] אוצריא — Safari Toolbar וחיפוש ספרייה מתרחב עם CommandPalette + Gelatin Motion-Only",
+      "completed": false,
+      "modified_at": "2026-12-04T13:27:28.924Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220103384037482",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "completed": false,
+      "modified_at": "2026-12-04T05:17:10.979Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220539630830553",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220539630830553",
+      "name": "[P0][BUILD 11201][OPEN] רגרסיות iPad — Sidebar, חיפוש זית/אוצריא, Books Updates ו-QA",
+      "completed": false,
+      "modified_at": "2026-12-08T16:59:38.118Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220542361135050",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220542361135050",
+      "name": "[P1][UI-AUTOMATION] חיבור מקיף של מסכים, רכיבים ומצבי ממשק ל־App Intents + Deep/Universal Links + AI",
+      "completed": false,
+      "modified_at": "2026-12-10T19:06:15.077Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220545194715722",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220545194715722",
+      "name": "[P1][PLANNED][CROSS-APP] אוצריא ↔ AnyTapy — הערות מקור מסווגות, עורך Anytype מוטמע וסנכרון בטוח",
+      "completed": false,
+      "modified_at": "2026-12-04T12:19:34.947Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do",
+        "מושהה עד פתרון T2"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220546245946205",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220546245946205",
+      "name": "[P1][IN_PROGRESS][GLOBAL SEARCH UX] עיצוב מחדש של החיפוש הגלובלי — Native SwiftUI/UIKit + Liquid Glass + Sidebar + סינון תוצאות",
+      "completed": false,
+      "modified_at": "2026-12-09T19:34:15.450Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1220916861284064",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220916861284064",
+      "name": "[P0] אוצריא / Maktabah — תוכנית מיזוג ענפי Reader, מקור ו־MiniApps",
+      "completed": false,
+      "modified_at": "2026-12-10T18:02:16.485Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221075880840442",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221075880840442",
+      "name": "MASTER — Hanlin × iTorah: Unified AI, TorahInspector, Shared Conversations & External MCP",
+      "completed": false,
+      "modified_at": "2026-12-04T01:58:10.977Z",
+      "parent_task_id": null,
+      "sections": [
+        "Untitled section",
+        "Untitled section",
+        "To Do",
+        "Untitled section"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221078484608088",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221078484608088",
+      "name": "[W5][P1] אוצריא — שילוב ComponentKit/MotionKit ושיפור קריאה, חיפוש ולימוד",
+      "completed": false,
+      "modified_at": "2026-12-10T15:33:48.566Z",
+      "parent_task_id": "1221078279485730",
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221078279485730",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221078279485730",
+      "name": "[HANLIN-SHARED-UI-MOTION][P0] תוכנית־אב: ספריות SwiftUI, רכיבים ואנימציות ל־Hanlin AI, MiniApps ואוצריא",
+      "completed": false,
+      "modified_at": "2026-12-10T15:34:18.834Z",
+      "parent_task_id": null,
+      "sections": [
+        "Untitled section",
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221087256989225",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221087256989225",
+      "name": "[OTZ-PRO-03][02.12] Integration — Hanlin, MiniApps, SDK & Native Acceptance",
+      "completed": false,
+      "modified_at": "2026-12-02T15:20:51.424Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1221095503518781",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "completed": false,
+      "modified_at": "2026-12-10T17:29:56.721Z",
+      "parent_task_id": null,
+      "sections": [
+        "Untitled section",
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1221095598383535",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "completed": false,
+      "modified_at": "2026-12-10T19:31:22.910Z",
+      "parent_task_id": null,
+      "sections": [
+        "Untitled section",
+        "To Do"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1221124574832560",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221124574832560",
+      "name": "[OTZ-PRO-03][03.12 09:37] Integration — e40, קבלת SDK ופרסום מדורג",
+      "completed": false,
+      "modified_at": "2026-12-07T16:11:55.552Z",
+      "parent_task_id": null,
+      "sections": [
+        "To Do"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1219848733895424",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "completed": false,
+      "modified_at": "2026-12-07T14:35:08.945Z",
+      "parent_task_id": null,
+      "sections": [
+        "In Progress"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220547779919596",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220547779919596",
+      "name": "📬 מסירות והחלטות הסוכנים — אוצריא | תיבת מנהל",
+      "completed": false,
+      "modified_at": "2026-12-13T17:00:36.823Z",
+      "parent_task_id": null,
+      "sections": [
+        "In Progress"
+      ],
+      "classification": "COORDINATION_RECORD",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    },
+    {
+      "source_task_id": "1220992695126280",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695126280",
+      "name": "[IN PROGRESS][STUDY LAYOUTS] מקור ומפרשים יחד — ממשק מאוחד לאוצריא ולשני מנועי ספריא עד TestFlight",
+      "completed": false,
+      "modified_at": "2026-12-09T18:22:17.308Z",
+      "parent_task_id": "1219602987688876",
+      "sections": [
+        "In Progress"
+      ],
+      "classification": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2"
+    },
+    {
+      "source_task_id": "1221353806300524",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221353806300524",
+      "name": "iTorahCommunicationKit — LiveKit מקורי / פיילוט חברותא באוצריא",
+      "completed": false,
+      "modified_at": "2026-12-12T23:07:29.888Z",
+      "parent_task_id": null,
+      "sections": [
+        "In Progress"
+      ],
+      "classification": "OPEN_SOURCE_NOT_INDIVIDUALLY_AUDITED",
+      "source_evidence": null,
+      "remaining_acceptance_or_dependency": null,
+      "evidence_head": null
+    }
+  ],
+  "recovered_classification": [
+    {
+      "source_task_id": "1220036734132868",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220036734132868",
+      "name": "[איתן  /  ARCH][MAIN_SESSION] ownership וחיבור Sidebar חדש בשכבת ChavrusaText",
+      "domain": "Completed narrow milestones",
+      "classification_20261213": "הושלמה עם ראיה",
+      "source_evidence": "Sidebar architecture/ownership decision completed in Asana; implementation/native tasks separate",
+      "remaining_acceptance_or_dependency": "בעל הרשומה המקורי: לשמר קבלה היסטורית בהיקפה; אין סגירת משימות אב",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220103384074402",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220103384074402",
+      "name": "[איתן  /  ARCH][MAIN_SESSION] מודל פרופיל/קבוצה/טאב, Session migration ו-ownership",
+      "domain": "Completed narrow milestones",
+      "classification_20261213": "הושלמה עם ראיה",
+      "source_evidence": "Profile/group/tab model architecture completed in Asana; UI/native tasks separate",
+      "remaining_acceptance_or_dependency": "בעל הרשומה המקורי: לשמר קבלה היסטורית בהיקפה; אין סגירת משימות אב",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220976317117367",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117367",
+      "name": "[STUDY-02] חוזה StudyLayout משותף לכל שלושת המנועים",
+      "domain": "Completed narrow milestones",
+      "classification_20261213": "הושלמה עם ראיה",
+      "source_evidence": "STUDY02 shared contract completed; three rendered engine integrations remain Study03–12",
+      "remaining_acceptance_or_dependency": "בעל הרשומה המקורי: לשמר קבלה היסטורית בהיקפה; אין סגירת משימות אב",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221000454108441",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221000454108441",
+      "name": "[STUDY-01] קיבוע הענף העדכני, בעלויות וקדם־בדיקות Mac/חתימה",
+      "domain": "Completed narrow milestones",
+      "classification_20261213": "הושלמה עם ראיה",
+      "source_evidence": "STUDY01 original branch/ownership/preflight milestone completed; no current release authorization inferred",
+      "remaining_acceptance_or_dependency": "בעל הרשומה המקורי: לשמר קבלה היסטורית בהיקפה; אין סגירת משימות אב",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221097401313307",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221097401313307",
+      "name": "QA-P1 — Maktabah SQLite lifetime: deinit synchronously waits on own queue (3/3 Linux reproductions)",
+      "domain": "Completed narrow milestones",
+      "classification_20261213": "הושלמה עם ראיה",
+      "source_evidence": "SQLite lifetime f67 specific defect closed; later Statement fidelity distinct; original Linux5500/Darwin5500 retained without rerun",
+      "remaining_acceptance_or_dependency": "בעל הרשומה המקורי: לשמר קבלה היסטורית בהיקפה; אין סגירת משימות אב",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219614268854015",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614268854015",
+      "name": "[RESEARCH] איתור סמנטי של ספרים, מפרשים, פרקים ומיקומי טקסט",
+      "domain": "Core Actions / resolver",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "4d0d4305 evidence8 paths; product7+tests3 and74package blobs already61ef; Core52/resolver10 historical",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: קליטת exact source; ManagerObservation NOT_RUN; real installer/facade/scene and semantic native",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219614315863536",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614315863536",
+      "name": "[RESEARCH] מנוע פעולות אחוד לאוצריא — ארכיטקטורה וסקירת פתרונות קיימים",
+      "domain": "Core Actions / resolver",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Actions4d0 intake3b9 exact; historical Core52/resolver10 preserved. Original observer f6325a7b14/14 recovered, but current manager/getter differ. Current five original selectors prepared under Shahar with unchanged assertions/75s/25s; Asana1221443359940069 verified. Preparation published in PR138/c3cabbb31a720868fe12a5182107c61112850159 and read in Asana1221443743457566; no current observer execution.",
+      "remaining_acceptance_or_dependency": "שחר bounded observer; אריאל admission; איתן/Codex Native: Execute only new affected original snapshot/successor/latecancel selectors after fresh source/private workspace/resource join. Current observer NOT_RUN; no Linux substitute or14/52/10 replay.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219614472017979",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219614472017979",
+      "name": "[RESEARCH] פעולות חיפוש, ספירה, פתיחת מפרשים והכנת הערות דרך API אחוד",
+      "domain": "Core Actions / resolver",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "4d0d4305 evidence8 paths; product7+tests3 and74package blobs already61ef; Core52/resolver10 historical",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: קליטת exact source; ManagerObservation NOT_RUN; real installer/facade/scene and semantic native",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219613714507780",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613714507780",
+      "name": "[P0][PERF-02][איתן/נועם] SQLite concurrency, MainActor, cancellation ומטמונים",
+      "domain": "Data / SQLite / installer",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Registry persistence c02 actual7/7/29; second atomic candidate131afc actual baseline5/6→candidate6/6,19/19,21collision rounds→0 on Mac Swift6.4. RESULT7ee07043, closure669797cf, Asana1221443460309744 verified. Historical SQLite/FTS receipts preserved.",
+      "remaining_acceptance_or_dependency": "אבנר source/component done and published; איתן/Codex Native: Published ab1d7287 in PR138 and product/raw readback exact; Native/MainActor/pendingSQL/corpus acceptance remain open. No rerun first7 or atomic6.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220539645638524",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220539645638524",
+      "name": "[P1][11201][OTZARIA-INDEX] אזהרת ״נדרש תיקון״ אף שהחיפוש עובד — לאבחן ולתקן metadata/status",
+      "domain": "Data / SQLite / installer",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Index install ViewModel generation ownership fixed b6d7e15e; cancellation25 actual; not missing implementation.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Current pair install then genuine index/status warning semantics in app",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219602987688812",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602987688812",
+      "name": "[P2][R05–R08] רגרסיות race, שפה, HTML, נתונים ואופליין",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Favorites aebbe078: actual baseline2/6 cases,17/27 assertions to candidate6/6,27/27; closure8276e013 and RESULTa0f35c31 read back exactly. Original cold resolver and observation preserved; source-deletion detection is not claimed. History migration46ad77f2 published bcac6e8340116069ced4148ae0da1a5ee47b01eb; whole source and NOT_RUN receipt read back exactly. Source preserves preferences until one successful SQLite commit and rejects nested/retired/replaced connection cases. Its17cases112 assertions remain NOT_RUN. Reut Share/read-witness source2000d8f0/UIKit2057eec1/manager8102df7e published a059e7e9;55 Swift cases remain NOT_RUN. Carrier-only8891f4e8 has source reviewb8e9ff and19 synthetic Python controls; all35 product/test pins and55 oracles unchanged. That receipt is not a Swift or native result.",
+      "remaining_acceptance_or_dependency": "אבנר History source published; רעות Share/read-witness; אריאל component admission/integration; איתן/Codex native diagnosis and release: Next useful bounded acceptance is the prepared original Apple SQLite/Foundation migration:16cases108 plus one actual post-exit restart4. Open only after original Mac owner closure or positive remaining forecast, fresh capacity/process ownership join, and a specific root grant for512MiB/128MiB/120s. No standing own allocation. Share55 needs its separate equivalent admission. App/native acceptance remains.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219602987688876",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602987688876",
+      "name": "[P0][R04/F05] פאנל מפרשים: MainActor hangs, SQL N+1 וטעינת תוכן מוקדמת",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Inspector filePath defect fixed and published ab9cd74c PR138; actual original SQLite-backed component7PASS/4FAIL to11PASS/0FAIL, producte852 exact. Source stories1221443083140304/1221443318836418 read back.",
+      "remaining_acceptance_or_dependency": "רעות source done; אריאל/איתן native acceptance: No rerun11; current app Native open-new-tab/state restoration, MainActor and original100/500/2000 workloads remain open.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219613651433098",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613651433098",
+      "name": "[P0][PERF-03][נועם/מיה] רינדור פרקים גדולים ב־Reader המקורי בלי hitches",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "141c original trace exporter/source checks; no current native performance trace",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex: Native original large chapter frame/main-thread trace and ordered publication evidence",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219613714504405",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613714504405",
+      "name": "[P0][PERF-01][נועם  /  DEV] פתיחת מסכת/ספר אוצריא ללא חסימה — lazy reading & navigation",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "fa1d/PR35 product4b40fe0a; original content36/navigation18 groups; exact13inputs",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex: Current app native opening/interactive/p95/RSS evidence; groups are not54 methods",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095420633853",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095420633853",
+      "name": "QL-03-PERF — אוצריא / Maktabah: Raw performance baseline & profiles",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095503518781",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095598383535",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095599107490",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095599107490",
+      "name": "QL-03-MAP — אוצריא / Maktabah: Source, runtime surfaces & existing evidence",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095673623390",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095673623390",
+      "name": "QL-03-STRESS — אוצריא / Maktabah: Seeded load, recovery & 2h/8h/24h soaks",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095715386985",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095715386985",
+      "name": "QL-03-PARALLEL — אוצריא / Maktabah: Real 2/3/4 windows, processes & cross-app state",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095715507944",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095715507944",
+      "name": "QL-03-ACCEPT — אוצריא / Maktabah: Defects, focused retests & acceptance archive",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095720466739",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095720466739",
+      "name": "QL-03-FLOW — אוצריא / Maktabah: Complete functional & integration scenarios",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095875884198",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095875884198",
+      "name": "QL-23-ACCEPT — Zayit: Defects, focused retests & acceptance archive",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095976698929",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095976698929",
+      "name": "QL-23-STRESS — Zayit: Seeded load, recovery & 2h/8h/24h soaks",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Actual old1e503013 24h:5761updates/11522cancels/46088pages; original source receipt retained",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex runs: No duplicate old soak; current schema3/v42 requires original driver and resource/owner slot",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095987595250",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095987595250",
+      "name": "QL-23-PERF — Zayit: Raw performance baseline & profiles",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095987764198",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095987764198",
+      "name": "QL-23-MAP — Zayit: Source, runtime surfaces & existing evidence",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221095987996458",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095987996458",
+      "name": "QL-23-FLOW — Zayit: Complete functional & integration scenarios",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1221096062949204",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221096062949204",
+      "name": "QL-23-PARALLEL — Zayit: Concurrent clients, workers & shared storage",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "original fullv40/QL receipts per task preserved; no rerun; v40 evidence not schema3/v42 acceptance",
+      "remaining_acceptance_or_dependency": "אריאל/רוני; איתן/Codex shared runs: Native original drivers/traces/concurrency/soaks לפי המשימה ותקציב הבעלים; לא להסיק UIp95 מ-component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219602829298459",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829298459",
+      "name": "[P1][R02] לבטל מזהי שורה מומצאים ב־OtzariaGenericBackendAdapter",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "3b6 source +775a evidence integrated by root at3b9b4579 on d6de;296 and legacy13 historical receipts remain scoped.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native source anchor acceptance on integrated candidate; no invented IDs and no old-test rerun.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219702107643331",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219702107643331",
+      "name": "[P1][READER-HEADER][נועם/מיה] לוודא שם ספר קנוני במקום מספר ניווט בקורא — בדיקת iPad",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219848601160933",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1219848601160933",
+      "name": "[BATCH-B][P0][BACKEND] ביטול שחזור חלקי וטיפול ב־late resolveBook failures",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "e90a2b97 selection/backend transition fix +fcb8eee2 delivery,383 assertions historical",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Native failure/late resolve transition and previous-mode/tab preservation",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219849919983208",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1219849919983208",
+      "name": "[BUILD 8401][P0][TOC] מעקב חי אחרי הדף הנוכחי — הדגשה וגלילה בתוכן העניינים",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Published ce8c8d089b8cbe7c776962de40d3d0c91c9e1f13: BookConnection4cea3c98 fixes missing level1 roots and stale parent selection across closed branches. Actual Linux Swift6.3.3 baseline3/7 cases,17/30 assertions to candidate7/7,30/30 on nine unchanged original inputs. RESULT08941d0a and independent closure48f550aa; product/raw publication readback exact. Historical iOSTOCView69 checks retained without rerun. Root-only65b936 was never run.",
+      "remaining_acceptance_or_dependency": "אבנר source/component published; Codex active native diagnosis; איתן/Codex integration and release: Accept original SQL loader/corpus, full BookConnection, iOS endID and native selection/scroll on a coordinated integrated candidate. Codex Run44 currently diagnoses a TOC follow-up failure on f635; source4cea was not in that candidate, and causation has not been established. Do not repeat the accepted Linux algorithm test on Mac.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219850068707719",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1219850068707719",
+      "name": "[BUILD 8401][P1][SEFARIA L10N] עברית בתוכן העניינים וטעינה/ריק אמיתיים",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219850124442105",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1219850124442105",
+      "name": "[BUILD 8401][P0][SEFARIA] תוצאת חיפוש/רש״י — פתיחת דף או פרק מלא עם מיקוד הקטע",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219873565492748",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1219873565492748",
+      "name": "[BATCH-B][P0][READER] בדיקות 4 הבאגים ב־iPad: TabBar, pull, highlights, History",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Owner P0 edge-to-edge supersedes only old systemTabBar-visible requirement; cc02 intake now in3b9b4579. Source/parse is not Native.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native viewport/tab-hide/restore across layouts on integrated candidate; original other3 bugs remain scoped to evidence.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220120627071765",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220120627071765",
+      "name": "[P1][OTZARIA-READER] סליידר ניווט לא יציג רמת פסקה ללא בחירה מפורשת",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "Anchor3b6/775a;296+legacy13 original; labels eab80207; backend e90a2b97; SefariaTOC55 scoped",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Native במועמד המשולב, focus/TOC/history/restore; פירוט מקור שונה לכל מקרה נשמר ב-raw",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220120889353811",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220120889353811",
+      "name": "[P1][READER-SEARCH] היסטוריית חיפוש רק בטאב החיפוש הראשי, לא בחיפוש מתוך ספר",
+      "domain": "Reader / source / navigation",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "3ef8ec51 localization3keys withold819 preserved; source only",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Actual top-level versus in-book search history flows and localized labels",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219602829324283",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829324283",
+      "name": "[P0][R03] לתקן שיוך metadata לתוצאות אוצריא אחרי Load More",
+      "domain": "Search / Zayit",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "R03 76d6c10 original page-ownership13/13; already fixed source.",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Native query/loadmore/cancellation metadata under actual current source",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220036734107652",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220036777923344",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220036777923344",
+      "name": "[נועם  /  DEV][MAIN_SESSION] לחבר פעולות TOC/Reader/Inspector ולשמר state",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220036883843537",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220036883843537",
+      "name": "[מיה  /  UX][נועם  /  DEV][MAIN_SESSION] סיידבאר אחד עם Library/TOC, swipe ושתי נקודות",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220036884173010",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220036884173010",
+      "name": "[PLANNED][P1][UX] אוצריא — Safari Toolbar וחיפוש ספרייה מתרחב עם CommandPalette + Gelatin Motion-Only",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220037028795002",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220037028795002",
+      "name": "[רוני  /  QA][MAIN_SESSION] XCTest/XCUITest + אימות פיזי למעבר סיידבאר דו־מסכי",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220084480574492",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220084480574492",
+      "name": "[מיה  /  UX][נועם  /  DEV][MAIN_SESSION] תפריטי קבוצות ופרופילים, יצירה/שינוי שם/העברה/מחיקה",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220084529541947",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220084529541947",
+      "name": "[נועם  /  DEV][MAIN_SESSION] חיבור Reader, TOC/Sidebar, CommandPalette, Backends ו-per-window state",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220103384037482",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220103384074274",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220103384074274",
+      "name": "[נועם  /  DEV][MAIN_SESSION] StudyGroupsOverview: Grid כל הטאבים + בורר קבוצות ScrollableTabBar",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220103384074338",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220103384074338",
+      "name": "[דנה  /  SEC][תומר  /  INT][MAIN_SESSION] רישיונות, APIs ציבוריים, provenance ו-feature flag",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220103384074498",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220103384074498",
+      "name": "[נועם  /  DEV][MAIN_SESSION] DuckDuckGo Browser TabsBar — רכיב ספרים פתוחים מתואם לאוצריא",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "aa99ce1086 actual TabsLifecycle7pass/0fail/0skip iPad simulator; baseline4assertions in1test fail",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex: Remaining full-app render/navigation/physical, not rerun original valid component",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220107239748221",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220107239748221",
+      "name": "[רוני  /  QA][MAIN_SESSION] XCTest/XCUITest + iPad פיזי — פרופילים/קבוצות/טאבים",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220539630830553",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220539630830553",
+      "name": "[P0][BUILD 11201][OPEN] רגרסיות iPad — Sidebar, חיפוש זית/אוצריא, Books Updates ו-QA",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220546245946205",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220546245946205",
+      "name": "[P1][IN_PROGRESS][GLOBAL SEARCH UX] עיצוב מחדש של החיפוש הגלובלי — Native SwiftUI/UIKit + Liquid Glass + Sidebar + סינון תוצאות",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "מימושים ותיקוני gesture/profile קיימים; aa99ce1086 TabsLifecycle7/7 actual iPad simulator בלבד",
+      "remaining_acceptance_or_dependency": "אריאל/מיה; איתן/Codex Native: קבלת המסכים והמחוות לפי המקרים המקוריים; RTL/LTR, size classes, flag-off, physical כשזמין",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220976317117303",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117303",
+      "name": "[STUDY-11] טעינה מדורגת, ביטול ומדדי ביצועים אמיתיים",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220992695126280",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695126280",
+      "name": "[IN PROGRESS][STUDY LAYOUTS] מקור ומפרשים יחד — ממשק מאוחד לאוצריא ולשני מנועי ספריא עד TestFlight",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220992695303228",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695303228",
+      "name": "[STUDY-12] בדיקות חוזים ו־UI משולב לשלושתם, RTL ונגישות",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים Codex owner Heartbeat at2026-12-13T07:06:54UTC reports a bookmark follow-up failure on f63536e4 while debugging that same app. This is an active owner report; raw failure evidence and its mapping to this task's exact Study acceptance case are not yet recovered. It is not a result for PR138.",
+      "remaining_acceptance_or_dependency": "אריאל Study source; Codex active native diagnosis; איתן/Codex release: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart Preserve Codex's active diagnosis and obtain the original failure trace plus exact candidate/scenario mapping before any coordinated integrated acceptance.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220992695308913",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695308913",
+      "name": "[STUDY-10] שילוב עיצוב מקורי, הגדרות ושחזור לכל לשונית",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים Codex owner Heartbeat at2026-12-13T07:06:54UTC reports a two-window follow-up failure on f63536e4 while debugging that same app. This is an active owner report; raw failure evidence and its mapping to this task's exact Study acceptance case are not yet recovered. It is not a result for PR138.",
+      "remaining_acceptance_or_dependency": "אריאל Study source; Codex active native diagnosis; איתן/Codex release: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart Preserve Codex's active diagnosis and obtain the original failure trace plus exact candidate/scenario mapping before any coordinated integrated acceptance.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220992695308985",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220992695308985",
+      "name": "[STUDY-08] פריסת צורת הדף ומידות פאנלים מותאמות",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220996275793778",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275793778",
+      "name": "[STUDY-03] אוצריא: קשרים מעוגנים מדויקים דרך המנוע והמסד המקוריים",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220996275816768",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275816768",
+      "name": "[STUDY-07] פריסת מקראות גדולות עם עמודות RTL ותוכן אמיתי",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220996275816832",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996275816832",
+      "name": "[STUDY-06] רינדור מקור ומפרשים במנוע הטקסט האמיתי",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220997612372794",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612372794",
+      "name": "[STUDY-05] ספריא המוטמעת: חיבור הספק השני ושמירת זהות המנוע",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220997612376235",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612376235",
+      "name": "[STUDY-09] פריסה מקבילה וסנכרון סמנטי יציב",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220997612378852",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612378852",
+      "name": "[STUDY-04] ספריא: חיבור ספק הנתונים הראשון לאותו חוזה וניווט",
+      "domain": "Study",
+      "classification_20261213": "דורשת קבלה",
+      "source_evidence": "range44; c3e7d7d selection13;3e01b81 cancellation14/98; defaults23/mode28/generic40 נפרדים",
+      "remaining_acceptance_or_dependency": "אריאל; איתן/Codex Native: Study19 iPad +3 iPhone + Embedded observer; RTL/layout/selection/2 windows/cold restart",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219674938327411",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219674938327411",
+      "name": "[P1][SEARCH-V32][תומר/נועם] חבילות חיפוש production תואמות למסד אוצריא v32",
+      "domain": "Data / SQLite / installer",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Task title v32 retained; current requirement official v42/schema3. Actual exact original-source PR139 bb1dbf10, metadata correction e86aa450 (39paths); original validator 29+3 checks/variant and16MiB boundary proof, RESULT6ddb6db4. Separate from PR138/schema2; admission timing limitation retained.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Original package/direct-reader join, Apple acceptance and fullpair; do not relabel v40 as v42",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219682272017128",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219682272017128",
+      "name": "[P0][BOOT][נועם  /  DEV] אוצריא production — התקנת מסד מלא בלי חסימה מחבילות חיפוש",
+      "domain": "Data / SQLite / installer",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Official v42 identity and fullpair driver81d186/prep0b429b08 recovered; actual current pair install not yet accepted.",
+      "remaining_acceptance_or_dependency": "Zayit worker + איתן/Codex: Zayit/fullpair owner completes package/Apple prerequisites; coordinated installer acceptance then settings/rollback/userdata",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220976317117239",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117239",
+      "name": "[STUDY-14] גרסה חדשה חתומה: Archive, TestFlight ו־Apple processing",
+      "domain": "Release outside Ariel scope",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "STUDY13/14 integration/signing/Archive/TestFlight remain Eitan/Codex exclusive",
+      "remaining_acceptance_or_dependency": "איתן/Codex: Eitan/Codex original gates; no duplicate build/release",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220994933148545",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220994933148545",
+      "name": "[STUDY-13] אינטגרציה, קיבוע מועמד ושערי הגרסה המקוריים",
+      "domain": "Release outside Ariel scope",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "STUDY13/14 integration/signing/Archive/TestFlight remain Eitan/Codex exclusive",
+      "remaining_acceptance_or_dependency": "איתן/Codex: Eitan/Codex original gates; no duplicate build/release",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219602829324347",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219602829324347",
+      "name": "[P0][R01] לתקן פתיחת תוצאת זית עם מזהה hit יציב ולא fallback עמום",
+      "domain": "Search / Zayit",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Stable source hit/generation implementation retained; source27/27 scoped; package/native pending.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Actual source-qualified Zayit hit opens correct original reader after current intake",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219603004720303",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219603004720303",
+      "name": "[P1][F03] להוסיף pagination אמיתי לתוצאות זית מעבר ל־50",
+      "domain": "Search / Zayit",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Original paging/generation fix27/27 exists; current Zayit package/native intake remains pending.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Exact package integration then native >50 loadmore; no duplicate pagination implementation",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220539465608963",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220539465608963",
+      "name": "[P0][11201][ZAYIT] חיפוש זית לא מחזיר תוצאות — מנוע, מצב אינדקס, שגיאות ו-filters",
+      "domain": "Search / Zayit",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Exact source published PR139 bb1dbf10, metadata source67e68f94 published e86aa450 with actual29+3 checks/variant and16MiB limit proof. RESULT6ddb6db4, closure69b82720;19/19 not rerun. Current Apple/package/native still unaccepted; no retrospective full resource PASS.",
+      "remaining_acceptance_or_dependency": "Zayit worker; איתן/Codex: Complete Apple package/native indexing/status/errors/filter acceptance",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220084480575114",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220084480575114",
+      "name": "[מיה  /  UX][MAIN_SESSION] אפיון מדויק של ארבעת המסכים ו-Toolbar iPad לפי Safari",
+      "domain": "Sidebar / Toolbar / Profiles / UI",
+      "classification_20261213": "תלויה בבעלים אחר",
+      "source_evidence": "Original IMG_0342/0343/0344 are referenced in originating chat; task has full specification and canonical design link. This does not prove global source unavailability.",
+      "remaining_acceptance_or_dependency": "מיה/בעלים: Mia owns exact design/source reconciliation and screen acceptance; preserve original screenshots instead of inventing missing implementation.",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1220539610434045",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/task/1220539610434045",
+      "name": "[P0][11201][DATA-SAFETY] Books Updates — לחסום SQL/עדכונים במקור לא תואם ולתקן את מנגנון העדכון",
+      "domain": "Data / SQLite / installer",
+      "classification_20261213": "חסומה חיצונית",
+      "source_evidence": "legacyCSV supplier backend/schema/source digest/migration contract absent; refusal is correct. bootstrap/cancellation source already exists.",
+      "remaining_acceptance_or_dependency": "בעל ספק הנתונים; אריאל לקבלה: לקבל חוזה ספק המקור; אין לעקוף rejection או להמציא schema; יתרת UI/rollback נפרדת",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    },
+    {
+      "source_task_id": "1219613602997169",
+      "source_task_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1219613602997169",
+      "name": "[P1][PERF-04][רוני  /  QA] מדידות פיזיות על iPad ומסד אוצריא המלא",
+      "domain": "Performance / QualityLab",
+      "classification_20261213": "חסומה חיצונית",
+      "source_evidence": "Physical iPad availability not established; software/component results cannot be PHYSICAL PASS. Owner permits beta after software before physical.",
+      "remaining_acceptance_or_dependency": "רוני/בעלים; איתן release: רוני/בעלים: provide authorized physical iPad measurement slot; do not make release a circular blocker",
+      "evidence_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+      "evidence_document": "docs/verification/2026-12-13-ariel-core-backlog/backlog_classification_20261213.md",
+      "evidence_scope": "Recovered original classification, not a new V4 execution or product completion"
+    }
+  ],
+  "directly_read_task_ids": [
+    "1220997612378852",
+    "1220997612376235",
+    "1220997612372794",
+    "1220992695308913",
+    "1220120889353811",
+    "1219614315863536",
+    "1220036734107652",
+    "1220992695126280",
+    "1220036734132868",
+    "1220976317117367",
+    "1220036777923344",
+    "1220036883843537"
+  ],
+  "children_from_direct_reads": [
+    {
+      "parent_source_task_id": "1220036734107652",
+      "gid": "1220036734132868",
+      "name": "[איתן | ARCH][MAIN_SESSION] ownership וחיבור Sidebar חדש בשכבת ChavrusaText",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220036734107652",
+      "gid": "1220037028795002",
+      "name": "[רוני | QA][MAIN_SESSION] XCTest/XCUITest + אימות פיזי למעבר סיידבאר דו־מסכי",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220036734107652",
+      "gid": "1220036777923344",
+      "name": "[נועם | DEV][MAIN_SESSION] לחבר פעולות TOC/Reader/Inspector ולשמר state",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220036734107652",
+      "gid": "1220036883843537",
+      "name": "[מיה | UX][נועם | DEV][MAIN_SESSION] סיידבאר אחד עם Library/TOC, swipe ושתי נקודות",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220976317117367",
+      "name": "[STUDY-02] חוזה StudyLayout משותף לכל שלושת המנועים",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220996275816832",
+      "name": "[STUDY-06] רינדור מקור ומפרשים במנוע הטקסט האמיתי",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1221000454108441",
+      "name": "[STUDY-01] קיבוע הענף העדכני, בעלויות וקדם־בדיקות Mac/חתימה",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220976317117303",
+      "name": "[STUDY-11] טעינה מדורגת, ביטול ומדדי ביצועים אמיתיים",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220997612372794",
+      "name": "[STUDY-05] ספריא המוטמעת: חיבור הספק השני ושמירת זהות המנוע",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220994933148545",
+      "name": "[STUDY-13] אינטגרציה, קיבוע מועמד ושערי הגרסה המקוריים",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220992695308913",
+      "name": "[STUDY-10] שילוב עיצוב מקורי, הגדרות ושחזור לכל לשונית",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220992695303228",
+      "name": "[STUDY-12] בדיקות חוזים ו־UI משולב לשלושתם, RTL ונגישות",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220992695308985",
+      "name": "[STUDY-08] פריסת צורת הדף ומידות פאנלים מותאמות",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220976317117239",
+      "name": "[STUDY-14] גרסה חדשה חתומה: Archive, TestFlight ו־Apple processing",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220996275816768",
+      "name": "[STUDY-07] פריסת מקראות גדולות עם עמודות RTL ותוכן אמיתי",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220996275793778",
+      "name": "[STUDY-03] אוצריא: קשרים מעוגנים מדויקים דרך המנוע והמסד המקוריים",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220997612378852",
+      "name": "[STUDY-04] ספריא: חיבור ספק הנתונים הראשון לאותו חוזה וניווט",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    {
+      "parent_source_task_id": "1220992695126280",
+      "gid": "1220997612376235",
+      "name": "[STUDY-09] פריסה מקבילה וסנכרון סמנטי יציב",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    }
+  ]
+}
+

@@ -1,0 +1,46 @@
+--- prepared/entry.py
++++ candidate/entry.py
+@@ -13,14 +13,17 @@
+     return subprocess.check_output(command,text=True,timeout=3)
+ 
+ def process_rows(text):
+-    rows=[]
++    rows=[];seen=set()
+     for line in text.splitlines():
++        if not line.strip():continue
+         fields=line.strip().split(None,9)
+-        if len(fields)==10:
+-            try:
+-                rows.append({"pid":int(fields[0]),"ppid":int(fields[1]),"pgid":int(fields[2]),
+-                    "rss":int(fields[3])*1024,"birth":" ".join(fields[4:9]),"comm":fields[9]})
+-            except ValueError: pass
++        if len(fields)!=10:raise RuntimeError("malformed_process_snapshot")
++        pid,ppid,pgid,rss=map(int,fields[:4])
++        if min(pid,ppid,pgid,rss)<0 or pid in seen:raise RuntimeError("malformed_process_identity")
++        seen.add(pid)
++        rows.append({"pid":pid,"ppid":ppid,"pgid":pgid,"rss":rss*1024,
++                     "birth":" ".join(fields[4:9]),"comm":fields[9]})
++    if os.getpid() not in seen:raise RuntimeError("process_snapshot_omitted_entry_controller")
+     return rows
+ 
+ def requirements(join):
+@@ -85,7 +88,7 @@
+     sdk=Path("/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk")
+     assert swiftc.is_file() and os.access(swiftc,os.X_OK) and sdk.is_dir()
+     version=output([str(swiftc),"--version"]);assert "Apple Swift version 6.4" in version
+-    allowed={'acceptance/original/MaktabahNativeComponentBinding.swift', 'acceptance/original/NativeComponentSourceObservation.swift', 'acceptance/entry.py', 'acceptance/original/OriginalRenderPreparation.swift', 'acceptance/generated/CandidateShareConsumer.swift', 'acceptance/prepare_inputs.py', 'acceptance/original/OriginalCaptureBody.swift', 'acceptance/original/ReaderContentLoadCoordinator.swift', 'acceptance/FixtureBackendPorts.swift', 'acceptance/Driver.swift', 'candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift', 'acceptance/FixturePorts.swift', 'acceptance/generated/BaselineShareConsumer.swift', 'acceptance/original/ViewModelProtocols.swift', 'baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift', 'acceptance/original/OtzariaReaderStudySnapshot.swift', 'candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift', 'acceptance/generated/OriginalComponentObservation.swift', 'acceptance/run_checks.py', 'acceptance/original/OtzariaReaderSourceAnchor.swift', 'candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift', 'acceptance/generated/OriginalReaderSelectionSetters.swift', 'acceptance/verify_preimages.py', 'acceptance/PINS.json', 'acceptance/original/AnnotationLocalEditorModels.swift', 'acceptance/generated/OriginalViewModelState.swift', 'acceptance/generated/OriginalNativeObservation.swift', 'acceptance/SOURCE-MANIFEST.json', 'acceptance/original/ReaderInitialContentRequest.swift', 'acceptance/original/BooksData.swift', 'baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift', 'acceptance/generated/OriginalLifetime.swift', 'acceptance/original/LibraryBackendModelFragments.swift', 'acceptance/generated/OriginalViewWitnessBody.swift', 'acceptance/original/Reader+Citation.swift', 'acceptance/mac_guard.py', 'acceptance/FixtureReader.swift', 'acceptance/original/OriginalRenderModels.swift'}
++    allowed={'acceptance/Driver.swift', 'acceptance/FixtureBackendPorts.swift', 'acceptance/FixturePorts.swift', 'acceptance/FixtureReader.swift', 'acceptance/PINS.json', 'acceptance/SOURCE-MANIFEST.json', 'acceptance/entry.py', 'acceptance/generated/BaselineShareConsumer.swift', 'acceptance/generated/CandidateShareConsumer.swift', 'acceptance/generated/OriginalComponentObservation.swift', 'acceptance/generated/OriginalLifetime.swift', 'acceptance/generated/OriginalNativeObservation.swift', 'acceptance/generated/OriginalReaderSelectionSetters.swift', 'acceptance/generated/OriginalViewModelState.swift', 'acceptance/generated/OriginalViewWitnessBody.swift', 'acceptance/independent_closure.py', 'acceptance/mac_guard.py', 'acceptance/original/AnnotationLocalEditorModels.swift', 'acceptance/original/BooksData.swift', 'acceptance/original/LibraryBackendModelFragments.swift', 'acceptance/original/MaktabahNativeComponentBinding.swift', 'acceptance/original/NativeComponentSourceObservation.swift', 'acceptance/original/OriginalCaptureBody.swift', 'acceptance/original/OriginalRenderModels.swift', 'acceptance/original/OriginalRenderPreparation.swift', 'acceptance/original/OtzariaReaderSourceAnchor.swift', 'acceptance/original/OtzariaReaderStudySnapshot.swift', 'acceptance/original/Reader+Citation.swift', 'acceptance/original/ReaderContentLoadCoordinator.swift', 'acceptance/original/ReaderInitialContentRequest.swift', 'acceptance/original/ViewModelProtocols.swift', 'acceptance/phase_driver.py', 'acceptance/prepare_inputs.py', 'acceptance/process_custody.py', 'acceptance/run_checks.py', 'acceptance/verify_preimages.py', 'baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift', 'baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift', 'candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift', 'candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift', 'candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift'}
+     assert set(payload["files"])==allowed
+     decoded={}
+     for name,item in payload["files"].items():
+@@ -102,7 +105,9 @@
+         "entry_utc":now(),"deadline_epoch":started+120,"capacity":measured,
+         "swiftc":str(swiftc),"sdk":str(sdk),"swift_version":version.strip(),"language_mode":"Swift 5",
+         "input_sha256":{name:hashlib.sha256(raw).hexdigest() for name,raw in decoded.items()},
+-        "limits":{"rss_bytes":512*2**20,"new_bytes":128*2**20,"whole_seconds":120,"parse_seconds":10,"compile_seconds":45,"run_seconds":10}}
++        "controller_identity":next(row for row in rows if row["pid"]==os.getpid()),
++        "entry_transport_allocated_bytes":Path(__file__).stat().st_blocks*512,
++        "limits":{"rss_bytes":512*2**20,"new_bytes":128*2**20,"whole_seconds":120,"terminal_reserve_seconds":15,"parse_seconds":10,"compile_seconds":45,"run_seconds":10}}
+     (ROOT/"ADMISSION.json").write_text(json.dumps(admission,indent=2)+"\n")
+     os.execv(sys.executable,[sys.executable,str(ROOT/"acceptance/mac_guard.py"),str(ROOT)])
+ 

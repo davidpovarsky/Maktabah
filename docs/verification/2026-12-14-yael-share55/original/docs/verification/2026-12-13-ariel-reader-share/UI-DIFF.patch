@@ -1,0 +1,349 @@
+--- a/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift
++++ b/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift
+@@ -663,6 +663,8 @@
+ 
+ /// SwiftUI Wrapper for iOSCustomIbarotTextView
+ struct iOSIbarotTextView: UIViewRepresentable {
++    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
++    @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager?
+     @Binding var text: String
+     var annotations: [Annotation] = []
+     var searchEvent: ReaderHighlightEvent? = nil
+@@ -700,6 +702,7 @@
+         textView.translatesAutoresizingMaskIntoConstraints = false
+         textView.delegate = context.coordinator
+         textView.invalidateAnnotationMenu = { [weak coordinator = context.coordinator] in
++            coordinator?.retirePendingShareSource()
+             coordinator?.retireAnnotationMenu()
+         }
+         textView.alwaysBounceVertical = true
+@@ -753,6 +756,7 @@
+     }
+ 
+     static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
++        coordinator.retirePendingShareSource()
+         coordinator.retireAnnotationMenu()
+         (uiView.subviews.first as? iOSCustomIbarotTextView)?.invalidateAnnotationMenu = nil
+     }
+@@ -1198,7 +1202,13 @@
+     class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
+         var parent: iOSIbarotTextView {
+             willSet {
++                if newValue.viewModel !== parent.viewModel { retirePendingShareSource() }
+                 if newValue.viewModel !== parent.viewModel { retireAnnotationMenu() }
++                if newValue.navigationManager !== parent.navigationManager
++                    || newValue.nativeRoutingSession !== parent.nativeRoutingSession {
++                    retirePendingShareSource()
++                    shareMenuSource?.retire()
++                }
+             }
+         }
+         var currentRenderResult: ArabicRenderResult?
+@@ -1214,11 +1224,16 @@
+         var lastBackgroundColorIndex: Int?
+         var animationTask: Task<Void, Never>?
+         var renderGeneration: Int = 0 {
+-            willSet { if newValue != renderGeneration { retireAnnotationMenu() } }
++            willSet {
++                if newValue != renderGeneration { retirePendingShareSource() }
++                if newValue != renderGeneration { retireAnnotationMenu() }
++            }
+         }
+         private var annotationMenuSource: ReaderAnnotationMenuSource?
+         private var annotationMenuSelection: NSRange?
+         private var miniAppsMenuLifetime: AnnotationLocalEditorLifetime?
++        private var shareMenuSource: OtzariaReaderStudyViewWitness?
++        private var pendingShareSource: OtzariaReaderStudyViewWitness?
+         private var lastSelectionChangeDate: Date?
+         private var manualDragStartOffset: CGFloat?
+         private var didClearSearchForCurrentDrag = false
+@@ -1287,6 +1302,7 @@
+         }
+ 
+         func textViewDidChangeSelection(_ textView: UITextView) {
++            retirePendingShareSource()
+             if let selection = annotationMenuSelection, selection != textView.selectedRange {
+                 retireAnnotationMenu()
+             }
+@@ -1458,6 +1474,15 @@
+         ) -> UIMenu? {
+             guard range.length > 0 else { return nil }
+             let originalParent = parent
++            // Retain the original Reader, view, window and owners BEFORE the
++            // mapper/reference/annotation getters. Only the mapped range binds later.
++            let shareObservation = try? captureShareObservation(textView: textView,
++                displayedRange: range, originalParent: originalParent)
++            defer {
++                if let shareObservation, pendingShareSource === shareObservation.source {
++                    pendingShareSource = nil
++                }
++            }
+ 
+             let mapper = ReaderSelectionRangeMapper()
+             let rawSourceText = currentRenderResult?.sourceText ?? textView.text ?? ""
+@@ -1512,13 +1537,17 @@
+                     range: sourceRange, reader: originalParent.viewModel, textView: textView)
+             }
+             actions.insert(miniAppsAction, at: min(1, actions.count))
+-            if let shareContent = shareContent(sourceText: sourceText, sourceRange: sourceRange) {
++            if let shareObservation,
++               let presentation = try? shareObservation.bind(sourceText, sourceRange, miniAppsLifetime),
++               let shareContent = try? shareObservation.source.read({ self.shareContent(sourceText: sourceText, sourceRange: sourceRange) }) {
++                let shareSource = shareObservation.source
+                 let shareAction = UIAction(
+                     title: String(localized: "Share with Reference"),
+                     image: UIImage(systemName: "square.and.arrow.up")
+-                ) { [weak self, weak textView] _ in
+-                    guard let self, let textView else { return }
+-                    presentShareSheet(content: shareContent, from: textView, selectedRange: range)
++                ) { [weak self, weak textView, weak presenter = presentation] _ in
++                    guard let self, let textView, let presenter else { return }
++                    self.presentShareSheet(content: shareContent, from: textView, selectedRange: range,
++                        presenter: presenter, source: shareSource)
+                 }
+                 actions.insert(shareAction, at: 1)
+             }
+@@ -1533,12 +1562,19 @@
+         }
+ 
+ 
++        fileprivate func retirePendingShareSource() {
++            pendingShareSource?.retire()
++            pendingShareSource = nil
++        }
++
+         fileprivate func retireAnnotationMenu() {
+             annotationMenuSource?.retire()
+             annotationMenuSource = nil
+             annotationMenuSelection = nil
+             miniAppsMenuLifetime?.retire()
+             miniAppsMenuLifetime = nil
++            shareMenuSource?.retire()
++            shareMenuSource = nil
+         }
+ 
+         private func captureAnnotationMenu(
+@@ -1650,6 +1686,179 @@
+             return [highlightMenu, underlineAction]
+         }
+ 
++        /// Local Share binds the actual original window and selected Reader.
++        /// It does not borrow History/native-routing admission: that separate
++        /// API requires an authoritative workspace unavailable in legacy layout.
++        private func captureShareObservation(
++            textView: UITextView, displayedRange: NSRange, originalParent: iOSIbarotTextView
++        ) throws -> (source: OtzariaReaderStudyViewWitness,
++                     bind: (String, NSRange, AnnotationLocalEditorLifetime) throws -> UIViewController) {
++            retirePendingShareSource()
++            shareMenuSource?.retire()
++            shareMenuSource = nil
++            let reader = originalParent.viewModel
++            let source = try OtzariaReaderStudyViewWitness.observePublishedReader(reader)
++            pendingShareSource = source
++            var captured = false
++            defer {
++                if !captured, pendingShareSource === source { retirePendingShareSource() }
++            }
++            guard let window = textView.window, let scene = window.windowScene else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            for (name, object) in [(UIScene.willDeactivateNotification, scene as AnyObject),
++                (UIScene.didDisconnectNotification, scene as AnyObject),
++                (UIWindow.didResignKeyNotification, window as AnyObject),
++                (UIWindow.didBecomeHiddenNotification, window as AnyObject)] {
++                try source.observeRetirement(on: name, object: object)
++            }
++            guard let session = originalParent.nativeRoutingSession,
++                  let manager = originalParent.navigationManager else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            // The ORIGINAL setters publish even equal/same-ID replacements,
++            // including legacy layout without a workspace adapter.
++            let owner = MaktabahNativeComponentSourceObservation(publications: [
++                manager.readerSelectionReadPublication, manager.nativeModePresentationPublication
++            ]) {
++                _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedBook
++                _ = manager.currentMode; _ = manager.selectedContentId
++                _ = manager.showingTabsList; _ = manager.selectedBookForInfo; _ = manager.alertMessage
++            }
++            guard session.sceneID.rawValue == scene.session.persistentIdentifier,
++                  let presenter = Self.sharePresenter(in: window) else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            let originalWindow = try session.retainOriginalWindowObservation()
++            let generation = renderGeneration
++            let selection = textView.selectedRange
++            guard selection == displayedRange,
++                  let originalRender = currentRenderResult,
++                  let originalDisplayed = (textView as? iOSCustomIbarotTextView)?.currentRenderResult,
++                  let activeID = manager.activeTabId else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            let matches = manager.openTabs.filter { $0.id == activeID }
++            guard matches.count == 1, let tab = matches.first, let readerBook = reader.currentBook,
++                  tab.viewModel === reader, OtzariaReaderStudyViewWitness.sameBookIdentity(tab.book, readerBook),
++                  let modeRevision = manager.nativeModePresentationRevision,
++                  let bookRevision = manager.selectedBookPresentationRevision else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            let bookPresentationMode = manager.selectedBookPresentationMode
++            let originalTabBookLocator = tab.book.backendLocator?.persistenceKey
++            let originalReaderBookLocator = readerBook.backendLocator?.persistenceKey
++            let sourceText = originalRender.sourceText
++            let originalDisplayedText = originalDisplayed.attributedString.string
++            try owner.validate()
++            guard try originalWindow.validate() === window, pendingShareSource === source else {
++                throw OtzariaReaderStudyViewWitness.WitnessError.stale
++            }
++            captured = true
++            return (source, { [weak self] mappedSource, sourceRange, menuLifetime in
++                guard let self, self.pendingShareSource === source else {
++                    throw OtzariaReaderStudyViewWitness.WitnessError.stale
++                }
++                try owner.validate()
++                try source.bindOriginalView(sourceText: mappedSource, sourceRange: sourceRange,
++                    menuLifetime: menuLifetime, retirements: []) {
++                    return { [weak self, weak reader, weak manager, weak session, weak textView, weak window, weak presenter] in
++                        try owner.validate()
++                        guard let self, let reader, let manager, let session,
++                              let textView, let window, let presenter,
++                              self.parent.viewModel === reader, self.parent.navigationManager === manager,
++                              self.parent.nativeRoutingSession === session,
++                              self.miniAppsMenuLifetime === menuLifetime,
++                              self.renderGeneration == generation,
++                              manager.activeTabId == activeID,
++                              manager.openTabs.filter({ $0.id == activeID }).count == 1,
++                              let actualTab = manager.openTabs.first(where: { $0.id == activeID }),
++                              actualTab.viewModel === reader, actualTab.book === tab.book,
++                              reader.currentBook === readerBook,
++                              Self.sameShareLocator(tab.book.backendLocator?.persistenceKey, originalTabBookLocator),
++                              Self.sameShareLocator(readerBook.backendLocator?.persistenceKey, originalReaderBookLocator),
++                              manager.nativeModePresentationRevision == modeRevision,
++                              manager.selectedBookPresentationRevision == bookRevision,
++                              manager.selectedBookPresentationMode == bookPresentationMode,
++                              try originalWindow.validate() === window,
++                              textView.window === window, window.windowScene === scene,
++                              textView.selectedRange == selection,
++                              let actualView = textView as? iOSCustomIbarotTextView, !actualView.isRestoringScroll,
++                              let rendered = self.currentRenderResult, let displayed = actualView.currentRenderResult,
++                              rendered.attributedString === originalRender.attributedString,
++                              displayed.attributedString === originalDisplayed.attributedString,
++                              SourceTextIdentity.sameBytes(rendered.sourceText, sourceText),
++                              SourceTextIdentity.sameBytes(displayed.sourceText, sourceText),
++                              SourceTextIdentity.sameBytes(rendered.attributedString.string, originalDisplayedText),
++                              SourceTextIdentity.sameBytes(displayed.attributedString.string, originalDisplayedText),
++                              SourceTextIdentity.sameBytes(textView.textStorage.string, originalDisplayedText),
++                              !textView.isDragging, !textView.isTracking, !textView.isDecelerating else {
++                            throw OtzariaReaderStudyViewWitness.WitnessError.stale
++                        }
++                        let mapped = ReaderSelectionRangeMapper().mapSelection(displayedRange: selection,
++                            sourceText: sourceText, displayedText: textView.text,
++                            mappingProvider: ClosureRangeMappingProvider(transform: { rendered.remapSourceRange($0) }))
++                        guard case .success(let actualMapping) = mapped, actualMapping.sourceRange == sourceRange else {
++                            throw OtzariaReaderStudyViewWitness.WitnessError.stale
++                        }
++                        let geometry = MaktabahNativeSavedResultsGeometry.evidence(textView)
++                        guard geometry.foreground, !geometry.hidden, !geometry.transitioning,
++                              geometry.alpha >= 0.95, geometry.visible.width > 1, geometry.visible.height > 1,
++                              Self.sharePresenter(in: window) === presenter,
++                              let presenterView = presenter.viewIfLoaded, textView.isDescendant(of: presenterView),
++                              ReaderNativeTextVisibility.isVisible(textView: textView,
++                                sceneID: session.sceneID.rawValue, expectedSource: reader.contentText,
++                                renderedSource: displayed.sourceText, renderedText: originalDisplayedText,
++                                sourceRange: sourceRange,
++                                displayedRange: { displayed.displayedRange(forSourceRange: $0) }) else {
++                            throw OtzariaReaderStudyViewWitness.WitnessError.stale
++                        }
++                        // Visibility proves the first selected character only.
++                        // No getter can revive the captured owner histories.
++                        try owner.validate()
++                        try menuLifetime.requireCurrent()
++                        guard try originalWindow.validate() === window,
++                              self.parent.viewModel === reader, self.parent.navigationManager === manager,
++                              self.parent.nativeRoutingSession === session,
++                              self.miniAppsMenuLifetime === menuLifetime,
++                              self.renderGeneration == generation, textView.selectedRange == selection,
++                              textView.window === window, manager.activeTabId == activeID,
++                              reader.currentBook === readerBook,
++                              Self.sameShareLocator(tab.book.backendLocator?.persistenceKey, originalTabBookLocator),
++                              Self.sameShareLocator(readerBook.backendLocator?.persistenceKey, originalReaderBookLocator),
++                              manager.nativeModePresentationRevision == modeRevision,
++                              manager.selectedBookPresentationRevision == bookRevision,
++                              manager.selectedBookPresentationMode == bookPresentationMode else {
++                            throw OtzariaReaderStudyViewWitness.WitnessError.stale
++                        }
++                        try owner.validate()
++                    }
++                }
++                self.shareMenuSource = source
++                self.pendingShareSource = nil
++                return presenter
++            })
++        }
++
++        private static func sameShareLocator(_ lhs: String?, _ rhs: String?) -> Bool {
++            switch (lhs, rhs) {
++            case (nil, nil): return true
++            case let (lhs?, rhs?): return SourceTextIdentity.sameBytes(lhs, rhs)
++            default: return false
++            }
++        }
++
++        private static func sharePresenter(in window: UIWindow) -> UIViewController? {
++            guard window.isKeyWindow, !window.isHidden,
++                  window.windowScene?.activationState == .foregroundActive,
++                  var presenter = window.rootViewController else { return nil }
++            while let presented = presenter.presentedViewController { presenter = presented }
++            guard presenter.viewIfLoaded?.window === window,
++                  !presenter.isBeingPresented, !presenter.isBeingDismissed,
++                  presenter.transitionCoordinator == nil else { return nil }
++            return presenter
++        }
++
+         private func shareContent(sourceText: String, sourceRange: NSRange) -> String? {
+             guard let selectedText = substring(sourceText, in: sourceRange)?
+                 .trimmingCharacters(in: .whitespacesAndNewlines),
+@@ -1669,22 +1878,28 @@
+         private func presentShareSheet(
+             content: String,
+             from textView: UITextView,
+-            selectedRange: NSRange
++            selectedRange: NSRange,
++            presenter: UIViewController,
++            source: OtzariaReaderStudyViewWitness
+         ) {
+-            guard let topVC = ReusableFunc.getTopViewController() else { return }
+-
+-            let activityVC = UIActivityViewController(
+-                activityItems: [content],
+-                applicationActivities: nil
+-            )
+-
+-            if let popover = activityVC.popoverPresentationController {
+-                popover.sourceView = textView
+-                popover.sourceRect = selectionRect(in: textView, range: selectedRange)
+-                popover.permittedArrowDirections = [.up, .down]
+-            }
+-
+-            topVC.present(activityVC, animated: true)
++            do {
++                let activityVC = try source.read {
++                    let activityVC = UIActivityViewController(activityItems: [content], applicationActivities: nil)
++                    if let popover = activityVC.popoverPresentationController {
++                        popover.sourceView = textView
++                        popover.sourceRect = selectionRect(in: textView, range: selectedRange)
++                        popover.permittedArrowDirections = [.up, .down]
++                    }
++                    return activityVC
++                }
++                try source.perform {
++                    presenter.present(activityVC, animated: true)
++                }
++            } catch {
++                // A retained menu cannot renew itself from the replacement
++                // Reader or scene. The next original interaction may capture one.
++                return
++            }
+         }
+ 
+         private func selectionRect(in textView: UITextView, range: NSRange) -> CGRect {

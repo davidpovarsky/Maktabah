@@ -1,0 +1,1034 @@
+{
+  "operator": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "conversation": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "baseline_head": "64ce67d7df3d448a235f6d6be78d5f4569b6b389",
+  "state": "SOURCE_REVIEWED_APPLE_NOT_RUN_SHARE_NEVER_DISPATCHED",
+  "source_review_sha256": "356621bc31aba9a7eb60e9411c6f57405a96dca1ecbdb20f299eb8913cc1a2f6",
+  "source_patch_sha256": "eb0d596c89d54ccd4bbf0982e0bdde4b3cadde3845c3d8762cd8068c99c8a6a2",
+  "files": [
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/ARIEL-SOURCE-REVIEW.json",
+      "bytes": 1863,
+      "sha256": "356621bc31aba9a7eb60e9411c6f57405a96dca1ecbdb20f299eb8913cc1a2f6"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/Driver.swift",
+      "bytes": 24880,
+      "sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/EXECUTION-PLAN-NOT-GRANTED.json",
+      "bytes": 3068,
+      "sha256": "e58a5b9c2f49a632b2bf1d25a7fb4c3fe11008f106cbb14e7d78e5aa417dfe64"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/FIXTURE-PREPARATION.json",
+      "bytes": 3416,
+      "sha256": "bb7b5f65fcbe64b195511dfe8d92f4e63c6193ff9c479d8575f663569dd6fd71"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/FIXTURE-PREPARATION.order7.json",
+      "bytes": 1244,
+      "sha256": "5ae64f29f95c827ab3a3903c854be563c992ec77c93929b5a7bef2e542f2062d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/ORIGINAL-CALL-SITES.json",
+      "bytes": 15017,
+      "sha256": "497c596e28667e75f24b60ce403ae0805be7d960606cd78de81786da6fa59710"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/README.md",
+      "bytes": 8706,
+      "sha256": "48095259d888092d3eca03e5b8f5460773d87a2aa8010084ccd69393a545ed73"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/RESIDUAL-SOURCE-IDENTITY.json",
+      "bytes": 1436,
+      "sha256": "da627102b01da09764429cad5d82c90a9f16a2564bd0fc30e72551372dbf08ef"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/SOURCE-INTEGRITY.json",
+      "bytes": 666,
+      "sha256": "bbf3842a270909e7616d721cc293d240271f299947e6cccaaa262c84d0d6bb1d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/SOURCE-PATCH-PREPARATION.json",
+      "bytes": 3160,
+      "sha256": "00c4c009fd33ac040b3ecc50d2e6519b78d3d230de4f50134ce7533ba79fffc6"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/SOURCE.patch",
+      "bytes": 5397,
+      "sha256": "eb0d596c89d54ccd4bbf0982e0bdde4b3cadde3845c3d8762cd8068c99c8a6a2"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/baseline/HistoryDatabaseManager.swift",
+      "bytes": 16412,
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/baseline/Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "bytes": 16412,
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/baseline/Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "bytes": 6725,
+      "sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/candidate/Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "bytes": 18022,
+      "sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/candidate/Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "bytes": 6588,
+      "sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/Array+Chunked.swift",
+      "bytes": 324,
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/FixturePorts.swift",
+      "bytes": 4955,
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/HistoryDatabaseManager_baseline.swift",
+      "bytes": 17223,
+      "sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/HistoryDatabaseManager_candidate.swift",
+      "bytes": 18696,
+      "sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/ReadingEntry.swift",
+      "bytes": 1340,
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/inputs/SyncPendingStore.swift",
+      "bytes": 3534,
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/new_cases.swift",
+      "bytes": 14207,
+      "sha256": "aecfb3312cf0e590a76670ded491c38e1aacfe5a395734da1128877bb713044f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-Driver.swift",
+      "bytes": 12282,
+      "sha256": "70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/Array+Chunked.swift",
+      "bytes": 324,
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/FixturePorts.swift",
+      "bytes": 4955,
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/HistoryDatabaseManager_candidate.swift",
+      "bytes": 16700,
+      "sha256": "ba0352f0f571d1211e8b6d23bed45957d17321948627ef13989ffba64aef666d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/ReadingEntry.swift",
+      "bytes": 1340,
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/original-crud9-inputs/SyncPendingStore.swift",
+      "bytes": 3534,
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-history-order-composite/prepare_candidate.py",
+      "bytes": 14284,
+      "sha256": "290f7afb8a444c4fed5e4359109d8364ade3015ca20311567d7cd7dac90bf3cc"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/COMPLETE-COFIT-NOT-RUN.json",
+      "bytes": 2417,
+      "sha256": "ee903e3b64d7929069f5772fb1063fc80e10c4ff597acdbf550d9aa43e7b2efb"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/COMPLETE-PEER-SOURCE-PREFLIGHT.json",
+      "bytes": 244588,
+      "sha256": "286568c27540978c102f8ec86465eecc5b0fd03638c806adf47dbcae0255d741"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/CURRENT-SOURCE-EQUIVALENCE.json",
+      "bytes": 10680,
+      "sha256": "8df7ca4c790b505cd2cd76aa61a4f95fe54e7cf0ade56a3a3d0c1bac8cd2fa87"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/FLEET-SOURCE-LIMITATION.json",
+      "bytes": 1944,
+      "sha256": "5110d081ac01e9fccd2ac440b3fa0761e998f0fd5f8f49b7380894d23e32fe60"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/FOREIGN-CONTROLLER-SOURCE-READBACK.json",
+      "bytes": 11741,
+      "sha256": "195c6e3f8dfacf01b75293a86de791447feecc8f7623d59918da8c35b467a185"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/GENERAL-MAILBOX-LATEST.json",
+      "bytes": 7765,
+      "sha256": "aa2222e2edf01ed43d9454946df25ba2adc54e947ceef313555bd56401d6097f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/JOIN_CHANGED_CONDITION.json",
+      "bytes": 4736,
+      "sha256": "0013ae962761f3c86b3b130275d1e85b33f5656518a3de30d18cf23429bcbd5b"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/LATEST-PEER-SOURCE-READBACK.json",
+      "bytes": 3003,
+      "sha256": "1c442f60e704db78464a703cd09eba72bb4ae8df44458ff3e8cc1ce877e08598"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/MAC1-PREFLIGHT-INITIAL.json",
+      "bytes": 224072,
+      "sha256": "f79e9e68c71bf9af3c3cea37ed03927fca7b4ddccfbec82021565f7ace9b9d19"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/ORIGINAL_PACKET.tar.xz",
+      "bytes": 89640,
+      "sha256": "2cc3784a6f579b7d701ceeab4f681c55240245a976d05ff431ee01641ffa0955"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/OWNER-ROUTE-PIVOT.json",
+      "bytes": 1514,
+      "sha256": "5c38f9b296ab0f22e604be9c5d964ef68d9fee9a250eb7f808a2f9da54d94841"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/README.md",
+      "bytes": 6580,
+      "sha256": "d9443015da8ab547efcf6328cdd298708d1c1892724c486d4cda7c973c5870ed"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/RESOURCE_JOIN_AFTER_TEAM_CLOSURE_EXPIRED.json",
+      "bytes": 4138,
+      "sha256": "06860c699457b1be669231de10d5e62822dcc1995f7aa7376e3af397161ce510"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/RESOURCE_JOIN_COMPLETE_EXPIRED.json",
+      "bytes": 3954,
+      "sha256": "36b2af7ab7d96cbc35be04c3dcf7afed0dd246c6e098028cebecfe9b19dc2b90"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/RESOURCE_JOIN_PROPOSAL.json",
+      "bytes": 2408,
+      "sha256": "2066447bd206a684726b0dc95ccc940f67cfecd4f4f242edc057589829c7fa57"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CANDIDATE.json",
+      "bytes": 836,
+      "sha256": "439afea574da7d64df7f0f51e046ff236ab9e0ee86c3b3dfa9e6154cafba22a8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CARRIER-CUSTODY-README.md",
+      "bytes": 4966,
+      "sha256": "2513c9b04a5a0e1c55321375b2536f38a17f3a97a3048212ce1403ac5cea8a0a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CARRIER-SOURCE-CHECKS.json",
+      "bytes": 1158,
+      "sha256": "1007d836b84e2cf4090842a32f06b2173b8291593bfe5102fc20a681f0dd6ea3"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CARRIER-entry.py.patch",
+      "bytes": 6276,
+      "sha256": "3e221de4c6981a5f7cdd1ce6a3d3ef12ddd2aa6c7785d7cec6dde18cd9ca72ef"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CARRIER-mac_guard.py.patch",
+      "bytes": 18087,
+      "sha256": "fefefdc7802c290a3a194d62022c23276c1a6882e277054a05681ee376d98ee6"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/CARRIER.json",
+      "bytes": 1452,
+      "sha256": "8e9ca1b9c66417fb8fec0cc0dcf36853d7578f9da5f978bda4bff0c5bd1bce64"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/MANAGER-DIFF.patch",
+      "bytes": 1220,
+      "sha256": "878a85e4a3b9f898db83443c4bfd86fd0d47119bb4475fa3afa6213bcf188add"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/OWNER-HOOK.md",
+      "bytes": 5092,
+      "sha256": "f8553a03b62f8e8dd4b3fef0538e0434350383453460887d3d06eb7d313a18c8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/README.md",
+      "bytes": 8313,
+      "sha256": "74b03fac812db4f3ea6f4df8a86458fb4459051bf6c11ac8d7e4329f84423049"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/ROOT-INTEGRATION.json",
+      "bytes": 1093,
+      "sha256": "aeaf22872866137c31ad74239e2915723d5040a5f667d9386062f433a8865512"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/SOURCE-BOUNDARIES.json",
+      "bytes": 396,
+      "sha256": "ddc82c728e90a1c9f393bc315bf8570d8e58b81f17d63643065687047ddf55cd"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/UI-DIFF.patch",
+      "bytes": 20461,
+      "sha256": "01f7f6018c6c1b7fcb9a94e861e37529e9eefe0f73b2c204b7c9297babdee84f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/CLOSURE-EXPECTED.json",
+      "bytes": 5178,
+      "sha256": "f8ada66562c4981e4dcae8b0d72a001f3ba9bfa52b5865a213c902dd1756a51a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/Driver.swift",
+      "bytes": 30295,
+      "sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/FixtureBackendPorts.swift",
+      "bytes": 7303,
+      "sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/FixturePorts.swift",
+      "bytes": 4527,
+      "sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/FixtureReader.swift",
+      "bytes": 4159,
+      "sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/PINS.json",
+      "bytes": 6059,
+      "sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/SOURCE-MANIFEST.json",
+      "bytes": 5605,
+      "sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/VIEWMODEL-ORIGINAL.json",
+      "bytes": 1917,
+      "sha256": "279ed0ca57bf17e3072fe537b8ad15be5b95ba92acf26e319b1eb746f6b28cc7"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/entry.py",
+      "bytes": 8654,
+      "sha256": "a5367f15d83b957dd3bf6a6eff496c34251c7c3feceda57bd3f0d272ad4ebc86"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/BaselineShareConsumer.swift",
+      "bytes": 1352,
+      "sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/CandidateShareConsumer.swift",
+      "bytes": 1809,
+      "sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalComponentObservation.swift",
+      "bytes": 1534,
+      "sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalLifetime.swift",
+      "bytes": 6216,
+      "sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalNativeObservation.swift",
+      "bytes": 3101,
+      "sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalReaderSelectionSetters.swift",
+      "bytes": 1206,
+      "sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/generated/OriginalViewWitnessBody.swift",
+      "bytes": 11940,
+      "sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/independent_closure.py",
+      "bytes": 11147,
+      "sha256": "9b67298d41771952b2254ddb9504d340520a8ead757a9d5d4359b6d5ffbdf14e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/mac_guard.py",
+      "bytes": 10766,
+      "sha256": "2932ca2a6fca8e2d4465b8ec99085ad007321be118ba89c05d8ff956c1fbfe45"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/LibraryBackendModelFragments.swift",
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/MaktabahNativeComponentBinding.swift",
+      "bytes": 8386,
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/OriginalCaptureBody.swift",
+      "bytes": 15377,
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/OriginalRenderModels.swift",
+      "bytes": 13578,
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/OriginalRenderPreparation.swift",
+      "bytes": 497,
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/OtzariaReaderStudySnapshot.swift",
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/Reader+Citation.swift",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/original/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/phase_driver.py",
+      "bytes": 4773,
+      "sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/prepare_inputs.py",
+      "bytes": 7138,
+      "sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/process_custody.py",
+      "bytes": 6215,
+      "sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/run_checks.py",
+      "bytes": 4559,
+      "sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/test_carrier_custody.py",
+      "bytes": 8063,
+      "sha256": "f54ab1181c0beab1ed841ba1baf40e58c9baaf684e861c7ef820eaeba8a240ad"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/acceptance/verify_preimages.py",
+      "bytes": 3231,
+      "sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59622,
+      "sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74564,
+      "sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+      "bytes": 11982,
+      "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59900,
+      "sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 88998,
+      "sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/carrier-prepared-before-custody-fix/CARRIER.json",
+      "bytes": 1319,
+      "sha256": "615f0fbb2890cfa225ec9242b71cd254bfc91b420e895c438de40848c2f427ce"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/carrier-prepared-before-custody-fix/PREIMAGE-SHA256.json",
+      "bytes": 381,
+      "sha256": "b260d50ca9712b406cd8cf512933451230d287bfd04e1ed455b44017f1bdb128"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/carrier-prepared-before-custody-fix/acceptance/entry.py",
+      "bytes": 8104,
+      "sha256": "801c7ace265842cadcf21868d2c84bf0abb34c09c57499c5b5abb09ecbc95f22"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/carrier-prepared-before-custody-fix/acceptance/mac_guard.py",
+      "bytes": 7857,
+      "sha256": "aefd2543b28f02b1b1f739e921d92b133c3f3b876e6044411b50682e8c987000"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/review/SHARE-CANDIDATE-REVIEW.json",
+      "bytes": 8503,
+      "sha256": "98080d61821886bb8695dc3899328089d5408c6a0b00bc05413c105a29d47edb"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/review/SHARE-CARRIER-CUSTODY-REVIEW.json",
+      "bytes": 5267,
+      "sha256": "b8e9ff5887460d0458e9984e1dc3deb8b8c07cd8ed67be670314deb22fe7b345"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/original/docs/verification/2026-12-13-ariel-reader-share/wiring/APPLE-PLUTIL-APP-ONLY.json",
+      "bytes": 1340,
+      "sha256": "36cb177412286a1030c3bcdd822d9d9e30c8981b98498360efd263092b3b14ff"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/prepare_successor.py",
+      "bytes": 4749,
+      "sha256": "2450e5de453064753085a087454c509e80f32bf0475f755816013e69263987c6"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/IDENTITY_HOST_PATH_ONLY.diff",
+      "bytes": 4322,
+      "sha256": "7871dfd6d500ca16ff59bf9175fc62bdebdc450f03d447c35817e76ed7cd69b8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/REBIND_MANIFEST.json",
+      "bytes": 3344,
+      "sha256": "6cf1d3d11efe2cf53b10b9b7141ee5a60cae7e00e0ce0a27ca043002e8d2ef6b"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/CLOSURE-EXPECTED.json",
+      "bytes": 5187,
+      "sha256": "35c6c0d29a35b4e2f89950e58b1e35432bc2577fb4f6cca241a4ca01f753daf3"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/Driver.swift",
+      "bytes": 30295,
+      "sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/FixtureBackendPorts.swift",
+      "bytes": 7303,
+      "sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/FixturePorts.swift",
+      "bytes": 4527,
+      "sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/FixtureReader.swift",
+      "bytes": 4159,
+      "sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/PINS.json",
+      "bytes": 6059,
+      "sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/SOURCE-MANIFEST.json",
+      "bytes": 5605,
+      "sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/entry.py",
+      "bytes": 8663,
+      "sha256": "aae0fc4e68d6e71f60fc3a3997e8be76c233bbd37328d9ddbe878abd376a16bb"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/BaselineShareConsumer.swift",
+      "bytes": 1352,
+      "sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/CandidateShareConsumer.swift",
+      "bytes": 1809,
+      "sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalComponentObservation.swift",
+      "bytes": 1534,
+      "sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalLifetime.swift",
+      "bytes": 6216,
+      "sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalNativeObservation.swift",
+      "bytes": 3101,
+      "sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalReaderSelectionSetters.swift",
+      "bytes": 1206,
+      "sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/generated/OriginalViewWitnessBody.swift",
+      "bytes": 11940,
+      "sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/independent_closure.py",
+      "bytes": 11156,
+      "sha256": "baa4878779e42a32891d85d419d2871b1ff478143726697cf0180e7eaf10e6a4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/mac_guard.py",
+      "bytes": 10775,
+      "sha256": "735ec01fde095702f710129df4f970d452c382f8a44dfd26a7a53fdd69883ce9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/LibraryBackendModelFragments.swift",
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/MaktabahNativeComponentBinding.swift",
+      "bytes": 8386,
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/OriginalCaptureBody.swift",
+      "bytes": 15377,
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/OriginalRenderModels.swift",
+      "bytes": 13578,
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/OriginalRenderPreparation.swift",
+      "bytes": 497,
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/OtzariaReaderStudySnapshot.swift",
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/Reader+Citation.swift",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/original/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/phase_driver.py",
+      "bytes": 4773,
+      "sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/prepare_inputs.py",
+      "bytes": 7138,
+      "sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/process_custody.py",
+      "bytes": 6215,
+      "sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/run_checks.py",
+      "bytes": 4559,
+      "sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/acceptance/verify_preimages.py",
+      "bytes": 3231,
+      "sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59622,
+      "sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74564,
+      "sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+      "bytes": 11982,
+      "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59900,
+      "sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1/candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 88998,
+      "sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/OPERATOR_ONLY.diff",
+      "bytes": 1761,
+      "sha256": "6d507a623fcdc3e8099e74046729b65eaa569bafa7bebc096a1869b79346afcc"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/OPERATOR_REBIND_MANIFEST.json",
+      "bytes": 1664,
+      "sha256": "5047ba2abc96a305bef5b5343302954ea42a1a3ca0346e1df6da1b8a658440da"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/PAYLOAD_COMPLETE_JOIN_EXPIRED.json",
+      "bytes": 718686,
+      "sha256": "9467329e623b74f79dd21222cc9b84c9af9001f764da9c23c4a45a641d721e18"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/PAYLOAD_PREPARED_EXPIRED.json",
+      "bytes": 717266,
+      "sha256": "6804786414860d0495a7855d47697fa67f44fc71f8ec0cebba9749a256b36e7d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/CLOSURE-EXPECTED.json",
+      "bytes": 5187,
+      "sha256": "7ec4b6674950a2d31db8e31f48b3157e8b9037638243c5c6c2dc89274f33307f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/Driver.swift",
+      "bytes": 30295,
+      "sha256": "e29ac3d329520f726bb457658592756795c839eeab0cb549fa224041dc394fab"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/FixtureBackendPorts.swift",
+      "bytes": 7303,
+      "sha256": "923ba75f9840d6f3a0a25618bd4c65a302677f9d0d02fa5d6183d815cde0c0f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/FixturePorts.swift",
+      "bytes": 4527,
+      "sha256": "cece622e8f3e53e8ff0d5527c5c4d1c1bf5667c9542b1f8ffbf75d4eee86dab9"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/FixtureReader.swift",
+      "bytes": 4159,
+      "sha256": "e1ec72f90f107dfc062d9cfb63f1076ec09cf9ef72966c64b6c6b2b522820939"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/PINS.json",
+      "bytes": 6059,
+      "sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/SOURCE-MANIFEST.json",
+      "bytes": 5605,
+      "sha256": "7a4358e73b97419a967ba39114bea1c30a56a3d1df9e646d8d6fe4daa34d8264"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/entry.py",
+      "bytes": 8663,
+      "sha256": "82b6a784c9f177ff1c04733427fe05c5b391d3decf104d2e625520ecffb1a06d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/BaselineShareConsumer.swift",
+      "bytes": 1352,
+      "sha256": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/CandidateShareConsumer.swift",
+      "bytes": 1809,
+      "sha256": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalComponentObservation.swift",
+      "bytes": 1534,
+      "sha256": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalLifetime.swift",
+      "bytes": 6216,
+      "sha256": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalNativeObservation.swift",
+      "bytes": 3101,
+      "sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalReaderSelectionSetters.swift",
+      "bytes": 1206,
+      "sha256": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/generated/OriginalViewWitnessBody.swift",
+      "bytes": 11940,
+      "sha256": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/independent_closure.py",
+      "bytes": 11156,
+      "sha256": "fe03c2545151044cdb13ce82a215a12f84cc822f792fad7bf198df15c3b0617c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/mac_guard.py",
+      "bytes": 10775,
+      "sha256": "0d03efaa44a2ac05877d0a9f6e39a4de59a714cf619d553517808104659189dd"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/LibraryBackendModelFragments.swift",
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/MaktabahNativeComponentBinding.swift",
+      "bytes": 8386,
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/OriginalCaptureBody.swift",
+      "bytes": 15377,
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/OriginalRenderModels.swift",
+      "bytes": 13578,
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/OriginalRenderPreparation.swift",
+      "bytes": 497,
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/OtzariaReaderStudySnapshot.swift",
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/Reader+Citation.swift",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/original/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/phase_driver.py",
+      "bytes": 4773,
+      "sha256": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/prepare_inputs.py",
+      "bytes": 7138,
+      "sha256": "42299ebb8d12a01ea43a2c8e10ce4dbe564b066a62064dc8ee2b5ae1884683b0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/process_custody.py",
+      "bytes": 6215,
+      "sha256": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/run_checks.py",
+      "bytes": 4559,
+      "sha256": "9fac9857ecb318104134b8e1552a5c4a9ea88ee1498c4b4b7054b528a62494f0"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/acceptance/verify_preimages.py",
+      "bytes": 3231,
+      "sha256": "4f3565866edc6e4b8665df986ed881f08db58d26cc0f5a7dfeb48084aaad66e8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/baseline/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59622,
+      "sha256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/baseline/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74564,
+      "sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/candidate/Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+      "bytes": 11982,
+      "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/candidate/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 59900,
+      "sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-share55/successor-attempt01-mac1-yael-operator/candidate/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 88998,
+      "sha256": "23fc0a482d344412f13fb8404c47cbb40a08c1d175e65a2b579717d7665f2df5"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-study-checkpoint/PROJECT_BACKLOG_V4_ORIGINAL.json",
+      "bytes": 181642,
+      "sha256": "a919b8f4ae07113fcfa4b7cc801c52d49c32be94ab97670fb43cd6f89988fe02"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-study-checkpoint/RESIDUAL-73.csv",
+      "bytes": 44558,
+      "sha256": "35f38cd95bff58fff3f9b862d15de0038e140757fe8c06710fc180633ab6c70e"
+    },
+    {
+      "path": "docs/verification/2026-12-14-yael-study-checkpoint/RESIDUAL-73.json",
+      "bytes": 106609,
+      "sha256": "39e4140470b2c71165f5bf509bb8cc878bc2e823399e60294a4e596669b4dcd0"
+    }
+  ],
+  "deferred_remote_exact_copy": {
+    "fleet-turbo-source/FLEET-TURBO-MAC1-RAW.json": "bdba9c62511f6fb563a696f10c70d3277dc3f5d0b91de95fab39514d081e3200",
+    "fleet-turbo-source/FLEET-TURBO-MAC2-RAW.json": "4bafa16aabc5fad636f25c73c400f1127c93736347d6bbec366e5e1b0fad451d"
+  }
+}
