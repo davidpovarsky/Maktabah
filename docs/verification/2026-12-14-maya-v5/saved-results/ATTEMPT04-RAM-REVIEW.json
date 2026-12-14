@@ -1,0 +1,31 @@
+{
+  "old_runner_sha256": "8df62a885fde19d81bb49954b98c09f5703a95ef1d63e8f0fe04a3fe5d64433b",
+  "runner_sha256": "375cdd104eff640586d06f620ca0d7f611ae0a350deaa5bfdc2882267454e84e",
+  "manifest_sha256": "6b6501946543eee6891192592b84240711cc71678073dcf233b9e0259aeddaa5",
+  "delta": "RAM_CAP = GIB -> RAM_CAP = 640*MIB",
+  "old_RAM": 1073741824,
+  "new_RAM": 671088640,
+  "basis": "Actual baseline compiler maximumRSS397819904bytes; owner Ariel approved tighter own-only cap. All host reserves, original24+4and unknown/closure guards unchanged.",
+  "unchanged_payloads": [
+    "Info.plist",
+    "ORACLE.json",
+    "reference/Ports.template.swift",
+    "reference/prepare.py",
+    "reference/ResultsViewModel.swift",
+    "candidate/ResultsViewManager.swift",
+    "generated/Ports.swift",
+    "generated/Controls.swift",
+    "baseline/ResultsViewManager.swift",
+    "common/SavedResultsItem.swift",
+    "common/CellIViewIdentifier.swift",
+    "common/ResultsDelegate.swift",
+    "common/BookmarkTreeChange.swift",
+    "common/ResultNode.swift",
+    "common/Results+Search.swift",
+    "common/Results+Tree.swift",
+    "common/FolderNode.swift",
+    "common/SearchMode.swift",
+    "common/Date+Formatting.swift",
+    "common/SearchResultWithPath.swift"
+  ]
+}

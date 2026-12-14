@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_ded0ae68502a",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797269017.3898664,
+    "started_at": "2026-12-14T17:23:37.438811+00:00",
+    "finished_at": "2026-12-14T17:24:13.949503+00:00",
+    "duration_s": 36.51,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 345,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"exit\": 0, \"stdout\": \"{\\\"stage\\\": \\\"DISPATCH\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04\\\", \\\"pid\\\": 66177, \\\"pgid\\\": 66177, \\\"birth\\\": \\\"Mon Dec 14 18:23:39 2026\\\", \\\"join_sha256\\\": \\\"a0fd5208c1a1169517c0f3c3a6d44aba8d4fbfb3198c4487f94af54ba04caa37\\\"}\\n{\\\"result\\\": \\\"/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/RESULT.json\\\", \\\"sha256\\\": \\\"a0d898e442544cdfe25924d95cdeae786d28a12897750e3c0be6878cb72e3745\\\", \\\"status\\\": \\\"RED_GREEN\\\", \\\"duration\\\": 33.80065892299671, \\\"ended_at\\\": \\\"2026-12-14T17:24:13.756311+00:00\\\", \\\"error\\\": null, \\\"receipt_errors\\\": [], \\\"receipt_bytes\\\": 87870, \\\"post_write_usage\\\": {\\\"allocated\\\": 70295552, \\\"receipt_reserve\\\": 16777216, \\\"charged\\\": 87072768}, \\\"comparisons\\\": {\\\"baseline\\\": {\\\"passed\\\": 8, \\\"failed\\\": 16, \\\"exit\\\": 1}, \\\"candidate\\\": {\\\"passed\\\": 24, \\\"failed\\\": 0, \\\"exit\\\": 0}}, \\\"closure\\\": [{\\\"at\\\": \\\"2026-12-14T17:24:13.432937+00:00\\\", \\\"remaining_owned\\\": [], \\\"ambiguous_old_groups\\\": []}, {\\\"at\\\": \\\"2026-12-14T17:24:13.747589+00:00\\\", \\\"remaining_owned\\\": [], \\\"ambiguous_old_groups\\\": []}]}\\n\", \"stderr\": \"\"}"
+  }
+}

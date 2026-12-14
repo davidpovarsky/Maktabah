@@ -1,0 +1,739 @@
+{
+  "cases" : [
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          6,
+          1
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          6,
+          1
+        ]
+      },
+      "name" : "insert_root",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "name" : "remove_root",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "name" : "rename_out",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          3
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          3
+        ]
+      },
+      "name" : "rename_in",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "name" : "move_between_folders",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "name" : "move_to_root",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "name" : "move_from_root",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "name" : "folder_rename_in",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10
+          ],
+          [
+
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10
+          ],
+          [
+
+          ]
+        ]
+      },
+      "name" : "folder_rename_out",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          5,
+          2
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          5,
+          2
+        ]
+      },
+      "name" : "result_sort_refresh",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+
+          ],
+          [
+
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+
+          ],
+          [
+
+          ],
+          [
+
+          ]
+        ]
+      },
+      "name" : "full_reload_new_objects",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+
+        ]
+      },
+      "name" : "nested_ancestor_visibility",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          11
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          11
+        ]
+      },
+      "name" : "matching_parent_children",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10
+          ],
+          [
+
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10
+          ],
+          [
+
+          ]
+        ]
+      },
+      "name" : "folder_id_reuse",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "name" : "unrelated_change",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : {
+          "folders" : [
+            10,
+            20
+          ],
+          "resultRows" : 0
+        }
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : {
+          "folders" : [
+            10,
+            20
+          ],
+          "resultRows" : 0
+        }
+      },
+      "name" : "writer_folder_visibility",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          6,
+          1
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          6,
+          1
+        ]
+      },
+      "name" : "pending.applied_query_refresh",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "other" : [
+          3
+        ],
+        "reload" : 1,
+        "root" : [
+
+        ]
+      },
+      "expected" : {
+        "other" : [
+          3
+        ],
+        "reload" : 1,
+        "root" : [
+
+        ]
+      },
+      "name" : "pending.next_query_applies",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "other" : [
+          3
+        ],
+        "reload" : 0
+      },
+      "expected" : {
+        "other" : [
+          3
+        ],
+        "reload" : 0
+      },
+      "name" : "debounce.no_early_application",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "other" : [
+
+        ],
+        "queryUI" : true,
+        "reload" : 1,
+        "root" : [
+          1
+        ]
+      },
+      "expected" : {
+        "other" : [
+
+        ],
+        "queryUI" : true,
+        "reload" : 1,
+        "root" : [
+          1
+        ]
+      },
+      "name" : "debounce.initial_query_applies",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "other" : [
+
+        ],
+        "reload" : 1,
+        "root" : [
+          1
+        ]
+      },
+      "expected" : {
+        "other" : [
+
+        ],
+        "reload" : 1,
+        "root" : [
+          1
+        ]
+      },
+      "name" : "cancel.superseded_query",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "name" : "reset.clears_filter",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          [
+            10,
+            20
+          ],
+          [
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "name" : "reset.pending_query_stays_cancelled",
+      "passed" : true
+    },
+    {
+      "actual" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          3,
+          7
+        ]
+      },
+      "expected" : {
+        "requests" : {
+          "expand" : 0,
+          "reload" : 1,
+          "scroll" : 0
+        },
+        "value" : [
+          3,
+          7
+        ]
+      },
+      "name" : "reset.tree_change_after_clear",
+      "passed" : true
+    }
+  ],
+  "database" : "NOT_RUN",
+  "full_application" : "NOT_RUN",
+  "nib_loading" : "NOT_RUN",
+  "physical" : "NOT_RUN",
+  "qualification" : [
+    {
+      "name" : "main_thread_at_start",
+      "passed" : true
+    },
+    {
+      "name" : "main_thread_after_async_cases",
+      "passed" : true
+    },
+    {
+      "name" : "unmounted_without_windows",
+      "passed" : true
+    },
+    {
+      "name" : "explicit_nib_port_only",
+      "passed" : true
+    }
+  ],
+  "scope" : "ORIGINAL_MANAGER_SEARCH_HELPERS_AND_MODELS_WITH_APPKIT_OUTLINE_AND_EXPLICIT_MEMORY_RESOURCE_PORTS",
+  "testflight" : "NOT_RUN",
+  "visible_UI" : "NOT_RUN"
+}

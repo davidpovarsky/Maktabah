@@ -1,0 +1,20 @@
+{
+  "prepared01-initial.tar.gz": {
+    "sha256": "e82a341fbad642863146882ef808addc44fdad5155742fb42605e38f9e0f5f1e",
+    "bytes": 21107,
+    "files": 22,
+    "executed": false
+  },
+  "prepared02-corrected.tar.gz": {
+    "sha256": "e9c56c8a33fc5a534934248c418ba1117eb14c56341830973730d7fe60c5bb86",
+    "bytes": 22880,
+    "files": 22,
+    "executed": false
+  },
+  "prepared03-receipt-finalization.tar.gz": {
+    "sha256": "c52de4898bde701368f5719230ac4678cead52de71de15482f76a7bcdb1dae4a",
+    "bytes": 23799,
+    "files": 22,
+    "executed": false
+  }
+}

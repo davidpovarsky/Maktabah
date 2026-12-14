@@ -1,0 +1,765 @@
+{
+  "admission": {
+    "at": "2026-12-14T16:51:40.963737+00:00",
+    "available_RAM": 4773527552,
+    "footprint": {
+      "allocated": 1191936,
+      "charged": 17969152,
+      "receipt_reserve": 16777216
+    },
+    "free_disk": 31679799296,
+    "own_NEW": 17969152,
+    "own_RSS": 15794176,
+    "pressure": 1,
+    "unjoined_processes": []
+  },
+  "architecture": "arm64",
+  "before_receipt_at": "2026-12-14T16:51:49.906451+00:00",
+  "bootstrap": {
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "started_at_unix": 1797267100.815155,
+    "transport_paths": []
+  },
+  "children": [
+    {
+      "birth": "Mon Dec 14 17:51:41 2026",
+      "pgid": 50895,
+      "pid": 50895
+    },
+    {
+      "birth": "Mon Dec 14 17:51:41 2026",
+      "pgid": 50903,
+      "pid": 50903
+    },
+    {
+      "birth": "Mon Dec 14 17:51:41 2026",
+      "pgid": 50911,
+      "pid": 50911
+    },
+    {
+      "birth": "Mon Dec 14 17:51:42 2026",
+      "pgid": 50923,
+      "pid": 50923
+    }
+  ],
+  "cleanup": [
+    {
+      "at": "2026-12-14T16:51:49.418662+00:00",
+      "group_signals": [],
+      "pid_signals": [],
+      "remaining_owned": [],
+      "signal": "SIGTERM"
+    }
+  ],
+  "closure": [
+    {
+      "ambiguous_old_groups": [],
+      "at": "2026-12-14T16:51:49.587851+00:00",
+      "remaining_owned": []
+    },
+    {
+      "ambiguous_old_groups": [],
+      "at": "2026-12-14T16:51:49.902826+00:00",
+      "remaining_owned": []
+    }
+  ],
+  "comparisons": {},
+  "database": "NOT_RUN",
+  "duration_before_receipt": 9.09131707669812,
+  "error": "RuntimeError('baseline compile failed; no product verdict')",
+  "final_errors": [],
+  "full_application": "NOT_RUN",
+  "future_NEW": 0,
+  "future_RAM": 0,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "join": {
+    "basis": "Actual process observation; Ariel History and Omer candidate returned, Noam preparation only. Review under conv-7f1757a35c5a4a8eb58c62eff20d30ae.",
+    "covered_seconds": 300,
+    "foreign_forecasts": [],
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "observed_at_unix": 1797267100.815011,
+    "valid_until_unix": 1797267430.815011
+  },
+  "join_sha256": "1b00a2adc710bfb925e70473bb4f3c4161ecc7c03e7e3d84dc5b5363a662a48c",
+  "limits": {
+    "NEW": 268435456,
+    "OS_NEW": 7516192768,
+    "OS_RAM": 2684354560,
+    "PROVIDER_NEW": 4194304,
+    "PROVIDER_RAM": 134217728,
+    "RAM": 1073741824,
+    "UNKNOWN_NEW": 8388608,
+    "UNKNOWN_RAM": 536870912,
+    "compile_seconds_each": 90,
+    "old_OTZ_NEW": 6442450944,
+    "receipt_reserve_within_NEW": 16777216,
+    "runtime_seconds_each": 20,
+    "total_seconds": 300,
+    "work_seconds": 270
+  },
+  "manifest_sha256": "11c3b89e465c57b4195f3e9f13d7e32ac91cb38a47f0ec65e37eb207e0ff320d",
+  "native_UI": "NOT_RUN",
+  "own_NEW_final": {
+    "allocated": 69623808,
+    "charged": 86401024,
+    "receipt_reserve": 16777216
+  },
+  "owned_observed_identities": {
+    "50895": "Mon Dec 14 17:51:41 2026",
+    "50903": "Mon Dec 14 17:51:41 2026",
+    "50911": "Mon Dec 14 17:51:41 2026",
+    "50923": "Mon Dec 14 17:51:42 2026",
+    "50926": "Mon Dec 14 17:51:42 2026",
+    "50928": "Mon Dec 14 17:51:42 2026",
+    "50999": "Mon Dec 14 17:51:46 2026",
+    "51004": "Mon Dec 14 17:51:46 2026",
+    "51014": "Mon Dec 14 17:51:47 2026",
+    "51021": "Mon Dec 14 17:51:47 2026",
+    "51022": "Mon Dec 14 17:51:47 2026",
+    "51030": "Mon Dec 14 17:51:48 2026",
+    "51037": "Mon Dec 14 17:51:48 2026",
+    "51044": "Mon Dec 14 17:51:48 2026",
+    "51045": "Mon Dec 14 17:51:48 2026",
+    "51055": "Mon Dec 14 17:51:49 2026"
+  },
+  "owner": "agent-65bbc5d07ae5449bb53d47a1fcb97f7a",
+  "parent_conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "phases": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "duration": 0.09037716599999998,
+      "exit": 0,
+      "name": "toolchain",
+      "pid": 50895,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T16:51:41.078397+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "duration": 0.087875292,
+      "exit": 0,
+      "name": "sdk",
+      "pid": 50903,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T16:51:41.356141+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "duration": 0.19602354100000008,
+      "exit": 0,
+      "name": "swift-version",
+      "pid": 50911,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T16:51:41.631782+00:00",
+      "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-module-name",
+        "Maktabah",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/ModuleCache",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/baseline/ResultsViewManager.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/BookmarkTreeChange.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/CellIViewIdentifier.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/Date+Formatting.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/FolderNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/ResultNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/Results+Search.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/Results+Tree.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/ResultsDelegate.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/SavedResultsItem.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/SearchMode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/common/SearchResultWithPath.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/generated/Ports.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/inputs/generated/Controls.swift",
+        "-o",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt01/baseline.app/Contents/MacOS/controls"
+      ],
+      "duration": 7.314535917000001,
+      "exit": 1,
+      "name": "baseline-compile",
+      "pid": 50923,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T16:51:42.017365+00:00",
+      "stderr_sha256": "f741dff30c9336d60c3b781c5944fc841dfc796824f545ce5878d3e546cb68a8",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "samples": [
+    {
+      "at": "2026-12-14T16:51:40.963737+00:00",
+      "available_RAM": 4773527552,
+      "footprint": {
+        "allocated": 1191936,
+        "charged": 17969152,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31679799296,
+      "own_NEW": 17969152,
+      "own_RSS": 15794176,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:41.067904+00:00",
+      "available_RAM": 4782342144,
+      "footprint": {
+        "allocated": 1191936,
+        "charged": 17969152,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678750720,
+      "own_NEW": 17969152,
+      "own_RSS": 19283968,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:41.346028+00:00",
+      "available_RAM": 4785209344,
+      "footprint": {
+        "allocated": 1196032,
+        "charged": 17973248,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678746624,
+      "own_NEW": 17973248,
+      "own_RSS": 20398080,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:41.621868+00:00",
+      "available_RAM": 4785405952,
+      "footprint": {
+        "allocated": 1200128,
+        "charged": 17977344,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678742528,
+      "own_NEW": 17977344,
+      "own_RSS": 21774336,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:41.817119+00:00",
+      "available_RAM": 4787093504,
+      "footprint": {
+        "allocated": 1208320,
+        "charged": 17985536,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678709760,
+      "own_NEW": 17985536,
+      "own_RSS": 25608192,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:42.007600+00:00",
+      "available_RAM": 4786667520,
+      "footprint": {
+        "allocated": 1212416,
+        "charged": 17989632,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678705664,
+      "own_NEW": 17989632,
+      "own_RSS": 22036480,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:42.206984+00:00",
+      "available_RAM": 4762828800,
+      "footprint": {
+        "allocated": 1220608,
+        "charged": 17997824,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31678693376,
+      "own_NEW": 17997824,
+      "own_RSS": 60014592,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:42.573652+00:00",
+      "available_RAM": 4731781120,
+      "footprint": {
+        "allocated": 3158016,
+        "charged": 19935232,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31676743680,
+      "own_NEW": 19935232,
+      "own_RSS": 144556032,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:42.960762+00:00",
+      "available_RAM": 4677287936,
+      "footprint": {
+        "allocated": 9961472,
+        "charged": 26738688,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31669940224,
+      "own_NEW": 26738688,
+      "own_RSS": 218710016,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:43.329575+00:00",
+      "available_RAM": 4682432512,
+      "footprint": {
+        "allocated": 13144064,
+        "charged": 29921280,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31666753536,
+      "own_NEW": 29921280,
+      "own_RSS": 218693632,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:43.697215+00:00",
+      "available_RAM": 4648665088,
+      "footprint": {
+        "allocated": 20283392,
+        "charged": 37060608,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31659610112,
+      "own_NEW": 37060608,
+      "own_RSS": 274628608,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:44.070531+00:00",
+      "available_RAM": 4643553280,
+      "footprint": {
+        "allocated": 32579584,
+        "charged": 49356800,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31647313920,
+      "own_NEW": 49356800,
+      "own_RSS": 297238528,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:44.442475+00:00",
+      "available_RAM": 4650205184,
+      "footprint": {
+        "allocated": 37961728,
+        "charged": 54738944,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31641923584,
+      "own_NEW": 54738944,
+      "own_RSS": 325877760,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:44.812257+00:00",
+      "available_RAM": 4647059456,
+      "footprint": {
+        "allocated": 44519424,
+        "charged": 61296640,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31635361792,
+      "own_NEW": 61296640,
+      "own_RSS": 343605248,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:45.178892+00:00",
+      "available_RAM": 4645339136,
+      "footprint": {
+        "allocated": 47079424,
+        "charged": 63856640,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31632801792,
+      "own_NEW": 63856640,
+      "own_RSS": 359890944,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:45.550804+00:00",
+      "available_RAM": 4707057664,
+      "footprint": {
+        "allocated": 59113472,
+        "charged": 75890688,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31620829184,
+      "own_NEW": 75890688,
+      "own_RSS": 341000192,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:45.918819+00:00",
+      "available_RAM": 4685316096,
+      "footprint": {
+        "allocated": 63537152,
+        "charged": 80314368,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31616323584,
+      "own_NEW": 80314368,
+      "own_RSS": 353533952,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:46.284994+00:00",
+      "available_RAM": 4664082432,
+      "footprint": {
+        "allocated": 69554176,
+        "charged": 86331392,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31612317696,
+      "own_NEW": 86331392,
+      "own_RSS": 403947520,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:46.653206+00:00",
+      "available_RAM": 4651319296,
+      "footprint": {
+        "allocated": 69619712,
+        "charged": 86396928,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31610241024,
+      "own_NEW": 86396928,
+      "own_RSS": 447938560,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:47.027811+00:00",
+      "available_RAM": 4779065344,
+      "footprint": {
+        "allocated": 69853184,
+        "charged": 86630400,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31610007552,
+      "own_NEW": 86630400,
+      "own_RSS": 122208256,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:47.399678+00:00",
+      "available_RAM": 4800282624,
+      "footprint": {
+        "allocated": 69885952,
+        "charged": 86663168,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609974784,
+      "own_NEW": 86663168,
+      "own_RSS": 164167680,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:47.767706+00:00",
+      "available_RAM": 4784275456,
+      "footprint": {
+        "allocated": 69926912,
+        "charged": 86704128,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609933824,
+      "own_NEW": 86704128,
+      "own_RSS": 173654016,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:48.137945+00:00",
+      "available_RAM": 4794810368,
+      "footprint": {
+        "allocated": 70004736,
+        "charged": 86781952,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609856000,
+      "own_NEW": 86781952,
+      "own_RSS": 94846976,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:48.503081+00:00",
+      "available_RAM": 4821729280,
+      "footprint": {
+        "allocated": 70053888,
+        "charged": 86831104,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609806848,
+      "own_NEW": 86831104,
+      "own_RSS": 133447680,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:48.869401+00:00",
+      "available_RAM": 4800544768,
+      "footprint": {
+        "allocated": 70086656,
+        "charged": 86863872,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609765888,
+      "own_NEW": 86863872,
+      "own_RSS": 198770688,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T16:51:49.236647+00:00",
+      "available_RAM": 4778147840,
+      "footprint": {
+        "allocated": 70148096,
+        "charged": 86925312,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 31609704448,
+      "own_NEW": 86925312,
+      "own_RSS": 179634176,
+      "pressure": 1,
+      "unjoined_processes": []
+    }
+  ],
+  "scope": "whole original ResultsViewManager and search/tree/model helpers; explicit memory/resource/UI-request ports",
+  "source_pins_before": {
+    "Info.plist": {
+      "bytes": 488,
+      "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+    },
+    "ORACLE.json": {
+      "bytes": 1617,
+      "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+    },
+    "baseline/ResultsViewManager.swift": {
+      "bytes": 17431,
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+    },
+    "candidate/ResultsViewManager.swift": {
+      "bytes": 17857,
+      "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+    },
+    "common/BookmarkTreeChange.swift": {
+      "bytes": 725,
+      "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+    },
+    "common/CellIViewIdentifier.swift": {
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+    },
+    "common/Date+Formatting.swift": {
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    "common/FolderNode.swift": {
+      "bytes": 1093,
+      "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+    },
+    "common/ResultNode.swift": {
+      "bytes": 1135,
+      "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+    },
+    "common/Results+Search.swift": {
+      "bytes": 1580,
+      "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+    },
+    "common/Results+Tree.swift": {
+      "bytes": 2598,
+      "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+    },
+    "common/ResultsDelegate.swift": {
+      "bytes": 169,
+      "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+    },
+    "common/SavedResultsItem.swift": {
+      "bytes": 271,
+      "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+    },
+    "common/SearchMode.swift": {
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    "common/SearchResultWithPath.swift": {
+      "bytes": 181,
+      "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+    },
+    "generated/Controls.swift": {
+      "bytes": 14130,
+      "sha256": "c618835e205a47872805b8baa9e378d41d772373a4bbed2e96e2bf94ddbd7242"
+    },
+    "generated/Ports.swift": {
+      "bytes": 2749,
+      "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+    },
+    "reference/Ports.template.swift": {
+      "bytes": 2243,
+      "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+    },
+    "reference/ResultsViewModel.swift": {
+      "bytes": 2513,
+      "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+    },
+    "reference/prepare.py": {
+      "bytes": 7059,
+      "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+    },
+    "run.py": {
+      "bytes": 28450,
+      "sha256": "58c4f7f6c74cd670ddf0a518e184764c159a9cfbe7395e2a4410511e7cfdcf3d"
+    }
+  },
+  "source_pins_final": {
+    "Info.plist": {
+      "bytes": 488,
+      "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+    },
+    "ORACLE.json": {
+      "bytes": 1617,
+      "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+    },
+    "baseline/ResultsViewManager.swift": {
+      "bytes": 17431,
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+    },
+    "candidate/ResultsViewManager.swift": {
+      "bytes": 17857,
+      "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+    },
+    "common/BookmarkTreeChange.swift": {
+      "bytes": 725,
+      "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+    },
+    "common/CellIViewIdentifier.swift": {
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+    },
+    "common/Date+Formatting.swift": {
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    "common/FolderNode.swift": {
+      "bytes": 1093,
+      "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+    },
+    "common/ResultNode.swift": {
+      "bytes": 1135,
+      "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+    },
+    "common/Results+Search.swift": {
+      "bytes": 1580,
+      "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+    },
+    "common/Results+Tree.swift": {
+      "bytes": 2598,
+      "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+    },
+    "common/ResultsDelegate.swift": {
+      "bytes": 169,
+      "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+    },
+    "common/SavedResultsItem.swift": {
+      "bytes": 271,
+      "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+    },
+    "common/SearchMode.swift": {
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    "common/SearchResultWithPath.swift": {
+      "bytes": 181,
+      "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+    },
+    "generated/Controls.swift": {
+      "bytes": 14130,
+      "sha256": "c618835e205a47872805b8baa9e378d41d772373a4bbed2e96e2bf94ddbd7242"
+    },
+    "generated/Ports.swift": {
+      "bytes": 2749,
+      "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+    },
+    "reference/Ports.template.swift": {
+      "bytes": 2243,
+      "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+    },
+    "reference/ResultsViewModel.swift": {
+      "bytes": 2513,
+      "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+    },
+    "reference/prepare.py": {
+      "bytes": 7059,
+      "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+    },
+    "run.py": {
+      "bytes": 28450,
+      "sha256": "58c4f7f6c74cd670ddf0a518e184764c159a9cfbe7395e2a4410511e7cfdcf3d"
+    }
+  },
+  "started_at": "2026-12-14T16:51:40.860697+00:00",
+  "status": "REFUSED_OR_FAILED",
+  "toolchain": {
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  }
+}

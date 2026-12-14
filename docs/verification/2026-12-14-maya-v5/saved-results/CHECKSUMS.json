@@ -1,0 +1,430 @@
+{
+  "ATTEMPT02-HARNESS-REVIEW.json": {
+    "bytes": 2677,
+    "sha256": "fc1f286bb420341866ee9b2f2396a8c35c19c8272b47e463c6d15a05705c2eaf"
+  },
+  "ATTEMPT03-JOIN-REVIEW.json": {
+    "bytes": 2658,
+    "sha256": "6aab67fdf152451c5b7f1eef342fb98d2df5e497cdac107abd40389ac35c43fa"
+  },
+  "ATTEMPT04-RAM-REVIEW.json": {
+    "bytes": 1252,
+    "sha256": "5ce7f4e1b09fdf74e1995d877041e691e6fd6bad5a86927ddf16d5b70d5b7ea6"
+  },
+  "ORIGINAL-run.py": {
+    "bytes": 28446,
+    "sha256": "4bb3a64d964cc2f036ecd764553913315c4b0cf5fbe621f716f8809ecbd2ab0c"
+  },
+  "README.md": {
+    "bytes": 4355,
+    "sha256": "0d16ace4d4fe87c27b8b64f2d93497e7d684c343bf4169bf1826d752bac04c93"
+  },
+  "REBIND.json": {
+    "bytes": 2146,
+    "sha256": "18682f16099fa6cc1aba9c4b9bb728d33ba2364e5b9df27a739e01254796726a"
+  },
+  "join-controls/RESULT.json": {
+    "bytes": 1579,
+    "sha256": "c4896bdbdf87cf5f0026f30fe173f0a3a113f349724bec30424782eb58ff3e9c"
+  },
+  "join-controls/baseline.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "join-controls/baseline.stdout": {
+    "bytes": 400,
+    "sha256": "4349346374966d7ee1bc23a90863fec7ebd74dac492ab5abc1b8844ff4952254"
+  },
+  "join-controls/candidate.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "join-controls/candidate.stdout": {
+    "bytes": 398,
+    "sha256": "769aad323edf542d153e62632c8e364de5a13f85f846f661665123e9d5558229"
+  },
+  "join-controls/original-run.py": {
+    "bytes": 28446,
+    "sha256": "4bb3a64d964cc2f036ecd764553913315c4b0cf5fbe621f716f8809ecbd2ab0c"
+  },
+  "mac2-attempt01/ADMISSION-1797267100.json": {
+    "bytes": 502329,
+    "sha256": "1f3995ffc8e71fc59ecfff69a2b7fe9eed2db9a8b120fa294999f7aa4c131e8b"
+  },
+  "mac2-attempt01/BOOTSTRAP.json": {
+    "bytes": 118,
+    "sha256": "4fe96b5aefea9fcdca201b2bb9777626b393313be7b1b79e15c7c1272e7b6a8f"
+  },
+  "mac2-attempt01/INDEPENDENT-CLOSURE.json": {
+    "bytes": 274,
+    "sha256": "2f05ed65ef7697a4d1ff7282249ff96f2fccf4b6d5d71364174984247c45b33c"
+  },
+  "mac2-attempt01/JOIN.json": {
+    "bytes": 348,
+    "sha256": "1b00a2adc710bfb925e70473bb4f3c4161ecc7c03e7e3d84dc5b5363a662a48c"
+  },
+  "mac2-attempt01/PROVIDER-JOB.json": {
+    "bytes": 1825,
+    "sha256": "2a9ae6f84268839f48d02b6c325e5a243e6c0e1aab02850230f1fbb9539f074c"
+  },
+  "mac2-attempt01/RESULT.json": {
+    "bytes": 23961,
+    "sha256": "84ee08929bf7212281aa218967cabc054af2014c3b8ccaf70d8b084ccc76822e"
+  },
+  "mac2-attempt01/STAGING-PREFLIGHT.json": {
+    "bytes": 504921,
+    "sha256": "9c7f0c6a89626b4b92160b2d94539dec629832b41a64842864ed8f9b96c0dd7c"
+  },
+  "mac2-attempt01/logs/baseline-compile.stderr": {
+    "bytes": 3648,
+    "sha256": "f741dff30c9336d60c3b781c5944fc841dfc796824f545ce5878d3e546cb68a8"
+  },
+  "mac2-attempt01/logs/baseline-compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt01/logs/sdk.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt01/logs/sdk.stdout": {
+    "bytes": 99,
+    "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+  },
+  "mac2-attempt01/logs/swift-version.stderr": {
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "mac2-attempt01/logs/swift-version.stdout": {
+    "bytes": 98,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  "mac2-attempt01/logs/toolchain.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt01/logs/toolchain.stdout": {
+    "bytes": 94,
+    "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+  },
+  "mac2-attempt03/ADMISSION.json": {
+    "bytes": 697975,
+    "sha256": "acae78904a87027e7cd002c13901e78228332bd1b28ea6cef25437cc421db0ac"
+  },
+  "mac2-attempt03/BOOTSTRAP.json": {
+    "bytes": 119,
+    "sha256": "b29ff8795ec08ab6ed7423d12da67c4f205c01b8bf676cb9b294c53bc0187891"
+  },
+  "mac2-attempt03/INDEPENDENT-CLOSURE.json": {
+    "bytes": 1457,
+    "sha256": "169f7e08d1c98797e62023663c03e3dc6a33acbddb192b01ec62d14b2509af55"
+  },
+  "mac2-attempt03/JOIN.json": {
+    "bytes": 188,
+    "sha256": "62d58411cf858fbc25f760b667daeafe29dc544675eaf7fd47d2f83a99790397"
+  },
+  "mac2-attempt03/PROVIDER.json": {
+    "bytes": 1861,
+    "sha256": "a64cde6289f91b62894da311bb04e36a9e065582ccd64ad7dab0979bacb244ef"
+  },
+  "mac2-attempt03/RESULT.json": {
+    "bytes": 28061,
+    "sha256": "849dd81731f5ce3cb66c1707411286e70984a656385a7e1af5c420a7a6532c2a"
+  },
+  "mac2-attempt03/inputs/Info.plist": {
+    "bytes": 488,
+    "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+  },
+  "mac2-attempt03/inputs/MANIFEST.json": {
+    "bytes": 6164,
+    "sha256": "bc146b22cf110efd90c053a2882785dbe95b71ae75b70e2e356857d64af0e277"
+  },
+  "mac2-attempt03/inputs/ORACLE.json": {
+    "bytes": 1617,
+    "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+  },
+  "mac2-attempt03/inputs/baseline/ResultsViewManager.swift": {
+    "bytes": 17431,
+    "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+  },
+  "mac2-attempt03/inputs/candidate/ResultsViewManager.swift": {
+    "bytes": 17857,
+    "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+  },
+  "mac2-attempt03/inputs/common/BookmarkTreeChange.swift": {
+    "bytes": 725,
+    "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+  },
+  "mac2-attempt03/inputs/common/CellIViewIdentifier.swift": {
+    "bytes": 628,
+    "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+  },
+  "mac2-attempt03/inputs/common/Date+Formatting.swift": {
+    "bytes": 683,
+    "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+  },
+  "mac2-attempt03/inputs/common/FolderNode.swift": {
+    "bytes": 1093,
+    "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+  },
+  "mac2-attempt03/inputs/common/ResultNode.swift": {
+    "bytes": 1135,
+    "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+  },
+  "mac2-attempt03/inputs/common/Results+Search.swift": {
+    "bytes": 1580,
+    "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+  },
+  "mac2-attempt03/inputs/common/Results+Tree.swift": {
+    "bytes": 2598,
+    "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+  },
+  "mac2-attempt03/inputs/common/ResultsDelegate.swift": {
+    "bytes": 169,
+    "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+  },
+  "mac2-attempt03/inputs/common/SavedResultsItem.swift": {
+    "bytes": 271,
+    "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+  },
+  "mac2-attempt03/inputs/common/SearchMode.swift": {
+    "bytes": 729,
+    "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+  },
+  "mac2-attempt03/inputs/common/SearchResultWithPath.swift": {
+    "bytes": 181,
+    "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+  },
+  "mac2-attempt03/inputs/generated/Controls.swift": {
+    "bytes": 14368,
+    "sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff"
+  },
+  "mac2-attempt03/inputs/generated/Ports.swift": {
+    "bytes": 2749,
+    "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+  },
+  "mac2-attempt03/inputs/reference/Ports.template.swift": {
+    "bytes": 2243,
+    "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+  },
+  "mac2-attempt03/inputs/reference/ResultsViewModel.swift": {
+    "bytes": 2513,
+    "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+  },
+  "mac2-attempt03/inputs/reference/prepare.py": {
+    "bytes": 7059,
+    "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+  },
+  "mac2-attempt03/inputs/run.py": {
+    "bytes": 28902,
+    "sha256": "8df62a885fde19d81bb49954b98c09f5703a95ef1d63e8f0fe04a3fe5d64433b"
+  },
+  "mac2-attempt03/logs/baseline-compile.stderr": {
+    "bytes": 777,
+    "sha256": "06eb68f62521185aae7a9f501f9728194854b8493de93f3a923e42d066f09fb4"
+  },
+  "mac2-attempt03/logs/baseline-compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt03/logs/baseline-runtime.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt03/logs/baseline-runtime.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt03/logs/sdk.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt03/logs/sdk.stdout": {
+    "bytes": 99,
+    "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+  },
+  "mac2-attempt03/logs/swift-version.stderr": {
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "mac2-attempt03/logs/swift-version.stdout": {
+    "bytes": 98,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  "mac2-attempt03/logs/toolchain.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt03/logs/toolchain.stdout": {
+    "bytes": 94,
+    "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+  },
+  "mac2-attempt04/ADMISSION.json": {
+    "bytes": 699014,
+    "sha256": "edab6f6ca9d97200d0ebcc03928c1db83436cb8901438fe50dff1ebb6e24682b"
+  },
+  "mac2-attempt04/BOOTSTRAP.json": {
+    "bytes": 118,
+    "sha256": "adba463933e4a559ca4184685cf830776bd7944d49d2a90d577df44a6a5bce7c"
+  },
+  "mac2-attempt04/INDEPENDENT-CLOSURE.json": {
+    "bytes": 2198,
+    "sha256": "62a448f93312b75a74477607deb85a21911720e2bea0cafe3580bdad7fc40798"
+  },
+  "mac2-attempt04/JOIN.json": {
+    "bytes": 186,
+    "sha256": "a0fd5208c1a1169517c0f3c3a6d44aba8d4fbfb3198c4487f94af54ba04caa37"
+  },
+  "mac2-attempt04/PROVIDER.json": {
+    "bytes": 1955,
+    "sha256": "7bab3a41fa5dfee8e1bd3e9a6266ca7d66f4fe7003d0e1936f4a48745bb416d8"
+  },
+  "mac2-attempt04/RESULT.json": {
+    "bytes": 87870,
+    "sha256": "a0d898e442544cdfe25924d95cdeae786d28a12897750e3c0be6878cb72e3745"
+  },
+  "mac2-attempt04/inputs/Info.plist": {
+    "bytes": 488,
+    "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+  },
+  "mac2-attempt04/inputs/MANIFEST.json": {
+    "bytes": 6164,
+    "sha256": "6b6501946543eee6891192592b84240711cc71678073dcf233b9e0259aeddaa5"
+  },
+  "mac2-attempt04/inputs/ORACLE.json": {
+    "bytes": 1617,
+    "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+  },
+  "mac2-attempt04/inputs/baseline/ResultsViewManager.swift": {
+    "bytes": 17431,
+    "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+  },
+  "mac2-attempt04/inputs/candidate/ResultsViewManager.swift": {
+    "bytes": 17857,
+    "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+  },
+  "mac2-attempt04/inputs/common/BookmarkTreeChange.swift": {
+    "bytes": 725,
+    "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+  },
+  "mac2-attempt04/inputs/common/CellIViewIdentifier.swift": {
+    "bytes": 628,
+    "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+  },
+  "mac2-attempt04/inputs/common/Date+Formatting.swift": {
+    "bytes": 683,
+    "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+  },
+  "mac2-attempt04/inputs/common/FolderNode.swift": {
+    "bytes": 1093,
+    "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+  },
+  "mac2-attempt04/inputs/common/ResultNode.swift": {
+    "bytes": 1135,
+    "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+  },
+  "mac2-attempt04/inputs/common/Results+Search.swift": {
+    "bytes": 1580,
+    "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+  },
+  "mac2-attempt04/inputs/common/Results+Tree.swift": {
+    "bytes": 2598,
+    "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+  },
+  "mac2-attempt04/inputs/common/ResultsDelegate.swift": {
+    "bytes": 169,
+    "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+  },
+  "mac2-attempt04/inputs/common/SavedResultsItem.swift": {
+    "bytes": 271,
+    "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+  },
+  "mac2-attempt04/inputs/common/SearchMode.swift": {
+    "bytes": 729,
+    "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+  },
+  "mac2-attempt04/inputs/common/SearchResultWithPath.swift": {
+    "bytes": 181,
+    "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+  },
+  "mac2-attempt04/inputs/generated/Controls.swift": {
+    "bytes": 14368,
+    "sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff"
+  },
+  "mac2-attempt04/inputs/generated/Ports.swift": {
+    "bytes": 2749,
+    "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+  },
+  "mac2-attempt04/inputs/reference/Ports.template.swift": {
+    "bytes": 2243,
+    "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+  },
+  "mac2-attempt04/inputs/reference/ResultsViewModel.swift": {
+    "bytes": 2513,
+    "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+  },
+  "mac2-attempt04/inputs/reference/prepare.py": {
+    "bytes": 7059,
+    "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+  },
+  "mac2-attempt04/inputs/run.py": {
+    "bytes": 28906,
+    "sha256": "375cdd104eff640586d06f620ca0d7f611ae0a350deaa5bfdc2882267454e84e"
+  },
+  "mac2-attempt04/logs/baseline-compile.stderr": {
+    "bytes": 777,
+    "sha256": "0b6af2a83af301f437cfc4b7ddf35fbf2652c10d3987aff00cc3ced965c5b598"
+  },
+  "mac2-attempt04/logs/baseline-compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt04/logs/baseline-runtime.stderr": {
+    "bytes": 777,
+    "sha256": "5aa43fe5e08282dbdf8b2b26a433a252539319b4574f5a9bb60ea9d4686e8d83"
+  },
+  "mac2-attempt04/logs/baseline-runtime.stdout": {
+    "bytes": 12254,
+    "sha256": "eff6e5836581ce04dcbf558f5b8bed7a38b59c759d12bf66a457615efc09baf1"
+  },
+  "mac2-attempt04/logs/candidate-compile.stderr": {
+    "bytes": 777,
+    "sha256": "ce2bd932c05561e0588bcbef6c73e88da38198f2a7fbaad9358199f00a4b39d5"
+  },
+  "mac2-attempt04/logs/candidate-compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt04/logs/candidate-runtime.stderr": {
+    "bytes": 777,
+    "sha256": "22aeee19f0cdc4ca41081ad14f6954a30c821d653c77b44025f9071e8e874e6f"
+  },
+  "mac2-attempt04/logs/candidate-runtime.stdout": {
+    "bytes": 12176,
+    "sha256": "5685d5f237b09a7aa4b094a366c6683594d54ec2e2b55a5eba4523dcde26a6a0"
+  },
+  "mac2-attempt04/logs/sdk.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt04/logs/sdk.stdout": {
+    "bytes": 99,
+    "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+  },
+  "mac2-attempt04/logs/swift-version.stderr": {
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "mac2-attempt04/logs/swift-version.stdout": {
+    "bytes": 98,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  "mac2-attempt04/logs/toolchain.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mac2-attempt04/logs/toolchain.stdout": {
+    "bytes": 94,
+    "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+  }
+}
