@@ -1,0 +1,98 @@
+{
+  "agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "entry_utc": "2026-12-14T17:42:52.510904+00:00",
+  "deadline_epoch": 1797270412.510904,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 53,
+    "estimated_available_ram": 9105330667,
+    "required_ram": 6039797760,
+    "disk_free": 27222548480,
+    "required_disk": 10468982784,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "802058017d4c47e2388fc8716cd826988579cb6f",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "baseline-owners.swift": {
+      "sha256": "204dc4ed3b3e819b83df91674cdc2ea000e7983b012ee2f673706a0d1782246c",
+      "git_blob_sha": "18f6e727510376dafd5da4d8e69678e859fdca0f"
+    },
+    "candidate-owners.swift": {
+      "sha256": "4b6f187f353192110cad6d48edf34b2464dc5525ea3ff0dee45362ec57491df8",
+      "git_blob_sha": "0b54a9beb9de0965f4397c8c782a8d513d4ccd1d"
+    },
+    "OwnerControls.swift": {
+      "sha256": "1589a9bd149c09544c215668b25d6d9bf00b20456e3277120c4244f832c34f0f",
+      "git_blob_sha": "b4267e731d4b573c07d57b615cc4b12787f11175"
+    },
+    "ManagedControls.swift": {
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff",
+      "git_blob_sha": "9fd815a04cdc36d02718489dc1ad5121cdf75961"
+    },
+    "INPUTS.json": {
+      "sha256": "7973b762a806ce256e240369f3ace4d7ceb8c88df8624719758d0783d7a5bed7",
+      "git_blob_sha": "bd8d58f918fc23627720e93adbd49938dc1c8bcb"
+    }
+  },
+  "root": "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2",
+  "new_bytes_budget": 268435456,
+  "aggregate_rss_budget": 1073741824,
+  "whole_seconds_budget": 240,
+  "compiler_owner": "Noam V5 original ViewModel index operation owner component; no app/simulator/release",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "grant_ref": "User PRODUCT-DEVELOPMENT-CONTINUOUS-V5 / parent Ariel17:37 source/component execution authorization; source review Maya2b20fe63; original controller custody retained",
+  "joined_forecasts": {
+    "whole_seconds": 240,
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Inherited original finite component controller OS floors, unchanged"
+      },
+      {
+        "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+        "ram_bytes": 1073741824,
+        "disk_bytes": 268435456,
+        "source_ref": "Reviewed original VM index owner20 baseline/candidate and unchanged managed17; run_index_owner.py1d86ebf4; three60s compile/15s runtime maxima inside240s"
+      },
+      {
+        "owner": "Notebook Context9 / agent-7658883f5c314ba49cac64b7bc1e7641",
+        "ram_bytes": 2281701376,
+        "disk_bytes": 2684354560,
+        "source_ref": "Actual test-controller.py SHA2aec1e83906b9bd273bb680c168991cb7d08c4e8e18d637b34f2d55eda95ac85 lines45-47; source40c0ce25, PID/PG70879 birth MonDec14 18:36:25, full declared future retained for this240s"
+      }
+    ]
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [],
+  "controller_sha256": "1d86ebf4bc17f00a873002827fd2b9f00350f2ce6d3e40dc4e9f354fb65d7f64",
+  "source_files": {
+    "baseline-owners.swift": "baseline-owners.swift",
+    "candidate-owners.swift": "candidate-owners.swift",
+    "OwnerControls.swift": "OwnerControls.swift",
+    "ManagedControls.swift": "ManagedControls.swift",
+    "INPUTS.json": "INPUTS.json"
+  },
+  "private_preferences_before": [],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.noam.index-owner.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "case_count": {
+    "baseline": 20,
+    "candidate": 20,
+    "managed": 17
+  },
+  "run_budget_contract": "Verbatim original VM entrypoints and installer ownership; baseline20/candidate20 and unchanged managed17; three compilations60s and runtimes15s, terminal15s reserved inside240s from first allocation; physical indexer/provider/app outside scope",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Inherited History controller resource guards: root/directory/file inode blocks, private preferences actual,1MiB preference allowance and1MiB result reserve inside256MiB; OS/peer forecasts frozen"
+}

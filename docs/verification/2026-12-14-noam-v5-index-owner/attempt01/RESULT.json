@@ -1,0 +1,1865 @@
+{
+  "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "terminal_reserve_seconds": 15,
+  "entry_utc": "2026-12-14T17:42:52.510904+00:00",
+  "runner_pid": 72799,
+  "phases": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/cache",
+        "baseline-owners.swift",
+        "OwnerControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/baseline-index-owner"
+      ],
+      "started_utc": "2026-12-14T17:42:53.076145+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:42:52.968588+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6017400832,
+        "disk_free_bytes": 27222343680,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10468810752,
+        "own_observed_rss_bytes": 22396928,
+        "own_observed_allocated_disk_bytes": 172032,
+        "own_remaining_ram_bytes": 1051344896,
+        "own_remaining_disk_bytes": 268263424,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 60,
+      "pid": 72821,
+      "pgid": 72821,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 3.356818708,
+      "completed_utc": "2026-12-14T17:42:56.432969+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/baseline-index-owner",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/baseline-owned-fingerprint-inputs"
+      ],
+      "started_utc": "2026-12-14T17:42:56.775285+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:42:56.660600+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6012026880,
+        "disk_free_bytes": 27190149120,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10437640192,
+        "own_observed_rss_bytes": 27770880,
+        "own_observed_allocated_disk_bytes": 31342592,
+        "own_remaining_ram_bytes": 1045970944,
+        "own_remaining_disk_bytes": 237092864,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 15,
+      "pid": 72852,
+      "pgid": 72852,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.3666823749999999,
+      "completed_utc": "2026-12-14T17:42:57.141990+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "ddafefa3b8e287741e4306b22377b896ed86e10e7799db9c59051165a06ede98",
+      "stderr_sha256": "3648c257392f82ecbec9988dc32860a868bcd3bdbc3161421cdbc040d2a87b64",
+      "case_result": {
+        "assertions": 180,
+        "cases": [
+          {
+            "assertions": 9,
+            "case": "rebuildSuccess",
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "rebuildFailure",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": "owned-index-boundary-error",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"owned-index-boundary-error\")"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "rebuildCancel",
+            "failures": [],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "\u05d4\u05d0\u05d9\u05e0\u05d3\u05d5\u05e7\u05e1 \u05d1\u05d5\u05d8\u05dc; \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05d7\u05dc\u05e7\u05d9 \u05e0\u05de\u05d7\u05e7.",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.paused(processedBooks: 2, totalBooks: 5)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceChangedSuccess",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceChangedFailure",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": null,
+              "error": "owned-index-boundary-error",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"owned-index-boundary-error\")"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceABA",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 7,
+            "case": "rebuildSourceInvalidated",
+            "failures": [
+              "Invalidated status generation was overwritten by old completion"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSuccess",
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "buttonFailure",
+            "failures": [],
+            "final": {
+              "detail": "old-detail",
+              "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.\")"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "buttonCancel",
+            "failures": [],
+            "final": {
+              "detail": "old-detail",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceChangedSuccess",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceChangedFailure",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": "old-detail",
+              "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.\")"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceABA",
+            "failures": [
+              "Old source completion published readiness or failure",
+              "Old source presentation leaked into the current selection"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 7,
+            "case": "buttonSourceInvalidated",
+            "failures": [
+              "Invalidated status generation was overwritten by old completion"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 11,
+            "case": "replaceBuildWithInstall",
+            "failures": [
+              "Superseded terminal cleared the current owner's flags",
+              "Superseded terminal replaced the current owner's presentation",
+              "Superseded terminal cleared the current owner's task slot"
+            ],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 11,
+            "case": "replaceInstallWithBuild",
+            "failures": [
+              "Replacement flags retained the superseded operation kind",
+              "Superseded terminal cleared the current owner's flags",
+              "Superseded terminal replaced the current owner's presentation",
+              "Superseded terminal cleared the current owner's task slot",
+              "Cancel button lost the replacement owner's exact task"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 12,
+            "case": "replaceAwaitedInstallWithBuild",
+            "failures": [
+              "Replacement flags retained the superseded operation kind",
+              "Superseded terminal cleared the current owner's flags"
+            ],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "\u05d4\u05d0\u05d9\u05e0\u05d3\u05d5\u05e7\u05e1 \u05d1\u05d5\u05d8\u05dc; \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05d7\u05dc\u05e7\u05d9 \u05e0\u05de\u05d7\u05e7.",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.paused(processedBooks: 2, totalBooks: 5)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "buildTerminalPreservesSearch",
+            "failures": [
+              "Index terminal cleared a later search task",
+              "Index terminal published after the search generation advanced"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 10,
+            "case": "cancelIndexPreservesSearch",
+            "failures": [
+              "Index terminal cleared a later search task",
+              "Index cancellation cancelled a later search task",
+              "Index terminal published after the search generation advanced",
+              "Index cancellation did not reach its actual owned task"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          },
+          {
+            "assertions": 9,
+            "case": "installTerminalPreservesSearch",
+            "failures": [
+              "Index terminal cleared a later search task",
+              "Index terminal published after the search generation advanced"
+            ],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "FAIL"
+          }
+        ],
+        "FAIL": 14,
+        "NOT_RUN": 0,
+        "PASS": 6,
+        "providerIndexerOrAppAcceptance": false,
+        "scope": "Verbatim VM index ownership and original artifact service owner; deterministic held-operation/task terminal barriers; declared physical indexer, transport, fingerprint and native presentation boundaries",
+        "SKIP": 0
+      }
+    },
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/cache",
+        "candidate-owners.swift",
+        "OwnerControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/candidate-index-owner"
+      ],
+      "started_utc": "2026-12-14T17:42:57.475797+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:42:57.375456+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6011076608,
+        "disk_free_bytes": 27189915648,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10437439488,
+        "own_observed_rss_bytes": 28721152,
+        "own_observed_allocated_disk_bytes": 31543296,
+        "own_remaining_ram_bytes": 1045020672,
+        "own_remaining_disk_bytes": 236892160,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 60,
+      "pid": 72862,
+      "pgid": 72862,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 1.454150833,
+      "completed_utc": "2026-12-14T17:42:58.929956+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/candidate-index-owner",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/candidate-owned-fingerprint-inputs"
+      ],
+      "started_utc": "2026-12-14T17:42:59.253405+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:42:59.153109+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6009667584,
+        "disk_free_bytes": 27190419456,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10436874240,
+        "own_observed_rss_bytes": 30130176,
+        "own_observed_allocated_disk_bytes": 32108544,
+        "own_remaining_ram_bytes": 1043611648,
+        "own_remaining_disk_bytes": 236326912,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 15,
+      "pid": 72879,
+      "pgid": 72879,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.30489549999999976,
+      "completed_utc": "2026-12-14T17:42:59.558303+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "bd0cc598a82fdf91c21fc3c154cd0b4aafc6b534aaa987460c1299bd1c700dc4",
+      "stderr_sha256": "3648c257392f82ecbec9988dc32860a868bcd3bdbc3161421cdbc040d2a87b64",
+      "case_result": {
+        "assertions": 180,
+        "cases": [
+          {
+            "assertions": 9,
+            "case": "rebuildSuccess",
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 73)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "rebuildFailure",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": "owned-index-boundary-error",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"owned-index-boundary-error\")"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "rebuildCancel",
+            "failures": [],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "\u05d4\u05d0\u05d9\u05e0\u05d3\u05d5\u05e7\u05e1 \u05d1\u05d5\u05d8\u05dc; \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05d7\u05dc\u05e7\u05d9 \u05e0\u05de\u05d7\u05e7.",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.paused(processedBooks: 2, totalBooks: 5)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceChangedSuccess",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceChangedFailure",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "rebuildSourceABA",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 7,
+            "case": "rebuildSourceInvalidated",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSuccess",
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "buttonFailure",
+            "failures": [],
+            "final": {
+              "detail": "old-detail",
+              "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.\")"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "buttonCancel",
+            "failures": [],
+            "final": {
+              "detail": "old-detail",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceChangedSuccess",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceChangedFailure",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buttonSourceABA",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 7,
+            "case": "buttonSourceInvalidated",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "replaceBuildWithInstall",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "replaceInstallWithBuild",
+            "failures": [],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "\u05d4\u05d0\u05d9\u05e0\u05d3\u05d5\u05e7\u05e1 \u05d1\u05d5\u05d8\u05dc; \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05d7\u05dc\u05e7\u05d9 \u05e0\u05de\u05d7\u05e7.",
+              "generation": 3,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.paused(processedBooks: 2, totalBooks: 5)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 12,
+            "case": "replaceAwaitedInstallWithBuild",
+            "failures": [],
+            "final": {
+              "detail": "\u05d4\u05d1\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d7\u05dc\u05e7\u05d9\u05ea \u05dc\u05d0 \u05e0\u05de\u05d7\u05e7\u05d4. \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05de\u05e9\u05d9\u05da \u05de\u05df \u05d4\u05becheckpoint \u05d4\u05d0\u05d7\u05e8\u05d5\u05df.",
+              "error": "\u05d4\u05d0\u05d9\u05e0\u05d3\u05d5\u05e7\u05e1 \u05d1\u05d5\u05d8\u05dc; \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05d7\u05dc\u05e7\u05d9 \u05e0\u05de\u05d7\u05e7.",
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.paused(processedBooks: 2, totalBooks: 5)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 1,
+            "installerCancellationObserved": true,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "buildTerminalPreservesSearch",
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.building(processedBooks: 0, totalBooks: 0, processedLines: 0)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": false,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 10,
+            "case": "cancelIndexPreservesSearch",
+            "failures": [],
+            "final": {
+              "detail": "\u05e2\u05d5\u05e6\u05e8 \u05dc\u05d0\u05d7\u05e8 rollback \u05dc\u05e0\u05e7\u05d5\u05d3\u05ea \u05d4\u05becheckpoint \u05d4\u05de\u05d7\u05d5\u05d9\u05d1\u05ea \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4\u2026",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.building(processedBooks: 0, totalBooks: 0, processedLines: 0)"
+            },
+            "indexCalls": 1,
+            "indexCancellationObserved": true,
+            "installerCalls": 0,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "installTerminalPreservesSearch",
+            "failures": [],
+            "final": {
+              "detail": "old-detail",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "indexCalls": 0,
+            "indexCancellationObserved": false,
+            "installerCalls": 1,
+            "installerCancellationObserved": false,
+            "providerIndexerOrAppAcceptance": false,
+            "status": "PASS"
+          }
+        ],
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 20,
+        "providerIndexerOrAppAcceptance": false,
+        "scope": "Verbatim VM index ownership and original artifact service owner; deterministic held-operation/task terminal barriers; declared physical indexer, transport, fingerprint and native presentation boundaries",
+        "SKIP": 0
+      }
+    },
+    {
+      "name": "managed-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/cache",
+        "candidate-owners.swift",
+        "ManagedControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-index-owner"
+      ],
+      "started_utc": "2026-12-14T17:42:59.868101+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:42:59.769140+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6009421824,
+        "disk_free_bytes": 27189133312,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10436677632,
+        "own_observed_rss_bytes": 30375936,
+        "own_observed_allocated_disk_bytes": 32305152,
+        "own_remaining_ram_bytes": 1043365888,
+        "own_remaining_disk_bytes": 236130304,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 60,
+      "pid": 72887,
+      "pgid": 72887,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 1.456004,
+      "completed_utc": "2026-12-14T17:43:01.324112+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "managed-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-index-owner",
+        "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs"
+      ],
+      "started_utc": "2026-12-14T17:43:01.655182+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:43:01.551593+00:00",
+        "pressure": 1,
+        "memory_free_percent": 53,
+        "available_memory_estimate_bytes": 9105330667,
+        "full_forecast_memory_bytes": 6039797760,
+        "required_memory_bytes": 6009421824,
+        "disk_free_bytes": 27188555776,
+        "full_forecast_disk_bytes": 10468982784,
+        "required_disk_bytes": 10436116480,
+        "own_observed_rss_bytes": 30375936,
+        "own_observed_allocated_disk_bytes": 32866304,
+        "own_remaining_ram_bytes": 1043365888,
+        "own_remaining_disk_bytes": 235569152,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 15,
+      "pid": 72904,
+      "pgid": 72904,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.2861535410000009,
+      "completed_utc": "2026-12-14T17:43:01.941339+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside 256MiB",
+      "stdout_sha256": "01613f08fe3a4c97a74669ecce733d35f637be4002a8e83fb5bfb6370bd94128",
+      "stderr_sha256": "1c99867fd956298338711f05e4f403137e0259af2b3627b49726848cd3c529fc",
+      "case_result": {
+        "assertions": 183,
+        "cases": [
+          {
+            "assertions": 7,
+            "case": "already_ready_no_service",
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 19)"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "service": {
+              "calls": 0,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": []
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 7,
+            "case": "missing_database_no_service",
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 0,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": []
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "current_success",
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/current_success/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/current_success/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "current_failure",
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-fixture-download-error.",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-fixture-download-error.\")"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/current_failure/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 8,
+            "case": "cancelled_before_service_entry",
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 0,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": []
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "cancelled_while_original_service_owner_is_held",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": true,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/cancelled_while_original_service_owner_is_held/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "afterSecond": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "assertions": 14,
+            "case": "second_call_preserves_pending_success_owner",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-A.fingerprint"
+            ],
+            "ownerFactsDuringSecond": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": true,
+              "ownerActive": true,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-A.fingerprint"
+              ]
+            },
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "secondResult": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "afterSecond": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "assertions": 14,
+            "case": "second_call_preserves_pending_failure_owner",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-fixture-download-error.",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-fixture-download-error.\")"
+            },
+            "invalidations": [],
+            "ownerFactsDuringSecond": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": true,
+              "ownerActive": true,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-A.fingerprint"
+              ]
+            },
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "secondResult": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "afterSecond": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "assertions": 15,
+            "case": "second_call_preserves_pending_cancel_owner",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": "prior-detail",
+              "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+            },
+            "invalidations": [],
+            "ownerFactsDuringSecond": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": true,
+              "ownerActive": true,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-A.fingerprint"
+              ]
+            },
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "secondResult": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": true,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 15,
+            "case": "separate_view_preserves_original_shared_service_rejection",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-A.fingerprint"
+            ],
+            "ownerFactsDuringSecond": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": true,
+              "ownerActive": true,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-A.fingerprint"
+              ]
+            },
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "secondResult": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 9,
+            "case": "retry_after_failure_acquires_new_owner",
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "service": {
+              "calls": 2,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-A.fingerprint",
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "source_changed_after_await_success_not_current_readiness",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "source_changed_after_await_error_not_current_failure",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_changed_after_await_error_not_current_failure/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "source_cleared_after_await",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_cleared_after_await/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_cleared_after_await/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "source_aba_revision_retires_old_completion",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 11,
+            "case": "same_path_republication_retires_old_completion",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": false,
+            "failures": [],
+            "final": {
+              "detail": null,
+              "error": null,
+              "generation": 2,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.unavailable"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": false,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": true,
+            "status": "PASS"
+          },
+          {
+            "assertions": 12,
+            "case": "original_current_progress_stages_and_success",
+            "duringOwner": {
+              "detail": "prior-detail",
+              "error": null,
+              "generation": 1,
+              "isIndexing": true,
+              "isInstalling": true,
+              "status": "main.OtzariaSearchIndexStatus.notBuilt"
+            },
+            "expectedResult": true,
+            "failures": [],
+            "final": {
+              "detail": "owned-build-info-boundary",
+              "error": null,
+              "generation": 1,
+              "isIndexing": false,
+              "isInstalling": false,
+              "status": "main.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+            },
+            "invalidations": [
+              "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/original_current_progress_stages_and_success/source-A.fingerprint"
+            ],
+            "providerInstallerEngineOrAppAcceptance": false,
+            "result": true,
+            "service": {
+              "calls": 1,
+              "cancellationObserved": false,
+              "held": false,
+              "ownerActive": false,
+              "paths": [
+                "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2/managed-owned-fingerprint-inputs/original_current_progress_stages_and_success/source-A.fingerprint"
+              ]
+            },
+            "sourceSelectionChanged": false,
+            "status": "PASS"
+          }
+        ],
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 17,
+        "providerInstallerEngineOrAppAcceptance": false,
+        "scope": "Original managed-install entrypoint and original service single-owner/cancellation wrapper; physical operation, persistence and native engine are declared boundaries",
+        "SKIP": 0
+      }
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 321191936,
+  "maximum_budgeted_new_bytes": 35115008,
+  "status": "RED_GREEN_AND_MANAGED_PASS",
+  "maximum_observed_workspace_allocated_bytes": 33058816,
+  "maximum_observed_private_preferences_bytes": 0,
+  "runner_capacity": {
+    "utc": "2026-12-14T17:42:52.655388+00:00",
+    "pressure": 1,
+    "memory_free_percent": 53,
+    "available_memory_estimate_bytes": 9105330667,
+    "full_forecast_memory_bytes": 6039797760,
+    "required_memory_bytes": 6022479872,
+    "disk_free_bytes": 27222355968,
+    "full_forecast_disk_bytes": 10468982784,
+    "required_disk_bytes": 10468810752,
+    "own_observed_rss_bytes": 17317888,
+    "own_observed_allocated_disk_bytes": 172032,
+    "own_remaining_ram_bytes": 1056423936,
+    "own_remaining_disk_bytes": 268263424,
+    "foreign_forecasts_unchanged": true
+  },
+  "foreign_compiler_join_at_start": [],
+  "source_manifest_sha256": "7973b762a806ce256e240369f3ace4d7ceb8c88df8624719758d0783d7a5bed7",
+  "result_write_preflight": {
+    "utc": "2026-12-14T17:43:02.256368+00:00",
+    "scope": {
+      "workspace_allocated_bytes": 33058816,
+      "private_preferences_allocated_bytes": 0,
+      "actual_allocated_bytes": 33058816,
+      "budgeted_bytes": 35155968
+    },
+    "reserved_payload_bytes": 1048576,
+    "filesystem_unit_bytes": 4096,
+    "directory_growth_allowance_bytes": 4096,
+    "required_payload_allocation_bytes": 81920
+  },
+  "variants": {
+    "baseline": {
+      "count": 20,
+      "passed": 6,
+      "failed": 14,
+      "assertions": 180,
+      "pid": 72852
+    },
+    "candidate": {
+      "count": 20,
+      "passed": 20,
+      "failed": 0,
+      "assertions": 180,
+      "pid": 72879
+    },
+    "managed": {
+      "count": 17,
+      "passed": 17,
+      "failed": 0,
+      "assertions": 183,
+      "pid": 72904
+    }
+  },
+  "baseline_failed_cases": [
+    "buildTerminalPreservesSearch",
+    "buttonSourceABA",
+    "buttonSourceChangedFailure",
+    "buttonSourceChangedSuccess",
+    "buttonSourceInvalidated",
+    "cancelIndexPreservesSearch",
+    "installTerminalPreservesSearch",
+    "rebuildSourceABA",
+    "rebuildSourceChangedFailure",
+    "rebuildSourceChangedSuccess",
+    "rebuildSourceInvalidated",
+    "replaceAwaitedInstallWithBuild",
+    "replaceBuildWithInstall",
+    "replaceInstallWithBuild"
+  ],
+  "closure_observation_1": {
+    "utc": "2026-12-14T17:43:02.050560+00:00",
+    "remaining": []
+  },
+  "final_budgeted_new_bytes": 35155968,
+  "private_preferences_retained": [],
+  "preferences_safety_allowance_bytes": 1048576,
+  "terminal_result_reserve_bytes": 1048576,
+  "disk_free_after_bytes": 27188297728,
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "72821": "Mon Dec 14 18:42:53 2026",
+    "72823": "Mon Dec 14 18:42:53 2026",
+    "72836": "Mon Dec 14 18:42:55 2026",
+    "72852": "Mon Dec 14 18:42:56 2026",
+    "72862": "Mon Dec 14 18:42:57 2026",
+    "72864": "Mon Dec 14 18:42:57 2026",
+    "72866": "Mon Dec 14 18:42:58 2026",
+    "72879": "Mon Dec 14 18:42:59 2026",
+    "72887": "Mon Dec 14 18:42:59 2026",
+    "72889": "Mon Dec 14 18:42:59 2026",
+    "72891": "Mon Dec 14 18:43:00 2026",
+    "72904": "Mon Dec 14 18:43:01 2026"
+  },
+  "owned_phase_groups": [
+    72821,
+    72823,
+    72836,
+    72852,
+    72862,
+    72864,
+    72866,
+    72879,
+    72887,
+    72889,
+    72891,
+    72904
+  ],
+  "source_input_sha256": {
+    "baseline-owners.swift": "204dc4ed3b3e819b83df91674cdc2ea000e7983b012ee2f673706a0d1782246c",
+    "candidate-owners.swift": "4b6f187f353192110cad6d48edf34b2464dc5525ea3ff0dee45362ec57491df8",
+    "OwnerControls.swift": "1589a9bd149c09544c215668b25d6d9bf00b20456e3277120c4244f832c34f0f",
+    "ManagedControls.swift": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff",
+    "INPUTS.json": "7973b762a806ce256e240369f3ace4d7ceb8c88df8624719758d0783d7a5bed7"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-14T17:43:02.155575+00:00",
+    "remaining": []
+  },
+  "completed_utc": "2026-12-14T17:43:02.248473+00:00",
+  "whole_budget_seconds": 240,
+  "completed_within_whole_budget": true,
+  "component_execution_status": "RED_GREEN_AND_MANAGED_PASS",
+  "terminal_errors": []
+}
