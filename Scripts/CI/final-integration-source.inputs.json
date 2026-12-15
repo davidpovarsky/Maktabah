@@ -6,6 +6,9 @@
     "ariel02_LibraryStudyLayoutController": "64f1f254cd4c182fef868d3077b6cfba17d39bbf",
     "ariel02_LibraryTextSectionWindow": "b4d507eef45154403b685fdf59fd706ac65095a8",
     "ariel02_MaktabahTorahInspectorAdapter": "90dacafadceae68b2c60092d7f120c19cea6ad9a",
+    "ariel02_communication_pins": "fd3a59ecf3e1a9fe1030207390ea0e4d0f5bd632",
+    "ariel02_communication_project": "3ae6dab1b65ec63930e14841bb676857fde50fe6",
+    "ariel02_communication_vendor": "2328a087a1d385996ef8b41674bece8aab44d477",
     "ariel02_exact_LibraryStudyLayoutController": "37bb966092145cbca93ecd03fa92e2532c01b146",
     "ariel02_exact_study_LibraryStudyAnnotationActions": "89c75042669a6accb595467aaa9ccdd5a8dbd385",
     "ariel02_exact_study_LibraryStudyLayoutControls": "a6e34d5ef3f7c52637a2de554eaf0efff4391daf",
@@ -399,12 +402,12 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
+  "application_source_sha": "405d9d25b956eb84914829131f1d9294794d2003",
   "application_trees": {
     "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
-    "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
+    "Maktabah.xcodeproj": "a099c5306e3b16f5cf7656e59bc45b9c6f13f982",
     "Source": "1eef3fd76676b3efe5c9e187e8d44648fe034c4b",
-    "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
+    "Vendor": "b7a710c8f01a2b0bcfbaf02def67fc4d07d972c8"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
   "historical_application_source": "d3da55417a30e9a06b0255e2d0b561955034b260",
@@ -418,18 +421,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "37bb966092145cbca93ecd03fa92e2532c01b146",
+    "application_source_sha": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 684339,
+      "bytes": 688545,
       "kind": "blob",
       "mode": "100644",
-      "object": "86f6be6e3d7d1fed05478f8419196852b285cc93",
-      "sha256": "5694bbb8814b36e930947e6aa1854a6b5aa090302db9351391453ad925f5a6f3"
+      "object": "31cb42aa1745ba9a2a30cd62849b72932f4a1a10",
+      "sha256": "07cac1dc33815253e7dd6bc40c8d279041540f47523bb175c8713e28e3d96812"
     },
-    "manifest_source": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
+    "manifest_source": "405d9d25b956eb84914829131f1d9294794d2003",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "5694bbb8814b36e930947e6aa1854a6b5aa090302db9351391453ad925f5a6f3"
+    "sha256": "07cac1dc33815253e7dd6bc40c8d279041540f47523bb175c8713e28e3d96812"
   },
   "product_delta": [
     {
@@ -1021,11 +1024,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 1067402,
+        "bytes": 1069459,
         "kind": "blob",
         "mode": "100644",
-        "object": "acba040c6286fcb9cb8a9e86d7cf4f29b4e75ec7",
-        "sha256": "2041ce5fe80ded80d854d77ad1acc5f3a636a5b875f0c869bbced173a3df080d"
+        "object": "09940cdfb10266e511499c58e11df7e43a310f05",
+        "sha256": "965da621f53bcaa8439d908a6c2ae79085860d32a95c29c7ed308a207d6df7fa"
       },
       "before": {
         "bytes": 602975,
@@ -1034,17 +1037,17 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "ui1215_bac73d06ff25",
+      "component": "ariel02_communication_project",
       "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 12856,
+        "bytes": 14197,
         "kind": "blob",
         "mode": "100644",
-        "object": "dcdac98959337f4d487ab1eed9298b5c637e43c7",
-        "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
+        "object": "9ce110296ee90893d8843c7f57bb17d1ab214a50",
+        "sha256": "9afec1bec7c2fe6c3f0ae3d89ce726b1a9cb84cb7ff242cc69dc8690336ae20f"
       },
       "before": {
         "bytes": 4432,
@@ -1053,7 +1056,7 @@
         "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
         "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
       },
-      "component": "integration_release_review_20261206_158d808bf78f",
+      "component": "ariel02_communication_pins",
       "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     },
     {
@@ -6464,6 +6467,27 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "ariel02_communication_pins": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_communication_project": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_communication_vendor": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "ariel02_exact_LibraryStudyLayoutController": {
           "bytes": 1580,
           "kind": "blob",
@@ -10878,6 +10902,27 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "ariel02_MaktabahTorahInspectorAdapter": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_communication_pins": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_communication_project": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_communication_vendor": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
@@ -17131,6 +17176,422 @@
       "before": null,
       "component": "ui1215_a34a81ea0a38",
       "path": "Vendor/ZayitSearchPort/Upstream/PROVENANCE_NOTE.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1264,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8bc253ded82568de91925bff0452fee62cb1f771",
+        "sha256": "d598c6940468feda24ab558ab3b7e6d9cca13bfb3ac0016a50e81d4c62804832"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Package.resolved"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 916,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d2da4c29031b471ab58fdd80647d1143a535402",
+        "sha256": "880b0482625a56ea47560de0696eefc8bbc0f04a0b449d30281a88658ab0e8dd"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Package.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1196,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d798e2525e811bc5060b1b863cc29ee08c2daba9",
+        "sha256": "1448794036e77333d1a8355ef2b95e16f876b27c63e0ec8a5f75f59e016859c0"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 574,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8b9687740dba8fc88d85d94bf84e3b091fccc192",
+        "sha256": "5d4ed6bc61736e98ade84c7c2ab20a4198838790e63abb575252b2a4b3839730"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/SOURCE_REVISION.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6596,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b7ec0dbb5ae1674c17ca5027a0bead7fbce74097",
+        "sha256": "37e316a92b51575a816920ffb0f0d1f91972ade1a1d4fe68b6f9f6e35538e50a"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7468,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e3da444b710df7a1bda3e356cc5957684074e824",
+        "sha256": "7d7b35e22b629f3f8035b979e856d924523c7e121613841588213d4db1211675"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationSession.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9245,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aae4ec54adde8456731f9c33dc66808313c24ef6",
+        "sha256": "e9a37517ee47405147e2b9b7d578e21ab7324ad7119eb7bceed80fde9b815da5"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/ContentAvailability.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5031,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "77cd0bddd979bd0635d90ac922f7329d1b24ee2f",
+        "sha256": "5d21e8aa4cca2393147254522dce41652a5fe8fc2571cb075b8668ede55406ec"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/InvitationClient.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 54385,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "da8388b7e09cde0fc612be85feb3b25ee037f181",
+        "sha256": "c172856be6a107819332f75ec481e623bb3ce435458b3e9f657e8e52b39e61c2"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingChat.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 43962,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a94afd0800806b6dd8968e28459caa94074f24d4",
+        "sha256": "c42f329cf87d2a86482c83f06dbc80cfd746fdf3b850aa0ab4463d6688523b81"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingChatPanel.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3030,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eef196672b5799515cea3800bc8dec490065d44e",
+        "sha256": "7f9743f15989d1958ed80d75941fe12c75921ffdc6ae4ac5c0b5c7ce2bae2731"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3623,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d866e11f918bbf32c088352a97c58c80fc35fc6a",
+        "sha256": "04dd9ae60126514d063b5a2fe11d61eea6bb5b390ff78d08b4f2485cb2e32338"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 878,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c8b21655a2b9361f7f021b2e15649af9e23df946",
+        "sha256": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3411,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "82202dcea50dd0fc9e75108b4009b396bff9c407",
+        "sha256": "f8efde2d241032ea6781a70efe27419940760ec6003ada4b3c14d293cd73cded"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyCanonicalState.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1560,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7ca8c1568c4baaa909304106ed7d449ad25707ed",
+        "sha256": "9d9861da857c2ea8f0dc1a34a795bc45c80e221abc4c2d474403774ec3581a58"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderResolution.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3801,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4bc8564d6b64d842ae0688408af555a685e35de3",
+        "sha256": "d1b23cd28de81341019b1b2dcc379890182db7237bb9c9365d5ef2ab253358a9"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderSyncControls.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 17659,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bd948b484d17db0e72cd88eeea64ab7cd1a0182b",
+        "sha256": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 26844,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d21b9180e3a39eb93f6be4729b8b86d60ad21a29",
+        "sha256": "b170eb30556db8ab5c28026a9c04c021d433225877e6bd99b1cf322e395e4e8a"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudySharingTransport.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1378,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "47ab1d20ae9bd8e361c96d832214a30e56f00666",
+        "sha256": "d354bb190fa5be36809fe7f3006c88dcc5656c529364d6c3e9d11c6285397e76"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/CommunicationTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3090,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4988d57c1139c2085614cd1f68f51542a2d6991d",
+        "sha256": "192fd26eca28c323efe34eb2cdb5c643b3fdbbc0cf3f04b41244daba4909fe3f"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16920,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db628906287661e1ea02c4428ab7ee4b9027d627",
+        "sha256": "3b83e19260b19b18c7d70d0740c3d5c7e359d3ed8f40ce13245ae0dc3008ef2a"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 49164,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "37f126df0c4391f87bea92aadcf92ba684ccc08e",
+        "sha256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/Fixtures/vectors.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2128,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "55d87925215f24929bd346f55e3d3f3a1bbec3e7",
+        "sha256": "f283a6ee033bbd3a8912a8a66759bdc26a0937ef95b14dfacca7e5ddbc1fa5f2"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/InvitationTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5789,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "045e20d0d10e33e11b00ff2bafb842d2ca6c7192",
+        "sha256": "5229110697afeeda268e964c0a84065f5fd6655dbc359be27f5d00d651383b54"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/MeetingChatPanelSelectionTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 21162,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aaf481a90bebe35b4d8e72ec0d700b56c347d774",
+        "sha256": "1157e8f90362203f8b73b62da6ae760104e26da9d68ad28f041121a7335de964"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/MeetingChatTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4949,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4858423e4980ea9fc29bdd4c28e8d025e7e02acb",
+        "sha256": "81096518f4ff377f0613c4ba0b70ce84e6b108e557c50b18b5d1204297d19064"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15224,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "78c54766e1c3c8b114e94f89e97c4b294ec2c2cd",
+        "sha256": "c8d7bb2b4f9e2892fea60643b5529c52d33fa1b0c3895c2d17442783274564c0"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7104,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4cd01bb1bbbe187da548a1201387bbbde53b9057",
+        "sha256": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1048,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "01aec861bc63590d027b6811d383e768ef3448b0",
+        "sha256": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10259,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d31457dfe1e3a71cf34d62d89ef5a4c91212c9f9",
+        "sha256": "660a3f31abba46dd50e7b8f457029c3f158678a8eee510e8e97d0d6dbc77bc8e"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13282,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "799c776e025377ca909f23361c47eceb40065124",
+        "sha256": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10871,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4c673047fce0f5289c790a5cf88fde3e3901ec0f",
+        "sha256": "d996d1fb9c78345b90e1cc880317d39a8f181cc73a04ab0d8fc78732b668b24f"
+      },
+      "before": null,
+      "component": "ariel02_communication_vendor",
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift"
     }
   ],
   "product_roots": [
