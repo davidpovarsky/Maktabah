@@ -88,6 +88,18 @@ def validate_test_additions(producer, current, manifest):
     return {"preserved_producer_entries": len(producer), "reviewed_added_regular_files": len(declared)}
 
 
+def reviewed_attribution(current):
+    """Validate the two non-build leaves from a34a81ea0 before testing the exact remainder."""
+    pins = {
+        OTZARIA_ROOT + "/LICENSE": "188e52dedc1df3f86f90d843c0ea5411aaa2a23c",
+        OTZARIA_ROOT + "/PROVENANCE.md": "6370ebfee14be754ac5cc051fd3f36db0361b940",
+    }
+    for path, blob in pins.items():
+        require(current.get(path) == {"mode": "100644", "type": "blob", "blob": blob},
+                "Engine attribution mismatch: " + path)
+    return {path: entry for path, entry in current.items() if path not in pins}
+
+
 def verify_otzaria_test_additions(config):
     # Git text checkouts may use CRLF on Windows; the pin covers the complete
     # UTF-8 manifest with LF line endings, without reserializing its JSON.
@@ -103,7 +115,7 @@ def verify_otzaria_test_additions(config):
             "Whole producer Otzaria tree mismatch")
     require(current_tree == manifest["current_tree"], "Current Otzaria tree differs from reviewed additions")
     result = validate_test_additions(git_tree_entries(config["engine_producer_sha"], OTZARIA_ROOT),
-                                     git_tree_entries("HEAD", OTZARIA_ROOT), manifest)
+                                     reviewed_attribution(git_tree_entries("HEAD", OTZARIA_ROOT)), manifest)
     # These exact reviewed build inputs do not compile the standalone Swift test
     # package. Re-review this exclusion if project membership or a build input changes.
     required_inputs = {"Maktabah.xcodeproj/project.pbxproj", OTZARIA_ROOT + "/build_xcframework.sh",
@@ -111,7 +123,7 @@ def verify_otzaria_test_additions(config):
     require(set(manifest["excluded_build_inputs"]) == required_inputs, "Incomplete test build-exclusion proof")
     for path, blob in manifest["excluded_build_inputs"].items():
         require(capture("git", "rev-parse", "HEAD:" + path) == blob, "Reviewed build-exclusion input changed: " + path)
-    return {**result, "mode": "EXACT_NEW_TEST_FILES_ONLY", "producer_sha": manifest["producer_sha"],
+    return {**result, "mode": "EXACT_TESTS_AND_ATTRIBUTION", "reviewed_attribution_files": 2, "producer_sha": manifest["producer_sha"],
             "producer_whole_tree": producer_tree, "current_whole_tree": current_tree,
             "manifest_sha256_lf": manifest_sha256,
             "excluded_build_inputs": manifest["excluded_build_inputs"],
