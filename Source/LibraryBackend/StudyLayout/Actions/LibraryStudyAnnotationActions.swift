@@ -5,6 +5,17 @@ import Foundation
 import Observation
 import UIKit
 
+private func sameStudyWork(_ lhs: TextLocator, _ rhs: TextLocator?) -> Bool {
+    guard let rhs else { return false }
+    // Provider work keys are opaque even when Swift considers their titles equivalent.
+    return lhs.backend == rhs.backend && LibraryStudyTextRanges.sameBytes(lhs.workKey, rhs.workKey)
+}
+
+private func sameStudyLocator(_ lhs: TextLocator?, _ rhs: TextLocator?) -> Bool {
+    guard let lhs, let rhs else { return lhs == nil && rhs == nil }
+    return sameStudyWork(lhs, rhs) && lhs.position == rhs.position
+}
+
 @MainActor
 @Observable
 final class LibraryStudyAnnotationCatalog {
@@ -51,11 +62,13 @@ final class LibraryStudyAnnotationCatalog {
             ? "\(OtzariaMaktabahBridge.shared.generationSnapshot())|\(OtzariaMaktabahBridge.shared.currentReadingUnitMode.storageValue)" : ""
         let witness = "\(backend.rawValue)|\(coordinator.generation)|\(resource)"
         let owner = ObjectIdentifier(reader)
+        let activeLocator = reader.currentLocator ?? reader.currentBook?.backendLocator
         let section = reader.backendSection?.locator ?? reader.currentLocator
+        if let activeLocator, let section, !sameStudyWork(activeLocator, section) { return [] }
         let mode = reader.backendRenderModel?.mode.rawValue ?? "native"
         if let index = projections.firstIndex(where: {
             $0.owner == owner && $0.bookID == bookID && $0.contentID == reader.currentContentId
-                && $0.section == section && $0.mode == mode && $0.witness == witness
+                && sameStudyLocator($0.section, section) && $0.mode == mode && $0.witness == witness
                 && LibraryStudyTextRanges.sameBytes($0.source, reader.contentText)
         }) {
             let value = projections.remove(at: index); projections.append(value)
@@ -114,16 +127,20 @@ enum LibraryStudyAnnotationActions {
     static func draft(context: LibraryStudyTextContext, fragmentRange: NSRange,
                       reader: ReaderViewModel, mode: AnnotationMode, color: UIColor) throws -> Annotation {
         guard let local = context.documentRange(forFragmentRange: fragmentRange),
-              let bookID = bookID(for: context),
               context.locator.backend == BackendCoordinator.shared.activeBackendID else { throw stale(context) }
-        LegacyIdentityRegistry.shared.register(title: context.title, for: context.locator)
+        let origin = context.verifiedReaderRange(in: reader.contentText)
         if context.readerRange != nil {
             let readerLocator = reader.currentLocator ?? reader.currentBook?.backendLocator
-                ?? (context.locator.backend == .otzaria && reader.currentBook?.id == bookID
-                    ? TextLocator(backend: .otzaria, workKey: "book:\(bookID)", position: .legacyLine(reader.currentContentId)) : nil)
-            guard let origin = context.verifiedReaderRange(in: reader.contentText),
-                  reader.currentBook?.id == bookID,
-                  sameWork(context.locator, readerLocator) else { throw stale(context) }
+                ?? (context.locator.backend == .otzaria ? reader.currentBook.map {
+                    TextLocator(backend: .otzaria, workKey: "book:\($0.id)", position: .legacyLine(reader.currentContentId))
+                } : nil)
+            guard origin != nil, sameStudyWork(context.locator, readerLocator) else { throw stale(context) }
+        }
+        guard let bookID = bookID(for: context), origin == nil || reader.currentBook?.id == bookID else {
+            throw stale(context)
+        }
+        LegacyIdentityRegistry.shared.register(title: context.title, for: context.locator)
+        if let origin {
             return try reader.annotationCoordinator.makeAnnotation(text: reader.contentText,
                 range: NSRange(location: origin.location + local.location, length: local.length), color: color,
                 bkId: bookID, contentId: reader.currentContentId,
@@ -167,7 +184,7 @@ enum LibraryStudyAnnotationActions {
             let global = reader.currentAnnotations.filter { !LibraryStudyAnnotationScope.isStudyRecord($0.ckRecordId) }
                 + projectedSegmentAnnotations(reader: reader)
             for annotation in global {
-                guard sameWork(context.locator, annotation.backendLocator)
+                guard sameStudyWork(context.locator, annotation.backendLocator)
                         || (annotation.backendLocator == nil && context.locator.backend == .otzaria
                             && annotation.bkId == bookID && annotation.contentId == reader.currentContentId),
                       let raw = checkedRawRange(annotation, in: reader.contentText),
@@ -180,7 +197,7 @@ enum LibraryStudyAnnotationActions {
         // content surrogate. The complete text hash is the coordinate witness.
         let expectedDigest = digest(context.documentText)
         for annotation in LibraryStudyAnnotationCatalog.shared.annotations(bookID: bookID) {
-            guard annotation.backendLocator == context.locator,
+            guard sameStudyLocator(annotation.backendLocator, context.locator),
                   let record = annotation.ckRecordId, let scope = LibraryStudyAnnotationScope(recordID: record),
                   scope.digest == expectedDigest,
                   let raw = checkedRawRange(annotation, in: context.documentText),
@@ -212,7 +229,7 @@ enum LibraryStudyAnnotationActions {
             let projection = LibraryStudyTextRanges.DirectionalProjection(document.text)
             let expected = digest(projection.text)
             for annotation in records {
-                guard annotation.backendLocator == document.locator,
+                guard sameStudyLocator(annotation.backendLocator, document.locator),
                       let record = annotation.ckRecordId, let scope = LibraryStudyAnnotationScope(recordID: record),
                       scope.digest == expected,
                       let local = checkedRawRange(annotation, in: projection.text),
@@ -229,7 +246,7 @@ enum LibraryStudyAnnotationActions {
     static func updateProjected(_ edited: Annotation, reader: ReaderViewModel) throws -> Bool {
         guard LibraryStudyAnnotationScope.isStudyRecord(edited.ckRecordId) else { return false }
         guard let id = edited.id, var stored = AnnotationStore.shared.loadAnnotationById(id),
-              stored.ckRecordId == edited.ckRecordId, stored.backendLocator == edited.backendLocator,
+              stored.ckRecordId == edited.ckRecordId, sameStudyLocator(stored.backendLocator, edited.backendLocator),
               let visible = projectedSegmentAnnotations(reader: reader).first(where: { $0.id == id }),
               edited.rangeDiacritics == visible.rangeDiacritics || edited.rangeDiacritics == stored.rangeDiacritics else { throw stale() }
         stored.note = edited.note; stored.tags = edited.tags; stored.colorHex = edited.colorHex; stored.type = edited.type
@@ -240,8 +257,9 @@ enum LibraryStudyAnnotationActions {
 
     static func update(_ edited: Annotation, original: Annotation) throws {
         guard let id = original.id, let fresh = AnnotationStore.shared.loadAnnotationById(id), fresh == original,
+              sameStudyLocator(fresh.backendLocator, original.backendLocator),
               edited.id == original.id, edited.bkId == original.bkId, edited.contentId == original.contentId,
-              edited.backendLocator == original.backendLocator, edited.ckRecordId == original.ckRecordId,
+              sameStudyLocator(edited.backendLocator, original.backendLocator), edited.ckRecordId == original.ckRecordId,
               edited.range == original.range, edited.rangeDiacritics == original.rangeDiacritics else { throw stale() }
         try AnnotationStore.shared.updateAnnotation(edited)
         changed()
@@ -256,11 +274,6 @@ enum LibraryStudyAnnotationActions {
     static func stale(_ context: LibraryStudyTextContext? = nil) -> AnnotationCreationError {
         .invalidRange(location: context?.fragmentRange.location ?? NSNotFound,
                       length: context?.fragmentRange.length ?? 0, sourceLength: context?.documentText.utf16.count ?? 0)
-    }
-
-    private static func sameWork(_ lhs: TextLocator, _ rhs: TextLocator?) -> Bool {
-        guard let rhs else { return false }
-        return lhs.backend == rhs.backend && lhs.workKey == rhs.workKey
     }
 
     private static func nativeLine(_ locator: TextLocator) -> Int? {
@@ -288,7 +301,9 @@ enum LibraryStudyAnnotationActions {
 
     private static func readerDocuments(_ reader: ReaderViewModel) -> [ReaderDocument] {
         if let model = reader.backendRenderModel, LibraryStudyTextRanges.sameBytes(model.text, reader.contentText) {
+            let owner = reader.currentLocator ?? reader.currentBook?.backendLocator ?? reader.backendSection?.locator
             return model.renderedSegments.compactMap { segment in
+                if let owner, !sameStudyWork(owner, segment.locator) { return nil }
                 guard let text = LibraryStudyTextRanges.substring(reader.contentText, range: segment.range) else { return nil }
                 return .init(locator: segment.locator, text: text, range: segment.range)
             }
