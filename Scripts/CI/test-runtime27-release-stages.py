@@ -381,6 +381,30 @@ class OutcomePublicationTests(unittest.TestCase):
         self.assertEqual(report["status"], "FAIL")
         self.assertIs(report["full_release_acceptance"], False)
 
+    def test_complete_release_passes_the_exact_prepared_report_to_the_dependency_gate(self):
+        report = {"status": "FAIL", "full_release_acceptance": False, "checkout_sha": "a" * 40}
+        build = {"application_trees": {}, "prepared_native_host_source": {"scope": "original input receipt"}}
+        dependencies = {"package_pins": {"original-package": "c" * 40}}
+
+        def verify_dependencies(*, prepared_report=None):
+            self.assertIs(prepared_report, build)
+            return dependencies
+
+        def verify_artifacts(*args, required_inputs, result):
+            self.assertIs(required_inputs, dependencies)
+            self.assertEqual(result["status"], "EXECUTED_PASS")
+            return {"required_ui_passed": 136, "separate_oracle_executed": 2}
+
+        globals_ = release["complete_release"].__globals__
+        with patch.dict(globals_, collect_configurations=lambda *a: []), \
+             patch.object(runpy, "run_path", return_value={
+                 "verify_artifact_evidence": verify_artifacts,
+                 "candidate_dependency_requirements": verify_dependencies,
+             }):
+            self.assertEqual(release["complete_release"](Path("synthetic-root"), report, {}, "b" * 64, build), 0)
+        self.assertEqual(report["executed_ui_pass"], 136)
+        self.assertEqual(report["separate_oracle_executed"], 2)
+
     def test_failed_import_has_durable_failure_before_a_stage_report_exists(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "runtime27"

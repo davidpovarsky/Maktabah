@@ -247,9 +247,11 @@ def complete_release(root, report, manifest, manifest_sha, build):
     candidate = {**report, "status": "EXECUTED_PASS", "full_release_acceptance": True,
                  "configurations": collect_configurations(root, report, manifest)}
     gate = runpy.run_path(str(root / "Scripts/CI/verify-runtime27-release-gate.py"))
+    dependencies = gate["candidate_dependency_requirements"](
+        **({"prepared_report": build} if "prepared_native_host_source" in build else {}))
     checked = gate["verify_artifact_evidence"](
         root / "build", report["checkout_sha"], manifest, manifest_sha, build["application_trees"],
-        required_inputs=gate["candidate_dependency_requirements"](), result=candidate)
+        required_inputs=dependencies, result=candidate)
     report.update(candidate, executed_ui_pass=checked["required_ui_passed"], executed_ui_fail=0,
                   executed_ui_skip=0, ui_not_run=0, separate_oracle_executed=checked["separate_oracle_executed"],
                   local_evidence_verification=checked,
