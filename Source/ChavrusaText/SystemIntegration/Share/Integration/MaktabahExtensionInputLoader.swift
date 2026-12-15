@@ -30,12 +30,21 @@ enum MaktabahExtensionInputLoader {
                 bytes += payload.text.utf8.count
                 guard bytes <= MaktabahSharedInput.maximumTextBytes else { throw MaktabahShareInputError.tooLarge }
                 if !payload.text.isEmpty { texts.append(payload.text) }
-            } else if sourceURL == nil,
-                      provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
-                      let payload = try await load(provider, type: UTType.url.identifier) {
-                sourceURL = payload.sourceURL
+            }
+            // One provider can supply both the selected text and its citation.
+            // Keep the first usable URL even when the text came from that provider.
+            if sourceURL == nil, provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
+                try Task.checkCancellation()
+                do {
+                    sourceURL = try await load(provider, type: UTType.url.identifier)?.sourceURL
+                } catch {
+                    try Task.checkCancellation()
+                    if error is CancellationError || texts.isEmpty { throw error }
+                    // A failed optional URL representation must not discard a valid quote.
+                }
             }
         }
+        try Task.checkCancellation()
         if texts.isEmpty {
             texts = items.compactMap { $0.attributedContentText?.string }.filter { !$0.isEmpty }
         }
