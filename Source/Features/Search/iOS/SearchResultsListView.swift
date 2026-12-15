@@ -37,7 +37,7 @@ struct SearchResultsListView: View {
         var indexByKey: [String: Int] = [:]
 
         for item in results {
-            let key = canonicalKey(for: item)
+            let key = MaktabahSearchContinuationIdentity.group(item)
             if let idx = indexByKey[key] {
                 if !groups[idx].versions.contains(where: { $0.stableID == item.stableID }) {
                     groups[idx].versions.append(item)
@@ -48,13 +48,6 @@ struct SearchResultsListView: View {
             }
         }
         return groups
-    }
-
-    private func canonicalKey(for item: SearchResultItem) -> String {
-        if let locator = item.backendLocator {
-            return locator.persistenceKey
-        }
-        return "\(item.archive):\(item.tableName):\(item.bookId):\(item.part):\(item.page)"
     }
 
     var body: some View {

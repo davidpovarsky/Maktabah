@@ -10,14 +10,18 @@ import subprocess
 SESSION = "Source/ZayitSearch/ZayitSearchSessionController.swift"
 UNIFIED = "Source/ZayitSearch/UnifiedSearchSessionController.swift"
 VIEW_MODEL = "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift"
+SEARCH_MODE = "Source/Features/Search/iOS/SearchModeView.swift"
+RESULTS_LIST = "Source/Features/Search/iOS/SearchResultsListView.swift"
+CONTINUATION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchContinuation.swift"
 FIXTURE = Path(__file__).with_name("ZayitResultSourceFixtures.swift")
 INPUTS = (
     SESSION, UNIFIED, VIEW_MODEL,
     "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
     "Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
     "Tests/HQ/search/CombineFixture.swift",
-    "Source/Features/Search/iOS/SearchModeView.swift",
+    SEARCH_MODE, RESULTS_LIST, CONTINUATION,
 )
+SWIFT_INPUTS = INPUTS[2:6]
 
 
 def exact(source, start, end="\n    }"):
@@ -48,14 +52,28 @@ def main():
         "    private func runZayitSearch(", "    func loadNextPage()",
         "    private func cacheZayitHits(", "    private func zayitHitID(",
     ))
+    source_check = "    private var hasCurrentZayitResultSource:"
+    if source_check in unified:
+        owner += "\n" + exact(unified, source_check)
     owner += "\n" + exact(unified, "    func openResult(", "\n        let textVersionIntent") + "\n    }"
+    results_list = production[RESULTS_LIST]
+    projection = exact(results_list, "struct SearchResultGroup:", "\nstruct SearchResultsListView:")
+    projection += "\n@MainActor struct OriginalListProjection {\n    let results: [SearchResultItem]\n"
+    projection += exact(results_list, "    private var groupedResults:")
+    canonical_key = "    private func canonicalKey("
+    if canonical_key in results_list:
+        projection += "\n" + exact(results_list, canonical_key)
+    projection += "\n    var groups: [SearchResultGroup] { groupedResults }\n}"
+    projection += "\nenum MaktabahSearchContinuationIdentity {\n"
+    projection += exact(production[CONTINUATION], "    static func group(") + "\n}"
     fixture = FIXTURE.read_text(encoding="utf-8")
     source = (fixture.replace("__PRODUCTION_RESULT_SOURCE__", witness)
                 .replace("__PRODUCTION_RETAINED_SOURCE__", retained)
+                .replace("__PRODUCTION_GROUPING__", projection)
                 .replace("__PRODUCTION_UNIFIED_METHODS__", owner))
     (out / "Controls.swift").write_text(source, encoding="utf-8")
     files = [out / "Controls.swift"]
-    for name in INPUTS[2:-1]:
+    for name in SWIFT_INPUTS:
         target = out / Path(name).name
         text = production[name].removeprefix("import Combine\n") if name == VIEW_MODEL else production[name]
         target.write_text(text, encoding="utf-8")
@@ -65,7 +83,7 @@ def main():
         "original_ui_tap_generation_guard": (
             "guard session.nativeContinuationGeneration == publishedGeneration else { return }\n"
             "            session.openResult(item, using: navigationManager)"
-            in production[INPUTS[-1]]
+            in production[SEARCH_MODE]
         ),
     }
     assert all(wiring.values()), "Original source mapping or tap wiring changed"

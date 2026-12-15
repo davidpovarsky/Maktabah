@@ -20,7 +20,22 @@ import Foundation
 
 enum OtzariaDataProfileRegistry { static let activeProfileID = "fixture-profile" }
 enum Scope { case zayit, advanced }
-struct SearchResultItem { var archive = "Zayit"; let backendHitID: String? }
+struct SearchResultItem {
+    var archive = "Zayit"
+    let backendHitID: String?
+    var backendLocator: LocatorBoundary? = .init(persistenceKey: "otzaria|book:7|line:1")
+    var tableName = "zayit:same-book"
+    var bookId = 7
+    var page = 1
+    var part = 1
+    var resultLanguage: String?
+    var stableID: String { backendHitID ?? "\(backendLocator?.persistenceKey ?? tableName)|\(resultLanguage ?? "")" }
+    struct LocatorBoundary {
+        let persistenceKey: String
+    }
+}
+
+__PRODUCTION_GROUPING__
 extension String {
     init(localized: String, defaultValue: String) { self = defaultValue }
 }
@@ -95,6 +110,15 @@ __PRODUCTION_RETAINED_SOURCE__
     }
     func begin(_ query: String) { runZayitSearch(query: query) }
     func clearResults() { results = []; zayitHits = [:] }
+    func stopEngineWork() {
+        searchGeneration += 1
+        zayitSearchTask?.cancel()
+        zayitSession.model.cancelSearch()
+        zayitHits.removeAll()
+        isSearching = false
+        isLoadingMore = false
+    }
+    var canLoadMore: Bool { hasMore }
     func observeLeafPublication() {
         // Delivery of the existing post-change observation is explicit.
         cacheZayitHits(zayitSession.model.hits)
@@ -161,6 +185,18 @@ __PRODUCTION_UNIFIED_METHODS__
         check(manager.openedHits.map(\.id) == [1, 7, 117],
               "opening keeps exact hit IDs for tied locators, a book-ID collision, and a late page")
         check(manager.openedHits.last?.matchedTerms == ["hit 117"], "opening preserves the chosen provider payload")
+        let firstRow = SearchResultItem(backendHitID: "zayit:fixture-profile:0")
+        let secondRow = SearchResultItem(backendHitID: "zayit:fixture-profile:1")
+        let groups = OriginalListProjection(results: [firstRow, secondRow, firstRow]).groups
+        check(groups.count == 2, "distinct Zayit hits with a shared locator have separate list rows")
+        check(groups.map(\.primaryItem.stableID) == [firstRow.stableID, secondRow.stableID],
+              "distinct source hit IDs remain directly selectable after list projection")
+        check(groups.allSatisfy { $0.versions.count == 1 }, "repeated hit ID deduplicates without creating a false edition")
+        let ref = SearchResultItem.LocatorBoundary(persistenceKey: "sefaria|Genesis|ref:Genesis 1:1")
+        let he = SearchResultItem(archive: "Sefaria", backendHitID: nil, backendLocator: ref, resultLanguage: "he")
+        let en = SearchResultItem(archive: "Sefaria", backendHitID: nil, backendLocator: ref, resultLanguage: "en")
+        let editions = OriginalListProjection(results: [he, en]).groups
+        check(editions.count == 1 && editions.first?.versions.count == 2, "Sefaria editions still group by locator")
         session.openResult(.init(backendHitID: nil), using: manager)
         tap(999)
         check(manager.openedHits.count == 3, "missing or unknown IDs cannot select by book or title")
@@ -191,6 +227,22 @@ __PRODUCTION_UNIFIED_METHODS__
         original.observedStamp = "configured"
         OtzariaDatabaseAccessController.shared.revision += 1
         expectRetired("same-path database reselection retires the published hit")
+
+        session.begin("pagination during source changes")
+        await wait { provider.requests.count == 5 }
+        provider.finish(4, ids: 0..<50, last: false)
+        await wait { !model.isLoading }
+        session.observeLeafPublication()
+        check(session.canLoadMore, "fresh result set has a continuation")
+        original.state = .notConfigured
+        session.loadNextPage()
+        if model.isLoadingMore {
+            await wait { provider.requests.count == 6 }
+            provider.finish(5, ids: 50..<100, last: true)
+            await wait { !model.isLoadingMore }
+        }
+        check(provider.requests.count == 5, "retired source cannot dispatch a continuation")
+        check(!session.canLoadMore && session.errorMessage != nil, "retired continuation leaves a search-again error")
         print("RESULT passed=\(passed) failed=\(failed)")
         if failed > 0 { exit(1) }
     }

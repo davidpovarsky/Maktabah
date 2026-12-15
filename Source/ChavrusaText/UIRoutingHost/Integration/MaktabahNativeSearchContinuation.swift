@@ -209,7 +209,10 @@ enum MaktabahSearchContinuationIdentity {
         return try encoder.encode(value)
     }
     static func group(_ item: SearchResultItem) -> String {
-        item.backendLocator?.persistenceKey ?? "\(item.archive):\(item.tableName):\(item.bookId):\(item.part):\(item.page)"
+        // A Zayit locator describes where the Reader opens. The provider's
+        // hit ID identifies the result row even when two hits share a locator.
+        if item.archive == "Zayit", let hitID = item.backendHitID { return hitID }
+        return item.backendLocator?.persistenceKey ?? "\(item.archive):\(item.tableName):\(item.bookId):\(item.part):\(item.page)"
     }
     static func identities(_ items: [SearchResultItem]) throws -> [Data] {
         guard items.count <= 10_000 else { throw ActionPortError.unavailable }

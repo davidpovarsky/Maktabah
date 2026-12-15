@@ -580,6 +580,13 @@ final class UnifiedSearchSessionController {
         nativeSearchContinuation.originalPageWillDispatch()
         #endif
         guard acceptsEngineUpdates, !resultsAreDirty, !isSearching, hasMore, !isLoadingMore else { return }
+        if !isSefaria, scope == .zayit, !hasCurrentZayitResultSource {
+            stopEngineWork()
+            results = []
+            hasMore = false
+            errorMessage = "מקור תוצאות זית השתנה. יש לחפש שוב."
+            return
+        }
         paginationRevision += 1
         #if DEBUG
         NSLog("[GlobalSearch] page revision=%d generation=%d backend=%@ scope=%@", paginationRevision, searchGeneration,
@@ -689,10 +696,7 @@ final class UnifiedSearchSessionController {
 
         if item.archive == "Zayit" {
             guard scope == .zayit, let hitID = item.backendHitID,
-                  let hit = zayitHits[hitID], let source = zayitResultSource,
-                  source == zayitSession.currentResultSource(
-                    existingSeforimDB: ZayitSearchExistingDatabaseProvider.currentURL
-                  ) else {
+                  let hit = zayitHits[hitID], hasCurrentZayitResultSource else {
                 errorMessage = "תוצאת זית אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
                 return
             }
@@ -902,6 +906,13 @@ final class UnifiedSearchSessionController {
     #endif
 
     // MARK: - Zayit Mapping Helpers
+
+    private var hasCurrentZayitResultSource: Bool {
+        guard let source = zayitResultSource else { return false }
+        return source == zayitSession.currentResultSource(
+            existingSeforimDB: ZayitSearchExistingDatabaseProvider.currentURL
+        )
+    }
 
     private func cacheZayitHits(_ hits: [ZayitSearchHit]) {
         zayitHits.removeAll(keepingCapacity: true)
