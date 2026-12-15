@@ -1,7 +1,7 @@
 """Admit a reviewed fresh execution of the original two-provider input recipe.
 
 Historical source reuse stays in study_layout_source_contract.original_pack.
-This path accepts only a committed contract and exact committed execution proof,
+This path accepts only a committed contract and exact digest-bound execution proof,
 never an input-pack sidecar, environment override, or a self-reported PASS.
 It grants independent source-input compatibility, not provider or UI acceptance.
 """
@@ -110,6 +110,55 @@ def tracked_bytes(root, relative, expected=None):
                 and item(raw) == expected, "Reviewed proof digest differs: " + relative)
     return raw
 
+# The reviewed digest is a CI input. Run captures stay in the evidence archive.
+IDENTITY_CONTRACT = "Scripts/CI/study-original-provider-derivation-20261215-identity.inputs.json"
+IDENTITY_PROOF_ROOT = ".reports/study-original-53dcc2c0/"
+IDENTITY_PREDECESSOR = {"bytes": 5001, "sha256": "57329b43f9efff456ebae61f335d8bc0f92923ae0b6dada95c7f3dcad01a8e1c"}
+IDENTITY_OBJECTS = {
+    **CORRECTED_RELEASE_PROVIDER_OBJECTS,
+    "Source/LibraryBackend": "85c61558b3f2e7da42f16e8143301b7ecb4b82fd",
+    "Source/Otzaria": "e58fb654234e5ae017564f843ef26e18053f82c1",
+}
+
+
+def archive_input(root, name, expected):
+    """The archive is untrusted. Only admit bytes pinned by the reviewed Git contract."""
+    path = root / IDENTITY_PROOF_ROOT / name
+    require(name in PROOF_NAMES and path.resolve() == path and path.is_file()
+            and path.stat().st_size <= 20_000_000, "Missing or aliased archived input: " + name)
+    with path.open("rb") as handle:
+        data = handle.read(20_000_001)
+    require(len(data) <= 20_000_000 and item(data) == expected, "Archived input digest differs: " + name)
+    return data
+
+
+def verify_work_identity(root, audit, prior):
+    """Reconstruct the entire new file from the exact predecessor and two reviewed edits."""
+    path = "Source/LibraryBackend/LibraryBackendModels.swift"
+    checks = audit["checks"]
+    require(audit["status"] == "SOURCE_SPANS_AUDITED_WITH_MISMATCHES"
+            and audit["mismatchIndices"] == [1] and checks[0]["path"] == path
+            and checks[0]["exactBytesEqual"] is False
+            and all(row["exactBytesEqual"] is True for row in checks[1:])
+            and len(prior["checks"]) == 15 and all(row["exactBytesEqual"] is True for row in prior["checks"])
+            and set(prior["files"]) == set(audit["files"])
+            and all(prior["files"][key]["current"] == audit["files"][key]["current"]
+                    for key in prior["files"] if key != path),
+            "Only the reviewed work identity change is supported")
+    model = subprocess.check_output(["git", "show", prior["auditedSource"] + ":" + path], cwd=root)
+    require(item(model) == prior["files"][path]["current"], "Predecessor model changed")
+    for before, after in (
+        (b"recentLocator.workKey == locator.workKey,",
+         b"recentLocator.workKey.utf8.elementsEqual(locator.workKey.utf8),"),
+        (b"locator.backend == backend, locator.workKey == workKey else { return nil }",
+         b"locator.backend == backend,\n              locator.workKey.utf8.elementsEqual(workKey.utf8) else { return nil }"),
+    ):
+        require(model.count(before) == 1, "Non-unique work identity change")
+        model = model.replace(before, after)
+    require(model == tracked_bytes(root, path, audit["files"][path]["current"]),
+            "Unexpected change outside the two identity guards")
+
+
 def selected_committed_derivation(root, current):
     """Keep the historical execution intact and select only a fixed successor.
 
@@ -123,7 +172,8 @@ def selected_committed_derivation(root, current):
         tracked_bytes(root, PROOF_ROOT + name, historical["proofs"][name])
     if historical.get("providerObjects") == current:
         return historical, PROOF_ROOT
-    is_corrected_release = current == CORRECTED_RELEASE_PROVIDER_OBJECTS
+    is_identity = current == IDENTITY_OBJECTS
+    is_corrected_release = current == CORRECTED_RELEASE_PROVIDER_OBJECTS or is_identity
     is_release = current == RELEASE_PROVIDER_OBJECTS or is_corrected_release
     is_expo = current == EXPO_PROVIDER_OBJECTS
     successor = json.loads(tracked_bytes(
@@ -164,12 +214,24 @@ def selected_committed_derivation(root, current):
                 "Previous release derivation proof closure changed")
         for name in PROOF_NAMES:
             tracked_bytes(root, RELEASE_PROOF_ROOT + name, release["proofs"][name])
-        corrected = json.loads(tracked_bytes(root, CORRECTED_RELEASE_CONTRACT))
+        corrected = json.loads(tracked_bytes(
+            root, CORRECTED_RELEASE_CONTRACT, IDENTITY_PREDECESSOR if is_identity else None
+        ))
         require(corrected.get("predecessor") == {
                     "contract": RELEASE_CONTRACT, "contractDigest": CORRECTED_RELEASE_PREDECESSOR,
                     "proofRoot": RELEASE_PROOF_ROOT,
                 }, "Corrected release derivation lost its immutable predecessor")
-        return corrected, CORRECTED_RELEASE_PROOF_ROOT
+        if not is_identity:
+            return corrected, CORRECTED_RELEASE_PROOF_ROOT
+        require(set(corrected["proofs"]) == set(PROOF_NAMES), "Corrected proof closure changed")
+        for name in PROOF_NAMES:
+            tracked_bytes(root, CORRECTED_RELEASE_PROOF_ROOT + name, corrected["proofs"][name])
+        identity = json.loads(tracked_bytes(root, IDENTITY_CONTRACT, {'bytes': 5001, 'sha256': '40b6f95b19b9f19fb4ff764249e82113e4919d70ac51cbcc0c21480362093042'}))
+        require(identity["predecessor"] == {
+            "contract": CORRECTED_RELEASE_CONTRACT, "contractDigest": IDENTITY_PREDECESSOR,
+            "proofRoot": CORRECTED_RELEASE_PROOF_ROOT,
+        }, "Identity derivation lost its immutable predecessor")
+        return identity, IDENTITY_PROOF_ROOT
     return successor, CURRENT_PROOF_ROOT
 
 def verify_rederived_original(partial, root, current):
@@ -194,7 +256,9 @@ def verify_rederived_original(partial, root, current):
     require(set(contract.get("proofs", {})) == set(PROOF_NAMES)
             and set(contract.get("producerFiles", {})) == set(PRODUCER_NAMES),
             "The complete reviewed execution/provenance closure is required")
-    raw_proofs = {name: tracked_bytes(root, proof_root + name, contract["proofs"][name])
+    identity_release = proof_root == IDENTITY_PROOF_ROOT
+    raw_proofs = {name: archive_input(root, name, contract["proofs"][name]) if identity_release
+                  else tracked_bytes(root, proof_root + name, contract["proofs"][name])
                   for name in PROOF_NAMES}
     proofs = {name: json.loads(raw) for name, raw in raw_proofs.items() if name.endswith(".json")}
     producers = {name: tracked_bytes(root, PRODUCER_ROOT + name, contract["producerFiles"][name])
@@ -299,13 +363,20 @@ def verify_rederived_original(partial, root, current):
             "Actual original launch code/source binding differs")
     audit = proofs["SOURCE-CONTRACT-AUDIT.json"]
     require(audit.get("kind") == "ORIGINAL_PROVIDER_INPUT_SOURCE_CONTRACT_AUDIT"
-            and audit.get("status") == "SOURCE_SPANS_AUDITED_PENDING_RAW_INPUT_APPLICABILITY"
             and audit.get("auditedSource") == source and audit.get("providerObjects") == current
             and audit.get("historicalSource") == ORIGINAL_SOURCE
             and audit.get("applicationProviderExecuted") is False and audit.get("nativeUIAcceptance") is False
-            and len(audit.get("checks", [])) == 15
-            and all(check.get("exactBytesEqual") is True for check in audit["checks"]),
+            and len(audit.get("checks", [])) == 15,
             "Reviewed original source-contract audit is missing")
+    if identity_release:
+        prior = json.loads(tracked_bytes(root, CORRECTED_RELEASE_PROOF_ROOT + "SOURCE-CONTRACT-AUDIT.json",
+                                        json.loads(tracked_bytes(root, CORRECTED_RELEASE_CONTRACT,
+                                                                 IDENTITY_PREDECESSOR))["proofs"]["SOURCE-CONTRACT-AUDIT.json"]))
+        verify_work_identity(root, audit, prior)
+    else:
+        require(audit.get("status") == "SOURCE_SPANS_AUDITED_PENDING_RAW_INPUT_APPLICABILITY"
+                and all(check.get("exactBytesEqual") is True for check in audit["checks"]),
+                "Reviewed original source-contract audit is missing")
     for name, binding in audit["files"].items():
         require(item(subprocess.check_output(["git", "show", "HEAD:" + name], cwd=root)) == binding["current"],
                 "Audited original contract source changed: " + name)
