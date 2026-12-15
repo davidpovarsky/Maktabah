@@ -37,9 +37,13 @@ extension String {
 }
 @MainActor final class ZayitSearchSessionController: ObservableObject {
     enum State: Equatable { case ready, restoring, notConfigured, failed(String) }
+    struct ResultSource: Equatable {}
     var state: State = .ready
     let model = ZayitSearchModelDouble()
     func restoreIfNeeded(existingSeforimDB: URL?) async {}
+    func currentResultSource(existingSeforimDB: URL?) -> ResultSource? {
+        state == .ready ? ResultSource() : nil
+    }
 }
 @Observable @MainActor final class SearchViewModel {
     var query = ""; var selectedBookIds: Set<Int> = []

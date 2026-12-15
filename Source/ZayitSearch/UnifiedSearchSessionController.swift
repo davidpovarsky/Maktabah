@@ -96,6 +96,7 @@ final class UnifiedSearchSessionController {
 
     private var cancellables: Set<AnyCancellable> = []
     private var zayitHits: [String: ZayitSearchHit] = [:]
+    private var zayitResultSource: ZayitSearchSessionController.ResultSource?
     private var zayitSearchTask: Task<Void, Never>?
     private var sefariaSearchTask: Task<Void, Never>?
     private var acceptsEngineUpdates = false
@@ -487,6 +488,11 @@ final class UnifiedSearchSessionController {
                 }
                 return
             }
+            guard let source = zayitSession.currentResultSource(existingSeforimDB: database) else {
+                self.clearResults()
+                return
+            }
+            self.zayitResultSource = source
             zayitSession.model.query = query
             self.isPreparingZayitSearch = false
             zayitSession.model.runSearch(filters: filters)
@@ -683,7 +689,10 @@ final class UnifiedSearchSessionController {
 
         if item.archive == "Zayit" {
             guard scope == .zayit, let hitID = item.backendHitID,
-                  let hit = zayitHits[hitID] else {
+                  let hit = zayitHits[hitID], let source = zayitResultSource,
+                  source == zayitSession.currentResultSource(
+                    existingSeforimDB: ZayitSearchExistingDatabaseProvider.currentURL
+                  ) else {
                 errorMessage = "תוצאת זית אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
                 return
             }
@@ -801,6 +810,7 @@ final class UnifiedSearchSessionController {
         sefariaSearchTask = nil
         zayitSearchTask?.cancel()
         zayitSearchTask = nil
+        zayitResultSource = nil
         zayitSession.model.cancelSearch()
         otzaria.clear()
         searchViewModel?.stopSearch()

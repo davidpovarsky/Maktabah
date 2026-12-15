@@ -11,6 +11,11 @@ final class ZayitSearchSessionController: ObservableObject {
         case failed(String)
     }
 
+    struct ResultSource: Equatable {
+        fileprivate let generation: Int
+        fileprivate let selection: OtzariaDatabaseAccessController.SelectionObservation
+    }
+
     @Published private(set) var state: State = .restoring
 
     let model: ZayitSearchViewModel
@@ -71,6 +76,15 @@ final class ZayitSearchSessionController: ObservableObject {
             await self.restore(existingSeforimDB: existingSeforimDB, generation: generation, stamp: stamp,
                                allowsExternalFallback: allowsExternalFallback)
         }
+    }
+
+    /// A result may open only against the configuration that produced it.
+    func currentResultSource(existingSeforimDB: URL?) -> ResultSource? {
+        guard state == .ready, restoreTask == nil, model.configured, let configuredStamp else { return nil }
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        guard configuredStamp == configurationStamp(existingSeforimDB: existingSeforimDB),
+              selection == OtzariaDatabaseAccessController.shared.selectionObservation() else { return nil }
+        return ResultSource(generation: operationGeneration, selection: selection)
     }
 
     // Keep configure/reset ordered across suspension points. Superseded work

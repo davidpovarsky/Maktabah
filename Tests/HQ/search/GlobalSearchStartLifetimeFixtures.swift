@@ -286,6 +286,7 @@ struct MatchBoundary { var rawValue = "flexible" }
     var searchViewModel: SearchViewModel?
     var sefariaSearchTask: Task<Void, Never>?
     var zayitSearchTask: Task<Void, Never>?
+    var zayitResultSource: Int?
     var zayitHits: [String: Int] = [:]
     init(model: SearchViewModel) { searchViewModel = model }
     func runOtzariaSearch(query: String) {
