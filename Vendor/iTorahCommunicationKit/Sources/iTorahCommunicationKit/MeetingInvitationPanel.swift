@@ -8,10 +8,13 @@ public struct MeetingInvitationPanel: View {
     @Environment(\.locale) private var locale
     @State private var role: InvitationRole = .guest
     @State private var code = ""
+    private let voiceAccessory: (@MainActor (CommunicationSession) -> AnyView)?
 
-    public init(controller: MeetingController) {
+    public init(controller: MeetingController,
+                voiceAccessory: (@MainActor (CommunicationSession) -> AnyView)? = nil) {
         self.controller = controller
         self.room = controller.session.room
+        self.voiceAccessory = voiceAccessory
     }
     private var hebrew: Bool { locale.language.languageCode?.identifier == "he" }
     private func t(_ en: String, _ he: String) -> String { hebrew ? he : en }
@@ -25,7 +28,8 @@ public struct MeetingInvitationPanel: View {
                     }
                     .accessibilityHint(t("Shares a single-use room code", "משתף קוד חד־פעמי לחדר"))
                 }
-                CommunicationRoomPanel(session: controller.session) {
+                CommunicationRoomPanel(session: controller.session,
+                                       voiceAccessory: voiceAccessory) {
                     throw InvitationError.refused
                 }
             } else {
