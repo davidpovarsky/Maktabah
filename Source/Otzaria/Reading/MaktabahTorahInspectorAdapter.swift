@@ -952,24 +952,22 @@ final class MaktabahTorahInspectorSession {
 
             let hasMatchingLocator: Bool
             if let annLoc {
+                // A locator's work key is opaque. Check its bytes before any
+                // reference, unit or range fallback can admit the annotation.
+                guard annLoc.backend == selectedLocator.backend,
+                      annLoc.workKey.utf8.elementsEqual(selectedLocator.workKey.utf8) else { return nil }
                 let annRef = Self.reference(for: annLoc)
-                let matchesDirect = annLoc.persistenceKey == selectedLocator.persistenceKey
-                    || (annLoc.backend == selectedLocator.backend && annLoc.workKey == selectedLocator.workKey && annLoc.position == selectedLocator.position)
+                let matchesDirect = annLoc.position == selectedLocator.position
                 let matchesPreferred = selection.preferredSegmentRef.map { pref in
                     annLoc.position == .canonicalRef(pref) || annRef == pref
                 } ?? false
                 let matchesCanonical = (annRef == selection.canonicalRef)
-                let matchesWorkKey = (annLoc.backend == selectedLocator.backend && annLoc.workKey == selectedLocator.workKey)
-                hasMatchingLocator = matchesWorkKey && (matchesDirect || matchesPreferred || matchesCanonical)
+                hasMatchingLocator = matchesDirect || matchesPreferred || matchesCanonical
             } else {
                 hasMatchingLocator = false
             }
-            let isInsideSelectedUnit = annLoc.map {
-                $0.backend == selectedLocator.backend && $0.workKey == selectedLocator.workKey
-                    && contains($0, in: selection)
-            } ?? false
-            let isSameBookOrBackend = (annLoc?.backend == selectedLocator.backend && annLoc?.workKey == selectedLocator.workKey)
-                || (annLoc == nil && annotation.bkId == viewModel.currentBook?.id)
+            let isInsideSelectedUnit = annLoc.map { contains($0, in: selection) } ?? false
+            let isSameBookOrBackend = annLoc != nil || annotation.bkId == viewModel.currentBook?.id
             let overlapsSelectedRange = isSameBookOrBackend && (selectedRange.map {
                 NSIntersectionRange(annotation.range, $0).length > 0
                     || NSIntersectionRange(annotation.rangeDiacritics, $0).length > 0
