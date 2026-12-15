@@ -112,6 +112,13 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         try values.encode(value.collapsedSourceIDs.sorted(), forKey: .collapsedSourceIDs)
     }
 
+    /// Menu callbacks may outlive the book that presented them. A new
+    /// section of that work remains eligible, a different provider ID does not.
+    static func sameWork(_ lhs: TextLocator?, _ rhs: TextLocator?) -> Bool {
+        guard let lhs, let rhs else { return lhs == nil && rhs == nil }
+        return lhs.backend == rhs.backend && lhs.workKey.utf8.elementsEqual(rhs.workKey.utf8)
+    }
+
     func normalized(for work: TextLocator? = nil) -> Self {
         var value = self
         value.commentaryFontSize = commentaryFontSize.isFinite ? min(48, max(12, commentaryFontSize)) : 20
@@ -126,7 +133,7 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         value.leftGroupID = leftGroupID.flatMap { $0.isEmpty ? nil : $0 }
         value.collapsedSourceIDs = Set(collapsedSourceIDs.filter { !$0.isEmpty }.sorted().prefix(2048))
         if let work, let active = value.activeSourceLocator,
-           active.backend != work.backend || !active.workKey.utf8.elementsEqual(work.workKey.utf8) {
+           !Self.sameWork(active, work) {
             value.activeSourceLocator = nil
             value.entrySourceCharacterIndex = nil
         }

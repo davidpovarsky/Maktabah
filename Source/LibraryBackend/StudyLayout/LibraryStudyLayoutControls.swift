@@ -49,8 +49,7 @@ extension ReaderViewModel {
 
     func setStudyLayoutMode(_ mode: LibraryStudyLayoutMode, for work: TextLocator?) {
         let current = studyLayoutWorkIdentity
-        guard current?.backend == work?.backend,
-              current?.workKey == work?.workKey else { return }
+        guard LibraryStudyLayoutPreferences.sameWork(current, work) else { return }
         setStudyLayoutMode(mode)
     }
 }
@@ -93,8 +92,7 @@ struct LibraryStudyLayoutOptions: View {
         let work = viewModel.studyLayoutWorkIdentity
         return Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
             let current = viewModel.studyLayoutWorkIdentity
-            guard current?.backend == work?.backend,
-                  current?.workKey == work?.workKey else { return }
+            guard LibraryStudyLayoutPreferences.sameWork(current, work) else { return }
             var preferences = viewModel.studyLayoutPreferences
             preferences[keyPath: keyPath] = value
             viewModel.studyLayoutPreferences = preferences
@@ -139,8 +137,7 @@ struct LibraryStudyLayoutOptions: View {
                 if let work = viewModel.studyLayoutWorkIdentity {
                     Button(text("For This Book", "לספר הזה")) {
                         guard let current = viewModel.studyLayoutWorkIdentity,
-                              current.backend == work.backend,
-                              current.workKey == work.workKey else { return }
+                              LibraryStudyLayoutPreferences.sameWork(current, work) else { return }
                         let saved = LibraryStudyLayoutDefaults.shared.saveWork(viewModel.studyLayoutPreferences, work: work)
                         savedMessage = saved ? text("Defaults saved for this book.", "ברירות המחדל נשמרו לספר הזה.")
                             : text("Layout defaults could not be saved. Existing preferences were preserved.",
@@ -149,8 +146,7 @@ struct LibraryStudyLayoutOptions: View {
                     if let category = viewModel.currentBook?.catId {
                         Button(text("Layout and Size for This Category", "פריסה וגודל לקטגוריה הזאת")) {
                             guard let current = viewModel.studyLayoutWorkIdentity,
-                                  current.backend == work.backend,
-                                  current.workKey == work.workKey,
+                                  LibraryStudyLayoutPreferences.sameWork(current, work),
                                   viewModel.currentBook?.catId == category else { return }
                             let saved = LibraryStudyLayoutDefaults.shared.saveCategory(viewModel.studyLayoutPreferences,
                                 backend: work.backend, categoryID: category)
@@ -162,8 +158,7 @@ struct LibraryStudyLayoutOptions: View {
                 }
                 Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
                     let current = viewModel.studyLayoutWorkIdentity
-                    guard current?.backend == work?.backend,
-                          current?.workKey == work?.workKey else { return }
+                    guard LibraryStudyLayoutPreferences.sameWork(current, work) else { return }
                     let saved = LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
                     savedMessage = saved ? text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
                         : text("Layout defaults could not be saved. Existing preferences were preserved.",
@@ -174,8 +169,7 @@ struct LibraryStudyLayoutOptions: View {
 
             Button(text("Restore Saved Defaults", "שחזור ברירות המחדל השמורות")) {
                 let current = viewModel.studyLayoutWorkIdentity
-                guard current?.backend == work?.backend,
-                      current?.workKey == work?.workKey else { return }
+                guard LibraryStudyLayoutPreferences.sameWork(current, work) else { return }
                 viewModel.studyLayoutPreferences = LibraryStudyLayoutDefaults.shared.resolve(
                     work: viewModel.studyLayoutWorkIdentity, categoryID: viewModel.currentBook?.catId)
                 savedMessage = nil

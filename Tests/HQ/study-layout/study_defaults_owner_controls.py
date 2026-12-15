@@ -15,7 +15,7 @@ import subprocess
 import uuid
 
 CASES = (
-    "work_current", "work_latest_preferences", "work_same_work_new_section",
+    "work_equivalent_key", "category_equivalent_key", "work_current", "work_latest_preferences", "work_same_work_new_section",
     "work_same_work_new_category", "work_changed_work", "work_changed_backend",
     "work_missing_identity", "category_current", "category_latest_preferences",
     "category_same_work_new_section", "category_changed_work",

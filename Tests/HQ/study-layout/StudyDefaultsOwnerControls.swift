@@ -59,7 +59,7 @@ struct StudyDefaultsOwnerControls {
         }
         let name = CommandLine.arguments[1]
         let known: Set<String> = [
-            "work_current", "work_latest_preferences", "work_same_work_new_section",
+            "work_equivalent_key", "category_equivalent_key", "work_current", "work_latest_preferences", "work_same_work_new_section",
             "work_same_work_new_category", "work_changed_work", "work_changed_backend",
             "work_missing_identity", "category_current", "category_latest_preferences",
             "category_same_work_new_section", "category_changed_work",
@@ -75,7 +75,7 @@ struct StudyDefaultsOwnerControls {
         }
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = LibraryStudyLayoutDefaults.shared
-        let work = TextLocator(backend: .otzaria, workKey: "book:11", position: .legacyLine(12))
+        let work = TextLocator(backend: .otzaria, workKey: name.hasSuffix("_equivalent_key") ? "book:\u{E9}" : "book:11", position: .legacyLine(12))
         let category = 7
         let old = LibraryStudyLayoutPreferences(mode: .page, selectedGroupIDs: ["old/rashi"],
             commentaryFontSize: 18, columns: 1, sideFraction: 0.20)
@@ -106,6 +106,11 @@ struct StudyDefaultsOwnerControls {
         case "work_same_work_new_category":
             reader.currentBook = BookBoundary(catId: 8)
             allowed = true
+        case "work_equivalent_key", "category_equivalent_key":
+            reader.studyLayoutWorkIdentity = TextLocator(backend: work.backend,
+                workKey: "book:e\u{301}", position: work.position)
+            reader.studyLayoutPreferences = .init(mode: .integrated, commentaryFontSize: 41)
+            allowed = false
         case "work_changed_work", "category_changed_work":
             reader.studyLayoutWorkIdentity = TextLocator(backend: work.backend,
                 workKey: "book:22", position: .legacyLine(44))
