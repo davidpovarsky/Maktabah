@@ -34,7 +34,9 @@ final class LibraryStudyRepository {
         try Task.checkCancellation()
         let generation = await currentGeneration()
         let requestEpoch = epoch
-        let key = GraphKey(section: section.locator, anchors: section.segments.map(\.locator), sourceVersion: sourceVersion)
+        let key = GraphKey(section: LibraryStudyLocatorKey(section.locator),
+                           anchors: section.segments.map { LibraryStudyLocatorKey($0.locator) },
+                           sourceVersion: sourceVersion)
         if let cached = graphs.value(for: key) {
             try await validate(generation: generation, epoch: requestEpoch)
             return cached
@@ -42,7 +44,12 @@ final class LibraryStudyRepository {
         let loader = graphLoader
         let result = try await cancellable { try await loader(section) }
         try await validate(generation: generation, epoch: requestEpoch)
-        guard result.sectionLocator == section.locator else { throw LibraryBackendError.invalidResponse("Study graph belongs to another section") }
+        guard LibraryStudyLocatorKey(result.sectionLocator) == key.section else {
+            throw LibraryBackendError.invalidResponse("Study graph belongs to another section")
+        }
+        guard result.links.allSatisfy({ link in
+            link.sourceLocators.allSatisfy { LibraryStudyLocatorKey.sameWork($0, section.locator) }
+        }) else { throw LibraryBackendError.invalidResponse("Study graph contains an anchor from another work") }
         graphs.insert(result, for: key, cost: result.links.reduce(0) { $0 + $1.id.utf8.count
             + $1.sourceLocators.reduce(0) { $0 + $1.persistenceKey.utf8.count }
             + $1.targetLocators.reduce(0) { $0 + $1.persistenceKey.utf8.count }
@@ -52,9 +59,15 @@ final class LibraryStudyRepository {
 
     func text(for link: LibraryStudyLink, version: LibraryTextVersionSelection? = nil) async throws -> [LibraryTextSegment] {
         try Task.checkCancellation()
+        let source = link.source.locator
+        guard link.targetLocators.allSatisfy({ LibraryStudyLocatorKey.sameWork($0, source) }) else {
+            throw LibraryBackendError.invalidResponse("Linked target belongs to another work")
+        }
         let generation = await currentGeneration()
         let requestEpoch = epoch
-        let key = TextKey(targets: link.targetLocators, version: version)
+        let targets = link.targetLocators.map(LibraryStudyLocatorKey.init)
+        let key = TextKey(targets: targets, fallbackSource: targets.isEmpty ? LibraryStudyLocatorKey(source) : nil,
+                          version: version)
         if let cached = texts.value(for: key) {
             try await validate(generation: generation, epoch: requestEpoch)
             return cached
@@ -65,7 +78,7 @@ final class LibraryStudyRepository {
         let result = lease.value
         try await validate(generation: generation, epoch: requestEpoch)
         guard !result.isEmpty else { throw LibraryBackendError.invalidResponse("Linked text has no matching segments") }
-        guard result.allSatisfy({ $0.locator.backend == link.source.locator.backend && $0.locator.workKey == link.source.locator.workKey }) else {
+        guard result.allSatisfy({ LibraryStudyLocatorKey.sameWork($0.locator, source) }) else {
             throw LibraryBackendError.invalidResponse("Linked text changed source identity")
         }
         texts.insert(result, for: key, cost: result.reduce(0) {
@@ -97,11 +110,15 @@ final class LibraryStudyRepository {
     }
 
     private struct GraphKey: Hashable {
-        let section: TextLocator
-        let anchors: [TextLocator]
+        let section: LibraryStudyLocatorKey
+        let anchors: [LibraryStudyLocatorKey]
         let sourceVersion: LibraryTextVersionSelection?
     }
-    private struct TextKey: Hashable, Sendable { let targets: [TextLocator]; let version: LibraryTextVersionSelection? }
+    private struct TextKey: Hashable, Sendable {
+        let targets: [LibraryStudyLocatorKey]
+        let fallbackSource: LibraryStudyLocatorKey?
+        let version: LibraryTextVersionSelection?
+    }
 }
 
 /// Coalesces visible-row loads within this reader, while keeping independent
