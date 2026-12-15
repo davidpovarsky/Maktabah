@@ -102,7 +102,7 @@ CHECKS = r'''
 import Foundation
 
 @main struct Main {
-    @MainActor static func main() async {
+    @MainActor static func main() async throws {
         let checks = Checks()
         let first = "sefaria|R\u{e9}sum\u{e9}"
         let second = "sefaria|Re\u{301}sume\u{301}"
@@ -190,6 +190,55 @@ import Foundation
         swapped.begin()
         swapped.links = [b]
         checks.check(!swapped.isCurrent, "group change retires the old linked-text publication")
+
+        let nextLocator = TextLocator(backend: checks.locator.backend, workKey: checks.locator.workKey,
+                                      position: .legacyLine(2))
+        let partialReader = checks.makeReader("def", locator: nextLocator)
+        let partial = LibraryStudyLayoutController()
+        let third = link(other, "Commentary 3")
+        let extra = link(related, "A Related Text", commentary: false)
+        partial.repository.graphLinks = [a, third, extra]
+        partialReader.studyLayoutPreferences = .init(mode: .integrated, selectedGroupIDs: [first, second, other],
+                                                     rightGroupID: second)
+        await partial.load(partialReader)
+        let partialHost = Host(partial, partialReader)
+        checks.check(keys(partial.selectedGroupIDs(partialReader.studyLayoutPreferences)) == keys([first, other]),
+                     "the current section omits the saved commentary unavailable here")
+        partialHost.move(other, by: -1)
+        checks.check(keys(partial.selectedGroupIDs(partialReader.studyLayoutPreferences)) == keys([other, first]),
+                     "move earlier reorders the two visible choices")
+        checks.check(keys(partialReader.studyLayoutPreferences.selectedGroupIDs ?? []) == keys([other, second, first]),
+                     "reorder keeps the unavailable commentary in its saved slot")
+
+        let saved = try JSONEncoder().encode(partialReader.studyLayoutPreferences)
+        let reopenedReader = checks.makeReader("abc")
+        reopenedReader.studyLayoutPreferences = try JSONDecoder().decode(LibraryStudyLayoutPreferences.self, from: saved)
+        let reopened = LibraryStudyLayoutController()
+        reopened.repository.graphLinks = [a, b, third, extra]
+        await reopened.load(reopenedReader)
+        checks.check(keys(reopened.selectedGroupIDs(reopenedReader.studyLayoutPreferences)) == keys([other, second, first]),
+                     "reopening a section restores the saved commentary and reordered neighbors")
+        checks.check(keys(Pane(.right, reopened, reopenedReader).shown) == keys([second]),
+                     "the unavailable saved pane choice reappears in a section with that commentary")
+
+        partialReader.studyLayoutPreferences.selectedGroupIDs = [first, second, other]
+        let extraGroup = partial.groups.first { $0.id == related }!
+        partialHost.toggle(extraGroup).wrappedValue = true
+        checks.check(keys(partialReader.studyLayoutPreferences.selectedGroupIDs ?? []) == keys([first, second, other, related]),
+                     "enabling a visible commentary keeps unavailable saved choices")
+        partialReader.studyLayoutPreferences.selectedGroupIDs = [first, second, other]
+        partialHost.toggle(firstGroup).wrappedValue = false
+        checks.check(keys(partialReader.studyLayoutPreferences.selectedGroupIDs ?? []) == keys([second, other]),
+                     "disabling a visible commentary preserves its unavailable byte-distinct sibling")
+        partialReader.studyLayoutPreferences.selectedGroupIDs = [second, first, other]
+        partialHost.move(first, by: -1)
+        checks.check(keys(partialReader.studyLayoutPreferences.selectedGroupIDs ?? []) == keys([second, first, other]),
+                     "a disabled move at the visible boundary cannot swap with a hidden choice")
+        partialReader.studyLayoutPreferences.selectedGroupIDs = nil
+        partialHost.move(other, by: -1)
+        checks.check(keys(partialReader.studyLayoutPreferences.selectedGroupIDs ?? []) == keys([other, first]),
+                     "reordering automatic defaults persists an explicit selection in that order")
+
         print("RESULT passed=\(checks.passed) failed=\(checks.failed)")
         if checks.failed > 0 { exit(1) }
     }
@@ -198,14 +247,15 @@ import Foundation
 
 
 def make_fixture():
-    return (controller_fixture.FIXTURE
-            .replace("struct LibraryStudyLayoutPreferences {", """enum StudyMode { case book, study }
+    fixture = controller_fixture.FIXTURE
+    preferences = declaration(fixture, "struct LibraryStudyLayoutPreferences {")
+    return (fixture
+            .replace(preferences, """
 typealias LibraryReaderTextMode = ReaderTextMode
 typealias LibraryTextSegment = Segment
-struct LibraryStudyLayoutPreferences {
-    var mode: StudyMode = .study
-    var leftGroupID: String?
-    var rightGroupID: String?""")
+""")
+            .replace("var studyLayoutPreferences = LibraryStudyLayoutPreferences()",
+                     "var studyLayoutPreferences = LibraryStudyLayoutPreferences(mode: .integrated)")
             .replace("    var currentLocator:", "    var studyLayoutAvailable = true\n    var currentLocator:")
             .replace("    let groupID:", "    let id: String\n    let groupID:")
             .replace("    var graphCalls = 0", "    var graphCalls = 0\n    var graphLinks: [LibraryStudyLink] = []")
@@ -262,13 +312,15 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     paths = [STUDY / name for name in ("LibraryStudyLayoutController.swift", "LibraryStudyReaderHost.swift",
-              "LibraryStudyCommentaryPane.swift", "LibraryStudyLinkedTexts.swift")] + [IDENTITY]
+              "LibraryStudyCommentaryPane.swift", "LibraryStudyLinkedTexts.swift",
+              "LibraryStudyLayoutPreferences.swift")] + [IDENTITY]
     inputs = {path: (args.root / path).read_bytes() for path in paths}
-    controller, host, pane, linked, _ = [inputs[path].decode("utf-8") for path in paths]
+    controller, host, pane, linked, preferences, _ = [inputs[path].decode("utf-8") for path in paths]
     assert controller.startswith("#if os(iOS)\n") and controller.endswith("#endif\n")
     contents = {
         "Controller.swift": controller.removeprefix("#if os(iOS)\n").removesuffix("#endif\n"),
         "SourceTextIdentity.swift": inputs[IDENTITY].decode("utf-8"),
+        "LibraryStudyLayoutPreferences.swift": preferences,
         "Fixture.swift": make_fixture(),
         "Boundaries.swift": make_boundaries(host, pane, linked),
         "Checks.swift": controller_fixture.CHECKS.split("@main struct Main", 1)[0] + CHECKS,

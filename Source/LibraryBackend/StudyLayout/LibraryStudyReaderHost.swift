@@ -159,7 +159,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
                         guard isCurrent(sourceKey: sourceKey),
                               model.groups.contains(where: { $0.byteID == group.byteID }) else { return }
                         var next = preferences
-                        var ids = selected.filter { !$0.utf8.elementsEqual(group.id.utf8) }
+                        var ids = (next.selectedGroupIDs ?? selected).filter { !$0.utf8.elementsEqual(group.id.utf8) }
                         if enabled { ids.append(group.id) }
                         next.selectedGroupIDs = ids
                         viewModel.studyLayoutPreferences = next
@@ -218,11 +218,19 @@ struct LibraryStudyReaderHost<Original: View>: View {
     private func reload() { model.retry(); retry += 1 }
     private func moveGroup(_ id: String, by delta: Int, sourceKey: String) {
         guard isCurrent(sourceKey: sourceKey) else { return }
-        var groups = selected
-        guard let index = groups.firstIndex(where: { $0.utf8.elementsEqual(id.utf8) }),
-              groups.indices.contains(index + delta) else { return }
-        groups.swapAt(index, index + delta)
-        var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
+        let visible = selected
+        guard let index = visible.firstIndex(where: { $0.utf8.elementsEqual(id.utf8) }),
+              visible.indices.contains(index + delta) else { return }
+        let neighbor = visible[index + delta]
+        var next = preferences
+        // Reorder the visible pair in storage. A commentary unavailable in
+        // this section remains selected at its saved position.
+        var groups = next.selectedGroupIDs ?? visible
+        guard let from = groups.firstIndex(where: { $0.utf8.elementsEqual(id.utf8) }),
+              let to = groups.firstIndex(where: { $0.utf8.elementsEqual(neighbor.utf8) }) else { return }
+        groups.swapAt(from, to)
+        next.selectedGroupIDs = groups
+        viewModel.studyLayoutPreferences = next
     }
     /// Retained controls belong to the same task identity as their source.
     /// Retry changes that identity even when the canonical reader source is equal.
