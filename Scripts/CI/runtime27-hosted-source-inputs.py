@@ -21,6 +21,7 @@ from runtime27_hosted_inputs import (
     BUNDLE, TARGET, MENU_CASES, MENU_COMMENTARY_CASE, ORACLE_CASE, V40_RELEASE, V40_DATABASE_SHA256,
     digest, immutable_app_inputs, original_menu_commentary_input, projected_test_run, require,
 )
+import runtime27_hosted_communication_products as communication_products
 import runtime27_interruption
 import runtime27_release_handoff as handoff
 from study_layout_source_contract import evidence, original_pack, provider_objects
@@ -621,6 +622,11 @@ class Producer:
         if self.shared_settings_cases and not self.include_shared_settings:
             self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)
             return
+        communication_out = OUT / "communication-runtime-products"
+        communication_receipt = communication_products.retain_original_products(
+            ROOT, communication_out, build, context["checkout_sha"])
+        if communication_receipt is not None:
+            self.report["communication_runtime_retained"] = evidence(communication_out / "retained.json")
         if debug is None:
             with executable.open("rb") as original, original_launcher.open("xb") as retained:
                 shutil.copyfileobj(original, retained)
@@ -647,6 +653,9 @@ class Producer:
             *react_arguments], "build-real-hosted-tests", 2400)
         require(immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
                 "Hosted compilation changed original app executable/resources or the UI test-run file")
+        if communication_receipt is not None:
+            self.report["communication_runtime_restored"] = communication_products.restore_original_products(
+                ROOT, communication_out, communication_receipt)
         if debug is None:
             plugin = APP / "PlugIns" / (TARGET + ".xctest")
             self.run(["codesign", "--verify", "--strict", str(plugin)], "verify-hosted-test-signature", 120)
