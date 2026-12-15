@@ -80,7 +80,8 @@ def main():
                        "    func recoverTrustedManagedIndex(", "    private func canSeedBuildingIndex("]
     if "    func trustedManagedReadManifest(" in manager:
         manager_methods.append("    func trustedManagedReadManifest(")
-    for marker in ("    func validateCurrentIndexSource(", "    private func readValidationMetadata("):
+    for marker in ("    func validateCurrentIndexSource(", "    private func readValidationMetadata(",
+                   "    private func recoverTrustedManagedIndexUnderDatabaseLock("):
         if marker in manager:
             manager_methods.append(marker)
     source = "import Foundation\nfinal class OtzariaSearchIndexManager: @unchecked Sendable {\n"

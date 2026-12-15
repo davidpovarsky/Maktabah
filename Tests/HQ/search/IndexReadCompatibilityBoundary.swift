@@ -47,6 +47,7 @@ struct OtzariaDatabaseStorage {
     init() throws {}
 }
 enum ITorahStorageLock {
+    struct AcquisitionError: Error {}
     static func withLock<T>(name: String, _ body: () throws -> T) rethrows -> T { try body() }
 }
 enum OtzariaIndexFileLogger {

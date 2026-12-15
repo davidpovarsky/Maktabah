@@ -94,7 +94,10 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
     }
 
     func storedIdentity(indexURL: URL) -> OtzariaIndexBuildIdentity? {
-        decode(OtzariaIndexBuildIdentity.self, at: identityURL(indexURL: indexURL))
+        // Recovery and ordinary reads must agree on whether identity metadata
+        // is usable. A decodable file can still exceed the metadata read limit.
+        guard let data = try? readValidationMetadata(at: identityURL(indexURL: indexURL)) else { return nil }
+        return try? JSONDecoder().decode(OtzariaIndexBuildIdentity.self, from: data)
     }
 
     func writeIdentity(_ identity: OtzariaIndexBuildIdentity, indexURL: URL) throws {
@@ -250,8 +253,7 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
         guard FileManager.default.fileExists(atPath: finalURL.path) else {
             throw OtzariaSearchError.invalidEngineResponse("תיקיית אינדקס אוצריא אינה קיימת.")
         }
-        guard let identityData = try? readValidationMetadata(at: identityURL(indexURL: finalURL)),
-              let identity = try? JSONDecoder().decode(OtzariaIndexBuildIdentity.self, from: identityData) else {
+        guard let identity = storedIdentity(indexURL: finalURL) else {
             throw OtzariaSearchError.invalidEngineResponse("קובץ הזהות המשני של האינדקס חסר או אינו קריא; נתוני הספרים לא השתנו.")
         }
         let currentDatabase = try currentFingerprint(databasePath: databasePath)

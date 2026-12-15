@@ -365,6 +365,53 @@ import Foundation
             _ = try manager.recoverTrustedManagedIndex(databasePath: path)
             try assertProducer(final, artifact: artifact, path: path)
         }
+        for trustedCount in [true, false] {
+            await run("oversized_secondary_identity_\(trustedCount ? "recovers" : "preserved_when_count_differs")") {
+                let (artifact, path) = try reset("readiness-oversized-\(trustedCount)")
+                let final = try trustedIndex(artifact, path: path)
+                let original = try finalSnapshot(final)
+                let identityURL = manager.identityURL(indexURL: final)
+                let canonical = try Data(contentsOf: identityURL)
+                let padded = canonical + Data(repeating: 0x20, count: 1_048_577 - canonical.count)
+                try padded.write(to: identityURL, options: .atomic)
+                let before = try finalSnapshot(final)
+                FixtureWorld.writes = 0
+                try require(rejects { _ = try manager.validateCurrentIndexSource(databasePath: path) },
+                    "ordinary reads accepted a secondary identity over the limit")
+                try require(try finalSnapshot(final) == before && FixtureWorld.writes == 0,
+                    "read-only admission rewrote the secondary identity")
+
+                if trustedCount {
+                    let count = try manager.validateCurrentIndex(databasePath: path)
+                    try require(count == artifact.manifest.lexicalArtifact.documentCount, "wrong ready document count")
+                    try require(try finalSnapshot(final) == original && FixtureWorld.writes == 1,
+                        "trusted recovery must replace only the oversized identity")
+                    try require(try manager.validateCurrentIndex(databasePath: path) == count && FixtureWorld.writes == 1,
+                        "fresh readiness rewrote the repaired identity")
+                } else {
+                    FixtureWorld.count += 1
+                    try require(rejects { _ = try manager.validateCurrentIndex(databasePath: path) },
+                        "wrong engine count was admitted")
+                    try require(try finalSnapshot(final) == before && FixtureWorld.writes == 0,
+                        "recovery changed metadata without a trusted count")
+                }
+                try require(FixtureWorld.opens == FixtureWorld.closes, "managed readiness leaked an engine")
+            }
+        }
+        await run("secondary_identity_at_limit_remains_eligible_without_rewrite") {
+            let (artifact, path) = try reset("readiness-identity-at-limit")
+            let final = try trustedIndex(artifact, path: path)
+            let identityURL = manager.identityURL(indexURL: final)
+            let canonical = try Data(contentsOf: identityURL)
+            try (canonical + Data(repeating: 0x20, count: 1_048_576 - canonical.count))
+                .write(to: identityURL, options: .atomic)
+            let before = try finalSnapshot(final)
+            FixtureWorld.writes = 0
+            try require(try manager.validateCurrentIndex(databasePath: path) == artifact.manifest.lexicalArtifact.documentCount,
+                "readiness rejected metadata at the admitted byte limit")
+            try require(try finalSnapshot(final) == before && FixtureWorld.writes == 0,
+                "readiness rewrote accepted metadata")
+        }
         for failure in ["unqualified_consumer_revision", "incompatible_engine", "wrong_count", "count_error", "wrong_resource", "wrong_source", "wrong_profile"] {
             await run("recovery_\(failure)_preserves_existing_index") {
                 var (artifact, path) = try reset("recover-" + failure)
