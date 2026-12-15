@@ -11,9 +11,11 @@ struct LibraryTextSectionWindow: Sendable {
     static func make(section: LibraryTextSection, focus: TextLocator,
                      maximumSegments: Int) throws -> LibraryTextSectionWindow {
         guard (1...100).contains(maximumSegments) else { throw LibraryBackendError.invalidResponse("Invalid maximum segment count.") }
+        // Work keys are opaque source identities, even when Unicode spellings compare equal.
+        // Keep the original canonical-reference matching below for Sefaria positions.
         guard !section.segments.isEmpty, section.locator.backend == focus.backend,
-              section.locator.workKey == focus.workKey,
-              section.segments.allSatisfy({ $0.locator.backend == focus.backend && $0.locator.workKey == focus.workKey }) else {
+              section.locator.workKey.utf8.elementsEqual(focus.workKey.utf8),
+              section.segments.allSatisfy({ $0.locator.backend == focus.backend && $0.locator.workKey.utf8.elementsEqual(focus.workKey.utf8) }) else {
             throw LibraryBackendError.invalidLocator
         }
         let start: Int
