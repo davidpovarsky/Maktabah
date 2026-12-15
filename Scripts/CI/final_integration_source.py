@@ -17,6 +17,7 @@ INPUTS = "Scripts/CI/hq-stage2-focused-apple.inputs.json"
 ADDITIONS = "Scripts/CI/hq-stage2-otzaria-test-additions.json"
 PROJECT = "Maktabah.xcodeproj/project.pbxproj"
 LOCK = "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+COMMUNICATION_VENDOR_MODULE = "Scripts/CI/reviewed_communication_vendor.py"
 BINDING_FIELDS = {"application_source_sha", "application_trees", "hanlin_gitlink",
                   "otzaria_test_additions_sha256", "final_product_source"}
 VENDOR_REVIEW_SOURCE = "24cd9291dbc87d799c22a41f0bc73a82c6415bfa"
@@ -129,6 +130,31 @@ def selected15_overlay_module():
 
 def current_native15_module():
     return runpy.run_path(str(Path(__file__).with_name("reviewed_current_native15_vendor.py")))
+
+
+def communication_vendor_module(root=None):
+    root = Path(root).resolve(strict=True) if root is not None else Path(__file__).resolve().parents[2]
+    path = root / COMMUNICATION_VENDOR_MODULE
+    raw = committed_bytes(root, COMMUNICATION_VENDOR_MODULE)
+    namespace = {"__name__": "otzaria_reviewed_communication_vendor", "__file__": str(path)}
+    exec(compile(raw, str(path), "exec"), namespace)
+    return namespace
+
+
+def communication_vendor_admission(root, source, gate):
+    head = gate["text"](root, "rev-parse", "HEAD")
+    path = "Vendor/iTorahCommunicationKit"
+    checkout = Path(root) / path
+    if not (checkout.exists() or checkout.is_symlink()
+            or any(gate["git"](root, "ls-tree", revision, "--", path) for revision in (source, head))):
+        return None
+    return communication_vendor_module(root)["Admission"](root, source, head, gate)
+
+
+def native15_predecessor_review(review):
+    if "communication_vendor_transition" in review:
+        return communication_vendor_module()["predecessor_observation"](review, globals())
+    return review
 
 
 def application_review_selection(root, reference):
@@ -264,6 +290,11 @@ def verify_reviewed_vendor(root, source, reference, *, prepared_host=None):
     current = current_native15_module()
     if current["required"](root, source, globals()) or reference == current["REFERENCE"]:
         gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
+        communication = communication_vendor_admission(root, source, gate)
+        if communication is not None:
+            previous = current["verify_vendor"](
+                root, source, reference, communication.gate, composed, system, successor, selected, overlay)
+            return communication.report(previous)
         return current["verify_vendor"](root, source, reference, gate, composed, system, successor, selected, overlay)
     if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
         gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
@@ -357,7 +388,8 @@ def verify_reviewed_build_inputs(before, after, review):
     overlay = selected15_overlay_module()
     current = current_native15_module()
     if review.get("manifest") == current["REVIEW_PATH"]:
-        return current["verify_build_inputs"](before, after, review, globals(), system, selected)
+        return current["verify_build_inputs"](before, after, native15_predecessor_review(review),
+                                              globals(), system, selected)
     if review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["verify_build_inputs"](before, after, review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
@@ -428,7 +460,7 @@ def reviewed_vendor_source_plan(root, config, *, prepared_report=None):
     overlay = selected15_overlay_module()
     current = current_native15_module()
     if review["manifest"] == current["REVIEW_PATH"]:
-        additional = current["additional_consumer_paths"](review, globals(), system)
+        additional = current["additional_consumer_paths"](native15_predecessor_review(review), globals(), system)
     elif review["manifest"] == overlay["REVIEW_PATH"]:
         additional = overlay["additional_consumer_paths"](review, globals(), system, selected)
     elif review["manifest"] == selected["REVIEW_PATH"]:
@@ -854,7 +886,7 @@ def reviewed_vendor_consumer_paths(review):
     overlay = selected15_overlay_module()
     current = current_native15_module()
     if review.get("manifest") == current["REVIEW_PATH"]:
-        return current["consumer_paths"](review, globals(), system)
+        return current["consumer_paths"](native15_predecessor_review(review), globals(), system)
     if review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["consumer_paths"](review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
@@ -1218,6 +1250,13 @@ def application_vendor_transition(root, source, reference):
     overlay = selected15_overlay_module()
     current = current_native15_module()
     if current["required"](root, source, globals()) or reference == current["REFERENCE"]:
+        communication = communication_vendor_admission(root, source, globals())
+        if communication is not None:
+            original = current["application_transition"](
+                root, source, reference, communication.gate, composed, successor, selected)
+            communication.verify_unchanged()
+            return dict(original, profile_input_paths=[
+                *original["profile_input_paths"], COMMUNICATION_VENDOR_MODULE])
         return current["application_transition"](root, source, reference, globals(), composed, successor, selected)
     if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
         return overlay["application_transition"](root, source, reference, globals(), composed, successor, selected)
@@ -1236,6 +1275,14 @@ def verify_application_vendor_host_status(root, previous_review):
     overlay = selected15_overlay_module()
     current = current_native15_module()
     if previous_review.get("manifest") == current["REVIEW_PATH"]:
+        communication = communication_vendor_admission(root, previous_review["application_source_sha"], globals())
+        if communication is not None:
+            previous = communication.recheck(previous_review)
+            status = current["verify_host_status"](root, previous, communication.gate, composed, selected)
+            communication.verify_unchanged()
+            return status
+        require("communication_vendor_transition" not in previous_review,
+                "The previously admitted Communication Kit is missing")
         return current["verify_host_status"](root, previous_review, globals(), composed, selected)
     if previous_review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["verify_host_status"](root, previous_review, globals(), composed, successor, selected)
