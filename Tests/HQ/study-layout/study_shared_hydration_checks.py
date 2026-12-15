@@ -4,7 +4,7 @@ import argparse,datetime,hashlib,json,os,pathlib,subprocess,time
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 HERE=pathlib.Path(__file__).resolve().parent
 PRODUCTION=["Source/LibraryBackend/LibraryBackendModels.swift","Source/LibraryBackend/LibraryBackendProtocols.swift","Source/Sefaria/Domain/SefariaModels.swift","Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift","Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift"]
-CASES=["same_target_coalesces","different_links_share_target","version_backend_isolation","cancel_one_waiter","cancel_all_retry","resource_change_rejects","explicit_invalidation_rejects","shared_failure_retry","bounded_distinct_targets","queued_cancel_never_loads","noncooperative_cancel_keeps_slots","cancelled_before_entry"]
+CASES=["exact_work_identity","same_target_coalesces","different_links_share_target","version_backend_isolation","cancel_one_waiter","cancel_all_retry","resource_change_rejects","explicit_invalidation_rejects","shared_failure_retry","bounded_distinct_targets","queued_cancel_never_loads","noncooperative_cancel_keeps_slots","cancelled_before_entry"]
 TEXT_REGRESSIONS=["text_cold_cancel_validation","text_cached_cancel_validation","text_cold_valid_validation","text_cached_valid_validation","text_cold_resource_replaced","text_cached_invalidated","text_cancelled_before_entry"]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def git(*args):return subprocess.check_output(["git","-C",str(ROOT),*args],env=dict(os.environ,GIT_OPTIONAL_LOCKS="0"))

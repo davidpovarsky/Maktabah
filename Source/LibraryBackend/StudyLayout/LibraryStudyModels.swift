@@ -1,5 +1,22 @@
 import Foundation
 
+/// Study lookup keys keep provider work identity independent of Swift Unicode equivalence.
+struct LibraryStudyLocatorKey: Hashable, Sendable {
+    private let backend: BackendID
+    private let workKey: Data
+    private let position: TextPosition
+
+    init(_ locator: TextLocator) {
+        backend = locator.backend
+        workKey = Data(locator.workKey.utf8)
+        position = locator.position
+    }
+
+    static func sameWork(_ lhs: TextLocator, _ rhs: TextLocator) -> Bool {
+        lhs.backend == rhs.backend && lhs.workKey.utf8.elementsEqual(rhs.workKey.utf8)
+    }
+}
+
 /// One provider-authored relationship. Source and target locators keep their
 /// original backend/work identity; presentation never reconstructs them from titles.
 struct LibraryStudyLink: Identifiable, Hashable, Sendable {
@@ -9,6 +26,7 @@ struct LibraryStudyLink: Identifiable, Hashable, Sendable {
     let source: LibraryRelatedSource
 
     var groupID: String { "\(source.locator.backend.rawValue)|\(source.locator.workKey)" }
+    fileprivate var groupKey: Data { Data(groupID.utf8) }
 
     var isCommentary: Bool {
         let category = source.category.lowercased()
@@ -28,13 +46,19 @@ struct LibraryStudyGraph: Hashable, Sendable {
     /// Reorder selected works without changing the provider's order inside a
     /// work. Relationship IDs are opaque identities, not textual positions.
     func orderedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
-        let selected = Set(groups)
-        var byGroup: [String: [LibraryStudyLink]] = [:]
-        for link in links where selected.contains(link.groupID) && link.sourceLocators.contains(locator) {
-            byGroup[link.groupID, default: []].append(link)
+        guard LibraryStudyLocatorKey.sameWork(locator, sectionLocator) else { return [] }
+        let groupKeys = groups.map { Data($0.utf8) }
+        let selected = Set(groupKeys)
+        var byGroup: [Data: [LibraryStudyLink]] = [:]
+        for link in links {
+            let group = link.groupKey
+            guard selected.contains(group), link.sourceLocators.contains(where: {
+                $0.position == locator.position && LibraryStudyLocatorKey.sameWork($0, locator)
+            }) else { continue }
+            byGroup[group, default: []].append(link)
         }
-        var emitted = Set<String>()
-        return groups.flatMap { group -> [LibraryStudyLink] in
+        var emitted = Set<Data>()
+        return groupKeys.flatMap { group -> [LibraryStudyLink] in
             guard emitted.insert(group).inserted else { return [] }
             return byGroup[group] ?? []
         }
@@ -48,37 +72,40 @@ struct LibraryStudyGraph: Hashable, Sendable {
 struct LibraryStudyPresentationIndex: Sendable {
     private let links: [LibraryStudyLink]
     private let sourceLocators: [TextLocator]
-    private let sourcePositions: [TextLocator: Int]
-    private let displayedLinkIndices: [TextLocator: [String: [Int]]]
-    private let firstCoveringRows: [TextLocator: [String: Int]]
-    private let rowsByGroup: [String: [Int]]
+    private let sourcePositions: [LibraryStudyLocatorKey: Int]
+    private let displayedLinkIndices: [LibraryStudyLocatorKey: [Data: [Int]]]
+    private let firstCoveringRows: [LibraryStudyLocatorKey: [Data: Int]]
+    private let rowsByGroup: [Data: [Int]]
 
     init(graph: LibraryStudyGraph, sourceLocators: [TextLocator]) {
         self.links = graph.links
         self.sourceLocators = sourceLocators
-        var positions: [TextLocator: Int] = [:]
-        for (offset, locator) in sourceLocators.enumerated() where positions[locator] == nil {
-            positions[locator] = offset
+        let sourceKeys = sourceLocators.map(LibraryStudyLocatorKey.init)
+        var positions: [LibraryStudyLocatorKey: Int] = [:]
+        for (offset, key) in sourceKeys.enumerated() where positions[key] == nil {
+            guard LibraryStudyLocatorKey.sameWork(sourceLocators[offset], graph.sectionLocator) else { continue }
+            positions[key] = offset
         }
 
-        var displayed: [TextLocator: [String: [Int]]] = [:]
-        var covering: [TextLocator: [String: Int]] = [:]
+        var displayed: [LibraryStudyLocatorKey: [Data: [Int]]] = [:]
+        var covering: [LibraryStudyLocatorKey: [Data: Int]] = [:]
         for (offset, link) in graph.links.enumerated() {
-            guard let first = link.sourceLocators.compactMap({ positions[$0] }).min() else { continue }
-            let displayLocator = sourceLocators[first]
-            let group = link.groupID
-            displayed[displayLocator, default: [:]][group, default: []].append(offset)
-            for anchor in link.sourceLocators where positions[anchor] != nil {
+            let anchors = link.sourceLocators.map(LibraryStudyLocatorKey.init)
+            guard let first = anchors.compactMap({ positions[$0] }).min() else { continue }
+            let displayKey = sourceKeys[first]
+            let group = link.groupKey
+            displayed[displayKey, default: [:]][group, default: []].append(offset)
+            for anchor in anchors where positions[anchor] != nil {
                 if let previous = covering[anchor]?[group], previous <= first { continue }
                 covering[anchor, default: [:]][group] = first
             }
         }
 
-        var rows: [String: [Int]] = [:]
+        var rows: [Data: [Int]] = [:]
         // Keep repeated visible locators too: the original fallback selects the
         // last displayed row before the first occurrence of the active locator.
-        for (offset, locator) in sourceLocators.enumerated() {
-            guard let groups = displayed[locator] else { continue }
+        for (offset, key) in sourceKeys.enumerated() {
+            guard let groups = displayed[key] else { continue }
             for group in groups.keys { rows[group, default: []].append(offset) }
         }
         sourcePositions = positions
@@ -88,30 +115,35 @@ struct LibraryStudyPresentationIndex: Sendable {
     }
 
     func displayedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
-        guard let row = displayedLinkIndices[locator] else { return [] }
-        var emitted = Set<String>()
+        guard let row = displayedLinkIndices[LibraryStudyLocatorKey(locator)] else { return [] }
+        var emitted = Set<Data>()
         return groups.flatMap { group -> [LibraryStudyLink] in
-            guard emitted.insert(group).inserted else { return [] }
-            return (row[group] ?? []).map { links[$0] }
+            let key = Data(group.utf8)
+            guard emitted.insert(key).inserted else { return [] }
+            return (row[key] ?? []).map { links[$0] }
         }
     }
 
     func hasDisplayedLinks(for locator: TextLocator, groups: [String]) -> Bool {
-        guard let row = displayedLinkIndices[locator] else { return false }
-        return groups.contains { row[$0]?.isEmpty == false }
+        guard let row = displayedLinkIndices[LibraryStudyLocatorKey(locator)] else { return false }
+        return groups.contains { row[Data($0.utf8)]?.isEmpty == false }
     }
 
     func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
-        guard let locator, let position = sourcePositions[locator] else { return nil }
+        guard let locator else { return nil }
+        let sourceKey = LibraryStudyLocatorKey(locator)
+        guard let position = sourcePositions[sourceKey] else { return nil }
         var covering: Int?
         var preceding: Int?
         var first: Int?
-        var visited = Set<String>()
-        for group in groups where visited.insert(group).inserted {
-            if let row = firstCoveringRows[locator]?[group] {
+        var visited = Set<Data>()
+        for group in groups {
+            let key = Data(group.utf8)
+            guard visited.insert(key).inserted else { continue }
+            if let row = firstCoveringRows[sourceKey]?[key] {
                 covering = min(covering ?? row, row)
             }
-            guard let rows = rowsByGroup[group], let firstRow = rows.first else { continue }
+            guard let rows = rowsByGroup[key], let firstRow = rows.first else { continue }
             first = min(first ?? firstRow, firstRow)
             var lower = 0
             var upper = rows.count
@@ -206,10 +238,9 @@ enum LibraryStudyGraphMapper {
     static func graph(for section: LibraryTextSection, sources: [LibraryRelatedSource]) -> LibraryStudyGraph {
         var links: [LibraryStudyLink] = []
         var unanchored: [LibraryRelatedSource] = []
-        var seen = Set<String>()
+        var seen: [Data: Set<String>] = [:]
         let candidates: [(offset: Int, reference: String)] = section.segments.enumerated().compactMap { offset, segment in
-            guard segment.locator.backend == section.locator.backend,
-                  segment.locator.workKey == section.locator.workKey,
+            guard LibraryStudyLocatorKey.sameWork(segment.locator, section.locator),
                   case .canonicalRef(let ref) = segment.locator.position else { return nil }
             return (offset, ref)
         }
@@ -217,8 +248,9 @@ enum LibraryStudyGraphMapper {
         // Resolve each exact reference once within this graph, using the original
         // coverage rule. Offsets preserve source order and repeated locators.
         var offsetsByReference: [String: [Int]] = [:]
-        for source in sources where seen.insert(source.id).inserted {
-            guard source.locator.backend == section.locator.backend else { continue }
+        for source in sources {
+            guard source.locator.backend == section.locator.backend,
+                  seen[Data(source.locator.workKey.utf8), default: []].insert(source.id).inserted else { continue }
             var matchedOffsets = Set<Int>()
             for reference in source.anchorRefs {
                 let offsets: [Int]
@@ -241,10 +273,12 @@ enum LibraryStudyGraphMapper {
     }
 
     static func targetSegments(in section: LibraryTextSection, for link: LibraryStudyLink) -> [LibraryTextSegment] {
-        section.segments.filter { segment in
-            link.targetLocators.contains { target in
-                guard target.backend == segment.locator.backend, target.workKey == segment.locator.workKey else { return false }
-                if target == segment.locator { return true }
+        guard LibraryStudyLocatorKey.sameWork(section.locator, link.source.locator) else { return [] }
+        let targets = link.targetLocators.filter { LibraryStudyLocatorKey.sameWork($0, section.locator) }
+        return section.segments.filter { segment in
+            guard LibraryStudyLocatorKey.sameWork(segment.locator, section.locator) else { return false }
+            return targets.contains { target in
+                if target.position == segment.locator.position { return true }
                 guard case .canonicalRef(let ref) = target.position,
                       case .canonicalRef(let segmentRef) = segment.locator.position else { return false }
                 return LibraryStudyReferenceCoverage.contains(ref, segment: segmentRef)
