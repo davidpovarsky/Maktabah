@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "0120841c76b532d40638a94dd9682f33cc72eb6d",
+  "application_source_sha": "9db55d0c5cd2ccaaa612d396dfa86df996de09fd",
   "application_trees": {
     "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
     "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
-    "Source": "4e966477728ef68d87b5968b3a71f0f0065622b3",
+    "Source": "94f277c5e3cfc89945d290af59d4830f327f0bdf",
     "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
   },
   "catalog_compiled_sources": [
@@ -397,7 +397,7 @@
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
-    ".gitignore": "a4864d1db70ec21d2edb68fe007cceba197cee8637d1466b504961bc5256e0dd",
+    ".gitignore": "3c150592454fd2b2cb12ab388e5497c238d1075c1f627b866541c338272b3a8d",
     "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "cdd5d41a41b8f6016685f5af2d6529cff2afe4b65b3eb8a9ebf7ca87ab8d45e3",
     "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5",
     "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "ea6dc0d19c2ee4e6dffdf84f7adeced70496173f6b343ee7f73a589d010d30fb",
@@ -415,8 +415,8 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "7d3c98a67fbf154a83788d910a8e061b8b78f2eb380e33ed25ddf932113a8b4d",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "703ff33d2478348754a16b361d87de1971c2d4ab9709b80676eeaaf4fde13aae",
-    "Scripts/CI/hq-stage2-focused-apple.py": "d0536a82db09d84ab3f4b39d6b555073cf2a1fa9d8901e8a2d545e4ce76d091f",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "10309e75cd2b39b2abb4222aadf778188b6fda9fdadbdb9a91f0805afa0aed61",
+    "Scripts/CI/hq-stage2-focused-apple.py": "6f786f61aaa6e96c847163a107d6295ca39ae1d15e0496029c203c4f03c096fb",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
     "Scripts/CI/library-v40-focused-native.py": "91ea48f43e976d671d14a16616267b127cda182394bff81673d78a403b7f6b66",
@@ -538,7 +538,7 @@
     "Source/ChavrusaText/Testing/ReaderViewportAcceptanceObserver.swift": "3d85e2a11b80234d28fc0d8423e73030cc424a3aeaaee1bd7be8d78f1d54517b",
     "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
     "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
-    "Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "5e6350c553b31bc955ed77f80a4be964c03d1ed9e56f69454345f3c76b53f96b",
     "Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
     "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
     "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
@@ -546,7 +546,7 @@
     "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
     "Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
     "Source/Otzaria/Domain/OtzariaModels.swift": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
-    "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift": "80db3f80ea6cea9b4c7469a0c20abef75b3aa0f36d4127d75a1601f24dae2a3f",
+    "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift": "7f3a4d93c454389626b09340c473ec2bb01be90867eb4a506b566b5b8420134f",
     "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a",
     "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
     "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",

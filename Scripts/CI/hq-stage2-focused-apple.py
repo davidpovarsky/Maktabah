@@ -113,7 +113,11 @@ def verify_otzaria_test_additions(config):
     current_tree = capture("git", "rev-parse", "HEAD:" + OTZARIA_ROOT)
     require(producer_tree == manifest["producer_tree"] == config["engine_trees"][OTZARIA_ROOT],
             "Whole producer Otzaria tree mismatch")
-    require(current_tree == manifest["current_tree"], "Current Otzaria tree differs from reviewed additions")
+    # The historical review pins the test-only tree. Its only successors here
+    # are the exact two attribution leaves, checked individually below.
+    require(manifest["current_tree"] == "424e157913f36db2b5cc4c6204056f56c3194dd9"
+            and current_tree == "bc2f9d4ea3b95117d60188290e9cb4d802eba856",
+            "Current Otzaria tree differs from reviewed tests and attribution")
     result = validate_test_additions(git_tree_entries(config["engine_producer_sha"], OTZARIA_ROOT),
                                      reviewed_attribution(git_tree_entries("HEAD", OTZARIA_ROOT)), manifest)
     # These exact reviewed build inputs do not compile the standalone Swift test

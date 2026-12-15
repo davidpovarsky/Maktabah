@@ -2,6 +2,10 @@
   "accepted_components": {
     "anytype_native_host": "fd2d0afecdb0ba1bba16d84e99445ab599e5de2e",
     "app_intent_scoped_discovery": "0d26949822be9056add3bade87b5aa7010daffcd",
+    "ariel02_LibraryBackendModels": "6d632239942c43b080113e3bd5680556216e8d51",
+    "ariel02_LibraryStudyLayoutController": "64f1f254cd4c182fef868d3077b6cfba17d39bbf",
+    "ariel02_LibraryTextSectionWindow": "b4d507eef45154403b685fdf59fd706ac65095a8",
+    "ariel02_MaktabahTorahInspectorAdapter": "90dacafadceae68b2c60092d7f120c19cea6ad9a",
     "canonical_original_application_proof_05536079": "ce80099eb44e0663e701a8bf053cf80776b34db9",
     "command_palette_accessibility": "d50c0b84ab79611a092118c59fcc1ea806776da4",
     "continue_book_search_ownership_44f8714c": "44f8714c8a0916df40cc00590a319e9db8032c25",
@@ -388,11 +392,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "0120841c76b532d40638a94dd9682f33cc72eb6d",
+  "application_source_sha": "9db55d0c5cd2ccaaa612d396dfa86df996de09fd",
   "application_trees": {
     "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
     "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
-    "Source": "4e966477728ef68d87b5968b3a71f0f0065622b3",
+    "Source": "94f277c5e3cfc89945d290af59d4830f327f0bdf",
     "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -407,18 +411,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
+    "application_source_sha": "0120841c76b532d40638a94dd9682f33cc72eb6d",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 648800,
+      "bytes": 681028,
       "kind": "blob",
       "mode": "100644",
-      "object": "9c2cb3a29ef757a23f929a24ddaca1b9a3bc487b",
-      "sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6"
+      "object": "9949fed3c5591a152a4d2506e7aded767fbea13a",
+      "sha256": "e1de9af88df9b08d3ae9c52bd6f36ed94d478f516aa83aab71bf63ad5a5786f3"
     },
-    "manifest_source": "0120841c76b532d40638a94dd9682f33cc72eb6d",
+    "manifest_source": "9db55d0c5cd2ccaaa612d396dfa86df996de09fd",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6"
+    "sha256": "e1de9af88df9b08d3ae9c52bd6f36ed94d478f516aa83aab71bf63ad5a5786f3"
   },
   "product_delta": [
     {
@@ -6425,6 +6429,34 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "ariel02_LibraryBackendModels": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_LibraryStudyLayoutController": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_LibraryTextSectionWindow": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_MaktabahTorahInspectorAdapter": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "canonical_original_application_proof_05536079": {
           "bytes": 1580,
           "kind": "blob",
@@ -10721,11 +10753,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 32908,
+        "bytes": 32966,
         "kind": "blob",
         "mode": "100644",
-        "object": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
-        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+        "object": "cf993bd025d495c1948343f1b7361e41931ed9d3",
+        "sha256": "5e6350c553b31bc955ed77f80a4be964c03d1ed9e56f69454345f3c76b53f96b"
       },
       "before": {
         "bytes": 31937,
@@ -10734,7 +10766,7 @@
         "object": "fe2fbcb9f07762e0d35949b098b55d079a3c95d2",
         "sha256": "81087d006d2baebb7c1e60640abbada0886bf5b9124c28f7a82f00fa9ea47ac0"
       },
-      "component": "continue_shared_reader_toc_b1f6b740",
+      "component": "ariel02_LibraryBackendModels",
       "path": "Source/LibraryBackend/LibraryBackendModels.swift"
     },
     {
@@ -10767,6 +10799,34 @@
           "mode": "100644",
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
+        },
+        "ariel02_LibraryBackendModels": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_LibraryStudyLayoutController": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_LibraryTextSectionWindow": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_MaktabahTorahInspectorAdapter": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "canonical_original_application_proof_05536079": {
           "bytes": 9146,
@@ -13506,14 +13566,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 1593,
+        "bytes": 1818,
         "kind": "blob",
         "mode": "100644",
-        "object": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063",
-        "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591"
+        "object": "e0628a2d59bbf41e2a61d7a932ad568689a3ab21",
+        "sha256": "e18dfb05b43184ef27759143616ff9d3eef370ed70f0080bd8d0b22b4e4676a4"
       },
       "before": null,
-      "component": "system_r2_retained_original_component_a23a45e8",
+      "component": "ariel02_LibraryTextSectionWindow",
       "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift"
     },
     {
@@ -13673,14 +13733,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 13244,
+        "bytes": 13585,
         "kind": "blob",
         "mode": "100644",
-        "object": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
-        "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+        "object": "ec5ac21462735e80ac819a4aa35fd476bf3a3326",
+        "sha256": "d1e2927220a69518e8847ee02e0e3dbc5b04900c3c2938445f2393d5cbd4e174"
       },
       "before": null,
-      "component": "integration_release_20261205_d865363850f9",
+      "component": "ariel02_LibraryStudyLayoutController",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"
     },
     {
@@ -14774,11 +14834,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 71592,
+        "bytes": 71361,
         "kind": "blob",
         "mode": "100644",
-        "object": "4ce213712cbb3af0f55ca82af7e1d60d18b281a7",
-        "sha256": "80db3f80ea6cea9b4c7469a0c20abef75b3aa0f36d4127d75a1601f24dae2a3f"
+        "object": "6b228ea5f38374508913d8771425d1bc60a31402",
+        "sha256": "7f3a4d93c454389626b09340c473ec2bb01be90867eb4a506b566b5b8420134f"
       },
       "before": {
         "bytes": 45857,
@@ -14787,7 +14847,7 @@
         "object": "71b8ab4ff1da5d37b2f41c4360f08603dd3cd26c",
         "sha256": "96be0359332277861cc7731c92727fee975c05b838f7464978124801e12ac53e"
       },
-      "component": "integration_release_20261205_9531a6d37964",
+      "component": "ariel02_MaktabahTorahInspectorAdapter",
       "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
     },
     {
