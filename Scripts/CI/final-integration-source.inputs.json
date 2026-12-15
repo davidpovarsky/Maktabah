@@ -7,6 +7,12 @@
     "ariel02_LibraryTextSectionWindow": "b4d507eef45154403b685fdf59fd706ac65095a8",
     "ariel02_MaktabahTorahInspectorAdapter": "90dacafadceae68b2c60092d7f120c19cea6ad9a",
     "ariel02_exact_LibraryStudyLayoutController": "37bb966092145cbca93ecd03fa92e2532c01b146",
+    "ariel02_exact_study_LibraryStudyAnnotationActions": "89c75042669a6accb595467aaa9ccdd5a8dbd385",
+    "ariel02_exact_study_LibraryStudyLayoutControls": "a6e34d5ef3f7c52637a2de554eaf0efff4391daf",
+    "ariel02_exact_study_LibraryStudyLayoutPreferences": "a6e34d5ef3f7c52637a2de554eaf0efff4391daf",
+    "ariel02_exact_study_LibraryStudyModels": "2868daf2a905eb5b25c0f62b27240df57fbeceee",
+    "ariel02_exact_study_LibraryStudyRepository": "2868daf2a905eb5b25c0f62b27240df57fbeceee",
+    "ariel02_exact_study_iOSReaderView": "2632ba967093801cbf6c152e1d7228478e9d8986",
     "canonical_original_application_proof_05536079": "ce80099eb44e0663e701a8bf053cf80776b34db9",
     "command_palette_accessibility": "d50c0b84ab79611a092118c59fcc1ea806776da4",
     "continue_book_search_ownership_44f8714c": "44f8714c8a0916df40cc00590a319e9db8032c25",
@@ -393,11 +399,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "37bb966092145cbca93ecd03fa92e2532c01b146",
+  "application_source_sha": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
   "application_trees": {
     "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
     "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
-    "Source": "58eb957990d9c3fb327f5180016bd4d6c32e8f13",
+    "Source": "1eef3fd76676b3efe5c9e187e8d44648fe034c4b",
     "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -412,18 +418,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "9db55d0c5cd2ccaaa612d396dfa86df996de09fd",
+    "application_source_sha": "37bb966092145cbca93ecd03fa92e2532c01b146",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 683645,
+      "bytes": 684339,
       "kind": "blob",
       "mode": "100644",
-      "object": "3adb3cbcdc689f0479784c36dc580a943785ef6f",
-      "sha256": "2be3357a839bb417e7707d6572713d59d22ad6c6d8c1b07b3a8c505039f87a6c"
+      "object": "86f6be6e3d7d1fed05478f8419196852b285cc93",
+      "sha256": "5694bbb8814b36e930947e6aa1854a6b5aa090302db9351391453ad925f5a6f3"
     },
-    "manifest_source": "37bb966092145cbca93ecd03fa92e2532c01b146",
+    "manifest_source": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "2be3357a839bb417e7707d6572713d59d22ad6c6d8c1b07b3a8c505039f87a6c"
+    "sha256": "5694bbb8814b36e930947e6aa1854a6b5aa090302db9351391453ad925f5a6f3"
   },
   "product_delta": [
     {
@@ -6465,6 +6471,48 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "ariel02_exact_study_LibraryStudyAnnotationActions": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_exact_study_LibraryStudyLayoutControls": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_exact_study_LibraryStudyLayoutPreferences": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_exact_study_LibraryStudyModels": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_exact_study_LibraryStudyRepository": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ariel02_exact_study_iOSReaderView": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "canonical_original_application_proof_05536079": {
           "bytes": 1580,
           "kind": "blob",
@@ -10330,11 +10378,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 17282,
+        "bytes": 17488,
         "kind": "blob",
         "mode": "100644",
-        "object": "dea2bf9851d0164a958a93ad6ba135d1b3cc9e86",
-        "sha256": "749c816af9be01b03865da0d6e63bf02360fed89c81630bf4ad4996153fbb56e"
+        "object": "b4e49e451e80440031326a3213a87db4a87600f7",
+        "sha256": "ea7e5afafeab5c9cdf3843685b3a6d1f2baa796dc32db8d06e1a97a3288e0b9c"
       },
       "before": {
         "bytes": 12411,
@@ -10343,7 +10391,7 @@
         "object": "a6bfea6931dc52fe6457073be8a4490abeb99ede",
         "sha256": "f7c4dd59cc65242faf7c7bfc3ce5d71478d40ba1acfb1e014935d0cffb68e3b5"
       },
-      "component": "ui1215_bdda7d472609",
+      "component": "ariel02_exact_study_iOSReaderView",
       "path": "Source/Features/Reader/iOS/iOSReaderView.swift"
     },
     {
@@ -10837,6 +10885,48 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "ariel02_exact_LibraryStudyLayoutController": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_LibraryStudyAnnotationActions": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_LibraryStudyLayoutControls": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_LibraryStudyLayoutPreferences": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_LibraryStudyModels": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_LibraryStudyRepository": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_exact_study_iOSReaderView": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
@@ -13683,14 +13773,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 16980,
+        "bytes": 17949,
         "kind": "blob",
         "mode": "100644",
-        "object": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
-        "sha256": "f47ff98f90cf8ce59fa85074201a72a26fd79cf0cfa551e98a54573de2705ea5"
+        "object": "e67c1a396de62015496e250f4c3e085789037ee7",
+        "sha256": "f229786da8fe1249ee70016b122aa9b8628647851d6ac778bce8d8f2f42d7f31"
       },
       "before": null,
-      "component": "system_r2_retained_original_component_a23a45e8",
+      "component": "ariel02_exact_study_LibraryStudyAnnotationActions",
       "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift"
     },
     {
@@ -13761,27 +13851,27 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 10745,
+        "bytes": 10519,
         "kind": "blob",
         "mode": "100644",
-        "object": "c01ac6cc757766ae1cf9a8b1f2304307f17ff1c7",
-        "sha256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679"
+        "object": "96c9f5c6035a537d39323c12f901a3db124f3f85",
+        "sha256": "d64f6faf32fc9a05102cfdbfb549999b115236c8b8a2b5a8ce753bcdb4803a8c"
       },
       "before": null,
-      "component": "pro02_reviewed_source_wave2",
+      "component": "ariel02_exact_study_LibraryStudyLayoutControls",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 11604,
+        "bytes": 12190,
         "kind": "blob",
         "mode": "100644",
-        "object": "02390145d1c8c29b23a2dde9ff1c4cd4013b937c",
-        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        "object": "26b5775fd39d1be3f2aaed82a9f333c652a1c481",
+        "sha256": "1627056be678428d1cf72ed74710cedd1a15ca93904d520699db931b9461c13d"
       },
       "before": null,
-      "component": "integration_release_20261205_aa4b3c8f4253",
+      "component": "ariel02_exact_study_LibraryStudyLayoutPreferences",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift"
     },
     {
@@ -13800,14 +13890,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 12633,
+        "bytes": 14302,
         "kind": "blob",
         "mode": "100644",
-        "object": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
-        "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+        "object": "777110fba4a903edeaacfcbe489b73acd5e675ab",
+        "sha256": "0286a9d37b87ac2192e68af321767667e2d79aae968ae6167538a64af1ad7c25"
       },
       "before": null,
-      "component": "resume_next_20261206_540c3fa4cf52",
+      "component": "ariel02_exact_study_LibraryStudyModels",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift"
     },
     {
@@ -13839,14 +13929,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 12693,
+        "bytes": 13562,
         "kind": "blob",
         "mode": "100644",
-        "object": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
-        "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+        "object": "87bb7a61deedfa26a81473b3d4cb7bf6831ebe8c",
+        "sha256": "a5441902eb8c7ee5658c7431ec9302e9fd6587bab407092e71de6b2bac9afa07"
       },
       "before": null,
-      "component": "resume_20261206_ca9d177751bc",
+      "component": "ariel02_exact_study_LibraryStudyRepository",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift"
     },
     {
