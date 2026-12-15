@@ -86,11 +86,11 @@ struct LibraryStudyPresentationIndex {
 }
 @MainActor final class LibraryStudyRepository {
     var graphCalls = 0
-    var onGraph: (() throws -> Void)?
+    var onGraph: (() async throws -> Void)?
     func invalidate() {}
     func graph(for section: LibraryTextSection, sourceVersion: TextVersion?) async throws -> LibraryStudyGraph {
         graphCalls += 1
-        try onGraph?()
+        try await onGraph?()
         return LibraryStudyGraph()
     }
 }
@@ -98,9 +98,9 @@ struct LibraryStudyPresentationIndex {
     static let shared = BackendCoordinator()
     var generation = 1
     var sectionValue: LibraryTextSection!
-    var onSection: (() throws -> Void)?
+    var onSection: (() async throws -> Void)?
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
-        try onSection?(); return sectionValue
+        try await onSection?(); return sectionValue
     }
     func section(at locator: TextLocator, version: TextVersion) async throws -> LibraryTextSection {
         try await section(at: locator)
@@ -216,6 +216,56 @@ CHECKS = r'''import Foundation
             await afterError.load(errorReader)
             check(afterError.linksError == nil, name + " old graph failure cannot overwrite new source")
         }
+
+        // A backend reload can start a new request for exactly the same source.
+        // Finish that retry before the first provider returns its late error.
+        let retryReader = makeReader("אבx")
+        let retryModel = LibraryStudyLayoutController()
+        retryModel.repository.onGraph = {
+            retryModel.repository.onGraph = nil
+            retryModel.retry()
+            await retryModel.load(retryReader)
+            throw LibraryBackendError.invalidResponse("retired graph")
+        }
+        await retryModel.load(retryReader)
+        check(retryModel.repository.graphCalls == 2 && retryModel.graph != nil, "same-source retry loaded a fresh graph")
+        check(retryModel.linksError == nil, "late graph failure cannot obscure successful retry")
+
+        let sectionReader = makeReader("אבx")
+        BackendCoordinator.shared.sectionValue = sectionReader.backendSection
+        sectionReader.backendSection = nil
+        let sectionModel = LibraryStudyLayoutController()
+        BackendCoordinator.shared.onSection = {
+            BackendCoordinator.shared.onSection = nil
+            sectionModel.retry()
+            await sectionModel.load(sectionReader)
+            throw LibraryBackendError.invalidResponse("retired section")
+        }
+        await sectionModel.load(sectionReader)
+        check(sectionModel.graph != nil && !sectionModel.blocks.isEmpty, "same-source retry loaded a fresh section")
+        check(sectionModel.error == nil, "late section failure cannot obscure successful retry")
+
+        let staleGraphModel = LibraryStudyLayoutController()
+        staleGraphModel.repository.onGraph = {
+            staleGraphModel.repository.onGraph = {
+                throw LibraryBackendError.invalidResponse("latest graph unavailable")
+            }
+            staleGraphModel.retry()
+            await staleGraphModel.load(retryReader)
+        }
+        await staleGraphModel.load(retryReader)
+        check(staleGraphModel.repository.graphCalls == 2 && staleGraphModel.linksError != nil, "latest graph error remains visible")
+        check(staleGraphModel.graph == nil, "late graph success cannot republish retired links")
+
+        let staleSectionModel = LibraryStudyLayoutController()
+        BackendCoordinator.shared.onSection = {
+            BackendCoordinator.shared.onSection = nil
+            staleSectionModel.retry()
+            await staleSectionModel.load(sectionReader)
+        }
+        await staleSectionModel.load(sectionReader)
+        check(staleSectionModel.graph != nil, "latest section still displays its graph")
+        check(staleSectionModel.repository.graphCalls == 1, "late section success cannot trigger a duplicate graph fetch")
 
         let reader = makeReader("אבx")
         let model = LibraryStudyLayoutController()

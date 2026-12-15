@@ -32,6 +32,8 @@ final class LibraryStudyLayoutController {
     private(set) var requestKey = ""
     private(set) var sourceText = ""
     @ObservationIgnored let repository = LibraryStudyRepository()
+    // A retry can reuse the exact same source key while an older load is suspended.
+    @ObservationIgnored private var activeLoadID: UUID?
     @ObservationIgnored private var nativeAnchors: [String: OtzariaLineAnchor] = [:]
     @ObservationIgnored private var presentationIndex: LibraryStudyPresentationIndex?
 
@@ -83,6 +85,8 @@ final class LibraryStudyLayoutController {
             }
             return
         }
+        let loadID = UUID()
+        activeLoadID = loadID
         requestKey = key
         sourceText = reader.contentText
         blocks = []; graph = nil; groups = []; nativeAnchors = [:]
@@ -128,7 +132,7 @@ final class LibraryStudyLayoutController {
                 }.value
             }
             try Task.checkCancellation()
-            guard requestKey == key, Self.key(for: reader) == key,
+            guard activeLoadID == loadID, requestKey == key, Self.key(for: reader) == key,
                   generation == BackendCoordinator.shared.generation,
                   LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             let nsSource = originalText as NSString
@@ -174,7 +178,7 @@ final class LibraryStudyLayoutController {
             isLoadingLinks = true
             do {
                 let result = try await repository.graph(for: section, sourceVersion: sourceVersion)
-                guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key,
+                guard !Task.isCancelled, activeLoadID == loadID, requestKey == key, Self.key(for: reader) == key,
                       LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
                 graph = result
@@ -190,14 +194,14 @@ final class LibraryStudyLayoutController {
                 }
             } catch is CancellationError { return }
             catch {
-                guard requestKey == key, Self.key(for: reader) == key,
+                guard activeLoadID == loadID, requestKey == key, Self.key(for: reader) == key,
                       LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 linksError = error.localizedDescription
             }
             isLoadingLinks = false
         } catch is CancellationError { return }
         catch {
-            guard requestKey == key, Self.key(for: reader) == key,
+            guard activeLoadID == loadID, requestKey == key, Self.key(for: reader) == key,
                   LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             self.error = error.localizedDescription
             isLoading = false; isLoadingLinks = false
@@ -239,6 +243,10 @@ final class LibraryStudyLayoutController {
         reader.needsScrollRestore = true
     }
 
-    func retry() { requestKey = ""; repository.invalidate() }
+    func retry() {
+        activeLoadID = nil
+        requestKey = ""
+        repository.invalidate()
+    }
 }
 #endif
