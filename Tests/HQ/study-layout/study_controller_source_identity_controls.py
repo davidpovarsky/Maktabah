@@ -19,13 +19,26 @@ FIXTURE = r'''import Foundation
 enum BackendID: String, Codable, Sendable { case otzaria, sefaria }
 enum Position: Hashable, Codable, Sendable {
     case legacyLine(Int)
-    var description: String { String(describing: self) }
+    case canonicalRef(String)
+    var description: String {
+        switch self {
+        case .legacyLine(let value): return "line:\(value)"
+        case .canonicalRef(let value): return value
+        }
+    }
 }
 struct TextLocator: Hashable, Codable, Sendable {
     let backend: BackendID
     let workKey: String
     let position: Position
-    var persistenceKey: String { "\(backend.rawValue)|\(workKey)|\(position)" }
+    var persistenceKey: String {
+        let positionKey: String
+        switch position {
+        case .legacyLine(let value): positionKey = "line:\(value)"
+        case .canonicalRef(let value): positionKey = "ref:\(value)"
+        }
+        return "\(backend.rawValue)|\(workKey)|\(positionKey)"
+    }
 }
 struct TextVersion: Sendable { let title: String; let language: String }
 struct ContentToken: Sendable { let id: UUID }
@@ -132,7 +145,9 @@ CHECKS = r'''import Foundation
         else { failed += 1; print("FAIL " + name) }
     }
     let locator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1))
-    func makeReader(_ text: String, mappedText: String? = nil, range: NSRange? = nil) -> ReaderViewModel {
+    func makeReader(_ text: String, mappedText: String? = nil, range: NSRange? = nil,
+                    locator: TextLocator? = nil) -> ReaderViewModel {
+        let locator = locator ?? self.locator
         let reader = ReaderViewModel()
         reader.currentLocator = locator
         reader.currentBook = Book(backendLocator: locator)
@@ -145,7 +160,58 @@ CHECKS = r'''import Foundation
         return reader
     }
 
+    func checkWorkKeyOwnership() async {
+        let first = TextLocator(backend: .sefaria, workKey: "R\u{00E9}sum\u{00E9}", position: .canonicalRef("Witness 1:1"))
+        let second = TextLocator(backend: .sefaria, workKey: "Re\u{0301}sume\u{0301}", position: .canonicalRef("Witness 1:1"))
+        check(first == second && !SourceTextIdentity.sameBytes(first.workKey, second.workKey),
+              "distinct provider work keys can compare equally as Swift locators")
+
+        let reader = makeReader("αx", locator: first)
+        let updated = makeReader("αx", locator: second)
+        let model = LibraryStudyLayoutController()
+        await model.load(reader)
+        let firstKey = LibraryStudyLayoutController.key(for: reader)
+        reader.currentLocator = updated.currentLocator
+        reader.currentBook = updated.currentBook
+        reader.backendSection = updated.backendSection
+        reader.backendRenderModel = updated.backendRenderModel
+        check(LibraryStudyLayoutController.key(for: reader) != firstKey, "distinct work key wakes the Study task")
+        check(!model.isCurrent(reader), "same text across distinct works retires the previous Study publication")
+        await model.load(reader)
+        check(model.repository.graphCalls == 2, "distinct work key fetches its own graph")
+        check(model.blocks.first.map { SourceTextIdentity.sameBytes($0.locator.workKey, second.workKey) } == true,
+              "Study shows blocks of the newly opened work")
+        check(reader.studyLayoutPreferences.activeSourceLocator.map {
+            SourceTextIdentity.sameBytes($0.workKey, second.workKey)
+        } == true, "distinct work key cannot retain the previous active locator")
+
+        // Search focus and a render range may come from an older publication
+        // even when the current work has byte-identical displayed text.
+        updated.searchHighlightFocusLocator = first
+        updated.backendRenderModel = RenderModel(text: updated.contentText,
+            renderedSegments: [RenderedSegment(locator: first, range: NSRange(location: 0, length: 1))])
+        let mapped = LibraryStudyLayoutController()
+        await mapped.load(updated)
+        check(mapped.blocks.first?.readerRange == nil && mapped.blocks.first?.text == "x",
+              "a distinct work cannot donate an otherwise valid range")
+        check(updated.studyLayoutPreferences.activeSourceLocator.map {
+            SourceTextIdentity.sameBytes($0.workKey, second.workKey)
+        } == true, "stale search focus cannot select a canonically equivalent work")
+        updated.studyLayoutPreferences.activeSourceLocator = first
+        mapped.restoreOriginalReader(updated)
+        check(!updated.needsScrollRestore && updated.selectedSegmentLocator == nil,
+              "returning to Book refuses an active locator from a distinct work")
+
+        let pending = makeReader("αx", locator: first)
+        let lateGraph = LibraryStudyLayoutController()
+        lateGraph.repository.onGraph = { pending.currentLocator = second }
+        await lateGraph.load(pending)
+        check(lateGraph.graph == nil && !lateGraph.isCurrent(pending),
+              "late graph for a distinct work cannot be published")
+    }
+
     func run() async {
+        await checkWorkKeyOwnership()
         let pairs = [
             ("Hebrew", "\u{FB2A}x", "\u{05E9}\u{05C1}x"),
             ("Arabic", "\u{0622}x", "\u{0627}\u{0653}x"),

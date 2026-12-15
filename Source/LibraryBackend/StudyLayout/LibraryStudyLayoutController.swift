@@ -47,7 +47,27 @@ final class LibraryStudyLayoutController {
         else { failure = "" }
         // Read observable publication/readiness values as well as the original
         // token. Equal-text editions still wake the host's existing task.
-        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(sourceFingerprint(reader.contentText))|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
+        return "\(locator.map(locatorKey) ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(sourceFingerprint(reader.contentText))|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
+    }
+
+    /// The controller's transient keys keep each provider work key byte-exact,
+    /// including when Swift considers two work titles canonically equivalent.
+    private static func locatorKey(_ locator: TextLocator) -> String {
+        let work = Data(locator.workKey.utf8).base64EncodedString()
+        let position: String
+        switch locator.position {
+        case .legacyLine(let line):
+            position = "line:\(line)"
+        case .canonicalRef(let ref):
+            position = "ref:\(ref)"
+        }
+        return "\(locator.backend.rawValue)|\(work)|\(position)"
+    }
+
+    private func sourceBlock(matching locator: TextLocator?) -> LibraryStudySourceBlock? {
+        guard let locator else { return nil }
+        let key = Self.locatorKey(locator)
+        return blocks.first { Self.locatorKey($0.locator) == key }
     }
 
     /// Task identity must distinguish the exact source representation: Swift
@@ -137,19 +157,20 @@ final class LibraryStudyLayoutController {
                   LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             let nsSource = originalText as NSString
             let verifiedNative = nativeUnit.flatMap { LibraryStudyTextRanges.sameBytes($0.plainText, originalText) ? $0 : nil }
-            var ranges: [TextLocator: NSRange] = [:]
+            var ranges: [String: NSRange] = [:]
             if let renderModel, LibraryStudyTextRanges.sameBytes(renderModel.text, originalText) {
-                for segment in renderModel.renderedSegments { ranges[segment.locator] = segment.range }
+                for segment in renderModel.renderedSegments { ranges[Self.locatorKey(segment.locator)] = segment.range }
             } else if let verifiedNative {
                 for anchor in verifiedNative.lineAnchors {
                     let locator = TextLocator(backend: .otzaria, workKey: section.locator.workKey,
                                               position: .legacyLine(anchor.lineIndex))
-                    ranges[locator] = anchor.range
-                    nativeAnchors[locator.persistenceKey] = anchor
+                    let key = Self.locatorKey(locator)
+                    ranges[key] = anchor.range
+                    nativeAnchors[key] = anchor
                 }
             }
             blocks = section.segments.map { segment in
-                let range = ranges[segment.locator].flatMap { candidate -> NSRange? in
+                let range = ranges[Self.locatorKey(segment.locator)].flatMap { candidate -> NSRange? in
                     guard candidate.location >= 0, candidate.location != NSNotFound,
                           candidate.length >= 0, candidate.location <= nsSource.length,
                           candidate.length <= nsSource.length - candidate.location else { return nil }
@@ -166,12 +187,9 @@ final class LibraryStudyLayoutController {
             let entry = preferences.entrySourceCharacterIndex.flatMap { offset in
                 blocks.first { $0.readerRange.map { NSLocationInRange(offset, $0) } ?? false }?.locator
             }
-            let retained = preferences.activeSourceLocator.flatMap { locator in
-                blocks.contains(where: { $0.locator == locator }) ? locator : nil
-            }
-            preferences.activeSourceLocator = entry ?? selected.flatMap { locator in
-                blocks.contains(where: { $0.locator == locator }) ? locator : nil
-            } ?? retained ?? blocks.first?.locator
+            let retained = sourceBlock(matching: preferences.activeSourceLocator)?.locator
+            preferences.activeSourceLocator = entry ?? sourceBlock(matching: selected)?.locator
+                ?? retained ?? blocks.first?.locator
             preferences.entrySourceCharacterIndex = nil
             reader.studyLayoutPreferences = preferences
             isLoading = false
@@ -236,10 +254,10 @@ final class LibraryStudyLayoutController {
     }
 
     func restoreOriginalReader(_ reader: ReaderViewModel) {
-        guard isCurrent(reader), let locator = reader.studyLayoutPreferences.activeSourceLocator,
-              blocks.contains(where: { $0.locator == locator }) else { return }
-        reader.selectedSegmentLocator = locator
-        if let anchor = nativeAnchors[locator.persistenceKey] { reader.otzariaSelectedLineAnchor = anchor }
+        guard isCurrent(reader),
+              let block = sourceBlock(matching: reader.studyLayoutPreferences.activeSourceLocator) else { return }
+        reader.selectedSegmentLocator = block.locator
+        if let anchor = nativeAnchors[Self.locatorKey(block.locator)] { reader.otzariaSelectedLineAnchor = anchor }
         reader.needsScrollRestore = true
     }
 
