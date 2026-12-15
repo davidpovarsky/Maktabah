@@ -260,6 +260,20 @@ def reviewed_vendor_source_plan(config):
     return module["reviewed_vendor_source_plan"](ROOT, config)
 
 
+def schema3_plan(config, reviewed_vendor, local_plan):
+    archive = os.environ.get("OTZARIA_ZAYIT_SCHEMA3_ARCHIVE")
+    if archive is None:
+        return None
+    require(reviewed_vendor is not None and local_plan is None
+            and config.get("rebuild_zayit_framework") is False,
+            "Schema 3 requires the reviewed vendor and an exclusive framework selection")
+    verifier = ROOT / "Scripts/CI/zayit_schema3_artifact.py"
+    require(not verifier.is_symlink() and digest(verifier) ==
+            "fbd0b9a385d2f5251c2e2811e52324ac4377fbc5d56276123f676bf0be786f44",
+            "Unexpected schema 3 verifier")
+    return runpy.run_path(str(verifier))["verify"](ROOT, Path(archive))
+
+
 def preflight(config, local_engine_directory=None):
     validate_framework_bindings(config)
     local_module = (runpy.run_path(str(ROOT / "Scripts/CI/local_engine_artifacts.py"))
@@ -280,6 +294,7 @@ def preflight(config, local_engine_directory=None):
         actual = capture("git", "rev-parse", "HEAD:" + path)
         require(actual == expected_tree, "Application tree drift: " + path)
         result["application_trees"][path] = actual
+    schema3 = schema3_plan(config, reviewed_vendor, local_plan)
     for path, expected_tree in config["engine_trees"].items():
         require(capture("git", "rev-parse", config["engine_producer_sha"] + ":" + path) == expected_tree,
                 "Prebuilt engine producer source differs: " + path)
@@ -289,10 +304,17 @@ def preflight(config, local_engine_directory=None):
             # The original compiled Rust/Upstream inputs remain exact. Only
             # the closed, separately compiled Swift consumer object differs.
             result["zayit_swift_consumer_source"] = reviewed_vendor["producer_scopes"]["zayit"]
+        elif path == "Vendor/ZayitSearchPort/Upstream" and schema3:
+            # Only the reviewed upstream attribution file changed. The full
+            # port tree, physical files and new binaries were checked together.
+            require(capture("git", "rev-parse", "HEAD:" + path) ==
+                    "c9203cd01cf55797e96d4ba2dd5b6c50505d14b9", "Schema 3 upstream drift")
         elif path != "Vendor/ZayitSearchPort/Rust":
             require(capture("git", "rev-parse", "HEAD:" + path) == expected_tree,
                     "Unreviewed prebuilt engine source drift: " + path)
-    if local_plan is not None:
+    if schema3:
+        result["zayit_framework"] = schema3
+    elif local_plan is not None:
         result["local_engine_artifacts"] = local_plan
         result["zayit_framework"] = local_module["zayit_plan"](ROOT, local_plan)
     else:
@@ -490,6 +512,14 @@ def restore(config, report):
     report["artifact_inputs"] = []
     metadata_cache = {}
     for item in config["artifacts"]:
+        if (item["name"] == "ios-build-zayit-xcframework"
+                and report["zayit_framework"]["mode"] == "VERIFIED_ZAYIT_SCHEMA3_COMPONENT"):
+            # Never extract the older binary over the exact local schema 3 build.
+            verify_selected_zayit_files(report)
+            report["artifact_inputs"].append({"name": item["name"],
+                "role": "VERIFIED_ZAYIT_SCHEMA3_COMPONENT",
+                "verified_sha256": report["zayit_framework"]["retained_archive_sha256"]})
+            continue
         if report.get("local_engine_artifacts") and item["name"] in FRAMEWORK_ARTIFACTS:
             local = runpy.run_path(str(ROOT / "Scripts/CI/local_engine_artifacts.py"))
             report["artifact_inputs"].append(
