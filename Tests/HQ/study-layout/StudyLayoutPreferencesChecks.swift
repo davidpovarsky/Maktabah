@@ -75,6 +75,28 @@ struct StudyLayoutPreferencesChecks {
         try expect(store.resolve(work: source, categoryID: nil).mode == .integrated, "Global preset applies to new tabs")
         try expect(store.resolve(work: source, categoryID: nil).activeSourceLocator == nil &&
             store.resolve(work: source, categoryID: nil).selectedGroupIDs == nil, "Global defaults never carry another book's anchors or groups")
+        // Both keys render alike and compare equal as Swift strings, but providers
+        // can use different UTF-8 sequences as distinct work identifiers.
+        let first = TextLocator(backend: .sefaria, workKey: "caf\u{E9}", position: .canonicalRef("1"))
+        let second = TextLocator(backend: .sefaria, workKey: "cafe\u{301}", position: .canonicalRef("1"))
+        try expect(first.workKey == second.workKey && !first.workKey.utf8.elementsEqual(second.workKey.utf8),
+            "Fixture must distinguish opaque IDs from display equality")
+        let anchor = LibraryStudyLayoutPreferences(mode: .page, activeSourceLocator: first, entrySourceCharacterIndex: 23)
+        let switched = anchor.normalized(for: second)
+        try expect(switched.activeSourceLocator == nil && switched.entrySourceCharacterIndex == nil,
+            "Switching byte-distinct works clears both source anchors")
+        store.saveWork(.init(mode: .page, selectedGroupIDs: ["first"]), work: first)
+        try expect(store.resolve(work: second, categoryID: nil).mode == .integrated,
+            "Work presets cannot leak through Unicode equivalence")
+        store.saveWork(.init(mode: .parallel, selectedGroupIDs: ["second"]), work: second)
+        let reloaded = LibraryStudyLayoutDefaults(defaults: defaults, storageKey: key)
+        try expect(reloaded.resolve(work: first, categoryID: nil).selectedGroupIDs == ["first"] &&
+            reloaded.resolve(work: second, categoryID: nil).selectedGroupIDs == ["second"],
+            "Both original spellings survive persistence without overwriting one another")
+        store.removeWork(first)
+        try expect(store.resolve(work: second, categoryID: nil).selectedGroupIDs == ["second"],
+            "Removing one work leaves the other intact")
+        store.removeWork(second)
         store.saveCategory(.init(mode: .page, commentaryFontSize: 22), backend: .otzaria, categoryID: 3)
         try expect(store.resolve(work: source, categoryID: 3).mode == .page, "Category overrides global")
         store.saveWork(.init(mode: .parallel, selectedGroupIDs: ["otzaria|rashi"], commentaryFontSize: 24), work: source)

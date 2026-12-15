@@ -126,7 +126,7 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         value.leftGroupID = leftGroupID.flatMap { $0.isEmpty ? nil : $0 }
         value.collapsedSourceIDs = Set(collapsedSourceIDs.filter { !$0.isEmpty }.sorted().prefix(2048))
         if let work, let active = value.activeSourceLocator,
-           active.backend != work.backend || active.workKey != work.workKey {
+           active.backend != work.backend || !active.workKey.utf8.elementsEqual(work.workKey.utf8) {
             value.activeSourceLocator = nil
             value.entrySourceCharacterIndex = nil
         }
@@ -183,7 +183,7 @@ final class LibraryStudyLayoutDefaults {
     func resolve(tab: LibraryStudyLayoutPreferences? = nil, work: TextLocator?, categoryID: Int?) -> LibraryStudyLayoutPreferences {
         if let tab { return tab.normalized(for: work) }
         let snapshot = read()
-        if let work, let saved = snapshot.works.first(where: { $0.key == Self.workKey(work) }) {
+        if let work, let saved = snapshot.works.first(where: { $0.key.utf8.elementsEqual(Self.workKey(work).utf8) }) {
             return saved.preferences.normalized(for: work)
         }
         if let work, let categoryID,
@@ -203,7 +203,7 @@ final class LibraryStudyLayoutDefaults {
     @discardableResult
     func saveWork(_ preferences: LibraryStudyLayoutPreferences, work: TextLocator) -> Bool {
         var snapshot = read()
-        snapshot.works.removeAll { $0.key == Self.workKey(work) }
+        snapshot.works.removeAll { $0.key.utf8.elementsEqual(Self.workKey(work).utf8) }
         snapshot.works.append(.init(key: Self.workKey(work),
             preferences: preferences.preset(includingGroups: true), updatedAt: Date()))
         snapshot.works = Array(snapshot.works.sorted { $0.updatedAt > $1.updatedAt }.prefix(128))
@@ -224,10 +224,12 @@ final class LibraryStudyLayoutDefaults {
     @discardableResult
     func removeWork(_ work: TextLocator) -> Bool {
         var snapshot = read()
-        snapshot.works.removeAll { $0.key == Self.workKey(work) }
+        snapshot.works.removeAll { $0.key.utf8.elementsEqual(Self.workKey(work).utf8) }
         return write(snapshot)
     }
 
+    // Preserve the existing stored spelling. Backends can assign distinct
+    // identifiers that compare equal as canonically equivalent Swift strings.
     private static func workKey(_ work: TextLocator) -> String { "\(work.backend.rawValue)|\(work.workKey)" }
     private static func categoryKey(_ backend: BackendID, _ categoryID: Int) -> String { "\(backend.rawValue)|category:\(categoryID)" }
     private func read() -> Snapshot {

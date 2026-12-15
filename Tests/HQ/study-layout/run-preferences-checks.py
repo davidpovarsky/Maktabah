@@ -17,6 +17,20 @@ original = models.read_text(encoding="utf-8")
 # Later declarations pull in app-specific version and rendering dependencies that
 # this Foundation-only persistence check does not exercise.
 identity = original[: original.index("/// A canonical reader destination:")]
+# Compile the real persisted DTOs required by current tab sessions. Exclude
+# only the anchor's crypto helpers on hosts without Apple's CryptoKit.
+def declaration(source, name):
+    start = source.index("struct " + name + ":")
+    return source[start:source.index("\n}", start) + 2] + "\n"
+
+
+protocols = (models.parent / "LibraryBackendProtocols.swift").read_text(encoding="utf-8")
+anchors = (root / "Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift").read_text(encoding="utf-8")
+identity += declaration(original, "ReaderTOCStructureSelection")
+identity += declaration(protocols, "LibraryTextVersionSelection")
+anchor = declaration(anchors, "OtzariaReaderSourceAnchor")
+identity += "#if canImport(CryptoKit)\nimport CryptoKit\n" + anchor + "#else\n"
+identity += anchor[:anchor.index("    static func fingerprint(")] + "}\n#endif\n"
 sources = [
     root / "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
     root / "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
