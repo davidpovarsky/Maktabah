@@ -256,6 +256,8 @@ struct iOSReaderView: View {
                                   original.bkId == updated.bkId,
                                   original.contentId == updated.contentId,
                                   original.backendLocator == updated.backendLocator,
+                                  SourceTextIdentity.sameBytes(original.backendLocator?.workKey ?? "",
+                                                               updated.backendLocator?.workKey ?? ""),
                                   original.ckRecordId.map({ Array($0.utf8) }) == updated.ckRecordId.map({ Array($0.utf8) }),
                                   original.range == updated.range,
                                   original.rangeDiacritics == updated.rangeDiacritics else {

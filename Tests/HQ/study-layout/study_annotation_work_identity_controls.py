@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run the original Study annotation actions with an in-memory reader and store.
 
-The action bodies, annotations, locators, and range and scope logic are original
-Swift. The fixture does not exercise UIKit, the real database, or provider UI.
+The action bodies, Book annotations sheet save callback, annotations, locators,
+and range and scope logic are original Swift. The fixture does not exercise
+UIKit, the real database, or provider UI.
 """
 import argparse
 import hashlib
@@ -123,7 +124,11 @@ struct DraftCoordinator {
     let currentPart: Int? = 1
     let contentText = "ab"
     let annotationCoordinator = DraftCoordinator()
+    let annotationStore = AnnotationStore.shared
     var currentAnnotations: [Annotation] = []
+    var annotationReloads = 0
+
+    func loadAnnotations() { annotationReloads += 1 }
 
     func publish(_ locator: TextLocator) {
         currentBook = Book(id: 37, backendLocator: locator)
@@ -172,6 +177,52 @@ CHECKS = r'''import Foundation
         store.rows = rows
         store.writes = 0
         LibraryStudyAnnotationCatalog.shared.invalidate()
+    }
+
+    func checkBookSheet() throws {
+        let reader = ReaderViewModel()
+        let current = record(9, first, study: true)
+        var edited = current
+        edited.backendLocator = second
+        edited.note = "stale sheet"
+        load([current])
+        expect(try rejected { try BookAnnotationsSheetUpdate.save(edited, viewModel: reader) }
+               && store.writes == 0 && reader.annotationReloads == 0,
+               "Book sheet rejects another work before merging with the stored record")
+
+        load([current])
+        reader.annotationReloads = 0
+        edited.backendLocator = first
+        edited.note = "exact sheet"
+        try BookAnnotationsSheetUpdate.save(edited, viewModel: reader)
+        expect(store.writes == 1 && reader.annotationReloads == 1 && store.rows.first?.note == "exact sheet"
+               && store.rows.first?.rangeDiacritics == current.rangeDiacritics,
+               "Book sheet same-work edit saves editable fields and retains coordinates")
+
+        let native = TextLocator(backend: .otzaria, workKey: "book:37", position: .legacyLine(7))
+        let nativeStudy = record(10, native, study: true)
+        load([nativeStudy])
+        edited = nativeStudy
+        edited.note = "native Study"
+        try BookAnnotationsSheetUpdate.save(edited, viewModel: reader)
+        expect(store.writes == 1 && store.rows.first?.backendLocator == native,
+               "Book sheet admits exact native Study locator")
+
+        let unqualifiedStudy = record(11, nil, study: true)
+        load([unqualifiedStudy])
+        edited = unqualifiedStudy
+        edited.note = "legacy Study"
+        try BookAnnotationsSheetUpdate.save(edited, viewModel: reader)
+        expect(store.writes == 1 && store.rows.first?.note == "legacy Study"
+               && store.rows.first?.backendLocator == nil,
+               "Book sheet admits a retained nil Study locator")
+
+        let nativeLegacy = record(12, nil, study: false)
+        load([nativeLegacy])
+        edited = nativeLegacy
+        edited.note = "legacy native"
+        try BookAnnotationsSheetUpdate.save(edited, viewModel: reader)
+        expect(store.writes == 1 && store.rows.first?.note == "legacy native", "ordinary native edit still saves")
     }
 
     func run() throws {
@@ -271,6 +322,7 @@ CHECKS = r'''import Foundation
         let nativeDraft = try LibraryStudyAnnotationActions.draft(context: context(native, readerRange: document),
             fragmentRange: range, reader: reader, mode: .highlight, color: .init())
         expect(nativeDraft.backendLocator == native && nativeDraft.range == range, "native fallback draft retains its coordinates")
+        try checkBookSheet()
     }
 }
 
@@ -299,6 +351,7 @@ def main():
     identity = root / "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
     annotation = root / "Source/Features/Annotations/Models/Annotation.swift"
     scope = root / "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift"
+    reader_view = root / "Source/Features/Reader/iOS/iOSReaderView.swift"
 
     original = actions.read_text()
     action_prefix = "#if os(iOS)\n"
@@ -310,8 +363,17 @@ def main():
     assert boundary
     scope_source = scope.read_text()
     scope_declaration = scope_source[scope_source.index("struct LibraryStudyAnnotationScope:"):]
+    _, book_sheet, sheet = reader_view.read_text().partition(".sheet(isPresented: $showingBookAnnotations) {")
+    sheet_header, update, update_tail = sheet.partition("onUpdate: { updated in\n")
+    callback, callback_end, _ = update_tail.partition("\n                    },\n                    onDelete:")
+    assert book_sheet and update and callback_end and "iOSBookAnnotationsView(" in sheet_header
+    assert "LibraryStudyAnnotationActions.update(" in callback
+    sheet_update = ("import Foundation\n@MainActor enum BookAnnotationsSheetUpdate {\n"
+                    "    static func save(_ updated: Annotation, viewModel: ReaderViewModel) throws {\n"
+                    + callback + "\n    }\n}\n")
     generated = {
         "Actions.swift": portable,
+        "BookAnnotationsSheetUpdate.swift": sheet_update,
         "Locators.swift": locator_declarations,
         "Scope.swift": "import Foundation\n\n" + scope_declaration,
         "Fixture.swift": FIXTURE,
@@ -327,7 +389,7 @@ def main():
     (target / "compiler.log").write_text(compiled.stdout + compiled.stderr)
     result = {
         "source_sha256": {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-                          for path in [actions, context, models, identity, annotation, scope]},
+                          for path in [actions, context, models, identity, annotation, scope, reader_view]},
         "fixture_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "command": command,
         "compile_exit": compiled.returncode,
