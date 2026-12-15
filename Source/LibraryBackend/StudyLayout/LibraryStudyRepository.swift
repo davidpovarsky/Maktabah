@@ -7,7 +7,7 @@ final class LibraryStudyRepository {
     typealias GraphLoader = @MainActor @Sendable (LibraryTextSection) async throws -> LibraryStudyGraph
     typealias TextLoader = @MainActor @Sendable (LibraryStudyLink, LibraryTextVersionSelection?) async throws -> [LibraryTextSegment]
 
-    private let resourceGeneration: @MainActor @Sendable () async -> UInt64
+    private let resourceGeneration: @MainActor @Sendable () async throws -> UInt64
     private let graphLoader: GraphLoader
     private let textLoader: TextLoader
     private var epoch: UInt64 = 0
@@ -16,7 +16,7 @@ final class LibraryStudyRepository {
     private var texts = StudyCache<TextKey, [LibraryTextSegment]>(maximumEntries: 80, maximumCost: 4 * 1_024 * 1_024)
     private let textRequests = StudyTextRequests<TextKey, [LibraryTextSegment]>(maximumConcurrent: 3)
 
-    init(generation: @escaping @MainActor @Sendable () async -> UInt64,
+    init(generation: @escaping @MainActor @Sendable () async throws -> UInt64,
          graphLoader: @escaping GraphLoader, textLoader: @escaping TextLoader) {
         self.resourceGeneration = generation
         self.graphLoader = graphLoader
@@ -32,7 +32,7 @@ final class LibraryStudyRepository {
 
     func graph(for section: LibraryTextSection, sourceVersion: LibraryTextVersionSelection? = nil) async throws -> LibraryStudyGraph {
         try Task.checkCancellation()
-        let generation = await currentGeneration()
+        let generation = try await currentGeneration()
         let requestEpoch = epoch
         let key = GraphKey(section: LibraryStudyLocatorKey(section.locator),
                            anchors: section.segments.map { LibraryStudyLocatorKey($0.locator) },
@@ -63,7 +63,7 @@ final class LibraryStudyRepository {
         guard link.targetLocators.allSatisfy({ LibraryStudyLocatorKey.sameWork($0, source) }) else {
             throw LibraryBackendError.invalidResponse("Linked target belongs to another work")
         }
-        let generation = await currentGeneration()
+        let generation = try await currentGeneration()
         let requestEpoch = epoch
         let targets = link.targetLocators.map(LibraryStudyLocatorKey.init)
         let key = TextKey(targets: targets, fallbackSource: targets.isEmpty ? LibraryStudyLocatorKey(source) : nil,
@@ -87,15 +87,16 @@ final class LibraryStudyRepository {
         return result
     }
 
-    private func currentGeneration() async -> UInt64 {
-        let current = await resourceGeneration()
+    private func currentGeneration() async throws -> UInt64 {
+        let current = try await resourceGeneration()
+        try Task.checkCancellation()
         if lastGeneration != current { invalidate(); lastGeneration = current }
         return current
     }
 
     private func validate(generation: UInt64, epoch requestEpoch: UInt64) async throws {
         try Task.checkCancellation()
-        let currentGeneration = await resourceGeneration()
+        let currentGeneration = try await resourceGeneration()
         try Task.checkCancellation()
         guard currentGeneration == generation, epoch == requestEpoch else { throw LibraryBackendError.staleRequest }
     }
