@@ -34,6 +34,23 @@ struct StudyLayoutPreferencesChecks {
         _ = try encoder.encode(finite)
         let deduplicated = LibraryStudyLayoutPreferences(selectedGroupIDs: ["a", "b", "a", "", "c"])
         try expect(deduplicated.selectedGroupIDs == ["a", "b", "c"], "Selection order survives deduplication")
+        let composed = "provider|\u{e9}"
+        let decomposed = "provider|e\u{301}"
+        let aliases = LibraryStudyLayoutPreferences(selectedGroupIDs: [composed, decomposed, composed],
+                                                    rightGroupID: composed, leftGroupID: decomposed)
+        let decodedAliases = try decoder.decode(LibraryStudyLayoutPreferences.self, from: encoder.encode(aliases))
+        try expect(decodedAliases.selectedGroupIDs?.map { Data($0.utf8) } == [Data(composed.utf8), Data(decomposed.utf8)],
+                   "Persist both byte-distinct group IDs in order, eliminating exact duplicates only")
+        var changed = aliases
+        changed.selectedGroupIDs = [decomposed, composed]
+        try expect(changed != aliases, "Reordering byte-distinct groups changes presentation")
+        changed = aliases
+        changed.rightGroupID = decomposed
+        try expect(changed != aliases, "Right pane uses exact group identity")
+        changed = aliases
+        changed.leftGroupID = composed
+        try expect(changed != aliases, "Left pane uses exact group identity")
+        try expect(initial != emptySelection, "Automatic and intentionally empty selection remain distinct")
         let capped = LibraryStudyLayoutPreferences(selectedGroupIDs: (0..<150).map(String.init),
             collapsedSourceIDs: Set((0..<2200).map(String.init)))
         try expect(capped.selectedGroupIDs?.count == 128 && capped.collapsedSourceIDs.count == 2048, "Session collections are bounded")
@@ -70,6 +87,11 @@ struct StudyLayoutPreferencesChecks {
         defer { defaults.removePersistentDomain(forName: suite) }
         let key = "study-checks"
         let store = LibraryStudyLayoutDefaults(defaults: defaults, storageKey: key)
+        let groupKey = key + ".groups"
+        LibraryStudyLayoutDefaults(defaults: defaults, storageKey: groupKey).saveWork(aliases, work: embedded)
+        let restoredGroups = LibraryStudyLayoutDefaults(defaults: defaults, storageKey: groupKey)
+            .resolve(work: embedded, categoryID: nil)
+        try expect(restoredGroups == aliases, "A fresh work preset preserves both group identities and sides")
         store.saveGlobal(.init(mode: .integrated, selectedGroupIDs: ["foreign"], commentaryFontSize: 18,
             activeSourceLocator: source, collapsedSourceIDs: [source.persistenceKey]))
         try expect(store.resolve(work: source, categoryID: nil).mode == .integrated, "Global preset applies to new tabs")

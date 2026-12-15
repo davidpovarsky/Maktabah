@@ -119,6 +119,23 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         return lhs.backend == rhs.backend && lhs.workKey.utf8.elementsEqual(rhs.workKey.utf8)
     }
 
+    // Provider keys are opaque. Canonically equivalent Unicode spellings
+    // can identify different groups, including when only one pane changes.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        func bytes(_ id: String) -> Data { Data(id.utf8) }
+        return lhs.mode == rhs.mode
+            && lhs.selectedGroupIDs?.map(bytes) == rhs.selectedGroupIDs?.map(bytes)
+            && lhs.rightGroupID.map(bytes) == rhs.rightGroupID.map(bytes)
+            && lhs.leftGroupID.map(bytes) == rhs.leftGroupID.map(bytes)
+            && lhs.commentaryFontSize == rhs.commentaryFontSize
+            && lhs.columns == rhs.columns && lhs.sideFraction == rhs.sideFraction
+            && lhs.syncEnabled == rhs.syncEnabled
+            && lhs.activeSourceLocator == rhs.activeSourceLocator
+            && sameWork(lhs.activeSourceLocator, rhs.activeSourceLocator)
+            && lhs.collapsedSourceIDs == rhs.collapsedSourceIDs
+            && lhs.entrySourceCharacterIndex == rhs.entrySourceCharacterIndex
+    }
+
     func normalized(for work: TextLocator? = nil) -> Self {
         var value = self
         value.commentaryFontSize = commentaryFontSize.isFinite ? min(48, max(12, commentaryFontSize)) : 20
@@ -126,8 +143,8 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         value.sideFraction = sideFraction.isFinite ? min(0.34, max(0.16, sideFraction)) : 0.23
         value.entrySourceCharacterIndex = entrySourceCharacterIndex.flatMap { $0 >= 0 ? $0 : nil }
         if let ids = selectedGroupIDs {
-            var seen = Set<String>()
-            value.selectedGroupIDs = Array(ids.filter { !$0.isEmpty && seen.insert($0).inserted }.prefix(128))
+            var seen = Set<Data>()
+            value.selectedGroupIDs = Array(ids.filter { !$0.isEmpty && seen.insert(Data($0.utf8)).inserted }.prefix(128))
         }
         value.rightGroupID = rightGroupID.flatMap { $0.isEmpty ? nil : $0 }
         value.leftGroupID = leftGroupID.flatMap { $0.isEmpty ? nil : $0 }
