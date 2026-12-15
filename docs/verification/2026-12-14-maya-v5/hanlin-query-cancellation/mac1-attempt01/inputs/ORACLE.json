@@ -1,0 +1,34 @@
+{
+  "names": [
+    "cancelled_empty_identifiers",
+    "cancelled_identifiers_do_not_load",
+    "cancelled_suggestions_do_not_list",
+    "cancelled_matching_do_not_list",
+    "cancelled_empty_matching",
+    "cancellation_during_final_load",
+    "cancellation_during_list",
+    "load_cancellation_is_not_unavailable",
+    "list_cancellation_is_not_unavailable",
+    "storage_failure_keeps_redacted_error",
+    "requested_identity_order",
+    "suggestion_identity_order",
+    "model_search_preserved",
+    "duplicate_identifiers_refused",
+    "query_byte_limit_preserved",
+    "empty_identifiers_remain_empty"
+  ],
+  "baseline_failures": [
+    "cancelled_empty_identifiers",
+    "cancelled_identifiers_do_not_load",
+    "cancelled_suggestions_do_not_list",
+    "cancelled_matching_do_not_list",
+    "cancelled_empty_matching",
+    "cancellation_during_final_load",
+    "cancellation_during_list",
+    "load_cancellation_is_not_unavailable",
+    "list_cancellation_is_not_unavailable"
+  ],
+  "candidate_failures": [],
+  "baseline_pass_count": 7,
+  "candidate_pass_count": 16
+}

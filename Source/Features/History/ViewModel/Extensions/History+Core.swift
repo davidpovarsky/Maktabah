@@ -117,10 +117,7 @@ extension HistoryViewModel {
 
         DispatchQueue.global(qos: .background).async {
             do {
-                try HistoryDatabaseManager.shared.transaction {
-                    try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds)
-                    try HistoryDatabaseManager.shared.replaceHistoryOrder(order)
-                }
+                try HistoryDatabaseManager.shared.deleteEntries(bookIds: deletedIds, replacingHistoryOrder: order)
                 DispatchQueue.main.async {
                     self.loadBooksData()
                     if let ckId {
@@ -175,9 +172,7 @@ extension HistoryViewModel {
     func toggleFavorite(_ book: BooksData) {
         guard let locator = book.backendLocator else { toggleFavorite(book.id); return }
         Task { [weak self] in
-            let current = await QualifiedLocatorStore.shared.entries()
-                .first(where: { $0.locator.persistenceKey == locator.persistenceKey })?.isFavorite ?? false
-            try? await QualifiedLocatorStore.shared.setFavorite(!current, locator: locator, title: book.book)
+            try? await QualifiedLocatorStore.shared.toggleFavorite(locator, title: book.book)
             await MainActor.run { self?.loadBooksData() }
         }
     }

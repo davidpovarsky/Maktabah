@@ -1,0 +1,8 @@
+--- a/Tests/HQ/study-communication-adapter/AdapterChecks.swift
++++ b/Tests/HQ/study-communication-adapter/AdapterChecks.swift
+@@ -1,4 +1,5 @@
+ import Foundation
++import CoreGraphics
+ import iTorahCommunicationKit
+ 
+ private enum CheckError: Error {

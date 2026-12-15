@@ -73,6 +73,7 @@ actor QualifiedLocatorStore {
 
     struct PublishedEntries: Sendable {
         let entries: [HistoryEntry]
+        let favoriteLocators: [TextLocator]
         let observation: PublicationSource.Observation?
     }
     nonisolated private let storage: Storage
@@ -85,6 +86,16 @@ actor QualifiedLocatorStore {
         // Optional keeps the original v1 JSON readable without a migration of
         // history/favorites. This is replay metadata in the same original file.
         var nativeFavoriteRequests: [String: String]?
+
+        /// Favorites outlive the bounded history. Keep visible history order,
+        /// then append retained favorites in a stable order without inventing
+        /// a history timestamp or a title for entries that were evicted.
+        var orderedFavoriteLocators: [TextLocator] {
+            let historyIDs = Set(history.map(\.id))
+            return history.compactMap { favorites[$0.id] }
+                + favorites.keys.sorted().filter { !historyIDs.contains($0) }
+                    .compactMap { favorites[$0] }
+        }
     }
 
     struct HistoryEntry: Codable, Hashable, Identifiable, Sendable {
@@ -148,6 +159,13 @@ actor QualifiedLocatorStore {
         }
     }
 
+    func toggleFavorite(_ locator: TextLocator, title: String) async throws {
+        try storage.mutate { state in
+            let favorite = state.favorites[locator.persistenceKey] == nil
+            Self.applyFavorite(favorite, locator: locator, title: title, state: &state)
+        }
+    }
+
     func entries() -> [HistoryEntry] { storage.read { $0.history } }
 
     func entriesWithObservation() -> PublishedEntries {
@@ -170,6 +188,7 @@ actor QualifiedLocatorStore {
             state.history[index].isFavorite = favorite
         } else if favorite {
             state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: true), at: 0)
+            state.history = Array(state.history.prefix(500))
         }
     }
 
@@ -231,13 +250,13 @@ actor QualifiedLocatorStore {
         func readPublishedEntries() -> PublishedEntries {
             lock.lock(); defer { lock.unlock() }
             guard let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else {
-                return .init(entries: state.history, observation: nil)
+                return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: nil)
             }
             defer { withExtendedLifetime(lease) {} }
             do {
                 try reload()
-                return .init(entries: state.history, observation: publicationSource.capture())
-            } catch { return .init(entries: state.history, observation: nil) }
+                return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: publicationSource.capture())
+            } catch { return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: nil) }
         }
 
         func mutate<Value>(_ body: (inout State) throws -> Value) throws -> Value {

@@ -1,0 +1,115 @@
+{
+  "schema": "otzaria.zayit.metadata.independent-closure/1",
+  "observer_pid": 39540,
+  "owner": "agent-ade3b7aacce14f4e92ed832ec572302e",
+  "result_sha256": "6ddb6db437c6a8480dd703e5558d091439696e2658c8ccff425e73c5eb886974",
+  "admission_sha256": "72d138cce7f60044b3c47ab8754027adfaf202e5ab411b03a23e0b9377c4a51f",
+  "observations": [
+    {
+      "utc": "2026-12-13T04:28:02.580250+00:00",
+      "ps_exit": 0,
+      "ps_rows": 1531,
+      "ps_sha256": "72b0cae45dbb970c261fdc9f3018a002277806e0f849e2b106e4060972f9f4b9",
+      "owned_pid_birth_matches": [],
+      "known_groups_present": [],
+      "controller_pid_present": []
+    },
+    {
+      "utc": "2026-12-13T04:28:02.671673+00:00",
+      "ps_exit": 0,
+      "ps_rows": 1532,
+      "ps_sha256": "205d464abc816f43c54b6fbe490f9b182724cf29c4ce2f3ffd4080075ecc6438",
+      "owned_pid_birth_matches": [],
+      "known_groups_present": [],
+      "controller_pid_present": []
+    }
+  ],
+  "input_checks": [
+    {
+      "name": "ZayitSearchModels.swift",
+      "expected": {
+        "bytes": 5361,
+        "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+      },
+      "actual": {
+        "bytes": 5361,
+        "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+      },
+      "same": true
+    },
+    {
+      "name": "baseline-ZayitSearchDataValidator.swift",
+      "expected": {
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+      },
+      "actual": {
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+      },
+      "same": true
+    },
+    {
+      "name": "candidate-ZayitSearchDataValidator.swift",
+      "expected": {
+        "bytes": 3982,
+        "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+      },
+      "actual": {
+        "bytes": 3982,
+        "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+      },
+      "same": true
+    },
+    {
+      "name": "ZayitIndexVersionAdmission.swift",
+      "expected": {
+        "bytes": 1684,
+        "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+      },
+      "actual": {
+        "bytes": 1684,
+        "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+      },
+      "same": true
+    },
+    {
+      "name": "OriginalManifestDeclaration.swift",
+      "expected": {
+        "bytes": 1951,
+        "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+      },
+      "actual": {
+        "bytes": 1951,
+        "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+      },
+      "same": true
+    },
+    {
+      "name": "OriginalIndexMetadata.json",
+      "expected": {
+        "bytes": 966,
+        "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+      },
+      "actual": {
+        "bytes": 966,
+        "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+      },
+      "same": true
+    },
+    {
+      "name": "run_mac_metadata.py",
+      "expected": {
+        "bytes": 16445,
+        "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f"
+      },
+      "actual": {
+        "bytes": 16445,
+        "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f"
+      },
+      "same": true
+    }
+  ],
+  "forecasts_returned": true,
+  "result_status": "BOUNDED_METADATA_QUALIFIED"
+}

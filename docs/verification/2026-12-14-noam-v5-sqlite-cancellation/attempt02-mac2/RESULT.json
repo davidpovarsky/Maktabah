@@ -1,0 +1,356 @@
+{
+  "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "terminal_reserve_seconds": 15,
+  "entry_utc": "2026-12-14T17:02:22.219543+00:00",
+  "runner_pid": 60061,
+  "phases": [
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2/cache",
+        "OtzariaSQLiteConnection_candidate.swift",
+        "OtzariaSQLiteStatement.swift",
+        "OtzariaSQLiteError.swift",
+        "Driver.swift",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2/candidate-cancellation"
+      ],
+      "started_utc": "2026-12-14T17:02:22.773290+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:02:22.665137+00:00",
+        "pressure": 1,
+        "memory_free_percent": 52,
+        "available_memory_estimate_bytes": 8933531975,
+        "full_forecast_memory_bytes": 5905580032,
+        "required_memory_bytes": 5883002880,
+        "disk_free_bytes": 30512877568,
+        "full_forecast_disk_bytes": 11945377792,
+        "required_disk_bytes": 11945304064,
+        "own_observed_rss_bytes": 22577152,
+        "own_observed_allocated_disk_bytes": 73728,
+        "own_remaining_ram_bytes": 514293760,
+        "own_remaining_disk_bytes": 134144000,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 45,
+      "pid": 60085,
+      "pgid": 60085,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 3.5641539169999996,
+      "completed_utc": "2026-12-14T17:02:26.337439+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2/candidate-cancellation",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2/cancellation-fixture-candidate"
+      ],
+      "started_utc": "2026-12-14T17:02:26.632819+00:00",
+      "capacity": {
+        "utc": "2026-12-14T17:02:26.536168+00:00",
+        "pressure": 1,
+        "memory_free_percent": 52,
+        "available_memory_estimate_bytes": 8933531975,
+        "full_forecast_memory_bytes": 5905580032,
+        "required_memory_bytes": 5877104640,
+        "disk_free_bytes": 30480154624,
+        "full_forecast_disk_bytes": 11945377792,
+        "required_disk_bytes": 11913842688,
+        "own_observed_rss_bytes": 28475392,
+        "own_observed_allocated_disk_bytes": 31535104,
+        "own_remaining_ram_bytes": 508395520,
+        "own_remaining_disk_bytes": 102682624,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 5,
+      "pid": 60120,
+      "pgid": 60120,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.7121296670000001,
+      "completed_utc": "2026-12-14T17:02:27.344956+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "63b8d7752a298c961cb19530f161dbd9abbfc9c0658ef32790224bee6c2697e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "checks": [
+          {
+            "details": {},
+            "name": "ordinary read",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "original SQLite error survives",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "closed connection refuses read",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "pre-cancelled read throws CancellationError",
+            "passed": true
+          },
+          {
+            "details": {
+              "executions": 0
+            },
+            "name": "pre-cancelled read never executes caller",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "pre-cancellation leaves connection usable",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancellation returns before active owner releases",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancellation does not change active owner",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued caller receives CancellationError",
+            "passed": true
+          },
+          {
+            "details": {
+              "executions": 0
+            },
+            "name": "cancelled queued closure never executes",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queue remains usable after discarded read",
+            "passed": true
+          },
+          {
+            "details": {
+              "sqliteError": 0
+            },
+            "name": "queued cancellation never interrupts another running SQLite owner",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancellation while SQLite is busy is retained",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancelled SQL does not execute after real owner",
+            "passed": true
+          },
+          {
+            "details": {
+              "duration": "2.5084e-05 seconds"
+            },
+            "name": "running SQL receives CancellationError",
+            "passed": true
+          },
+          {
+            "details": {
+              "sqliteError": 9
+            },
+            "name": "running SQL actually reports SQLITE_INTERRUPT",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "next read survives active cancellation",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "late cancellation cannot interrupt later reads",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "cancellation before SQL remains CancellationError",
+            "passed": true
+          },
+          {
+            "details": {
+              "sqliteError": 9
+            },
+            "name": "cancellation before SQL interrupts its later SQLite work",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "per-read progress handler is removed before successor",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "cancelled result is not published",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "successor succeeds after cancelled publication",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "concurrent close preserves CancellationError",
+            "passed": true
+          },
+          {
+            "details": {
+              "sqliteError": 9
+            },
+            "name": "cancelled SQL is interrupted before close completes",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "explicit close joins after cancellation",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "read after cancel and close preserves closed error",
+            "passed": true
+          }
+        ],
+        "count": 27,
+        "failed": 0,
+        "fixtureErrors": 0,
+        "longQueryRows": 2000001,
+        "passed": 27,
+        "scope": "original Otzaria SQLite connection/statement/error; real owned SQLite fixtures",
+        "sqliteVersion": "3.54.0"
+      }
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 308461568,
+  "maximum_budgeted_new_bytes": 33665024,
+  "status": "CANDIDATE_PASS_PRIOR_BASELINE",
+  "maximum_observed_workspace_allocated_bytes": 31608832,
+  "maximum_observed_private_preferences_bytes": 0,
+  "runner_capacity": {
+    "utc": "2026-12-14T17:02:22.361945+00:00",
+    "pressure": 1,
+    "memory_free_percent": 52,
+    "available_memory_estimate_bytes": 8933531975,
+    "full_forecast_memory_bytes": 5905580032,
+    "required_memory_bytes": 5888311296,
+    "disk_free_bytes": 30512889856,
+    "full_forecast_disk_bytes": 11945377792,
+    "required_disk_bytes": 11945304064,
+    "own_observed_rss_bytes": 17268736,
+    "own_observed_allocated_disk_bytes": 73728,
+    "own_remaining_ram_bytes": 519602176,
+    "own_remaining_disk_bytes": 134144000,
+    "foreign_forecasts_unchanged": true
+  },
+  "foreign_compiler_join_at_start": [],
+  "prior_baseline": {
+    "provider_job": "job_557a3dbbbc13",
+    "baseline": {
+      "count": 27,
+      "passed": 13,
+      "failed": 14
+    },
+    "baseline_stdout_sha256": "c046d2ad71d38dee8b859611050b6175e13084e98f347072829b41b661c7a276",
+    "original_result_sha256": "fca2855cb89f9911a5c12dec297fce29a1ecb3ff487cdb0d1f08e27d5d5b5ce0",
+    "independent_closure_sha256": "b06a399b910582e3d9f928180c2c4e8ddddf307546c21151ebe2e9939fd119f3",
+    "input_sha256": {
+      "OtzariaSQLiteConnection_baseline.swift": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+      "OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "Driver.swift": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d"
+    },
+    "scope": "Same exact four baseline input files and27oracles; actual prior baseline retained without replay; candidate compile failure preserved"
+  },
+  "result_write_preflight": {
+    "utc": "2026-12-14T17:02:27.637072+00:00",
+    "scope": {
+      "workspace_allocated_bytes": 31608832,
+      "private_preferences_allocated_bytes": 0,
+      "actual_allocated_bytes": 31608832,
+      "budgeted_bytes": 33705984
+    },
+    "reserved_payload_bytes": 1048576,
+    "filesystem_unit_bytes": 4096,
+    "directory_growth_allowance_bytes": 4096,
+    "required_payload_allocation_bytes": 20480
+  },
+  "variants": {
+    "candidate": {
+      "count": 27,
+      "passed": 27,
+      "failed": 0,
+      "pid": 60120
+    }
+  },
+  "closure_observation_1": {
+    "utc": "2026-12-14T17:02:27.444647+00:00",
+    "remaining": []
+  },
+  "final_budgeted_new_bytes": 33705984,
+  "private_preferences_retained": [],
+  "preferences_safety_allowance_bytes": 1048576,
+  "terminal_result_reserve_bytes": 1048576,
+  "disk_free_after_bytes": 30479982592,
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "60085": "Mon Dec 14 18:02:22 2026",
+    "60087": "Mon Dec 14 18:02:22 2026",
+    "60096": "Mon Dec 14 18:02:25 2026",
+    "60100": "Mon Dec 14 18:02:25 2026",
+    "60120": "Mon Dec 14 18:02:26 2026"
+  },
+  "owned_phase_groups": [
+    60085,
+    60087,
+    60096,
+    60100,
+    60120
+  ],
+  "source_input_sha256": {
+    "OtzariaSQLiteConnection_baseline.swift": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+    "OtzariaSQLiteConnection_candidate.swift": "2c02742551552a809eed51e0fc5cc2982daea9c9bdbfd165b601e168170a22b7",
+    "OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Driver.swift": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d",
+    "BASELINE-REFERENCE.json": "6af8454223ed7b2fdc72e7bd58ea1526dee1ae27ae65ef39fc0817b4a45c7825"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-14T17:02:27.542132+00:00",
+    "remaining": []
+  },
+  "completed_utc": "2026-12-14T17:02:27.632680+00:00",
+  "whole_budget_seconds": 120,
+  "completed_within_whole_budget": true,
+  "component_execution_status": "CANDIDATE_PASS_PRIOR_BASELINE",
+  "terminal_errors": []
+}

@@ -1,5 +1,8 @@
 use tantivy::schema::*;
 
+// Version 3 indexes and queries canonical Hebrew presentation forms identically.
+pub const INDEX_SCHEMA_VERSION: u32 = 3;
+
 pub const FIELD_TYPE: &str = "type";
 pub const TYPE_LINE: &str = "line";
 pub const TYPE_BOOK_TITLE: &str = "book_title";

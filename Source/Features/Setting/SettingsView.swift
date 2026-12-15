@@ -14,6 +14,7 @@ struct SettingsView: View {
     #if os(iOS)
     @State private var showFtsMigrationOverlay = false
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
 
     var body: some View {
@@ -118,6 +119,17 @@ extension SettingsView {
                 .listRowBackground(Color.appCellBackground)
             appearanceSection
                 .listRowBackground(Color.appCellBackground)
+            if let hanlinBridgeScene {
+                Section {
+                    NavigationLink {
+                        OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
+                    } label: {
+                        Label("Hanlin", systemImage: "sparkles")
+                    }
+                    .accessibilityIdentifier("settings-hanlin-bridge")
+                }
+                .listRowBackground(Color.appCellBackground)
+            }
             Section {
                 NavigationLink {
                     OtzariaMiniAppsPreferences()

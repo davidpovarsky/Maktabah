@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""New source-owned annotation-menu cases; no previously accepted cases replayed."""
+"""Original forty annotation-menu cases plus four MiniApps menu-owner controls."""
 from pathlib import Path
 import argparse, datetime, hashlib, importlib.util, json, os, platform, shutil, subprocess, sys, time
 ROOT = Path(__file__).resolve().parents[3]
-BASE = "72a11731c222f971bcaab29d75892924459401a9"
+BASE = "d7c032f6000baca5e8e10e43968d4dca222bd231"
 PREFIX = "Source/ChavrusaText/Annotations/LocalEditor/"
 WRAPPER = "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
 ANNOTATION = "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift"
@@ -12,6 +12,8 @@ COORDINATOR = "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swi
 ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
 FIXTURE = "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift"
 FIXTURE_DIR = "Tests/HQ/reader-annotation-menu/"
+VIEW_WITNESS = "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift"
+INITIAL_OBSERVATION = "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift"
 SOURCES = [
     "Source/Features/Annotations/Models/Annotation.swift",
     "Source/Features/Annotations/Models/AnnotationNode.swift",
@@ -47,9 +49,11 @@ SOURCES = [
     "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
     "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
     FIXTURE_DIR + "MenuPorts.swift",
+    FIXTURE_DIR + "CurrentSourcePorts.swift",
     FIXTURE_DIR + "MenuControls.swift",
 ]
 EXTRA = [WRAPPER, ANNOTATION, BINDING, COORDINATOR, ENVIRONMENT, FIXTURE,
+         VIEW_WITNESS, INITIAL_OBSERVATION,
          FIXTURE_DIR + "source_shell.py", FIXTURE_DIR + "scoped_environment.py",
          FIXTURE_DIR + "run_native.py", FIXTURE_DIR + "CASE-ORACLE.json"]
 
@@ -96,7 +100,8 @@ def main():
               "started_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
               "host": platform.node(), "platform": platform.platform(),
               "commands": [], "source_inputs": {}, "source_after": {},
-              "original_accepted_cases_replayed": 0, "native_ui_executed": 0,
+              "baseline_source_commit": BASE, "baseline_wrapper": WRAPPER,
+              "original_accepted_cases_replayed": 40, "native_ui_executed": 0,
               "original_renderer_executed": 0, "signed_app_group_acceptance_claimed": False,
               "native_sdk_editor_executed": 0, "cloud_transport_executed": 0,
               "full_app_acceptance_claimed": False}
@@ -117,7 +122,7 @@ def main():
         for path, raw in captured.items(): report["source_inputs"][path] = {"bytes": len(raw), "sha256": sha(raw)}
         dump(out / "SOURCE-INPUTS.json", report["source_inputs"])
         oracle = json.loads(captured[FIXTURE_DIR + "CASE-ORACLE.json"])
-        if len(oracle["cases"]) != 40 or len(set(oracle["cases"])) != 40: raise RuntimeError("Frozen forty-case oracle required")
+        if len(oracle["cases"]) != 44 or len(set(oracle["cases"])) != 44: raise RuntimeError("Frozen forty-four-case oracle required")
         package = out / "owned-package"
         target = package / "Sources/ReaderAnnotationMenu"
         target.mkdir(parents=True)
@@ -143,6 +148,8 @@ def main():
                 target / (phase + "-menu.swift"), out / (phase + "-BINDING.json"), phase)
         report["owners"] = shell.make_owners(captured[ANNOTATION], captured[BINDING], captured[COORDINATOR],
             target / "OriginalSourceOwners.swift", out / "OWNER-BINDINGS.json")
+        report["current_source_helpers"] = shell.make_current_helpers(captured[VIEW_WITNESS], captured[INITIAL_OBSERVATION],
+            target / "OriginalCurrentMenuWitness.swift", out / "CURRENT-CLOSURE-BINDINGS.json")
         core = ROOT / "Source/Otzaria/Actions"
         routing = ROOT / "Source/Otzaria/UIRouting"
         for path in all_inputs:
@@ -170,7 +177,7 @@ let package = Package(name: "ReaderAnnotationMenu", platforms: [.macOS(.v15)],
             report["sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True).strip()
             report["component_target"] = "arm64-apple-macos15.0"
             report["deployment_context"] = "Explicit existing host floor for every Swift module; original iOS package manifests unchanged"
-            cmd = [swift, "build", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1",
+            cmd = [swift, "build", "--build-system", "native", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1",
                    "--triple", report["component_target"], "-Xswiftc", "-target", "-Xswiftc", report["component_target"]]
             command(cmd, ROOT, out, "compile", report, timeout=600)
             binary_dir = command(cmd + ["--show-bin-path"], ROOT, out, "binary-path", report, timeout=30).strip()
@@ -188,7 +195,7 @@ let package = Package(name: "ReaderAnnotationMenu", platforms: [.macOS(.v15)],
                 failed = [row["name"] for row in selected if row["status"] != "PASS"]
                 if phase == "baseline" and (passed != oracle["expected_baseline_pass"] or failed != oracle["expected_baseline_fail"]):
                     raise RuntimeError("Baseline differs from source-backed defect/positive oracle")
-                if phase == "candidate" and failed: raise RuntimeError("Candidate did not pass all forty controls")
+                if phase == "candidate" and failed: raise RuntimeError("Candidate did not pass all forty-four controls")
             report["status"] = "PASS_ORIGINAL_MENU_SOURCE_OWNERSHIP_COMPONENT"
     except Exception as error:
         report["status"] = "FAILED"; report["error"] = repr(error)

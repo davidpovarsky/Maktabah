@@ -48,6 +48,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
     let backendLocator: TextLocator?
     let contentId: Int?
     let locator: TextLocator?
+    let otzariaSourceAnchor: OtzariaReaderSourceAnchor?
     let page: Int?
     let part: Int?
     let scrollPosition: CGPoint?
@@ -70,6 +71,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
         backendLocator: TextLocator? = nil,
         contentId: Int? = nil,
         locator: TextLocator? = nil,
+        otzariaSourceAnchor: OtzariaReaderSourceAnchor? = nil,
         page: Int? = nil,
         part: Int? = nil,
         scrollPosition: CGPoint? = nil,
@@ -91,6 +93,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
         self.backendLocator = backendLocator
         self.contentId = contentId
         self.locator = locator
+        self.otzariaSourceAnchor = otzariaSourceAnchor
         self.page = page
         self.part = part
         self.scrollPosition = scrollPosition

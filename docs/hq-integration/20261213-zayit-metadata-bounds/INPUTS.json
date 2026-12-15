@@ -1,0 +1,43 @@
+{
+  "schema": "otzaria.zayit.bounded-metadata-inputs/1",
+  "owner": "agent-ade3b7aacce14f4e92ed832ec572302e",
+  "source_ref": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+  "recovery_ref": "31becc19f6998f47cf257a716780f708f9bec644",
+  "schema2_integration": false,
+  "files": {
+    "ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    "baseline-ZayitSearchDataValidator.swift": {
+      "bytes": 2649,
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+    },
+    "candidate-ZayitSearchDataValidator.swift": {
+      "bytes": 3982,
+      "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+    },
+    "ZayitIndexVersionAdmission.swift": {
+      "bytes": 1684,
+      "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+    },
+    "OriginalManifestDeclaration.swift": {
+      "bytes": 1951,
+      "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+    },
+    "OriginalIndexMetadata.json": {
+      "bytes": 966,
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    "run_mac_metadata.py": {
+      "bytes": 16445,
+      "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f"
+    }
+  },
+  "original_distribution_sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+  "manifest_projection_boundaries": [
+    "struct ZayitSearchArtifactManifest:",
+    "enum ZayitSearchPackageState:"
+  ],
+  "native_or_engine_tests": 0
+}

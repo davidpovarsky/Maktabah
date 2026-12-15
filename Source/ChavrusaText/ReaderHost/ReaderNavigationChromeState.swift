@@ -7,7 +7,18 @@ private struct ReaderNavigationChromeVisibilityKey: EnvironmentKey {
     static let defaultValue: Bool? = nil
 }
 
+private struct ReaderSystemTabRevealKey: EnvironmentKey {
+    static let defaultValue: Binding<Bool>? = nil
+}
+
 extension EnvironmentValues {
+    /// This binding belongs to the scene's original tablet TabView, not a
+    /// replacement navigation surface or a document tab.
+    var readerSystemTabReveal: Binding<Bool>? {
+        get { self[ReaderSystemTabRevealKey.self] }
+        set { self[ReaderSystemTabRevealKey.self] = newValue }
+    }
+
     /// Nil keeps the original platform policy for flags-off views and iPhone.
     var chavrusaReaderNavigationChromeVisible: Bool? {
         get { self[ReaderNavigationChromeVisibilityKey.self] }
@@ -63,5 +74,24 @@ struct ReaderNavigationChromeState {
         lastTranslationY = nil
         accumulatedDelta = 0
         direction = nil
+    }
+}
+
+
+/// Explicit, transient presentation of the ORIGINAL system destinations.
+/// Deliberately independent of the document strip's scroll-driven chrome.
+struct ReaderSystemTabRevealState: Equatable {
+    private(set) var isRevealed = false
+
+    mutating func request(_ visible: Bool, readerActive: Bool) {
+        isRevealed = readerActive && visible
+    }
+
+    mutating func dismiss() {
+        isRevealed = false
+    }
+
+    func systemTabsVisible(readerActive: Bool) -> Bool {
+        !readerActive || isRevealed
     }
 }

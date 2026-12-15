@@ -1,0 +1,401 @@
+{
+  "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "terminal_reserve_seconds": 15,
+  "entry_utc": "2026-12-14T16:54:51.876409+00:00",
+  "runner_pid": 53878,
+  "phases": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/cache",
+        "OtzariaSQLiteConnection_baseline.swift",
+        "OtzariaSQLiteStatement.swift",
+        "OtzariaSQLiteError.swift",
+        "Driver.swift",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/baseline-cancellation"
+      ],
+      "started_utc": "2026-12-14T16:54:52.541226+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:54:52.410228+00:00",
+        "pressure": 1,
+        "memory_free_percent": 49,
+        "available_memory_estimate_bytes": 8418135900,
+        "full_forecast_memory_bytes": 5905580032,
+        "required_memory_bytes": 5883428864,
+        "disk_free_bytes": 31459684352,
+        "full_forecast_disk_bytes": 11945377792,
+        "required_disk_bytes": 11945308160,
+        "own_observed_rss_bytes": 22151168,
+        "own_observed_allocated_disk_bytes": 69632,
+        "own_remaining_ram_bytes": 514719744,
+        "own_remaining_disk_bytes": 134148096,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 45,
+      "pid": 53957,
+      "pgid": 53957,
+      "maximum_observed_owned_process_count": 4,
+      "returncode": 0,
+      "elapsed_seconds": 4.076293208999999,
+      "completed_utc": "2026-12-14T16:54:56.617520+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-run",
+      "command": [
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/baseline-cancellation",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/cancellation-fixture-baseline"
+      ],
+      "started_utc": "2026-12-14T16:54:57.009207+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:54:56.888579+00:00",
+        "pressure": 1,
+        "memory_free_percent": 49,
+        "available_memory_estimate_bytes": 8418135900,
+        "full_forecast_memory_bytes": 5905580032,
+        "required_memory_bytes": 5877350400,
+        "disk_free_bytes": 31428325376,
+        "full_forecast_disk_bytes": 11945377792,
+        "required_disk_bytes": 11912982528,
+        "own_observed_rss_bytes": 28229632,
+        "own_observed_allocated_disk_bytes": 32395264,
+        "own_remaining_ram_bytes": 508641280,
+        "own_remaining_disk_bytes": 101822464,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 5,
+      "pid": 54228,
+      "pgid": 54228,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 1,
+      "elapsed_seconds": 2.172601375,
+      "completed_utc": "2026-12-14T16:54:59.181815+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "c046d2ad71d38dee8b859611050b6175e13084e98f347072829b41b661c7a276",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "checks": [
+          {
+            "details": {},
+            "name": "ordinary read",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "original SQLite error survives",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "closed connection refuses read",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "pre-cancelled read throws CancellationError",
+            "passed": false
+          },
+          {
+            "details": {
+              "executions": 1
+            },
+            "name": "pre-cancelled read never executes caller",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "pre-cancellation leaves connection usable",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancellation returns before active owner releases",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "queued cancellation does not change active owner",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued caller receives CancellationError",
+            "passed": false
+          },
+          {
+            "details": {
+              "executions": 1
+            },
+            "name": "cancelled queued closure never executes",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "queue remains usable after discarded read",
+            "passed": true
+          },
+          {
+            "details": {
+              "sqliteError": 0
+            },
+            "name": "queued cancellation never interrupts another running SQLite owner",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "queued cancellation while SQLite is busy is retained",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "queued cancelled SQL does not execute after real owner",
+            "passed": false
+          },
+          {
+            "details": {
+              "duration": "0.288045875 seconds"
+            },
+            "name": "running SQL receives CancellationError",
+            "passed": false
+          },
+          {
+            "details": {
+              "sqliteError": 0
+            },
+            "name": "running SQL actually reports SQLITE_INTERRUPT",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "next read survives active cancellation",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "late cancellation cannot interrupt later reads",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "cancellation before SQL remains CancellationError",
+            "passed": false
+          },
+          {
+            "details": {
+              "sqliteError": 0
+            },
+            "name": "cancellation before SQL interrupts its later SQLite work",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "per-read progress handler is removed before successor",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "cancelled result is not published",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "successor succeeds after cancelled publication",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "concurrent close preserves CancellationError",
+            "passed": false
+          },
+          {
+            "details": {
+              "sqliteError": 0
+            },
+            "name": "cancelled SQL is interrupted before close completes",
+            "passed": false
+          },
+          {
+            "details": {},
+            "name": "explicit close joins after cancellation",
+            "passed": true
+          },
+          {
+            "details": {},
+            "name": "read after cancel and close preserves closed error",
+            "passed": true
+          }
+        ],
+        "count": 27,
+        "failed": 14,
+        "fixtureErrors": 0,
+        "longQueryRows": 2000001,
+        "passed": 13,
+        "scope": "original Otzaria SQLite connection/statement/error; real owned SQLite fixtures",
+        "sqliteVersion": "3.54.0"
+      }
+    },
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/cache",
+        "OtzariaSQLiteConnection_candidate.swift",
+        "OtzariaSQLiteStatement.swift",
+        "OtzariaSQLiteError.swift",
+        "Driver.swift",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt01-mac2/candidate-cancellation"
+      ],
+      "started_utc": "2026-12-14T16:54:59.575074+00:00",
+      "capacity": {
+        "utc": "2026-12-14T16:54:59.446248+00:00",
+        "pressure": 1,
+        "memory_free_percent": 50,
+        "available_memory_estimate_bytes": 8589934592,
+        "full_forecast_memory_bytes": 5905580032,
+        "required_memory_bytes": 5876432896,
+        "disk_free_bytes": 31427354624,
+        "full_forecast_disk_bytes": 11945377792,
+        "required_disk_bytes": 11912904704,
+        "own_observed_rss_bytes": 29147136,
+        "own_observed_allocated_disk_bytes": 32473088,
+        "own_remaining_ram_bytes": 507723776,
+        "own_remaining_disk_bytes": 101744640,
+        "foreign_forecasts_unchanged": true
+      },
+      "max_seconds": 45,
+      "pid": 54398,
+      "pgid": 54398,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 1,
+      "elapsed_seconds": 0.3661895829999997,
+      "completed_utc": "2026-12-14T16:54:59.941271+00:00",
+      "new_bytes_scope": "Workspace root/directories/files and private Foundation suite files, inode deduplicated; plus1MiB preference temporary-file allowance and1MiB reserved RESULT write inside original128MiB",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fb48d160b4801f9dec8ab7757172f942f05e4a338ae0d6b601d2ebce5e6bfa94"
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 311345152,
+  "maximum_budgeted_new_bytes": 34570240,
+  "status": "COMPILE_FAILED",
+  "maximum_observed_workspace_allocated_bytes": 32481280,
+  "maximum_observed_private_preferences_bytes": 0,
+  "runner_capacity": {
+    "utc": "2026-12-14T16:54:52.081375+00:00",
+    "pressure": 1,
+    "memory_free_percent": 49,
+    "available_memory_estimate_bytes": 8418135900,
+    "full_forecast_memory_bytes": 5905580032,
+    "required_memory_bytes": 5888229376,
+    "disk_free_bytes": 31459737600,
+    "full_forecast_disk_bytes": 11945377792,
+    "required_disk_bytes": 11945308160,
+    "own_observed_rss_bytes": 17350656,
+    "own_observed_allocated_disk_bytes": 69632,
+    "own_remaining_ram_bytes": 519520256,
+    "own_remaining_disk_bytes": 134148096,
+    "foreign_forecasts_unchanged": true
+  },
+  "foreign_compiler_join_at_start": [
+    {
+      "pid": 51665,
+      "ppid": 51662,
+      "pgid": 51662,
+      "rss": 491143168,
+      "started": "Mon Dec 14 17:53:16 2026",
+      "comm": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "observer": false
+    }
+  ],
+  "result_write_preflight": {
+    "utc": "2026-12-14T16:55:00.487229+00:00",
+    "scope": {
+      "workspace_allocated_bytes": 32481280,
+      "private_preferences_allocated_bytes": 0,
+      "actual_allocated_bytes": 32481280,
+      "budgeted_bytes": 34578432
+    },
+    "reserved_payload_bytes": 1048576,
+    "filesystem_unit_bytes": 4096,
+    "directory_growth_allowance_bytes": 4096,
+    "required_payload_allocation_bytes": 20480
+  },
+  "variants": {
+    "baseline": {
+      "count": 27,
+      "passed": 13,
+      "failed": 14,
+      "pid": 54228
+    }
+  },
+  "closure_observation_1": {
+    "utc": "2026-12-14T16:55:00.265777+00:00",
+    "remaining": []
+  },
+  "final_budgeted_new_bytes": 34578432,
+  "private_preferences_retained": [],
+  "preferences_safety_allowance_bytes": 1048576,
+  "terminal_result_reserve_bytes": 1048576,
+  "disk_free_after_bytes": 31426895872,
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "53957": "Mon Dec 14 17:54:52 2026",
+    "53959": "Mon Dec 14 17:54:52 2026",
+    "54076": "Mon Dec 14 17:54:55 2026",
+    "54098": "Mon Dec 14 17:54:55 2026",
+    "54104": "Mon Dec 14 17:54:55 2026",
+    "54228": "Mon Dec 14 17:54:57 2026",
+    "54398": "Mon Dec 14 17:54:59 2026"
+  },
+  "owned_phase_groups": [
+    53957,
+    53959,
+    54076,
+    54098,
+    54104,
+    54228,
+    54398
+  ],
+  "source_input_sha256": {
+    "OtzariaSQLiteConnection_baseline.swift": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+    "OtzariaSQLiteConnection_candidate.swift": "bf4ea0e14d937ba3f631ac6bdf0c8589061e1811caa3bd6f0dfc25762d90529c",
+    "OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Driver.swift": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-14T16:55:00.377422+00:00",
+    "remaining": []
+  },
+  "completed_utc": "2026-12-14T16:55:00.482153+00:00",
+  "whole_budget_seconds": 120,
+  "completed_within_whole_budget": true,
+  "component_execution_status": "COMPILE_FAILED",
+  "terminal_errors": []
+}

@@ -40,7 +40,11 @@
     "retained_edit_action_is_single_use",
     "retained_delete_action_is_single_use",
     "reentrant_geometry_cannot_dispatch_same_action",
-    "profile_retirement_inside_original_sqlite_lock"
+    "profile_retirement_inside_original_sqlite_lock",
+    "miniapps_unchanged_parent_dispatches_once",
+    "miniapps_replaced_reader_same_bytes_refused",
+    "miniapps_parent_aba_refused",
+    "miniapps_valid_reader_without_annotation_connection"
   ],
   "expected_baseline_pass": [
     "valid_hebrew_add_original_store",
@@ -50,9 +54,7 @@
     "valid_original_link",
     "valid_original_delete_commit_publication",
     "valid_coordinate_only_projection",
-    "normal_link_keeps_original_default"
-  ],
-  "expected_baseline_fail": [
+    "normal_link_keeps_original_default",
     "stale_add_after_book",
     "stale_add_after_page",
     "stale_add_after_profile",
@@ -84,9 +86,17 @@
     "retained_edit_action_is_single_use",
     "retained_delete_action_is_single_use",
     "reentrant_geometry_cannot_dispatch_same_action",
-    "profile_retirement_inside_original_sqlite_lock"
+    "profile_retirement_inside_original_sqlite_lock",
+    "miniapps_unchanged_parent_dispatches_once",
+    "miniapps_valid_reader_without_annotation_connection"
+  ],
+  "expected_baseline_fail": [
+    "miniapps_replaced_reader_same_bytes_refused",
+    "miniapps_parent_aba_refused"
   ],
   "candidate_all_pass": true,
   "baseline_failures_must_match_exactly": true,
-  "prior_accepted_cases_replayed": 0
+  "prior_accepted_cases_replayed": 40,
+  "baseline_source_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "baseline_wrapper_git_blob": "57770e2735417b85a3f59ad078d736706bc2dd4f"
 }

@@ -1,0 +1,23 @@
+{
+  "agent_id": "agent-ade3b7aacce14f4e92ed832ec572302e",
+  "conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "gate_utc": "2026-12-13T04:26:34.832541+00:00",
+  "pressure": 1,
+  "free_percent": 59,
+  "memory_estimate": 10136122818,
+  "disk_free": 52192342016,
+  "required_ram": 5368709120,
+  "required_disk": 15174991872,
+  "process_rows": 1523,
+  "process_sha256": "513f7d6c9a8056f7903a830844cb1f74aa06a2d48e4965ba02dedc1e4fce3707",
+  "foreign_compilers": [],
+  "root_preexisting": false,
+  "coordination": "Root verifiedMain886ff67a04:24:59; Cherricurrent0; keepUNKNOWN.5/8MiB, Cherriproposed1.5/1, OS2.5/7, oldOTZdisk6, own.5/.125",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "entry_epoch": 1797135994.858376,
+  "deadline_epoch": 1797136114.858376,
+  "entry_utc": "2026-12-13T04:26:34.858397+00:00"
+}

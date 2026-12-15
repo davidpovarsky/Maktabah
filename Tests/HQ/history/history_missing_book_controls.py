@@ -132,6 +132,9 @@ actor QualifiedLocatorStore {
     static let shared = QualifiedLocatorStore()
     struct HistoryEntry: Sendable { let locator: TextLocator; let isFavorite: Bool }
     func entries() -> [HistoryEntry] { fatalError("Unused qualified-store boundary") }
+    func toggleFavorite(_ locator: TextLocator, title: String) async throws {
+        fatalError("Unused qualified-store boundary")
+    }
     func setFavorite(_ value: Bool, locator: TextLocator, title: String) throws {
         fatalError("Unused qualified-store boundary")
     }

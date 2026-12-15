@@ -244,8 +244,74 @@ extension ReaderViewModel {
         loadBackendContentInternal(locator: locator, focusLocator: focus, request: request, book: book)
     }
 
+
+    #if os(iOS)
+    /// Restore a saved native position under the same original request owner.
+    /// A legacy ordinal without source evidence is retained, never recaptured.
+    func restoreSavedContent(locator: TextLocator?, initialContentId: Int?,
+                             savedBook: OtzariaReaderRestorationIdentity,
+                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
+        guard let book = currentBook else { return }
+        guard book.backendLocator?.backend == .otzaria else {
+            if let locator { loadBackendContent(locator, continuing: initialRequest) }
+            else { loadInitialContent(initialContentId: initialContentId, continuing: initialRequest) }
+            return
+        }
+        let input: ReaderInitialContentRequest.Input = locator.map { .locator($0) } ?? .initial(initialContentId)
+        guard let request = claimContentRequest(initialRequest, input: input, book: book) else { return }
+        let anchor = readerState.otzariaSourceAnchor
+        let position = readerState.otzariaRestorationPosition ?? OtzariaReaderRestorationPosition(book: savedBook, locator: locator, contentID: initialContentId,
+            page: readerState.currentPage ?? currentPage, part: readerState.currentPart ?? currentPart,
+            scrollPosition: readerState.scrollPosition, selectedRange: readerState.selectedRange)
+        readerState.otzariaRestorationPosition = position
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        tocViewModel.ensureTOC(book: book)
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        backendLoadTask?.cancel()
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        state = .loading
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        let version = selectedTextVersion
+        let bookID = book.id
+        let bookLocator = book.backendLocator
+        backendLoadTask = Task { @MainActor [weak self] in
+            defer { if Task.isCancelled { request.invalidate() } }
+            guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+            do {
+                guard let anchor, savedBook.bookID == bookID else { throw OtzariaReaderSourceAnchorError.unresolved }
+                let resolution = try await OtzariaReaderSourceAnchorService.offMain {
+                    try OtzariaReaderSourceAnchorService.resolve(anchor, savedLocator: locator,
+                        bookID: bookID, bookLocator: bookLocator, version: version)
+                }
+                try Task.checkCancellation()
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                let destination = LibraryReaderDestination(sectionLocator: resolution.locator, focusLocator: nil)
+                guard self.contentLoadCoordinator.beginInitialContentHandoff(request, destination: destination) else { return }
+                // This is a proof-bound handoff inside the original loader.
+                // Its source.input and absolute native deadline remain unchanged.
+                self.backendLoadTask = nil
+                self.loadBackendContentInternal(locator: resolution.locator, focusLocator: nil,
+                    request: request, book: book, restoringAnchor: anchor,
+                    restoringSourceIsCurrent: { try OtzariaReaderSourceAnchorService.requireCurrent(resolution.observation) })
+            } catch is CancellationError {
+                request.invalidate()
+            } catch {
+                guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+                self.contentText = OtzariaReaderSourceAnchorError.unresolved.localizedDescription
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                self.state = .error(OtzariaReaderSourceAnchorError.unresolved.localizedDescription)
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                self.backendLoadTask = nil
+                request.invalidate()
+            }
+        }
+    }
+    #endif
+
     private func loadBackendContentInternal(locator: TextLocator, focusLocator: TextLocator?,
-                                            request: ReaderInitialContentRequest, book: BooksData) {
+                                            request: ReaderInitialContentRequest, book: BooksData,
+                                            restoringAnchor: OtzariaReaderSourceAnchor? = nil,
+                                            restoringSourceIsCurrent: (@Sendable () throws -> Void)? = nil) {
         tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         let resolved = ReaderDestinationResolver.resolve(locator: locator)
@@ -279,6 +345,17 @@ extension ReaderViewModel {
             defer { if Task.isCancelled { request.invalidate() } }
             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
             do {
+                #if os(iOS)
+                let sourceObservation: OtzariaReaderSourceAnchorService.Observation?
+                if effectiveSection.backend == .otzaria {
+                    sourceObservation = try? await OtzariaReaderSourceAnchorService.offMain {
+                        try OtzariaReaderSourceAnchorService.observe()
+                    }
+                } else { sourceObservation = nil }
+                try Task.checkCancellation()
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                let sourceUnitMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+                #endif
                 let section: LibraryTextSection
                 if let version {
                     section = try await BackendCoordinator.shared.section(at: effectiveSection, version: version)
@@ -292,11 +369,46 @@ extension ReaderViewModel {
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
+                let content = try MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                #if os(iOS)
+                let sourceAnchor: OtzariaReaderSourceAnchor?
+                if let sourceObservation {
+                    let savedLocator = effectiveFocus ?? content.backendLocator ?? section.locator
+                    let bookID = book.id
+                    let text = content.nash
+                    let renderedLocator = content.backendLocator ?? section.locator
+                    sourceAnchor = try? await OtzariaReaderSourceAnchorService.offMain {
+                        let captured = try OtzariaReaderSourceAnchorService.capture(observation: sourceObservation,
+                            bookID: bookID, locator: savedLocator, renderedLocator: renderedLocator,
+                            text: text, version: version, mode: sourceUnitMode)
+                        // Keep the resolver's exact selected source across the
+                        // second original load, including a selection A→B→A.
+                        try restoringSourceIsCurrent?()
+                        return captured
+                    }
+                } else { sourceAnchor = nil }
+                try Task.checkCancellation()
+                guard self.contentRequestIsCurrent(request, book: book),
+                      self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
+                if let restoringAnchor {
+                    guard let sourceAnchor, sourceAnchor.lineID == restoringAnchor.lineID,
+                          sourceAnchor.bookID == restoringAnchor.bookID,
+                          sourceAnchor.canonicalTitle == restoringAnchor.canonicalTitle,
+                          sourceAnchor.sourceName == restoringAnchor.sourceName,
+                          sourceAnchor.corpus.profileID == restoringAnchor.corpus.profileID,
+                          sourceAnchor.corpus.profileVersion == restoringAnchor.corpus.profileVersion,
+                          sourceAnchor.corpus.repository == restoringAnchor.corpus.repository,
+                          sourceAnchor.lineTextSHA256 == restoringAnchor.lineTextSHA256,
+                          restoringAnchor.verifiesDisplayedText(content.nash, version: version) else {
+                        throw OtzariaReaderSourceAnchorError.unresolved
+                    }
+                }
+                let restoredPosition = restoringAnchor == nil ? nil : self.readerState.otzariaRestorationPosition
+                #endif
                 self.backendSection = section
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.backendRenderModel = renderModel
-                guard self.contentRequestIsCurrent(request, book: book) else { return }
-                let content = try MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 guard self.retainBackendContent(content, version: version, token: token) else { return }
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
@@ -305,6 +417,25 @@ extension ReaderViewModel {
                 // let the outer publication continue or clear its new Task.
                 self.updateContentState(with: content, validating: { self.contentRequestIsCurrent(request, book: book) })
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                #if os(iOS)
+                // Observation may synchronously replace this invocation before
+                // its mutation begins. Validate inside the original inout edit,
+                // so a stale whole-state copy cannot erase the successor's save.
+                self.readerState.edit { state in
+                    guard self.contentRequestIsCurrent(request, book: book) else { return }
+                    state.otzariaSourceAnchor = sourceAnchor
+                    if let restoredPosition {
+                        state.scrollPosition = restoredPosition.scrollPosition
+                        state.selectedRange = restoredPosition.selectedRange
+                    }
+                    state.otzariaRestorationPosition = nil
+                }
+                guard self.contentRequestIsCurrent(request, book: book) else { return }
+                if restoredPosition != nil {
+                    self.needsScrollRestore = true
+                    guard self.contentRequestIsCurrent(request, book: book) else { return }
+                }
+                #endif
                 self.selectedSegmentLocator = self.currentDestination?.focusLocator
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.state = .loaded
@@ -339,9 +470,11 @@ extension ReaderViewModel {
             } catch {
                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.isTokenActive(token) else { return }
-                self.contentText = error.localizedDescription
+                let message = restoringAnchor == nil ? error.localizedDescription
+                    : OtzariaReaderSourceAnchorError.unresolved.localizedDescription
+                self.contentText = message
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
-                self.state = .error(error.localizedDescription)
+                self.state = .error(message)
                 #if os(macOS)
                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
                 self.onError?(error)

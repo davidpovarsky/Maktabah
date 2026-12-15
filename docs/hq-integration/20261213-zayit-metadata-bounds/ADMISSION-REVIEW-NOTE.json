@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW_PENDING_NO_RETROACTIVE_RESOURCE_PASS",
+  "product_status": "BOUNDED_METADATA_QUALIFIED",
+  "source_sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a",
+  "actual_entry": "2026-12-13T04:26:34.858397Z",
+  "actual_complete": "2026-12-13T04:26:42.411563Z",
+  "result_sha256": "6ddb6db437c6a8480dd703e5558d091439696e2658c8ccff425e73c5eb886974",
+  "independent_closure_sha256": "69b8272070762c3fb971fa4032675ea84407103f2c64e5f80a2477df249bd4aa",
+  "notice_read_after_dispatch": [
+    {
+      "id": "msg-c2eb32a89ad64159b9b267b2c5c577c2",
+      "created": "2026-12-13T04:24:21Z",
+      "scope": "Main successor2GiB RAM/4GiB NEW: exit0 diagnostic, physical return pending"
+    },
+    {
+      "id": "msg-93025a6a2a8643e2a53178f2a79a05b9",
+      "created": "2026-12-13T04:26:56Z",
+      "scope": "Core22 grant04:26:17, actual entry follows3GiB RAM/2GiB NEW; later than metadata product completion notice, no inferred nonoverlap"
+    }
+  ],
+  "future_own_ram": 0,
+  "future_own_new": 0,
+  "next_slot": "NOT_HANDED_TO_AVNER; root fresh join required",
+  "runtime_race_tests": false
+}

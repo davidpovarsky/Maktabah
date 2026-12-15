@@ -53,6 +53,10 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     private let indexingService = OtzariaSearchIndexingService.shared
     private let artifactService = OtzariaSearchArtifactService.shared
     private var currentTask: Task<Void, Never>?
+    // An index owner must never cancel or clear a later search task. The task
+    // also scopes service cancellation to this caller, including awaited installs.
+    private var indexTask: Task<Bool, Never>?
+    private var indexOperationID: UUID?
     private var searchGeneration: Int = 0
     let originalPageLedger = OriginalSearchPageLedger()
     private var paginationTask: Task<Void, Never>?
@@ -78,6 +82,54 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     }
 
     private var statusGeneration = 0
+
+    private struct IndexOperation: Sendable {
+        let id: UUID
+        let statusGeneration: Int
+        let searchGeneration: Int
+        let selection: OtzariaDatabaseAccessController.SelectionObservation
+        let profileID: String
+        let databasePath: String
+
+        func matchesSource() -> Bool {
+            selection == OtzariaDatabaseAccessController.shared.selectionObservation()
+                && profileID == OtzariaDataProfileRegistry.activeProfileID
+                && databasePath == OtzariaMaktabahBridge.shared.databasePath
+        }
+    }
+
+    private func beginIndexOperation(path: String) -> IndexOperation {
+        let operation = IndexOperation(
+            id: UUID(), statusGeneration: statusGeneration,
+            searchGeneration: searchGeneration,
+            selection: OtzariaDatabaseAccessController.shared.selectionObservation(),
+            profileID: OtzariaDataProfileRegistry.activeProfileID, databasePath: path
+        )
+        indexOperationID = operation.id
+        return operation
+    }
+
+    private func acceptsIndexPublication(_ operation: IndexOperation) -> Bool {
+        indexOperationID == operation.id
+            && statusGeneration == operation.statusGeneration
+            && searchGeneration == operation.searchGeneration
+            && operation.matchesSource()
+    }
+
+    private func finishIndexOperation(_ operation: IndexOperation) {
+        // A superseded owner cannot clear the replacement's task or busy flags.
+        guard indexOperationID == operation.id else { return }
+        indexOperationID = nil
+        indexTask = nil
+        isInstallingArtifact = false
+        isIndexing = false
+        // Source invalidation revokes publication, but the same owner must still
+        // release its flags even when the status generation has advanced.
+        if statusGeneration == operation.statusGeneration && !operation.matchesSource() {
+            invalidateSourceReadiness()
+            errorMessage = nil
+        }
+    }
 
     /// A replaced library invalidates old readiness and all pending status
     /// publications. Clearing result rows alone does not revoke that authority.
@@ -293,21 +345,26 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         }
         OtzariaIndexFileLogger.clearLog()
         currentTask?.cancel()
+        indexTask?.cancel()
         guard let path = OtzariaMaktabahBridge.shared.databasePath else {
             status = .unavailable
             return
         }
 
+        let operation = beginIndexOperation(path: path)
+        isInstallingArtifact = false
         isIndexing = true
         status = .building(processedBooks: 0, totalBooks: 0, processedLines: 0)
         errorMessage = nil
         indexStatusDetail = nil
 
-        currentTask = Task.detached(priority: .utility) { [indexingService] in
+        indexTask = Task { [indexingService] in
+            defer { self.finishIndexOperation(operation) }
             do {
                 let count = try await indexingService.rebuildIndex(databasePath: path) { progress in
                     Task { @MainActor in
-                        guard self.currentTask?.isCancelled == false else { return }
+                        guard self.acceptsIndexPublication(operation),
+                              self.indexTask?.isCancelled == false else { return }
                         self.status = progress.totalBooks > 0 && progress.processedBooks >= progress.totalBooks
                             ? .finalizing
                             : .building(
@@ -318,52 +375,51 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     }
                 }
                 try Task.checkCancellation()
-                await MainActor.run {
-                    self.status = .ready(documentCount: count)
-                    self.indexStatusDetail = self.buildInfoDetail()
-                    self.isIndexing = false
-                    self.currentTask = nil
-                }
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.status = .ready(documentCount: count)
+                self.indexStatusDetail = self.buildInfoDetail()
+                return true
             } catch is CancellationError {
-                await self.finishPaused(path: path)
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.finishPaused(path: path)
             } catch OtzariaSearchError.indexingCancelled {
-                await self.finishPaused(path: path)
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.finishPaused(path: path)
             } catch {
-                await MainActor.run {
-                    OtzariaIndexFileLogger.logError("indexing failed", error: error)
-                    self.errorMessage = error.localizedDescription
-                    self.status = .failed(error.localizedDescription)
-                    self.isIndexing = false
-                    self.currentTask = nil
-                }
+                guard self.acceptsIndexPublication(operation) else { return false }
+                OtzariaIndexFileLogger.logError("indexing failed", error: error)
+                self.errorMessage = error.localizedDescription
+                self.status = .failed(error.localizedDescription)
             }
+            return false
         }
     }
 
     func cancelIndexing() {
-        if isInstallingArtifact {
-            currentTask?.cancel()
-            Task { await artifactService.cancel() }
-            return
-        }
-        currentTask?.cancel()
+        indexTask?.cancel()
+        if isInstallingArtifact { return }
         indexStatusDetail = "עוצר לאחר rollback לנקודת ה־checkpoint המחויבת האחרונה…"
     }
 
     private func installPrebuiltIndex() {
         statusGeneration += 1
         currentTask?.cancel()
+        indexTask?.cancel()
         guard let path = OtzariaMaktabahBridge.shared.databasePath else {
             status = .unavailable
             return
         }
+        let operation = beginIndexOperation(path: path)
         isInstallingArtifact = true
         isIndexing = true
         errorMessage = nil
-        currentTask = Task.detached(priority: .utility) { [artifactService, repository] in
+        indexTask = Task { [artifactService, repository] in
+            defer { self.finishIndexOperation(operation) }
             do {
                 let count = try await artifactService.install(databasePath: path) { progress in
                     Task { @MainActor in
+                        guard self.acceptsIndexPublication(operation),
+                              self.indexTask?.isCancelled == false else { return }
                         switch progress.stage {
                         case .downloading, .verifying:
                             self.status = .downloadingPackage(
@@ -381,21 +437,16 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     }
                 }
                 repository.invalidate(databasePath: path)
-                await MainActor.run {
-                    self.status = .ready(documentCount: count)
-                    self.indexStatusDetail = self.buildInfoDetail()
-                    self.isInstallingArtifact = false
-                    self.isIndexing = false
-                    self.currentTask = nil
-                }
+                try Task.checkCancellation()
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.status = .ready(documentCount: count)
+                self.indexStatusDetail = self.buildInfoDetail()
+                return true
             } catch {
-                await MainActor.run {
-                    self.errorMessage = error.localizedDescription
-                    self.status = .failed(error.localizedDescription)
-                    self.isInstallingArtifact = false
-                    self.isIndexing = false
-                    self.currentTask = nil
-                }
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.errorMessage = error.localizedDescription
+                self.status = .failed(error.localizedDescription)
+                return false
             }
         }
     }
@@ -405,62 +456,58 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         guard !isInstallingArtifact, !isIndexing else { return false }
         statusGeneration += 1
         guard !isReady else { return true }
-        let generation = statusGeneration
         let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
-        let profile = OtzariaDataProfileRegistry.activeProfileID
         guard let path = OtzariaMaktabahBridge.shared.databasePath,
               path == selection.url?.path else {
             status = .unavailable
             return false
         }
-        let matchesSource: @Sendable () -> Bool = {
-            selection == OtzariaDatabaseAccessController.shared.selectionObservation()
-                && profile == OtzariaDataProfileRegistry.activeProfileID
-                && path == OtzariaMaktabahBridge.shared.databasePath
-        }
+        let operation = beginIndexOperation(path: path)
         isInstallingArtifact = true
         isIndexing = true
         errorMessage = nil
-        defer {
-            isInstallingArtifact = false
-            isIndexing = false
-            if statusGeneration == generation && !matchesSource() {
-                invalidateSourceReadiness()
-                errorMessage = nil
-            }
-        }
-        do {
-            let count = try await artifactService.install(databasePath: path) { progress in
-                Task { @MainActor in
-                    guard self.isInstallingArtifact,
-                          self.statusGeneration == generation,
-                          matchesSource() else { return }
-                    switch progress.stage {
-                    case .downloading, .verifying:
-                        self.status = .downloadingPackage(
-                            completedBytes: progress.completedBytes,
-                            totalBytes: progress.totalBytes
-                        )
-                    case .extracting, .installing:
-                        self.status = .installingPackage(
-                            completedBytes: progress.completedBytes,
-                            totalBytes: progress.totalBytes
-                        )
-                    case .ready: break
+        let cancelledBeforeStart = Task.isCancelled
+        let task = Task { [artifactService, repository] in
+            defer { self.finishIndexOperation(operation) }
+            do {
+                if cancelledBeforeStart { throw CancellationError() }
+                let count = try await artifactService.install(databasePath: path) { progress in
+                    Task { @MainActor in
+                        guard self.acceptsIndexPublication(operation),
+                              self.indexTask?.isCancelled == false else { return }
+                        switch progress.stage {
+                        case .downloading, .verifying:
+                            self.status = .downloadingPackage(
+                                completedBytes: progress.completedBytes,
+                                totalBytes: progress.totalBytes
+                            )
+                        case .extracting, .installing:
+                            self.status = .installingPackage(
+                                completedBytes: progress.completedBytes,
+                                totalBytes: progress.totalBytes
+                            )
+                        case .ready: break
+                        }
                     }
                 }
+                repository.invalidate(databasePath: path)
+                try Task.checkCancellation()
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.status = .ready(documentCount: count)
+                self.indexStatusDetail = self.buildInfoDetail()
+                return true
+            } catch {
+                guard self.acceptsIndexPublication(operation) else { return false }
+                self.errorMessage = error.localizedDescription
+                self.status = .failed(error.localizedDescription)
+                return false
             }
-            repository.invalidate(databasePath: path)
-            guard statusGeneration == generation, matchesSource() else { return false }
-            status = .ready(documentCount: count)
-            indexStatusDetail = buildInfoDetail()
-            return true
-        } catch {
-            guard statusGeneration == generation, matchesSource() else { return false }
-            errorMessage = error.localizedDescription
-            status = .failed(error.localizedDescription)
-            return false
         }
+        indexTask = task
+        return await withTaskCancellationHandler(
+            operation: { await task.value },
+            onCancel: { task.cancel() }
+        )
     }
 
     func removeManagedIndex(selection: OtzariaDatabaseAccessController.SelectionObservation) async {
@@ -527,6 +574,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         originalPageLedger.invalidate(generation: UInt64(searchGeneration))
         let generation = searchGeneration
         currentTask?.cancel()
+        indexTask?.cancel()
         paginationTask?.cancel()
         executedSource = nil
         resultStore.clear()
@@ -711,6 +759,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         searchGeneration += 1
         originalPageLedger.invalidate(generation: UInt64(searchGeneration))
         currentTask?.cancel()
+        indexTask?.cancel()
         paginationTask?.cancel()
         executedSource = nil
         query = ""
@@ -749,8 +798,6 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     private func finishPaused(path: String) {
         errorMessage = OtzariaSearchError.indexingCancelled.localizedDescription
         setPausedStatus(path: path)
-        isIndexing = false
-        currentTask = nil
     }
 
     private func setPausedStatus(path: String) {

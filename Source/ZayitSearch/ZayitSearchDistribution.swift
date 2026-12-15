@@ -3,7 +3,7 @@ import Foundation
 
 struct ZayitSearchArtifactManifest: Codable, Equatable, Sendable {
     static let currentSchemaVersion = 1
-    static let currentIndexSchemaVersion = 2
+    static let currentIndexSchemaVersion = 3
 
     let manifestSchemaVersion: Int
     var profileID: String? = nil

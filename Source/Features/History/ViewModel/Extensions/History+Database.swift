@@ -75,9 +75,10 @@ extension HistoryViewModel {
                 self.historyBooks = relevant.filter { $0.lastOpened != .distantPast }.compactMap { entry in
                     MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryDataManager.shared)
                 }
-                self.favoriteBooks = relevant.filter(\.isFavorite).compactMap { entry in
-                    MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryDataManager.shared)
-                }
+                self.favoriteBooks = publicationEntries.favoriteLocators
+                    .filter { $0.backend == active }.compactMap { locator in
+                        MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryDataManager.shared)
+                    }
                 self.completeQualifiedPublication(publicationLoad, entries: publicationEntries)
             }
         }

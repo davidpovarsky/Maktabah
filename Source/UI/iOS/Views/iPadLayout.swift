@@ -15,6 +15,7 @@ struct iPadLayout: View {
     @Bindable var sidebar: ReaderSidebarPageCoordinator
 
     @State private var showingAddFavorites = false
+    @State private var systemTabReveal = ReaderSystemTabRevealState()
     @State private var preferredLibraryCompactColumn: NavigationSplitViewColumn = .detail
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var historyViewModel = HistoryViewModel.shared
@@ -36,11 +37,44 @@ struct iPadLayout: View {
         reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.90)
     }
 
-    // Only the selected Reader supplies a preference to the global tab bar.
-    // Other tabs retain their original system policy.
+    // The actual selected TabView is the single owner of the native system
+    // destinations. Document strip visibility must never reveal these tabs.
+    private var readerOwnsSystemTabs: Bool {
+        guard ChavrusaTextReaderUI.isEnabled, selectedTab == .viewer,
+              bManager.activeTab != nil else { return false }
+        // An explicitly opened library-only compact column is not Reader.
+        if horizontalSizeClass == .compact, preferredLibraryCompactColumn == .sidebar,
+           sidebar.page == .library { return false }
+        return true
+    }
+
     private var readerTabBarVisibility: Visibility? {
         guard ChavrusaTextReaderUI.isEnabled, selectedTab == .viewer else { return nil }
-        return sidebar.navigationChrome.isVisible ? .visible : .hidden
+        return systemTabReveal.systemTabsVisible(readerActive: readerOwnsSystemTabs) ? .visible : .hidden
+    }
+
+    private var readerSystemTabBinding: Binding<Bool> {
+        Binding(
+            get: { readerOwnsSystemTabs && systemTabReveal.isRevealed },
+            set: { requested in
+                withAnimation(readerChromeAnimation) {
+                    systemTabReveal.request(requested, readerActive: readerOwnsSystemTabs && scenePhase == .active)
+                }
+            }
+        )
+    }
+
+    private func dismissSystemTabs() {
+        guard systemTabReveal.isRevealed else { return }
+        withAnimation(readerChromeAnimation) { systemTabReveal.dismiss() }
+    }
+
+    private var readerDetailBackground: Color {
+        bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
+    }
+
+    private var windowBackground: Color {
+        readerOwnsSystemTabs && !readerSidebarIsOpen ? readerDetailBackground : Color.appBackground
     }
 
     var body: some View {
@@ -76,7 +110,7 @@ struct iPadLayout: View {
             }
         }
         .themeTint()
-        .background(Color.appBackground.ignoresSafeArea())
+        .background(windowBackground.ignoresSafeArea())
         .sheet(isPresented: $showingAddFavorites) {
             iOSAddFavoriteSheet(viewModel: historyViewModel)
         }
@@ -96,12 +130,14 @@ struct iPadLayout: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in
+            dismissSystemTabs()
             if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
                 selectedTab = .viewer
                 savedSelectedTab = .viewer
             }
         }
         .onChange(of: selectedTab) { _, newValue in
+            dismissSystemTabs()
             let canonical = newValue.canonical
             savedSelectedTab = canonical
             if selectedTab != canonical {
@@ -111,6 +147,13 @@ struct iPadLayout: View {
                 manager: bManager, mode: canonical.appMode) {
                 bManager.switchToMode(canonical.appMode)
             }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { dismissSystemTabs() }
+        }
+        .onChange(of: bManager.activeTabId) { _, _ in dismissSystemTabs() }
+        .onChange(of: readerOwnsSystemTabs) { _, owns in
+            if !owns { dismissSystemTabs() }
         }
         .onChange(of: bManager.currentMode) { _, newMode in
             let matchingTab = iOSTab(appMode: newMode)
@@ -175,7 +218,7 @@ struct iPadLayout: View {
                     usesToolbarDocumentTabs: horizontalSizeClass != .regular
                 )
             }
-            .background(Color.appBackground)
+            .background(readerDetailBackground.ignoresSafeArea(.container, edges: .vertical))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
@@ -188,6 +231,7 @@ struct iPadLayout: View {
         .background(Color.appBackground.ignoresSafeArea())
         .environment(\.chavrusaReaderSidebar, sidebar)
         .environment(\.chavrusaReaderNavigationChromeVisible, sidebar.navigationChrome.isVisible)
+        .environment(\.readerSystemTabReveal, readerSystemTabBinding)
         .background {
             ReaderSceneIdentityReader(
                 observeWindow: { owner, window in
@@ -199,21 +243,28 @@ struct iPadLayout: View {
             .accessibilityHidden(true)
         }
         .onChange(of: bManager.activeTabId) { _, _ in revealReaderNavigationChrome() }
-        .onChange(of: bManager.activeReaderViewModel?.currentContentId) { _, _ in revealReaderNavigationChrome() }
+        .onChange(of: bManager.activeReaderViewModel?.currentContentId) { _, _ in
+            dismissSystemTabs()
+            revealReaderNavigationChrome()
+        }
         .onChange(of: bManager.activeReaderViewModel?.readerInspectorVisible) { _, visible in
-            if visible == true { revealReaderNavigationChrome() }
+            if visible == true { dismissSystemTabs(); revealReaderNavigationChrome() }
         }
         .onChange(of: bManager.activeReaderViewModel?.isPopoverPresented) { _, visible in
-            if visible == true { revealReaderNavigationChrome() }
+            if visible == true { dismissSystemTabs(); revealReaderNavigationChrome() }
         }
         .onChange(of: readerSidebarIsOpen) { _, open in
-            if open { revealReaderNavigationChrome() }
+            if open { dismissSystemTabs(); revealReaderNavigationChrome() }
+        }
+        .onChange(of: sidebar.page) { _, _ in dismissSystemTabs() }
+        .onChange(of: sidebar.librarySearchIsPresented) { _, presented in
+            if presented { dismissSystemTabs() }
         }
         .onChange(of: sidebar.overview.requestID) { _, id in
-            if id != nil { revealReaderNavigationChrome() }
+            if id != nil { dismissSystemTabs(); revealReaderNavigationChrome() }
         }
         .onChange(of: selectedTab) { _, _ in revealReaderNavigationChrome() }
-        .onDisappear { sidebar.navigationChrome.reveal() }
+        .onDisappear { dismissSystemTabs(); sidebar.navigationChrome.reveal() }
         .onReceive(NotificationCenter.default.publisher(for: .chavrusaReaderDidScroll)) {
             receiveReaderNavigationScroll($0)
         }
@@ -240,6 +291,9 @@ struct iPadLayout: View {
               let isAtTop = note.userInfo?[ChavrusaReaderScrollKey.isAtTop] as? Bool
         else { return }
         if note.userInfo?[ChavrusaReaderScrollKey.beginsDrag] as? Bool == true {
+            // Only a qualified manual pan in this original reader/window
+            // dismisses the explicitly revealed system destinations.
+            dismissSystemTabs()
             sidebar.navigationChrome.beginDragging()
         } else {
             withAnimation(readerChromeAnimation) {

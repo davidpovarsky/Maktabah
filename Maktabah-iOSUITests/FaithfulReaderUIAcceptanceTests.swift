@@ -2481,8 +2481,8 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
     private func exerciseTrimmedOriginalInspector(orientation: UIDeviceOrientation) {
         XCUIDevice.shared.orientation = orientation
         launchReader(scenario: "studyCommentaries")
-        XCTAssertTrue(findTabButton(hebrew: "ספר", english: "Library").waitForExistence(timeout: 60))
         assertReaderHasText()
+        XCTAssertTrue(app.buttons["reader-system-tabs-toggle"].waitForExistence(timeout: 60))
         XCTAssertTrue(app.descendants(matching: .any)["torah-inspector-panel"].waitForExistence(timeout: 30), "The original Inspector must actually be presented")
         XCTAssertTrue(app.descendants(matching: .any)["torah-inspector-tools"].waitForExistence(timeout: 15), "Original study-tool actions must remain available")
         XCTAssertFalse(app.staticTexts["כלי לימוד"].exists, "The redundant visual study-tools heading must be removed")
@@ -2583,9 +2583,10 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(result.waitForExistence(timeout: 30), "Actual canonical-library books must appear in original CommandPalette")
         capture("candidate-command-palette-keyboard")
         let globalHistory = findTabButton(hebrew: "היסטוריה", english: "History")
-        XCTAssertTrue(globalHistory.exists)
-        XCTAssertGreaterThanOrEqual(paletteField.frame.minY, globalHistory.frame.maxY - 1,
-                                   "The actual expanded input must clear the original global tabs instead of rendering underneath them")
+        XCTAssertTrue(!globalHistory.exists || !globalHistory.isHittable,
+                      "The expanded original palette must dismiss, not reveal, system tabs")
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(paletteField.frame),
+                      "The actual expanded input must remain inside the native window")
         tap(result)
         assertReaderHasText()
         XCTAssertFalse(palette.exists)
@@ -2714,7 +2715,33 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
         text.swipeDown()
         XCTAssertTrue(strip.waitForExistence(timeout: 15),
                       "Upward reader scrolling must restore the document strip")
-        XCTAssertTrue(findTabButton(hebrew: "היסטוריה", english: "History").waitForExistence(timeout: 15))
+        XCTAssertTrue(!globalHistory.exists || !globalHistory.isHittable,
+                      "Restoring the document strip must not reveal the system tab bar")
+        let systemToggle = app.buttons["reader-system-tabs-toggle"]
+        let beforeReveal = try viewport()
+        let frameBeforeReveal = text.frame
+        tap(systemToggle)
+        XCTAssertTrue(globalHistory.waitForExistence(timeout: 15))
+        XCTAssertTrue(globalHistory.isHittable)
+        let afterReveal = try viewport()
+        XCTAssertEqual(afterReveal.object, beforeReveal.object,
+                       "Revealing native tabs must retain the original TextKit instance")
+        XCTAssertEqual(afterReveal.source, beforeReveal.source)
+        XCTAssertEqual(afterReveal.offset, beforeReveal.offset, accuracy: 1)
+        XCTAssertEqual(text.frame.minY, frameBeforeReveal.minY, accuracy: 2)
+        XCTAssertEqual(text.frame.height, frameBeforeReveal.height, accuracy: 2)
+        tap(systemToggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in !globalHistory.exists || !globalHistory.isHittable },
+            object: globalHistory)], timeout: 15), .completed)
+        let afterHide = try viewport()
+        XCTAssertEqual(afterHide.object, beforeReveal.object)
+        XCTAssertEqual(afterHide.source, beforeReveal.source)
+        XCTAssertEqual(afterHide.offset, beforeReveal.offset, accuracy: 1)
+        XCTAssertEqual(text.frame.minY, frameBeforeReveal.minY, accuracy: 2)
+        XCTAssertEqual(text.frame.height, frameBeforeReveal.height, accuracy: 2)
+        tap(systemToggle)
+        XCTAssertTrue(globalHistory.isHittable)
 
         text.swipeUp()
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
@@ -2723,6 +2750,8 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
         tap(readerSidebarToggle())
         XCTAssertTrue(strip.waitForExistence(timeout: 15),
                       "Opening the sidebar must restore reader navigation chrome")
+        XCTAssertTrue(!globalHistory.exists || !globalHistory.isHittable,
+                      "Sidebar opening must not reveal system destinations")
         XCTAssertEqual(try viewport().object, originalObject, "Restoring chrome must retain the original TextKit instance")
         capture("candidate-reader-scroll-chrome-restored")
     }
@@ -2732,6 +2761,7 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
         assertReaderHasText()
         for _ in 0..<20 {
             for (hebrew, english) in [("היסטוריה", "History"), ("חיפוש", "Search"), ("מוסרים", "Narrators")] {
+                tap(app.buttons["reader-system-tabs-toggle"])
                 tap(findTabButton(hebrew: hebrew, english: english))
                 tap(findTabButton(hebrew: "ספר", english: "Library"))
                 assertReaderHasText()
@@ -3099,6 +3129,7 @@ final class FaithfulProductionReleaseTests: FaithfulReaderUIBase {
         assertReaderHasText()
         let initialTitle = app.staticTexts["reader-header-title"].label
         for _ in 0..<20 {
+            tap(app.buttons["reader-system-tabs-toggle"])
             tap(findTabButton(hebrew: "היסטוריה", english: "History"))
             tap(findTabButton(hebrew: "ספר", english: "Library"))
             assertReaderHasText()
