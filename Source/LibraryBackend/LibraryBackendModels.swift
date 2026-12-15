@@ -136,7 +136,7 @@ enum LibraryReadingUnitPolicy {
     static func preferringRecent(_ locator: TextLocator, recentLocator: TextLocator?) -> TextLocator {
         guard isWorkRoot(locator), let recentLocator,
               recentLocator.backend == locator.backend,
-              recentLocator.workKey == locator.workKey,
+              recentLocator.workKey.utf8.elementsEqual(locator.workKey.utf8),
               !isWorkRoot(recentLocator) else { return locator }
         return recentLocator
     }
@@ -252,7 +252,8 @@ struct ReaderTOCStructureSelection: Codable, Equatable, Sendable {
     let structureID: String
 
     func normalized(for locator: TextLocator?) -> Self? {
-        guard let locator, locator.backend == backend, locator.workKey == workKey else { return nil }
+        guard let locator, locator.backend == backend,
+              locator.workKey.utf8.elementsEqual(workKey.utf8) else { return nil }
         return self
     }
 }
