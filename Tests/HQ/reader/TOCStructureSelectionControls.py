@@ -101,7 +101,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
 }
 
 @MainActor final class ObservationProbe {
-    struct Scroll: Codable { let id: Int; let x: Double; let y: Double }
+    struct Scroll { let row: ObjectIdentifier; let x: Double; let y: Double }
     var expanded: Set<ObjectIdentifier> = []
     var expandedPublications = 0
     var pending = false
@@ -116,8 +116,8 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
 // a recorded call is not a real ScrollViewProxy movement or pixel measurement.
 @MainActor struct ScrollViewProxy {
     let probe: ObservationProbe
-    func scrollTo(_ id: Int, anchor: UnitPoint) {
-        probe.scrolls.append(.init(id: id, x: anchor.x, y: anchor.y))
+    func scrollTo(_ row: ObjectIdentifier, anchor: UnitPoint) {
+        probe.scrolls.append(.init(row: row, x: anchor.x, y: anchor.y))
     }
 }
 @MainActor final class QueryDisappearanceBoundary {
@@ -345,7 +345,7 @@ import SwiftUI
                 drain(0.45)
                 check(g, "swiftui_publishes_current_expansion_path", mount.probe.expanded == newPath)
                 check(g, "stale_parent_identities_are_removed", mount.probe.expanded.isDisjoint(with: oldPath))
-                check(g, "one_delayed_scroll_is_requested_for_current_selection", mount.probe.scrolls.count == beforeScroll + 1 && mount.probe.scrolls.last?.id == selected)
+                check(g, "one_delayed_scroll_is_requested_for_current_selection", mount.probe.scrolls.count == beforeScroll + 1 && mount.probe.scrolls.last?.row == model.findNodeById(selected)?.rowIdentity)
                 check(g, "scroll_keeps_original_center_anchor", mount.probe.scrolls.last?.x == 0.5 && mount.probe.scrolls.last?.y == 0.5)
                 check(g, "original_pending_task_finishes", !mount.probe.pending)
                 check(g, "component_state_was_not_remounted", mount.probe.appearances == 1 && mount.probe.disappearances == 0)
@@ -390,7 +390,7 @@ import SwiftUI
             check(g, "original_setTOCData_rebuilds_changed_range_count", model.tocRanges.count == count + 1)
             check(g, "existing_count_observer_restores_expansion", mount.probe.expanded == expected)
             check(g, "existing_count_observer_requests_one_scroll", mount.probe.scrolls.count == scrolls + 1)
-            check(g, "count_change_preserves_selection", mount.selection.id == selected && mount.probe.scrolls.last?.id == selected)
+            check(g, "count_change_preserves_selection", mount.selection.id == selected && mount.probe.scrolls.last?.row == model.findNodeById(selected)?.rowIdentity)
             check(g, "pending_count_scroll_finishes", !mount.probe.pending)
         }
 
@@ -405,7 +405,7 @@ import SwiftUI
             drain(0.45)
             check(g, "selection_change_keeps_root_objects", model.tocNodes.map(ObjectIdentifier.init) == roots)
             check(g, "original_selection_observer_uses_new_path", mount.probe.expanded == (try path(model, other)))
-            check(g, "original_selection_observer_requests_one_scroll", mount.probe.scrolls.count == scrolls + 1 && mount.probe.scrolls.last?.id == other)
+            check(g, "original_selection_observer_requests_one_scroll", mount.probe.scrolls.count == scrolls + 1 && mount.probe.scrolls.last?.row == model.findNodeById(other)?.rowIdentity)
             check(g, "selection_change_finishes_pending_task", !mount.probe.pending)
         }
 
@@ -420,8 +420,8 @@ import SwiftUI
             mount.selection.id = selected
             drain(0.45)
             let requests = Array(mount.probe.scrolls.dropFirst(scrolls))
-            check(g, "only_latest_original_task_scrolls", requests.count == 1 && requests.first?.id == selected)
-            check(g, "superseded_target_never_scrolls", !requests.contains(where: { $0.id == other }))
+            check(g, "only_latest_original_task_scrolls", requests.count == 1 && requests.first?.row == model.findNodeById(selected)?.rowIdentity)
+            check(g, "superseded_target_never_scrolls", !requests.contains(where: { $0.row == model.findNodeById(other)?.rowIdentity }))
             check(g, "latest_selected_path_remains_expanded", mount.probe.expanded == (try path(model, selected)))
             check(g, "latest_task_finishes", !mount.probe.pending)
         }
@@ -497,7 +497,7 @@ def main() -> int:
     states = "\n".join(line for line in source.splitlines()
         if "@State private var expandedPaths:" in line or "@State private var selectionScrollTask:" in line)
     assert states.count("@State") == 2
-    signatures = ["    func computeExpandedPaths()", "    private var userExpandedPaths:",
+    signatures = ["    private var selectedRowIdentity:", "    func computeExpandedPaths()", "    private var userExpandedPaths:",
         "    private func userTOCStateWillChange()", "    private func cancelPendingSelectionScroll()",
         "    private func scrollSelected(proxy:"]
     methods = "\n\n".join(member(source, signature) for signature in signatures)

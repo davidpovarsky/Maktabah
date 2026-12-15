@@ -9,7 +9,8 @@ import SwiftUI
 
 struct TOCNodeRow: View {
     let item: TOCNode
-    let selectedId: Int?
+    let selectedRowIdentity: ObjectIdentifier?
+    var showsChildren = true
     let onSelect: (Int, String) -> Void
     @Binding var expandedPaths: Set<ObjectIdentifier>
 
@@ -26,6 +27,10 @@ struct TOCNodeRow: View {
         )
     }
 
+    private var isSelected: Bool {
+        item.rowIdentity == selectedRowIdentity
+    }
+
     var body: some View {
         Group {
             // Baris item saat ini
@@ -35,7 +40,7 @@ struct TOCNodeRow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
                 // Custom panah di sebelah kiri teks jika memiliki sub-bab
-                if !item.children.isEmpty {
+                if showsChildren && !item.children.isEmpty {
                     Button(action: {
                         withAnimation {
                             if isExpanded.wrappedValue {
@@ -65,15 +70,15 @@ struct TOCNodeRow: View {
             }
             // Berikan indentasi di sebelah kanan berdasarkan level (RTL: leading = kanan)
             .padding(.leading, CGFloat(max(0, item.level - 1)) * 24)
-            .id(item.id)
+            .id(item.rowIdentity)
             .environment(\.layoutDirection, .rightToLeft)
             
             // Rekursif untuk menampilkan sub-bab di bawahnya jika sedang diekspansi
-            if isExpanded.wrappedValue, !item.children.isEmpty {
-                ForEach(item.children) { child in
+            if showsChildren, isExpanded.wrappedValue, !item.children.isEmpty {
+                ForEach(item.children, id: \.rowIdentity) { child in
                     TOCNodeRow(
                         item: child,
-                        selectedId: selectedId,
+                        selectedRowIdentity: selectedRowIdentity,
                         onSelect: onSelect,
                         expandedPaths: $expandedPaths
                     )
@@ -94,12 +99,12 @@ struct TOCNodeRow: View {
                 .font(isArabic ? ReaderViewModel.kfgqpcTitle : .headline)
                 .environment(\.layoutDirection, item.bab.isParagraphRTL ? .rightToLeft : .leftToRight)
                 .foregroundColor(
-                    item.id == selectedId ? .accentColor : .primary
+                    isSelected ? .accentColor : .primary
                 )
         }
         .accessibilityIdentifier("toc-row-\(item.id)")
-        .accessibilityAddTraits(item.id == selectedId ? [.isSelected] : [])
-        .accessibilityValue(item.id == selectedId ? "selected" : "unselected")
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+        .accessibilityValue(isSelected ? "selected" : "unselected")
         .background { MaktabahNativeTOCSelectedRowMarker(item: item) }
     }
 }
@@ -109,7 +114,7 @@ struct TOCNodeRow: View {
     
     return TOCNodeRow(
         item: mockNode,
-        selectedId: 1,
+        selectedRowIdentity: mockNode.rowIdentity,
         onSelect: { _, _ in },
         expandedPaths: .constant(Set([ObjectIdentifier(mockNode)]))
     )
