@@ -13,13 +13,18 @@ public struct CommunicationRoomPanel: View {
     @State private var screenBusy = false
     @State private var screenFailed = false
     private let tokenProvider: CommunicationSession.TokenProvider
+    private let voiceAccessory: (@MainActor (CommunicationSession) -> AnyView)?
 
+    // The consumer may attach its own presentation to this existing room.
+    // CommunicationKit itself acquires no Hanlin SDK or audio dependency.
     public init(session: CommunicationSession,
+                voiceAccessory: (@MainActor (CommunicationSession) -> AnyView)? = nil,
                 tokenProvider: @escaping CommunicationSession.TokenProvider) {
         self.session = session
         self.room = session.room
         self.local = session.room.localParticipant
         self.tokenProvider = tokenProvider
+        self.voiceAccessory = voiceAccessory
     }
 
     private var hebrew: Bool { locale.language.languageCode?.identifier == "he" }
@@ -46,6 +51,9 @@ public struct CommunicationRoomPanel: View {
             if room.connectionState == .connected || room.connectionState == .reconnecting {
                 if room.connectionState == .reconnecting {
                     ProgressView(t("Reconnecting", "מתחבר מחדש"))
+                }
+                if let voiceAccessory {
+                    voiceAccessory(session)
                 }
                 ForEachParticipant { participant in
                     if participant.isScreenShareEnabled() {
