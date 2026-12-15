@@ -19,6 +19,9 @@ final class TOCNode: Identifiable, @unchecked Sendable {
 
     var endID: Int = .max
 
+    // Separate displayed entries can share the same navigation target.
+    var rowIdentity: ObjectIdentifier { ObjectIdentifier(self) }
+
     init(from toc: TOC) {
         bab = toc.bab.convertToArabicDigits()
         level = toc.level

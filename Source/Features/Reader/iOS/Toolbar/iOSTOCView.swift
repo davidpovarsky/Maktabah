@@ -74,11 +74,15 @@ struct iOSTOCView: View {
             return tocViewModel.tocRanges.compactMap { range in
                 let node = range.node
                 if node.bab.normalizeArabic(true).localizedStandardContains(normalizedQuery) {
-                    return TOCNode(from: TOC(bab: node.bab, level: node.level, sub: node.sub, id: node.id))
+                    return node
                 }
                 return nil
             }
         }
+    }
+
+    private var selectedRowIdentity: ObjectIdentifier? {
+        selectedId.flatMap { tocViewModel.findNodeById($0)?.rowIdentity }
     }
 
     func computeExpandedPaths() {
@@ -162,10 +166,11 @@ struct iOSTOCView: View {
                 } else {
                     ScrollViewReader { proxy in
                         ThemeList(isGrouped: false) {
-                            ForEach(identifiableNodes) { item in
+                            ForEach(identifiableNodes, id: \.rowIdentity) { item in
                                 TOCNodeRow(
                                     item: item,
-                                    selectedId: selectedId,
+                                    selectedRowIdentity: selectedRowIdentity,
+                                    showsChildren: searchText.isEmpty,
                                     onSelect: onSelect,
                                     expandedPaths: userExpandedPaths
                                 )
@@ -281,13 +286,13 @@ struct iOSTOCView: View {
     private func scrollSelected(proxy: ScrollViewProxy) {
         cancelPendingSelectionScroll()
         computeExpandedPaths()
-        guard let selectedId else { return }
+        guard let selectedRowIdentity else { return }
         selectionScrollTask = Task { @MainActor in
             do { try await Task.sleep(for: .milliseconds(300)) }
             catch { return }
             guard !Task.isCancelled else { return }
             withAnimation {
-                proxy.scrollTo(selectedId, anchor: .center)
+                proxy.scrollTo(selectedRowIdentity, anchor: .center)
             }
             selectionScrollTask = nil
         }
