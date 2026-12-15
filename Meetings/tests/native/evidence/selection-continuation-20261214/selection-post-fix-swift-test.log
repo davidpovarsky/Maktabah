@@ -1,0 +1,32 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 6] iTorahCommunicationKit
+[3 / 7] iTorahCommunicationKit
+[7 / 9] iTorahCommunicationKit
+[10 / 11] iTorahCommunicationKitTests-product
+Build complete! (1,65 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:19:56.916.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:19:56.917.
+Test Suite 'StudyCanonicalStateTests' started at 2026-12-14 01:19:56.917.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCanonicalWireRoundTripAndAdmissionRemainUnchanged]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCanonicalWireRoundTripAndAdmissionRemainUnchanged]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsPresenterEpochChanges]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsShareReplacementAndRevocation]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsShareReplacementAndRevocation]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testCapabilityCompletionRejectsSupersededEventWithSameAnchor]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testIdenticalSelectionSurvivesCanonicalExpiryRefresh]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testIdenticalSelectionSurvivesCanonicalExpiryRefresh]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsNewEventAtSameAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsNewEventAtSameAnchor]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsPresenterEpochChangeAtSameAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRejectsPresenterEpochChangeAtSameAnchor]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRespectsCurrentFollowAndPrivateReading]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyCanonicalStateTests testReaderCompletionRespectsCurrentFollowAndPrivateReading]' passed (0.001 seconds).
+Test Suite 'StudyCanonicalStateTests' passed at 2026-12-14 01:19:56.933.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.015) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-14 01:19:56.933.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.016) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:19:56.933.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.016) seconds

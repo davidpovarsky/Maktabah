@@ -1,0 +1,152 @@
+{
+  "UTC": "2026-12-13T01:26:22.129128+00:00",
+  "scope": "Independent read-only post-run cleanup and evidence verification; not a repeat media test",
+  "initialCleanupObserver": {
+    "status": "INCOMPLETE",
+    "cause": "Observer requested /health rather than documented /healthz; HTTP401. No media rerun or authorization bypass. Original failure log retained.",
+    "log": "tests/server/evidence/media10-cleanup-initial-health-path.log",
+    "sha256": "9763c3724573022269788fae84388f226221e83f9993be886601de680a2747cb"
+  },
+  "driverReceipt": "tests/server/media-acceptance-10-1797124976283.json",
+  "driverReceiptSHA256": "c72e5c4357f30993c8966cbf79be72d70e2c3296256e5bc79bb13d6073385c34",
+  "driverStatus": "PASS",
+  "versions": {
+    "livekitServer": "1.14.0",
+    "livekitClient": "2.25.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19"
+  },
+  "backendSourceHashes": {
+    "broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "store.py": "2c570dc1d121dfe29149d1477687193fe0e3a47ebd5ddac61a93b0c7852554d2",
+    "upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55"
+  },
+  "ownedServers": [
+    {
+      "name": "livekit",
+      "pid": 322799,
+      "exists": true,
+      "startMatches": true,
+      "state": "S"
+    },
+    {
+      "name": "tls",
+      "pid": 322806,
+      "exists": true,
+      "startMatches": true,
+      "state": "S"
+    },
+    {
+      "name": "broker",
+      "pid": 333690,
+      "exists": true,
+      "startMatches": true,
+      "state": "S"
+    },
+    {
+      "name": "web",
+      "pid": 340061,
+      "exists": true,
+      "startMatches": true,
+      "state": "S"
+    }
+  ],
+  "brokerHealthStatus": 200,
+  "brokerHealth": {
+    "status": "ok",
+    "mode": "private-staging",
+    "apiVersion": 2,
+    "recordingEnabled": false,
+    "canonicalIssuerAccepted": false
+  },
+  "observedBrowserProcessCount": 37,
+  "observedBrowserProcessesStillAlive": [],
+  "observedBrowserZombies": [],
+  "runnerPIDExists": false,
+  "roomEndVerifiedByDriver": true,
+  "originalFailureUnchanged": true,
+  "joinsMs": [
+    258,
+    170,
+    164,
+    175,
+    298,
+    286,
+    300,
+    510,
+    514,
+    1108
+  ],
+  "publishCompleteMs": [
+    442,
+    346,
+    379,
+    440,
+    665,
+    982,
+    1143,
+    1502,
+    2236,
+    3668
+  ],
+  "maxJoinMs": 1108,
+  "maxPublishCompleteMs": 3668,
+  "resourceSampleCount": 40,
+  "postFailureDiagnosticRan": false,
+  "polls": [
+    {
+      "phase": "published-participant-8",
+      "participants": 9,
+      "elapsedMs": 864,
+      "snapshotCollectionMs": 864,
+      "audioNonzero": 66,
+      "videoDecodedDisplayed": 72,
+      "zeroAudioCount": 0
+    },
+    {
+      "phase": "published-participant-8",
+      "participants": 9,
+      "elapsedMs": 1488,
+      "snapshotCollectionMs": 321,
+      "audioNonzero": 72,
+      "videoDecodedDisplayed": 72,
+      "zeroAudioCount": 0
+    },
+    {
+      "phase": "waiting-full-mesh",
+      "participants": 10,
+      "elapsedMs": 1203,
+      "snapshotCollectionMs": 1203,
+      "audioNonzero": 86,
+      "videoDecodedDisplayed": 90,
+      "zeroAudioCount": 1
+    },
+    {
+      "phase": "waiting-full-mesh",
+      "participants": 10,
+      "elapsedMs": 1998,
+      "snapshotCollectionMs": 490,
+      "audioNonzero": 90,
+      "videoDecodedDisplayed": 90,
+      "zeroAudioCount": 0
+    },
+    {
+      "phase": "reconnecting-last-participant",
+      "participants": 10,
+      "elapsedMs": 720,
+      "snapshotCollectionMs": 720,
+      "audioNonzero": 82,
+      "videoDecodedDisplayed": 90,
+      "zeroAudioCount": 8
+    },
+    {
+      "phase": "reconnecting-last-participant",
+      "participants": 10,
+      "elapsedMs": 1394,
+      "snapshotCollectionMs": 371,
+      "audioNonzero": 90,
+      "videoDecodedDisplayed": 90,
+      "zeroAudioCount": 0
+    }
+  ]
+}

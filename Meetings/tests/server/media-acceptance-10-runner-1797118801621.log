@@ -1,0 +1,1 @@
+{"gate":"MEDIA_LOOPBACK_10","status":"FAIL","evidence":"tests/server/media-acceptance-10-1797118802567.json","assertions":{"originalOwnerAuthority":true,"waitingGuestHasNoMediaToken":true},"measurements":{"beforeLateJoinReady":true},"failures":["Decoded full-mesh audio/video deadline exceeded for 10 participants"]}

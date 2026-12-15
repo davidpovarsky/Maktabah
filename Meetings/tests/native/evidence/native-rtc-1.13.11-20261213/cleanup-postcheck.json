@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-13T00:06:52.896552+00:00",
+  "jobID": "job_373441a5c114",
+  "originalResultSHA256": "bc5ab8a0cbe92f018872a4b6bb98160607e4fb39f5ba1c258da04d77bc44784c",
+  "pid": 49796,
+  "ports": [
+    {
+      "port": 18490,
+      "transport": "tcp",
+      "exclusiveBind": "free",
+      "reuseBind": "free",
+      "listeners": "",
+      "lsofExit": 1
+    },
+    {
+      "port": 18491,
+      "transport": "tcp",
+      "exclusiveBind": "free",
+      "reuseBind": "free",
+      "listeners": "",
+      "lsofExit": 1
+    },
+    {
+      "port": 18492,
+      "transport": "udp",
+      "exclusiveBind": "free",
+      "listeners": "",
+      "lsofExit": 1
+    }
+  ],
+  "ownedServerPIDPresent": false,
+  "noActivePortOwners": true
+}

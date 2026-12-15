@@ -1,0 +1,204 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 1]
+[1 / 2] LiveKitNanopb
+[1 / 8] LiveKitFFI
+[1 / 10] LiveKit_LiveKit
+[1 / 10] CLiveKitProto
+[1 / 11] LKObjCHelpers
+[1 / 15] iTorahCommunicationKit_iTorahCommunicationKitTests
+[1 / 15] iTorahCommunicationKit-product
+[1 / 19] LiveKitComponents
+[1 / 20] LiveKitComponents
+[1 / 22] LiveKit
+[1 / 23] LiveKit
+[1 / 31] LiveKitNanopb
+[1 / 20] iTorahCommunicationKitTests-product
+[1 / 25] LiveKit
+[2 / 30] iTorahCommunicationKit
+[5 / 41] iTorahCommunicationKit
+[7 / 41] iTorahCommunicationKit
+[7 / 40] iTorahCommunicationKit
+[13 / 40] iTorahCommunicationKit
+[14 / 40] iTorahCommunicationKit
+[15 / 38] iTorahCommunicationKit
+[16 / 38] iTorahCommunicationKit
+[17 / 38] iTorahCommunicationKit
+[18 / 38]
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Sources/iTorahCommunicationKit/MeetingChat.swift:596:81: [1;33mwarning: [1;39mreference to property 'identity' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode[0;0m
+[0;36m594 |[0;0m             try ensure(id)
+[0;36m595 |[0;0m             guard typing.count <= 1000, typing.allSatisfy(ChatBounds.id) else { throw MeetingChatFailure.invalidResponse }
+[0;36m596 |[0;0m             typingIdentities = recipientIdentity == nil ? typing.filter { $0 != identity } : []
+    [0;36m|[0;0m                                                                                 `- [1;33mwarning: [1;39mreference to property 'identity' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode[0;0m
+[0;36m597 |[0;0m             lastRefresh = Date(); failure = nil
+[0;36m598 |[0;0m         }
+[18 / 38] iTorahCommunicationKit
+[20 / 38] iTorahCommunicationKit
+[22 / 33] iTorahCommunicationKit-product
+[24 / 35] iTorahCommunicationKitTests-product
+[27 / 46] iTorahCommunicationKitTests-product
+[31 / 46] iTorahCommunicationKitTests-product
+[37 / 46] iTorahCommunicationKitTests-product
+[38 / 46] iTorahCommunicationKitTests-product
+[39 / 46] iTorahCommunicationKitTests-product
+[40 / 46] iTorahCommunicationKitTests-product
+[42 / 46] iTorahCommunicationKitTests-product
+[43 / 46] iTorahCommunicationKitTests-product
+Build complete! (68,54 secs)
+Test Suite 'All tests' started at 2026-12-13 02:13:37.070.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-13 02:13:37.071.
+Test Suite 'CommunicationTests' started at 2026-12-13 02:13:37.071.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testHebrewAnchorRoundTrip]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testHebrewAnchorRoundTrip]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testRejectsEmptyInvalidAndOversizedAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testRejectsEmptyInvalidAndOversizedAnchor]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testTokenTransportPolicy]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testTokenTransportPolicy]' passed (0.000 seconds).
+Test Suite 'CommunicationTests' passed at 2026-12-13 02:13:37.075.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'ConnectionLifecycleTests' started at 2026-12-13 02:13:37.075.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' started.
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/com.apple.AddressBook.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' passed (0.544 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' passed (0.012 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' passed (0.003 seconds).
+Test Suite 'ConnectionLifecycleTests' passed at 2026-12-13 02:13:37.635.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.559 (0.560) seconds
+Test Suite 'ContentAvailabilityTests' started at 2026-12-13 02:13:37.635.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' passed (0.018 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' passed (0.001 seconds).
+Test Suite 'ContentAvailabilityTests' passed at 2026-12-13 02:13:37.668.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Suite 'InvitationTests' started at 2026-12-13 02:13:37.668.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCentralITorahAPIPath]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCentralITorahAPIPath]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCodeFormat]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCodeFormat]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testInvitationTransport]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testInvitationTransport]' passed (0.000 seconds).
+Test Suite 'InvitationTests' passed at 2026-12-13 02:13:37.668.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'MeetingChatPanelSelectionTests' started at 2026-12-13 02:13:37.668.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testChosenFilesPreserveCanonicalIDsAndOrdering]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testChosenFilesPreserveCanonicalIDsAndOrdering]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testFileBoundsRejectExcessAndDuplicateSelections]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testFileBoundsRejectExcessAndDuplicateSelections]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testInvalidIDsDisplayMetadataAndNonfiniteExpiryAreRefused]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testInvalidIDsDisplayMetadataAndNonfiniteExpiryAreRefused]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testNoSelectionDoesNotInventAnAttachmentOrSource]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testNoSelectionDoesNotInventAnAttachmentOrSource]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testPrivateFileCannotSilentlyBecomeRoomWide]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testPrivateFileCannotSilentlyBecomeRoomWide]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testPrivateSelectionCannotMoveToAnotherRecipient]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testPrivateSelectionCannotMoveToAnotherRecipient]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSelectionIsRevalidatedAfterTimeSpentInPicker]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSelectionIsRevalidatedAfterTimeSpentInPicker]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSelectionsCannotCrossRoomsEvenWithSameRecipient]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSelectionsCannotCrossRoomsEvenWithSameRecipient]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSourceExpiryAndInvalidShareReferenceAreRefused]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSourceExpiryAndInvalidShareReferenceAreRefused]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSourceMustKeepSameAudienceAndCanonicalAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatPanelSelectionTests testSourceMustKeepSameAudienceAndCanonicalAnchor]' passed (0.001 seconds).
+Test Suite 'MeetingChatPanelSelectionTests' passed at 2026-12-13 02:13:37.676.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'MeetingChatTests' started at 2026-12-13 02:13:37.676.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testCanonicalOriginCannotBeReplacedAndMediaJWTIsNotAnAPISession]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testCanonicalOriginCannotBeReplacedAndMediaJWTIsNotAnAPISession]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testContentFreeHintRequiresExactRoomShapeAndByteLimit]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testContentFreeHintRequiresExactRoomShapeAndByteLimit]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testDraftPersistenceIsScopedAndClearedWithoutTouchingAnotherRoom]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testDraftPersistenceIsScopedAndClearedWithoutTouchingAnotherRoom]' passed (0.025 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testForeignPrivateResponseFailsClosed]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testForeignPrivateResponseFailsClosed]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHistoryPagesDoNotAdvanceDeltaCursorAndOldEditsDeleteInPlace]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHistoryPagesDoNotAdvanceDeltaCursorAndOldEditsDeleteInPlace]' passed (0.005 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHTTP410IsTerminalButMessagePermissionRefusalIsNot]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHTTP410IsTerminalButMessagePermissionRefusalIsNot]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLateResponseAfterRevokeCannotResurrectMessages]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLateResponseAfterRevokeCannotResurrectMessages]' passed (0.081 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLostSendResponseRetriesSameIDAndPayloadWithoutDuplicating]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLostSendResponseRetriesSameIDAndPayloadWithoutDuplicating]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOlderPageCannotRacePastAMutationAndLoseIt]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOlderPageCannotRacePastAMutationAndLoseIt]' passed (0.024 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOutgoingWireAndEditRevisionMatchCanonicalAPI]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOutgoingWireAndEditRevisionMatchCanonicalAPI]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOversizedHTTPBodyIsRejectedBeforeDecode]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOversizedHTTPBodyIsRejectedBeforeDecode]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPermissionFailurePreservesAuthorizedHistoryAndDraft]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPermissionFailurePreservesAuthorizedHistoryAndDraft]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPrivateAudienceAndReplyNeverLeakIntoGroup]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPrivateAudienceAndReplyNeverLeakIntoGroup]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testRevocationClearsAllRoomDraftsPendingAndVisiblePrivateState]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testRevocationClearsAllRoomDraftsPendingAndVisiblePrivateState]' passed (0.001 seconds).
+Test Suite 'MeetingChatTests' passed at 2026-12-13 02:13:37.827.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.148 (0.151) seconds
+Test Suite 'NativeRoomTests' started at 2026-12-13 02:13:37.827.
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift:78: -[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom] : Test skipped - Requires isolated LiveKit pilot server
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom]' skipped (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift:21: -[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia] : Test skipped - Requires isolated LiveKit pilot server
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' skipped (0.000 seconds).
+Test Suite 'NativeRoomTests' passed at 2026-12-13 02:13:37.830.
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'NativeWebInteropTests' started at 2026-12-13 02:13:37.831.
+Test Case '-[iTorahCommunicationKitTests.NativeWebInteropTests testActualBrowserAndNativeSDKStudyChatAndShutdown]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift:115: -[iTorahCommunicationKitTests.NativeWebInteropTests testActualBrowserAndNativeSDKStudyChatAndShutdown] : Test skipped - Requires the finite native/browser acceptance runner
+Test Case '-[iTorahCommunicationKitTests.NativeWebInteropTests testActualBrowserAndNativeSDKStudyChatAndShutdown]' skipped (0.000 seconds).
+Test Suite 'NativeWebInteropTests' passed at 2026-12-13 02:13:37.831.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'StudyShareContractTests' started at 2026-12-13 02:13:37.831.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCapabilityQueryDoesNotIncludePrivateInventory]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCapabilityQueryDoesNotIncludePrivateInventory]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testOriginalV1RemainsIndependent]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testOriginalV1RemainsIndependent]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testSharedTypeScriptSwiftWireFixtures]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testSharedTypeScriptSwiftWireFixtures]' passed (0.005 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testUInt64DoesNotCrossThroughFloatingPoint]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testUInt64DoesNotCrossThroughFloatingPoint]' passed (0.000 seconds).
+Test Suite 'StudyShareContractTests' passed at 2026-12-13 02:13:37.839.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'StudySharingTransportTests' started at 2026-12-13 02:13:37.839.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalAdmissionAndExpiryGates]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalAdmissionAndExpiryGates]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalClientRejectsAlternativeAccountOrigins]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalClientRejectsAlternativeAccountOrigins]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testDisconnectedAdapterCannotStartOrEnableSharing]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testDisconnectedAdapterCannotStartOrEnableSharing]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift:102: -[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC] : Test skipped - Requires the existing isolated native LiveKit acceptance server
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC]' skipped (0.000 seconds).
+Test Suite 'StudySharingTransportTests' passed at 2026-12-13 02:13:37.841.
+	 Executed 4 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-13 02:13:37.841.
+	 Executed 54 tests, with 4 tests skipped and 0 failures (0 unexpected) in 0.764 (0.770) seconds
+Test Suite 'All tests' passed at 2026-12-13 02:13:37.841.
+	 Executed 54 tests, with 4 tests skipped and 0 failures (0 unexpected) in 0.764 (0.771) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

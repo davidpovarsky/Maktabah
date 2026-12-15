@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "One corrected fixture method only. No live broker/SFU calls and no full-suite rerun.",
+  "startedAtUTC": "2026-12-13T03:08:19.608959+00:00",
+  "finishedAtUTC": "2026-12-13T03:08:19.752852+00:00",
+  "target": "test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open",
+  "testsRun": 1,
+  "uniqueTestCount": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "durationSeconds": 0.14223492000019178,
+  "sourceBefore": {
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd",
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55",
+    "tests/server/test_backup_restore.py": "9aa99c2cf6396a5eec245915789ea6889a5e82d9e656ab72f33a5adf22e77fbe",
+    "tests/server/test_chat_delta.py": "27b5db520c35f81d35ed916a9075285ee1bcba0a030489752e024e42f38bac0e",
+    "tests/server/test_media_display_name.py": "9cc51872d95bc8c9a4885d475ac8369f8c9d13c4b4ad4aafc4d937fd2575fb30",
+    "tests/server/test_media_end_absent.py": "26226905e5577193acd321d5ffb8dcc9954405eaf1e2c7c90a4ba2a4ca090f66",
+    "tests/server/test_media_moderation.py": "4f098972f04a2a4503abe9d44fb25dc3cd303306186356ca733333af393e371a",
+    "tests/server/test_meetings_server.py": "4310ef9c6c33f06007b76ff59d294e4116f160d3aa5403bde4a863dcfeb0b32d",
+    "tests/server/test_share_revocation.py": "517c3b9aa2f44cc4669d89b5b5fd21f36c1b267aab02e42ca71d49b2d2e8bfc8"
+  },
+  "sourceAfter": {
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd",
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55",
+    "tests/server/test_backup_restore.py": "9aa99c2cf6396a5eec245915789ea6889a5e82d9e656ab72f33a5adf22e77fbe",
+    "tests/server/test_chat_delta.py": "27b5db520c35f81d35ed916a9075285ee1bcba0a030489752e024e42f38bac0e",
+    "tests/server/test_media_display_name.py": "9cc51872d95bc8c9a4885d475ac8369f8c9d13c4b4ad4aafc4d937fd2575fb30",
+    "tests/server/test_media_end_absent.py": "26226905e5577193acd321d5ffb8dcc9954405eaf1e2c7c90a4ba2a4ca090f66",
+    "tests/server/test_media_moderation.py": "4f098972f04a2a4503abe9d44fb25dc3cd303306186356ca733333af393e371a",
+    "tests/server/test_meetings_server.py": "4310ef9c6c33f06007b76ff59d294e4116f160d3aa5403bde4a863dcfeb0b32d",
+    "tests/server/test_share_revocation.py": "517c3b9aa2f44cc4669d89b5b5fd21f36c1b267aab02e42ca71d49b2d2e8bfc8"
+  },
+  "sourceUnchanged": true,
+  "changedTestMethods": [
+    "CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open"
+  ],
+  "rawFirstRun": {
+    "path": "tests/server/evidence/end-absent-1797131111540188754/result.json",
+    "sha256": "663b47326c719331393d9facb5d16e5a9989ff716c571a124d9d841fad3d71da",
+    "status": "FAIL-preserved",
+    "uniqueTests": 58,
+    "passedUniqueMethods": 57,
+    "failedUniqueMethods": 1,
+    "subtestFailures": 5
+  },
+  "coverage": {
+    "uniqueMethodsCovered": 58,
+    "passedInInitialRun": 57,
+    "focusedMethods": 1,
+    "fullSuiteRerun": false,
+    "full58PassingRunClaimed": false,
+    "interpretation": "57 unchanged methods passed in the original full run; this receipt records only the corrected remaining method."
+  },
+  "logSHA256": "845f1572d8bf87e2605ecc2c5091c82e18e5d8c38fea8a13866854a54c4903f1",
+  "status": "PASS"
+}

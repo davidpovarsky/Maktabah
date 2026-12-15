@@ -1,0 +1,96 @@
+Building for debugging...
+[Pre-planning 1 / 96]
+[Planning deferred tasks]
+[39 / 65] StudyCanonicalRegression_iTorahCommunicationKitTests
+[41 / 65]
+[42 / 66] iTorahCommunicationKit
+[46 / 103]
+[51 / 103]
+[54 / 103]
+[57 / 103]
+[59 / 103]
+[61 / 103]
+[65 / 103]
+[66 / 103]
+[68 / 103]
+[70 / 103]
+[73 / 103]
+[75 / 103]
+[76 / 103]
+[78 / 103] iTorahCommunicationKit
+[80 / 103] iTorahCommunicationKit
+[81 / 103] iTorahCommunicationKit
+[87 / 103] iTorahCommunicationKitTests-product
+[87 / 103] iTorahCommunicationKit
+[88 / 103] iTorahCommunicationKit
+[89 / 103] iTorahCommunicationKit
+[90 / 103] iTorahCommunicationKitTests-product
+[93 / 104]
+[93 / 104] iTorahCommunicationKitTests-product
+[96 / 143]
+[97 / 143]
+[99 / 143]
+[100 / 143]
+[101 / 143]
+[102 / 143]
+[103 / 143]
+[104 / 143]
+[105 / 143]
+[106 / 143]
+[107 / 143]
+[108 / 143]
+[110 / 143]
+[111 / 143]
+[112 / 143]
+[113 / 143]
+[114 / 143]
+[116 / 143]
+[117 / 143]
+[120 / 143]
+[122 / 143]
+[123 / 143]
+[124 / 143]
+[126 / 143]
+[127 / 143]
+[130 / 143] iTorahCommunicationKitTests-product
+[131 / 143] iTorahCommunicationKitTests-product
+[132 / 143] iTorahCommunicationKitTests-product
+[137 / 143] iTorahCommunicationKitTests-product
+[139 / 143] iTorahCommunicationKitTests-product
+[141 / 143] iTorahCommunicationKitTests-product
+Build complete! (106,95 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:14:06.119.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:14:06.122.
+Test Suite 'StudyShareContractTests' started at 2026-12-14 01:14:06.122.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshCannotReselectRevokedEvent]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:192: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshCannotReselectRevokedEvent] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshCannotReselectRevokedEvent]' failed (0.149 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:116: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent] : XCTAssertFalse failed - A poll of the same canonical event must not reopen the reader
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:120: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent] : XCTAssertFalse failed
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:124: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent]' failed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:138: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader] : XCTAssertNil failed: "StudyShareAnchor(contentEngineID: "itorah.document", bookID: "git:davidpovarsky/Maktabah:Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift", editionID: "git:86588c64e5df5e9893c5c229d505f861aacdf9e6", sourceVersion: "86588c64e5df5e9893c5c229d505f861aacdf9e6", contentHash: "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a", locationID: "line:1", contentType: iTorahCommunicationKit.StudyShareContentType.document, documentID: Optional("StudyAnchor.swift"), fileID: Optional("6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a"), page: nil, selection: Optional(iTorahCommunicationKit.StudyShareSelection(startUTF16: 0, endUTF16: 17, quoteHash: nil)), commentaryIDs: nil, layoutID: Optional("source"), tabID: Optional("shared-source"), scroll: nil, pointer: nil)" - Canonical refresh must not select private content while follow is off
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:141: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader] : XCTAssertEqual failed: ("applied") is not equal to ("following-paused")
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader]' failed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesPrivateAnchorAcrossFollowChanges]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:159: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesPrivateAnchorAcrossFollowChanges] : XCTAssertFalse failed - Explicitly resuming follow selects the saved anchor once; a later poll is not another navigation
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesPrivateAnchorAcrossFollowChanges]' failed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRefreshRetainsRemoteAuthenticationAndEpochRules]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift:180: error: -[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRefreshRetainsRemoteAuthenticationAndEpochRules] : XCTAssertFalse failed
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRefreshRetainsRemoteAuthenticationAndEpochRules]' failed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testLocalPublishStillUpdatesPresenterWhileFollowIsPaused]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testLocalPublishStillUpdatesPresenterWhileFollowIsPaused]' passed (0.001 seconds).
+Test Suite 'StudyShareContractTests' failed at 2026-12-14 01:14:06.282.
+	 Executed 8 tests, with 8 failures (0 unexpected) in 0.159 (0.160) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' failed at 2026-12-14 01:14:06.282.
+	 Executed 8 tests, with 8 failures (0 unexpected) in 0.159 (0.160) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 01:14:06.282.
+	 Executed 8 tests, with 8 failures (0 unexpected) in 0.159 (0.163) seconds
+Note: Some test targets reported failures:
+  - iTorahCommunicationKitTests (XCTest)

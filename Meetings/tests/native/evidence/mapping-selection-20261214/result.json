@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-14T00:34:06.347805+00:00",
+  "baseCommit": "f26c4b68141c46ea79f4fac470c6c351984fb449",
+  "branch": "fix/meetings-canonical-reader-dedupe-v4-20261214",
+  "conversation": "conv-472ffadb60a4481babd2e9e6b11a03e8",
+  "agent": "agent-e414e84c56cf42eda5b7519a068e73f1",
+  "run": "chat-ae5cf04737984f7eacd272418e7badfb",
+  "existingContract": {
+    "path": "Meetings/packages/content-sharing/index.ts",
+    "gitBlob": "ddaaf3628b652a8dad9bcf5afa3178ca40ada7c7",
+    "function": "hasExactSelectionMap"
+  },
+  "runner": {
+    "host": "host_a7a5c99a2800101b",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "harness": "/Users/m1/builds/meetings-core-amit-v4-472ffadb"
+  },
+  "scope": "Exact Foundation ContentAvailability selection-mapping predicate; no live reader/SDK adapter/app",
+  "testedFileSHA256": {
+    "Sources/iTorahCommunicationKit/ContentAvailability.swift": "e9a37517ee47405147e2b9b7d578e21ab7324ad7119eb7bceed80fde9b815da5",
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Sources/iTorahCommunicationKit/StudyCanonicalState.swift": "f8efde2d241032ea6781a70efe27419940760ec6003ada4b3c14d293cd73cded",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1",
+    "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift": "3b83e19260b19b18c7d70d0740c3d5c7e359d3ed8f40ce13245ae0dc3008ef2a",
+    "Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803"
+  },
+  "fixtureSHA256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+  "red": {
+    "phase": "mapping-pre-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "ContentAvailabilityTests.testEditionMappingCannotInventSelectionForUnselectedAnchor|ContentAvailabilityTests.testEditionSelectionRequiresVerifiedRangeMap|ContentAvailabilityTests.testEditionMappingDistinguishesExactUTF8EditionIDs"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 3.273,
+    "freeBytesBefore": 23962144768,
+    "freeBytesAfter": 23963021312,
+    "logSHA256": "7157ca668a2901fca27665e76dbf3fb36f23b24fa7defcdc6a25dc1bf98c3d5b",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/mapping-pre-fix-swift-test.log",
+    "scope": "Unmodified f26c4b681 ContentAvailability implementation with no-selection mapping regression and existing controls; no LiveKit/app compile"
+  },
+  "green": {
+    "phase": "mapping-post-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "ContentAvailabilityTests.testEditionMappingCannotInventSelectionForUnselectedAnchor|ContentAvailabilityTests.testEditionSelectionRequiresVerifiedRangeMap|ContentAvailabilityTests.testEditionMappingDistinguishesExactUTF8EditionIDs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 77.426,
+    "freeBytesBefore": 23743979520,
+    "freeBytesAfter": 23868162048,
+    "logSHA256": "2c31a3f09f33595c636cab9f32f9da2f8d836702c1365caacab4bb50a4a67fc3",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/mapping-post-fix-swift-test.log",
+    "scope": "Exact updated ContentAvailability no-selection mapping predicate and existing selected/no-selection controls; no LiveKit/app compile"
+  },
+  "redCounts": {
+    "executed": 3,
+    "failedCases": 1,
+    "failedAssertions": 2,
+    "passed": 2
+  },
+  "greenCounts": {
+    "executed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preFixFileSHA256": {
+    "Sources/iTorahCommunicationKit/ContentAvailability.swift": "637166849a70a1c02ae3410f6d8fad17f4e9fb9791e7c305a36d3f807dddd7d5",
+    "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift": "3b83e19260b19b18c7d70d0740c3d5c7e359d3ed8f40ce13245ae0dc3008ef2a"
+  },
+  "freeBytesAtEvidenceRead": 23241871360
+}

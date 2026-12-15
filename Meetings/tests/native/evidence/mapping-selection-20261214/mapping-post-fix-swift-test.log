@@ -1,0 +1,32 @@
+Building for debugging...
+[Computing dependencies]
+[2 / 6] iTorahCommunicationKit
+[3 / 7] iTorahCommunicationKit
+[6 / 9] iTorahCommunicationKit
+[7 / 10] iTorahCommunicationKit
+[8 / 10] iTorahCommunicationKit
+[9 / 11] iTorahCommunicationKit
+[9 / 12] iTorahCommunicationKitTests-product
+[9 / 11] iTorahCommunicationKitTests-product
+[9 / 12] iTorahCommunicationKitTests-product
+[9 / 13] iTorahCommunicationKitTests-product
+[9 / 11] iTorahCommunicationKitTests-product
+[10 / 11] iTorahCommunicationKitTests-product
+[11 / 12] iTorahCommunicationKitTests-product
+[12 / 12] iTorahCommunicationKitTests-product
+Build complete! (53,21 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:32:15.246.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:32:15.248.
+Test Suite 'ContentAvailabilityTests' started at 2026-12-14 01:32:15.248.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor]' passed (0.008 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' passed (0.001 seconds).
+Test Suite 'ContentAvailabilityTests' passed at 2026-12-14 01:32:15.258.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-14 01:32:15.258.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:32:15.258.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds

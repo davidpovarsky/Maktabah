@@ -1,0 +1,9 @@
+test_host_initial_and_renewed_tokens_use_stored_unicode_name_without_policy_change (test_media_display_name.MediaDisplayNameTests.test_host_initial_and_renewed_tokens_use_stored_unicode_name_without_policy_change) ... ok
+test_http_refresh_rejects_caller_name_and_identity_claims (test_media_display_name.MediaDisplayNameTests.test_http_refresh_rejects_caller_name_and_identity_claims) ... ok
+test_open_room_and_legacy_initial_grants_also_use_their_own_persisted_name (test_media_display_name.MediaDisplayNameTests.test_open_room_and_legacy_initial_grants_also_use_their_own_persisted_name) ... ok
+test_waiting_guest_receives_name_only_in_a_grant_after_authorized_admission (test_media_display_name.MediaDisplayNameTests.test_waiting_guest_receives_name_only_in_a_grant_after_authorized_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.958s
+
+OK

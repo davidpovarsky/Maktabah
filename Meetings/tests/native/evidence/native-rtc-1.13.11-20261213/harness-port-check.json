@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-13T00:07:50.249083+00:00",
+  "scope": "helper port cleanup only; no native RTC rerun",
+  "helperSHA256": "249f03a003990368d30144a4efbe0015fd2099c559e9ecae1bfafdf4291438ea",
+  "checks": {
+    "activeTCPRefusedWithReuseFalse": true,
+    "activeTCPRefusedWithReuseTrue": true,
+    "closedTCPReusable": true,
+    "activeUDPRefused": true,
+    "closedUDPReusable": true
+  },
+  "strictImmediatelyAfterClose": {
+    "errno": 48
+  },
+  "status": "PASS"
+}

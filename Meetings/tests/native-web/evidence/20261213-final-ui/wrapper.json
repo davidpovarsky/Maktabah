@@ -1,0 +1,27 @@
+{
+  "commit": "46df31dbb738a7fd2bafabb385d1a755e51ba41b",
+  "webBuildID": "yOSIiR_Cr5JoZ-zJ5pMiO",
+  "exitCode": 0,
+  "seconds": 22.214,
+  "log": "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/interop-final-wrapper-1797128561.log",
+  "logSHA256": "0180f3fab4c08084427aaa3cf22c5550a21c06c88df9e27f9d1d8c96f076fa5c",
+  "result": {
+    "status": "PASS",
+    "runDirectory": "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/runs/1797128561739",
+    "failure": null,
+    "cleanup": {
+      "allOwnedProcessesExited": true,
+      "portsReleased": {
+        "4317": true,
+        "4318": true,
+        "18496": true,
+        "18497": true,
+        "18498": true,
+        "18499": true
+      }
+    },
+    "publicInternet": false,
+    "fullOtzariaApp": false
+  },
+  "scope": "Final web UI and authoritative display-name source, unchanged compiled native SDK. No full Otzaria/physical/public acceptance."
+}

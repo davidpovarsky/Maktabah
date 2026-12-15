@@ -1,0 +1,23 @@
+{
+  "UTC": "2026-12-13T01:21:20.289862+00:00",
+  "memoryKiB": {
+    "MemTotal": 16369196,
+    "MemAvailable": 14781104,
+    "SwapTotal": 0,
+    "SwapFree": 0
+  },
+  "diskFreeBytes": 42269167616,
+  "cpuCount": 4,
+  "loadAverage": [
+    0.13720703125,
+    0.6533203125,
+    0.91796875
+  ],
+  "existingChromeProcessCount": 0,
+  "ownedProcessesStartTokensVerified": true,
+  "signalingAndBrokerLoopback": true,
+  "rtcBindingObservation": "existing SFU UDP18499 binds loopback/private interfaces; existing TCP18498 wildcard. No binding or firewall change made. Test clients use configured loopback URLs.",
+  "originalFailurePreservedSHA256": "c57e403ea3afbe47d87e417f043f28187f89cddab92f875376088e11ef0e6421",
+  "newMediaRunStarted": false,
+  "sourceOnlyFixSHA256": "c172856be6a107819332f75ec481e623bb3ce435458b3e9f657e8e52b39e61c2"
+}

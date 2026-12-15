@@ -1,0 +1,64 @@
+{
+  "scope": "Actual original Swift SDK and browser UI; isolated localhost authority and source fixtures",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "fullOtzariaApp": false,
+  "startedAt": "2026-12-13T01:32:12.099Z",
+  "buildID": "w7DvnGWtoDp0cUCwnd5kQ",
+  "driverSHA256": "8084125e5b1ef531cd3235583a38065adfc2bd1258ebd677b9730a33ae1cbd15",
+  "steps": [
+    {
+      "name": "Native late join opens the exact preexisting source without content transfer",
+      "status": "PASS",
+      "durationMs": 5094
+    },
+    {
+      "name": "Browser presenter checks only the selected source through actual native RPC",
+      "status": "PASS",
+      "durationMs": 714
+    },
+    {
+      "name": "Browser selection reaches native; independent reading and explicit return are preserved",
+      "status": "PASS",
+      "durationMs": 433
+    },
+    {
+      "name": "Presenter handover and opt-in capability work across Swift and browser",
+      "status": "PASS",
+      "durationMs": 2517
+    },
+    {
+      "name": "Durable chat, reply, source card and edit flow between actual native and browser clients",
+      "status": "PASS",
+      "durationMs": 2397
+    },
+    {
+      "name": "Deleting a selected source clears shared access and preserves native independent reading and call",
+      "status": "PASS",
+      "durationMs": 1555
+    },
+    {
+      "name": "Host end disconnects real RTC and clears native study, chat and drafts",
+      "status": "PASS",
+      "durationMs": 436
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "native-presenter-and-shared-source.png",
+      "sha256": "37246905006d97ebe8dd4eca571390a140efcee1268e4f12d570dafaf122be1c"
+    },
+    {
+      "file": "native-browser-rich-chat.png",
+      "sha256": "d1fa6f7e6f22a1673cfb29ebaf31ecbf5c202f095627c20ce06d8fa90de013e4"
+    },
+    {
+      "file": "native-browser-clean-end.png",
+      "sha256": "49122be161f5076d968548845a7114fce136d1056737c6e586f4979984efcb7c"
+    }
+  ],
+  "errors": [],
+  "status": "PASS",
+  "setup": "One authorized browser host and one admitted native SDK client; camera and microphone remain off.",
+  "finishedAt": "2026-12-13T01:32:32.861Z"
+}

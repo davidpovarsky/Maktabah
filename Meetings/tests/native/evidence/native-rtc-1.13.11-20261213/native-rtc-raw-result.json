@@ -1,0 +1,68 @@
+{
+  "startedAt": "2026-12-13T00:05:57.680615+00:00",
+  "scope": "two real Swift LiveKit clients with controlled canonical service and reader adapters",
+  "physicalDevice": false,
+  "publicNetwork": false,
+  "cameraMicrophoneCapture": false,
+  "testFilter": "StudySharingTransportTests/testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC",
+  "skipBuild": true,
+  "testDeadlineSeconds": 150,
+  "serverDownloadPerformed": false,
+  "attemptDirectory": "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/.native-rtc-acceptance/attempt-20261213T000557Z-b8a85693",
+  "preservedPreviousResult": {
+    "path": "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/.native-rtc-acceptance/previous-a69d62125f848cfa/native-rtc-result.json",
+    "sha256": "a69d62125f848cfad39d1a80530ebf336af3e3a27b3cd295f87ebed5afafb949"
+  },
+  "freeBeforeBytes": 41719033856,
+  "sourceReceiptSHA256": "22df75fedd4108f974b699996a44fa386a56f104d70bd0395af31fa95f6a5173",
+  "server": {
+    "version": "1.13.11",
+    "versionOutput": "livekit-server version 1.13.11",
+    "binaryPath": "/Users/m1/builds/itorah-communication-kit-pilot-20261209/bin/livekit-server",
+    "binarySHA256": "e206308e6b2743e176fb1709c87aaad719684cfcaab5e698f1a20f15c3b1a9d4",
+    "binaryBytes": 53693650,
+    "mode": "normal"
+  },
+  "loopbackPortsFreeBeforeStart": [
+    18490,
+    18491,
+    18492
+  ],
+  "ownedServerPID": 49796,
+  "clientGrants": {
+    "clients": 2,
+    "roomJoin": true,
+    "canPublish": false,
+    "canPublishData": true,
+    "canSubscribe": true,
+    "canUpdateOwnMetadata": false,
+    "tokenLifetimeSeconds": 600
+  },
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/93895103be7be6895a15d172/SwiftPM",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/3dc5b2d02f026cb189bc2482",
+    "--skip-build",
+    "--filter",
+    "StudySharingTransportTests/testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC"
+  ],
+  "testExitCode": 0,
+  "testDurationSeconds": 8.832,
+  "testCasesStarted": 1,
+  "targetTestCasesPassed": 1,
+  "testCasesSkipped": 0,
+  "status": "FAIL",
+  "ownedTestStopped": true,
+  "ownedServerStopped": true,
+  "testLogSHA256": "1480691d6bf15e7b81f37004d3604292f77b6279d9ada80ff6b0f3ba8e453fe0",
+  "serverLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceUnchanged": true,
+  "loopbackPortsReleased": false,
+  "finishedAt": "2026-12-13T00:06:06.860999+00:00",
+  "freeAfterBytes": 41723056128
+}

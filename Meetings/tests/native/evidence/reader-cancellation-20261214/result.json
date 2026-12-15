@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-14T00:42:03.517700+00:00",
+  "baseCommit": "7f174c6d6e92ee298b0238b23040f99eb791eb2d",
+  "branch": "fix/meetings-canonical-reader-dedupe-v4-20261214",
+  "conversation": "conv-472ffadb60a4481babd2e9e6b11a03e8",
+  "agent": "agent-e414e84c56cf42eda5b7519a068e73f1",
+  "run": "chat-ae5cf04737984f7eacd272418e7badfb",
+  "runner": {
+    "host": "host_a7a5c99a2800101b",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "harness": "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+    "harnessDiskBytes": 131985408,
+    "preflightMemoryFreePercent": 52,
+    "preflightDiskFreeBytes": 23397507072
+  },
+  "scope": "Exact production reader-work component and original resolver with controlled provider continuations; transport wiring source review/syntax only, no fake Room/controller, no LiveKit typecheck/app",
+  "testedFileSHA256": {
+    "Sources/iTorahCommunicationKit/ContentAvailability.swift": "e9a37517ee47405147e2b9b7d578e21ab7324ad7119eb7bceed80fde9b815da5",
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Sources/iTorahCommunicationKit/StudyReaderResolution.swift": "9d9861da857c2ea8f0dc1a34a795bc45c80e221abc4c2d474403774ec3581a58",
+    "Sources/iTorahCommunicationKit/StudyCanonicalState.swift": "f8efde2d241032ea6781a70efe27419940760ec6003ada4b3c14d293cd73cded",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1",
+    "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift": "3b83e19260b19b18c7d70d0740c3d5c7e359d3ed8f40ce13245ae0dc3008ef2a",
+    "Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift": "123b87f53933187325a040b7e93364f25e2283cfd1461cf4a9a12a243230e803",
+    "Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift": "660a3f31abba46dd50e7b8f457029c3f158678a8eee510e8e97d0d6dbc77bc8e"
+  },
+  "fixtureSHA256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+  "negativeControl": {
+    "phase": "reader-negative-control",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyReaderResolutionTests"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 13.171,
+    "freeBytesBefore": 23184408576,
+    "freeBytesAfter": 23180103680,
+    "logSHA256": "432e5bb3ad592fa840bbf9cd4672afc07d50fb4254b475e5ed6707becfe4f418",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/reader-negative-control-swift-test.log",
+    "scope": "Production reader-work component negative control: generation invalidation without Task.cancel; actual resolver/provider continuation tests, no controller stub/LiveKit/app"
+  },
+  "green": {
+    "phase": "reader-post-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyReaderResolutionTests"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 3.264,
+    "freeBytesBefore": 23635210240,
+    "freeBytesAfter": 23634649088,
+    "logSHA256": "0f653b978688f34534ee488034cc699741effdc52d7ead88f44e0535d6de26ac",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/reader-post-fix-swift-test.log",
+    "scope": "Exact production reader-work component with Task.cancel and continuation guard; real resolver/provider task observations, no controller stub/LiveKit/app"
+  },
+  "negativeControlMeaning": "Same production component with only cancel() Task.cancel removed; not an execution claim for the old full adapter",
+  "negativeControlCounts": {
+    "executed": 5,
+    "failedCases": 3,
+    "failedAssertions": 9,
+    "passed": 2
+  },
+  "greenCounts": {
+    "executed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "negativeControlFileSHA256": {
+    "Sources/iTorahCommunicationKit/StudyReaderResolution.swift": "787ba625dc75906db9ac03ee6d38349604cb780340700f10094a9feaf6f7243f",
+    "Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift": "660a3f31abba46dd50e7b8f457029c3f158678a8eee510e8e97d0d6dbc77bc8e"
+  },
+  "adapterSyntaxOnly": {
+    "command": [
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "-swift-version",
+      "5",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/StudySharingTransport.swift"
+    ],
+    "exitCode": 0,
+    "output": "",
+    "sourceSHA256": "b170eb30556db8ab5c28026a9c04c021d433225877e6bd99b1cf322e395e4e8a",
+    "scope": "Native adapter syntax only, not LiveKit typecheck"
+  },
+  "freeBytesAtEvidenceRead": 23570051072
+}

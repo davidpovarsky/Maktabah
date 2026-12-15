@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Package.resolved",
+    "sha256": "d598c6940468feda24ab558ab3b7e6d9cca13bfb3ac0016a50e81d4c62804832",
+    "bytes": 1264
+  },
+  {
+    "name": "Package.swift",
+    "sha256": "880b0482625a56ea47560de0696eefc8bbc0f04a0b449d30281a88658ab0e8dd",
+    "bytes": 916
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift",
+    "sha256": "37e316a92b51575a816920ffb0f0d1f91972ade1a1d4fe68b6f9f6e35538e50a",
+    "bytes": 6596
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/CommunicationSession.swift",
+    "sha256": "7d7b35e22b629f3f8035b979e856d924523c7e121613841588213d4db1211675",
+    "bytes": 7468
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/ContentAvailability.swift",
+    "sha256": "dbcbbc1eb0c47a5a975dbe878ca806bd649b1b8ed9338efae7dcf62c61a5e7f5",
+    "bytes": 8626
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/InvitationClient.swift",
+    "sha256": "5d21e8aa4cca2393147254522dce41652a5fe8fc2571cb075b8668ede55406ec",
+    "bytes": 5031
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/MeetingChat.swift",
+    "sha256": "1d1f90c9406fda9e02b83222777d7791a1a2a42c04765e8f7f97ec7267842a23",
+    "bytes": 54380
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/MeetingChatPanel.swift",
+    "sha256": "c42f329cf87d2a86482c83f06dbc80cfd746fdf3b850aa0ab4463d6688523b81",
+    "bytes": 43962
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/MeetingController.swift",
+    "sha256": "7f9743f15989d1958ed80d75941fe12c75921ffdc6ae4ac5c0b5c7ce2bae2731",
+    "bytes": 3030
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift",
+    "sha256": "04dd9ae60126514d063b5a2fe11d61eea6bb5b390ff78d08b4f2485cb2e32338",
+    "bytes": 3623
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/StudyAnchor.swift",
+    "sha256": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "bytes": 878
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/StudyReaderSyncControls.swift",
+    "sha256": "d1b23cd28de81341019b1b2dcc379890182db7237bb9c9365d5ef2ab253358a9",
+    "bytes": 3801
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/StudyShareContract.swift",
+    "sha256": "24c79ba5c6de350d71bd1a5be9f06400b06b3b2b07ad0c4a5f0cc982ec3d4352",
+    "bytes": 17141
+  },
+  {
+    "name": "Sources/iTorahCommunicationKit/StudySharingTransport.swift",
+    "sha256": "fc634a1ae492ae102c08ed4512ab48569f04cbc7dbf4d39ae00ddae165b9fdcf",
+    "bytes": 29300
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/CommunicationTests.swift",
+    "sha256": "d354bb190fa5be36809fe7f3006c88dcc5656c529364d6c3e9d11c6285397e76",
+    "bytes": 1378
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift",
+    "sha256": "192fd26eca28c323efe34eb2cdb5c643b3fdbbc0cf3f04b41244daba4909fe3f",
+    "bytes": 3090
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift",
+    "sha256": "83fd148acae42d359237a116fbcbeb2d7a3a658a662c62806bf2fd562d8925cb",
+    "bytes": 7864
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/Fixtures/vectors.json",
+    "sha256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+    "bytes": 49164
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/InvitationTests.swift",
+    "sha256": "f283a6ee033bbd3a8912a8a66759bdc26a0937ef95b14dfacca7e5ddbc1fa5f2",
+    "bytes": 2128
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/MeetingChatPanelSelectionTests.swift",
+    "sha256": "5229110697afeeda268e964c0a84065f5fd6655dbc359be27f5d00d651383b54",
+    "bytes": 5789
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/MeetingChatTests.swift",
+    "sha256": "1157e8f90362203f8b73b62da6ae760104e26da9d68ad28f041121a7335de964",
+    "bytes": 21162
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/NativeRoomTests.swift",
+    "sha256": "81096518f4ff377f0613c4ba0b70ce84e6b108e557c50b18b5d1204297d19064",
+    "bytes": 4949
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift",
+    "sha256": "c8d7bb2b4f9e2892fea60643b5529c52d33fa1b0c3895c2d17442783274564c0",
+    "bytes": 15224
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift",
+    "sha256": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "bytes": 1048
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift",
+    "sha256": "6cd48e052bebf80c748c57cc6da9fe4f815c8a9204dcc56ac95544d22a7f00e8",
+    "bytes": 6636
+  },
+  {
+    "name": "Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift",
+    "sha256": "d996d1fb9c78345b90e1cc880317d39a8f181cc73a04ab0d8fc78732b668b24f",
+    "bytes": 10871
+  }
+]

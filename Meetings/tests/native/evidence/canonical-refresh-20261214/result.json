@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-14T00:15:29.734494+00:00",
+  "baseCommit": "d0d10e0540553f015df0c5fbdfebebec979d992e",
+  "branch": "fix/meetings-canonical-reader-dedupe-v4-20261214",
+  "conversation": "conv-472ffadb60a4481babd2e9e6b11a03e8",
+  "agent": "agent-e414e84c56cf42eda5b7519a068e73f1",
+  "run": "chat-ae5cf04737984f7eacd272418e7badfb",
+  "runner": {
+    "host": "host_a7a5c99a2800101b",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "harness": "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+    "harnessDiskBytesAfterFirstRun": 128655360
+  },
+  "scope": "Portable exact-source Foundation/CryptoKit reducer XCTest only; no LiveKit adapter compilation, RTC, app, simulator, signing or release",
+  "testedFileSHA256": {
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1"
+  },
+  "fixtureSHA256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+  "red": {
+    "phase": "pre-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyShareContractTests.testCanonical|StudyShareContractTests.testFollowOptOut|StudyShareContractTests.testLocalPublish"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 112.309,
+    "freeBytesBefore": 26640572416,
+    "freeBytesAfter": 25733947392,
+    "logSHA256": "492693f00408abe7b5d83da4f360a07878ba2db905a4ddc9a6abffc5905c0736",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/pre-fix-swift-test.log",
+    "scope": "Exact Foundation reducer and tests, extracted original navigation policy; no LiveKit/app compile"
+  },
+  "green": {
+    "phase": "post-fix",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb",
+      "--scratch-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.build",
+      "--cache-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.cache",
+      "--config-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.config",
+      "--security-path",
+      "/Users/m1/builds/meetings-core-amit-v4-472ffadb/.security",
+      "--jobs",
+      "2",
+      "--filter",
+      "StudyShareContractTests.testCanonical|StudyShareContractTests.testFollowOptOut|StudyShareContractTests.testLocalPublish"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 3.966,
+    "freeBytesBefore": 25654312960,
+    "freeBytesAfter": 25653936128,
+    "logSHA256": "dce3b7ddd7f017ca109dc6cbcc3df803b74655a16f306337e6709631887ed4d3",
+    "logPath": "/Users/m1/builds/meetings-core-amit-v4-472ffadb/evidence/post-fix-swift-test.log",
+    "scope": "Exact updated Foundation reducer and tests; no LiveKit/app compile"
+  },
+  "redCounts": {
+    "executed": 8,
+    "failedCases": 5,
+    "failedAssertions": 8,
+    "passed": 3
+  },
+  "greenCounts": {
+    "executed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preFixFileSHA256": {
+    "Sources/iTorahCommunicationKit/StudyShareContract.swift": "d2239ea271a82ff416cb5ecabe328fb46cdcd0ed38d2aaf176e1eea1e674501c",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift": "aaa7d03a2e5cd25ec9dcc298306f7a1e56b34d53eb6ca28574643d15cb3d2ec1",
+    "Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift": "1a64b9519e3f4091ab67d20537ea65c0a82835688e77cc680943b4af9db7ce72",
+    "Tests/iTorahCommunicationKitTests/Fixtures/vectors.json": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7"
+  },
+  "freeBytesAtEvidenceRead": 25669197824
+}

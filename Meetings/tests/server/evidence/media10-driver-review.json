@@ -1,0 +1,32 @@
+{
+  "createdUTC": "2026-12-13T01:11:19.709576+00:00",
+  "scope": "Static syntax only. No browser, room, SFU, load or network test was started. Original complete() gate byte-identical.",
+  "files": [
+    {
+      "path": "tests/server/media-acceptance.mjs",
+      "bytes": 20753,
+      "beforeSHA256": "eaf9a595c6569b7891a17513736a2b0c6cae156a06f4f0c753bfd493a588a046",
+      "afterSHA256": "c5ea1de8c361981238e811a51b8774a870c985dda1b7a92a38180f6b6d4ef0e8",
+      "validation": "node --check syntax only",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "tests/server/media-acceptance-browser.js",
+      "bytes": 11357,
+      "beforeSHA256": "243514d00b34f62e9348311b7b636ad65d21891fe85ba69e609f31c5a28c8ea0",
+      "afterSHA256": "7f672ef56e02f4847470afe1ba65411b4b0727703bd53706daa21b939a5a280a",
+      "validation": "node --check syntax only",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "diff": {
+    "path": "tests/server/evidence/media10-driver-review.diff",
+    "bytes": 22512,
+    "sha256": "be413b880b79f884796be15a3a181ee4dd82a0102b5e9e819340cecbb60d6d4c"
+  },
+  "fullMediaExecution": "NOT_RUN; parent resource boundary required"
+}

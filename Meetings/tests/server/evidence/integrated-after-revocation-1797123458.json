@@ -1,0 +1,16 @@
+{
+  "testsRun": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success": true,
+  "seconds": 8.389,
+  "sourceUnchanged": true,
+  "sourceSHA256": {
+    "server/broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "server/store.py": "2c570dc1d121dfe29149d1477687193fe0e3a47ebd5ddac61a93b0c7852554d2",
+    "server/upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55"
+  },
+  "scope": "Full relevant server regression after central canonical snapshot revocation change; isolated fixtures only",
+  "log": "integrated-after-revocation-1797123458.log"
+}

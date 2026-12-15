@@ -1,0 +1,114 @@
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 336]
+[Planning 1 / 336]
+[Planning deferred tasks]
+[Starting]
+[1 / 58] iTorahCommunicationKitTests-product
+[13 / 59] iTorahCommunicationKit_iTorahCommunicationKitTests
+[16 / 59] iTorahCommunicationKit_iTorahCommunicationKitTests
+[18 / 59]
+[22 / 34] iTorahCommunicationKit-product
+[22 / 33] iTorahCommunicationKitTests-product
+[25 / 44] iTorahCommunicationKitTests-product
+[26 / 44] iTorahCommunicationKitTests-product
+[28 / 44] iTorahCommunicationKitTests-product
+[34 / 44] iTorahCommunicationKitTests-product
+[36 / 44] iTorahCommunicationKitTests-product
+[38 / 44] iTorahCommunicationKitTests-product
+[38 / 44] AllIncludingTests
+[39 / 44] iTorahCommunicationKitTests-product
+[40 / 44] iTorahCommunicationKitTests-product
+[42 / 44] iTorahCommunicationKitTests-product
+Build complete! (7,92 secs)
+Test Suite 'All tests' started at 2026-12-13 00:52:15.166.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-13 00:52:15.167.
+Test Suite 'CommunicationTests' started at 2026-12-13 00:52:15.167.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testHebrewAnchorRoundTrip]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testHebrewAnchorRoundTrip]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testRejectsEmptyInvalidAndOversizedAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testRejectsEmptyInvalidAndOversizedAnchor]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testTokenTransportPolicy]' started.
+Test Case '-[iTorahCommunicationKitTests.CommunicationTests testTokenTransportPolicy]' passed (0.000 seconds).
+Test Suite 'CommunicationTests' passed at 2026-12-13 00:52:15.171.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ConnectionLifecycleTests' started at 2026-12-13 00:52:15.171.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' passed (1.017 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' passed (0.001 seconds).
+Test Suite 'ConnectionLifecycleTests' passed at 2026-12-13 00:52:16.193.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.021 (1.022) seconds
+Test Suite 'ContentAvailabilityTests' started at 2026-12-13 00:52:16.193.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' passed (0.005 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' passed (0.001 seconds).
+Test Suite 'ContentAvailabilityTests' passed at 2026-12-13 00:52:16.205.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Suite 'InvitationTests' started at 2026-12-13 00:52:16.205.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCentralITorahAPIPath]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCentralITorahAPIPath]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCodeFormat]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testCodeFormat]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testInvitationTransport]' started.
+Test Case '-[iTorahCommunicationKitTests.InvitationTests testInvitationTransport]' passed (0.000 seconds).
+Test Suite 'InvitationTests' passed at 2026-12-13 00:52:16.206.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'NativeRoomTests' started at 2026-12-13 00:52:16.206.
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift:78: -[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom] : Test skipped - Requires isolated LiveKit pilot server
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testCancelInFlightJoinDrainsOriginalRoom]' skipped (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift:21: -[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia] : Test skipped - Requires isolated LiveKit pilot server
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' skipped (0.000 seconds).
+Test Suite 'NativeRoomTests' passed at 2026-12-13 00:52:16.209.
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'StudyShareContractTests' started at 2026-12-13 00:52:16.209.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCapabilityQueryDoesNotIncludePrivateInventory]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCapabilityQueryDoesNotIncludePrivateInventory]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testOriginalV1RemainsIndependent]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testOriginalV1RemainsIndependent]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testSharedTypeScriptSwiftWireFixtures]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testSharedTypeScriptSwiftWireFixtures]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testUInt64DoesNotCrossThroughFloatingPoint]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testUInt64DoesNotCrossThroughFloatingPoint]' passed (0.000 seconds).
+Test Suite 'StudyShareContractTests' passed at 2026-12-13 00:52:16.216.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'StudySharingTransportTests' started at 2026-12-13 00:52:16.216.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalAdmissionAndExpiryGates]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalAdmissionAndExpiryGates]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalClientRejectsAlternativeAccountOrigins]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testCanonicalClientRejectsAlternativeAccountOrigins]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testDisconnectedAdapterCannotStartOrEnableSharing]' started.
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testDisconnectedAdapterCannotStartOrEnableSharing]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC]' started.
+/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift:102: -[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC] : Test skipped - Requires the existing isolated native LiveKit acceptance server
+Test Case '-[iTorahCommunicationKitTests.StudySharingTransportTests testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC]' skipped (0.000 seconds).
+Test Suite 'StudySharingTransportTests' passed at 2026-12-13 00:52:16.217.
+	 Executed 4 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-13 00:52:16.217.
+	 Executed 28 tests, with 3 tests skipped and 0 failures (0 unexpected) in 1.047 (1.050) seconds
+Test Suite 'All tests' passed at 2026-12-13 00:52:16.217.
+	 Executed 28 tests, with 3 tests skipped and 0 failures (0 unexpected) in 1.047 (1.051) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
