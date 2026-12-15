@@ -1,8 +1,8 @@
 {
-  "application_source_sha": "37bb966092145cbca93ecd03fa92e2532c01b146",
+  "application_source_sha": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
   "application_trees": {
     "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
-    "Source": "58eb957990d9c3fb327f5180016bd4d6c32e8f13",
+    "Source": "1eef3fd76676b3efe5c9e187e8d44648fe034c4b",
     "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
   },
   "artifacts": [
@@ -78,7 +78,7 @@
   },
   "final_product_source": {
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
-    "sha256": "5694bbb8814b36e930947e6aa1854a6b5aa090302db9351391453ad925f5a6f3"
+    "sha256": "07cac1dc33815253e7dd6bc40c8d279041540f47523bb175c8713e28e3d96812"
   },
   "hanlin_gitlink": "284b54803ab9708526cb19afcd5b89f36b72b141",
   "hanlin_source_mode": "application-v1",
