@@ -156,10 +156,13 @@ def export_controller(source, manifests):
 
 def export_view(source, manifests):
     candidate = "    private func setVisibility(" in source
+    exact_link_identity = "    private struct LinkIdentity:" in source
     markers = ["    private struct Request:", "    private struct Snapshot {",
                "    private struct Fragment:", "    private var request:",
                "    private var currentSnapshot:", "    private func isCurrent(_ snapshot:",
                "    private func fragments("]
+    if exact_link_identity:
+        markers.insert(0, "    private struct LinkIdentity:")
     if candidate:
         markers += ["    private func isVisible(", "    @MainActor\n    private func setVisibility(",
                     "    @MainActor\n    private func beginPublication(",
@@ -170,7 +173,8 @@ def export_view(source, manifests):
             ".task(id: isVisible(link, publication: publication)) {\n                    await hydrate(link, publication: publication)",
             ".task(id: expected) { beginPublication(expected) }",
             ".onDisappear { if let accepted { retire(accepted) } }",
-            ".id(PlaceholderIdentity(publication: publication.id, link: link.id))",
+            ".id(PlaceholderIdentity(publication: publication.id, link: "
+                + ("LinkIdentity(link)" if exact_link_identity else "link.id") + "))",
         ]:
             require(source.count(exact) == 1, "Candidate native visibility/lifecycle wiring changed")
             manifests.append({"originalFile": PRODUCT, "nativeWiring": exact, **witness(exact.encode())})
@@ -199,7 +203,7 @@ def export_view(source, manifests):
     authorize = exact_expression(source, r"sourceIsCurrent: (\{ [^\n]+ \}), onTap: nil",
                                  "annotation authorization", manifests)
     retry = exact_expression(source, r"\)\) \{ (retry \+= 1) \}", "retry action", manifests)
-    return """import Foundation
+    generated = """import Foundation
 import SwiftUI
 struct LinkedTextsBoundary: View {
     var body: some View { EmptyView() }
@@ -256,6 +260,16 @@ struct LinkedTextsBoundary: View {
     }
 
 """ + "\n\n".join(declarations) + "\n}\n"
+    if exact_link_identity:
+        generated = generated.replace("[String: UUID]", "[LinkIdentity: UUID]")
+        for kind in ("loaded", "failed"):
+            field = "failures" if kind == "failed" else kind
+            original = f"currentSnapshot.map {{ Array($0.{field}.keys) }} ?? []"
+            keyed = f"links.filter {{ currentSnapshot?.{field}[LinkIdentity($0)] != nil }}.map(\\.id)"
+            generated = generated.replace(original, keyed)
+        generated = generated.replace("func render(_ link: LibraryStudyLink) -> RenderedBoundary {",
+            "func render(_ link: LibraryStudyLink) -> RenderedBoundary {\n        let identity = LinkIdentity(link)")
+    return generated
 
 def prepare(args):
     root = args.root.resolve(strict=True)

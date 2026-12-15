@@ -259,13 +259,23 @@ def main():
     data = args.source.read_bytes()
     source = data.decode("utf-8")
     markers = ("    private var rightGroup: String? {", "    private var rows:",
-               "    private var selection: Binding<String> {", "    var body: some View {")
+               "    private var selection:", "    var body: some View {")
     for marker in markers:
         if source.count(marker) != 1:
             raise ValueError(f"Expected one production marker: {marker}")
     groups = source[source.index(markers[0]):source.index(markers[1])]
     binding = source[source.index(markers[2]):source.index(markers[3])]
-    generated = PRELUDE + groups + binding + EPILOGUE
+    adapter = ""
+    epilogue = EPILOGUE
+    if "Binding<Data>" in binding:
+        adapter = """    private var rawSelection: Binding<String> {
+        let choice = selection
+        return Binding(get: { String(decoding: choice.wrappedValue, as: UTF8.self) },
+                       set: { choice.wrappedValue = Data($0.utf8) })
+    }
+"""
+        epilogue = epilogue.replace("{ selection", "{ rawSelection")
+    generated = PRELUDE + groups + binding + adapter + epilogue
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(generated, encoding="utf-8")
     receipt = {

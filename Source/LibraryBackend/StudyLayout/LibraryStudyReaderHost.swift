@@ -17,10 +17,13 @@ struct LibraryStudyReaderHost<Original: View>: View {
     private var preferences: LibraryStudyLayoutPreferences { viewModel.studyLayoutPreferences }
     private var selected: [String] { model.selectedGroupIDs(preferences) }
     private var belowSourceGroups: [String] {
-        let right = preferences.rightGroupID.flatMap { selected.contains($0) ? $0 : nil } ?? selected.first
-        let left = preferences.leftGroupID.flatMap { selected.contains($0) ? $0 : nil }
-            ?? selected.first(where: { $0 != right })
-        return selected.filter { $0 != right && $0 != left }
+        let choices = selected
+        let keys = choices.map { Data($0.utf8) }
+        let right = preferences.rightGroupID.map { Data($0.utf8) }
+            .flatMap { keys.contains($0) ? $0 : nil } ?? keys.first
+        let left = preferences.leftGroupID.map { Data($0.utf8) }
+            .flatMap { keys.contains($0) ? $0 : nil } ?? keys.first { $0 != right }
+        return zip(choices, keys).compactMap { id, key in key != right && key != left ? id : nil }
     }
     private var loadKey: String {
         "\(preferences.mode == .book)|\(LibraryStudyLayoutController.key(for: viewModel))|\(retry)"
@@ -151,12 +154,12 @@ struct LibraryStudyReaderHost<Original: View>: View {
     private func contextBar(effective: LibraryStudyLayoutMode) -> some View {
         HStack(spacing: 12) {
             Menu {
-                ForEach(model.groups) { group in
-                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { [sourceKey = loadKey] enabled in
+                ForEach(model.groups, id: \.byteID) { group in
+                    Toggle(isOn: Binding(get: { selected.contains { $0.utf8.elementsEqual(group.id.utf8) } }, set: { [sourceKey = loadKey] enabled in
                         guard isCurrent(sourceKey: sourceKey),
-                              model.groups.contains(where: { $0.id == group.id }) else { return }
+                              model.groups.contains(where: { $0.byteID == group.byteID }) else { return }
                         var next = preferences
-                        var ids = selected.filter { $0 != group.id }
+                        var ids = selected.filter { !$0.utf8.elementsEqual(group.id.utf8) }
                         if enabled { ids.append(group.id) }
                         next.selectedGroupIDs = ids
                         viewModel.studyLayoutPreferences = next
@@ -168,9 +171,11 @@ struct LibraryStudyReaderHost<Original: View>: View {
                 if !model.groups.isEmpty {
                     Divider()
                     if selected.count > 1 {
+                        let ordered = selected.map { (id: $0, byteID: Data($0.utf8)) }
                         Menu(text("Commentary Order", "סדר המפרשים")) {
-                            ForEach(Array(selected.enumerated()), id: \.element) { index, id in
-                                Menu(model.groups.first(where: { $0.id == id })?.title ?? id) {
+                            ForEach(Array(ordered.enumerated()), id: \.element.byteID) { index, group in
+                                let id = group.id
+                                Menu(model.groups.first(where: { $0.byteID == group.byteID })?.title ?? id) {
                                     Button(text("Move Earlier", "הקדמה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: -1, sourceKey: sourceKey) }
                                         .disabled(index == 0)
                                     Button(text("Move Later", "דחייה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: 1, sourceKey: sourceKey) }
@@ -214,7 +219,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
     private func moveGroup(_ id: String, by delta: Int, sourceKey: String) {
         guard isCurrent(sourceKey: sourceKey) else { return }
         var groups = selected
-        guard let index = groups.firstIndex(of: id), groups.indices.contains(index + delta) else { return }
+        guard let index = groups.firstIndex(where: { $0.utf8.elementsEqual(id.utf8) }),
+              groups.indices.contains(index + delta) else { return }
         groups.swapAt(index, index + delta)
         var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
     }

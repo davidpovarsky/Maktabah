@@ -9,11 +9,21 @@ struct LibraryStudyLinkedTexts: View {
     let onOpen: (TextLocator) -> Void
     @State private var snapshot: Snapshot?
     @State private var retry = 0
-    @State private var visiblePublications: [String: UUID] = [:]
+    @State private var visiblePublications: [LinkIdentity: UUID] = [:]
+
+    private struct LinkIdentity: Hashable {
+        let group: Data
+        let link: Data
+
+        init(_ link: LibraryStudyLink) {
+            group = Data(link.groupID.utf8)
+            self.link = Data(link.id.utf8)
+        }
+    }
 
     private struct Request: Hashable {
         let source: String
-        let links: [String]
+        let links: [LinkIdentity]
         let mode: LibraryReaderTextMode
         let retry: Int
     }
@@ -22,13 +32,13 @@ struct LibraryStudyLinkedTexts: View {
     private struct Snapshot {
         let id = UUID()
         let request: Request
-        var loaded: [String: [LibraryTextSegment]] = [:]
-        var failures: [String: String] = [:]
+        var loaded: [LinkIdentity: [LibraryTextSegment]] = [:]
+        var failures: [LinkIdentity: String] = [:]
     }
 
     private struct PlaceholderIdentity: Hashable {
         let publication: UUID
-        let link: String
+        let link: LinkIdentity
     }
 
     private struct Fragment: Identifiable {
@@ -39,7 +49,7 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     private var request: Request {
-        Request(source: model.requestKey, links: links.map(\.id), mode: reader.currentReaderTextMode, retry: retry)
+        Request(source: model.requestKey, links: links.map(LinkIdentity.init), mode: reader.currentReaderTextMode, retry: retry)
     }
 
     private var currentSnapshot: Snapshot? {
@@ -67,19 +77,20 @@ struct LibraryStudyLinkedTexts: View {
         // Validate once per body, before creating any text/annotation context.
         let expected = request
         let accepted = currentSnapshot
+        let rows = zip(expected.links, links).map { (identity: $0.0, link: $0.1) }
         LibraryStudyColumns(count: columns) {
-            ForEach(links) { link in
-                if let failure = accepted?.failures[link.id] {
+            ForEach(rows, id: \.identity) { identity, link in
+                if let failure = accepted?.failures[identity] {
                     VStack(alignment: .leading, spacing: 8) {
                         referenceButton(link)
                         Text(failure).font(.caption).foregroundStyle(.secondary)
                         Button(StudyWorkspaceText(locale: .current)("Retry", "ניסיון נוסף")) { retry += 1 }
                     }
                     .accessibilityIdentifier("study-commentary-error")
-                } else if accepted?.loaded[link.id] == nil {
+                } else if accepted?.loaded[identity] == nil {
                     loadingPlaceholder(link, publication: accepted)
                 } else {
-                    ForEach(fragments(link, segments: accepted?.loaded[link.id] ?? [])) { fragment in
+                    ForEach(fragments(link, segments: accepted?.loaded[identity] ?? [])) { fragment in
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .firstTextBaseline) {
                                 referenceButton(link)
@@ -116,7 +127,7 @@ struct LibraryStudyLinkedTexts: View {
                 }
                 // A new publication gets a fresh native visibility observation,
                 // including when its placeholder is already inside the viewport.
-                .id(PlaceholderIdentity(publication: publication.id, link: link.id))
+                .id(PlaceholderIdentity(publication: publication.id, link: LinkIdentity(link)))
         } else {
             placeholderContent(link)
         }
@@ -130,14 +141,15 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     private func isVisible(_ link: LibraryStudyLink, publication: Snapshot) -> Bool {
-        visiblePublications[link.id] == publication.id
+        visiblePublications[LinkIdentity(link)] == publication.id
     }
 
     @MainActor
     private func setVisibility(_ visible: Bool, for link: LibraryStudyLink, publication: Snapshot) {
-        guard isCurrent(publication), publication.request.links.contains(link.id) else { return }
-        if visible { visiblePublications[link.id] = publication.id }
-        else { visiblePublications.removeValue(forKey: link.id) }
+        let identity = LinkIdentity(link)
+        guard isCurrent(publication), publication.request.links.contains(identity) else { return }
+        if visible { visiblePublications[identity] = publication.id }
+        else { visiblePublications.removeValue(forKey: identity) }
     }
 
     @MainActor
@@ -167,22 +179,23 @@ struct LibraryStudyLinkedTexts: View {
 
     @MainActor
     private func hydrate(_ link: LibraryStudyLink, publication: Snapshot) async {
+        let identity = LinkIdentity(link)
         guard !Task.isCancelled, isCurrent(publication),
               isVisible(link, publication: publication),
-              publication.request.links.contains(link.id),
-              snapshot?.loaded[link.id] == nil, snapshot?.failures[link.id] == nil else { return }
+              publication.request.links.contains(identity),
+              snapshot?.loaded[identity] == nil, snapshot?.failures[identity] == nil else { return }
         let repository = model.repository
         do {
             let segments = try await repository.text(for: link)
             guard !Task.isCancelled, isCurrent(publication),
                   isVisible(link, publication: publication) else { return }
-            snapshot?.loaded[link.id] = segments
+            snapshot?.loaded[identity] = segments
         } catch is CancellationError {
             return
         } catch {
             guard !Task.isCancelled, isCurrent(publication),
                   isVisible(link, publication: publication) else { return }
-            snapshot?.failures[link.id] = error.localizedDescription
+            snapshot?.failures[identity] = error.localizedDescription
         }
     }
 }
