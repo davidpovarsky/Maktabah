@@ -674,11 +674,12 @@ private extension ZayitSearchArtifactService {
             if let preparedDatabase {
                 try validatePreparedCompatibility(manifest, database: preparedDatabase)
             }
+            let release = profile.zayitReleaseBaseURL
             return .init(
-                releaseTag: "otzaria-miniTest10-v\(profile.profileVersion)",
+                releaseTag: release.lastPathComponent,
                 manifest: manifest,
                 partURLs: Dictionary(uniqueKeysWithValues: manifest.parts.map {
-                    ($0.assetName, profile.releaseBaseURL.appendingPathComponent($0.assetName))
+                    ($0.assetName, release.appendingPathComponent($0.assetName))
                 })
             )
         }
