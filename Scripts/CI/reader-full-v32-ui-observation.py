@@ -109,6 +109,30 @@ def git(*args):
 def json_command(args, timeout=90):
     return json.loads(command(args, timeout=timeout).stdout)
 
+# Evidence was offloaded in this exact commit. Read only removed evidence
+# blobs, never an absent source file or an uncommitted local replacement.
+OFFLOAD = "cef4e2d98e8c68ab95c8de01d2bb836d73eb4719"
+PRE_OFFLOAD = "50ee946977ac9e5ca8243eab1cb86d848236462e"
+
+
+def archived_input(path, expected):
+    local = ROOT / path
+    require(path.startswith("docs/hq-integration/") and ".." not in Path(path).parts
+            and Path(path).as_posix() == path and not os.path.lexists(local)
+            and local.resolve() == local, "Missing or shadowed execution input: " + path)
+    require(command(["git", "merge-base", "--is-ancestor", OFFLOAD, "HEAD"], check=False).returncode == 0,
+            "Evidence offload is not in the current history")
+    require(git("ls-tree", "HEAD", "--", path) == ""
+            and git("ls-tree", OFFLOAD, "--", path) == "", "Tracked input must exist locally: " + path)
+    entry = git("ls-tree", PRE_OFFLOAD, "--", path)
+    require(re.fullmatch(r"100(?:644|755) blob [0-9a-f]{40}\t" + re.escape(path), entry),
+            "Input was not an archived regular file: " + path)
+    data = subprocess.check_output(["git", "cat-file", "blob", PRE_OFFLOAD + ":" + path],
+                                   cwd=ROOT, timeout=90)
+    require(hashlib.sha256(data).hexdigest() == expected, "Archived execution byte pin changed: " + path)
+    return data
+
+
 def source_context(require_frozen):
     config = json.loads(INPUTS.read_text())
     require(config.get("schema") == OBSERVATION_SCHEMA, "Wrong observation schema")
@@ -126,6 +150,11 @@ def source_context(require_frozen):
     records = {}
     for path in config["execution_input_paths"]:
         local = ROOT / path
+        if not os.path.lexists(local):
+            data = archived_input(path, config["input_sha256"].get(path))
+            records[path] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                             "archived_from": PRE_OFFLOAD}
+            continue
         require(local.is_file() and not local.is_symlink(), "Missing exact execution input: " + path)
         data = local.read_bytes()
         records[path] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
