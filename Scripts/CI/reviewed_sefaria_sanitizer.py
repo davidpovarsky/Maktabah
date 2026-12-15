@@ -24,6 +24,11 @@ COMPONENT = "2a5e9705428e2e1da9a9af7059a697d57e56155e"
 BASE_TREE = "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
 SANITIZER_TREE = "07c5575a782572fb037ff4e9353a134068c14802"
 TREE = "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
+ZAYIT_BASE = "a789b2407b1cd9fae736b9cfd62bfe29995a83e0"
+ZAYIT_COMPONENT = "33fb73043d11f914197dc62ef802caaf3210b8bc"
+ZAYIT_TREE = "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
+ZAYIT_REVIEW = "Scripts/CI/reviewed-zayit-schema3.inputs.json"
+ZAYIT_SHA256 = "249aa8c23ec0057f977cc733930066e35a9cf73c2627875305bf09d13e0c77e9"
 GESTURE_BASE = "e71eaaed92466d0f6fad86285740611a1831d91b"
 GESTURE_COMPONENT = "b65571d321cc4fd7b73c74451d95a4f4635c285b"
 GESTURE_TRANSFORMER = "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
@@ -164,11 +169,54 @@ def gesture_review(root, source, head, gate):
     return review
 
 
+def zayit_review(root, source, head, gate):
+    raw = gate["committed_bytes"](root, ZAYIT_REVIEW)
+    gate["require"](gate["sha"](raw) == ZAYIT_SHA256
+                    and all(gate["git"](root, "show", revision + ":" + ZAYIT_REVIEW) == raw
+                            for revision in (source, head)), "Zayit source review changed")
+    return gate["strict_json"](raw)
+
+
+def zayit_inverse(root, source, head, gate, observed):
+    """Undo only the schema 3 and attribution leaves before the gesture replay."""
+    require, text = gate["require"], gate["text"]
+    chain = (GESTURE_COMPONENT, ZAYIT_BASE, ZAYIT_COMPONENT, source, head)
+    require(all(gate["source_is_ancestor"](root, a, b) for a, b in zip(chain, chain[1:]))
+            and text(root, "rev-parse", ZAYIT_BASE + ":Vendor") == TREE
+            and all(text(root, "rev-parse", rev + ":Vendor") == ZAYIT_TREE
+                    for rev in (ZAYIT_COMPONENT, source, head)), "Unexpected Zayit ancestry or tree")
+    review = zayit_review(root, source, head, gate)
+    prior = gate["vendor_entries"](root, ZAYIT_BASE)
+    changed = sorted(p for p in prior.keys() | observed.keys() if prior.get(p) != observed.get(p))
+    require(review["schema"] == "otzaria.zayit-schema3-vendor-source/1"
+            and review["base"] == ZAYIT_BASE and review["component"] == ZAYIT_COMPONENT
+            and review["before_vendor_tree"] == TREE and review["after_vendor_tree"] == ZAYIT_TREE
+            and review["native_acceptance"] is False
+            and len(changed) == 14 and changed == [row["path"] for row in review["transitions"]],
+            "Unexpected Zayit Vendor inventory")
+    inverse = dict(observed)
+    for row in review["transitions"]:
+        path = row["path"]
+        require(gate["source_is_ancestor"](root, row["component"], ZAYIT_COMPONENT)
+                and gate["source_object"](root, ZAYIT_BASE, path) == row["before"]
+                and all(gate["source_object"](root, rev, path) == row["after"]
+                        for rev in (row["component"], ZAYIT_COMPONENT, source, head))
+                and gate["vendor_patch"](root, ZAYIT_BASE, ZAYIT_COMPONENT, path) == row["patch"],
+                "Zayit source leaf or patch changed: " + path)
+        if row["before"] is None:
+            del inverse[path]
+        else:
+            inverse[path] = prior[path]
+    require(inverse == prior, "Zayit Vendor inverse differs from gesture source")
+    return inverse
+
+
 def verify_current_vendor(root, source, head, gate):
     require, text = gate["require"], gate["text"]
     review = load_review(root, gate)
     gestures = gesture_transition_active(root, source, gate)
-    current_tree = TREE if gestures else SANITIZER_TREE
+    zayit = gate["source_is_ancestor"](root, ZAYIT_COMPONENT, source)
+    current_tree = ZAYIT_TREE if zayit else TREE if gestures else SANITIZER_TREE
     require(head == text(root, "rev-parse", "HEAD")
             and gate["source_is_ancestor"](root, BASE, COMPONENT)
             and gate["source_is_ancestor"](root, COMPONENT, source)
@@ -188,11 +236,11 @@ def verify_current_vendor(root, source, head, gate):
     observed = gate["vendor_entries"](root, source)
     current = gate["vendor_entries"](root, head)
     require(observed == current, "Current sanitizer Vendor source changed after binding")
-    after = observed
+    after = zayit_inverse(root, source, head, gate, observed) if zayit else observed
     if gestures:
         gesture_review(root, source, head, gate)
         original_vendor = gate["vendor_entries"](root, COMPONENT)
-        after = dict(observed)
+        after = dict(after)
         after[GESTURE_TRANSFORMER] = original_vendor[GESTURE_TRANSFORMER]
         require(after == original_vendor, "Gesture root change exceeds its single-file Vendor inverse")
     changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
@@ -289,7 +337,12 @@ def verify_source_objects(root, source, historical_review, gate, composed, previ
     scopes = dict(actual["producer_scopes"])
     sefaria = review["producer_scope"]
     tree = gate["text"](root, "rev-parse", source + ":Vendor")
-    if tree == TREE:
+    if tree == ZAYIT_TREE:
+        scope = zayit_review(root, source, head, gate)["producer_scope"]
+        gate["require"](scope["producer"] == scopes["zayit"]["producer_sha"]
+                        and scope["root"] == "Vendor/ZayitSearchPort", "Zayit producer changed")
+        scopes["zayit"] = gate["verify_vendor_scope"](root, source, scope)
+    if tree in (TREE, ZAYIT_TREE):
         gesture = gesture_review(root, source, head, gate)
         sefaria = copy.deepcopy(sefaria)
         sefaria["accepted_tree"] = gate["text"](root, "rev-parse", GESTURE_COMPONENT + ":" + sefaria["root"])
@@ -300,14 +353,13 @@ def verify_source_objects(root, source, historical_review, gate, composed, previ
         gate["require"](gate["canonical"](sefaria) == gesture["producer_scope_sha256"],
                         "Original Sefaria producer scope changed beyond the reviewed gesture root")
     scopes["sefaria"] = gate["verify_vendor_scope"](root, source, sefaria)
-    # The old native-test adaptation and all original non-Sefaria scopes are
-    # preserved by the complete five-leaf inverse, not newly qualified here.
+    # Historical replay is preserved; no native qualification is inherited.
     return dict(actual, observed_head=head, entries=after, producer_scopes=scopes,
                 vendor_tree=tree)
 
 
 def transition_record(tree=SANITIZER_TREE):
-    if tree not in (SANITIZER_TREE, TREE):
+    if tree not in (SANITIZER_TREE, TREE, ZAYIT_TREE):
         raise ValueError("Unexpected Sefaria transition tree")
     result = {"scope": "EXACT_ORIGINAL_SANITIZER_SOURCE_AND_IDENTITY_PINS_ONLY",
             "review": dict(REFERENCE), "base_source": BASE, "component": COMPONENT,
@@ -316,8 +368,10 @@ def transition_record(tree=SANITIZER_TREE):
             "resource_proof": {"path": RESOURCE_PATH, "sha256": RESOURCE_SHA256},
             "native_acceptance": False, "new_app_build_required": True,
             "new_metro_bundle_required": True}
-    if tree == TREE:
+    if tree in (TREE, ZAYIT_TREE):
         result["gesture_root_review"] = {"path": GESTURE_REVIEW, "sha256": GESTURE_REVIEW_SHA256}
+    if tree == ZAYIT_TREE:
+        result["zayit_schema3_review"] = {"path": ZAYIT_REVIEW, "sha256": ZAYIT_SHA256}
     return result
 
 
@@ -364,7 +418,7 @@ def observation_vendor_tree(observation, gate):
     expected_native_test = original_module(root, gate)["native_test_review"]()
     # No arbitrary caller-supplied tree, source, pin or acceptance assertion is admitted.
     tree = observation.get("vendor_tree")
-    gate["require"](tree in (SANITIZER_TREE, TREE)
+    gate["require"](tree in (SANITIZER_TREE, TREE, ZAYIT_TREE)
                     and observation.get("native_test_api_transition") == expected_native_test
                     and transition.get("after") == AFTER
                     and transition.get("sanitizer_source_transition") == transition_record(tree),
@@ -378,7 +432,7 @@ def verify_build_transition(before, after, transition, gate):
     tree = observed.get("after_vendor_tree")
     require(set(transition) == {"field", "before", "after", "review", "resource_proof", "resources",
                                "sanitizer_source_transition", "original_sefaria_build_transition"}
-            and tree in (SANITIZER_TREE, TREE)
+            and tree in (SANITIZER_TREE, TREE, ZAYIT_TREE)
             and observed == transition_record(tree)
             and transition["after"] == after.get("sefaria_gitlink") == AFTER,
             "The build inputs do not carry the exact sanitizer source transition")
@@ -493,4 +547,5 @@ def profile_input_paths(root, source, gate):
                 '702f5b2c483063357952ffad57171b3a72a6ccae', source) else []),
             *([GESTURE_REVIEW, GESTURE_TRANSFORMER]
               if gesture_transition_active(root, source, gate) else []),
+            *([ZAYIT_REVIEW] if gate["source_is_ancestor"](root, ZAYIT_COMPONENT, source) else []),
             ] if active(root, source, gate) else []
