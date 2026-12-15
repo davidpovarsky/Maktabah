@@ -1,42 +1,72 @@
 {
-  "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
+  "application_source_sha": "0120841c76b532d40638a94dd9682f33cc72eb6d",
   "application_trees": {
-    "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
-    "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "c22c3a64f45d3fa4ad286c7fa012fa093b808641",
-    "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
+    "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
+    "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
+    "Source": "4e966477728ef68d87b5968b3a71f0f0065622b3",
+    "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
   },
-  "complete_product_delta_count": 658,
-  "manifest_sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6",
+  "complete_product_delta_count": 690,
+  "manifest_sha256": "e1de9af88df9b08d3ae9c52bd6f36ed94d478f516aa83aab71bf63ad5a5786f3",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 71782,
-      "execution_input_count": 312,
-      "sha256": "180b12ae47c03151ca365096877f3274775bf02ddf6cdc7974dd8de962754443"
+      "added_provenance_inputs": [
+        "Scripts/CI/reviewed-zayit-schema3.inputs.json"
+      ],
+      "bytes": 71956,
+      "execution_input_count": 313,
+      "sha256": "95acf4e6d3b495f26cec539e12bdc98564a939936167ed760c702930b9f12cf3"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 76228,
-      "execution_input_count": 334,
-      "sha256": "c0ae62bade2bb5fed442d564b08d51190c2306ec52a5ea8fef26fabfb160c11e"
+      "added_provenance_inputs": [
+        "Scripts/CI/reviewed-zayit-schema3.inputs.json"
+      ],
+      "bytes": 76402,
+      "execution_input_count": 335,
+      "sha256": "219038d6131bb048e91f18667a04968bba8b101d690ede9219ba77066b6e7dca"
     }
   },
   "review": {
-    "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
+    "application_source_sha": "0120841c76b532d40638a94dd9682f33cc72eb6d",
     "application_trees": {
-      "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
-      "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "c22c3a64f45d3fa4ad286c7fa012fa093b808641",
-      "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
+      "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
+      "Maktabah.xcodeproj": "fc13ae200aebbb02f049d14439c7757bc3c33c73",
+      "Source": "4e966477728ef68d87b5968b3a71f0f0065622b3",
+      "Vendor": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "native_menu_defaults_notification_delivery": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0"
+      "ui1215_180838ce4bb8": "180838ce4bb82fc634c5b1352ef63158d6138aa4",
+      "ui1215_1e86615768bc": "1e86615768bcd526af02363c9c4b2355c293469e",
+      "ui1215_2d097203ca20": "2d097203ca20886ebb76d43aa8e9e5443de1f57b",
+      "ui1215_3b6f6051ee51": "3b6f6051ee515c215afccb0bf22b55b0ead8a8d3",
+      "ui1215_4815cd8797d2": "4815cd8797d2449e639467461d22e169977de0b7",
+      "ui1215_4a4df9fddd3e": "4a4df9fddd3e88ae3195e47079abfb224a9c6f5e",
+      "ui1215_67053f5b6a6c": "67053f5b6a6c44b88bd9c84af4128b699c803ffd",
+      "ui1215_802058017d4c": "802058017d4c47e2388fc8716cd826988579cb6f",
+      "ui1215_93639f34ff11": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "ui1215_9a5c570d4166": "9a5c570d4166b8913bb21cafca6baf3c81a39d3d",
+      "ui1215_a0269da84537": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "ui1215_a059e7e90690": "a059e7e9069097938a7b3a4c4b51ee51b50524e9",
+      "ui1215_a1b06fc47aa3": "a1b06fc47aa3075fd8f9ad625702876ff2188a61",
+      "ui1215_a34a81ea0a38": "a34a81ea0a3863ab23272a6dff9620403cc4fc77",
+      "ui1215_ab1d7287573c": "ab1d7287573c56aa36e80fe7297a20d5c5dc07e8",
+      "ui1215_ab9cd74cd4d4": "ab9cd74cd4d4fc37e4333110427c751adf93c022",
+      "ui1215_aebbe078eeb0": "aebbe078eeb07fe37cf6f33447136e3b60fd4513",
+      "ui1215_aff5222b2ac5": "aff5222b2ac577cd3337db892a0c119737a0d79b",
+      "ui1215_bac73d06ff25": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+      "ui1215_bb1dbf1082a0": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "ui1215_bdda7d472609": "bdda7d47260908c708649731849a050ed89734cc",
+      "ui1215_be88d7ff0fc3": "be88d7ff0fc39249382dc0a526e7df246be4ced9",
+      "ui1215_ce8c8d089b8c": "ce8c8d089b8cbe7c776962de40d3d0c91c9e1f13",
+      "ui1215_e86aa4502de6": "e86aa4502de6db68c064c6abe5ad2a9d449d062e",
+      "ui1215_e9bd7f2e3cc0": "e9bd7f2e3cc00202dd242ac9dd69f96726e64083",
+      "ui1215_ed296d3627b5": "ed296d3627b5a88fbe134c4ae3c63f296dad9f48",
+      "ui1215_f7f087f844b0": "f7f087f844b0c8d2dcd7e95794ee81831aa6e71e"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +120,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e",
+    "previous_manifest_sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -326,31 +356,1310 @@
       "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json",
       "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json",
       "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js",
+      "Scripts/CI/reviewed-zayit-schema3.inputs.json",
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the sampled storage and navigation deadlock correction in the original app with unchanged XCTest, SDK, package and Xcode project inputs.",
+    "project_review_scope": "Add original source memberships for reader anchor, capture, snapshot and view witness; Hanlin replay; routing probes, window/root extraction and iOS smoke automation. No native acceptance.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 2752,
+          "bytes": 373588,
           "kind": "blob",
           "mode": "100644",
-          "object": "35f226086f1401bde82c8f995727f48bd81d54fb",
-          "sha256": "335ce09d1a8236e0cfb1c3c84e34fe57361f38560b8e722e036228fbe849397e"
+          "object": "c6fc0ae2786cceae79c5546d7f182156e2513493",
+          "sha256": "ea6dc0d19c2ee4e6dffdf84f7adeced70496173f6b343ee7f73a589d010d30fb"
         },
         "before": {
-          "bytes": 2744,
+          "bytes": 371699,
           "kind": "blob",
           "mode": "100644",
-          "object": "3c21ebc3e1a2af39345ea2e9102fa990a1577c3a",
-          "sha256": "e66ba68f347b17a6684b5c651568431e6dc429f068a2f0a5ab6bea6c89af4d9f"
+          "object": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+          "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
         },
-        "component": "native_menu_defaults_notification_delivery",
-        "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
-        "reason": "Enqueue main-actor defaults invalidation without synchronously making a background storage operation wait for the main actor, preserving locking and notification behavior."
+        "component": "ui1215_bdda7d472609",
+        "path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+        "reason": "fix(reader): adopt native tab reveal and retire superseded More route"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6181,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6571a36c314109d58539930c77277f488b7dbdbc",
+          "sha256": "c174b1532614bde98edd7eb7885058d54bbf8180691ac120bf2a5d32a06cd1a5"
+        },
+        "before": {
+          "bytes": 3665,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ca89665c931b54f89bc7b1f290001fa4d55cb071",
+          "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f"
+        },
+        "component": "ui1215_bdda7d472609",
+        "path": "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift",
+        "reason": "fix(reader): adopt native tab reveal and retire superseded More route"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1067402,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "acba040c6286fcb9cb8a9e86d7cf4f29b4e75ec7",
+          "sha256": "2041ce5fe80ded80d854d77ad1acc5f3a636a5b875f0c869bbced173a3df080d"
+        },
+        "before": {
+          "bytes": 1058105,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d4b748c89c039740a084ab7a9bb0e09b58aa9f23",
+          "sha256": "c2f148c43d12e43a1b6636e90f92d11294a5b8a05d9ce617a0b75d5beaeaf97b"
+        },
+        "component": "ui1215_bac73d06ff25",
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "reason": "Add original source memberships for reader anchor, capture, snapshot and view witness; Hanlin replay; routing probes, window/root extraction and iOS smoke automation. No native acceptance."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 105964,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2242670c5bdc4a065c2de2193e94ef9ae7fb743b",
+          "sha256": "477b106acfa45b439e8d2919ae29d69e530a5ce78e884a18dd5935f7381a48dd"
+        },
+        "before": {
+          "bytes": 111350,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "07287bb782c88f02d717f7e4cd6a938f6cebbca3",
+          "sha256": "4dffbd154dfab9ca8c59b54ddf541cbd84a8ecde24c138a4b7c5e8b9e27b023a"
+        },
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 50332,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "de88f432040a19ea0059df9f882c8ce4fd5d2255",
+          "sha256": "bf99a0a6ba9a5f9684b551b72c16cf2d8cfff8bb42c71a36afbc0ed4e20124ec"
+        },
+        "before": {
+          "bytes": 49697,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "08ac0581fc9a4acca5b5a6b9cc8d746ffdf11f6e",
+          "sha256": "57ff945b244b36f43971a1c73dca361da6f4f8a5e3b67989441eb1e031a3fc65"
+        },
+        "component": "ui1215_93639f34ff11",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "reason": "Adopt original Hanlin Settings route into unified development"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 18630,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f24829425f19e8d7bfca8a44e54488a29d979eaa",
+          "sha256": "c578aaa9ec141e4ca83fd5863015ef966c9e768d578aabaee3db210d6c95d90d"
+        },
+        "before": {
+          "bytes": 17229,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "33727aaae117f68b6fe915f778bf553aa4a88075",
+          "sha256": "bd73e7c5630a2ef80a6c9757af66809c8d401470b413bbac6b2f5d5dd5820359"
+        },
+        "component": "ui1215_93639f34ff11",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift",
+        "reason": "Adopt original Hanlin Settings route into unified development"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5632,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e1c5647d08dfaba069a365cf777a460906cd7683",
+          "sha256": "aff41971bd53412d52bd4a864423179c9892f9ab8a7d4d5470e3433082ae8306"
+        },
+        "before": null,
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 47569,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "24cb388d284e913283a3dde07b5b7717921a5d76",
+          "sha256": "2b2183ebe22348fe9e0789a3639ecc56aa5ca8c985eae7298a1c5f3ef43b8761"
+        },
+        "before": {
+          "bytes": 43371,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "44bd3e6780d24a1b3f5ebb93f07644d2e20bf493",
+          "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922"
+        },
+        "component": "ui1215_67053f5b6a6c",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "reason": "Fix plain MiniApps attachment retention memory growth"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7566,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cdebc1050bab14bdcd63a302a543c273372dcb90",
+          "sha256": "d4b67c124909f0a845779b187505e650b5ea6939175d9600203a6ecb1d39adab"
+        },
+        "before": {
+          "bytes": 7392,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "18ff3f435d44e8d1e3a608b0896e745206ad9d91",
+          "sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2937,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a09556cbfdc297cdd752209e38778c32b01412ff",
+          "sha256": "b46ab4216f0b1ca8a974dc54e1ae84c8d76819e61a01db89ab2d266ccc7b45b6"
+        },
+        "before": {
+          "bytes": 2002,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "135f75bfdd1d28df0341f82ff4315e09d4fa4e0d",
+          "sha256": "db8795e7cf77585ca3883b3651eea1d1cfafdffc80e0d740264c9a76aa4914cc"
+        },
+        "component": "ui1215_bdda7d472609",
+        "path": "Source/ChavrusaText/ReaderHost/ReaderNavigationChromeState.swift",
+        "reason": "fix(reader): adopt native tab reveal and retire superseded More route"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7787,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "68f769fafc4e6c39c37663cb0ae62b713a081c1f",
+          "sha256": "25c5944830d06ecddca15d0e97c0d205a132ef23aba3741f68498c53e321c545"
+        },
+        "before": {
+          "bytes": 7731,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "11ae34a44cd878b24468643e685c0afdcc66108e",
+          "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 86256,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "33d8f80146c2b0ccf2163427a9b3a30197ec1ef3",
+          "sha256": "205f548c11a22bef0c0957fea8f9c73c873ad3950b3f4ff88f209feba6150425"
+        },
+        "before": {
+          "bytes": 85561,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d6db592699d24c14fdea9f98cfa82c97b530e36b",
+          "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 9316,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "62c19e82c7340719640800832d5457318ffc0295",
+          "sha256": "55e70207af71b75c6abedc2968c7527c8ad0d4a5eb895edcd45716ad7e760476"
+        },
+        "before": null,
+        "component": "ui1215_a34a81ea0a38",
+        "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/LICENSE",
+        "reason": "Preserve upstream attribution and license provenance for Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/LICENSE"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 901,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1665184fe73e6481797f59c1bd1c30716ff04807",
+          "sha256": "04eea31c322f7889a8d3a875d80ce6072bf94e2eb21f46c176733c6bfe84530e"
+        },
+        "before": null,
+        "component": "ui1215_a34a81ea0a38",
+        "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/NOTICE",
+        "reason": "Preserve upstream attribution and license provenance for Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/NOTICE"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 8912,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "518a10c1738b52d73edac14c0a01da8125dcd843",
+          "sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94"
+        },
+        "before": {
+          "bytes": 7997,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "df74d2a912571e00af4c64943d73649fe340ee10",
+          "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+        },
+        "component": "ui1215_4815cd8797d2",
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+        "reason": "Fix cancellation boundaries in background App Intents queries"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2733,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c2879efc00e394f7b5e95c58aaea56951fdfe528",
+          "sha256": "cad126aff01d0a1ec1759374e6243eb3f9c7403bb99497d197973c9b2fd416f3"
+        },
+        "before": {
+          "bytes": 2192,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "dab3363165ee4faa98ad709e7e4c34c3aa84cc0c",
+          "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+        },
+        "component": "ui1215_2d097203ca20",
+        "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+        "reason": "fix(hanlin): preserve connection-query cancellation"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 23984,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1da70a2d3458990924baf26e65be8cf42d668bb3",
+          "sha256": "0acf5baef89347b5d51ec9ea6dc4c0f63c8023d3b3a88bcf8292a0ff6fcebc7f"
+        },
+        "before": null,
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/Testing/iOSMainViewSmokeAutomation.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 310105,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b7b8625bc0bef41723dc84136bd2230602bf2b85",
+          "sha256": "57d80638e38600a4b817f6a75f36dd9b8a828f6c95dc83f5f95f7d124604023d"
+        },
+        "before": {
+          "bytes": 370556,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "338fd31c8f182b1a6c38a38fc148704005708474",
+          "sha256": "f0ef848e1bc294165c2faca1231622183d46455489668b9fc7315ddcc0062453"
+        },
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 29271,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f152487863bd2c1b1ccaeac5e1641e78f5f9854b",
+          "sha256": "850262ae5254933c8aa27f578e682a953dbe33e13ccc2a24ddda41f22ab930c3"
+        },
+        "before": {
+          "bytes": 29216,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e9851eee5403afd0904c4dcd84b16c36de0b0bd4",
+          "sha256": "cdb901279467e74dee056ad1e79fd073e8150dc3ea1272de318850f7e801b9fa"
+        },
+        "component": "ui1215_93639f34ff11",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "reason": "Adopt original Hanlin Settings route into unified development"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 322348,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b4ed56e77c8f9b13d4bdbfd655da468923cf23b6",
+          "sha256": "11bf882d1fe0f659375bfd57d5be5296e20377659121c310984891733e6c0370"
+        },
+        "before": {
+          "bytes": 332745,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "aadf7f2766eb60516af35f45281b0ee426b6bdd3",
+          "sha256": "dd9d49a26d98ce2ad3c6d5747ae55891356807de410b9afcd5894b0777b9ec95"
+        },
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 10532,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5d67a6e8333c7cef7a8fd68e535ecea1ad7d7001",
+          "sha256": "b0843cafe36bfc97b85594fe248516854611035b16c0cb32ec71a76128d41af3"
+        },
+        "before": null,
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowAndRootSources.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 62508,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9061d4fea2a5ae9fc9c31bfc03d41514ab5f0c77",
+          "sha256": "79ad3b77d3746515c43ea9e449454a4fee74621b717ff3e984675b8d19871899"
+        },
+        "before": null,
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/ChavrusaText/UIRoutingHost/Testing/MaktabahNativeRoutingAcceptanceProbes.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 19327,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4cea3c986f76766709e3e81ba92eb736b800a984",
+          "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563"
+        },
+        "before": {
+          "bytes": 18726,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d",
+          "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13"
+        },
+        "component": "ui1215_ce8c8d089b8c",
+        "path": "Source/Core/Database/BookConnection.swift",
+        "reason": "fix(reader): preserve legacy TOC roots and current parent branch"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 28544,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a0616e1c619c2547cb90bd49b68f473cbf8ad117",
+          "sha256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf"
+        },
+        "before": {
+          "bytes": 26617,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ae4f31f616207687a3d788b0fc9fbe682981564b",
+          "sha256": "7b1441e6b6f73b1b218cfeaf40be7b17e2aa049302401859251ce7639a0e569c"
+        },
+        "component": "ui1215_be88d7ff0fc3",
+        "path": "Source/Core/Database/FtsMigrationManager.swift",
+        "reason": "fix(database): recover verified FTS rollback and readonly publication"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17857,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6c3b689df444ccdcf2c8e60db53ff4c0b580bd8b",
+          "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+        },
+        "before": {
+          "bytes": 17431,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "bbd9f02596d30e3cb40821ef830655f9ed14a698",
+          "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+        },
+        "component": "ui1215_9a5c570d4166",
+        "path": "Source/Features/Bookmarks/macOS/ResultsViewManager.swift",
+        "reason": "fix: refresh saved-results search caches on tree changes"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 18022,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b7dbe27ae9e1e72586e4dfb8998454ad2c1298a5",
+          "sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771"
+        },
+        "before": {
+          "bytes": 14158,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9a81ee066a5776861bc8e8adef6279c37d638516",
+          "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6"
+        },
+        "component": "ui1215_aff5222b2ac5",
+        "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+        "reason": "fix(history): pin composite order writes to the captured database"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6588,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b1150e9c9092b8a1851e52e86e14b3667f183de4",
+          "sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41"
+        },
+        "before": {
+          "bytes": 6920,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a617b1334cfaebab087b43178874cf49597b6509",
+          "sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161"
+        },
+        "component": "ui1215_aff5222b2ac5",
+        "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+        "reason": "fix(history): pin composite order writes to the captured database"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 3423,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e4fbffcb6fafb184642b7cccfde8ae5fcd908596",
+          "sha256": "40aed9fa727f1b596cdce342cb264e7420d33add4aa134c1fa9b9a111d7e140d"
+        },
+        "before": {
+          "bytes": 3360,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a85c5ce333dd72a81a42ba93c7c9e54928591557",
+          "sha256": "4a07073a687e31a8d929d1483a6bad73020adcaaea65f536ae4df4afc2d208ac"
+        },
+        "component": "ui1215_aebbe078eeb0",
+        "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+        "reason": "fix(history): retain qualified favorites beyond bounded history"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 11789,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7d06eee229f02d0004728a4d487a0037484b32fd",
+          "sha256": "287b3a3f3867ac5a74e7b6976d5fcef114b3b919ffbfa4068eac18007794b0f9"
+        },
+        "before": {
+          "bytes": 11196,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5c0d31feaeff2f89427fcf0decddd767f693f854",
+          "sha256": "1c9c6427d22e6785c37b238d2ee9024290b37cc73b48d3f61da0319b03a107df"
+        },
+        "component": "ui1215_aebbe078eeb0",
+        "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+        "reason": "fix(history): retain qualified favorites beyond bounded history"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 8306,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "87f48ec47f63a87f22f743fc5bc5ef3be2449278",
+          "sha256": "45158628b07a8a76a4487a6e8f923f8d74eea2d4ed9d848e0450646a41044809"
+        },
+        "before": {
+          "bytes": 7803,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "57177b95f9a2bf140d113cc250eaddea31b96ce9",
+          "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/Features/Reader/Models/ReaderState.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 31969,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d444a9083745c1393f4586ee9a6c6f8ba9dbe88b",
+          "sha256": "bfc54dbf8002900c98bc5b3d3dcec4da64764fa4d1f024caebfbdfc938f6d48f"
+        },
+        "before": {
+          "bytes": 23197,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b9eead60e8290326858ba3604978aca3bba371c6",
+          "sha256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17282,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "dea2bf9851d0164a958a93ad6ba135d1b3cc9e86",
+          "sha256": "749c816af9be01b03865da0d6e63bf02360fed89c81630bf4ad4996153fbb56e"
+        },
+        "before": {
+          "bytes": 14993,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+          "sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4"
+        },
+        "component": "ui1215_bdda7d472609",
+        "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+        "reason": "fix(reader): adopt native tab reveal and retire superseded More route"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 23040,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8462c01bdc854f9487a214c88b9210726c5185d9",
+          "sha256": "4bdd0795815cb296b2564937a723edac6a27901dfdb7fa9e4acd9dfca984949d"
+        },
+        "before": {
+          "bytes": 22494,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+          "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd"
+        },
+        "component": "ui1215_93639f34ff11",
+        "path": "Source/Features/Setting/SettingsView.swift",
+        "reason": "Adopt original Hanlin Settings route into unified development"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12731,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "131afc38d474a1805eba743870e393d49a063b90",
+          "sha256": "13ed8bf0ae8e9ffc87adf4f7393b987fcf1bfbe34624023151031201946d55cc"
+        },
+        "before": {
+          "bytes": 12151,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+          "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+        },
+        "component": "ui1215_ab1d7287573c",
+        "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+        "reason": "Fix atomic canonical identity claims and preserve original concurrency evidence"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 14103,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1a65c408547f3ba024f72ae3e906faed6e8415d0",
+          "sha256": "e0b5d63663fc9345a5bd81f33f72d24ece1a0ebdf3b760f6a38d9fd511dc99eb"
+        },
+        "before": {
+          "bytes": 13021,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+          "sha256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82"
+        },
+        "component": "ui1215_aebbe078eeb0",
+        "path": "Source/LibraryBackend/QualifiedLocatorStore.swift",
+        "reason": "fix(history): retain qualified favorites beyond bounded history"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 433595,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "19249fd35a6e76937eae0f57eef129895804df42",
+          "sha256": "0d6d2a1aaacb7384b5b923de4875cbc36f6cad330802ce88903b951235dd2602"
+        },
+        "before": {
+          "bytes": 432947,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7e477eec071bc059ab3a8bdf09202708af7575e5",
+          "sha256": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/Localizable.xcstrings",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6220,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "bf8f42334c60e8e497a1e0c0487c92fcfaf3cea2",
+          "sha256": "2c02742551552a809eed51e0fc5cc2982daea9c9bdbfd165b601e168170a22b7"
+        },
+        "before": {
+          "bytes": 2549,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "eca5a54e2e404a39c01424913e22e80783e15459",
+          "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+        },
+        "component": "ui1215_802058017d4c",
+        "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+        "reason": "Fix cancellation ownership for queued and active SQLite reads"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4354,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2c2f0b47e3fbc14cc96286951ea8d9c11539ae8c",
+          "sha256": "c468a53f75737b3d514730daf7efd62df2272ad427b82bd0e3bbc02ea9b6ec25"
+        },
+        "before": {
+          "bytes": 3950,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ca907a0e58b3674950375c8e523293a833d25bf8",
+          "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+        },
+        "component": "ui1215_f7f087f844b0",
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "reason": "Route miniTest10 v6 Zayit schema 3 to a separate release"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 14858,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "28987be5234de19a540679b00aa003377ed2816d",
+          "sha256": "cece90f58d062de5c66ee1012af65bcc55fa7758eb1bc9f0bf730ea58b25cfe4"
+        },
+        "before": {
+          "bytes": 14504,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "65878825739ffe9208116a379a00f3deecc33430",
+          "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12755,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0feb8a1c2f8fff6d74982364afb6fdb2db564b9b",
+          "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+        },
+        "before": null,
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 15419,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "507c6377e53c7fbf96541e2c897828cdf3a763de",
+          "sha256": "670e481e798ec70a1973ae93e9019bfc2b26d937d0ce537050c13b0e79f649d0"
+        },
+        "before": null,
+        "component": "ui1215_1e86615768bc",
+        "path": "Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift",
+        "reason": "Add validated reader study snapshots and current capture"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6440,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0c20821759f278944b278460174390c52a5c0fdd",
+          "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+        },
+        "before": null,
+        "component": "ui1215_1e86615768bc",
+        "path": "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+        "reason": "Add validated reader study snapshots and current capture"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 11982,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2000d8f05f13b084a6e1654391bf1cfbe6ea61e6",
+          "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462"
+        },
+        "before": null,
+        "component": "ui1215_a059e7e90690",
+        "path": "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift",
+        "reason": "Fix original-reader Share lifetime and same-window presentation"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1520,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a1eb31ab4faa2bfa239f9eeb034de3dfbaeca04e",
+          "sha256": "3e4f773cadebb856d27932e0b5e4d94b50733d2f317a13edee357d1eebb42ed8"
+        },
+        "before": null,
+        "component": "ui1215_4a4df9fddd3e",
+        "path": "Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift",
+        "reason": "feat(study): bridge original reader descriptor to CommunicationKit"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5341,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9e80feb666e6c40f9e0951b256afa35867264b50",
+          "sha256": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7"
+        },
+        "before": null,
+        "component": "ui1215_a0269da84537",
+        "path": "Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift",
+        "reason": "Add original reader study source descriptor and contract vectors"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5106,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e852e51e3d19e424c275c509f59dbaa8378edac3",
+          "sha256": "bc9cc817c36d265c604763d54a7a1411dbe96e370afb84816cdc1c062ac74256"
+        },
+        "before": {
+          "bytes": 5149,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "26fed7db27d9e7a2adc884e266111b9835542b31",
+          "sha256": "b7c90a0c3820f16cb406c9a758deaccba365377a6ce0ff4429ca27c218c04b1a"
+        },
+        "component": "ui1215_ab9cd74cd4d4",
+        "path": "Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift",
+        "reason": "Fix Inspector source links for canonical Otzaria book paths"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1174,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5345fda298d5e2a3afdd5532d0a6c11ad7b2c778",
+          "sha256": "9efde2554f5488daa7f510a51d48051fd4e0541c730b38ca45fd0cd82c00f638"
+        },
+        "before": {
+          "bytes": 1044,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c064e5fe4c4ea327dddc95b04a06f697d0191cf9",
+          "sha256": "473641fb026acff4374778ea106b0b384bf5f49cf62ff9be424defa000f5d075"
+        },
+        "component": "ui1215_a1b06fc47aa3",
+        "path": "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift",
+        "reason": "fix: preserve word boundaries in highlighted Otzaria snippets"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 39182,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "57f3e6ba9ff10b85e0799e76c1e6b695c5b0ca7f",
+          "sha256": "b0d8dfdf196c39cefde6f577aa63322476719f42d4173ab2763db07a05946467"
+        },
+        "before": {
+          "bytes": 38043,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fff34e3fcd591f9b13c2dd6e827873e32393c739",
+          "sha256": "fd47449a9c62a2395991d95817bb6bf2cf47b8d17f552347143774209a0e897d"
+        },
+        "component": "ui1215_a1b06fc47aa3",
+        "path": "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+        "reason": "fix: preserve word boundaries in highlighted Otzaria snippets"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 38875,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "dd223c0e9aefa9a4ded9268e991fb6a82b043393",
+          "sha256": "2b20fe63c3b6300604cc5ab0bb4e961870fccfde4ba4f91c36a948268025404b"
+        },
+        "before": {
+          "bytes": 36344,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "adadbc96b1427f0c570cd7fdb4ae751db5ed9f06",
+          "sha256": "ffa889ae7f570b58506d51633ed526fd4f26b069efda185b40a2c51b43d2f3b3"
+        },
+        "component": "ui1215_ed296d3627b5",
+        "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+        "reason": "Bind index progress and cancellation to the current source owner"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 59900,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8102df7e0137b92904578f30289e62c550b3a6bb",
+          "sha256": "a7f7a42032766750c53c13e49103799ac293c327be7380e6ca9c72ac84fd90d3"
+        },
+        "before": {
+          "bytes": 58001,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8a03e159e182392a9c4aa28c75beeb207bcd3c31",
+          "sha256": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e"
+        },
+        "component": "ui1215_a059e7e90690",
+        "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+        "reason": "Fix original-reader Share lifetime and same-window presentation"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7410,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5283e695d657c57768162e52d0ac6aa85adf5d62",
+          "sha256": "bd2f5237c34a5cc29ccaae291cbff1965544c49a35151d9f4266fd35a1079a82"
+        },
+        "before": {
+          "bytes": 7344,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b2f39159450f2c290249e68f21b6df16c2f927ac",
+          "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+        },
+        "component": "ui1215_3b6f6051ee51",
+        "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+        "reason": "Preserve reader source identity across managed library updates"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 13060,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4fb41f4df323b5cd3b09689a8d6d7608f4ccce34",
+          "sha256": "f8befbd26c31afb2866a427545461657b5815e8c62a080a9baa11c98e65970cd"
+        },
+        "before": {
+          "bytes": 35540,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+          "sha256": "21a5e56a8633f3bde9560fafb9992403222e85e3de018f08db5f5444aba3f224"
+        },
+        "component": "ui1215_bac73d06ff25",
+        "path": "Source/UI/iOS/Views/iOSMainView.swift",
+        "reason": "Adopt approved downstream source organization"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 26782,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "15b58d8c71daa830198b3923be60a4ad345c1ab7",
+          "sha256": "ad25562b4962da155754fcb8f3baaeeaecfe2c00f4faf2864f74d063553d7880"
+        },
+        "before": {
+          "bytes": 24340,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c8dfca5f276c595974048001876b16ec08c7657a",
+          "sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b"
+        },
+        "component": "ui1215_bdda7d472609",
+        "path": "Source/UI/iOS/Views/iPadLayout.swift",
+        "reason": "fix(reader): adopt native tab reveal and retire superseded More route"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 90200,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "43b9431fed94d7dcc137a1272c42dc40d2656d9f",
+          "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+        },
+        "before": {
+          "bytes": 74054,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+          "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+        },
+        "component": "ui1215_180838ce4bb8",
+        "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+        "reason": "Fix MiniApps menu lifetime for its original window and scene"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 52670,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4b7413fd68eb8cca89549378e1007deb4e5bcbd9",
+          "sha256": "4ef8e5126b8985ffde8eb7db4f46493bfffeb93b7794fd85a9f57baa7f504000"
+        },
+        "before": {
+          "bytes": 52653,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c8f372e0f49c5e55a36fda510d43b5aeea41065b",
+          "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+        },
+        "component": "ui1215_f7f087f844b0",
+        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "reason": "Route miniTest10 v6 Zayit schema 3 to a separate release"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 32211,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "53cdf70994b2e695172a3b584fb6b81a6c4364a2",
+          "sha256": "8f2a6a878e5f19016b25c184b1ef3743871afa89dda22e88f0e951bd416e3871"
+        },
+        "before": {
+          "bytes": 31799,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b5c3dc5066dee51ff064ea473aee9b1e73896356",
+          "sha256": "c4f3893b01282c77cfa259f6107de57c9db23bbdeceee96d88d36b36e6665ff3"
+        },
+        "component": "ui1215_e9bd7f2e3cc0",
+        "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "reason": "Fix Zayit readiness stamp subsecond precision"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1064,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "188e52dedc1df3f86f90d843c0ea5411aaa2a23c",
+          "sha256": "c855bace3e49ccd099a8cc3be3e760323a25838a62be3b8978be7ffe330ab3e0"
+        },
+        "before": null,
+        "component": "ui1215_a34a81ea0a38",
+        "path": "Vendor/OtzariaSearchEngine/LICENSE",
+        "reason": "Preserve upstream attribution and license provenance for Vendor/OtzariaSearchEngine/LICENSE"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1043,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6370ebfee14be754ac5cc051fd3f36db0361b940",
+          "sha256": "327c9c46064b7f7a4f8730c9961141a2ee0aa60605509795d7c4becbb628826c"
+        },
+        "before": null,
+        "component": "ui1215_a34a81ea0a38",
+        "path": "Vendor/OtzariaSearchEngine/PROVENANCE.md",
+        "reason": "Preserve upstream attribution and license provenance for Vendor/OtzariaSearchEngine/PROVENANCE.md"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 38948,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+          "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+        },
+        "before": {
+          "bytes": 38493,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+          "sha256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 645,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "757731c7804821fb86f62de7b19c012c8165eb19",
+          "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+        },
+        "before": {
+          "bytes": 611,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3de04e337f060cecdb8316010be39102d408276e",
+          "sha256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 21879,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1a69414c5f058cbc8090ef839561fc43f086541d",
+          "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+        },
+        "before": {
+          "bytes": 21445,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7dbc4b852e17ad3884187590a6985599efd5472e",
+          "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5769,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+          "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+        },
+        "before": null,
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5724,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "de96354971791cfe577308b97cd39e91676bcf4c",
+          "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+        },
+        "before": null,
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 14705,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "22735908baff0836ed2f4589d0c88986b784bd35",
+          "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+        },
+        "before": {
+          "bytes": 12963,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+          "sha256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5002,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a3880400a550b8beea2dbdb643914175d364486c",
+          "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+        },
+        "before": {
+          "bytes": 2199,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "23b8c633575ad696fea4f8746130cf10502290b2",
+          "sha256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1683,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+          "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+        },
+        "before": {
+          "bytes": 1559,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d13d8dac9359e6c080a882dd342413892b86eb06",
+          "sha256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 303,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+          "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+        },
+        "before": {
+          "bytes": 280,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+          "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6100,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "95f99797e305eafa3b8e311b7168da5c6e952207",
+          "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+        },
+        "before": {
+          "bytes": 5381,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e104bedc9106499a4a4903c62afb541384fe1280",
+          "sha256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4"
+        },
+        "component": "ui1215_bb1dbf1082a0",
+        "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+        "reason": "Restore original Zayit schema 3 source in isolated acceptance candidate"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 3982,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "67e68f9445f59b6cec7142a0c712b0eb1eafccbf",
+          "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+        },
+        "before": {
+          "bytes": 1894,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ffb402b06f85d413a9099476334b94d85ac520dc",
+          "sha256": "3c132be38be2d18427741b9d0f4d85c0dc7cd87adc2a84a4e6f23817039baa33"
+        },
+        "component": "ui1215_e86aa4502de6",
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "reason": "Bound original Zayit schema3 metadata reads to the existing 16MiB ceiling"
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 678,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "445eb171386c6091fd62bf9c02ce765d942b55f9",
+          "sha256": "d4da5ea3384e005e8f135181c4ef7617d1efd5b59233a1491eceaef58104536e"
+        },
+        "before": null,
+        "component": "ui1215_a34a81ea0a38",
+        "path": "Vendor/ZayitSearchPort/Upstream/PROVENANCE_NOTE.md",
+        "reason": "Preserve upstream attribution and license provenance for Vendor/ZayitSearchPort/Upstream/PROVENANCE_NOTE.md"
       }
     ],
     "reviewed_vendor_source": {
@@ -360,7 +1669,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "f4f81db2579f363e0b9028668bf4997acd4f73801c1d268bc9713086974ab1ce",
+  "separate_review_sha256": "64e409d43ac37909f320a6b1f954360c0ce444c35e1bba681f1a58067cd388f0",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

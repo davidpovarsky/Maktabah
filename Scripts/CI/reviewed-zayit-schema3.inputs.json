@@ -1,0 +1,633 @@
+{
+  "after_vendor_tree": "056a4842d42d15acf4ee5c8ac2501c246ac6b92e",
+  "base": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
+  "before_vendor_tree": "a54972b7e3b4a2008d331c640057ec4bc46d75c2",
+  "component": "33fb73043d11f914197dc62ef802caaf3210b8bc",
+  "native_acceptance": false,
+  "producer_scope": {
+    "accepted_entries": 47,
+    "accepted_tree": "35cce4c0115931aac0f8935c996a71284fbd04e8",
+    "changes": [
+      {
+        "after": {
+          "bytes": 38948,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+          "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+        },
+        "before": {
+          "bytes": 38493,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+          "sha256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388"
+        },
+        "patch": {
+          "bytes": 1239,
+          "sha256": "d6bd73346dcb24e331eb43481ffb0a74c26b5437cabca23df57664c70f3dcab8"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock"
+      },
+      {
+        "after": {
+          "bytes": 645,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "757731c7804821fb86f62de7b19c012c8165eb19",
+          "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+        },
+        "before": {
+          "bytes": 611,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3de04e337f060cecdb8316010be39102d408276e",
+          "sha256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0"
+        },
+        "patch": {
+          "bytes": 446,
+          "sha256": "032df9cbe5f675e67e50ff1a055186e924e793ab1062dc8c7fab6a3d93755926"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml"
+      },
+      {
+        "after": {
+          "bytes": 76,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d94fa286c22015ccda383be0015364073aef61ea",
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 400,
+          "sha256": "d6e83cab83be7a1a0ff7cac2e734a920510b27a65e3cc9b00c4759e2f87af578"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap"
+      },
+      {
+        "after": {
+          "bytes": 21879,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1a69414c5f058cbc8090ef839561fc43f086541d",
+          "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+        },
+        "before": {
+          "bytes": 21445,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7dbc4b852e17ad3884187590a6985599efd5472e",
+          "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c"
+        },
+        "patch": {
+          "bytes": 2108,
+          "sha256": "9e2767f29ccb9f927fbfd287ed266070a9824322ca5b8bde61b0e2a78eb6b338"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs"
+      },
+      {
+        "after": {
+          "bytes": 5769,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+          "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 6245,
+          "sha256": "3025fb6006427c1d8ace879ff257b5df301c74a9ae89939c28236904415308d5"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs"
+      },
+      {
+        "after": {
+          "bytes": 5724,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "de96354971791cfe577308b97cd39e91676bcf4c",
+          "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 6212,
+          "sha256": "651be6e56761865939a1ed7e30714d668f3163f4ebca6a6c2bc5ebe5305d43b2"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs"
+      },
+      {
+        "after": {
+          "bytes": 14705,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "22735908baff0836ed2f4589d0c88986b784bd35",
+          "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+        },
+        "before": {
+          "bytes": 12963,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+          "sha256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee"
+        },
+        "patch": {
+          "bytes": 5456,
+          "sha256": "3fa3c3dc014c132ab21c74dd862e1479f84c7b50f061fa8645d2219b396cea71"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs"
+      },
+      {
+        "after": {
+          "bytes": 5002,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a3880400a550b8beea2dbdb643914175d364486c",
+          "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+        },
+        "before": {
+          "bytes": 2199,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "23b8c633575ad696fea4f8746130cf10502290b2",
+          "sha256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461"
+        },
+        "patch": {
+          "bytes": 5877,
+          "sha256": "6be50498ac21140eb0988187f04b239a03910d7482844897ac97996f40644a60"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs"
+      },
+      {
+        "after": {
+          "bytes": 1683,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+          "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+        },
+        "before": {
+          "bytes": 1559,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d13d8dac9359e6c080a882dd342413892b86eb06",
+          "sha256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9"
+        },
+        "patch": {
+          "bytes": 609,
+          "sha256": "0995e3b5542812cc8217909ec6a60a082de4d25499798e6bc6066dcfea9984d5"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs"
+      },
+      {
+        "after": {
+          "bytes": 303,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+          "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+        },
+        "before": {
+          "bytes": 280,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+          "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+        },
+        "patch": {
+          "bytes": 378,
+          "sha256": "2ea02c077c67e1112dd5cf464d6434465260dcfc06961a5584206879563d93a5"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs"
+      },
+      {
+        "after": {
+          "bytes": 6100,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "95f99797e305eafa3b8e311b7168da5c6e952207",
+          "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+        },
+        "before": {
+          "bytes": 5381,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e104bedc9106499a4a4903c62afb541384fe1280",
+          "sha256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4"
+        },
+        "patch": {
+          "bytes": 2215,
+          "sha256": "76873f45c8fe2d158263eff2bb28e318eae34b3b44fc3a6a4505539ccf94c09c"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs"
+      },
+      {
+        "after": {
+          "bytes": 3982,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "67e68f9445f59b6cec7142a0c712b0eb1eafccbf",
+          "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+        },
+        "before": {
+          "bytes": 1894,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ffb402b06f85d413a9099476334b94d85ac520dc",
+          "sha256": "3c132be38be2d18427741b9d0f4d85c0dc7cd87adc2a84a4e6f23817039baa33"
+        },
+        "patch": {
+          "bytes": 3299,
+          "sha256": "644a3f898bba942e1f2d3ccd277679b6c4b19cc7266f001121144871b58a0ea8"
+        },
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift"
+      },
+      {
+        "after": {
+          "bytes": 3028,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048",
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+        },
+        "before": {
+          "bytes": 2945,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "107eb3214f47ae577622d30e93057ed71bee1298",
+          "sha256": "cfa1502dceb268e720a5897a90133b73842800bbbab489c3d21a39f97481dba0"
+        },
+        "patch": {
+          "bytes": 619,
+          "sha256": "0aedeec3f71bb9152dbdaf2fb3ae4da36682a804c00e3314b322c3f125adfcf8"
+        },
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift"
+      },
+      {
+        "after": {
+          "bytes": 5361,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+        },
+        "before": {
+          "bytes": 5330,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "53ef9cfdde162f94579e61d6e94fbbe4c1da470a",
+          "sha256": "0562a5c95d409b1dfda55e7929f50fdb9ebf5a589791c1b54b0dba929bb5bd83"
+        },
+        "patch": {
+          "bytes": 753,
+          "sha256": "c3fa67c86a2c1c94d84a1ee73f904cdeb2f4bc28f1cb25a684431f2361ff5ec7"
+        },
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift"
+      },
+      {
+        "after": {
+          "bytes": 2318,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ab52c4b10fa93a3a839de7241312acc88c6bd7cf",
+          "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+        },
+        "before": {
+          "bytes": 655,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9566f2825a27dca85a884ae9bc57b1884692a8a9",
+          "sha256": "0c210cfa2b59554a37d2c1f6b4dd15e7c82f17326e2414f29f0fb2e4a9fd1d46"
+        },
+        "patch": {
+          "bytes": 2742,
+          "sha256": "35bc73f7d51669a3b1d9beafefe6cca7df124eace1de6b590a037ddb00d25623"
+        },
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift"
+      },
+      {
+        "after": {
+          "bytes": 7529,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ca232bb3270c27d5ef8dd8413a1b919f4501eaa5",
+          "sha256": "c28a56c68c096c1f28d220f9d80b6f46b2bfc200ef73e3ce21f454fb5e7885c9"
+        },
+        "before": {
+          "bytes": 4777,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "67a23bb47ac6c6012e55a3837355e00da661752d",
+          "sha256": "2f6d4853d229583d24fce304b783b009de694b824dc2f9581091b38571bb47c8"
+        },
+        "patch": {
+          "bytes": 5895,
+          "sha256": "644ff4ec8eff2589022a5e2926d41697e4ab9130a2fa346d0e9f56e4bb6722e0"
+        },
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift"
+      },
+      {
+        "after": {
+          "bytes": 678,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "445eb171386c6091fd62bf9c02ce765d942b55f9",
+          "sha256": "d4da5ea3384e005e8f135181c4ef7617d1efd5b59233a1491eceaef58104536e"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 1006,
+          "sha256": "b9cae37a932177c5527fc2475e300a4c73181e03c5e1d8ad39f6bc7e4bc92a31"
+        },
+        "path": "Vendor/ZayitSearchPort/Upstream/PROVENANCE_NOTE.md"
+      }
+    ],
+    "preserved_entries": 30,
+    "preserved_entries_sha256": "59c5634ff5c1b89842fb8d76b2d8a1a493009c113cceabfa36fcef0e253eeded",
+    "producer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "producer_entries": 43,
+    "producer_tree": "a121537e72fb10ce7c710ad55f7d084a0427cf2d",
+    "root": "Vendor/ZayitSearchPort"
+  },
+  "schema": "otzaria.zayit-schema3-vendor-source/1",
+  "transitions": [
+    {
+      "after": {
+        "bytes": 1064,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "188e52dedc1df3f86f90d843c0ea5411aaa2a23c",
+        "sha256": "c855bace3e49ccd099a8cc3be3e760323a25838a62be3b8978be7ffe330ab3e0"
+      },
+      "before": null,
+      "component": "a34a81ea0a3863ab23272a6dff9620403cc4fc77",
+      "patch": {
+        "bytes": 1352,
+        "sha256": "8db7dc9016f1eee7a329d07d24eebf50d85b1d1a8324ba2b6efaeb38594012a2"
+      },
+      "path": "Vendor/OtzariaSearchEngine/LICENSE"
+    },
+    {
+      "after": {
+        "bytes": 1043,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6370ebfee14be754ac5cc051fd3f36db0361b940",
+        "sha256": "327c9c46064b7f7a4f8730c9961141a2ee0aa60605509795d7c4becbb628826c"
+      },
+      "before": null,
+      "component": "a34a81ea0a3863ab23272a6dff9620403cc4fc77",
+      "patch": {
+        "bytes": 1335,
+        "sha256": "054182dfa2a57b3dbd38a926a0a548fdd53e960197bebe743e83f7b0daeda41b"
+      },
+      "path": "Vendor/OtzariaSearchEngine/PROVENANCE.md"
+    },
+    {
+      "after": {
+        "bytes": 38948,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+        "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+      },
+      "before": {
+        "bytes": 38493,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+        "sha256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 1239,
+        "sha256": "d6bd73346dcb24e331eb43481ffb0a74c26b5437cabca23df57664c70f3dcab8"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock"
+    },
+    {
+      "after": {
+        "bytes": 645,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "757731c7804821fb86f62de7b19c012c8165eb19",
+        "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+      },
+      "before": {
+        "bytes": 611,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3de04e337f060cecdb8316010be39102d408276e",
+        "sha256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 446,
+        "sha256": "032df9cbe5f675e67e50ff1a055186e924e793ab1062dc8c7fab6a3d93755926"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml"
+    },
+    {
+      "after": {
+        "bytes": 21879,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1a69414c5f058cbc8090ef839561fc43f086541d",
+        "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+      },
+      "before": {
+        "bytes": 21445,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7dbc4b852e17ad3884187590a6985599efd5472e",
+        "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 2108,
+        "sha256": "9e2767f29ccb9f927fbfd287ed266070a9824322ca5b8bde61b0e2a78eb6b338"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs"
+    },
+    {
+      "after": {
+        "bytes": 5769,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+        "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+      },
+      "before": null,
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 6245,
+        "sha256": "3025fb6006427c1d8ace879ff257b5df301c74a9ae89939c28236904415308d5"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs"
+    },
+    {
+      "after": {
+        "bytes": 5724,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "de96354971791cfe577308b97cd39e91676bcf4c",
+        "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+      },
+      "before": null,
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 6212,
+        "sha256": "651be6e56761865939a1ed7e30714d668f3163f4ebca6a6c2bc5ebe5305d43b2"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 14705,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "22735908baff0836ed2f4589d0c88986b784bd35",
+        "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+      },
+      "before": {
+        "bytes": 12963,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+        "sha256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 5456,
+        "sha256": "3fa3c3dc014c132ab21c74dd862e1479f84c7b50f061fa8645d2219b396cea71"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs"
+    },
+    {
+      "after": {
+        "bytes": 5002,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a3880400a550b8beea2dbdb643914175d364486c",
+        "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+      },
+      "before": {
+        "bytes": 2199,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "23b8c633575ad696fea4f8746130cf10502290b2",
+        "sha256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 5877,
+        "sha256": "6be50498ac21140eb0988187f04b239a03910d7482844897ac97996f40644a60"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs"
+    },
+    {
+      "after": {
+        "bytes": 1683,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+        "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+      },
+      "before": {
+        "bytes": 1559,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d13d8dac9359e6c080a882dd342413892b86eb06",
+        "sha256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 609,
+        "sha256": "0995e3b5542812cc8217909ec6a60a082de4d25499798e6bc6066dcfea9984d5"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs"
+    },
+    {
+      "after": {
+        "bytes": 303,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+        "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+      },
+      "before": {
+        "bytes": 280,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+        "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 378,
+        "sha256": "2ea02c077c67e1112dd5cf464d6434465260dcfc06961a5584206879563d93a5"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs"
+    },
+    {
+      "after": {
+        "bytes": 6100,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "95f99797e305eafa3b8e311b7168da5c6e952207",
+        "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+      },
+      "before": {
+        "bytes": 5381,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e104bedc9106499a4a4903c62afb541384fe1280",
+        "sha256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4"
+      },
+      "component": "bb1dbf1082a0823e28a22a65b6d001a1b11f64af",
+      "patch": {
+        "bytes": 2215,
+        "sha256": "76873f45c8fe2d158263eff2bb28e318eae34b3b44fc3a6a4505539ccf94c09c"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs"
+    },
+    {
+      "after": {
+        "bytes": 3982,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "67e68f9445f59b6cec7142a0c712b0eb1eafccbf",
+        "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+      },
+      "before": {
+        "bytes": 1894,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ffb402b06f85d413a9099476334b94d85ac520dc",
+        "sha256": "3c132be38be2d18427741b9d0f4d85c0dc7cd87adc2a84a4e6f23817039baa33"
+      },
+      "component": "e86aa4502de6db68c064c6abe5ad2a9d449d062e",
+      "patch": {
+        "bytes": 3299,
+        "sha256": "644a3f898bba942e1f2d3ccd277679b6c4b19cc7266f001121144871b58a0ea8"
+      },
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift"
+    },
+    {
+      "after": {
+        "bytes": 678,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "445eb171386c6091fd62bf9c02ce765d942b55f9",
+        "sha256": "d4da5ea3384e005e8f135181c4ef7617d1efd5b59233a1491eceaef58104536e"
+      },
+      "before": null,
+      "component": "a34a81ea0a3863ab23272a6dff9620403cc4fc77",
+      "patch": {
+        "bytes": 1006,
+        "sha256": "b9cae37a932177c5527fc2475e300a4c73181e03c5e1d8ad39f6bc7e4bc92a31"
+      },
+      "path": "Vendor/ZayitSearchPort/Upstream/PROVENANCE_NOTE.md"
+    }
+  ]
+}

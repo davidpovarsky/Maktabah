@@ -42,7 +42,16 @@ struct OtzariaDataProfile: Codable, Equatable, Identifiable, Sendable {
     var id: String { profileID }
     var databaseDownloadURL: URL { releaseBaseURL.appendingPathComponent(databaseAssetName) }
     var otzariaManifestURL: URL { releaseBaseURL.appendingPathComponent(otzariaManifestAssetName) }
-    var zayitManifestURL: URL { releaseBaseURL.appendingPathComponent(zayitManifestAssetName) }
+    // The original v6 release still serves schema 2 to older clients.
+    var zayitReleaseBaseURL: URL {
+        guard profileID == OtzariaDataProfileRegistry.miniTest10ID, profileVersion == 6 else {
+            return releaseBaseURL
+        }
+        return releaseBaseURL.deletingLastPathComponent()
+            .appendingPathComponent("\(releaseBaseURL.lastPathComponent)-zayit-schema3")
+    }
+
+    var zayitManifestURL: URL { zayitReleaseBaseURL.appendingPathComponent(zayitManifestAssetName) }
 
     func validate() throws {
         guard profileID.range(of: #"^[A-Za-z0-9._-]+$"#, options: .regularExpression) != nil,
