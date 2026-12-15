@@ -558,6 +558,34 @@ def preflight_hanlin_source(root, config):
     return shared["application_preflight"](root, config)
 
 
+def verify_swift_toolchain(root, evidence, config, qualified, observed, sdk):
+    """Verify the actual compiler at both native and producer deployment targets."""
+    if qualified == observed:
+        return
+    # Xcode 27B52 reports the Mac's default deployment target on the second
+    # line. Keep both raw reports and reproduce the full producer probe using
+    # that same frontend. The iOS SDK and binary checks below still apply.
+    toolchain = config.get("toolchain", {})
+    compiler = "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+    producer = "arm64-apple-macosx27.0.0"
+    require(qualified == toolchain.get("swift") == compiler + "\nTarget: " + producer
+            and observed == compiler + "\nTarget: arm64-apple-macosx27.2.0"
+            and sdk == toolchain.get("sdk_version") == "27.2"
+            and toolchain.get("xcode") == "Xcode 27.2\nBuild version 27B52",
+            "Original SDK requires the same actual Swift toolchain")
+
+    def probe(label, *args):
+        return command(["xcrun", *args], root=root, evidence=evidence, label="swift-" + label)
+
+    require(probe("xcode", "xcodebuild", "-version") == toolchain["xcode"]
+            and probe("native", "swiftc", "--version") == observed
+            and probe("producer", "swiftc", "-frontend", "-target", producer, "-version") == qualified,
+            "Original SDK compiler probe differs")
+    info = json.loads(probe("target", "swiftc", "-print-target-info", "-target", producer))
+    require(info.get("compilerVersion") == compiler and info.get("target", {}).get("triple") == producer,
+            "Original SDK target info differs")
+
+
 def admit(root, admission_path, evidence, *, swift=None, sdk=None):
     root, admission_path, evidence = Path(root).resolve(), Path(admission_path), Path(evidence)
     relative = admission_path.relative_to(root).as_posix() if admission_path.is_absolute() else admission_path.as_posix()
@@ -640,7 +668,7 @@ def admit(root, admission_path, evidence, *, swift=None, sdk=None):
                 and all(row.get("status") == "ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS" for row in observations),
                 "Original en/he external resource observations are incomplete")
     if swift is not None:
-        require(qualification.get("swift") == swift, "Original SDK requires the same actual Swift toolchain")
+        verify_swift_toolchain(root, evidence, config, qualification.get("swift"), swift, sdk)
     if sdk is not None:
         require(qualification.get("sdk") == sdk and sdk.split(".")[0] == "27", "Original SDK simulator version differs")
     actual = inventory(distribution)
