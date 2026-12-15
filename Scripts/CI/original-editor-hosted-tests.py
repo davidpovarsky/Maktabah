@@ -111,6 +111,48 @@ def project_host_package_links(project, expected):
     return project, removed, phases[0]
 
 
+def hosted_communication_imports(root, app, objects):
+    products = [objects[key] for key in app["packageProductDependencies"]
+                if objects[key].get("productName") == "iTorahCommunicationKit"]
+    if not products:
+        return [], []
+    require(len(products) == 1
+            and objects[products[0]["package"]]["relativePath"] == "Vendor/iTorahCommunicationKit",
+            "Unexpected original communication package ownership")
+
+    # These are the app compiler's original SwiftPM Clang declarations. The
+    # isolated XCTest build does not schedule those dependency targets.
+    maps = "build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator"
+    source = "build/SourcePackages/checkouts/client-sdk-swift/Sources"
+    clang_flags = []
+    for module, umbrella_header in (("CLiveKitProto", None), ("LKObjCHelpers", "LKObjCHelpers.h")):
+        module_map = routes.owned(root, f"{maps}/{module}.modulemap", "build/")
+        include = f"{source}/{module}/include"
+        umbrella = routes.owned(root, f"{include}/{umbrella_header}" if umbrella_header else include, "build/")
+        require((umbrella.is_file() if umbrella_header else umbrella.is_dir()) and module_map.is_file(),
+                "Missing original application Clang declarations: " + module)
+        declaration = module_map.read_text()
+        require(f"module {module} {{" in declaration and f'"{umbrella}"' in declaration,
+                "Unexpected original application Clang module map: " + module)
+        clang_flags.extend((
+            "-Xcc", "-fmodule-map-file=$(OBJROOT)/GeneratedModuleMaps-$(PLATFORM_NAME)/" + module + ".modulemap",
+            "-Xcc", "-I$(SRCROOT)/" + include,
+        ))
+
+    # The hosted-only build prunes framework copies from BUILT_PRODUCTS_DIR.
+    # Search the exact iOS Simulator slices already materialized by SwiftPM.
+    framework_paths = []
+    for package, name in (("webrtc-xcframework", "LiveKitWebRTC"),
+                          ("livekit-ffi-xcframework", "RustLiveKitFFI")):
+        directory = (f"build/SourcePackages/artifacts/{package}/{name}/{name}.xcframework/"
+                     "ios-arm64_x86_64-simulator")
+        module_map = routes.owned(root, f"{directory}/{name}.framework/Modules/module.modulemap", "build/")
+        require(module_map.is_file() and f"framework module {name} {{" in module_map.read_text(),
+                "Missing original Simulator framework declarations: " + name)
+        framework_paths.append("$(SRCROOT)/" + directory)
+    return clang_flags, framework_paths
+
+
 def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     require(sys.platform == "darwin", "This projection must inspect Apple's real generated project")
     require(not evidence.exists(), "Retain the existing attempt; do not overwrite evidence")
@@ -178,6 +220,14 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     prebuilt_headers = ("React-Core-prebuilt", "ExpoModulesWorklets", "ExpoModulesCore")
     header_flags = [flag for framework in prebuilt_headers
                     for flag in ("-Xcc", "-F$(BUILT_PRODUCTS_DIR)/XCFrameworkIntermediates/" + framework)]
+    communication_flags, communication_frameworks = hosted_communication_imports(ROOT, app, objects)
+    header_flags.extend(communication_flags)
+    if communication_frameworks:
+        framework_paths = adjusted["FRAMEWORK_SEARCH_PATHS"]
+        adjusted["FRAMEWORK_SEARCH_PATHS"] = (
+            " ".join([*communication_frameworks, framework_paths]) if isinstance(framework_paths, str)
+            else [*communication_frameworks, *framework_paths]
+        )
     swift_flags = adjusted["OTHER_SWIFT_FLAGS"]
     if isinstance(swift_flags, str):
         adjusted["OTHER_SWIFT_FLAGS"] = " ".join([*header_flags, swift_flags])
