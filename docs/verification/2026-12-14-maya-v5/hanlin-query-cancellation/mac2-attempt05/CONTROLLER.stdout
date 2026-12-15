@@ -1,1 +1,0 @@
-{"status": "RED_GREEN_7_TO_16_AND_IOS_TYPECHECK_PASS", "error": null, "seconds": 8.393870625, "comparisons": {"baseline": {"passed": 7, "failed": 9}, "candidate": {"passed": 16, "failed": 0}}, "closure": [{"owned": [], "ambiguous_groups": []}, {"owned": [], "ambiguous_groups": []}], "future_RAM": 0, "future_NEW": 0}

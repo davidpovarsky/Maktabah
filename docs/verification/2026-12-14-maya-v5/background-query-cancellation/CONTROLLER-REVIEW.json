@@ -1,9 +1,0 @@
-{
-  "controller_original_sha256": "7185f19682b89b4dabee800f6dd1a75d53ff8d2961d232059d084d57b08b90cd",
-  "controller_sha256": "0565ac3d67ac4f9b7f2539b2e33eb952860f96a43cf42a762c7eef5bdfa8bf62",
-  "resource_owned_step_functions_ast_exact": true,
-  "finally_closure_exact": true,
-  "budgets": "2GiB RAM/512MiB NEW/180s total;150work/30closure; original M4 vm_stat observation",
-  "steps": "Original baseline before candidate, same30assertions; two original contract module checks and full-file real iOSAppIntents typecheck",
-  "scope": "Original queries and identity; service/catalog/presentation explicit ports; no live library/UI/AppGroup/provider"
-}

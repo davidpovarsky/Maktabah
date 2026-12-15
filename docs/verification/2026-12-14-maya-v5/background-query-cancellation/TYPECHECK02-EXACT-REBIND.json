@@ -1,5 +1,0 @@
-{
-  "exit": 0,
-  "stdout": "{\"status\": \"STAGED_ONLY_BYTE_EXACT_REBIND\", \"files\": {\"run_background_typecheck.py\": {\"bytes\": 10574, \"sha256\": \"0c8197b55268400f39a1431830c56a23e4f6085d98d21cbf33319da7a585239f\"}, \"launch_background_typecheck.py\": {\"bytes\": 10293, \"sha256\": \"e04b8514acc7896099606beaa14241f08c3a2824fb8bf5fc11afdec5489d8eb6\"}}}\n",
-  "stderr": ""
-}

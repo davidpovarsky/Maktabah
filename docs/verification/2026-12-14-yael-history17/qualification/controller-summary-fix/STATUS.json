@@ -1,6 +1,0 @@
-{
-  "runtime": "NOT_RUN",
-  "purpose": "Avoid provenance name collision with original restart process snapshot; prior raw receipt never changed or replayed.",
-  "original_controller_sha256": "9b6d20c7db0fd67a607a9e7bc4dd3dc1a9ffe867b4421c12c8c8d3771ab177e6",
-  "fixed_controller_sha256": "d523cb0f2f8d2bfa9104080885da6af948f51f06bcbc44bbd80b21ca25786271"
-}
