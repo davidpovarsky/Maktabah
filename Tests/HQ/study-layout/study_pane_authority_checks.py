@@ -113,6 +113,8 @@ def export_commentary(source):
     declarations = [original(source, marker, records) for marker in [
         "    private var preferences:", "    private var rightGroup:", "    private var groupIDs:",
         "    private var selection:", "    private func follow("]]
+    if "    private var leftGroup:" in source:
+        declarations.append(original(source, "    private var leftGroup:", records))
     callbacks = {
         "resume": fragment(source, "                    Button {", "commentary-resume", records),
         "manual": fragment(source, ".onScrollPhaseChange {", "commentary-manual", records),
@@ -143,6 +145,12 @@ struct CommentaryBoundary: View {
     }
     func currentSelection() -> Binding<String> { selection }
 """
+    if "private var selection: Binding<Data>" in source:
+        header = header.replace("{ selection }", """{
+        let choice = selection
+        return Binding(get: { String(decoding: choice.wrappedValue, as: UTF8.self) },
+                       set: { choice.wrappedValue = Data($0.utf8) })
+    }""")
     methods = {"resume": "func resume() -> () -> Void",
                "manual": "func manual() -> (ScrollPhase, ScrollPhase) -> Void",
                "follow": "func followAction() -> () -> Void",

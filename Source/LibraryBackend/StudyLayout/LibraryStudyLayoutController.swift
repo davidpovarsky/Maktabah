@@ -14,6 +14,7 @@ struct LibraryStudySourceBlock: Identifiable {
 
 struct LibraryStudyCommentaryGroup: Identifiable {
     let id: String
+    var byteID: Data { Data(id.utf8) }
     let title: String
     let category: String
     let isCommentary: Bool
@@ -200,15 +201,17 @@ final class LibraryStudyLayoutController {
                       LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
                 graph = result
-                let grouped = Dictionary(grouping: result.links, by: \.groupID)
-                groups = grouped.compactMap { id, links in
+                let grouped = Dictionary(grouping: result.links) { Data($0.groupID.utf8) }
+                groups = grouped.values.compactMap { links in
                     guard let first = links.first else { return nil }
-                    return LibraryStudyCommentaryGroup(id: id,
+                    return LibraryStudyCommentaryGroup(id: first.groupID,
                         title: first.source.heCollectiveTitle ?? first.source.collectiveTitle ?? first.source.heRef ?? first.source.displayRef,
                         category: first.source.category, isCommentary: links.contains(where: \.isCommentary), count: links.count)
                 }.sorted {
                     if $0.isCommentary != $1.isCommentary { return $0.isCommentary }
-                    return $0.title.localizedStandardCompare($1.title) == .orderedAscending
+                    let order = $0.title.localizedStandardCompare($1.title)
+                    if order == .orderedSame { return $0.byteID.lexicographicallyPrecedes($1.byteID) }
+                    return order == .orderedAscending
                 }
             } catch is CancellationError { return }
             catch {
@@ -227,8 +230,8 @@ final class LibraryStudyLayoutController {
     }
 
     func selectedGroupIDs(_ preferences: LibraryStudyLayoutPreferences) -> [String] {
-        let available = Set(groups.map(\.id))
-        return preferences.selectedGroupIDs?.filter(available.contains)
+        let available = Set(groups.map(\.byteID))
+        return preferences.selectedGroupIDs?.filter { available.contains(Data($0.utf8)) }
             ?? Array(groups.filter(\.isCommentary).prefix(3).map(\.id))
     }
 

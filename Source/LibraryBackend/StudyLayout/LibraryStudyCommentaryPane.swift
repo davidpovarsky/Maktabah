@@ -16,41 +16,44 @@ struct LibraryStudyCommentaryPane: View {
     private var preferences: LibraryStudyLayoutPreferences { reader.studyLayoutPreferences }
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private var rightGroup: String? {
-        preferences.rightGroupID.flatMap { selectedGroups.contains($0) ? $0 : nil } ?? selectedGroups.first
+        preferences.rightGroupID.flatMap { id in selectedGroups.first { $0.utf8.elementsEqual(id.utf8) } }
+            ?? selectedGroups.first
     }
     private var groupIDs: [String] {
         switch side {
         case .right: return rightGroup.map { [$0] } ?? []
         case .left:
-            if let selected = preferences.leftGroupID, selectedGroups.contains(selected) { return [selected] }
-            return Array(selectedGroups.filter { $0 != rightGroup }.prefix(1))
+            if let selected = leftGroup { return [selected] }
+            let right = rightGroup.map { Data($0.utf8) }
+            return selectedGroups.first { Data($0.utf8) != right }.map { [$0] } ?? []
         case .all:
-            if let selected = preferences.leftGroupID, selectedGroups.contains(selected) { return [selected] }
+            if let selected = leftGroup { return [selected] }
             return selectedGroups
         }
+    }
+    private var leftGroup: String? {
+        preferences.leftGroupID.flatMap { id in selectedGroups.first { $0.utf8.elementsEqual(id.utf8) } }
     }
     private var rows: [LibraryStudySourceBlock] {
         model.displayedBlocks(groups: groupIDs)
     }
-    private var selection: Binding<String> {
+    private var selection: Binding<Data> {
         let sourceKey = model.requestKey
+        let groupKeys = selectedGroups.map { Data($0.utf8) }
         return Binding(get: {
-            switch side {
-            case .right: return rightGroup ?? ""
-            case .left, .all:
-                return preferences.leftGroupID.flatMap { selectedGroups.contains($0) ? $0 : nil } ?? ""
-            }
+            let id = side == .right ? rightGroup : leftGroup
+            return id.map { Data($0.utf8) } ?? Data()
         }, set: { value in
             // A menu callback belongs to the source and choices that presented it.
             guard sourceIsCurrent(), model.requestKey == sourceKey,
                   model.isCurrent(reader),
-                  model.selectedGroupIDs(preferences) == selectedGroups,
-                  value.isEmpty || selectedGroups.contains(value) else { return }
+                  model.selectedGroupIDs(preferences).map({ Data($0.utf8) }) == groupKeys,
+                  value.isEmpty || groupKeys.contains(value) else { return }
+            let id = value.isEmpty ? nil : String(decoding: value, as: UTF8.self)
             var next = preferences
             switch side {
-            case .right: next.rightGroupID = value.isEmpty ? nil : value
-            case .left: next.leftGroupID = value.isEmpty ? nil : value
-            case .all: next.leftGroupID = value.isEmpty ? nil : value
+            case .right: next.rightGroupID = id
+            case .left, .all: next.leftGroupID = id
             }
             reader.studyLayoutPreferences = next
             followsSource = true
@@ -62,10 +65,12 @@ struct LibraryStudyCommentaryPane: View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
                 Picker(text("Commentary", "פירוש"), selection: selection) {
-                    if side == .left { Text(text("Automatic", "אוטומטי")).tag("") }
-                    if side == .all { Text(text("All Selected", "כל הנבחרים")).tag("") }
-                    ForEach(model.groups.filter { selectedGroups.contains($0.id) }) { group in
-                        Text(group.title).tag(group.id)
+                    if side == .left { Text(text("Automatic", "אוטומטי")).tag(Data()) }
+                    if side == .all { Text(text("All Selected", "כל הנבחרים")).tag(Data()) }
+                    ForEach(model.groups.filter { group in
+                        selectedGroups.contains { $0.utf8.elementsEqual(group.id.utf8) }
+                    }, id: \.byteID) { group in
+                        Text(group.title).tag(group.byteID)
                     }
                 }
                 .pickerStyle(.menu)
@@ -116,7 +121,7 @@ struct LibraryStudyCommentaryPane: View {
         }
         .onAppear { follow() }
         .onChange(of: preferences.activeSourceLocator) { _, _ in follow() }
-        .onChange(of: groupIDs) { _, _ in follow() }
+        .onChange(of: groupIDs.map { Data($0.utf8) }) { _, _ in follow() }
         .onChange(of: model.graph) { _, _ in follow() }
         .onChange(of: preferences.syncEnabled) { _, enabled in
             if enabled, sourceIsCurrent() { followsSource = true; follow() }
