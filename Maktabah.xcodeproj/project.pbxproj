@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E91C0A110000000000000006 /* LiveKitWebRTC.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E91C0A110000000000000004 /* LiveKitWebRTC.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E91C0A110000000000000007 /* RustLiveKitFFI.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E91C0A110000000000000005 /* RustLiveKitFFI.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A20261215C00000000000001 /* OtzariaStudyCommunicationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20261215B00000000000001 /* OtzariaStudyCommunicationAdapter.swift */; };
 		A20261215C00000000000000 /* OtzariaStudySourceDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20261215B00000000000000 /* OtzariaStudySourceDescriptor.swift */; };
 		E91C0A110000000000000003 /* iTorahCommunicationKit in Frameworks */ = {isa = PBXBuildFile; productRef = E91C0A110000000000000002 /* iTorahCommunicationKit */; };
@@ -5541,6 +5543,8 @@
 			dstSubfolderSpec = 10;
 			files = (
 				1E7B6A5AE9E404BD20F73F81 /* NotebookKit in Embed Frameworks */,
+				E91C0A110000000000000006 /* LiveKitWebRTC.framework in Embed Frameworks */,
+				E91C0A110000000000000007 /* RustLiveKitFFI.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5561,6 +5565,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E91C0A110000000000000004 /* LiveKitWebRTC.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = LiveKitWebRTC.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E91C0A110000000000000005 /* RustLiveKitFFI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = RustLiveKitFFI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20261215B00000000000001 /* OtzariaStudyCommunicationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudyCommunicationAdapter.swift; path = Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift; sourceTree = SOURCE_ROOT; };
 		A20261215B00000000000000 /* OtzariaStudySourceDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudySourceDescriptor.swift; path = Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift; sourceTree = SOURCE_ROOT; };
 		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
