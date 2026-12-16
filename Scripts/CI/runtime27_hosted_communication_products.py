@@ -156,3 +156,28 @@ def restore_original_products(root, out, receipt):
         results[name] = {"path": destination.relative_to(root).as_posix(),
                          "status": "ALREADY_IDENTICAL" if present else "ORIGINAL_PRODUCT_RESTORED"}
     return results
+
+
+def embedded_loads(app, dependencies):
+    """A sibling of the built app is not installed by simctl install."""
+    frameworks = app / "Frameworks"
+    result = {}
+    for _, name in FRAMEWORKS:
+        relative = name + ".framework/" + name
+        if "@rpath/" + relative not in dependencies:
+            continue
+        binary = frameworks / relative
+        require(not any(p.is_symlink() for p in (frameworks, binary.parent, binary))
+                and binary.is_file() and binary.stat().st_size > 0,
+                "Missing embedded communication dependency before Simulator launch: " + relative)
+        result[name] = digest(binary)
+    return result
+
+
+def verify_embedded_loads(root, app):
+    dependencies = set()
+    for image in (app / "Maktabah", app / "Maktabah.debug.dylib"):
+        if image.is_file():
+            listing = capture(root, "xcrun", "otool", "-L", str(image))
+            dependencies.update(line.strip().split(" (", 1)[0] for line in listing.splitlines()[1:])
+    return embedded_loads(app, dependencies)

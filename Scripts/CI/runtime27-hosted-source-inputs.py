@@ -656,6 +656,8 @@ class Producer:
         if communication_receipt is not None:
             self.report["communication_runtime_restored"] = communication_products.restore_original_products(
                 ROOT, communication_out, communication_receipt)
+            self.report["communication_embedded_loads"] = communication_products.verify_embedded_loads(
+                ROOT, APP)
         if debug is None:
             plugin = APP / "PlugIns" / (TARGET + ".xctest")
             self.run(["codesign", "--verify", "--strict", str(plugin)], "verify-hosted-test-signature", 120)
