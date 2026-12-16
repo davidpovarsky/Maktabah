@@ -16,6 +16,7 @@
     "ariel02_exact_study_LibraryStudyModels": "2868daf2a905eb5b25c0f62b27240df57fbeceee",
     "ariel02_exact_study_LibraryStudyRepository": "2868daf2a905eb5b25c0f62b27240df57fbeceee",
     "ariel02_exact_study_iOSReaderView": "2632ba967093801cbf6c152e1d7228478e9d8986",
+    "ariel02_livekit_application_framework_embedding": "76b6f016764e67c122395b833b22072414b9daf1",
     "canonical_original_application_proof_05536079": "ce80099eb44e0663e701a8bf053cf80776b34db9",
     "command_palette_accessibility": "d50c0b84ab79611a092118c59fcc1ea806776da4",
     "continue_book_search_ownership_44f8714c": "44f8714c8a0916df40cc00590a319e9db8032c25",
@@ -402,10 +403,10 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "405d9d25b956eb84914829131f1d9294794d2003",
+  "application_source_sha": "76b6f016764e67c122395b833b22072414b9daf1",
   "application_trees": {
     "Maktabah-iOSUITests": "90f533f766e42120708e6724392ec6426e89fdf7",
-    "Maktabah.xcodeproj": "a099c5306e3b16f5cf7656e59bc45b9c6f13f982",
+    "Maktabah.xcodeproj": "4db1186076d427c84ea30a532fe785950a00a82e",
     "Source": "1eef3fd76676b3efe5c9e187e8d44648fe034c4b",
     "Vendor": "b7a710c8f01a2b0bcfbaf02def67fc4d07d972c8"
   },
@@ -421,18 +422,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "00bed1d786a3adb088d6e89b4d6b3cd2a7919f58",
+    "application_source_sha": "405d9d25b956eb84914829131f1d9294794d2003",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 688545,
+      "bytes": 705828,
       "kind": "blob",
       "mode": "100644",
-      "object": "31cb42aa1745ba9a2a30cd62849b72932f4a1a10",
-      "sha256": "07cac1dc33815253e7dd6bc40c8d279041540f47523bb175c8713e28e3d96812"
+      "object": "3a55970e7ede6dee8189adf0a26124d354405822",
+      "sha256": "4c7a5524abbb476e9d1c390d7315df383003cb8c103786ab9efba912cd48814f"
     },
-    "manifest_source": "405d9d25b956eb84914829131f1d9294794d2003",
+    "manifest_source": "76b6f016764e67c122395b833b22072414b9daf1",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "07cac1dc33815253e7dd6bc40c8d279041540f47523bb175c8713e28e3d96812"
+    "sha256": "4c7a5524abbb476e9d1c390d7315df383003cb8c103786ab9efba912cd48814f"
   },
   "product_delta": [
     {
@@ -1024,11 +1025,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 1069459,
+        "bytes": 1070520,
         "kind": "blob",
         "mode": "100644",
-        "object": "09940cdfb10266e511499c58e11df7e43a310f05",
-        "sha256": "965da621f53bcaa8439d908a6c2ae79085860d32a95c29c7ed308a207d6df7fa"
+        "object": "28392121d6fbd1bc8134f6b04cdbd68e1767af28",
+        "sha256": "d2a4b68f1c27f1dd69c18cf187fd9bc318159a52f78501f059e10bf82f6c4802"
       },
       "before": {
         "bytes": 602975,
@@ -1037,7 +1038,7 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "ariel02_communication_project",
+      "component": "ariel02_livekit_application_framework_embedding",
       "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
@@ -6537,6 +6538,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "ariel02_livekit_application_framework_embedding": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "canonical_original_application_proof_05536079": {
           "bytes": 1580,
           "kind": "blob",
@@ -10972,6 +10980,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "ariel02_exact_study_iOSReaderView": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ariel02_livekit_application_framework_embedding": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
