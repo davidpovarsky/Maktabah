@@ -29,6 +29,7 @@ export function safeMessage(error:unknown,locale:Locale):string {
  const code=error instanceof ApiError?error.code:'request_failed';
  const messages:Record<string,[string,string]>={
  invalid_code:['ההזמנה אינה תקפה או שכבר מומשה. בקשו קישור חדש מהמארח.','This invitation is invalid or already used. Ask the host for a new link.'],
+ invalid_or_expired_invitation:['ההזמנה אינה תקפה או שפג תוקפה. בקשו הזמנה חדשה.','The invitation is invalid or expired. Ask for a new one.'],
  invitation_expired:['תוקף ההזמנה הסתיים. בקשו הזמנה חדשה.','This invitation has expired. Ask for a new one.'],
  expired:['תוקף הגישה הסתיים. הצטרפו עם הזמנה חדשה.','Access has expired. Rejoin with a new invitation.'],
  forbidden:['אין לך הרשאה לפעולה הזאת.','You do not have permission for this action.'],
