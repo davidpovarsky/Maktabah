@@ -15,10 +15,10 @@ export default function StudyParticipantTile({track,displayName,locale}:{track:T
  const name=candidate||tr(locale,'participant');
  const initials=candidate?.split(/\s+/u).slice(0,2).map(word=>Array.from(word).find(letter=>/\p{L}|\p{N}/u.test(letter))??'').join('').toLocaleUpperCase();
  const camera=track.source===Track.Source.Camera;
- const cameraOff=locale==='he'?'המצלמה כבויה':'Camera off';
- const microphoneOff=locale==='he'?'המיקרופון כבוי':'Microphone off';
- const quality=locale==='he'?'איכות החיבור':'Connection quality';
- const screen=locale==='he'?'שיתוף מסך':'Screen share';
+ const cameraOff=tr(locale,'cameraOff');
+ const microphoneOff=tr(locale,'microphoneOff');
+ const quality=tr(locale,'connectionQuality');
+ const screen=tr(locale,'screenShare');
  return <ParticipantTile trackRef={track} data-testid="participant-tile" aria-label={name}>
   {isTrackReference(track)&&<VideoTrack trackRef={track}/>}
   <div className="lk-participant-placeholder study-participant-placeholder" aria-hidden="true">

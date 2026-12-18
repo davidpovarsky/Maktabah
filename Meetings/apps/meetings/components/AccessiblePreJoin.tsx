@@ -17,6 +17,7 @@ export default function AccessiblePreJoin({locale,...props}:PreJoinProps&{locale
    const input=node.querySelector<HTMLInputElement>('#username');
    const form=input?.parentElement;
    if(input&&form){
+    input.dir='auto';
     let label=form.querySelector<HTMLLabelElement>('label[data-itorah-prejoin-name]');
     if(!label){
      label=document.createElement('label');
