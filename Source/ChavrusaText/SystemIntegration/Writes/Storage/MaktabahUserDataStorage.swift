@@ -107,11 +107,18 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                  openOriginalStores: (URL) throws -> Void) throws -> URL {
         try withMaintenance(folders: [legacyFolder, customFolder ?? defaultFolder]) {
             var location = try readLocation()
+            let previous = location
+            if let saved = location {
+                location = try rebound(saved, legacyFolder: legacyFolder)
+            }
             if let existing = location, existing.phase == .ready {
                 let folder = try resolve(existing)
                 maintenanceFolders.insert(folder.standardizedFileURL.path)
                 maintenanceLease?.retainSecurityScope(folder)
                 try openOriginalStores(folder)
+                if existing != previous {
+                    try MaktabahUserDataAtomicFile.write(existing, to: locationURL)
+                }
                 return folder
             }
             if location == nil {
@@ -193,8 +200,61 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         return location
     }
 
+    // A v1 default receipt was written with absolute iOS container paths.
+    // Only the current entitlement-derived root can identify its destination.
+    // A bookmark or explicit folder move is a different authorization contract.
+    private func rebound(_ saved: Location, legacyFolder: URL) throws -> Location {
+        guard saved.bookmark == nil, saved.migration?.direct != true else { return saved }
+        let old = URL(fileURLWithPath: saved.folderPath, isDirectory: true)
+        let manager = FileManager.default
+        func sameContainerLayout(_ a: URL, _ b: URL, prefix: [String], suffix: [String]) -> Bool {
+            func valid(_ url: URL) -> Bool {
+                let parts = url.standardizedFileURL.pathComponents
+                let index = parts.count - suffix.count - 1
+                return index >= prefix.count && Array(parts.suffix(suffix.count)) == suffix &&
+                    Array(parts[..<index].suffix(prefix.count)) == prefix &&
+                    UUID(uuidString: parts[index]) != nil
+            }
+            return valid(a) && valid(b)
+        }
+        var result = saved
+        if old.standardizedFileURL.path != defaultFolder.standardizedFileURL.path {
+            guard sameContainerLayout(old, defaultFolder, prefix: ["Containers","Shared","AppGroup"],
+                                      suffix: ["SystemUserData","v1","Databases"]),
+                  !manager.fileExists(atPath: old.path) else { throw MaktabahUserDataStorageError.wrongLocation }
+            if saved.phase == .ready {
+                // Never populate a fresh empty folder in place of an absent migrated store.
+                guard Self.databaseNames.contains(where: {
+                    manager.fileExists(atPath: defaultFolder.appendingPathComponent($0).path)
+                }) else { throw MaktabahUserDataStorageError.notPrepared }
+            }
+            result.folderPath = defaultFolder.path
+            result.revision = UUID()
+        }
+        if let plan = saved.migration {
+            let staging = URL(fileURLWithPath: plan.stagingPath, isDirectory: true)
+            let name = staging.lastPathComponent
+            guard staging.deletingLastPathComponent().standardizedFileURL.path ==
+                    old.deletingLastPathComponent().standardizedFileURL.path,
+                  name.hasPrefix("Migration-") else { throw MaktabahUserDataStorageError.invalidState }
+            var source = URL(fileURLWithPath: plan.sourcePath, isDirectory: true)
+            if source.standardizedFileURL.path != legacyFolder.standardizedFileURL.path {
+                guard sameContainerLayout(source, legacyFolder, prefix: ["Containers","Data","Application"],
+                    suffix: ["Library","Application Support",legacyFolder.lastPathComponent]),
+                    !manager.fileExists(atPath: source.path) else { throw MaktabahUserDataStorageError.conflict }
+                source = legacyFolder
+            }
+            result.migration = Migration(sourcePath: source.path,
+                stagingPath: root.appendingPathComponent(name, isDirectory: true).path, filenames: plan.filenames)
+        }
+        return result
+    }
+
     private func resolve(_ location: Location) throws -> URL {
-        guard let bookmark = location.bookmark else { return URL(fileURLWithPath: location.folderPath, isDirectory: true) }
+        guard let bookmark = location.bookmark else {
+            guard location.folderPath == defaultFolder.path else { throw MaktabahUserDataStorageError.wrongLocation }
+            return defaultFolder
+        }
         var stale = false
         #if os(macOS)
         let options: URL.BookmarkResolutionOptions = [.withSecurityScope]
@@ -240,7 +300,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             }
             return
         }
-        guard staging.deletingLastPathComponent().standardizedFileURL == root,
+        guard staging.deletingLastPathComponent().standardizedFileURL.path == root.path,
               staging.lastPathComponent.hasPrefix("Migration-") else {
             throw MaktabahUserDataStorageError.invalidState
         }
