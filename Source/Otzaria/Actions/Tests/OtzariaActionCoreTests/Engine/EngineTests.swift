@@ -16,6 +16,30 @@ final class EngineTests: XCTestCase, @unchecked Sendable {
         let ref = ActionTextRef(backend: backend, workKey: "fixture:work", position: .legacyLine(42))
         return request("reader.open", backend: backend, extra: ["sectionLocator": try .encoded(ref)])
     }
+    func testAgentSessionUsesIssuerBudgetAcrossSuccessiveCalls() async throws {
+        for origin in [ActionOrigin.mcp, .internalAI] {
+            let ports = MockPorts()
+            let core = try ActionExecutor(state: ports, resolver: ports, search: ports)
+            func session(limit: Int? = nil) -> ActionExecutionContext {
+                .init(subjectID: "reader", origin: origin, allowedBackends: [.otzaria],
+                      contentRights: [.otzaria], scopes: [.contentRead], pairedDeviceAvailable: true,
+                      maxActions: limit)
+            }
+            let granted = session()
+            for _ in 0..<101 {
+                let result = await core.execute(request(), context: granted)
+                XCTAssertEqual(result.status, .completed)
+            }
+            let bounded = session(limit: 1)
+            let first = await core.execute(request(), context: bounded)
+            XCTAssertEqual(first.status, .completed)
+            let second = await core.execute(request(), context: bounded)
+            XCTAssertEqual(second.error?.code, "action_budget_exceeded")
+            let invalid = await core.execute(request(), context: session(limit: 0))
+            XCTAssertEqual(invalid.error?.code, "permission_denied")
+        }
+    }
+
     func testInitialFiveAcrossAllThreeMockBackends() async throws {
         for backend in ActionBackendID.allCases {
             let ports = MockPorts(backend: backend), ctx = context(backend: backend)

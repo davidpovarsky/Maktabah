@@ -223,7 +223,7 @@ struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
             // advertises search. Retain that existing permission, without
             // carrying the metadata context's navigation authority.
             scopes: [.discovery, .contentRead], allowedWorkKeys: [.otzaria: [workRef.workKey]],
-            foregroundSceneID: scene, maxActions: min(metadata.maxActions, 20),
+            foregroundSceneID: scene, maxActions: metadata.maxActions,
             maxResultBytes: min(metadata.maxResultBytes, 32_768))
     }
 

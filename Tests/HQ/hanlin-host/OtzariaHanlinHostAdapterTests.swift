@@ -887,7 +887,7 @@ final class OtzariaHanlinHostAdapterTests: XCTestCase, @unchecked Sendable {
         XCTAssertEqual(read.allowedWorkKeys, [.otzaria: ["book:1"]])
         XCTAssertEqual(read.scopes, [.discovery, .contentRead])
         XCTAssertEqual(read.foregroundSceneID, originalMetadata.foregroundSceneID)
-        XCTAssertEqual(read.maxActions, 20)
+        XCTAssertEqual(read.maxActions, binding.executionContext.maxActions)
         XCTAssertEqual(read.maxResultBytes, 32_768)
     }
 
@@ -1465,7 +1465,7 @@ extension OtzariaHanlinHostAdapterTests {
         XCTAssertEqual(read.scopes, [.discovery, .contentRead])
         XCTAssertFalse(read.scopes.contains(.navigation))
         XCTAssertEqual(read.maxResultBytes, 32_768)
-        XCTAssertEqual(read.maxActions, 20)
+        XCTAssertEqual(read.maxActions, binding.executionContext.maxActions)
         XCTAssertTrue(binding.executionContext.contentRights.isEmpty)
         XCTAssertNil(binding.executionContext.allowedWorkKeys)
         XCTAssertEqual(OtzariaHanlinHostAdapter.currentWorkReaderActions, Set(currentWorkReaderRoutes.map(\.action)))

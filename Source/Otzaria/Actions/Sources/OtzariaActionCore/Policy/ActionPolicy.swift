@@ -11,7 +11,7 @@ enum ActionPolicy {
         try authorize(scope: scope, context: context, backend: backend)
     }
     private static func authorize(scope: ActionScope, context: ActionExecutionContext, backend: ActionBackendID?) throws {
-        guard ActionValidation.nonempty(context.subjectID, max: 256), context.maxActions > 0, context.maxActions <= 100,
+        guard ActionValidation.nonempty(context.subjectID, max: 256), context.maxActions > 0,
               context.maxResultBytes >= 1024, context.maxResultBytes <= 262_144 else { throw ActionEngineFailure(.failed, "permission_denied") }
         guard context.scopes.contains(scope) else { throw ActionEngineFailure(.failed, "permission_denied") }
         if let backend {

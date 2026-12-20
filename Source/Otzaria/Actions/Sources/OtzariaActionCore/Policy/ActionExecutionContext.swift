@@ -19,11 +19,14 @@ public struct ActionExecutionContext: Sendable, Equatable {
     public init(subjectID: String, correlationID: UUID = UUID(), origin: ActionOrigin,
                 allowedBackends: Set<ActionBackendID>, contentRights: Set<ActionBackendID> = [], scopes: Set<ActionScope>,
                 allowedWorkKeys: [ActionBackendID: Set<String>]? = nil,
-                foregroundSceneID: String? = nil, pairedDeviceAvailable: Bool = false, maxActions: Int = 20, maxResultBytes: Int = 65_536) {
+                foregroundSceneID: String? = nil, pairedDeviceAvailable: Bool = false, maxActions: Int? = nil, maxResultBytes: Int = 65_536) {
         self.subjectID = subjectID; self.correlationID = correlationID; self.origin = origin
         self.allowedBackends = allowedBackends; self.contentRights = contentRights; self.scopes = scopes
         self.allowedWorkKeys = allowedWorkKeys
         self.foregroundSceneID = foregroundSceneID; self.pairedDeviceAvailable = pairedDeviceAvailable
-        self.maxActions = maxActions; self.maxResultBytes = maxResultBytes
+        // Agent sessions inherit explicit issuer budgets. Resource bounds remain
+        // enforced by the request ledger, response size and operation deadline.
+        self.maxActions = maxActions ?? (origin == .mcp || origin == .internalAI ? Int.max : 20)
+        self.maxResultBytes = maxResultBytes
     }
 }
