@@ -2,6 +2,9 @@ import Foundation
 import XCTest
 @preconcurrency import LiveKit
 @testable import iTorahCommunicationKit
+#if canImport(iTorah3DApple)
+import iTorah3DApple
+#endif
 
 /// Canonical service fixtures are local to tests. They are never an account fallback.
 private actor NativeStudyFixtureStore {
@@ -128,6 +131,30 @@ final class StudySharingTransportTests: XCTestCase {
                 b.room.remoteParticipants.values.contains { $0.identity?.stringValue == identityA }
             }
             XCTAssertTrue(peersReady)
+            #if canImport(iTorah3DApple)
+            let feed = CameraFeed()
+            b.room.add(delegate: feed)
+            defer { b.room.remove(delegate: feed); feed.incoming.continuation.finish() }
+            let view = SceneCamera(sceneID: UUID().uuidString,position: [2,3,4],target: [0,0,0],
+                                   time: 1.5,selection: "beam",variant: "open")
+            var delivered = false
+            let receive = Task { @MainActor in
+                for await (sender,frame) in feed.incoming.stream {
+                    XCTAssertEqual(frame,view)
+                    XCTAssertFalse(CameraFeed.accepts(frame,from: sender,presenter: identityB,sceneID: view.sceneID,following: true))
+                    XCTAssertFalse(CameraFeed.accepts(frame,from: sender,presenter: identityA,sceneID: view.sceneID,following: false))
+                    XCTAssertFalse(CameraFeed.accepts(frame,from: sender,presenter: identityA,sceneID: "other",following: true))
+                    delivered = CameraFeed.accepts(frame,from: sender,presenter: identityA,sceneID: view.sceneID,following: true)
+                    break
+                }
+            }
+            defer { receive.cancel() }
+            try await a.room.localParticipant.publish(data: JSONEncoder().encode(view),
+                options: DataPublishOptions(topic: CameraFeed.topic,reliable: false))
+            let received = await eventually { delivered }
+            XCTAssertTrue(received)
+            print("VIS-08 camera packet received and presenter, scene and follow gates verified: \(received)")
+            #endif
             try await transportA.start(); try await transportB.start()
             transportB.setCapabilityConsent(true)
             try await transportB.setFollowing(true)

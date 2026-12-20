@@ -5,7 +5,7 @@ const nextConfig = {
   output: 'standalone',
   outputFileTracingRoot: path.resolve(import.meta.dirname, '../..'),
   experimental: { externalDir: true, cpus: 2 },
-  outputFileTracingIncludes: { '/pdf-worker': ['../../node_modules/pdfjs-dist/build/pdf.worker.mjs', '../../node_modules/pdfjs-dist/package.json', '../../node_modules/pdfjs-dist/LICENSE'] },
+  outputFileTracingIncludes: { '/board-assets/**/*': ['../../node_modules/@excalidraw/excalidraw/dist/prod/fonts/**/*.woff2'], '/pdf-worker': ['../../node_modules/pdfjs-dist/build/pdf.worker.mjs', '../../node_modules/pdfjs-dist/package.json', '../../node_modules/pdfjs-dist/LICENSE'] },
   async headers() {
     return [{source: '/:path*', headers: [
       {key: 'X-Content-Type-Options', value: 'nosniff'},

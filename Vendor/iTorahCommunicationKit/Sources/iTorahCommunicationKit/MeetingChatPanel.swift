@@ -232,6 +232,17 @@ public struct MeetingChatPanel: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
+            #if canImport(iTorahBoardApple) && (os(iOS) || os(macOS))
+            if #available(iOS 27, macOS 27, *), controller.active, !terminal,
+               let api = controller.boardClient {
+                MeetingBoardEntry(api: api, roomID: controller.roomID, identity: controller.identity,
+                                  room: controller.boardRoom)
+                #if canImport(iTorah3DApple)
+                MeetingSceneEntry(api: api, roomID: controller.roomID, identity: controller.identity,
+                                  room: controller.boardRoom)
+                #endif
+            }
+            #endif
             Divider()
             status
             GeometryReader { geometry in

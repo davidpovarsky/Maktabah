@@ -247,6 +247,19 @@ class Handler(authority.Handler):
         room,resource=parts[2],parts[3]
         tail=parts[4:]
         body=self._body(17408 if resource=="study" else 512*1024) if method in {"POST","PATCH"} else {}
+        if resource=="boards":
+            if len(tail)==2 and tail[1]=="operations" and method=="GET":
+                reject(set(query)=={"after"} and query["after"][0].isascii() and
+                       query["after"][0].isdigit() and len(query["after"][0])<=16)
+                return store.board_delta(token,room,tail[0],int(query["after"][0]))
+            reject(not query)
+            if not tail and method=="GET":return store.board_list(token,room)
+            if len(tail)==1 and method=="GET":return store.board_read(token,room,tail[0])
+            if len(tail)==2 and method=="POST":
+                if tail[1]=="share":return store.board_share(token,room,tail[0],body)
+                if tail[1]=="operations":return store.board_commit(token,room,tail[0],body)
+            if len(tail)==3 and tail[1]=="assets" and method in {"GET","POST"}:
+                return store.board_asset(token,room,tail[0],tail[2],body if method=="POST" else None)
         if resource=="state" and not tail and method=="GET":return store.state(token,room)
         if resource=="members":
             if not tail and method=="GET":return store.members(token,room)

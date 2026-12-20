@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "189182bf-eb74-47dd-850f-e013ac7be819",
+  "accountID": "teacher",
+  "workspaceID": "class",
+  "ownerID": "teacher",
+  "revision": 0,
+  "extensions": {
+    "future": {
+      "v": 2
+    }
+  },
+  "elements": [
+    {
+      "id": "item-0",
+      "kind": "rectangle",
+      "x": 0.05,
+      "y": 0.08,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0.25,
+      "properties": {
+        "groupID": "g",
+        "layer": "a"
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-1",
+      "kind": "ellipse",
+      "x": 0.36,
+      "y": 0.08,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "groupID": "g"
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-2",
+      "kind": "diamond",
+      "x": 0.67,
+      "y": 0.08,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {},
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-3",
+      "kind": "text",
+      "x": 0.05,
+      "y": 0.37,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "text": "בְּרֵאשִׁית · Lesson 1",
+        "direction": "rtl",
+        "link": "https://example.org/1",
+        "fontSize": 24
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-4",
+      "kind": "stroke",
+      "x": 0.36,
+      "y": 0.37,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "points": [
+          [
+            0,
+            0,
+            0.25
+          ],
+          [
+            0.07,
+            0.14,
+            0.85
+          ],
+          [
+            0.21,
+            0.16,
+            0.45
+          ]
+        ],
+        "strokeWidth": 4
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-5",
+      "kind": "line",
+      "x": 0.67,
+      "y": 0.37,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "points": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.21,
+            0.16,
+            1
+          ]
+        ]
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-6",
+      "kind": "arrow",
+      "x": 0.05,
+      "y": 0.6599999999999999,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "points": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.21,
+            0.16,
+            1
+          ]
+        ],
+        "startID": "item-0",
+        "endID": "item-3"
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-7",
+      "kind": "image",
+      "x": 0.36,
+      "y": 0.6599999999999999,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "assetHash": "f35e8cd2669b904ad3c7854ec5b25007bc538f9ceb2cc80e7ca3b63f118a3473"
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    },
+    {
+      "id": "item-8",
+      "kind": "future",
+      "x": 0.67,
+      "y": 0.6599999999999999,
+      "width": 0.21,
+      "height": 0.16,
+      "rotation": 0,
+      "properties": {
+        "opaque": "AAE="
+      },
+      "extensions": {
+        "future": {
+          "retain": true
+        }
+      }
+    }
+  ]
+}

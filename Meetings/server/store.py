@@ -71,6 +71,16 @@ CREATE TABLE IF NOT EXISTS m_shares (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
  payload_hash TEXT NOT NULL, manifest TEXT NOT NULL, file_id TEXT, created INTEGER NOT NULL,
  expires INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_boards (
+ room TEXT NOT NULL, board TEXT NOT NULL, snapshot TEXT NOT NULL,
+ PRIMARY KEY(room,board));
+CREATE TABLE IF NOT EXISTS m_board_ops (
+ room TEXT NOT NULL, board TEXT NOT NULL, op TEXT NOT NULL, actor TEXT NOT NULL,
+ revision INTEGER NOT NULL, created INTEGER NOT NULL, payload TEXT NOT NULL,
+ PRIMARY KEY(room,board,op), UNIQUE(room,board,revision));
+CREATE TABLE IF NOT EXISTS m_board_assets (
+ room TEXT NOT NULL, board TEXT NOT NULL, digest TEXT NOT NULL, upload TEXT NOT NULL,
+ PRIMARY KEY(room,board,digest));
 CREATE TABLE IF NOT EXISTS m_notes (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, share_id TEXT NOT NULL, author TEXT NOT NULL,
  body TEXT NOT NULL, version INTEGER NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL,
@@ -102,6 +112,138 @@ def ident(value, limit=128):
     text(value, limit)
     reject(not any(ord(c) < 32 or ord(c) == 127 for c in value))
     return value
+
+def is_scene(doc):
+    items = doc["elements"]
+    return bool(items and items[0]["kind"] == "scene3D")
+
+
+def validate_scene(doc):
+    def check_payload(value, depth=0):
+        reject(depth <= 32)
+        if isinstance(value, dict):
+            for k,child in value.items():
+                reject(not re.fullmatch(
+                    r"__proto__|constructor|prototype|authorization|secret|password|(?:api|private)[_-]?key|.*token|inviteCode|cookie",
+                    k, re.I))
+                check_payload(child, depth+1)
+        elif isinstance(value, list):
+            for child in value:
+                check_payload(child, depth+1)
+        elif type(value) in (int,float):
+            reject(-9007199254740991 <= value <= 9007199254740991)
+
+    check_payload(doc)
+
+    def scalar(v, low=-1000, high=1000):
+        reject(type(v) in (float, int) and low <= v <= high)
+        return v
+
+    def vector(v, count=3):
+        reject(isinstance(v, list) and len(v) == count)
+        return [scalar(x) for x in v]
+
+    def sequence(v, limit):
+        reject(isinstance(v, list) and len(v) <= limit)
+        return v
+
+    fields = {"x": ("position",0), "y": ("position",1), "z": ("position",2),
+              "width": ("size",0), "height": ("size",1), "depth": ("size",2)}
+
+    def value(field, v):
+        scalar(v)
+        if field == "opacity": scalar(v,0,1)
+        elif field == "visible": reject(v in (0,1))
+        else:
+            reject(field in fields)
+            if fields[field][0] == "size": reject(v > 0)
+
+    items = sequence(doc["elements"],513)
+    reject(len(items) >= 2 and len(compact(doc).encode()) <= 8388608)
+    nodes = {}
+    count = 0
+    index_count = 0
+    for i,e in enumerate(items):
+        exact_keys(e, {"id","kind","x","y","width","height","rotation","properties","extensions"})
+        key = ident(e["id"])
+        reject(isinstance(e["extensions"],dict) and isinstance(e["properties"],dict))
+        for k in ("x","y","width","height","rotation"): scalar(e[k],0,0)
+        if i == 0:
+            reject(key=="scene" and e["kind"]=="scene3D")
+            root = e["properties"]
+            number(root.get("version"),1,1)
+            reject(root.get("unit")=="conceptual" and root.get("axes")=="RH_Y_UP")
+            reject(isinstance(root.get("metadata"),dict))
+            continue
+        reject(key!="scene" and key not in nodes and e["kind"]=="node3D")
+        n = e["properties"].get("node")
+        reject(isinstance(n,dict) and n.get("id")==key)
+        kind = ident(n.get("kind"))
+        reject(kind in {"box","wall","opening","cylinder","plane","path","arrow","measurement",
+                        "mesh","label","group","extrusion"})
+        nodes[key] = n
+        vector(n.get("position"))
+        reject(min(vector(n.get("size"))) > 0)
+        reject(all(0 < x <= 10 for x in vector(n.get("scale"))))
+        reject(abs(sum(x*x for x in vector(n.get("rotation"),4))-1) < .0001)
+        scalar(n.get("opacity"),0,1)
+        reject(type(n.get("visible")) is bool and re.fullmatch("#[0-9a-fA-F]{6}",ident(n.get("color"))))
+        if "label" in n: text(n["label"],2048,True)
+        if "parentID" in n: ident(n["parentID"])
+        if "assetHash" in n: reject(SHA256.fullmatch(ident(n["assetHash"])))
+        points = sequence(n.get("points"),20000)
+        count += len(points)
+        reject(count <= 20000)
+        for point in points: vector(point)
+        indices = sequence(n.get("indices"),60000)
+        index_count += len(indices)
+        reject(index_count <= 120000)
+        reject(len(indices)%3==0 and all(type(j) is int and 0<=j<len(points) for j in indices))
+        if kind=="mesh": reject(indices)
+        if kind=="extrusion": reject(3<=len(points)<=256 and all(p[1]==0 for p in points))
+        if kind in ("path","arrow","measurement"): reject(len(points)>=2)
+    for key,n in nodes.items():
+        seen = {key}
+        while "parentID" in n:
+            parent = n["parentID"]
+            reject(parent in nodes and parent not in seen and len(seen)<12)
+            seen.add(parent)
+            n = nodes[parent]
+
+    def unique(entries,limit):
+        ids = set()
+        for entry in sequence(entries,limit):
+            reject(isinstance(entry,dict))
+            key = ident(entry.get("id"))
+            reject(key not in ids)
+            ids.add(key)
+            yield entry
+
+    bindings = set()
+    for p in unique(root.get("parameters"),256):
+        node = nodes.get(ident(p.get("nodeID")))
+        field = ident(p.get("field"))
+        reject(node and (p["nodeID"],field) not in bindings)
+        bindings.add((p["nodeID"],field))
+        ident(p.get("unit"))
+        for k in ("min","value","max"): value(field,p.get(k))
+        reject(p["min"]<=p["value"]<=p["max"])
+        current = node[field] if field not in fields else node[fields[field][0]][fields[field][1]]
+        reject(p["value"]==current)
+    tracks = [root.get("timeline")]
+    for v in unique(root.get("variants"),32):
+        text(v.get("title"),2048)
+        tracks.append(v.get("changes"))
+    total = 0
+    for track in tracks:
+        keys = set()
+        for f in unique(track,4096):
+            total += 1
+            key = (ident(f.get("nodeID")),ident(f.get("field")),scalar(f.get("time"),0,86400))
+            reject(total<=4096 and key[0] in nodes and key not in keys)
+            keys.add(key)
+            value(key[1],f.get("value"))
+
 
 def exact_keys(obj, required, optional=()):
     reject(isinstance(obj, dict))
@@ -812,6 +954,198 @@ class Store:
             self._event(db,room_id,"note",note_id,m["identity"])
             return dict(db.execute("SELECT * FROM m_notes WHERE id=?",(note_id,)).fetchone())
 
+    def _board(self,db,room,bid):
+        row=db.execute("SELECT snapshot FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+        reject(row is not None,404,"board_not_found")
+        return json.loads(row[0])
+
+    def _board_editor(self,m,r):
+        return not r["ended"] and (m["role"]=="host" or m["identity"]==r["presenter"])
+
+    def board_list(self,token,room):
+        with self.db() as db:
+            self._auth(db,token,room,ended=True)
+            result = {"boardIDs":[],"sceneIDs":[]}
+            for bid,kind in db.execute(
+                    "SELECT board,json_extract(snapshot,'$.elements[0].kind') FROM m_boards WHERE room=? ORDER BY rowid",(room,)):
+                result["sceneIDs" if kind=="scene3D" else "boardIDs"].append(bid)
+            return result
+
+    def board_read(self,token,room,bid):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room,ended=True)
+            return {"document":self._board(db,room,bid),"canEdit":self._board_editor(m,r)}
+
+    def board_delta(self,token,room,bid,after):
+        with self.db() as db:
+            db.execute("BEGIN")
+            m,r,_=self._auth(db,token,room,ended=True)
+            current=self._board(db,room,bid)["revision"]
+            number(after,0,current)
+            rows=db.execute("""SELECT revision,actor,created,payload FROM m_board_ops
+                WHERE room=? AND board=? AND revision>? ORDER BY revision LIMIT 32""",(room,bid,after))
+            changes=[]
+            size=0
+            for row in rows:
+                size+=len(row["payload"].encode())
+                if changes and size>1048576:break
+                changes.append({"revision":row["revision"],"authorID":row["actor"],
+                                "createdAt":row["created"]*1000,"operation":json.loads(row["payload"])})
+            return {"changes":changes,"revision":current,"canEdit":self._board_editor(m,r)}
+
+    def board_share(self,token,room,bid,body):
+        exact_keys(body,{"document"})
+        doc=body["document"]
+        exact_keys(doc,{"schemaVersion","id","accountID","workspaceID","ownerID","revision","elements","extensions"})
+        reject(re.fullmatch(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}",bid))
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(m["role"]=="host",403,"host_required")
+            reject(doc["accountID"]==doc["ownerID"]==m["identity"] and doc["workspaceID"]==room,
+                   403,"board_scope")
+            reject(doc["id"]==bid and doc["extensions"]=={})
+            if doc["elements"] != []:
+                validate_scene(doc)
+            number(doc["schemaVersion"],1,1);number(doc["revision"],0,0)
+            old=db.execute("SELECT snapshot FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+            if old:
+                previous = json.loads(old[0])
+                reject(is_scene(previous)==is_scene(doc),409,"board_conflict")
+                if is_scene(doc):
+                    reject(previous==doc,409,"board_conflict")
+            if not old:
+                reject(db.execute("SELECT count(*) FROM m_boards WHERE room=?",(room,)).fetchone()[0]<64,
+                       413,"board_limit")
+                db.execute("INSERT INTO m_boards VALUES(?,?,?)",(room,bid,compact(doc)))
+                self._event(db,room,"board",bid,m["identity"])
+            return {"document":self._board(db,room,bid),"canEdit":True}
+
+    def _board_file(self,db,room,bid,digest):
+        reject(isinstance(digest,str) and SHA256.fullmatch(digest))
+        row=db.execute("""SELECT u.* FROM m_board_assets a JOIN m_uploads u ON
+            a.upload=u.id AND a.room=u.room AND a.digest=u.sha256 WHERE a.room=? AND a.board=?
+            AND a.digest=? AND u.state='complete' AND u.expires>?""",(room,bid,digest,self.clock())).fetchone()
+        reject(row is not None,404,"asset_not_found")
+        return row
+
+    def board_asset(self,token,room,bid,digest,body=None):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room,ended=body is None)
+            self._board(db,room,bid)
+            if body is None:
+                row=self._board_file(db,room,bid,digest)
+                data=self._file_path(row["id"]).read_bytes()
+                reject(hashlib.sha256(data).hexdigest()==digest,409,"content_hash_mismatch")
+                return {"hash":digest,"mimeType":row["mime"],"data":base64.b64encode(data).decode()}
+            reject(self._board_editor(m,r),403,"board_read_only")
+        exact_keys(body,{"hash","mimeType","data"})
+        reject(body["hash"]==digest and isinstance(body["data"],str))
+        try:data=base64.b64decode(body["data"],validate=True)
+        except ValueError:raise APIError(400,"invalid_asset") from None
+        reject(len(data)<=MAX_CHUNK,413,"asset_too_large")
+        reject(hashlib.sha256(data).hexdigest()==digest,409,"content_hash_mismatch")
+        mime=body["mimeType"]
+        reject((mime=="image/png" and data.startswith(b"\x89PNG\r\n\x1a\n")) or
+               (mime=="image/jpeg" and data.startswith(b"\xff\xd8\xff")))
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            try:
+                self._board_file(db,room,bid,digest)
+                return {"hash":digest}
+            except APIError as error:
+                if error.code!="asset_not_found":raise
+        upload=self.create_upload(token,room,{"clientID":str(uuid.uuid4()),"filename":digest,
+            "size":len(data),"mimeType":mime,"sha256":digest,"expiresIn":86400,
+            "rights":{"canShare":True,"canCopy":False,"license":"room-board"}})
+        uid=upload["id"]
+        self.upload_chunk(token,room,uid,{"offset":0,"bytesBase64":body["data"]})
+        self.complete_upload(token,room,uid)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            db.execute("INSERT OR REPLACE INTO m_board_assets VALUES(?,?,?,?)",(room,bid,digest,uid))
+        return {"hash":digest}
+
+    def _board_element(self,db,room,bid,e):
+        reject(isinstance(e,dict) and {"id","kind","x","y","width","height","rotation","properties","extensions"}<=set(e))
+        ident(e["id"]);ident(e["kind"])
+        reject(e["kind"] in {"rectangle","ellipse","diamond","line","arrow","text","image","stroke"})
+        for key in ("x","y","width","height","rotation"):
+            v=e[key]
+            reject(type(v) in (float,int) and -1000<=v<=1000)
+        reject(e["width"]>=0 and e["height"]>=0)
+        p=e["properties"]
+        reject(isinstance(p,dict) and isinstance(e["extensions"],dict))
+        if e["kind"]=="image":self._board_file(db,room,bid,p.get("assetHash"))
+        if e["kind"]=="text":text(p.get("text"),65536,True)
+        if "link" in p:
+            link=text(p["link"],2048)
+            reject(link.startswith("https://") and not any(c.isspace() for c in link))
+        if e["kind"]=="stroke" or "points" in p:
+            points=p.get("points")
+            reject(isinstance(points,list) and 0<len(points)<=20000)
+            for xyz in points:
+                reject(isinstance(xyz,list) and len(xyz)==3)
+                reject(all(type(v) in (int,float) and -1000<=v<=1000 for v in xyz))
+                fraction(xyz[2])
+
+    def board_commit(self,token,room,bid,op):
+        exact_keys(op,{"operationID","boardID","expectedRevision","upsert","remove"})
+        oid=ident(op["operationID"])
+        try:reject(str(uuid.UUID(oid))==oid.lower())
+        except ValueError:raise APIError(400,"invalid_operation") from None
+        reject(op["boardID"]==bid)
+        number(op["expectedRevision"],0,9007199254740990)
+        reject(isinstance(op["upsert"],list) and isinstance(op["remove"],list))
+        reject(0<len(op["upsert"])+len(op["remove"])<=1024)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            doc=self._board(db,room,bid)
+            old=db.execute("SELECT * FROM m_board_ops WHERE room=? AND board=? AND op=?",(room,bid,oid)).fetchone()
+            if old:
+                reject(old["actor"]==m["identity"] and payload_hash(json.loads(old["payload"]))==payload_hash(op),
+                       409,"idempotency_conflict")
+                return {"operationID":oid,"revision":old["revision"]}
+            reject(doc["revision"]==op["expectedRevision"],409,"board_conflict")
+            scene = is_scene(doc)
+            items={e["id"]:e for e in doc["elements"]}
+            seen=set()
+            for key in op["remove"]:
+                ident(key);reject(key in items)
+                del items[key];seen.add(key)
+            for e in op["upsert"]:
+                if scene:
+                    reject(isinstance(e,dict) and isinstance(e.get("extensions"),dict))
+                    ident(e.get("id"))
+                    if e["id"]=="scene":
+                        reject(isinstance(e.get("properties"),dict) and
+                               e["properties"].get("metadata")==items["scene"]["properties"]["metadata"])
+                else:
+                    self._board_element(db,room,bid,e)
+                key=e["id"]
+                reject(key not in seen);seen.add(key)
+                if key in items:
+                    current=items[key]
+                    reject(e["kind"]==current["kind"] and current["extensions"].keys()<=e["extensions"].keys())
+                    for field in current.keys()-{"properties","extensions","x","y","width","height","rotation"}:
+                        reject(e.get(field)==current[field])
+                items[key]=e
+            doc["revision"]+=1
+            doc["elements"]=list(items.values())
+            if scene: validate_scene(doc)
+            snapshot=compact(doc);payload=compact(op)
+            reject(len(items)<=10000 and len(snapshot.encode())<=8388608,413,"board_too_large")
+            used=db.execute("SELECT coalesce(sum(length(cast(payload AS blob))),0) FROM m_board_ops WHERE room=?",
+                            (room,)).fetchone()[0]
+            reject(used+len(payload.encode())<=self.max_room,413,"board_log_limit")
+            db.execute("UPDATE m_boards SET snapshot=? WHERE room=? AND board=?",(snapshot,room,bid))
+            db.execute("INSERT INTO m_board_ops VALUES(?,?,?,?,?,?,?)",
+                       (room,bid,oid,m["identity"],doc["revision"],self.clock(),payload))
+            self._event(db,room,"board",bid,m["identity"])
+            return {"operationID":oid,"revision":doc["revision"]}
+
     def cleanup(self):
         with self.transaction() as db:
             now=self.clock()
@@ -825,7 +1159,7 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
                 db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
             return {"removedFiles":len(rows)}
