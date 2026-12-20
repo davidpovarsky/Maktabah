@@ -269,6 +269,25 @@ import OtzariaUIRouting
         XCTAssertEqual(general, [root, component, inspector], "The general entity surface remains unchanged")
     }
 
+    func testCachedReaderWindowWaitsForOwnerAndCannotSubstituteAnotherRoot() async throws {
+        let root = NativeIntentService.Destination(backend: .otzaria, destination: UIDestinationID(rawValue: "native.library")!,
+            title: "Library", sceneID: UIStableID(rawValue: "scene.A")!)
+        let other = NativeIntentService.Destination(backend: .otzaria, destination: root.destination,
+            title: "Library", sceneID: UIStableID(rawValue: "scene.B")!)
+        let service = NativeIntentService(discover: { [] }, resolveReaderWindows: { [other] },
+            restoreReaderWindows: { selected in
+                await Task.yield()
+                if selected.contains(root.id) { return [other, root] }
+                return [other]
+            }, navigate: { _ in XCTFail("Metadata cannot dispatch"); return .requiresForeground })
+        let visible = try await service.readerWindows()
+        XCTAssertEqual(visible, [other])
+        let restored = try await service.readerWindows(identifiers: [root.id])
+        XCTAssertEqual(restored, [root])
+        let missing = try await service.readerWindows(identifiers: ["otzaria:gone:native.library"])
+        XCTAssertTrue(missing.isEmpty)
+    }
+
     func testReaderWindowsPreserveExistingInitializerFallback() async throws {
         let root = NativeIntentService.Destination(backend: .sefaria, destination: UIDestinationID(rawValue: "native.library")!,
             title: "Library", sceneID: UIStableID(rawValue: "scene.A")!)

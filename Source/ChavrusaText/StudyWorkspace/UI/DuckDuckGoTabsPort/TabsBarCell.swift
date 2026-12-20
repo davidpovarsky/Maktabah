@@ -31,7 +31,7 @@ class TabsBarCell: UICollectionViewCell {
         static let titleStackSpacing: CGFloat = 4
         static let titleLeadingInset: CGFloat = 12
         static let titleTrailingInset: CGFloat = 8
-        static let titleCloseButtonTrailingOffset: CGFloat = 32
+        static let titleCloseButtonGap: CGFloat = 4
         static let separatorInset: CGFloat = 16
         static let separatorWidth: CGFloat = 1
         static let labelFontSize: CGFloat = 15
@@ -154,7 +154,9 @@ class TabsBarCell: UICollectionViewCell {
 
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: Constants.labelFontSize, weight: .semibold)
-        label.lineBreakMode = .byCharWrapping
+        label.lineBreakMode = .byTruncatingTail
+        label.clipsToBounds = true
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.accessibilityTraits = [.button, .staticText]
 
         titleStackView.translatesAutoresizingMaskIntoConstraints = false
@@ -187,8 +189,8 @@ class TabsBarCell: UICollectionViewCell {
                                                                             constant: Constants.titleTrailingInset)
         titleTrailingConstraint.priority = UILayoutPriority(999)
 
-        labelRemoveButtonConstraint = removeButton.trailingAnchor.constraint(equalTo: titleStackView.trailingAnchor,
-                                                                             constant: Constants.titleCloseButtonTrailingOffset)
+        labelRemoveButtonConstraint = removeButton.leadingAnchor.constraint(equalTo: titleStackView.trailingAnchor,
+                                                                            constant: Constants.titleCloseButtonGap)
         labelRemoveButtonConstraint?.isActive = false
 
         NSLayoutConstraint.activate([

@@ -27,14 +27,18 @@ public final class NativeIntentService {
     public typealias Open = @MainActor @Sendable (Destination) async throws -> UISceneAcknowledgement
     private let discover: Discover
     private let resolveEntities: Discover
+    public typealias RestoreReaderWindows = @MainActor @Sendable (Set<String>) async throws -> [Destination]
+    private let restoreReaderWindows: RestoreReaderWindows?
     private let resolveReaderWindows: Discover
     private let awaitForeground: AwaitForeground?
     private let navigate: Open
     public init(discover: @escaping Discover, resolveEntities: Discover? = nil,
                 resolveReaderWindows: Discover? = nil,
+                restoreReaderWindows: RestoreReaderWindows? = nil,
                 awaitForeground: AwaitForeground? = nil, navigate: @escaping Open) {
         self.discover = discover
         self.resolveEntities = resolveEntities ?? discover
+        self.restoreReaderWindows = restoreReaderWindows
         self.resolveReaderWindows = resolveReaderWindows ?? resolveEntities ?? discover
         self.awaitForeground = awaitForeground
         self.navigate = navigate
@@ -58,7 +62,15 @@ public final class NativeIntentService {
         try Task.checkCancellation()
         if let identifiers, identifiers.count > 64 { throw UIRouteError(.failed, "too_many_intent_entities") }
         guard query == nil || query!.utf8.count <= 512 else { throw UIRouteError(.failed, "intent_query_too_large") }
-        let values = try await resolveReaderWindows()
+        let values: [Destination]
+        if let identifiers, !identifiers.isEmpty, let restoreReaderWindows {
+            guard identifiers.allSatisfy({ $0.utf8.count <= 512 }) else {
+                throw UIRouteError(.failed, "invalid_intent_entity")
+            }
+            values = try await restoreReaderWindows(Set(identifiers))
+        } else {
+            values = try await resolveReaderWindows()
+        }
         try Task.checkCancellation()
         return try filter(values, identifiers: identifiers, matching: query).filter {
             $0.destination.rawValue == "native.library" && $0.component == nil

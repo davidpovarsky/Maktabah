@@ -20,7 +20,12 @@ public struct NativeDestinationEntityQuery: EntityStringQuery {
     @Dependency private var service: NativeIntentService
     public init() {}
     public func entities(for identifiers: [String]) async throws -> [NativeDestinationEntity] {
-        try await service.destinations(identifiers: identifiers).map { .init(id: $0.id, title: $0.title) }
+        // The system may re-resolve a cached Window through the entity's
+        // default query before it calls the action-specific parameter query.
+        if !identifiers.isEmpty, identifiers.allSatisfy({ $0.hasSuffix(":native.library") }) {
+            return try await service.readerWindows(identifiers: identifiers).map { .init(id: $0.id, title: $0.title) }
+        }
+        return try await service.destinations(identifiers: identifiers).map { .init(id: $0.id, title: $0.title) }
     }
     public func entities(matching string: String) async throws -> [NativeDestinationEntity] {
         try await service.destinations(matching: string).map { .init(id: $0.id, title: $0.title) }

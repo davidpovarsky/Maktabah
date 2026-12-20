@@ -121,6 +121,7 @@ final class TabsBarView: UIView {
 final class TabsBarCollectionViewLayout: UICollectionViewFlowLayout {
 
     var currentIndex: (() -> Int?)?
+    var scrollWithoutFolding = false
     var currentTabDragOffset: CGFloat = 0 {
         didSet {
             if currentTabDragOffset != oldValue { invalidateLayout() }
@@ -132,6 +133,7 @@ final class TabsBarCollectionViewLayout: UICollectionViewFlowLayout {
     }
 
     override func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
+        if scrollWithoutFolding { return super.layoutAttributesForElements(in: rect) }
         // The outgoing tab remains exposed until its neighbor finishes folding over it.
         let expandedRect = rect.insetBy(dx: -itemSize.width / 2, dy: 0)
         guard let originalAttributes = super.layoutAttributesForElements(in: expandedRect) else { return nil }
@@ -169,6 +171,7 @@ final class TabsBarCollectionViewLayout: UICollectionViewFlowLayout {
         guard let attributes = super.layoutAttributesForItem(at: indexPath)?.copy() as? UICollectionViewLayoutAttributes else {
             return super.layoutAttributesForItem(at: indexPath)
         }
+        if scrollWithoutFolding { return attributes }
         let leading = collectionView.bounds.minX + collectionView.adjustedContentInset.left
         let trailing = max(leading, collectionView.bounds.maxX - collectionView.adjustedContentInset.right - attributes.frame.width)
         let current = currentIndex?()

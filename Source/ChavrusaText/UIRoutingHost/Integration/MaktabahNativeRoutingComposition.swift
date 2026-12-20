@@ -3991,6 +3991,10 @@ extension MaktabahNativeRoutingComposition {
         }
         // Use R's ORIGINAL bounded-section/focus resolver, then the existing
         // public binder and Core reader.open with the original retained owner.
+        // Loading a cold first page and observing its exact focus both belong
+        // to ONE execution. Give the original binder a bounded visibility
+        // budget within the Core schema. Never reissue on a late receipt.
+        let end = deadline(nanoseconds: 25_000_000_000)
         let native = try ActionAppIdentityBridge.appLocator(request.locator)
         let resolved = ReaderDestinationResolver.resolve(locator: native)
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
@@ -3999,7 +4003,7 @@ extension MaktabahNativeRoutingComposition {
         let intent = PublicNavigationSpecV2(destination: UIDestinationID(rawValue: "native.reader")!,
             backend: window.backend, content: content, presentation: request.newTab ? .newTab : .currentTab)
         return try await open(public: intent, sceneID: window.sceneID, managerID: entry.managerID,
-            expectedSnapshot: request.expectedSnapshot, origin: .appIntent, until: deadline())
+            expectedSnapshot: request.expectedSnapshot, origin: .appIntent, until: end)
     }
     private func openReaderCommentaryDraftIntent(_ request: NativeReaderIntentService.OpenRequest,
         sceneID: UIStableID, entry: Registration) async throws -> UISceneAcknowledgement {
@@ -4248,6 +4252,22 @@ extension MaktabahNativeRoutingComposition {
         }, resolveReaderWindows: { [self] in
             do { return try intentRootEntities() }
             catch { logIntentFailure(error, stage: "reader_windows"); throw error }
+        }, restoreReaderWindows: { [self] requested in
+            // A foreground shortcut can resolve cached parameters before
+            // SwiftUI publishes its scene. Wait only for matching, mounted
+            // roots. Discovery cannot create, select or authorize a window.
+            let clock = SystemActionClock()
+            let end = deadline()
+            repeat {
+                try Task.checkCancellation()
+                if scenes.values.contains(where: { $0.session.mounted }) {
+                    let roots = try intentRootEntities()
+                    if requested.isSubset(of: Set(roots.map(\.id))) || clock.now() >= end { return roots }
+                } else if clock.now() >= end {
+                    return []
+                }
+                try await Task.sleep(for: .milliseconds(50))
+            } while true
         }, awaitForeground: { [self] in
             do { try await awaitIntentForeground($0) }
             catch { logIntentFailure(error, stage: "foreground"); throw error }
@@ -4457,8 +4477,10 @@ extension MaktabahNativeRoutingComposition {
                      ready: entry.session.foreground && entry.session.mounted
                         && entry.session.isPresentationReady(for: descriptor.id), allowed: true)
     }
-    private func deadline() -> UInt64 {
-        let (value, overflow) = SystemActionClock().now().addingReportingOverflow(5_000_000_000)
+    private func deadline() -> UInt64 { deadline(nanoseconds: 5_000_000_000) }
+
+    private func deadline(nanoseconds: UInt64) -> UInt64 {
+        let (value, overflow) = SystemActionClock().now().addingReportingOverflow(nanoseconds)
         return overflow ? UInt64.max : value
     }
     private func record(_ result: UISceneAcknowledgement) {

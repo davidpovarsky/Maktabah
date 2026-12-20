@@ -272,10 +272,19 @@ class TabsBarViewController: UIViewController {
         let leadingContentInset = collectionView.contentInset.left
         let availableStripWidth = max(0, stripWidth - leadingContentInset)
 
+        // In a narrow document workspace the accordion would place an
+        // adjacent title under the active tab's close control. Keep cells
+        // disjoint and scroll the original collection view horizontally.
+        let compactDocuments = !showsToolbarButtons && availableStripWidth < 480
+        if let flow = collectionView.collectionViewLayout as? TabsBarCollectionViewLayout,
+           flow.scrollWithoutFolding != compactDocuments {
+            flow.scrollWithoutFolding = compactDocuments
+            flow.invalidateLayout()
+        }
         let layout = TabsBarLayout(
             stripWidth: availableStripWidth,
             tabsCount: tabsCount,
-            minItemWidth: Constants.minItemWidth,
+            minItemWidth: compactDocuments ? min(156, availableStripWidth) : Constants.minItemWidth,
             maxItemWidth: maxItemWidth(forStripWidth: availableStripWidth),
             buttonWidth: showsToolbarButtons ? Constants.buttonWidth : 0,
             buttonGap: showsToolbarButtons ? Constants.addTabButtonGap : 0
