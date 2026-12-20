@@ -79,7 +79,7 @@ def authorize(store, value):
     now = store.clock()
     with store.db() as db:
         active = db.execute("""
-            SELECT g.session_hash,g.role FROM m_pnm_grants g JOIN m_sessions s ON g.session_hash=s.hash
+            SELECT g.session_hash,g.role,s.room,s.identity FROM m_pnm_grants g JOIN m_sessions s ON g.session_hash=s.hash
             JOIN m_members m ON m.identity=s.identity AND m.room=s.room
             JOIN m_rooms r ON r.id=s.room
             WHERE g.hash=? AND g.expires>? AND s.expires>? AND r.expires>?
@@ -118,6 +118,7 @@ def channel(handler, store):
     else:
         port, path = 7880, handler.path.removeprefix("/internal/media")
         reject(urlsplit(path).path in ("/rtc","/rtc/v1"), 404, "not_found")
+        check_runtime(store, media_credential(path, None), media=True, binding=grant)
     headers = [f"GET {path} HTTP/1.1", f"Host: 127.0.0.1:{port}",
                "Connection: Upgrade", "Upgrade: websocket", "Origin: "+origin]
     for key in ("Sec-WebSocket-Key","Sec-WebSocket-Version","Sec-WebSocket-Extensions","Sec-WebSocket-Protocol"):
@@ -145,3 +146,57 @@ def channel(handler, store):
                     peers[source].sendall(data)
         except OSError:
             return
+
+
+def check_runtime(store, value, *, media=False, binding=None):
+    """Admit a provider-signed credential only while the canonical room permits it."""
+    import jwt
+    settings = store.settings if media else store.settings.get("pnm")
+    reject(settings and store.settings["mode"] == "private-staging", 503, "runtime_disabled")
+    reject(isinstance(value, str) and len(value) <= 8192, 401, "session_required")
+    now = store.clock()
+    try:
+        claims = jwt.decode(value, settings["secret"], algorithms=["HS256"],
+                            issuer=settings["key"], options={
+                                "require": ["iss", "sub", "exp"], "verify_exp": False,
+                                "verify_nbf": False, "verify_iat": False})
+    except (jwt.InvalidTokenError, ValueError, TypeError, RecursionError):
+        raise APIError(403, "invalid_runtime_token") from None
+    reject(claims.get("iss") == settings["key"] and type(claims["exp"]) is int
+           and claims["exp"] > now and all(type(claims.get(field, 0)) is int
+           and claims.get(field, 0) <= now for field in ("iat","nbf")), 403, "invalid_runtime_token")
+    identity = claims["sub"]
+    if media:
+        video = claims.get("video")
+        reject(isinstance(video, dict) and video.get("roomJoin") is True, 403, "invalid_runtime_token")
+        room = video.get("room")
+        admin = video.get("roomAdmin", False)
+    else:
+        reject(claims.get("user_id") == identity, 403, "invalid_runtime_token")
+        room = claims.get("room_id")
+        admin = claims.get("is_admin", False)
+    reject(isinstance(room, str) and isinstance(identity, str) and isinstance(admin, bool),
+           403, "invalid_runtime_token")
+    if binding is not None:
+        reject((room, identity) == (binding["room"], binding["identity"]), 403, "room_forbidden")
+    with store.db() as db:
+        member = db.execute("""
+            SELECT m.role FROM m_members m JOIN m_rooms r ON r.id=m.room
+            JOIN m_sessions s ON s.room=m.room AND s.identity=m.identity
+            WHERE m.room=? AND m.identity=? AND s.expires>? AND r.expires>?
+              AND m.status='admitted' AND r.ended=0
+        """, (room, identity, now, now)).fetchone()
+        reject(member and (not admin or member["role"]=="host"), 403, "membership_revoked")
+
+
+def media_credential(uri, authorization):
+    from urllib.parse import parse_qs
+    reject(isinstance(uri, str) and len(uri) <= 16384, 403, "invalid_runtime_token")
+    parsed = urlsplit(uri)
+    query = parse_qs(parsed.query, keep_blank_values=True)
+    candidates = query.get("access_token", [])
+    if authorization:
+        reject(authorization.startswith("Bearer "), 403, "invalid_runtime_token")
+        candidates.append(authorization[7:])
+    reject(len(candidates)==1 and candidates[0], 403, "invalid_runtime_token")
+    return candidates[0]

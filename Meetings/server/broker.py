@@ -224,6 +224,15 @@ class Handler(authority.Handler):
         reject(all(len(v)==1 for v in query.values()))
         self.server.cleanup_if_due()
         method="GET" if self.command=="HEAD" else self.command
+        if path in {"/internal/pnm-api","/internal/rtc-check"} and method=="GET":
+            values=self.headers.get_all("Authorization",[])
+            reject(len(values)<=1,403,"invalid_runtime_token")
+            value=values[0] if values else None
+            media=path=="/internal/rtc-check"
+            if media:
+                value=pnm.media_credential(self.headers.get("X-RTC-URI"),value)
+            pnm.check_runtime(self.server.store,value,media=media)
+            return {"ok":True}
         if path=="/internal/pnm-check" and method=="GET":
             values=self.headers.get_all("Authorization",[])
             reject(len(values)==1,401,"session_required")
