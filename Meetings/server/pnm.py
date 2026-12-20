@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import http.client
 import json
+import time
 import re
 from urllib.parse import urlsplit
 
@@ -12,23 +13,29 @@ else:
     from store import APIError, compact, reject
 
 
-def request(config, operation, payload):
+def request(config, operation, payload, *, timeout=6):
     origin = urlsplit(config["origin"])
     reject(origin.scheme == "http" and origin.hostname == "127.0.0.1"
            and origin.port and not (origin.path or origin.username or origin.query or origin.fragment),
            503, "pnm_configuration")
     body = compact(payload).encode()
     signature = hmac.new(config["secret"].encode(), body, hashlib.sha256).hexdigest()
-    conn = http.client.HTTPConnection(origin.hostname, origin.port, timeout=6)
+    conn = http.client.HTTPConnection(origin.hostname, origin.port, timeout=timeout)
     try:
         conn.request("POST", "/auth/room/" + operation, body, {
             "Content-Type": "application/json", "API-KEY": config["key"],
             "HASH-SIGNATURE": signature})
         response = conn.getresponse()
+        if response.status in (502, 503, 504):
+            raise APIError(502, "pnm_transient")
         data = json.loads(response.read(262144))
         reject(response.status == 200 and isinstance(data, dict) and data.get("status") is True,
                502, "pnm_" + operation + "_failed")
         return data
+    except TimeoutError:
+        raise APIError(502, "pnm_timeout") from None
+    except (ConnectionError, http.client.IncompleteRead):
+        raise APIError(502, "pnm_transient") from None
     except (OSError, ValueError, http.client.HTTPException):
         raise APIError(502, "pnm_unavailable") from None
     finally:
@@ -55,8 +62,23 @@ def bootstrap(store, token, room):
         "sip_dial_in_features": {"is_allow": False}, "external_broadcasting_features": {"is_allow": False},
         "ingress_features": {"is_allow": False},
     }
-    request(config, "create", {"room_id": room, "metadata": {
-        "room_title": "iTorah", "room_features": features}})
+    # v2.5.7 models/room.go can wait 15s on its creation lock. The
+    # original create operation returns an existing session for the same ID.
+    # Reserve the remaining Next timeout (30s) for a single token request.
+    creation = {"room_id": room, "metadata": {
+        "room_title": "iTorah", "room_features": features}}
+    deadline = time.monotonic() + 20
+    try:
+        request(config, "create", creation, timeout=17)
+    except APIError as error:
+        if error.code not in ("pnm_timeout", "pnm_transient"):
+            raise
+        time.sleep(0.25)
+        reject(admitted() == member, 403, "membership_changed")
+        remaining = deadline - time.monotonic()
+        reject(remaining >= 1, 502, "pnm_timeout")
+        request(config, "create", creation, timeout=remaining)
+    reject(admitted() == member, 403, "membership_changed")
     user = {"user_id": member["identity"], "name": member["displayName"],
             "is_admin": member["role"] == "host"}
     value = request(config, "getJoinToken", {"room_id": room, "user_info": user}).get("token")

@@ -67,3 +67,31 @@ class RuntimeAdmission(Fixture):
         for path,h in [("/rtc",None),("/rtc?access_token=x","Bearer y"),
                        ("/rtc?access_token=x&access_token=y",None)]:
             self.denied("invalid_runtime_token",pnm.media_credential,path,h)
+
+    def test_transient_room_lock_recovers_without_duplicate_token(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        for code in ("pnm_timeout","pnm_transient"):
+            with patch.object(pnm,"request",side_effect=[
+                    pnm.APIError(502,code),{},{"token":"x"*200}]) as api:
+                pnm.bootstrap(self.store,self.ht,self.room)
+                self.assertEqual([c.args[1] for c in api.call_args_list],
+                                 ["create","create","getJoinToken"])
+                self.assertEqual(api.call_args_list[0].args,api.call_args_list[1].args)
+                self.assertGreater(api.call_args_list[0].kwargs["timeout"],15)
+
+    def test_no_retry_on_denial_or_ambiguous_token(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        for seq in ([pnm.APIError(502,"pnm_create_failed")],
+                    [{},pnm.APIError(502,"pnm_timeout")]):
+            with patch.object(pnm,"request",side_effect=seq) as api:
+                self.denied(seq[-1].code,pnm.bootstrap,self.store,self.ht,self.room)
+                self.assertEqual(api.call_count,len(seq))
+
+    def test_revoke_during_room_creation_never_mints(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        def revoke(*args,**kwargs):
+            self.store.member_action(self.ht,self.room,self.identity,"remove",{})
+            return {}
+        with patch.object(pnm,"request",side_effect=revoke) as api:
+            self.denied("session_expired",pnm.bootstrap,self.store,self.client["sessionToken"],self.room)
+            self.assertEqual(api.call_count,1)
