@@ -112,6 +112,57 @@ final class OtzariaReaderMeeting: ObservableObject {
         } catch { if generation == id { failed = true } }
     }
 
+    /// Share a validated native selection only against a live, room-visible share.
+    func presentSelection(_ witness: OtzariaReaderStudyViewWitness) async {
+        guard let grant, let study, !busy, connected else { return }
+        let id = generation
+        busy = true; failed = false
+        defer { if generation == id { busy = false } }
+        do {
+            let value = try await witness.revalidatedStudySnapshot()
+            let expected = try OtzariaStudyCommunicationAdapter.selectionAnchor(from:value)
+            let data = try await request("rooms/"+grant.roomID+"/shares",bearer:grant.sessionToken)
+            let sources = try JSONDecoder().decode(Shares.self,from:data)
+            guard generation == id, let share = sources.shares.first(where: {
+                $0.recipientIdentity == nil && $0.anchor.contentType == .text &&
+                $0.anchor.source == expected.source && $0.anchor.locationID == expected.locationID
+            }) else { throw StudySharingFailure.invalidShare }
+            try study.setSharingEnabled(true)
+            defer { try? study.setSharingEnabled(false) }
+            _ = try await witness.publishSelection(in:study,shareID:share.id) { anchor, roomID, shareID in
+                guard self.generation == id, self.connected, roomID == grant.roomID,
+                      shareID == share.id, anchor == expected else { throw StudySharingFailure.refused }
+            }
+        } catch { if generation == id { failed = true } }
+    }
+
+    /// An explicit return never follows future changes or creates a replacement tab.
+    func returnToPresenter(_ navigation: iOSNavigationManager) async {
+        guard let study, !busy, connected else { return }
+        let id = generation, startingTab = navigation.activeTabId
+        busy = true; failed = false
+        defer { if generation == id { busy = false } }
+        do {
+            try await study.refreshFromCanonicalState()
+            guard let target = study.state?.sharedAnchor, target.contentType == .text,
+                  target.contentEngineID == "otzaria.reader.v1" else { throw StudySharingFailure.invalidAnchor }
+            for tab in navigation.openTabs where target.bookID == "otz-book-v1:" + String(tab.book.id) {
+                guard let capture = try? await OtzariaReaderStudyCapture.capturePublishedContent(from:tab.viewModel),
+                      let snapshot = try? await capture.revalidatedSnapshot(),
+                      let local = try? OtzariaStudyCommunicationAdapter.anchor(from:.validatingDTO(snapshot)),
+                      local.source == target.source, local.locationID == target.locationID else { continue }
+                try Task.checkCancellation()
+                guard generation == id, navigation.activeTabId == startingTab,
+                      navigation.openTabs.contains(where: { $0.id == tab.id && $0.viewModel === tab.viewModel }),
+                      study.active, study.state?.sharedAnchor == target else { throw StudySharingFailure.refused }
+                study.setPrivateAnchor(local)
+                navigation.selectTab(id:tab.id)
+                return
+            }
+            throw StudySharingFailure.invalidShare
+        } catch { if generation == id { failed = true } }
+    }
+
     func leave() async {
         let previous = grant, transport = study
         generation = UUID(); busy = true; grant = nil; study = nil; invite = nil; connected = false
@@ -138,6 +189,8 @@ private final class OtzariaMeetingLookup: StudyContentEngineLookup {
 
 struct OtzariaMeetingReaderPanel: View {
     @ObservedObject var meeting: OtzariaReaderMeeting
+    @Environment(iOSNavigationManager.self) private var navigation
+    @Environment(\.dismiss) private var dismiss
     let reader: ReaderViewModel
     @State private var code = ""
     @State private var name = ""
@@ -148,6 +201,12 @@ struct OtzariaMeetingReaderPanel: View {
         Form {
             if meeting.connected {
                 CommunicationRoomPanel(session:meeting.session) { throw StudySharingFailure.refused }
+                Button(he ? "חזרה למציג" : "Return to presenter") {
+                    Task {
+                        await meeting.returnToPresenter(navigation)
+                        if !meeting.failed && meeting.connected { dismiss() }
+                    }
+                }.disabled(meeting.busy)
                 if let invite = meeting.invite { ShareLink(item:invite) }
                 Button(he ? "הצגת מקור קיים" : "Present room source") { Task { await meeting.present(reader) } }.disabled(meeting.busy)
             } else if meeting.busy { ProgressView() }

@@ -1551,6 +1551,16 @@ struct iOSIbarotTextView: UIViewRepresentable {
                         presenter: presenter, source: shareSource)
                 }
                 actions.insert(shareAction, at: 1)
+                #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+                if let meeting = originalParent.navigationManager?.readerMeeting, meeting.connected {
+                    let hebrew = Locale.current.language.languageCode?.identifier == "he"
+                    let publish = UIAction(title:hebrew ? "הצגת הבחירה בחברותא" : "Present selection in meeting",
+                                           image:UIImage(systemName:"person.2")) { [weak meeting] _ in
+                        Task { @MainActor in await meeting?.presentSelection(shareSource) }
+                    }
+                    actions.insert(publish,at:2)
+                }
+                #endif
             }
 
             let customMenu = UIMenu(
