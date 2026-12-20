@@ -1,8 +1,22 @@
 #if canImport(iTorahBoardApple) && (os(iOS) || os(macOS))
 import SwiftUI
 import CryptoKit
+@preconcurrency import LiveKit
 import iTorahBoardKit
 import iTorahBoardApple
+
+private final class BoardWake: NSObject, RoomDelegate, @unchecked Sendable {
+    static let topic = "itorah.board.refresh.v1"
+    let events = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+    func room(_ room: Room, participant: RemoteParticipant?, didReceiveData data: Data,
+              forTopic topic: String, encryptionType: EncryptionType) {
+        guard topic == Self.topic, participant != nil, data == Data([1]) else { return }
+        events.continuation.yield(())
+    }
+    func room(_ room: Room, didCompleteReconnectWithMode reconnectMode: ReconnectMode) {
+        events.continuation.yield(())
+    }
+}
 
 private struct BoardList: Decodable, Sendable { let boardIDs: [String] }
 private struct Snapshot: Decodable, Sendable { let document: BoardDocument; let canEdit: Bool }
@@ -23,6 +37,7 @@ struct MeetingBoardEntry: View {
     let api: MeetingChatAPIClient
     let roomID: String
     let identity: String
+    let room: Room?
     @State private var showing = false
     @Environment(\.locale) private var locale
     var body: some View {
@@ -32,7 +47,7 @@ struct MeetingBoardEntry: View {
         }
         .padding(8)
         .sheet(isPresented: $showing) {
-            MeetingBoardPanel(api: api, roomID: roomID, identity: identity)
+            MeetingBoardPanel(api: api, roomID: roomID, identity: identity, room: room)
         }
     }
 }
@@ -43,6 +58,7 @@ private struct MeetingBoardPanel: View {
     let api: MeetingChatAPIClient
     let roomID: String
     let identity: String
+    let room: Room?
     @State private var ids: [String] = []
     @State private var session: BoardPaperSession?
     @State private var isHost = false
@@ -110,7 +126,21 @@ private struct MeetingBoardPanel: View {
             }
         }
         .task {
-            while !Task.isCancelled {
+            let relay = BoardWake()
+            room?.add(delegate: relay)
+            let poll = Task {
+                while !Task.isCancelled {
+                    relay.events.continuation.yield(())
+                    try await Task.sleep(for: .seconds(3))
+                }
+            }
+            defer {
+                poll.cancel()
+                relay.events.continuation.finish()
+                room?.remove(delegate: relay)
+            }
+            for await _ in relay.events.stream {
+                guard !Task.isCancelled else { return }
                 if !saving {
                     do {
                         if let current = session {
@@ -124,7 +154,7 @@ private struct MeetingBoardPanel: View {
                         session = nil; pending = nil; ids = []; permitted = false; dismiss(); return
                     } catch { if !Task.isCancelled { failed = true } }
                 }
-                do { try await Task.sleep(for: .seconds(3)) } catch { return }
+                do { try await Task.sleep(for: .milliseconds(500)) } catch { return }
             }
         }
     }
@@ -136,11 +166,20 @@ private struct MeetingBoardPanel: View {
         do { try await action(); failed = false } catch { failed = true }
     }
 
+    private func announce() {
+        guard let room, room.connectionState == .connected else { return }
+        Task {
+            try? await room.localParticipant.publish(data: Data([1]),
+                options: DataPublishOptions(topic: BoardWake.topic, reliable: false))
+        }
+    }
+
     private func create() async throws {
         let doc = BoardDocument(id: UUID().uuidString.lowercased(),accountID: identity,
                                 workspaceID: roomID,ownerID: identity)
         let _: Snapshot = try await api.request(roomID: roomID, segments: ["boards",doc.id,"share"],
                                                 body: JSONEncoder().encode(Share(document: doc)), as: Snapshot.self)
+        announce()
         try await load(doc.id)
     }
 
@@ -232,6 +271,7 @@ private struct MeetingBoardPanel: View {
             ack = try await commit(op)
         }
         guard ack.operationID == op.operationID, ack.revision == op.expectedRevision + 1 else { throw BoardFailure.conflict }
+        announce()
         try await load(base.id)
     }
 }

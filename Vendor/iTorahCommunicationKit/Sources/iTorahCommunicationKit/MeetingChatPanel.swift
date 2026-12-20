@@ -235,7 +235,8 @@ public struct MeetingChatPanel: View {
             #if canImport(iTorahBoardApple) && (os(iOS) || os(macOS))
             if #available(iOS 27, macOS 27, *), controller.active, !terminal,
                let api = controller.boardClient {
-                MeetingBoardEntry(api: api, roomID: controller.roomID, identity: controller.identity)
+                MeetingBoardEntry(api: api, roomID: controller.roomID, identity: controller.identity,
+                                  room: controller.boardRoom)
             }
             #endif
             Divider()

@@ -4,7 +4,14 @@ import dynamic from 'next/dynamic';
 import {ApiError,request,roomPath,type Session} from '@itorah/web/api';
 import {rebase} from './rebase';
 import type {BoardAsset,BoardDocument,BoardOperation} from './board';
-import type {Room} from 'livekit-client';
+import {RoomEvent,type Room,type RemoteParticipant} from 'livekit-client';
+
+const revisionTopic='itorah.board.refresh.v1';
+function announce(room?:Room) {
+  // A wake-up only. No document, identity or revision is accepted over RTC.
+  void room?.localParticipant.publishData(new Uint8Array([1]),
+    {topic:revisionTopic,reliable:false}).catch(()=>{});
+}
 
 const Editor=dynamic(async()=>{
   Object.assign(window,{EXCALIDRAW_ASSET_PATH:'/board-assets/'});
@@ -72,14 +79,38 @@ export default function RoomBoard({session,dark,he,room,visible}:Props) {
   },[api,id,session.roomID,updateDirty]);
   useEffect(()=>{
     if(busy||!visible)return;
-    let active=true,timer:ReturnType<typeof setTimeout>;
+    let active=true,running=false,again=false,timer:ReturnType<typeof setTimeout>;
+    let last=0;
     async function tick() {
+      if(!active)return;
+      if(running){again=true;return;}
+      running=true;
+      last=performance.now();
       await refresh();
-      if(active)timer=setTimeout(tick,2500);
+      running=false;
+      if(active)timer=setTimeout(tick,again?Math.max(0,500-(performance.now()-last)):2500);
+      again=false;
     }
+    function wake(){
+      if(!active)return;
+      if(running){again=true;return;}
+      clearTimeout(timer);
+      timer=setTimeout(tick,Math.max(0,500-(performance.now()-last)));
+    }
+    function receive(data:Uint8Array,peer?:RemoteParticipant,_kind?:unknown,topic?:string) {
+      if(topic===revisionTopic&&data.length===1&&data[0]===1&&peer&&room?.remoteParticipants.has(peer.identity))wake();
+    }
+    room?.on(RoomEvent.DataReceived,receive);
+    room?.on(RoomEvent.Reconnected,wake);
+    window.addEventListener('online',wake);
     void tick();
-    return ()=>{active=false;clearTimeout(timer);sequence.current++;};
-  },[refresh,busy,visible]);
+    return ()=>{
+      active=false;clearTimeout(timer);sequence.current++;
+      room?.off(RoomEvent.DataReceived,receive);
+      room?.off(RoomEvent.Reconnected,wake);
+      window.removeEventListener('online',wake);
+    };
+  },[refresh,busy,visible,room]);
 
   async function create(){
     setBusy(true);
@@ -87,6 +118,7 @@ export default function RoomBoard({session,dark,he,room,visible}:Props) {
       const document:BoardDocument={schemaVersion:1,id:crypto.randomUUID(),accountID:session.identity,
         ownerID:session.identity,workspaceID:session.roomID,revision:0,elements:[],extensions:{}};
       await api('/'+document.id+'/share',{document});
+      announce(room);
       select(document.id);
     }catch{setFailed(true);}
     finally{setBusy(false);}
@@ -106,6 +138,7 @@ export default function RoomBoard({session,dark,he,room,visible}:Props) {
         return send();
       });
       if(ack.operationID!==op.operationID||ack.revision<=op.expectedRevision)throw Error('Invalid acknowledgment');
+      announce(room);
       await refresh(ack.revision);
     }finally{setBusy(false);}
   }

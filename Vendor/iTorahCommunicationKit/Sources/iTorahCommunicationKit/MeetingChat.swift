@@ -475,6 +475,7 @@ public final class MeetingChatController: ObservableObject {
     private let service: any MeetingChatService
     #if canImport(iTorahBoardKit)
     var boardClient: MeetingChatAPIClient? { service as? MeetingChatAPIClient }
+    var boardRoom: Room? { room }
     #endif
     private let drafts: any MeetingChatDraftStore
     private let room: Room?
