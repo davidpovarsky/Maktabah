@@ -1,9 +1,5 @@
 // Private isolated Chromium fixture only. Run in meet-pnm-private-dec20 with a disposable QA session.
-const { chromium } = require(
-    require("node:path").resolve(
-      "../meet-pnm-build6-dec20/Meetings/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright",
-    ),
-  ),
+const { chromium } = require("playwright"),
   fs = require("fs"),
   origin = "https://localhost:18496",
   dir = "../meet-pnm-private-dec20/",

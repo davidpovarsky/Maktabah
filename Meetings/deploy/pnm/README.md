@@ -49,7 +49,7 @@ Integration 1bba1bb8b249d6e73f582c603c8860c31eea5af9 includes reader b130beb503 
 To rerun the file scenario, use the private namespace owner and the existing disposable host fixture with Source B available. The test creates a synthetic text file and a persistent test chat message. Do not run against user data. From meet-pnm-private-dec20:
 
 ```sh
-./enter env PLAYWRIGHT_BROWSERS_PATH=/mnt/development/projects/qa-pnm-1220/browsers node ../meet-pnm-runtime-dec20/Meetings/deploy/pnm/chat-source-check.cjs
+./enter env NODE_PATH=/mnt/development/projects/qa-pnm-1220/libs PLAYWRIGHT_BROWSERS_PATH=/mnt/development/projects/qa-pnm-1220/browsers node ../meet-pnm-runtime-dec20/Meetings/deploy/pnm/chat-source-check.cjs
 ```
 
 The private PNM settings disable analytics and use only relative server paths for uploads and artifacts, with keep_forever false for uploads. Room creation disables recording, insights, SIP, external broadcasting and ingress. Browser traffic observation is bounded to this acceptance flow. It does not prove the behavior of optional integrations elsewhere.

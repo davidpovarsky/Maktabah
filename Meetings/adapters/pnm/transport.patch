@@ -33,7 +33,7 @@ index d24ddb9..d40a228 100644
  /**
   * Extract the plain parent room id from a breakout room's metadata
 diff --git a/src/components/landing/hooks/useMediaDevices.ts b/src/components/landing/hooks/useMediaDevices.ts
-index 02af5ae..96ec20d 100644
+index 02af5ae..0cfbf1d 100644
 --- a/src/components/landing/hooks/useMediaDevices.ts
 +++ b/src/components/landing/hooks/useMediaDevices.ts
 @@ -1,3 +1,5 @@
@@ -42,7 +42,7 @@ index 02af5ae..96ec20d 100644
  import { useCallback, useEffect, useState } from 'react';
  import {
    DeviceSessionStorageKeys,
-@@ -27,7 +29,27 @@ export const useMediaDevices = () => {
+@@ -27,7 +29,35 @@ export const useMediaDevices = () => {
 
    const enableMediaDevices = useCallback(
      async (kind: inputMediaDeviceKind = 'both', opts?: { quickEnable?: boolean }) => {
@@ -61,8 +61,16 @@ index 02af5ae..96ec20d 100644
 +          setSelectedVideoDevice('');
 +          sessionStorage.removeItem(DeviceSessionStorageKeys.VIDEO_DEVICE);
 +        }
++        const names = kind === 'audio' ? ['microphone'] : kind === 'video' ? ['camera'] : ['camera', 'microphone'];
 +        const denied =
-+          error instanceof Error && ['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(error.name);
++          (error instanceof Error && ['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(error.name)) ||
++          (await Promise.all(names.map(async (name) => {
++            try {
++              return (await navigator.permissions.query({ name: name as PermissionName })).state === 'denied';
++            } catch {
++              return false;
++            }
++          }))).some(Boolean);
 +        toast.error(i18n.t(denied ? 'landing.media-denied' : 'landing.media-unavailable'), {
 +          toastId: 'landing-media-error',
 +        });
