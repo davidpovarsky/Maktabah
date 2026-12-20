@@ -1,11 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {camera} from '../../apps/meetings/components/viz/camera';
+import {previewFile,roomCopy} from '../../apps/meetings/components/viz/import';
 import {decode,edit,project,type SceneNode} from '../../apps/meetings/components/viz/scene';
 import fixture from '../../apps/meetings/components/viz/mavoy.json';
 import type {BoardDocument} from '../../apps/meetings/components/board/board';
 
 const input=()=>structuredClone(fixture) as unknown as BoardDocument;
+test('host preview bounds input, rejects credential fields and re-scopes the copy',async()=>{
+  const doc=input();
+  const preview=await previewFile(new Blob([JSON.stringify(doc)]));
+  const copy=roomCopy(preview.elements,'other','class');
+  assert.notEqual(copy.id,doc.id);
+  assert.equal(copy.ownerID,'other');
+  assert.equal(copy.workspaceID,'class');
+  assert.deepEqual(copy.elements,doc.elements);
+  doc.elements[0].extensions.sessionToken='forbidden';
+  await assert.rejects(previewFile(new Blob([JSON.stringify(doc)])));
+  await assert.rejects(previewFile(new Blob([new Uint8Array(8388609)])));
+  await assert.rejects(previewFile(new Blob(['{}'])));
+});
 test('follow accepts only the selected scene and presenter with bounded camera state',()=>{
   const base={position:[1,2,3],target:[0,0,0],time:2,sceneID:fixture.id};
   const parse=(overrides:object,sender='teacher')=>camera(

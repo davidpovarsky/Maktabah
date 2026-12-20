@@ -9,6 +9,8 @@ Use the matching Meetings broker with scene validation and the separate sceneIDs
 
 ## Focused checks
 
+Hosts can import an 8 MiB or smaller canonical JSON scene. The preview stays in memory and uses the same Three renderer. Only the explicit share action submits the model. Sharing starts a new room document at revision zero, keeps the scene elements, and discards the source document's ownership and top-level extensions. Common credential keys cause rejection. Metadata, labels and element extensions are included in the copy, so only import data intended for the room. This is a new room copy, not a live link back to a personal document.
+
 Run with no real room credentials. Start Next on 127.0.0.1:4317 with VIZ_PROOF=1 and pnpm dev. The harness is development-only. Use a second terminal and set BOARD_FIXTURE to the absolute tests/server/board_browser_fixture.py path in the matching broker checkout if separate. Run the two projects sequentially because they use the same loopback port 4318. Set VIZ_RESULTS to retain PNG and JSON output outside test-results.
 
 ```sh
@@ -20,4 +22,4 @@ pnpm exec playwright test tests/viz --browser=webkit --workers=1
 
 Optional SCENE_NATIVE=1 requires the prebuilt SceneExchange in ~/codex-work/viz-8936/Modules/iTorah3DKit/.build/debug on scaleway-mac. The test forwards loopback 54319 to 4318 and sends the temporary presenter session through stdin. Keep traces disabled. The Swift helper updates the marker color. Both browsers must observe revision 3. This checks Swift transport, not a physical RealityKit participant or live media session.
 
-Preview timing includes share, fetch and lazy renderer startup on a development server. The ack interval includes snapshot refresh. Guest latency includes polling. FPS uses requestAnimationFrame callbacks over 850 ms, not GPU frame counters. JS heap is recorded where exposed. These are single-run diagnostics, not production benchmarks.
+Preview timing starts when the host shares the local preview and ends when the room renderer is visible. The ack interval includes snapshot refresh. Guest latency includes polling. FPS uses requestAnimationFrame callbacks over 850 ms, not GPU frame counters. JS heap is recorded where exposed. These are single-run diagnostics, not production benchmarks. The test checks the WebGL2 version, counts rendered model pixels, and verifies the Swift marker color on screen before saving screenshots. It also simulates a lost operation acknowledgment during a view switch.
