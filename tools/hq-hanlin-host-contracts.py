@@ -13,6 +13,7 @@ p.add_argument("--hanlin-sha", help="Exact SDK checkout revision; shared mode de
 mode = p.add_mutually_exclusive_group()
 mode.add_argument("--shared-torah", action="store_true", help="Use full original SDK products and run only the three new shared-Torah host tests")
 mode.add_argument("--current-reader", action="store_true", help="Qualify the two current reader methods with complete original SDK73ff nested packages, Kitfc4 and ActionCore40")
+mode.add_argument("--continuous-host", action="store_true", help="Exercise one authorized session beyond 256 calls on the pinned app SDK and ActionCore")
 p.add_argument("--scratch-path", type=Path, help="SwiftPM build directory; shared mode defaults to artifacts/swiftpm-shared-torah")
 p.add_argument("--timeout-seconds", type=int, help="Whole SwiftPM command deadline; 1200 shared / 240 legacy")
 p.add_argument("--artifacts-dir", type=Path, required=True)
@@ -33,11 +34,24 @@ shared_tests = sorted([
     "testSharedTorahDoesNotInferBookConsentOrAcceptForeignReference",
     "testSharedTorahRetirementJoinsOriginalLateReaderAndKeepsAdapterHistory",
 ])
-a.hanlin_sha = a.hanlin_sha or (reader_sdk_sha if a.current_reader else shared_sdk_sha if a.shared_torah else "e00498e33f106cc43be0476ffa2e09329c8ca300")
-complete_packages = a.shared_torah or a.current_reader
-if a.current_reader:
+if a.continuous_host:
+    # Reuse the existing complete nested products and strict checkout/XCTest
+    # verification while keeping the historical reader cohort pinned separately.
+    reader_sdk_sha = "284b54803ab9708526cb19afcd5b89f36b72b141"
+    reader_core_tree = "cd8ebe25141b577075ccb2e7174363daf616761f"
+    reader_tests = sorted([
+        "testContinuousAuthorizedHostReadsKeepReplayProtection",
+        "testContextRevocationDuringReadSuppressesResult",
+        "testExplicitCancellationReachesOriginalCoreTask",
+        "testMutationGuaranteeIsRejectedBeforeDispatch",
+        "testReplayDoesNotExecuteAgain",
+    ])
+nested = a.current_reader or a.continuous_host
+a.hanlin_sha = a.hanlin_sha or (reader_sdk_sha if nested else shared_sdk_sha if a.shared_torah else "e00498e33f106cc43be0476ffa2e09329c8ca300")
+complete_packages = a.shared_torah or nested
+if nested:
     assert a.hanlin_sha == reader_sdk_sha, "The current reader cohort requires its exact original SDK revision"
-    assert a.test_prefix is None, "The current reader cohort runs only its two exact reviewed methods"
+    assert a.test_prefix is None, "The current reader cohort runs only the exact reviewed methods"
     assert not os.environ.get("TORAH_INSPECTOR_KIT_PATH"), "The current reader cohort uses the original pinned remote Kit dependency"
     kit_sha = reader_kit_sha
 if a.shared_torah:
@@ -50,7 +64,7 @@ if a.test_prefix is not None:
     assert re.fullmatch(r"test[A-Za-z0-9_]+", a.test_prefix), "Invalid focused method prefix"
 repo = Path(__file__).resolve().parents[1]
 out = a.artifacts_dir.resolve(); out.mkdir(parents=True, exist_ok=True)
-build = out / ("package-current-reader" if a.current_reader else "package-shared-torah" if a.shared_torah else "package"); build.mkdir(exist_ok=True)
+build = out / ("package-current-reader" if nested else "package-shared-torah" if a.shared_torah else "package"); build.mkdir(exist_ok=True)
 inputs = {}
 watched = {}
 source_links = {}
@@ -125,11 +139,11 @@ def validate_current_reader_checkout():
         assert (sdk_repo / name).read_bytes() == original, "Use the complete original nested manifest: " + name
     core_path = "Source/Otzaria/Actions"
     original_core = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD:" + core_path + "/Sources/OtzariaActionCore"], text=True).strip()
-    assert original_core == reader_core_tree, "The current reader cohort requires the reviewed ActionCore40 tree"
+    assert original_core == reader_core_tree, "The nested cohort requires its exact ActionCore tree"
     assert not subprocess.check_output(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", core_path], text=True).strip(), "Original ActionCore package has tracked changes"
 
 if complete_packages:
-    if a.current_reader:
+    if nested:
         validate_current_reader_checkout()
     else:
         validate_sdk_checkout()
@@ -145,11 +159,11 @@ if complete_packages:
         "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
         "Packages/HanlinPlatform/Sources/HanlinChatCore",
     ]
-    if a.current_reader:
+    if nested:
         # Include every tracked file and actual directory member of the three
         # unchanged original packages; their manifests own the module graph.
         sdk_scope = reader_packages
-    if a.current_reader:
+    if nested:
         sdk_original_blobs = original_blob_inventory(sdk_repo, a.hanlin_sha, sdk_scope)
         sdk_names = list(sdk_original_blobs)
     else:
@@ -161,24 +175,24 @@ if complete_packages:
         path = sdk_repo / name
         assert path.is_file(), "Materialize the actual original SDK input: " + name
         watch(path, "HanlinSDK/" + name, a.hanlin_sha + ":" + name)
-        if a.current_reader:
+        if nested:
             inputs["HanlinSDK/" + name]["git_blob"] = require_original_blob(path, sdk_original_blobs[name])
     core = repo / "Source/Otzaria/Actions"
     core_inventory = file_inventory(core, ["Sources"])
-    if a.current_reader:
+    if nested:
         core_prefix = "Source/Otzaria/Actions/"
         core_original_blobs = {name[len(core_prefix):]: oid for name, oid in original_blob_inventory(
             repo, "HEAD", [core_prefix + "Package.swift", core_prefix + "Sources"]).items()}
         expected_core_inventory = sorted(name for name in core_original_blobs if name.startswith("Sources/"))
         assert core_inventory == expected_core_inventory, "Actual Core source inventory differs from the original Git tree"
     watch(core / "Package.swift", "OtzariaActionCore/Package.swift", "Source/Otzaria/Actions/Package.swift")
-    if a.current_reader:
+    if nested:
         inputs["OtzariaActionCore/Package.swift"]["git_blob"] = require_original_blob(core / "Package.swift", core_original_blobs["Package.swift"])
     for path in sorted((core / "Sources").rglob("*")):
         assert not (path.is_symlink() and path.is_dir()), "Core source directory symlink requires explicit provenance"
         if path.is_file():
             watch(path, "OtzariaActionCore/" + path.relative_to(core).as_posix(), str(path.relative_to(repo)))
-            if a.current_reader:
+            if nested:
                 relative = path.relative_to(core).as_posix()
                 inputs["OtzariaActionCore/" + relative]["git_blob"] = require_original_blob(path, core_original_blobs[relative])
     for name in ("OtzariaHanlinHostAdapter.swift", "OtzariaHanlinTorahInstallation.swift"):
@@ -222,7 +236,7 @@ let package = Package(
     swiftLanguageModes: [.v6]
 )
 """.replace("SDK_PATH", swift_path(sdk_repo)).replace("CORE_PATH", swift_path(core)).replace("KIT_SHA", kit_sha)
-    if a.current_reader:
+    if nested:
         original_dependency = '.package(name: "HanlinSDK", path: ' + swift_path(sdk_repo) + ')'
         nested_dependencies = ",\n        ".join(
             '.package(name: "' + Path(package).name + '", path: ' + swift_path(sdk_repo / package) + ')'
@@ -283,17 +297,17 @@ if a.test_prefix:
     expected_tests = [name for name in expected_tests if name.startswith(a.test_prefix)]
 if a.shared_torah:
     assert expected_tests == shared_tests, "The shared cohort must remain exactly the three reviewed declarations"
-if a.current_reader:
-    assert set(reader_tests).issubset(expected_tests), "The current reader cohort requires both original test declarations"
+if nested:
+    assert set(reader_tests).issubset(expected_tests), "The current reader cohort requires all selected test declarations"
     expected_tests = reader_tests
     watch(Path(__file__), "Harness/driver.py", "tools/hq-hanlin-host-contracts.py")
     watch(repo / "Scripts/CI/verify-faithful-xctest.py", "Harness/verify-faithful-xctest.py", "Original strict XCTest verifier")
 (out / "inputs.json").write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")
-scratch = (a.scratch_path or (out / "swiftpm-current-reader" if a.current_reader else out / "swiftpm-shared-torah" if a.shared_torah else repo / "build/hh")).resolve()
+scratch = (a.scratch_path or (out / "swiftpm-current-reader" if nested else out / "swiftpm-shared-torah" if a.shared_torah else repo / "build/hh")).resolve()
 command = ["swift", "test", "--scratch-path", str(scratch), "-j", "1", "-Xswiftc", "-strict-concurrency=complete"]
 if a.test_prefix:
     command.extend(["--filter", "OtzariaHanlinHostAdapterTests/" + a.test_prefix])
-if a.current_reader:
+if nested:
     command.extend(["--filter", "OtzariaHanlinHostAdapterTests/(" + "|".join(reader_tests) + ")$",
                     "--cache-path", str(out / "cache"), "--config-path", str(out / "configuration"),
                     "--security-path", str(out / "security")])
@@ -323,7 +337,7 @@ resolved_pins = []
 resolved_sha256 = None
 resolved_checkouts = []
 verification = None
-if a.current_reader:
+if nested:
     verifier_path = repo / "Scripts/CI/verify-faithful-xctest.py"
     spec = importlib.util.spec_from_file_location("hanlin_current_reader_xctest_verifier", verifier_path)
     verifier = importlib.util.module_from_spec(spec)
@@ -349,7 +363,7 @@ if complete_packages:
         if not path.is_symlink() or path.resolve() != source:
             changed_inputs.append("source-link:" + relative)
     try:
-        if a.current_reader:
+        if nested:
             validate_current_reader_checkout()
         else:
             validate_sdk_checkout()
@@ -364,7 +378,7 @@ if complete_packages:
     kit_pins = [pin for pin in resolved_pins if pin.get("identity", "").lower() == "torahinspectorkit"]
     if len(kit_pins) != 1 or kit_pins[0].get("state", {}).get("revision") != kit_sha:
         qualification_errors.append("TorahInspectorKit/exact-resolved-revision")
-    if a.current_reader:
+    if nested:
         # These are the real SwiftPM checkouts from this run, not just lock-file
         # declarations. An unrecognized checkout layout fails this cohort closed.
         checkout_root = scratch / "checkouts"
@@ -385,17 +399,21 @@ if complete_packages:
             resolved_checkouts.append(row)
 if r.returncode == 0 and (not expected_tests or passed_tests != expected_tests or changed_inputs or qualification_errors):
     r = subprocess.CompletedProcess(command, 1)
-report = dict(mode="current-reader-original-nested" if a.current_reader else "shared-torah-full-root" if a.shared_torah else "legacy-contracts", test_prefix=a.test_prefix, expected_tests=expected_tests, passed_tests=passed_tests, warnings=log_text.count("warning:"),
+report = dict(mode="current-reader-original-nested" if nested else "shared-torah-full-root" if a.shared_torah else "legacy-contracts", test_prefix=a.test_prefix, expected_tests=expected_tests, passed_tests=passed_tests, warnings=log_text.count("warning:"),
 status="PASS" if r.returncode == 0 else "FAIL", exit_code=r.returncode,
     hanlin_sha=a.hanlin_sha, adapter_sha256=inputs["Sources/OtzariaHanlinHostAdapter/OtzariaHanlinHostAdapter.swift"]["sha256"],
     inputs=len(inputs), changed_inputs=changed_inputs, qualification_errors=qualification_errors,
     resolved_pins=resolved_pins, resolved_sha256=resolved_sha256,
     timeout_seconds=a.timeout_seconds, inputs_unchanged=not changed_inputs if complete_packages else None,
-    inputs_scope="Complete unchanged original nested AgentSDK, Platform and TorahTools packages, original ActionCore40 package, actual host/test symlinks and generated product-only harness" if a.current_reader else "Actual SDK product source/resources, original Core package, actual host/test symlinks and generated harness" if a.shared_torah else "Legacy copied source",
-    command=command, boundary=("Complete original nested SDK73ff packages + original ActionCore40 + exact Kitfc4 + actual host/installation; only the original six-reader-ports and exact-risk/scope methods with explicit backend/authority fixtures. No original unified-root product ABI, model call, app, installed corpus, native UI or device acceptance." if a.current_reader else "Full original root HanlinSDK products + unchanged original ActionCore package + actual host/installation; original dispatcher and explicit backend/authority/native-receipt fixtures. Only three new shared-domain methods. No model call, app, installed corpus, native UI or device acceptance." if a.shared_torah else "Actual frozen SDK Contracts + complete original HostDispatcher + actual ActionCore + actual adapter; explicit backend/authority/native-receipt doubles. No AgentSession, app, provider, native UI or device acceptance."))
-if a.current_reader:
+    inputs_scope="Complete unchanged original nested AgentSDK, Platform and TorahTools packages, original ActionCore40 package, actual host/test symlinks and generated product-only harness" if nested else "Actual SDK product source/resources, original Core package, actual host/test symlinks and generated harness" if a.shared_torah else "Legacy copied source",
+    command=command, boundary=("Complete original nested SDK73ff packages + original ActionCore40 + exact Kitfc4 + actual host/installation; only the original six-reader-ports and exact-risk/scope methods with explicit backend/authority fixtures. No original unified-root product ABI, model call, app, installed corpus, native UI or device acceptance." if nested else "Full original root HanlinSDK products + unchanged original ActionCore package + actual host/installation; original dispatcher and explicit backend/authority/native-receipt fixtures. Only three new shared-domain methods. No model call, app, installed corpus, native UI or device acceptance." if a.shared_torah else "Actual frozen SDK Contracts + complete original HostDispatcher + actual ActionCore + actual adapter; explicit backend/authority/native-receipt doubles. No AgentSession, app, provider, native UI or device acceptance."))
+if nested:
     report.update(test_verification=verification, action_core_tree=reader_core_tree, kit_sha=kit_sha,
                   swift_process_exit_code=exit_code, resolved_checkouts=resolved_checkouts)
+if a.continuous_host:
+    report.update(mode="continuous-host-original-nested",
+                  inputs_scope="Pinned HanlinAgentSDK, HanlinPlatform, HanlinTorahTools, ActionCore, adapter and tests",
+                  boundary="Original adapter and ActionCore with fixture authority and backend. No external MCP or app runtime proof.")
 (out / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(report)); print((out / "swift-test.log").read_text(encoding="utf-8", errors="replace")[-14000:])
 raise SystemExit(r.returncode)

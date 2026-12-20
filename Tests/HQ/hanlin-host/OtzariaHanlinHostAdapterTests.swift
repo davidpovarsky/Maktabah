@@ -644,6 +644,26 @@ final class OtzariaHanlinHostAdapterTests: XCTestCase, @unchecked Sendable {
         catch let error as HanlinHostError { XCTAssertEqual(error, .unsupportedConditionalWrite) }
         let count = await fixture.reads; XCTAssertEqual(count, 0)
     }
+    func testContinuousAuthorizedHostReadsKeepReplayProtection() async throws {
+        let (fixture, adapter, session, catalog) = try await setup()
+        let first = try invocation(session, catalog)
+        for index in 0..<257 {
+            let call = try index == 0 ? first : invocation(session, catalog)
+            let result = try await adapter.execute(call) { _ in }
+            guard case .completed(let content) = result.result.outcome, case .text(let text) = content.first else {
+                return XCTFail("Missing canonical result at invocation \(index + 1)")
+            }
+            let core = try JSONDecoder().decode(ActionResult.self, from: Data(text.utf8))
+            XCTAssertEqual(core.status, .completed)
+            XCTAssertEqual(core.requestId, call.resultID)
+            XCTAssertEqual(core.action, "system.listBackends")
+        }
+        do { _ = try await adapter.execute(first) { _ in }; XCTFail("Old invocation replayed") }
+        catch let error as HanlinHostError { XCTAssertEqual(error, .duplicateInvocation) }
+        let reads = await fixture.reads
+        XCTAssertEqual(reads, 257)
+    }
+
     func testReplayDoesNotExecuteAgain() async throws {
         let (fixture, adapter, session, catalog) = try await setup()
         let call = try invocation(session, catalog)
