@@ -165,9 +165,7 @@ struct iOSReaderWorkspaceView: View {
 
     private var shouldPresentPanelInContent: Bool {
         if sidebarCoordinator != nil {
-            // The shared-sidebar Inspector overlays the existing Reader at
-            // every iPad width; it must never reserve a second host column.
-            return true
+            return detailColumnWidth < 430 + Self.minimumPanelWidth + 18
         }
         return useWideLayout && librarySidebarIsOpen && contentsIsOpen
     }
@@ -176,11 +174,9 @@ struct iOSReaderWorkspaceView: View {
         viewModel.readerInspectorVisible
     }
 
-    private var usesNativeStudySheet: Bool {
-        guard ChavrusaTextReaderUI.isEnabled else { return false }
-        if #available(iOS 27.0, *) { return MaktabahApp.isIpad }
-        return false
-    }
+    // The integrated iPad workspace uses the original docked Inspector,
+    // falling back to its floating panel only when the detail column is narrow.
+    private var usesNativeStudySheet: Bool { false }
 
     private var readerHeaderTitle: String {
         let title = book.book.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -441,25 +437,21 @@ struct iOSReaderWorkspaceView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reader-surface")
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                VStack(spacing: 1) {
-                    Text(readerHeaderTitle)
-                        .font(.headline)
-                        .lineLimit(1)
-                        .accessibilityIdentifier("reader-header-visible-title")
-                    if !readerHeaderSubtitle.isEmpty {
-                        Text(readerHeaderSubtitle)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .accessibilityIdentifier("reader-header-subtitle")
-                    }
-                }
-            }
-
             if !MaktabahApp.isIpad {
-                ToolbarItem(placement: .topBarTrailing) {
-                    OtzariaHanlinChatLaunchButton(identifier: "otzaria-hanlin-reader-launch")
+                ToolbarItem(placement: .principal) {
+                    VStack(spacing: 1) {
+                        Text(readerHeaderTitle)
+                            .font(.headline)
+                            .lineLimit(1)
+                            .accessibilityIdentifier("reader-header-visible-title")
+                        if !readerHeaderSubtitle.isEmpty {
+                            Text(readerHeaderSubtitle)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .accessibilityIdentifier("reader-header-subtitle")
+                        }
+                    }
                 }
             }
 

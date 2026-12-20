@@ -179,7 +179,6 @@ struct Exact9401ViewerToolbar: ViewModifier {
     let manager: iOSNavigationManager
     @State private var showsProfiles = false
     @State private var presentationViewID = UUID()
-    @State private var detailWidth: CGFloat = 0
     @Environment(\.locale) private var locale
     @Environment(\.exact9401Workspace) private var workspace
     @Environment(\.chavrusaReaderSidebar) private var sidebar
@@ -191,11 +190,6 @@ struct Exact9401ViewerToolbar: ViewModifier {
     }
 
     private var isPresented: Bool { sidebar?.librarySearchIsPresented == true }
-    private var compactSearchWidth: CGFloat {
-        // Keep the original native title/actions usable in narrow windows.
-        // The bridge measures the final proposed Button bounds, not this ideal.
-        detailWidth >= 700 ? min(240, detailWidth * 0.28) : 44
-    }
 
     func body(content: Content) -> some View {
         content
@@ -216,43 +210,12 @@ struct Exact9401ViewerToolbar: ViewModifier {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        guard workspace?.attached == true, let sidebar else { return }
-                        sidebar.dismissLibrarySearch()
-                        profilesBinding.wrappedValue = false
-                        sidebar.navigationChrome.reveal()
-                        sidebar.overview.request()
-                    } label: {
-                        Label(StudyWorkspaceText(locale: locale)("All Tabs", "כל הכרטיסיות"), systemImage: "square.on.square")
-                    }
-                    .accessibilityIdentifier("reader-tabs-overview")
-                    .disabled(workspace?.attached != true || sidebar == nil)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    OtzariaHanlinChatLaunchButton(identifier: "otzaria-hanlin-reader-launch")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
                         sidebar?.presentLibrarySearch()
                     } label: {
-                        // The split-level morph owns the sole visible surface.
-                        // This remains the real native toolbar activation target.
-                        Color.clear
-                            .frame(minWidth: 44, idealWidth: compactSearchWidth, maxWidth: compactSearchWidth)
-                            .frame(height: 44)
-                            .contentShape(Rectangle())
+                        Label("Search Library", systemImage: "magnifyingglass")
                     }
-                    .buttonStyle(LibrarySearchPressStyle { sidebar?.librarySearchIsPressed = $0 })
-                    .background {
-                        ReaderToolbarFrameReader(tracksPosition: isPresented) { owner, frame, window in
-                            sidebar?.observeLibrarySearchAnchor(owner: owner, frame: frame, window: window)
-                        }
-                        .accessibilityHidden(true)
-                    }
-                    .accessibilityLabel(Text("Search Library"))
-                    .accessibilityValue(manager.libraryViewModel.searchQuery)
                     .accessibilityIdentifier("reader-command-palette-launcher")
                 }
-                .readerSourceGlassBackground()
                 ToolbarItem(placement: .topBarTrailing) {
                     if let workspace {
                         StudyProfileMenu(workspace: workspace, manager: manager, usesNativeToolbar: true) {
@@ -263,7 +226,20 @@ struct Exact9401ViewerToolbar: ViewModifier {
                     }
                 }
             }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
+            .overlay(alignment: .top) {
+                if isPresented {
+                    GeometryReader { geometry in
+                        Color.black.opacity(0.13)
+                            .ignoresSafeArea()
+                            .onTapGesture { sidebar?.dismissLibrarySearch() }
+                        LibraryCommandPaletteAdapter(manager: manager) { sidebar?.dismissLibrarySearch() }
+                            .gelatinMotionOnly()
+                            .frame(maxWidth: min(CGFloat(690), max(0, geometry.size.width - 30)))
+                            .padding(.top, 6)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+            }
             .sheet(isPresented: profilesBinding) {
                 if let workspace {
                     StudyProfileManagementView(workspace: workspace, manager: manager)

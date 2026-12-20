@@ -40,21 +40,32 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
     @Environment(\.readerSidebarUsesSharedSearch) private var usesSharedSearch
 
     var body: some View {
-        // One native navigation owner contains the original page bodies.
-        // The scoped directional recognizer below arbitrates body paging:
-        // horizontal drags select once; vertical drags stay with the real list.
-        TabView(selection: $coordinator.page) {
-            if layoutDirection == .rightToLeft {
-                contentsPage
-                libraryPage
+        Group {
+            if usesSharedSearch {
+                TabView(selection: $coordinator.page) {
+                    if layoutDirection == .rightToLeft {
+                        contentsPage
+                        libraryPage
+                    } else {
+                        libraryPage
+                        contentsPage
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .environment(\.layoutDirection, .leftToRight)
+                .animation(reduceMotion ? nil : .snappy, value: coordinator.page)
             } else {
-                libraryPage
-                contentsPage
+                // Each original page owns its NavigationStack (11301 behavior).
+                // An unselected page must not remain in the hierarchy publishing
+                // search/principal toolbar items.
+                if coordinator.page == .library {
+                    library(true)
+                } else {
+                    contents(true)
+                        .id(activeContentsReaderID)
+                }
             }
         }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-        .environment(\.layoutDirection, .leftToRight)
-        .animation(reduceMotion ? nil : .snappy, value: coordinator.page)
         .environment(\.readerSidebarOwnsToggle, true)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reader-sidebar-pager")

@@ -197,7 +197,7 @@ struct iOSReaderView: View {
                 }
             }
 
-            if (!isRegularLayout && !ipad) || (!isRegularLayout && bManager.openTabs.count > 1) {
+            if !isRegularLayout && !ipad {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         bManager.showingTabsList.toggle()

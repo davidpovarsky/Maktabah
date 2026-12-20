@@ -132,7 +132,6 @@ struct OtzariaReaderSourcesInspectorHost: View {
         )
         configureNativeOpenAction(&actions, selection: selection, session: originalSession, repository: repository)
         configureNativeNoteActions(&actions, selection: selection, session: originalSession, repository: repository)
-        actions.ai = aiCapability(selection: selection, session: originalSession, repository: repository)
         actions.search = sourceSearchCapability(selection: selection, session: originalSession, repository: repository)
         return TorahInspectorUI.TorahInspectorView(
                 repository: repository,
@@ -141,11 +140,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 chrome: chrome,
                 selectedTool: extensibleTool,
                 configuration: .legacy,
-                presentationOptions: nativeSheet != nil
-                    ? .init(showsStudyToolsTitle: false, showsSelectedSegmentTitle: false, usesMinimalChrome: true)
-                    : (ChavrusaTextReaderUI.isEnabled
-                        ? .init(showsStudyToolsTitle: false, showsSelectedSegmentTitle: false)
-                        : .init()),
+                presentationOptions: .init(),
                 actions: actions
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))

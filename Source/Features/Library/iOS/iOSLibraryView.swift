@@ -224,6 +224,8 @@ struct iOSLibraryView: View {
             }
             }
 
+            OtzariaHanlinChatLaunchButton(identifier: "otzaria-hanlin-global-launch")
+
             Button {
                 viewModel.showingImportSheet = true
             } label: {
