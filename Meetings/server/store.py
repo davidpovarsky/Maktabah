@@ -81,6 +81,9 @@ CREATE TABLE IF NOT EXISTS m_board_ops (
 CREATE TABLE IF NOT EXISTS m_board_assets (
  room TEXT NOT NULL, board TEXT NOT NULL, digest TEXT NOT NULL, upload TEXT NOT NULL,
  PRIMARY KEY(room,board,digest));
+CREATE TABLE IF NOT EXISTS m_note_receipts (
+ room TEXT NOT NULL, author TEXT NOT NULL, mutation TEXT NOT NULL, digest TEXT NOT NULL,
+ note TEXT NOT NULL, version INTEGER NOT NULL, PRIMARY KEY(room,author,mutation));
 CREATE TABLE IF NOT EXISTS m_notes (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, share_id TEXT NOT NULL, author TEXT NOT NULL,
  body TEXT NOT NULL, version INTEGER NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL,
@@ -937,9 +940,19 @@ class Store:
             return {"notes":[dict(x) for x in rows]}
 
     def write_note(self,token,room_id,share_id,body,note_id=None):
-        exact_keys(body,{"text"}, {"expectedVersion"});text(body["text"],16000,empty=True)
+        exact_keys(body,{"text"}, {"expectedVersion","clientMutationID"});text(body["text"],16000,empty=True)
+        mutation=ident(body["clientMutationID"]) if "clientMutationID" in body else None
+        digest=payload_hash([share_id,note_id,body])
         with self.transaction() as db:
             m,_,_=self._auth(db,token,room_id);self._share(db,room_id,share_id,m["identity"])
+            if mutation:
+                key=(room_id,m["identity"],mutation)
+                receipt=db.execute("SELECT * FROM m_note_receipts WHERE room=? AND author=? AND mutation=?",key).fetchone()
+                if receipt:
+                    reject(receipt["digest"]==digest,409,"idempotency_conflict")
+                    # A newer edit may exist. Never replay an obsolete or deleted body.
+                    return dict(db.execute("SELECT * FROM m_notes WHERE id=? AND room=? AND share_id=?",
+                                           (receipt["note"],room_id,share_id)).fetchone())
             if note_id:
                 number(body.get("expectedVersion"),1,2**31-1)
                 row=db.execute("SELECT * FROM m_notes WHERE id=? AND room=? AND share_id=?",(note_id,room_id,share_id)).fetchone()
@@ -952,7 +965,10 @@ class Store:
                 note_id=str(uuid.uuid4())
                 db.execute("INSERT INTO m_notes VALUES(?,?,?,?,?,1,?,?,0)",(note_id,room_id,share_id,m["identity"],body["text"],self.clock(),self.clock()))
             self._event(db,room_id,"note",note_id,m["identity"])
-            return dict(db.execute("SELECT * FROM m_notes WHERE id=?",(note_id,)).fetchone())
+            result=dict(db.execute("SELECT * FROM m_notes WHERE id=?",(note_id,)).fetchone())
+            if mutation:
+                db.execute("INSERT INTO m_note_receipts VALUES(?,?,?,?,?,?)",(*key,digest,note_id,result["version"]))
+            return result
 
     def _board(self,db,room,bid):
         row=db.execute("SELECT snapshot FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
@@ -1159,7 +1175,7 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
                 db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
             return {"removedFiles":len(rows)}

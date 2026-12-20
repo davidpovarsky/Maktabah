@@ -302,6 +302,22 @@ class StoreTests(Fixture):
         self.upload(b"x"*15)
         self.denied("room_storage_limit",self.upload,b"x"*10)
 
+    def test_note_lost_response_retries(self):
+        share=self.share()["id"]
+        write=lambda body,*ids:self.store.write_note(self.ht,self.room,share,body,*ids)
+        create={"text":"first","clientMutationID":"new-1"}
+        note=write(create)
+        self.assertEqual(note,write(create))
+        self.denied("idempotency_conflict",write,dict(create,text="different"))
+        edit={"text":"second","expectedVersion":1,"clientMutationID":"edit-1"}
+        updated=write(edit,note["id"])
+        self.assertEqual(updated,write(edit,note["id"]))
+        self.assertEqual(updated,write(create))
+        self.assertEqual(updated["version"],2)
+        self.denied("idempotency_conflict",write,dict(edit,expectedVersion=2),note["id"])
+        with self.store.db() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM m_events WHERE kind='note'").fetchone()[0],2)
+
     def test_shared_notes_do_not_mutate_source(self):
         guest=self.guest();share=self.share()
         note=self.store.write_note(self.ht,self.room,share["id"],{"text":"הערה"})
