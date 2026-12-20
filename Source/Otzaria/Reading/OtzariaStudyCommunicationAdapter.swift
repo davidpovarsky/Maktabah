@@ -38,3 +38,47 @@ enum OtzariaStudyCommunicationAdapter {
         return anchor
     }
 }
+
+extension OtzariaStudyCommunicationAdapter {
+    /// Map only the validated selection whose rendered bytes define this source.
+    /// A value alone grants no authority to transmit it.
+    static func selectionAnchor(from snapshot: OtzariaReaderStudySnapshot) throws -> StudyShareAnchor {
+        guard let range = snapshot.selection, range.endUTF16 > range.startUTF16 else {
+            throw MappingError.invalidAnchor
+        }
+        let descriptor = try OtzariaStudySourceDescriptor.validatingDTO(snapshot)
+        let selection = StudyShareSelection(startUTF16: range.startUTF16, endUTF16: range.endUTF16,
+                                            quoteHash: range.quoteSHA256)
+        let result = StudyShareAnchor(source: try sharedSource(from: descriptor),
+                                      locationID: descriptor.locationID, contentType: .text,
+                                      selection: selection)
+        guard result.isValid else { throw MappingError.invalidAnchor }
+        return result
+    }
+}
+
+#if os(iOS) && !MAKTABAH_EXTENSION
+extension OtzariaReaderStudyViewWitness {
+    /// Called only from an explicit selection share on an existing authorized room source.
+    /// Room membership, rights and the share ID are checked again by canonical persist.
+    @MainActor
+    func publishSelection(in transport: StudySharingTransport, shareID: String,
+                          authorize: @MainActor (StudyShareAnchor, String, String) throws -> Void)
+        async throws -> StudyPublicationReceipt {
+        guard transport.active, transport.sharingEnabled, let grant = transport.state,
+              grant.localIdentity == grant.presenterID else { throw StudySharingFailure.sharingNotEnabled }
+        let snapshot = try await revalidatedStudySnapshot()
+        let anchor = try OtzariaStudyCommunicationAdapter.selectionAnchor(from: snapshot)
+        try authorize(anchor, transport.roomID, shareID)
+        try Task.checkCancellation()
+        try perform {
+            guard transport.active, transport.sharingEnabled,
+                  let current = transport.state, current.presenterEpoch == grant.presenterEpoch,
+                  current.localIdentity == grant.localIdentity, current.presenterID == grant.presenterID else {
+                throw StudySharingFailure.sharingNotEnabled
+            }
+        }
+        return try await transport.publish(anchor, shareID: shareID)
+    }
+}
+#endif
