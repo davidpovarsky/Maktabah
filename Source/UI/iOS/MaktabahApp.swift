@@ -29,6 +29,7 @@ struct MaktabahApp: App {
 
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
     @State private var userDataPreparationError: String?
+    @State private var readingWithoutUserData = false
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
@@ -51,14 +52,19 @@ struct MaktabahApp: App {
         finishApplicationSetup()
     }
 
-    private func finishApplicationSetup() {
+    private func prepareLibrary() {
         BackendComposition.registerAll()
         MaktabahNativeRoutingComposition.shared.installIntentDependency()
         AppConfig.initializeMode()
         MaktabahSystemStartup.prepareLibraryStorage()
-        MaktabahSpotlightLifecycle.shared.start()
         ArabicFont.registerCustomFonts()
         UserFontManager.shared.registerUserFonts()
+        setupGlobalAppearances()
+    }
+
+    private func finishApplicationSetup(libraryPrepared: Bool = false) {
+        if !libraryPrepared { prepareLibrary() }
+        MaktabahSpotlightLifecycle.shared.start()
         let cloudKitRestorationKey = "cloudKitCapabilityRestored.v1"
         UserDefaults.standard.register(defaults: [AppConfig.useICloudKey: true])
         if !UserDefaults.standard.bool(forKey: cloudKitRestorationKey) {
@@ -70,8 +76,6 @@ struct MaktabahApp: App {
         AppConfig.setupAnnotationsAndResults()
         CloudKitSyncManager.shared.initializeOnLaunch()
         _ = WidgetUpdateCoordinator.shared
-        // CoreDatabaseBootstrap.run()
-        setupGlobalAppearances()
         MaktabahSystemDefaults.startPublishing()
         MaktabahSharedUserDataObserver.shared.start()
     }
@@ -79,10 +83,36 @@ struct MaktabahApp: App {
     private func retryUserDataPreparation() {
         do {
             try MaktabahUserDataBootstrap.prepareMainApp()
-            finishApplicationSetup()
+            finishApplicationSetup(libraryPrepared: readingWithoutUserData)
             userDataPreparationError = nil
+            readingWithoutUserData = false
         } catch {
             userDataPreparationError = error.localizedDescription
+        }
+    }
+
+    private func openLibrary() {
+        guard userDataPreparationError != nil, !readingWithoutUserData else { return }
+        prepareLibrary()
+        readingWithoutUserData = true
+    }
+
+    @ViewBuilder
+    private func recovery(_ message: String) -> some View {
+        if readingWithoutUserData {
+            // Keep the existing bootstrap, library and reader, but never mount a
+            // restored notes editor, external route or sync while its store is suspended.
+            iOSBootstrapView(libraryOnly: true)
+                .environmentObject(otzariaApp)
+                .environmentObject(otzariaNavigation)
+                .environmentObject(zayitSearchSession)
+                .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    NotesRecoveryBar(message: message, retry: retryUserDataPreparation)
+                }
+        } else {
+            MaktabahUserDataPreparationView(message: message, retry: retryUserDataPreparation,
+                                            openLibrary: openLibrary)
         }
     }
 
@@ -127,8 +157,7 @@ struct MaktabahApp: App {
                         await OtzariaCorpusAcceptanceRunner.runIfRequested()
                     }
             } else if let userDataPreparationError {
-                MaktabahUserDataPreparationView(message: userDataPreparationError,
-                                                retry: retryUserDataPreparation)
+                recovery(userDataPreparationError)
             } else {
                 iOSBootstrapView()
                     .environmentObject(otzariaApp)
@@ -176,12 +205,46 @@ struct MaktabahApp: App {
             }
         }
         WindowGroup(id: AnnotationEditorDetachedWindow.sceneID, for: UUID.self) { $presentationID in
-            AnnotationEditorDetachedWindow(presentationID: presentationID)
-                .environmentObject(otzariaApp)
-                .environmentObject(otzariaNavigation)
-                .environmentObject(zayitSearchSession)
-                .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
-                .toggleStyle(SwitchToggleStyle(tint: .green))
+            if let userDataPreparationError {
+                recovery(userDataPreparationError)
+            } else {
+                AnnotationEditorDetachedWindow(presentationID: presentationID)
+                    .environmentObject(otzariaApp)
+                    .environmentObject(otzariaNavigation)
+                    .environmentObject(zayitSearchSession)
+                    .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
+                    .toggleStyle(SwitchToggleStyle(tint: .green))
+            }
+        }
+    }
+}
+
+private struct NotesRecoveryBar: View {
+    let message: String
+    let retry: @MainActor () -> Void
+    @State private var showingDetails = false
+
+    var body: some View {
+        HStack {
+            Button { showingDetails = true } label: {
+                Label(String(localized: "Notes unavailable", table: "SystemIntegration"),
+                      systemImage: "exclamationmark.triangle")
+            }
+            .accessibilityIdentifier("user-data-status")
+            Spacer()
+            Button(String(localized: "Try Again", table: "SystemIntegration")) {
+                retry()
+                if MaktabahUserDataEnvironment.isSuspended { showingDetails = true }
+            }
+            .accessibilityIdentifier("user-data-retry-in-library")
+        }
+        .font(.callout)
+        .padding(.horizontal)
+        .frame(minHeight: 44)
+        .background(.bar)
+        .sheet(isPresented: $showingDetails) {
+            MaktabahUserDataPreparationView(message: message, retry: retry,
+                                            openLibrary: { showingDetails = false })
         }
     }
 }
@@ -284,7 +347,7 @@ class AppDelegate: MaktabahAppDelegateBase {
     ) -> Bool {
         _ = super.application(application, didFinishLaunchingWithOptions: launchOptions)
         SefariaExpoLifecycleAdapter.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
-        if AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable {
+        if !MaktabahUserDataEnvironment.isSuspended, AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable {
             application.registerForRemoteNotifications()
         }
         return true
@@ -311,7 +374,7 @@ class AppDelegate: MaktabahAppDelegateBase {
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
     ) {
-        guard AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable else {
+        guard !MaktabahUserDataEnvironment.isSuspended, AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable else {
             super.application(application, didReceiveRemoteNotification: userInfo, fetchCompletionHandler: completionHandler)
             return
         }

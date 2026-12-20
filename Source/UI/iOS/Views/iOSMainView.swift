@@ -92,10 +92,14 @@ struct iOSMainView: View {
     // Restore the global destination before TabView creates its first native
     // container. Switching from a temporary Reader in onAppear can leave the
     // restored split view with the Reader's initial tab-bar safe-area layout.
-    init() {
+    private let libraryOnly: Bool
+
+    init(libraryOnly: Bool = false) {
+        self.libraryOnly = libraryOnly
         let manager = iOSNavigationManager()
+        manager.temporaryLibrarySession = libraryOnly
         let savedTab = iOSTab(rawValue: UserDefaults.standard.integer(forKey: "lastSelectedTab")) ?? .viewer
-        let canonicalTab = savedTab.canonical
+        let canonicalTab: iOSTab = libraryOnly ? .viewer : savedTab.canonical
         let initialTab = canonicalTab.isAvailable(for: BackendCoordinator.shared.activeCapabilities)
             ? canonicalTab : .viewer
         manager.switchToMode(initialTab.appMode)
@@ -116,26 +120,40 @@ struct iOSMainView: View {
     }
 
     var body: some View {
-        @Bindable var bManager = navigationManager
+        if libraryOnly {
+            layout
+        } else {
+            standardContent
+        }
+    }
 
-        Group {
+    private var layout: some View {
+        let bManager = navigationManager
+        return Group {
             if horizontalSizeClass == .regular || (MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled) {
                 iPadLayout(
                     bManager: bManager,
                     selectedTab: originalSelectedTab,
                     columnVisibility: originalColumnVisibility,
                     showSettings: originalSettingsPresentation,
-                    sidebar: sidebar
+                    sidebar: sidebar,
+                    libraryOnly: libraryOnly
                 )
             } else {
                 iPhoneLayout(
                     bManager: bManager,
                     selectedTab: originalSelectedTab,
-                    showSettings: originalSettingsPresentation
+                    showSettings: originalSettingsPresentation,
+                    libraryOnly: libraryOnly
                 )
             }
         }
         .environment(navigationManager)
+    }
+
+    private var standardContent: some View {
+        @Bindable var bManager = navigationManager
+        return layout
         .background(OtzariaMiniAppsSceneRegistration(manager: navigationManager).frame(width: 0, height: 0))
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             OtzariaMiniAppsCoordinator.shared.resume(manager: navigationManager)

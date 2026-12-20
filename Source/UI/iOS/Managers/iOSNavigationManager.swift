@@ -153,6 +153,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     private var observerTokens: [NotificationToken] = []
     private var lastKnownBackendID: BackendID = BackendCoordinator.shared.activeBackendID
     private var isSwitchingBackend: Bool = false
+    @ObservationIgnored var temporaryLibrarySession = false
     private var stagedTransition: PreparedBackendTransition?
 
     init() {
@@ -886,7 +887,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     private var isRestoringSession = false
 
     func restoreSessionIfNeeded() {
-        guard openTabs.isEmpty, !isRestoringSession else { return }
+        guard !temporaryLibrarySession, openTabs.isEmpty, !isRestoringSession else { return }
         isRestoringSession = true
         defer { isRestoringSession = false }
 
@@ -1290,7 +1291,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     func persistCurrentSession(immediate: Bool = false) {
-        guard !isRestoringSession && !isSwitchingBackend else { return }
+        guard !temporaryLibrarySession, !isRestoringSession && !isSwitchingBackend else { return }
         if let active = activeTab {
             active.viewModel.saveCurrentState()
         }

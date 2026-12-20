@@ -77,7 +77,17 @@ struct iPadLayout: View {
         readerOwnsSystemTabs && !readerSidebarIsOpen ? readerDetailBackground : Color.appBackground
     }
 
+    var libraryOnly = false
+
     var body: some View {
+        if libraryOnly {
+            viewerTabContent.themeTint()
+        } else {
+            standardTabs
+        }
+    }
+
+    private var standardTabs: some View {
         TabView(selection: $selectedTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent

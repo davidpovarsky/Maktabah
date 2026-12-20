@@ -18,7 +18,17 @@ struct iPhoneLayout: View {
     @StateObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.maktabahNativeRoutingSession) private var routingSession
 
+    var libraryOnly = false
+
     var body: some View {
+        if libraryOnly {
+            viewerTabContent.themeTint()
+        } else {
+            standardTabs
+        }
+    }
+
+    private var standardTabs: some View {
         TabView(selection: $selectedTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent

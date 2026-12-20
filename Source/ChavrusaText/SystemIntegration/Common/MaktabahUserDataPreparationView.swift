@@ -4,15 +4,22 @@ import SwiftUI
 struct MaktabahUserDataPreparationView: View {
     let message: String
     let retry: @MainActor () -> Void
+    let openLibrary: @MainActor () -> Void
 
     var body: some View {
         ContentUnavailableView {
-            Label(String(localized: "errorFolderAnnotations"), systemImage: "folder.badge.questionmark")
+            Label(String(localized: "Notes unavailable", table: "SystemIntegration"), systemImage: "folder.badge.questionmark")
         } description: {
-            Text(message)
+            Text(message == String(localized: "The shared notes location could not be verified. Open the app and try again.", table: "SystemIntegration")
+                ? String(localized: "Cannot verify the shared notes location.", table: "SystemIntegration")
+                : message)
         } actions: {
-            Button(String(localized: "Try Again", table: "SystemIntegration"), action: retry)
+            Button(String(localized: "Open Library", table: "SystemIntegration"), action: openLibrary)
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("user-data-open-library")
+            Button(String(localized: "Try Again", table: "SystemIntegration"), action: retry)
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("user-data-retry")
         }
         .themeBackground()
     }

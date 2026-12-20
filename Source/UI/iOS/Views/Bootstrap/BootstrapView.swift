@@ -9,6 +9,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct iOSBootstrapView: View {
+    var libraryOnly = false
     @State private var bootstrapManager = iOSBootstrapManager()
     @State private var showingOtzariaImporter = false
     @State private var showWelcomeScreen = false
@@ -16,7 +17,7 @@ struct iOSBootstrapView: View {
     var body: some View {
         Group {
             if bootstrapManager.isReady {
-                iOSMainView()
+                iOSMainView(libraryOnly: libraryOnly)
             } else {
                 ZStack {
                     Color.appBackground
@@ -85,7 +86,7 @@ struct iOSBootstrapView: View {
             }
         }
         .onChange(of: bootstrapManager.isReady) { oldValue, newValue in
-            if newValue, AppConfig.useICloud {
+            if !libraryOnly, newValue, AppConfig.useICloud {
                 CloudKitSyncManager.shared.fetchChanges()
                 if WelcomeScreenManager.shouldShow {
                     showWelcomeScreen = true
