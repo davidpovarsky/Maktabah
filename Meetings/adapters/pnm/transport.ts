@@ -12,6 +12,8 @@ type Row = {
   recipientIdentity?: string;
   deleted: boolean;
   replyTo?: string;
+  source?: { shareID: string; anchor: unknown };
+  attachments?: string[];
 };
 type Page = {
   nextCursor?: string;
@@ -110,6 +112,77 @@ export async function send(msg: ChatMessage, room: string, user: string) {
   if (!action) drafts.delete(draft);
 }
 
+export function sourceLinks(row: Row) {
+  if (row.deleted) return '';
+  const he = document.documentElement?.lang?.startsWith('he');
+  const ids = (row.attachments || []).map((_, i) => String(i));
+  if (row.source) ids.unshift('source');
+  return ids
+    .map((id) => {
+      const a = document.createElement('a');
+      a.className = 'attachment-message';
+      a.href = '/pnm/#study/' + encodeURIComponent(row.id) + '/' + id;
+      a.textContent =
+        id === 'source'
+          ? he
+            ? 'פתיחת מקור'
+            : 'Open source'
+          : (he ? 'פתיחת קובץ' : 'Open file') + ' ' + (Number(id) + 1);
+      return '<br>' + a.outerHTML;
+    })
+    .join('');
+}
+
+async function openSource(link: HTMLAnchorElement) {
+  const s = session();
+  const [, key, index] = link.hash.slice(1).split('/');
+  const row = rows.get(decodeURIComponent(key));
+  if (!s || !row || row.deleted || row.roomID !== s.roomID) return;
+  const res = await fetch('/api/meetings/v2/rooms/' + encodeURIComponent(s.roomID) + '/shares', {
+    headers: { Authorization: 'Bearer ' + s.sessionToken },
+    redirect: 'error',
+    cache: 'no-store',
+  });
+  if (!res.ok || rows.get(row.id) !== row) return;
+  const fileID = index === 'source' ? undefined : row.attachments?.[Number(index)];
+  const { shares } = await res.json();
+  const share = shares.find((entry: { id: string; fileID?: string }) =>
+    index === 'source' ? entry.id === row.source?.shareID : !!fileID && entry.fileID === fileID,
+  );
+  const frame = document.querySelector<HTMLIFrameElement>('.external-display-link-wrapper iframe');
+  const url = new URL('/study', location.origin);
+  url.searchParams.set('room', s.roomID);
+  if (!share || frame?.src !== url.href || frame.contentWindow?.location.href !== url.href) return;
+  frame.contentWindow.postMessage(
+    {
+      type: 'itorah.study.open',
+      roomID: s.roomID,
+      shareID: share.id,
+      anchor: index === 'source' ? row.source?.anchor : share.anchor,
+    },
+    location.origin,
+  );
+}
+
+if (typeof document !== 'undefined')
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link =
+        event.target instanceof Element ? event.target.closest('a.attachment-message') : null;
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        link.origin !== location.origin ||
+        link.pathname !== '/pnm/' ||
+        !/^#study\/[a-zA-Z0-9_-]+\/(source|[0-7])$/.test(link.hash)
+      )
+        return;
+      event.preventDefault();
+      void openSource(link).catch(() => console.warn('Study link unavailable'));
+    },
+    true,
+  );
+
 export async function subscribe(
   room: string,
   user: string,
@@ -145,7 +218,7 @@ export async function subscribe(
         toUserId: row.recipientIdentity || undefined,
         isPrivate: !!row.recipientIdentity,
         sentAt: String(row.createdAt),
-        message: el.innerHTML.replace(/\n/g, '<br>'),
+        message: el.innerHTML.replace(/\n/g, '<br>') + sourceLinks(row),
         meta: create(ChatMetaSchema, {
           isDeleted: row.deleted,
           replyToId: row.replyTo || undefined,
