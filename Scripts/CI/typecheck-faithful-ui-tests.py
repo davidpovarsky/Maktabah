@@ -53,6 +53,15 @@ ui_sources = ["Maktabah-iOSUITests/MaktabahUITestBase.swift", "Maktabah-iOSUITes
               "Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift"]
 if Path("Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift").is_file():
     ui_sources.append("Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift")
+    # The shared routing helpers reference enums declared by these suites.
+    # Also compile the History selector that dispatches the actual App Intent.
+    ui_sources.extend("Maktabah-iOSUITests/" + name for name in [
+        "NativeReaderTabAcceptanceTests.swift",
+        "NativeWorkspaceSelectionAcceptanceTests.swift",
+        "NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+        "NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+        "NativeHistoryRecordAcceptanceTests.swift",
+    ])
 for name in ["GlobalSearchNativeAcceptanceTests.swift", "R27NativeInteractionAcceptanceTests.swift", "Sidebar11201AcceptanceTests.swift", "HanlinConsumerAcceptanceTests.swift", "BookHistoryScopeAcceptanceTests.swift", "MiniAppsAnnotationAcceptanceTests.swift"]:
     path = "Maktabah-iOSUITests/" + name
     if Path(path).is_file():
