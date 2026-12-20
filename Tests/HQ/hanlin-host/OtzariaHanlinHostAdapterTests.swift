@@ -644,6 +644,32 @@ final class OtzariaHanlinHostAdapterTests: XCTestCase, @unchecked Sendable {
         catch let error as HanlinHostError { XCTAssertEqual(error, .unsupportedConditionalWrite) }
         let count = await fixture.reads; XCTAssertEqual(count, 0)
     }
+    func testContinuousDispatcherRetainsOriginalProviderReplay() async throws {
+        let (fixture, host, session, catalog) = try await setup()
+        let dispatcher = HanlinHostDispatcher(host: host), run = UUID()
+        let tool = try XCTUnwrap(catalog.tools.first { $0.route.logicalToolID.localToolID.rawValue == "system.list-backends" })
+        func read(_ index: Int) async throws -> UUID {
+            let value = try await dispatcher.dispatch(alias: tool.route.alias, argumentsJSON: "{}",
+                providerCallID: "read-\(index)", runID: run, step: index, session: session,
+                catalog: catalog, limits: .init(maximumOutputBytes: 65_536))
+            guard case .completed(let content) = value.result.outcome, case .text(let text) = content.first else {
+                throw HanlinHostError.resultMismatch
+            }
+            let result = try JSONDecoder().decode(ActionResult.self, from: Data(text.utf8))
+            XCTAssertEqual(result.status, .completed)
+            XCTAssertEqual(result.action, "system.listBackends")
+            return result.requestId
+        }
+        let first = try await read(0)
+        var ids: Set<UUID> = [first]
+        for index in 1...256 { ids.insert(try await read(index)) }
+        XCTAssertEqual(ids.count, 257)
+        let replay = try await read(0)
+        XCTAssertEqual(replay, first)
+        let reads = await fixture.reads
+        XCTAssertEqual(reads, 257)
+    }
+
     func testContinuousAuthorizedHostReadsKeepReplayProtection() async throws {
         let (fixture, adapter, session, catalog) = try await setup()
         let first = try invocation(session, catalog)
