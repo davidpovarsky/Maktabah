@@ -54,6 +54,8 @@ export function consumeTransition() {
   return token;
 }
 
+class Ended extends Error {}
+
 async function api(s: Scope, path: string, body?: unknown) {
   const response = await fetch(
     '/api/meetings/v2/rooms/' +
@@ -67,7 +69,22 @@ async function api(s: Scope, path: string, body?: unknown) {
       body: JSON.stringify(body),
     },
   );
-  if (!response.ok) throw Error('Chat request failed');
+  if (!response.ok) {
+    const reason = await response.json().catch(() => ({}));
+    const code = reason.error?.code || reason.error || reason.code;
+    if (
+      response.status === 401 ||
+      response.status === 410 ||
+      (response.status === 403 &&
+        ['membership_revoked', 'room_forbidden', 'admission_required'].includes(code))
+    )
+      throw new Ended(
+        response.status === 410
+          ? 'notifications.room-disconnected-room-ended'
+          : 'notifications.room-disconnected-participant-removed',
+      );
+    throw Error('Chat request failed');
+  }
   return response.json();
 }
 
@@ -81,7 +98,7 @@ export async function send(msg: ChatMessage, room: string, user: string) {
   )
     throw Error('Chat scope mismatch');
   const template = document.createElement('template');
-  template.innerHTML = msg.message.replace(/<br\s*\/?>/gi, '\n');
+  template.innerHTML = msg.message.replace(/<\/p>\n$/i, '</p>').replace(/<br\s*\/?>/gi, '\n');
   const text = template.content.textContent || '';
   const previous = rows.get(msg.id);
   const action = msg.meta?.isDeleted ? 'delete' : msg.meta?.editedAt ? 'edit' : '';
@@ -188,6 +205,7 @@ export async function subscribe(
   user: string,
   closed: () => boolean,
   accept: (msg: ChatMessage) => Promise<void>,
+  onEnd: (reason: string) => Promise<void>,
 ) {
   const s = session();
   if (!s || room !== s.roomID || user !== s.identity) return;
@@ -260,7 +278,20 @@ export async function subscribe(
       const more = cursor !== undefined && next > cursor && page.hasMore;
       cursor = next;
       if (more) continue;
-    } catch {
+    } catch (error) {
+      if (error instanceof Ended) {
+        if (apply === ingest) {
+          apply = undefined;
+          drafts.clear();
+          rows.clear();
+          if (session()?.sessionToken === s.sessionToken) {
+            sessionStorage.removeItem('itorah.meeting');
+            sessionStorage.removeItem('itorah.transition');
+          }
+          await onEnd(error.message);
+        }
+        return;
+      }
       /* Retry the unacknowledged page. */
     }
     await new Promise((resolve) => setTimeout(resolve, 2000));
