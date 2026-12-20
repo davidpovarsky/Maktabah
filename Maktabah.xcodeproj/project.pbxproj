@@ -5437,6 +5437,8 @@
 			isa = PBXBuildFile;
 			fileRef = 7DB8533C4051F3A9B9FFBB1D /* MaayanotDiagnostics.swift */;
 		};
+		2FD8910A2601F0CA11202102 /* WindowActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD8910A2601F0CA11202101 /* WindowActions.swift */; };
+		2FD8910A2601F0CA11202104 /* iTorahWindowActions in Frameworks */ = {isa = PBXBuildFile; productRef = 2FD8910A2601F0CA11202103 /* iTorahWindowActions */; };
 		D12448F5D696CB3564BEF465 /* MaayanotActions.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 0D96A8882F367F1D050DD2B7 /* MaayanotActions.swift */;
@@ -8102,6 +8104,7 @@
 			path = "Source/ChavrusaText/SystemIntegration/Common/MaayanotDiagnostics.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		2FD8910A2601F0CA11202101 /* WindowActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/SystemIntegration/Common/WindowActions.swift; sourceTree = SOURCE_ROOT; };
 		0D96A8882F367F1D050DD2B7 /* MaayanotActions.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -8233,6 +8236,7 @@
 				D59A60CCA8B3601354DDFBDF /* iTorahDiagnosticsKit in Frameworks */,
 				D18082CA73AB1851A22C8D13 /* iTorahShortcutsKit in Frameworks */,
 				8C5B6D18787FB552F62A2C62 /* iTorahShortcutsActions in Frameworks */,
+				2FD8910A2601F0CA11202104 /* iTorahWindowActions in Frameworks */,
 			);
 		};
 		091DEDAE2623080B2ECBDAC7 /* Frameworks */ = {
@@ -10354,6 +10358,7 @@
 				7AB324C06625F816641A97C3 /* SourceTextIdentity.swift */,
 				7DB8533C4051F3A9B9FFBB1D /* MaayanotDiagnostics.swift */,
 				0D96A8882F367F1D050DD2B7 /* MaayanotActions.swift */,
+				2FD8910A2601F0CA11202101 /* WindowActions.swift */,
 				4377B34D1AE632B0D145F595 /* SystemIntegrationHanlinAcceptanceTests.swift */,
 				D1815662DE9F474DE393667C /* SystemIntegrationHanlinSupport.swift */,
 				CBF601539689F601DFD9884E /* SystemIntegrationHanlinShortcuts.swift */,
@@ -10530,6 +10535,7 @@
 				0EC224C8628FE8FB22352F22 /* iTorahDiagnosticsKit */,
 				112B8AA5BCC586EB2EADB5A8 /* iTorahShortcutsKit */,
 				71CF1839031F03E18A9AE504 /* iTorahShortcutsActions */,
+				2FD8910A2601F0CA11202103 /* iTorahWindowActions */,
 			);
 			productName = maktab;
 			productReference = F305776F2FA46222005732C6 /* Maktabah.app */;
@@ -12686,6 +12692,7 @@
 				64599051DDE02CD8826CAE6E /* SourceTextIdentity.swift in Sources */,
 				27DB2F5E50BE18DD4A6D92E9 /* MaayanotDiagnostics.swift in Sources */,
 				D12448F5D696CB3564BEF465 /* MaayanotActions.swift in Sources */,
+				2FD8910A2601F0CA11202102 /* WindowActions.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -14942,7 +14949,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit.git";
 			requirement = {
 				kind = revision;
-				revision = 761c2877facc8dcbadccf8af75c6208d111b8992;
+				revision = 274daec28970af4bc80d8fbcda124ad300c8877d;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -15245,6 +15252,7 @@
 			package = 6E1AF0658AA412530A7902D6;
 			productName = "iTorahShortcutsKit";
 		};
+		2FD8910A2601F0CA11202103 /* iTorahWindowActions */ = {isa = XCSwiftPackageProductDependency; package = 6E1AF0658AA412530A7902D6 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */; productName = iTorahWindowActions; };
 		71CF1839031F03E18A9AE504 /* iTorahShortcutsActions */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6E1AF0658AA412530A7902D6;

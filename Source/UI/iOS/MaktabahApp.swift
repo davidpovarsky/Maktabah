@@ -2,6 +2,9 @@ import CloudKit
 import SwiftUI
 
 #if !MAKTABAH_EXTENSION
+#if !targetEnvironment(macCatalyst)
+import iTorahWindowActions
+#endif
 #if canImport(Expo)
 internal import Expo
 typealias MaktabahAppDelegateBase = ExpoAppDelegate
@@ -34,6 +37,9 @@ struct MaktabahApp: App {
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
 
     init() {
+        #if !targetEnvironment(macCatalyst)
+        AppWindowMonitor.shared.start()
+        #endif
         // Keep isolated original corpus diagnostics independent of user-data migration.
         if OtzariaNativeBootstrapAcceptanceRunner.isRequested
             || OtzariaCorpusAcceptanceRunner.isRequested
