@@ -10,6 +10,12 @@ private struct Share: Encodable { let document: BoardDocument }
 private struct Ack: Decodable, Sendable { let revision: Int; let operationID: String }
 private struct Asset: Codable, Sendable { let hash: String; let mimeType: String; let data: Data }
 private struct Uploaded: Decodable, Sendable { let hash: String }
+private struct BoardDelta: Decodable, Sendable {
+    struct Change: Decodable, Sendable { let revision: Int; let operation: BoardOperation }
+    let changes: [Change]
+    let revision: Int
+    let canEdit: Bool
+}
 
 @available(iOS 27, macOS 27, *)
 @MainActor
@@ -44,6 +50,8 @@ private struct MeetingBoardPanel: View {
     @State private var failed = false
     @State private var pending: BoardOperation?
     @State private var permitted = false
+    @State private var conflict = false
+    @State private var confirmDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     private func t(_ en: String, _ he: String) -> String {
@@ -53,10 +61,15 @@ private struct MeetingBoardPanel: View {
     var body: some View {
         NavigationStack {
             VStack {
-                if failed { Label(t("Sync failed", "הסנכרון נכשל"), systemImage: "exclamationmark.triangle") }
+                if conflict, let pending, let bytes = try? JSONEncoder().encode(pending) {
+                    Label(t("Edit conflict", "התנגשות בעריכה"), systemImage: "exclamationmark.triangle")
+                    ShareLink(item: String(decoding: bytes, as: UTF8.self)) {
+                        Label(t("Export draft", "ייצוא טיוטה"), systemImage: "square.and.arrow.up")
+                    }
+                } else if failed { Label(t("Sync failed", "הסנכרון נכשל"), systemImage: "exclamationmark.triangle") }
                 if let session {
                     BoardPaperEditor(session: session)
-                        .disabled(saving || (session.editable && !permitted))
+                        .disabled(saving || conflict || (session.editable && !permitted))
                 } else {
                     List {
                         if isHost {
@@ -84,13 +97,18 @@ private struct MeetingBoardPanel: View {
                     }
                     ToolbarItem {
                         Button(t("Discard","ביטול שינויים"),role: .destructive) {
-                            self.session = nil; pending = nil
+                            confirmDiscard = true
                         }.disabled(saving)
                     }
                 }
             }
         }
         .interactiveDismissDisabled(session != nil || saving)
+        .confirmationDialog(t("Discard changes?", "לבטל שינויים?"), isPresented: $confirmDiscard) {
+            Button(t("Discard","ביטול שינויים"), role: .destructive) {
+                session = nil; pending = nil; conflict = false; failed = false
+            }
+        }
         .task {
             while !Task.isCancelled {
                 if !saving {
@@ -102,6 +120,8 @@ private struct MeetingBoardPanel: View {
                             isHost = state.member.role == "host" && state.permits(roomID: roomID, identity: identity)
                             ids = try await api.request(roomID: roomID, segments: ["boards"], as: BoardList.self).boardIDs
                         }
+                    } catch let error as MeetingChatFailure where error.terminalSession {
+                        session = nil; pending = nil; ids = []; permitted = false; dismiss(); return
                     } catch { if !Task.isCancelled { failed = true } }
                 }
                 do { try await Task.sleep(for: .seconds(3)) } catch { return }
@@ -151,6 +171,28 @@ private struct MeetingBoardPanel: View {
         session = try BoardPaperSession(document: board, editable: result.canEdit, assets: files)
         permitted = result.canEdit
         pending = nil
+        conflict = false
+    }
+
+    private func reconcile(_ original: BoardOperation, base: BoardDocument) async throws -> BoardOperation {
+        var board = base
+        var local = original
+        var target: Int?
+        repeat {
+            let delta = try await api.request(roomID: roomID, segments: ["boards",base.id,"operations"],
+                query: [URLQueryItem(name: "after",value: String(board.revision))], as: BoardDelta.self)
+            if target == nil { target = delta.revision }
+            guard delta.canEdit, !delta.changes.isEmpty, delta.revision >= (target ?? 0) else {
+                throw BoardFailure.conflict
+            }
+            for change in delta.changes {
+                guard change.revision == board.revision + 1 else { throw BoardFailure.conflict }
+                local = try local.rebased(over: change.operation, in: board)
+                board = try board.applying(change.operation, editableKinds: BoardDocument.portableKinds)
+                if board.revision == target { return local }
+            }
+        } while board.revision < (target ?? 0)
+        throw BoardFailure.conflict
     }
 
     private func save(_ current: BoardPaperSession) async throws {
@@ -173,12 +215,23 @@ private struct MeetingBoardPanel: View {
         let operation = BoardOperation(operationID: UUID().uuidString.lowercased(),boardID: base.id,
                                        expectedRevision: base.revision,upsert: upsert,remove: remove)
         if pending?.upsert != upsert || pending?.remove != remove { pending = operation }
-        guard let op = pending else { throw BoardFailure.conflict }
-        _ = try base.applying(op, editableKinds: BoardDocument.portableKinds)
-        let body = try JSONEncoder().encode(op)
-        guard body.count <= 524288 else { throw BoardFailure.tooLarge }
-        let ack = try await api.request(roomID: roomID, segments: path + ["operations"], body: body, as: Ack.self)
-        guard ack.operationID == op.operationID, ack.revision == base.revision + 1 else { throw BoardFailure.conflict }
+        guard var op = pending else { throw BoardFailure.conflict }
+        _ = try base.applying(operation, editableKinds: BoardDocument.portableKinds)
+        func commit(_ edit: BoardOperation) async throws -> Ack {
+            let body = try JSONEncoder().encode(edit)
+            guard body.count <= 524288 else { throw BoardFailure.tooLarge }
+            return try await api.request(roomID: roomID, segments: path + ["operations"], body: body, as: Ack.self)
+        }
+        let ack: Ack
+        do { ack = try await commit(op) }
+        catch let failure as MeetingChatFailure where failure.safeCode == "board_conflict" {
+            op.expectedRevision = base.revision
+            do { op = try await reconcile(op, base: base) }
+            catch BoardFailure.conflict { conflict = true; throw BoardFailure.conflict }
+            pending = op
+            ack = try await commit(op)
+        }
+        guard ack.operationID == op.operationID, ack.revision == op.expectedRevision + 1 else { throw BoardFailure.conflict }
         try await load(base.id)
     }
 }

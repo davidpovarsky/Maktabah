@@ -16,5 +16,9 @@ if __name__ == "__main__":
             host = store.redeem(code,"host","מורה")
             guest = store.redeem(host["inviteCode"],"guest","תלמיד")
             store.member_action(host["sessionToken"],host["roomID"],guest["identity"],"admit",{})
-            print(json.dumps({"host":host,"guest":guest}),flush=True)
+            code = store.invite(host["sessionToken"],host["roomID"])["inviteCode"]
+            presenter = store.redeem(code,"guest","מציג")
+            store.member_action(host["sessionToken"],host["roomID"],presenter["identity"],"admit",{})
+            store.presenter(host["sessionToken"],host["roomID"],presenter["identity"],"1")
+            print(json.dumps({"host":host,"guest":guest,"presenter":presenter}),flush=True)
             server.serve_forever()
