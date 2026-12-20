@@ -119,6 +119,22 @@ def is_scene(doc):
 
 
 def validate_scene(doc):
+    def check_payload(value, depth=0):
+        reject(depth <= 32)
+        if isinstance(value, dict):
+            for k,child in value.items():
+                reject(not re.fullmatch(
+                    r"__proto__|constructor|prototype|authorization|secret|password|(?:api|private)[_-]?key|.*token|inviteCode|cookie",
+                    k, re.I))
+                check_payload(child, depth+1)
+        elif isinstance(value, list):
+            for child in value:
+                check_payload(child, depth+1)
+        elif type(value) in (int,float):
+            reject(-9007199254740991 <= value <= 9007199254740991)
+
+    check_payload(doc)
+
     def scalar(v, low=-1000, high=1000):
         reject(type(v) in (float, int) and low <= v <= high)
         return v
@@ -991,7 +1007,12 @@ class Store:
             if doc["elements"] != []:
                 validate_scene(doc)
             number(doc["schemaVersion"],1,1);number(doc["revision"],0,0)
-            old=db.execute("SELECT board FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+            old=db.execute("SELECT snapshot FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+            if old:
+                previous = json.loads(old[0])
+                reject(is_scene(previous)==is_scene(doc),409,"board_conflict")
+                if is_scene(doc):
+                    reject(previous==doc,409,"board_conflict")
             if not old:
                 reject(db.execute("SELECT count(*) FROM m_boards WHERE room=?",(room,)).fetchone()[0]<64,
                        413,"board_limit")

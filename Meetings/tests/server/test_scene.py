@@ -46,6 +46,11 @@ class SceneTests(Fixture):
         with self.assertRaises(APIError): restarted.board_read(token,self.room,self.bid)
 
     def test_corrupt_edits_atomic(self):
+        op = self.edit()
+        op["upsert"][0]["extensions"] = {"untrusted":{"sessionToken":"synthetic"}}
+        self.denied("invalid_request",self.store.board_commit,self.ht,self.room,self.bid,op)
+        self.denied("board_conflict",self.store.board_share,self.ht,self.room,self.bid,
+                    {"document":dict(self.doc,elements=[])})
         for fields in ({"parentID":"marker"},{"rotation":[0]*4},{"size":[0,1,2]},
                        {"assetHash":"file:///etc"},{"kind":"script"},{"indices":[0,1,2]}):
             op = self.edit()
