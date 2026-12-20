@@ -27,9 +27,10 @@ struct NativeNoteCommitAcceptance {
         try replayAndConflict(root.appendingPathComponent("replay"))
         try guardsRollback(root.appendingPathComponent("guards"))
         try sqliteFailureRollback(root.appendingPathComponent("sqlite"))
+        try readbackRollback(root.appendingPathComponent("readback"))
         try retiredConnection(root.appendingPathComponent("retired"))
         try coldProcess(root.appendingPathComponent("cold"))
-        print("PASS 10 original note commit groups; actual SQLite/repository/identity/pending queue and cold process")
+        print("PASS 11 original note commit groups; actual SQLite/repository/identity/pending queue and cold process")
     }
 
     static func open(_ directory: URL) throws -> (AnnotationRepository, AnnotationLocalEditorConnection) {
@@ -148,6 +149,26 @@ struct NativeNoteCommitAcceptance {
         } catch is SQLiteError {}
         try require(try counts(connection.database) == before, "SQLite abort rolls back every original side effect")
         print("PASS original SQLite failure rollback")
+    }
+    static func readbackRollback(_ directory: URL) throws {
+        let (repository, connection) = try open(directory)
+        let before = try counts(connection.database)
+        try connection.database.execute(query: """
+            CREATE TRIGGER change_note_after_insert AFTER INSERT ON annotations
+            BEGIN UPDATE annotations SET note = 'unexpected' WHERE id = NEW.id; END;
+            """)
+        do {
+            _ = try save(annotation(), repository: repository, connection: connection)
+            throw Failure(description: "changed note returned a successful receipt")
+        } catch MaktabahUserDataWriteError.changedSource {}
+        try require(try counts(connection.database) == before, "mismatched readback rolls back every original side effect")
+        try connection.database.execute(query: "DROP TRIGGER change_note_after_insert;")
+        let retry = try save(annotation(), repository: repository, connection: connection)
+        try require(!retry.replayed, "rolled-back request must be retryable")
+        let loaded = try repository.getAnnotations(bkId: -10, contentId: -20)
+        try require(loaded.count == 1 && loaded[0].note?.utf8.elementsEqual(text.utf8) == true,
+                    "retry commits original text exactly once")
+        print("PASS transactional readback failure and retry")
     }
     static func retiredConnection(_ directory: URL) throws {
         let (repository, connection) = try open(directory)

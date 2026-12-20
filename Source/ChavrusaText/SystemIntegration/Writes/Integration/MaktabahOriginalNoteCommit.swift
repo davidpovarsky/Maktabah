@@ -59,6 +59,23 @@ enum MaktabahOriginalNoteCommit {
                             INSERT INTO system_note_requests_v1
                             (request_id, payload_digest, annotation_id, record_id) VALUES (?, ?, ?, ?);
                             """, parameters: [requestID.uuidString.lowercased(), payloadDigest, saved.id, record])
+                        // Read through the captured connection before publishing a receipt.
+                        // A replay must not compare against a later user edit or deletion.
+                        let stored = try database.fetch(query: """
+                            SELECT a.* FROM annotations AS a
+                            JOIN system_note_requests_v1 AS r ON r.annotation_id = a.id
+                            WHERE r.request_id = ? AND r.payload_digest = ? AND r.record_id = ?
+                              AND a.id = ?;
+                            """, parameters: [requestID.uuidString.lowercased(), payloadDigest, record, saved.id]) {
+                                repository.makeAnnotation(from: $0)
+                            }
+                        guard stored.count == 1, let row = stored.first,
+                              row.ckRecordId == record, row.backendLocator == annotation.backendLocator,
+                              row.bkId == annotation.bkId, row.contentId == annotation.contentId,
+                              row.range == annotation.range, row.rangeDiacritics == annotation.rangeDiacritics,
+                              let note = annotation.note, row.note?.utf8.elementsEqual(note.utf8) == true else {
+                            throw MaktabahUserDataWriteError.changedSource
+                        }
                         result = .init(recordID: record, replayed: false)
                     }
                     // SQLite rollback covers the row, tags, identity, pending
