@@ -374,8 +374,11 @@ class Store:
 
     def _auth(self, db, token, room_id=None, waiting=False, ended=False):
         reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
+        return self._session_auth(db,authority.digest(token),room_id,waiting,ended)
+
+    def _session_auth(self, db, session_hash, room_id, waiting=False, ended=False):
         s=db.execute("SELECT * FROM m_sessions WHERE hash=? AND expires>?",
-                     (authority.digest(token),self.clock())).fetchone()
+                     (session_hash,self.clock())).fetchone()
         reject(s is not None,401,"session_expired")
         reject(room_id is None or room_id==s["room"],403,"room_forbidden")
         m=db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",
@@ -511,10 +514,15 @@ class Store:
                        (authority.digest(code),room_id,r["host"],expires))
             return {"inviteCode":code,"expiresAt":expires*1000,"singleUse":True}
 
-    def member_action(self, token, room_id, target, action, body):
+    def member_action(self, token, room_id, target, action, body, *, pnm_session=None):
         ident(target)
         with self.transaction() as db:
-            m,r,_=self._auth(db,token,room_id);self._moderator(m)
+            if pnm_session is None:
+                m,r,_=self._auth(db,token,room_id)
+            else:
+                m,r,_=self._session_auth(db,pnm_session,room_id)
+                reject(action=="remove" and m["role"]=="host",403,"host_required")
+            self._moderator(m)
             t=db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",(room_id,target)).fetchone()
             reject(t is not None,404,"member_not_found")
             reject(target!=r["host"],403,"host_protected")
@@ -531,7 +539,9 @@ class Store:
                 reject(m["role"]=="host" or t["role"] not in {"host","cohost"},403,"host_required")
                 if t["status"]=="admitted":
                     reject(self.moderator is not None,503,"media_moderation_unavailable")
-                    self.moderator("remove",room_id,target)
+                    # PNM already requested RTC disconnect. Reconcile it with
+                    # RoomService, accepting only a typed absent participant.
+                    self.moderator("leave" if pnm_session is not None else "remove",room_id,target)
                 db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
                 if r["presenter"]==target:
@@ -557,9 +567,11 @@ class Store:
             self._event(db,room_id,"presenter",target,m["identity"])
             return self._room(db,db.execute("SELECT * FROM m_rooms WHERE id=?",(room_id,)).fetchone())
 
-    def end_room(self, token, room_id):
+    def end_room(self, token, room_id, *, pnm_session=None):
         with self.transaction() as db:
-            m,r,_=self._auth(db,token,room_id);reject(m["role"]=="host",403,"host_required")
+            m,r,_=(self._auth(db,token,room_id) if pnm_session is None else
+                   self._session_auth(db,pnm_session,room_id))
+            reject(m["role"]=="host",403,"host_required")
             reject(self.moderator is not None,503,"media_moderation_unavailable")
             self.moderator("end",room_id,None)
             db.execute("UPDATE m_rooms SET ended=1 WHERE id=?",(room_id,))

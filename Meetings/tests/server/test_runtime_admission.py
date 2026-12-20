@@ -95,3 +95,19 @@ class RuntimeAdmission(Fixture):
         with patch.object(pnm,"request",side_effect=revoke) as api:
             self.denied("session_expired",pnm.bootstrap,self.store,self.client["sessionToken"],self.room)
             self.assertEqual(api.call_count,1)
+
+    def test_original_host_actions_revoke_web_and_native(self):
+        host=self.host["identity"]
+        token=self.issue(sub=host,user_id=host,is_admin=True)
+        command=dict(action="remove",room=self.room,target=self.identity,phase="check")
+        self.denied("host_required",pnm.moderate,self.store,self.web,command)
+        self.denied("room_forbidden",pnm.moderate,self.store,token,{**command,"room":"another"})
+        pnm.moderate(self.store,token,command)
+        pnm.check_runtime(self.store,self.media,media=True)
+        pnm.moderate(self.store,token,{**command,"phase":"commit"})
+        self.denied("membership_revoked",pnm.check_runtime,self.store,self.web)
+        self.denied("membership_revoked",pnm.check_runtime,self.store,self.media,media=True)
+        self.assertEqual(self.calls[-1],("leave",self.room,self.identity))
+        pnm.moderate(self.store,token,dict(action="end",room=self.room,target=None,phase="commit"))
+        self.denied("membership_revoked",pnm.check_runtime,self.store,token)
+        self.assertEqual(self.calls[-1],("end",self.room,None))

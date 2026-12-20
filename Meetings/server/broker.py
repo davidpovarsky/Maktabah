@@ -233,6 +233,14 @@ class Handler(authority.Handler):
                 value=pnm.media_credential(self.headers.get("X-RTC-URI"),value)
             pnm.check_runtime(self.server.store,value,media=media)
             return {"ok":True}
+        if path=="/internal/pnm-moderation" and method=="POST":
+            values=self.headers.get_all("Authorization",[])
+            reject(len(values)==1 and not query,401,"session_required")
+            reject(self._origin() and self._origin()==self.server.store.settings.get("pnm",{}).get("studyOrigin"),
+                   403,"origin_required")
+            command=self._body(2048)
+            exact_keys(command,{"action","phase","room","target"})
+            return pnm.moderate(self.server.store,values[0],command)
         if path=="/internal/pnm-check" and method=="GET":
             values=self.headers.get_all("Authorization",[])
             reject(len(values)==1,401,"session_required")

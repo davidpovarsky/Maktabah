@@ -7,6 +7,7 @@ const { readFileSync } = require("node:fs");
 const client = createRequire(resolve(process.argv[2], "package.json"));
 const { fromBinary, toBinary } = client("@bufbuild/protobuf");
 const {
+  RemoveParticipantReqSchema, RoomEndReqSchema, CommonResponseSchema,
   RoomUploadedFileType: FileType,
   UploadedFileMergeReqSchema,
   UploadBase64EncodedDataReqSchema,
@@ -30,7 +31,22 @@ function checkedBody(schema, bytes) {
   if (!permitted.has(message.fileType)) return null;
   return toBinary(schema, message, { writeUnknownFields: false });
 }
-module.exports = { checkedBody, endpoints };
+const moderation = new Map([
+  ["/api/removeparticipant", ["/api/removeParticipant", RemoveParticipantReqSchema, "remove"]],
+  ["/api/endroom", ["/api/endRoom", RoomEndReqSchema, "end"]],
+]);
+async function reconcile(phase, req, command) {
+  const result = await fetch("http://127.0.0.1:4318/internal/pnm-moderation", {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
+    headers: { authorization: req.headers.authorization, origin: req.headers.origin,
+               "content-type": "application/json" },
+    body: JSON.stringify({ ...command, phase }),
+  });
+  return result.status === 200 && (await result.json()).ok === true;
+}
+module.exports = { checkedBody, endpoints, moderation };
 if (require.main === module) {
   if (
     process.getuid() === 0 ||
@@ -46,7 +62,10 @@ if (require.main === module) {
       res.writeHead(status);
       res.end();
     };
-    const dest = endpoints.get(req.url.split("?")[0].toLowerCase());
+    const path = req.url.split("?")[0].toLowerCase();
+    const dest = endpoints.get(path) || moderation.get(path);
+    const action = dest?.[2];
+    if (action && !req.headers.origin) return fail(403);
     if (!dest || req.method !== "POST") return fail(404);
     if (!req.headers.authorization) return fail(401);
     const chunks = [];
@@ -54,10 +73,16 @@ if (require.main === module) {
     try {
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > 52_428_800) return fail(413);
+        if (size > (action ? 16384 : 52_428_800)) return fail(413);
         chunks.push(chunk);
       }
-      const bytes = checkedBody(dest[1], Buffer.concat(chunks));
+      let bytes, command;
+      if (action) {
+        const msg = fromBinary(dest[1], Buffer.concat(chunks), { readUnknownFields: false });
+        command = { action, room: msg.roomId, target: msg.userId ?? null };
+        if (!(await reconcile("check", req, command))) return fail(403);
+        bytes = toBinary(dest[1], msg, { writeUnknownFields: false });
+      } else bytes = checkedBody(dest[1], Buffer.concat(chunks));
       if (!bytes) return fail(403);
       const result = await fetch("http://127.0.0.1:18080" + dest[0], {
         method: "POST",
@@ -70,6 +95,11 @@ if (require.main === module) {
         body: bytes,
       });
       const payload = Buffer.from(await result.arrayBuffer());
+      // Keep PNM notifications and block-list behavior. A provider failure is
+      // never reported as success and a canonical failure is never hidden.
+      if (action && result.ok && fromBinary(CommonResponseSchema, payload).status) {
+        if (!(await reconcile("commit", req, command))) return fail(503);
+      }
       res.writeHead(result.status, {
         "content-type": result.headers.get("content-type") || "application/protobuf",
       });

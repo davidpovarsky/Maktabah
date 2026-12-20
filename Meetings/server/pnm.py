@@ -212,12 +212,36 @@ def check_runtime(store, value, *, media=False, binding=None):
         reject((room, identity) == (binding["room"], binding["identity"]), 403, "room_forbidden")
     with store.db() as db:
         member = db.execute("""
-            SELECT m.role FROM m_members m JOIN m_rooms r ON r.id=m.room
+            SELECT m.role,s.hash FROM m_members m JOIN m_rooms r ON r.id=m.room
             JOIN m_sessions s ON s.room=m.room AND s.identity=m.identity
             WHERE m.room=? AND m.identity=? AND s.expires>? AND r.expires>?
               AND m.status='admitted' AND r.ended=0
         """, (room, identity, now, now)).fetchone()
         reject(member and (not admin or member["role"]=="host"), 403, "membership_revoked")
+        return room, identity, admin, member["hash"]
+
+
+def moderate(store, value, command):
+    """Preflight and reconcile original PNM host actions with canonical membership."""
+    room, identity, admin, session = check_runtime(store, value)
+    reject(admin, 403, "host_required")
+    reject(command["room"] == room, 403, "room_forbidden")
+    action, target = command["action"], command["target"]
+    reject((action == "end" and target is None) or
+           (action == "remove" and isinstance(target, str) and target != identity))
+    reject(command["phase"] in ("check", "commit"))
+    if command["phase"] == "check":
+        with store.db() as db:
+            member, r, _ = store._session_auth(db, session, room)
+            reject(member["role"] == "host" and identity == r["host"], 403, "host_required")
+            if action == "remove":
+                reject(db.execute("SELECT 1 FROM m_members WHERE room=? AND identity=? AND status='admitted'",
+                                  (room,target)).fetchone(), 404, "member_not_found")
+    elif action == "end":
+        store.end_room(None, room, pnm_session=session)
+    else:
+        store.member_action(None, room, target, "remove", {}, pnm_session=session)
+    return {"ok": True}
 
 
 def media_credential(uri, authorization):
