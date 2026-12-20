@@ -13,7 +13,8 @@ const Editor=dynamic(async()=>{
 type Snapshot={document:BoardDocument;canEdit:boolean};
 type Loaded=Snapshot&{files:BoardAsset[]};
 
-export default function RoomBoard({session,dark,he,room}:{session:Session;dark:boolean;he:boolean;room?:Room}) {
+type Props={session:Session;dark:boolean;he:boolean;room?:Room;visible:boolean};
+export default function RoomBoard({session,dark,he,room,visible}:Props) {
   const [list,setList]=useState<string[]>([]),[id,select]=useState('');
   const [current,show]=useState<Loaded>();
   const [pending,setPending]=useState(false),[failed,setFailed]=useState(false);
@@ -23,6 +24,15 @@ export default function RoomBoard({session,dark,he,room}:{session:Session;dark:b
     request<T>(roomPath(session.roomID,'boards'+suffix),session.sessionToken,body),
     [session.roomID,session.sessionToken]);
   const updateDirty=useCallback((value:boolean)=>{dirty.current=value;setPending(value);},[]);
+  useEffect(()=>{
+    if(!pending&&!busy)return;
+    const protect=(event:BeforeUnloadEvent)=>{
+      event.preventDefault();
+      event.returnValue=true;
+    };
+    window.addEventListener('beforeunload',protect);
+    return ()=>window.removeEventListener('beforeunload',protect);
+  },[pending,busy]);
   const refresh=useCallback(async(ack?:number)=>{
     const ticket=++sequence.current;
     try {
@@ -61,14 +71,15 @@ export default function RoomBoard({session,dark,he,room}:{session:Session;dark:b
     }
   },[api,id,session.roomID,updateDirty]);
   useEffect(()=>{
+    if(busy||!visible)return;
     let active=true,timer:ReturnType<typeof setTimeout>;
     async function tick() {
-      if(!busy)await refresh();
+      await refresh();
       if(active)timer=setTimeout(tick,2500);
     }
     void tick();
     return ()=>{active=false;clearTimeout(timer);sequence.current++;};
-  },[refresh,busy]);
+  },[refresh,busy,visible]);
 
   async function create(){
     setBusy(true);
@@ -99,7 +110,7 @@ export default function RoomBoard({session,dark,he,room}:{session:Session;dark:b
     }finally{setBusy(false);}
   }
 
-  return <div style={{display:'flex',flexDirection:'column',height:'100%',minHeight:0}}>
+  return <div hidden={!visible} style={{display:visible?'flex':'none',flexDirection:'column',flex:1,height:'100%',minHeight:0}}>
     <div dir={he?'rtl':'ltr'}>
       {failed&&<span role="alert">{he?'אין חיבור ללוח':'Board unavailable'}</span>}
       {!id && session.role==='host'&&<button className="button primary small" disabled={busy} onClick={create}>
@@ -114,4 +125,12 @@ export default function RoomBoard({session,dark,he,room}:{session:Session;dark:b
     {current&&<div style={{flex:1,minHeight:0}}><Editor key={id} {...current} canEdit={!failed&&current.canEdit}
       room={room} commit={commit} he={he} dark={dark} dirty={updateDirty}/></div>}
   </div>;
+}
+
+export function BoardProof({session}:{session:Session}){
+  const [visible,setVisible]=useState(true);
+  return <>
+    <button data-testid="board-toggle" aria-pressed={visible} onClick={()=>setVisible(value=>!value)}>לוח</button>
+    <RoomBoard visible={visible} session={session} he dark={false}/>
+  </>;
 }

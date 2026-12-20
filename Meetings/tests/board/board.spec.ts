@@ -12,6 +12,8 @@ test('read, draw, ACK, reopen and revoke', async({page},info)=>{
   const document=structuredClone(initial);
   let canEdit=true;
   const operations:BoardOperation[]=[];
+  let offline=true;
+  let pendingOperation:string|undefined;
   page.on('pageerror',e=>{console.error(e.message);errors.push(e.message);});
   page.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(0,300));});
   await page.route('**/*',async route=>{
@@ -26,6 +28,11 @@ test('read, draw, ACK, reopen and revoke', async({page},info)=>{
     if(suffix.endsWith('/assets/'+asset.hash))return route.fulfill({json:asset});
     if(!canEdit||!suffix.endsWith('/operations'))return route.fulfill({status:403,json:{}});
     const op=req.postDataJSON() as BoardOperation;
+    if(offline){
+      pendingOperation=op.operationID;
+      return route.fulfill({status:503,json:{error:'offline'}});
+    }
+    expect(op.operationID).toBe(pendingOperation);
     expect(op.boardID).toBe(document.id);
     expect(op.expectedRevision).toBe(document.revision);
     operations.push(op);
@@ -56,7 +63,18 @@ test('read, draw, ACK, reopen and revoke', async({page},info)=>{
   await page.mouse.down();
   await page.mouse.move(canvas.x+canvas.width*.55,canvas.y+canvas.height*.55,{steps:6});
   await page.mouse.up();
+  await expect(page.getByRole('button',{name:'ניסיון חוזר'})).toBeVisible({timeout:15000});
+  const closeGuard=()=>page.evaluate(()=>!window.dispatchEvent(new Event('beforeunload',{cancelable:true})));
+  const toggle=page.getByTestId('board-toggle');
+  await toggle.click();
+  await expect(page.locator('canvas.interactive')).toBeHidden();
+  expect(await closeGuard()).toBe(true);
+  await toggle.click();
+  await expect(page.locator('canvas.interactive')).toBeVisible();
+  offline=false;
+  await page.getByRole('button',{name:'ניסיון חוזר'}).click();
   await expect(page.getByTestId('board-revision')).toHaveText(String(initial.revision+1),{timeout:20000});
+  await expect.poll(closeGuard).toBe(false);
   expect(operations[0].upsert.map(item=>item.kind)).toEqual(['rectangle']);
   expect(document.elements.slice(0,initial.elements.length)).toEqual(initial.elements);
   writeFileSync(process.env.BOARD_OUTPUT??info.outputPath('web-edited.json'),JSON.stringify(document,null,2));
