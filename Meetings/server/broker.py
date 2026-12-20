@@ -22,9 +22,11 @@ from http.server import HTTPServer
 from socketserver import ThreadingMixIn
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 try:
+    from . import pnm
     from . import upstream_broker as authority
     from .store import APIError, Store, compact, exact_keys, reject
 except ImportError:
+    import pnm
     import upstream_broker as authority
     from store import APIError, Store, compact, exact_keys, reject
 
@@ -247,6 +249,19 @@ class Handler(authority.Handler):
         room,resource=parts[2],parts[3]
         tail=parts[4:]
         body=self._body(17408 if resource=="study" else 512*1024) if method in {"POST","PATCH"} else {}
+        if resource=="pnm" and not tail and method=="POST":
+            exact_keys(body,set())
+            reject(not query and self._origin() is not None,403,"origin_required")
+            value=pnm.bootstrap(store,token,room)
+            payload=b'{"ok":true}'
+            self.send_response(200)
+            self._security_headers()
+            self.send_header("Content-Type","application/json")
+            self.send_header("Set-Cookie","pnm_access_token="+value+"; Secure; SameSite=Strict; Path=/pnm/; Max-Age=120")
+            self.send_header("Content-Length",str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return None
         if resource=="boards":
             if len(tail)==2 and tail[1]=="operations" and method=="GET":
                 reject(set(query)=={"after"} and query["after"][0].isascii() and
