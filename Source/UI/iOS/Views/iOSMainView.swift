@@ -121,7 +121,7 @@ struct iOSMainView: View {
 
     var body: some View {
         if libraryOnly {
-            layout
+            layout.onAppear { navigationManager.restoreSessionIfNeeded() }
         } else {
             standardContent
         }

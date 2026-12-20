@@ -98,7 +98,7 @@ final class iOSReaderSessionManager: @unchecked Sendable {
     // MARK: - Load Operations
 
     /// Loads the saved session from disk with defensive fallbacks and legacy state migration.
-    func loadSession() -> iOSReaderSession? {
+    func loadSession(allowMigration: Bool = true) -> iOSReaderSession? {
         if fileManager.fileExists(atPath: sessionFileURL.path) {
             do {
                 let data = try Data(contentsOf: sessionFileURL)
@@ -116,7 +116,7 @@ final class iOSReaderSessionManager: @unchecked Sendable {
         }
 
         // Defensive fallback: check for legacy single-book viewer state
-        if let legacy = loadLegacyViewerState() {
+        if allowMigration, let legacy = loadLegacyViewerState() {
             Logger.reader.info("Migrated legacy viewer state to iOS reader session.")
             saveSessionImmediately(legacy)
             return legacy

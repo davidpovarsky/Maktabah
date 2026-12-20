@@ -49,6 +49,7 @@ struct iPadLayout: View {
     }
 
     private var readerTabBarVisibility: Visibility? {
+        if libraryOnly { return .visible }
         guard ChavrusaTextReaderUI.isEnabled, selectedTab == .viewer else { return nil }
         return systemTabReveal.systemTabsVisible(readerActive: readerOwnsSystemTabs) ? .visible : .hidden
     }
@@ -80,14 +81,6 @@ struct iPadLayout: View {
     var libraryOnly = false
 
     var body: some View {
-        if libraryOnly {
-            viewerTabContent.themeTint()
-        } else {
-            standardTabs
-        }
-    }
-
-    private var standardTabs: some View {
         TabView(selection: $selectedTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
@@ -102,21 +95,23 @@ struct iPadLayout: View {
                 }
             }
 
-            if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
-                Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
-                    authorTabContent
-                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .author))
+            if !libraryOnly {
+                if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
+                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
+                        authorTabContent
+                            .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .author))
+                    }
                 }
-            }
 
-            Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
-                annotationsTabContent
-                    .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .annotations))
-            }
+                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
+                    annotationsTabContent
+                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .annotations))
+                }
 
-            Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
-                historyTabContent
-                    .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .history))
+                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
+                    historyTabContent
+                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .history))
+                }
             }
         }
         .themeTint()
@@ -125,6 +120,7 @@ struct iPadLayout: View {
             iOSAddFavoriteSheet(viewModel: historyViewModel)
         }
         .onAppear {
+            guard !libraryOnly else { return }
             if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
                 selectedTab = .search
                 savedSelectedTab = .search
@@ -143,13 +139,13 @@ struct iPadLayout: View {
             dismissSystemTabs()
             if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
                 selectedTab = .viewer
-                savedSelectedTab = .viewer
+                if !libraryOnly { savedSelectedTab = .viewer }
             }
         }
         .onChange(of: selectedTab) { _, newValue in
             dismissSystemTabs()
             let canonical = newValue.canonical
-            savedSelectedTab = canonical
+            if !libraryOnly { savedSelectedTab = canonical }
             if selectedTab != canonical {
                 selectedTab = canonical
             }
@@ -167,6 +163,11 @@ struct iPadLayout: View {
         }
         .onChange(of: bManager.currentMode) { _, newMode in
             let matchingTab = iOSTab(appMode: newMode)
+            if libraryOnly && matchingTab != .viewer && matchingTab != .search {
+                bManager.switchToMode(.viewer)
+                selectedTab = .viewer
+                return
+            }
             if selectedTab != matchingTab {
                 selectedTab = matchingTab
             }
@@ -218,14 +219,12 @@ struct iPadLayout: View {
             .environment(\.readerSidebarUsesSharedSearch, true)
         } detail: {
             VStack(spacing: 0) {
-                if horizontalSizeClass == .regular {
-                    WorkspaceDocumentTabStrip(manager: bManager, workspace: workspace,
-                                              chromeVisible: sidebar.navigationChrome.isVisible)
-                }
+                WorkspaceDocumentTabStrip(manager: bManager, workspace: workspace,
+                                          chromeVisible: sidebar.navigationChrome.isVisible)
                 iOSReaderTabView(
                     columnVisibility: $columnVisibility,
                     preferredCompactColumn: $preferredLibraryCompactColumn,
-                    usesToolbarDocumentTabs: horizontalSizeClass != .regular
+                    usesToolbarDocumentTabs: false
                 )
             }
             .background(readerDetailBackground.ignoresSafeArea(.container, edges: .vertical))
