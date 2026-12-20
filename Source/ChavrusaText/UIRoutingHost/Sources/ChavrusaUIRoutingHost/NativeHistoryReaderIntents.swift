@@ -14,7 +14,7 @@ public struct NativeHistoryReadingEntity: AppEntity {
 }
 
 public struct NativeHistoryReadingEntityQuery: EntityStringQuery {
-    @Dependency private var service: NativeHistoryReaderIntentService
+    @Dependency var service: NativeHistoryReaderIntentService
     public init() {}
     public func entities(for identifiers: [String]) async throws -> [NativeHistoryReadingEntity] {
         try await service.records(identifiers: identifiers).map { .init(id: $0.id, title: $0.title) }
@@ -28,7 +28,7 @@ public struct NativeHistoryReadingEntityQuery: EntityStringQuery {
 }
 
 public struct NativeHistoryReadingWindowQuery: EntityStringQuery {
-    @Dependency private var service: NativeHistoryReaderIntentService
+    @Dependency var service: NativeHistoryReaderIntentService
     public init() {}
     public func entities(for identifiers: [String]) async throws -> [NativeDestinationEntity] {
         try await service.windows(identifiers: identifiers).map { .init(id: $0.id, title: $0.title) }
@@ -51,7 +51,7 @@ public struct ResumeHistoryReadingIntent: AppIntent {
     public var window: NativeDestinationEntity
     @Parameter(title: "Open in a new tab", default: true)
     public var newTab: Bool
-    @Dependency private var service: NativeHistoryReaderIntentService
+    @Dependency var service: NativeHistoryReaderIntentService
     public static var parameterSummary: some ParameterSummary {
         Summary("Resume reading from history") { \.$entry; \.$window; \.$newTab }
     }
