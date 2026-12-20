@@ -3,7 +3,7 @@ import React, {useEffect,useRef,useState,useMemo} from 'react';
 import {type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
 import {frameToken,admittedSession} from '@itorah/web/studyFrame';
 import {type StudyAnchorV2,type StudyEventV2,type StudySyncState,createStudySyncState,applyPresenterGrant,
-  applyStudyEvent,setFollowing,setPrivateAnchor,clearSharedAnchor,sameSource} from '@itorah/core';
+  applyStudyEvent,setFollowing,setPrivateAnchor,clearSharedAnchor,sameSource,parseStudyAnchor} from '@itorah/core';
 import {recordLocalStudyAcknowledgement} from '@itorah/web/studyNavigation';
 import {SharedContentMemoryCache} from '@itorah/content';
 import RoomBoard from '../../components/board/RoomBoard';
@@ -64,9 +64,18 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
     let timer:ReturnType<typeof setTimeout>;
     let ids:string[]=[];
     let running=false, pending=false;
+    let requested:{id:string;anchor?:StudyAnchorV2}|undefined;
+    const unavailable=()=>setError(he?'המקור אינו זמין':'Source unavailable');
     const invalidate=(event:MessageEvent)=>{
       if(event.origin!==location.origin || event.source!==window.parent ||
-          event.data?.type!=='itorah.study.refresh' || event.data.roomID!==roomID)return;
+          event.data?.roomID!==roomID)return;
+      if(event.data.type==='itorah.study.open'){
+        const id=event.data.shareID;
+        if(typeof id!=='string' || !id || id.length>256)return;
+        const parsed=event.data.anchor===undefined?undefined:parseStudyAnchor(event.data.anchor);
+        if(parsed && !parsed.ok)return unavailable();
+        requested={id,anchor:parsed?.value};
+      }else if(event.data.type!=='itorah.study.refresh')return;
       if(running){pending=true;return;}
       clearTimeout(timer);timer=setTimeout(poll,100);
     };
@@ -91,6 +100,21 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
           update(result.state,result.applied);
           if(result.applied)setActiveID(study.shareID);
         }else update(clearSharedAnchor(next));
+        // Resolve only through the authenticated per-member collection, never a URL from chat.
+        if(requested && !pending){
+          const target=requested;
+          requested=undefined;
+          const source=available.find(s=>s.id===target.id);
+          const value=target.anchor??source?.anchor;
+          if(!source || !value || !sameSource(source.anchor,value) ||
+              value.contentType!==source.anchor.contentType || value.fileID!==source.anchor.fileID ||
+              (value.contentType==='text' && value.locationID!==source.anchor.locationID &&
+                !source.segments?.some(segment=>segment.locationID===value.locationID)))unavailable();
+          else if(current.current){
+            setError('');setMode('reader');setActiveID(source.id);
+            update(setPrivateAnchor(current.current,value),true);
+          }
+        }
       }catch(e){
         if(controller.signal.aborted)return;
         if(isTerminalSessionError(e))return revoke();
