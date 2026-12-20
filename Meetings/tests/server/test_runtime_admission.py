@@ -1,5 +1,6 @@
 """Synthetic, signed provider fixtures only. No calls to active services."""
 import jwt
+from unittest.mock import patch
 from test_meetings_server import Fixture, SETTINGS
 import pnm
 from store import Store
@@ -19,6 +20,23 @@ class RuntimeAdmission(Fixture):
         claims = dict(iss=self.pnm["key"], sub=self.identity, room_id=self.room,
                       user_id=self.identity, exp=self.time+120, nbf=self.time)
         return jwt.encode({**claims, **change}, self.pnm["secret"], algorithm="HS256")
+
+    def test_study_floor_preserves_only_nonadmin_media_channels(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        with patch.object(pnm,"request",return_value={"token":"x"*200}) as api:
+            value=pnm.bootstrap(self.store,self.client["sessionToken"],self.room)
+            self.assertFalse(api.call_args.args[2]["user_info"]["is_admin"])
+        grant=pnm.authorize(self.store,value)
+        for target in (self.identity,self.host["identity"]):
+            state=self.store.state(self.ht,self.room)
+            self.store.presenter(self.ht,self.room,target,state["presenterEpoch"])
+            self.assertTrue(pnm.connected(self.store,grant))
+            self.assertEqual(pnm.authorize(self.store,value)["identity"],self.identity)
+        self.store.member_action(self.ht,self.room,self.identity,"role",{"role":"cohost"})
+        self.assertFalse(pnm.connected(self.store,grant))
+        self.denied("membership_revoked",pnm.authorize,self.store,value)
+        self.assertFalse(pnm.same_transport_role("host","presenter"))
+        self.assertFalse(pnm.same_transport_role("presenter","cohost"))
 
     def test_remove_denies_existing_and_renewed_credentials_across_restart(self):
         pnm.check_runtime(self.store,self.media,media=True)
