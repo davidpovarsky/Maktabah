@@ -4,23 +4,34 @@ import Foundation
 /// The root startup owner calls this before its normal data setup. A migration
 /// error leaves recoverable files and is surfaced by that existing app owner.
 enum MaktabahUserDataBootstrap {
+    static func suspend() {
+        MaktabahUserDataEnvironment.setSuspended(true)
+        disconnectOriginalStores()
+    }
+
     @discardableResult
     static func prepareMainApp() throws -> URL? {
-        guard let storage = MaktabahUserDataEnvironment.storage else { return nil }
-        guard let legacy = AppConfig.appSupportDir else { throw MaktabahUserDataStorageError.notPrepared }
-        let custom = AppConfig.resolvedPath(for: AppConfig.annotationsAndResultsFolder)
-        disconnectOriginalStores()
+        MaktabahUserDataEnvironment.setSuspended(true, preparing: true)
         do {
-            return try storage.prepare(legacyFolder: legacy, customFolder: custom) { folder in
+            guard let storage = MaktabahUserDataEnvironment.storage else {
+                #if os(iOS)
+                throw MaktabahUserDataStorageError.notPrepared
+                #else
+                MaktabahUserDataEnvironment.setSuspended(false)
+                return nil
+                #endif
+            }
+            guard let legacy = AppConfig.appSupportDir else { throw MaktabahUserDataStorageError.notPrepared }
+            let custom = AppConfig.resolvedPath(for: AppConfig.annotationsAndResultsFolder)
+            disconnectOriginalStores()
+            let ready = try storage.prepare(legacyFolder: legacy, customFolder: custom) { folder in
                 try MaktabahUserDataEnvironment.activateOriginalSharedState(mayMigrate: true)
                 try openOriginalStores(at: folder)
             }
+            MaktabahUserDataEnvironment.setSuspended(false)
+            return ready
         } catch {
-            // Before any migration was begun, or while another process keeps
-            // a ready location open, preserve the original normal app path.
-            if let folder = MaktabahUserDataEnvironment.folderForOriginalOwner(legacy: { custom ?? legacy }) {
-                try? openOriginalStores(at: folder)
-            }
+            suspend()
             throw error
         }
     }
@@ -28,6 +39,7 @@ enum MaktabahUserDataBootstrap {
     static func changeFolder(from source: URL, to destination: URL,
                              validate: () throws -> Void = {},
                              move: () throws -> Void) throws {
+        guard !MaktabahUserDataEnvironment.isSuspended else { throw MaktabahUserDataStorageError.notPrepared }
         disconnectOriginalStores()
         do {
             if let storage = MaktabahUserDataEnvironment.storage {

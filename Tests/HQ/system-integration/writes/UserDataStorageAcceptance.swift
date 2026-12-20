@@ -183,6 +183,37 @@ struct UserDataStorageAcceptance {
         }
 
         do {
+            let group = "Containers/Shared/AppGroup/"
+            let old = try folder(group + UUID().uuidString + "/SystemUserData/v1")
+            let current = try folder(group + UUID().uuidString + "/SystemUserData/v1")
+            let owner = MaktabahUserDataStorage(root: current)
+            let source = try folder("legacy-relocated")
+            let stage = "Migration-" + UUID().uuidString
+            let active = current.appendingPathComponent(stage, isDirectory: true)
+            try manager.createDirectory(at: active, withIntermediateDirectories: true)
+            let names = ["Annotations.sqlite", "Annotations.sqlite-wal"]
+            try Data("original".utf8).write(to: active.appendingPathComponent(names[0]))
+            try Data("wal".utf8).write(to: source.appendingPathComponent(names[1]))
+            let receipt = MaktabahUserDataStorage.Location(revision: UUID(), phase: .preparing,
+                folderPath: old.appendingPathComponent("Databases").path, migration: .init(
+                    sourcePath: source.path, stagingPath: old.appendingPathComponent(stage).path, filenames: names))
+            try MaktabahUserDataAtomicFile.write(receipt, to: owner.locationURL)
+            let result = try owner.prepare(legacyFolder: source) { _ in }
+            try require(result.path == owner.defaultFolder.path, "Did not use current group")
+            try require(Data(contentsOf: result.appendingPathComponent(names[0])) == Data("original".utf8), "Notes lost")
+            try require(Data(contentsOf: result.appendingPathComponent(names[1])) == Data("wal".utf8), "WAL lost")
+            var ready = receipt
+            ready.phase = .ready
+            ready.migration = nil
+            try MaktabahUserDataAtomicFile.write(ready, to: owner.locationURL)
+            _ = try owner.prepare(legacyFolder: source) { url in
+                try require(url.path == result.path, "Stale absolute ready location")
+            }
+            try require(owner.publishedLocation()?.folderPath == result.path, "Receipt not repaired")
+            record("Relocated group resumes interrupted SQLite migration and rebinds ready receipt")
+        }
+
+        do {
             let source = try folder("identity-source"), target = try folder("identity-shared").appendingPathComponent("identities.sqlite")
             let domain = "MaktabahIdentityAcceptance.\(UUID().uuidString)"
             let defaults = UserDefaults(suiteName: domain)!
