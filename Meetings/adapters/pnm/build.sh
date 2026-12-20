@@ -7,6 +7,10 @@ git clone --depth=1 --branch v2.5.6 https://github.com/mynaparrot/plugNmeet-clie
 cd "$target"
 test "$(git rev-parse HEAD)" = 3f56d49936eebe2a49605878000cdb480c028f96
 echo "613ca60eea8d0a3e557fcc261abb11d0a1a8e0040a2406b6ce98d8a2b878baaf  pnpm-lock.yaml" | sha256sum -c -
+if [[ "${PNM_SECURITY_OVERLAY:-0}" = 1 ]]; then
+  git apply --check "$adapter/security.patch"
+  git apply "$adapter/security.patch"
+fi
 git apply --check "$adapter/transport.patch"
 git apply "$adapter/transport.patch"
 python3 "$adapter/prepare.py"
