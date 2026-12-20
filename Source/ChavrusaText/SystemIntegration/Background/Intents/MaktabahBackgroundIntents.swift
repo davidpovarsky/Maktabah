@@ -97,19 +97,20 @@ struct SearchMaktabahLibraryIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Search Text", table: "SystemIntegration")) var text: String
     @Parameter(title: LocalizedStringResource("Search Mode", table: "SystemIntegration"), default: .phrase) var mode: MaktabahBackgroundSearchMode
     @Parameter(title: LocalizedStringResource("Maximum Results", table: "SystemIntegration"), default: 25) var limit: Int
+    @Parameter(title: LocalizedStringResource("Skip Matches", table: "SystemIntegration")) var offset: Int?
     @Parameter(title: LocalizedStringResource("Word Distance", table: "SystemIntegration"), default: 0) var wordDistance: Int
     @Parameter(title: LocalizedStringResource("Book", table: "SystemIntegration")) var book: MaktabahBackgroundBookEntity?
     static var parameterSummary: some ParameterSummary {
-        Summary("Search \(\.$library) for \(\.$text)", table: "SystemIntegration") { \.$mode; \.$book; \.$limit; \.$wordDistance }
+        Summary("Search \(\.$library) for \(\.$text)", table: "SystemIntegration") { \.$mode; \.$book; \.$limit; \.$offset; \.$wordDistance }
     }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
         let scope = try book.map { [try $0.reference] } ?? []
         let query = ActionSearchQuery(backend: library.actionBackend, text: text, scopeWorkRefs: scope,
-                                      searchMode: mode.source, wordDistance: wordDistance, limit: limit)
+                                      searchMode: mode.source, wordDistance: wordDistance, offset: offset ?? 0, limit: limit)
         let page = try await MaktabahBackgroundLibraryService.shared.search(query)
         let values = try page.hits.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title, excerpt: $0.snippet) }
-        let dialog: IntentDialog = page.nextOffset == nil ? IntentDialog(LocalizedStringResource("Returned the search results.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the first results. More matches are available.", table: "SystemIntegration"))
+        let dialog: IntentDialog = page.nextOffset == nil ? IntentDialog(LocalizedStringResource("Returned the search results.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("More matches are available.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
     }
 }

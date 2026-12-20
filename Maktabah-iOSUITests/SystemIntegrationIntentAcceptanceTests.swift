@@ -21,6 +21,27 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
     }
 
     @MainActor
+    func testBackgroundSearchIntentPagesOriginalResultsWithAppTerminated() async throws {
+        let input = try prepareRuntime()
+        let library = definitions.enums["MaktabahLibrarySource"].makeCase(input.source.backend)
+        let mode = definitions.enums["MaktabahBackgroundSearchMode"].makeCase("phrase")
+        let search = definitions.intents["SearchMaktabahLibraryIntent"]
+
+        let firstResult = try await runWithTerminatedApp(search.makeIntent(
+            library: library, text: input.source.searchQuery, mode: mode, limit: 2, wordDistance: 0))
+        let first: [AnyAppEntity] = try firstResult.value
+        XCTAssertFalse(first.isEmpty, "Require at least one hit from the original search fixture.")
+
+        let secondResult = try await runWithTerminatedApp(search.makeIntent(
+            library: library, text: input.source.searchQuery, mode: mode, limit: 1, wordDistance: 0, offset: 1))
+        let second: [AnyAppEntity] = try secondResult.value
+        XCTAssertEqual(second.map { $0.identifier.instanceIdentifier },
+                       first.dropFirst().map { $0.identifier.instanceIdentifier },
+                       "The native page must start after the first original result, even at the end of the search.")
+        requireHostTerminated("actual background search pagination")
+    }
+
+    @MainActor
     func testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated() async throws {
         let input = try prepareRuntime()
         let witness = try XCTUnwrap(input.readActions, "Require genuine original read-action witnesses")
