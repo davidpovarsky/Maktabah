@@ -16,6 +16,7 @@ if (
 )
   throw Error("Expected isolated QA namespace");
 let browser;
+const privateMode = process.argv.includes("--private");
 const external = new Set();
 async function page(id, allowed = true) {
   const ctx = await browser.newContext({
@@ -47,7 +48,7 @@ async function page(id, allowed = true) {
   console.log(browser.version());
   async function boot(id) {
     let p = await page("p" + id),
-      file = dir + (id ? "qa-guest.json" : "qa-host.json"),
+      file = dir + (privateMode ? "rights7/qa-host1.json" : "qa-host.json"),
       s;
     s = JSON.parse(fs.readFileSync(file));
     let r = await p.request.post(origin + "/api/meetings/v2/rooms/" + s.roomID + "/pnm", {
@@ -79,7 +80,9 @@ async function page(id, allowed = true) {
   const h = await join(0);
   await sleep(5000);
   h.setDefaultTimeout(30000);
-  const s = JSON.parse(fs.readFileSync(dir + "qa-host.json"));
+  const s = JSON.parse(
+    fs.readFileSync(dir + (privateMode ? "rights7/qa-host1.json" : "qa-host.json")),
+  );
   const api = async (path, body) => {
     const r = await h.request.fetch(origin + "/api/meetings/v2/rooms/" + s.roomID + "/" + path, {
       method: body ? "POST" : "GET",
@@ -91,6 +94,31 @@ async function page(id, allowed = true) {
   };
   await h.locator(".external-display-link-wrapper iframe").waitFor();
   await h.getByRole("button", { name: "הצג צ'אט" }).first().click();
+  let guest, observer, apiAs;
+  if (privateMode) {
+    guest = JSON.parse(fs.readFileSync(dir + "rights7/qa-guest1.json"));
+    apiAs = async (who, path) =>
+      h.request.get(origin + "/api/meetings/v2/rooms/" + s.roomID + "/" + path, {
+        headers: { Authorization: "Bearer " + who.sessionToken },
+      });
+    const invite = await api("invites", {});
+    const joinResponse = await h.request.post(origin + "/api/meetings/v2/redeem", {
+      data: { code: invite.inviteCode, role: "guest", displayName: "QA observer" },
+      headers: { Origin: origin },
+    });
+    if (!joinResponse.ok()) throw Error("Observer fixture refused");
+    observer = await joinResponse.json();
+    if (observer.admission !== "admitted") throw Error("Observer not admitted");
+    await api("chat", {
+      clientID: require("node:crypto").randomUUID(),
+      recipientIdentity: guest.identity,
+      text: "DM seed " + run,
+    });
+    await sleep(3600);
+    await h.locator(".chat-tabs button").first().click();
+    await h.getByRole("option").last().click();
+    await h.getByText("DM seed " + run, { exact: true }).waitFor();
+  }
   const study = h.frames().find((f) => new URL(f.url()).pathname === "/study");
   if (!study) throw Error("No study frame");
   console.log("PNM generic chat upload input count", await h.locator("input#chat-file").count());
@@ -106,11 +134,12 @@ async function page(id, allowed = true) {
       generic.push(r.method());
   });
   const form = study.locator(".share-modal");
-  if (process.argv.includes("--original-chat-file")) {
+  if (privateMode || process.argv.includes("--original-chat-file")) {
     await h
       .locator("input#chat-file")
       .setInputFiles({ name: shareName, mimeType: "text/plain", buffer: Buffer.from(content) });
-    await form.getByText("כל החדר", { exact: true }).waitFor();
+    if (privateMode) await form.locator("strong").filter({ hasText: guest.identity }).waitFor();
+    else await form.getByText("כל החדר", { exact: true }).waitFor();
     if (generic.length) throw Error("Generic PNM upload started before consent");
   } else {
     await study.getByText("שיתוף מקור", { exact: true }).first().click();
@@ -138,6 +167,35 @@ async function page(id, allowed = true) {
   if (result.length !== 1 || !result[0].attachments.includes(share.fileID))
     throw Error("Incorrect canonical receipt");
   console.log("VERIFIED one file source ACK", result[0].revision);
+  if (privateMode) {
+    if (
+      result[0].recipientIdentity !== guest.identity ||
+      share.recipientIdentity !== guest.identity
+    )
+      throw Error("Audience mismatch");
+    for (const who of [guest, observer]) {
+      const visible = who === guest;
+      const chat = await (await apiAs(who, "chat?limit=100")).json();
+      const sources = await (await apiAs(who, "shares")).json();
+      const fileResponse = await apiAs(who, "files/" + share.fileID);
+      if (
+        chat.messages.some((m) => m.id === result[0].id) !== visible ||
+        sources.shares.some((m) => m.id === share.id) !== visible ||
+        fileResponse.ok() !== visible
+      )
+        throw Error("Private scope failed");
+      if (visible && (await fileResponse.text()) !== content) throw Error("Wrong file");
+      console.log(
+        "Audience",
+        visible ? "recipient" : "third party",
+        "file status",
+        fileResponse.status(),
+      );
+    }
+    if (generic.length || external.size) throw Error("Unexpected network");
+    console.log("PASS private file source", run);
+    return;
+  }
   const other = (await api("shares")).shares.find(
     (x) => x.title === "Source B" && !x.recipientIdentity,
   );
