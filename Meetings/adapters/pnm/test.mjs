@@ -105,3 +105,23 @@ test('revoked, expired and ended sessions terminate polling and release the PNM 
     assert.equal(ended,1);assert.equal(requests,1);assert.equal(data.has('itorah.meeting'),false);
   }
 });
+test('chat file handoff requires the authenticated reader and keeps a DM private',async()=>{
+ const {offerAttachment}=await import(resolve('src/helpers/itorah.ts'));
+ const src='https://example.invalid/study?room=r';
+ const out=[];
+ const frame={src,contentWindow:{location:{href:src},postMessage:(message,target)=>out.push({message,target})}};
+ globalThis.document={querySelector:()=>frame};
+ data.set('itorah.meeting',JSON.stringify({roomID:'r',identity:'host'}));
+ const files=[new File(['source'],'source.txt',{type:'text/plain'})];
+ assert.equal(offerAttachment(files,'peer','r','host'),true);
+ assert.equal(out[0].message.recipientIdentity,'peer');
+ assert.equal(out[0].target,location.origin);
+ assert.equal(offerAttachment(files,'public','r','host'),true);
+ assert.equal(Object.hasOwn(out[1].message,'recipientIdentity'),false);
+ assert.equal(offerAttachment(files,'peer','r','other'),false);
+ assert.equal(offerAttachment(files,'','r','host'),false);
+ assert.equal(offerAttachment(files,'peer','other','host'),false);
+ frame.contentWindow.location.href='https://example.invalid/other';
+ assert.equal(offerAttachment(files,'peer','r','host'),false);
+ assert.equal(out.length,2);
+});
