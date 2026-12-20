@@ -39,6 +39,7 @@ final class MaktabahSpotlightLifecycle {
 
     func suspend() {
         active = false
+        MaktabahSpotlightCoordinator.shared.cancelPendingRefreshes()
         for task in tasks.values { task.cancel() }
         tasks.removeAll()
         generations.removeAll()

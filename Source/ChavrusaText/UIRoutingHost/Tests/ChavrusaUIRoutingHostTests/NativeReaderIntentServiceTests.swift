@@ -7,6 +7,38 @@ import OtzariaUIRouting
 // Core responses/native acknowledgement are explicit doubles. Actual Core,
  // original app wiring and Apple system execution have separate gates.
 @MainActor final class NativeReaderIntentServiceTests: XCTestCase, @unchecked Sendable {
+    func testExactWindowReadyBeforeResolvingPassage() async throws {
+        let fixture = ReaderIntentFixture(), ids = try fixture.identifiers()
+        let service = fixture.service { window in
+            XCTAssertEqual(window, "selected")
+            await Task.yield()
+            XCTAssertTrue(fixture.requests.isEmpty)
+            XCTAssertTrue(fixture.opened.isEmpty)
+        }
+        _ = try await service.open(workIdentifier: ids.work, locationIdentifier: ids.location,
+                                   windowIdentifier: "selected", newTab: true)
+        XCTAssertEqual(fixture.opened.count, 1)
+        XCTAssertEqual(fixture.opened.first?.locator, fixture.locator)
+        XCTAssertEqual(fixture.opened.first?.windowIdentifier, "selected")
+    }
+
+    func testNoWindowOrMissingLocatorCannotFallBack() async throws {
+        let fixture = ReaderIntentFixture(), ids = try fixture.identifiers()
+        let service = fixture.service { _ in throw UIRouteError(.unavailable, "not_ready") }
+        do {
+            _ = try await service.open(workIdentifier: ids.work, locationIdentifier: ids.location,
+                                       windowIdentifier: "selected", newTab: true)
+            XCTFail("Unavailable scene")
+        } catch { XCTAssertEqual((error as? UIRouteError)?.code, "not_ready") }
+        do {
+            _ = try await service.open(workIdentifier: ids.work, locationIdentifier: "",
+                                       windowIdentifier: "selected", newTab: true)
+            XCTFail("Missing locator")
+        } catch { XCTAssertNotEqual((error as? UIRouteError)?.code, "not_ready") }
+        XCTAssertTrue(fixture.requests.isEmpty)
+        XCTAssertTrue(fixture.opened.isEmpty)
+    }
+
     func testStableQualifiedIdentityPreservesZeroRevisionAndEntityKind() throws {
         let fixture = ReaderIntentFixture()
         let a = try NativeReaderIntentService.Work(reference: fixture.work, title: "Title")
@@ -139,8 +171,8 @@ import OtzariaUIRouting
         (try NativeReaderIntentService.Work(reference: work, title: "Book").id,
          try NativeReaderIntentService.Location(reference: locator, title: "Chapter").id)
     }
-    func service() -> NativeReaderIntentService {
-        NativeReaderIntentService(execute: { [self] request in
+    func service(prepare: @escaping NativeReaderIntentService.PrepareOpen = { _ in }) -> NativeReaderIntentService {
+        NativeReaderIntentService(prepareOpen: prepare, execute: { [self] request in
             requests.append(request)
             let result = try override?(request, snapshot) ?? ActionResult(request: request, status: .completed,
                 data: request.action == "catalog.resolveWork" ? ["workRef": try ActionJSON.encoded(work)] : ["locator": try ActionJSON.encoded(locator)],

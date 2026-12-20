@@ -4336,7 +4336,30 @@ extension MaktabahNativeRoutingComposition {
             catch { logIntentFailure(error, stage: "history_reader"); throw error }
         })
         AppDependencyManager.shared.add(dependency: historyReaderService)
-        let readerService = NativeReaderIntentService(execute: { [self] in
+        let readerService = NativeReaderIntentService(prepareOpen: { [self] identifier in
+            // A cold foreground intent can arrive before SwiftUI has mounted
+            // the requested scene. Discovery stays headless. No substitution
+            // of another window or unverified source is allowed.
+            let clock = SystemActionClock()
+            let end = deadline()
+            while clock.now() < end {
+                try Task.checkCancellation()
+                if scenes.values.contains(where: { $0.session.mounted && $0.session.foreground }) {
+                    let matches = try intentRootEntities().filter {
+                        $0.destination.rawValue == "native.library" && $0.id == identifier
+                    }
+                    guard matches.count <= 1 else {
+                        throw UIRouteError(.staleState, "intent_window_ambiguous")
+                    }
+                    if let window = matches.first {
+                        try await awaitIntentForeground(window)
+                        return
+                    }
+                }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            throw UIRouteError(.unavailable, "intent_window_not_ready")
+        }, execute: { [self] in
             do { return try await readerIntentMetadata($0) }
             catch { logIntentFailure(error, stage: "reader_metadata"); throw error }
         }, navigate: { [self] in

@@ -134,7 +134,10 @@ import OtzariaUIRouting
     public typealias Open = @MainActor @Sendable (OpenRequest) async throws -> UISceneAcknowledgement
     private let execute: Execute
     private let navigate: Open
-    public init(execute: @escaping Execute, navigate: @escaping Open) {
+    public typealias PrepareOpen = @MainActor @Sendable (String) async throws -> Void
+    private let prepareOpen: PrepareOpen
+    public init(prepareOpen: @escaping PrepareOpen = { _ in }, execute: @escaping Execute, navigate: @escaping Open) {
+        self.prepareOpen = prepareOpen
         self.execute = execute; self.navigate = navigate
     }
 
@@ -203,6 +206,8 @@ import OtzariaUIRouting
             commentary = target
         default: throw UIRouteError(.failed, "incomplete_intent_commentary_draft")
         }
+        try await prepareOpen(windowIdentifier)
+        try Task.checkCancellation()
         // Re-resolve the cached system entity through Core immediately before the
         // native host. Its original source/binder/reader.open validate again.
         guard let verified = try await verifyLocation(ref) else { throw UIRouteError(.staleState, "intent_location_no_longer_available") }

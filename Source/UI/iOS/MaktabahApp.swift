@@ -29,6 +29,7 @@ struct MaktabahApp: App {
 
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
     @State private var userDataPreparationError: String?
+    @State private var awaitingForeground = true
     @State private var readingWithoutUserData = false
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
@@ -43,18 +44,14 @@ struct MaktabahApp: App {
             MaktabahNativeRoutingComposition.shared.installIntentDependency()
             return
         }
-        do {
-            try MaktabahUserDataBootstrap.prepareMainApp()
-        } catch {
-            _userDataPreparationError = State(initialValue: error.localizedDescription)
-            return
-        }
-        finishApplicationSetup()
+        // Shortcuts can launch the process for entity discovery without ever
+        // connecting a window. Install the existing services, not live stores.
+        MaktabahUserDataEnvironment.setSuspended(true)
+        BackendComposition.registerAll()
+        MaktabahNativeRoutingComposition.shared.installIntentDependency()
     }
 
     private func prepareLibrary() {
-        BackendComposition.registerAll()
-        MaktabahNativeRoutingComposition.shared.installIntentDependency()
         AppConfig.initializeMode()
         MaktabahSystemStartup.prepareLibraryStorage()
         ArabicFont.registerCustomFonts()
@@ -75,12 +72,39 @@ struct MaktabahApp: App {
         }
         AppConfig.setupAnnotationsAndResults()
         CloudKitSyncManager.shared.initializeOnLaunch()
+        if AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable {
+            UIApplication.shared.registerForRemoteNotifications()
+        }
         _ = WidgetUpdateCoordinator.shared
         MaktabahSystemDefaults.startPublishing()
         MaktabahSharedUserDataObserver.shared.start()
     }
 
+    private func activateIfNeeded() {
+        guard scenePhase == .active else { return }
+        if awaitingForeground {
+            awaitingForeground = false
+            retryUserDataPreparation()
+            return
+        }
+        guard userDataPreparationError == nil else { return }
+        if MaktabahUserDataEnvironment.isSuspended {
+            do { try MaktabahUserDataBootstrap.prepareMainApp() }
+            catch {
+                userDataPreparationError = error.localizedDescription
+                return
+            }
+        }
+        MaktabahSharedUserDataObserver.shared.start()
+        MaktabahSpotlightLifecycle.shared.activate()
+        AnnotationStore.shared.reloadAfterExternalChanges()
+        HistoryViewModel.shared.reloadFromDatabase()
+        CloudKitSyncManager.shared.fetchChanges()
+        CloudKitSyncManager.shared.retryAllPendingOperations()
+    }
+
     private func retryUserDataPreparation() {
+        guard scenePhase == .active else { return }
         do {
             try MaktabahUserDataBootstrap.prepareMainApp()
             finishApplicationSetup(libraryPrepared: readingWithoutUserData)
@@ -158,6 +182,8 @@ struct MaktabahApp: App {
                     .task {
                         await OtzariaCorpusAcceptanceRunner.runIfRequested()
                     }
+            } else if awaitingForeground {
+                ProgressView()
             } else if let userDataPreparationError {
                 recovery(userDataPreparationError)
             } else {
@@ -169,27 +195,6 @@ struct MaktabahApp: App {
                     .id(useDefaultTheme)
                     .annotationEditorPresentationHost()
                     .toggleStyle(SwitchToggleStyle(tint: .green))
-                    .onChange(of: scenePhase) { _, newPhase in
-                        switch newPhase {
-                        case .active:
-                            MaktabahSharedUserDataObserver.shared.start()
-                            MaktabahSpotlightLifecycle.shared.activate()
-                            AnnotationStore.shared.reloadAfterExternalChanges()
-                            HistoryViewModel.shared.reloadFromDatabase()
-                            CloudKitSyncManager.shared.fetchChanges()
-                            CloudKitSyncManager.shared.retryAllPendingOperations()
-                        case .background, .inactive:
-                            WidgetUpdateCoordinator.shared.flushPendingUpdatesTask(
-                                forceCloudKit: true
-                            )
-                            if newPhase == .background {
-                                MaktabahSpotlightLifecycle.shared.suspend()
-                                OtzariaTantivySearchRepository.shared.closeAllEngines()
-                            }
-                        @unknown default:
-                            break
-                        }
-                    }
                     .onChange(of: useDefaultTheme) { _, _ in
                         setupGlobalAppearances()
                         // Force navigation bars and tab bars in all windows to redraw their appearances
@@ -206,8 +211,28 @@ struct MaktabahApp: App {
                     }
             }
         }
+        // App-level phase is aggregate across windows. A single inactive
+        // reader must not retire another foreground window's connections.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard !OtzariaNativeBootstrapAcceptanceRunner.isRequested,
+                  !OtzariaCorpusAcceptanceRunner.isRequested,
+                  !SharedTorahDataDiagnosticRunner.isRequested else { return }
+            switch phase {
+            case .active: activateIfNeeded()
+            case .inactive:
+                if !MaktabahUserDataEnvironment.isSuspended {
+                    WidgetUpdateCoordinator.shared.flushPendingUpdatesTask(forceCloudKit: true)
+                }
+            case .background:
+                MaktabahStoreSuspension.retire()
+                OtzariaTantivySearchRepository.shared.closeAllEngines()
+            @unknown default: break
+            }
+        }
         WindowGroup(id: AnnotationEditorDetachedWindow.sceneID, for: UUID.self) { $presentationID in
-            if let userDataPreparationError {
+            if awaitingForeground {
+                ProgressView()
+            } else if let userDataPreparationError {
                 recovery(userDataPreparationError)
             } else {
                 AnnotationEditorDetachedWindow(presentationID: presentationID)
@@ -218,6 +243,38 @@ struct MaktabahApp: App {
                     .toggleStyle(SwitchToggleStyle(tint: .green))
             }
         }
+    }
+}
+
+/// Keep the OS background assertion only while an original in-flight
+/// connection still owns its lease. Never unlock a captured transaction.
+@MainActor
+private final class MaktabahStoreSuspension {
+    private var identifier: UIBackgroundTaskIdentifier = .invalid
+
+    static func retire() {
+        MaktabahSpotlightLifecycle.shared.suspend()
+        guard !MaktabahUserDataEnvironment.isSuspended else { return }
+        let drain = MaktabahStoreSuspension()
+        drain.identifier = UIApplication.shared.beginBackgroundTask(withName: "Close shared stores") {
+            Task { @MainActor in drain.finish() }
+        }
+        MaktabahUserDataBootstrap.suspend()
+        guard MaktabahUserDataFileLease.hasOpenDescriptors else { drain.finish(); return }
+        Task { @MainActor in
+            while drain.identifier != .invalid, MaktabahUserDataEnvironment.isSuspended,
+                  MaktabahUserDataFileLease.hasOpenDescriptors {
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+            drain.finish()
+        }
+    }
+
+    private func finish() {
+        guard identifier != .invalid else { return }
+        let task = identifier
+        identifier = .invalid
+        UIApplication.shared.endBackgroundTask(task)
     }
 }
 
@@ -389,6 +446,7 @@ class AppDelegate: MaktabahAppDelegateBase {
 
     override func applicationDidEnterBackground(_ application: UIApplication) {
         super.applicationDidEnterBackground(application)
+        MaktabahStoreSuspension.retire()
         OtzariaTantivySearchRepository.shared.closeAllEngines()
     }
 

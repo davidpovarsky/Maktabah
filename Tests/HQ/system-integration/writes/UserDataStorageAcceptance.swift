@@ -120,9 +120,11 @@ struct UserDataStorageAcceptance {
             var captured = database
             database = nil
             try withExtendedLifetime(captured) {
+                try require(MaktabahUserDataFileLease.hasOpenDescriptors, "Early drain while SQLite captured the file lease")
                 try expectStorageError({ _ = try owner.prepare(legacyFolder: source) { _ in } }, "Moved a captured SQLite connection")
             }
             captured = nil
+            try require(!MaktabahUserDataFileLease.hasOpenDescriptors, "Lease survived the last SQLite handle")
             let target = try owner.prepare(legacyFolder: source) { _ in }
             let reopened = try SQLiteDatabase(path: target.appendingPathComponent("Annotations.sqlite").path,
                 fileLifetime: owner.connectionLease(for: target.appendingPathComponent("Annotations.sqlite"), extensionProcess: true))

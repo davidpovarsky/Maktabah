@@ -22,6 +22,14 @@ enum MaktabahUserDataStorageError: LocalizedError {
 /// The descriptor, not a repository's optional reference, owns this lease.
 /// SQLiteDatabase retains it until all captured handles have closed.
 final class MaktabahUserDataFileLease: @unchecked Sendable {
+    private final class DescriptorCount: @unchecked Sendable {
+        let lock = NSLock()
+        var value = 0
+    }
+    private static let openDescriptors = DescriptorCount()
+    static var hasOpenDescriptors: Bool {
+        openDescriptors.lock.withLock { openDescriptors.value != 0 }
+    }
     private let descriptor: Int32
     private var scopedURL: URL?
 
@@ -36,6 +44,7 @@ final class MaktabahUserDataFileLease: @unchecked Sendable {
             throw NSError(domain: NSPOSIXErrorDomain, code: Int(error))
         }
         descriptor = fd
+        Self.openDescriptors.lock.withLock { Self.openDescriptors.value += 1 }
     }
 
     func retainSecurityScope(_ url: URL) {
@@ -52,6 +61,7 @@ final class MaktabahUserDataFileLease: @unchecked Sendable {
         scopedURL?.stopAccessingSecurityScopedResource()
         flock(descriptor, LOCK_UN)
         close(descriptor)
+        Self.openDescriptors.lock.withLock { Self.openDescriptors.value -= 1 }
     }
 }
 

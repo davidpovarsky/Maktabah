@@ -45,6 +45,12 @@ final class MaktabahSpotlightCoordinator: NSObject, CSSearchableIndexDelegate {
         return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
     }
 
+    func cancelPendingRefreshes() {
+        for task in refreshes.values { task.cancel() }
+        refreshes.removeAll()
+        revisions.removeAll()
+    }
+
     func refreshAll(force: Bool = false) async {
         for backend in BackendID.allCases {
             do { try await refresh(backend: backend, force: force) }

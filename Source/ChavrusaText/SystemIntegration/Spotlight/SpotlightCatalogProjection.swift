@@ -120,7 +120,8 @@ enum SpotlightCatalogProjection {
             }
         }
         try visit(roots, ids: [], titles: [])
-        let workItems = works.map { identity, entry in
+        let workItems = try works.map { identity, entry in
+            try Task.checkCancellation()
             let work = entry.work
             let displayed = LibraryPresentationPolicy.workTitle(title: work.title,
                 heTitle: work.heTitle, localeIdentifier: localeIdentifier)
@@ -132,7 +133,17 @@ enum SpotlightCatalogProjection {
                 keywords: keywords(Array(entry.keywords), preserving: sourceKeywords),
                 children: [], childCount: 0, sourceName: sourceName)
         }
-        return .init(backend: backend, items: (Array(categories.values) + workItems).sorted { $0.id < $1.id })
+        // searchableIdentifier hashes encoded metadata. Derive it once per
+        // row and allow suspension to cancel even during a large sort.
+        var keyed = try (Array(categories.values) + workItems).map { item in
+            try Task.checkCancellation()
+            return (item.id, item)
+        }
+        try keyed.sort { left, right in
+            try Task.checkCancellation()
+            return left.0 < right.0
+        }
+        return .init(backend: backend, items: keyed.map { $0.1 })
     }
 
     private static func alternate(_ title: String, _ heTitle: String?, displayed: String) -> String? {
