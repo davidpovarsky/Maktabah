@@ -23,7 +23,7 @@ umask 077
 mkdir -p rights7/www
 cp "$source_root"/deploy/pnm/rights7/{restart.py,nginx.conf,serve.py,fixtures.py,inputs.sha256} rights7/
 cp "$source_root"/deploy/pnm/pnm-upload-policy.cjs rights7/
-cp "$source_root"/adapters/pnm/staging.nginx.conf rights7/
+git -C "$source_root" show ca991bfd42:Meetings/adapters/pnm/staging.nginx.conf > rights7/staging.nginx.conf
 ln -s ../../../meet-b-20261220/rights/dist rights7/www/pnm
 sha256sum -c rights7/inputs.sha256
 ```

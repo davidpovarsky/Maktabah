@@ -1,0 +1,51 @@
+"""Synthetic, signed provider fixtures only. No calls to active services."""
+import jwt
+from test_meetings_server import Fixture, SETTINGS
+import pnm
+from store import Store
+
+
+class RuntimeAdmission(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.pnm = {"key":"test-pnm", "secret":"test-private-pnm-"*3}
+        self.store.settings = {**SETTINGS, "pnm":self.pnm}
+        self.client = self.guest()
+        self.identity = self.client["identity"]
+        self.media = self.store.media_token(self.client["sessionToken"])["token"]
+        self.web = self.issue()
+
+    def issue(self, **change):
+        claims = dict(iss=self.pnm["key"], sub=self.identity, room_id=self.room,
+                      user_id=self.identity, exp=self.time+120, nbf=self.time)
+        return jwt.encode({**claims, **change}, self.pnm["secret"], algorithm="HS256")
+
+    def test_remove_denies_existing_and_renewed_credentials_across_restart(self):
+        pnm.check_runtime(self.store,self.media,media=True)
+        pnm.check_runtime(self.store,self.web)
+        self.store.member_action(self.ht,self.room,self.identity,"remove",{})
+        reopened=Store(self.base/"state.sqlite3",self.base/"files",self.store.settings,clock=lambda:self.time)
+        self.denied("membership_revoked",pnm.check_runtime,reopened,self.media,media=True)
+        self.denied("membership_revoked",pnm.check_runtime,reopened,self.web)
+        self.denied("membership_revoked",pnm.check_runtime,reopened,self.issue(exp=self.time+300))
+
+    def test_denies_after_room_end(self):
+        self.store.end_room(self.ht,self.room)
+        self.denied("membership_revoked",pnm.check_runtime,self.store,self.media,media=True)
+        self.denied("membership_revoked",pnm.check_runtime,self.store,self.web)
+
+    def test_invalid_provider_claims_are_denied(self):
+        for token in [self.media,self.issue(iss="another"),self.issue(exp=self.time),
+                      self.issue(nbf=self.time+1),self.issue(user_id=self.host["identity"])]:
+            self.denied("invalid_runtime_token",pnm.check_runtime,self.store,token)
+        self.denied("membership_revoked",pnm.check_runtime,self.store,self.issue(is_admin=True))
+        self.denied("invalid_runtime_token",pnm.check_runtime,self.store,self.web,media=True)
+
+    def test_cross_channel_and_ambiguous_inputs_denied(self):
+        self.denied("room_forbidden",pnm.check_runtime,self.store,self.media,media=True,
+                    binding={"room":self.room,"identity":self.host["identity"]})
+        self.assertEqual(pnm.media_credential("/rtc/v1?access_token=fixture",None),"fixture")
+        self.assertEqual(pnm.media_credential("/rtc","Bearer fixture"),"fixture")
+        for path,h in [("/rtc",None),("/rtc?access_token=x","Bearer y"),
+                       ("/rtc?access_token=x&access_token=y",None)]:
+            self.denied("invalid_runtime_token",pnm.media_credential,path,h)
