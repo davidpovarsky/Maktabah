@@ -32,6 +32,23 @@ index d24ddb9..d40a228 100644
  
  /**
   * Extract the plain parent room id from a breakout room's metadata
+diff --git a/src/helpers/livekit/ConnectLivekit.ts b/src/helpers/livekit/ConnectLivekit.ts
+index fe23391..fb50880 100644
+--- a/src/helpers/livekit/ConnectLivekit.ts
++++ b/src/helpers/livekit/ConnectLivekit.ts
+@@ -1,3 +1,4 @@
++import { attachStudy } from '../study';
+ import { Dispatch } from 'react';
+ import {
+   ConnectionState,
+@@ -310,6 +311,7 @@ export default class ConnectLivekit extends EventEmitter implements IConnectLive
+     }
+ 
+     const room = new Room(roomOptions);
++    attachStudy(room);
+ 
+     room.on(RoomEvent.Reconnecting, () => {
+       // TURN evidence resets immediately, but a brief blip must stay silent: the
 diff --git a/src/helpers/nats/ConnectNats.ts b/src/helpers/nats/ConnectNats.ts
 index f08e47d..2641866 100644
 --- a/src/helpers/nats/ConnectNats.ts
