@@ -344,7 +344,7 @@ final class OtzariaMiniAppsCoordinator {
             let store = try MiniAppBridgeStore()
             let scene = sourceView?.window?.windowScene
             let metadata = try document.metadata.merging(additionalMetadata) { original, _ in original }
-            let source = MiniAppSourceContext(appID: Self.sourceAppID, displayName: "ChavrusaText",
+            let source = MiniAppSourceContext(appID: Self.sourceAppID, displayName: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"),
                 documentID: document.annotationUUID, documentTitle: document.title,
                 selection: sourceSelection,
                 documentText: sourceText, kind: sourceKind ?? (document.isReaderSelection ? "reader" : "annotation"),

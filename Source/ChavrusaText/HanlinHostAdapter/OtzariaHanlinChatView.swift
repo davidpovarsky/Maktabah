@@ -41,7 +41,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
     @Environment(\.otzariaHanlinExternalDeployment) private var deployment
     @Environment(\.scenePhase) private var phase
     @State private var unavailableBridge = HanlinBridgeHostScene(
-        appDisplayName: String(localized: "Otzaria"), deviceDisplayName: UIDevice.current.name)
+        appDisplayName: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"), deviceDisplayName: UIDevice.current.name)
     func body(content: Content) -> some View {
         let scene = owner?.bridgeScene ?? unavailableBridge
         let dismissedSessionID = owner?.presentation?.id
@@ -283,7 +283,7 @@ struct OtzariaHanlinChatView: View {
             return .init(background: .init(red: byte(red), green: byte(green),
                                           blue: byte(blue), alpha: byte(alpha)))
         }
-        return .init(title: String(localized: "Otzaria"), systemImageName: "books.vertical",
+        return .init(title: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"), systemImageName: "books.vertical",
                      palettes: .init(light: palette(dark: false, contrast: .normal),
                                      dark: palette(dark: true, contrast: .normal),
                                      increasedContrastLight: palette(dark: false, contrast: .high),

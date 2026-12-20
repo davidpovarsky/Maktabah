@@ -4,7 +4,7 @@ enum MaktabahShareCopy {
     private static func text(_ key: String, _ fallback: String) -> String {
         NSLocalizedString(key, tableName: "SystemIntegration", bundle: .main, value: fallback, comment: "")
     }
-    static var title: String { text("share.title", "אוצריא") }
+    static var title: String { text("share.title", "מעיינות") }
     static var search: String { text("share.search", "חיפוש") }
     static var library: String { text("share.library", "ספרייה") }
     static var query: String { text("share.query", "חיפוש בספרים") }

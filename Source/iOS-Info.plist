@@ -7,9 +7,9 @@
 	<key>CompilationCondition</key>
 	<string>$(ANYTYPE_HOST_COMPILATION_CONDITION)</string>
 	<key>CFBundleDisplayName</key>
-	<string>ChavrusaText</string>
+	<string>Maayanot</string>
 	<key>CFBundleName</key>
-	<string>ChavrusaText</string>
+	<string>Maayanot</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -48,7 +48,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>com.davidpovarsky.chavrusatext.library-item</string>
 			<key>UTTypeDescription</key>
-			<string>Otzaria Library Item</string>
+			<string>Maayanot Library Item</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.content</string>
