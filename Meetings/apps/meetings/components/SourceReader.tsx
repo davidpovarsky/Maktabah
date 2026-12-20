@@ -192,6 +192,7 @@ export default function SourceReader({share,anchor,navigationRevision,session,lo
 function NotesPanel({session,share,locale}:{session:Session;share:Share;locale:Locale}){
  const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);
  const [notes,setNotes]=useState<Note[]>([]),[text,setText]=useState(''),[editing,setEditing]=useState<Note|null>(null),[error,setError]=useState(''),[saving,setSaving]=useState(false);
+ const mutation=useRef<{revision:number;id:string}|null>(null);
  const pendingSave=useRef<AbortController|null>(null),draftRevision=useRef(0),currentEditor=useRef(editing),currentLocale=useRef(locale);
  currentEditor.current=editing;currentLocale.current=locale;
  const path=roomPath(session.roomID,'shares/'+share.id+'/notes');
@@ -217,9 +218,11 @@ function NotesPanel({session,share,locale}:{session:Session;share:Share;locale:L
  async function save(event:React.FormEvent){
   event.preventDefault();if(!text.trim()||pendingSave.current)return;
   const controller=new AbortController(),revision=draftRevision.current,note=editing;
+  if(mutation.current?.revision!==revision)mutation.current={revision,id:crypto.randomUUID()};
+  const clientMutationID=mutation.current.id;
   pendingSave.current=controller;setSaving(true);
   try{
-   const row=await request<Note>(path+(note?'/'+note.id:''),session.sessionToken,note?{text,expectedVersion:note.version}:{text},note?'PATCH':'POST',controller.signal);
+   const row=await request<Note>(path+(note?'/'+note.id:''),session.sessionToken,note?{text,expectedVersion:note.version,clientMutationID}:{text,clientMutationID},note?'PATCH':'POST',controller.signal);
    if(controller.signal.aborted)return;
    // Apply the original server receipt directly. An older poll may not replace
    // this revision, and the response consumes only the draft that submitted it.
