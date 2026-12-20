@@ -5,6 +5,20 @@ import OtzariaUIRouting
 @testable import ChavrusaUIRoutingHost
 
 @MainActor final class NativeHistoryReaderQueryTests: XCTestCase, @unchecked Sendable {
+    func testQualifiedAndOriginalWorksAreNotRejectedAtTheSidecarRetentionBoundary() throws {
+        let records = (0...500).map { index in
+            NativeHistoryReaderIntentService.Record(
+                reference: .init(backend: .otzaria, metadataID: UUID()),
+                title: "Work \(index)",
+                locator: .init(backend: .otzaria, workKey: "book:\(index + 1)", position: .legacyLine(0)))
+        }
+        let service = NativeHistoryReaderIntentService(
+            snapshot: { .init(backend: .otzaria, generation: 9) },
+            catalog: { _ in records }, windows: { [] },
+            navigate: { _ in XCTFail("No execution from discovery"); throw CancellationError() })
+        XCTAssertEqual(try service.records(matching: "Work 500"), [records[500]])
+    }
+
     func testExplicitQueriesReachEveryMatchingPositionWithoutExpandingSuggestions() async throws {
         let records = (0..<70).map { index in
             NativeHistoryReaderIntentService.Record(

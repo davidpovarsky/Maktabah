@@ -28,6 +28,7 @@ public final class NativeIntentService {
     private let discover: Discover
     private let resolveEntities: Discover
     private let resolveReaderWindows: Discover
+    private let hasWindowMetadata: Bool
     private let awaitForeground: AwaitForeground?
     private let navigate: Open
     public init(discover: @escaping Discover, resolveEntities: Discover? = nil,
@@ -36,6 +37,7 @@ public final class NativeIntentService {
         self.discover = discover
         self.resolveEntities = resolveEntities ?? discover
         self.resolveReaderWindows = resolveReaderWindows ?? resolveEntities ?? discover
+        hasWindowMetadata = resolveReaderWindows != nil
         self.awaitForeground = awaitForeground
         self.navigate = navigate
     }
@@ -46,6 +48,15 @@ public final class NativeIntentService {
         guard query == nil || query!.utf8.count <= 512 else { throw UIRouteError(.failed, "intent_query_too_large") }
         // System parameter resolution may precede foreground activation. These
         // identities describe existing entities; they never authorize navigation.
+        // A reader window is an existing root. Optional controls can be
+        // unavailable while that exact window is mounted. Never let their
+        // discovery grant or veto resolution of a known reader-window identity.
+        if hasWindowMetadata,
+           query?.localizedCaseInsensitiveCompare("Library") == .orderedSame
+            || (identifiers?.isEmpty == false && identifiers?.allSatisfy({ $0.hasSuffix(":native.library") }) == true) {
+            let roots = try await readerWindows(identifiers: identifiers, matching: query)
+            if query == nil || !roots.isEmpty { return roots }
+        }
         let values = try await resolveEntities()
         try Task.checkCancellation()
         return try filter(values, identifiers: identifiers, matching: query)

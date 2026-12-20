@@ -5,6 +5,19 @@ import OtzariaUIRouting
 @testable import ChavrusaUIRoutingHost
 
 @MainActor final class NativeIntentServiceTests: XCTestCase, @unchecked Sendable {
+    func testHistoryWindowMetadataNeverNeedsLiveControlDiscoveryButOpenRechecksIt() async throws {
+        let window = NativeIntentService.Destination(backend: .otzaria, destination: .init(rawValue: "native.library")!,
+            title: "Library — 1", sceneID: .init(rawValue: "scene.1")!)
+        let service = NativeIntentService(discover: { throw UIRouteError(.unavailable, "scene_not_foreground") },
+            resolveReaderWindows: { [window] }, navigate: { _ in XCTFail("Must reauthorize"); throw CancellationError() })
+        let matches = try await service.destinations(matching: "Library")
+        let byID = try await service.destinations(identifiers: [window.id])
+        XCTAssertEqual(matches, [window])
+        XCTAssertEqual(byID, [window])
+        do { _ = try await service.open(identifier: window.id); XCTFail("Discovery cannot authorize execution") }
+        catch { XCTAssertEqual((error as? UIRouteError)?.code, "scene_not_foreground") }
+    }
+
     func testRootAndComponentEntitiesRemainDistinctAndRetainOriginalRootID() async throws {
         let root = NativeIntentService.Destination(backend: .otzaria, destination: UIDestinationID(rawValue: "native.search")!,
             title: "Search", sceneID: UIStableID(rawValue: "scene.A")!)

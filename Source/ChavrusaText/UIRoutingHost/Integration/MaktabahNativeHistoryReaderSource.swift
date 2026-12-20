@@ -94,7 +94,8 @@ import ChavrusaUIRoutingHost
               ActionAppIdentityBridge.actionBackend(backend.activeBackendID) == snapshot.backend,
               try readSnapshot() == snapshot else { throw ActionPortError.staleState }
         let native = backend.usesNativeMaktabahDataPath
-        let qualified = native ? nil : model.qualifiedPublication
+        let qualified = model.qualifiedPublication
+        if let qualified, !qualified.isCurrent(in: model) { return nil }
         if native {
             guard snapshot.backend == .otzaria, OtzariaBackendActivation.isActive else { return nil }
         } else {
@@ -111,7 +112,7 @@ import ChavrusaUIRoutingHost
             _ = backend.usesNativeMaktabahDataPath
         }
         let books = model.filteredHistory
-        guard books.count <= 500, Set(books.map(\.id)).count == books.count,
+        guard Set(books.map(\.id)).count == books.count,
               Set(books.map(ObjectIdentifier.init)).count == books.count else {
             throw UIRouteError(.failed, "ambiguous_history_reader_publication")
         }
@@ -120,7 +121,7 @@ import ChavrusaUIRoutingHost
             let locator: TextLocator
             let legacy: ReadingEntry?
             let registered: TextLocator?
-            if native {
+            if native && qualified?.history.contains(where: { $0.book === book }) != true {
                 guard let entry = model.entriesByBookId[book.id],
                       entry.bookId == book.id, entry.lastOpenedAt != nil,
                       let contentID = entry.lastContentId else { continue }
@@ -188,7 +189,8 @@ import ChavrusaUIRoutingHost
             guard snapshot.backend == .otzaria, OtzariaBackendActivation.isActive else {
                 throw ActionPortError.staleState
             }
-        } else {
+        }
+        if !nativeDataPath || qualified != nil {
             guard let qualified, model.qualifiedPublication === qualified,
                   qualified.isCurrent(in: model) else { throw ActionPortError.staleState }
         }

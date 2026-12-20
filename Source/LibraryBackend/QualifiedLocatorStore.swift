@@ -4,6 +4,7 @@ import Foundation
 /// Maktabah records remain authoritative until an associated locator is written.
 actor QualifiedLocatorStore {
     static let shared = QualifiedLocatorStore()
+    static let didRecordHistory = Notification.Name("Maktabah.QualifiedLocatorStore.didRecordHistory")
 
     /// Read-only provenance for the exact actor-owned history publication.
     /// The lock guards only this monotonically advancing metadata. Existing
@@ -132,6 +133,8 @@ actor QualifiedLocatorStore {
             state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: favorite), at: 0)
             state.history = Array(state.history.prefix(500))
         }
+        // Only the live store may refresh the app model, and only after commit.
+        NotificationCenter.default.post(name: Self.didRecordHistory, object: self)
     }
 
     func setFavorite(_ favorite: Bool, locator: TextLocator, title: String) async throws {

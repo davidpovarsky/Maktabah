@@ -182,7 +182,7 @@ import OtzariaUIRouting
 
     private func catalog(_ expected: ActionBackendSnapshot) throws -> [Record] {
         let values = try read(expected)
-        guard values.count <= Self.maximumRecords, Set(values.map(\.id)).count == values.count,
+        guard Set(values.map(\.id)).count == values.count,
               values.allSatisfy({ $0.reference.backend == expected.backend && $0.locator.backend == expected.backend }) else {
             throw UIRouteError(.failed, "invalid_history_reader_catalog")
         }

@@ -69,7 +69,41 @@ extension HistoryViewModel {
                 guard self.isCurrentQualifiedLoad(publicationLoad),
                       publicationEntries.observation?.isCurrent == true else { return }
                 let active = BackendCoordinator.shared.activeBackendID
-                if BackendCoordinator.shared.usesNativeMaktabahDataPath { return }
+                if publicationLoad.native {
+                    // Otzaria also uses native numeric history. Keep the original
+                    // row for each legacy-only work, and prefer the most recent
+                    // committed locator when the same work has several positions.
+                    let legacyHistory = self.historyBooks, legacyFavorites = self.favoriteBooks
+                    let savedTitles = Dictionary(qualified.filter { $0.locator.backend == active }.map {
+                        ($0.locator.persistenceKey, $0.title)
+                    }, uniquingKeysWith: { first, _ in first })
+                    let legacy = Set((legacyHistory + legacyFavorites).map(ObjectIdentifier.init))
+                    @MainActor func project(_ locators: [TextLocator], preserving original: [BooksData]) -> [BooksData] {
+                        var seen = Set<Int>()
+                        var cards: [BooksData] = []
+                        for locator in locators where locator.backend == active {
+                            guard locator.workKey.hasPrefix("book:"),
+                                  let id = Int(locator.workKey.dropFirst(5)), id > 0,
+                                  locator.workKey == "book:\(id)", !seen.contains(id),
+                                  case .legacyLine(let line) = locator.position, line >= 0,
+                                  let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryDataManager.shared),
+                                  book.id == id, book.backendLocator == locator,
+                                  savedTitles[locator.persistenceKey].map({ $0.utf8.elementsEqual(book.book.utf8) }) != false else { continue }
+                            seen.insert(id)
+                            cards.append(book)
+                        }
+                        return cards + original.filter { seen.insert($0.id).inserted }
+                    }
+                    let history = qualified.filter { $0.lastOpened != .distantPast }.map(\.locator)
+                    let current = project(history, preserving: legacyHistory)
+                    let favorites = project(publicationEntries.favoriteLocators, preserving: legacyFavorites)
+                    guard self.isCurrentQualifiedLoad(publicationLoad),
+                          publicationEntries.observation?.isCurrent == true else { return }
+                    self.historyBooks = current
+                    self.favoriteBooks = favorites
+                    self.completeQualifiedPublication(publicationLoad, entries: publicationEntries, legacy: legacy)
+                    return
+                }
                 let relevant = qualified.filter { $0.locator.backend == active }
                 self.invalidateQualifiedPublication()
                 self.historyBooks = relevant.filter { $0.lastOpened != .distantPast }.compactMap { entry in

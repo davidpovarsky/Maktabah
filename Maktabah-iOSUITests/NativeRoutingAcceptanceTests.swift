@@ -3200,8 +3200,30 @@ extension NativeRoutingAcceptanceTests {
               let container = sidecar.pathComponents.dropFirst(parent.pathComponents.count).first else {
             throw OriginalHistoryRecordError.source
         }
-        return parent.appendingPathComponent(container)
-            .appendingPathComponent("Library/Application Support/Maktabah/qualified-locators-v1.json")
+        // Bootstrap migrates the original store into the app group. Bind the
+        // witness to the same simulator and both actual container identities.
+        guard Array(parent.pathComponents.suffix(3)) == ["Containers", "Data", "Application"],
+              UUID(uuidString: container) != nil else { throw OriginalHistoryRecordError.source }
+        func owner(_ directory: URL) -> String? {
+            let file = directory.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let contents = try? Data(contentsOf: file),
+                  let metadata = try? PropertyListSerialization.propertyList(from: contents, format: nil)
+                    as? [String: Any] else { return nil }
+            return metadata["MCMMetadataIdentifier"] as? String
+        }
+        guard owner(parent.appendingPathComponent(container)) == "com.davidpovarsky.chavrusatext" else {
+            throw OriginalHistoryRecordError.identity
+        }
+        let groups = parent.deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Shared/AppGroup").resolvingSymlinksInPath()
+        let matches = try FileManager.default.contentsOfDirectory(at: groups, includingPropertiesForKeys: nil)
+            .filter { UUID(uuidString: $0.lastPathComponent) != nil
+                && $0.resolvingSymlinksInPath().deletingLastPathComponent().path == groups.path
+                && owner($0) == "group.com.davidpovarsky.chavrusatext" }
+        guard matches.count == 1, let group = matches.first else { throw OriginalHistoryRecordError.identity }
+        let file = group.appendingPathComponent("SystemUserData/v1/State/qualified-locators-v1.json")
+        guard file.resolvingSymlinksInPath().path == file.path else { throw OriginalHistoryRecordError.source }
+        return file
     }
 
     private func originalQualifiedHistoryRecord(kind: String, work: String, line: Int,

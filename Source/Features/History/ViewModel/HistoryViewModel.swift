@@ -31,19 +31,29 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
     func invalidateQualifiedPublication() { qualifiedPublication = nil }
 
     func completeQualifiedPublication(_ load: HistoryQualifiedPublication.Load,
-                                      entries: QualifiedLocatorStore.PublishedEntries) {
+                                      entries: QualifiedLocatorStore.PublishedEntries,
+                                      legacy: Set<ObjectIdentifier> = []) {
         qualifiedPublication = nil
         guard let revision = load.revision, qualifiedLoadRevision == revision,
               load.isCurrent, let observation = entries.observation, observation.isCurrent,
               let publication = HistoryQualifiedPublication(
                 model: self, load: load, entries: entries.entries,
-                favoriteLocators: entries.favoriteLocators, observation: observation) else { return }
+                favoriteLocators: entries.favoriteLocators, observation: observation, legacy: legacy) else { return }
         qualifiedPublication = publication
     }
 
     func isCurrentQualifiedLoad(_ load: HistoryQualifiedPublication.Load) -> Bool {
         guard let revision = load.revision else { return false }
         return qualifiedLoadRevision == revision && load.isCurrent
+    }
+
+    func historyContentID(for book: BooksData) -> Int? {
+        if let publication = qualifiedPublication, publication.isCurrent(in: self),
+           let card = publication.history.first(where: { $0.book === book }),
+           card.locator.backend == .otzaria, case .legacyLine(let line) = card.locator.position {
+            return line
+        }
+        return entriesByBookId[book.id]?.lastContentId
     }
 
     func filterBooks(_ books: [BooksData]) -> [BooksData] {
@@ -133,6 +143,10 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
         backfillCloudKitFieldsIfNeeded()
         loadBooksData()
 
+        addObserver(forName: QualifiedLocatorStore.didRecordHistory, object: QualifiedLocatorStore.shared,
+                    queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in self?.scheduleReloadBooksData() }
+        }
         for name in [Notification.Name.bookIntegrated, .booksChanged] {
             addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor [weak self] in
@@ -205,17 +219,19 @@ final class HistoryQualifiedPublication {
         let generation: UInt64
         let transition: UInt64
         let qualified: Bool
+        let native: Bool
 
         init(revision: UInt64?) {
             let source = BackendCoordinator.shared
             self.revision = revision
             backend = source.activeBackendID; generation = source.generation
             transition = source.activeTransitionToken
-            qualified = !source.usesNativeMaktabahDataPath && !source.isTransitioning
+            native = source.usesNativeMaktabahDataPath
+            qualified = (!native || backend == .otzaria) && !source.isTransitioning
         }
         var isCurrent: Bool {
             let source = BackendCoordinator.shared
-            return revision != nil && qualified && !source.usesNativeMaktabahDataPath
+            return revision != nil && qualified && native == source.usesNativeMaktabahDataPath
                 && !source.isTransitioning && source.activeBackendID == backend
                 && source.generation == generation && source.activeTransitionToken == transition
         }
@@ -230,11 +246,15 @@ final class HistoryQualifiedPublication {
     let favorites: [Card]
     private weak var model: HistoryViewModel?
     private let observation: QualifiedLocatorStore.PublicationSource.Observation
+    private let legacy: Set<ObjectIdentifier>
+    private let historyOrder: [BooksData]
+    private let favoriteOrder: [BooksData]
 
     init?(model: HistoryViewModel, load: Load,
           entries: [QualifiedLocatorStore.HistoryEntry],
           favoriteLocators: [TextLocator],
-          observation: QualifiedLocatorStore.PublicationSource.Observation) {
+          observation: QualifiedLocatorStore.PublicationSource.Observation,
+          legacy: Set<ObjectIdentifier> = []) {
         guard load.isCurrent, observation.isCurrent else { return nil }
         let relevant = entries.filter { $0.locator.backend == load.backend }
         guard Set(relevant.map(\.id)).count == relevant.count else { return nil }
@@ -248,6 +268,7 @@ final class HistoryQualifiedPublication {
             guard Set(books.map(\.id)).count == books.count else { return nil }
             var result: [Card] = []
             for book in books {
+                if load.native && legacy.contains(ObjectIdentifier(book)) { continue }
                 guard let locator = book.backendLocator, locator.backend == load.backend else { return nil }
                 if favorite {
                     guard favoritesByID[locator.persistenceKey] == locator else { return nil }
@@ -263,18 +284,23 @@ final class HistoryQualifiedPublication {
               let favorites = cards(model.favoriteBooks, favorite: true) else { return nil }
         self.model = model; self.load = load; self.observation = observation
         self.history = history; self.favorites = favorites
+        self.legacy = legacy
+        historyOrder = model.historyBooks; favoriteOrder = model.favoriteBooks
     }
 
     func isCurrent(in model: HistoryViewModel) -> Bool {
         guard self.model === model, model.qualifiedPublication === self,
               load.isCurrent, observation.isCurrent else { return false }
         func matches(_ cards: [Card], _ books: [BooksData]) -> Bool {
-            cards.count == books.count && zip(cards, books).allSatisfy {
+            let scoped = books.filter { !legacy.contains(ObjectIdentifier($0)) }
+            return cards.count == scoped.count && zip(cards, scoped).allSatisfy {
                 $0.book === $1 && $1.backendLocator == $0.locator
                     && $0.recordID == $0.locator.persistenceKey
             }
         }
-        return matches(history, model.historyBooks) && matches(favorites, model.favoriteBooks)
+        return historyOrder.elementsEqual(model.historyBooks, by: { $0 === $1 })
+            && favoriteOrder.elementsEqual(model.favoriteBooks, by: { $0 === $1 })
+            && matches(history, model.historyBooks) && matches(favorites, model.favoriteBooks)
     }
 
     /// Atomic only with respect to the original actor's publication metadata;

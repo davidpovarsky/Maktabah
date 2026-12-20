@@ -105,7 +105,7 @@ struct SyncedScrollRow: View {
                         viewModel: viewModel,
                         historySection: true
                     ) {
-                        let lastId = viewModel.entriesByBookId[book.id]?.lastContentId
+                        let lastId = viewModel.historyContentID(for: book)
                         navigationManager.openBook(book, options: OpenBookOptions(contentId: lastId))
                     }
                     .frame(maxWidth: 250)
