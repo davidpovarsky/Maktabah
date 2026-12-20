@@ -41,6 +41,7 @@ if a.continuous_host:
     reader_core_tree = "9a92e8b74ceff95d82c060bc9e433bed2ddaff35"
     reader_tests = sorted([
         "testContinuousAuthorizedHostReadsKeepReplayProtection",
+        "testExternalReadAliasesPreserveEntireGrantWithoutAddingWrites",
         "testContinuousDispatcherRetainsOriginalProviderReplay",
         "testSharedTorahRetirementJoinsOriginalLateReaderAndKeepsAdapterHistory",
         "testAPI12QueuedReceiptNeverIssuesSuccessorOrRepeats",

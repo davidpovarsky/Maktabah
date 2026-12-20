@@ -644,6 +644,30 @@ final class OtzariaHanlinHostAdapterTests: XCTestCase, @unchecked Sendable {
         catch let error as HanlinHostError { XCTAssertEqual(error, .unsupportedConditionalWrite) }
         let count = await fixture.reads; XCTAssertEqual(count, 0)
     }
+    func testExternalReadAliasesPreserveEntireGrantWithoutAddingWrites() async throws {
+        let (_, _, session, original) = try await setup()
+        let prototype = try XCTUnwrap(original.tools.first)
+        func tool(_ index: Int, guarantee: HanlinHostWriteGuarantee = .readOnly) throws -> HanlinHostTool {
+            let logical = HanlinLogicalToolID(providerInstanceID: prototype.route.logicalToolID.providerInstanceID,
+                localToolID: try HanlinToolID(validating: "fixture.read-\(index)"))
+            let revision = prototype.route.descriptorRevision
+            let descriptor = try HanlinToolDescriptor(logicalID: logical, descriptorRevision: revision,
+                owner: .system, title: .init(["en": "Fixture"]), summary: .init(["en": "Catalog fixture"]),
+                inputSchema: prototype.descriptor.inputSchema, risk: .read, presentation: .init())
+            return .init(route: .init(alias: "fixture_\(index)", logicalToolID: logical, descriptorRevision: revision),
+                descriptor: descriptor, writeGuarantee: guarantee)
+        }
+        func aliases(_ tools: [HanlinHostTool]) throws -> Set<String> {
+            try OtzariaHanlinHostAdapter.externalReadAliases(in: .init(apiVersion: .init(major: 1, minor: 2),
+                revision: original.revision, context: session.context, tools: tools))
+        }
+        let reads = try (0..<129).map { try tool($0) }
+        let write = try tool(129, guarantee: .hostManagedMutation)
+        XCTAssertEqual(try aliases(reads + [write]), Set(reads.map(\.route.alias)))
+        XCTAssertThrowsError(try aliases([write]))
+        XCTAssertThrowsError(try aliases(reads + [reads[0]]))
+    }
+
     func testContinuousDispatcherRetainsOriginalProviderReplay() async throws {
         let (fixture, host, session, catalog) = try await setup()
         let dispatcher = HanlinHostDispatcher(host: host), run = UUID()

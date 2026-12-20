@@ -335,6 +335,15 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     ]
     public static let currentWorkReadActions = currentWorkReaderActions.union(["search.query"])
 
+    /// Project the complete validated read grant. The original bridge owns
+    /// wire admission and the deployment owner checks the current session.
+    static func externalReadAliases(in catalog: HanlinHostCatalog) throws -> Set<String> {
+        try catalog.validate()
+        let aliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
+        guard !aliases.isEmpty else { throw HanlinHostError.denied }
+        return aliases
+    }
+
     // Explicit transport names. Do not sanitize arbitrary untrusted identifiers.
     private static let names: [String: String] = [
         "system.list-backends": "system.listBackends",

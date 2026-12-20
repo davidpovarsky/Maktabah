@@ -203,15 +203,13 @@ final class OtzariaHanlinExternalAuthority {
                 guard context == session.context else { throw HanlinHostError.staleContext }
                 let catalog = try await host.catalog(for: context)
                 try require(session, ticket: ticket)
-                try catalog.validate()
                 guard catalog.context == session.context, session.context.selectionReferences.isEmpty,
                       try composition.hanlinCurrentWorkReadScope(for: session) == nil else {
                     throw HanlinHostError.denied
                 }
                 // No local name/schema copy. The original native metadata-only
                 // binding and Core policy determine these actual current aliases.
-                let aliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
-                guard !aliases.isEmpty, aliases.count <= 128 else { throw HanlinHostError.denied }
+                let aliases = try OtzariaHanlinHostAdapter.externalReadAliases(in: catalog)
                 try require(session, ticket: ticket)
                 guard authorizedUntil == expiration, expiration > Date() else {
                     throw HanlinExternalBridgeError.expiredLease
