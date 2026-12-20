@@ -8,6 +8,15 @@
 import SwiftUI
 import OSLog
 
+// Keep conditional toolbar modifiers local to the reader. Both Expo and
+// Hanlin export a View.if overload with the same unlabeled signature.
+private extension View {
+    @ViewBuilder
+    func readerModifier<Content: View>(when condition: Bool, transform: (Self) -> Content) -> some View {
+        if condition { transform(self) } else { self }
+    }
+}
+
 struct iOSReaderView: View {
     let book: BooksData
     let initialContentId: Int?
@@ -129,17 +138,17 @@ struct iOSReaderView: View {
         .navigationBarTitleDisplayMode(.inline)
         // A hosted tablet Reader inherits the native TabView's one policy
         // owner. Do not publish a conflicting always-visible preference.
-        .if(readerSystemTabReveal == nil, transform: { view in
+        .readerModifier(when: readerSystemTabReveal == nil, transform: { view in
             view.platformTabBarVisibility(hiddenOnPhone: isReading)
         })
-        .if(readerSystemTabReveal != nil, transform: { view in
+        .readerModifier(when: readerSystemTabReveal != nil, transform: { view in
             // Same native, transparent toolbar layering as Zmanim.
             view.background(backgroundColor.ignoresSafeArea(.container, edges: .vertical))
                 .toolbarBackground(.hidden, for: .navigationBar)
                 .toolbarBackground(.hidden, for: .bottomBar)
                 .toolbarBackground(.hidden, for: .tabBar)
         })
-        .if(!MaktabahApp.isIpad, transform: { view in
+        .readerModifier(when: !MaktabahApp.isIpad, transform: { view in
             view.toolbarVisibility(
                 isReading ? .hidden : .visible,
                 for: .navigationBar, .bottomBar
