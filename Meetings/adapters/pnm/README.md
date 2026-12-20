@@ -6,4 +6,10 @@ Set NEXT_PUBLIC_MEETINGS_CLIENT=pnm when building Next for the isolated candidat
 
 No upstream visual file changes. transport.patch replaces the hardcoded URL handoff with a short-lived single-consumption tab transition and switches the original chat sender/subscriber to Meetings HTTP receipts and revision pages. It excludes private NATS chat, peer replay and stale IndexedDB history. The stock renderer and controls remain in place. The 67 missing Hebrew translations are injected at build time.
 
-Release remains blocked pending dependency remediation/license review, real client acceptance, rich source/file rendering, full history pagination, member names, read/typing/pin/search parity, SDK documents and verified room lifecycle, role, revoke and reconnect behavior. Breakouts without a corresponding canonical room fail closed for chat.
+Release remains blocked pending dependency remediation/license review, real client acceptance, rich source/file rendering, read/typing/pin/search parity, SDK documents and verified room lifecycle, role, revoke and reconnect behavior. Breakouts without a corresponding canonical room fail closed for chat.
+
+## Security rebuild
+
+Set `PNM_SECURITY_OVERLAY=1` to reproduce the separate security candidate. The script verifies the original lock first and applies a downstream lock and overrides diff before the frozen install. It does not change the Git pin or any upstream visual source. Test this candidate independently of the baseline. The production dependency audit of the security build on 2026-12-20 reported zero critical, high and moderate findings and one low KaTeX advisory (GHSA-238p-pmpm-9mq7). The upgrade from nanoid 4 to 5 in Mermaid requires live diagram acceptance. Recheck with `pnpm audit --prod --json` in the resulting checkout.
+
+The integrated PNM client now launches the standard Display External Link via its protobuf API for the authorized host, relays only server-confirmed study packets on the room's existing LiveKit connection, resolves chat names from the room roster and pages back through canonical history. Room changes and incoming study packets never set private reader state directly.

@@ -72,3 +72,27 @@ test('only current authorized canonical study packets reach v2 and Swift v1',asy
   assert.deepEqual(packets(state,'p','r',{...event,sequence:'3'}),[]);
   assert.deepEqual(packets(state,'p','other',event),[]);
 });
+test('canonical chat roster, history, dedup, edit revision and delete',async()=>{
+  data.set('itorah.meeting',JSON.stringify({roomID:'r2',identity:'owner',sessionToken:'test'}));
+  const requests=[],seen=[];
+  let closed=false;
+  const row={roomID:'r2',id:'new',senderIdentity:'owner',text:'new',revision:4,createdAt:1,updatedAt:1};
+  globalThis.fetch=async(url,req)=>{
+    requests.push([url,req.body]);
+    if(url.endsWith('/members'))return Response.json({members:[{identity:'owner',displayName:'Miriam'}]});
+    if(url.endsWith('before=2'))return Response.json({messages:[{...row,id:'old',revision:2}]});
+    if(url.endsWith('/edit'))return Response.json({...row,revision:5,text:'edited',updatedAt:2});
+    if(url.endsWith('/delete'))return Response.json({...row,revision:6,deleted:true});
+    return Response.json({messages:[row,row],revisionCursor:4,nextCursor:'2'});
+  };
+  const subscription=subscribe('r2','owner',()=>closed,async msg=>{seen.push(msg)});
+  try{
+    for(let i=0;i<20 && seen.length<2;i++)await new Promise(r=>setTimeout(r,5));
+    assert.deepEqual(seen.map(m=>[m.id,m.fromName]),[['old','Miriam'],['new','Miriam']]);
+    await send({...seen[1],message:'edited',meta:{editedAt:'2'}},'r2','owner');
+    assert.equal(JSON.parse(requests.at(-1)[1]).expectedRevision,4);
+    await send({...seen[2],meta:{isDeleted:true}},'r2','owner');
+    assert.equal(seen.at(-1).meta.isDeleted,true);
+    assert.equal(seen.length,4);
+  }finally{closed=true;await subscription;}
+});
