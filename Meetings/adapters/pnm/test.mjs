@@ -125,3 +125,27 @@ test('chat file handoff requires the authenticated reader and keeps a DM private
  assert.equal(offerAttachment(files,'peer','r','host'),false);
  assert.equal(out.length,2);
 });
+test('manual sync wakes the active authenticated poll without asking peers or duplicating requests',async()=>{
+  const {requestChatSync}=await import(resolve('src/helpers/itorah.ts'));
+  data.set('itorah.meeting',JSON.stringify({roomID:'room',identity:'user',sessionToken:'test'}));
+  const requests=[];
+  let closed=false;
+  globalThis.fetch=async(url)=>{
+    if(url.endsWith('/members'))return Response.json({members:[]});
+    requests.push(url);
+    if(requests.length===2)closed=true;
+    return Response.json({messages:[],revisionCursor:12,nextRevision:13});
+  };
+  const poll=subscribe('room','user',()=>closed,async()=>assert.fail('unexpected message'));
+  await new Promise(r=>setImmediate(r));
+  assert.equal(requests.length,1);
+  requestChatSync();
+  requestChatSync();
+  await new Promise(r=>setImmediate(r));
+  assert.equal(requests.length,2);
+  assert.match(requests[1],/afterRevision=12$/);
+  await poll;
+  requestChatSync();
+  assert.equal(requests.length,2);
+  assert.doesNotMatch(readFileSync('src/helpers/nats/ConnectNats.ts','utf8'),/REQ_PUBLIC_CHAT_DATA/);
+});

@@ -6,11 +6,11 @@ index d24ddb9..d40a228 100644
 +import { transition } from '../../../helpers/itorah';
  import { create } from '@bufbuild/protobuf';
  import { BackToMainRoomReqSchema } from 'plugnmeet-protocol-js';
- 
+
 @@ -7,23 +8,7 @@ import { addUserNotification } from '../../../store/slices/roomSettingsSlice';
  import { setReturningToMainRoom } from '../../../store/slices/breakoutRoomSlice';
  import i18n from '../../../helpers/i18n';
- 
+
 -/**
 - * Build the app URL for a fresh access token, reusing the current page's path
 - * and query params. plugNmeet boots entirely from `?access_token=...`, so
@@ -29,9 +29,48 @@ index d24ddb9..d40a228 100644
 -  );
 -};
 +export const buildAccessTokenUrl = transition;
- 
+
  /**
   * Extract the plain parent room id from a breakout room's metadata
+diff --git a/src/components/landing/hooks/useMediaDevices.ts b/src/components/landing/hooks/useMediaDevices.ts
+index 02af5ae..96ec20d 100644
+--- a/src/components/landing/hooks/useMediaDevices.ts
++++ b/src/components/landing/hooks/useMediaDevices.ts
+@@ -1,3 +1,5 @@
++import { toast } from 'react-toastify';
++import i18n from '../../../helpers/i18n';
+ import { useCallback, useEffect, useState } from 'react';
+ import {
+   DeviceSessionStorageKeys,
+@@ -27,7 +29,27 @@ export const useMediaDevices = () => {
+
+   const enableMediaDevices = useCallback(
+     async (kind: inputMediaDeviceKind = 'both', opts?: { quickEnable?: boolean }) => {
+-      const inputDevices = await getInputMediaDevices(kind);
++      let inputDevices: Awaited<ReturnType<typeof getInputMediaDevices>>;
++      try {
++        inputDevices = await getInputMediaDevices(kind);
++      } catch (error) {
++        if (kind !== 'video') {
++          setAudioDevices([]);
++          setSelectedAudioDevice('');
++          sessionStorage.removeItem(DeviceSessionStorageKeys.AUDIO_DEVICE);
++        }
++        if (kind !== 'audio') {
++          setVideoDevices([]);
++          setSelectedVideoDevice('');
++          sessionStorage.removeItem(DeviceSessionStorageKeys.VIDEO_DEVICE);
++        }
++        const denied =
++          error instanceof Error && ['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(error.name);
++        toast.error(i18n.t(denied ? 'landing.media-denied' : 'landing.media-unavailable'), {
++          toastId: 'landing-media-error',
++        });
++        return;
++      }
+       const quickEnable = opts?.quickEnable ?? false;
+
+       if (inputDevices.audio.length > 0 && (kind === 'both' || kind === 'audio')) {
 diff --git a/src/helpers/fileUpload.ts b/src/helpers/fileUpload.ts
 index d346555..7d8f777 100644
 --- a/src/helpers/fileUpload.ts
@@ -69,24 +108,33 @@ index fe23391..fb50880 100644
    ConnectionState,
 @@ -310,6 +311,7 @@ export default class ConnectLivekit extends EventEmitter implements IConnectLive
      }
- 
+
      const room = new Room(roomOptions);
 +    attachStudy(room);
- 
+
      room.on(RoomEvent.Reconnecting, () => {
        // TURN evidence resets immediately, but a brief blip must stay silent: the
 diff --git a/src/helpers/nats/ConnectNats.ts b/src/helpers/nats/ConnectNats.ts
-index f08e47d..2641866 100644
+index f08e47d..c6f61c8 100644
 --- a/src/helpers/nats/ConnectNats.ts
 +++ b/src/helpers/nats/ConnectNats.ts
 @@ -1,3 +1,4 @@
-+import { send } from '../itorah';
++import { requestChatSync, send } from '../itorah';
  import { Dispatch } from 'react';
  import { toast } from 'react-toastify';
  import { isE2EESupported } from 'livekit-client';
+@@ -37,7 +38,7 @@ import {
+   importSecretKeyFromPlainText,
+ } from '../libs/cryptoMessages';
+ import { ICurrentRoom } from '../../store/slices/interfaces/session';
+-import { formatNatsError, getChatDonors, isUserRecorder, isValidHttpUrl } from '../utils';
++import { formatNatsError, isUserRecorder, isValidHttpUrl } from '../utils';
+ import {
+   addSelfInsertedE2EESecretKey,
+   addUserNotification,
 @@ -541,48 +542,7 @@ export default class ConnectNats {
    }
- 
+
    private deliverChatMessage = async (chatMessage: ChatMessage) => {
 -    let payload: Uint8Array = toBinary(ChatMessageSchema, chatMessage);
 -
@@ -132,8 +180,32 @@ index f08e47d..2641866 100644
 -    );
 +    return send(chatMessage, this._roomId, this._userId);
    };
- 
+
    /**
+@@ -749,21 +709,9 @@ export default class ConnectNats {
+     });
+   };
+
+-  /**
+-   * Asks the earliest-joined peers to resend their current public chat
+-   * snapshot (REQ_PUBLIC_CHAT_DATA). Responses merge via addAllChatMessages,
+-   * which dedupes by id — so this is safe to call on demand (manual sync
+-   * button) as well as on join. Useful when messages were missed because
+-   * chat is peer-to-peer with no server store.
+-   */
++  /** Refresh the authenticated room history using the current revision cursor. */
+   public requestPublicChatSync = async () => {
+-    if (!this._nc || this._nc.isClosed()) {
+-      return;
+-    }
+-    const donors = getChatDonors();
+-    for (let i = 0; i < donors.length; i++) {
+-      await this.sendDataMessage(DataMsgBodyType.REQ_PUBLIC_CHAT_DATA, '', donors[i].userId);
+-    }
++    requestChatSync();
+   };
+
+   public publishData = async (
 diff --git a/src/helpers/nats/HandleChat.ts b/src/helpers/nats/HandleChat.ts
 index 2c57e57..5efbd2b 100644
 --- a/src/helpers/nats/HandleChat.ts
@@ -144,7 +216,7 @@ index 2c57e57..5efbd2b 100644
  import { updateUnreadMsgFrom } from '../../store/slices/roomSettingsSlice';
 -import { DB_STORE_NAMES, idbStore } from '../libs/idb';
  import { cleanHtmlForChat } from '../utils';
- 
+
  export default class HandleChat {
 @@ -73,7 +72,7 @@ export default class HandleChat {
          currentUserId: this.connectNats.userId,
@@ -161,7 +233,7 @@ index 90a656c..6ab8850 100644
 +++ b/src/helpers/nats/HandleDataMessage.ts
 @@ -54,6 +54,7 @@ export default class HandleDataMessage {
    }
- 
+
    public handleMessage = async (payload: DataChannelMessage) => {
 +    if ([DataMsgBodyType.REQ_PUBLIC_CHAT_DATA, DataMsgBodyType.RES_PUBLIC_CHAT_DATA].includes(payload.type)) return;
      switch (payload.type) {
@@ -205,7 +277,7 @@ index 37236c0..c8b2aba 100644
 +    await subscribe(this.connectNats.roomId, this.connectNats.userId, () => nc.isClosed(),
 +      msg => this._handleChat.handleMsg(msg), reason => this.connectNats.endSession(reason));
    }
- 
+
    /**
 @@ -487,7 +479,7 @@ export default class SubscriptionHandler {
      // Restore user data from IndexedDB to maintain state across sessions.

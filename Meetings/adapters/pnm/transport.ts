@@ -200,6 +200,11 @@ if (typeof document !== 'undefined')
     true,
   );
 
+let refresh: (() => void) | undefined;
+export function requestChatSync() {
+  refresh?.();
+}
+
 export async function subscribe(
   room: string,
   user: string,
@@ -248,9 +253,17 @@ export async function subscribe(
     );
     rows.set(row.id, row);
   };
+  let pending = false;
+  let wake: (() => void) | undefined;
+  refresh = () => {
+    if (closed() || apply !== ingest) return;
+    if (wake) wake();
+    else pending = true;
+  };
   apply = ingest;
   while (!closed()) {
     if (apply !== ingest) return;
+    pending = false;
     try {
       if (Date.now() - lastMembers > 15000) {
         const roster = await api(s, '/members');
@@ -282,6 +295,7 @@ export async function subscribe(
       if (error instanceof Ended) {
         if (apply === ingest) {
           apply = undefined;
+          refresh = undefined;
           drafts.clear();
           rows.clear();
           if (session()?.sessionToken === s.sessionToken) {
@@ -294,7 +308,19 @@ export async function subscribe(
       }
       /* Retry the unacknowledged page. */
     }
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    if (pending || closed() || apply !== ingest) continue;
+    await new Promise<void>((resolve) => {
+      wake = () => {
+        clearTimeout(timer);
+        wake = undefined;
+        resolve();
+      };
+      const timer = setTimeout(wake, 2000);
+    });
+  }
+  if (apply === ingest) {
+    apply = undefined;
+    refresh = undefined;
   }
 }
 

@@ -20,6 +20,11 @@ for key,value in updates.items():
 he['external-display-link-display']['modal-title']='שיתוף קישור חיצוני'
 he['external-display-link-display']['display']='הצגה'
 he['footer']['menus' if 'menus' in he['footer'] else 'menu']['start-display-external-link']='שיתוף קישור חיצוני'
+he['landing'].update({'media-denied':'אין הרשאה למצלמה או למיקרופון','media-unavailable':'המצלמה או המיקרופון אינם זמינים'})
+ep=loc/'en/translation.json'
+english=json.loads(ep.read_text())
+english['landing'].update({'media-denied':'Camera or microphone permission denied','media-unavailable':'Camera or microphone unavailable'})
+ep.write_text(json.dumps(english,ensure_ascii=False,indent=2)+'\n')
 hp.write_text(json.dumps(he,ensure_ascii=False,indent=2)+'\n')
 shutil.copyfile(home/'study.ts',root/'helpers/study.ts')
 shutil.copyfile(home/'../../packages/communication-core/index.ts',root/'helpers/studyCore.ts')
