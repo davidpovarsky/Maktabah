@@ -7,6 +7,7 @@ import '@excalidraw/excalidraw/index.css';
 import type {BoardDocument,BoardOperation,BoardAsset} from './board';
 import {changes,hashFile,scene,verifiedFile} from './scene';
 import {useBoardPointer} from './presence';
+import {EditConflict} from './rebase';
 import type {Room} from 'livekit-client';
 
 type Props={
@@ -23,6 +24,7 @@ export default function Editor({document:board,files,canEdit,dark,he,dirty,commi
   const [locked,setLocked]=useState<string[]>([]);
   const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
   const [saving,setSaving]=useState(false);
+  const [conflict,setConflict]=useState(false);
   const initial=useRef<readonly ExcalidrawElement[]>([]);
   const retry=useRef<BoardOperation|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>>();
@@ -54,8 +56,10 @@ export default function Editor({document:board,files,canEdit,dark,he,dirty,commi
       const op=changes(board,initial.current,api.getSceneElements());
       if(!op){dirty(false);return;}
       const previous=retry.current;
-      if(previous && JSON.stringify({...op,operationID:previous.operationID})===JSON.stringify(previous))
+      if(previous && JSON.stringify({...op,operationID:previous.operationID,expectedRevision:previous.expectedRevision})===JSON.stringify(previous)){
         op.operationID=previous.operationID;
+        op.expectedRevision=previous.expectedRevision;
+      }
       retry.current=op;
       setSaving(true);
       const assets:BoardAsset[]=[];
@@ -71,18 +75,24 @@ export default function Editor({document:board,files,canEdit,dark,he,dirty,commi
       await commit(op,assets);
       retry.current=null;
       setFailed(false);
-    } catch {setFailed(true);}
+    } catch(error){setConflict(error instanceof EditConflict);setFailed(true);}
     finally {setSaving(false);}
   }
 
   return <section dir="ltr" aria-label={he?'לוח':'Board'} style={{height:'100%',display:'flex',flexDirection:'column'}}>
-    <div role="status" dir={he?'rtl':'ltr'}>
+    <div role="status" dir={he?'rtl':'ltr'} style={{display:'flex',gap:12}}>
       {locked.length>0&&<span>{he?'נעול':'Locked'} · {locked.join(', ')}</span>}
-      {failed?(he?'שגיאה בלוח':'Board error'):saving?(he?'שומר':'Saving'):!canEdit?(he?'לצפייה':'Read only'):null}
-      {failed&&canEdit&&<button onClick={save}>{he?'ניסיון חוזר':'Retry'}</button>}
+      {conflict?(he?'התנגשות בעריכה':'Edit conflict'):failed?(he?'שגיאה בלוח':'Board error'):saving?(he?'שומר':'Saving'):!canEdit?(he?'לצפייה':'Read only'):null}
+      {failed&&canEdit&&!conflict&&<button onClick={save}>{he?'ניסיון חוזר':'Retry'}</button>}
+      {conflict&&canEdit&&<button onClick={()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(retry.current)],{type:'application/json'}));
+        const anchor=window.document.createElement('a');
+        anchor.href=url;anchor.download=board.id+'-draft.json';anchor.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }}>{he?'ייצוא טיוטה':'Export draft'}</button>}
     </div>
     <div style={{flex:1,minHeight:0}}>
-      <Excalidraw excalidrawAPI={setAPI} viewModeEnabled={!ready||!canEdit||saving}
+      <Excalidraw excalidrawAPI={setAPI} viewModeEnabled={!ready||!canEdit||saving||conflict}
         onPointerUpdate={canEdit?pointer:undefined}
         langCode={he?'he-IL':'en'} theme={dark?'dark':'light'} aiEnabled={false} validateEmbeddable={false}
         UIOptions={{canvasActions:{loadScene:false,saveToActiveFile:false,clearCanvas:false},tools:{image:true}}}

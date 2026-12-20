@@ -1,7 +1,8 @@
 'use client';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import dynamic from 'next/dynamic';
-import {request,roomPath,type Session} from '@itorah/web/api';
+import {ApiError,request,roomPath,type Session} from '@itorah/web/api';
+import {rebase} from './rebase';
 import type {BoardAsset,BoardDocument,BoardOperation} from './board';
 import type {Room} from 'livekit-client';
 
@@ -85,7 +86,14 @@ export default function RoomBoard({session,dark,he,room}:{session:Session;dark:b
     try {
       const path='/'+encodeURIComponent(id);
       for(const asset of assets)await api(path+'/assets/'+asset.hash,asset);
-      const ack=await api<{operationID:string;revision:number}>(path+'/operations',op);
+      const send=()=>api<{operationID:string;revision:number}>(path+'/operations',op);
+      const ack=await send().catch(async error=>{
+        if(!(error instanceof ApiError)||error.status!==409||error.code!=='board_conflict')throw error;
+        const next=await rebase(op,current.document.elements,after=>api(path+'/operations?after='+after));
+        // Retain the exact payload in Editor if the rebased ACK is lost.
+        op.expectedRevision=next.expectedRevision;
+        return send();
+      });
       if(ack.operationID!==op.operationID||ack.revision<=op.expectedRevision)throw Error('Invalid acknowledgment');
       await refresh(ack.revision);
     }finally{setBusy(false);}
