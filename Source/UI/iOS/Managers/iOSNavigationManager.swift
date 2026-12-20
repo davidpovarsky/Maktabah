@@ -887,11 +887,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
     private var isRestoringSession = false
 
     func restoreSessionIfNeeded() {
-        guard !temporaryLibrarySession, openTabs.isEmpty, !isRestoringSession else { return }
+        guard openTabs.isEmpty, !isRestoringSession else { return }
         isRestoringSession = true
         defer { isRestoringSession = false }
 
-        guard let session = iOSReaderSessionManager.shared.loadSession(),
+        guard let session = iOSReaderSessionManager.shared.loadSession(allowMigration: !temporaryLibrarySession),
               !session.tabs.isEmpty else {
             return
         }
@@ -900,6 +900,12 @@ class iOSNavigationManager: BackendSwitchParticipant {
             session: session,
             targetBackend: activeBackend
         )
+        if temporaryLibrarySession {
+            // Restore only local reader tabs. Never migrate, repair on disk or reopen a notes destination.
+            guard Set(sanitized.tabs.map(\.id)).count == sanitized.tabs.count else { return }
+            restoreSessionFromData(sanitized)
+            return
+        }
         if !foreignTabs.isEmpty {
             Logger.app.warning("restoreSessionIfNeeded detected \(foreignTabs.count) foreign tabs for active backend \(activeBackend.rawValue)")
             if sanitized.tabs.isEmpty {
@@ -1287,7 +1293,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             self.selectedBook = active.book
             self.selectedContentId = active.initialContentId ?? active.viewModel.currentContentId
         }
-        self.currentMode = session.selectedTabMode
+        self.currentMode = temporaryLibrarySession ? .viewer : session.selectedTabMode
     }
 
     func persistCurrentSession(immediate: Bool = false) {

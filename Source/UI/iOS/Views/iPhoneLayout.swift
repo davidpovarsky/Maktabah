@@ -21,14 +21,6 @@ struct iPhoneLayout: View {
     var libraryOnly = false
 
     var body: some View {
-        if libraryOnly {
-            viewerTabContent.themeTint()
-        } else {
-            standardTabs
-        }
-    }
-
-    private var standardTabs: some View {
         TabView(selection: $selectedTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
@@ -41,18 +33,20 @@ struct iPhoneLayout: View {
                 }
             }
 
-            if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
-                Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
-                    authorTabContent
+            if !libraryOnly {
+                if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
+                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
+                        authorTabContent
+                    }
                 }
-            }
 
-            Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
-                annotationsTabContent
-            }
+                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
+                    annotationsTabContent
+                }
 
-            Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
-                historyTabContent
+                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
+                    historyTabContent
+                }
             }
         }
         .themeTint()
@@ -60,6 +54,7 @@ struct iPhoneLayout: View {
             iOSAddFavoriteSheet(viewModel: HistoryViewModel.shared)
         }
         .onAppear {
+            guard !libraryOnly else { return }
             if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
                 selectedTab = .search
                 savedSelectedTab = .search
@@ -74,12 +69,12 @@ struct iPhoneLayout: View {
         .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in
             if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
                 selectedTab = .viewer
-                savedSelectedTab = .viewer
+                if !libraryOnly { savedSelectedTab = .viewer }
             }
         }
         .onChange(of: selectedTab) { _, newValue in
             let canonical = newValue.canonical
-            savedSelectedTab = canonical
+            if !libraryOnly { savedSelectedTab = canonical }
             if selectedTab != canonical {
                 selectedTab = canonical
             }
@@ -90,6 +85,11 @@ struct iPhoneLayout: View {
         }
         .onChange(of: bManager.currentMode) { _, newMode in
             let matchingTab = iOSTab(appMode: newMode)
+            if libraryOnly && matchingTab != .viewer && matchingTab != .search {
+                bManager.switchToMode(.viewer)
+                selectedTab = .viewer
+                return
+            }
             if selectedTab != matchingTab {
                 selectedTab = matchingTab
             }

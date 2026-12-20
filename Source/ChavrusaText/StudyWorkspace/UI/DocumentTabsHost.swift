@@ -74,7 +74,7 @@ struct WorkspaceDocumentTabStrip: View {
     let workspace: StudyWorkspaceNavigationAdapter?
     let chromeVisible: Bool
 
-    private var isVisible: Bool { chromeVisible && manager.openTabs.count > 1 }
+    private var isVisible: Bool { chromeVisible && !manager.openTabs.isEmpty }
 
     var body: some View {
         DocumentTabsHost(
@@ -82,7 +82,16 @@ struct WorkspaceDocumentTabStrip: View {
             selectedID: manager.activeTabId,
             onSelect: { manager.selectTab(id: $0) },
             onClose: { manager.closeTab(id: $0) },
-            onReorder: { workspace?.reorder($0, to: $1, manager: manager) },
+            onReorder: { id, index in
+                if manager.temporaryLibrarySession {
+                    guard let old = manager.openTabs.firstIndex(where: { $0.id == id }),
+                          manager.openTabs.indices.contains(index) else { return }
+                    let moved = manager.openTabs.remove(at: old)
+                    manager.openTabs.insert(moved, at: index)
+                } else {
+                    workspace?.reorder(id, to: index, manager: manager)
+                }
+            },
             backgroundColor: UIColor(Color.appBackground)
         )
         .frame(height: isVisible ? TabsBarViewController.Constants.buttonHeight : 0)
