@@ -3951,37 +3951,42 @@ extension MaktabahNativeRoutingComposition {
 // MARK: - Reader and workspace intents
 
 extension MaktabahNativeRoutingComposition {
-    private func openReaderIntent(_ request: NativeReaderIntentService.OpenRequest) async throws -> UISceneAcknowledgement {
-        let identities = try intentRootEntities().filter {
-            $0.destination.rawValue == "native.library" && $0.id == request.windowIdentifier
+    /// A selected reader window is a mounted library root. Enumerating
+    /// unrelated search/inspector controls here can fail before reader.open.
+    /// This lookup conveys no UI admission or permission to access content.
+    private func readerIntentWindow(_ identifier: String) throws -> NativeIntentService.Destination? {
+        let matches = try intentRootEntities().filter {
+            $0.destination.rawValue == "native.library" && $0.component == nil && $0.id == identifier
         }
-        guard identities.count == 1, let selected = identities.first else {
+        guard matches.count <= 1 else { throw UIRouteError(.staleState, "intent_window_ambiguous") }
+        return matches.first
+    }
+
+    private func openReaderIntent(_ request: NativeReaderIntentService.OpenRequest) async throws -> UISceneAcknowledgement {
+        guard let selected = try readerIntentWindow(request.windowIdentifier),
+              let selectedEntry = scenes[selected.sceneID] else {
             throw UIRouteError(.staleState, "intent_window_no_longer_available")
         }
-        let selectedEntry = scenes[selected.sceneID]
         do { try await awaitIntentForeground(selected) }
         catch {
             logIntentFailure(error, stage: "reader_foreground")
             throw error
         }
-        // Re-resolve the explicit user-selected window. Never pick a first scene
-        // or open another one when a cached system entity has become stale.
-        let windows = try await destinations().filter {
-            $0.destination.rawValue == "native.library" && $0.id == request.windowIdentifier
-        }
-        guard windows.count == 1, let window = windows.first, let entry = scenes[window.sceneID],
-              entry.session.foreground, entry.session.mounted else {
-            throw UIRouteError(.staleState, "intent_window_no_longer_available")
+        // Recheck the same root and owner after suspension. The original
+        // public binder still admits and authorizes the exact reader route.
+        guard let window = try readerIntentWindow(request.windowIdentifier),
+              window.sceneID == selected.sceneID, let entry = scenes[window.sceneID],
+              entry.session.foreground, entry.session.mounted,
+              selectedEntry.session === entry.session, selectedEntry.managerID == entry.managerID,
+              selectedEntry.lease == entry.lease, let manager = entry.manager,
+              ObjectIdentifier(manager) == entry.managerID else {
+            throw UIRouteError(.staleState, "intent_window_changed_during_activation")
         }
         guard window.backend == request.locator.backend,
               try backend.currentBackendSnapshot() == request.expectedSnapshot else {
             throw UIRouteError(.staleState, "intent_source_generation_changed")
         }
         if request.commentaryDraft != nil {
-            guard let selectedEntry, selectedEntry.session === entry.session,
-                  selectedEntry.managerID == entry.managerID else {
-                throw UIRouteError(.staleState, "intent_window_changed_during_activation")
-            }
             return try await openReaderCommentaryDraftIntent(request, sceneID: window.sceneID, entry: entry)
         }
         // Use R's ORIGINAL bounded-section/focus resolver, then the existing
@@ -4345,13 +4350,7 @@ extension MaktabahNativeRoutingComposition {
             while clock.now() < end {
                 try Task.checkCancellation()
                 if scenes.values.contains(where: { $0.session.mounted && $0.session.foreground }) {
-                    let matches = try intentRootEntities().filter {
-                        $0.destination.rawValue == "native.library" && $0.id == identifier
-                    }
-                    guard matches.count <= 1 else {
-                        throw UIRouteError(.staleState, "intent_window_ambiguous")
-                    }
-                    if let window = matches.first {
+                    if let window = try readerIntentWindow(identifier) {
                         try await awaitIntentForeground(window)
                         return
                     }
