@@ -1,5 +1,221 @@
 #if os(iOS)
 import SwiftUI
+#if canImport(iTorahBoardApple) && canImport(UnifiedBoardDocuments) && !MAKTABAH_EXTENSION
+import iTorahBoardApple
+import iTorahBoardKit
+import UnifiedBoardDocuments
+#endif
+
+#if os(iOS) && canImport(iTorahBoardApple) && canImport(UnifiedBoardDocuments) && !MAKTABAH_EXTENSION
+/// Supplied by the active, enrolled account. Reborrow the native service for
+/// every operation so that switching accounts cannot revive an old grant.
+@MainActor
+protocol ReaderBoardAccess: AnyObject, Sendable {
+    func boards() async throws -> [UUID: String]
+    func createBoard() async throws -> UUID
+    func resolve(_ id: UUID) async throws -> BoardDocumentSession
+    func mayEdit(_ board: BoardDocument) async throws -> Bool
+    func approveCommit(_ board: BoardDocument, assets: [String: Data]) async throws -> Bool
+    func assets(_ board: BoardDocument) async throws -> [String: Data]
+    func approveSource(_ snapshot: OtzariaReaderStudySnapshot, board: BoardDocument) async throws -> Bool
+    func navigate(_ anchor: OtzariaReaderSourceAnchor) async throws
+    func retainDraft(_ session: BoardPaperSession)
+}
+
+private enum ReaderBoardKey: EnvironmentKey {
+    static let defaultValue: (any ReaderBoardAccess)? = nil
+}
+extension EnvironmentValues {
+    var readerBoards: (any ReaderBoardAccess)? {
+        get { self[ReaderBoardKey.self] }
+        set { self[ReaderBoardKey.self] = newValue }
+    }
+}
+
+@available(iOS 27, *)
+@MainActor
+private struct ReaderBoardLayout<Reader: View>: View {
+    let reader: ReaderViewModel
+    @ViewBuilder let source: () -> Reader
+    @Environment(\.readerBoards) private var access
+    @Environment(\.layoutDirection) private var direction
+    @State private var panel: BoardPaperSession?
+    @State private var revision: BoardDocumentSession.Revision?
+    @State private var choices: [UUID: String] = [:]
+    @State private var full = false
+    @State private var fraction: CGFloat = 0.5
+    @State private var busy = false
+    @State private var failure = false
+    @State private var selecting = false
+    @GestureState private var displacement: CGFloat = 0
+
+    var body: some View {
+        Group {
+            if access == nil {
+                source()
+            } else {
+                mounted
+            }
+        }
+        .onChange(of: access.map { ObjectIdentifier($0) }) { _, _ in
+            panel = nil; revision = nil; choices = [:]
+        }
+    }
+
+    private var mounted: some View {
+        GeometryReader { bounds in
+            let split = bounds.size.width >= 680 && !full
+            let factor: CGFloat = direction == .rightToLeft ? -1 : 1
+            let width = bounds.size.width
+            let pane = min(width * 0.7, max(width * 0.3, width * fraction + displacement * factor))
+            HStack(spacing: 0) {
+                source()
+                    .frame(width: panel == nil ? width : (split ? pane : 0))
+                    .clipped().accessibilityHidden(panel != nil && !split)
+                if let panel, let access {
+                    if split {
+                        Divider().frame(width: 16).contentShape(Rectangle())
+                            .gesture(DragGesture(coordinateSpace: .global)
+                                .updating($displacement) { value, state, _ in state = value.translation.width }
+                                .onEnded { value in
+                                    fraction = min(0.7, max(0.3, fraction + factor * value.translation.width / width))
+                                })
+                            .accessibilityLabel("רוחב המקור")
+                            .accessibilityAdjustableAction { action in
+                                fraction = min(0.7, max(0.3, fraction + (action == .increment ? 0.05 : -0.05)))
+                            }
+                    }
+                    BoardPaperEditor(session: panel)
+                        .disabled(busy)
+                        .accessibilityIdentifier("reader-board-editor")
+                        .onDisappear {
+                            if self.panel === panel, panel.changeCount > 0 { access.retainDraft(panel) }
+                        }
+                }
+            }
+        }
+        .toolbar {
+            if let access {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        if let panel {
+                            Button(full ? "לצד המקור" : "מסך מלא") { full.toggle() }
+                            if panel.editable {
+                                Button("הוספת מקור") { run { try await insertSource(panel, access) } }
+                                Button("שמירה") { run { try await save(panel, access) } }
+                            }
+                            ForEach(panel.base.elements, id: \.id) { element in
+                                if case .string(let encoded) = element.properties["iTorahSource"],
+                                   let data = Data(base64Encoded: encoded),
+                                   let anchor = try? JSONDecoder().decode(OtzariaReaderSourceAnchor.self, from: data) {
+                                    Button(anchor.canonicalTitle) { run { try await access.navigate(anchor) } }
+                                }
+                            }
+                            Button("סגירה") { panelClose(access) }
+                        } else {
+                            Button("לוח לצד המקור") { create(access, fullscreen: false) }
+                            Button("לוח במסך מלא") { create(access, fullscreen: true) }
+                            Button("הלוחות שלי") {
+                                run { choices = try await access.boards(); selecting = true }
+                            }
+                        }
+                    } label: { Label("לוח", systemImage: "rectangle.and.pencil.and.ellipsis") }
+                    .disabled(busy)
+                    .accessibilityIdentifier("reader-board-menu")
+                }
+            }
+        }
+        .confirmationDialog("הלוחות שלי", isPresented: $selecting) {
+            if let access {
+                ForEach(choices.keys.sorted { $0.uuidString < $1.uuidString }, id: \.self) { id in
+                    Button(choices[id] ?? id.uuidString) { run { try await open(id, access) } }
+                }
+            }
+        }
+        .alert("פעולת הלוח נכשלה", isPresented: $failure) { Button("סגירה") {} }
+    }
+
+    private func run(_ action: @escaping @MainActor () async throws -> Void) {
+        guard !busy else { return }
+        busy = true
+        Task { @MainActor in
+            defer { busy = false }
+            do { try await action() } catch { failure = true }
+        }
+    }
+
+    private func panelClose(_ host: any ReaderBoardAccess) {
+        if let panel, panel.changeCount > 0 { host.retainDraft(panel) }
+        panel = nil; revision = nil
+    }
+
+    private func create(_ host: any ReaderBoardAccess, fullscreen: Bool) {
+        run {
+            let id = try await host.createBoard()
+            try await open(id, host)
+            full = fullscreen
+        }
+    }
+
+    private func open(_ id: UUID, _ host: any ReaderBoardAccess) async throws {
+        let store = try await host.resolve(id)
+        guard let current = try await store.read(), UUID(uuidString: current.board.id) == id else {
+            throw BoardFailure.invalidScope
+        }
+        let files = try await host.assets(current.board)
+        let editable = try await host.mayEdit(current.board)
+        guard access === host else { throw BoardFailure.invalidScope }
+        panel = try BoardPaperSession(document: current.board, editable: editable, assets: files)
+        revision = current
+    }
+
+    private func insertSource(_ editor: BoardPaperSession, _ host: any ReaderBoardAccess) async throws {
+        if editor.changeCount > 0 { try await save(editor, host) }
+        guard let current = panel, let revision else { throw BoardFailure.conflict }
+        let capture = try await OtzariaReaderStudyCapture.capturePublishedContent(from: reader)
+        let snapshot = try await capture.revalidatedSnapshot()
+        guard try await host.approveSource(snapshot, board: current.base) else { throw BoardFailure.invalidScope }
+        let descriptor = try OtzariaStudySourceDescriptor.validatingDTO(snapshot)
+        let anchor = try OtzariaStudyCommunicationAdapter.anchor(from: descriptor)
+        let encoder = JSONEncoder()
+        let item = BoardElement(id: UUID().uuidString.lowercased(), kind: "text", x: 0.07, y: 0.1,
+            width: 0.55, height: 0.22, properties: [
+                "text": .string(snapshot.renderedText), "direction": .string("rtl"),
+                "studyAnchorV2": try JSONDecoder().decode(BoardValue.self, from: encoder.encode(anchor)),
+                "iTorahSource": .string(try encoder.encode(snapshot.anchor).base64EncodedString())
+            ])
+        try await apply(current, host, revision, [item], [], [:], capture)
+    }
+
+    private func save(_ editor: BoardPaperSession, _ host: any ReaderBoardAccess) async throws {
+        guard let revision else { throw BoardFailure.invalidScope }
+        let draft = try await editor.draft()
+        let before = Dictionary(uniqueKeysWithValues: editor.base.elements.map { ($0.id,$0) })
+        let ids = Set(draft.document.elements.map(\.id))
+        let changes = draft.document.elements.filter { before[$0.id] != $0 }
+        let removed = editor.base.elements.map(\.id).filter { !ids.contains($0) }
+        guard !changes.isEmpty || !removed.isEmpty else { return }
+        try await apply(editor, host, revision, changes, removed, draft.assets, nil)
+    }
+
+    private func apply(_ editor: BoardPaperSession, _ host: any ReaderBoardAccess,
+                       _ original: BoardDocumentSession.Revision, _ changes: [BoardElement],
+                       _ removed: [String], _ assets: [String:Data], _ capture: OtzariaReaderStudyCapture?) async throws {
+        let board = editor.base
+        guard let id = UUID(uuidString: board.id), try await host.approveCommit(board, assets: assets) else {
+            throw BoardFailure.invalidScope
+        }
+        let store = try await host.resolve(id)
+        guard try await host.mayEdit(board), access === host, panel === editor else { throw BoardFailure.invalidScope }
+        _ = try await capture?.revalidatedSnapshot()
+        let op = BoardOperation(operationID: UUID().uuidString, boardID: board.id,
+                                expectedRevision: board.revision, upsert: changes, remove: removed)
+        _ = try await store.apply(op, against: original, editableKinds: BoardDocument.portableKinds,
+                                  serverReadableConsent: true)
+        try await open(id, host)
+    }
+}
+#endif
 
 /// Additive content composition inside the original iOSReaderView. Navigation,
 /// Inspector, toolbars, search and ordinary Book mode keep their existing owner.
@@ -27,6 +243,18 @@ struct LibraryStudyReaderHost<Original: View>: View {
     }
 
     var body: some View {
+        #if canImport(iTorahBoardApple) && canImport(UnifiedBoardDocuments) && !MAKTABAH_EXTENSION
+        if #available(iOS 27, *) {
+            ReaderBoardLayout(reader: viewModel) { studyContent }
+        } else {
+            studyContent
+        }
+        #else
+        studyContent
+        #endif
+    }
+
+    private var studyContent: some View {
         Group {
             if preferences.mode == .book || !viewModel.studyLayoutAvailable {
                 original()
