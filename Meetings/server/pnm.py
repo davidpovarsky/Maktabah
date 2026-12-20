@@ -72,6 +72,13 @@ def bootstrap(store, token, room):
     return value
 
 
+def same_transport_role(issued, current):
+    # Study presenter changes only the canonical editing floor. Both roles
+    # receive the same non-admin RTC/NATS permissions at bootstrap.
+    floor_roles = ("participant", "presenter")
+    return issued == current or (issued in floor_roles and current in floor_roles)
+
+
 def authorize(store, value):
     """Require the original canonical session on the initial PNM handshake."""
     reject(isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9._-]{32,3800}", value),
@@ -79,26 +86,28 @@ def authorize(store, value):
     now = store.clock()
     with store.db() as db:
         active = db.execute("""
-            SELECT g.session_hash,g.role,s.room,s.identity FROM m_pnm_grants g JOIN m_sessions s ON g.session_hash=s.hash
+            SELECT g.session_hash,g.role,s.room,s.identity,m.role AS current_role FROM m_pnm_grants g JOIN m_sessions s ON g.session_hash=s.hash
             JOIN m_members m ON m.identity=s.identity AND m.room=s.room
             JOIN m_rooms r ON r.id=s.room
             WHERE g.hash=? AND g.expires>? AND s.expires>? AND r.expires>?
-              AND r.ended=0 AND m.status='admitted' AND m.role=g.role
+              AND r.ended=0 AND m.status='admitted'
         """, (hashlib.sha256(value.encode()).hexdigest(), now, now, now)).fetchone()
-        reject(active is not None, 403, "membership_revoked")
+        reject(active is not None and same_transport_role(active["role"],active["current_role"]),
+               403, "membership_revoked")
         return dict(active)
 
 
 def connected(store, grant):
     """Revalidate a bound channel without relying on the short join cookie lifetime."""
     with store.db() as db:
-        return db.execute("""
-            SELECT 1 FROM m_sessions s
+        member = db.execute("""
+            SELECT m.role FROM m_sessions s
             JOIN m_members m ON m.room=s.room AND m.identity=s.identity
             JOIN m_rooms r ON r.id=s.room
             WHERE s.hash=? AND s.expires>? AND r.expires>? AND r.ended=0
-              AND m.role=? AND m.status='admitted'
-        """, (grant["session_hash"], store.clock(), store.clock(), grant["role"])).fetchone() is not None
+              AND m.status='admitted'
+        """, (grant["session_hash"], store.clock(), store.clock())).fetchone()
+        return member is not None and same_transport_role(grant["role"], member["role"])
 
 
 def channel(handler, store):
