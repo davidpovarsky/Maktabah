@@ -6,8 +6,12 @@ import iTorah3DKit
 import iTorah3DApple
 @preconcurrency import LiveKit
 
-private final class CameraFeed: NSObject, RoomDelegate, @unchecked Sendable {
+final class CameraFeed: NSObject, RoomDelegate, @unchecked Sendable {
     static let topic = "itorah.scene.camera.v1"
+    static func accepts(_ value: SceneCamera, from sender: String, presenter: String,
+                        sceneID: String?, following: Bool) -> Bool {
+        following && !presenter.isEmpty && sender == presenter && value.sceneID == sceneID
+    }
     let incoming = AsyncStream<(String,SceneCamera)>.makeStream(bufferingPolicy: .bufferingNewest(1))
     func room(_ room: Room, participant: RemoteParticipant?, didReceiveData data: Data,
               forTopic topic: String, encryptionType: EncryptionType) {
@@ -135,7 +139,9 @@ private final class CameraFeed: NSObject, RoomDelegate, @unchecked Sendable {
         room?.add(delegate: feed)
         defer { room?.remove(delegate: feed); feed.incoming.continuation.finish() }
         for await (sender,value) in feed.incoming.stream {
-            if follow && sender == presenter && value.sceneID == draft?.document.id { camera = value }
+            if CameraFeed.accepts(value,from: sender,presenter: presenter,sceneID: draft?.document.id,following: follow) {
+                camera = value
+            }
         }
     }
 
