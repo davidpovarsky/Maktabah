@@ -12,6 +12,11 @@ const nextConfig = {
       {key: 'Referrer-Policy', value: 'no-referrer'},
       {key: 'X-Frame-Options', value: 'DENY'},
       {key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), geolocation=()'},
+    ]}, {source:'/study',headers:[
+      {key:'X-Frame-Options',value:'SAMEORIGIN'},
+      {key:'Content-Security-Policy',value:"frame-ancestors 'self'"},
+      {key:'Permissions-Policy',value:'camera=(), microphone=(), display-capture=(), geolocation=()'},
+      {key:'Cache-Control',value:'private, no-store'},
     ]}];
   },
 };
