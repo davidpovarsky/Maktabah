@@ -102,14 +102,16 @@ struct MaktabahApp: App {
         if readingWithoutUserData {
             // Keep the existing bootstrap, library and reader, but never mount a
             // restored notes editor, external route or sync while its store is suspended.
-            iOSBootstrapView(libraryOnly: true)
-                .environmentObject(otzariaApp)
-                .environmentObject(otzariaNavigation)
-                .environmentObject(zayitSearchSession)
-                .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    NotesRecoveryBar(message: message, retry: retryUserDataPreparation)
-                }
+            // Keep recovery actions out of the iPad system tab bar and window
+            // controls. Reserve a separate row, including in narrow windows.
+            VStack(spacing: 0) {
+                iOSBootstrapView(libraryOnly: true)
+                    .environmentObject(otzariaApp)
+                    .environmentObject(otzariaNavigation)
+                    .environmentObject(zayitSearchSession)
+                    .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
+                NotesRecoveryBar(message: message, retry: retryUserDataPreparation)
+            }
         } else {
             MaktabahUserDataPreparationView(message: message, retry: retryUserDataPreparation,
                                             openLibrary: openLibrary)

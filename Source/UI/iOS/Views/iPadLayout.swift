@@ -240,7 +240,7 @@ struct iPadLayout: View {
         .background(Color.appBackground.ignoresSafeArea())
         .environment(\.chavrusaReaderSidebar, sidebar)
         .environment(\.chavrusaReaderNavigationChromeVisible, sidebar.navigationChrome.isVisible)
-        .environment(\.readerSystemTabReveal, readerSystemTabBinding)
+        .environment(\.readerSystemTabReveal, libraryOnly ? nil : readerSystemTabBinding)
         .background {
             ReaderSceneIdentityReader(
                 observeWindow: { owner, window in
