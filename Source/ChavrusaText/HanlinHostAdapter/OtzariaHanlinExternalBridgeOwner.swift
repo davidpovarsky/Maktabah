@@ -6,85 +6,71 @@ import HanlinAgentCore
 import HanlinExternalBridge
 import HanlinExternalBridgeUI
 
-/// A projection of the Account owner's authenticated device grant. There is no
-/// Codable ingress, local grant persistence or inference from a reader profile.
-/// The account provider checks the issuer, subject, canonical account, tenant,
-/// device scope and revocation before returning the one active host grant.
-struct OtzariaHanlinDeviceGrant: Sendable {
-    let service: String
-    let appID: String
-    let deviceID: String
-    let namespace: HanlinConversationNamespace
-    let sceneID: UUID
-    let generation: UUID
-    let expiresAt: Date
+/// Project only the current original routing identity. The result is the
+/// requested target, never an assertion of entitlement.
+enum OtzariaHanlinDeviceGrant {
+    static func target(context: HanlinHostContext, bundleID: String?, device: String) throws -> HanlinBridgeHostGrant {
+        guard let bundleID, bundleID.utf8.elementsEqual("com.davidpovarsky.chavrusatext".utf8),
+              context.namespace.app.utf8.elementsEqual("otzaria".utf8) else { throw HanlinHostError.denied }
+        return try HanlinBridgeHostGrant(service: "maayanot", appID: bundleID,
+                                         deviceID: device, context: context)
+    }
 
-    func validate(context: HanlinHostContext, bundleID: String?, device: String, now: Date) throws {
-        guard service.utf8.elementsEqual("maayanot".utf8),
-              let bundleID, appID.utf8.elementsEqual(bundleID.utf8),
-              appID.utf8.elementsEqual("com.davidpovarsky.chavrusatext".utf8),
-              !device.isEmpty, deviceID.utf8.elementsEqual(device.utf8),
-              namespace.app.utf8.elementsEqual("otzaria".utf8),
-              namespace == context.namespace,
-              sceneID == context.sceneID, generation == context.generation,
-              expiresAt.timeIntervalSinceReferenceDate.isFinite, now < expiresAt
-        else { throw HanlinHostError.denied }
+    static func transport(target: HanlinBridgeHostGrant, binding: HanlinBridgeAccountBinding,
+                          gatewayURL: URL, credentials: any HanlinBridgeCredentialProvider) throws
+    -> HanlinBridgeHTTPTransport {
+        guard binding.hostGrant == target else { throw HanlinHostError.denied }
+        return try HanlinBridgeHTTPTransport(gatewayURL: gatewayURL, credentials: credentials,
+                                             accountBinding: binding)
     }
 }
 
-/// Installed by the original account/deployment owner. Its process-owned OAuth
-/// client already owns the verified issuer/subject/resource and Keychain actor.
-/// A model endpoint/key is never a deployment or an external identity verifier.
+/// Only the Account deployment owner can provide current native access and
+/// independently authenticated credentials. No credential is stored by the app.
 @MainActor
 final class OtzariaHanlinExternalDeployment {
+    typealias Enrollment = @MainActor @Sendable (HanlinBridgeHostGrant) async throws
+        -> (binding: HanlinBridgeAccountBinding, credentials: any HanlinBridgeCredentialProvider)
     let id: String
     let gatewayURL: URL
-    let credentials: HanlinBridgeOAuthClient
     let device: HanlinBridgeDeviceIdentity
     let scope: HanlinBridgeScopeDisplay
-    typealias DeviceGrantProvider = @MainActor @Sendable
-        (HanlinBridgeOAuthClient, HanlinConversationNamespace, UUID, UUID) async throws -> OtzariaHanlinDeviceGrant
-    private let currentDeviceGrant: DeviceGrantProvider
+    let currentAccess: @MainActor @Sendable (HanlinHostSession) async throws -> HanlinExternalAccess
+    let revokeCredentials: @Sendable () async throws -> Void
+    private let enrollment: Enrollment
     private let validateOriginalAccount: @MainActor @Sendable () throws -> Void
 
-    init(id: String, gatewayURL: URL, credentials: HanlinBridgeOAuthClient,
-         device: HanlinBridgeDeviceIdentity, scope: HanlinBridgeScopeDisplay,
-         currentDeviceGrant: @escaping DeviceGrantProvider,
+    init(id: String, gatewayURL: URL, device: HanlinBridgeDeviceIdentity, scope: HanlinBridgeScopeDisplay,
+         currentAccess: @escaping @MainActor @Sendable (HanlinHostSession) async throws -> HanlinExternalAccess,
+         enrollment: @escaping Enrollment,
+         revokeCredentials: @escaping @Sendable () async throws -> Void,
          validateOriginalAccount: @escaping @MainActor @Sendable () throws -> Void) throws {
         guard !id.isEmpty, id.utf8.count <= 256,
-              !id.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
-              credentials.configuration.scopes == ["hanlin.device"],
-              gatewayURL.appendingPathComponent("mcp").absoluteString.utf8.elementsEqual(
-                credentials.configuration.resource.absoluteString.utf8) else {
-            throw HanlinExternalBridgeError.invalidConfiguration
-        }
-        // Reuse the original transport's configuration checks; do not introduce
-        // a second URL parser, OAuth store or network implementation.
-        _ = try HanlinBridgeHTTPTransport(gatewayURL: gatewayURL, credentials: credentials)
+              !id.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+        else { throw HanlinExternalBridgeError.invalidConfiguration }
         self.id = id
         self.gatewayURL = gatewayURL
-        self.credentials = credentials
         self.device = device
         self.scope = scope
-        self.currentDeviceGrant = currentDeviceGrant
+        self.currentAccess = currentAccess
+        self.enrollment = enrollment
+        self.revokeCredentials = revokeCredentials
         self.validateOriginalAccount = validateOriginalAccount
         try validateOriginalAccount()
     }
 
     func validate() throws { try validateOriginalAccount() }
 
-    /// The native Account provider must enroll or revalidate this exact original
-    /// scene with its authenticated device channel. Public connector OAuth cannot
-    /// request a device scope. No automatic fallback to interactive authorization.
-    func validatedGrant(for session: HanlinHostSession) async throws -> OtzariaHanlinDeviceGrant {
+    func transport(for activation: HanlinExternalActivation) async throws -> HanlinBridgeHTTPTransport {
         try validate()
-        let context = session.context
-        let grant = try await currentDeviceGrant(credentials, context.namespace, context.sceneID, context.generation)
+        let target = try OtzariaHanlinDeviceGrant.target(context: activation.session.context,
+            bundleID: Bundle.main.bundleIdentifier, device: device.deviceID)
+        let approved = try await enrollment(target)
         try Task.checkCancellation()
         try validate()
-        try grant.validate(context: session.context, bundleID: Bundle.main.bundleIdentifier,
-                           device: device.deviceID, now: Date())
-        return grant
+        guard activation.access.expiresAt > .now else { throw HanlinExternalBridgeError.expiredLease }
+        return try OtzariaHanlinDeviceGrant.transport(target: target, binding: approved.binding,
+            gatewayURL: gatewayURL, credentials: approved.credentials)
     }
 }
 
@@ -129,15 +115,23 @@ final class OtzariaHanlinExternalAuthority {
         try issueOriginalSession(source: sourceAnchor)
         guard let host, let dispatcher else { throw HanlinHostError.staleContext }
         let bridge = HanlinExternalHostBridge(host: host, dispatcher: dispatcher)
-        let transport = try HanlinBridgeHTTPTransport(gatewayURL: deployment.gatewayURL,
-                                                      credentials: deployment.credentials)
-        let client = HanlinExternalBridgeClient(bridge: bridge, transport: transport, device: deployment.device)
+        let client = HanlinExternalBridgeClient(bridge: bridge, device: deployment.device,
+            accountTransport: { [self] in try await transport(for: $0) },
+            revokeCredentials: deployment.revokeCredentials)
         try validateSource()
         return HanlinBridgeHostInstallation(client: client,
             sessionProvider: { [self] in try await activation() },
             validateHost: { [self] in try validateSource() },
             invalidateExternalAuthority: { [self] in invalidateCurrentSession() },
             drainExternalAuthority: { [self] in try await retireAndDrain().value })
+    }
+
+    private func transport(for activation: HanlinExternalActivation) async throws -> HanlinBridgeHTTPTransport {
+        let ticket = epoch
+        try require(activation.session, ticket: ticket)
+        let transport = try await deployment.transport(for: activation)
+        try require(activation.session, ticket: ticket)
+        return transport
     }
 
     /// Source validity does not require an active external registration. P3
@@ -221,7 +215,7 @@ final class OtzariaHanlinExternalAuthority {
                 }
                 guard let session = currentSession, let host else { throw HanlinHostError.staleContext }
                 let ticket = epoch
-                let grant = try await deployment.validatedGrant(for: session)
+                let grant = try await deployment.currentAccess(session)
                 try require(session, ticket: ticket)
                 let context = try await host.context(for: session)
                 try require(session, ticket: ticket)
@@ -236,11 +230,14 @@ final class OtzariaHanlinExternalAuthority {
                 // binding and Core policy determine these actual current aliases.
                 let aliases = try OtzariaHanlinHostAdapter.externalReadAliases(in: catalog)
                 try require(session, ticket: ticket)
-                try grant.validate(context: context, bundleID: Bundle.main.bundleIdentifier,
-                                   device: deployment.device.deviceID, now: Date())
+                let authorized = Set(grant.allowedAliases.map { Data($0.utf8) })
+                let admitted = aliases.filter { authorized.contains(Data($0.utf8)) }
+                guard grant.sessionID == session.id, grant.context == context,
+                      grant.expiresAt.timeIntervalSinceReferenceDate.isFinite,
+                      grant.expiresAt > .now, !admitted.isEmpty else { throw HanlinHostError.denied }
                 deliveredInitialSession = true
                 return HanlinExternalActivation(session: session,
-                    access: HanlinExternalAccess(session: session, allowedAliases: aliases,
+                    access: HanlinExternalAccess(session: session, allowedAliases: Set(admitted),
                         allowsSelection: false, allowsWrites: false,
                         expiresAt: grant.expiresAt))
             } catch {
