@@ -20,5 +20,12 @@ if __name__ == "__main__":
             presenter = store.redeem(code,"guest","מציג")
             store.member_action(host["sessionToken"],host["roomID"],presenter["identity"],"admit",{})
             store.presenter(host["sessionToken"],host["roomID"],presenter["identity"],"1")
-            print(json.dumps({"host":host,"guest":guest,"presenter":presenter}),flush=True)
+            additional = []
+            for name in ("צופה א", "צופה ב"):
+                invite = store.invite(host["sessionToken"],host["roomID"])["inviteCode"]
+                viewer = store.redeem(invite,"guest",name)
+                store.member_action(host["sessionToken"],host["roomID"],viewer["identity"],"admit",{})
+                additional.append(viewer)
+            print(json.dumps({"host":host,"guest":guest,"presenter":presenter,
+                              "additionalGuests":additional}),flush=True)
             server.serve_forever()
