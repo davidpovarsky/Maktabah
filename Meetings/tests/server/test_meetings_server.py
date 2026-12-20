@@ -19,6 +19,8 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[2]/"server"))
 from store import Store,APIError,validate_event,parse_event,compact
 import upstream_broker as authority
 from broker import Server
+import pnm
+from unittest.mock import patch
 
 SETTINGS={"key":"unit-test-key","secret":"unit-test-secret-"*4,
           "url":"wss://rtc.example.invalid","mode":"private-staging",
@@ -403,6 +405,27 @@ class HTTPTests(Fixture):
         c.request(method,path,body=body,headers=hs)
         response=c.getresponse();raw=response.read();result=(response.status,dict(response.getheaders()),raw)
         c.close();return result
+
+    def test_pnm_cookie_and_revocation(self):
+        self.server.store.settings={**SETTINGS,"pnm":{"studyOrigin":SETTINGS["origins"][0]}}
+        path=f"/v2/rooms/{self.room}/pnm"
+        guest=self.guest(False)
+        with patch.object(pnm,"request",return_value={"token":"x"*200}) as api:
+            self.assertEqual(self.request("POST",path,{},guest["sessionToken"])[0],403)
+            self.assertEqual(self.request("POST",path,{"is_admin":True},self.ht)[0],400)
+            api.assert_not_called()
+            self.store.member_action(self.ht,self.room,guest["identity"],"admit",{})
+            status,headers,raw=self.request("POST",path,{},guest["sessionToken"])
+            self.assertEqual((status,raw),(200,b'{"ok":true}'))
+            self.assertIn("Secure; SameSite=Strict; Path=/pnm/; Max-Age=120",headers["Set-Cookie"])
+            user=api.call_args.args[2]["user_info"]
+            self.assertEqual(user["user_id"],guest["identity"])
+            self.assertFalse(user["is_admin"])
+            self.assertEqual(api.call_args.args[2]["room_id"],self.room)
+            pnm.authorize(self.store,"x"*200)
+            self.store.member_action(self.ht,self.room,guest["identity"],"remove",{})
+            self.denied("membership_revoked",pnm.authorize,self.store,"x"*200)
+            self.assertEqual(self.request("POST",path,{},guest["sessionToken"])[0],401)
 
     def test_http_admission_and_session_flow(self):
         code=self.store.invite(self.ht,self.room)["inviteCode"]

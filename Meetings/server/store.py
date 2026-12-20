@@ -41,6 +41,9 @@ CREATE TABLE IF NOT EXISTS m_members (
  status TEXT NOT NULL, created INTEGER NOT NULL, read_seq INTEGER NOT NULL DEFAULT 0,
  typing_until INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(room, identity),
  FOREIGN KEY(room) REFERENCES m_rooms(id));
+CREATE TABLE IF NOT EXISTS m_pnm_grants (
+ hash TEXT PRIMARY KEY, session_hash TEXT NOT NULL, role TEXT NOT NULL, expires INTEGER NOT NULL,
+ FOREIGN KEY(session_hash) REFERENCES m_sessions(hash) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS m_sessions (
  hash TEXT PRIMARY KEY, room TEXT NOT NULL, identity TEXT NOT NULL, expires INTEGER NOT NULL,
  FOREIGN KEY(room,identity) REFERENCES m_members(room,identity));
@@ -567,6 +570,9 @@ class Store:
     def leave(self, token, room_id):
         with self.transaction() as db:
             m,r,_=self._auth(db,token,room_id,waiting=True,ended=True)
+            if self.settings.get("pnm") and m["status"]=="admitted" and not r["ended"]:
+                reject(self.moderator is not None,503,"media_moderation_unavailable")
+                self.moderator("leave",room_id,m["identity"])
             db.execute("UPDATE m_members SET status='left' WHERE room=? AND identity=?",(room_id,m["identity"]))
             db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,m["identity"]))
             self._event(db,room_id,"member",m["identity"],m["identity"])

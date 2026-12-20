@@ -42,7 +42,7 @@ class LiveKitModerator:
                and settings.get("allowLocalhost") is True),503,"invalid_admin_configuration")
 
     def __call__(self, action, room, identity):
-        method={"remove":"RemoveParticipant","end":"DeleteRoom"}.get(action)
+        method={"remove":"RemoveParticipant","leave":"RemoveParticipant","end":"DeleteRoom"}.get(action)
         reject(method is not None)
         t=int(time.time())
         # Official RoomService contract: DeleteRoom needs roomCreate, while
@@ -69,10 +69,10 @@ class LiveKitModerator:
         except urllib.error.HTTPError as error:
             # DeleteRoom reports a missing room as a typed Twirp 404. For an
             # authorized canonical end, the media-side result is already met.
-            # A generic 404 (including bad_route), or any remove failure, is not.
+            # A generic 404 (including bad_route), or an explicit moderator remove failure, is not.
             try:
                 with error:
-                    if action=="end" and error.code==404:
+                    if action in {"end","leave"} and error.code==404:
                         raw=error.read(65537)
                         if len(raw)<=65536:
                             def unique_object(items):
@@ -224,6 +224,11 @@ class Handler(authority.Handler):
         reject(all(len(v)==1 for v in query.values()))
         self.server.cleanup_if_due()
         method="GET" if self.command=="HEAD" else self.command
+        if path=="/internal/pnm-check" and method=="GET":
+            values=self.headers.get_all("Authorization",[])
+            reject(len(values)==1,401,"session_required")
+            pnm.authorize(self.server.store,values[0])
+            return {"ok":True}
         if path=="/healthz" and method=="GET":
             return {"status":"ok","mode":"private-staging","apiVersion":2,
                     "recordingEnabled":False,"canonicalIssuerAccepted":False}
@@ -358,6 +363,8 @@ class Handler(authority.Handler):
 
     def _execute(self):
         try:
+            if self.command=="GET" and self.path.startswith(("/internal/nats/","/internal/media/")):
+                return pnm.channel(self,self.server.store)
             result=self._route()
             if result is not None:self.reply(200,result)
         except APIError as exc:self.reply(exc.status,{"error":exc.code})
