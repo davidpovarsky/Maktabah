@@ -96,3 +96,12 @@ test('canonical chat roster, history, dedup, edit revision and delete',async()=>
     assert.equal(seen.length,4);
   }finally{closed=true;await subscription;}
 });
+test('revoked, expired and ended sessions terminate polling and release the PNM connection',async()=>{
+  for(const [status,error] of [[401,'session_expired'],[403,'membership_revoked'],[410,'room_ended']]){
+    data.set('itorah.meeting',JSON.stringify({roomID:'r',identity:'u',sessionToken:'test'}));
+    let requests=0,ended=0;
+    globalThis.fetch=async()=>{requests++;return Response.json({error},{status})};
+    await subscribe('r','u',()=>requests>1,async()=>assert.fail('unexpected message'),async()=>{ended++});
+    assert.equal(ended,1);assert.equal(requests,1);assert.equal(data.has('itorah.meeting'),false);
+  }
+});
