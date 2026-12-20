@@ -2520,6 +2520,24 @@ extension MaktabahNativeRoutingComposition {
             guard coreResult.status == .completed, let receipt = pending.receipt else {
                 throw UIRouteError(.failed, "canonical_reader_not_completed")
             }
+            if let historySource, historySource.request.newTab {
+                // The original workspace reports .newTab only while its committed
+                // reservation is held. Recheck this exact rendered surface before
+                // the deferred release changes that projection to .currentTab.
+                guard let retainedReader, retainedReader.isNewTab, historySource.didApply,
+                      receipt.requestId == invocation.requestId, receipt.sceneID == sceneID,
+                      receipt.route.presentation.kind == .newTab,
+                      receipt.route.presentation.tabID == retainedReader.targetTabID,
+                      let current = scenes[sceneID], current.session === entry.session,
+                      let manager = current.manager, manager === entry.manager,
+                      current.managerID == managerID, current.lease == entry.lease,
+                      try backend.currentBackendSnapshot() == invocation.snapshot else {
+                    throw UIRouteError(.staleState, "history_reader_completion_owner_changed")
+                }
+                try retainedReader.validate()
+                try current.session.validateCompletedJourneySurface(receipt)
+                try retainedReader.validate()
+            }
             result = .acknowledged(receipt)
         }
         record(result)
@@ -3778,13 +3796,14 @@ extension MaktabahNativeRoutingComposition {
             if case .acknowledged(let receipt) = acknowledgement {
                 guard source.didApply, let current = scenes[window.sceneID],
                       current.session === original.session, current.manager === manager,
-                      current.managerID == original.managerID,
+                      current.managerID == original.managerID, current.lease == original.lease,
+                      current.session.mounted, current.session.foreground,
                       try backend.currentBackendSnapshot() == invocation.snapshot else {
                     throw UIRouteError(.staleState, "history_reader_completion_owner_changed")
                 }
-                // The original Reader/TextKit witness must belong to this
-                // exact request; a visible unrelated Reader is not evidence.
-                try current.session.validateCompletedJourneySurface(receipt)
+                // Same-tab has no temporary new-tab reservation. Keep its
+                // original final witness. Both routes must retain their owner.
+                if !request.newTab { try current.session.validateCompletedJourneySurface(receipt) }
             }
             return actual
         } catch {
