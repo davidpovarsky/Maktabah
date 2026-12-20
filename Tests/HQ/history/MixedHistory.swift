@@ -46,10 +46,22 @@ import Foundation
         precondition(model.historyBooks.compactMap(\.backendLocator) == [psalms, second])
         precondition(model.favoriteBooks.first?.backendLocator == first && model.favoriteBooks.last === legacy)
         precondition(model.entriesByBookId[2]?.lastContentId == 77)
+        #if CANDIDATE
+        precondition(empty([], []))
+        precondition(!empty([1], []) && !empty([], [2]) && !empty([1], [2]))
+        precondition(model.historyContentID(for: model.historyBooks[1]) == 33)
+        precondition(model.historyContentID(for: model.favoriteBooks[0]) == 0)
+        precondition(model.historyContentID(for: legacy) == 77)
+        precondition(model.historyContentID(for: BooksData(id: 2, title: "Legacy")) == nil)
+        #endif
         let published = model.qualifiedPublication!
         precondition(published.isCurrent(in: model))
         ctx.generation += 1
         precondition(!published.isCurrent(in: model))
+        #if CANDIDATE
+        precondition(model.historyContentID(for: model.favoriteBooks[0]) == nil)
+        print("PASS four filtered empty states, distinct exact favorite/history tiles, unrelated identity and stale publication")
+        #endif
         let after = try Data(contentsOf: file)
         precondition(before == after)
         print("PASS committed projection, numeric fallback, identity filters, position and favorite dedup, late generation invalidated, zero writes")

@@ -48,11 +48,15 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
     }
 
     func historyContentID(for book: BooksData) -> Int? {
-        if let publication = qualifiedPublication, publication.isCurrent(in: self),
-           let card = publication.history.first(where: { $0.book === book }),
-           card.locator.backend == .otzaria, case .legacyLine(let line) = card.locator.position {
+        if let publication = qualifiedPublication,
+           let card = publication.history.first(where: { $0.book === book })
+                ?? publication.favorites.first(where: { $0.book === book }) {
+            guard publication.isCurrent(in: self), card.locator.backend == .otzaria,
+                  case .legacyLine(let line) = card.locator.position else { return nil }
             return line
         }
+        guard historyBooks.contains(where: { $0 === book }) ||
+              favoriteBooks.contains(where: { $0 === book }) else { return nil }
         return entriesByBookId[book.id]?.lastContentId
     }
 

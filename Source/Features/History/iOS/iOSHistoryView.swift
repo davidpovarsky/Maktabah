@@ -30,11 +30,11 @@ struct iOSHistoryView: View {
                     books: filteredFavorites,
                     viewModel: viewModel,
                     onOpen: { book in
-                        let lastId = viewModel.entriesByBookId[book.id]?.lastContentId
+                        let lastId = viewModel.historyContentID(for: book)
                         navigationManager.openBook(book, options: OpenBookOptions(contentId: lastId))
                     }
                 )
-            } else if filteredFavorites.isEmpty {
+            } else if filteredHistory.isEmpty {
                 HistoryEmptyState(searchText: viewModel.searchText)
             }
 
