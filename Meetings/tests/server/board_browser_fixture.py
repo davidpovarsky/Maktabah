@@ -1,0 +1,20 @@
+"""Loopback only. Pipe stdout to the browser test harness, never to a saved log."""
+import json
+import pathlib
+import tempfile
+from test_meetings_server import Server, SETTINGS, authority
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as temporary:
+        root = pathlib.Path(temporary)
+        settings = dict(SETTINGS, allowLocalhost=True, origins=["http://127.0.0.1:4317","http://localhost:4317"])
+        with Server(("127.0.0.1",4318),settings,root/"board.sqlite",root/"uploads",
+                    moderator=lambda *_: None) as server:
+            store = server.store
+            with store.db() as db:
+                code = authority.issue_owner(db)
+            host = store.redeem(code,"host","מורה")
+            guest = store.redeem(host["inviteCode"],"guest","תלמיד")
+            store.member_action(host["sessionToken"],host["roomID"],guest["identity"],"admit",{})
+            print(json.dumps({"host":host,"guest":guest}),flush=True)
+            server.serve_forever()

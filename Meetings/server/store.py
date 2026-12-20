@@ -71,6 +71,16 @@ CREATE TABLE IF NOT EXISTS m_shares (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
  payload_hash TEXT NOT NULL, manifest TEXT NOT NULL, file_id TEXT, created INTEGER NOT NULL,
  expires INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_boards (
+ room TEXT NOT NULL, board TEXT NOT NULL, snapshot TEXT NOT NULL,
+ PRIMARY KEY(room,board));
+CREATE TABLE IF NOT EXISTS m_board_ops (
+ room TEXT NOT NULL, board TEXT NOT NULL, op TEXT NOT NULL, actor TEXT NOT NULL,
+ revision INTEGER NOT NULL, created INTEGER NOT NULL, payload TEXT NOT NULL,
+ PRIMARY KEY(room,board,op), UNIQUE(room,board,revision));
+CREATE TABLE IF NOT EXISTS m_board_assets (
+ room TEXT NOT NULL, board TEXT NOT NULL, digest TEXT NOT NULL, upload TEXT NOT NULL,
+ PRIMARY KEY(room,board,digest));
 CREATE TABLE IF NOT EXISTS m_notes (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, share_id TEXT NOT NULL, author TEXT NOT NULL,
  body TEXT NOT NULL, version INTEGER NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL,
@@ -812,6 +822,154 @@ class Store:
             self._event(db,room_id,"note",note_id,m["identity"])
             return dict(db.execute("SELECT * FROM m_notes WHERE id=?",(note_id,)).fetchone())
 
+    def _board(self,db,room,bid):
+        row=db.execute("SELECT snapshot FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+        reject(row is not None,404,"board_not_found")
+        return json.loads(row[0])
+
+    def _board_editor(self,m,r):
+        return not r["ended"] and (m["role"]=="host" or m["identity"]==r["presenter"])
+
+    def board_list(self,token,room):
+        with self.db() as db:
+            self._auth(db,token,room,ended=True)
+            return {"boardIDs":[row[0] for row in db.execute(
+                "SELECT board FROM m_boards WHERE room=? ORDER BY rowid",(room,))]}
+
+    def board_read(self,token,room,bid):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room,ended=True)
+            return {"document":self._board(db,room,bid),"canEdit":self._board_editor(m,r)}
+
+    def board_share(self,token,room,bid,body):
+        exact_keys(body,{"document"})
+        doc=body["document"]
+        exact_keys(doc,{"schemaVersion","id","accountID","workspaceID","ownerID","revision","elements","extensions"})
+        reject(re.fullmatch(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}",bid))
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(m["role"]=="host",403,"host_required")
+            reject(doc["accountID"]==doc["ownerID"]==m["identity"] and doc["workspaceID"]==room,
+                   403,"board_scope")
+            reject(doc["id"]==bid and doc["elements"]==[] and doc["extensions"]=={})
+            number(doc["schemaVersion"],1,1);number(doc["revision"],0,0)
+            old=db.execute("SELECT board FROM m_boards WHERE room=? AND board=?",(room,bid)).fetchone()
+            if not old:
+                reject(db.execute("SELECT count(*) FROM m_boards WHERE room=?",(room,)).fetchone()[0]<64,
+                       413,"board_limit")
+                db.execute("INSERT INTO m_boards VALUES(?,?,?)",(room,bid,compact(doc)))
+                self._event(db,room,"board",bid,m["identity"])
+            return {"document":self._board(db,room,bid),"canEdit":True}
+
+    def _board_file(self,db,room,bid,digest):
+        reject(isinstance(digest,str) and SHA256.fullmatch(digest))
+        row=db.execute("""SELECT u.* FROM m_board_assets a JOIN m_uploads u ON
+            a.upload=u.id AND a.room=u.room AND a.digest=u.sha256 WHERE a.room=? AND a.board=?
+            AND a.digest=? AND u.state='complete' AND u.expires>?""",(room,bid,digest,self.clock())).fetchone()
+        reject(row is not None,404,"asset_not_found")
+        return row
+
+    def board_asset(self,token,room,bid,digest,body=None):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room,ended=body is None)
+            self._board(db,room,bid)
+            if body is None:
+                row=self._board_file(db,room,bid,digest)
+                data=self._file_path(row["id"]).read_bytes()
+                reject(hashlib.sha256(data).hexdigest()==digest,409,"content_hash_mismatch")
+                return {"hash":digest,"mimeType":row["mime"],"data":base64.b64encode(data).decode()}
+            reject(self._board_editor(m,r),403,"board_read_only")
+        exact_keys(body,{"hash","mimeType","data"})
+        reject(body["hash"]==digest and isinstance(body["data"],str))
+        try:data=base64.b64decode(body["data"],validate=True)
+        except ValueError:raise APIError(400,"invalid_asset") from None
+        reject(len(data)<=MAX_CHUNK,413,"asset_too_large")
+        reject(hashlib.sha256(data).hexdigest()==digest,409,"content_hash_mismatch")
+        mime=body["mimeType"]
+        reject((mime=="image/png" and data.startswith(b"\x89PNG\r\n\x1a\n")) or
+               (mime=="image/jpeg" and data.startswith(b"\xff\xd8\xff")))
+        upload=self.create_upload(token,room,{"clientID":str(uuid.uuid4()),"filename":digest,
+            "size":len(data),"mimeType":mime,"sha256":digest,"expiresIn":86400,
+            "rights":{"canShare":True,"canCopy":False,"license":"room-board"}})
+        uid=upload["id"]
+        self.upload_chunk(token,room,uid,{"offset":0,"bytesBase64":body["data"]})
+        self.complete_upload(token,room,uid)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            db.execute("INSERT OR REPLACE INTO m_board_assets VALUES(?,?,?,?)",(room,bid,digest,uid))
+        return {"hash":digest}
+
+    def _board_element(self,db,room,bid,e):
+        reject(isinstance(e,dict) and {"id","kind","x","y","width","height","rotation","properties","extensions"}<=set(e))
+        ident(e["id"]);ident(e["kind"])
+        reject(e["kind"] in {"rectangle","ellipse","diamond","line","arrow","text","image","stroke"})
+        for key in ("x","y","width","height","rotation"):
+            v=e[key]
+            reject(type(v) in (float,int) and -1000<=v<=1000)
+        reject(e["width"]>=0 and e["height"]>=0)
+        p=e["properties"]
+        reject(isinstance(p,dict) and isinstance(e["extensions"],dict))
+        if e["kind"]=="image":self._board_file(db,room,bid,p.get("assetHash"))
+        if e["kind"]=="text":text(p.get("text"),65536,True)
+        if "link" in p:
+            link=text(p["link"],2048)
+            reject(link.startswith("https://") and not any(c.isspace() for c in link))
+        if e["kind"]=="stroke" or "points" in p:
+            points=p.get("points")
+            reject(isinstance(points,list) and 0<len(points)<=20000)
+            for xyz in points:
+                reject(isinstance(xyz,list) and len(xyz)==3)
+                reject(all(type(v) in (int,float) and -1000<=v<=1000 for v in xyz))
+                fraction(xyz[2])
+
+    def board_commit(self,token,room,bid,op):
+        exact_keys(op,{"operationID","boardID","expectedRevision","upsert","remove"})
+        oid=ident(op["operationID"])
+        try:reject(str(uuid.UUID(oid))==oid.lower())
+        except ValueError:raise APIError(400,"invalid_operation") from None
+        reject(op["boardID"]==bid)
+        number(op["expectedRevision"],0,9007199254740990)
+        reject(isinstance(op["upsert"],list) and isinstance(op["remove"],list))
+        reject(0<len(op["upsert"])+len(op["remove"])<=1024)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            doc=self._board(db,room,bid)
+            old=db.execute("SELECT * FROM m_board_ops WHERE room=? AND board=? AND op=?",(room,bid,oid)).fetchone()
+            if old:
+                reject(old["actor"]==m["identity"] and payload_hash(json.loads(old["payload"]))==payload_hash(op),
+                       409,"idempotency_conflict")
+                return {"operationID":oid,"revision":old["revision"]}
+            reject(doc["revision"]==op["expectedRevision"],409,"board_conflict")
+            items={e["id"]:e for e in doc["elements"]}
+            seen=set()
+            for key in op["remove"]:
+                ident(key);reject(key in items)
+                del items[key];seen.add(key)
+            for e in op["upsert"]:
+                self._board_element(db,room,bid,e)
+                key=e["id"]
+                reject(key not in seen);seen.add(key)
+                if key in items:
+                    current=items[key]
+                    reject(e["kind"]==current["kind"] and current["extensions"].keys()<=e["extensions"].keys())
+                    for field in current.keys()-{"properties","extensions","x","y","width","height","rotation"}:
+                        reject(e.get(field)==current[field])
+                items[key]=e
+            doc["revision"]+=1
+            doc["elements"]=list(items.values())
+            snapshot=compact(doc);payload=compact(op)
+            reject(len(items)<=10000 and len(snapshot.encode())<=8388608,413,"board_too_large")
+            used=db.execute("SELECT coalesce(sum(length(cast(payload AS blob))),0) FROM m_board_ops WHERE room=?",
+                            (room,)).fetchone()[0]
+            reject(used+len(payload.encode())<=self.max_room,413,"board_log_limit")
+            db.execute("UPDATE m_boards SET snapshot=? WHERE room=? AND board=?",(snapshot,room,bid))
+            db.execute("INSERT INTO m_board_ops VALUES(?,?,?,?,?,?,?)",
+                       (room,bid,oid,m["identity"],doc["revision"],self.clock(),payload))
+            self._event(db,room,"board",bid,m["identity"])
+            return {"operationID":oid,"revision":doc["revision"]}
+
     def cleanup(self):
         with self.transaction() as db:
             now=self.clock()
@@ -825,7 +983,7 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
                 db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
             return {"removedFiles":len(rows)}
