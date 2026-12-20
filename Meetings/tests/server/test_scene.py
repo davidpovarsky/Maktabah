@@ -55,3 +55,12 @@ class SceneTests(Fixture):
                     dict(self.edit(),remove=["scene"]))
         self.assertEqual(self.store.board_read(self.ht,self.room,self.bid)["document"],self.doc)
 
+    def test_end_room_preserves_scene_read_only(self):
+        self.store.board_commit(self.ht,self.room,self.bid,self.edit())
+        self.store.end_room(self.ht,self.room)
+        restart = Store(self.store.db_path,self.store.storage,SETTINGS,self.store.clock)
+        shared = restart.board_read(self.ht,self.room,self.bid)
+        self.assertFalse(shared["canEdit"])
+        self.assertEqual(shared["document"]["revision"],1)
+        with self.assertRaises(APIError):
+            restart.board_commit(self.ht,self.room,self.bid,self.edit(1))

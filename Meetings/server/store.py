@@ -146,6 +146,7 @@ def validate_scene(doc):
     reject(len(items) >= 2 and len(compact(doc).encode()) <= 8388608)
     nodes = {}
     count = 0
+    index_count = 0
     for i,e in enumerate(items):
         exact_keys(e, {"id","kind","x","y","width","height","rotation","properties","extensions"})
         key = ident(e["id"])
@@ -179,6 +180,8 @@ def validate_scene(doc):
         reject(count <= 20000)
         for point in points: vector(point)
         indices = sequence(n.get("indices"),60000)
+        index_count += len(indices)
+        reject(index_count <= 120000)
         reject(len(indices)%3==0 and all(type(j) is int and 0<=j<len(points) for j in indices))
         if kind=="mesh": reject(indices)
         if kind=="extrusion": reject(3<=len(points)<=256 and all(p[1]==0 for p in points))
