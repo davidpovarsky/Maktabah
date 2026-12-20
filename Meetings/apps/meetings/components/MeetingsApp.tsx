@@ -19,6 +19,7 @@ import StudyParticipantTile from './StudyParticipantTile';
 import AccessiblePreJoin from './AccessiblePreJoin';
 import {SourceCapabilityBridge} from '@itorah/web/SourceCapabilityBridge';
 import {recordLocalStudyAcknowledgement} from '@itorah/web/studyNavigation';
+const pnm=process.env.NEXT_PUBLIC_MEETINGS_CLIENT==='pnm';
 type Choices={username:string;videoEnabled:boolean;audioEnabled:boolean;videoDeviceId:string;audioDeviceId:string};
 type Stage='home'|'prejoin'|'waiting'|'connecting'|'connectError'|'room'|'ended';
 export default function MeetingsApp(){
@@ -49,14 +50,28 @@ export default function MeetingsApp(){
    const current=await request<SessionView>('session',session.sessionToken,undefined,undefined,controller.signal);
    if(current.room.ended||['removed','left'].includes(current.member.admission)){generation.current++;activeSession.current=null;setSession(null);setChoices(null);setBusy(false);setStage('ended');return;}
    if(current.member.admission==='admitted'){
-    const token=await request<{token:string;serverURL:string}>('media-token',session.sessionToken,{},undefined,controller.signal);
+    const token=pnm?{}:await request<{token:string;serverURL:string}>('media-token',session.sessionToken,{},undefined,controller.signal);
     if(!controller.signal.aborted){const admitted={...session,...token,admission:'admitted' as const};activeSession.current=admitted;setSession(admitted);setStage('connecting');}
    }
   }catch(err){if(!controller.signal.aborted){setError(safeMessage(err,locale));if(isTerminalSessionError(err)){generation.current++;activeSession.current=null;setSession(null);setChoices(null);setBusy(false);setStage('ended');void room.disconnect();}}}finally{running=false;}};
   void poll();const timer=setInterval(poll,1800);return()=>{controller.abort();clearInterval(timer);};
  },[stage,session,locale]);
  useEffect(()=>{
-  if(stage!=='connecting'||!session?.token)return;
+  if(stage!=='connecting'||!session)return;
+  if(pnm){
+   const c=new AbortController();
+   const admitted=session;
+   const task=setTimeout(async()=>{
+    try{
+     await request(roomPath(admitted.roomID,'pnm'),admitted.sessionToken,{},'POST',c.signal);
+     if(c.signal.aborted)return;
+     sessionStorage.setItem('itorah.meeting',JSON.stringify({...admitted,token:null,inviteCode:null}));
+     location.replace('/pnm/');
+    }catch(error){if(!c.signal.aborted){setError(safeMessage(error,locale));setStage('connectError');}}
+   },0);
+   return()=>{clearTimeout(task);c.abort();};
+  }
+  if(!session.token)return;
   let cancelled=false;const current=++generation.current;
   const next=chain.current.catch(()=>{}).then(async()=>{
    if(cancelled)return;
@@ -76,7 +91,7 @@ export default function MeetingsApp(){
    }catch(err){if(!cancelled&&current===generation.current){setError(safeMessage(err,locale));setStage('connectError');await room.disconnect();}}
   });
   chain.current=next;return()=>{cancelled=true;};
- },[stage,session?.token,room]);
+ },[stage,session,room]);
  const releaseSession=useCallback(async(current:Session|null)=>{
   // Drain the owned RTC lifecycle even if one disconnect fails, then release
   // the same original canonical membership. Unmount must use this path too.
@@ -98,7 +113,7 @@ export default function MeetingsApp(){
    const canonical=await request<SessionView>('session',current.sessionToken);
    if(ticket!==generation.current)return;
    if(canonical.room.ended||canonical.member.admission!=='admitted'){await leave();return;}
-   const token=await request<{token:string;serverURL:string}>('media-token',current.sessionToken,{});
+   const token=pnm?{}:await request<{token:string;serverURL:string}>('media-token',current.sessionToken,{});
    if(ticket!==generation.current)return;
    const renewed={...current,...token};activeSession.current=renewed;setSession(renewed);setStage('connecting');
   }catch(err){if(ticket===generation.current){setError(safeMessage(err,locale));if(isTerminalSessionError(err))await leave();else setStage('connectError');}}
@@ -107,7 +122,7 @@ export default function MeetingsApp(){
  useEffect(()=>()=>{generation.current++;const old=activeSession.current;activeSession.current=null;void releaseSession(old);},[releaseSession]);
  if(stage==='room'&&session)return <RoomContext.Provider value={room}><StudyRoom room={room} session={session} locale={locale} setLocale={setLocale} dark={dark} setDark={setDark} onLeave={leave} onReconnect={reconnect} initialError={error}/></RoomContext.Provider>;
  return <div className="app-shell"><SiteHeader locale={locale} setLocale={setLocale} dark={dark} setDark={setDark}/>
-  {stage==='home'?<main className="landing meetings-entry"><section className="join-card" aria-label={t('brand')}><h1>{t('brand')}</h1><div className="segmented"><button type="button" aria-pressed={role==='guest'} className={role==='guest'?'selected':''} onClick={()=>setRole('guest')}>{t('join')}</button><button type="button" aria-pressed={role==='host'} className={role==='host'?'selected':''} onClick={()=>setRole('host')}>{t('create')}</button></div><form onSubmit={e=>{e.preventDefault();setError('');setStage('prejoin');}}><label>{role==='host'?t('hostCode'):t('invitation')}<input name="invitation" data-testid="invitation-code" type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)} required maxLength={2048} dir="ltr"/></label><label>{t('name')}<input dir="auto" name="displayName" value={name} onChange={e=>setName(e.target.value)} required maxLength={80} autoComplete="nickname"/></label>{role==='host'&&<><label>{t('title')}<input dir="auto" value={title} onChange={e=>setTitle(e.target.value)} maxLength={160}/></label><label className="check-row"><input type="checkbox" checked={admission==='hostApproval'} onChange={e=>setAdmission(e.target.checked?'hostApproval':'open')}/><span>{t('approval')}</span></label></>}<button type="submit" className="button primary wide" disabled={busy||!invitationCode(code)||!name.trim()}>{t('continue')}{locale==='he'?<ArrowLeft size={18}/>:<ArrowRight size={18}/>}</button></form></section></main>:stage==='prejoin'?<main className="prejoin-page"><button className="text-button" onClick={()=>{generation.current++;redeeming.current=null;setBusy(false);setChoices(null);setStage('home');}}>{locale==='he'?<ArrowRight size={17}/>:<ArrowLeft size={17}/>} {t('back')}</button><div className="prejoin-intro"><h1>{t('prejoin')}</h1></div><div className="prejoin-wrap"><AccessiblePreJoin locale={locale} defaults={{username:name,audioEnabled:false,videoEnabled:false}} persistUserChoices={false} onSubmit={value=>void join(value)} onError={previewError} onValidate={value=>!busy&&!!value.username.trim()} joinLabel={busy?t('connecting'):t('enter')} micLabel={t('mic')} camLabel={t('camera')} userLabel={t('name')}/></div>{error&&<p className="inline-error" role="alert">{error}</p>}<p className="privacy-note"><ShieldCheck size={16}/>{t('privacy')}</p></main>:<main className="status-page"><div className="status-icon">{stage==='ended'||stage==='connectError'?<BookOpen size={36}/>:<LoaderCircle size={36} className="spin"/>}</div><h1>{stage==='waiting'?t('waiting'):stage==='connecting'?t('connecting'):stage==='connectError'?(t('connectionFailed')):t('ended')}</h1>{error&&<p className="inline-error" role="alert">{error}</p>}{stage==='ended'?<button className="button primary" disabled={busy} onClick={()=>{setError('');setStage('home');}}>{t('home')}</button>:<><div className="status-actions">{stage==='connectError'&&<button className="button primary" disabled={busy} onClick={()=>void reconnect()}>{t('retry')}</button>}<button className="button secondary" disabled={busy} onClick={()=>void leave()}>{t('cancel')}</button></div></>}</main>}
+  {stage==='home'?<main className="landing meetings-entry"><section className="join-card" aria-label={t('brand')}><h1>{t('brand')}</h1><div className="segmented"><button type="button" aria-pressed={role==='guest'} className={role==='guest'?'selected':''} onClick={()=>setRole('guest')}>{t('join')}</button><button type="button" aria-pressed={role==='host'} className={role==='host'?'selected':''} onClick={()=>setRole('host')}>{t('create')}</button></div><form onSubmit={e=>{e.preventDefault();setError('');if(pnm)void join({username:name,audioEnabled:false,videoEnabled:false,audioDeviceId:'',videoDeviceId:''});else setStage('prejoin');}}><label>{role==='host'?t('hostCode'):t('invitation')}<input name="invitation" data-testid="invitation-code" type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)} required maxLength={2048} dir="ltr"/></label><label>{t('name')}<input dir="auto" name="displayName" value={name} onChange={e=>setName(e.target.value)} required maxLength={80} autoComplete="nickname"/></label>{role==='host'&&<><label>{t('title')}<input dir="auto" value={title} onChange={e=>setTitle(e.target.value)} maxLength={160}/></label><label className="check-row"><input type="checkbox" checked={admission==='hostApproval'} onChange={e=>setAdmission(e.target.checked?'hostApproval':'open')}/><span>{t('approval')}</span></label></>}<button type="submit" className="button primary wide" disabled={busy||!invitationCode(code)||!name.trim()}>{t('continue')}{locale==='he'?<ArrowLeft size={18}/>:<ArrowRight size={18}/>}</button>{pnm&&error&&<p role="alert">{error}</p>}</form></section></main>:stage==='prejoin'?<main className="prejoin-page"><button className="text-button" onClick={()=>{generation.current++;redeeming.current=null;setBusy(false);setChoices(null);setStage('home');}}>{locale==='he'?<ArrowRight size={17}/>:<ArrowLeft size={17}/>} {t('back')}</button><div className="prejoin-intro"><h1>{t('prejoin')}</h1></div><div className="prejoin-wrap"><AccessiblePreJoin locale={locale} defaults={{username:name,audioEnabled:false,videoEnabled:false}} persistUserChoices={false} onSubmit={value=>void join(value)} onError={previewError} onValidate={value=>!busy&&!!value.username.trim()} joinLabel={busy?t('connecting'):t('enter')} micLabel={t('mic')} camLabel={t('camera')} userLabel={t('name')}/></div>{error&&<p className="inline-error" role="alert">{error}</p>}<p className="privacy-note"><ShieldCheck size={16}/>{t('privacy')}</p></main>:<main className="status-page"><div className="status-icon">{stage==='ended'||stage==='connectError'?<BookOpen size={36}/>:<LoaderCircle size={36} className="spin"/>}</div><h1>{stage==='waiting'?t('waiting'):stage==='connecting'?t('connecting'):stage==='connectError'?(t('connectionFailed')):t('ended')}</h1>{error&&<p className="inline-error" role="alert">{error}</p>}{stage==='ended'?<button className="button primary" disabled={busy} onClick={()=>{setError('');setStage('home');}}>{t('home')}</button>:<><div className="status-actions">{stage==='connectError'&&<button className="button primary" disabled={busy} onClick={()=>void reconnect()}>{t('retry')}</button>}<button className="button secondary" disabled={busy} onClick={()=>void leave()}>{t('cancel')}</button></div></>}</main>}
  </div>;
 }
 function SiteHeader({locale,setLocale,dark,setDark}:{locale:Locale;setLocale:(value:Locale)=>void;dark:boolean;setDark:(value:boolean)=>void}){const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);return <header className="site-header"><a className="brand" href="/" aria-label={t('brand')}><span className="brand-mark"><BookOpen size={22}/></span><span dir="ltr"><b>iTorah</b><span>Meetings</span></span></a><nav className="header-actions" aria-label={t('displayPreferences')}><button className="text-button" onClick={()=>setLocale(locale==='he'?'en':'he')}><Globe size={16}/><span lang={locale==='he'?'en':'he'} dir="auto">{locale==='he'?'English':'עברית'}</span></button><button className="icon-button" aria-label={dark?t('light'):t('dark')} title={dark?t('light'):t('dark')} onClick={()=>setDark(!dark)}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button></nav></header>;}

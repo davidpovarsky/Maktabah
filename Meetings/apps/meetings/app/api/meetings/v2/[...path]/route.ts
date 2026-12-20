@@ -29,6 +29,11 @@ async function forward(request:NextRequest,context:{params:Promise<{path:string[
   const upstream=await fetch(target,{method:request.method,headers:{...(auth?{Authorization:auth}:{}),...(incomingOrigin?{Origin:webOrigin.origin}:{}),'Content-Type':request.headers.get('content-type')??'application/json'},body,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
   const headers=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
   for(const key of ['content-type','content-disposition','content-length']){const value=upstream.headers.get(key);if(value)headers.set(key,value);}
+  if(request.method==='POST'&&path.length===3&&path[0]==='rooms'&&path[2]==='pnm'&&upstream.ok){
+   const cookie=upstream.headers.get('set-cookie')??'';
+   if(!/^pnm_access_token=[A-Za-z0-9._~-]+;/.test(cookie)||!/(?:; *)Secure(?:;|$)/i.test(cookie)||!/(?:; *)SameSite=Strict(?:;|$)/i.test(cookie)||!/(?:; *)Path=\/pnm\/(?:;|$)/.test(cookie)||/Domain=|,/i.test(cookie))return NextResponse.json({error:'invalid_bootstrap'},{status:502});
+   headers.set('Set-Cookie',cookie);
+  }
   return new Response(upstream.body,{status:upstream.status,headers});
  }catch{return NextResponse.json({error:'service_unavailable'},{status:503,headers:{'Cache-Control':'no-store'}});}
 }
