@@ -136,30 +136,70 @@ final class OtzariaReaderMeeting: ObservableObject {
         } catch { if generation == id { failed = true } }
     }
 
-    /// An explicit return never follows future changes or creates a replacement tab.
+    /// A one-shot return never subscribes the participant to further changes.
     func returnToPresenter(_ navigation: iOSNavigationManager) async {
         guard let study, !busy, connected else { return }
         let id = generation, startingTab = navigation.activeTabId
+        let originalTabs = navigation.openTabs
+        let backend = BackendCoordinator.shared
+        let version = backend.generation, transition = backend.activeTransitionToken
         busy = true; failed = false
         defer { if generation == id { busy = false } }
         do {
             try await study.refreshFromCanonicalState()
-            guard let target = study.state?.sharedAnchor, target.contentType == .text,
-                  target.contentEngineID == "otzaria.reader.v1" else { throw StudySharingFailure.invalidAnchor }
-            for tab in navigation.openTabs where target.bookID == "otz-book-v1:" + String(tab.book.id) {
+            guard let state = study.state, let target = state.sharedAnchor, target.isValid,
+                  target.contentType == .text, target.contentEngineID == "otzaria.reader.v1" else {
+                throw StudySharingFailure.invalidAnchor
+            }
+            let hint = try OtzariaStudySourceDescriptor.lookupHint(bookID: target.bookID, locationID: target.locationID)
+            func validateReturn() throws {
+                try Task.checkCancellation()
+                guard generation == id, connected, navigation.readerMeeting === self,
+                      navigation.activeTabId == startingTab, navigation.openTabs == originalTabs,
+                      backend.activeBackendID == .otzaria, !backend.isTransitioning, backend.pendingBackendID == nil,
+                      backend.generation == version, backend.activeTransitionToken == transition,
+                      study.active, let current = study.state, current.presenterEpoch == state.presenterEpoch,
+                      current.presenterID == state.presenterID, current.lastSequence == state.lastSequence,
+                      current.sharedAnchor == target else { throw StudySharingFailure.refused }
+            }
+            try validateReturn()
+            for tab in originalTabs where tab.book.id == hint.book {
                 guard let capture = try? await OtzariaReaderStudyCapture.capturePublishedContent(from:tab.viewModel),
                       let snapshot = try? await capture.revalidatedSnapshot(),
                       let local = try? OtzariaStudyCommunicationAdapter.anchor(from:.validatingDTO(snapshot)),
                       local.source == target.source, local.locationID == target.locationID else { continue }
-                try Task.checkCancellation()
-                guard generation == id, navigation.activeTabId == startingTab,
-                      navigation.openTabs.contains(where: { $0.id == tab.id && $0.viewModel === tab.viewModel }),
-                      study.active, study.state?.sharedAnchor == target else { throw StudySharingFailure.refused }
-                study.setPrivateAnchor(local)
+                try validateReturn()
+                guard navigation.openTabs.contains(where: { $0.id == tab.id && $0.viewModel === tab.viewModel }) else {
+                    throw StudySharingFailure.refused
+                }
                 navigation.selectTab(id:tab.id)
                 return
             }
-            throw StudySharingFailure.invalidShare
+
+            // Never retarget an existing private tab or manufacture a book from wire metadata.
+            try validateReturn()
+            guard let book = try OtzariaMaktabahBridge.shared.fetchBook(byId: hint.book),
+                  book.id == hint.book, let root = book.backendLocator, root.backend == .otzaria else {
+                throw StudySharingFailure.invalidShare
+            }
+            let locator = TextLocator(backend: .otzaria, workKey: root.workKey, position: .legacyLine(hint.ordinal))
+            let reader = ReaderViewModel(book: book)
+            reader.recordHistory = false
+            reader.loadBackendContent(LibraryReaderDestination(sectionLocator: locator, focusLocator: locator))
+            guard let load = reader.backendLoadTask else { throw StudySharingFailure.invalidShare }
+            await load.value
+            try validateReturn()
+            let capture = try await OtzariaReaderStudyCapture.capturePublishedContent(from: reader)
+            try await study.refreshFromCanonicalState()
+            let snapshot = try await capture.revalidatedSnapshot()
+            let local = try OtzariaStudyCommunicationAdapter.anchor(from: .validatingDTO(snapshot))
+            try validateReturn()
+            guard local.source == target.source, local.locationID == target.locationID,
+                  reader.currentBook === book else { throw StudySharingFailure.invalidShare }
+            let tab = iOSNavigationManager.ReaderTab(id: UUID(), book: book,
+                initialContentId: reader.currentContentId, viewModel: reader)
+            navigation.openTabs.append(tab)
+            navigation.selectTab(id: tab.id)
         } catch { if generation == id { failed = true } }
     }
 

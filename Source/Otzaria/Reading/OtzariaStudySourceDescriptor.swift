@@ -21,13 +21,36 @@ struct OtzariaStudySourceDescriptor: Equatable, Sendable {
         case invalidIdentifier
     }
 
-    private struct Location: Encodable {
+    private struct Location: Codable {
         let v: Int
         let bookID: String
         let lineID: String
         let ordinalHint: String
         let unitMode: String
         let renderMode: String
+    }
+
+    /// Only a bounded hint for a private local read. The original reader must
+    /// still regenerate all six descriptor fields before any tab is presented.
+    static func lookupHint(bookID: String, locationID: String) throws -> (book: Int, ordinal: Int) {
+        let prefix = "otz-loc-v1:"
+        guard locationID.hasPrefix(prefix), locationID.utf8.count <= 512 else { throw MappingError.invalidIdentifier }
+        let encoded = String(locationID.dropFirst(prefix.count))
+        let base64 = encoded.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        let padded = base64 + String(repeating: "=", count: (4 - base64.utf8.count % 4) % 4)
+        guard let data = Data(base64Encoded: padded), let hint = try? JSONDecoder().decode(Location.self, from: data),
+              hint.v == 1, let book = Int(hint.bookID), book > 0, String(book) == hint.bookID,
+              bookID == "otz-book-v1:" + hint.bookID,
+              let line = Int(hint.lineID), line > 0, String(line) == hint.lineID,
+              let ordinal = Int(hint.ordinalHint), ordinal >= 0, ordinal <= Int(Int32.max),
+              String(ordinal) == hint.ordinalHint else { throw MappingError.invalidIdentifier }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        guard try encoder.encode(hint) == data, data.base64EncodedString() == padded,
+              !encoded.contains("="), !encoded.contains("/"), !encoded.contains("+") else {
+            throw MappingError.invalidIdentifier
+        }
+        return (book, ordinal)
     }
 
     private init(bookID: String, editionID: String, sourceVersion: String,

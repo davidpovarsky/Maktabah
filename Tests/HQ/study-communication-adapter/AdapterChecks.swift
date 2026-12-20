@@ -60,6 +60,13 @@ private enum AdapterChecks {
         let descriptor = try OtzariaStudySourceDescriptor.validatingDTO(snapshot())
         let source = try OtzariaStudyCommunicationAdapter.sharedSource(from: descriptor)
         let anchor = try OtzariaStudyCommunicationAdapter.anchor(from: descriptor)
+        let hint = try OtzariaStudySourceDescriptor.lookupHint(bookID: source.bookID, locationID: anchor.locationID)
+        try require(hint.book == 19 && hint.ordinal == 7, "Original book and ordinal required")
+        for (book, location) in [("otz-book-v1:20", anchor.locationID), (source.bookID, anchor.locationID + "="),
+                                 (source.bookID, "otz-loc-v1:e30"), (source.bookID, String(repeating: "a", count: 513))] {
+            let invalid = try? OtzariaStudySourceDescriptor.lookupHint(bookID: book, locationID: location)
+            try require(invalid == nil, "Invalid navigation hint accepted")
+        }
         try requireIdentity(source, descriptor)
         try requireIdentity(anchor.source, descriptor)
         try require(sameBytes(anchor.locationID, descriptor.locationID),
