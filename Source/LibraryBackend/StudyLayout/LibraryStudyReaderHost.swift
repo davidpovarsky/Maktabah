@@ -368,6 +368,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
     @Environment(\.locale) private var locale
     @State private var model = LibraryStudyLayoutController()
     @State private var retry = 0
+    @State private var meetingVisible = false
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private var preferences: LibraryStudyLayoutPreferences { viewModel.studyLayoutPreferences }
@@ -432,6 +433,18 @@ struct LibraryStudyReaderHost<Original: View>: View {
                 .accessibilityIdentifier("reader-study-surface-\(preferences.mode.rawValue)")
             }
         }
+        #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+        .toolbar {
+            ToolbarItem(placement:.secondaryAction) {
+                Button { meetingVisible = true } label: {
+                    Label(text("Study together", "חברותא"),systemImage:"person.2")
+                }
+            }
+        }
+        .sheet(isPresented:$meetingVisible) {
+            OtzariaMeetingReaderPanel(meeting:navigation.readerMeeting,reader:viewModel)
+        }
+        #endif
         .task(id: loadKey) {
             guard preferences.mode != .book, viewModel.studyLayoutAvailable else { return }
             await model.load(viewModel)

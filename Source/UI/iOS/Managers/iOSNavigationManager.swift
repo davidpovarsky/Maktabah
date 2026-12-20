@@ -9,6 +9,9 @@ import OtzariaUIRouting
 @MainActor
 @Observable
 class iOSNavigationManager: BackendSwitchParticipant {
+    #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+    @ObservationIgnored let readerMeeting = OtzariaReaderMeeting()
+    #endif
     struct AlertMessage: Identifiable {
         let id = UUID()
         let title: String

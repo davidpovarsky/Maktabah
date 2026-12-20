@@ -1413,6 +1413,7 @@
 		6D1791650F3AFF85633314E5 /* OtzariaHanlinChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B179A7D53E7B5E5F7920D18 /* OtzariaHanlinChatView.swift */; };
 		BB72DD22574E9AAA36CB64FB /* OtzariaHanlinConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3C3FCF16863769D7BE6F42 /* OtzariaHanlinConversationStore.swift */; };
 		C329A9364E1D1941A46CACD8 /* HanlinAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = 97E15224BCE340983B4C2071 /* HanlinAgentCore */; };
+		AE1220261220000000000042 /* iTorahCommunicationKit in Frameworks */ = {isa = PBXBuildFile; productRef = AE1220261220000000000041 /* iTorahCommunicationKit */; };
 		8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */ = {isa = PBXBuildFile; productRef = 452F1A0D287FDA71D7EABF83 /* HanlinChatCore */; };
 		8B6A0DAD2220E9C23724DF4B /* HanlinScriptUI in Frameworks */ = {isa = PBXBuildFile; productRef = C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */; };
 		2685A10D7F57D43CC7ADB0F0 /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 61E07D48951CEA128AC5733B /* HanlinChatUI */; };
@@ -5417,6 +5418,9 @@
 		A13E202612130000000000E1 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
 		A13E202612130000000000E2 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
 		A13E20261213000000000101 /* OtzariaReaderStudyViewWitness.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */; };
+		AE1220261220000000000021 /* OtzariaMeetingReaderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000020 /* OtzariaMeetingReaderPanel.swift */; };
+		AE1220261220000000000011 /* OtzariaStudyCommunicationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000010 /* OtzariaStudyCommunicationAdapter.swift */; };
+		AE1220261220000000000001 /* OtzariaStudySourceDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000000 /* OtzariaStudySourceDescriptor.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7982,6 +7986,9 @@
 		A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudySnapshot.swift; path = Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift; sourceTree = SOURCE_ROOT; };
 		A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudyCapture.swift; path = Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift; sourceTree = SOURCE_ROOT; };
 		A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudyViewWitness.swift; path = Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift; sourceTree = SOURCE_ROOT; };
+		AE1220261220000000000020 /* OtzariaMeetingReaderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaMeetingReaderPanel.swift; path = Source/Otzaria/Reading/OtzariaMeetingReaderPanel.swift; sourceTree = SOURCE_ROOT; };
+		AE1220261220000000000010 /* OtzariaStudyCommunicationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudyCommunicationAdapter.swift; path = Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift; sourceTree = SOURCE_ROOT; };
+		AE1220261220000000000000 /* OtzariaStudySourceDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudySourceDescriptor.swift; path = Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -8049,6 +8056,7 @@
 				D93874A6A9FBFCFF327FB1D2 /* HanlinExternalBridge in Frameworks */,
 				6834DDD169F86C1D9D507C90 /* HanlinTorahTools in Frameworks */,
 				C329A9364E1D1941A46CACD8 /* HanlinAgentCore in Frameworks */,
+				AE1220261220000000000042 /* iTorahCommunicationKit in Frameworks */,
 				8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */,
 				8B6A0DAD2220E9C23724DF4B /* HanlinScriptUI in Frameworks */,
 				2685A10D7F57D43CC7ADB0F0 /* HanlinChatUI in Frameworks */,
@@ -8450,6 +8458,9 @@
 				6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */,
 				A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */,
 				A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */,
+				AE1220261220000000000020 /* OtzariaMeetingReaderPanel.swift */,
+				AE1220261220000000000010 /* OtzariaStudyCommunicationAdapter.swift */,
+				AE1220261220000000000000 /* OtzariaStudySourceDescriptor.swift */,
 				A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */,
 				0A7A00000000000000000020 /* OtzariaMaktabahBridge+LineAnchors.swift */,
 				0A7A00000000000000000021 /* OtzariaLineSourcesService.swift */,
@@ -10335,6 +10346,7 @@
 				C85181A8407F4235B985AAC8 /* HanlinExternalBridge */,
 				A147B88977392360D498062F /* HanlinTorahTools */,
 				97E15224BCE340983B4C2071 /* HanlinAgentCore */,
+				AE1220261220000000000041 /* iTorahCommunicationKit */,
 				452F1A0D287FDA71D7EABF83 /* HanlinChatCore */,
 				C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */,
 				61E07D48951CEA128AC5733B /* HanlinChatUI */,
@@ -10555,6 +10567,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */,
+				AE1220261220000000000040 /* iTorahCommunicationKit */,
 				E10A0780E847BB0F646D6289 /* ChavrusaUIRoutingHost */,
 				66370DCD8947589AD0EB9BEB /* CommandPalette source fork */,
 				B10000000000000000000001 /* XCRemoteSwiftPackageReference "AnchoredPopup" */,
@@ -12171,6 +12184,9 @@
 				F305778E2FA463B1005732C6 /* ViewOptionsView.swift in Sources */,
 				F305778F2FA463B1005732C6 /* iOSIbarotTextView.swift in Sources */,
 				A13E20261213000000000101 /* OtzariaReaderStudyViewWitness.swift in Sources */,
+				AE1220261220000000000021 /* OtzariaMeetingReaderPanel.swift in Sources */,
+				AE1220261220000000000011 /* OtzariaStudyCommunicationAdapter.swift in Sources */,
+				AE1220261220000000000001 /* OtzariaStudySourceDescriptor.swift in Sources */,
 				F30577902FA463B1005732C6 /* iOSNavigationManager.swift in Sources */,
 				F36D684D2FC5C76D0028F298 /* HistoryViewModel.swift in Sources */,
 				F321E02D2FC7059100CB37DD /* CloudKitSyncable.swift in Sources */,
@@ -14665,6 +14681,7 @@
 
 /* Begin XCLocalSwiftPackageReference section */
 		7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK; };
+		AE1220261220000000000040 /* iTorahCommunicationKit */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/iTorahCommunicationKit; };
         66370DCD8947589AD0EB9BEB /* CommandPalette source fork */ = {
             isa = XCLocalSwiftPackageReference;
             relativePath = Source/ChavrusaText/Dependencies/CommandPalette;
@@ -14824,6 +14841,7 @@
 		F4F6F6D782A07742DDB6DFC4 /* HanlinHostContracts */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinHostContracts; };
 		AB1C35328B7CAAA7507D9019 /* HanlinPlatformContracts */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinPlatformContracts; };
 		97E15224BCE340983B4C2071 /* HanlinAgentCore */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinAgentCore; };
+		AE1220261220000000000041 /* iTorahCommunicationKit */ = {isa = XCSwiftPackageProductDependency; package = AE1220261220000000000040; productName = iTorahCommunicationKit; };
 		452F1A0D287FDA71D7EABF83 /* HanlinChatCore */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatCore; };
 		C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinScriptUI; };
 		61E07D48951CEA128AC5733B /* HanlinChatUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatUI; };
