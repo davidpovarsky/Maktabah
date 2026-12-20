@@ -230,6 +230,7 @@ def moderate(store, value, command):
     reject((action == "end" and target is None) or
            (action == "remove" and isinstance(target, str) and target != identity))
     reject(command["phase"] in ("check", "commit"))
+    reject(store.moderator is not None, 503, "media_moderation_unavailable")
     if command["phase"] == "check":
         with store.db() as db:
             member, r, _ = store._session_auth(db, session, room)
@@ -237,10 +238,14 @@ def moderate(store, value, command):
             if action == "remove":
                 reject(db.execute("SELECT 1 FROM m_members WHERE room=? AND identity=? AND status='admitted'",
                                   (room,target)).fetchone(), 404, "member_not_found")
-    elif action == "end":
+        return {"ok": True}
+    # The upstream controller acknowledged removal/end. Persist denial before
+    # confirming the RTC effect so a RoomService timeout cannot restore access.
+    if action == "end":
         store.end_room(None, room, pnm_session=session)
     else:
         store.member_action(None, room, target, "remove", {}, pnm_session=session)
+    store.moderator("end" if action == "end" else "leave", room, target)
     return {"ok": True}
 
 

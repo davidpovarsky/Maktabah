@@ -539,9 +539,8 @@ class Store:
                 reject(m["role"]=="host" or t["role"] not in {"host","cohost"},403,"host_required")
                 if t["status"]=="admitted":
                     reject(self.moderator is not None,503,"media_moderation_unavailable")
-                    # PNM already requested RTC disconnect. Reconcile it with
-                    # RoomService, accepting only a typed absent participant.
-                    self.moderator("leave" if pnm_session is not None else "remove",room_id,target)
+                    if pnm_session is None:
+                        self.moderator("remove",room_id,target)
                 db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
                 if r["presenter"]==target:
@@ -573,7 +572,8 @@ class Store:
                    self._session_auth(db,pnm_session,room_id))
             reject(m["role"]=="host",403,"host_required")
             reject(self.moderator is not None,503,"media_moderation_unavailable")
-            self.moderator("end",room_id,None)
+            if pnm_session is None:
+                self.moderator("end",room_id,None)
             db.execute("UPDATE m_rooms SET ended=1 WHERE id=?",(room_id,))
             db.execute("DELETE FROM codes WHERE room=?",(room_id,))
             self._event(db,room_id,"ended",room_id,m["identity"])

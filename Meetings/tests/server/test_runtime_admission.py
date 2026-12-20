@@ -111,3 +111,15 @@ class RuntimeAdmission(Fixture):
         pnm.moderate(self.store,token,dict(action="end",room=self.room,target=None,phase="commit"))
         self.denied("membership_revoked",pnm.check_runtime,self.store,token)
         self.assertEqual(self.calls[-1],("end",self.room,None))
+
+    def test_confirmed_provider_removal_survives_rtc_reconciliation_failure(self):
+        host=self.host["identity"]
+        token=self.issue(sub=host,user_id=host,is_admin=True)
+        def unavailable(*args):
+            raise pnm.APIError(503,"media_moderation_failed")
+        self.store.moderator=unavailable
+        for action,target in (("remove",self.identity),("end",None)):
+            command=dict(action=action,room=self.room,target=target,phase="commit")
+            self.denied("media_moderation_failed",pnm.moderate,self.store,token,command)
+            self.denied("membership_revoked",pnm.check_runtime,self.store,
+                        self.web if target else token)
