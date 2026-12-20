@@ -30,3 +30,5 @@ pnpm exec playwright test tests/board --workers=1 --browser=webkit
 ```
 
 board.spec.ts uses intercepted room responses for a controlled fixture and requires no server credentials. BOARD_INPUT and BOARD_OUTPUT optionally specify local JSON paths for interchange with Apple tests. broker.spec.ts starts the loopback fixture from tests/server/board_browser_fixture.py or BOARD_FIXTURE. This uses synthetic host and guest sessions on port 4318. Run sequentially. It inserts a competing operation under the same authorized host before a captured browser edit to force the two CAS cases.
+
+The optional authorized native test requires a prepared BoardLiveTest executable in the Mac module's .build/debug directory. Set BOARD_NATIVE=1 and BOARD_MAC_MODULE to the remote module path starting with ~/ on scaleway-mac. The test forwards loopback 54318 to the local fixture for the helper lifetime only and pipes synthetic session data through stdin. It asserts that the same rectangle moved 16 points and then commits an ellipse from the browser. Do not use a live room, enable traces or capture session data.
