@@ -27,6 +27,7 @@ final class OtzariaReaderMeeting: ObservableObject {
     private var grant: Grant?
     private var study: StudySharingTransport?
     private var generation = UUID()
+    private var leaving = false
     let session = CommunicationSession()
     @Published private(set) var invite: String?
     @Published private(set) var connected = false
@@ -204,6 +205,9 @@ final class OtzariaReaderMeeting: ObservableObject {
     }
 
     func leave() async {
+        guard !leaving else { return }
+        leaving = true
+        defer { leaving = false }
         let previous = grant, transport = study
         generation = UUID(); busy = true; grant = nil; study = nil; invite = nil; connected = false
         await transport?.stop()
@@ -240,7 +244,7 @@ struct OtzariaMeetingReaderPanel: View {
         let he = locale.language.languageCode?.identifier == "he"
         Form {
             if meeting.connected {
-                CommunicationRoomPanel(session:meeting.session) { throw StudySharingFailure.refused }
+                CommunicationRoomPanel(hostedSession: meeting.session, hostedLeave: meeting.leave)
                 Button(he ? "חזרה למציג" : "Return to presenter") {
                     Task {
                         await meeting.returnToPresenter(navigation)

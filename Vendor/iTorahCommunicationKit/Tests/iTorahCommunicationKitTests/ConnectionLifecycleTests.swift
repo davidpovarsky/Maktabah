@@ -16,6 +16,41 @@ private final class SuspendedCredentials {
 
 final class ConnectionLifecycleTests: XCTestCase {
     @MainActor
+    func testHostedPanelLeaveAwaitsOwnerAndCancelsPendingCredentials() async {
+        let session = CommunicationSession()
+        let provider = SuspendedCredentials()
+        let joining = Task { await session.join(using: provider.get) }
+        await waitForProvider(provider)
+        var exits = 0
+        let panel = CommunicationRoomPanel(hostedSession: session, hostedLeave: {
+            await session.leave()
+            exits += 1
+        })
+        await panel.leaveRoom()
+        XCTAssertEqual(exits, 1)
+        XCTAssertFalse(session.busy)
+        provider.release()
+        await joining.value
+        XCTAssertFalse(session.connectionFailed)
+        XCTAssertEqual(session.room.connectionState, .disconnected)
+    }
+
+    @MainActor
+    func testStandalonePanelLeavePreservesCredentialCancellation() async {
+        let session = CommunicationSession()
+        let provider = SuspendedCredentials()
+        let joining = Task { await session.join(using: provider.get) }
+        await waitForProvider(provider)
+        let panel = CommunicationRoomPanel(session: session, tokenProvider: provider.get)
+        await panel.leaveRoom()
+        XCTAssertFalse(session.busy)
+        provider.release()
+        await joining.value
+        XCTAssertFalse(session.connectionFailed)
+        XCTAssertEqual(session.room.connectionState, .disconnected)
+    }
+
+    @MainActor
     private func waitForProvider(_ provider: SuspendedCredentials) async {
         for _ in 0..<100 {
             if provider.continuation != nil { return }

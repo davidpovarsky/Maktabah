@@ -12,7 +12,8 @@ public struct CommunicationRoomPanel: View {
     @ObservedObject private var local: LocalParticipant
     @State private var screenBusy = false
     @State private var screenFailed = false
-    private let tokenProvider: CommunicationSession.TokenProvider
+    private let tokenProvider: CommunicationSession.TokenProvider?
+    private let hostedLeave: (@MainActor () async -> Void)?
 
     public init(session: CommunicationSession,
                 tokenProvider: @escaping CommunicationSession.TokenProvider) {
@@ -20,6 +21,25 @@ public struct CommunicationRoomPanel: View {
         self.room = session.room
         self.local = session.room.localParticipant
         self.tokenProvider = tokenProvider
+        self.hostedLeave = nil
+    }
+
+    /// A host that owns the grant and study transport also owns every exit.
+    /// It provides the next grant through its own join form.
+    public init(hostedSession session: CommunicationSession, hostedLeave: @escaping @MainActor () async -> Void) {
+        self.session = session
+        self.room = session.room
+        self.local = session.room.localParticipant
+        self.tokenProvider = nil
+        self.hostedLeave = hostedLeave
+    }
+
+    func leaveRoom() async {
+        if let hostedLeave {
+            await hostedLeave()
+        } else {
+            await session.leave()
+        }
     }
 
     private var hebrew: Bool { locale.language.languageCode?.identifier == "he" }
@@ -92,7 +112,7 @@ public struct CommunicationRoomPanel: View {
                     .accessibilityIdentifier("communication.screenShare")
                     Spacer()
                     Button(role: .destructive) {
-                        Task { await session.leave() }
+                        Task { await leaveRoom() }
                     } label: {
                         control("phone.down.fill", t("Leave call", "סיים שיחה"))
                     }
@@ -108,10 +128,10 @@ public struct CommunicationRoomPanel: View {
                     ProgressView(t("Connecting", "מתחבר"))
                         .frame(maxWidth: .infinity, minHeight: 100)
                     Button(t("Cancel connection", "בטל התחברות"), role: .cancel) {
-                        Task { await session.leave() }
+                        Task { await leaveRoom() }
                     }
                     .accessibilityIdentifier("communication.connection.cancel")
-                } else {
+                } else if let tokenProvider {
                     Button {
                         Task { await session.join(using: tokenProvider) }
                     } label: {
@@ -119,6 +139,10 @@ public struct CommunicationRoomPanel: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
+                } else {
+                    // A terminal SDK disconnect also invalidates this host's grant.
+                    ProgressView()
+                        .onAppear { Task { await leaveRoom() } }
                 }
                 if session.connectionFailed {
                     Text(t("Unable to connect. Try again.", "לא ניתן להתחבר. נסה שוב."))
