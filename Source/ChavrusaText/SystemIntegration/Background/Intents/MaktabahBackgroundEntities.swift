@@ -45,6 +45,19 @@ struct MaktabahBackgroundBookEntity: IndexedEntity {
     @Property(title: LocalizedStringResource("Category", table: "SystemIntegration")) var category: String
 
     var displayRepresentation: DisplayRepresentation { .init(title: "\(name)", subtitle: "\(category)") }
+    #if !MAKTABAH_EXTENSION || MAAYANOT_SYSTEM_ACTIONS
+    @DeferredProperty(title: "iTorah Actions") var actionsFile: IntentFile? {
+        get async throws {
+            let identifier = self.id
+            let source = self.library.rawValue
+            return try await MaayanotActions.export(id: identifier, kind: "book", source: source) {
+                let items = try await MaktabahBackgroundBookQuery().entities(for: [identifier])
+                guard let item = items.first else { throw MaayanotActions.Failure.sourceChanged }
+                return (item.id, item.library.rawValue, item.name, item.category)
+            }
+        }
+    }
+    #endif
     var reference: ActionWorkRef { get throws { try BackgroundEntityIdentity.decodeWork(id) } }
 
     init(work: LibraryWork) throws {
@@ -74,6 +87,19 @@ struct MaktabahBackgroundLocationEntity: AppEntity {
     @Property(title: LocalizedStringResource("Excerpt", table: "SystemIntegration")) var excerpt: String
 
     var displayRepresentation: DisplayRepresentation { .init(title: "\(name)", subtitle: "\(excerpt)") }
+    #if !MAKTABAH_EXTENSION || MAAYANOT_SYSTEM_ACTIONS
+    @DeferredProperty(title: "iTorah Actions") var actionsFile: IntentFile? {
+        get async throws {
+            let identifier = self.id
+            let source = self.library.rawValue
+            return try await MaayanotActions.export(id: identifier, kind: "location", source: source) {
+                let items = try await MaktabahBackgroundLocationQuery().entities(for: [identifier])
+                guard let item = items.first else { throw MaayanotActions.Failure.sourceChanged }
+                return (item.id, item.library.rawValue, item.name, item.excerpt)
+            }
+        }
+    }
+    #endif
     var reference: ActionTextRef { get throws { try BackgroundEntityIdentity.decodeLocation(id) } }
 
     init(reference: ActionTextRef, title: String, excerpt: String = "") throws {

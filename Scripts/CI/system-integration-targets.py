@@ -128,7 +128,8 @@ def host_remote_package(p, project_id, definition):
     """Register an original revision-pinned package in the iOS host/test only."""
     repository = definition["repositoryURL"]
     revision = definition["revision"]
-    if (not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", repository)
+    private_diagnostics = (repository, revision) == ("ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git", "29335fb9fc8cb86fb0b56ba21c62a9b1415963a5")
+    if not private_diagnostics and (not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", repository)
             or not re.fullmatch(r"[0-9a-f]{40}", revision)):
         raise ValueError("Host package requires an exact original GitHub revision")
     identifier = p.identifier("remote-package:" + repository)
@@ -143,6 +144,8 @@ def host_remote_package(p, project_id, definition):
          "requirement = {", "\tkind = revision;", "\trevision = " + revision + ";", "};"])
     p.append(project_id, "packageReferences", identifier + ' /* ' + name + ' */,')
     for product in definition["products"]:
+        if private_diagnostics and product["name"] != "iTorahDiagnosticsKit":
+            raise ValueError("Private package is limited to the verified diagnostics product")
         name = product["name"]
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
             raise ValueError("Invalid original host package product: " + name)
@@ -197,6 +200,8 @@ def create(p,root,d,app_id,project_id,products):
           "SUPPORTS_MACCATALYST":"NO","SWIFT_ACTIVE_COMPILATION_CONDITIONS":"$(inherited) MAKTABAH_EXTENSION",
           "SWIFT_EMIT_LOC_STRINGS":"YES","SWIFT_OBJC_INTEROP_MODE":interop,
           "SWIFT_VERSION":"6.0","TARGETED_DEVICE_FAMILY":"1,2"}
+        if name == "MaktabahSystemIntents" and "iTorahShortcutsActions" in d["packages"]:
+            settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " MAAYANOT_SYSTEM_ACTIONS"
         put(p,"XCBuildConfiguration",cfg,config,["isa = XCBuildConfiguration;","buildSettings = {"] +
             ["\t" + key + " = " + q(value) + ";" for key,value in sorted(settings.items())] +
             ["};","name = " + config + ";"])
@@ -290,6 +295,10 @@ def main():
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
     for definition in manifest.get("hostRemotePackages", []):
         host_remote_package(p, project_id, definition)
+        if (definition["repositoryURL"], definition["revision"]) == ("https://github.com/davidpovarsky/iTorahShortcutsKit.git", "761c2877facc8dcbadccf8af75c6208d111b8992"):
+            for product in definition["products"]:
+                if product["name"] in ("iTorahShortcutsKit", "iTorahShortcutsActions"):
+                    packages[product["name"]] = p.identifier("remote-package:" + definition["repositoryURL"])
     for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     retired_resources = manifest.get("retiredAppResources", [])
@@ -308,7 +317,10 @@ def main():
             for product in inherited.get("packages",[]): package(p,target_name,product,packages[product])
     for d in manifest["targets"]:
         ident=create(p,root,d,app_id,project_id,products)
-        for name in d["packages"]: package(p,d["name"],name,packages[name])
+        for name in d["packages"]:
+            if name in ("iTorahShortcutsKit", "iTorahShortcutsActions") and d["name"] != "MaktabahSystemIntents":
+                raise ValueError("Shortcut products require the reviewed App Intents target")
+            package(p,d["name"],name,packages[name])
         for relative in sorted(set(original+d["sources"])):
             if relative.strip() and not relative.startswith("#"): member(p,root,d["name"],relative,"Sources")
         for relative in sorted(set(d["resources"])): member(p,root,d["name"],relative,"Resources")

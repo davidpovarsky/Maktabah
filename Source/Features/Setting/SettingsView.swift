@@ -140,6 +140,8 @@ extension SettingsView {
                 .maktabahSettingsComponent(.miniApps)
             }
             .listRowBackground(Color.appCellBackground)
+            MaayanotSupport()
+                .listRowBackground(Color.appCellBackground)
             zayitCreditsSection
                 .listRowBackground(Color.appCellBackground)
 

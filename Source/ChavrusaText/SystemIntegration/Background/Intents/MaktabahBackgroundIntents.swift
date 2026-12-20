@@ -1,5 +1,8 @@
 #if os(iOS) && canImport(AppIntents)
 import AppIntents
+#if !MAKTABAH_EXTENSION || MAAYANOT_SYSTEM_ACTIONS
+import iTorahShortcutsActions
+#endif
 import Foundation
 import OtzariaActionCore
 import MaktabahBackgroundCore
@@ -15,6 +18,7 @@ struct FindMaktabahBooksIntent: AppIntent {
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
         let works = try await MaktabahBackgroundLibraryService.shared.books(matching: query, backend: library.backend)
+        try Task.checkCancellation()
         return .result(value: try works.map { try MaktabahBackgroundBookEntity(work: $0) })
     }
 }
@@ -33,6 +37,7 @@ struct ListMaktabahBooksIntent: AppIntent {
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
         let works = try await MaktabahBackgroundLibraryService.shared.books(in: library.backend, offset: offset, limit: limit)
+        try Task.checkCancellation()
         return .result(value: try works.map { try MaktabahBackgroundBookEntity(work: $0) })
     }
 }
@@ -61,14 +66,30 @@ struct GetMaktabahPassageTextIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Maximum Segments", table: "SystemIntegration"), default: 32) var maximumSegments: Int
     static var parameterSummary: some ParameterSummary { Summary("Get text of \(\.$passage)", table: "SystemIntegration") { \.$maximumSegments } }
 
-    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+    @MainActor private func passageResult() async throws -> (String, IntentDialog) {
         let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: passage.reference, maximumSegments: maximumSegments)
         let text = section.segments.map { $0.sourceText.readerPlainText }.joined(separator: "\n\n")
         let dialog: IntentDialog = section.truncated
             ? IntentDialog(LocalizedStringResource("Returned the requested excerpt. More text is available in this section.", table: "SystemIntegration"))
             : IntentDialog(LocalizedStringResource("Returned the passage text.", table: "SystemIntegration"))
+        try Task.checkCancellation()
+        return (text, dialog)
+    }
+
+    #if !MAKTABAH_EXTENSION || MAAYANOT_SYSTEM_ACTIONS
+    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
+        let (text, dialog) = try await passageResult()
+        try Task.checkCancellation()
+        let snippet = NativeSnippetContent.richItem(
+            title: String(localized: "Get Passage Text", table: "SystemIntegration"), subtitle: "")
+        return .result(value: text, dialog: dialog, view: NativeSnippetContentView(content: snippet))
+    }
+    #else
+    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let (text, dialog) = try await passageResult()
         return .result(value: text, dialog: dialog)
     }
+    #endif
 }
 
 struct GetMaktabahContentsIntent: AppIntent {
@@ -109,6 +130,7 @@ struct SearchMaktabahLibraryIntent: AppIntent {
         let query = ActionSearchQuery(backend: library.actionBackend, text: text, scopeWorkRefs: scope,
                                       searchMode: mode.source, wordDistance: wordDistance, offset: offset ?? 0, limit: limit)
         let page = try await MaktabahBackgroundLibraryService.shared.search(query)
+        try Task.checkCancellation()
         let values = try page.hits.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title, excerpt: $0.snippet) }
         let dialog: IntentDialog = page.nextOffset == nil ? IntentDialog(LocalizedStringResource("Returned the search results.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("More matches are available.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)

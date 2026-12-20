@@ -259,6 +259,7 @@ import ChavrusaUIRoutingHost
         }
         // Claim before any original callback can re-enter or retire this source.
         phase = .claimed
+        let finish = MaayanotDiagnostics.begin(.actions)
         do {
             try validateLifetime()
             try publication.performOriginalApply {
@@ -276,7 +277,9 @@ import ChavrusaUIRoutingHost
             guard case .applied = phase else {
                 throw UIRouteError(.staleState, "history_reader_source_retired")
             }
+            finish(.success)
         } catch {
+            finish(error is CancellationError ? .cancel : .failure)
             phase = .retired
             throw error
         }

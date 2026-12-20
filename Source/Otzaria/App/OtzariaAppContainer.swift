@@ -58,6 +58,10 @@ final class OtzariaAppContainer: ObservableObject {
     func openPickedDatabase(at url: URL) async {
         isOpeningDatabase = true
         databaseError = nil
+        #if os(iOS) && !MAKTABAH_EXTENSION && canImport(FeedbackUI)
+        let finish = MaayanotDiagnostics.begin(.database)
+        defer { finish(Task.isCancelled ? .cancel : databaseError == nil ? .success : .failure) }
+        #endif
         defer { isOpeningDatabase = false }
 
         do {
@@ -96,6 +100,10 @@ final class OtzariaAppContainer: ObservableObject {
     private func openDatabase(at url: URL) async {
         isOpeningDatabase = true
         databaseError = nil
+        #if os(iOS) && !MAKTABAH_EXTENSION && canImport(FeedbackUI)
+        let finish = MaayanotDiagnostics.begin(.database)
+        defer { finish(Task.isCancelled ? .cancel : databaseError == nil ? .success : .failure) }
+        #endif
         defer { isOpeningDatabase = false }
 
         do {

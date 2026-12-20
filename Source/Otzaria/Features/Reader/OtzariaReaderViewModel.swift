@@ -27,6 +27,9 @@ final class OtzariaReaderViewModel: ObservableObject {
     func loadNextPage() async {
         guard !isLoading, !allLoaded else { return }
         isLoading = true
+        #if os(iOS) && !MAKTABAH_EXTENSION && canImport(FeedbackUI)
+        let finish = MaayanotDiagnostics.begin(.bookLoad)
+        #endif
         defer { isLoading = false }
 
         do {
@@ -36,7 +39,13 @@ final class OtzariaReaderViewModel: ObservableObject {
                 nextLineIndex = last.lineIndex + 1
             }
             allLoaded = newLines.count < pageSize
+        #if os(iOS) && !MAKTABAH_EXTENSION && canImport(FeedbackUI)
+            finish(.success)
+        #endif
         } catch {
+        #if os(iOS) && !MAKTABAH_EXTENSION && canImport(FeedbackUI)
+            finish(error is CancellationError ? .cancel : .failure)
+        #endif
             errorMessage = error.localizedDescription
         }
     }

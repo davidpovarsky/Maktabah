@@ -359,7 +359,14 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         indexStatusDetail = nil
 
         indexTask = Task { [indexingService] in
-            defer { self.finishIndexOperation(operation) }
+            let finish = MaayanotDiagnostics.begin(.database)
+            defer {
+                if !self.acceptsIndexPublication(operation) || Task.isCancelled { finish(.cancel) }
+                else if case .ready = self.status { finish(.success) }
+                else if case .failed = self.status { finish(.failure) }
+                else { finish(.cancel) }
+                self.finishIndexOperation(operation)
+            }
             do {
                 let count = try await indexingService.rebuildIndex(databasePath: path) { progress in
                     Task { @MainActor in
@@ -414,7 +421,14 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         isIndexing = true
         errorMessage = nil
         indexTask = Task { [artifactService, repository] in
-            defer { self.finishIndexOperation(operation) }
+            let finish = MaayanotDiagnostics.begin(.database)
+            defer {
+                if !self.acceptsIndexPublication(operation) || Task.isCancelled { finish(.cancel) }
+                else if case .ready = self.status { finish(.success) }
+                else if case .failed = self.status { finish(.failure) }
+                else { finish(.cancel) }
+                self.finishIndexOperation(operation)
+            }
             do {
                 let count = try await artifactService.install(databasePath: path) { progress in
                     Task { @MainActor in
@@ -468,7 +482,14 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         errorMessage = nil
         let cancelledBeforeStart = Task.isCancelled
         let task = Task { [artifactService, repository] in
-            defer { self.finishIndexOperation(operation) }
+            let finish = MaayanotDiagnostics.begin(.database)
+            defer {
+                if !self.acceptsIndexPublication(operation) || Task.isCancelled { finish(.cancel) }
+                else if case .ready = self.status { finish(.success) }
+                else if case .failed = self.status { finish(.failure) }
+                else { finish(.cancel) }
+                self.finishIndexOperation(operation)
+            }
             do {
                 if cancelledBeforeStart { throw CancellationError() }
                 let count = try await artifactService.install(databasePath: path) { progress in
@@ -621,13 +642,14 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
             replacing: true, consumedBefore: resultStore.consumedCount, cursorBefore: request.offset
         )
 
+        let finish = MaayanotDiagnostics.begin(.database)
         currentTask = Task.detached(priority: .userInitiated) { [repository] in
             do {
                 let source = repository.resourceObservation(databasePath: path)
                 let page = try repository.search(databasePath: path, request: request)
                 let items = repository.navigationItems(from: page)
                 try await MainActor.run {
-                    guard self.searchGeneration == generation else { return }
+                    guard self.searchGeneration == generation else { finish(.cancel); return }
                     let currentSource = repository.resourceObservation(databasePath: path)
                     guard path == OtzariaMaktabahBridge.shared.databasePath,
                           profile == OtzariaDataProfileRegistry.activeProfileID,
@@ -635,6 +657,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                           let fingerprint = source.fingerprint,
                           source.revision == currentSource.revision,
                           source.fingerprint == currentSource.fingerprint else {
+                        finish(.cancel)
                         self.clear()
                         self.invalidateSourceReadiness()
                         return
@@ -653,15 +676,17 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     #if DEBUG
                     self.nativePageObserver?(request, page, self.searchRecords, self.resultStore.consumedCount)
                     #endif
+                    finish(.success)
                     self.isSearching = false
                 }
             } catch {
                 if Task.isCancelled {
-                    await MainActor.run { self.originalPageLedger.fail(attempt, cancelled: true) }
+                    await MainActor.run { finish(.cancel); self.originalPageLedger.fail(attempt, cancelled: true) }
                     return
                 }
                 await MainActor.run {
-                    guard self.searchGeneration == generation else { return }
+                    guard self.searchGeneration == generation else { finish(.cancel); return }
+                    finish(error is CancellationError ? .cancel : .failure)
                     self.originalPageLedger.fail(attempt, cancelled: error is CancellationError)
                     self.errorMessage = error.localizedDescription
                     self.applyReadFailureToReadiness(error)
