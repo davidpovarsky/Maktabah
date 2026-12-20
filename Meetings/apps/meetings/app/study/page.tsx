@@ -63,7 +63,15 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
     const controller=new AbortController();
     let timer:ReturnType<typeof setTimeout>;
     let ids:string[]=[];
+    let running=false, pending=false;
+    const invalidate=(event:MessageEvent)=>{
+      if(event.origin!==location.origin || event.source!==window.parent ||
+          event.data?.type!=='itorah.study.refresh' || event.data.roomID!==roomID)return;
+      if(running){pending=true;return;}
+      clearTimeout(timer);timer=setTimeout(poll,100);
+    };
     const poll=async()=>{
+      running=true;
       try{
         const read=<T,>(path:string)=>request<T>(roomPath(roomID,path),sessionToken,undefined,undefined,controller.signal);
         const [room,result]=await Promise.all([read<RoomState>('state'),read<{shares:Share[]}>('shares')]);
@@ -88,11 +96,14 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
         if(isTerminalSessionError(e))return revoke();
         setError(safeMessage(e,locale));
       }
-      if(!controller.signal.aborted)timer=setTimeout(poll,1000);
+      running=false;
+      if(!controller.signal.aborted)timer=setTimeout(poll,pending?100:1000);
+      pending=false;
     };
+    window.addEventListener('message',invalidate);
     void poll();
     const expiry=setTimeout(revoke,Math.max(0,session.sessionExpiresAt-Date.now()));
-    return ()=>{alive.current=false;controller.abort();clearTimeout(timer);clearTimeout(expiry);cache.clear();};
+    return ()=>{alive.current=false;window.removeEventListener('message',invalidate);controller.abort();clearTimeout(timer);clearTimeout(expiry);cache.clear();};
   },[session,cache,he]);
   const active=shares.find(s=>s.id===activeID);
   const presenter=state.current?.presenterIdentity===identity;
@@ -110,7 +121,10 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
       const sequence=(BigInt(current.current.lastSequence??room.studySequence)+1n).toString();
       const event:StudyEventV2={protocolVersion:2,eventID:crypto.randomUUID(),roomID,presenterID:identity,presenterEpoch:epoch,sequence,kind:'anchor',anchor};
       await request(roomPath(roomID,'study'),sessionToken,{event,shareID:source.id});
-      if(alive.current && current.current.presenterEpoch===epoch)update(recordLocalStudyAcknowledgement(current.current,event).state);
+      if(alive.current && current.current.presenterEpoch===epoch){
+        update(recordLocalStudyAcknowledgement(current.current,event).state);
+        window.parent.postMessage({type:'itorah.study.publish',roomID,event},location.origin);
+      }
     }).catch(e=>{if(alive.current)setError(safeMessage(e,locale));});
   }
   const anchor=active && sync?.visibleAnchor && sameSource(active.anchor,sync.visibleAnchor)?sync.visibleAnchor:active?.anchor;
