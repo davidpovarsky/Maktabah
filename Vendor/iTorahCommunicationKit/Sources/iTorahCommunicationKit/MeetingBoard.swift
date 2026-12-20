@@ -5,7 +5,7 @@ import CryptoKit
 import iTorahBoardKit
 import iTorahBoardApple
 
-private final class BoardWake: NSObject, RoomDelegate, @unchecked Sendable {
+final class BoardWake: NSObject, RoomDelegate, @unchecked Sendable {
     static let topic = "itorah.board.refresh.v1"
     let events = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
     func room(_ room: Room, participant: RemoteParticipant?, didReceiveData data: Data,
@@ -18,10 +18,10 @@ private final class BoardWake: NSObject, RoomDelegate, @unchecked Sendable {
     }
 }
 
-private struct BoardList: Decodable, Sendable { let boardIDs: [String] }
-private struct Snapshot: Decodable, Sendable { let document: BoardDocument; let canEdit: Bool }
-private struct Share: Encodable { let document: BoardDocument }
-private struct Ack: Decodable, Sendable { let revision: Int; let operationID: String }
+struct BoardList: Decodable, Sendable { let boardIDs: [String]; let sceneIDs: [String]? }
+struct Snapshot: Decodable, Sendable { let document: BoardDocument; let canEdit: Bool }
+struct Share: Encodable { let document: BoardDocument }
+struct Ack: Decodable, Sendable { let revision: Int; let operationID: String }
 private struct Asset: Codable, Sendable { let hash: String; let mimeType: String; let data: Data }
 private struct Uploaded: Decodable, Sendable { let hash: String }
 private struct BoardDelta: Decodable, Sendable {
