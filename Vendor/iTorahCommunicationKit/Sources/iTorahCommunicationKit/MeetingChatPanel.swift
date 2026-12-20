@@ -237,6 +237,10 @@ public struct MeetingChatPanel: View {
                let api = controller.boardClient {
                 MeetingBoardEntry(api: api, roomID: controller.roomID, identity: controller.identity,
                                   room: controller.boardRoom)
+                #if canImport(iTorah3DApple)
+                MeetingSceneEntry(api: api, roomID: controller.roomID, identity: controller.identity,
+                                  room: controller.boardRoom)
+                #endif
             }
             #endif
             Divider()
