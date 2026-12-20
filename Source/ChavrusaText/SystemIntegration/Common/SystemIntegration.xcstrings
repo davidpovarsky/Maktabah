@@ -755,6 +755,35 @@
         }
       }
     },
+    "Skip Matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip Matches"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דילוג על התאמות"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطي النتائج المطابقة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lewati hasil yang cocok"
+          }
+        }
+      }
+    },
     "Title": {
       "extractionState": "manual",
       "localizations": {
@@ -1712,31 +1741,31 @@
         }
       }
     },
-    "Returned the first results. More matches are available.": {
+    "More matches are available.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Returned the first results. More matches are available."
+            "value": "More matches are available."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התוצאות הראשונות הוחזרו. יש התאמות נוספות."
+            "value": "יש התאמות נוספות."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تم جلب النتائج الأولى. توجد نتائج مطابقة إضافية."
+            "value": "توجد نتائج مطابقة إضافية."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hasil awal telah diambil. Masih ada hasil lainnya."
+            "value": "Masih ada hasil lainnya."
           }
         }
       }
