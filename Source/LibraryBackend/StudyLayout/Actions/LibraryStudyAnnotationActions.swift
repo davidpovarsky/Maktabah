@@ -30,7 +30,9 @@ final class LibraryStudyAnnotationCatalog {
     }
 
     private init() {
-        subscription = AnnotationStore.shared.events.sink { [weak self] _ in
+        // Combine delivers synchronously on the writer's executor (including
+        // CloudKit workers). Do not infer MainActor on the sink itself.
+        subscription = AnnotationStore.shared.events.sink { @Sendable [weak self] _ in
             Task { @MainActor in self?.invalidate() }
         }
     }

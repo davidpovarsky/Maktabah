@@ -46,7 +46,7 @@ import ChavrusaUIRoutingHost
             collectionPublication = try controller.nativeRoutingPublication.capture()
             let storePublication = NativeComponentSourceObservation(read: {})
             self.storePublication = storePublication
-            storeEvents = AnnotationStore.shared.events.sink { _ in storePublication.invalidate() }
+            storeEvents = AnnotationStore.shared.events.sink { @Sendable _ in storePublication.invalidate() }
             observation = MaktabahNativeComponentSourceObservation {
                 _ = model.state; _ = model.searchText; _ = model.searchScope
                 _ = model.groupingMode; _ = model.sortField; _ = model.sortAscending
@@ -243,7 +243,7 @@ import ChavrusaUIRoutingHost
         let modelPublication = try model.nativeRoutingPublication.capture()
         let collectionPublication = try controller.nativeRoutingPublication.capture()
         let storePublication = NativeComponentSourceObservation(read: {})
-        let storeEvents = AnnotationStore.shared.events.sink { _ in storePublication.invalidate() }
+        let storeEvents = AnnotationStore.shared.events.sink { @Sendable _ in storePublication.invalidate() }
         let observation = MaktabahNativeComponentSourceObservation {
             _ = model.state; _ = model.searchText; _ = model.searchScope
             _ = model.groupingMode; _ = model.sortField; _ = model.sortAscending
