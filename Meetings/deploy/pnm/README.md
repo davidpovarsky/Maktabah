@@ -41,3 +41,15 @@ Private evidence in meet-pnm-private-dec20:
 * build5.log SHA256 d98ea1a91332f82f6d60fdbe5eed12f69e167bc98ff48303a25dda9d385d2172.
 * chat-check-1797735042.log records the initial comparison failure. chat-check-1797735075.log SHA256 9063d0263bbb779a8285cef2e45bbfa8b2bdd36cf2e1fdb51a0e2f260cc5456c records the repeat.
 * 1797735078225-chat-source.png SHA256 a80a018d952a80187f6a5ed3e84ac8a077a7c744c8d51e1c9e7311ffadeb0e4d.
+
+## Integrated revocation and outbound file candidate
+
+Integration 1bba1bb8b249d6e73f582c603c8860c31eea5af9 includes reader b130beb503 and PNM transport 78ea8eeff9. The latter uses the audited lock overlay, stops polling and invokes the original PNM endSession on revoked or expired membership, suppresses inactive breakout lookups and strips the paragraph serializer's incidental terminal newline. PNM index SHA256 44d1da4fe8e0650f71a3e73981d47ef104cc1ca854acf7fbae5f6843ca16b3eb. Client TypeScript and Vite completed, oxlint clean, adapter tests 6/6. The reader sends source and optional file references only after an explicit action, checks canShare, expiration, the source anchor and private audience, and verifies the canonical receipt. Tests and build logs remain in meet-b-20261220/revoke-{ts,tests,build}.log.
+
+To rerun the file scenario, use the private namespace owner and the existing disposable host fixture with Source B available. The test creates a synthetic text file and a persistent test chat message. Do not run against user data. From meet-pnm-private-dec20:
+
+```sh
+./enter env PLAYWRIGHT_BROWSERS_PATH=/mnt/development/projects/qa-pnm-1220/browsers node ../meet-pnm-runtime-dec20/Meetings/deploy/pnm/chat-source-check.cjs
+```
+
+The private PNM settings disable analytics and use only relative server paths for uploads and artifacts, with keep_forever false for uploads. Room creation disables recording, insights, SIP, external broadcasting and ingress. Browser traffic observation is bounded to this acceptance flow. It does not prove the behavior of optional integrations elsewhere.
