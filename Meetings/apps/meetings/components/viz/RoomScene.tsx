@@ -6,6 +6,7 @@ import type {Room} from 'livekit-client';
 import type {BoardDocument,BoardOperation} from '../board/board';
 import {decode,edit,read,type Scene,type Field} from './scene';
 import sample from './mavoy.json';
+import {previewFile,roomCopy} from './import';
 import styles from './viz.module.css';
 
 const Editor=dynamic(()=>import('./Editor'),{ssr:false});
@@ -18,6 +19,8 @@ export default function RoomScene({session,presenter,room,he,dark,visible=true}:
   const [failed,fail]=useState(false),[busy,wait]=useState(false);
   const [pending,retain]=useState<BoardOperation>();
   const [history,remember]=useState<History>();
+  const [preview,inspect]=useState<Awaited<ReturnType<typeof previewFile>>>();
+  const [invalid,reject]=useState(false);
   const proposed=useRef<History>();
   const [conflict,warn]=useState(false);
   const sequence=useRef(0);
@@ -66,11 +69,17 @@ export default function RoomScene({session,presenter,room,he,dark,visible=true}:
     window.addEventListener('beforeunload',protect);
     return ()=>window.removeEventListener('beforeunload',protect);
   },[pending]);
+  async function load(file:File){
+    reject(false);wait(true);
+    try{inspect(await previewFile(file))}catch{reject(true)}finally{wait(false)}
+  }
   async function create(){
+    if(session.role!=='host'||busy)return;
     wait(true);
     try{
-      const document={...sample,id:crypto.randomUUID(),accountID:session.identity,ownerID:session.identity,workspaceID:session.roomID};
+      const document=roomCopy(preview?.elements??(sample as unknown as BoardDocument).elements,session.identity,session.roomID);
       await api('/'+document.id+'/share',{document});
+      inspect(undefined);reject(false);
       open(document.id);
     }catch{fail(true)}finally{wait(false)}
   }
@@ -99,8 +108,18 @@ export default function RoomScene({session,presenter,room,he,dark,visible=true}:
   if(!visible)return null;
   return <section className={styles.editor} data-dark={dark} dir={he?'rtl':'ltr'} style={{overflow:'auto'}}>
     <div className={styles.bar}>
-      {!id&&session.role==='host'&&<button disabled={busy} onClick={create}>{he?'יצירה ושיתוף מבוי':'Create and share alley'}</button>}
-      {!id&&ids.map((key,i)=><button key={key} disabled={busy} onClick={()=>open(key)}>{he?'מודל':'Model'} {i+1}</button>)}
+      {!id&&session.role==='host'&&!preview&&<>
+        <button disabled={busy} onClick={create}>{he?'יצירה ושיתוף מבוי':'Create and share alley'}</button>
+        <label>{he?'ייבוא מודל':'Import scene'} <input type="file" accept=".json,application/json" disabled={busy}
+          onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void load(file)}}/></label>
+        {invalid&&<span role="alert">{he?'קובץ לא תקין':'Invalid file'}</span>}
+      </>}
+      {preview&&<>
+        <strong>{he?'תצוגה מקדימה':'Preview'}</strong>
+        <button disabled={busy} onClick={()=>inspect(undefined)}>{he?'ביטול':'Cancel'}</button>
+        <button disabled={busy||session.role!=='host'} onClick={create}>{he?'שיתוף עותק בחדר':'Share a copy in this room'}</button>
+      </>}
+      {!id&&!preview&&ids.map((key,i)=><button key={key} disabled={busy} onClick={()=>open(key)}>{he?'מודל':'Model'} {i+1}</button>)}
       {id&&<button disabled={busy||!!pending} onClick={()=>{open('');show(undefined);remember(undefined)}}>{he?'מודלים':'Models'}</button>}
       {typeof metadata?.title==='string'&&<strong>{metadata.title}</strong>}
       {current&&<span data-testid="revision">{current.document.revision}</span>}
@@ -118,6 +137,7 @@ export default function RoomScene({session,presenter,room,he,dark,visible=true}:
         <button onClick={()=>{retain(undefined);warn(false)}}>{he?'ויתור על שינוי':'Discard change'}</button>
       </>}
     </div>
+    {preview&&<Editor scene={preview.scene} sceneID="" he={he} dark={dark} presenter="" commit={()=>{}} canEdit={false}/>}
     {current&&<Editor key={id} scene={current.scene} sceneID={id} he={he} dark={dark}
       room={room} presenter={presenter} commit={commit} canEdit={current.canEdit&&!busy&&!pending&&!failed}/>}
   </section>;

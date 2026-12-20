@@ -4,6 +4,7 @@ import {once} from 'node:events';
 import {createInterface} from 'node:readline';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import sample from '../../apps/meetings/components/viz/mavoy.json';
 import type {BoardDocument} from '../../apps/meetings/components/board/board';
 
 test('Three scene, authorized edit, late viewer and reload',async({page,context,browserName})=>{
@@ -36,9 +37,19 @@ test('Three scene, authorized edit, late viewer and reload',async({page,context,
       }
       if(!response.ok())console.log('status',response.status(),response.request().method());
     });
-    const start=Date.now();
-    await page.getByText('יצירה ושיתוף מבוי').click({timeout:60000});
     const surface=page.getByTestId('viewport').locator('canvas,svg');
+    let sent=0;
+    page.on('request',request=>{if(request.method()==='POST'&&request.url().endsWith('/share'))sent++});
+    const local=structuredClone(sample);
+    local.elements[0].properties.metadata!.title='סצנה מיובאת';
+    await page.getByLabel('ייבוא מודל').setInputFiles({name:'local.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify(local))});
+    await expect(surface).toBeVisible({timeout:120000});
+    expect(sent).toBe(0);
+    const start=Date.now();
+    await page.getByText('שיתוף עותק בחדר').click({timeout:60000});
+    await expect(page.getByText('סצנה מיובאת')).toBeVisible({timeout:60000});
+    expect(sent).toBe(1);
     await expect(surface).toBeVisible({timeout:120000});
     const previewMS=Date.now()-start;
     const engine=await surface.evaluate(el=>el.tagName);
@@ -48,7 +59,31 @@ test('Three scene, authorized edit, late viewer and reload',async({page,context,
       return gl&&!gl.isContextLost()?String(gl.getParameter(gl.VERSION)):null;
     });
     expect(glVersion).toMatch(/^WebGL 2/);
-    await page.screenshot({path:join(dst,browserName+'-model.png')});
+    async function rendered(name:string,marker=false){
+      await expect(surface).toBeVisible({timeout:60000});
+      await expect.poll(async()=>{
+        const shot=await surface.screenshot();
+        return page.evaluate(async({base64,marker})=>{
+          const img=new Image();
+          img.src='data:image/png;base64,'+base64;
+          await img.decode();
+          const canvas=document.createElement('canvas');
+          canvas.width=img.width;canvas.height=img.height;
+          const ctx=canvas.getContext('2d')!;
+          ctx.drawImage(img,0,0);
+          const pixels=ctx.getImageData(0,0,img.width,img.height).data;
+          let model=0,pink=0;
+          for(let i=0;i<pixels.length;i+=4){
+            const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+            if(r<220&&g<220&&b<220)model++;
+            if(r>100&&r>2*g&&b>g+15) pink++;
+          }
+          return model>1000&&(!marker||pink>8);
+        },{base64:shot.toString('base64'),marker});
+      },{timeout:30000,message:'Expected visible geometry and current marker'}).toBe(true);
+      await page.screenshot({path:join(dst,browserName+'-'+name+'.png')});
+    }
+    await rendered('model');
     const rect=(await surface.boundingBox())!;
     const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
     await page.mouse.click(x,y);
@@ -76,6 +111,9 @@ test('Three scene, authorized edit, late viewer and reload',async({page,context,
     await page.getByText('התחלה',{exact:true}).click();
     await page.getByLabel('רכיב',{exact:true}).selectOption('beam');
     const before=snapshot!;
+    expect(before.id).not.toEqual(local.id);
+    expect(before.ownerID).toEqual(host.identity);
+    expect(before.workspaceID).toEqual(host.roomID);
     const editStart=Date.now();
     await page.getByLabel('גובה',{exact:true}).press('End');
     await expect(page.getByTestId('revision')).toHaveText('1',{timeout:30000});
@@ -83,7 +121,7 @@ test('Three scene, authorized edit, late viewer and reload',async({page,context,
     const after=snapshot!;
     expect(after.elements.filter(e=>!['scene','beam'].includes(e.id))).toEqual(before.elements.filter(e=>!['scene','beam'].includes(e.id)));
     expect(after.elements.find(e=>e.id==='beam')?.properties.node).toMatchObject({size:[4,1,.2]});
-    await page.screenshot({path:join(dst,browserName+'-edited.png')});
+    await rendered('edited');
     const viewer=await context.newPage();
     await open(viewer,guest,true);
     await viewer.getByText('מודל 1').click();
@@ -113,7 +151,7 @@ test('Three scene, authorized edit, late viewer and reload',async({page,context,
       await expect(page.getByTestId('revision')).toHaveText('3',{timeout:30000});
       await expect(viewer.getByTestId('revision')).toHaveText('3',{timeout:30000});
       expect(snapshot!.elements.find(e=>e.id==='marker')?.properties.node).toMatchObject({color:'#BB2255'});
-      await page.screenshot({path:join(dst,browserName+'-native.png')});
+      await rendered('native',true);
     }
     await page.getByLabel('רכיב',{exact:true}).selectOption('beam');
     const seq=native?3:2;
