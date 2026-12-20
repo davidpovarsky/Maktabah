@@ -66,8 +66,13 @@ for name in ["BackgroundQueryBoundary.swift", "BackgroundQueryCancellationChecks
     (output / name).write_bytes((fixture / name).read_bytes())
 names = re.findall(r'rows.append\(await check\("([^"]+)"', (output / "BackgroundQueryCancellationChecks.swift").read_text())
 assert len(names) == len(set(names)) == 30
-oracle = {"names": names, "baseline_failures": names[:13], "candidate_failures": [],
-          "baseline_pass_count": 17, "candidate_pass_count": 30,
+# The COV-01 baseline already includes cancellation handling. Keep the
+# original red cases when replaying the pre-cancellation baseline.
+failures = ["active_book_batch101", "active_location_batch101"]
+if receipt["variants"]["baseline"]["complete_source_sha256"] != "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94":
+    failures = names[:13] + failures
+oracle = {"names": names, "baseline_failures": failures, "candidate_failures": [],
+          "baseline_pass_count": len(names) - len(failures), "candidate_pass_count": 30,
           "suspension_cases": names[8:13], "assertions_shared_between_variants": True}
 (output / "ORACLE.json").write_text(json.dumps(oracle, indent=2) + "\n")
 (output / "CAPTURE.json").write_text(json.dumps(receipt, indent=2) + "\n")

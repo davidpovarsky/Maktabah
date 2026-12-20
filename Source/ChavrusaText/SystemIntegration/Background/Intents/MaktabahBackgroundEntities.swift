@@ -100,7 +100,6 @@ struct MaktabahBackgroundBookQuery: EntityStringQuery {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
-        guard identifiers.count <= 100 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
         var result: [MaktabahBackgroundBookEntity] = []
         for id in identifiers {
             try Task.checkCancellation()
@@ -136,7 +135,6 @@ struct MaktabahBackgroundLocationQuery: EntityStringQuery {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundLocationEntity] {
         try Task.checkCancellation()
-        guard identifiers.count <= 25 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
         var result: [MaktabahBackgroundLocationEntity] = []
         for id in identifiers {
             try Task.checkCancellation()
