@@ -60,6 +60,48 @@ class BoardTests(Fixture):
         self.denied("invalid_request",self.store.board_commit,self.ht,self.room,self.bid,op)
         self.assertEqual(self.store.board_read(self.ht,self.room,self.bid)["document"],self.doc)
 
+    def test_five_http_sessions_reconnect_delta_after_end(self):
+        import json
+        import threading
+        import time
+        from test_meetings_server import Server, HTTPTests
+        self.server = Server(("127.0.0.1",0),SETTINGS,self.store.db_path,self.store.storage,
+                             clock=self.store.clock,moderator=lambda *_: None)
+        thread = threading.Thread(target=self.server.serve_forever,daemon=True)
+        thread.start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        clients = [self.ht] + [self.guest()["sessionToken"] for _ in range(4)]
+        base = "/v2/rooms/"+self.room+"/boards/"+self.bid
+        def request(token,suffix="",body=None):
+            started = time.perf_counter()
+            status,_,raw = HTTPTests.request(self,"GET" if body is None else "POST",
+                                               base+suffix,body,token)
+            self.assertEqual(status,200,raw)
+            return json.loads(raw),(time.perf_counter()-started)*1000,len(raw)
+        timings = []
+        total = 0
+        with ThreadPoolExecutor(5) as pool:
+            for i in range(10):
+                op = self.edit(i)
+                op["upsert"][0]["x"] = i/100
+                ack,_,_ = request(self.ht,"/operations",op)
+                self.assertEqual(ack["revision"],i+1)
+                for result,ms,size in pool.map(request,clients if i<3 else clients[:-1]):
+                    self.assertEqual(result["document"]["revision"],i+1)
+                    timings.append(ms)
+                    total += size
+        replay,_,_ = request(clients[-1],"/operations?after=3")
+        self.assertEqual([c["revision"] for c in replay["changes"]],list(range(4,11)))
+        self.assertEqual(replay["changes"][-1]["operation"],op)
+        self.store.end_room(self.ht,self.room)
+        after,_,_ = request(self.ht)
+        self.assertEqual(after["document"]["revision"],10)
+        self.assertFalse(after["canEdit"])
+        timings.sort()
+        print("loopback GET samples=%d p50=%.2fms p95=%.2fms bodyBytes=%d" %
+              (len(timings),timings[len(timings)//2],timings[int(.95*len(timings))],total))
+
     def test_image_hash_and_access(self):
         raw = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAARklEQVR4nO3QQREAIBDDwKMCcIoQXPOlBtJPY2BnsvY9k0gRdQqDicT+CmOJo7zCWOIorzCWOMorjCWO8gpjiaO8wlix1Q8c0wFAtJ8HdgAAAABJRU5ErkJggg==")
         digest = hashlib.sha256(raw).hexdigest()

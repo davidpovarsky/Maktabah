@@ -841,6 +841,23 @@ class Store:
             m,r,_=self._auth(db,token,room,ended=True)
             return {"document":self._board(db,room,bid),"canEdit":self._board_editor(m,r)}
 
+    def board_delta(self,token,room,bid,after):
+        with self.db() as db:
+            db.execute("BEGIN")
+            m,r,_=self._auth(db,token,room,ended=True)
+            current=self._board(db,room,bid)["revision"]
+            number(after,0,current)
+            rows=db.execute("""SELECT revision,actor,created,payload FROM m_board_ops
+                WHERE room=? AND board=? AND revision>? ORDER BY revision LIMIT 32""",(room,bid,after))
+            changes=[]
+            size=0
+            for row in rows:
+                size+=len(row["payload"].encode())
+                if changes and size>1048576:break
+                changes.append({"revision":row["revision"],"authorID":row["actor"],
+                                "createdAt":row["created"]*1000,"operation":json.loads(row["payload"])})
+            return {"changes":changes,"revision":current,"canEdit":self._board_editor(m,r)}
+
     def board_share(self,token,room,bid,body):
         exact_keys(body,{"document"})
         doc=body["document"]
@@ -888,6 +905,14 @@ class Store:
         mime=body["mimeType"]
         reject((mime=="image/png" and data.startswith(b"\x89PNG\r\n\x1a\n")) or
                (mime=="image/jpeg" and data.startswith(b"\xff\xd8\xff")))
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room)
+            reject(self._board_editor(m,r),403,"board_read_only")
+            try:
+                self._board_file(db,room,bid,digest)
+                return {"hash":digest}
+            except APIError as error:
+                if error.code!="asset_not_found":raise
         upload=self.create_upload(token,room,{"clientID":str(uuid.uuid4()),"filename":digest,
             "size":len(data),"mimeType":mime,"sha256":digest,"expiresIn":86400,
             "rights":{"canShare":True,"canCopy":False,"license":"room-board"}})

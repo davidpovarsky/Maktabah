@@ -248,6 +248,10 @@ class Handler(authority.Handler):
         tail=parts[4:]
         body=self._body(17408 if resource=="study" else 512*1024) if method in {"POST","PATCH"} else {}
         if resource=="boards":
+            if len(tail)==2 and tail[1]=="operations" and method=="GET":
+                reject(set(query)=={"after"} and query["after"][0].isascii() and
+                       query["after"][0].isdigit() and len(query["after"][0])<=16)
+                return store.board_delta(token,room,tail[0],int(query["after"][0]))
             reject(not query)
             if not tail and method=="GET":return store.board_list(token,room)
             if len(tail)==1 and method=="GET":return store.board_read(token,room,tail[0])
