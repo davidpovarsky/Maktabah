@@ -28,7 +28,7 @@ test('room share, write and late join through Meetings broker',async({page,conte
   try {
     const line=await createInterface({input:processHandle.stdout})[Symbol.asyncIterator]().next();
     if(line.done)throw Error('Broker startup failed');
-    const {host,guest}=JSON.parse(line.value);
+    const {host,guest,presenter}=JSON.parse(line.value);
     let snapshot:BoardDocument|undefined;
     page.on('response',async response=>{
       if(response.ok()&&response.request().method()==='GET'&&/\/boards\/[a-f0-9-]+$/.test(response.url())){
@@ -73,7 +73,8 @@ test('room share, write and late join through Meetings broker',async({page,conte
       const before=snapshot!;
       expect(before.elements[0].kind).toBe('rectangle');
       await page.screenshot({path:info.outputPath('web-before-native.png')});
-      await appleEdit(host,before.id);
+      expect(new Set([host.identity,guest.identity,presenter.identity]).size).toBe(3);
+      await appleEdit(presenter,before.id);
       await expect(page.getByTestId('board-revision')).toHaveText('2',{timeout:30000});
       await expect.poll(()=>snapshot?.revision).toBe(2);
       const after=snapshot!;
@@ -99,6 +100,13 @@ test('room share, write and late join through Meetings broker',async({page,conte
     if(native){
       await expect.poll(()=>snapshot?.revision).toBe(3);
       expect(snapshot!.elements.map(e=>e.kind)).toEqual(['rectangle','ellipse']);
+      const journal=await page.evaluate(async ({roomID,id})=>{
+        const response=await fetch('/api/meetings/v2/rooms/'+roomID+'/boards/'+id+'/operations?after=0');
+        const {changes}=await response.json();
+        return changes.map(({revision,authorID}:{revision:number;authorID:string})=>[revision,authorID]);
+      },{roomID:host.roomID,id:snapshot!.id});
+      expect(journal).toEqual([[1,host.identity],[2,presenter.identity],[3,host.identity]]);
+      console.log('Journal actors verified: 1 host, 2 native presenter, 3 host; guest read only');
       await page.screenshot({path:info.outputPath('web-edited-again.png')});
     }
     for(const mode of ['separate','same'] as const){
