@@ -4,6 +4,21 @@ import SwiftUI
 import iTorahBoardApple
 import iTorahBoardKit
 import UnifiedBoardDocuments
+#if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+import iTorah3DKit
+import iTorah3DApple
+import HanlinAgentCore
+import HanlinPlatformContracts
+import UnifiedSceneDocuments
+
+/// Reuse the conversation's registered scene tools and selected board capability.
+@MainActor protocol ReaderSceneAccess: ReaderBoardAccess {
+    func approveVisualization(_ snapshot: OtzariaReaderStudySnapshot) async throws -> Bool
+    func askNavon(_ prompt: String, source: HanlinSceneSource?,
+                  attachment: HanlinBoardReference?) async throws -> HanlinBoardReference
+    func retainSceneDraft(_ draft: Scene3D)
+}
+#endif
 #endif
 
 #if os(iOS) && canImport(iTorahBoardApple) && canImport(UnifiedBoardDocuments) && !MAKTABAH_EXTENSION
@@ -40,6 +55,17 @@ private struct ReaderBoardLayout<Reader: View>: View {
     @Environment(\.readerBoards) private var access
     @Environment(\.layoutDirection) private var direction
     @State private var panel: BoardPaperSession?
+    #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+    @State private var scene: Scene3D?
+    @State private var canEditScene = false
+    @State private var scenePrompt = ""
+    #endif
+    private var showingContent: Bool {
+        #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+        if scene != nil { return true }
+        #endif
+        return panel != nil
+    }
     @State private var revision: BoardDocumentSession.Revision?
     @State private var choices: [UUID: String] = [:]
     @State private var full = false
@@ -59,6 +85,9 @@ private struct ReaderBoardLayout<Reader: View>: View {
         }
         .onChange(of: access.map { ObjectIdentifier($0) }) { _, _ in
             panel = nil; revision = nil; choices = [:]
+            #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+            scene = nil; canEditScene = false; scenePrompt = ""
+            #endif
         }
     }
 
@@ -70,8 +99,13 @@ private struct ReaderBoardLayout<Reader: View>: View {
             let pane = min(width * 0.7, max(width * 0.3, width * fraction + displacement * factor))
             HStack(spacing: 0) {
                 source()
-                    .frame(width: panel == nil ? width : (split ? pane : 0))
-                    .clipped().accessibilityHidden(panel != nil && !split)
+                    .frame(width: !showingContent ? width : (split ? pane : 0))
+                    .clipped().accessibilityHidden(showingContent && !split)
+                #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+                if let scene, let host = access as? any ReaderSceneAccess {
+                    scenePane(scene, host).disabled(busy)
+                }
+                #endif
                 if let panel, let access {
                     if split {
                         Divider().frame(width: 16).contentShape(Rectangle())
@@ -98,6 +132,32 @@ private struct ReaderBoardLayout<Reader: View>: View {
             if let access {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
+                        #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+                        if let host = access as? any ReaderSceneAccess {
+                            if let scene {
+                                Button(full ? "לצד המקור" : "מסך מלא") { full.toggle() }
+                                if canEditScene {
+                                    Button("שמירה") { run { try await saveScene(scene,host) } }
+                                }
+                                Button("סגירה") {
+                                    if scene.document != revision?.board { host.retainSceneDraft(scene) }
+                                    self.scene = nil; revision = nil; scenePrompt = ""
+                                }
+                            } else if let panel {
+                                Button("המחשה מהלוח") { run {
+                                    if panel.changeCount > 0 { try await save(panel,host) }
+                                    guard let board = self.panel?.base, let id = UUID(uuidString: board.id) else {
+                                        throw BoardFailure.invalidScope
+                                    }
+                                    let ref = try HanlinBoardReference(boardID: id,revision: board.revision,
+                                                                      selectedIDs: board.elements.map(\.id))
+                                    try await askScene(host,"המר את הסקיצה להמחשה תלת־ממדית",nil,ref)
+                                } }
+                            } else {
+                                Button("תמחיש לי את זה") { run { try await illustrate(host) } }
+                            }
+                        }
+                        #endif
                         if let panel {
                             Button(full ? "לצד המקור" : "מסך מלא") { full.toggle() }
                             if panel.editable {
@@ -112,7 +172,7 @@ private struct ReaderBoardLayout<Reader: View>: View {
                                 }
                             }
                             Button("סגירה") { panelClose(access) }
-                        } else {
+                        } else if !showingContent {
                             Button("לוח לצד המקור") { create(access, fullscreen: false) }
                             Button("לוח במסך מלא") { create(access, fullscreen: true) }
                             Button("הלוחות שלי") {
@@ -162,12 +222,92 @@ private struct ReaderBoardLayout<Reader: View>: View {
         guard let current = try await store.read(), UUID(uuidString: current.board.id) == id else {
             throw BoardFailure.invalidScope
         }
+        #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+        if current.board.elements.first?.kind == "scene3D" {
+            guard host is any ReaderSceneAccess else { throw BoardFailure.unsupported }
+            try await display(current,host)
+            return
+        }
+        #endif
         let files = try await host.assets(current.board)
         let editable = try await host.mayEdit(current.board)
         guard access === host else { throw BoardFailure.invalidScope }
         panel = try BoardPaperSession(document: current.board, editable: editable, assets: files)
         revision = current
     }
+
+    #if canImport(iTorah3DApple) && canImport(HanlinAgentCore) && canImport(HanlinPlatformContracts) && canImport(UnifiedSceneDocuments)
+    private func illustrate(_ host: any ReaderSceneAccess) async throws {
+        let capture = try await OtzariaReaderStudyCapture.capturePublishedContent(from: reader)
+        let snapshot = try await capture.revalidatedSnapshot()
+        guard try await host.approveVisualization(snapshot), access === host else { throw BoardFailure.invalidScope }
+        let fresh = try await capture.revalidatedSnapshot()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        guard fresh.renderedText == snapshot.renderedText,
+              try encoder.encode(fresh.anchor) == encoder.encode(snapshot.anchor) else { throw BoardFailure.conflict }
+        let source = HanlinSceneSource(anchorID: try encoder.encode(fresh.anchor).base64EncodedString(),
+                                       citation: fresh.anchor.canonicalTitle, excerpt: fresh.renderedText)
+        try await askScene(host,"תמחיש לי את זה בתלת־ממד",source,nil)
+    }
+
+    private func askScene(_ host: any ReaderSceneAccess, _ prompt: String, _ source: HanlinSceneSource?,
+                          _ ref: HanlinBoardReference?) async throws {
+        guard access === host else { throw BoardFailure.invalidScope }
+        let reply = try await host.askNavon(prompt,source: source,attachment: ref)
+        let store = try await host.resolve(reply.boardID)
+        guard let current = try await store.read(), current.board.revision == reply.revision,
+              UUID(uuidString: current.board.id) == reply.boardID else { throw BoardFailure.conflict }
+        try await display(current,host)
+        scenePrompt = ""
+    }
+
+    private func display(_ current: BoardDocumentSession.Revision, _ host: any ReaderBoardAccess) async throws {
+        let model = try Scene3D(document: current.board)
+        let allowed = try await host.mayEdit(current.board)
+        guard access === host else { throw BoardFailure.invalidScope }
+        canEditScene = allowed; scene = model; revision = current; panel = nil
+    }
+
+    private func saveScene(_ model: Scene3D, _ host: any ReaderSceneAccess) async throws {
+        guard let revision, let id = UUID(uuidString: model.document.id), access === host,
+              try await host.approveCommit(model.document, assets: [:]) else { throw BoardFailure.invalidScope }
+        let store = try await host.resolve(id)
+        guard try await host.mayEdit(model.document), access === host else { throw BoardFailure.invalidScope }
+        let saved = try await store.saveScene(model,against: revision,operationID: UUID(),serverReadableConsent: true)
+        try await display(saved,host)
+    }
+
+    @ViewBuilder private func scenePane(_ model: Scene3D, _ host: any ReaderSceneAccess) -> some View {
+        let open: (String) -> Void = { _ in
+            run {
+                guard case .object(let source) = model.metadata["studyAnchor"],
+                      case .string(let encoded) = source["id"], let bytes = Data(base64Encoded: encoded),
+                      access === host else { throw BoardFailure.invalidScope }
+                try await host.navigate(JSONDecoder().decode(OtzariaReaderSourceAnchor.self,from: bytes))
+            }
+        }
+        VStack {
+            if canEditScene {
+                Torah3DEditor(scene: Binding(get: { scene ?? model },set: { scene = $0 }),onOpenSource: open)
+            } else { Torah3DViewer(scene: model,onOpenSource: open) }
+            if case .array(let assumptions) = model.metadata["assumptions"] {
+                ForEach(assumptions.indices,id: \.self) { i in
+                    if case .string(let text) = assumptions[i] { Text("הנחה · \(text)") }
+                }
+            }
+            HStack {
+                TextField("נבון",text: $scenePrompt)
+                Button("שליחה") { run {
+                    guard let id = UUID(uuidString: model.document.id) else { throw BoardFailure.invalidScope }
+                    let ref = try HanlinBoardReference(boardID: id,revision: model.document.revision)
+                    try await askScene(host,scenePrompt,nil,ref)
+                } }.disabled(scenePrompt.isEmpty || model.document != revision?.board)
+            }
+        }
+        .onDisappear { if scene == model && model.document != revision?.board { host.retainSceneDraft(model) } }
+    }
+    #endif
 
     private func insertSource(_ editor: BoardPaperSession, _ host: any ReaderBoardAccess) async throws {
         if editor.changeCount > 0 { try await save(editor, host) }
