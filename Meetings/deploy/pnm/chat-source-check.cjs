@@ -1,14 +1,19 @@
 // Private isolated Chromium fixture only. Run in meet-pnm-private-dec20 with a disposable QA session.
-const {
-    chromium,
-  } = require(require("node:path").resolve("../meet-pnm-build6-dec20/Meetings/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright")),
+const { chromium } = require(
+    require("node:path").resolve(
+      "../meet-pnm-build6-dec20/Meetings/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright",
+    ),
+  ),
   fs = require("fs"),
   origin = "https://localhost:18496",
   dir = "../meet-pnm-private-dec20/",
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   run = Date.now();
-if (require("node:path").basename(process.cwd()) !== "meet-pnm-private-dec20" ||
-    require("node:os").networkInterfaces() && Object.keys(require("node:os").networkInterfaces()).some(k=>!["lo","qapnm0"].includes(k)))
+if (
+  require("node:path").basename(process.cwd()) !== "meet-pnm-private-dec20" ||
+  (require("node:os").networkInterfaces() &&
+    Object.keys(require("node:os").networkInterfaces()).some((k) => !["lo", "qapnm0"].includes(k)))
+)
   throw Error("Expected isolated QA namespace");
 let browser;
 const external = new Set();
@@ -91,12 +96,29 @@ async function page(id, allowed = true) {
   console.log("PNM generic chat upload input count", await h.locator("input#chat-file").count());
   const shareName = "permitted-" + run + ".txt",
     content = "readable-file-" + run;
-  await study.getByText("שיתוף מקור", { exact: true }).first().click();
+  const generic = [];
+  h.on("request", (r) => {
+    if (
+      /^\/pnm\/api\/(fileUpload|uploadedFileMerge|uploadBase64EncodedData)\/?$/i.test(
+        new URL(r.url()).pathname,
+      )
+    )
+      generic.push(r.method());
+  });
   const form = study.locator(".share-modal");
-  await form.locator(".segmented button").last().click();
-  await form
-    .locator("input[type=file]")
-    .setInputFiles({ name: shareName, mimeType: "text/plain", buffer: Buffer.from(content) });
+  if (process.argv.includes("--original-chat-file")) {
+    await h
+      .locator("input#chat-file")
+      .setInputFiles({ name: shareName, mimeType: "text/plain", buffer: Buffer.from(content) });
+    await form.getByText("כל החדר", { exact: true }).waitFor();
+    if (generic.length) throw Error("Generic PNM upload started before consent");
+  } else {
+    await study.getByText("שיתוף מקור", { exact: true }).first().click();
+    await form.locator(".segmented button").last().click();
+    await form
+      .locator("input[type=file]")
+      .setInputFiles({ name: shareName, mimeType: "text/plain", buffer: Buffer.from(content) });
+  }
   await form.locator("input:not([type])").last().fill("QA fixture created for this test");
   if (!(await form.locator("[data-share-action]").isDisabled()))
     throw Error("Expected rights confirmation");
@@ -124,6 +146,7 @@ async function page(id, allowed = true) {
   await h.locator('a.attachment-message[href*="' + result[0].id + '/0"]').click();
   await study.getByText(content, { exact: true }).first().waitFor();
   console.log("VERIFIED inbound file link, external origins", external.size);
+  if (generic.length) throw Error("Generic PNM upload observed");
   if (external.size) throw Error("Unexpected external traffic");
   await h.screenshot({ path: run + "-outbound-file.png" });
   console.log("PASS", run);

@@ -32,6 +32,32 @@ index d24ddb9..d40a228 100644
  
  /**
   * Extract the plain parent room id from a breakout room's metadata
+diff --git a/src/helpers/fileUpload.ts b/src/helpers/fileUpload.ts
+index d346555..7d8f777 100644
+--- a/src/helpers/fileUpload.ts
++++ b/src/helpers/fileUpload.ts
+@@ -1,3 +1,4 @@
++import { offerAttachment } from './itorah';
+ import { toast } from 'react-toastify';
+ import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
+ import {
+@@ -287,6 +288,16 @@ export const uploadResumableFile = (
+   uploadingProgress?: (progress: number) => void,
+   onError?: (msg: string) => void,
+ ) => {
++  if (fileType === RoomUploadedFileType.CHAT_FILE) {
++    const { session, roomSettings } = store.getState();
++    if (!offerAttachment(files, roomSettings.selectedChatOption, session.currentRoom.roomId, session.currentUser?.userId)) {
++      const failure = i18n.t('right-panel.file-upload-default-error');
++      toast.error(failure);
++      onError?.(failure);
++    }
++    isUploading?.(false);
++    return;
++  }
+   const uploader = new ResumableUploader({
+     allowedFileTypes,
+     maxFileSize,
 diff --git a/src/helpers/livekit/ConnectLivekit.ts b/src/helpers/livekit/ConnectLivekit.ts
 index fe23391..fb50880 100644
 --- a/src/helpers/livekit/ConnectLivekit.ts

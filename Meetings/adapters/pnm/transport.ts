@@ -297,3 +297,41 @@ export async function subscribe(
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 }
+
+export function offerAttachment(files: File[], audience: string, roomID: string, user?: string) {
+  const s = session();
+  if (
+    !s ||
+    !user ||
+    user !== s.identity ||
+    roomID !== s.roomID ||
+    files.length !== 1 ||
+    !audience ||
+    audience === user ||
+    files[0].size < 1 ||
+    files[0].size > 20 * 1024 * 1024 ||
+    !['text/plain', 'image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(
+      files[0].type,
+    )
+  )
+    return false;
+  const frame = document.querySelector<HTMLIFrameElement>('.external-display-link-wrapper iframe');
+  const url = new URL('/study', location.origin);
+  url.searchParams.set('room', roomID);
+  if (
+    !frame?.contentWindow ||
+    frame.src !== url.href ||
+    frame.contentWindow.location.href !== url.href
+  )
+    return false;
+  frame.contentWindow.postMessage(
+    {
+      type: 'itorah.study.attachment',
+      roomID,
+      file: files[0],
+      ...(audience === 'public' ? {} : { recipientIdentity: audience }),
+    },
+    location.origin,
+  );
+  return true;
+}

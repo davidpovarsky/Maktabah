@@ -53,3 +53,16 @@ To rerun the file scenario, use the private namespace owner and the existing dis
 ```
 
 The private PNM settings disable analytics and use only relative server paths for uploads and artifacts, with keep_forever false for uploads. Room creation disables recording, insights, SIP, external broadcasting and ingress. Browser traffic observation is bounded to this acceptance flow. It does not prove the behavior of optional integrations elsewhere.
+
+## Chat picker guard
+
+Build from the integrated attachment revision using PNM_SECURITY_OVERLAY=1. Use the frozen dependencies in the exact client checkout and verify the policy before enabling the accompanying nginx snippet:
+
+```sh
+node pnm-upload-policy-check.cjs "$client_checkout"
+node pnm-upload-policy.cjs "$client_checkout"
+```
+
+The second command is a long-running service for the isolated namespace only. Run it under that launcher's ownership and lifecycle on loopback port 4332, alongside private PNM at 18080. With the filter unavailable, the two guarded destinations must fail closed. Requests are parsed and reserialized using the original client protocol. CHAT_FILE (including omitted/default zero) and unknown enum destinations are denied. Original whiteboard, background and external media destinations retain their upstream authorization checks. The bare chunk route has no type until merge. It is not a public download route: upstream file_upload.go places parts under the room SID temporary directory and room_end.go removes that directory on ending the room with keep_forever false. Verify cleanup after failure and room close independently. Do not expose the raw internal PNM port. The authenticated application route uses the original chat picker and redirects its selected file to the local reader before any generic chunk is uploaded.
+
+The original UI and CSS are unchanged. The authorized user explicitly confirms the file, current audience and rights in ShareDialog. Only an authorized reader share can be sent into chat, using a second explicit action. A private audience must match the original admitted recipient. Omit no recipient on a private action. Run chat-source-check.cjs with --original-chat-file in the private fixture to test the paperclip path. The previous reader-only scenario remains available without the flag.

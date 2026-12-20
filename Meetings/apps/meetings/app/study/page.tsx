@@ -1,7 +1,7 @@
 'use client';
 import React, {useEffect,useRef,useState,useMemo} from 'react';
 import {chatSource,matchesChatReceipt} from '@itorah/web/chatSource';
-import {type Message,type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
+import {type Member,type Message,type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
 import {frameToken,admittedSession} from '@itorah/web/studyFrame';
 import {type StudyAnchorV2,type StudyEventV2,type StudySyncState,createStudySyncState,applyPresenterGrant,
   applyStudyEvent,setFollowing,setPrivateAnchor,clearSharedAnchor,sameSource,parseStudyAnchor} from '@itorah/core';
@@ -48,6 +48,39 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
   const [shares,setShares]=useState<Share[]>([]);
   const [activeID,setActiveID]=useState('');
   const [sharing,setSharing]=useState(false);
+  const [attachment,setAttachment]=useState<{file:File;recipientIdentity?:string;audience:string}>();
+  useEffect(()=>{
+    if(sharing)return;
+    const controller=new AbortController();
+    let preparing=false;
+    const prepare=async(event:MessageEvent)=>{
+      if(event.source!==window.parent || event.origin!==location.origin ||
+          event.data?.type!=='itorah.study.attachment' || event.data.roomID!==roomID || preparing)return;
+      const {file,recipientIdentity}=event.data;
+      const direct=Object.hasOwn(event.data,'recipientIdentity');
+      if(!(file instanceof File) || !file.name || !file.size || file.size>20*1024*1024 ||
+        !['application/pdf','image/png','image/jpeg','image/webp','text/plain'].includes(file.type) ||
+        (direct && (typeof recipientIdentity!=='string'||!recipientIdentity.trim()||recipientIdentity===identity))){
+        setError(he?'קובץ או נמען לא תקינים':'Invalid file or recipient');return;
+      }
+      preparing=true;
+      try{
+        const view=await request<SessionView>('session',sessionToken,undefined,undefined,controller.signal);
+        if(!admittedSession(view,roomID,sessionToken) || view.member.identity!==identity)throw new Error('session');
+        let audience=he?'כל החדר':'Everyone';
+        if(direct){
+          const {members}=await request<{members:Member[]}>(roomPath(roomID,'members'),sessionToken,undefined,undefined,controller.signal);
+          const peer=members.find(m=>m.identity===recipientIdentity&&m.admission==='admitted');
+          if(!peer)throw new Error('recipient');
+          audience=(he?'פרטי · ':'Private · ')+peer.displayName+' · '+peer.identity;
+        }
+        if(!controller.signal.aborted){setAttachment({file,recipientIdentity,audience});setSharing(true);}
+      }catch(e){if(!controller.signal.aborted)setError(safeMessage(e,locale));}
+      finally{preparing=false;}
+    };
+    window.addEventListener('message',prepare);
+    return ()=>{controller.abort();window.removeEventListener('message',prepare);};
+  },[sessionToken,roomID,identity,locale,sharing,he]);
   const [error,setError]=useState('');
   const [revision,navigate]=useState(0);
   const [sync,setSync]=useState<StudySyncState>();
@@ -206,7 +239,7 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
         if(current.current)update(setPrivateAnchor(current.current,value));
         if(presenter && state.current?.study?.shareID===active.id)publish(active,value);
       }}/>}
-    {sharing && <ShareDialog session={session} locale={locale} cache={cache} onClose={()=>setSharing(false)}
-      onRestoreFocus={(_,target)=>target instanceof HTMLElement?target:null} onShared={source=>{setShares(old=>[...old.filter(s=>s.id!==source.id),source]);open(source);if(presenter)publish(source,source.anchor);}}/>}
+    {sharing && <ShareDialog session={session} locale={locale} cache={cache} initialFile={attachment?.file} audience={attachment?.audience} recipientIdentity={attachment?.recipientIdentity} onClose={()=>{setSharing(false);setAttachment(undefined);}}
+      onRestoreFocus={(_,target)=>target instanceof HTMLElement?target:null} onShared={source=>{setShares(old=>[...old.filter(s=>s.id!==source.id),source]);open(source);if(presenter&&!attachment)publish(source,source.anchor);}}/>}
   </main>;
 }
