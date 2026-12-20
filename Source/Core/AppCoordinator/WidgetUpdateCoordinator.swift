@@ -24,9 +24,12 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
     private let lock = NSLock()
     private var cancellables = Set<AnyCancellable>()
 
-    private let ckDatabase = CKContainer(
-        identifier: "iCloud.Maktabah"
-    ).privateCloudDatabase
+    // Reuse the same entitlement check and database as the snapshot zone.
+    // A local widget snapshot must continue working without CloudKit access.
+    private var ckDatabase: CKDatabase? {
+        guard AppConfig.useICloud else { return nil }
+        return CloudKitCoreManager.shared.privateDatabase
+    }
 
     private let lastHistoryUploadKey = "HistorySnapshot_LastUploadTime"
     private let lastAnnotationUploadKey = "WidgetAnnotationSnapshot_LastUploadTime"
@@ -119,7 +122,7 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
         let lastUpload = defaults.object(forKey: lastHistoryUploadKey) as? Date ?? .distantPast
         let timeSinceLastUpload = Date().timeIntervalSince(lastUpload)
 
-        if didChange, bypassThrottle || timeSinceLastUpload >= uploadThrottleInterval {
+        if didChange, ckDatabase != nil, bypassThrottle || timeSinceLastUpload >= uploadThrottleInterval {
             await uploadSnapshotToCloudKit(snapshot, taskName: "HistorySnapshotUpload")
             defaults.set(Date(), forKey: lastHistoryUploadKey)
         }
@@ -143,7 +146,7 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
         let lastUpload = defaults.object(forKey: lastAnnotationUploadKey) as? Date ?? .distantPast
         let timeSinceLastUpload = Date().timeIntervalSince(lastUpload)
 
-        if didChange, bypassThrottle || timeSinceLastUpload >= uploadThrottleInterval {
+        if didChange, ckDatabase != nil, bypassThrottle || timeSinceLastUpload >= uploadThrottleInterval {
             await uploadSnapshotToCloudKit(snapshot, taskName: "WidgetAnnotationSnapshotUpload")
             defaults.set(Date(), forKey: lastAnnotationUploadKey)
         }
@@ -249,6 +252,7 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
 
     @MainActor
     private func saveRecordToCloudKit(record: CKRecord, payloadData: Data, taskName: String) async {
+        guard let ckDatabase else { return }
         #if canImport(UIKit)
         let box = TaskBox()
         box.id = UIApplication.shared.beginBackgroundTask(withName: taskName) {
@@ -296,7 +300,8 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
     private let subscriptionID = "WidgetSnapshot_SilentPush"
 
     private func setupCloudKitSubscription() {
-        let key = "hasSubscribedToWidgetSnapshot"
+        guard let ckDatabase else { return }
+        let key = "hasSubscribedToWidgetSnapshot." + CloudKitCoreManager.containerIdentifier
         let isSubscribed = defaults.bool(forKey: key)
         guard !isSubscribed else { return }
 
@@ -319,6 +324,7 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
     /// Called by AppDelegate/SceneDelegate when receiving a silent push
     @discardableResult
     func handleSilentPush() async -> Bool {
+        guard let ckDatabase else { return false }
         let zoneId = CloudKitCoreManager.shared.zoneId
         let historyId = CKRecord.ID(recordName: sharedHistorySnapshot, zoneID: zoneId)
         let annotationId = CKRecord.ID(recordName: sharedAnnotationSnapshot, zoneID: zoneId)
@@ -326,7 +332,7 @@ final class WidgetUpdateCoordinator: @unchecked Sendable {
         return await withTaskGroup(of: Bool.self) { group in
             group.addTask {
                 do {
-                    let result = try await self.ckDatabase.records(
+                    let result = try await ckDatabase.records(
                         for: [historyId, annotationId],
                         desiredKeys: ["payload"]
                     )
