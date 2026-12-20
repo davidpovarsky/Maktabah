@@ -53,3 +53,22 @@ test('chat retry reuses id after lost receipt, ignores foreign room',async()=>{
   assert.deepEqual(ids,['a','a']);assert.deepEqual(seen,['1']);
   closed=true;await subscription;
 });
+test('only current authorized canonical study packets reach v2 and Swift v1',async()=>{
+  const {registerHooks}=await import('node:module');
+  const hooks=registerHooks({resolve(specifier,context,next){
+    return next(specifier==='./studyCore'?'./studyCore.ts':specifier,context);
+  }});
+  const {packets}=await import(resolve('src/helpers/study.ts'));
+  hooks.deregister();
+  const event={protocolVersion:2,eventID:'a',roomID:'r',presenterID:'p',presenterEpoch:'1',sequence:'2',kind:'anchor',
+    anchor:{contentEngineID:'otorah',bookID:'book',editionID:'ed',sourceVersion:'1',contentHash:'a'.repeat(64),contentType:'text',locationID:'3'}};
+  const state={roomID:'r',self:{identity:'p',admission:'admitted'},presenterIdentity:'p',presenterEpoch:'1',studySequence:'2',study:{event}};
+  const result=packets(state,'p','r',event);
+  assert.deepEqual(result.map(x=>x.topic),['itorah.study.anchor.v2','itorah.study.anchor.v1']);
+  assert.deepEqual(JSON.parse(new TextDecoder().decode(result[1].data)),{version:1,bookID:'book',locationID:'3',sequence:2});
+  for(const change of [{ended:true},{presenterIdentity:'b'},{presenterEpoch:'2'},{studySequence:'9'},{self:{identity:'p',admission:'removed'}}]){
+    assert.deepEqual(packets({...state,...change},'p','r',event),[]);
+  }
+  assert.deepEqual(packets(state,'p','r',{...event,sequence:'3'}),[]);
+  assert.deepEqual(packets(state,'p','other',event),[]);
+});

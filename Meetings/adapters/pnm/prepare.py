@@ -17,4 +17,12 @@ for key,value in updates.items():
  obj=he
  for part in parts:obj=obj.setdefault(part,{})
  obj[last]=value
+he['external-display-link-display']['modal-title']='שיתוף קישור חיצוני'
+he['external-display-link-display']['display']='הצגה'
+he['footer']['menus' if 'menus' in he['footer'] else 'menu']['start-display-external-link']='שיתוף קישור חיצוני'
 hp.write_text(json.dumps(he,ensure_ascii=False,indent=2)+'\n')
+shutil.copyfile(home/'study.ts',root/'helpers/study.ts')
+shutil.copyfile(home/'../../packages/communication-core/index.ts',root/'helpers/studyCore.ts')
+# This canonical ID validator intentionally rejects C0 controls and DEL.
+core=root/'helpers/studyCore.ts'
+core.write_text(core.read_text().replace(r'    !/[\u0000-',r'    // oxlint-disable-next-line no-control-regex'+'\n'+r'    !/[\u0000-'))
