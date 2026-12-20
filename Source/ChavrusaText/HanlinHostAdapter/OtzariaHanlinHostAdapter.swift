@@ -306,6 +306,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         let request: ActionRequest
         let context: ActionExecutionContext
     }
+    private var admittedSessions: [UUID: HanlinHostSession] = [:]
     private var coreExecutions: [HanlinToolInvocationID: CoreExecution] = [:]
     private var retiredSessions: [UUID: HanlinHostSession] = [:]
     private var retirementTasks: [UUID: Task<Void, any Error>] = [:]
@@ -316,7 +317,6 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     private struct NavigationKey: Hashable { let session: UUID; let request: UUID }
     private var navigationRequests = Set<NavigationKey>()
     private var navigationReceipts: [NavigationKey: HanlinHostNavigationReceipt] = [:]
-    private let maximumInvocations = 256
     private let maximumConcurrentInvocations = 8
 
     /// Original risk-tier-zero actions suitable for the native metadata session.
@@ -437,7 +437,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         guard !seen.contains(invocationID), !pending.contains(invocationID) else {
             throw HanlinHostError.duplicateInvocation
         }
-        guard seen.count < maximumInvocations, pending.count < maximumConcurrentInvocations else {
+        guard pending.count < maximumConcurrentInvocations else {
             throw HanlinHostError.storageLimitExceeded
         }
         // Admission itself may suspend. Bound it and remember explicit cancellation
@@ -496,9 +496,13 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         guard try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
         try checkPendingCancellation(invocationID)
         guard !seen.contains(request.id) else { throw HanlinHostError.duplicateInvocation }
-        guard seen.count < maximumInvocations, workers.count < maximumConcurrentInvocations else {
+        guard workers.count < maximumConcurrentInvocations else {
             throw HanlinHostError.storageLimitExceeded
         }
+        if let original = admittedSessions[invocation.session.id], original != invocation.session {
+            throw HanlinHostError.staleContext
+        }
+        admittedSessions[invocation.session.id] = invocation.session
         seen.insert(request.id)
         let executionContext = binding.executionContext(for: action)
         coreExecutions[request.id] = .init(session: invocation.session, request: canonical, context: executionContext)
@@ -522,6 +526,12 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
             await task.value
         } onCancel: {
             task.cancel()
+        }
+        if result.status == .completed {
+            // Completed reads no longer need to hold the full arguments and grant
+            // for the later session drain. Keep the duplicate ID in seen.
+            try await core.waitForOriginalWorker(canonical, context: executionContext)
+            coreExecutions.removeValue(forKey: request.id)
         }
         try Task.checkCancellation()
         guard try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
@@ -582,15 +592,15 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     }
 
     /// Retires ONLY this exact original session. The immutable adapter and its
-    /// bounded replay/quota history remain available to a genuinely new session.
+    /// replay and authority history remain available to a genuinely new session.
     /// The native owner must revoke its registration before entering this method.
     public func drainRetiredSession(_ session: HanlinHostSession) async throws {
         if let original = retiredSessions[session.id] {
             guard original == session, let task = retirementTasks[session.id] else { throw HanlinHostError.staleContext }
             return try await task.value
         }
-        guard retiredSessions.count < maximumInvocations else { throw HanlinHostError.storageLimitExceeded }
-        guard pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
+        guard admittedSessions[session.id].map({ $0 == session }) ?? true,
+              pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
               coreExecutions.values.filter({ $0.session.id == session.id }).allSatisfy({ $0.session == session }) else {
             throw HanlinHostError.staleContext
         }
@@ -619,7 +629,8 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     /// prequeued Return may still use the same Session after physical dismissal.
     /// External ownership transfer must use drainRetiredSession instead.
     public func waitForOriginalSessionWorkers(_ session: HanlinHostSession) async throws {
-        guard pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
+        guard admittedSessions[session.id].map({ $0 == session }) ?? true,
+              pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
               coreExecutions.values.filter({ $0.session.id == session.id }).allSatisfy({ $0.session == session }) else {
             throw HanlinHostError.staleContext
         }
@@ -628,9 +639,10 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
                 retirementWaiters[session.id, default: []].append(continuation)
             }
         }
-        for original in coreExecutions.values where original.session.id == session.id {
+        for (id, original) in coreExecutions where original.session.id == session.id {
             guard original.session == session else { throw HanlinHostError.staleContext }
             try await core.waitForOriginalWorker(original.request, context: original.context)
+            coreExecutions.removeValue(forKey: id)
         }
     }
 
@@ -718,7 +730,6 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         try Task.checkCancellation()
         let key = NavigationKey(session: session.id, request: destination.requestID)
         guard !navigationRequests.contains(key) else { throw HanlinHostError.duplicateInvocation }
-        guard navigationRequests.count < maximumInvocations else { throw HanlinHostError.storageLimitExceeded }
         navigationRequests.insert(key)
         // Once entered, the original native owner may already have changed UI.
         // Retain its reservation and correlated receipt even if delivery is

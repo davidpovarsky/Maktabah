@@ -660,6 +660,9 @@ final class OtzariaHanlinHostAdapterTests: XCTestCase, @unchecked Sendable {
         }
         do { _ = try await adapter.execute(first) { _ in }; XCTFail("Old invocation replayed") }
         catch let error as HanlinHostError { XCTAssertEqual(error, .duplicateInvocation) }
+        try await adapter.drainRetiredSession(session)
+        do { _ = try await adapter.execute(invocation(session, catalog)) { _ in }; XCTFail("Retired grant accepted") }
+        catch let error as HanlinHostError { XCTAssertEqual(error, .staleContext) }
         let reads = await fixture.reads
         XCTAssertEqual(reads, 257)
     }

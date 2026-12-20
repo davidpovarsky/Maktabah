@@ -38,7 +38,7 @@ if a.continuous_host:
     # Reuse the existing complete nested products and strict checkout/XCTest
     # verification while keeping the historical reader cohort pinned separately.
     reader_sdk_sha = "284b54803ab9708526cb19afcd5b89f36b72b141"
-    reader_core_tree = "cd8ebe25141b577075ccb2e7174363daf616761f"
+    reader_core_tree = "9a92e8b74ceff95d82c060bc9e433bed2ddaff35"
     reader_tests = sorted([
         "testContinuousAuthorizedHostReadsKeepReplayProtection",
         "testContextRevocationDuringReadSuppressesResult",

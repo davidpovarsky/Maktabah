@@ -12,6 +12,10 @@ public actor ActionExecutor {
     private var workers = 0
     private let maxWorkers = 8
     private var ledger: [RequestKey: Entry] = [:]
+    // Retain only the request identity once a completed agent read leaves the
+    // replay cache. A repeated UUID must never become a second operation.
+    private var retiredAgentReads = Set<RequestKey>()
+    private var completedAgentReads: [RequestKey] = []
     private var budgets: [BudgetKey: Int] = [:]
     private var resultBytes = 0
     private var nativeInvocations: [BudgetKey: NativeInvocation] = [:]
@@ -119,6 +123,11 @@ public actor ActionExecutor {
             if request.action == "search.openResults", !(ui is any ActionSearchResultsUICommandSink) {
                 throw ActionEngineFailure(.notSupported, "native_search_results_unavailable")
             }
+            guard !retiredAgentReads.contains(key) else {
+                throw ActionEngineFailure(.failed, "request_replay_conflict")
+            }
+            let agentRead = (context.origin == .internalAI || context.origin == .mcp)
+                && action.descriptor.riskTier <= 1
             let existing = ledger[key]
             if let existing {
                 guard try equivalent(existing.request, request), existing.authority == Authority(context),
@@ -127,17 +136,30 @@ public actor ActionExecutor {
                 nativeInvocation = try beginNativeInvocation(context,
                     budget: .init(subject: context.subjectID, correlation: context.correlationID), isNewBudget: false)
             } else {
-                guard ledger.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
                 let budget = BudgetKey(subject: context.subjectID, correlation: context.correlationID)
                 guard budgets[budget, default: 0] < context.maxActions else { throw ActionEngineFailure(.failed, "action_budget_exceeded") }
                 guard budgets[budget] != nil || budgets.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
+                if ledger.count >= capacity, agentRead,
+                   let index = completedAgentReads.firstIndex(where: {
+                       $0.subject == key.subject && ledger[$0]?.activeWorkers == 0
+                   }) {
+                    let expired = completedAgentReads.remove(at: index)
+                    if let entry = ledger.removeValue(forKey: expired) {
+                        resultBytes -= entry.retainedResultBytes
+                        retiredAgentReads.insert(expired)
+                    }
+                }
+                guard ledger.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
                 nativeInvocation = try beginNativeInvocation(context, budget: budget, isNewBudget: budgets[budget] == nil)
                 budgets[budget, default: 0] += 1
                 ledger[key] = Entry(request: request, authority: Authority(context), contributionID: contribution?.id)
             }
             guard workers < maxWorkers else {
                 let result = failure(request, error: ActionEngineFailure(.unavailable, "executor_busy"))
-                if existing == nil { ledger[key]?.result = result }
+                if existing == nil {
+                    ledger[key]?.result = result
+                    if agentRead { completedAgentReads.append(key) }
+                }
                 return result
             }
             workers += 1
@@ -156,6 +178,7 @@ public actor ActionExecutor {
             } catch { result = failure(request, error: error) }
             let safe = checkedResult(result, request: request, context: context)
             if existing == nil {
+                if agentRead { completedAgentReads.append(key) }
                 let cost = (try? JSONEncoder().encode(safe).count) ?? 0
                 if resultBytes + cost <= maxRetainedResultBytes {
                     resultBytes += cost; ledger[key]?.result = safe

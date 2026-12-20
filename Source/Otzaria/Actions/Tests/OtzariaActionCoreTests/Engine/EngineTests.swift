@@ -26,10 +26,15 @@ final class EngineTests: XCTestCase, @unchecked Sendable {
                       maxActions: limit)
             }
             let granted = session()
-            for _ in 0..<101 {
+            let original = request()
+            let initial = await core.execute(original, context: granted)
+            XCTAssertEqual(initial.status, .completed)
+            for _ in 0..<300 {
                 let result = await core.execute(request(), context: granted)
                 XCTAssertEqual(result.status, .completed)
             }
+            let replay = await core.execute(original, context: granted)
+            XCTAssertEqual(replay.error?.code, "request_replay_conflict")
             let bounded = session(limit: 1)
             let first = await core.execute(request(), context: bounded)
             XCTAssertEqual(first.status, .completed)
