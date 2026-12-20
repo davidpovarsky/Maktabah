@@ -1,6 +1,7 @@
 'use client';
 import React, {useEffect,useRef,useState,useMemo} from 'react';
-import {type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
+import {chatSource,matchesChatReceipt} from '@itorah/web/chatSource';
+import {type Message,type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
 import {frameToken,admittedSession} from '@itorah/web/studyFrame';
 import {type StudyAnchorV2,type StudyEventV2,type StudySyncState,createStudySyncState,applyPresenterGrant,
   applyStudyEvent,setFollowing,setPrivateAnchor,clearSharedAnchor,sameSource,parseStudyAnchor} from '@itorah/core';
@@ -152,6 +153,27 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
     }).catch(e=>{if(alive.current)setError(safeMessage(e,locale));});
   }
   const anchor=active && sync?.visibleAnchor && sameSource(active.anchor,sync.visibleAnchor)?sync.visibleAnchor:active?.anchor;
+  const pendingCards=useRef(new Map<string,NonNullable<ReturnType<typeof chatSource>>>());
+  const sending=useRef(false);
+  const [cardStatus,setCardStatus]=useState<{id:string;status:'sending'|'sent'|'retry'}>();
+  async function sendCard(){
+    if(!active || !anchor || sending.current)return;
+    const {id}=active;
+    const body=pendingCards.current.get(id)??chatSource(active,anchor,identity,crypto.randomUUID());
+    if(!body || !chatSource(active,body.source.anchor,identity,body.clientID) ||
+        body.recipientIdentity!==(active.recipientIdentity??undefined))return;
+    pendingCards.current.set(id,body);
+    sending.current=true;setCardStatus({id,status:'sending'});
+    try{
+      const row=await request<Message>(roomPath(roomID,'chat'),sessionToken,body);
+      if(!matchesChatReceipt(row,body,roomID,identity))throw new Error('chat-receipt');
+      pendingCards.current.delete(id);
+      if(alive.current){setError('');setCardStatus({id,status:'sent'});}
+    }catch(e){
+      if(alive.current){setError(safeMessage(e,locale));setCardStatus({id,status:'retry'});}
+    }finally{sending.current=false;}
+  }
+  const status=cardStatus?.id===active?.id?cardStatus?.status:undefined;
   const dark=typeof window!=='undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
   return <main dir={he?'rtl':'ltr'} lang={locale} className="reading-workspace" style={{height:'100dvh'}}>
     <div className="study-status" style={{flexWrap:'wrap',height:'auto'}}>
@@ -160,6 +182,12 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
         {shares.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}
       </select>
       <button className="button small" disabled={!sync} onClick={()=>setSharing(true)}>{he?'שיתוף מקור':'Share source'}</button>
+      {active && anchor && active.rights.canShare && (!active.recipientIdentity || active.ownerIdentity===identity) &&
+        <button type="button" className="button small" data-share-chat disabled={cardStatus?.status==='sending'} onClick={()=>void sendCard()}>
+          {status==='sending'?'…':status==='retry'?(he?'ניסיון חוזר':'Retry'):
+           active.recipientIdentity?(he?'שליחה פרטית':'Send privately'):(he?'שליחה לצ׳אט':'Send to chat')}
+        </button>}
+      {status==='sent' && <span role="status">{he?'נשלח':'Sent'}</span>}
       {presenter && active && anchor && !active.recipientIdentity && <button className="button small" onClick={()=>publish(active,anchor)}>{he?'הצגה':'Present'}</button>}
       {!presenter && <button className="button small" disabled={!sync?.sharedAnchor} aria-pressed={!!sync?.following} onClick={()=>{
         if(!current.current || !state.current?.study)return;
