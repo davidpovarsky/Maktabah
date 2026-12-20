@@ -83,6 +83,18 @@ private enum AdapterChecks {
         // A selected snapshot must not silently become a sharing capability.
         let selected = try snapshot(selectedRange: NSRange(location: 0, length: 4))
         try require(selected.selection != nil, "The control snapshot must contain a range")
+        let mapped = try OtzariaStudyCommunicationAdapter.selectionAnchor(from: selected)
+        try require(mapped.selection?.startUTF16 == 0 && mapped.selection?.endUTF16 == 4 &&
+                    mapped.selection?.quoteHash == selected.selection?.quoteSHA256 &&
+                    mapped.contentHash == selected.anchor.displayedTextSHA256,
+                    "Selection drifted from its exact rendered source")
+        let decodedSelection = try JSONDecoder().decode(StudyShareAnchor.self, from: JSONEncoder().encode(mapped))
+        try require(decodedSelection == mapped, "SDK wire round trip lost selection")
+        do {
+            _ = try OtzariaStudyCommunicationAdapter.selectionAnchor(from: snapshot())
+            throw CheckError.failed("Missing selection accepted")
+        } catch OtzariaStudyCommunicationAdapter.MappingError.invalidAnchor {}
+        print("PASS: bound selection and exact quote hash survive SDK round trip, missing range rejected")
         let selectedDescriptor = try OtzariaStudySourceDescriptor.validatingDTO(selected)
         let selectedAnchor = try OtzariaStudyCommunicationAdapter.anchor(from: selectedDescriptor)
         try require(selectedAnchor.selection == nil && selectedAnchor.documentID == nil &&
@@ -113,7 +125,7 @@ private enum AdapterChecks {
         print("PASS: independent descriptors retain their identities without shared state")
 
         let result: [String: Any] = [
-            "status": "PASS", "checks": 3, "adapterExecuted": true,
+            "status": "PASS", "checks": 4, "adapterExecuted": true,
             "originalSDKContractExecuted": true, "descriptorVectorSuiteExecuted": false,
             "fullSDK": false, "liveReader": false, "nativeUI": false,
             "permissionsGranted": false, "navigationExecuted": false
