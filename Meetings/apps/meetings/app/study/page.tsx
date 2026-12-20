@@ -1,0 +1,146 @@
+'use client';
+import React, {useEffect,useRef,useState,useMemo} from 'react';
+import {type Session,type SessionView,type RoomState,type Share,request,roomPath,isTerminalSessionError,safeMessage} from '@itorah/web/api';
+import {frameToken,admittedSession} from '@itorah/web/studyFrame';
+import {type StudyAnchorV2,type StudyEventV2,type StudySyncState,createStudySyncState,applyPresenterGrant,
+  applyStudyEvent,setFollowing,setPrivateAnchor,clearSharedAnchor,sameSource} from '@itorah/core';
+import {recordLocalStudyAcknowledgement} from '@itorah/web/studyNavigation';
+import {SharedContentMemoryCache} from '@itorah/content';
+import RoomBoard from '../../components/board/RoomBoard';
+import RoomScene from '../../components/viz/RoomScene';
+import SourceReader from '../../components/SourceReader';
+import ShareDialog from '../../components/ShareDialog';
+
+export default function StudyFrame(){
+  const [session,setSession]=useState<Session>();
+  const [failed,setFailed]=useState(false);
+  const [he,setHe]=useState(true);
+  useEffect(()=>{
+    const params=new URLSearchParams(location.search);
+    const roomID=params.get('room')??'';
+    setHe(params.get('lang')!=='en');
+    if(window.parent===window || !roomID){setFailed(true);return;}
+    const controller=new AbortController();
+    const receive=async(event:MessageEvent)=>{
+      const token=frameToken(event,window.parent,location.origin,roomID);
+      if(!token)return;
+      window.removeEventListener('message',receive);
+      try{
+        const view=await request<SessionView>('session',token,undefined,undefined,controller.signal);
+        const current=admittedSession(view,roomID,token);
+        if(!controller.signal.aborted){setFailed(!current);setSession(current);}
+      }catch{if(!controller.signal.aborted)setFailed(true);}
+    };
+    window.addEventListener('message',receive);
+    window.parent.postMessage({type:'itorah.study.ready',roomID},location.origin);
+    const timeout=setTimeout(()=>setFailed(true),15000);
+    return ()=>{clearTimeout(timeout);controller.abort();window.removeEventListener('message',receive);};
+  },[]);
+  return session?<Study session={session} he={he} revoke={()=>{setSession(undefined);setFailed(true);}}/>:
+    <div role="status">{failed?(he?'אין גישה לחדר':'Room unavailable'):(he?'מתחבר…':'Connecting…')}</div>;
+}
+
+function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void}){
+  const {roomID,identity,sessionToken}=session;
+  const locale=he?'he':'en';
+  const [mode,setMode]=useState<'reader'|'board'|'scene'>('reader');
+  const [shares,setShares]=useState<Share[]>([]);
+  const [activeID,setActiveID]=useState('');
+  const [sharing,setSharing]=useState(false);
+  const [error,setError]=useState('');
+  const [revision,navigate]=useState(0);
+  const [sync,setSync]=useState<StudySyncState>();
+  const cache=useMemo(()=>new SharedContentMemoryCache(24*1024*1024),[]);
+  const state=useRef<RoomState>();
+  const current=useRef<StudySyncState>();
+  const queue=useRef(Promise.resolve());
+  const alive=useRef(false);
+  function update(next:StudySyncState,jump=false){
+    current.current=next;setSync(next);if(jump)navigate(v=>v+1);
+  }
+  useEffect(()=>{
+    alive.current=true;
+    const controller=new AbortController();
+    let timer:ReturnType<typeof setTimeout>;
+    let ids:string[]=[];
+    const poll=async()=>{
+      try{
+        const read=<T,>(path:string)=>request<T>(roomPath(roomID,path),sessionToken,undefined,undefined,controller.signal);
+        const [room,result]=await Promise.all([read<RoomState>('state'),read<{shares:Share[]}>('shares')]);
+        if(controller.signal.aborted)return;
+        if(room.ended || room.roomID!==roomID || (room.self && room.self.admission!=='admitted'))return revoke();
+        const available=result.shares.filter(s=>s.expiresAt>Date.now());
+        if(ids.some(id=>!available.some(s=>s.id===id)))cache.clear();
+        ids=available.map(s=>s.id);
+        setShares(available);
+        const grant={roomID,presenterID:room.presenterIdentity,presenterEpoch:room.presenterEpoch};
+        let next=current.current?applyPresenterGrant(current.current,grant):createStudySyncState({...grant,localIdentity:identity,following:false});
+        state.current=room;
+        const study=room.study;
+        if(study && available.some(s=>s.id===study.shareID && sameSource(s.anchor,study.event.anchor))){
+          const result=study.event.presenterID===identity?recordLocalStudyAcknowledgement(next,study.event):
+            applyStudyEvent(next,study.event,study.event.presenterID);
+          update(result.state,result.applied);
+          if(result.applied)setActiveID(study.shareID);
+        }else update(clearSharedAnchor(next));
+      }catch(e){
+        if(controller.signal.aborted)return;
+        if(isTerminalSessionError(e))return revoke();
+        setError(safeMessage(e,locale));
+      }
+      if(!controller.signal.aborted)timer=setTimeout(poll,1000);
+    };
+    void poll();
+    const expiry=setTimeout(revoke,Math.max(0,session.sessionExpiresAt-Date.now()));
+    return ()=>{alive.current=false;controller.abort();clearTimeout(timer);clearTimeout(expiry);cache.clear();};
+  },[session,cache,he]);
+  const active=shares.find(s=>s.id===activeID);
+  const presenter=state.current?.presenterIdentity===identity;
+  function open(source:Share){
+    if(!current.current)return;
+    setMode('reader');setActiveID(source.id);
+    update(setPrivateAnchor(current.current,source.anchor),true);
+  }
+  function publish(source:Share,anchor:StudyAnchorV2){
+    if(source.recipientIdentity || !presenter)return;
+    const epoch=state.current?.presenterEpoch;
+    queue.current=queue.current.then(async()=>{
+      const room=state.current;
+      if(!alive.current || !current.current || !room || room.presenterIdentity!==identity || room.presenterEpoch!==epoch)return;
+      const sequence=(BigInt(current.current.lastSequence??room.studySequence)+1n).toString();
+      const event:StudyEventV2={protocolVersion:2,eventID:crypto.randomUUID(),roomID,presenterID:identity,presenterEpoch:epoch,sequence,kind:'anchor',anchor};
+      await request(roomPath(roomID,'study'),sessionToken,{event,shareID:source.id});
+      if(alive.current && current.current.presenterEpoch===epoch)update(recordLocalStudyAcknowledgement(current.current,event).state);
+    }).catch(e=>{if(alive.current)setError(safeMessage(e,locale));});
+  }
+  const anchor=active && sync?.visibleAnchor && sameSource(active.anchor,sync.visibleAnchor)?sync.visibleAnchor:active?.anchor;
+  const dark=typeof window!=='undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return <main dir={he?'rtl':'ltr'} lang={locale} className="reading-workspace" style={{height:'100dvh'}}>
+    <div className="study-status" style={{flexWrap:'wrap',height:'auto'}}>
+      <select aria-label={he?'מקורות':'Sources'} value={active?.id??''} onChange={e=>{const s=shares.find(item=>item.id===e.target.value);if(s)open(s);}}>
+        <option value="" disabled>{he?'מקורות':'Sources'}</option>
+        {shares.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}
+      </select>
+      <button className="button small" disabled={!sync} onClick={()=>setSharing(true)}>{he?'שיתוף מקור':'Share source'}</button>
+      {presenter && active && anchor && !active.recipientIdentity && <button className="button small" onClick={()=>publish(active,anchor)}>{he?'הצגה':'Present'}</button>}
+      {!presenter && <button className="button small" disabled={!sync?.sharedAnchor} aria-pressed={!!sync?.following} onClick={()=>{
+        if(!current.current || !state.current?.study)return;
+        const follow=!current.current.following;
+        update(setFollowing(current.current,follow),follow);
+        if(follow){setMode('reader');setActiveID(state.current.study.shareID);}
+      }}>{sync?.following?(he?'קריאה עצמאית':'Independent'):(he?'חזרה למציג':'Return to presenter')}</button>}
+      <button className="button small" aria-pressed={mode==='board'} onClick={()=>setMode(mode==='board'?'reader':'board')}>{he?'לוח':'Board'}</button>
+      <button className="button small" aria-pressed={mode==='scene'} onClick={()=>setMode(mode==='scene'?'reader':'scene')}>3D</button>
+    </div>
+    {error && <button role="alert" onClick={()=>setError('')}>{error}</button>}
+    <RoomBoard session={session} he={he} dark={dark} visible={mode==='board'}/>
+    <RoomScene session={session} he={he} dark={dark} visible={mode==='scene'} presenter={state.current?.presenterIdentity??session.hostIdentity}/>
+    {mode==='reader' && active && anchor && <SourceReader key={active.id} share={active} anchor={anchor} navigationRevision={revision}
+      session={session} locale={locale} cache={cache} onAnchor={value=>{
+        if(current.current)update(setPrivateAnchor(current.current,value));
+        if(presenter && state.current?.study?.shareID===active.id)publish(active,value);
+      }}/>}
+    {sharing && <ShareDialog session={session} locale={locale} cache={cache} onClose={()=>setSharing(false)}
+      onRestoreFocus={(_,target)=>target instanceof HTMLElement?target:null} onShared={source=>{setShares(old=>[...old.filter(s=>s.id!==source.id),source]);open(source);if(presenter)publish(source,source.anchor);}}/>}
+  </main>;
+}
