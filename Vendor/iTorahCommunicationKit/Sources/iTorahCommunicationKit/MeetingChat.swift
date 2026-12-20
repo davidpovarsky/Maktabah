@@ -240,7 +240,7 @@ public actor MeetingChatAPIClient: MeetingChatService {
         guard data.count <= 65_536 else { throw MeetingChatFailure.invalidInput }
         return data
     }
-    private func request<T: Decodable & Sendable>(roomID: String, segments: [String], query: [URLQueryItem] = [],
+    func request<T: Decodable & Sendable>(roomID: String, segments: [String], query: [URLQueryItem] = [],
                                                   body: Data? = nil, as type: T.Type) async throws -> T {
         guard ChatBounds.id(roomID), segments.allSatisfy(ChatBounds.id) else { throw MeetingChatFailure.invalidInput }
         try Task.checkCancellation()
@@ -473,6 +473,9 @@ public final class MeetingChatController: ObservableObject {
     }
 
     private let service: any MeetingChatService
+    #if canImport(iTorahBoardKit)
+    var boardClient: MeetingChatAPIClient? { service as? MeetingChatAPIClient }
+    #endif
     private let drafts: any MeetingChatDraftStore
     private let room: Room?
     private var canonical: StudyCanonicalRoomState?
