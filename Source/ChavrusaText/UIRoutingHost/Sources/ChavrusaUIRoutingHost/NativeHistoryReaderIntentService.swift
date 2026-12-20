@@ -80,6 +80,8 @@ import OtzariaUIRouting
     public typealias Catalog = @MainActor @Sendable (ActionBackendSnapshot) throws -> [Record]
     public typealias Windows = @MainActor @Sendable () throws -> [NativeIntentService.Destination]
     public typealias Navigate = @MainActor @Sendable (OpenRequest) async throws -> Execution
+    private static let maximumRecords = 500
+    private static let maximumWindows = 128
     private let snapshot: Snapshot
     private let read: Catalog
     private let readWindows: Windows
@@ -94,8 +96,8 @@ import OtzariaUIRouting
     }
 
     public func records(identifiers: [String]? = nil, matching query: String? = nil) throws -> [Record] {
-        try Task.checkCancellation(); try checkQuery(identifiers, query)
-        let references = try identifiers?.map(Reference.init(identifier:))
+        try Task.checkCancellation(); try checkQuery(identifiers, query, limit: Self.maximumRecords)
+        let references = try identifiers.map { Set(try $0.map(Reference.init(identifier:))) }
         let before = try snapshot()
         var values = try catalog(before)
         if let references { values = values.filter { references.contains($0.reference) } }
@@ -103,12 +105,17 @@ import OtzariaUIRouting
         guard try snapshot() == before else {
             throw UIRouteError(.staleState, "history_reader_source_changed")
         }
-        return Array(values.prefix(64))
+        // Keep suggestions compact. Explicit entity resolution and title searches
+        // must reach every match in the validated history publication.
+        if identifiers == nil && (query?.isEmpty ?? true) {
+            return Array(values.prefix(64))
+        }
+        return values
     }
 
     public func windows(identifiers: [String]? = nil, matching query: String? = nil) throws
         -> [NativeIntentService.Destination] {
-        try Task.checkCancellation(); try checkQuery(identifiers, query)
+        try Task.checkCancellation(); try checkQuery(identifiers, query, limit: Self.maximumWindows)
         let before = try snapshot()
         guard !(try catalog(before)).isEmpty else { return [] }
         var values = try windows(before)
@@ -175,7 +182,7 @@ import OtzariaUIRouting
 
     private func catalog(_ expected: ActionBackendSnapshot) throws -> [Record] {
         let values = try read(expected)
-        guard values.count <= 500, Set(values.map(\.id)).count == values.count,
+        guard values.count <= Self.maximumRecords, Set(values.map(\.id)).count == values.count,
               values.allSatisfy({ $0.reference.backend == expected.backend && $0.locator.backend == expected.backend }) else {
             throw UIRouteError(.failed, "invalid_history_reader_catalog")
         }
@@ -183,15 +190,15 @@ import OtzariaUIRouting
     }
     private func windows(_ expected: ActionBackendSnapshot) throws -> [NativeIntentService.Destination] {
         let values = try readWindows()
-        guard values.count <= 128, Set(values.map(\.id)).count == values.count else {
+        guard values.count <= Self.maximumWindows, Set(values.map(\.id)).count == values.count else {
             throw UIRouteError(.failed, "invalid_history_reader_windows")
         }
         return values.filter {
             $0.backend == expected.backend && $0.destination.rawValue == "native.library" && $0.component == nil
         }
     }
-    private func checkQuery(_ identifiers: [String]?, _ query: String?) throws {
-        guard identifiers == nil || identifiers!.count <= 64,
+    private func checkQuery(_ identifiers: [String]?, _ query: String?, limit: Int) throws {
+        guard identifiers == nil || identifiers!.count <= limit,
               query == nil || query!.utf8.count <= 512 else {
             throw UIRouteError(.failed, "invalid_history_reader_query")
         }
