@@ -6327,3 +6327,56 @@ extension NativeRoutingAcceptanceTests {
         // process relaunch, production, multiwindow or physical acceptance.
     }
 }
+
+extension NativeRoutingAcceptanceTests {
+    // Query the live History publication while its original card is visible.
+    // A previously visible Reader alone cannot satisfy this new-tab request.
+    @MainActor func runResumeHistoryReadingIntent(expectedPad: Bool) async throws {
+        let work = try launchCurrentCanonicalReader(expectedPad: expectedPad)
+        let oracle = try systemReaderOracleDocument()
+        let row = try XCTUnwrap(oracle.rows.first { $0.id == oracle.bootstrapRowID })
+        XCTAssertEqual(work, "book:\(row.bookId)")
+        let title = try XCTUnwrap(ProcessInfo.processInfo.environment["R27_EXPECTED_OTZARIA_BOOK_TITLE"])
+        let original = try actualReaderWorkspace().current()
+        let scene = try XCTUnwrap(actualReaderWorkspace().lastActiveSceneID)
+        let setup = UUID()
+        try openInExistingProcess(historyURL("otzaria", request: setup))
+        XCTAssertTrue(history.waitForExistence(timeout: 15))
+        try requireRootReceipt(setup, destination: "native.history")
+        let source = try requireOriginalQualifiedHistoryRecord(kind: "history", work: work,
+            line: row.lineIndex, title: title)
+        _ = try requireOriginalHistoryCard(source)
+
+        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let entries = try await system.entities["NativeHistoryReadingEntity"].entities(matching: title)
+        let windows = try await system.entities["NativeDestinationEntity"].entities(matching: "Library")
+        XCTAssertEqual(entries.count, 1)
+        XCTAssertEqual(windows.count, 1)
+        let entry = try XCTUnwrap(entries.first), window = try XCTUnwrap(windows.first)
+        let before = try actualNativeReceiptLines()
+        _ = try await system.intents["ResumeHistoryReadingIntent"]
+            .makeIntent(entry: entry, window: window, newTab: true).run()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
+        try requireSystemReaderSource(row)
+        try requireNewSystemIntentReceipt(destination: "native.reader", presentation: "newTab", before: before)
+        let saved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let current = try? self.actualReaderWorkspace().current() else { return false }
+            return current.0.tabs.count == original.0.tabs.count + 1 && current.1 != original.1
+        }, object: nil)
+        let outcome = await XCTWaiter.fulfillment(of: [saved], timeout: 15)
+        XCTAssertEqual(outcome, .completed)
+        let workspace = try actualReaderWorkspace()
+        let current = try workspace.current()
+        XCTAssertEqual(workspace.lastActiveSceneID, scene)
+        XCTAssertEqual(current.0.id, original.0.id)
+        XCTAssertEqual(current.0.profileID, original.0.profileID)
+        XCTAssertEqual(try XCTUnwrap(current.0.tabs.first { $0.session.id == current.1 }).session.bookId, row.bookId)
+        for old in original.0.tabs {
+            let retained = try XCTUnwrap(current.0.tabs.first { $0.session.id == old.session.id })
+            XCTAssertEqual(retained.session.bookId, old.session.bookId)
+            XCTAssertEqual(retained.backend, old.backend)
+        }
+        try attachWorkspaceSnapshot("resume-history-original-reader")
+        capture("resume-history-original-reader")
+    }
+}

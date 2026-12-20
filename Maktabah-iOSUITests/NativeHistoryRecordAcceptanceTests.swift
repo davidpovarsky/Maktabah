@@ -44,3 +44,9 @@ extension NativeHistoryRecordPhoneAcceptanceTests {
         try await runOriginalFilteredHistoryRecordSystemIntent(expectedPad: false, favorite: true, fromBackground: true)
     }
 }
+
+extension NativeHistoryRecordAcceptanceTests {
+    @MainActor func testResumeHistoryReadingOpensSavedPositionInNewOriginalReaderTab() async throws {
+        try await runResumeHistoryReadingIntent(expectedPad: true)
+    }
+}
