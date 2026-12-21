@@ -16,9 +16,23 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
 
     private let editionArchive: SefariaEditionArchive?
     private let graph: SefariaEditionArchive.Relationships?
+    private struct WorkPoint: Codable, Sendable {
+        let sourceWork, sourceRef, targetWork, targetRef, kind, direction: String
+        let providerLine: Int
+        let providerRowSHA256: String
+    }
+
+    private struct WorkLinks: Codable, Sendable {
+        let schema, catalogSHA256, sourceSHA256, scope, proof: String
+        let rows: [WorkPoint]
+    }
+
+    private let workPoints: [WorkPoint]?
     var relationshipAttribution: String? { graph?.attribution }
 
-    private init(archive: SefariaEditionArchive? = nil, graph: SefariaEditionArchive.Relationships? = nil) {
+    private init(archive: SefariaEditionArchive? = nil, graph: SefariaEditionArchive.Relationships? = nil,
+                 workPoints: [WorkPoint]? = nil) {
+        self.workPoints = workPoints
         editionArchive = archive
         self.graph = graph
     }
@@ -55,6 +69,86 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
     }
 
     #if !os(Linux) || EDITION_SEARCH_CHECKS
+    struct WorkLinkAuthority: Sendable {
+        let ed25519PublicKey: Data
+        let scope, catalogSHA256, sourceSHA256, payloadSHA256: String
+        let signature: Data
+    }
+
+    /// A detached host admission authorizes only the pinned internal QA points. This
+    /// companion neither expands nor replaces the edition-specific span graph.
+    func withWorkLinks(root: URL, authority: WorkLinkAuthority?) throws -> SefariaEmbeddedTextAdapter {
+        guard let archive = editionArchive, archive.root.path == root.path, workPoints == nil
+        else { throw LibraryBackendError.invalidLocator }
+        let names = try FileManager.default.contentsOfDirectory(atPath: root.path)
+            .filter { $0.lowercased().hasPrefix("work-links") }
+        guard names == (authority == nil ? [] : ["work-links.json"])
+        else { throw LibraryBackendError.invalidLocator }
+        guard let authority else { return self }
+        guard authority.scope == "INTERNAL_ONLY", authority.catalogSHA256 == archive.catalogSHA256,
+              authority.sourceSHA256 == "abdac02c9fe25e9a4d7a77931337578b170f331204cc10cb2103769c01022169",
+              authority.ed25519PublicKey.count == 32, authority.signature.count == 64
+        else { throw LibraryBackendError.invalidLocator }
+        let payload = try SefariaEditionArchive.read(root, workLinks: true, limit: 8192, pin: authority.payloadSHA256)
+        let message = Data("maayanot.work-links.v1\0".utf8) + payload
+        #if os(Linux)
+        let valid = editionFixtureVerify(Array(authority.ed25519PublicKey), Array(authority.signature),
+                                         Array(message), message.count) == 1
+        #else
+        let key = try Curve25519.Signing.PublicKey(rawRepresentation: authority.ed25519PublicKey)
+        let valid = key.isValidSignature(authority.signature, for: message)
+        #endif
+        guard valid else { throw LibraryBackendError.invalidLocator }
+        let links = try SefariaEditionArchive.decode(WorkLinks.self, payload)
+        // This hash fixes all 20 directed tuples, including raw citation pairs,
+        // kind and provider CSV line numbers. Do not broaden on signer trust.
+        guard links.schema == "maayanot.work-links.v1", links.scope == authority.scope,
+              links.catalogSHA256 == archive.catalogSHA256, links.sourceSHA256 == authority.sourceSHA256,
+              links.proof == "qa:asana:1221680959570255:receipt:19e93abc877ac457c540193b61b6febbbcf0fdd28719b206047a737bfef83636",
+              links.rows.count == 20,
+              try SefariaEditionArchive.digest(SefariaEditionArchive.canonical(links.rows)) ==
+                "57dc3d63a95e1cfe549e89bda01107d4c5729ba3ff3de6245c1129d523eb9c29"
+        else { throw LibraryBackendError.invalidLocator }
+        let works = archive.workIDs
+        guard links.rows.allSatisfy({ works.contains($0.sourceWork) && works.contains($0.targetWork) })
+        else { throw LibraryBackendError.invalidLocator }
+        return .init(archive: archive, graph: graph, workPoints: links.rows)
+    }
+
+    private func matchingPoints(_ anchor: TextLocator) async throws -> [WorkPoint] {
+        guard let workPoints else { throw LibraryBackendError.capabilityUnavailable }
+        guard anchor.archiveSelection != nil, case .canonicalRef(let ref) = anchor.position
+        else { throw LibraryBackendError.invalidLocator }
+        _ = try await section(at: anchor)
+        return workPoints.filter {
+            $0.sourceWork.utf8.elementsEqual(anchor.workKey.utf8) && $0.sourceRef.utf8.elementsEqual(ref.utf8)
+        }
+    }
+
+    func workLinkTargets(from anchor: TextLocator) async throws -> [String] {
+        try await matchingPoints(anchor).map(\.targetWork)
+    }
+
+    /// Preserve the active source for back navigation. Rebind only inside the
+    /// explicitly chosen edition, never to the first edition or a child address.
+    func workLinks(from anchor: TextLocator, targetEditionID: String) async throws -> [LibraryStudyLink] {
+        let rows = try await matchingPoints(anchor)
+        guard let archive = editionArchive, !targetEditionID.isEmpty,
+              let entry = archive.start(for: targetEditionID)?.0 else { throw LibraryBackendError.invalidLocator }
+        let selected = rows.filter { $0.targetWork.utf8.elementsEqual(entry.workKey.utf8) }
+        guard !selected.isEmpty else { throw LibraryBackendError.invalidLocator }
+        return try selected.map { row in
+            let target = try archive.locator(from: entry, reference: row.targetRef, exactOnly: true)
+            let source = LibraryRelatedSource(locator: target, displayRef: row.targetRef, heRef: nil,
+                category: "Commentary", type: row.kind, collectiveTitle: target.archiveSelection?.source.title,
+                heCollectiveTitle: nil, primaryText: nil, translation: nil,
+                versionTitle: target.archiveSelection?.versionTitle, heVersionTitle: nil, license: nil,
+                anchorRefs: [row.sourceRef])
+            return LibraryStudyLink(id: "work-links.v1|\(row.providerLine)|\(anchor.persistenceKey)|\(target.persistenceKey)",
+                                    sourceLocators: [anchor], targetLocators: [target], source: source)
+        }
+    }
+
     /// External trust for a separately issued provider graph. The graph cannot
     /// admit a reader or replace the catalog already mounted by the host.
     struct GraphAuthority: Sendable {
@@ -91,7 +185,7 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
         let graph = try indexed
             ? archive.indexedGraph(pin: authority.graphSHA256, source: authority.sourceSHA256)
             : archive.resolveGraph(bytes, source: authority.sourceSHA256)
-        return .init(archive: archive, graph: graph)
+        return .init(archive: archive, graph: graph, workPoints: workPoints)
     }
     #endif
     #endif
@@ -442,11 +536,11 @@ private struct SefariaEditionArchive: Sendable {
         let firstRef: String
         let categories: [String]
     }
-    private let root: URL
+    fileprivate let root: URL
     private let editions: [String: Edition]
     let catalogSHA256: String
 
-    private static func digest(_ bytes: Data) -> String {
+    fileprivate static func digest(_ bytes: Data) -> String {
         #if os(Linux)
         var hash = [UInt8](repeating: 0, count: 32)
         _ = bytes.withUnsafeBytes { SHA256($0.bindMemory(to: UInt8.self).baseAddress, bytes.count, &hash) }
@@ -456,13 +550,13 @@ private struct SefariaEditionArchive: Sendable {
         return hash.map { String(format: "%02x", $0) }.joined()
     }
 
-    private static func canonical<T: Encodable>(_ value: T) throws -> Data {
+    fileprivate static func canonical<T: Encodable>(_ value: T) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(value)
     }
 
-    private static func decode<T: Codable>(_ type: T.Type, _ data: Data) throws -> T {
+    fileprivate static func decode<T: Codable>(_ type: T.Type, _ data: Data) throws -> T {
         let value = try JSONDecoder().decode(type, from: data)
         guard try canonical(value) == data else { throw invalid }
         return value
@@ -473,7 +567,8 @@ private struct SefariaEditionArchive: Sendable {
             value.utf8.allSatisfy { $0 >= 32 && $0 != 127 }
     }
 
-    private static func read(_ root: URL, book: String? = nil, graph: Bool = false, limit: Int, pin: String) throws -> Data {
+    fileprivate static func read(_ root: URL, book: String? = nil, graph: Bool = false, workLinks: Bool = false,
+                                 limit: Int, pin: String) throws -> Data {
         guard root.isFileURL, (root.host ?? "").isEmpty,
               root.path == root.standardizedFileURL.resolvingSymlinksInPath().path else { throw invalid }
         let directory = open(root.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
@@ -486,7 +581,7 @@ private struct SefariaEditionArchive: Sendable {
             defer { close(library) }
             fd = openat(library, book, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
         } else {
-            let name = graph ? "relationships.json" : "catalog.json"
+            let name = workLinks ? "work-links.json" : (graph ? "relationships.json" : "catalog.json")
             fd = openat(directory, name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
         }
         guard fd >= 0 else { throw invalid }
@@ -1116,7 +1211,7 @@ private extension SefariaEditionArchive {
 
     /// A catalog entry identifies an edition, but its ordinal refers to the first row.
     /// Rebind by byte-exact reference in the authenticated ZIP before opening a new row.
-    func locator(from entry: TextLocator, reference: String) throws -> TextLocator {
+    func locator(from entry: TextLocator, reference: String, exactOnly: Bool = false) throws -> TextLocator {
         guard entry.backend == .sefariaEmbedded, let selection = entry.archiveSelection,
               !reference.isEmpty, let item = editions[selection.source.editionID],
               selection.source.catalogSHA256 == catalogSHA256,
@@ -1133,6 +1228,7 @@ private extension SefariaEditionArchive {
         let (_, rows) = try Self.contents(root, item.filename, item.book)
         // A chapter or daf may name the parent of a series of numbered segments.
         let exact = rows.firstIndex { $0.ref.utf8.elementsEqual(reference.utf8) }
+        if exactOnly && exact == nil { throw LibraryBackendError.invalidLocator }
         let prefix = (reference + ":").utf8
         guard let offset = exact ?? rows.firstIndex(where: { $0.ref.utf8.starts(with: prefix) }) else {
             throw LibraryBackendError.invalidLocator
@@ -1146,15 +1242,19 @@ private extension SefariaEditionArchive {
 
     /// Reuse the initial verified read. Refreshing a catalog never scans the ZIPs again.
     var starts: [(TextLocator, [String])] {
-        editions.keys.sorted().compactMap { key in
-            guard let item = editions[key] else { return nil }
-            let source = LibrarySearchHit.ArchiveSource(catalogSHA256: catalogSHA256, editionID: key,
-                segmentsSHA256: item.book.segmentsSHA256, revision: item.revision, title: item.book.title, ordinal: 0)
-            let locator = TextLocator(backend: .sefariaEmbedded, workKey: item.book.workId,
-                position: .canonicalRef(item.firstRef), archiveSelection: .init(source: source,
-                    versionTitle: item.version.versionTitle, language: item.version.language))
-            return (locator, item.categories)
-        }
+        editions.keys.sorted().compactMap { start(for: $0) }
+    }
+
+    var workIDs: Set<String> { Set(editions.values.map { $0.book.workId }) }
+
+    func start(for key: String) -> (TextLocator, [String])? {
+        guard let item = editions[key], item.book.editionId.utf8.elementsEqual(key.utf8) else { return nil }
+        let source = LibrarySearchHit.ArchiveSource(catalogSHA256: catalogSHA256, editionID: key,
+            segmentsSHA256: item.book.segmentsSHA256, revision: item.revision, title: item.book.title, ordinal: 0)
+        let locator = TextLocator(backend: .sefariaEmbedded, workKey: item.book.workId,
+            position: .canonicalRef(item.firstRef), archiveSelection: .init(source: source,
+                versionTitle: item.version.versionTitle, language: item.version.language))
+        return (locator, item.categories)
     }
 
     func literal(_ request: LibrarySearchRequest, mode: SefariaOfflineMatchMode) throws -> LibrarySearchPage {
