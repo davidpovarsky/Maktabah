@@ -24,6 +24,7 @@ CREATE INDEX edges_b ON edges(b,rb);
 CREATE TABLE resolution(work TEXT,ref TEXT,edition TEXT REFERENCES editions,
                         status TEXT, point INTEGER REFERENCES endpoint,
                         PRIMARY KEY(work,ref,edition));
+CREATE INDEX by_edition ON resolution(edition,ref);
 CREATE UNIQUE INDEX reverse_point ON resolution(point);
 CREATE VIRTUAL TABLE refs USING fts5(ref);
 """
@@ -95,7 +96,7 @@ def resolve(db, work, edition, ref):
         db.execute("INSERT INTO refs(rowid,ref) VALUES(?,?)", (point, ref))
 
 
-def build(root, receipt, output):
+def build(root, receipt, output, review=None):
     catalog, base = generation(root)
     proof = pinned(receipt, RECEIPT)
     check(proof["scope"] == base["scope"] and proof["catalogSHA256"] == CATALOG
@@ -104,9 +105,17 @@ def build(root, receipt, output):
         stage = Path(tmp) / "index.sqlite"
         with closing(sqlite3.connect(stage)) as db, db:
             db.executescript("PRAGMA foreign_keys=ON;" + SCHEMA)
+            if review is not None:
+                import review_topics
+                db.executescript(review_topics.DDL)
             metadata = dict(schema="internal-ref-overlay-v1", scope=base["scope"],
                             catalogSHA256=CATALOG, baseSHA256=BASE, receiptSHA256=RECEIPT,
                             attribution=base["attribution"], sourceSHA256=base["sourceSHA256"])
+            if review is not None:
+                metadata.update(review_topics.verified_search(review.resolve().parents[1]))
+                metadata.update(scope="internal-review-only", schema="internal-topic-review-v1",
+                                resourcesSHA256=review_topics.RESOURCES,
+                                topicRights="Sefaria, license unverified, no redistribution")
             db.executemany("INSERT INTO meta VALUES(?,?)", metadata.items())
             wanted = {}
             for row in proof["cases"]:
@@ -116,6 +125,8 @@ def build(root, receipt, output):
                 db.execute("INSERT INTO edges VALUES(?,?,?,?,?,?)",
                            tuple(row[k] for k in ("sourceWork", "sourceRef", "targetWork",
                                                   "targetRef", "kind", "providerRowSHA256")))
+            if review is not None:
+                review_topics.import_topics(db, review, catalog, wanted)
             for name, book in catalog["books"].items():
                 if book["workId"] in wanted:
                     index_book(db, root / "Library" / name, book, wanted[book["workId"]])
