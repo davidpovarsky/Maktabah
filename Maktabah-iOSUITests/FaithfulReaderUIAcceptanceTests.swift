@@ -5294,7 +5294,8 @@ extension FaithfulProductionReleaseTests {
                     try fullV32Require(group.isHittable, "Expand only the real original visible commentary group")
                     // Native disclosure action, not a model/cache mutation.
                     tap(group)
-                    let rows = panel.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "torah-inspector-source-"))
+                    // An open commentator shows its entries' text, not buttons.
+                    let rows = panel.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "torah-inspector-source-"))
                     try fullV32Require(rows.firstMatch.waitForExistence(timeout: 15),
                                        "The original disclosure must actually produce native source rows")
                 }
