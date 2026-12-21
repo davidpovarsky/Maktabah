@@ -5,6 +5,27 @@ import UIKit
 import AppKit
 #endif
 
+/// How the words a search found are marked inside a result, in every engine.
+public enum SearchMatchStyle {
+    /// Set on found words by the formatter below.
+    static let marker = NSAttributedString.Key("MaktabahSearchHighlight")
+
+    #if canImport(UIKit)
+    /// The mark of the original archives' snippets. A system colour, because
+    /// saved results archive it.
+    static var attributes: [NSAttributedString.Key: Any] {
+        [.backgroundColor: UIColor.systemYellow.withAlphaComponent(0.4)]
+    }
+
+    /// The app's own search mark, softer on the light card.
+    static let background = UIColor { traits in
+        let color = UIColor(named: "HighlightText") ?? .systemYellow
+        return color.resolvedColor(with: traits)
+            .withAlphaComponent(traits.userInterfaceStyle == .dark ? 1 : 0.45)
+    }
+    #endif
+}
+
 public enum MaktabahSearchSnippetFormatter {
     public static func formatSnippet(_ html: String) -> (attributedString: NSAttributedString, highlightTerms: [String]) {
         var highlightTerms: [String] = []
@@ -78,7 +99,7 @@ public enum MaktabahSearchSnippetFormatter {
     public static func attributes(isBold: Bool, isItalic: Bool) -> [NSAttributedString.Key: Any] {
         var attrs: [NSAttributedString.Key: Any] = [:]
         if isBold || isItalic {
-            attrs[NSAttributedString.Key("MaktabahSearchHighlight")] = true
+            attrs[SearchMatchStyle.marker] = true
         }
         if isBold {
             attrs[NSAttributedString.Key("NSBold")] = true
@@ -87,7 +108,7 @@ public enum MaktabahSearchSnippetFormatter {
             attrs[NSAttributedString.Key("NSItalic")] = true
         }
         #if canImport(UIKit)
-        if isBold || isItalic { attrs[.foregroundColor] = UIColor.systemRed }
+        if isBold || isItalic { attrs.merge(SearchMatchStyle.attributes) { _, new in new } }
         var traits: UIFontDescriptor.SymbolicTraits = []
         if isBold { traits.insert(.traitBold) }
         if isItalic { traits.insert(.traitItalic) }

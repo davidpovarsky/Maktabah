@@ -787,7 +787,7 @@ final class OtzariaTantivySearchRepository: @unchecked Sendable {
             NSAttributedString.Key("NSBold"): true
         ]
         #if canImport(UIKit)
-        attrs[.foregroundColor] = UIColor.systemRed
+        attrs.merge(SearchMatchStyle.attributes) { _, new in new }
         attrs[.font] = UIFont.boldSystemFont(ofSize: 17)
         #endif
         return attrs

@@ -256,11 +256,19 @@ enum MaktabahBackendAdapter {
             page = 0
             part = 0
         } else {
-            bookTitle = LibraryPresentationPolicy.prefersHebrew()
+            // The hit has no printed page; its reference is the book, then the place.
+            let reference = LibraryPresentationPolicy.prefersHebrew()
                 ? (hit.heRef ?? hit.displayRef)
                 : hit.displayRef
-            page = 1
-            part = 1
+            bookTitle = reference
+            if let title = LegacyIdentityRegistry.shared.title(for: workLocator)
+                ?? resolveBook(for: workLocator, in: LibraryCatalogStore.shared)?.book,
+               !title.isEmpty, reference.hasPrefix(title) {
+                let place = reference.dropFirst(title.count)
+                    .trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: ",")))
+                bookTitle = title
+                locationDisplayText = place.isEmpty ? nil : place
+            }
         }
 
         let (formattedSnippet, highlightTerms) = MaktabahSearchSnippetFormatter.formatSnippet(hit.snippet)

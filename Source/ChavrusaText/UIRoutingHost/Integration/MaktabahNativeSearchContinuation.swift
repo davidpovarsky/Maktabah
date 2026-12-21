@@ -364,7 +364,8 @@ enum MaktabahSearchContinuationListAdapter {
     }
     static func host(source: MaktabahNativeSearchContinuationSource, results: [SearchResultItem],
                      groups: [SearchResultGroup], selected: Binding<[String: Int]>,
-                     expanded: Binding<Set<String>>, proxy: ScrollViewProxy) -> MaktabahSearchContinuationListHost {
+                     expanded: Binding<Set<String>>, unfold: @escaping (String) -> Void,
+                     proxy: ScrollViewProxy) -> MaktabahSearchContinuationListHost {
         let coordinates = groups.flatMap { group in
             group.versions.enumerated().compactMap { index, item -> Coordinate? in
                 guard let identity = try? MaktabahSearchContinuationIdentity.bytes(item) else { return nil }
@@ -383,6 +384,9 @@ enum MaktabahSearchContinuationListAdapter {
                 selected.wrappedValue[match.group] = match.index
                 source.originalPresentationWillChange()
                 expanded.wrappedValue.insert(match.group)
+                // A place hidden behind "more places" is shown before scrolling to it.
+                source.originalPresentationWillChange()
+                unfold(match.group)
                 proxy.scrollTo(match.group, anchor: .center)
                 return match.group
             }, readSelection: { identity in

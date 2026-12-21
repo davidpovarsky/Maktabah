@@ -430,8 +430,22 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         let stableID = String(row.identifier.dropFirst("search-result-preview-toggle-".count))
         row.tap()
         try require("search-result-expanded-preview-" + stableID)
+        XCTAssertFalse(app.textViews["reader-text"].exists, "The arrow only expands; it never opens the book")
         try require("search-result-open-" + stableID).tap()
         assertReaderHasText() // Existing real native TextKit/pixel/title oracle.
+        XCTAssertEqual(try require("reader-current-locator").label, expected)
+    }
+
+    @MainActor
+    func testOriginalResultTextOpensExpectedNativeLocatorAtOnce() throws {
+        let expected = try XCTUnwrap(environment["GLOBAL_SEARCH_EXPECTED_LOCATOR"],
+                                    "Runner must independently derive the first canonical result locator")
+        try launchSearch()
+        try submit(fixtureQuery())
+        let stableID = String(try firstOriginalRow().identifier.dropFirst("search-result-preview-toggle-".count))
+        try require("search-result-row-" + stableID).tap()
+        XCTAssertFalse(element("search-result-expanded-preview-" + stableID).exists, "Tapping the text does not expand")
+        assertReaderHasText()
         XCTAssertEqual(try require("reader-current-locator").label, expected)
     }
 
@@ -2200,8 +2214,25 @@ struct OriginalSearchContextUI {
 
     func expand(_ id: String) throws {
         let toggle = try reach("search-result-preview-toggle-" + id)
-        if toggle.value as? String != "Expanded" { toggle.tap() }
+        if !Self.isExpanded(toggle) { toggle.tap() }
         try require("search-result-expanded-preview-" + id)
+    }
+
+    /// The arrow states its value in the app's language.
+    static func isExpanded(_ toggle: XCUIElement) -> Bool {
+        ["Expanded", "מורחב"].contains(toggle.value as? String ?? "")
+    }
+
+    /// Editions are chosen in the open part of a result.
+    func expandRow(ofGroup locator: String) throws {
+        let menu = control("search-result-versions-" + locator)
+        if menu.exists { return }
+        let toggle = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@",
+                                                      "search-result-preview-toggle-" + locator + "|")).firstMatch
+        for _ in 0..<40 where !(toggle.exists && toggle.isHittable) { try require("global-search-results").swipeUp() }
+        try requireSearchDataFixture(toggle.exists && toggle.isHittable, "The result row must be reachable")
+        if !Self.isExpanded(toggle) { toggle.tap() }
+        try requireSearchDataFixture(menu.waitForExistence(timeout: 45), "An open result must offer its editions")
     }
 
     func originalPreviewScroll(_ id: String) throws -> XCUIElement {
@@ -2450,6 +2481,7 @@ final class SefariaFullSearchContextAcceptanceTests: MaktabahUITestBase {
     @MainActor
     private func appendSecondPage(_ source: SefariaContextSourceReceipt) throws {
         let group = "search-result-versions-sefaria|Psalms|ref:Psalms 35:17"
+        try ui.expandRow(ofGroup: "sefaria|Psalms|ref:Psalms 35:17")
         let menu = try ui.reach(group)
         XCTAssertEqual(menu.value as? String, "2", "Only the first two real editions belong to page one")
         menu.tap()
@@ -2465,6 +2497,7 @@ final class SefariaFullSearchContextAcceptanceTests: MaktabahUITestBase {
             (try? self.ui.loadedCount(filtered: true)) == 200
         }
         try ui.closeResultFilter()
+        try ui.expandRow(ofGroup: "sefaria|Psalms|ref:Psalms 35:17")
         let updated = try ui.reach(group)
         XCTAssertEqual(updated.value as? String, "3")
         XCTAssertEqual(app.buttons.matching(identifier: group).count, 1,
@@ -2492,7 +2525,7 @@ final class SefariaFullSearchContextAcceptanceTests: MaktabahUITestBase {
             try ui.require("search-result-version-" + section.stableID).tap()
             activeID = section.stableID
             try ui.require("search-result-expanded-preview-" + section.stableID)
-            XCTAssertEqual(ui.control("search-result-preview-toggle-" + section.stableID).value as? String, "Expanded")
+            XCTAssertTrue(OriginalSearchContextUI.isExpanded(ui.control("search-result-preview-toggle-" + section.stableID)))
             try ui.assertCompleteContext(id: section.stableID, segments: section.segments, mode: "translation")
         }
         XCTAssertEqual(try ui.loadedCount(), 200)
@@ -3691,7 +3724,7 @@ extension SefariaFullSearchContextAcceptanceTests {
         menu.tap()
         try ui.require("search-result-version-" + section.stableID).tap()
         try ui.require("search-result-expanded-preview-" + section.stableID)
-        XCTAssertEqual(ui.control("search-result-preview-toggle-" + section.stableID).value as? String, "Expanded")
+        XCTAssertTrue(OriginalSearchContextUI.isExpanded(ui.control("search-result-preview-toggle-" + section.stableID)))
     }
 
     @MainActor

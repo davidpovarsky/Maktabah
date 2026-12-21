@@ -102,8 +102,9 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
         if openButton.waitForExistence(timeout: 5.0) && openButton.isHittable {
             openButton.tap()
         } else {
-            // Or tap preview toggle again / context menu open
-            previewToggle.press(forDuration: 1.0)
+            // Or the context menu of the row's place line
+            app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'search-result-row-'"))
+                .firstMatch.press(forDuration: 1.0)
             let contextOpen = app.buttons.matching(
                 NSPredicate(format: "label CONTAINS[c] 'Open' OR label CONTAINS[c] 'פתח'")
             ).firstMatch

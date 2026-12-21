@@ -971,7 +971,7 @@ final class UnifiedSearchSessionController {
                 var attrs: [NSAttributedString.Key: Any] = [:]
                 #if canImport(UIKit)
                 if segment.highlighted {
-                    attrs[.foregroundColor] = UIColor.systemRed
+                    attrs.merge(SearchMatchStyle.attributes) { _, new in new }
                     attrs[.font] = UIFont.boldSystemFont(ofSize: 17)
                 }
                 #endif
