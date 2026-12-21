@@ -303,13 +303,15 @@ extension View {
 
     func toolbarGeneral(showSettings: Binding<Bool>) -> some View {
         toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { showSettings.wrappedValue = true } label: {
-                    Image(systemName: "gear")
+            if !MaktabahApp.isIpad {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showSettings.wrappedValue = true } label: {
+                        Image(systemName: "gear")
+                    }
+                    .accessibilityIdentifier("main-settings-button")
+                    .accessibilityLabel(String(localized: "Settings"))
+                    .help(String(localized: "Settings"))
                 }
-                .accessibilityIdentifier("main-settings-button")
-                .accessibilityLabel(String(localized: "Settings"))
-                .help(String(localized: "Settings"))
             }
 
             CustomToolbarSpacer(placement: .topBarLeading)

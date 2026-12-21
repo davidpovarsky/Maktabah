@@ -44,7 +44,6 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
         appDisplayName: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"), deviceDisplayName: UIDevice.current.name)
     func body(content: Content) -> some View {
         let scene = owner?.bridgeScene ?? unavailableBridge
-        let dismissedSessionID = owner?.presentation?.id
         return content
             .environment(\.otzariaHanlinChatOwner, owner)
             .environment(\.otzariaHanlinBridgeScene, scene)
@@ -63,14 +62,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
                                            deployment: deployment.map(ObjectIdentifier.init))) {
                 await owner?.configureExternalDeployment(deployment)
             }
-            .sheet(isPresented: Binding(
-                get: { owner?.isModalPresented == true && owner?.presentation?.id == dismissedSessionID },
-                set: { [dismissedSessionID] in owner?.presentationBindingChanged($0, sessionID: dismissedSessionID) }),
-                onDismiss: { [dismissedSessionID] in owner?.didDismiss(sessionID: dismissedSessionID) }) {
-                    if let owner, let session = owner.presentation {
-                        OtzariaHanlinChatView(session: session, owner: owner)
-                    }
-                }
+            .modifier(MaayanotHanlinPresentationOverlay(owner: owner))
     }
 }
 

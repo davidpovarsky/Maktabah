@@ -1331,6 +1331,9 @@
 		9FC1E4DC41DC2B4B1F7EF5CC /* ReaderNavigationDisplayPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936F8938E4E38CF6FBE52F2D /* ReaderNavigationDisplayPolicy.swift */; };
 		9F48806573E5763B8F00A49F /* ChavrusaReaderHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D9DAF56C9B7C6FABF7770A /* ChavrusaReaderHost.swift */; };
 		54C89333E0A00A80869ADEB1 /* ReaderSidebarPageCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77905F3E4D45774DC0C1B55F /* ReaderSidebarPageCoordinator.swift */; };
+		AA1130500000000000000005 /* MaayanotHanlinLauncherHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1130500000000000000006 /* MaayanotHanlinLauncherHost.swift */; };
+		AA1130500000000000000003 /* MaayanotSidebarAdaptableTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1130500000000000000004 /* MaayanotSidebarAdaptableTabs.swift */; };
+		AA1130500000000000000001 /* MaayanotRootTabBarVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1130500000000000000002 /* MaayanotRootTabBarVisibility.swift */; };
 		A42DDBE8569676110112B7FE /* ReaderSidebarPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7CD2E3E306E8AA1C0DA7F9C /* ReaderSidebarPager.swift */; };
 		9188F501FA26158F8E9E93DE /* StudyWorkspaceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0551A9F2C4FEF69B0442D1 /* StudyWorkspaceModels.swift */; };
 		80083054F71F56EACF16965B /* StudyWorkspaceNavigationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6930BB1B38DAAAEDD6116B80 /* StudyWorkspaceNavigationAdapter.swift */; };
@@ -1417,6 +1420,7 @@
 		8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */ = {isa = PBXBuildFile; productRef = 452F1A0D287FDA71D7EABF83 /* HanlinChatCore */; };
 		8B6A0DAD2220E9C23724DF4B /* HanlinScriptUI in Frameworks */ = {isa = PBXBuildFile; productRef = C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */; };
 		2685A10D7F57D43CC7ADB0F0 /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 61E07D48951CEA128AC5733B /* HanlinChatUI */; };
+		AA1130500000000000000010 /* HanlinChatPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = AA1130500000000000000011 /* HanlinChatPresentation */; };
 		E8AF13DBAAB27A9D851D1C51 /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */; };
 		FE6A59AF7AC18FAB419866BB /* HanlinRichUI in Frameworks */ = {isa = PBXBuildFile; productRef = D8320A0FB8BA35EB57884C8B /* HanlinRichUI */; };
 		E87B9F1B268D74CCA1A03D7E /* TorahAnnotationEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C779026CC573B19C11E67E9 /* TorahAnnotationEnvelope.swift */; };
@@ -6233,6 +6237,9 @@
 		936F8938E4E38CF6FBE52F2D /* ReaderNavigationDisplayPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Navigation/ReaderNavigationDisplayPolicy.swift"; sourceTree = "<group>"; };
 		65D9DAF56C9B7C6FABF7770A /* ChavrusaReaderHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReaderHost/ChavrusaReaderHost.swift"; sourceTree = "<group>"; };
 		77905F3E4D45774DC0C1B55F /* ReaderSidebarPageCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReaderHost/ReaderSidebarPageCoordinator.swift"; sourceTree = "<group>"; };
+		AA1130500000000000000006 /* MaayanotHanlinLauncherHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/MaayanotHanlinLauncherHost.swift"; sourceTree = "<group>"; };
+		AA1130500000000000000004 /* MaayanotSidebarAdaptableTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Navigation/MaayanotSidebarAdaptableTabs.swift"; sourceTree = "<group>"; };
+		AA1130500000000000000002 /* MaayanotRootTabBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Navigation/MaayanotRootTabBarVisibility.swift"; sourceTree = "<group>"; };
 		E7CD2E3E306E8AA1C0DA7F9C /* ReaderSidebarPager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReaderHost/ReaderSidebarPager.swift"; sourceTree = "<group>"; };
 		4C0551A9F2C4FEF69B0442D1 /* StudyWorkspaceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyWorkspace/StudyWorkspaceModels.swift"; sourceTree = "<group>"; };
 		6930BB1B38DAAAEDD6116B80 /* StudyWorkspaceNavigationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyWorkspace/StudyWorkspaceNavigationAdapter.swift"; sourceTree = "<group>"; };
@@ -8060,6 +8067,7 @@
 				8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */,
 				8B6A0DAD2220E9C23724DF4B /* HanlinScriptUI in Frameworks */,
 				2685A10D7F57D43CC7ADB0F0 /* HanlinChatUI in Frameworks */,
+				AA1130500000000000000010 /* HanlinChatPresentation in Frameworks */,
 				E8AF13DBAAB27A9D851D1C51 /* HanlinPresentationKit in Frameworks */,
 				FE6A59AF7AC18FAB419866BB /* HanlinRichUI in Frameworks */,
 				FBB04E8421920F230B29069D /* HanlinPlatformContracts in Frameworks */,
@@ -8284,6 +8292,9 @@
 				4C0551A9F2C4FEF69B0442D1 /* StudyWorkspaceModels.swift */,
 				E7CD2E3E306E8AA1C0DA7F9C /* ReaderSidebarPager.swift */,
 				77905F3E4D45774DC0C1B55F /* ReaderSidebarPageCoordinator.swift */,
+				AA1130500000000000000006 /* MaayanotHanlinLauncherHost.swift */,
+				AA1130500000000000000004 /* MaayanotSidebarAdaptableTabs.swift */,
+				AA1130500000000000000002 /* MaayanotRootTabBarVisibility.swift */,
 				E81108000000000000000001 /* ReaderNavigationChromeState.swift */,
 				E81108000000000000000005 /* CompactStudyWorkspaceHostModifier.swift */,
 				E81109000000000000000001 /* ReaderOverviewPresentation.swift */,
@@ -10350,6 +10361,7 @@
 				452F1A0D287FDA71D7EABF83 /* HanlinChatCore */,
 				C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */,
 				61E07D48951CEA128AC5733B /* HanlinChatUI */,
+				AA1130500000000000000011 /* HanlinChatPresentation */,
 				B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */,
 				D8320A0FB8BA35EB57884C8B /* HanlinRichUI */,
 				AB1C35328B7CAAA7507D9019 /* HanlinPlatformContracts */,
@@ -11905,6 +11917,9 @@
 				AD59215416546C4D4F912C89 /* ChavrusaReaderWorkspaceLayout.swift in Sources */,
 				81A016942A00CF70CFAA6A68 /* ReaderViewportAcceptanceObserver.swift in Sources */,
 				54C89333E0A00A80869ADEB1 /* ReaderSidebarPageCoordinator.swift in Sources */,
+				AA1130500000000000000005 /* MaayanotHanlinLauncherHost.swift in Sources */,
+				AA1130500000000000000003 /* MaayanotSidebarAdaptableTabs.swift in Sources */,
+				AA1130500000000000000001 /* MaayanotRootTabBarVisibility.swift in Sources */,
 				A42DDBE8569676110112B7FE /* ReaderSidebarPager.swift in Sources */,
 				9188F501FA26158F8E9E93DE /* StudyWorkspaceModels.swift in Sources */,
 				80083054F71F56EACF16965B /* StudyWorkspaceNavigationAdapter.swift in Sources */,
@@ -14845,6 +14860,7 @@
 		452F1A0D287FDA71D7EABF83 /* HanlinChatCore */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatCore; };
 		C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinScriptUI; };
 		61E07D48951CEA128AC5733B /* HanlinChatUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatUI; };
+		AA1130500000000000000011 /* HanlinChatPresentation */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatPresentation; };
 		B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinPresentationKit; };
 		D8320A0FB8BA35EB57884C8B /* HanlinRichUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinRichUI; };
 		679D5ACF7130DDA41BE13DF2 /* MaktabahBackgroundCore */ = {

@@ -29,8 +29,9 @@ struct MaktabahApp: App {
 
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
     @State private var userDataPreparationError: String?
+    @State private var showingUserDataErrorAlert = false
     @State private var awaitingForeground = true
-    @State private var readingWithoutUserData = false
+    @State private var libraryPrepared = false
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
@@ -91,7 +92,12 @@ struct MaktabahApp: App {
         if MaktabahUserDataEnvironment.isSuspended {
             do { try MaktabahUserDataBootstrap.prepareMainApp() }
             catch {
+                if !libraryPrepared {
+                    prepareLibrary()
+                    libraryPrepared = true
+                }
                 userDataPreparationError = error.localizedDescription
+                showingUserDataErrorAlert = true
                 return
             }
         }
@@ -107,62 +113,61 @@ struct MaktabahApp: App {
         guard scenePhase == .active else { return }
         do {
             try MaktabahUserDataBootstrap.prepareMainApp()
-            finishApplicationSetup(libraryPrepared: readingWithoutUserData)
+            finishApplicationSetup(libraryPrepared: libraryPrepared)
+            libraryPrepared = true
             userDataPreparationError = nil
-            readingWithoutUserData = false
+            showingUserDataErrorAlert = false
         } catch {
-            userDataPreparationError = error.localizedDescription
-        }
-    }
-
-    private func openLibrary() {
-        guard userDataPreparationError != nil, !readingWithoutUserData else { return }
-        prepareLibrary()
-        readingWithoutUserData = true
-    }
-
-    @ViewBuilder
-    private func recovery(_ message: String) -> some View {
-        if readingWithoutUserData {
-            // Keep the existing bootstrap, library and reader, but never mount a
-            // restored notes editor, external route or sync while its store is suspended.
-            // Keep recovery actions out of the iPad system tab bar and window
-            // controls. Reserve a separate row, including in narrow windows.
-            VStack(spacing: 0) {
-                iOSBootstrapView(libraryOnly: true)
-                    .environmentObject(otzariaApp)
-                    .environmentObject(otzariaNavigation)
-                    .environmentObject(zayitSearchSession)
-                    .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
-                NotesRecoveryBar(message: message, retry: retryUserDataPreparation)
+            if !libraryPrepared {
+                prepareLibrary()
+                libraryPrepared = true
             }
-        } else {
-            MaktabahUserDataPreparationView(message: message, retry: retryUserDataPreparation,
-                                            openLibrary: openLibrary)
+            userDataPreparationError = error.localizedDescription
+            showingUserDataErrorAlert = true
         }
     }
 
     private func setupGlobalAppearances() {
-        // -- Navigation Bar --
+        let translucentTintBg: UIColor? = useDefaultTheme
+            ? nil
+            : UIColor.appSecondaryBackground.withAlphaComponent(0.8)
+
         if #unavailable(iOS 26) {
-            let appearance = UINavigationBarAppearance()
-            appearance.configureWithDefaultBackground()
-            if !useDefaultTheme {
-                appearance.backgroundColor = .appSecondaryBackground
+            // -- Navigation Bar --
+            let navAppearance = UINavigationBarAppearance()
+            navAppearance.configureWithDefaultBackground()
+            if let translucentTintBg {
+                navAppearance.backgroundColor = translucentTintBg
             }
+            UINavigationBar.appearance().standardAppearance = navAppearance
+            UINavigationBar.appearance().compactAppearance = navAppearance
 
-            UINavigationBar.appearance().standardAppearance = appearance
-            UINavigationBar.appearance().compactAppearance = appearance
-        }
-        UINavigationBar.appearance().tintColor = useDefaultTheme ? nil : UIColor.iosTint
+            // -- Bottom Toolbar (.bottomBar / UIToolbar) --
+            let toolbarAppearance = UIToolbarAppearance()
+            toolbarAppearance.configureWithDefaultBackground()
+            if let translucentTintBg {
+                toolbarAppearance.backgroundColor = translucentTintBg
+            }
+            let toolbarEdgeAppearance = UIToolbarAppearance()
+            toolbarEdgeAppearance.configureWithTransparentBackground()
 
-        // -- Tab Bar --
-        let barAppearance = UITabBarAppearance()
-        barAppearance.configureWithDefaultBackground()
-        if !useDefaultTheme {
-            barAppearance.backgroundColor = .appSecondaryBackground
+            UIToolbar.appearance().standardAppearance = toolbarAppearance
+            UIToolbar.appearance().compactAppearance = toolbarAppearance
+            UIToolbar.appearance().scrollEdgeAppearance = toolbarEdgeAppearance
+            UIToolbar.appearance().compactScrollEdgeAppearance = toolbarEdgeAppearance
+
+            // -- Tab Bar --
+            let barAppearance = UITabBarAppearance()
+            barAppearance.configureWithDefaultBackground()
+            if let translucentTintBg {
+                barAppearance.backgroundColor = translucentTintBg
+            }
+            UITabBar.appearance().standardAppearance = barAppearance
         }
-        UITabBar.appearance().standardAppearance = barAppearance
+
+        let tint: UIColor? = useDefaultTheme ? nil : UIColor.iosTint
+        UINavigationBar.appearance().tintColor = tint
+        UIToolbar.appearance().tintColor = tint
     }
 
     var body: some Scene {
@@ -184,8 +189,6 @@ struct MaktabahApp: App {
                     }
             } else if awaitingForeground {
                 ProgressView()
-            } else if let userDataPreparationError {
-                recovery(userDataPreparationError)
             } else {
                 iOSBootstrapView()
                     .environmentObject(otzariaApp)
@@ -208,6 +211,17 @@ struct MaktabahApp: App {
                                 }
                             }
                         }
+                    }
+                    .alert(
+                        String(localized: "Notes unavailable", table: "SystemIntegration"),
+                        isPresented: $showingUserDataErrorAlert
+                    ) {
+                        Button(String(localized: "Try Again", table: "SystemIntegration")) {
+                            retryUserDataPreparation()
+                        }
+                        Button(String(localized: "OK"), role: .cancel) {}
+                    } message: {
+                        Text(userDataPreparationError ?? "")
                     }
             }
         }
@@ -232,8 +246,6 @@ struct MaktabahApp: App {
         WindowGroup(id: AnnotationEditorDetachedWindow.sceneID, for: UUID.self) { $presentationID in
             if awaitingForeground {
                 ProgressView()
-            } else if let userDataPreparationError {
-                recovery(userDataPreparationError)
             } else {
                 AnnotationEditorDetachedWindow(presentationID: presentationID)
                     .environmentObject(otzariaApp)
@@ -275,36 +287,6 @@ private final class MaktabahStoreSuspension {
         let task = identifier
         identifier = .invalid
         UIApplication.shared.endBackgroundTask(task)
-    }
-}
-
-private struct NotesRecoveryBar: View {
-    let message: String
-    let retry: @MainActor () -> Void
-    @State private var showingDetails = false
-
-    var body: some View {
-        HStack {
-            Button { showingDetails = true } label: {
-                Label(String(localized: "Notes unavailable", table: "SystemIntegration"),
-                      systemImage: "exclamationmark.triangle")
-            }
-            .accessibilityIdentifier("user-data-status")
-            Spacer()
-            Button(String(localized: "Try Again", table: "SystemIntegration")) {
-                retry()
-                if MaktabahUserDataEnvironment.isSuspended { showingDetails = true }
-            }
-            .accessibilityIdentifier("user-data-retry-in-library")
-        }
-        .font(.callout)
-        .padding(.horizontal)
-        .frame(minHeight: 44)
-        .background(.bar)
-        .sheet(isPresented: $showingDetails) {
-            MaktabahUserDataPreparationView(message: message, retry: retry,
-                                            openLibrary: { showingDetails = false })
-        }
     }
 }
 

@@ -36,9 +36,17 @@ struct LibraryCommandPaletteAdapter: View {
             autofocus: true,
             isActive: isActive,
             drawsSurface: drawsSurface,
+            showsFooter: false,
+            showsEscapeBadge: false,
             queryBinding: Bindable(manager.libraryViewModel).searchQuery,
             displaySectionTitle: { title in
-                title == Self.booksSection ? String(localized: "Books", locale: locale) : title
+                if title == Self.booksSection {
+                    return String(localized: "Books", locale: locale)
+                }
+                if title.caseInsensitiveCompare("Recent") == .orderedSame {
+                    return StudyWorkspaceText(locale: locale)("Recent", "אחרונים")
+                }
+                return title
             },
             onDismiss: onDismiss
         )

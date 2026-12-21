@@ -137,7 +137,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
         }
         didSet { StudyWorkspaceNavigationAdapter.nativeMappingDidChange(self) }
     }
-    var showingTabsList: Bool = false {
+    var showingTabsList: Bool = false
+    var readerOpenRequestToken: Int = 0 {
         willSet { StudyWorkspaceNavigationAdapter.nativeGroupOverviewWillChange(self, to: newValue) }
         didSet { StudyWorkspaceNavigationAdapter.nativeGroupOverviewDidChange(self) }
     }
@@ -285,6 +286,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     func openBook(_ book: BooksData, options: OpenBookOptions = .init()) {
+        readerOpenRequestToken &+= 1
         Task {
             await openBookAsync(book, options: options)
         }

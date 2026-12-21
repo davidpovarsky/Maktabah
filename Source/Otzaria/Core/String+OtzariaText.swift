@@ -34,6 +34,18 @@ extension String {
             }
         }
 
+        if text.utf8.contains(0xE2) {
+            // Strip explicit Unicode bidi override/embedding controls (LRO/RLO/LRE/RLE/PDF/LRI/RLI/FSI/PDI)
+            // that reverse Hebrew characters in SwiftUI Text cards (e.g. Even HaEzel quotes).
+            let stripped = text.unicodeScalars.filter { scalar in
+                let v = scalar.value
+                return !(v >= 0x202A && v <= 0x202E) && !(v >= 0x2066 && v <= 0x2069)
+            }
+            if stripped.count != text.unicodeScalars.count {
+                text = String(String.UnicodeScalarView(stripped))
+            }
+        }
+
         if text.utf8.contains(0x0A) { // newline
             text = text.replacingOtzariaMatches(of: OtzariaPlainTextPatterns.repeatedNewlines, with: "\n\n")
         }
