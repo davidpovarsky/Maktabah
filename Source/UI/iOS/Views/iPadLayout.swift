@@ -86,10 +86,10 @@ struct iPadLayout: View {
             bManager.annotationViewModel.searchScope = .all
             selectedTab = .annotations
         case .annotationsHighlights:
-            bManager.annotationViewModel.searchScope = .highlights
+            bManager.annotationViewModel.searchScope = .tag
             selectedTab = .annotations
         case .annotationsNotes:
-            bManager.annotationViewModel.searchScope = .notes
+            bManager.annotationViewModel.searchScope = .note
             selectedTab = .annotations
         case .historyRecent:
             selectedTab = .history

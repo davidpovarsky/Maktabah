@@ -137,11 +137,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
         }
         didSet { StudyWorkspaceNavigationAdapter.nativeMappingDidChange(self) }
     }
-    var showingTabsList: Bool = false
-    var readerOpenRequestToken: Int = 0 {
+    var showingTabsList: Bool = false {
         willSet { StudyWorkspaceNavigationAdapter.nativeGroupOverviewWillChange(self, to: newValue) }
         didSet { StudyWorkspaceNavigationAdapter.nativeGroupOverviewDidChange(self) }
     }
+    var readerOpenRequestToken: Int = 0
 
     var activeTab: ReaderTab? {
         openTabs.first(where: { $0.id == activeTabId }) ?? openTabs.first

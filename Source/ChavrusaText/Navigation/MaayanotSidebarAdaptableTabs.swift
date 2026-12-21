@@ -135,22 +135,22 @@ struct MaayanotReaderStudyLayoutMenuButton: View {
 }
 
 private struct MaayanotOpenChavrusaActionKey: EnvironmentKey {
-    static let defaultValue: (() -> Void)? = nil
+    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
 }
 
 extension EnvironmentValues {
-    var maayanotOpenChavrusa: (() -> Void)? {
+    var maayanotOpenChavrusa: (@MainActor @Sendable () -> Void)? {
         get { self[MaayanotOpenChavrusaActionKey.self] }
         set { self[MaayanotOpenChavrusaActionKey.self] = newValue }
     }
 }
 
 private struct MaayanotReturnToLibraryKey: EnvironmentKey {
-    static let defaultValue: (() -> Void)? = nil
+    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
 }
 
 extension EnvironmentValues {
-    var maayanotReturnToLibrary: (() -> Void)? {
+    var maayanotReturnToLibrary: (@MainActor @Sendable () -> Void)? {
         get { self[MaayanotReturnToLibraryKey.self] }
         set { self[MaayanotReturnToLibraryKey.self] = newValue }
     }

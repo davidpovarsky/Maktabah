@@ -115,7 +115,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
         guard let prompt = pendingQuickPrompt, !prompt.isEmpty else { return }
         pendingQuickPrompt = nil
         if session.draft.isEmpty {
-            session.draft = prompt
+            session.updateDraftFromEditor(prompt)
         }
     }
 }
