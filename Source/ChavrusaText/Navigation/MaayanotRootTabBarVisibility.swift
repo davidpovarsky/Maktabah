@@ -171,8 +171,16 @@ struct MaayanotRootTabSidebarGate: View {
         }
 
         private func apply() {
-            guard let root = window?.rootViewController,
-                  let tabs = UITabBarController.maayanotFirst(in: root) else { return }
+            let desired = keepsSidebarAway
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.keepsSidebarAway == desired,
+                      let root = self.window?.rootViewController,
+                      let tabs = UITabBarController.maayanotFirst(in: root) else { return }
+                self.applyNow(to: tabs, keepsSidebarAway: desired)
+            }
+        }
+
+        private func applyNow(to tabs: UITabBarController, keepsSidebarAway: Bool) {
             if #available(iOS 27.0, *) {
                 if keepsSidebarAway {
                     guard modeToRestore == nil, tabs.mode != .tabBar else { return }

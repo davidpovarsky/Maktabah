@@ -286,7 +286,6 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     func openBook(_ book: BooksData, options: OpenBookOptions = .init()) {
-        readerOpenRequestToken &+= 1
         Task {
             await openBookAsync(book, options: options)
         }
@@ -877,6 +876,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
         selectedContentId = options.contentId
         selectedBook = book
+        readerOpenRequestToken &+= 1
         persistCurrentSession(immediate: false)
     }
 

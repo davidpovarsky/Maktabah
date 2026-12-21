@@ -139,7 +139,7 @@ struct iOSReaderView: View {
         .navigationBarTitleDisplayMode(.inline)
         // A hosted tablet Reader inherits the native TabView's one policy
         // owner. Do not publish a conflicting always-visible preference.
-        .readerModifier(when: readerSystemTabReveal == nil, transform: { view in
+        .readerModifier(when: !MaktabahApp.isIpad, transform: { view in
             view.platformTabBarVisibility(hiddenOnPhone: isReading)
         })
         .background(backgroundColor.ignoresSafeArea())
