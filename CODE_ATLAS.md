@@ -1,14 +1,14 @@
 # Maktabah · חברותא ואוצריא
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`integration/meetings-pnm-20261220`)
+## קטלוג חי לענף הנוכחי (`codex/meeting-code-format-1221`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `integration/meetings-pnm-20261220` · **בסיס מסונכרן:** `eebbb86bc3bd` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `924` · **תיקיות קוד:** `121`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/meeting-code-format-1221` · **בסיס מסונכרן:** `ac260e22c361` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `925` · **תיקיות קוד:** `122`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (integration/meetings-pnm-20261220)
+### עץ ברמה העליונה (codex/meeting-code-format-1221)
 
 ```text
   .gitattributes
@@ -30,7 +30,7 @@
   SECURITY.md
   Screenshots/  (1)
   Scripts/  (19)
-  Source/  (380)
+  Source/  (381)
   Vendor/  (97)
   ci_scripts/  (1)
   docs/  (6)
@@ -38,12 +38,12 @@
   scripts/  (1)
 ```
 
-### התפלגות נתיבים (integration/meetings-pnm-20261220)
+### התפלגות נתיבים (codex/meeting-code-format-1221)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
 | בדיקות | 236 | `Meetings/tests/board/README.md` · `Meetings/tests/board/board.spec.ts` |
-| מימוש | 181 | `Meetings/adapters/pnm/build.sh` · `Meetings/adapters/pnm/config.js` |
+| מימוש | 182 | `Meetings/adapters/pnm/build.sh` · `Meetings/adapters/pnm/config.js` |
 | מסכים וממשק | 158 | `Meetings/apps/meetings/components/AccessiblePreJoin.tsx` · `Meetings/apps/meetings/components/MeetingsApp.tsx` |
 | שירותים וליבה | 103 | `Meetings/apps/meetings/app/api/meetings/v2/[...path]/route.ts` · `Meetings/deploy/pnm/inventory/client-files.tsv` |
 | משאבים ונכסים | 97 | `.gitattributes` · `.gitignore` |

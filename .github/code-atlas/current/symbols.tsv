@@ -1208,6 +1208,8 @@ Source/ZayitSearch/ZayitSearchSessionController.swift	6	State
 Source/ZayitSearch/ZayitSearchSessionController.swift	30	restoreIfNeeded
 Source/ZayitSearch/ZayitSearchSessionController.swift	62	chooseFolder
 Source/ZayitSearch/ZayitSearchSessionController.swift	78	forget
+Source/iOS/AppIntents/CheckMeetingCodeFormatIntent.swift	5	CheckMeetingCodeFormatIntent
+Source/iOS/AppIntents/CheckMeetingCodeFormatIntent.swift	12	perform
 Source/iOS/MaktabahApp.swift	5	MaktabahApp
 Source/iOS/MaktabahApp.swift	133	AppDelegate
 Source/iOS/MaktabahApp.swift	134	applicationDidFinishLaunching

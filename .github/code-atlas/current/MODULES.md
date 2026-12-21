@@ -1,6 +1,6 @@
-# Maktabah · מפת תיקיות מימוש חיה (integration/meetings-pnm-20261220)
+# Maktabah · מפת תיקיות מימוש חיה (codex/meeting-code-format-1221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/meetings-pnm-20261220` · גרסה `eebbb86bc3` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/meeting-code-format-1221` · גרסה `ac260e22c3` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -110,6 +110,7 @@
 | `Source/Otzaria/SharedUI` | 1 | מסכים וממשק | `Source/Otzaria/SharedUI/OtzariaStateViews.swift` |
 | `Source/Otzaria/Storage` | 1 | מימוש | `Source/Otzaria/Storage/ITorahSharedContainer.swift` |
 | `Source/iOS` | 1 | מימוש | `Source/iOS/MaktabahApp.swift` |
+| `Source/iOS/AppIntents` | 1 | מימוש | `Source/iOS/AppIntents/CheckMeetingCodeFormatIntent.swift` |
 | `Source/iOS/Theme` | 1 | מסכים וממשק | `Source/iOS/Theme/ThemeComponents.swift` |
 | `Source/iOS/Views/Search` | 1 | מסכים וממשק | `Source/iOS/Views/Search/SearchComponents.swift` |
 | `Vendor/OtzariaDataProfileTests` | 1 | בדיקות | `Vendor/OtzariaDataProfileTests/main.swift` |

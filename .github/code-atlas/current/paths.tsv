@@ -27,11 +27,11 @@ path	size	category
 .gitmodules	136	משאבים ונכסים
 AGENTS.md	9704	תיעוד
 CLAUDE.md	2935	תיעוד
-CODE_ATLAS.md	11259	תיעוד
+CODE_ATLAS.md	13675	תיעוד
 CONTRIBUTING.md	1008	תיעוד
 EVIDENCE_ARCHIVE.md	1866	תיעוד
 LICENSE	35149	משאבים ונכסים
-Maktabah.xcodeproj/project.pbxproj	320613	בנייה וכלים
+Maktabah.xcodeproj/project.pbxproj	321162	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	643	משאבים ונכסים
@@ -759,6 +759,7 @@ Source/ar.lproj/InfoPlist.strings	143	משאבים ונכסים
 Source/en.lproj/InfoPlist.strings	143	משאבים ונכסים
 Source/he.lproj/InfoPlist.strings	107	משאבים ונכסים
 Source/iOS-Info.plist	1000	בנייה וכלים
+Source/iOS/AppIntents/CheckMeetingCodeFormatIntent.swift	585	מימוש
 Source/iOS/LaunchScreen.storyboard	1860	מסכים וממשק
 Source/iOS/MaktabahApp.swift	8627	מימוש
 Source/iOS/Managers/BootstrapManager.swift	9587	שירותים וליבה

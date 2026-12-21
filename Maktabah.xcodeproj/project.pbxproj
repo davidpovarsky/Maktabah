@@ -734,7 +734,7 @@
 
 /* Begin PBXFileReference section */
 		E91C0A110000000000000005 /* OtzariaStudyCallReaderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtzariaStudyCallReaderPanel.swift; sourceTree = "<group>"; };
-		E91C0A110000000000000015 /* CheckMeetingCodeFormatIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckMeetingCodeFormatIntent.swift; sourceTree = "<group>"; };
+		E91C0A110000000000000015 /* CheckMeetingCodeFormatIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntents/CheckMeetingCodeFormatIntent.swift; sourceTree = "<group>"; };
 		DAF000000000000000000001 /* OtzariaDataProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaDataProfile.swift; sourceTree = "<group>"; };
 		DAF000000000000000000002 /* OtzariaDataProfileRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaDataProfileRegistry.swift; sourceTree = "<group>"; };
 		DAF000000000000000000003 /* OtzariaArtifactStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaArtifactStorage.swift; sourceTree = "<group>"; };
@@ -1816,7 +1816,6 @@
 				F38FF4352FA89EEE003E7B71 /* iOSReaderTabView.swift */,
 				F30577752FA463B1005732C6 /* iOSReaderView.swift */,
 				E91C0A110000000000000005 /* OtzariaStudyCallReaderPanel.swift */,
-				E91C0A110000000000000015 /* CheckMeetingCodeFormatIntent.swift */,
 			);
 			path = Reader;
 			sourceTree = "<group>";
@@ -1862,6 +1861,7 @@
 		F30577832FA463B1005732C6 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				E91C0A110000000000000015 /* CheckMeetingCodeFormatIntent.swift */,
 				88C09DE835C53C6EFC0748C3 /* MaktabahApp.swift */,
 				F30577742FA463B1005732C6 /* Managers */,
 				F332143A2FC2750E006EC214 /* Theme */,
