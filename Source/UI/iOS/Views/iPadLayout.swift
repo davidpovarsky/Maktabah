@@ -106,12 +106,15 @@ struct iPadLayout: View {
             bManager.unifiedSearchSession.showsBookFilterSheet = true
         case .annotationsAll:
             bManager.annotationViewModel.searchScope = .all
+            bManager.annotationViewModel.kindFilter = .all
             selectedTab = .annotations
         case .annotationsHighlights:
-            bManager.annotationViewModel.searchScope = .tag
+            bManager.annotationViewModel.searchScope = .all
+            bManager.annotationViewModel.kindFilter = .highlights
             selectedTab = .annotations
         case .annotationsNotes:
-            bManager.annotationViewModel.searchScope = .note
+            bManager.annotationViewModel.searchScope = .all
+            bManager.annotationViewModel.kindFilter = .notes
             selectedTab = .annotations
         case .historyRecent:
             selectedTab = .history

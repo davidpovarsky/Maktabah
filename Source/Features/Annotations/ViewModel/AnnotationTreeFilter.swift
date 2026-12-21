@@ -7,7 +7,41 @@
 
 import Foundation
 
+/// Marked words only, or annotations the reader wrote something in.
+enum AnnotationKindFilter {
+    case all, highlights, notes
+
+    func includes(_ annotation: Annotation) -> Bool {
+        let hasNote = annotation.note?.isEmpty == false
+        return switch self {
+        case .all: true
+        case .highlights: !hasNote
+        case .notes: hasNote
+        }
+    }
+}
+
 enum AnnotationTreeFilter {
+    /// Keeps the annotations that match, and the groups that still have any.
+    static func filter(_ nodes: [AnnotationNode], where isIncluded: (Annotation) -> Bool) -> [AnnotationNode] {
+        nodes.compactMap { node in
+            if node.kind == .annotation {
+                return node.annotation.map(isIncluded) == true ? node : nil
+            }
+            let children = filter(node.children, where: isIncluded)
+            guard !children.isEmpty else { return nil }
+            let copy = AnnotationNode(
+                title: node.title,
+                kind: node.kind,
+                bookId: node.bookId,
+                bookTitle: node.bookTitle,
+                normalizedBookTitle: node.normalizedBookTitle
+            )
+            copy.children = children
+            return copy
+        }
+    }
+
     static func filter(
         nodes: [AnnotationNode],
         selectedTags: Set<String>,

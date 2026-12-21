@@ -202,6 +202,74 @@ class AnnotationViewModel: ViewModelBase {
         }
     }
 
+    // MARK: - Book, Colour and Kind Filtering
+
+    struct FilterOptions: Equatable {
+        struct Book: Equatable { let id: Int; let title: String }
+        var books: [Book] = []
+        var colors: [String] = []
+        var count = 0
+    }
+
+    var selectedBookId: Int? {
+        willSet { nativeRoutingInputWillChange() }
+        didSet { if oldValue != selectedBookId { applyFilter() } }
+    }
+
+    var selectedColorHex: String? {
+        willSet { nativeRoutingInputWillChange() }
+        didSet { if oldValue != selectedColorHex { applyFilter() } }
+    }
+
+    var kindFilter: AnnotationKindFilter = .all {
+        willSet { nativeRoutingInputWillChange() }
+        didSet { if oldValue != kindFilter { applyFilter() } }
+    }
+
+    private var hasPropertyFilter: Bool {
+        selectedBookId != nil || selectedColorHex != nil || kindFilter != .all
+    }
+
+    /// Chips and menus only; the search text has its own field.
+    var hasActiveFilters: Bool { hasPropertyFilter || !selectedTags.isEmpty }
+
+    var isFiltered: Bool { hasActiveFilters || !searchText.isEmpty }
+
+    func clearFilters() {
+        selectedBookId = nil
+        selectedColorHex = nil
+        kindFilter = .all
+        selectedTags = []
+    }
+
+    /// What the saved annotations can be filtered by, before any filter.
+    var filterOptions: FilterOptions {
+        AnnotationTreeBuilder.shared.withRootNode { root in
+            var options = FilterOptions()
+            var ids = Set<Int64>(), books = Set<Int>(), colors = Set<String>()
+            for group in root?.children ?? [] {
+                for node in group.children {
+                    // One annotation appears once under each of its tags.
+                    guard let ann = node.annotation, let id = ann.id, ids.insert(id).inserted else { continue }
+                    if books.insert(ann.bkId).inserted {
+                        #if os(iOS)
+                        let title = group.kind == .book ? group.title : node.bookTitle ?? ann.resolvedBookTitle
+                        #else
+                        let title = group.kind == .book ? group.title : node.bookTitle ?? ""
+                        #endif
+                        options.books.append(.init(id: ann.bkId, title: title))
+                    }
+                    let color = ann.colorHex.uppercased()
+                    if colors.insert(color).inserted { options.colors.append(color) }
+                }
+            }
+            options.count = ids.count
+            options.books.sort { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+            options.colors.sort()
+            return options
+        }
+    }
+
     /// All unique tag names from annotation store
     var allTags: [String] {
         AnnotationStore.shared.allTagNames()
@@ -278,7 +346,7 @@ class AnnotationViewModel: ViewModelBase {
 
         onTagsChanged?(availableTags)
 
-        if !searchText.isEmpty || !selectedTags.isEmpty {
+        if isFiltered {
             applyFilter()
             return
         }
@@ -348,10 +416,30 @@ class AnnotationViewModel: ViewModelBase {
             return
         }
 
-        let isFiltered = !selectedTags.isEmpty || !searchText.isEmpty
+        // A filter whose last annotation is gone would hide everything.
+        if selectedBookId != nil || selectedColorHex != nil {
+            let options = filterOptions
+            if let id = selectedBookId, !options.books.contains(where: { $0.id == id }) {
+                selectedBookId = nil
+                return
+            }
+            if let color = selectedColorHex, !options.colors.contains(color) {
+                selectedColorHex = nil
+                return
+            }
+        }
+
         if isFiltered {
             let coreNodes = AnnotationTreeBuilder.shared.withRootNode { $0?.children }
-            if let coreNodes {
+            if var coreNodes {
+                if hasPropertyFilter {
+                    let (book, color, kind) = (selectedBookId, selectedColorHex, kindFilter)
+                    coreNodes = AnnotationTreeFilter.filter(coreNodes) { ann in
+                        (book == nil || ann.bkId == book)
+                            && (color == nil || ann.colorHex.uppercased() == color)
+                            && kind.includes(ann)
+                    }
+                }
                 cachedFilteredNodes = AnnotationTreeFilter.filter(
                     nodes: coreNodes,
                     selectedTags: selectedTags,

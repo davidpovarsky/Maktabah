@@ -44,11 +44,10 @@ final class HighlightAnnotationAcceptanceTests: MaktabahUITestBase {
         annotationsTab.tap()
 
         // 4. Verify annotation note is present in the annotations list BEFORE relaunch
+        // A short list opens by itself, and each row is one accessibility element.
         let firstGroup = app.collectionViews.cells.firstMatch
-        if firstGroup.waitForExistence(timeout: 8.0) {
-            firstGroup.tap()
-        }
-        let createdNoteElement = app.staticTexts.matching(
+        _ = firstGroup.waitForExistence(timeout: 8.0)
+        let createdNoteElement = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS %@", testNote)
         ).firstMatch
         if !createdNoteElement.waitForExistence(timeout: 4.0) && firstGroup.exists {

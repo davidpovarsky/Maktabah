@@ -48,6 +48,7 @@ class ListContentView: UIView, UIContentView {
     let chevronIcon = UIImageView()
     private var trailingConstraint: NSLayoutConstraint?
     private let mainStack = UIStackView()
+    private let detailLabel = UILabel()
     private var leadingStack = UIStackView()
 
     /// Callback ketika checkbox diklik.
@@ -136,10 +137,17 @@ class ListContentView: UIView, UIContentView {
             )
 
             let order = config.startsWithAccessory
-                ? [chevronIcon, leadingStack, label] : [label, leadingStack, chevronIcon]
+                ? [chevronIcon, leadingStack, label, detailLabel] : [label, leadingStack, chevronIcon]
             if mainStack.arrangedSubviews != order {
                 order.forEach(mainStack.addArrangedSubview)
             }
+
+            detailLabel.text = config.detail
+            detailLabel.isHidden = config.detail == nil
+            detailLabel.font = .preferredFont(forTextStyle: .subheadline)
+            detailLabel.textColor = UIColor.label.withAlphaComponent(0.7)
+            detailLabel.setContentHuggingPriority(.required, for: .horizontal)
+            detailLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
 
             chevronIcon.isHidden = !config.root
             label.text = config.text
@@ -229,6 +237,8 @@ struct ListContentConfiguration: UIContentConfiguration, Equatable {
     var indentationLevel: Int = 0
     /// The original's order from the reading side: arrow, icon, name.
     var startsWithAccessory: Bool = false
+    /// A short value at the far end, such as a count.
+    var detail: String?
 
     func makeContentView() -> UIView & UIContentView {
         ListContentView(self)
