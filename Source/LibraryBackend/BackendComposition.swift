@@ -571,16 +571,18 @@ struct EditionHostPolicy: Codable {
 
 extension BackendComposition {
     private static var editionObserver: NSObjectProtocol?
+    private static let editionPolicyURL = Bundle.main.url(forResource: "PrivateEditionAdmissions", withExtension: "json")
 
     private static func observeEditionHost() {
-        guard let resource = Bundle.main.url(forResource: "PrivateEditionAdmissions", withExtension: "json"),
-              let policy = try? JSONDecoder().decode(EditionHostPolicy.self, from: Data(contentsOf: resource))
-        else { return }
+        guard editionPolicyURL != nil else { return }
         let start: @MainActor @Sendable () -> Void = {
             guard admission == nil, BackendCoordinator.shared.activeBackendID == .sefariaEmbedded else { return }
             Task {
-                try? await configureEditionImport(policy.current.admission,
-                    previous: (policy.previous ?? []).map { $0.admission })
+                do { try await prepareEditionImport() }
+                catch {
+                    let failure = error as NSError
+                    NSLog("Private edition restore failed (%@ %ld)", failure.domain, failure.code)
+                }
             }
         }
         editionObserver = NotificationCenter.default.addObserver(forName: .activeLibraryBackendDidChange,
@@ -650,15 +652,21 @@ extension BackendComposition {
     static var hasMountedEditions: Bool { mountedID != nil }
 
     static var canImportEditions: Bool {
-        admission != nil && BackendCoordinator.shared.activeBackendID == .sefariaEmbedded
+        editionPolicyURL != nil && BackendCoordinator.shared.activeBackendID == .sefariaEmbedded
+    }
+
+    private static func prepareEditionImport() async throws {
+        guard admission == nil else { return }
+        guard let resource = editionPolicyURL else { throw LibraryBackendError.unavailableOffline }
+        let policy = try JSONDecoder().decode(EditionHostPolicy.self, from: Data(contentsOf: resource))
+        try await configureEditionImport(policy.current.admission, previous: (policy.previous ?? []).map { $0.admission })
     }
 
     private static func editionStore() throws -> URL {
-        let library = try SefariaEmbeddedSharedStorage.searchDirectory()
-        let namespace = library.deletingLastPathComponent()
-        guard library.lastPathComponent == "Library", namespace.lastPathComponent == "SefariaMobile"
-        else { throw LibraryBackendError.unavailableOffline }
+        let shared = try ITorahSharedContainer.resolveSharedRootURL().resolvingSymlinksInPath()
+        let namespace = shared.appendingPathComponent("SefariaMobile", isDirectory: true)
         let store = namespace.appendingPathComponent("EditionGenerations", isDirectory: true)
+        guard store.resolvingSymlinksInPath().path == store.path else { throw LibraryBackendError.invalidLocator }
         try FileManager.default.createDirectory(at: store, withIntermediateDirectories: true)
         guard store.resolvingSymlinksInPath().path == store.path else { throw LibraryBackendError.invalidLocator }
         return store
@@ -690,6 +698,8 @@ extension BackendComposition {
     }
 
     static func importEditions(from source: URL) async throws {
+        guard canImportEditions, !importing else { throw LibraryBackendError.unavailableOffline }
+        try await prepareEditionImport()
         guard canImportEditions, !importing, let admission else { throw LibraryBackendError.unavailableOffline }
         importing = true
         defer { importing = false }

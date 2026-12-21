@@ -128,6 +128,15 @@ struct OfflineLibraryManagementView: View {
 
     var body: some View {
         List {
+            #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+            if BackendComposition.canImportEditions {
+                Button(LibraryPresentationPolicy.prefersHebrew() ? "ייבוא ספרייה פרטית" : "Import Private Library") {
+                    choosingEdition = true
+                }
+                .accessibilityIdentifier("offline-library-import-private")
+                .disabled(model.isWorking)
+            }
+            #endif
             if let update = model.updateSummary, update.hasUpdates {
                 Section("Updates") {
                     Text("\(update.changedWorkCount) downloaded works have updates.")
@@ -167,15 +176,6 @@ struct OfflineLibraryManagementView: View {
             ToolbarItem(placement: .secondaryAction) {
                 Button("Check for Updates") { model.checkForUpdates() }.disabled(model.isWorking)
             }
-            #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
-            if BackendComposition.canImportEditions {
-                ToolbarItem(placement: .secondaryAction) {
-                    Button(LibraryPresentationPolicy.prefersHebrew() ? "ייבוא ספרייה פרטית" : "Import Private Library") {
-                        choosingEdition = true
-                    }.disabled(model.isWorking)
-                }
-            }
-            #endif
         }
         #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
         .fileImporter(isPresented: $choosingEdition, allowedContentTypes: [.folder]) { result in
