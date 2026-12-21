@@ -290,7 +290,12 @@ enum SefariaOfflineMetadataResolver {
         for requestedRef: String,
         in values: [SefariaOfflineMetadataDTO]
     ) -> SefariaOfflineMetadataDTO? {
-        let candidates = SefariaRef.sectionAncestors(of: requestedRef)
+        var candidates = SefariaRef.sectionAncestors(of: requestedRef)
+        // "Megillat Antiochus 5" is a paragraph of a book saved as one section.
+        if let last = candidates.last,
+           let number = last.range(of: #"\s[0-9]+$"#, options: .regularExpression) {
+            candidates.append(String(last[..<number.lowerBound]))
+        }
         let ranks = Dictionary(uniqueKeysWithValues: candidates.enumerated().map { ($0.element, $0.offset) })
         return values.compactMap { metadata -> (Int, Int, SefariaOfflineMetadataDTO)? in
             let sectionRef = SefariaRef.canonicalInput(metadata.sectionRef)
@@ -343,7 +348,7 @@ enum SefariaOfflineRelationshipMapper {
                 locator: TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(reference)),
                 displayRef: reference,
                 heRef: link.heRef,
-                category: link.category ?? "Other",
+                category: SefariaRef.linkCategory(link.category, type: link.type, book: workKey) ?? "Other",
                 type: link.type ?? "link",
                 collectiveTitle: nil,
                 heCollectiveTitle: nil,

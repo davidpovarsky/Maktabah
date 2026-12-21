@@ -23,7 +23,42 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
         try await executeSearch(request)
     }
 
+    private func searchWithOptions(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
+        let filters = request.scopeWorkKeys.isEmpty
+            ? request.filters
+            : try await SefariaEmbeddedCatalogAdapter.shared.searchPaths(for: request.scopeWorkKeys)
+        let remote = await SefariaBackend.shared.remote
+        let page = try await remote.search(LibrarySearchRequest(
+            query: request.query, offset: request.offset, limit: request.limit,
+            // Many single books are divided there into several requests.
+            filters: filters, scopeWorkKeys: filters.count > 60 ? request.scopeWorkKeys : [], options: request.options
+        ))
+        return LibrarySearchPage(
+            hits: page.hits.map { hit in
+                LibrarySearchHit(
+                    locator: TextLocator(backend: .sefariaEmbedded, workKey: hit.locator.workKey,
+                                         position: hit.locator.position),
+                    displayRef: hit.displayRef, heRef: hit.heRef, snippet: hit.snippet,
+                    score: hit.score, versionTitle: hit.versionTitle, language: hit.language
+                )
+            },
+            total: page.total,
+            nextOffset: page.nextOffset
+        )
+    }
+
     private func executeSearch(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
+        let options = request.options
+        // Sefaria-Mobile's engine offers one way to search. Everything else goes
+        // to the same Sefaria search service through the app's own client.
+        // It also sends each chosen book by itself, and the server fails on
+        // several hundred of them (all the books of the Mishnah).
+        guard options.searchMode == .phrase, options.matchMode == .exact,
+              options.sortOrder == .relevance, !options.reverseSort,
+              request.scopeWorkKeys.count <= 60 else {
+            return try await searchWithOptions(request)
+        }
+
         try await SefariaRuntimeManager.shared.ensureSearchReady()
 
         let params: [String: Any] = [
@@ -32,6 +67,8 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
             "limit": request.limit > 0 ? request.limit : 20,
             "type": "text",
             "field": "exact",
+            // Without this the engine accepts words up to ten apart.
+            "exact": true,
             "appliedFilters": request.filters,
             "scopeWorkKeys": request.scopeWorkKeys,
             "sortType": "relevance",

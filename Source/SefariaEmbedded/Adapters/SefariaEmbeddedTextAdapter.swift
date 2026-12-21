@@ -8,6 +8,23 @@
 
 import Foundation
 
+/// The embedded reader refuses more than 16 reads at once, and restoring many
+/// open tabs asks for more. The rest wait here for their turn.
+private actor SefariaEmbeddedReadQueue {
+    static let shared = SefariaEmbeddedReadQueue()
+    private var free = 8
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func enter() async {
+        if free > 0 { free -= 1; return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+
+    func leave() {
+        if waiting.isEmpty { free += 1 } else { waiting.removeFirst().resume() }
+    }
+}
+
 final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataProviding, Sendable {
     static let shared = SefariaEmbeddedTextAdapter()
 
@@ -35,11 +52,20 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
         let paramsData = try JSONSerialization.data(withJSONObject: params)
         let paramsJson = String(data: paramsData, encoding: .utf8)
 
-        let response = try await SefariaJSRPCBridge.shared.call(
-            method: "text.load",
-            paramsJson: paramsJson,
-            timeoutMs: 15000
-        )
+        await SefariaEmbeddedReadQueue.shared.enter()
+        let response: SefariaRPCResponse
+        do {
+            try Task.checkCancellation()
+            response = try await SefariaJSRPCBridge.shared.call(
+                method: "text.load",
+                paramsJson: paramsJson,
+                timeoutMs: 15000
+            )
+        } catch {
+            await SefariaEmbeddedReadQueue.shared.leave()
+            throw error
+        }
+        await SefariaEmbeddedReadQueue.shared.leave()
 
         guard response.isSuccess,
               let resultJson = response.resultJson,
@@ -60,8 +86,8 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
             let segNum = (segDict["segmentNumber"] as? String) ?? "\(idx + 1)"
             let heText = (segDict["he"] as? String) ?? ""
             let enText = (segDict["text"] as? String)
-            let segRef = (segDict["ref"] as? String) ?? "\(sectionRef):\(segNum)"
-            let heRef = (segDict["heRef"] as? String) ?? (heSectionRef != nil ? "\(heSectionRef!):\(segNum)" : nil)
+            let segRef = (segDict["ref"] as? String) ?? SefariaRef.childRef(of: sectionRef, address: segNum)
+            let heRef = (segDict["heRef"] as? String) ?? heSectionRef.map { section in Int(segNum).map { SefariaRef.hebrewSegmentRef(section: section, number: $0) } ?? "\(section):\(segNum)" }
 
             let segLocator = TextLocator(
                 backend: .sefariaEmbedded,
@@ -89,7 +115,7 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
                 let segLocator = TextLocator(
                     backend: .sefariaEmbedded,
                     workKey: locator.workKey,
-                    position: .canonicalRef("\(sectionRef):\(i + 1)")
+                    position: .canonicalRef(SefariaRef.segmentRef(sectionRef: sectionRef, offset: i + 1))
                 )
                 segments.append(LibraryTextSegment(
                     locator: segLocator,

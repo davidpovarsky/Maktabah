@@ -302,17 +302,20 @@ struct SefariaRelatedDTO: Decodable, Sendable {
 
 struct SefariaRelatedResponseDTO: Codable, Sendable {
     let links: [SefariaRelationshipLinkDTO]
+    let topics: [SefariaRelationshipTopicDTO]
 
     enum CodingKeys: String, CodingKey {
-        case links
+        case links, topics
     }
 
-    init(links: [SefariaRelationshipLinkDTO] = []) {
+    init(links: [SefariaRelationshipLinkDTO] = [], topics: [SefariaRelationshipTopicDTO] = []) {
         self.links = links
+        self.topics = topics
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        topics = (try? container.decode([SefariaRelationshipTopicDTO].self, forKey: .topics)) ?? []
         if var linksArray = try? container.nestedUnkeyedContainer(forKey: .links) {
             var items: [SefariaRelationshipLinkDTO] = []
             if let count = linksArray.count {
@@ -335,6 +338,7 @@ struct SefariaRelatedResponseDTO: Codable, Sendable {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(links, forKey: .links)
+        try container.encode(topics, forKey: .topics)
     }
 }
 
@@ -405,7 +409,9 @@ extension SefariaRelationshipLinkDTO {
         heRef = try values.decodeIfPresent(String.self, forKey: .heRef)
         category = try values.decodeIfPresent(String.self, forKey: .category)
         type = try values.decodeIfPresent(String.self, forKey: .type)
-        collectiveTitle = try values.decodeIfPresent(SefariaLocalizedTitleDTO.self, forKey: .collectiveTitle)
+        // The mobile engine's downloaded links may carry a plain string here.
+        collectiveTitle = (try? values.decode(SefariaLocalizedTitleDTO.self, forKey: .collectiveTitle))
+            ?? (try? values.decode(String.self, forKey: .collectiveTitle)).map { .init(en: $0, he: nil) }
         displayedText = try values.decodeIfPresent(SefariaLocalizedTitleDTO.self, forKey: .displayedText)
         he = (try values.decodeIfPresent(SefariaFlexString.self, forKey: .he))?.stringValue
         text = (try values.decodeIfPresent(SefariaFlexString.self, forKey: .text))?.stringValue
@@ -455,6 +461,8 @@ struct SefariaRelationshipTopicDTO: Codable, Hashable, Sendable {
     let topic: String?
     let descriptions: [String: SefariaTopicDescriptionDTO]?
     let title: SefariaLocalizedTitleDTO?
+    var anchorRef: String? = nil
+    var anchorRefExpanded: [String]? = nil
 }
 
 enum SefariaRelationshipMapper {
@@ -470,7 +478,7 @@ enum SefariaRelationshipMapper {
             locator: TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(reference)),
             displayRef: reference,
             heRef: (row.sourceHeRef ?? row.heRef)?.nonEmpty,
-            category: row.category?.nonEmpty ?? "Other",
+            category: SefariaRef.linkCategory(row.category?.nonEmpty, type: row.type, book: workKey) ?? "Other",
             type: row.type?.nonEmpty ?? "link",
             collectiveTitle: row.collectiveTitle?.en?.nonEmpty,
             heCollectiveTitle: row.collectiveTitle?.he?.nonEmpty,
@@ -522,8 +530,15 @@ struct SefariaIndexDTO: Decodable, Sendable {
     let pubDate: SefariaJSONValue?
     let pubPlace: SefariaJSONValue?
     let era: String?
+    var enShortDesc: String?
+    var heShortDesc: String?
+    var compDateString: SefariaJSONValue?
+    var compPlaceString: SefariaJSONValue?
+    var pubDateString: SefariaJSONValue?
+    var pubPlaceString: SefariaJSONValue?
 
     enum CodingKeys: String, CodingKey {
+        case enShortDesc, heShortDesc, compDateString, compPlaceString, pubDateString, pubPlaceString
         case title, heTitle, categories, heCategories, schema
         case alternateStructures = "alt_structs"
         case authors, enDesc, heDesc, compDate, compPlace, pubDate, pubPlace, era
@@ -545,6 +560,12 @@ struct SefariaIndexDTO: Decodable, Sendable {
         pubDate = try values.decodeIfPresent(SefariaJSONValue.self, forKey: .pubDate)
         pubPlace = try values.decodeIfPresent(SefariaJSONValue.self, forKey: .pubPlace)
         era = try values.decodeIfPresent(String.self, forKey: .era)
+        enShortDesc = try? values.decodeIfPresent(String.self, forKey: .enShortDesc)
+        heShortDesc = try? values.decodeIfPresent(String.self, forKey: .heShortDesc)
+        compDateString = try? values.decodeIfPresent(SefariaJSONValue.self, forKey: .compDateString)
+        compPlaceString = try? values.decodeIfPresent(SefariaJSONValue.self, forKey: .compPlaceString)
+        pubDateString = try? values.decodeIfPresent(SefariaJSONValue.self, forKey: .pubDateString)
+        pubPlaceString = try? values.decodeIfPresent(SefariaJSONValue.self, forKey: .pubPlaceString)
     }
 
     init(
@@ -581,10 +602,10 @@ struct SefariaIndexDTO: Decodable, Sendable {
 
     func asWorkMetadata(workKey: String) -> LibraryWorkMetadata {
         let authorList = parseAuthors(authors)
-        let compDateStr = parseString(compDate)
-        let compPlaceStr = parseString(compPlace)
-        let pubDateStr = parseString(pubDate)
-        let pubPlaceStr = parseString(pubPlace)
+        let compDateStr = parseString(compDateString) ?? parseString(compDate)
+        let compPlaceStr = parseString(compPlaceString) ?? parseString(compPlace)
+        let pubDateStr = parseString(pubDateString) ?? parseString(pubDate)
+        let pubPlaceStr = parseString(pubPlaceString) ?? parseString(pubPlace)
         let eraStr = era?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false ? era : nil
 
         var fields: [LibraryMetadataField] = []
@@ -616,10 +637,21 @@ struct SefariaIndexDTO: Decodable, Sendable {
             title: title,
             heTitle: heTitle,
             authors: authorList,
-            description: LibraryPresentationPolicy.prefersHebrew() ? (heDesc ?? enDesc) : (enDesc ?? heDesc),
+            description: Self.localized(he: [heDesc, heShortDesc], en: [enDesc, enShortDesc]),
             categories: displayCategories,
             factualFields: fields
         )
+    }
+
+    /// The app's language first; the other language only when that is all there is.
+    static func localized(he: [String?], en: [String?]) -> String? {
+        (LibraryPresentationPolicy.prefersHebrew() ? he + en : en + he).lazy
+            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }.first { !$0.isEmpty }
+    }
+
+    private static func localized(_ dict: [String: SefariaJSONValue]) -> String? {
+        func value(_ key: String) -> String? { if case .string(let text)? = dict[key] { text } else { nil } }
+        return localized(he: [value("he")], en: [value("en"), value("name")])
     }
 
     private func parseAuthors(_ value: SefariaJSONValue?) -> [String] {
@@ -635,10 +667,7 @@ struct SefariaIndexDTO: Decodable, Sendable {
                     let trimmed = s.trimmingCharacters(in: .whitespacesAndNewlines)
                     return trimmed.isEmpty ? nil : trimmed
                 case .object(let dict):
-                    if case .string(let he) = dict["he"], !he.isEmpty { return he }
-                    if case .string(let en) = dict["en"], !en.isEmpty { return en }
-                    if case .string(let name) = dict["name"], !name.isEmpty { return name }
-                    return nil
+                    return Self.localized(dict)
                 default:
                     return nil
                 }
@@ -661,9 +690,7 @@ struct SefariaIndexDTO: Decodable, Sendable {
                 return String(n)
             }
         case .object(let dict):
-            if case .string(let he) = dict["he"], !he.isEmpty { return he }
-            if case .string(let en) = dict["en"], !en.isEmpty { return en }
-            return nil
+            return Self.localized(dict)
         default:
             return nil
         }

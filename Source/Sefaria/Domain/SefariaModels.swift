@@ -98,6 +98,26 @@ enum SefariaCatalogIdentity {
     static func searchPath(parentPath: [String], title: String) -> String {
         (parentPath + [title]).joined(separator: "/")
     }
+
+    /// The shortest search paths for the given books: "Mishnah" when every book
+    /// under it is chosen, single books elsewhere, in catalogue order. The
+    /// server fails on a few hundred paths. `found` tells which books are known.
+    static func scopePaths(for works: Set<String>, in roots: [LibraryCatalogNode]) -> (paths: [String], found: Set<String>) {
+        var found = Set<String>()
+        func visit(_ node: LibraryCatalogNode, parentPath: [String]) -> (paths: [String], isComplete: Bool, hasBooks: Bool) {
+            if let work = node.work {
+                guard works.contains(work.locator.workKey) else { return ([], false, true) }
+                found.insert(work.locator.workKey)
+                return ([searchPath(parentPath: parentPath, title: work.title)], true, true)
+            }
+            let path = parentPath + [node.title]
+            let children = node.children.map { visit($0, parentPath: path) }.filter(\.hasBooks)
+            guard !children.isEmpty else { return ([], false, false) }
+            if children.allSatisfy(\.isComplete) { return ([path.joined(separator: "/")], true, true) }
+            return (children.flatMap(\.paths), false, true)
+        }
+        return (roots.flatMap { visit($0, parentPath: []).paths }, found)
+    }
 }
 
 enum SefariaJSONValue: Codable, Hashable, Sendable {
@@ -152,6 +172,26 @@ enum SefariaJSONValue: Codable, Hashable, Sendable {
         case .null: return [nil]
         default: return []
         }
+    }
+
+    /// The same texts with their own addresses. A whole page of a commentary
+    /// comes as comments with lines, so its third text may be "2:1".
+    var addressedStrings: [(address: String, text: String?)] {
+        guard case .array(let values) = self else {
+            return segmentStrings.enumerated().map { ("\($0.offset + 1)", $0.element) }
+        }
+        return values.enumerated().flatMap { index, value -> [(address: String, text: String?)] in
+            guard case .array = value else {
+                if case .string(let text) = value { return [("\(index + 1)", text)] }
+                return [("\(index + 1)", nil)]
+            }
+            return value.addressedStrings.map { ("\(index + 1):\($0.address)", $0.text) }
+        }
+    }
+
+    var isNestedText: Bool {
+        guard case .array(let values) = self else { return false }
+        return values.contains { if case .array = $0 { true } else { false } }
     }
 
     func value(inSectionsFor reference: String) -> SefariaJSONValue? {
@@ -227,6 +267,9 @@ struct SefariaSection: Codable, Hashable, Sendable {
             ($0.versionTitle != source?.versionTitle || $0.language != source?.language)
                 && ($0.language == "en" || $0.isSource != true)
         }
+        if source?.text?.isNestedText == true || translation?.text?.isNestedText == true {
+            return nestedLibrarySection(source: source?.text, translation: translation?.text)
+        }
         let primary = source?.text?.segmentStrings ?? []
         let translated = translation?.text?.segmentStrings ?? []
         let count = max(primary.count, translated.count)
@@ -235,7 +278,7 @@ struct SefariaSection: Codable, Hashable, Sendable {
             let segmentRef = isSegmentLevelRef ? ref : SefariaRef.segmentRef(sectionRef: sectionRef, offset: index + 1)
             let segmentHeRef = isSegmentLevelRef
                 ? heRef
-                : heRef.map { "\($0):\(index + 1)" }
+                : heRef.map { SefariaRef.hebrewSegmentRef(section: $0, number: index + 1) }
             return LibraryTextSegment(
                 locator: TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(segmentRef)),
                 heRef: segmentHeRef,
@@ -243,6 +286,35 @@ struct SefariaSection: Codable, Hashable, Sendable {
                 translation: index < translated.count ? translated[index] : nil
             )
         }
+        return librarySection(segments: segments)
+    }
+
+    /// Source and translation are paired by address: one of them may lack a line.
+    private func nestedLibrarySection(source: SefariaJSONValue?, translation: SefariaJSONValue?) -> LibraryTextSection {
+        let primary = source?.addressedStrings ?? []
+        let translated = translation?.addressedStrings ?? []
+        let translations = Dictionary(translated.map { ($0.address, $0.text) }, uniquingKeysWith: { first, _ in first })
+        let known = Set(primary.map(\.address))
+        let onlyTranslated: [(address: String, text: String?)] = translated
+            .filter { !known.contains($0.address) }
+            .map { (address: $0.address, text: nil) }
+        let rows = (primary + onlyTranslated)
+            .sorted { $0.address.compare($1.address, options: .numeric) == .orderedAscending }
+        return librarySection(segments: rows.compactMap { row in
+            let translation = translations[row.address] ?? nil
+            guard row.text?.isEmpty == false || translation?.isEmpty == false else { return nil }
+            let ref = SefariaRef.childRef(of: sectionRef, address: row.address)
+            return LibraryTextSegment(
+                locator: TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(ref)),
+                heRef: heRef.map { section in
+                    row.address.split(separator: ":").compactMap { Int($0) }
+                        .reduce(section) { SefariaRef.hebrewSegmentRef(section: $0, number: $1) }
+                },
+                primaryText: row.text ?? "", translation: translation)
+        })
+    }
+
+    private func librarySection(segments: [LibraryTextSegment]) -> LibraryTextSection {
         let locator = TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(sectionRef))
         return LibraryTextSection(
             locator: locator,
@@ -290,6 +362,14 @@ extension SefariaLink {
 }
 
 enum SefariaRef {
+    /// Sefaria files a few commentaries under the shelf of the book they explain,
+    /// such as "David Zvi Hoffmann on Exodus" under Tanakh. No book of Tanakh is
+    /// itself named "… on …"; a link that is not its comment on this verse quotes it.
+    static func linkCategory(_ category: String?, type: String?, book: String) -> String? {
+        guard category == "Tanakh", book.contains(" on ") else { return category }
+        return type?.lowercased() == "commentary" ? "Commentary" : "Quoting Commentary"
+    }
+
     static func canonicalInput(_ input: String) -> String {
         var value = input.removingPercentEncoding ?? input
         value = value.replacingOccurrences(of: "_", with: " ")
@@ -302,12 +382,25 @@ enum SefariaRef {
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
     }
 
-    static func segmentRef(sectionRef: String, offset: Int) -> String {
-        if sectionRef.range(of: #"\d[ab]$"#, options: .regularExpression) != nil {
-            return "\(sectionRef):\(offset)"
-        }
-        return sectionRef.contains(":") ? "\(sectionRef):\(offset)" : "\(sectionRef):\(offset)"
+    /// "בראשית א׳:ה׳", as Sefaria itself writes it: the verse in letters too.
+    static func hebrewSegmentRef(section: String, number: Int) -> String {
+        let letters = SefariaNavigationParser.hebrewNumeral(from: number)
+        let marked = letters.count == 1 ? letters + "׳" : letters
+        return "\(section):\(marked)"
     }
+
+    static func segmentRef(sectionRef: String, offset: Int) -> String {
+        childRef(of: sectionRef, address: String(offset))
+    }
+
+    /// "Genesis 1" + "3" is "Genesis 1:3"; a book or part without chapters is
+    /// "Megillat Antiochus" + "3", which Sefaria writes "Megillat Antiochus 3".
+    static func childRef(of sectionRef: String, address: String) -> String {
+        addressDepth(of: sectionRef) > 0 ? "\(sectionRef):\(address)" : "\(sectionRef) \(address)"
+    }
+
+    static func addressDepth(of ref: String) -> Int { LibraryCanonicalAddress.depth(of: canonicalInput(ref)) }
+    static func rangeStart(_ ref: String) -> String { LibraryCanonicalAddress.rangeStart(canonicalInput(ref)) }
 
     static func workKey(from canonicalRef: String, knownTitles: [String]) -> String? {
         knownTitles.filter { canonicalRef == $0 || canonicalRef.hasPrefix($0 + " ") }

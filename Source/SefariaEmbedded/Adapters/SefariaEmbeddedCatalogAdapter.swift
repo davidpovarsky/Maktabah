@@ -49,6 +49,15 @@ actor SefariaEmbeddedCatalogAdapter: LibraryCatalogProviding, LibraryWorkMetadat
         return findChildren(in: roots, parentID: parentID) ?? []
     }
 
+    /// Sefaria's own search paths ("Tanakh/Torah/Genesis") of the given works;
+    /// a category chosen whole is one path ("Mishnah").
+    func searchPaths(for workKeys: [String]) async throws -> [String] {
+        let works = Set(workKeys)
+        let scope = SefariaCatalogIdentity.scopePaths(for: works, in: try await rootNodes())
+        guard scope.found == works else { throw LibraryBackendError.invalidLocator }
+        return scope.paths
+    }
+
     private func findChildren(in nodes: [LibraryCatalogNode], parentID: String) -> [LibraryCatalogNode]? {
         for node in nodes {
             if node.id == parentID {
@@ -150,8 +159,10 @@ actor SefariaEmbeddedCatalogAdapter: LibraryCatalogProviding, LibraryWorkMetadat
             title: (item["title"] as? String) ?? workKey,
             heTitle: item["heTitle"] as? String,
             authors: (item["authors"] as? [String]) ?? [],
-            description: item["enShortDesc"] as? String,
-            categories: (item["categories"] as? [String]) ?? []
+            description: SefariaIndexDTO.localized(he: [item["heDesc"] as? String, item["heShortDesc"] as? String],
+                                                   en: [item["enDesc"] as? String, item["enShortDesc"] as? String]),
+            categories: (LibraryPresentationPolicy.prefersHebrew() ? item["heCategories"] as? [String] : nil)
+                ?? (item["categories"] as? [String]) ?? []
         )
         cachedWorkMetadata[workKey] = meta
         return meta

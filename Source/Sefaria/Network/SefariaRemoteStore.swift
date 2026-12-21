@@ -10,8 +10,9 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     private var knownTitles: Set<String> = []
     private var catalogTask: Task<[SefariaTOCEntryDTO], Error>?
     private var sectionRefByReference: [String: String] = [:]
-    private var relatedRowsBySection: [String: [SefariaRelationshipLinkDTO]] = [:]
-    private var relatedTasksBySection: [String: Task<[SefariaRelationshipLinkDTO], Error>] = [:]
+    private var relatedRowsBySection: [String: SefariaRelatedResponseDTO] = [:]
+    private var relatedTasksBySection: [String: Task<SefariaRelatedResponseDTO, Error>] = [:]
+    private var searchScope: (workKeys: [String], filters: [String])?
     private var activeSession: BooleanSearchSession?
     private var activeSessionKey: BooleanSearchSessionKey?
     private var searchServiceObservation: (available: Bool, until: UInt64)?
@@ -102,13 +103,16 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         guard locator.backend == .sefaria, case .canonicalRef(let ref) = locator.position else {
             throw LibraryBackendError.invalidLocator
         }
-        if LibraryReadingUnitPolicy.isWorkRoot(locator) {
+        // After a redirect the server itself named the whole book as the
+        // section: a book without chapters ("Megillat Antiochus") is one unit.
+        if redirectDepth == 0, LibraryReadingUnitPolicy.isWorkRoot(locator) {
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil,
                 categories: [], description: nil)
             let items = try await navigationItems(for: work)
             return try await section(at: LibraryReadingUnitPolicy.resolve(locator, navigationItems: items), redirectDepth: redirectDepth)
         }
-        let cacheName = "section-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+        // "b": saved with the source's bold; copies without it are fetched again.
+        let cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
         if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
@@ -120,7 +124,9 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             URLQueryItem(name: "version", value: "source"),
             URLQueryItem(name: "version", value: "translation"),
             URLQueryItem(name: "fill_in_missing_segments", value: "1"),
-            URLQueryItem(name: "return_format", value: "text_only")
+            // Same characters as "text_only", with the source's own bold kept:
+            // it marks the words a commentary opens with.
+            URLQueryItem(name: "return_format", value: "strip_only_footnotes")
         ])
         let dto = try await client.get(SefariaTextsV3DTO.self, url: url)
         try await cache.encode(dto, as: cacheName)
@@ -149,7 +155,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
               !version.title.isEmpty, !version.language.isEmpty else {
             throw LibraryBackendError.invalidLocator
         }
-        if LibraryReadingUnitPolicy.isWorkRoot(locator) {
+        if redirectDepth == 0, LibraryReadingUnitPolicy.isWorkRoot(locator) {
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil,
                 categories: [], description: nil)
             let items = try await navigationItems(for: work)
@@ -196,6 +202,13 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             throw LibraryBackendError.invalidLocator
         }
         return TextLocator(backend: .sefaria, workKey: work, position: .canonicalRef(ref))
+    }
+
+    /// The very answer the mobile engine reads for its own table of contents.
+    func mobileIndex(for workKey: String) async throws -> SefariaOfflineIndexDTO {
+        try await client.get(SefariaOfflineIndexDTO.self, url: configuration.apiURL(
+            pathPrefix: "/api/v2/index/", pathComponent: workKey,
+            queryItems: [URLQueryItem(name: "with_content_counts", value: "1")]))
     }
 
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure] {
@@ -245,16 +258,18 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     func workMetadata(for workKey: String) async throws -> LibraryWorkMetadata? {
+        // The raw record has only English places and author slugs; this one
+        // carries every displayed value in both languages.
         let indexURL = try configuration.apiURL(
-            pathPrefix: "/api/v2/raw/index/",
+            pathPrefix: "/api/v2/index/",
             pathComponent: workKey
         )
         let index = try await client.get(SefariaIndexDTO.self, url: indexURL)
         return index.asWorkMetadata(workKey: workKey)
     }
     func search(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
-        if !request.scopeWorkKeys.isEmpty, request.filters.isEmpty {
-            return try await searchWithinWorksFallback(request)
+        if !request.scopeWorkKeys.isEmpty {
+            return try await searchWithinWorks(request)
         }
         let terms = Self.extractSearchTerms(from: request.query)
         if request.options.searchMode == .or && terms.count > 1 {
@@ -275,7 +290,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     /// Preserve actual source evidence at the existing provider boundary.
     /// No second provider, query, catalog parser or action-wire DTO is created.
     func projectSearchResponse(_ response: SefariaSearchResponseDTO, request: LibrarySearchRequest) throws -> LibrarySearchPage {
-        let hits = mapSearchHits(response.hits.hits)
+        let wordCount = request.query.split(whereSeparator: \.isWhitespace).count
+        let hits = mapSearchHits(response.hits.hits, wordCount: wordCount)
         let receivedCount = response.hits.hits.count
         guard hits.count == receivedCount else {
             throw LibraryBackendError.invalidResponse("A search source row has no usable work identity")
@@ -289,42 +305,76 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 allRowsMapped: hits.count == receivedCount, totalRelation: response.hits.total.relation))
     }
 
-    private func searchWithinWorksFallback(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
-        let requestedWorks = Set(request.scopeWorkKeys)
-        var remoteOffset = 0
-        var remoteExhausted = false
-        var matches: [LibrarySearchHit] = []
-        var seen = Set<String>()
-        let targetCount = request.offset + request.limit
-        let batchSize = max(100, request.limit)
+    /// The server answers about a hundred book paths slowly and three hundred
+    /// not at all, so a larger choice is asked in a few parallel parts.
+    private static let pathsPerRequest = 60
+    private static let maximumScopeRequests = 6
 
-        while matches.count < targetCount, !remoteExhausted {
-            try Task.checkCancellation()
-            let page = try await search(LibrarySearchRequest(
-                query: request.query,
-                offset: remoteOffset,
-                limit: batchSize,
-                filters: [],
-                scopeWorkKeys: [],
-                options: request.options
-            ))
-            for hit in page.hits where requestedWorks.contains(hit.locator.workKey) {
-                if seen.insert(hit.id).inserted { matches.append(hit) }
+    /// Search paths of the chosen books, with whole categories as one path.
+    private func scopeFilters(for request: LibrarySearchRequest) async throws -> [String] {
+        if let known = searchScope, known.workKeys == request.scopeWorkKeys { return known.filters }
+        let works = Set(request.scopeWorkKeys)
+        let scope = SefariaCatalogIdentity.scopePaths(for: works, in: try await catalog(forceRefresh: false))
+        // The app's catalogue can be a little newer or older than this one.
+        let suppliedPaths = Dictionary(request.filters.map { ($0.split(separator: "/").last.map(String.init) ?? $0, $0) },
+                                       uniquingKeysWith: { first, _ in first })
+        var filters = scope.paths
+        for missing in works.subtracting(scope.found).sorted() {
+            guard let path = suppliedPaths[missing] else {
+                throw LibraryBackendError.invalidResponse(LibraryPresentationPolicy.prefersHebrew()
+                    ? "הספר ״\(missing)״ אינו נמצא בקטלוג החיפוש של ספריא."
+                    : "“\(missing)” is not in Sefaria’s search catalogue.")
             }
-            guard let next = page.nextOffset, next > remoteOffset else {
-                remoteExhausted = true
-                break
-            }
-            remoteOffset = next
+            filters.append(path)
         }
+        searchScope = (request.scopeWorkKeys, filters)
+        return filters
+    }
 
-        let slice = Array(matches.dropFirst(min(request.offset, matches.count)).prefix(request.limit))
-        let hasMore = matches.count > request.offset + slice.count || !remoteExhausted
-        let nextOffset = hasMore && !slice.isEmpty ? request.offset + slice.count : nil
-        let total = remoteExhausted
-            ? matches.count
-            : max(matches.count + 1, request.offset + slice.count + (hasMore ? 1 : 0))
-        return LibrarySearchPage(hits: slice, total: total, nextOffset: nextOffset)
+    private func searchWithinWorks(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
+        let filters = try await scopeFilters(for: request)
+        try Task.checkCancellation()
+        func part(_ filters: [String], offset: Int, limit: Int) -> LibrarySearchRequest {
+            LibrarySearchRequest(query: request.query, offset: offset, limit: limit,
+                                 filters: filters, scopeWorkKeys: [], options: request.options)
+        }
+        guard filters.count > Self.pathsPerRequest else {
+            return try await search(part(filters, offset: request.offset, limit: request.limit))
+        }
+        guard filters.count <= Self.pathsPerRequest * Self.maximumScopeRequests else {
+            throw LibraryBackendError.invalidResponse(LibraryPresentationPolicy.prefersHebrew()
+                ? "נבחרו יותר מדי ספרים בודדים (\(filters.count)). אפשר לבחור מדור שלם או פחות ספרים."
+                : "Too many separate books are selected (\(filters.count)). Choose a whole category or fewer books.")
+        }
+        // Every part is read from its start, so that the parts merge into the
+        // same order on each page.
+        let needed = request.offset + request.limit
+        let parts = stride(from: 0, to: filters.count, by: Self.pathsPerRequest).map {
+            part(Array(filters[$0..<min($0 + Self.pathsPerRequest, filters.count)]), offset: 0, limit: needed)
+        }
+        let pages = try await withThrowingTaskGroup(
+            of: (Int, LibrarySearchPage).self, returning: [LibrarySearchPage].self
+        ) { group in
+            for (index, part) in parts.enumerated() {
+                group.addTask { (index, try await self.search(part)) }
+            }
+            var pages: [Int: LibrarySearchPage] = [:]
+            for try await (index, page) in group { pages[index] = page }
+            return parts.indices.compactMap { pages[$0] }
+        }
+        var hits = pages.flatMap(\.hits)
+        if request.options.sortOrder == .relevance {
+            hits = hits.enumerated().sorted {
+                let (left, right) = ($0.element.score ?? 0, $1.element.score ?? 0)
+                if left != right { return request.options.reverseSort ? left < right : left > right }
+                return $0.offset < $1.offset
+            }.map(\.element)
+        }
+        let slice = Array(hits.dropFirst(request.offset).prefix(request.limit))
+        let total = pages.reduce(0) { $0 + $1.total }
+        let end = request.offset + slice.count
+        let next = !slice.isEmpty && end < total && end < 1_000 ? end : nil
+        return LibrarySearchPage(hits: slice, total: total, nextOffset: next)
     }
 
     nonisolated static func extractSearchTerms(from query: String) -> [String] {
@@ -490,9 +540,12 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 for hit in hits {
                     let locatorKey = hit.id
                     if let existing = session.uniqueHitsMap[locatorKey] {
-                        if (hit.score ?? 0) > (existing.score ?? 0) {
-                            session.uniqueHitsMap[locatorKey] = hit
-                        }
+                        let best = (hit.score ?? 0) > (existing.score ?? 0) ? hit : existing
+                        session.uniqueHitsMap[locatorKey] = LibrarySearchHit(
+                            locator: best.locator, displayRef: best.displayRef, heRef: best.heRef,
+                            snippet: SefariaSnippetMarks.combining([existing.snippet, hit.snippet]),
+                            score: best.score, versionTitle: best.versionTitle, language: best.language
+                        )
                     } else {
                         session.uniqueHitsMap[locatorKey] = hit
                     }
@@ -653,7 +706,9 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 locator: first.locator,
                 displayRef: first.displayRef,
                 heRef: first.heRef,
-                snippet: first.snippet,
+                // Each word is its own request, so each snippet marks only its own word.
+                snippet: SefariaSnippetMarks.combining(
+                    session.streams.compactMap { $0.hitsByLocator[key]?.snippet }),
                 score: combinedScore
             ))
         }
@@ -680,13 +735,13 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
 
-    private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit]) -> [LibrarySearchHit] {
+    private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit], wordCount: Int = 1) -> [LibrarySearchHit] {
         rawHits.compactMap { hit -> LibrarySearchHit? in
             guard let work = SefariaRef.workKey(from: hit.source.ref, knownTitles: Array(knownTitles))
                 ?? hit.source.indexTitle
                 ?? hit.source.path?.split(separator: "/").last.map(String.init)
                 ?? hit.source.title else { return nil }
-            let snippet = hit.highlight?.values.first?.first
+            let snippet = hit.highlight?.values.first.flatMap { SefariaSnippetMarks.bestFragment($0, wordCount: wordCount) }
                 ?? hit.source.content
                 ?? hit.source.naiveLemmatizer
                 ?? hit.source.exact
@@ -732,7 +787,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         }
         let requestedRef = SefariaRef.canonicalInput(ref)
         let sectionRef = relationshipSectionRef(for: requestedRef, workKey: locator.workKey)
-        let rows = try await relationshipRows(for: sectionRef)
+        let rows = try await relationshipRows(for: sectionRef).links
         var results: [LibraryRelatedSource] = []
         var seen = Set<String>()
         let matchingRows = rows
@@ -752,13 +807,14 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         guard locator.backend == .sefaria, case .canonicalRef(let ref) = locator.position else {
             throw LibraryBackendError.invalidLocator
         }
-        let url = try configuration.apiURL(
-            pathPrefix: "/api/ref-topic-links/",
-            pathComponent: ref,
-            queryItems: [URLQueryItem(name: "interface_lang", value: "english")]
-        )
-        let rows = try await client.get([SefariaRelationshipTopicDTO].self, url: url)
-        return SefariaRelationshipMapper.topics(rows)
+        // The answer that already brings the links names every topic in both
+        // languages; /api/ref-topic-links has only slugs ("terumah").
+        let requestedRef = SefariaRef.canonicalInput(ref)
+        let sectionRef = relationshipSectionRef(for: requestedRef, workKey: locator.workKey)
+        let rows = try await relationshipRows(for: sectionRef).topics
+        return SefariaRelationshipMapper.topics(rows.filter {
+            anchors($0.anchorRefExpanded ?? [], or: $0.anchorRef, include: requestedRef, sectionRef: sectionRef)
+        })
     }
 
     func invalidateSearchSession() {
@@ -772,6 +828,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         searchServiceProbe = nil
         searchServiceObservation = nil
         knownTitles.removeAll()
+        searchScope = nil
         sectionRefByReference.removeAll()
         relatedRowsBySection.removeAll()
         relatedTasksBySection.values.forEach { $0.cancel() }
@@ -806,7 +863,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         return requestedRef
     }
 
-    private func relationshipRows(for sectionRef: String) async throws -> [SefariaRelationshipLinkDTO] {
+    private func relationshipRows(for sectionRef: String) async throws -> SefariaRelatedResponseDTO {
         if let cached = relatedRowsBySection[sectionRef] { return cached }
         if let task = relatedTasksBySection[sectionRef] { return try await task.value }
         let task = Task { try await loadRelationshipRows(for: sectionRef) }
@@ -824,15 +881,16 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     private func loadRelationshipRows(
         for sectionRef: String
-    ) async throws -> [SefariaRelationshipLinkDTO] {
-        let cacheName = "related-\(Data(sectionRef.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+    ) async throws -> SefariaRelatedResponseDTO {
+        // "t": saved with the topics.
+        let cacheName = "related-t-\(Data(sectionRef.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
         if let disk: SefariaRelatedResponseDTO = await cache.decode(cacheName) {
-            return disk.links
+            return disk
         }
         let url = try configuration.apiURL(pathPrefix: "/api/related/", pathComponent: sectionRef)
         let response = try await client.get(SefariaRelatedResponseDTO.self, url: url, timeoutInterval: 15, maxAttempts: 2)
         try? await cache.encode(response, as: cacheName)
-        return response.links
+        return response
     }
 
     private func relationship(
@@ -840,11 +898,14 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         includes requestedRef: String,
         sectionRef: String
     ) -> Bool {
+        anchors(row.anchorRefExpanded, or: row.anchorRef, include: requestedRef, sectionRef: sectionRef)
+    }
+
+    private func anchors(_ expanded: [String], or anchor: String?, include requestedRef: String,
+                         sectionRef: String) -> Bool {
         guard requestedRef != sectionRef else { return true }
-        let anchors = row.anchorRefExpanded.isEmpty
-            ? [row.anchorRef].compactMap { $0 }
-            : row.anchorRefExpanded
-        return anchors.contains { SefariaRef.anchorReference($0, contains: requestedRef) }
+        return (expanded.isEmpty ? [anchor].compactMap { $0 } : expanded)
+            .contains { SefariaRef.anchorReference($0, contains: requestedRef) }
     }
 
     /// Sefaria can return book-wide essays before links anchored to the exact
@@ -896,7 +957,7 @@ extension SefariaRemoteStore {
         let url = try configuration.apiURL(path: "/api/search-wrapper")
         return try await client.post(type, url: url, body: SefariaSearchBody(
             query: request.query, start: request.offset, size: request.limit,
-            filters: request.filters, options: request.options))
+            filters: request.filters, options: request.options), maxAttempts: 2)
     }
 
     /// Reads one explicitly selected edition. No default source, companion
@@ -1281,5 +1342,61 @@ enum SefariaSelectedVersionRequest {
             throw LibraryBackendError.invalidResponse("The selected edition returned a different source.")
         }
         _ = try metadata(for: version, in: dto.versions)
+    }
+}
+
+/// Sefaria marks matches with `<b>` and may split one passage into several
+/// fragments. These helpers keep every matched word visible in one snippet.
+enum SefariaSnippetMarks {
+    /// The fragment with the most different matched words. When a match is cut
+    /// between two fragments, the one holding the missing word is added.
+    static func bestFragment(_ fragments: [String], wordCount: Int) -> String? {
+        guard wordCount > 1, fragments.count > 1 else { return fragments.first }
+        let words = fragments.map { Set(markedWords($0).map(withoutPoints)) }
+        guard let most = words.map(\.count).max(),
+              let best = words.firstIndex(where: { $0.count == most }) else { return fragments.first }
+        guard most < wordCount,
+              let other = words.firstIndex(where: { !$0.isSubset(of: words[best]) }) else { return fragments[best] }
+        return fragments[min(best, other)] + " … " + fragments[max(best, other)]
+    }
+
+    /// Marks in the first snippet what the others mark, and adds a snippet
+    /// whose matches are not part of that text.
+    static func combining(_ snippets: [String]) -> String {
+        guard var result = snippets.first else { return "" }
+        for snippet in snippets.dropFirst() where snippet != result {
+            let words = Set(markedWords(snippet))
+            guard !words.isEmpty else { continue }
+            result = marking(words, in: result)
+            if words.isDisjoint(with: markedWords(result)) { result += " … " + snippet }
+        }
+        return result
+    }
+
+    private static func markedWords(_ html: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: "<b>(.*?)</b>", options: .dotMatchesLineSeparators) else { return [] }
+        let text = html as NSString
+        return regex.matches(in: html, range: NSRange(location: 0, length: text.length))
+            .map { text.substring(with: $0.range(at: 1)) }
+            .filter { !$0.isEmpty }
+    }
+
+    private static func marking(_ words: Set<String>, in html: String) -> String {
+        let list = words.sorted { $0.count > $1.count }
+            .map { NSRegularExpression.escapedPattern(for: $0) }.joined(separator: "|")
+        // Existing marks and tags are consumed first; only free whole words reach group 1.
+        let pattern = "<b>.*?</b>|<[^>]*>|(?<![\\p{L}\\p{M}\\p{N}])(\(list))(?![\\p{L}\\p{M}\\p{N}])"
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: .dotMatchesLineSeparators) else { return html }
+        let result = NSMutableString(string: html)
+        for match in regex.matches(in: html, range: NSRange(location: 0, length: result.length)).reversed() {
+            let range = match.range(at: 1)
+            guard range.location != NSNotFound else { continue }
+            result.replaceCharacters(in: range, with: "<b>\(result.substring(with: range))</b>")
+        }
+        return result as String
+    }
+
+    private static func withoutPoints(_ word: String) -> String {
+        String(String.UnicodeScalarView(word.unicodeScalars.filter { !(0x0591...0x05C7).contains(Int($0.value)) }))
     }
 }

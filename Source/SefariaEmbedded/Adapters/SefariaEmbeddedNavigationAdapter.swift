@@ -43,7 +43,16 @@ final class SefariaEmbeddedNavigationAdapter: LibraryNavigationProviding, Sendab
         let response = try await bridge.call(method: "navigation.textToc",
             paramsJson: params, generation: epoch)
         try Task.checkCancellation()
-        let structures = try Self.decodeStructures(response, workKey: workKey)
+        let structures: [LibraryNavigationStructure]
+        if response.isSuccess, response.resultJson == nil || response.resultJson == "null" {
+            // The engine keeps an empty answer for a book that is not downloaded
+            // while its own request is still on the way; a second caller gets it.
+            let index = try await SefariaBackend.shared.remote.mobileIndex(for: workKey)
+            structures = try Self.structures(index, workKey: workKey,
+                                             prefersHebrew: LibraryPresentationPolicy.prefersHebrew())
+        } else {
+            structures = try Self.decodeStructures(response, workKey: workKey)
+        }
         guard await bridge.sessionEpoch == epoch, await bridge.resourcesAreStable else {
             throw LibraryBackendError.staleRequest
         }
@@ -88,6 +97,12 @@ final class SefariaEmbeddedNavigationAdapter: LibraryNavigationProviding, Sendab
         let index: SefariaOfflineIndexDTO
         do { index = try JSONDecoder().decode(SefariaOfflineIndexDTO.self, from: Data(json.utf8)) }
         catch { throw LibraryBackendError.invalidResponse("Mobile TOC payload is malformed") }
+        return try structures(index, workKey: workKey, prefersHebrew: prefersHebrew)
+    }
+
+    private static func structures(
+        _ index: SefariaOfflineIndexDTO, workKey: String, prefersHebrew: Bool
+    ) throws -> [LibraryNavigationStructure] {
         guard index.title.utf8.elementsEqual(workKey.utf8) else {
             throw LibraryBackendError.invalidResponse("Mobile TOC belongs to a different work")
         }
