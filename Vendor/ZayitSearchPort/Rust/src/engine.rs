@@ -42,8 +42,7 @@ impl ZayitSearchEngine {
             .reload_policy(ReloadPolicy::Manual)
             .try_into()?;
         let dictionary = Arc::new(MagicDictionaryIndex::open(&paths.lexical_db)?);
-        let conn =
-            Connection::open_with_flags(source.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+        let conn = Connection::open_with_flags(source.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)?;
         let line_decoder = Arc::new(LineDecoder::new(&conn)?);
         source.validate()?;
         Ok(Self {
@@ -331,7 +330,9 @@ pub fn validate_paths(paths: &DataPaths) -> Result<ValidationReport> {
     Ok(validate_paths_and_admit(paths)?.0)
 }
 
-fn validate_paths_and_admit(paths: &DataPaths) -> Result<(ValidationReport, Option<AdmittedDatabase>)> {
+fn validate_paths_and_admit(
+    paths: &DataPaths,
+) -> Result<(ValidationReport, Option<AdmittedDatabase>)> {
     let mut source = None;
     let mut missing = Vec::new();
     let mut errors = Vec::new();
@@ -371,11 +372,14 @@ fn validate_paths_and_admit(paths: &DataPaths) -> Result<(ValidationReport, Opti
             }
         }
     }
-    Ok((ValidationReport {
-        valid: missing.is_empty() && errors.is_empty(),
-        missing,
-        errors,
-    }, source))
+    Ok((
+        ValidationReport {
+            valid: missing.is_empty() && errors.is_empty(),
+            missing,
+            errors,
+        },
+        source,
+    ))
 }
 
 struct Fields {

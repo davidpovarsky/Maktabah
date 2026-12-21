@@ -1,4 +1,6 @@
-use crate::hebrew_text_utils::{replace_finals_with_base, strip_diacritics, strip_diacritics_with_map};
+use crate::hebrew_text_utils::{
+    replace_finals_with_base, strip_diacritics, strip_diacritics_with_map,
+};
 use std::collections::HashSet;
 
 pub fn build_snippet(
@@ -173,14 +175,25 @@ mod tests {
     fn highlights_canonical_hebrew_composites_in_original_source_bytes() {
         let term = "בראשית".to_owned();
         let raw = "<p>😀 בְּרֵאשִׁית דבר נוסף</p>";
-        let snippet = build_snippet(raw, std::slice::from_ref(&term), std::slice::from_ref(&term), 80);
+        let snippet = build_snippet(
+            raw,
+            std::slice::from_ref(&term),
+            std::slice::from_ref(&term),
+            80,
+        );
         assert!(snippet.contains("<b>בְּרֵאשִׁית</b>"), "{snippet}");
         assert!(snippet.contains('😀'), "{snippet}");
-        assert!(!snippet.contains("<b>בראשית</b>"), "Source bytes must not be rewritten: {snippet}");
+        assert!(
+            !snippet.contains("<b>בראשית</b>"),
+            "Source bytes must not be rewritten: {snippet}"
+        );
         let composed_term = "בּראשית".to_owned();
-        let reverse = build_snippet("<p>בְּרֵאשִׁית דבר</p>", std::slice::from_ref(&term),
-            std::slice::from_ref(&composed_term), 80);
+        let reverse = build_snippet(
+            "<p>בְּרֵאשִׁית דבר</p>",
+            std::slice::from_ref(&term),
+            std::slice::from_ref(&composed_term),
+            80,
+        );
         assert!(reverse.contains("<b>בְּרֵאשִׁית</b>"), "{reverse}");
     }
-
 }

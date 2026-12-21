@@ -36,7 +36,9 @@ pub fn strip_diacritics(text: &str) -> String {
     let mut plain = String::with_capacity(text.len());
     for c in text.chars() {
         for_each_canonical_hebrew_char(c, |value| {
-            if !is_nikud_or_teamim(value) { plain.push(value); }
+            if !is_nikud_or_teamim(value) {
+                plain.push(value);
+            }
         });
     }
     plain
@@ -135,5 +137,4 @@ mod tests {
         assert_eq!(strip_diacritics("ﭏ café 😀"), "ﭏ café 😀");
         assert_eq!(normalize_hebrew("מֶלֶךְ־יִשְׂרָאֵל רש״י"), "מלכ ישראל רשי");
     }
-
 }

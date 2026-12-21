@@ -71,11 +71,17 @@ fn sql_error(error: rusqlite::Error) -> String {
     error.to_string()
 }
 
-/// Like the app, text that is not valid UTF-8 reads as missing.
+/// Decodes like Foundation's `String(data:encoding: .utf8)`, which the app uses
+/// for every value: invalid UTF-8 is `None` and one leading BOM is dropped.
+fn decode_utf8(bytes: &[u8]) -> Option<String> {
+    let text = std::str::from_utf8(bytes).ok()?;
+    Some(text.strip_prefix('\u{feff}').unwrap_or(text).to_owned())
+}
+
 fn text(row: &Row, index: usize) -> rusqlite::Result<Option<String>> {
     Ok(match row.get_ref(index)? {
         ValueRef::Null => None,
-        ValueRef::Text(bytes) | ValueRef::Blob(bytes) => String::from_utf8(bytes.to_vec()).ok(),
+        ValueRef::Text(bytes) | ValueRef::Blob(bytes) => decode_utf8(bytes),
         ValueRef::Integer(value) => Some(value.to_string()),
         ValueRef::Real(value) => Some(value.to_string()),
     })
@@ -189,7 +195,7 @@ impl Corpus {
         while let Some(row) = rows.next().map_err(sql_error)? {
             let content = match row.get_ref(1).map_err(sql_error)? {
                 ValueRef::Null => String::new(),
-                ValueRef::Text(bytes) => String::from_utf8(bytes.to_vec()).unwrap_or_default(),
+                ValueRef::Text(bytes) => decode_utf8(bytes).unwrap_or_default(),
                 ValueRef::Blob(frame) => {
                     self.decode(frame).map_err(|error| format!("book {}: {error}", book.id))?
                 }
@@ -221,7 +227,7 @@ impl Corpus {
         if output.len() != size {
             return Err("zstd frame decoded to an unexpected size".to_owned());
         }
-        String::from_utf8(output).map_err(|error| error.to_string())
+        decode_utf8(&output).ok_or_else(|| "line content is not valid UTF-8".to_owned())
     }
 
     /// The hash the app records in `otzaria_search_identity.json`.
@@ -300,4 +306,16 @@ fn category_path(
     }
     paths.insert(id, path.clone());
     path
+}
+
+#[cfg(test)]
+mod tests {
+    use super::decode_utf8;
+
+    #[test]
+    fn decodes_text_like_the_app() {
+        assert_eq!(decode_utf8("\u{feff}א".as_bytes()).as_deref(), Some("א"));
+        assert_eq!(decode_utf8("א\u{feff}ב".as_bytes()).as_deref(), Some("א\u{feff}ב"));
+        assert_eq!(decode_utf8(&[0xff]), None);
+    }
 }

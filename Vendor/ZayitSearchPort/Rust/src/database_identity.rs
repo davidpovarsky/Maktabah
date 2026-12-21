@@ -26,7 +26,10 @@ impl Observation {
             modified: metadata.modified()?,
             #[cfg(unix)]
             identity_and_change: (
-                metadata.dev(), metadata.ino(), metadata.ctime(), metadata.ctime_nsec(),
+                metadata.dev(),
+                metadata.ino(),
+                metadata.ctime(),
+                metadata.ctime_nsec(),
             ),
         })
     }
@@ -65,7 +68,11 @@ impl AdmittedDatabase {
         let observation = Observation::read(fs::metadata(&canonical)?)?;
         ensure!(observation.bytes == expected_bytes,
             "Search index does not match this library database; select a matching database or index");
-        let key = CacheKey { canonical, observation, expected_sha256: expected_sha256.to_ascii_lowercase() };
+        let key = CacheKey {
+            canonical,
+            observation,
+            expected_sha256: expected_sha256.to_ascii_lowercase(),
+        };
         let admitted = Self {
             requested,
             key,
@@ -79,17 +86,24 @@ impl AdmittedDatabase {
         if VERIFIED.lock().iter().any(|key| key == &admitted.key) {
             admitted.validate_observation()?;
             #[cfg(test)]
-            let admitted = Self { was_cached: true, ..admitted };
+            let admitted = Self {
+                was_cached: true,
+                ..admitted
+            };
             return Ok(admitted);
         }
         let mut file = File::open(&admitted.key.canonical)?;
-        ensure!(Observation::read(file.metadata()?)? == admitted.key.observation,
-            "Library database changed during validation");
+        ensure!(
+            Observation::read(file.metadata()?)? == admitted.key.observation,
+            "Library database changed during validation"
+        );
         let actual = hash_open_file(&mut file)?;
         #[cfg(test)]
         tests::after_hash_observation();
-        ensure!(Observation::read(file.metadata()?)? == admitted.key.observation,
-            "Library database changed during validation");
+        ensure!(
+            Observation::read(file.metadata()?)? == admitted.key.observation,
+            "Library database changed during validation"
+        );
         admitted.validate_observation()?;
         ensure!(actual == admitted.key.expected_sha256,
             "Search index does not match this library database; select a matching database or index");
@@ -97,32 +111,42 @@ impl AdmittedDatabase {
         {
             let mut cache = VERIFIED.lock();
             if !cache.contains(&admitted.key) {
-                if cache.len() >= MAX_VERIFIED_SOURCES { cache.remove(0); }
+                if cache.len() >= MAX_VERIFIED_SOURCES {
+                    cache.remove(0);
+                }
                 cache.push(admitted.key.clone());
             }
         }
         Ok(admitted)
     }
 
-    pub(crate) fn path(&self) -> &Path { &self.key.canonical }
+    pub(crate) fn path(&self) -> &Path {
+        &self.key.canonical
+    }
 
     pub(crate) fn validate(&self) -> Result<()> {
         self.validate_observation()?;
         #[cfg(not(unix))]
         {
             let mut file = File::open(&self.key.canonical)?;
-            ensure!(hash_open_file(&mut file)? == self.key.expected_sha256,
-                "Library database changed after validation");
+            ensure!(
+                hash_open_file(&mut file)? == self.key.expected_sha256,
+                "Library database changed after validation"
+            );
             self.validate_observation()?;
         }
         Ok(())
     }
 
     fn validate_observation(&self) -> Result<()> {
-        ensure!(fs::canonicalize(&self.requested)? == self.key.canonical,
-            "Library database selection changed after validation");
-        ensure!(Observation::read(fs::metadata(&self.key.canonical)?)? == self.key.observation,
-            "Library database changed after validation");
+        ensure!(
+            fs::canonicalize(&self.requested)? == self.key.canonical,
+            "Library database selection changed after validation"
+        );
+        ensure!(
+            Observation::read(fs::metadata(&self.key.canonical)?)? == self.key.observation,
+            "Library database changed after validation"
+        );
         for base in [&self.requested, &self.key.canonical] {
             for suffix in ["-wal", "-journal"] {
                 let mut sidecar = base.as_os_str().to_os_string();
@@ -144,7 +168,9 @@ fn hash_open_file(file: &mut File) -> Result<String> {
     let mut buffer = vec![0u8; 1024 * 1024];
     loop {
         let count = file.read(&mut buffer)?;
-        if count == 0 { break; }
+        if count == 0 {
+            break;
+        }
         digest.update(&buffer[..count]);
     }
     Ok(format!("{:x}", digest.finalize()))

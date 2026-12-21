@@ -507,7 +507,9 @@ jobs:
             Vendor/OtzariaSearchEngine/index_builder/target
           key: ${{ runner.os }}-${{ runner.arch }}-otzaria-index-builder-${{ hashFiles('Vendor/OtzariaSearchEngine/index_builder/Cargo.lock', 'Vendor/OtzariaSearchEngine/Upstream/*') }}
       - name: Build with the locked dependencies
-        run: cargo build --release --locked --manifest-path Vendor/OtzariaSearchEngine/index_builder/Cargo.toml
+        run: |
+          cargo test --release --locked --bins --manifest-path Vendor/OtzariaSearchEngine/index_builder/Cargo.toml
+          cargo build --release --locked --manifest-path Vendor/OtzariaSearchEngine/index_builder/Cargo.toml
       - uses: actions/upload-artifact@v4
         with:
           name: otzaria-index-builder
@@ -565,7 +567,7 @@ jobs:
 
   headless-lexical-artifact:
     name: Build and package the headless lexical index
-    needs: headless-builder
+    needs: [headless-builder, headless-parity]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:

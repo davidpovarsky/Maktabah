@@ -189,8 +189,7 @@ fn build_index(db_path: &Path, output_dir: &Path) -> Result<()> {
     eprintln!(
         "Index writer configuration: threads={writer_threads}, memory_budget_bytes={INDEX_WRITER_MEMORY_BUDGET}"
     );
-    let mut writer =
-        index.writer_with_num_threads(writer_threads, INDEX_WRITER_MEMORY_BUDGET)?;
+    let mut writer = index.writer_with_num_threads(writer_threads, INDEX_WRITER_MEMORY_BUDGET)?;
 
     let f_type = schema.get_field(FIELD_TYPE)?;
     let f_book_id = schema.get_field(FIELD_BOOK_ID)?;

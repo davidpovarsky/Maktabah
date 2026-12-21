@@ -8,7 +8,9 @@ thread_local! {
 }
 pub(super) fn after_hash_observation() {
     let action = AFTER_HASH.with(|slot| slot.borrow_mut().take());
-    if let Some(action) = action { action(); }
+    if let Some(action) = action {
+        action();
+    }
 }
 fn fixture(bytes: &[u8]) -> (TempDir, PathBuf, String) {
     let dir = TempDir::new().unwrap();
@@ -53,10 +55,16 @@ fn same_inode_same_size_write_invalidates_admission_even_with_restored_mtime() {
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;
-        assert_eq!(file.metadata().unwrap().ino(), source.key.observation.identity_and_change.1);
+        assert_eq!(
+            file.metadata().unwrap().ino(),
+            source.key.observation.identity_and_change.1
+        );
     }
     assert_eq!(file.metadata().unwrap().len(), source.key.observation.bytes);
-    assert_eq!(file.metadata().unwrap().modified().unwrap(), source.key.observation.modified);
+    assert_eq!(
+        file.metadata().unwrap().modified().unwrap(),
+        source.key.observation.modified
+    );
     assert!(source.validate().is_err());
     assert!(admit(&path, &expected).is_err());
 }
@@ -96,9 +104,11 @@ fn write_between_actual_hash_and_publication_is_rejected_without_cache_entry() {
     let _serial = TEST_ORDER.lock();
     let (_dir, path, expected) = fixture(b"source one");
     let changed = path.clone();
-    AFTER_HASH.with(|slot| *slot.borrow_mut() = Some(Box::new(move || {
-        fs::write(&changed, b"source two").unwrap();
-    })));
+    AFTER_HASH.with(|slot| {
+        *slot.borrow_mut() = Some(Box::new(move || {
+            fs::write(&changed, b"source two").unwrap();
+        }))
+    });
     assert!(admit(&path, &expected).is_err());
     assert!(admit(&path, &expected).is_err());
     let current = format!("{:x}", Sha256::digest(b"source two"));
