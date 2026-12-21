@@ -1,5 +1,55 @@
 # Maktabah · חברותא ואוצריא
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`dev`)
+
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `dev` · **בסיס מסונכרן:** `b9e439ee163c` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `514` · **תיקיות קוד:** `83`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (dev)
+
+```text
+  .gitattributes
+  .github/  (23)
+  .gitignore
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CONTRIBUTING.md
+  EVIDENCE_ARCHIVE.md
+  LICENSE
+  Maktabah.xcodeproj/  (7)
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  README.md
+  README_OTZARIA_PHASE1.md
+  SECURITY.md
+  Screenshots/  (1)
+  Scripts/  (19)
+  Source/  (379)
+  Vendor/  (63)
+  ci_scripts/  (1)
+  docs/  (6)
+  maktabah_otsaria_phase1.zip
+  scripts/  (1)
+```
+
+### התפלגות נתיבים (dev)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 136 | `Screenshots/AppMode.gif` · `Source/Add-On View/BundledArabicButton.swift` |
+| מימוש | 118 | `Scripts/CI/cache-key-inputs.py` · `Scripts/CI/ensure-otzaria-upstream-checkout.sh` |
+| שירותים וליבה | 97 | `Source/Managers/Annotations/AnnotationCoordinator.swift` · `Source/Managers/App Config/AppConfig.swift` |
+| משאבים ונכסים | 64 | `.gitattributes` · `.gitignore` |
+| בנייה וכלים | 37 | `.github/FUNDING.yml` · `.github/ISSUE_TEMPLATE/bug_report.md` |
+| מודלים וחוזים | 26 | `Source/Models/AnnotationChangeTypes.swift` · `Source/Models/AnnotationJsonDocument.swift` |
+| תיעוד | 25 | `AGENTS.md` · `CLAUDE.md` |
+| בדיקות | 11 | `Scripts/Tests/test_data_profiles.py` · `Scripts/Tests/test_package_otzaria_search_artifact.py` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `dev`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
