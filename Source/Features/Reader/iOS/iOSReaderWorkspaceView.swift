@@ -837,8 +837,6 @@ struct iOSReaderWorkspaceView: View {
                     #endif
                 }
             )
-            // The same sheet as for a note opened from the page itself.
-            .presentationDetents([.medium, .large])
         }
     }
 
