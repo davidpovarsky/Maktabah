@@ -103,12 +103,16 @@ struct SearchResultsListView: View {
     var hasMore: Bool = false
     var automaticallyLoadsMore: Bool = true
     var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
+    /// Registers each row as the place a book zooms out of.
+    var zoomNamespace: Namespace.ID? = nil
     var onLoadMore: (() -> Void)? = nil
     var onSearchInBook: ((SearchResultItem) -> Void)? = nil
     var query: String = ""
     var mode: SearchMode = .phrase
     var nearDistance: Int = 10
     let onSelect: (SearchResultItem) -> Void
+    /// Opens and names the tapped row, for a screen that zooms the book out of it.
+    var onOpenRow: ((SearchResultItem, String) -> Void)? = nil
     var onDelete: ((SearchResultItem) -> Void)? = nil
     /// Removes a whole row or book in one update; falls back to `onDelete` per item.
     var onDeleteItems: (([SearchResultItem]) -> Void)? = nil
@@ -245,6 +249,7 @@ struct SearchResultsListView: View {
             canDelete: canDelete, canSearchInBook: onSearchInBook != nil, actions: actions
         )
         .equatable()
+        .modifier(SearchResultZoom(id: group.id, namespace: zoomNamespace))
         .background {
             if let nativeContinuation {
                 MaktabahSearchContinuationRowHost(source: nativeContinuation,
@@ -321,7 +326,9 @@ struct SearchResultsListView: View {
     // MARK: Actions
 
     private func updateActions(keywords: [String]) {
-        actions.open = { item, _ in onSelect(item) }
+        actions.open = { item, group in
+            if let onOpenRow { onOpenRow(item, SearchResultZoom.source(group.id)) } else { onSelect(item) }
+        }
         actions.toggle = { group in
             nativeContinuation?.originalPresentationWillChange()
             withAnimation(motion) {
@@ -358,6 +365,25 @@ struct SearchResultsListView: View {
             onDeleteItems(items)
         } else if let onDelete {
             items.forEach(onDelete)
+        }
+    }
+}
+
+/// The row a book zooms out of and closes back onto.
+struct SearchResultZoom: ViewModifier {
+    let id: String
+    let namespace: Namespace.ID?
+
+    /// Prefixed, so a row never shares an identifier with a library shelf.
+    static func source(_ id: String) -> String { "search-\(id)" }
+
+    func body(content: Content) -> some View {
+        if let namespace {
+            content.matchedTransitionSource(id: Self.source(id), in: namespace) {
+                $0.background(.appCellBackground).clipShape(.rect(cornerRadius: 20))
+            }
+        } else {
+            content
         }
     }
 }

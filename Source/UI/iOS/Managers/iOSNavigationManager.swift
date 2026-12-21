@@ -142,6 +142,16 @@ class iOSNavigationManager: BackendSwitchParticipant {
         didSet { StudyWorkspaceNavigationAdapter.nativeGroupOverviewDidChange(self) }
     }
     var readerOpenRequestToken: Int = 0
+    /// The tab whose stack shows the reader. The reader itself always belongs
+    /// to `.viewer`, as every route and menu command expects; only the stack
+    /// that draws it, and the screen it returns to, can be the search tab.
+    var readerHost: AppMode = .viewer
+    /// The result row the book was opened from, for the system zoom.
+    var readerSourceRow: String?
+    /// The reader tab that row opened. Another tab has no row to close onto.
+    @ObservationIgnored private(set) var readerSourceTabID: UUID?
+    @ObservationIgnored var isReaderOnScreen = false
+    var closesOntoSearchRow: Bool { readerSourceTabID != nil && readerSourceTabID == activeTabId }
 
     var activeTab: ReaderTab? {
         openTabs.first(where: { $0.id == activeTabId }) ?? openTabs.first
@@ -296,6 +306,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     func openBook(_ book: BooksData, options: OpenBookOptions = .init()) {
+        // A book opened from inside the reader stays where the reader is.
+        if !isReaderOnScreen {
+            readerHost = options.presentingMode
+            if options.presentingMode != .search { readerSourceRow = nil }
+        }
         readerOpenRequestToken &+= 1
         Task {
             await openBookAsync(book, options: options)
@@ -311,7 +326,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
         targetAnnotation: Annotation? = nil,
         recordHistory: Bool = true,
         highlightTerms: [String]? = nil,
-        textVersionIntent: LibraryTextVersionIntent = .preserve
+        textVersionIntent: LibraryTextVersionIntent = .preserve,
+        presentingMode: AppMode = .viewer
     ) {
         let options = OpenBookOptions(
             contentId: initialContentId,
@@ -330,7 +346,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             nearDistance: nearDistance,
             targetAnnotation: targetAnnotation,
             highlightTerms: highlightTerms,
-            textVersionIntent: textVersionIntent
+            textVersionIntent: textVersionIntent,
+            presentingMode: presentingMode
         )
         openBook(book, options: options)
     }
@@ -891,6 +908,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             activeTabId = newTab.id
         }
 
+        if options.presentingMode == .search { readerSourceTabID = activeTabId }
         selectedContentId = options.contentId
         selectedBook = book
         persistCurrentSession(immediate: false)

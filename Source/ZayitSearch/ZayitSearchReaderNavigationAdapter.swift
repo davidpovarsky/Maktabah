@@ -6,7 +6,8 @@ enum ZayitSearchReaderNavigationAdapter {
     static func open(
         _ hit: ZayitSearchHit,
         query: String,
-        using navigationManager: iOSNavigationManager
+        using navigationManager: iOSNavigationManager,
+        presentingMode: AppMode = .viewer
     ) -> Bool {
         let bookID = Int(hit.bookId)
         let book = try? OtzariaDatabaseManagerAdapter.resolveBook(
@@ -40,7 +41,8 @@ enum ZayitSearchReaderNavigationAdapter {
                 // The engine's matched terms are not a query: joined into one, their
                 // shorter forms would be looked for inside every word.
                 searchText: query,
-                highlightTerms: hit.matchedTerms
+                highlightTerms: hit.matchedTerms,
+                presentingMode: presentingMode
             )
         )
         return true

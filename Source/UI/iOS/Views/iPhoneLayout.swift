@@ -18,10 +18,32 @@ struct iPhoneLayout: View {
     @StateObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.maktabahNativeRoutingSession) private var routingSession
 
+    @Namespace private var searchZoom
+
     var libraryOnly = false
 
+    /// A result's book lies over the search tab, while its own mode stays
+    /// `.viewer`, which routes and menu commands rely on.
+    private var readerIsOverSearch: Bool {
+        bManager.readerHost == .search && bManager.selectedBookPresentationMode == .viewer && bManager.selectedBook != nil
+    }
+
+    private var shownTab: Binding<iOSTab> {
+        Binding(
+            get: { selectedTab == .viewer && readerIsOverSearch ? .search : selectedTab },
+            set: { tab in
+                if selectedTab == .viewer, readerIsOverSearch {
+                    // Choosing a tab closes the book over the results.
+                    bManager.readerHost = .viewer
+                    bManager.selectedBook = nil
+                }
+                selectedTab = tab
+            }
+        )
+    }
+
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView(selection: shownTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
                     .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
@@ -50,6 +72,9 @@ struct iPhoneLayout: View {
             }
         }
         .themeTint()
+        .onChange(of: bManager.selectedBook != nil && selectedTab == .viewer, initial: true) { _, isOnScreen in
+            bManager.isReaderOnScreen = isOnScreen
+        }
         .sheet(isPresented: $showingAddFavorites) {
             iOSAddFavoriteSheet(viewModel: HistoryViewModel.shared)
         }
@@ -99,12 +124,21 @@ struct iPhoneLayout: View {
     // Each NavigationStack presents a book only when it owns that Reader.
     private func readerSelection(in tab: iOSTab) -> Binding<BooksData?> {
         Binding(
-            get: { bManager.selectedBookPresentationMode == tab.appMode ? bManager.selectedBook : nil },
+            get: { readerTab == tab ? bManager.selectedBook : nil },
             set: { book in
-                guard bManager.selectedBookPresentationMode == tab.appMode else { return }
+                guard readerTab == tab else { return }
+                let returnsToResults = book == nil && readerIsOverSearch
                 bManager.selectedBook = book
+                if returnsToResults {
+                    bManager.readerHost = .viewer
+                    if selectedTab == .viewer { selectedTab = .search }
+                }
             }
         )
+    }
+
+    private var readerTab: iOSTab? {
+        readerIsOverSearch ? .search : bManager.selectedBookPresentationMode.map(iOSTab.init(appMode:))
     }
 
     // MARK: - Tab Contents
@@ -132,9 +166,11 @@ struct iPhoneLayout: View {
             SearchModeView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
+                .environment(\.searchResultZoomNamespace, searchZoom)
                 .adaptiveReaderPush(
                     item: readerSelection(in: .search),
-                    manager: bManager
+                    manager: bManager,
+                    zoomNamespace: searchZoom
                 )
                 .toolbarGeneral(showSettings: $showSettings)
         }

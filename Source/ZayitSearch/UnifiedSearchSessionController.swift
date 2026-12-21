@@ -697,19 +697,20 @@ final class UnifiedSearchSessionController {
         return catalogBook
     }
 
-    func openResult(_ item: SearchResultItem, using manager: iOSNavigationManager) {
+    func openResult(_ item: SearchResultItem, from row: String? = nil, using manager: iOSNavigationManager) {
         guard !resultsAreDirty, !wasCancelled else { return }
         #if canImport(UIKit)
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         #endif
 
+        manager.readerSourceRow = row
         if item.archive == "Zayit" {
             guard scope == .zayit, let hitID = item.backendHitID,
                   let hit = zayitHits[hitID] else {
                 errorMessage = "תוצאת \(MaayanotName.zayit.hebrew) אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
                 return
             }
-            ZayitSearchReaderNavigationAdapter.open(hit, query: query, using: manager)
+            ZayitSearchReaderNavigationAdapter.open(hit, query: query, using: manager, presentingMode: .search)
             return
         }
 
@@ -737,7 +738,8 @@ final class UnifiedSearchSessionController {
                 nearDistance: dist,
                 recordHistory: shouldRecord,
                 highlightTerms: item.highlightTerms,
-                textVersionIntent: textVersionIntent
+                textVersionIntent: textVersionIntent,
+                presentingMode: .search
             )
             return
         }
@@ -782,7 +784,8 @@ final class UnifiedSearchSessionController {
                         nearDistance: selectedDistance,
                         recordHistory: shouldRecord,
                         highlightTerms: item.highlightTerms,
-                        textVersionIntent: textVersionIntent
+                        textVersionIntent: textVersionIntent,
+                        presentingMode: .search
                     )
                 }
             }

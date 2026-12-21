@@ -4,6 +4,7 @@ struct SearchModeView: View {
     @Environment(iOSNavigationManager.self) var navigationManager: iOSNavigationManager
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.isSearching) var isSearching
+    @Environment(\.searchResultZoomNamespace) private var zoomNamespace
     @State private var showingSaveResults = false
     @State private var showingSavedResults = false
     @FocusState private var isSearchFieldFocused: Bool
@@ -222,6 +223,7 @@ struct SearchModeView: View {
             hasMore: session.hasMore,
             automaticallyLoadsMore: session.allowsAutomaticPaging && session.resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             nativeContinuation: session.nativeSearchContinuation,
+            zoomNamespace: zoomNamespace,
             onLoadMore: {
                 guard session.nativeContinuationGeneration == publishedGeneration else { return }
                 session.loadNextPage()
@@ -236,6 +238,9 @@ struct SearchModeView: View {
         ) { item in
             guard session.nativeContinuationGeneration == publishedGeneration else { return }
             session.openResult(item, using: navigationManager)
+        } onOpenRow: { item, row in
+            guard session.nativeContinuationGeneration == publishedGeneration else { return }
+            session.openResult(item, from: row, using: navigationManager)
         } onDeleteItems: { items in
             guard session.nativeContinuationGeneration == publishedGeneration else { return }
             session.removeResults(withIds: Set(items.map(\.id)))

@@ -452,11 +452,30 @@ private struct MaayanotPaperCard: ViewModifier {
 /// While a book is open, a sideways swipe turns the sidebar's pages or the
 /// book's; closing the book belongs to its own back button.
 struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
+    enum Scope {
+        /// Every swipe that closes the book.
+        case all
+        /// Only the zoom's pull down, which here turns to the previous
+        /// chapter; swiping back from the edge still closes the book.
+        case pullDown
+    }
+
+    var scope = Scope.all
+    var closing: MaayanotReaderClosing?
+
     func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) { controller.suspend() }
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.scope = scope
+        closing?.controller = controller
+        controller.suspend()
+    }
 
     final class Controller: UIViewController {
+        var scope = Scope.all
         private weak var owner: UINavigationController?
+
+        /// Drops the zoom from the pushed screen, so it leaves by the plain pop.
+        func usesStandardTransition() { owner?.topViewController?.preferredTransition = nil }
 
         override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); suspend() }
         override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); suspend() }
@@ -468,8 +487,10 @@ struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
         }
 
         private func set(_ enabled: Bool) {
-            owner?.interactivePopGestureRecognizer?.isEnabled = enabled
-            if #available(iOS 26.0, *) { owner?.interactiveContentPopGestureRecognizer?.isEnabled = enabled }
+            if scope == .all {
+                owner?.interactivePopGestureRecognizer?.isEnabled = enabled
+                if #available(iOS 26.0, *) { owner?.interactiveContentPopGestureRecognizer?.isEnabled = enabled }
+            }
             // The zoom adds its own ways to close: a pull down, which here
             // turns to the previous chapter, and a drag from the edge, which
             // opens the sidebar. They sit on the pushed screen's own view.
@@ -477,12 +498,25 @@ struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
             while let current = next, current !== owner?.view {
                 for gesture in current.gestureRecognizers ?? [] {
                     guard let name = gesture.name, name.contains("ZoomInteractiveDismiss"), !name.contains("Pinch") else { continue }
+                    if scope == .pullDown, name.contains("Edge") { continue }
                     gesture.isEnabled = enabled
                 }
                 next = current.superview
             }
         }
     }
+}
+
+/// Lets the layout choose how the open book leaves the screen.
+@MainActor
+final class MaayanotReaderClosing {
+    weak var controller: MaayanotReaderBackSwipeGuard.Controller?
+    func usesStandardTransition() { controller?.usesStandardTransition() }
+}
+
+extension EnvironmentValues {
+    /// Set by the stack that shows a book over the search results.
+    @Entry var searchResultZoomNamespace: Namespace.ID?
 }
 
 /// The system zoom from the tapped card into the book, and back again.
