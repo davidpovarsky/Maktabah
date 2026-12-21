@@ -1,7 +1,7 @@
 // Transport and host-state checks only. Reader/search validation is covered separately on signed artifacts.
 import Foundation
 
-enum LibraryBackendError: Error { case invalidLocator, unavailableOffline }
+enum LibraryBackendError: Error { case invalidLocator, unavailableOffline, staleRequest }
 struct SemanticImportAuthority {
     let ed25519PublicKey: Data
     let scope, catalogSHA256: String
@@ -38,14 +38,26 @@ struct SefariaEmbeddedTextAdapter {
         }
         return self
     }
+    func hasWorkLinkCandidate(_ source: TextLocator) -> Bool { false }
+    func workLinkEditionStarts(for works: Set<String>) -> [TextLocator] { [] }
     func workLinks(from: TextLocator, targetEditionID: String) async throws -> [LibraryStudyLink] { [] }
     func workLinkTargets(from: TextLocator) async throws -> [String] { [] }
 }
 enum PrivateSemanticInstall {
     static let baseFiles = ["semantic-config.json", "semantic-content.sqlite", "e5-fp16.sqlite", "model.onnx", "tokenizer.json"]
 }
-struct TextLocator {}
-struct LibraryStudyLink {}
+struct TextLocator: Equatable {
+    struct Selection: Equatable {
+        struct Source: Equatable { let editionID, title: String }
+        let source: Source
+        let versionTitle: String
+    }
+    let workKey: String
+    let archiveSelection: Selection?
+}
+struct LibraryStudyLink {
+    let sourceLocators, targetLocators: [TextLocator]
+}
 struct EditionLiteralSearch { let reader: SefariaEmbeddedTextAdapter }
 protocol LibrarySearchProviding: Sendable {}
 struct EmbeddedEditionSearch {
@@ -60,15 +72,15 @@ struct SefariaHybridSearchStore: LibrarySearchProviding {
     init(local: EditionLiteralSearch, remote: EditionLiteralSearch, isOffline: () -> Bool, semantic: (Int) async throws -> Int) {}
 }
 @MainActor enum BackendComposition {}
-@MainActor enum SefariaEmbeddedSharedStorage {
+@MainActor enum ITorahSharedContainer {
     static let sandbox = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-    static func searchDirectory() throws -> URL { sandbox.appendingPathComponent("SefariaMobile/Library") }
+    static func resolveSharedRootURL() throws -> URL { sandbox }
 }
 enum Backend { case sefariaEmbedded }
 @MainActor final class BackendCoordinator {
     static let shared = BackendCoordinator()
     let activeBackendID = Backend.sefariaEmbedded
-    var generation = 0
+    var generation: UInt64 = 0
     func withExclusiveResourceUpdate(for backend: Backend, prepare: () throws -> Void, operation: () async -> Void) async throws {
         try prepare()
         generation += 1
@@ -78,7 +90,7 @@ enum Backend { case sefariaEmbedded }
 @MainActor final class LibraryCatalogStore {
     static let shared = LibraryCatalogStore()
     let loadedBackendID = Backend.sefariaEmbedded
-    var loadedBackendGeneration: Int { BackendCoordinator.shared.generation }
+    var loadedBackendGeneration: UInt64 { BackendCoordinator.shared.generation }
     func loadData() async {}
 }
 struct SefariaMobileEmbeddedBackend {

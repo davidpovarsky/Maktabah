@@ -2,7 +2,7 @@ import Foundation
 
 @main struct DeltaChecks {
     @MainActor static func main() async throws {
-        let fm = FileManager.default, root = SefariaEmbeddedSharedStorage.sandbox
+        let fm = FileManager.default, root = ITorahSharedContainer.sandbox
         let full = root.appendingPathComponent("full"), source = root.appendingPathComponent("update")
         let store = root.appendingPathComponent("SefariaMobile/EditionGenerations")
         let marker = store.appendingPathComponent("active.json")
@@ -84,8 +84,22 @@ import Foundation
         try write(item, Data("tr".utf8))
         expectFailure { try stage(approved) }
         try write(item, Data("oops".utf8))
-        try await BackendComposition.configureEditionImport(approved, previous: [base])
+        // Exercise the actual on-demand bundle policy and restore, not a preset admission.
+        func entry(_ a: PrivateEditionAdmission) -> EditionHostPolicy.Entry {
+            .init(bookPublicKey: a.books.ed25519PublicKey, semanticPublicKey: a.semantic.ed25519PublicKey,
+                  catalogSHA256: a.books.catalogSHA256, reviewSHA256: a.books.reviewSHA256, scope: a.books.scope,
+                  bookPayload: a.bookPayload, bookSignature: a.bookSignature,
+                  semanticPayload: a.semanticPayload, semanticSignature: a.semanticSignature,
+                  graph: a.graph.map { .init(publicKey: $0.authority.ed25519PublicKey, signature: $0.signature,
+                      graphSHA256: $0.authority.graphSHA256, sourceSHA256: $0.authority.sourceSHA256) },
+                  workLinks: nil, deltaSHA256: a.deltaSHA256)
+        }
+        let policy = EditionHostPolicy(current: entry(approved), previous: [entry(base)])
+        let resource = Bundle.main.bundleURL.appendingPathComponent("PrivateEditionAdmissions.json")
+        try JSONEncoder().encode(policy).write(to: resource, options: .atomic)
+        precondition(BackendComposition.canImportEditions && !BackendComposition.hasMountedEditions)
         do { try await BackendComposition.importEditions(from: source); fatalError("Corrupt bytes") } catch {}
+        precondition(BackendComposition.hasMountedEditions)
         let before = try ids(), inventory = try fm.contentsOfDirectory(atPath: store.path)
         precondition(before == [active.id] && inventory.count == 2)
         try write(item, payload)
@@ -111,6 +125,6 @@ import Foundation
         let changed = try other.generation()
         precondition(changed != to)
         expectFailure { _ = try PrivateEditionMount.open(opened[0], store: store, admission: other) }
-        print("PASS full, staged catalog/edition replacement, graph add, semantic replacement, reuse, removal, host import, previous reopen, interruption/retry, rejection cases")
+        print("PASS on-demand bundle policy, full, staged catalog/edition replacement, graph add, semantic replacement, reuse, removal, host import, previous reopen, interruption/retry, rejection cases")
     }
 }
