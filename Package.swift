@@ -163,6 +163,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "Otzaria/Reading/OtzariaRelationshipClassifier.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+        "Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
         "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]

@@ -13,3 +13,16 @@ Sefaria inter-text links, CC BY, [source and attribution](https://developers.sef
 The review command additionally requires the matching resource-test and vector/model directories under AUDIT. It verifies the existing bounded E5 index and recipe without rebuilding or expanding it. Topic metadata from Sefaria generation 1797472021429819 is for internal review only, with redistribution rights unverified. Never distribute the review output. Descriptions, sheets, web resources and images are excluded. The directed topic graph, about references and publisher citations remain distinct.
 
 Use links(db, source_edition, ref, target_edition) for citations. Use related, topics, references, span and covering in review_topics for typed topic navigation. All edition arguments are explicit. Ranges must have a common parent, at most 512 consecutive members and exact contiguous ordinals in that edition. Inspect held, resolution and rejected_span for exclusions. This producer does not install a database in the app.
+
+### Swift package review
+
+`OtzariaSharedCorpus.CatalogGraphReviewProvider` accepts an explicit authenticated
+Catalog14 review attachment, the active catalog digest, readable edition IDs and
+a live generation check. Invalidate on any change of corpus or readability.
+The app does not auto-register these overlays. The original Otzaria line-index
+provider and Sefaria embedded provider have different identity contracts.
+
+On the Apple runner, point `CATALOG14_INTERNAL_REVIEW_DIRECTORY` at the private
+directory containing the pinned `links-final.sqlite` and `review-spans.sqlite`.
+Run `swift test --filter CatalogGraphReviewTests` from the package root.
+Without the directory, only missing/untrusted attachment checks run.

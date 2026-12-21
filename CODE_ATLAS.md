@@ -2,6 +2,8 @@
 
 - [Catalog14 · בדיקות קשרים, מהדורות ונושאים](tools/cleanroom/README.md)
 
+- [Catalog14 · Native Swift review provider](Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift) · [Swift package checks](Tests/OtzariaSharedCorpusTests/CatalogGraphReview.swift) · feat/maayanot-native-graph-21
+
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`integration/maayanot-11304-20261220`)
 
