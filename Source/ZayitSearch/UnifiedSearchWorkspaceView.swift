@@ -807,6 +807,8 @@ private enum SearchDataInstallError: LocalizedError {
     }
 }
 
+#if DEBUG
+/// Technical details for development builds; users share the problem report instead.
 struct SearchDiagnosticsView: View {
     @State private var report = "Loading…"
 
@@ -884,6 +886,7 @@ struct SearchDiagnosticsView: View {
         return values.map { "\($0.0)=\($0.1)" }.joined(separator: "\n")
     }
 }
+#endif
 
 /// Native feedback mounted by the existing search screen's narrow empty-state hook.
 struct UnifiedSearchFeedbackView: View {

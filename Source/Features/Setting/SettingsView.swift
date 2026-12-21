@@ -229,12 +229,15 @@ extension SettingsView {
 
     private var helpSection: some View {
         Section {
+            ReportProblemRow()
+            #if DEBUG
             NavigationLink {
                 SearchDiagnosticsView()
             } label: {
-                Text(.Setting.reportProblem)
+                Text(verbatim: "Search Diagnostics")
             }
-            .accessibilityIdentifier("settings-report-problem")
+            .accessibilityIdentifier("settings-search-diagnostics")
+            #endif
             NavigationLink {
                 advancedPage
             } label: {
