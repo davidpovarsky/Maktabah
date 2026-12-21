@@ -1056,7 +1056,7 @@ extension OtzariaHanlinChatSession {
               let group = snapshot?.groups.first(where: {
                   $0.id.uuidString == namespace.workspace && $0.profileID == profile.id
               }), let backend = BackendID(rawValue: namespace.space) else { throw HanlinHostError.staleContext }
-        let library = LibraryPresentationPolicy.prefersHebrew() ? backend.displayName : backend.englishDisplayName
+        let library = backend.maayanotName.text(hebrew: LibraryPresentationPolicy.prefersHebrew())
         return [profile.name, group.name, library].joined(separator: " · ")
     }
 }
@@ -1212,7 +1212,7 @@ extension OtzariaHanlinChatSession {
                     try self.validateMiniAppsCatalog(presentationID, identity: identity, services: services)
                 })
         } catch {
-            errorMessage = String(localized: "Hanlin MiniApps could not be opened.")
+            errorMessage = String(localized: "Hanlin \(MaayanotName.addOns.text) could not be opened.")
         }
     }
 

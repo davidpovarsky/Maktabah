@@ -173,7 +173,7 @@ final class OtzariaHanlinChatOwner {
                 self.discardPresentation(current, mount: mount, permitsReplacement: false)
                 self.finishLocalDismissal(current.id, error: error)
                 if !self.retired {
-                    self.manager?.alertMessage = .init(title: String(localized: "Study chat unavailable"),
+                    self.manager?.alertMessage = .init(title: String(localized: "\(MaayanotName.studyChat.text) unavailable"),
                         message: String(localized: "The previous study session could not finish closing."))
                 }
                 return
@@ -473,7 +473,7 @@ final class OtzariaHanlinChatOwner {
     }
 
     private func reportExternalHandoffFailure() {
-        manager?.alertMessage = .init(title: String(localized: "Study chat unavailable"),
+        manager?.alertMessage = .init(title: String(localized: "\(MaayanotName.studyChat.text) unavailable"),
             message: String(localized: "The previous study session could not finish closing."))
     }
 
@@ -576,7 +576,7 @@ final class OtzariaHanlinChatOwner {
                 nativeSession.finishStudyChatPresentation(issued.id)
                 composition.closeHanlinHostSession(issued)
             }
-            manager.alertMessage = .init(title: String(localized: "Study chat unavailable"),
+            manager.alertMessage = .init(title: String(localized: "\(MaayanotName.studyChat.text) unavailable"),
                 message: String(localized: "The original study window is not ready. Try again from the reader."))
         }
     }

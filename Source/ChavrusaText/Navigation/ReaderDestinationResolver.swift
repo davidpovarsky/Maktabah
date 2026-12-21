@@ -43,7 +43,7 @@ enum ReaderDestinationResolver: Sendable {
     /// Resolves an exact locator into a bounded reading unit and an optional focused segment.
     ///
     /// For Sefaria:
-    /// - "Rashi on Berakhot 15b:3:1" -> section: "Rashi on Berakhot 15b", focus: "Rashi on Berakhot 15b:3:1"
+    /// - "Rashi on Berakhot 15b:3:1" -> section: "Rashi on Berakhot 15b:3", focus: "Rashi on Berakhot 15b:3:1"
     /// - "Genesis 1:3" -> section: "Genesis 1", focus: "Genesis 1:3"
     /// - "Berakhot 15b" -> section: "Berakhot 15b", focus: nil
     ///
@@ -59,11 +59,11 @@ enum ReaderDestinationResolver: Sendable {
                 )
             }
 
-            let canonical = SefariaRef.canonicalInput(rawRef)
-            let ancestors = SefariaRef.sectionAncestors(of: canonical)
-
-            // If ancestors has more than 1 entry, the last entry is the containing section
-            if ancestors.count > 1, let boundedSectionRef = ancestors.last {
+            // Only the last level is a line. Cutting more ("15b") would name a
+            // whole page, and an engine then opens that page's first comment.
+            let start = SefariaRef.rangeStart(rawRef)
+            if SefariaRef.addressDepth(of: start) > 1, let colon = start.lastIndex(of: ":") {
+                let boundedSectionRef = String(start[..<colon])
                 let sectionLocator = TextLocator(
                     backend: locator.backend,
                     workKey: locator.workKey,
@@ -98,6 +98,41 @@ enum ReaderDestinationResolver: Sendable {
                 )
             }
         }
+    }
+
+    /// Whether a destination keeps to what `resolve` gives for its own passage.
+    static func isResolved(_ destination: LibraryReaderDestination) -> Bool {
+        if let focus = destination.focusLocator { return resolve(locator: focus).destination == destination }
+        let resolved = resolve(locator: destination.sectionLocator)
+        return resolved.sectionLocator == destination.sectionLocator && resolved.focusLocator == nil
+    }
+
+    /// Loads the section that really holds the passage. A reference alone does
+    /// not say whether "2a:7" is a line of a page (Meiri) or a whole comment
+    /// (Tosafot); the engine knows, so in doubt it is asked for the passage.
+    @MainActor
+    static func loadSection(
+        for destination: LibraryReaderDestination,
+        load: @MainActor (TextLocator) async throws -> LibraryTextSection
+    ) async throws -> LibraryTextSection {
+        let section = destination.sectionLocator
+        guard section.backend != .otzaria, let focus = destination.focusLocator,
+              case .canonicalRef(let ref) = focus.position else { return try await load(section) }
+        let start = SefariaRef.rangeStart(ref)
+        let passage = TextLocator(backend: focus.backend, workKey: focus.workKey, position: .canonicalRef(start))
+        func holdsPassage(_ loaded: LibraryTextSection) -> Bool {
+            loaded.locator == passage
+                || LibraryCanonicalAddress.index(of: start, in: loaded.segments.map(\.locator.position.description)) != nil
+        }
+        // Most commentaries divide a page or chapter into comments.
+        let isUncertain = SefariaRef.addressDepth(of: start) == 2 && section.workKey.contains(" on ")
+        if isUncertain, let loaded = try? await load(passage) { return loaded }
+        try Task.checkCancellation()
+        let loaded = try await load(section)
+        guard !isUncertain, !holdsPassage(loaded) else { return loaded }
+        try Task.checkCancellation()
+        guard let exact = try? await load(passage), holdsPassage(exact) else { return loaded }
+        return exact
     }
 
     /// Resolves destination from an optional backend locator (e.g. from a search hit item).

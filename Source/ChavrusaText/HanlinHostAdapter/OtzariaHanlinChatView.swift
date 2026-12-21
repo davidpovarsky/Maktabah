@@ -20,7 +20,7 @@ struct OtzariaHanlinChatLaunchButton: View {
     var body: some View {
         if let owner {
             Button { owner.open() } label: {
-                Label(String(localized: "Study chat"), systemImage: "bubble.left.and.text.bubble.right")
+                Label(MaayanotName.studyChat.text, systemImage: "bubble.left.and.text.bubble.right")
             }
             .accessibilityIdentifier(identifier)
         }
@@ -41,7 +41,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
     @Environment(\.otzariaHanlinExternalDeployment) private var deployment
     @Environment(\.scenePhase) private var phase
     @State private var unavailableBridge = HanlinBridgeHostScene(
-        appDisplayName: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"), deviceDisplayName: UIDevice.current.name)
+        appDisplayName: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? MaayanotName.appName.english), deviceDisplayName: UIDevice.current.name)
     func body(content: Content) -> some View {
         let scene = owner?.bridgeScene ?? unavailableBridge
         return content
@@ -89,7 +89,7 @@ struct OtzariaHanlinChatView: View {
                 if let scope = session.currentWorkReadScope {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(scope.title).font(.subheadline)
-                        Text(String(localized: "Otzaria. Text and book information may be shared with your connected model."))
+                        Text(String(localized: "\(MaayanotName.otzaria.text). Text and book information may be shared with your connected model."))
                             .font(.caption).foregroundStyle(.secondary)
                         Button(String(localized: "End book access")) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
                             .accessibilityIdentifier("otzaria-hanlin-end-book-access")
@@ -127,7 +127,7 @@ struct OtzariaHanlinChatView: View {
                 }
                 if session.isConfigured || !session.messages.isEmpty || !session.draft.isEmpty {
                     GeometryReader { geometry in
-                        HanlinChatView(shell: session.profile?.shell ?? .init(id: "hanlin.research", title: String(localized: "Study chat"))) {
+                        HanlinChatView(shell: session.profile?.shell ?? .init(id: "hanlin.research", title: MaayanotName.studyChat.text)) {
                             transcript
                         } composer: {
                             composer(availableHeight: geometry.size.height)
@@ -138,14 +138,14 @@ struct OtzariaHanlinChatView: View {
                     OtzariaHanlinConnectionView(session: session)
                 }
             }
-            .navigationTitle(String(localized: "Study chat"))
+            .navigationTitle(MaayanotName.studyChat.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if let services = session.assistantServices {
                     ToolbarItem(placement: .primaryAction) {
                         Menu {
                             Button(action: session.openMiniAppsCatalog) {
-                                Label(String(localized: "Mini Apps"), systemImage: "square.grid.2x2")
+                                Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
                             }
                             .disabled(!session.canOpenMiniAppsCatalog)
                             .accessibilityIdentifier("otzaria-hanlin-miniapps-catalog")
@@ -275,7 +275,7 @@ struct OtzariaHanlinChatView: View {
             return .init(background: .init(red: byte(red), green: byte(green),
                                           blue: byte(blue), alpha: byte(alpha)))
         }
-        return .init(title: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Maayanot"), systemImageName: "books.vertical",
+        return .init(title: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? MaayanotName.appName.english), systemImageName: "books.vertical",
                      palettes: .init(light: palette(dark: false, contrast: .normal),
                                      dark: palette(dark: true, contrast: .normal),
                                      increasedContrastLight: palette(dark: false, contrast: .high),
@@ -479,7 +479,7 @@ struct OtzariaHanlinChatView: View {
         return HanlinMorphComposer(
             isExpanded: $expanded, activePage: $activePage, availableHeight: availableHeight, accessoryHeight: 0,
             inputHeight: inputHeight,
-            title: { _ in String(localized: "Study chat") },
+            title: { _ in MaayanotName.studyChat.text },
             subtitle: { _ in String(localized: "Conversation appearance") },
             backIdentifier: { _ in "otzaria-hanlin-composer-back" },
             onOpen: { expanded = true },
@@ -614,7 +614,7 @@ private struct OtzariaHanlinConnectionView: View {
                         .accessibilityIdentifier("otzaria-hanlin-original-providers")
                     }
                     .buttonStyle(.borderless)
-                    Text(String(localized: "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message."))
+                    Text(String(localized: "Saved models and provider keys use \(MaayanotName.hanlin.text)’s original settings for this app. Selecting a model does not send a message."))
                         .font(.footnote)
                 } header: {
                     Text("Models", bundle: HanlinLocalization.bundle)
@@ -702,7 +702,7 @@ private struct OtzariaHanlinConnectionView: View {
                 Section {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
-                    Text(String(localized: "Library: Otzaria")).foregroundStyle(.secondary)
+                    Text(String(localized: "Library: \(MaayanotName.otzaria.english)")).foregroundStyle(.secondary)
                     Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
                         .disabled(session.isConnecting || (!allowCurrentWorkRead && usesSavedModel && catalogModel?.supportsTools != true))
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")

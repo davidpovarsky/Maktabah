@@ -51,7 +51,8 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
                         contentsPage
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
+                .tabViewStyle(.page(indexDisplayMode: .always))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
                 .environment(\.layoutDirection, .leftToRight)
                 .animation(reduceMotion ? nil : .snappy, value: coordinator.page)
             } else {
@@ -72,20 +73,23 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
         .modifier(ReaderSidebarSearchSurface(isEnabled: usesSharedSearch,
             query: activeSearchQuery, contentsQuery: $coordinator.contentsQuery,
             prompt: coordinator.page == .library ? String(localized: "Search Library") : String(localized: "Search Contents"),
-            title: coordinator.page == .library ? String(localized: "Library") : String(localized: "Table of Contents"),
+            title: coordinator.page == .library ? MaayanotName.library.text : MaayanotName.tableOfContents.text,
             subtitle: coordinator.page == .contents ? activeContentsBookTitle : ""))
         .onChange(of: activeContentsReaderID) { _, _ in coordinator.contentsQuery = "" }
         .background { splitConfigurationBackground }
         .modifier(ReaderSidebarPageDiagnosticObserver(page: coordinator.page))
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            HStack(spacing: 0) {
-                pageButton(.library, title: String(localized: "Library"))
-                pageButton(.contents, title: String(localized: "Table of Contents"))
+            // Native paging draws its own page control.
+            if !usesSharedSearch {
+                HStack(spacing: 0) {
+                    pageButton(.library, title: MaayanotName.library.text)
+                    pageButton(.contents, title: MaayanotName.tableOfContents.text)
+                }
+                .foregroundStyle(.secondary)
+                .contentShape(Rectangle())
+                .simultaneousGesture(sidebarSwipe)
+                .environment(\.layoutDirection, layoutDirection)
             }
-            .foregroundStyle(.secondary)
-            .contentShape(Rectangle())
-            .simultaneousGesture(sidebarSwipe)
-            .environment(\.layoutDirection, layoutDirection)
         }
     }
 
@@ -134,9 +138,9 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
 
     private var splitConfigurationBackground: some View {
         #if DEBUG
-        ReaderSidebarSplitConfiguration(onBodySwipe: selectPage, onDiagnostic: ReaderSidebarDebugLog.log)
+        ReaderSidebarSplitConfiguration(onBodySwipe: usesSharedSearch ? nil : selectPage, onDiagnostic: ReaderSidebarDebugLog.log)
         #else
-        ReaderSidebarSplitConfiguration(onBodySwipe: selectPage)
+        ReaderSidebarSplitConfiguration(onBodySwipe: usesSharedSearch ? nil : selectPage)
         #endif
     }
 
@@ -203,6 +207,10 @@ private struct ReaderSidebarUsesSharedSearchKey: EnvironmentKey {
     static let defaultValue = false
 }
 
+private struct ReaderSidebarCatalogToolbarHiddenKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 private struct ReaderSidebarContentsQueryKey: EnvironmentKey {
     static var defaultValue: Binding<String>? { nil }
 }
@@ -213,6 +221,12 @@ extension EnvironmentValues {
     var readerSidebarUsesSharedSearch: Bool {
         get { self[ReaderSidebarUsesSharedSearchKey.self] }
         set { self[ReaderSidebarUsesSharedSearchKey.self] = newValue }
+    }
+    /// The catalogue page stays mounted while the contents page is showing, so
+    /// its toolbar must step aside for the page the reader is looking at.
+    var readerSidebarCatalogToolbarHidden: Bool {
+        get { self[ReaderSidebarCatalogToolbarHiddenKey.self] }
+        set { self[ReaderSidebarCatalogToolbarHiddenKey.self] = newValue }
     }
     var readerSidebarContentsQuery: Binding<String>? {
         get { self[ReaderSidebarContentsQueryKey.self] }
@@ -235,10 +249,12 @@ struct ReaderSidebarSearchSurface: ViewModifier {
         if isEnabled {
             NavigationStack {
                 content
+                    .ignoresSafeArea(.container, edges: .bottom)
+                    .background(Color.appBackground.ignoresSafeArea())
                     .environment(\.readerSidebarContentsQuery, contentsQuery)
                     .navigationTitle(Text(title))
                     .navigationSubtitle(subtitle)
-                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationBarTitleDisplayMode(.large)
                     .searchable(text: $query,
                                 placement: .navigationBarDrawer(displayMode: .always),
                                 prompt: Text(prompt))
@@ -296,7 +312,7 @@ struct ReaderContentsNavigationTitle: ViewModifier {
 /// Configure the public ancestor of the original NavigationSplitView. This
 /// attachment creates no split, navigation controller, reader or toolbar item.
 private struct ReaderSidebarSplitConfiguration: UIViewControllerRepresentable {
-    let onBodySwipe: @MainActor (Double, Double) -> Void
+    let onBodySwipe: (@MainActor (Double, Double) -> Void)?
     #if DEBUG
     var onDiagnostic: (@MainActor (String) -> Void)? = nil
     #endif
@@ -369,7 +385,7 @@ private final class ReaderSidebarSplitConfigurationController: UIViewController,
         #if DEBUG
         var attachedHost: UIView?
         #endif
-        if let primary = split.viewController(for: .primary)?.viewIfLoaded,
+        if onBodySwipe != nil, let primary = split.viewController(for: .primary)?.viewIfLoaded,
            view.isDescendant(of: primary), bodySwipeHost !== primary {
             bodySwipeHost?.removeGestureRecognizer(bodyPan)
             bodyPan.maximumNumberOfTouches = 1

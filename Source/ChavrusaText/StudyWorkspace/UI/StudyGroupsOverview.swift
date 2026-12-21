@@ -8,6 +8,8 @@ struct StudyGroupsOverview: View {
     let onClose: () -> Void
     @Environment(\.locale) private var locale
     @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    /// Top-level category of each book, for its cover and caption.
+    @State private var categories: [Int: String] = [:]
     @State private var showsNamePrompt = false
     @State private var name = ""
     @State private var copiesCurrent = false
@@ -40,8 +42,13 @@ struct StudyGroupsOverview: View {
     var body: some View {
         NavigationStack {
             TabSwitcherPageHost(
-                documents: (workspace.group?.tabs ?? []).map {
-                    ReaderTabSwitcherDocument(id: $0.id, title: $0.session.bookTitle ?? localized("Book", "ספר"), subtitle: $0.backend.displayName)
+                documents: (workspace.group?.tabs ?? []).map { tab in
+                    let title = tab.session.bookTitle ?? localized("Book", "ספר")
+                    let category = categories[tab.session.bookId]
+                    return ReaderTabSwitcherDocument(id: tab.id, title: title,
+                        subtitle: [category, MaayanotReadingPlace.label(for: tab.session.backendLocator)]
+                            .compactMap { $0 }.joined(separator: " · "),
+                        palette: .forCategory(category ?? title))
                 },
                 selectedID: workspace.activeDocumentID,
                 layoutMode: tabSwitcherLayout,
@@ -63,7 +70,7 @@ struct StudyGroupsOverview: View {
                     }
                 }
             }
-            .navigationTitle(localized("All Tabs", "כל הכרטיסיות"))
+            .navigationTitle(localized(.allTabs))
             .safeAreaInset(edge: .top) {
                 ScrollableGroupsHost(groups: workspace.groups, selectedID: workspace.selection?.groupID, isEnabled: !workspace.isSwitching) { id in
                     Task {
@@ -108,7 +115,7 @@ struct StudyGroupsOverview: View {
                             originalBinding($renamesCurrent).wrappedValue = true; originalBinding($name).wrappedValue = workspace.group?.name ?? ""; originalBinding($showsNamePrompt).wrappedValue = true
                         }
                         Button(localized("Delete group", "מחיקת קבוצה"), systemImage: "trash", role: .destructive) { originalBinding($confirmsDelete).wrappedValue = true }
-                    } label: { Label(localized("Tab Groups", "קבוצות כרטיסיות"), systemImage: "ellipsis.circle") }
+                    } label: { Label(localized(.tabGroups), systemImage: "ellipsis.circle") }
                     .accessibilityLabel(localized("Tab group actions", "פעולות בקבוצת הכרטיסיות"))
                     .accessibilityIdentifier("study-group-actions-menu")
                     .maktabahWorkspaceOverviewComponent(.actions, workspace: workspace, manager: manager)
@@ -150,7 +157,13 @@ struct StudyGroupsOverview: View {
             blocked: { blocksOriginalPresentation }))
         .background { MaktabahNativeRoutingWitness(kind: .workspaceOverview) }
         .themeTint()
-        .onAppear { workspace.synchronize(manager) }
+        .background(Color.appBackground.ignoresSafeArea())
+        .onAppear {
+            workspace.synchronize(manager)
+            for category in manager.libraryViewModel.displayedCategories {
+                category.visitBooks { categories[$0.id] = category.name }
+            }
+        }
         .sheet(isPresented: originalBinding($showsProfiles, change: .profiles)) {
             StudyProfileManagementView(workspace: workspace, manager: manager)
                 .environment(\.maktabahNativeRoutingSession, routingSession)

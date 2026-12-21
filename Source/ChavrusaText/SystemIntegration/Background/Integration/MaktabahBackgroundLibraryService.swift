@@ -103,7 +103,23 @@ final class MaktabahBackgroundLibraryService {
     }
 
     func resolveReference(_ text: String, backend: BackendID) async throws -> [BackgroundResolvedLocation] {
-        try await preparedSession(for: backend).actions.resolveReference(text)
+        let session = try await preparedSession(for: backend)
+        #if os(iOS)
+        // The general resolver matches a title and one heading; the library's
+        // own reference index also knows verses, pages and mishnayot.
+        if backend == .otzaria {
+            let places = try await Task.detached(priority: .userInitiated) {
+                try OtzariaMaktabahBridge.shared.passages(named: text)
+            }.value
+            if !places.isEmpty {
+                return places.map {
+                    .init(reference: ActionTextRef(backend: .otzaria, workKey: "book:\($0.bookID)",
+                                                   position: .legacyLine(Int64($0.lineIndex))), title: $0.heRef)
+                }
+            }
+        }
+        #endif
+        return try await session.actions.resolveReference(text)
     }
 
     func execute(action: String, backend: BackendID, arguments: ActionObject = [:]) async throws -> ActionResult {

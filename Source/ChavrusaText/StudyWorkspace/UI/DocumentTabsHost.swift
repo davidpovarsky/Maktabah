@@ -32,7 +32,7 @@ struct DocumentTabsHost: UIViewControllerRepresentable {
         let localized = StudyWorkspaceText(locale: locale)
         controller.labels = ReaderTabsLabels(
             openBook: localized("Open a book from the library", "פתח ספר מהספרייה"),
-            allTabs: localized("All Tabs", "כל הכרטיסיות"),
+            allTabs: localized(.allTabs),
             closeTab: localized("Close Tab", "סגור כרטיסייה"),
             closeOtherTabs: localized("Close Other Tabs", "סגור כרטיסיות אחרות"),
             closeBookFormat: localized("Close %@", "סגור %@")

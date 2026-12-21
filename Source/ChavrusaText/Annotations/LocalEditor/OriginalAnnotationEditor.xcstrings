@@ -86,53 +86,53 @@
         }
       }
     },
-    "Save before opening Mini Apps?": {
+    "Save before opening %@?": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save before opening Mini Apps?"
+            "value": "Save before opening %@?"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לשמור לפני פתיחת מיני אפליקציות?"
+            "value": "לשמור לפני פתיחת %@?"
           }
         }
       }
     },
-    "Save and open Mini Apps": {
+    "Save and open %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save and open Mini Apps"
+            "value": "Save and open %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שמור ופתח מיני אפליקציות"
+            "value": "שמור ופתח %@"
           }
         }
       }
     },
-    "Mini Apps uses the saved note. Save your current changes to continue.": {
+    "%@ use the saved note. Save your current changes to continue.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mini Apps uses the saved note. Save your current changes to continue."
+            "value": "%@ use the saved note. Save your current changes to continue."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מיני אפליקציות משתמשות בהערה השמורה. שמור את השינויים הנוכחיים כדי להמשיך."
+            "value": "%@ משתמשים בהערה השמורה. שמור את השינויים הנוכחיים כדי להמשיך."
           }
         }
       }

@@ -19,7 +19,9 @@ import UIKit
 struct ReaderTabSwitcherDocument: Equatable, Sendable {
     let id: UUID
     let title: String
+    /// The book's category and the place it is open at.
     let subtitle: String
+    var palette = MaayanotCoverPalette(base: 0x9C7A4E)
 }
 
 enum ReaderTabSwitcherLayout: String, CaseIterable {
@@ -75,22 +77,24 @@ protocol TabViewCellDelegate: AnyObject {
     func tabViewCellDidEndSwipe(_ cell: TabViewCell)
 }
 
-/// The original DuckDuckGo card interaction and geometry with browser-only
-/// favicon, tracker, telemetry, and screenshot services replaced by book data.
+/// The original DuckDuckGo card interaction with browser-only services
+/// replaced by book data. Its look is Maktabah's own opened-books card
+/// (iOSReaderTabsPopoverView): paper fill, hairline, faint shadow, and a green
+/// dot on the current book.
 @MainActor
 class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
     enum Constants {
         static let swipeToDeleteAlpha: CGFloat = 0.5
-        static let borderRadius: CGFloat = 28
-        static let cellCornerRadius: CGFloat = 26
+        static let borderRadius: CGFloat = 32
+        static let cellCornerRadius: CGFloat = 30
         static let cellHeaderHeight: CGFloat = 40
         static let selectedBorderWidth: CGFloat = 2
         static let previewPadding: CGFloat = 4
         static let previewCornerRadius: CGFloat = cellCornerRadius - previewPadding
         static let removeButtonTextSpacingRegular: CGFloat = -12
         static let removeButtonTextSpacingHighlighted: CGFloat = 2
-        static let shadowRadius: CGFloat = 12
-        static let shadowOffset = CGSize(width: 0, height: 4)
+        static let shadowRadius: CGFloat = 4
+        static let shadowOffset = CGSize(width: 0, height: 2)
         static let swipeAnimationDuration: TimeInterval = 0.2
         static let highlightAnimationDuration: TimeInterval = 0.15
     }
@@ -121,7 +125,7 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
 
     func setupSharedLayout() {
         layer.masksToBounds = false
-        layer.shadowColor = UIColor.black.withAlphaComponent(0.16).cgColor
+        layer.shadowColor = UIColor.black.withAlphaComponent(0.03).cgColor
         layer.shadowOpacity = 1
         layer.shadowRadius = Constants.shadowRadius
         layer.shadowOffset = Constants.shadowOffset
@@ -130,7 +134,9 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
         card.translatesAutoresizingMaskIntoConstraints = false
         card.layer.cornerRadius = Constants.cellCornerRadius
         card.layer.cornerCurve = .continuous
-        card.backgroundColor = .secondarySystemBackground
+        card.backgroundColor = UIColor(Color.appCellBackground)
+        card.layer.borderWidth = 0.3
+        card.layer.borderColor = UIColor.secondarySystemFill.cgColor
         contentView.addSubview(card)
 
         border.translatesAutoresizingMaskIntoConstraints = false
@@ -152,8 +158,8 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
 
         icon.translatesAutoresizingMaskIntoConstraints = false
         icon.contentMode = .scaleAspectFit
-        icon.tintColor = .secondaryLabel
-        icon.image = UIImage(systemName: "book.closed")
+        icon.tintColor = .systemGreen
+        icon.image = UIImage(systemName: "circle.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 10))
 
         title.translatesAutoresizingMaskIntoConstraints = false
         title.font = .preferredFont(forTextStyle: .headline)
@@ -169,7 +175,7 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
 
         removeButton.translatesAutoresizingMaskIntoConstraints = false
         removeButton.setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)), for: .normal)
-        removeButton.tintColor = .label
+        removeButton.tintColor = .secondaryLabel
         removeButton.addTarget(self, action: #selector(deleteTab), for: .touchUpInside)
         removeButton.addTarget(self, action: #selector(removeButtonValueChange), for: .allTouchEvents)
 
@@ -195,8 +201,8 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
         removeButton.accessibilityLabel = String(localized: "Close") + " " + (title.text ?? "")
         accessibilityLabel = [title.text, subtitle.text].compactMap { $0 }.joined(separator: ", ")
         accessibilityTraits = isCurrent ? [.button, .selected] : .button
-        border.layer.borderColor = UIColor.label.withAlphaComponent(0.55).cgColor
-        border.layer.borderWidth = isCurrent ? Constants.selectedBorderWidth : 0
+        icon.isHidden = !isCurrent
+        title.primaryColor = isCurrent ? UIColor(Color.iosTint) : .label
         if !isDeleting { isHidden = false }
     }
 
@@ -307,8 +313,7 @@ final class TabViewGridCell: TabViewCell {
 
     static let reuseIdentifier = "TabViewGridCell"
     private let preview = UIView()
-    private let previewIcon = UIImageView(image: UIImage(systemName: "text.book.closed"))
-    private let unavailable = UILabel()
+    private var cover: (UIView & UIContentView)?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -330,25 +335,12 @@ final class TabViewGridCell: TabViewCell {
         card.addSubview(buttonContainer)
 
         preview.translatesAutoresizingMaskIntoConstraints = false
-        preview.clipsToBounds = true
-        preview.layer.cornerRadius = Constants.previewCornerRadius
-        preview.layer.cornerCurve = .continuous
-        preview.backgroundColor = .tertiarySystemBackground
+        preview.isUserInteractionEnabled = false
         card.addSubview(preview)
-
-        previewIcon.translatesAutoresizingMaskIntoConstraints = false
-        previewIcon.contentMode = .scaleAspectFit
-        previewIcon.tintColor = .tertiaryLabel
-        preview.addSubview(previewIcon)
-
-        unavailable.translatesAutoresizingMaskIntoConstraints = false
-        unavailable.text = "תצוגה מקדימה אינה זמינה"
-        unavailable.font = .preferredFont(forTextStyle: .caption2)
-        unavailable.adjustsFontForContentSizeCategory = true
-        unavailable.textColor = .secondaryLabel
-        unavailable.textAlignment = .center
-        unavailable.numberOfLines = 2
-        preview.addSubview(unavailable)
+        card.addSubview(subtitle)
+        subtitle.textAlignment = .center
+        // The cover takes the free height, also when there is no subtitle.
+        subtitle.setContentHuggingPriority(.required, for: .vertical)
 
         let spacing = buttonContainer.leadingAnchor.constraint(equalTo: header.trailingAnchor,
                                                                 constant: Constants.removeButtonTextSpacingRegular)
@@ -369,17 +361,36 @@ final class TabViewGridCell: TabViewCell {
             removeButton.trailingAnchor.constraint(equalTo: buttonContainer.trailingAnchor),
             removeButton.bottomAnchor.constraint(equalTo: buttonContainer.bottomAnchor),
             preview.topAnchor.constraint(equalTo: header.bottomAnchor),
-            preview.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: GridConstants.previewHorizontalInset / 2),
-            preview.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -GridConstants.previewHorizontalInset / 2),
-            preview.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -GridConstants.previewBottomPadding),
-            previewIcon.centerXAnchor.constraint(equalTo: preview.centerXAnchor),
-            previewIcon.centerYAnchor.constraint(equalTo: preview.centerYAnchor, constant: -14),
-            previewIcon.widthAnchor.constraint(equalToConstant: 42),
-            previewIcon.heightAnchor.constraint(equalToConstant: 42),
-            unavailable.topAnchor.constraint(equalTo: previewIcon.bottomAnchor, constant: 8),
-            unavailable.leadingAnchor.constraint(equalTo: preview.leadingAnchor, constant: 8),
-            unavailable.trailingAnchor.constraint(equalTo: preview.trailingAnchor, constant: -8),
+            preview.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+            preview.widthAnchor.constraint(equalTo: preview.heightAnchor, multiplier: 0.71),
+            preview.bottomAnchor.constraint(equalTo: subtitle.topAnchor, constant: -10),
+            subtitle.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 12),
+            subtitle.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -12),
+            subtitle.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -14),
         ])
+    }
+
+    override func configure(document: ReaderTabSwitcherDocument, isCurrent: Bool) {
+        super.configure(document: document, isCurrent: isCurrent)
+        let configuration = UIHostingConfiguration {
+            MaayanotBookCover(title: document.title, palette: document.palette)
+        }.margins(.all, 0)
+        if let cover {
+            cover.configuration = configuration
+            return
+        }
+        let view = configuration.makeContentView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        // A drawn cover has no size of its own and reports a tiny one.
+        for axis in [NSLayoutConstraint.Axis.horizontal, .vertical] {
+            view.setContentHuggingPriority(.init(1), for: axis)
+        }
+        preview.addSubview(view)
+        NSLayoutConstraint.activate([
+            view.topAnchor.constraint(equalTo: preview.topAnchor), view.bottomAnchor.constraint(equalTo: preview.bottomAnchor),
+            view.leadingAnchor.constraint(equalTo: preview.leadingAnchor), view.trailingAnchor.constraint(equalTo: preview.trailingAnchor)
+        ])
+        cover = view
     }
 }
 
@@ -595,7 +606,7 @@ extension TabSwitcherPageViewController: UICollectionViewDelegate, UICollectionV
             let aspect = collectionView.bounds.width / max(collectionView.bounds.height, 1)
             let desired = width / max(aspect, .leastNonzeroMagnitude) + TabViewCell.Constants.cellHeaderHeight
             let preferred = min(collectionView.bounds.height / 2.7, desired)
-            let height = min(209, max(140, preferred))
+            let height = min(290, max(230, preferred))
             return CGSize(width: floor(width), height: floor(height))
         }
         let spacing = (collectionViewLayout as? UICollectionViewFlowLayout)?.sectionInset.left ?? 0

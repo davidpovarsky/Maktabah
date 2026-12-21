@@ -28,13 +28,13 @@ enum MaktabahSettingsComponent: String, CaseIterable {
         case .annotations: String(localized: .Setting.annotationsAndSearchResults)
         case .cloud: String(localized: .Setting.useCloudKit)
         case .appearance: String(localized: .Setting.appearance)
-        case .searchData: "Search Data".localized
-        case .searchCredits: "Zayit Search Credits".localized
+        case .searchData: MaayanotName.searchData.text
+        case .searchCredits: String(localized: "\(MaayanotName.zayit.text) Search Credits")
         case .searchIndex: String(localized: .Setting.searchIndex)
         case .optimization: String(localized: .Setting.optimization)
         case .updates: String(localized: .Setting.updates)
         case .downloads: String(localized: .Setting.downloads)
-        case .miniApps: "Mini Apps".localized
+        case .miniApps: MaayanotName.addOns.text
         }
     }
     static func makeOwner() -> MaktabahNativeComponentOwner {
@@ -42,18 +42,20 @@ enum MaktabahSettingsComponent: String, CaseIterable {
             guard let component = MaktabahSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else { return false }
             let backend = BackendCoordinator.shared, model = SettingsViewModel.shared
             guard !backend.isTransitioning, !model.showCollisionAlert else { return false }
+            // Same condition as the sections in SettingsView.
+            let hasMaktabahLibrary = MaktabahBookUpdateSafety.supportsLegacyUpdates(backend.activeBackendID)
             switch component {
             case .offline:
                 return backend.activeCapabilities.contains(.offlineLibrary) && backend.offlineProvider() != nil
             case .databaseMode, .storage, .downloads:
-                return backend.usesNativeMaktabahDataPath
+                return hasMaktabahLibrary
             case .searchIndex:
-                return backend.usesNativeMaktabahDataPath && FtsMigrationManager.shared.needsMigration
+                return hasMaktabahLibrary && FtsMigrationManager.shared.needsMigration
             case .optimization:
-                return backend.usesNativeMaktabahDataPath && AppConfig.isUsingBundleMode
+                return hasMaktabahLibrary && AppConfig.isUsingBundleMode
                     && (model.hasPendingVacuum || model.isVacuuming)
             case .updates:
-                return backend.usesNativeMaktabahDataPath && AppConfig.isUsingBundleMode
+                return hasMaktabahLibrary && AppConfig.isUsingBundleMode
             default: return true
             }
         }, captureSourceWithObservations: { anchor in

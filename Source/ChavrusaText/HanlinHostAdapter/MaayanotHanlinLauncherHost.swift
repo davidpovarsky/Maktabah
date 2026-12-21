@@ -7,13 +7,53 @@ enum MaayanotHanlinLauncherDefaults {
     static let visibleKey = "maayanot.hanlin.showLauncher"
 }
 
+/// Lets each screen place the assistant button in its own system toolbar.
+/// The SDK leaves placement and drawing to the host; the chat keeps one owner.
+/// Comparable, so that rebuilding the same title does not refresh every screen.
+@MainActor
+struct MaayanotHanlinLaunchAction: @MainActor Equatable {
+    let title: String
+    let controller: HanlinChatPresentationController
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.title == rhs.title && lhs.controller === rhs.controller
+    }
+}
+
+private struct MaayanotHanlinLaunchActionKey: EnvironmentKey {
+    static var defaultValue: MaayanotHanlinLaunchAction? { nil }
+}
+
+extension EnvironmentValues {
+    var maayanotHanlinLaunch: MaayanotHanlinLaunchAction? {
+        get { self[MaayanotHanlinLaunchActionKey.self] }
+        set { self[MaayanotHanlinLaunchActionKey.self] = newValue }
+    }
+}
+
+/// An ordinary toolbar button, so the system draws it like its neighbours.
+struct MaayanotHanlinToolbarButton: View {
+    @Environment(\.maayanotHanlinLaunch) private var launch
+
+    var body: some View {
+        if let launch {
+            Button { launch.controller.present() } label: {
+                Image(systemName: "sparkles")
+            }
+            .accessibilityLabel(launch.title)
+            .help(launch.title)
+            .accessibilityIdentifier("hanlin-launcher-toolbar")
+        }
+    }
+}
+
 /// Official Hanlin SDK launcher and presentation host (same pattern as LorvexMobileApp).
 /// Connects `HanlinLauncher` + `.hanlinChatPresentation(controller:labels:)` to the
 /// existing scene-owned `OtzariaHanlinChatOwner` without replacing its session or bridge logic.
 struct MaayanotHanlinPresentationOverlay: ViewModifier {
     let owner: OtzariaHanlinChatOwner?
     @AppStorage(MaayanotHanlinLauncherDefaults.styleKey)
-    private var launcherStyleRaw: String = HanlinLauncherStyle.floatingCapsule.rawValue
+    private var launcherStyleRaw: String = HanlinLauncherStyle.toolbarCapsule.rawValue
     @AppStorage(MaayanotHanlinLauncherDefaults.visibleKey)
     private var showLauncher: Bool = true
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -26,14 +66,13 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
     private var launcherStyle: HanlinLauncherStyle {
-        let resolved = HanlinLauncherStyle(rawValue: launcherStyleRaw) ?? .floatingCapsule
-        return resolved == .toolbarCapsule ? .floatingCapsule : resolved
+        HanlinLauncherStyle(rawValue: launcherStyleRaw) ?? .toolbarCapsule
     }
 
     private var labels: HanlinLauncherLabels {
         HanlinLauncherLabels(
-            title: "Hanlin",
-            ask: text("Ask Hanlin", "שאל את Hanlin"),
+            title: MaayanotName.hanlin.text,
+            ask: text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)"),
             placeholder: text("Ask about this passage…", "שאל על הסוגיה…"),
             send: text("Send", "שליחה"),
             close: text("Close", "סגירה"),
@@ -48,9 +87,12 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
 
     func body(content: Content) -> some View {
         let isOwnerPresented = owner?.isModalPresented == true
+        let usesToolbar = launcherStyle == .toolbarCapsule
         return content
+            .environment(\.maayanotHanlinLaunch, owner != nil && showLauncher && usesToolbar
+                ? MaayanotHanlinLaunchAction(title: labels.ask, controller: controller) : nil)
             .overlay(alignment: .bottomTrailing) {
-                if owner != nil, showLauncher {
+                if owner != nil, showLauncher, !usesToolbar {
                     HanlinLauncher(
                         style: launcherStyle,
                         controller: controller,
@@ -123,7 +165,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
 /// Native Settings section for configuring the Hanlin SDK launcher (like Lorvex).
 struct MaayanotHanlinLauncherSettingsSection: View {
     @AppStorage(MaayanotHanlinLauncherDefaults.styleKey)
-    private var launcherStyleRaw: String = HanlinLauncherStyle.floatingCapsule.rawValue
+    private var launcherStyleRaw: String = HanlinLauncherStyle.toolbarCapsule.rawValue
     @AppStorage(MaayanotHanlinLauncherDefaults.visibleKey)
     private var showLauncher: Bool = true
     @Environment(\.locale) private var locale
@@ -131,10 +173,12 @@ struct MaayanotHanlinLauncherSettingsSection: View {
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
     var body: some View {
-        Section(text("Hanlin Assistant", "עוזר Hanlin")) {
-            Toggle(text("Show Floating Launcher", "הצג כפתור Hanlin צף"), isOn: $showLauncher)
+        Section(text("\(MaayanotName.hanlin.english) Assistant", "עוזר \(MaayanotName.hanlin.hebrew)")) {
+            Toggle(text("Show \(MaayanotName.hanlin.english) Button", "הצג כפתור \(MaayanotName.hanlin.hebrew)"), isOn: $showLauncher)
             if showLauncher {
                 Picker(text("Launcher Style", "סגנון כפתור"), selection: $launcherStyleRaw) {
+                    Text(text("Toolbar Button", "כפתור בסרגל הכלים"))
+                        .tag(HanlinLauncherStyle.toolbarCapsule.rawValue)
                     Text(text("Floating Capsule", "קפסולה צפה"))
                         .tag(HanlinLauncherStyle.floatingCapsule.rawValue)
                     Text(text("Quick Composer", "שורת שאלה מהירה"))

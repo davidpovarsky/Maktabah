@@ -75,6 +75,8 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
     }
 
     func register(title: String, for locator: TextLocator) throws {
+        // The whole catalogue is registered at each launch; almost nothing changes.
+        if try self.title(for: locator) == title { return }
         try transaction {
             try database.execute(query: """
                 INSERT INTO qualified_identities(identity_key, locator, title) VALUES (?, ?, ?)

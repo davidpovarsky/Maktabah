@@ -335,6 +335,13 @@ struct MaktabahNativeSceneProjection {
         guard let tab = activeTab, let requested = tab.viewModel.currentDestination,
               let loadedSection = tab.viewModel.backendSection?.locator else { return nil }
         if requested.sectionLocator == loadedSection { return requested }
+        // Sefaria's engine may answer with the exact comment ("2a:7") of a page,
+        // or with a whole book that has no chapters, holding the asked passage.
+        if loadedSection.backend != .otzaria, requested.sectionLocator.backend == loadedSection.backend,
+           requested.sectionLocator.workKey == loadedSection.workKey,
+           tab.viewModel.backendRenderModel?.renderedSegment(for: requested.focusLocator ?? requested.sectionLocator) != nil {
+            return .init(sectionLocator: loadedSection, focusLocator: requested.focusLocator)
+        }
         guard includingContainingSection else { return nil }
         // Otzaria may have restored a line inside the currently rendered
         // paragraph. Reuse the verified request token and segment mapping.

@@ -5,6 +5,8 @@ struct StudyProfileMenu: View {
     let manager: iOSNavigationManager
     var compact = false
     var usesNativeToolbar = false
+    /// A row inside another menu shows the current profile's name.
+    var isMenuRow = false
     let onManage: () -> Void
     @Environment(\.locale) private var locale
 
@@ -12,7 +14,7 @@ struct StudyProfileMenu: View {
 
     @ViewBuilder
     var body: some View {
-        if usesNativeToolbar {
+        if usesNativeToolbar || isMenuRow {
             profileMenu
         } else {
             GlassButtonGroup {
@@ -38,10 +40,13 @@ struct StudyProfileMenu: View {
                 .accessibilityAddTraits(workspace.profile?.id == profile.id ? .isSelected : [])
             }
             Divider()
-            Button(localized("Manage Study Profiles", "ניהול פרופילי לימוד"), systemImage: "person.crop.circle.badge.plus", action: onManage)
+            Button(localized("Manage \(MaayanotName.studyProfiles.english)", "ניהול \(MaayanotName.studyProfiles.hebrew)"), systemImage: "person.crop.circle.badge.plus", action: onManage)
         } label: {
-            if usesNativeToolbar {
-                Label { Text(workspace.profile?.name ?? localized("Study Profiles", "פרופילי לימוד")) } icon: {
+            if isMenuRow {
+                Label(workspace.profile?.name ?? localized(.studyProfiles),
+                      systemImage: workspace.profile?.symbol ?? "person.crop.circle")
+            } else if usesNativeToolbar {
+                Label { Text(workspace.profile?.name ?? localized(.studyProfiles)) } icon: {
                     StudyProfileIcon(symbol: workspace.profile?.symbol ?? "person.crop.circle", color: workspace.profile?.color)
                 }
                     .labelStyle(.iconOnly)
@@ -57,7 +62,7 @@ struct StudyProfileMenu: View {
             }
         }
         .disabled(workspace.isSwitching)
-        .accessibilityLabel(localized("Study Profile", "פרופיל לימוד"))
+        .accessibilityLabel(localized(.studyProfile))
         .accessibilityIdentifier("study-profile-menu")
     }
 }

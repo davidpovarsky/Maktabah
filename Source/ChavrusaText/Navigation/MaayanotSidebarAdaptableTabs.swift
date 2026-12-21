@@ -18,6 +18,27 @@ enum MaayanotSidebarRoute: Hashable {
     case historyRecent
     case historyFavorites
     case settings
+    case recentBook(Int)
+    case favoriteBook(Int)
+    case recentSearch(String)
+    case recentAnnotation(Int64)
+}
+
+/// The sidebar line for one saved annotation: its note, or the marked text.
+struct MaayanotRecentAnnotation: Identifiable, Sendable {
+    let id: Int64
+    let title: String
+    let hasNote: Bool
+
+    init?(_ annotation: Annotation) {
+        guard let id = annotation.id else { return nil }
+        let note = (annotation.note ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let source = note.isEmpty ? annotation.context.readerPlainText : note
+        let line = source.split(whereSeparator: \.isNewline).first.map(String.init) ?? annotation.resolvedBookTitle
+        self.id = id
+        hasNote = !note.isEmpty
+        title = String(line.prefix(60))
+    }
 }
 
 /// Native sidebar footer holding the permanent Settings button across every tab
@@ -30,13 +51,13 @@ struct MaayanotSidebarFooter: View {
         Button {
             showSettings = true
         } label: {
-            Label("Settings".localized, systemImage: "gearshape")
+            Label(MaayanotName.settings.text, systemImage: "gearshape")
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderless)
         .padding(.vertical, 6)
         .accessibilityIdentifier("main-settings-button")
-        .accessibilityLabel(String(localized: "Settings"))
+        .accessibilityLabel(MaayanotName.settings.text)
         .background {
             MaayanotSidebarPlacementReader(presented: $sidebarPresented)
         }
@@ -50,87 +71,12 @@ struct MaayanotReaderBackToLibraryButton: View {
 
     var body: some View {
         Button(action: onReturnToLibrary) {
-            Label("Library".localized, systemImage: "chevron.backward")
+            Label(MaayanotName.library.text, systemImage: "chevron.backward")
                 .labelStyle(.titleAndIcon)
         }
         .accessibilityIdentifier("reader-back-to-library")
-        .accessibilityLabel(String(localized: "Library"))
-        .help(String(localized: "Library"))
-    }
-}
-
-/// Native Reader toolbar Menu for choosing Study Layout modes (Book, Parallel, Mikraot Gedolot)
-/// and configuring commentators, without exposing the unfinished Page ("צורת הדף") layout.
-struct MaayanotReaderStudyLayoutMenuButton: View {
-    let viewModel: ReaderViewModel
-    @Environment(\.locale) private var locale
-    @State private var showingCommentators = false
-
-    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
-    private var currentMode: LibraryStudyLayoutMode { viewModel.studyLayoutPreferences.mode }
-
-    private var iconName: String {
-        switch currentMode {
-        case .book: "book"
-        case .parallel: "rectangle.split.2x1"
-        case .integrated: "text.below.photo"
-        case .page: "book"
-        }
-    }
-
-    var body: some View {
-        if viewModel.studyLayoutAvailable {
-            Menu {
-                Section(text("Study Layout", "פריסת לימוד")) {
-                    modeButton(.book, title: text("Book", "ספר"), symbol: "book")
-                    modeButton(.parallel, title: text("Parallel", "פריסה מקבילה"), symbol: "rectangle.split.2x1")
-                    modeButton(.integrated, title: text("Mikraot Gedolot", "מקראות גדולות"), symbol: "text.below.photo")
-                }
-                if currentMode != .book {
-                    Divider()
-                    Button {
-                        showingCommentators = true
-                    } label: {
-                        Label(text("Commentators & Layout…", "מפרשים והגדרות פריסה…"), systemImage: "slider.horizontal.3")
-                    }
-                    .accessibilityIdentifier("reader-study-configure-commentators")
-                }
-            } label: {
-                Label(text("Study Layout", "פריסת לימוד"), systemImage: iconName)
-                    .labelStyle(.iconOnly)
-            }
-            .accessibilityLabel(text("Study Layout", "פריסת לימוד"))
-            .accessibilityIdentifier("reader-study-layout-toolbar-menu")
-            .popover(isPresented: $showingCommentators) {
-                NavigationStack {
-                    Form {
-                        LibraryStudyLayoutOptions(viewModel: viewModel)
-                    }
-                    .navigationTitle(text("Commentators & Layout", "מפרשים ופריסה"))
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(text("Done", "סיום")) { showingCommentators = false }
-                        }
-                    }
-                }
-                .frame(minWidth: 320, idealWidth: 360, minHeight: 360, idealHeight: 460)
-                .presentationCompactAdaptation(.popover)
-            }
-        }
-    }
-
-    private func modeButton(_ mode: LibraryStudyLayoutMode, title: String, symbol: String) -> some View {
-        Button {
-            viewModel.setStudyLayoutMode(mode)
-        } label: {
-            if currentMode == mode {
-                Label(title, systemImage: "checkmark")
-            } else {
-                Label(title, systemImage: symbol)
-            }
-        }
-        .accessibilityIdentifier("reader-study-mode-\(mode.rawValue)")
+        .accessibilityLabel(MaayanotName.library.text)
+        .help(MaayanotName.library.text)
     }
 }
 

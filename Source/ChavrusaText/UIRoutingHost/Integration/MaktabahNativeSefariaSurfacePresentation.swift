@@ -45,7 +45,7 @@ struct MaktabahNativeSefariaSurfacePresentation: ViewModifier {
             NavigationStack {
                 SefariaEmbeddedNativeSurfaceHost(identity: identity, observer: binding)
                     .modifier(MaktabahNativeRoutingSurface(kind: .sefariaEmbedded))
-                    .navigationTitle(String(localized: "bootstrap.source.sefaria.title"))
+                    .navigationTitle(MaayanotName.sefaria.text)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {

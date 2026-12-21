@@ -27,11 +27,16 @@ extension View {
 // MARK: - Highlighted title
 
 /// A title with its matched characters in bold and the accent color.
-struct HighlightedText: View {
+public struct HighlightedText: View {
     let text: String
     let highlights: [Range<Int>]
 
-    var body: some View {
+    public init(text: String, highlights: [Range<Int>]) {
+        self.text = text
+        self.highlights = highlights
+    }
+
+    public var body: some View {
         Text(Self.attributed(text, highlights: highlights))
     }
 

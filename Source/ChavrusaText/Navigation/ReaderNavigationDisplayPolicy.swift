@@ -49,6 +49,13 @@ enum ReaderNavigationDisplayPolicy {
         // Preserve punctuation exactly, including ':' for amud bet.
         return unit.hasPrefix(workTitle) ? unit : "\(workTitle), \(unit)"
     }
+
+    /// The place alone, where the book is already named beside it.
+    static func place(_ title: String, in workTitle: String) -> String {
+        guard !workTitle.isEmpty, title.hasPrefix(workTitle) else { return title }
+        let rest = title.dropFirst(workTitle.count).trimmingCharacters(in: .whitespacesAndNewlines.union(.init(charactersIn: ",")))
+        return rest.isEmpty ? title : rest
+    }
 }
 
 #if canImport(SwiftUI) && os(iOS)
@@ -58,6 +65,8 @@ struct ReaderNavigationDisplayLabel: View {
     let viewModel: ReaderViewModel
     var locator: TextLocator? = nil
     var fallback: String
+    /// Two short labels side by side would both be cut inside the book's name.
+    var showsWorkTitle = true
     @State private var resolved: ResolvedTitle?
     @ObservedObject private var backendCoordinator = BackendCoordinator.shared
 
@@ -77,11 +86,18 @@ struct ReaderNavigationDisplayLabel: View {
         else { return nil }
         return viewModel.otzariaSelectedLineAnchor?.heRef
     }
+    private var title: String {
+        let work = viewModel.currentBook?.book ?? ""
+        let unit = resolved?.key == requestKey ? resolved?.title : nil
+        guard showsWorkTitle else {
+            return ReaderNavigationDisplayPolicy.place((usesSemanticLabel ? unit : nil) ?? fallback, in: work)
+        }
+        return usesSemanticLabel ? ReaderNavigationDisplayPolicy.title(
+            workTitle: work, navigationUnitTitle: unit, explicitSelectionRef: explicitRef) : fallback
+    }
+
     var body: some View {
-        Text(usesSemanticLabel ? ReaderNavigationDisplayPolicy.title(
-            workTitle: viewModel.currentBook?.book ?? "",
-            navigationUnitTitle: resolved?.key == requestKey ? resolved?.title : nil,
-            explicitSelectionRef: explicitRef) : fallback)
+        Text(title)
         .task(id: requestKey) {
             guard usesSemanticLabel, !backendCoordinator.isTransitioning,
                   let book = viewModel.currentBook else { return }

@@ -232,7 +232,7 @@ struct ChavrusaReaderHost<Library: View, Contents: View, Reader: View>: View {
     private func safariToolbar(compact: Bool) -> some View {
         HStack(spacing: compact ? 6 : 11) {
             GlassButtonGroup {
-                toolbarButton("square.on.square", title: "כל הכרטיסיות", identifier: "reader-tabs-overview") {
+                toolbarButton("square.on.square", title: MaayanotName.allTabs.hebrew, identifier: "reader-tabs-overview") {
                     withAnimation(.smooth(duration: 0.25)) { showsOverview = true }
                 }
                 toolbarButton("plus", title: "פתח ספר מהספרייה", identifier: "reader-open-book", action: openLibrary)

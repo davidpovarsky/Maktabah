@@ -19,11 +19,12 @@ struct NativeGlobalSearchField: UIViewRepresentable {
             coordinator?.nativeLayoutChanged(field)
         }
         field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
-        field.setSearchPlaceholder(String(localized: "Search Books", defaultValue: "חיפוש בטקסט הספרים"))
+        field.setSearchPlaceholder(StudyWorkspaceText.appLanguage("Search inside the books", "חיפוש בטקסט הספרים"))
         field.accessibilityLabel = field.placeholder
         field.accessibilityIdentifier = "global-search-query"
         field.returnKeyType = .search
         field.enablesReturnKeyAutomatically = true
+        field.makeSearchIconSubmit()
         field.clearButtonMode = .whileEditing
         field.textAlignment = .natural
         field.autocorrectionType = .no
@@ -137,10 +138,92 @@ struct NativeGlobalSearchField: UIViewRepresentable {
     }
 }
 
+/// UISearchTextField keeps every touch for its text; its icon is a button here.
+class SubmittingSearchField: UISearchTextField {
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        if isUserInteractionEnabled, !isHidden, let button = leftView as? UIButton,
+           convert(button.bounds, from: button).insetBy(dx: -4, dy: -8).contains(point) { return button }
+        return super.hitTest(point, with: event)
+    }
+}
+
+extension UISearchTextField {
+    /// The magnifying glass runs the search, exactly like Return.
+    func makeSearchIconSubmit() {
+        var look = UIButton.Configuration.plain()
+        look.image = UIImage(systemName: "magnifyingglass")
+        look.preferredSymbolConfigurationForImage = .init(textStyle: .body)
+        look.contentInsets = .init(top: 8, leading: 10, bottom: 8, trailing: 6)
+        look.baseForegroundColor = .label
+        let button = UIButton(configuration: look, primaryAction: UIAction { [weak self] _ in
+            guard let self else { return }
+            if text?.isEmpty != false { becomeFirstResponder() }
+            else { _ = delegate?.textFieldShouldReturn?(self) }
+        })
+        button.accessibilityLabel = MaayanotName.search.text
+        button.accessibilityIdentifier = "search-field-submit"
+        button.sizeToFit()
+        leftView = button
+        leftViewMode = .always
+    }
+}
+
+/// The search field of the open book: the system field, without the routing
+/// that belongs to the Search tab's field.
+struct BookSearchField: UIViewRepresentable {
+    @Binding var text: String
+    let prompt: String
+    let onSubmit: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UISearchTextField {
+        let field = SubmittingSearchField()
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.accessibilityIdentifier = "book-search-query"
+        field.font = .preferredFont(forTextStyle: .body)
+        field.adjustsFontForContentSizeCategory = true
+        field.returnKeyType = .search
+        field.enablesReturnKeyAutomatically = true
+        field.clearButtonMode = .whileEditing
+        field.textAlignment = .natural
+        field.autocorrectionType = .no
+        field.makeSearchIconSubmit()
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return field
+    }
+
+    func updateUIView(_ field: UISearchTextField, context: Context) {
+        context.coordinator.parent = self
+        if field.text != text, field.markedTextRange == nil { field.text = text }
+        if field.placeholder != prompt { field.placeholder = prompt; field.accessibilityLabel = prompt }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UISearchTextField, context: Context) -> CGSize? {
+        CGSize(width: max(0, proposal.width ?? uiView.intrinsicContentSize.width),
+               height: max(44, uiView.intrinsicContentSize.height))
+    }
+
+    @MainActor final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: BookSearchField
+        init(_ parent: BookSearchField) { self.parent = parent }
+
+        @objc func changed(_ field: UISearchTextField) { parent.text = field.text ?? "" }
+
+        func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+            parent.text = textField.text ?? ""
+            textField.resignFirstResponder()
+            parent.onSubmit()
+            return false
+        }
+    }
+}
+
 /// Keep both editable text and its native placeholder on the current trait's
 /// body font. UISearchTextField's internal placeholder label can otherwise keep
 /// its earlier font while the surrounding SwiftUI layout changes Dynamic Type.
-private final class GlobalSearchTextField: UISearchTextField {
+private final class GlobalSearchTextField: SubmittingSearchField {
     var nativeAttachmentDidChange: (@MainActor (UISearchTextField) -> Void)?
     var nativeOriginalLayoutDidChange: (@MainActor (UISearchTextField) -> Void)?
     #if DEBUG

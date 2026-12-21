@@ -76,9 +76,9 @@ private final class MaktabahNativeRoutingMount {
 /// Existing UIKit supplies identity; no global connected-scene lookup is used.
 struct MaktabahNativeRoutingHost: ViewModifier {
     let manager: iOSNavigationManager
-    @Binding var selectedTab: iOSTab
-    @Binding var columnVisibility: NavigationSplitViewVisibility
-    @Binding var showSettings: Bool
+    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
+    @MaktabahNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
+    @MaktabahNativeRecordedBinding var showSettings: Bool
     let sidebar: ReaderSidebarPageCoordinator?
     let rootPublications: MaktabahNativeRootPublicationSource
     @Environment(\.scenePhase) private var phase

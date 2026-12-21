@@ -63,8 +63,9 @@ import ChavrusaUIRoutingHost
         guard owns(model, manager: manager), !hasBlockingPresentation(model) else { return false }
         switch anchor {
         case .contents: return true
-        case .grouping, .options: return !model.isSelectionMode
-        case .downloadedFilter: return !model.isSelectionMode && AppConfig.isUsingBundleMode
+        case .options: return !model.isSelectionMode
+        case .grouping: return !model.isSelectionMode && model.supportsAuthorGrouping
+        case .downloadedFilter: return !model.isSelectionMode && model.supportsDownloadedFilter
         }
     }
 

@@ -3,7 +3,7 @@ import SwiftUI
 extension AnnotationEditorKind {
     var localizedTitle: String {
         switch self {
-        case .local: String(localized: "Otzaria", table: "UnifiedAnnotationEditors")
+        case .local: MaayanotName.otzaria.text
         case .notebook: String(localized: "Notebook", table: "UnifiedAnnotationEditors")
         case .pinkha: String(localized: "Pinkha / Anytype", table: "UnifiedAnnotationEditors")
         }

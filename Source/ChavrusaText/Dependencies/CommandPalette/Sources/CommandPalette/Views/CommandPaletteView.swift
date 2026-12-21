@@ -3,6 +3,22 @@ import SwiftUI
 import UIKit
 #endif
 
+/// Host-drawn rows, headers and start page. Search, selection, keyboard and
+/// accessibility stay with the palette.
+@MainActor
+public struct CommandPaletteStyle {
+    let row: (CommandPaletteItem, Bool) -> AnyView
+    let header: (String) -> AnyView
+    /// Shown instead of results while the field is empty.
+    let start: AnyView
+
+    public init(row: @escaping (CommandPaletteItem, Bool) -> AnyView, header: @escaping (String) -> AnyView, start: AnyView) {
+        self.row = row
+        self.header = header
+        self.start = start
+    }
+}
+
 /// The command palette: a search field, the matching commands in sections and a footer with the
 /// keys to use.
 ///
@@ -25,6 +41,8 @@ public struct CommandPaletteView: View {
     private let showsEscapeBadge: Bool
     private let queryBinding: Binding<String>?
     private let displaySectionTitle: (String) -> String
+    private let emptyMessage: ((String) -> String)?
+    private let style: CommandPaletteStyle?
     private let onDismiss: () -> Void
 
     @ObservedObject private var recents: RecentCommandsStore
@@ -61,6 +79,8 @@ public struct CommandPaletteView: View {
         showsEscapeBadge: Bool = true,
         queryBinding: Binding<String>? = nil,
         displaySectionTitle: @escaping (String) -> String = { $0 },
+        emptyMessage: ((String) -> String)? = nil,
+        style: CommandPaletteStyle? = nil,
         onDismiss: @escaping () -> Void = {}
     ) {
         let store = recents ?? .shared
@@ -73,6 +93,8 @@ public struct CommandPaletteView: View {
         self.showsEscapeBadge = showsEscapeBadge
         self.queryBinding = queryBinding
         self.displaySectionTitle = displaySectionTitle
+        self.emptyMessage = emptyMessage
+        self.style = style
         self.onDismiss = onDismiss
         self._recents = ObservedObject(wrappedValue: store)
         self._query = State(initialValue: queryBinding?.wrappedValue ?? initialQuery)
@@ -208,7 +230,9 @@ public struct CommandPaletteView: View {
 
     @ViewBuilder
     private var results: some View {
-        if selection.rows.isEmpty {
+        if let style, query.allSatisfy(\.isWhitespace) {
+            style.start
+        } else if selection.rows.isEmpty {
             emptyState
         } else {
             ScrollViewReader { proxy in
@@ -217,12 +241,14 @@ public struct CommandPaletteView: View {
                         ForEach(selection.rows) { row in
                             switch row {
                             case .header(_, let title):
-                                SectionHeaderView(title: displaySectionTitle(title))
+                                if let style { style.header(displaySectionTitle(title)) }
+                                else { SectionHeaderView(title: displaySectionTitle(title)) }
                             case .command(let item):
                                 Button {
                                     run(item)
                                 } label: {
-                                    CommandRowView(item: item, isSelected: item.id == selection.selectedRowID)
+                                    if let style { style.row(item, item.id == selection.selectedRowID) }
+                                    else { CommandRowView(item: item, isSelected: item.id == selection.selectedRowID) }
                                 }
                                 .buttonStyle(.plain)
                                 .id(item.id)
@@ -233,7 +259,7 @@ public struct CommandPaletteView: View {
                     }
                     .padding(8)
                 }
-                .frame(maxHeight: 420)
+                .frame(maxHeight: style == nil ? 420 : .infinity)
                 .onChange(of: selection.selectedRowID) { _, id in
                     guard let id else { return }
                     proxy.scrollTo(id)
@@ -247,7 +273,10 @@ public struct CommandPaletteView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 26, weight: .light))
                 .foregroundStyle(.tertiary)
-            Text("No commands match “\(query)”")
+            Group {
+                if let emptyMessage { Text(verbatim: emptyMessage(query)) }
+                else { Text("No commands match “\(query)”") }
+            }
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
@@ -293,6 +322,8 @@ public struct CommandPaletteView: View {
 
     private func runSelection() {
         guard isActive else { return }
+        // The start page shows no selection, so Return must not open one.
+        guard style == nil || !query.allSatisfy(\.isWhitespace) else { return }
         guard let item = selection.selectedItem else { return }
         run(item)
     }

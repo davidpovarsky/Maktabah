@@ -127,7 +127,6 @@ import Darwin
 import SwiftUI
 import UIKit
 import HanlinMiniAppsBridge
-import HanlinMiniAppsPicker
 #if canImport(AnytypeOriginalEditor)
 import AnytypeOriginalEditor
 #endif
@@ -354,17 +353,17 @@ final class OtzariaMiniAppsCoordinator {
             let operation: MiniAppOperation = requestedOperation ??
                 (!document.isReaderSelection && (document.selection?.length ?? 0) > 0 ? .replaceSelection : .insert)
             guard let presenter = presenter(in: scene, sourceView: sourceView) else { throw OtzariaMiniAppsError.unavailable }
-            let picker = MiniAppPicker(store: store, source: source,
+            let picker = MaayanotAddOnsSheet(store: store, source: source,
                 inputs: [.init(kind: .text, text: inputText, typeIdentifier: "public.plain-text")] + additionalInputs,
-                operation: operation, callbacks: callbacks, onOpen: { [weak self] url in
-                    // The shared picker owns its dismissal before invoking onOpen.
+                selectedText: inputText, operation: operation, callbacks: callbacks, onOpen: { [weak self] url in
+                    // The sheet dismisses itself before invoking onOpen for a request.
                     if let requestID = MiniAppBridgeStore.requestID(from: url) { onEnqueue(requestID) }
                     UIApplication.shared.open(url, options: [:]) { opened in
                         if !opened {
                             Task { @MainActor in self?.show(error: OtzariaMiniAppsError.unavailable, sourceView: sourceView) }
                         }
                     }
-                }, onError: { [weak self] error in self?.show(error: error, sourceView: sourceView) })
+                })
             let controller = UIHostingController(rootView: picker)
             controller.modalPresentationStyle = .pageSheet
             controller.sheetPresentationController?.detents = [.medium(), .large()]
@@ -770,7 +769,7 @@ final class OtzariaMiniAppsCoordinator {
                 presenter.present(activity, animated: true)
             } else {
                 let text = result.message ?? result.items.compactMap { $0.text ?? $0.url?.absoluteString }.joined(separator: "\n")
-                let alert = UIAlertController(title: String(localized: "Mini Apps"),
+                let alert = UIAlertController(title: MaayanotName.addOns.text,
                     message: text.isEmpty ? String(localized: "Done") : text, preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: String(localized: "Done"), style: .default) { [weak alert] _ in
                     acknowledge()
@@ -813,7 +812,7 @@ final class OtzariaMiniAppsCoordinator {
 
     private func presentError(_ error: Error, sourceView: UIView?, onDismiss: @escaping () -> Void) -> Bool {
         guard let presenter = presenter(in: sourceView?.window?.windowScene, sourceView: sourceView) else { return false }
-        let alert = UIAlertController(title: String(localized: "Mini Apps"),
+        let alert = UIAlertController(title: MaayanotName.addOns.text,
             message: error.localizedDescription, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default) { [weak alert] _ in
             if let alert { alert.dismiss(animated: true, completion: onDismiss) }
@@ -842,25 +841,29 @@ private final class OtzariaMiniAppsResultHost<Content: View>: UIHostingControlle
 /// It does not manufacture a source request just to edit the catalog.
 @MainActor
 struct OtzariaMiniAppsPreferences: View {
-    @State private var store: MiniAppBridgeStore?
+    @State private var model: MaayanotAddOnsModel?
     @State private var errorMessage: String?
 
     var body: some View {
         Group {
-            if let store {
-                MiniAppPreferencesView(store: store)
-            } else if let errorMessage {
-                ContentUnavailableView {
-                    Label("Mini Apps", systemImage: "square.grid.2x2")
-                } description: { Text(errorMessage) }
+            if let model {
+                MaayanotAddOnsSettingsList(model: model)
             } else {
-                ProgressView()
+                ThemeView {
+                    if let errorMessage {
+                        ContentUnavailableView {
+                            Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+                        } description: { Text(errorMessage) }
+                    } else {
+                        ProgressView()
+                    }
+                }
+                .navigationTitle(MaayanotName.addOns.text)
             }
         }
-        .navigationTitle("Mini Apps")
         .task {
-            guard store == nil, errorMessage == nil else { return }
-            do { store = try MiniAppBridgeStore() }
+            guard model == nil, errorMessage == nil else { return }
+            do { model = MaayanotAddOnsModel(store: try MiniAppBridgeStore()) }
             catch { errorMessage = error.localizedDescription }
         }
     }

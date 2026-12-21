@@ -15,9 +15,9 @@ import OtzariaUIRouting
         var title: String {
             let text = StudyWorkspaceText(locale: .current)
             switch self {
-            case .list: return text("Study Profiles", "פרופילי לימוד")
-            case .groups: return text("Manage Tab Groups", "ניהול קבוצות כרטיסיות")
-            case .newProfile: return text("New Study Profile", "פרופיל לימוד חדש")
+            case .list: return text(.studyProfiles)
+            case .groups: return text("Manage \(MaayanotName.tabGroups.english)", "ניהול \(MaayanotName.tabGroups.hebrew)")
+            case .newProfile: return text("New \(MaayanotName.studyProfile.english)", "\(MaayanotName.studyProfile.hebrew) חדש")
             }
         }
     }
@@ -33,12 +33,12 @@ import OtzariaUIRouting
         var title: String {
             let text = StudyWorkspaceText(locale: .current)
             switch self {
-            case .groups: return text("Tab Groups", "קבוצות כרטיסיות")
+            case .groups: return text(.tabGroups)
             case .grid: return text("Grid view", "תצוגת רשת")
             case .list: return text("List view", "תצוגת רשימה")
             case .layout: return text("Tab layout", "תצוגת כרטיסיות")
             case .actions: return text("Tab group actions", "פעולות בקבוצת הכרטיסיות")
-            case .profileMenu: return text("Study Profiles menu", "תפריט פרופילי לימוד")
+            case .profileMenu: return text("\(MaayanotName.studyProfiles.english) menu", "תפריט \(MaayanotName.studyProfiles.hebrew)")
             }
         }
     }

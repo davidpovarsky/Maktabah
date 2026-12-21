@@ -80,11 +80,11 @@ struct StudyProfileManagementView: View {
                             }
                         } catch { workspace.errorMessage = error.localizedDescription }
                     }
-                    Button(localized("New Study Profile", "פרופיל לימוד חדש"), systemImage: "plus") { originalBinding($createsProfile).wrappedValue = true }
+                    Button(localized("New \(MaayanotName.studyProfile.english)", "\(MaayanotName.studyProfile.hebrew) חדש"), systemImage: "plus") { originalBinding($createsProfile).wrappedValue = true }
                         .accessibilityIdentifier("study-profile-create")
                         .maktabahWorkspaceProfilesComponent(.newProfile, workspace: workspace, manager: manager)
                     NavigationLink(value: ManagementPage.groups) {
-                        Text(localized("Manage Tab Groups", "ניהול קבוצות כרטיסיות"))
+                        Text(localized("Manage \(MaayanotName.tabGroups.english)", "ניהול \(MaayanotName.tabGroups.hebrew)"))
                     }
                     .accessibilityIdentifier("study-profile-manage-groups")
                 }
@@ -94,7 +94,7 @@ struct StudyProfileManagementView: View {
                         sceneID: workspace.sceneID, publish: originalPageDidLayout)
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
-                .navigationTitle(localized("Study Profiles", "פרופילי לימוד"))
+                .navigationTitle(localized(.studyProfiles))
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(localized("Done", "סיום")) {
@@ -250,7 +250,7 @@ private struct StudyGroupManagementView: View {
                 sceneID: workspace.sceneID, publish: onOriginalLayout)
                 .allowsHitTesting(false).accessibilityHidden(true)
         }
-        .navigationTitle(localized("Tab Groups", "קבוצות כרטיסיות"))
+        .navigationTitle(localized(.tabGroups))
         .toolbar { EditButton() }
         .alert(localized("Tab group name", "שם קבוצת הכרטיסיות"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField(localized("Name", "שם"), text: $name)

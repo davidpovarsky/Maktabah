@@ -18,7 +18,7 @@ struct ScrollableGroupsHost: UIViewRepresentable {
         context.coordinator.onSelect = onSelect
         context.coordinator.canonicalSelection = selectedID
         if bar.isEnabled != isEnabled { bar.isEnabled = isEnabled }
-        let label = StudyWorkspaceText(locale: locale)("Tab Groups", "קבוצות כרטיסיות")
+        let label = StudyWorkspaceText(locale: locale)(.tabGroups)
         if bar.accessibilityLabel != label { bar.accessibilityLabel = label }
 
         let items = groups.map { ScrollableTabBar<UUID>.Item(id: $0.id, title: $0.name) }

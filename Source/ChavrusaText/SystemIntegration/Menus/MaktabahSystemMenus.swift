@@ -34,6 +34,16 @@ enum MaktabahSystemMenuCommand: String, CaseIterable {
         }
     }
 
+    /// The title in the app's language. Screen names come from `MaayanotName`.
+    var localizedTitle: String {
+        switch self {
+        case .search: MaayanotName.search.text
+        case .annotations: MaayanotName.annotations.text
+        case .settings: MaayanotName.settings.text + "…"
+        default: MaktabahSystemMenuText.string(title)
+        }
+    }
+
     @MainActor var shortcut: (String, UIKeyModifierFlags) {
         switch self {
         case .newWindow: ("n", [.command])
@@ -72,12 +82,12 @@ enum MaktabahSystemMenus {
 
     static func buildMenu(with builder: any UIMenuBuilder) {
         guard #available(iOS 26.0, *), builder.system == UIMenuSystem.main else { return }
-        let library = UIMenu(title: MaktabahSystemMenuText.string("Library"), identifier: libraryMenu, children: [
+        let library = UIMenu(title: MaayanotName.library.text, identifier: libraryMenu, children: [
             UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .annotations].map(keyCommand)),
             UIMenu(title: MaktabahSystemMenuText.string("Book Tree"), image: UIImage(systemName: "books.vertical"), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.catalog, shouldCacheItems: false)
             ]),
-            UIMenu(title: MaktabahSystemMenuText.string("History"), image: UIImage(systemName: "clock"), children: [
+            UIMenu(title: MaayanotName.history.text, image: UIImage(systemName: "clock"), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.history, shouldCacheItems: false),
                 UIMenu(options: .displayInline, children: [keyCommand(.history)])
             ]),
@@ -160,7 +170,7 @@ enum MaktabahSystemMenus {
 
     static func keyCommand(_ command: MaktabahSystemMenuCommand) -> UIKeyCommand {
         let (input, modifiers) = command.shortcut
-        return UIKeyCommand(title: MaktabahSystemMenuText.string(command.title),
+        return UIKeyCommand(title: command.localizedTitle,
             action: #selector(AppDelegate.maktabahPerformSystemMenuCommand(_:)),
             input: input, modifierFlags: modifiers, propertyList: command.rawValue)
     }

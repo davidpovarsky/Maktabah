@@ -1060,19 +1060,19 @@ struct AnnotationOriginalEditorProductionView: View {
                 #endif
                 ToolbarItem(placement: .bottomBar) {
                     Button { model.requestMiniApps() } label: {
-                        Label("Mini Apps", systemImage: "square.grid.2x2")
+                        Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
                     }
                     .disabled(!model.canSave)
                     .accessibilityIdentifier("annotation-expanded-editor-miniapps")
                     .confirmationDialog(
-                        Text("Save before opening Mini Apps?", tableName: "OriginalAnnotationEditor"),
+                        Text("Save before opening \(MaayanotName.addOns.text)?", tableName: "OriginalAnnotationEditor"),
                         isPresented: Binding(
                             get: { model.isConfirmingMiniAppsLaunch },
                             set: { model.isConfirmingMiniAppsLaunch = $0 }
                         ), titleVisibility: .visible
                     ) {
                         Button { model.confirmMiniAppsLaunch() } label: {
-                            Text("Save and open Mini Apps", tableName: "OriginalAnnotationEditor")
+                            Text("Save and open \(MaayanotName.addOns.text)", tableName: "OriginalAnnotationEditor")
                         }
                         .accessibilityIdentifier("annotation-miniapps-save-confirm")
                         Button(role: .cancel) { model.cancelMiniAppsLaunch() } label: {
@@ -1080,7 +1080,7 @@ struct AnnotationOriginalEditorProductionView: View {
                         }
                         .accessibilityIdentifier("annotation-miniapps-save-cancel")
                     } message: {
-                        Text("Mini Apps uses the saved note. Save your current changes to continue.",
+                        Text("\(MaayanotName.addOns.text) use the saved note. Save your current changes to continue.",
                              tableName: "OriginalAnnotationEditor")
                     }
 

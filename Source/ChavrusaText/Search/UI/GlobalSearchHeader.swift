@@ -4,6 +4,7 @@ struct GlobalSearchHeader: View {
     @Bindable var session: UnifiedSearchSessionController
     @Environment(\.globalSearchBookChooser) private var showBookSidebar
     let onSubmit: () -> Void
+    private var text: StudyWorkspaceText { .appLanguage }
 
     var body: some View {
         VStack(spacing: 10) {
@@ -19,7 +20,7 @@ struct GlobalSearchHeader: View {
                 }
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
-                .accessibilityLabel("אפשרויות חיפוש")
+                .accessibilityLabel(text("Search options", "אפשרויות חיפוש"))
                 .accessibilityIdentifier("global-search-options")
                 .popover(isPresented: $session.showsAdvancedOptions) {
                     GlobalSearchAdvancedOptionsContent(session: session)
@@ -42,7 +43,8 @@ struct GlobalSearchHeader: View {
                     else { session.showsBookFilterSheet = true }
                 } label: {
                     Label(
-                        session.selectedBookIds.isEmpty ? "כל הספרים" : "\(session.selectedBookIds.count) ספרים",
+                        session.selectedBookIds.isEmpty ? text(.allBooks) : session.selectedBookIds.count == 1 ? text("One book", "ספר אחד")
+                            : text("\(session.selectedBookIds.count) books", "\(session.selectedBookIds.count) ספרים"),
                         systemImage: "line.3.horizontal.decrease.circle"
                     )
                 }
@@ -53,26 +55,26 @@ struct GlobalSearchHeader: View {
                 if session.supportsResultSorting {
                     Menu {
                         if session.isSefaria {
-                            Picker("מיון", selection: $session.sefariaSortOrder) {
-                                Text("רלוונטיות").tag(LibrarySearchSortOrder.relevance)
-                                Text("סדר קנוני").tag(LibrarySearchSortOrder.canonical)
+                            Picker(text("Sort", "מיון"), selection: $session.sefariaSortOrder) {
+                                Text(text("Relevance", "רלוונטיות")).tag(LibrarySearchSortOrder.relevance)
+                                Text(text("Canonical order", "סדר קנוני")).tag(LibrarySearchSortOrder.canonical)
                                     .accessibilityIdentifier("global-search-sort-canonical")
-                                Text("סדר כרונולוגי").tag(LibrarySearchSortOrder.chronological)
+                                Text(text("Chronological order", "סדר כרונולוגי")).tag(LibrarySearchSortOrder.chronological)
                             }
-                            Toggle("סדר הפוך", isOn: $session.sefariaReverseSort)
+                            Toggle(text("Reverse order", "סדר הפוך"), isOn: $session.sefariaReverseSort)
                         } else {
-                            Picker("מיון", selection: $session.otzariaOrder) {
+                            Picker(text("Sort", "מיון"), selection: $session.otzariaOrder) {
                                 ForEach(OtzariaSearchOrder.allCases, id: \.self) { order in
                                     Text(order.label).tag(order)
                                 }
                             }
                         }
                     } label: {
-                        Label("מיון", systemImage: "arrow.up.arrow.down")
+                        Label(text("Sort", "מיון"), systemImage: "arrow.up.arrow.down")
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                    .accessibilityLabel("מיון תוצאות")
+                    .accessibilityLabel(text("Sort results", "מיון תוצאות"))
                     .accessibilityIdentifier("global-search-header-sort")
                 }
 
@@ -93,7 +95,7 @@ struct GlobalSearchHeader: View {
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
-                .accessibilityLabel("שיטת חיפוש")
+                .accessibilityLabel(text("Search mode", "שיטת חיפוש"))
                 .accessibilityValue(session.scope.title)
                 .accessibilityIdentifier("global-search-mode")
             }

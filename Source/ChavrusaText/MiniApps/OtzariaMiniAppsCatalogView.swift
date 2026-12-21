@@ -20,8 +20,8 @@ struct OtzariaMiniAppsCatalogView: View {
             } else if !session.isRetired {
                 NavigationStack {
                     ProgressView()
-                        .accessibilityLabel(String(localized: "Mini Apps"))
-                        .navigationTitle(String(localized: "Mini Apps"))
+                        .accessibilityLabel(MaayanotName.addOns.text)
+                        .navigationTitle(MaayanotName.addOns.text)
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) { closeButton }

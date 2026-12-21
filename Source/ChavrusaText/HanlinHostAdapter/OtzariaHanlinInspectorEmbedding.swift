@@ -450,7 +450,7 @@ final class OtzariaHanlinInspectorController: UIViewController {
     fileprivate func showUnavailable() {
         guard !retired, unavailableLabel == nil else { return }
         let label = UILabel()
-        label.text = String(localized: "Study chat could not open for this source. Choose another tool and try AI again.")
+        label.text = String(localized: "\(MaayanotName.studyChat.text) could not open for this source. Choose another tool and try AI again.")
         label.font = .preferredFont(forTextStyle: .body)
         label.adjustsFontForContentSizeCategory = true
         label.numberOfLines = 0; label.textAlignment = .center

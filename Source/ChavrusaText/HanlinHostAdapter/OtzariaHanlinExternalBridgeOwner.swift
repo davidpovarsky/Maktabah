@@ -359,13 +359,13 @@ struct OtzariaHanlinBridgeSettingsProjection: View {
         let isHebrew = language == "he" || language == "iw"
         if scene.lastCleanupError != nil {
             return isHebrew
-                ? "לא התקבל אישור לניתוק החיבור הקודם של Hanlin או לביטול ההרשאה שלו. יש לבדוק את החיבור לפני התחברות מחדש."
-                : "The previous Hanlin connection has not confirmed disconnection or revocation. Check that connection before reconnecting."
+                ? "לא התקבל אישור לניתוק החיבור הקודם של \(MaayanotName.hanlin.hebrew) או לביטול ההרשאה שלו. יש לבדוק את החיבור לפני התחברות מחדש."
+                : "The previous \(MaayanotName.hanlin.english) connection has not confirmed disconnection or revocation. Check that connection before reconnecting."
         }
         if !scene.hasConnectionSetup && !scene.isConfigured {
             return isHebrew
-                ? "החיבור ל־Hanlin אינו זמין כרגע באפליקציה זו."
-                : "A Hanlin connection is not available in this app right now."
+                ? "החיבור ל־\(MaayanotName.hanlin.hebrew) אינו זמין כרגע באפליקציה זו."
+                : "A \(MaayanotName.hanlin.english) connection is not available in this app right now."
         }
         return nil
     }

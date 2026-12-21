@@ -91,6 +91,36 @@ final class MaktabahNativeRootPublicationSource {
     }
 }
 
+/// One of the scene's bindings as a root layout stores it: read straight from the
+/// original State, written through its recorder. A `Binding(get:set:)` has no
+/// identity to compare, so storing one made SwiftUI redraw the whole tab view on
+/// every pass, and each redraw caused the next one.
+@MainActor @propertyWrapper
+struct MaktabahNativeRecordedBinding<Value>: DynamicProperty {
+    @Binding private var original: Value
+    private let source: MaktabahNativeRootPublicationSource
+    private let recorded: KeyPath<MaktabahNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>
+
+    init(_ original: Binding<Value>, source: MaktabahNativeRootPublicationSource,
+         recorded: KeyPath<MaktabahNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>) {
+        _original = original; self.source = source; self.recorded = recorded
+    }
+
+    var wrappedValue: Value {
+        get { original }
+        nonmutating set { projectedValue.wrappedValue = newValue }
+    }
+    var projectedValue: Binding<Value> { source[keyPath: recorded]($original) }
+}
+
+extension MaktabahNativeRootPublicationSource {
+    var recordsSelection: (Binding<iOSTab>) -> Binding<iOSTab> { { self.selectionBinding($0) } }
+    var recordsSettings: (Binding<Bool>) -> Binding<Bool> { { self.settingsBinding($0) } }
+    var recordsColumnVisibility: (Binding<NavigationSplitViewVisibility>) -> Binding<NavigationSplitViewVisibility> {
+        { self.columnVisibilityBinding($0) }
+    }
+}
+
 /// Expected publications by the ORIGINAL root and optional phone stack owners.
 /// The source-owned counters cannot be reset or supplied by a public route.
 @MainActor

@@ -1,4 +1,6 @@
 import CommandPalette
+import MaktabahBackgroundCore
+import OSLog
 import SwiftUI
 
 struct LibraryCommandPaletteAdapter: View {
@@ -8,48 +10,146 @@ struct LibraryCommandPaletteAdapter: View {
     let onDismiss: () -> Void
     @Environment(\.locale) private var locale
 
+    /// The library screen keeps its own text, so typing here does not also
+    /// filter the shelves behind the window. The reader shares the catalogue's.
+    var sharesCatalogueQuery = true
+
     private static let booksSection = "ספרים"
+    private static let passagesSection = "מקורות"
+    @State private var bookCommands: [Command] = []
+    /// The titles by command id, without quotation marks.
+    @State private var plainTitles: [String: String] = [:]
+    @State private var places: [String: LibrarySearchBookPlace] = [:]
+    @State private var localQuery = ""
+    @State private var passages: [LibraryPassageMatch] = []
+    /// The first exact place after launch takes a while to resolve.
+    @State private var isResolvingPassage = false
+
+    private var query: String { sharesCatalogueQuery ? manager.libraryViewModel.searchQuery : localQuery }
 
     private var commands: [Command] {
+        let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The row answers what was typed, so it carries that text and ranks first.
+        return passages.filter { $0.query == typed }.map { passage in
+            Command(passage.query, id: "passage:" + passage.locator.persistenceKey, subtitle: passage.detail,
+                    section: Self.passagesSection, symbol: "text.book.closed") {
+                passage.open(using: manager)
+            }
+        } + matchingBooks(typed)
+    }
+
+    /// Books containing the typed words. Scattered-letter matching is only a
+    /// fallback for a misspelling, not noise under a good answer.
+    private func matchingBooks(_ typed: String) -> [Command] {
+        let words = Self.withoutQuotes(typed).split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return bookCommands }
+        let exact = bookCommands.filter { command in
+            let title = plainTitles[command.id] ?? command.title
+            return words.allSatisfy { title.localizedStandardContains($0) }
+        }
+        return exact.isEmpty && !passages.contains { $0.query == typed } ? bookCommands : exact
+    }
+
+    /// Keyboards type ״ or ׳ where a title has " or ', and the reverse.
+    private static func withoutQuotes(_ text: String) -> String {
+        text.filter { !"\"'\u{05F4}\u{05F3}“”„‘’".contains($0) }
+    }
+
+    private func loadBooks() {
         // This is the original library's canonical filtered book membership, not another
         // search model or a second search-history store. IDs include the canonical locator.
-        let books = manager.libraryViewModel.bookLookup.values.map(\.book)
+        var books: [BooksData] = []
+        var found: [String: LibrarySearchBookPlace] = [:]
+        func collect(_ category: CategoryData, path: [String], palette: MaayanotCoverPalette) {
+            let path = path + [category.name]
+            for child in category.children {
+                if let book = child as? BooksData {
+                    books.append(book)
+                    found[book.backendLocator?.persistenceKey ?? "book:\(book.id)"] = .init(path: path, palette: palette)
+                } else if let nested = child as? CategoryData {
+                    collect(nested, path: path, palette: palette)
+                }
+            }
+        }
+        for category in manager.libraryViewModel.displayedCategories {
+            collect(category, path: [], palette: .forCategory(category.name))
+        }
+        places = found
         var seen = Set<String>()
-        return books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
+        bookCommands = books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
             let id = book.backendLocator?.persistenceKey ?? "book:\(book.id)"
             guard seen.insert(id).inserted else { return nil }
             return Command(book.book, id: id, section: Self.booksSection, symbol: "book.closed") {
                 manager.openBook(book)
             }
         }
+        plainTitles = Dictionary(bookCommands.map { ($0.id, Self.withoutQuotes($0.title)) }, uniquingKeysWith: { first, _ in first })
     }
 
     var body: some View {
         palette
+            .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
+            .task(id: query) {
+                let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard LibraryPassageMatch.mayNamePassage(typed) else { passages = []; isResolvingPassage = false; return }
+                isResolvingPassage = true
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !Task.isCancelled else { return }
+                let found = await LibraryPassageMatch.find(typed)
+                guard !Task.isCancelled else { return }
+                passages = found
+                isResolvingPassage = false
+                for index in found.indices.prefix(3) {
+                    guard let detail = await found[index].loadDetail(), !Task.isCancelled,
+                          passages.indices.contains(index), passages[index].locator == found[index].locator else { continue }
+                    passages[index].detail = detail
+                }
+            }
     }
 
     private var palette: some View {
         CommandPaletteView(
             commands: commands,
-            placeholder: String(localized: "Search for a book in the library…", locale: locale),
-            initialQuery: manager.libraryViewModel.searchQuery,
+            placeholder: StudyWorkspaceText(locale: locale)("Book, chapter or verse…", "ספר, פרק או פסוק…"),
+            initialQuery: query,
             autofocus: true,
             isActive: isActive,
             drawsSurface: drawsSurface,
             showsFooter: false,
             showsEscapeBadge: false,
-            queryBinding: Bindable(manager.libraryViewModel).searchQuery,
+            queryBinding: sharesCatalogueQuery ? Bindable(manager.libraryViewModel).searchQuery : $localQuery,
             displaySectionTitle: { title in
                 if title == Self.booksSection {
                     return String(localized: "Books", locale: locale)
+                }
+                if title == Self.passagesSection {
+                    return StudyWorkspaceText(locale: locale)("Exact Location", "מיקום מדויק")
                 }
                 if title.caseInsensitiveCompare("Recent") == .orderedSame {
                     return StudyWorkspaceText(locale: locale)("Recent", "אחרונים")
                 }
                 return title
             },
+            emptyMessage: { text in
+                if text.isEmpty { return "" }
+                return isResolvingPassage
+                    ? StudyWorkspaceText(locale: locale)("Looking for the passage…", "מחפש את המקום…")
+                    : StudyWorkspaceText(locale: locale)("No books or passages found", "לא נמצאו ספרים או מקורות")
+            },
+            style: CommandPaletteStyle(
+                row: { item, isSelected in
+                    AnyView(LibrarySearchRow(item: item, isSelected: isSelected, place: places[item.command.id]))
+                },
+                header: { AnyView(LibrarySearchHeader(title: $0)) },
+                start: AnyView(LibrarySearchStart(places: places, choose: { text in
+                    if sharesCatalogueQuery { manager.libraryViewModel.searchQuery = text } else { localQuery = text }
+                }, open: { book in
+                    onDismiss()
+                    manager.openBook(book)
+                }))),
             onDismiss: onDismiss
         )
+        .modifier(LibraryPaletteAccent())
         .accessibilityIdentifier("reader-library-command-palette")
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: .init("ChavrusaCommandPaletteEscapeObservation"))) {
@@ -58,6 +158,211 @@ struct LibraryCommandPaletteAdapter: View {
         .onAppear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterAppeared) }
         .onDisappear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterDisappeared) }
         #endif
+    }
+}
+
+/// The app's own tint instead of the component's system blue.
+private struct LibraryPaletteAccent: ViewModifier {
+    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
+    func body(content: Content) -> some View {
+        content.accentColor(useDefaultTheme ? nil : Color(.iosTint)).themeTint()
+    }
+}
+
+struct LibrarySearchBookPlace {
+    let path: [String]
+    let palette: MaayanotCoverPalette
+}
+
+private struct LibrarySearchHeader: View {
+    let title: String
+    var body: some View {
+        Text(title).font(.subheadline.bold()).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.top, 14).padding(.bottom, 6)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A book shows its small cover and shelf; an exact place shows its text.
+private struct LibrarySearchRow: View {
+    let item: CommandPaletteItem
+    let isSelected: Bool
+    let place: LibrarySearchBookPlace?
+
+    private var isPassage: Bool { item.command.id.hasPrefix("passage:") }
+
+    var body: some View {
+        HStack(spacing: 14) {
+            if isPassage {
+                Image(systemName: "text.quote").font(.title3.weight(.semibold)).foregroundStyle(.white)
+                    .frame(width: 46, height: 46)
+                    .background(Color.accentColor.gradient, in: .rect(cornerRadius: 13))
+            } else {
+                MaayanotBookCover(title: item.command.title, palette: place?.palette ?? .forCategory(item.command.title), isThumbnail: true)
+                    .frame(width: 34, height: 48)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                HighlightedText(text: item.command.title, highlights: isPassage ? [] : item.titleHighlights)
+                    .font(isPassage ? .title3.bold() : .headline).foregroundStyle(.primary).lineLimit(1)
+                if let detail = item.command.subtitle ?? place?.path.joined(separator: " › ") {
+                    Text(detail).font(isPassage ? .callout : .subheadline).foregroundStyle(.secondary)
+                        .lineLimit(isPassage ? 2 : 1)
+                }
+            }
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, isPassage ? 12 : 8)
+        .background {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(isPassage ? Color.accentColor.opacity(0.14) : (isSelected ? Color.primary.opacity(0.07) : .clear))
+        }
+        .contentShape(.rect(cornerRadius: 18))
+    }
+}
+
+/// What the window offers before anything is typed.
+private struct LibrarySearchStart: View {
+    let places: [String: LibrarySearchBookPlace]
+    let choose: (String) -> Void
+    let open: (BooksData) -> Void
+    @Environment(\.locale) private var locale
+    private var history: HistoryViewModel { .shared }
+    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
+    private var examples: [String] {
+        // Otzaria's titles are Hebrew only.
+        LibraryPresentationPolicy.prefersHebrew() || BackendCoordinator.shared.activeBackendID == .otzaria ? ["בראשית ג ה", "ברכות ב א", "משנה אבות א א", "תהלים קכא"]
+            : ["Genesis 3:5", "Berakhot 2a", "Pirkei Avot 1:1", "Psalms 121"]
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                LibrarySearchHeader(title: text("Go straight to a place", "ישר למקום המדויק"))
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(examples, id: \.self) { example in
+                            Button { choose(example) } label: {
+                                Label(example, systemImage: "text.quote").font(.subheadline.weight(.medium))
+                                    .padding(.horizontal, 14).frame(minHeight: 40)
+                                    .background(Color.accentColor.opacity(0.14), in: .capsule)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                }
+                .scrollIndicators(.hidden)
+                if !history.historyBooks.isEmpty {
+                    LibrarySearchHeader(title: text(.recentlyOpened))
+                    ScrollView(.horizontal) {
+                        HStack(alignment: .top, spacing: 16) {
+                            ForEach(history.historyBooks.prefix(10)) { book in
+                                Button { open(book) } label: {
+                                    MaayanotBookCover(title: book.book, palette: palette(for: book)).frame(width: 96, height: 136)
+                                }
+                                .buttonStyle(MaayanotCoverPressStyle())
+                                .accessibilityLabel(book.book)
+                            }
+                        }
+                        .padding(.horizontal, 16).padding(.bottom, 14)
+                    }
+                    .scrollIndicators(.hidden)
+                }
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    private func palette(for book: BooksData) -> MaayanotCoverPalette {
+        // History keeps the position read, while the catalogue lists the book.
+        guard let locator = book.backendLocator else { return places["book:\(book.id)"]?.palette ?? .forCategory(book.book) }
+        let root = TextLocator(backend: locator.backend, workKey: locator.workKey, position: .canonicalRef(locator.workKey))
+        return (places[locator.persistenceKey] ?? places[root.persistenceKey])?.palette ?? .forCategory(book.book)
+    }
+}
+
+/// One exact place in a book ("בראשית ג ה", "ברכות ב א") recognised by the
+/// app's existing reference resolver; there is no second parser here.
+@MainActor
+struct LibraryPassageMatch {
+    let query: String
+    let locator: TextLocator
+    let book: BooksData
+    var detail: String?
+
+    /// A book's name alone is already covered by the book list.
+    static func mayNamePassage(_ text: String) -> Bool {
+        text.count >= 4 && text.count <= 120 && text.contains(where: \.isWhitespace)
+    }
+
+    static func find(_ text: String) async -> [LibraryPassageMatch] {
+        let backend = BackendCoordinator.shared.activeBackendID
+        if backend == .otzaria { return await findInOtzaria(text) }
+        var locators = await resolve(text, backend: backend)
+        if locators.isEmpty, backend == .sefariaEmbedded {
+            // Both Sefaria sources use the same references; only the online
+            // one can read Hebrew names.
+            locators = await resolve(text, backend: .sefaria).map {
+                TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
+            }
+        }
+        guard BackendCoordinator.shared.activeBackendID == backend else { return [] }
+        return locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }.prefix(8).compactMap { locator in
+            guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
+            return LibraryPassageMatch(query: text, locator: locator, book: book, detail: book.book)
+        }
+    }
+
+    /// The local library has an index of its own references; the general
+    /// resolver would load the whole catalogue for every typed letter.
+    private static func findInOtzaria(_ text: String) async -> [LibraryPassageMatch] {
+        let generation = BackendCoordinator.shared.generation
+        let work = Task.detached(priority: .userInitiated) {
+            try OtzariaMaktabahBridge.shared.passages(named: text)
+        }
+        let places = try? await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+        guard !Task.isCancelled, BackendCoordinator.shared.generation == generation else { return [] }
+        return (places ?? []).compactMap { place in
+            let locator = TextLocator(backend: .otzaria, workKey: "book:\(place.bookID)", position: .legacyLine(place.lineIndex))
+            guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
+            let detail = [place.heRef, place.opening].filter { !$0.isEmpty }.joined(separator: " · ")
+            return LibraryPassageMatch(query: text, locator: locator, book: book, detail: detail.isEmpty ? book.book : detail)
+        }
+    }
+
+    private static func resolve(_ text: String, backend: BackendID) async -> [TextLocator] {
+        let found: [BackgroundResolvedLocation]
+        do { found = try await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend) }
+        catch is CancellationError { return [] }
+        catch {
+            Logger.app.error("Passage lookup failed (\(backend.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
+            return []
+        }
+        return found.compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }
+    }
+
+    /// The place's own name and opening words, once they are available.
+    func loadDetail() async -> String? {
+        // Already part of the match.
+        guard locator.backend != .otzaria else { return nil }
+        guard let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
+        let opening = section.segments.first?.primaryText
+            .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
+            .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")
+        return [LibraryPresentationPolicy.reference(displayRef: section.displayRef, heRef: section.heRef), opening].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// The reader resolves the registered place into its section and marks it,
+    /// exactly as it does for a search result.
+    func open(using manager: iOSNavigationManager) {
+        guard let contentID = try? LegacyIdentityRegistry.shared.id(for: locator) else {
+            manager.openBook(book)
+            return
+        }
+        manager.openBook(book, initialContentId: contentID)
     }
 }
 
@@ -200,149 +505,169 @@ struct SafariLibrarySearchField: View {
 }
 
 
-/// The owner's stable outer-shell morph, mounted over the existing whole split
-/// view. The outer bounds/corners morph continuously; expanded content fades
-/// out through the original native teardown. The native Button activates compact
-/// mode, and the original CommandPalette owns expanded input/results.
+/// The original field-to-window morph. The field stays an ordinary toolbar
+/// button; its frame is read once, when it is tapped. Nothing here measures or
+/// redraws while the window is closed: following a toolbar item continuously
+/// fed layout back into itself and stalled launch.
 struct ReaderLibrarySearchMorph: View {
     let manager: iOSNavigationManager
-    @Bindable var sidebar: ReaderSidebarPageCoordinator
+    let sidebar: ReaderSidebarPageCoordinator
+    var sharesCatalogueQuery = true
+
+    var body: some View {
+        if sidebar.librarySearchIsPresented {
+            LibrarySearchWindow(manager: manager, search: sidebar, sharesCatalogueQuery: sharesCatalogueQuery)
+        }
+    }
+}
+
+private struct LibrarySearchWindow: View {
+    let manager: iOSNavigationManager
+    let search: ReaderSidebarPageCoordinator
+    let sharesCatalogueQuery: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var contentLayoutDirection
+    @State private var isGrown = false
+    @State private var isClosing = false
     @State private var motionOffset: CGSize = .zero
     @State private var motionStretch = CGSize(width: 1, height: 1)
 
-    private var isExpanded: Bool { sidebar.librarySearchIsPresented }
     private var morphAnimation: Animation? {
         reduceMotion ? nil : .spring(response: 0.52, dampingFraction: 0.86)
     }
 
     var body: some View {
         GeometryReader { geometry in
+            let container = geometry.frame(in: .global)
+            // Without a field, the window grows from the top centre.
+            let field = search.librarySearchOrigin?.offsetBy(dx: -container.minX, dy: -container.minY)
+                ?? CGRect(x: geometry.size.width / 2 - 90, y: 48, width: 180, height: 44)
+            let width = min(CGFloat(640), max(0, geometry.size.width - 24))
+            let height = min(CGFloat(600), max(0, geometry.size.height - 48))
+            // The keyboard shortens this area, so the window stays in the
+            // middle of what is actually visible.
+            let target = CGRect(x: (geometry.size.width - width) / 2, y: max(24, (geometry.size.height - height) / 2),
+                                width: width, height: height)
+            let frame = isGrown ? target : field
             ZStack(alignment: .topLeading) {
-                Color.clear
+                Color.black.opacity(isGrown ? 0.16 : 0)
+                    .ignoresSafeArea()
                     .contentShape(Rectangle())
-                    .onTapGesture { sidebar.dismissLibrarySearch() }
-                    .allowsHitTesting(isExpanded)
+                    .onTapGesture(perform: close)
                     .accessibilityHidden(true)
-
-                if let frames = sidebar.librarySearchFrames, sidebar.navigationChrome.isVisible {
-                    let compact = frames.anchor.offsetBy(
-                        dx: -frames.container.minX, dy: -frames.container.minY)
-                    let expandedWidth = min(CGFloat(640), max(0, geometry.size.width - 24))
-                    let expandedX = min(max(12, compact.midX - expandedWidth / 2),
-                                        max(12, geometry.size.width - expandedWidth - 12))
-                    let expandedY = max(0, compact.minY)
-                    let expandedHeight = min(CGFloat(560), max(0, geometry.size.height - expandedY - 12))
-
-                    searchShell(compact: compact, expandedWidth: expandedWidth, expandedHeight: expandedHeight)
-                        // Only the positioning container uses physical left-origin
-                        // coordinates. Original content keeps its scene direction.
-                        .environment(\.layoutDirection, contentLayoutDirection)
-                        .scaleEffect(
-                            x: reduceMotion || !isExpanded ? 1 : motionStretch.width,
-                            y: reduceMotion || !isExpanded ? 1 : motionStretch.height,
-                            anchor: .top)
-                        .scaleEffect(!reduceMotion && !isExpanded && sidebar.librarySearchIsPressed ? 1.01 : 1)
-                        // UIWindow coordinates have a physical left origin.
-                        // The enclosing layout is explicitly LTR so SwiftUI
-                        // cannot mirror this measured physical window center.
-                        .position(
-                            x: (isExpanded ? expandedX + expandedWidth / 2 : compact.midX)
-                                + (reduceMotion || !isExpanded ? 0 : motionOffset.width),
-                            y: (isExpanded ? expandedY + expandedHeight / 2 : compact.midY)
-                                + (reduceMotion || !isExpanded ? 0 : motionOffset.height))
-                }
-            }
-            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
-            .background {
-                ReaderToolbarFrameReader(tracksPosition: isExpanded) { owner, frame, window in
-                    sidebar.observeLibrarySearchContainer(owner: owner, frame: frame, window: window)
-                }
-                .accessibilityHidden(true)
+                shell(field: field, target: target)
+                    .environment(\.layoutDirection, contentLayoutDirection)
+                    .scaleEffect(x: motionStretch.width, y: motionStretch.height, anchor: .top)
+                    .position(x: frame.midX + motionOffset.width, y: frame.midY + motionOffset.height)
             }
         }
+        // Window coordinates have a physical left origin.
         .environment(\.layoutDirection, .leftToRight)
-        // Include the native toolbar in this overlay's genuine hit-test bounds.
-        // Keyboard avoidance remains active; only container top safe area expands.
         .ignoresSafeArea(.container, edges: .top)
-        .allowsHitTesting(isExpanded)
-        .animation(morphAnimation, value: isExpanded)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: sidebar.librarySearchIsPressed)
-        .onChange(of: isExpanded) { _, expanded in
-            if !expanded {
-                motionOffset = .zero
-                motionStretch = CGSize(width: 1, height: 1)
-            }
-        }
-        .onChange(of: reduceMotion) { _, reduced in
-            if reduced {
-                motionOffset = .zero
-                motionStretch = CGSize(width: 1, height: 1)
-            }
-        }
-        .onDisappear { sidebar.dismissLibrarySearch() }
+        .onAppear { withAnimation(morphAnimation) { isGrown = true } }
+        .onDisappear { search.dismissLibrarySearch() }
     }
 
-    private func searchShell(compact: CGRect, expandedWidth: CGFloat, expandedHeight: CGFloat) -> some View {
-        let radius = isExpanded ? CGFloat(28) : compact.height / 2
-        return ZStack(alignment: .topLeading) {
-            // Preserve the one outer morph shell while giving the original
-            // native input a real teardown. Opacity/AX hiding alone leaves its
-            // UIKit subtree attached and discoverable after a close.
-            if isExpanded {
-                VStack(spacing: 0) {
-                    LibrarySearchMotionHandle(offset: $motionOffset, stretch: $motionStretch)
-                        .frame(height: 16)
-                    LibraryCommandPaletteAdapter(manager: manager, isActive: isExpanded, drawsSurface: false) {
-                        sidebar.dismissLibrarySearch()
-                    }
-                    .frame(height: max(0, expandedHeight - 16), alignment: .top)
-                }
-                .frame(width: expandedWidth, height: expandedHeight, alignment: .topLeading)
-                .opacity(isExpanded ? 1 : 0)
-                .allowsHitTesting(isExpanded)
-                .accessibilityHidden(!isExpanded)
-                .transition(.opacity)
-            }
+    private func close() {
+        guard !isClosing else { return }
+        isClosing = true
+        withAnimation(morphAnimation, completionCriteria: .logicallyComplete) {
+            isGrown = false
+            motionOffset = .zero
+            motionStretch = CGSize(width: 1, height: 1)
+        } completion: {
+            search.dismissLibrarySearch()
+        }
+    }
 
-            compactContents(width: compact.width)
-                .frame(width: compact.width, height: compact.height)
-                .opacity(isExpanded ? 0 : 1)
+    private func shell(field: CGRect, target: CGRect) -> some View {
+        let radius = isGrown ? CGFloat(28) : field.height / 2
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return ZStack(alignment: .topLeading) {
+            VStack(spacing: 0) {
+                LibrarySearchMotionHandle(offset: $motionOffset, stretch: $motionStretch)
+                    .frame(height: 16)
+                LibraryCommandPaletteAdapter(manager: manager, isActive: isGrown && !isClosing, drawsSurface: false,
+                                             onDismiss: close, sharesCatalogueQuery: sharesCatalogueQuery)
+                    .frame(height: max(0, target.height - 16), alignment: .top)
+            }
+            .frame(width: target.width, height: target.height, alignment: .topLeading)
+            .opacity(isGrown ? 1 : 0)
+            .accessibilityHidden(!isGrown)
+
+            LibrarySearchFieldLabel(width: field.width)
+                .frame(width: field.width, height: field.height)
+                .opacity(isGrown ? 0 : 1)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
-        .frame(width: isExpanded ? expandedWidth : compact.width,
-               height: isExpanded ? expandedHeight : compact.height,
-               alignment: .topLeading)
+        .frame(width: isGrown ? target.width : field.width, height: isGrown ? target.height : field.height, alignment: .topLeading)
+        // Covers behind the glass must not compete with the results.
+        .background { Color.appBackground.opacity(isGrown ? 0.72 : 0).clipShape(shape) }
         .modifier(SafariGlass(radius: radius))
-        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-        // This visual shell has no separate semantic identity. Propagating an
-        // outer identifier overwrites the original CommandPalette container.
-        // While compact, the genuine native toolbar Button owns accessibility.
-        .accessibilityHidden(!isExpanded)
+        .clipShape(shape)
+    }
+}
+
+private struct LibrarySearchFieldLabel: View {
+    let width: CGFloat
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if width >= 200 {
+                Image(systemName: "books.vertical").foregroundStyle(.secondary)
+            }
+            Text("Search Library")
+                .font(.callout.weight(.medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity)
+            Image(systemName: "magnifyingglass").font(.system(size: 18)).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 14)
+    }
+}
+
+/// The library screen's field, drawn by the toolbar like any other button.
+struct LibrarySearchToolbarField: View {
+    let search: ReaderSidebarPageCoordinator
+    let width: CGFloat
+    @State private var place = LibrarySearchFieldPlace()
+
+    var body: some View {
+        Button { search.presentLibrarySearch(from: place.windowFrame) } label: {
+            LibrarySearchFieldLabel(width: width)
+                .frame(width: width, height: 44)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .modifier(SafariGlass(radius: 22, isInteractive: true))
+        .background { LibrarySearchFieldProbe(place: place).accessibilityHidden(true) }
+        .opacity(search.librarySearchIsPresented ? 0 : 1)
+        .accessibilityLabel(Text("Search Library"))
+        .accessibilityIdentifier("library-search-field")
+    }
+}
+
+/// Knows where the field is when asked, and reports nothing by itself.
+@MainActor
+private final class LibrarySearchFieldPlace {
+    weak var view: UIView?
+    var windowFrame: CGRect? {
+        guard let view, view.window != nil, view.bounds.width > 0 else { return nil }
+        return view.convert(view.bounds, to: nil)
+    }
+}
+
+private struct LibrarySearchFieldProbe: UIViewRepresentable {
+    let place: LibrarySearchFieldPlace
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        place.view = view
+        return view
     }
 
-    private func compactContents(width: CGFloat) -> some View {
-        HStack(spacing: 10) {
-            if width >= 140 {
-                Image(systemName: "books.vertical")
-                    .foregroundStyle(.secondary)
-                Group {
-                    if manager.libraryViewModel.searchQuery.isEmpty {
-                        Text("Search Library")
-                    } else {
-                        Text(verbatim: manager.libraryViewModel.searchQuery)
-                    }
-                }
-                    .font(.callout.weight(.medium))
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity)
-            }
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 18))
-                .foregroundStyle(.secondary)
-        }
-        .padding(.horizontal, width >= 140 ? 16 : 0)
-    }
+    func updateUIView(_ view: UIView, context: Context) { place.view = view }
 }

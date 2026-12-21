@@ -118,7 +118,11 @@ final class ReaderSidebarPageCoordinator {
         }
     }
 
-    func presentLibrarySearch() {
+    /// Where the tapped field was, in window coordinates.
+    @ObservationIgnored private(set) var librarySearchOrigin: CGRect?
+
+    func presentLibrarySearch(from origin: CGRect? = nil) {
+        librarySearchOrigin = origin
         #if DEBUG
         LibraryCommandPaletteEscapeObservation.recordHost(.viewerOpenEnter, presented: librarySearchIsPresented)
         #endif
@@ -153,6 +157,18 @@ private struct ReaderSidebarOwnsToggleKey: EnvironmentKey {
     static let defaultValue = false
 }
 
+private struct ReaderHasRoomForStudyButtonsKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+private struct ReaderBottomBarInsetKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+private struct ReaderPresentsStudyProfilesKey: EnvironmentKey {
+    static var defaultValue: (@MainActor () -> Void)? { nil }
+}
+
 private struct Exact9401WorkspaceKey: EnvironmentKey {
     static let defaultValue: StudyWorkspaceNavigationAdapter? = nil
 }
@@ -161,6 +177,21 @@ extension EnvironmentValues {
     var readerSidebarOwnsToggle: Bool {
         get { self[ReaderSidebarOwnsToggleKey.self] }
         set { self[ReaderSidebarOwnsToggleKey.self] = newValue }
+    }
+
+    var readerHasRoomForStudyButtons: Bool {
+        get { self[ReaderHasRoomForStudyButtonsKey.self] }
+        set { self[ReaderHasRoomForStudyButtonsKey.self] = newValue }
+    }
+
+    var readerBottomBarInset: CGFloat {
+        get { self[ReaderBottomBarInsetKey.self] }
+        set { self[ReaderBottomBarInsetKey.self] = newValue }
+    }
+
+    var readerPresentsStudyProfiles: (@MainActor () -> Void)? {
+        get { self[ReaderPresentsStudyProfilesKey.self] }
+        set { self[ReaderPresentsStudyProfilesKey.self] = newValue }
     }
 
     var exact9401Workspace: StudyWorkspaceNavigationAdapter? {
@@ -207,38 +238,12 @@ struct Exact9401ViewerToolbar: ViewModifier {
                         blocked: { workspace.isSwitching || workspace.errorMessage != nil }))
                 }
             }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        sidebar?.presentLibrarySearch()
-                    } label: {
-                        Label("Search Library", systemImage: "magnifyingglass")
-                    }
-                    .accessibilityIdentifier("reader-command-palette-launcher")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if let workspace {
-                        StudyProfileMenu(workspace: workspace, manager: manager, usesNativeToolbar: true) {
-                            sidebar?.dismissLibrarySearch()
-                            sidebar?.navigationChrome.reveal()
-                            profilesBinding.wrappedValue = true
-                        }
-                    }
-                }
-            }
-            .overlay(alignment: .top) {
-                if isPresented {
-                    GeometryReader { geometry in
-                        Color.black.opacity(0.13)
-                            .ignoresSafeArea()
-                            .onTapGesture { sidebar?.dismissLibrarySearch() }
-                        LibraryCommandPaletteAdapter(manager: manager) { sidebar?.dismissLibrarySearch() }
-                            .gelatinMotionOnly()
-                            .frame(maxWidth: min(CGFloat(690), max(0, geometry.size.width - 30)))
-                            .padding(.top, 6)
-                            .frame(maxWidth: .infinity)
-                    }
-                }
+            // The reader keeps the original search and "…" buttons; these two
+            // downstream actions are rows inside that menu.
+            .environment(\.readerPresentsStudyProfiles) {
+                sidebar?.dismissLibrarySearch()
+                sidebar?.navigationChrome.reveal()
+                profilesBinding.wrappedValue = true
             }
             .sheet(isPresented: profilesBinding) {
                 if let workspace {

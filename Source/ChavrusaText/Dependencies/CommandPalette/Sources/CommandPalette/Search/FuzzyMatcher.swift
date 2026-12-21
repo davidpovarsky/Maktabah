@@ -57,7 +57,8 @@ public enum FuzzyMatcher {
     /// Matches `query` against `candidate`. Returns `nil` when the query's characters do not all
     /// appear in order. An empty query (or one of only spaces) matches everything with score 0.
     public static func match(_ query: String, in candidate: String) -> FuzzyMatch? {
-        let needle = query.filter { !$0.isWhitespace }.flatMap(foldTokens)
+        // "הרמב״ן", "הרמב\"ן" and "הרמבן" all look for the same letters.
+        let needle = query.filter { !$0.isWhitespace && !quotationMarks.contains($0) }.flatMap(foldTokens)
         guard !needle.isEmpty else { return FuzzyMatch(score: 0, ranges: []) }
 
         let characters = Array(candidate)
@@ -141,6 +142,9 @@ public enum FuzzyMatcher {
         }
         return FuzzyMatch(score: bestScore, ranges: ranges(from: originalMatches))
     }
+
+    /// Straight, curly and Hebrew marks (gershayim, geresh). A title may use any of them.
+    private static let quotationMarks: Set<Character> = ["\"", "'", "\u{05F4}", "\u{05F3}", "“", "”", "„", "‘", "’"]
 
     /// Merges sorted character offsets into ranges: `[0, 1, 2, 5]` becomes `[0..<3, 5..<6]`.
     static func ranges(from indices: [Int]) -> [Range<Int>] {

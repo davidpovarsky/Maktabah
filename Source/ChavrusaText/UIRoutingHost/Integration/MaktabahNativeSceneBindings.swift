@@ -321,12 +321,16 @@ struct MaktabahNativeSceneBindings {
         guard content.presentationMode == .sameTab || content.presentationMode == .newTab else { throw ActionPortError.notSupported }
         let section = try ActionAppIdentityBridge.appLocator(content.sectionLocator)
         let focus = try content.focusLocator.map(ActionAppIdentityBridge.appLocator)
+        let destination = LibraryReaderDestination(sectionLocator: section, focusLocator: focus)
         let original = ReaderDestinationResolver.resolve(locator: section)
         // Never silently re-normalize the command granted by Core. Clients
         // supply the original bounded section and explicit segment, if any.
-        guard original.sectionLocator == section,
-              (focus ?? original.focusLocator) == focus else { throw ActionPortError.notSupported }
-        return .init(sectionLocator: section, focusLocator: focus)
+        // A comment's section ("2a:7") is recognised by its own segment.
+        guard ReaderDestinationResolver.isResolved(destination)
+                || (original.sectionLocator == section && (focus ?? original.focusLocator) == focus) else {
+            throw ActionPortError.notSupported
+        }
+        return destination
     }
     func accepts(_ content: ActionReaderDestination) -> Bool {
         (content.presentationMode == .newTab) == isNewTab && (try? Self.appDestination(content)) == destination

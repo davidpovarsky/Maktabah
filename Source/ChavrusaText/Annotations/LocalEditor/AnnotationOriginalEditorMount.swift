@@ -349,7 +349,7 @@ final class AnnotationOriginalEditorMount {
         guard !saveAttempted, case .local(let session) = nativeOwner else {
             throw AnnotationLocalEditorError.wrongOwner
         }
-        try session.setMiniAppsAction(title: String(localized: "Mini Apps"), handler: handler)
+        try session.setMiniAppsAction(title: MaayanotName.addOns.text, handler: handler)
     }
 
     func miniAppsContext() async throws -> AnytypeOriginalEditorMiniAppsContext {

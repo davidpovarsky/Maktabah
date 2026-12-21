@@ -148,4 +148,9 @@ struct StudyWorkspaceText {
     func callAsFunction(_ english: String, _ hebrew: String) -> String {
         prefersHebrew ? hebrew : english
     }
+
+    /// A product or screen name, in the same language as the other labels.
+    func callAsFunction(_ name: MaayanotName) -> String {
+        name.text(hebrew: prefersHebrew)
+    }
 }

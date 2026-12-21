@@ -89,13 +89,13 @@ enum OtzariaMiniAppsError: LocalizedError {
         case .missingDocument:
             NSLocalizedString("The original note could not be found.", comment: "MiniApps bridge error")
         case .changedDocument:
-            NSLocalizedString("The note changed while the Mini App was open. Your result is kept in MiniApps.", comment: "MiniApps bridge error")
+            String(localized: "The note changed while the \(MaayanotName.addOn.text) was open. Your result is kept in \(MaayanotName.addOns.text).", comment: "MiniApps bridge error")
         case .differentLibrary:
-            NSLocalizedString("Open the original library to receive this Mini App result.", comment: "MiniApps bridge error")
+            String(localized: "Open the original library to receive this \(MaayanotName.addOn.text) result.", comment: "MiniApps bridge error")
         case .unavailable:
-            NSLocalizedString("Hanlin MiniApps could not be opened.", comment: "MiniApps bridge error")
+            String(localized: "Hanlin \(MaayanotName.addOns.text) could not be opened.", comment: "MiniApps bridge error")
         case .noResult:
-            NSLocalizedString("The Mini App did not return any content.", comment: "MiniApps bridge error")
+            String(localized: "The \(MaayanotName.addOn.text) did not return any content.", comment: "MiniApps bridge error")
         }
     }
 }
