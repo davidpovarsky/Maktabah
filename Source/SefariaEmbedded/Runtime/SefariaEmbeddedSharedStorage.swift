@@ -1,4 +1,7 @@
 import Foundation
+#if targetEnvironment(simulator) && !MAKTABAH_EXTENSION
+import CryptoKit
+#endif
 import MaktabahBackgroundCore
 
 /// Prepares only the original Sefaria-Mobile library directory before Hermes
@@ -8,6 +11,7 @@ enum SefariaEmbeddedSharedStorage {
     private struct Configuration: Sendable {
         let libraryDirectory: URL?
         let expansionDirectory: URL?
+        var catalogSHA256: String? = nil
     }
 
     private final class State: @unchecked Sendable {
@@ -35,6 +39,12 @@ enum SefariaEmbeddedSharedStorage {
         guard let documents = files.urls(for: .documentDirectory, in: .userDomainMask).first else {
             throw BackgroundSharedStorageError.unsafePath
         }
+        #if targetEnvironment(simulator) && !MAKTABAH_EXTENSION
+        if let expected = ProcessInfo.processInfo.environment["MAKTABAH_INTERNAL_CATALOG_SHA256"] {
+            state.configuration = try internalConfiguration(documents: documents, expected: expected)
+            return
+        }
+        #endif
         let legacy = documents.appendingPathComponent("library", isDirectory: true)
         let sharedRoot: URL
         do {
@@ -110,6 +120,69 @@ enum SefariaEmbeddedSharedStorage {
         }
     }
 
+    #if targetEnvironment(simulator) && !MAKTABAH_EXTENSION
+    private struct InternalPointer: Decodable { let catalog: String }
+    private struct InternalCatalog: Decodable {
+        struct Book: Decodable { let size: Int; let sha256: String }
+        let format: Int
+        let scope: String
+        let books: [String: Book]
+    }
+
+    // Cold-start only. A running bridge keeps its immutable generation.
+    private static func internalConfiguration(documents: URL, expected: String) throws -> Configuration {
+        let files = FileManager.default
+        let invalid = BackgroundSharedStorageError.unsafePath
+        func hex(_ bytes: SHA256.Digest) -> String {
+            bytes.map { String(format: "%02x", $0) }.joined()
+        }
+        let root = documents.appendingPathComponent("MaktabahInternal", isDirectory: true)
+        let pointer = root.appendingPathComponent("active.json")
+        guard expected.utf8.count == 64, expected.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              try root.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == false,
+              try pointer.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == false,
+              try JSONDecoder().decode(InternalPointer.self, from: Data(contentsOf: pointer)).catalog == expected else {
+            throw invalid
+        }
+        let generation = root.appendingPathComponent(expected, isDirectory: true)
+        let library = generation.appendingPathComponent("Library", isDirectory: true)
+        let manifest = generation.appendingPathComponent("catalog.json")
+        for url in [generation, library, manifest] {
+            guard try url.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == false else { throw invalid }
+        }
+        let data = try Data(contentsOf: manifest)
+        guard hex(SHA256.hash(data: data)) == expected else { throw invalid }
+        let catalog = try JSONDecoder().decode(InternalCatalog.self, from: data)
+        guard catalog.format == 1, catalog.scope == "INTERNAL_ONLY", !catalog.books.isEmpty,
+              Set(try files.contentsOfDirectory(atPath: library.path)) == Set(catalog.books.keys) else { throw invalid }
+        for (name, book) in catalog.books {
+            guard name.hasSuffix(".zip"), !name.contains("/"), !name.contains("\\") else { throw invalid }
+            let url = library.appendingPathComponent(name)
+            let attributes = try url.resourceValues(forKeys: [.isSymbolicLinkKey, .isRegularFileKey, .fileSizeKey])
+            guard attributes.isSymbolicLink == false, attributes.isRegularFile == true,
+                  attributes.fileSize == book.size, book.size > 0 else { throw invalid }
+            let file = try FileHandle(forReadingFrom: url)
+            defer { try? file.close() }
+            var hash = SHA256()
+            while let block = try file.read(upToCount: 1024 * 1024), !block.isEmpty { hash.update(data: block) }
+            guard hex(hash.finalize()) == book.sha256 else { throw invalid }
+        }
+        let expansion = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try files.createDirectory(at: expansion, withIntermediateDirectories: true)
+        return Configuration(libraryDirectory: library, expansionDirectory: expansion, catalogSHA256: expected)
+    }
+    #endif
+
+    static func searchDirectory() throws -> URL {
+        try prepareForRuntime()
+        guard let config = currentConfiguration else { throw LibraryBackendError.unavailableOffline }
+        if let url = config.libraryDirectory { return url }
+        guard !isExtension,
+              let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        else { throw LibraryBackendError.unavailableOffline }
+        return documents.appendingPathComponent("library", isDirectory: true)
+    }
+
     private struct RuntimePathProof: Decodable {
         let contract: String
         let nonce: String
@@ -136,6 +209,9 @@ enum SefariaEmbeddedSharedStorage {
         }
         if let expansion = state.configuration?.expansionDirectory {
             storage["expansionDirectory"] = expansion.absoluteString
+        }
+        if let digest = state.configuration?.catalogSHA256 {
+            storage["catalogSHA256"] = digest
         }
         return ["originalLibraryStorage": storage]
     }

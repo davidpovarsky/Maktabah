@@ -331,6 +331,38 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
             totalBytes: downloaded.downloadSize))
     }
 
+
+    /// Read-only snapshot of committed packages. Prefer standalone updates,
+    /// ignore excluded works and avoid expanding every ZIP for a single query.
+    func searchArchives() throws -> [String: URL] {
+        try Self.committedArchives(paths: paths)
+    }
+
+    nonisolated static func committedArchives(paths: SefariaOfflinePaths) throws -> [String: URL] {
+        guard FileManager.default.fileExists(atPath: paths.state.path) else { return [:] }
+        let state = try JSONDecoder().decode(SefariaInstalledState.self, from: Data(contentsOf: paths.state))
+        var files: [String: URL] = [:]
+        for id in state.packages.keys.sorted() {
+            try Task.checkCancellation()
+            guard let package = state.packages[id] else { continue }
+            try SefariaExportContract.validate(schema: package.schemaVersion)
+            let directory = paths.packages.appendingPathComponent(SefariaOfflinePaths.safeComponent(id))
+            for url in archivedFiles(in: directory).sorted(by: { $0.path < $1.path }) {
+                let title = url.deletingPathExtension().lastPathComponent
+                if package.excludedTitles?.contains(title) == true || files[title] != nil { continue }
+                if let declared = package.titleUpdates, !declared.isEmpty, declared[title] == nil { continue }
+                files[title] = url
+            }
+        }
+        for (title, work) in state.standaloneWorks {
+            let archive = paths.standaloneWorks.appendingPathComponent(work.archiveFilename)
+            guard archive.lastPathComponent == work.archiveFilename,
+                  FileManager.default.fileExists(atPath: archive.path) else { continue }
+            files[title] = archive
+        }
+        return files
+    }
+
     private func loadState() -> SefariaInstalledState {
         guard let data = try? Data(contentsOf: paths.state),
               let state = try? JSONDecoder().decode(SefariaInstalledState.self, from: data) else {
@@ -388,6 +420,10 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
     }
 
     private func bookArchives(in directory: URL) -> [URL] {
+        Self.archivedFiles(in: directory)
+    }
+
+    private nonisolated static func archivedFiles(in directory: URL) -> [URL] {
         guard let walker = FileManager.default.enumerator(at: directory,
             includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { return [] }
         return walker.compactMap { $0 as? URL }.filter { $0.pathExtension.lowercased() == "zip" }

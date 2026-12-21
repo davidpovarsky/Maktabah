@@ -154,6 +154,19 @@ enum SefariaJSONValue: Codable, Hashable, Sendable {
         }
     }
 
+    /// Preserve every array coordinate, including null holes and nested commentary.
+    var addressedSegments: [([Int], String?)] {
+        func visit(_ value: Self, at path: [Int]) -> [([Int], String?)] {
+            if case .array(let values) = value {
+                return values.enumerated().flatMap { visit($1, at: path + [$0 + 1]) }
+            }
+            let address = path.isEmpty ? [1] : path
+            if case .string(let text) = value { return [(address, text)] }
+            return [(address, nil)]
+        }
+        return visit(self, at: [])
+    }
+
     func value(inSectionsFor reference: String) -> SefariaJSONValue? {
         guard case .object(let object) = self,
               case .object(let sections)? = object["sections"] else { return nil }
@@ -227,20 +240,20 @@ struct SefariaSection: Codable, Hashable, Sendable {
             ($0.versionTitle != source?.versionTitle || $0.language != source?.language)
                 && ($0.language == "en" || $0.isSource != true)
         }
-        let primary = source?.text?.segmentStrings ?? []
-        let translated = translation?.text?.segmentStrings ?? []
-        let count = max(primary.count, translated.count)
-        let isSegmentLevelRef = count == 1 && ref != sectionRef
-        let segments = (0..<count).map { index in
-            let segmentRef = isSegmentLevelRef ? ref : SefariaRef.segmentRef(sectionRef: sectionRef, offset: index + 1)
-            let segmentHeRef = isSegmentLevelRef
-                ? heRef
-                : heRef.map { "\($0):\(index + 1)" }
+        let primary = Dictionary(uniqueKeysWithValues: source?.text?.addressedSegments ?? [])
+        let translated = Dictionary(uniqueKeysWithValues: translation?.text?.addressedSegments ?? [])
+        let addresses = Set(primary.keys).union(translated.keys).sorted { $0.lexicographicallyPrecedes($1) }
+        let isSegmentLevelRef = addresses.count == 1 && ref != sectionRef
+        let segmentPrefix = origin == .offline ? SefariaRef.segmentPrefix(sectionRef) : sectionRef + ":"
+        let segments = addresses.map { address in
+            let suffix = address.map(String.init).joined(separator: ":")
+            let segmentRef = isSegmentLevelRef ? ref : segmentPrefix + suffix
+            let segmentHeRef = isSegmentLevelRef ? heRef : heRef.map { "\($0):\(suffix)" }
             return LibraryTextSegment(
                 locator: TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(segmentRef)),
                 heRef: segmentHeRef,
-                primaryText: index < primary.count ? (primary[index] ?? "") : "",
-                translation: index < translated.count ? translated[index] : nil
+                primaryText: (primary[address] ?? nil) ?? "",
+                translation: translated[address] ?? nil
             )
         }
         let locator = TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(sectionRef))
@@ -302,15 +315,19 @@ enum SefariaRef {
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
     }
 
+    /// A named section takes its first address after a space. Subsequent
+    /// levels follow an existing numeric chapter or folio after a colon.
+    static func segmentPrefix(_ section: String) -> String {
+        let addressed = section.range(of: #"(?:^|[ :])[0-9]+[ab]?$"#, options: .regularExpression) != nil
+        return section + (addressed ? ":" : " ")
+    }
+
     static func segmentRef(sectionRef: String, offset: Int) -> String {
-        if sectionRef.range(of: #"\d[ab]$"#, options: .regularExpression) != nil {
-            return "\(sectionRef):\(offset)"
-        }
-        return sectionRef.contains(":") ? "\(sectionRef):\(offset)" : "\(sectionRef):\(offset)"
+        segmentPrefix(sectionRef) + String(offset)
     }
 
     static func workKey(from canonicalRef: String, knownTitles: [String]) -> String? {
-        knownTitles.filter { canonicalRef == $0 || canonicalRef.hasPrefix($0 + " ") }
+        knownTitles.filter { canonicalRef == $0 || canonicalRef.hasPrefix($0 + " ") || canonicalRef.hasPrefix($0 + ", ") }
             .max(by: { $0.count < $1.count })
     }
 
@@ -324,7 +341,7 @@ enum SefariaRef {
         return lhs == rhs || lhs.hasPrefix(rhs + ":") || rhs.hasPrefix(lhs + ":")
     }
 
-    static func sectionAncestors(of input: String) -> [String] {
+    static func sectionAncestors(of input: String, includeNamedSection: Bool = false) -> [String] {
         var current = canonicalInput(input)
         var result = [current]
         while let range = current.range(
@@ -333,6 +350,10 @@ enum SefariaRef {
         ) {
             current.removeSubrange(range)
             result.append(current)
+        }
+        if includeNamedSection, let firstAddress = current.range(of: #" [0-9]+(?:-[0-9]+)?$"#, options: .regularExpression) {
+            let named = String(current[..<firstAddress.lowerBound])
+            if !named.isEmpty && segmentPrefix(named) == named + " " { result.append(named) }
         }
         return result
     }
@@ -349,7 +370,7 @@ enum SefariaRef {
     static func segmentOffset(in input: String, relativeTo sectionRef: String) -> Int? {
         let input = canonicalInput(input)
         let section = canonicalInput(sectionRef)
-        guard input.hasPrefix(section + ":") else { return nil }
+        guard input.hasPrefix(segmentPrefix(section)) else { return nil }
         let suffix = input.dropFirst(section.count + 1)
         guard !suffix.contains(":"), let first = suffix.split(separator: "-").first else { return nil }
         return Int(first)

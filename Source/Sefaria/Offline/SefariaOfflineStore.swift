@@ -5,22 +5,32 @@ import ZIPFoundation
 actor SefariaOfflineStore: LibraryTextProviding {
     private let paths: SefariaOfflinePaths
     private var archiveByTitle: [String: URL] = [:]
+    private var sectionLinksByBook: [String: [String: [SefariaLink]]] = [:]
     private var metadataByBook: [String: [SefariaOfflineMetadataDTO]] = [:]
-    #if MAKTABAH_EXTENSION
     private var expansionRevisionByTitle: [String: String] = [:]
-    #endif
 
     init(paths: SefariaOfflinePaths = SefariaOfflinePaths()) {
         self.paths = paths
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
+        try section(at: locator, version: nil)
+    }
+
+    func section(at locator: TextLocator, version: LibraryTextVersionSelection?) throws -> LibraryTextSection {
         guard locator.backend == .sefaria, case .canonicalRef(let requestedRef) = locator.position else {
             throw LibraryBackendError.invalidLocator
         }
         let bookDirectory = try expandedBook(title: locator.workKey)
         let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: bookDirectory)
-        let versions = try loadVersions(metadata, title: locator.workKey, from: bookDirectory)
+        var versions = try loadVersions(metadata, title: locator.workKey, from: bookDirectory)
+        if let version {
+            versions = versions.filter {
+                SefariaExactIdentity.equal($0.versionTitle, version.title)
+                    && SefariaExactIdentity.equal($0.language, version.language)
+            }
+            guard versions.count == 1 else { throw LibraryBackendError.unavailableOffline }
+        }
         guard !versions.isEmpty else {
             throw LibraryBackendError.corruptData("no readable version for \(metadata.sectionRef)")
         }
@@ -28,7 +38,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
             ref: metadata.ref,
             heRef: metadata.heRef,
             sectionRef: metadata.sectionRef,
-            indexTitle: metadata.indexTitle,
+            indexTitle: metadata.indexTitle.isEmpty ? locator.workKey : metadata.indexTitle,
             next: metadata.next,
             prev: metadata.prev,
             versions: versions,
@@ -63,46 +73,59 @@ actor SefariaOfflineStore: LibraryTextProviding {
             throw LibraryBackendError.invalidLocator
         }
         let directory = try expandedBook(title: locator.workKey)
-        let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: directory)
-        guard let links = metadata.links else { return .missing }
-        let knownTitles = Set(try loadAllMetadata(title: locator.workKey, from: directory).map(\.indexTitle))
-            .union([locator.workKey])
-        let sources = SefariaOfflineRelationshipMapper.sources(
-            linksBySegment: links,
-            requestedRef: requestedRef,
-            sectionRef: metadata.sectionRef,
+        let title = locator.workKey
+        if sectionLinksByBook[title] == nil {
+            let index = try index(for: title)
+            guard index.title == title else { throw LibraryBackendError.corruptData("Mismatched book index") }
+            sectionLinksByBook[title] = Dictionary(grouping: index.sectionLinks) {
+                SefariaRef.canonicalInput($0.anchorRef ?? "")
+            }
+        }
+        // The index contains both directions, including segment-to-chapter
+        // backlinks. Never resolve an index anchor via its parent or children.
+        let anchor = SefariaRef.canonicalInput(requestedRef)
+        guard !anchor.isEmpty else { throw LibraryBackendError.invalidLocator }
+        let rows = sectionLinksByBook[title]?[anchor] ?? []
+        let knownTitles = Set(archiveByTitle.keys)
+        let exact = SefariaOfflineRelationshipMapper.sources(rows: rows, knownTitles: knownTitles)
+        let metadata: SefariaOfflineMetadataDTO
+        do {
+            metadata = try findMetadata(for: requestedRef, title: title, in: directory)
+        } catch LibraryBackendError.unavailableOffline where !exact.isEmpty {
+            // A range or parent chapter can have an anchor but no text file.
+            return .available(exact)
+        }
+        guard let links = metadata.links else { return exact.isEmpty ? .missing : .available(exact) }
+        let segmentSources = SefariaOfflineRelationshipMapper.sources(
+            linksBySegment: links, requestedRef: requestedRef, sectionRef: metadata.sectionRef,
             knownTitles: knownTitles
         )
-        return .available(sources)
+        var seen = Set(segmentSources.map(\.id))
+        return .available(segmentSources + exact.filter { seen.insert($0.id).inserted })
     }
 
     func clearTransientState() {
+        installedRevision = nil
+        expansionRevisionByTitle.removeAll()
         archiveByTitle.removeAll()
         metadataByBook.removeAll()
+        sectionLinksByBook.removeAll()
     }
 
     func expandedBook(title: String) throws -> URL {
         let manager = FileManager.default
-        #if MAKTABAH_EXTENSION
         let archive = try bookArchive(title: title)
-        let attributes = try manager.attributesOfItem(atPath: archive.path)
-        let witness = "\(archive.path)|\(attributes[.systemFileNumber] ?? "")|\(attributes[.size] ?? "")|\(attributes[.modificationDate] ?? "")"
-        let revision = SHA256.hash(data: Data(witness.utf8)).map { String(format: "%02x", $0) }.joined()
+        let revision = try Self.fileRevision(archive)
         if expansionRevisionByTitle[title] != revision {
             metadataByBook.removeValue(forKey: title)
+            sectionLinksByBook.removeValue(forKey: title)
             expansionRevisionByTitle[title] = revision
         }
         let target = paths.expandedBooks
             .appendingPathComponent(SefariaOfflinePaths.safeComponent(title), isDirectory: true)
             .appendingPathComponent(revision, isDirectory: true)
-        #else
-        let target = paths.expandedBooks.appendingPathComponent(SefariaOfflinePaths.safeComponent(title), isDirectory: true)
-        #endif
         if isValidExpandedBook(target, title: title) { return target }
 
-        #if !MAKTABAH_EXTENSION
-        let archive = try bookArchive(title: title)
-        #endif
         let staging = paths.staging.appendingPathComponent("book-\(UUID().uuidString)", isDirectory: true)
         try manager.createDirectory(at: staging, withIntermediateDirectories: true)
         defer { try? manager.removeItem(at: staging) }
@@ -119,23 +142,32 @@ actor SefariaOfflineStore: LibraryTextProviding {
         return target
     }
 
+    private var installedRevision: String?
+
+    static func fileRevision(_ url: URL) throws -> String {
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+        let modified = (attributes[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
+        let identity = "\(url.path)|\(attributes[.systemFileNumber] ?? "")|\(attributes[.size] ?? "")|\(modified)"
+        return SHA256.hash(data: Data(identity.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
     private func bookArchive(title: String) throws -> URL {
-        if let cached = archiveByTitle[title], FileManager.default.fileExists(atPath: cached.path) { return cached }
-        for root in [paths.standaloneWorks, paths.packages] {
-            guard let walker = FileManager.default.enumerator(
-                at: root,
-                includingPropertiesForKeys: [.isRegularFileKey],
-                options: [.skipsHiddenFiles, .skipsPackageDescendants]
-            ) else { continue }
-            for case let url as URL in walker
-                where url.pathExtension.lowercased() == "zip"
-                    && (url.deletingPathExtension().lastPathComponent == title
-                        || url.lastPathComponent == paths.standaloneArchive(for: title).lastPathComponent) {
-                archiveByTitle[title] = url
-                return url
-            }
+        guard let revision = try? Self.fileRevision(paths.state) else {
+            clearTransientState()
+            throw LibraryBackendError.unavailableOffline
         }
-        throw LibraryBackendError.unavailableOffline
+        if installedRevision != revision {
+            clearTransientState()
+            archiveByTitle = try SefariaPackageManager.committedArchives(paths: paths)
+            installedRevision = revision
+        }
+        guard let archive = archiveByTitle[title], FileManager.default.fileExists(atPath: archive.path) else {
+            metadataByBook.removeValue(forKey: title)
+            sectionLinksByBook.removeValue(forKey: title)
+            expansionRevisionByTitle.removeValue(forKey: title)
+            throw LibraryBackendError.unavailableOffline
+        }
+        return archive
     }
 
     private func isValidExpandedBook(_ directory: URL, title: String) -> Bool {
@@ -180,9 +212,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
         }
         var result: [SefariaVersion] = []
         for pointer in metadata.versions {
-            let hash = Self.shortMD5(pointer.versionTitle)
-            let fileRef = metadata.containerRef ?? metadata.sectionRef
-            let filename = "\(fileRef).\(hash).\(pointer.language).json"
+            let filename = Self.versionFile(metadata, pointer)
             let url = directory.appendingPathComponent(filename)
             guard let data = try? Data(contentsOf: url),
                   let document = try? JSONDecoder().decode(SefariaJSONValue.self, from: data) else { continue }
@@ -198,6 +228,11 @@ actor SefariaOfflineStore: LibraryTextProviding {
                 direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text))
         }
         return result
+    }
+
+    static func versionFile(_ part: SefariaOfflineMetadataDTO, _ pointer: SefariaOfflineMetadataDTO.VersionPointer) -> String {
+        let fileRef = part.containerRef ?? part.sectionRef
+        return "\(fileRef).\(shortMD5(pointer.versionTitle)).\(pointer.language).json"
     }
 
     private static func shortMD5(_ value: String) -> String {

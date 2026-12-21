@@ -7,6 +7,37 @@
 //
 
 import Foundation
+#if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+import MaktabahVector
+import CryptoKit
+
+/// The host chooses the key, audience and mounted catalog independently of the import.
+struct SemanticImportAuthority: Sendable {
+    let ed25519PublicKey: Data
+    let scope: String
+    let catalogSHA256: String
+
+    enum Failure: Error { case invalidAdmission }
+
+    func verify(payload: Data, signature: Data) throws -> TrustedSemanticPackage {
+        guard payload.count <= 4096, signature.count == 64 else { throw Failure.invalidAdmission }
+        let key = try Curve25519.Signing.PublicKey(rawRepresentation: ed25519PublicKey)
+        let message = Data("Maktabah semantic admission v1\0".utf8) + payload
+        guard key.isValidSignature(signature, for: message) else { throw Failure.invalidAdmission }
+
+        let trusted = try JSONDecoder().decode(TrustedSemanticPackage.self, from: payload)
+        try trusted.validate()
+        // Only the producer's exact canonical encoding is admissible. This also rejects
+        // ignored extra keys, duplicate fields and conflicting escaped representations.
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        guard try encoder.encode(trusted) == payload,
+              trusted.scope.utf8.elementsEqual(scope.utf8),
+              trusted.catalogSHA256 == catalogSHA256 else { throw Failure.invalidAdmission }
+        return trusted
+    }
+}
+#endif
 
 actor SefariaEmbeddedDownloadAdapter: OfflineLibraryProviding, OfflineWorkProviding {
     static let shared = SefariaEmbeddedDownloadAdapter()
@@ -59,6 +90,20 @@ actor SefariaEmbeddedDownloadAdapter: OfflineLibraryProviding, OfflineWorkProvid
 
         handler(update)
     }
+
+    #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+    /// The caller retains access to the selected directory until the import completes.
+    func importPrivateSemanticPackage(from source: URL, admission: Data, signature: Data,
+                                      authority: SemanticImportAuthority) throws {
+        let trusted = try authority.verify(payload: admission, signature: signature)
+        try importPrivateSemanticPackage(from: source, trusted: trusted)
+    }
+
+    private func importPrivateSemanticPackage(from source: URL, trusted: TrustedSemanticPackage) throws {
+        let library = try SefariaEmbeddedSharedStorage.searchDirectory()
+        try EmbeddedSemanticRegistration.importPrivatePackage(from: source, library: library, trusted: trusted)
+    }
+    #endif
 
     // MARK: - OfflineLibraryProviding
 

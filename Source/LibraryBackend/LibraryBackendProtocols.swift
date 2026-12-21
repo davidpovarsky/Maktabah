@@ -238,3 +238,8 @@ enum OfflinePackageSelection {
         }
     }
 }
+
+/// Resolve a canonical reference within an already selected, signed edition.
+protocol LibraryEditionLocatorProviding: LibraryTextProviding {
+    func editionLocator(from entry: TextLocator, reference: String) async throws -> TextLocator
+}

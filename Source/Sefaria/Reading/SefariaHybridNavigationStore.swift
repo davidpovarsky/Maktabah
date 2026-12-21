@@ -1,6 +1,7 @@
 import Foundation
 
 actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetadataProviding {
+    private let isOffline: @Sendable () async -> Bool
     private let isInstalled: @Sendable (String) async -> Bool
     private let local: any LibraryNavigationProviding
     private let remote: any LibraryNavigationProviding
@@ -10,8 +11,10 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
     init(
         isInstalled: @escaping @Sendable (String) async -> Bool,
         local: any LibraryNavigationProviding & LibraryWorkMetadataProviding,
-        remote: any LibraryNavigationProviding & LibraryWorkMetadataProviding
+        remote: any LibraryNavigationProviding & LibraryWorkMetadataProviding,
+        isOffline: @escaping @Sendable () async -> Bool = { false }
     ) {
+        self.isOffline = isOffline
         self.isInstalled = isInstalled
         self.local = local
         self.remote = remote
@@ -20,6 +23,12 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
     }
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
+        try Task.checkCancellation()
+        let ref = SefariaRef.canonicalInput(input)
+        if await isInstalled(SefariaRef.inferredWorkKey(from: ref)),
+           let locator = try? await local.normalizedLocator(for: ref) { return locator }
+        try Task.checkCancellation()
+        if await isOffline() { return try await local.normalizedLocator(for: ref) }
         do { return try await remote.normalizedLocator(for: input) }
         catch { return try await local.normalizedLocator(for: input) }
     }
@@ -40,6 +49,8 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
         if await isInstalled(workKey), let metadata = try? await localMetadata.workMetadata(for: workKey) {
             return metadata
         }
+        try Task.checkCancellation()
+        if await isOffline() { throw LibraryBackendError.unavailableOffline }
         do { return try await remoteMetadata.workMetadata(for: workKey) }
         catch {
             if await isInstalled(workKey) { return try await localMetadata.workMetadata(for: workKey) }
@@ -53,6 +64,8 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
     ) async throws -> T {
         if await isInstalled(work.locator.workKey),
            let value = try? await operation(local) { return value }
+        try Task.checkCancellation()
+        if await isOffline() { throw LibraryBackendError.unavailableOffline }
         do { return try await operation(remote) }
         catch {
             if await isInstalled(work.locator.workKey) { return try await operation(local) }

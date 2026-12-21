@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		79F6F3FD0498037208B56C23 /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		1DD7A355E27FE4FB63C0B9D2 /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		1A04D5B3054485A71534ABBE /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		8D23FF1DB122824297CE7587 /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		B8B86B67CC16FF3B5F24A0C3 /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		F357C119B137C884969B2984 /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
+		08F8EC52E4C0723D456F094E /* EmbeddedSemanticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */; };
 		FAA753E5E54E96F8DB0B19BD /* OtzariaHanlinStructuredReplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */; };
 		F4F53D249BD2F67EDD1ADC4C /* OtzariaHanlinTorahInstallation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */; };
 		D70A050AAEEBA3EE32684930 /* HanlinApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 806C0D834E1B1ACFDEC8F0A7 /* HanlinApplication */; };
@@ -5603,6 +5610,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tools/CleanRoom/applevector/EmbeddedSemanticProvider.swift"; sourceTree = SOURCE_ROOT; };
+		087401EED9381FA591EB8DA3 /* MaktabahVector-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tools/CleanRoom/applevector/MaktabahVector-Release.xcconfig"; sourceTree = SOURCE_ROOT; };
+		9AA42A519122D0FF889BD2CA /* MaktabahVector-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tools/CleanRoom/applevector/MaktabahVector-Debug.xcconfig"; sourceTree = SOURCE_ROOT; };
 		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
 		A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift; sourceTree = SOURCE_ROOT; };
 		E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift"; sourceTree = "<group>"; };
@@ -10171,6 +10181,9 @@
 				40143852A4F5178533BF7C55 /* SefariaEmbeddedNavigationAdapter.swift */,
 				2CB53C894CF6F762BB62708C /* SefariaEmbeddedRelationshipsAdapter.swift */,
 				3E0ACC8D13A9F80310AB2769 /* SefariaEmbeddedSearchAdapter.swift */,
+				C36DDFC132333D2DEB5CC940 /* EmbeddedSemanticProvider.swift */,
+				087401EED9381FA591EB8DA3 /* MaktabahVector-Release.xcconfig */,
+				9AA42A519122D0FF889BD2CA /* MaktabahVector-Debug.xcconfig */,
 				FD105DED351A16BA0320574E /* SefariaEmbeddedTextAdapter.swift */,
 				A2C2C17215AFCBA461CA1D20 /* SefariaMobileEmbeddedBackend.swift */,
 				2E4385DF7CA0AFCBE87FE90C /* SefariaJSRPCBridge.swift */,
@@ -11106,6 +11119,7 @@
 				CE100000000000000000002F /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				CE1000000000000000000030 /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				CE1000000000000000000031 /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				08F8EC52E4C0723D456F094E /* EmbeddedSemanticProvider.swift in Sources */,
 				CE1000000000000000000032 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				CE1000000000000000000033 /* SefariaEmbeddedDownloadAdapter.swift in Sources */,
 				CE1000000000000000000034 /* SefariaMobileEmbeddedBackend.swift in Sources */,
@@ -11519,6 +11533,7 @@
 				CE200000000000000000002F /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				CE2000000000000000000030 /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				CE2000000000000000000031 /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				F357C119B137C884969B2984 /* EmbeddedSemanticProvider.swift in Sources */,
 				CE2000000000000000000032 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				CE2000000000000000000033 /* SefariaEmbeddedDownloadAdapter.swift in Sources */,
 				CE2000000000000000000034 /* SefariaMobileEmbeddedBackend.swift in Sources */,
@@ -12097,6 +12112,7 @@
 				CE300000000000000000002F /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				CE3000000000000000000030 /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				CE3000000000000000000031 /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				B8B86B67CC16FF3B5F24A0C3 /* EmbeddedSemanticProvider.swift in Sources */,
 				CE3000000000000000000032 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				CE3000000000000000000033 /* SefariaEmbeddedDownloadAdapter.swift in Sources */,
 				CE3000000000000000000034 /* SefariaMobileEmbeddedBackend.swift in Sources */,
@@ -12841,6 +12857,7 @@
 				9965DB2B012BE798209E24FD /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				58D8E5788CAF30271C008942 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				A30EE43EF229C46AC58631CB /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				8D23FF1DB122824297CE7587 /* EmbeddedSemanticProvider.swift in Sources */,
 				A6EA150A1EE78880B95B3343 /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				F006A59DABCCD550D9A3BB65 /* SefariaMobileEmbeddedBackend.swift in Sources */,
 				781077ACC664404E2B2CD59A /* SefariaJSRPCBridge.swift in Sources */,
@@ -13033,6 +13050,7 @@
 				AE1F7EE2D839C72DBAA6396E /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				F295077E058F1402B01FC322 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				A7255832AF39AEBD72787BAE /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				1A04D5B3054485A71534ABBE /* EmbeddedSemanticProvider.swift in Sources */,
 				3A64C417A8EEC2EDDBD8B7EE /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				9E128B5BFA4FD7D68CB351E9 /* SefariaMobileEmbeddedBackend.swift in Sources */,
 				AAA2266A2B1E374C6971F8E9 /* SefariaJSRPCBridge.swift in Sources */,
@@ -13212,6 +13230,7 @@
 				419BF0A46B689EFB0833A567 /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				DBC2FB9DA5E80A655BD3C6C8 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				A2706A6C9EF5497DDA6B1A0B /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				1DD7A355E27FE4FB63C0B9D2 /* EmbeddedSemanticProvider.swift in Sources */,
 				1917501DF4592E53DBFA5684 /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				3D24B22CEF58DD08D3DB4FC3 /* SefariaMobileEmbeddedBackend.swift in Sources */,
 				60A2C803BA8C6A23D68CA9D3 /* SefariaJSRPCBridge.swift in Sources */,
@@ -13427,6 +13446,7 @@
 				724B7174DD1622B115BDDCC5 /* SefariaEmbeddedNavigationAdapter.swift in Sources */,
 				D61BCA5DDDB83CF6A82D5448 /* SefariaEmbeddedRelationshipsAdapter.swift in Sources */,
 				AF22188C0FCD71CED17044C8 /* SefariaEmbeddedSearchAdapter.swift in Sources */,
+				79F6F3FD0498037208B56C23 /* EmbeddedSemanticProvider.swift in Sources */,
 				904E7FCD1EA71BFAF2C74A42 /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				0FEC3FBAE937ABAD5A63A5B7 /* SefariaMobileEmbeddedBackend.swift in Sources */,
 				783B51D2E6427EF55237783F /* SefariaJSRPCBridge.swift in Sources */,
@@ -14190,6 +14210,7 @@
 		};
 		F305776D2FA46222005732C6 /* Debug configuration for PBXNativeTarget "Maktabah-iOS" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9AA42A519122D0FF889BD2CA /* MaktabahVector-Debug.xcconfig */;
 			buildSettings = {
 				APP_URL_SCHEME = "maktabah-debug";
 				ANYTYPE_HOST_COMPILATION_CONDITION = DEBUG;
@@ -14250,6 +14271,7 @@
 		};
 		F305776E2FA46222005732C6 /* Release configuration for PBXNativeTarget "Maktabah-iOS" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 087401EED9381FA591EB8DA3 /* MaktabahVector-Release.xcconfig */;
 			buildSettings = {
 				APP_URL_SCHEME = maktabah;
 				ANYTYPE_HOST_COMPILATION_CONDITION = RELEASE_ANYTYPE;

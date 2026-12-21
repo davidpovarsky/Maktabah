@@ -1,18 +1,21 @@
 import Foundation
 
 actor SefariaHybridCatalogStore: LibraryCatalogSnapshotProviding {
-    private let remote: SefariaRemoteStore
+    private let remote: any LibraryCatalogProviding
     private let packages: SefariaPackageManager
     private let offline: SefariaOfflineStore
     private let snapshot: SefariaCatalogSnapshotStore
+    private let isOffline: @Sendable () async -> Bool
     private var refreshTask: Task<Void, Never>?
 
     init(
-        remote: SefariaRemoteStore,
+        remote: any LibraryCatalogProviding,
         packages: SefariaPackageManager,
         offline: SefariaOfflineStore,
-        snapshot: SefariaCatalogSnapshotStore = SefariaCatalogSnapshotStore()
+        snapshot: SefariaCatalogSnapshotStore = SefariaCatalogSnapshotStore(),
+        isOffline: @escaping @Sendable () async -> Bool = { false }
     ) {
+        self.isOffline = isOffline
         self.remote = remote
         self.packages = packages
         self.offline = offline
@@ -24,10 +27,12 @@ actor SefariaHybridCatalogStore: LibraryCatalogSnapshotProviding {
     }
 
     func catalogSnapshot(forceRefresh: Bool) async throws -> LibraryCatalogSnapshot {
-        if !forceRefresh, let stored = await snapshot.load() {
-            if stored.isStale, refreshTask == nil {
+        let disconnected = await isOffline()
+        if !forceRefresh || disconnected, let stored = await snapshot.load() {
+            if !disconnected, stored.isStale, refreshTask == nil {
                 refreshTask = Task { [remote, snapshot] in
-                    defer { Task { await self.clearRefreshTask() } }
+                    defer { self.clearRefreshTask() }
+                    guard await !self.isOffline() else { return }
                     guard let refreshed = try? await remote.catalog(forceRefresh: true) else { return }
                     try? await snapshot.save(refreshed)
                 }
@@ -36,21 +41,24 @@ actor SefariaHybridCatalogStore: LibraryCatalogSnapshotProviding {
         }
 
         do {
+            if disconnected { throw LibraryBackendError.unavailableOffline }
             let nodes = try await remote.catalog(forceRefresh: forceRefresh)
             try? await snapshot.save(nodes)
             return .init(nodes: nodes, origin: .sourceCatalog)
         } catch {
+            try Task.checkCancellation()
             if let stored = await snapshot.load() {
                 return .init(nodes: stored.nodes, origin: .retainedSnapshot)
             }
-            let installed = await packages.installedWorkKeys()
-            guard !installed.isEmpty else { throw error }
+            let installed = try await packages.searchArchives()
             var indexes: [SefariaOfflineIndexDTO] = []
-            for title in installed.sorted() {
-                if let index = try? await offline.index(for: title) {
+            for (title, url) in installed.sorted(by: { $0.key < $1.key }) {
+                try Task.checkCancellation()
+                if let index = try? SefariaOfflineSearchStore.installedIndex(title, at: url) {
                     indexes.append(index)
                 }
             }
+            try Task.checkCancellation()
             guard !indexes.isEmpty else { throw error }
             return .init(nodes: Self.offlineCatalog(from: indexes), origin: .installedSubset)
         }
