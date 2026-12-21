@@ -110,7 +110,7 @@ struct SearchResultCardRow: View, Equatable {
             .cached(item, keywords, mode, nearDistance))
         let snippet = item.hasResolvedSnippet ? item.attributedText : hit?.snippet
         let content = SearchResultCardContent(
-            segments: isExpanded && segmentsKey == previewKey ? segments : [],
+            segments: segmentsKey == previewKey ? segments : [],
             readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded,
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60)
 
@@ -140,6 +140,8 @@ struct SearchResultCardRow: View, Equatable {
         .padding(.top, 2)
         .padding(.bottom, 13)
         .frame(maxWidth: .infinity, alignment: .leading)
+        // Lines that fade out while the row shrinks stay inside its card.
+        .clipped()
         .overlay(alignment: .top) { openArea(content) }
         .overlay(alignment: .topTrailing) { arrow }
         .overlay(alignment: .top) {
@@ -510,6 +512,18 @@ struct SearchResultCardContent {
         }
         found = snippetLine
         var passedMatch = false
+        defer {
+            if !isExpanded {
+                // Once the book's own line is loaded, the folded row shows it
+                // too, so opening and folding change only what is around it.
+                if passedMatch, let line = found {
+                    found = Line(id: snippetLine?.id ?? line.id,
+                                 text: SearchMatchStyle.trimmed(line.text, charactersBeforeMatch: charactersBeforeMatch),
+                                 isRTL: line.isRTL)
+                }
+                before = []; translation = nil; after = []; lacksTranslation = false
+            }
+        }
         for segment in segments {
             let primary = segment.primary.map {
                 Line(id: "search-preview-source-\(item.stableID)-\(segment.id)", text: $0.text, isRTL: $0.isRTL)
@@ -580,6 +594,16 @@ extension SearchMatchStyle {
         }
         result += AttributedString(string.substring(from: position))
         return result
+    }
+
+    /// Starts a line shortly before its first found word.
+    static func trimmed(_ text: AttributedString, charactersBeforeMatch limit: Int) -> AttributedString {
+        guard let first = text.runs.first(where: { $0.swiftUI.backgroundColor != nil })?.range.lowerBound else { return text }
+        let prefix = text.characters[text.startIndex..<first]
+        guard prefix.count > limit else { return text }
+        let cut = prefix.index(prefix.endIndex, offsetBy: -limit)
+        let start = prefix[cut...].firstIndex(where: \.isWhitespace).map { prefix.index(after: $0) } ?? cut
+        return AttributedString("… ") + AttributedString(text[start...])
     }
 
     static func marked(_ word: String) -> AttributedString {
