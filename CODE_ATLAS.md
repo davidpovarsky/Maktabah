@@ -1,5 +1,57 @@
 # Maktabah · חברותא ואוצריא
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`fix/pnm-service-1220`)
+
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `fix/pnm-service-1220` · **בסיס מסונכרן:** `eebbb86bc3bd` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `924` · **תיקיות קוד:** `121`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (fix/pnm-service-1220)
+
+```text
+  .gitattributes
+  .github/  (23)
+  .gitignore
+  .gitmodules
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CONTRIBUTING.md
+  EVIDENCE_ARCHIVE.md
+  LICENSE
+  Maktabah.xcodeproj/  (7)
+  Meetings/  (374)
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  README.md
+  README_OTZARIA_PHASE1.md
+  SECURITY.md
+  Screenshots/  (1)
+  Scripts/  (19)
+  Source/  (380)
+  Vendor/  (97)
+  ci_scripts/  (1)
+  docs/  (6)
+  maktabah_otsaria_phase1.zip
+  scripts/  (1)
+```
+
+### התפלגות נתיבים (fix/pnm-service-1220)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 236 | `Meetings/tests/board/README.md` · `Meetings/tests/board/board.spec.ts` |
+| מימוש | 181 | `Meetings/adapters/pnm/build.sh` · `Meetings/adapters/pnm/config.js` |
+| מסכים וממשק | 158 | `Meetings/apps/meetings/components/AccessiblePreJoin.tsx` · `Meetings/apps/meetings/components/MeetingsApp.tsx` |
+| שירותים וליבה | 103 | `Meetings/apps/meetings/app/api/meetings/v2/[...path]/route.ts` · `Meetings/deploy/pnm/inventory/client-files.tsv` |
+| משאבים ונכסים | 97 | `.gitattributes` · `.gitignore` |
+| תיעוד | 81 | `AGENTS.md` · `CLAUDE.md` |
+| בנייה וכלים | 41 | `.github/FUNDING.yml` · `.github/ISSUE_TEMPLATE/bug_report.md` |
+| מודלים וחוזים | 27 | `Source/Models/AnnotationChangeTypes.swift` · `Source/Models/AnnotationJsonDocument.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `dev`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
