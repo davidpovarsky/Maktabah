@@ -99,6 +99,9 @@ final class UnifiedSearchSessionController {
     private var zayitSearchTask: Task<Void, Never>?
     private var sefariaSearchTask: Task<Void, Never>?
     private var acceptsEngineUpdates = false
+    /// Rows the user deleted from this submission. Every engine republishes its
+    /// whole list with each page, so a removal must outlive the next publication.
+    private var removedResultIDs: Set<String> = []
     private var searchGeneration = 0
     private var isPreparingZayitSearch = false
     private var searchBookResolutionTask: Task<Void, Never>?
@@ -119,7 +122,7 @@ final class UnifiedSearchSessionController {
             guard let self else { return }
             Task { @MainActor in
                 if self.acceptsEngineUpdates && !self.resultsAreDirty && self.hasSubmitted && !self.isSefaria && self.scope != .zayit {
-                    self.results = self.otzaria.results
+                    self.results = self.withoutRemovedResults(self.otzaria.results)
                     self.isSearching = self.otzaria.isSearching
                     self.errorMessage = self.otzaria.errorMessage
                     self.hasMore = self.otzaria.hasMore
@@ -137,7 +140,7 @@ final class UnifiedSearchSessionController {
                 if self.acceptsEngineUpdates && !self.resultsAreDirty && self.hasSubmitted && !self.isSefaria && self.scope == .zayit {
                     let hits = self.zayitSession.model.hits
                     self.cacheZayitHits(hits)
-                    self.results = self.mapZayitHits(hits)
+                    self.results = self.withoutRemovedResults(self.mapZayitHits(hits))
                     self.isSearching = self.isPreparingZayitSearch || self.zayitSession.model.isLoading || self.zayitSession.state == .restoring
                     if let modelError = self.zayitSession.model.errorMessage, !modelError.isEmpty {
                         self.errorMessage = modelError
@@ -349,6 +352,7 @@ final class UnifiedSearchSessionController {
         }
         guard !(isSearching && submittedConfiguration == requestConfiguration) else { return }
         stopEngineWork()
+        removedResultIDs.removeAll()
         submittedConfiguration = requestConfiguration
         configurationInvalidated = false
         hasSubmitted = true
@@ -436,7 +440,7 @@ final class UnifiedSearchSessionController {
         guard generation == searchGeneration, acceptsEngineUpdates, !resultsAreDirty,
               isSefaria, let model = searchViewModel else { return }
         withObservationTracking {
-            results = model.results
+            results = withoutRemovedResults(model.results)
             isSearching = model.isSearching
             hasMore = model.hasMoreBackendResults
             isLoadingMore = model.isLoadingMoreBackendResults
@@ -592,6 +596,19 @@ final class UnifiedSearchSessionController {
 
     // MARK: - Actions
 
+    /// Removes rows from the displayed results only. The engine, its cursor and
+    /// its committed pages are untouched, so loading more keeps working.
+    func removeResults(withIds ids: Set<String>) {
+        guard !ids.isEmpty, !resultsAreDirty else { return }
+        nativeContinuationInputChanged()
+        removedResultIDs.formUnion(ids)
+        results.removeAll { ids.contains($0.id) }
+    }
+
+    private func withoutRemovedResults(_ items: [SearchResultItem]) -> [SearchResultItem] {
+        removedResultIDs.isEmpty ? items : items.filter { !removedResultIDs.contains($0.id) }
+    }
+
     func searchInBook(_ item: SearchResultItem) {
         guard !resultsAreDirty, !wasCancelled else { return }
         let backend = BackendCoordinator.shared.activeBackendID
@@ -625,7 +642,7 @@ final class UnifiedSearchSessionController {
         let generation = searchGeneration
         let backendGeneration = BackendCoordinator.shared.generation
         let configuration = requestConfiguration
-        let manager = LibraryDataManager.shared
+        let manager = LibraryCatalogStore.shared
         isSearching = true
         errorMessage = nil
         searchBookResolutionID = operation
@@ -663,7 +680,7 @@ final class UnifiedSearchSessionController {
     }
 
     private func catalogSearchBook(from item: SearchResultItem, backend: BackendID) -> BooksData? {
-        let manager = LibraryDataManager.shared
+        let manager = LibraryCatalogStore.shared
         guard manager.isDataLoaded, manager.loadedBackendID == backend,
               manager.loadedBackendGeneration == BackendCoordinator.shared.generation,
               let locator = item.backendLocator, locator.backend == backend,
@@ -744,7 +761,7 @@ final class UnifiedSearchSessionController {
                 contentId = item.bookId
             }
 
-            if let tableInt = Int(table), let bookData = LibraryDataManager.shared.getBook([tableInt]).first {
+            if let tableInt = Int(table), let bookData = LibraryCatalogStore.shared.getBook([tableInt]).first {
                 let shouldRecord = UserDefaults.standard.recordSearchHistory
                 await MainActor.run {
                     guard self.searchGeneration == selectedGeneration,
@@ -769,16 +786,17 @@ final class UnifiedSearchSessionController {
     func resolveBook(from item: SearchResultItem) -> BooksData? {
         if let locator = item.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
-            return MaktabahBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryDataManager.shared)
+            return MaktabahBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryCatalogStore.shared)
         }
         return OtzariaSearchResultResolver.resolveBook(
             from: item,
-            libraryDataManager: LibraryDataManager.shared
+            libraryDataManager: LibraryCatalogStore.shared
         )
     }
 
     func clearResults() {
         stopEngineWork()
+        removedResultIDs.removeAll()
         results = []
         errorMessage = nil
         hasMore = false
@@ -879,8 +897,8 @@ final class UnifiedSearchSessionController {
     }
     var nativeContinuationPageSnapshot: OriginalSearchPageLedger.Snapshot? { nativeContinuationPageLedger?.snapshot }
     var nativeContinuationOriginalResults: [SearchResultItem] {
-        if isSefaria { return searchViewModel?.results ?? [] }
-        return scope == .zayit ? mapZayitHits(zayitSession.model.hits) : otzaria.results
+        if isSefaria { return withoutRemovedResults(searchViewModel?.results ?? []) }
+        return withoutRemovedResults(scope == .zayit ? mapZayitHits(zayitSession.model.hits) : otzaria.results)
     }
     func cancelNativeContinuationPageIfOwned(_ attempt: OriginalSearchPageLedger.Attempt) {
         guard nativeContinuationPageSnapshot?.active == attempt else { return }

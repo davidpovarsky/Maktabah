@@ -9,7 +9,6 @@ class iOSSearchFilterViewController: iOSHierarchicalCollectionViewController {
     var onSelectionChanged: ((Set<Int>) -> Void)?
 
     private var bookCache: [ObjectIdentifier: [BooksData]] = [:]
-    private var fullCategories: Set<Int> = [] // Cache untuk kategori yang semua bukunya terpilih
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -125,7 +124,7 @@ class iOSSearchFilterViewController: iOSHierarchicalCollectionViewController {
             guard let self else { return }
             let isSelected = selectedBookIds.contains(book.id)
             cell.accessibilityIdentifier = "search-book-\(book.backendLocator?.persistenceKey ?? String(book.id))"
-            let indentationLevel = LibraryDataManager.shared.categoryLevel(for: book)
+            let indentationLevel = LibraryCatalogStore.shared.categoryLevel(for: book)
             let config = ListContentConfiguration(
                 text: book.book,
                 font: font,
@@ -187,7 +186,27 @@ class iOSSearchFilterViewController: iOSHierarchicalCollectionViewController {
         return hasSelected ? .checked : .unchecked
     }
 
-    // didSelectBook handled above
+    func collectionView(_: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+        guard let listCell = cell as? UICollectionViewListCell,
+              var config = listCell.contentConfiguration as? ListContentConfiguration,
+              let item = dataSource.itemIdentifier(for: indexPath)
+        else { return }
+
+        let expectedAccessory: LeadingAccessoryType
+        switch item {
+        case let .category(_, category):
+            expectedAccessory = .checkbox(checkboxState(for: cachedBooks(for: category)))
+        case let .book(_, book):
+            expectedAccessory = .checkbox(selectedBookIds.contains(book.id) ? .checked : .unchecked)
+        case .loadMore:
+            return
+        }
+
+        if config.leadingAccessory != expectedAccessory {
+            config.leadingAccessory = expectedAccessory
+            listCell.contentConfiguration = config
+        }
+    }
 }
 
 // MARK: - SwiftUI Wrapper

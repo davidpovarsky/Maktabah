@@ -39,7 +39,7 @@ import ChavrusaUIRoutingHost
         private let childRevisions: [(NativeLibraryCategoryRevision, UInt64)]
         private let observation: MaktabahNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
-        private let dataEvents: [AnyCancellable]
+        private let dataEvents: [LifecycleSubscription]
         private var entries: [Entry] = []
         private var valid = true
 
@@ -52,8 +52,7 @@ import ChavrusaUIRoutingHost
             backend = ActionAppIdentityBridge.actionBackend(BackendCoordinator.shared.activeBackendID)
             let data = NativeComponentSourceObservation(read: {})
             dataPublication = data
-            dataEvents = [Notification.Name.booksChanged, .bookIntegrated, .bookIdMigrated, .libraryFolderChanged]
-                .map { NotificationCenter.default.publisher(for: $0).sink { _ in data.invalidate() } }
+            dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in data.invalidate() }]
             observation = MaktabahNativeComponentSourceObservation {
                 _ = model.state; _ = model.hasLoadedLibrary
                 _ = model.loadedBackendID; _ = model.loadedBackendGeneration; _ = model.rootCategories
@@ -182,7 +181,7 @@ import ChavrusaUIRoutingHost
         let window: MaktabahNativeWindowObservation
         let stable: @MainActor () throws -> Void
         let dataPublication: NativeComponentSourceObservation
-        let dataEvents: [AnyCancellable]
+        let dataEvents: [LifecycleSubscription]
         var phase = Phase.retained
         var valid: Bool { phase != .retired }
         init(requestID: UUID, query: String, scope: NativeLibraryQueryIntentService.ScopeRecord?,
@@ -191,7 +190,7 @@ import ChavrusaUIRoutingHost
              initialModel: MaktabahNativeLibraryListPublication.Witness,
              initialCollection: MaktabahNativeLibraryListPublication.Witness,
              window: MaktabahNativeWindowObservation,
-             dataPublication: NativeComponentSourceObservation, dataEvents: [AnyCancellable],
+             dataPublication: NativeComponentSourceObservation, dataEvents: [LifecycleSubscription],
              stable: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.query = query; self.scope = scope; self.scopeSource = scopeSource
             self.targetBase = targetBase; self.unscopedBase = unscopedBase; self.host = host
@@ -377,8 +376,7 @@ import ChavrusaUIRoutingHost
         let initialModel = try model.nativeRoutingPublication.capture()
         let initialCollection = try controller.libraryNativePublication.capture()
         let dataPublication = NativeComponentSourceObservation(read: {})
-        let dataEvents = [Notification.Name.booksChanged, .bookIntegrated, .bookIdMigrated, .libraryFolderChanged]
-            .map { NotificationCenter.default.publisher(for: $0).sink { _ in dataPublication.invalidate() } }
+        let dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in dataPublication.invalidate() }]
         let manager = bindings.manager
         let book = manager.selectedBook, bookMode = manager.selectedBookPresentationMode
         let reader = manager.activeReaderViewModel

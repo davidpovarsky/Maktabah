@@ -1168,13 +1168,13 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
                         keywords: terms,
                         nearDistance: nearDistance,
                         contextLength: 60
-                    )
+                    ).text
                     highlighted = snippet.highlightedAttributedText(
                         keywords: terms,
                         nearDistance: nearDistance
                     )
                 } else {
-                    snippet = cleaned.snippetAround(keywords: terms, contextLength: 60)
+                    snippet = cleaned.snippetAround(keywords: terms, contextLength: 60).text
                     highlighted = snippet.highlightedAttributedText(keywords: terms)
                 }
                 let locator = TextLocator(

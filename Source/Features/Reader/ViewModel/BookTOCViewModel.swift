@@ -235,7 +235,6 @@ class BookTOCViewModel {
                 // Heavy calculation in background detached task
                 let (ranges, cache) = await Task.detached {
                     let allNodes = Self.flattenNodes(tree)
-                    Self.computeEndIDs(for: allNodes)
                     let ranges = Self.buildRanges(from: allNodes)
                     let cache = Self.buildNodeIdCache(allNodes)
                     return (ranges, cache)
@@ -316,7 +315,7 @@ class BookTOCViewModel {
         return items
     }
 
-    nonisolated private static func flattenNodes(_ roots: [TOCNode]) -> [TOCNode] {
+    private nonisolated static func flattenNodes(_ roots: [TOCNode]) -> [TOCNode] {
         var result: [TOCNode] = []
         func traverse(_ node: TOCNode) {
             result.append(node)
@@ -330,19 +329,10 @@ class BookTOCViewModel {
         return result
     }
 
-    nonisolated private static func computeEndIDs(for allNodes: [TOCNode]) {
-        for (i, node) in allNodes.enumerated() {
-            if let nextDiffNode = allNodes[(i + 1)...].first(where: { $0.id > node.id }) {
-                node.endID = nextDiffNode.id - 1
-            } else {
-                node.endID = Int.max
-            }
-        }
-    }
-
-    nonisolated private static func buildRanges(from nodes: [TOCNode]) -> [TOCRange] {
-        nodes.map { node in
-            TOCRange(start: node.id, end: node.endID, node: node)
+    private nonisolated static func buildRanges(from nodes: [TOCNode]) -> [TOCRange] {
+        nodes.enumerated().map { i, node in
+            let end = nodes[(i + 1)...].first(where: { $0.id > node.id }).map { $0.id - 1 } ?? .max
+            return TOCRange(start: node.id, end: end, node: node)
         }
     }
 
@@ -379,7 +369,7 @@ class BookTOCViewModel {
     }
 
     /// Mencari path lengkap dari root ke node terdalam yang mencakup contentId.
-    /// Menggunakan tocRanges (endID yang sudah benar) lalu pathToNode untuk full path.
+    /// Menggunakan tocRanges lalu pathToNode untuk full path.
     func deepestPath(forContentId contentId: Int) -> [TOCNode]? {
         guard let deepest = findNode(forContentId: contentId) else {
             return nil
@@ -425,13 +415,12 @@ class BookTOCViewModel {
     }
 
     func setTOCData(nodes: [TOCNode], ranges: [TOCRange]? = nil) {
-        self.tocNodes = nodes
+        tocNodes = nodes
         if let ranges {
-            self.tocRanges = ranges
+            tocRanges = ranges
         } else {
             let allNodes = Self.flattenNodes(nodes)
-            Self.computeEndIDs(for: allNodes)
-            self.tocRanges = Self.buildRanges(from: allNodes)
+            tocRanges = Self.buildRanges(from: allNodes)
         }
         self.nodeIdCache = Self.buildNodeIdCache(self.tocRanges.map { $0.node })
     }

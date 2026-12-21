@@ -25,7 +25,10 @@ struct ShortsMapping: Sendable {
 
 /// DatabaseManager.swift
 final class DatabaseManager: Sendable {
-    static let shared: DatabaseManager = .init()
+    static let shared: DatabaseManager = .init(
+        configProvider: LiveConfigurationProvider(),
+        onSetupFailure: defaultSetupFailureHandler
+    )
 
     private struct DatabaseState: Sendable {
         var db: SQLiteDatabase?
@@ -35,6 +38,8 @@ final class DatabaseManager: Sendable {
     }
 
     private let state: Mutex<DatabaseState> = .init(DatabaseState())
+    private let configProvider: any ConfigurationProviding
+    private let onSetupFailure: (@Sendable () -> Void)?
 
     var db: SQLiteDatabase? {
         state.withLock { $0.db }
@@ -59,6 +64,7 @@ final class DatabaseManager: Sendable {
     private let colBokInf = "inf"
     private let colBokPdfCs = "PdfCs"
     private let colTafseerNam = "TafseerNam"
+    private let colONum = "oNum"
 
     // Column names untuk 0cat
     private let colCatId = "id"
@@ -72,7 +78,12 @@ final class DatabaseManager: Sendable {
     private let colAuthInf = "inf"
     private let colAuthLng = "Lng"
 
-    private init() {
+    init(
+        configProvider: any ConfigurationProviding,
+        onSetupFailure: (@Sendable () -> Void)? = nil
+    ) {
+        self.configProvider = configProvider
+        self.onSetupFailure = onSetupFailure
         setupFolders()
     }
 
@@ -88,9 +99,11 @@ final class DatabaseManager: Sendable {
             return
         }
 
+        let config = configProvider.current
+
         // Database files path (main.sqlite, special.sqlite)
-        guard let mainPath = AppConfig.mainDatabasePath,
-              let specialPath = AppConfig.specialDatabasePath
+        guard let mainPath = config.mainDatabasePath,
+              let specialPath = config.specialDatabasePath
         else {
             Logger.db.error("databaseFilesPath is nil - database will not be initialized")
             return
@@ -132,19 +145,6 @@ final class DatabaseManager: Sendable {
         }
     }
 
-    /// Reopen database connections dan reset cache library
-    /// serta mengirim notifikasi.
-    func reloadConnectionAndLibrary() {
-        LibraryDataManager.shared.resetState()
-        DatabaseManager.shared.setupFolders()
-        TarjamahGlobalManager.shared.setupConnection()
-        BookPageCache.shared.removeAll()
-        NotificationCenter.default.post(
-            name: .libraryFolderChanged,
-            object: nil
-        )
-    }
-
     /// Read version from table 'v' in main.sqlite
     /// Returns nil if table doesn't exist or query fails
     func getLocalVersionDisplay() -> String? {
@@ -180,6 +180,15 @@ final class DatabaseManager: Sendable {
     }
 
     private func handleSetupError() {
+        guard let onSetupFailure else {
+            let dbPath = configProvider.current.databaseFilesPath ?? "N/A"
+            Logger.db.error("Database setup failed for \(dbPath, privacy: .public)")
+            return
+        }
+        onSetupFailure()
+    }
+
+    private static func defaultSetupFailureHandler() {
         AppConfig.resetCustomModeKey()
         if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
             return
@@ -217,7 +226,7 @@ final class DatabaseManager: Sendable {
     }
 
     private var bookSelectColumns: String {
-        "\(colBokId), \(colBokName), \(colBokArchive), \(colBokMuallif), \(colBokCat), \(colTafseerNam), \(colBokPdfCs)"
+        "\(colBokId), \(colBokName), \(colBokArchive), \(colBokMuallif), \(colBokCat), \(colTafseerNam), \(colBokPdfCs), \(colONum)"
     }
 
     private func parseBookData(from row: SQLiteRow) -> BooksData {
@@ -228,11 +237,13 @@ final class DatabaseManager: Sendable {
         let catId = !row.isNull(at: 4) ? row.int(at: 4) : nil
         let tafseer = row.string(at: 5)
         let pdfCs = !row.isNull(at: 6) ? row.int(at: 6) : nil
+        let oNum = !row.isNull(at: 7) ? row.int(at: 7) : nil
 
         let book = BooksData(id: id, book: name, archive: archive, muallif: muallif)
         book.catId = catId
         book.tafseerNam = (tafseer?.isEmpty == true) ? nil : tafseer
         book.pdfCs = pdfCs
+        book.oNum = oNum
         return book
     }
 
@@ -291,6 +302,18 @@ final class DatabaseManager: Sendable {
         }) ?? []
     }
 
+    func fetchAuthorNames() -> [(id: Int, name: String)] {
+        if let authors = OtzariaDatabaseManagerAdapter.fetchAllAuthors() {
+            return authors.map { (id: $0.id, name: $0.muallif.nama) }
+        }
+        guard let dbSpecial else { return [] }
+        let sql = "SELECT \(colAuthId), \(colAuthName) FROM \(authTableName) ORDER BY \(colAuthName)"
+
+        return (try? dbSpecial.fetch(query: sql) { row in
+            (id: row.int(at: 0), name: row.string(at: 1) ?? "")
+        }) ?? []
+    }
+
     func fetchBook(byId bookId: Int) throws -> BooksData? {
         if OtzariaDatabaseManagerAdapter.isEnabled {
             return try OtzariaDatabaseManagerAdapter.fetchBook(byId: bookId)
@@ -300,13 +323,7 @@ final class DatabaseManager: Sendable {
         }
 
         let sql = "SELECT \(bookSelectColumns) FROM \(booksTableName) WHERE \(colBokId) = ? LIMIT 1"
-        let books = try db.fetch(query: sql, parameters: [bookId], mapping: parseBookData(from:))
-
-        if let book = books.first {
-            return book
-        } else {
-            throw NSError(domain: "Book not found", code: 1)
-        }
+        return try db.fetch(query: sql, parameters: [bookId], mapping: parseBookData(from:)).first
     }
 
     func fetchBooks(byIds bookIds: [Int]) throws -> [BooksData] {
@@ -320,7 +337,7 @@ final class DatabaseManager: Sendable {
         let chunkSize = 900
 
         for i in stride(from: 0, to: bookIds.count, by: chunkSize) {
-            let chunk = Array(bookIds[i..<min(i + chunkSize, bookIds.count)])
+            let chunk = Array(bookIds[i ..< min(i + chunkSize, bookIds.count)])
             let placeholders = Array(repeating: "?", count: chunk.count).joined(separator: ", ")
             let sql = "SELECT \(bookSelectColumns) FROM \(booksTableName) WHERE \(colBokId) IN (\(placeholders))"
 
@@ -347,20 +364,20 @@ final class DatabaseManager: Sendable {
         return (try? db.fetch(query: sql, parameters: [authorId]) { _ in true }.first) ?? false
     }
 
-    func fetchBooksInfo(for bookData: BooksData) {
-        if OtzariaDatabaseManagerAdapter.fetchBooksInfo(for: bookData) {
-            return
-        }
-        guard let db else { return }
+    func isAddedAuthor(authorId: Int) -> Bool {
+        guard let dbSpecial else { return false }
+        let sql = "SELECT \(colONum) FROM \(authTableName) WHERE \(colAuthId) = ? LIMIT 1;"
+        return (try? dbSpecial.fetch(query: sql, parameters: [authorId]) { $0.isNull(at: 0) }.first) ?? false
+    }
+
+    func fetchBooksInfo(bookId: Int) -> (bithoqoh: String, info: String)? {
+        guard let db else { return nil }
 
         let sql = "SELECT \(colBokBithoqoh), \(colBokInf) FROM \(booksTableName) WHERE \(colBokId) = ?"
 
-        if let info = try? db.fetch(query: sql, parameters: [bookData.id], mapping: { row -> (String, String) in
-            return (row.string(at: 0) ?? "", row.string(at: 1) ?? "")
-        }).first {
-            bookData.bithoqoh = info.0
-            bookData.info = info.1
-        }
+        return try? db.fetch(query: sql, parameters: [bookId], mapping: { row -> (String, String) in
+            (row.string(at: 0) ?? "", row.string(at: 1) ?? "")
+        }).first
     }
 
     func loadShortsForBook(_ bkid: String) -> ShortsMapping {
@@ -377,7 +394,7 @@ final class DatabaseManager: Sendable {
         let sql = "SELECT Ramz, Nass FROM shorts WHERE Bk = ?"
 
         if let results = try? dbSpecial.fetch(query: sql, parameters: [bkid], mapping: { row -> (String, String) in
-            return (row.string(at: 0) ?? "", row.string(at: 1) ?? "")
+            (row.string(at: 0) ?? "", row.string(at: 1) ?? "")
         }) {
             for res in results {
                 dict[res.0] = res.1
@@ -390,29 +407,20 @@ final class DatabaseManager: Sendable {
         return mapping
     }
 
-    func getAuthor(_ id: Int) -> Muallif? {
+    func fetchAuthor(byId id: Int) -> Muallif? {
         if OtzariaDatabaseManagerAdapter.isEnabled { return OtzariaDatabaseManagerAdapter.getAuthor(id) }
-        if let cached = LibraryDataManager.shared.getAuthorFromCache(id: id) {
-            return cached
-        }
-
         guard let dbSpecial else {
             return nil
         }
 
         let sql = "SELECT \(colAuthName), \(colAuthInf), \(colAuthLng) FROM \(authTableName) WHERE \(colAuthId) = ? LIMIT 1"
 
-        if let author = try? dbSpecial.fetch(query: sql, parameters: [id], mapping: { row -> Muallif in
+        return try? dbSpecial.fetch(query: sql, parameters: [id], mapping: { row -> Muallif in
             let auth = row.string(at: 0) ?? ""
             let inf = row.string(at: 1) ?? ""
             let lng = row.string(at: 2) ?? ""
             return Muallif(nama: auth, info: inf, namaLengkap: lng)
-        }).first {
-            LibraryDataManager.shared.updateAuthorInCache(id: id, muallif: author)
-            return author
-        }
-
-        return nil
+        }).first
     }
 
     // MARK: - Archive File Management
@@ -424,8 +432,8 @@ final class DatabaseManager: Sendable {
         }
 
         let fm = FileManager.default
-        guard let archiveFile = AppConfig.archiveDatabasePath(archiveId: archiveId),
-              let ftsFtsFile = AppConfig.archiveFtsDatabasePath(archiveId: archiveId)
+        guard let archiveFile = configProvider.archiveDatabasePath(archiveId: archiveId),
+              let ftsFtsFile = configProvider.archiveFtsDatabasePath(archiveId: archiveId)
         else {
             return false
         }
@@ -441,6 +449,19 @@ final class DatabaseManager: Sendable {
     func invalidateArchiveCache(archiveId: Int) {
         state.withLock {
             _ = $0.archiveAvailabilityCache.removeValue(forKey: archiveId)
+        }
+    }
+
+    func invalidateShortCache(bookId: Int) {
+        state.withLock {
+            _ = $0.shortsCache.removeValue(forKey: String(bookId))
+        }
+    }
+
+    func invalidateAllRuntimeCaches() {
+        state.withLock {
+            $0.shortsCache.removeAll()
+            $0.archiveAvailabilityCache.removeAll()
         }
     }
 
@@ -485,4 +506,13 @@ final class DatabaseManager: Sendable {
 
         return nil
     }
+
+    #if DEBUG
+    func setDatabasesForTesting(db: SQLiteDatabase?, specialDb: SQLiteDatabase?) {
+        state.withLock { s in
+            s.db = db
+            s.dbSpecial = specialDb
+        }
+    }
+    #endif
 }

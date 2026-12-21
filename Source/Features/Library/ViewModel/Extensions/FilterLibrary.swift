@@ -9,6 +9,7 @@ extension LibraryViewModel {
     // MARK: - Filtering
 
     func applyFilter(_ mode: LibraryFilterMode) {
+        isApplyingFilter = true
         filterMode = mode
         var filtered: [CategoryData] = []
 
@@ -21,11 +22,13 @@ extension LibraryViewModel {
         case .downloaded:
             showOnlyDownloaded = true
             isFlatMode = false
-            filtered = downloadedCategories(from: dataManager.allRootCategories)
+            // Mode .author membangun ulang daftarnya dari _authorHierarchy di updateDisplayedCategories()
+            filtered = viewMode == .author ? [] : downloadedCategories(from: dataManager.allRootCategories)
 
         case .favorites:
             showOnlyDownloaded = false
             isFlatMode = true
+            historyManager.loadBooksData()
             let favBooks = historyManager.favoriteBooks
             let cat = CategoryData(id: -1, name: String(localized: .Library.favorites), level: 1, order: 0)
             cat.children = favBooks
@@ -34,15 +37,17 @@ extension LibraryViewModel {
         case .history:
             showOnlyDownloaded = false
             isFlatMode = true
+            historyManager.loadBooksData()
             let histBooks = historyManager.historyBooks
             let cat = CategoryData(id: -2, name: String(localized: .Library.history), level: 1, order: 0)
             cat.children = histBooks
             filtered = histBooks.isEmpty ? [] : [cat]
         }
+        isApplyingFilter = false
 
         setBaseCategories(filtered, reload: true)
         resetAuthorPagination()
-        updateDisplayedCategories()
+        updateDisplayedCategories(skipIntegratedFilter: mode == .downloaded && viewMode != .author)
     }
 
     func applyDownloadFilter(forSegmentIndex index: Int) {
@@ -58,10 +63,10 @@ extension LibraryViewModel {
         updateDisplayedCategories()
     }
 
-    func updateDisplayedCategories() {
+    func updateDisplayedCategories(skipIntegratedFilter: Bool = false) {
         var base = resolveBaseCategories()
 
-        if showOnlyDownloaded, !isFlatMode {
+        if showOnlyDownloaded, !isFlatMode, !skipIntegratedFilter || viewMode == .author {
             base = downloadedCategories(from: base)
         }
 

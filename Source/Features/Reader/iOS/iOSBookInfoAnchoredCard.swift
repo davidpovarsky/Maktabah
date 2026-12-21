@@ -224,8 +224,8 @@ struct iOSBookInfoCardView: View {
             if book.backendLocator == nil {
                 await MainActor.run {
                     guard isCurrent() else { return }
-                    let dm = LibraryDataManager.shared
-                    let loadedAuthor = DatabaseManager.shared.getAuthor(book.muallif)
+                    let dm = LibraryCatalogStore.shared
+                    let loadedAuthor = dm.getAuthor(book.muallif)
                     guard isCurrent() else { return }
                     author = loadedAuthor
                     guard isCurrent() else { return }

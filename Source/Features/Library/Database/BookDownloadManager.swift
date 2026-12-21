@@ -74,7 +74,7 @@ final class BookDownloadManager: Sendable {
     }
 
     func localBookURL(bookId: Int) -> URL? {
-        guard let basePath = AppConfig.bookFilesPath else { return nil }
+        guard let basePath = AppConfig.bookFilesPath(createIfMissing: false) else { return nil }
         let url = URL(fileURLWithPath: basePath).appendingPathComponent("\(bookId).sqlite")
         return fileManager.isNonEmptyFile(at: url) ? url : nil
     }
@@ -252,13 +252,13 @@ final class BookDownloadManager: Sendable {
     }
 
     func removeCachedBook(bookId: Int) {
-        guard let basePath = AppConfig.bookFilesPath else { return }
-        let url = URL(fileURLWithPath: basePath).appendingPathComponent("\(bookId).sqlite")
+        guard let basePath = AppConfig.bookFilesPath(createIfMissing: false) else { return }
+        let url = URL(fileURLWithPath: basePath, isDirectory: true).appendingPathComponent("\(bookId).sqlite")
         fileManager.removeDatabaseAndSidecars(at: url)
     }
 
     func cleanupBooksDirectory() {
-        guard let basePath = AppConfig.bookFilesPath else { return }
+        guard let basePath = AppConfig.bookFilesPath(createIfMissing: false) else { return }
         fileManager.cleanupDirectory(at: URL(fileURLWithPath: basePath))
     }
 
@@ -313,11 +313,13 @@ struct BundleBookIndexEntry: Decodable {
     let filename: String
     let release: String
     let sizeZst: Int64?
+    let authno: Int?
 
     enum CodingKeys: String, CodingKey {
         case bkid
         case filename
         case release
         case sizeZst = "size_zst"
+        case authno
     }
 }

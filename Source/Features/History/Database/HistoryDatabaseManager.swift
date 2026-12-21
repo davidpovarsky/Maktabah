@@ -15,13 +15,22 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     private struct State: Sendable {
         var db: SQLiteDatabase?
         var syncPendingStore: SyncPendingStore?
+        var orderMigrationEpoch: UInt64 = 0
     }
 
+    private let configProvider: any ConfigurationProviding
+
+    /// Outermost lock: serializes writers, handle replacement and book-ID migration.
+    /// Lock order is always `dbLock` -> `SQLiteDatabase` lock -> `state`; never take `dbLock` while
+    /// holding either of the other two.
+    private let dbLock = NSRecursiveLock()
     private let state = Mutex(State())
 
     private var _db: SQLiteDatabase? {
         state.withLock { $0.db }
     }
+
+    var database: SQLiteDatabase? { _db }
 
     var syncPendingStore: SyncPendingStore? {
         state.withLock { $0.syncPendingStore }
@@ -29,6 +38,8 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
 
     // Initialized once; Dispatch only compares this immutable key identity.
     nonisolated(unsafe) private let writeQueueKey = DispatchSpecificKey<Bool>()
+    /// Serial queue for fire-and-forget writes. Its jobs take `dbLock`, so only `disconnect()` may
+    /// `.sync` on it, and never while holding `dbLock`.
     private let writeQueue = DispatchQueue(label: "org.maktabah.history.writeQueue", qos: .utility)
 
     /// Legacy UserDefaults keys — used only for migration
@@ -37,9 +48,27 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     private let legacyPendingDeletesKey = "HistoryPendingDeletes"
     private let migrationFlag = "HistoryVM_SQLiteMigrated"
 
-    private init() {
+    init(configProvider: any ConfigurationProviding = LiveConfigurationProvider()) {
+        self.configProvider = configProvider
         writeQueue.setSpecific(key: writeQueueKey, value: true)
         setupDatabase()
+    }
+
+    func withDatabaseLock<T>(_ work: () throws -> T) rethrows -> T {
+        dbLock.lock()
+        defer { dbLock.unlock() }
+        return try work()
+    }
+
+    /// Pins one connection for the whole operation; every row and pending record goes to it.
+    private func withPinnedDatabase(_ operation: String, _ work: (SQLiteDatabase) throws -> Void) rethrows {
+        try withDatabaseLock {
+            guard let database = _db else {
+                Logger.history.warning("HistoryDatabaseManager: \(operation, privacy: .public) skipped because database is disconnected")
+                return
+            }
+            try work(database)
+        }
     }
 
     func setupDatabase(at folder: URL? = nil) {
@@ -50,7 +79,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     /// Shared-folder publication requires the original setup failure to reach
     /// its caller; the normal app entry above retains its existing logging.
     func setupDatabaseThrowing(at folder: URL? = nil) throws {
-        guard let folderURL = folder ?? AppConfig.folder(for: AppConfig.annotationsAndResultsFolder) else {
+        guard let folderURL = folder ?? configProvider.current.userDataFolderURL else {
             throw MaktabahUserDataStorageError.notPrepared
         }
         let fm = FileManager.default
@@ -58,25 +87,34 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
             try fm.createDirectory(at: folderURL, withIntermediateDirectories: true)
         }
         let url = folderURL.appendingPathComponent("History.sqlite")
-        let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: url)
+        // Acquire the shared-folder lease before `dbLock`: a folder change holds that lease's lock
+        // while it reopens this manager.
+        // An injected configuration is not the shared folder and takes no lease.
+        let lifetime = try configProvider is LiveConfigurationProvider
+            ? MaktabahUserDataEnvironment.connectionLifetime(for: url)
+            : nil
         let db = try SQLiteDatabase(path: url.path, fileLifetime: lifetime)
         db.enableWALMode()
-        db.checkpoint()
+        db.checkpoint() // Ensure WAL is committed and truncated
         let store = SyncPendingStore(database: db)
-        state.withLock { s in s.db = db; s.syncPendingStore = store }
-        try createTables()
+        try withDatabaseLock {
+            state.withLock { s in s.db = db; s.syncPendingStore = store }
+            try createTables()
+        }
     }
 
     /// Drain queued original writes, then retire this exact handle. The file
     /// lease remains alive if a previously captured transaction still owns it.
     func disconnect() {
         let close = { [self] in
-            guard let captured = _db else { return }
-            captured.withSerializedAccess {
-                state.withLock { s in
-                    guard s.db === captured else { return }
-                    captured.checkpoint()
-                    s.db = nil; s.syncPendingStore = nil
+            withDatabaseLock {
+                guard let captured = _db else { return }
+                captured.withSerializedAccess {
+                    state.withLock { s in
+                        guard s.db === captured else { return }
+                        captured.checkpoint()
+                        s.db = nil; s.syncPendingStore = nil
+                    }
                 }
             }
         }
@@ -114,13 +152,17 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     // MARK: - SQLite Helpers
 
     private func exec(_ sql: String, parameters: [Any] = []) throws {
-        guard let _db else { return }
+        guard let _db else {
+            Logger.history.warning("HistoryDatabaseManager: exec skipped because database is disconnected")
+            return
+        }
         try _db.execute(query: sql, parameters: parameters)
     }
 
     func replaceHistoryOrder(_ order: [Int]) throws {
-        guard let database = _db else { return }
-        try replaceHistoryOrder(order, database: database)
+        try withPinnedDatabase("replaceHistoryOrder") { database in
+            try replaceHistoryOrder(order, database: database)
+        }
     }
 
     private func replaceHistoryOrder(_ order: [Int], database: SQLiteDatabase) throws {
@@ -131,8 +173,9 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func transaction(_ block: () throws -> Void) throws {
-        guard let _db else { return }
-        try _db.transaction(block)
+        try withPinnedDatabase("transaction") { database in
+            try database.transaction(block)
+        }
     }
 
     // MARK: - Core CRUD
@@ -149,8 +192,10 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool = true) throws {
-        guard let database = _db else { return }
-        try upsertEntries(entries, trackPending: trackPending, database: database)
+        guard !entries.isEmpty else { return }
+        try withPinnedDatabase("upsertEntries") { database in
+            try upsertEntries(entries, trackPending: trackPending, database: database)
+        }
     }
 
     private func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool, database: SQLiteDatabase) throws {
@@ -193,17 +238,20 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func deleteEntries(bookIds: [Int], trackPending: Bool = true) throws {
-        guard let database = _db else { return }
-        try deleteEntries(bookIds: bookIds, trackPending: trackPending, database: database)
+        guard !bookIds.isEmpty else { return }
+        try withPinnedDatabase("deleteEntries") { database in
+            try deleteEntries(bookIds: bookIds, trackPending: trackPending, database: database)
+        }
     }
 
     /// A local removal keeps its pending delete and final order on the same
     /// captured connection, even if another store is published during the write.
     func deleteEntries(bookIds: [Int], replacingHistoryOrder order: [Int]) throws {
-        guard let database = _db else { return }
-        try database.transaction {
-            try deleteEntries(bookIds: bookIds, trackPending: true, database: database)
-            try replaceHistoryOrder(order, database: database)
+        try withPinnedDatabase("deleteEntries") { database in
+            try database.transaction {
+                try deleteEntries(bookIds: bookIds, trackPending: true, database: database)
+                try replaceHistoryOrder(order, database: database)
+            }
         }
     }
 
@@ -235,7 +283,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
         }
     }
 
-    private func entryParams(_ entry: ReadingEntry) -> [Any] {
+    func entryParams(_ entry: ReadingEntry) -> [Any] {
         [
             entry.bookId,
             entry.lastContentId as Any? ?? NSNull(),
@@ -248,38 +296,58 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
         ]
     }
 
+    /// Caller holds `dbLock`. Discards queued order snapshots taken before a book-ID migration.
+    func bumpOrderMigrationEpochLocked() {
+        state.withLock { $0.orderMigrationEpoch &+= 1 }
+    }
+
     func saveHistoryOrder(_ order: [Int]) {
-        guard let database = _db else { return }
         do {
-            try database.transaction {
-                try replaceHistoryOrder(order, database: database)
+            try withPinnedDatabase("saveHistoryOrder") { database in
+                try database.transaction {
+                    try replaceHistoryOrder(order, database: database)
+                }
             }
         } catch {
             Logger.history.error("HistoryDatabaseManager: saveHistoryOrder failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
+    func saveHistoryOrderAsync(_ order: [Int]) {
+        let capturedEpoch = state.withLock { $0.orderMigrationEpoch }
+        writeQueue.async { [weak self] in
+            guard let self else { return }
+            withDatabaseLock {
+                guard state.withLock({ $0.orderMigrationEpoch }) == capturedEpoch else { return }
+                saveHistoryOrder(order)
+            }
+        }
+    }
+
     func saveCloudKitChanges(deletedIds: [Int], upsertedEntries: [ReadingEntry], finalOrder: [Int]) throws {
-        guard let database = _db else { return }
-        try database.transaction {
-            try deleteEntries(bookIds: deletedIds, trackPending: false, database: database)
-            try upsertEntries(upsertedEntries, trackPending: false, database: database)
-            try replaceHistoryOrder(finalOrder, database: database)
+        try withPinnedDatabase("saveCloudKitChanges") { database in
+            try database.transaction {
+                try deleteEntries(bookIds: deletedIds, trackPending: false, database: database)
+                try upsertEntries(upsertedEntries, trackPending: false, database: database)
+                try replaceHistoryOrder(finalOrder, database: database)
+            }
         }
     }
 
     func saveMigrationChanges(newEntries: [ReadingEntry], finalOrder: [Int]) throws {
-        guard let database = _db else { return }
-        try database.transaction {
-            try upsertEntries(newEntries, trackPending: true, database: database)
-            try replaceHistoryOrder(finalOrder, database: database)
+        try withPinnedDatabase("saveMigrationChanges") { database in
+            try database.transaction {
+                try upsertEntries(newEntries, trackPending: true, database: database)
+                try replaceHistoryOrder(finalOrder, database: database)
+            }
         }
     }
 
     func saveUpsertedEntries(_ entries: [ReadingEntry]) throws {
-        guard let database = _db else { return }
-        try database.transaction {
-            try upsertEntries(entries, trackPending: true, database: database)
+        try withPinnedDatabase("saveUpsertedEntries") { database in
+            try database.transaction {
+                try upsertEntries(entries, trackPending: true, database: database)
+            }
         }
     }
 
@@ -314,6 +382,10 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     // MARK: - Migration: UserDefaults → SQLite
 
     func migrateFromUserDefaultsIfNeeded() {
+        withDatabaseLock { migrateFromUserDefaultsLocked() }
+    }
+
+    private func migrateFromUserDefaultsLocked() {
         let defaults = UserDefaults.standard
         guard !defaults.bool(forKey: migrationFlag), let database = _db else { return }
 
@@ -395,7 +467,6 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
             )
         }
     }
-
 }
 
 /// Legacy struct — used only for migration from UserDefaults

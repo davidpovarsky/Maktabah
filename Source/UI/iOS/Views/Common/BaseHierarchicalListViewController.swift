@@ -94,12 +94,13 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
     private func setupCollectionView() {
         let config = makeListConfiguration()
         let layout = UICollectionViewCompositionalLayout.list(using: config)
-        collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
+        collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.backgroundColor = SettingsViewModel.shared.useDefaultTheme
             ? .systemGroupedBackground : .appBackground
         collectionView.contentInsetAdjustmentBehavior = .automatic
         collectionView.semanticContentAttribute = .unspecified
-        collectionView.pinToEdges(of: view)
+        view.addSubview(collectionView)
     }
 
     private func makeListConfiguration() -> UICollectionLayoutListConfiguration {
@@ -201,8 +202,9 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
     /// Reconfigure specific items only.
     func reconfigureItems(_ items: [ItemType]) {
         guard isViewLoaded, dataSource != nil else { return }
+        var seen = Set<ItemType>()
         let validItems = items.compactMap { item -> ItemType? in
-            guard dataSource.indexPath(for: item) != nil else { return nil }
+            guard seen.insert(item).inserted, dataSource.indexPath(for: item) != nil else { return nil }
             return item
         }
         guard !validItems.isEmpty else { return }

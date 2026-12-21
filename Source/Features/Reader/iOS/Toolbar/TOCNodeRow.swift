@@ -92,6 +92,7 @@ struct TOCNodeRow: View {
         }) {
             Text(item.bab)
                 .font(isArabic ? ReaderViewModel.kfgqpcTitle : .headline)
+                .multilineTextAlignment(.leading)
                 .environment(\.layoutDirection, item.bab.isParagraphRTL ? .rightToLeft : .leftToRight)
                 .foregroundColor(
                     item.id == selectedId ? .accentColor : .primary

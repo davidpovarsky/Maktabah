@@ -8,6 +8,7 @@ import OSLog
 final class MaktabahSpotlightLifecycle {
     static let shared = MaktabahSpotlightLifecycle()
     private var observations: [NSObjectProtocol] = []
+    private var bookLifecycle: LifecycleSubscription?
     private var tasks: [BackendID: Task<Void, Never>] = [:]
     private var generations: [BackendID: UUID] = [:]
     private var active = false
@@ -16,8 +17,7 @@ final class MaktabahSpotlightLifecycle {
     func start() {
         guard observations.isEmpty else { return }
         let names: [Notification.Name] = [
-            .libraryBackendDataDidReload, .booksChanged, .bookIntegrated,
-            .bookIdMigrated, .libraryFolderChanged, .activeLibraryBackendDidChange
+            .libraryBackendDataDidReload, .activeLibraryBackendDidChange
         ]
         observations = names.map { name in
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
@@ -27,6 +27,10 @@ final class MaktabahSpotlightLifecycle {
                     else { self?.requestAll() }
                 }
             }
+        }
+        // Import, integration, update, deletion, ID change and folder change.
+        bookLifecycle = BookLifecycleBus.shared.subscribe(phase: .presentation) { [weak self] _ in
+            self?.requestAll()
         }
         activate()
     }

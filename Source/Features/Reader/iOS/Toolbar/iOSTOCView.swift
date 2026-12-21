@@ -171,6 +171,7 @@ struct iOSTOCView: View {
                                 )
                             }
                         }
+                        .environment(\.layoutDirection, .rightToLeft)
                         .modifier(MaktabahNativeTOCComponentContainer(
                             model: tocViewModel, selectedId: selectedId, searchText: $searchText,
                             expandedPaths: $expandedPaths, proxy: proxy,

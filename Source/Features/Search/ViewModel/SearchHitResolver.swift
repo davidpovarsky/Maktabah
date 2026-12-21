@@ -48,10 +48,17 @@ final class SearchHitResolver {
         }
     }
 
-    private let cache = NSCache<CacheKey, NSAttributedString>()
+    private struct PendingHit {
+        let id: UUID
+        let task: Task<CachedSearchHit?, Never>
+        var waiters: Int
+    }
+
+    private let cache = NSCache<CacheKey, CachedSearchHit>()
     private var cacheGeneration = UUID()
+    /// One lookup per request, shared by every row or cell that asks for it.
     @ObservationIgnored
-    private var pending: [UUID: Task<(snippet: String, keywords: [String])?, Never>] = [:]
+    private var pending: [RequestID: PendingHit] = [:]
 
     private init() {
         cache.countLimit = 1000
@@ -60,7 +67,7 @@ final class SearchHitResolver {
     func clearCache() {
         cacheGeneration = UUID()
         cache.removeAllObjects()
-        for task in pending.values { task.cancel() }
+        for hit in pending.values { hit.task.cancel() }
         pending.removeAll(keepingCapacity: true)
     }
 
@@ -96,85 +103,111 @@ final class SearchHitResolver {
         )
     }
 
-    func cachedSnippet(
+    /// Reading the generation here also refreshes observing rows after a reset.
+    func cachedHit(
         for item: SearchResultItem,
         keywords: [String],
         mode: SearchMode,
         nearDistance: Int
-    ) -> NSAttributedString? {
+    ) -> CachedSearchHit? {
         let request = requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
         return cache.object(forKey: CacheKey(request))
     }
 
-    func resolveSnippet(
+    @discardableResult
+    func resolveHit(
         for item: SearchResultItem,
         keywords: [String],
         mode: SearchMode,
-        nearDistance: Int,
-    ) async -> NSAttributedString? {
-        guard !Task.isCancelled else { return nil }
+        nearDistance: Int
+    ) async -> CachedSearchHit? {
+        // Otzaria, Sefaria and Zayit hits arrive with their own snippet and
+        // reference; the legacy archives know nothing about them.
+        guard item.usesLegacyStore, !Task.isCancelled else { return nil }
         let request = requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
         let key = CacheKey(request)
-        if let cached = cache.object(forKey: key) {
-            return cached
+        if let cached = cache.object(forKey: key) { return cached }
+
+        let lookup: PendingHit
+        if var shared = pending[request] {
+            shared.waiters += 1
+            pending[request] = shared
+            lookup = shared
+        } else {
+            lookup = PendingHit(id: UUID(), task: Task.detached(priority: .userInitiated) {
+                await Self.buildHit(item: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
+            }, waiters: 1)
+            pending[request] = lookup
         }
 
-        let task = Task.detached(priority: .userInitiated) { () -> (snippet: String, keywords: [String])? in
-            guard !Task.isCancelled,
-                  let content = await LibraryDataManager.shared.fetchSingleContent(
-                    archive: item.archive,
-                    table: item.tableName,
-                    rowId: item.bookId
-                  ),
-                  !Task.isCancelled else {
-                return nil
-            }
-
-            let bookId = Int(item.tableName.dropFirst()) ?? 0
-            let book = LibraryDataManager.shared.getBook([bookId]).first
-            let isMultilingual = book?.isMultiLanguage ?? false
-            let isImported = book?.isImported ?? false
-
-            let cleaned = content.nash.cleaningLineBreaks()
-            let stripped = isImported ? cleaned.stripSpanTags() : cleaned
-            let normalized = stripped.convertToArabicDigits(isMultilingual: isMultilingual)
-            let keywordsConverted = keywords.map { $0.convertToArabicDigits(isMultilingual: isMultilingual) }
-            guard !Task.isCancelled else { return nil }
-
-            let snippet: String
-            if mode == .near {
-                snippet = normalized
-                    .normalizeArabic()
-                    .snippetNear(keywords: keywordsConverted, nearDistance: nearDistance, contextLength: 60)
-            } else {
-                snippet = normalized
-                    .normalizeArabic()
-                    .snippetAround(keywords: keywordsConverted, contextLength: 60)
-            }
-
-            guard !Task.isCancelled else { return nil }
-            return (snippet, keywordsConverted)
-        }
-        let taskID = UUID()
-        pending[taskID] = task
-        defer { pending.removeValue(forKey: taskID) }
-        let payload = await withTaskCancellationHandler {
-            await task.value
+        let lookupID = lookup.id
+        let hit = await withTaskCancellationHandler {
+            await lookup.task.value
         } onCancel: {
-            task.cancel()
+            Task { @MainActor [weak self] in self?.abandon(request, lookupID: lookupID) }
         }
-        guard !Task.isCancelled, request.generation == cacheGeneration, let payload else {
-            return nil
-        }
+        if pending[request]?.id == lookupID { pending[request] = nil }
+        guard request.generation == cacheGeneration, let hit else { return nil }
+        cache.setObject(hit, forKey: key)
+        return Task.isCancelled ? nil : hit
+    }
 
+    /// The lookup stops only once every row that asked for it has gone away.
+    private func abandon(_ request: RequestID, lookupID: UUID) {
+        guard var shared = pending[request], shared.id == lookupID else { return }
+        shared.waiters -= 1
+        if shared.waiters > 0 {
+            pending[request] = shared
+        } else {
+            shared.task.cancel()
+            pending[request] = nil
+        }
+    }
+
+    nonisolated private static func buildHit(
+        item: SearchResultItem,
+        keywords: [String],
+        mode: SearchMode,
+        nearDistance: Int
+    ) async -> CachedSearchHit? {
+        guard !Task.isCancelled else { return nil }
+        let searchContent = await LibrarySearchCoordinator.shared.fetchSingleContentAndChapter(
+            archive: item.archive,
+            table: BookTableName.prefixedTableName(from: item.tableName),
+            rowId: item.bookId
+        )
+        guard !Task.isCancelled, let content = searchContent.content else { return nil }
+
+        let bookId = BookTableName.bookId(from: item.tableName) ?? 0
+        let book = LibraryCatalogStore.shared.getBook([bookId]).first
+        let isMultilingual = book?.isMultiLanguage ?? false
+        let isImported = book?.isImported ?? false
+
+        let cleaned = content.nash.cleaningLineBreaks()
+        let stripped = isImported ? cleaned.stripSpanTags() : cleaned
+        let normalized = stripped.convertToArabicDigits(isMultilingual: isMultilingual).normalizeArabic()
+        let keywordsConverted = keywords.map { $0.convertToArabicDigits(isMultilingual: isMultilingual) }
+        guard !Task.isCancelled else { return nil }
+
+        let snippet: SnippetResult
         let attributed: NSAttributedString
         if mode == .near {
-            attributed = payload.snippet.highlightedAttributedText(keywords: payload.keywords, nearDistance: nearDistance)
+            snippet = normalized.snippetNear(
+                keywords: keywordsConverted, nearDistance: nearDistance, contextLength: 60)
+            attributed = snippet.text.highlightedAttributedText(
+                keywords: keywordsConverted, nearDistance: nearDistance)
         } else {
-            attributed = payload.snippet.highlightedAttributedText(keywords: payload.keywords)
+            snippet = normalized.snippetAround(keywords: keywordsConverted, contextLength: 60)
+            attributed = snippet.text.highlightedAttributedText(keywords: keywordsConverted)
         }
+        guard !Task.isCancelled else { return nil }
 
-        cache.setObject(attributed, forKey: key)
-        return attributed
+        let payload = SearchContentPayload(
+            snippet: snippet, keywords: keywordsConverted, chapterTitle: searchContent.chapterTitle)
+        return CachedSearchHit(
+            snippet: attributed,
+            chapterTitle: payload.chapterTitle,
+            remainingCount: payload.snippet.remainingCount
+        )
     }
 }

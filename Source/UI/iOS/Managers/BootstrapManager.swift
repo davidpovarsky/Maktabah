@@ -405,9 +405,9 @@ final class iOSBootstrapManager {
             WelcomeScreenManager.suppressForFreshInstall()
         }
         if backendCoordinator.usesNativeMaktabahDataPath {
-            DatabaseManager.shared.reloadConnectionAndLibrary()
+            BookMutationEngine.shared.switchLibraryFolder()
         } else {
-            LibraryDataManager.shared.resetState()
+            LibraryCatalogStore.shared.resetState()
         }
         isChecking = false
         requiresSefariaConfirmation = false
@@ -457,7 +457,7 @@ final class iOSBootstrapManager {
                     }
 
                     // Berhasil - reload database
-                    DatabaseManager.shared.reloadConnectionAndLibrary()
+                    BookMutationEngine.shared.switchLibraryFolder()
                     showCoreUpdateAlert = false
                     availableCoreVersion = nil
                     isUpdating = false

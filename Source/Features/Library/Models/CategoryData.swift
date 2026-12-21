@@ -35,7 +35,16 @@ class CategoryData: @unchecked Sendable {
     init(id: Int, name: String, level: Int, order: Int, parentId: Int? = nil) {
         self.id = id
         self.name = StringInterner.shared.intern(name)
-        normalizedName = name.normalizeArabic(false)
+        normalizedName = name.normalizeArabic()
+        self.level = level
+        self.order = order
+        self.parentId = parentId
+    }
+
+    private init(id: Int, internedName: String, normalizedName: String, level: Int, order: Int, parentId: Int?) {
+        self.id = id
+        name = internedName
+        self.normalizedName = normalizedName
         self.level = level
         self.order = order
         self.parentId = parentId
@@ -45,6 +54,17 @@ class CategoryData: @unchecked Sendable {
         CategoryData(
             id: id,
             name: StringInterner.shared.intern(name),
+            level: level,
+            order: order,
+            parentId: parentId
+        )
+    }
+
+    func copyShallow() -> CategoryData {
+        CategoryData(
+            id: id,
+            internedName: name,
+            normalizedName: normalizedName,
             level: level,
             order: order,
             parentId: parentId

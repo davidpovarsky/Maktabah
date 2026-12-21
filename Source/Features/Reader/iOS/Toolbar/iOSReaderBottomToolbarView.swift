@@ -14,12 +14,9 @@ struct iOSReaderBottomToolbarView: View {
     @Binding var showingAnnotationsList: Bool
     var textViewState = TextViewState.shared
     @State private var showingNavigation = false
-    @State private var showingOptions = false
     @State private var showingTOC = false
-    @State private var showingSearch = false
 
     @Environment(\.layoutDirection) private var layoutDirection
-    @Environment(\.maayanotOpenChavrusa) private var openChavrusa
 
     var isDarkMode: Bool {
         textViewState.isDarkMode
@@ -36,7 +33,7 @@ struct iOSReaderBottomToolbarView: View {
                 .presentationCompactAdaptation(.popover)
         }
         .onChange(of: showingNavigation) { _, newValue in
-            viewModel.isPopoverPresented = newValue || showingOptions || showingSearch
+            viewModel.isShowingNavigationPopover = newValue
         }
 
         Spacer()
@@ -54,123 +51,29 @@ struct iOSReaderBottomToolbarView: View {
         Spacer()
 
         Button(action: {
-            showingSearch = true
+            showingAnnotationsList = true
         }) {
-            Image(systemName: "magnifyingglass")
+            Image(systemName: "quote.closing")
         }
-        .accessibilityLabel(String(localized: "Search"))
-        .help(String(localized: "Search"))
+        .accessibilityLabel(String(localized: "Annotations"))
+        .help(String(localized: "Annotations"))
 
-        if viewModel.hasActiveSearchHighlight {
-            Button(action: {
-                viewModel.clearSearchHighlight()
-            }) {
-                Image(systemName: "xmark.circle")
+        Button(action: {
+            if let onShowTableOfContents {
+                onShowTableOfContents()
+            } else {
+                showingTOC = true
             }
-            .accessibilityIdentifier("reader.clear_search_highlight_button")
-            .accessibilityLabel(String(localized: "Clear Search Highlights"))
-            .help(String(localized: "Clear Search Highlights"))
+        }) {
+            Image(systemName: "list.bullet")
         }
-
-        Menu {
-            Button(action: {
-                DispatchQueue.main.async {
-                    showingOptions = true
-                }
-            }) {
-                Label("View Options", systemImage: "textformat")
-            }
-            .accessibilityIdentifier("reader-text-options")
-            .accessibilityLabel(String(localized: "Text Options"))
-            .help(String(localized: "Text Options"))
-
-            LibraryStudyLayoutMenu(viewModel: viewModel)
-
-            Button(action: {
-                if let onShowTableOfContents {
-                    onShowTableOfContents()
-                } else {
-                    DispatchQueue.main.async {
-                        showingTOC = true
-                    }
-                }
-            }) {
-                Label("Table of Contents", systemImage: "list.bullet")
-            }
-            .accessibilityLabel(
-                tableOfContentsIsPresented
-                    ? String(localized: "Close Table of Contents")
-                    : String(localized: "Table of Contents")
-            )
-            .accessibilityIdentifier("reader-toc-toggle")
-            .help(String(localized: "Table of Contents"))
-
-            Button(action: {
-                DispatchQueue.main.async {
-                    showingAnnotationsList = true
-                }
-            }) {
-                Label("Annotations", systemImage: "quote.closing")
-            }
-            .accessibilityLabel(String(localized: "Annotations"))
-            .help(String(localized: "Annotations"))
-
-            if let openChavrusa {
-                Button(action: openChavrusa) {
-                    Label(String(localized: "חברותא"), systemImage: "person.2")
-                }
-                .accessibilityIdentifier("reader-chavrusa-button")
-            }
-
-            if !viewModel.otzariaAvailableUnitModes.isEmpty {
-                Divider()
-
-                Menu {
-                    ForEach(viewModel.otzariaAvailableUnitModes) { option in
-                        Button {
-                            viewModel.setOtzariaUnitMode(option.mode)
-                        } label: {
-                            if option.mode == viewModel.otzariaUnitMode {
-                                Label(option.title, systemImage: "checkmark")
-                            } else {
-                                Text(option.title)
-                            }
-                        }
-                        .accessibilityIdentifier("reader-display-unit-\(option.mode.storageValue)")
-                    }
-                } label: {
-                    Label("Display by", systemImage: "text.badge.checkmark")
-                }
-                .accessibilityIdentifier("reader-display-unit-menu")
-            }
-        } label: {
-            Label("More Reader Actions", systemImage: "ellipsis")
-                .labelStyle(.iconOnly)
-        }
-        .accessibilityIdentifier("reader-more-menu")
-        .popover(isPresented: $showingOptions) {
-            ViewOptionsView(readerViewModel: viewModel)
-                .frame(width: 300, height: 500)
-                .presentationCompactAdaptation(.popover)
-        }
-        .onChange(of: showingOptions) { _, newValue in
-            viewModel.isPopoverPresented = newValue || showingNavigation || showingSearch
-        }
-        .onChange(of: showingSearch) { _, newValue in
-            viewModel.isPopoverPresented = newValue || showingNavigation || showingOptions
-        }
-        .sheet(isPresented: $showingSearch) {
-            if let book = viewModel.currentBook {
-                iOSBookSearchView(
-                    book: book,
-                    onSelect: { result, query in
-                        viewModel.didSelectSearch(result: result, query: query)
-                        showingSearch = false
-                    },
-                    viewModel: viewModel.searchViewModel
-                )
-            }
-        }
+        .accessibilityLabel(
+            tableOfContentsIsPresented
+                ? String(localized: "Close Table of Contents")
+                : String(localized: "Table of Contents")
+        )
+        .accessibilityIdentifier("reader-toc-toggle")
+        .help(String(localized: "Table of Contents"))
         .sheet(isPresented: Binding(
             get: { onShowTableOfContents == nil && showingTOC },
             set: { showingTOC = $0 }
@@ -189,7 +92,6 @@ struct iOSReaderBottomToolbarView: View {
                 }
             )
         }
-
     }
 
     private var nextButton: some View {

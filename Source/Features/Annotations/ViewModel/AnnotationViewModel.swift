@@ -114,12 +114,16 @@ class AnnotationViewModel: ViewModelBase {
         if let cached = cachedFilteredNodes {
             return cached
         }
-        return AnnotationTreeBuilder.shared.currentRootNode()?.children ?? []
+        return AnnotationTreeBuilder.shared.withRootNode { $0?.children ?? [] }
     }
 
     /// SwiftUI tree
     var swiftUINodes: [SwiftUIAnnotationNode] {
-        filteredNodes.map { SwiftUIAnnotationNode(from: $0) }
+        if let cached = cachedFilteredNodes {
+            return cached.map { SwiftUIAnnotationNode(from: $0) }
+        }
+        let children = AnnotationTreeBuilder.shared.withRootNode { $0?.children ?? [] }
+        return children.map { SwiftUIAnnotationNode(from: $0) }
     }
 
     private var searchTask: Task<Void, Never>?
@@ -210,15 +214,17 @@ class AnnotationViewModel: ViewModelBase {
     }
 
     func availableTags(for tags: Set<String>) -> [String] {
-        guard let root = AnnotationTreeBuilder.shared.currentRootNode() else {
-            return allTags
+        AnnotationTreeBuilder.shared.withRootNode { root in
+            guard let root else {
+                return allTags
+            }
+            return AnnotationTreeFilter.availableTags(
+                for: tags,
+                in: root.children,
+                allTags: allTags,
+                mode: tagFilterMode
+            )
         }
-        return AnnotationTreeFilter.availableTags(
-            for: tags,
-            in: root.children,
-            allTags: allTags,
-            mode: tagFilterMode
-        )
     }
 
     var onTagsChanged: (@MainActor ([String]) -> Void)?
@@ -261,7 +267,7 @@ class AnnotationViewModel: ViewModelBase {
         }
     }
 
-    private func handleTreeDiff(_ diff: AnnotationTreeDiff?) {
+    func handleTreeDiff(_ diff: AnnotationTreeDiff?) {
         nativeRoutingInputWillChange()
         guard let diff else {
             reloadFromTree()
@@ -277,10 +283,10 @@ class AnnotationViewModel: ViewModelBase {
             return
         }
 
-        // Check if annotation belongs to a missing book
-        if UserDefaults.standard.hideMissingBookAnnotations {
+        // Check if annotation belongs to a missing book (for single-item diffs)
+        if UserDefaults.standard.hideMissingBookAnnotations, diff.bookAdditionDiff == nil, diff.bookDeletionDiff == nil, diff.updatedAnnotations.isEmpty {
             let targetAnn = diff.annotation ?? diff.annotationId.flatMap { AnnotationStore.shared.loadAnnotationById($0) }
-            if let bkId = targetAnn?.bkId, LibraryDataManager.shared.getBook([bkId]).isEmpty {
+            if let bkId = targetAnn?.bkId, LibraryCatalogStore.shared.getBook([bkId]).isEmpty {
                 return
             }
         }
@@ -332,7 +338,8 @@ class AnnotationViewModel: ViewModelBase {
     }
 
     private func reloadFromTree() {
-        guard let coreNodes = AnnotationTreeBuilder.shared.currentRootNode()?.children else { return }
+        let hasRoot = AnnotationTreeBuilder.shared.withRootNode { $0 != nil }
+        guard hasRoot else { return }
 
         let currentAllTags = Set(allTags)
         let validSelected = selectedTags.filter { currentAllTags.contains($0) }
@@ -343,13 +350,18 @@ class AnnotationViewModel: ViewModelBase {
 
         let isFiltered = !selectedTags.isEmpty || !searchText.isEmpty
         if isFiltered {
-            cachedFilteredNodes = AnnotationTreeFilter.filter(
-                nodes: coreNodes,
-                selectedTags: selectedTags,
-                tagFilterMode: tagFilterMode,
-                searchText: searchText,
-                searchScope: searchScope
-            )
+            let coreNodes = AnnotationTreeBuilder.shared.withRootNode { $0?.children }
+            if let coreNodes {
+                cachedFilteredNodes = AnnotationTreeFilter.filter(
+                    nodes: coreNodes,
+                    selectedTags: selectedTags,
+                    tagFilterMode: tagFilterMode,
+                    searchText: searchText,
+                    searchScope: searchScope
+                )
+            } else {
+                cachedFilteredNodes = nil
+            }
         } else {
             cachedFilteredNodes = nil
         }
@@ -359,10 +371,15 @@ class AnnotationViewModel: ViewModelBase {
     }
 
     func deleteAnnotation(id: Int64) {
+        deleteAnnotations(ids: [id])
+    }
+
+    func deleteAnnotations(ids: [Int64]) {
+        guard !ids.isEmpty else { return }
         do {
-            try AnnotationStore.shared.deleteAnnotation(id: id)
+            try AnnotationStore.shared.deleteAnnotations(ids: ids)
         } catch {
-            Logger.annotations.error("Failed to delete annotation: \(error.localizedDescription, privacy: .public)")
+            Logger.annotations.error("Failed to delete annotations: \(error.localizedDescription, privacy: .public)")
         }
     }
 

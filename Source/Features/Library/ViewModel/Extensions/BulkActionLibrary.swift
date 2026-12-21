@@ -28,7 +28,7 @@ extension LibraryViewModel {
         if OtzariaLibraryPolicy.finishBulkDownloadIfEnabled(onFinished: onFinished) {
             return
         }
-        let books = selectedDownloadBooks
+        let books = orderedSelectedDownloadBooks()
         guard !books.isEmpty else { return }
         isBulkDownloading = true
         progressState.mode = .downloading
@@ -160,6 +160,7 @@ extension LibraryViewModel {
     ) async -> Int {
         let integrateTotal = successfulDownloads.count
         var completedIntegrations = 0
+        var integratedBooks: [BooksData] = []
 
         progressState.mode = .integrating
         progressState.message = String(localized: .Library.downloadCompleteBeginIntegrating)
@@ -168,17 +169,26 @@ extension LibraryViewModel {
 
         for book in successfulDownloads {
             guard !Task.isCancelled else { break }
-            if !BookArchiveIntegrator.shared.isBookIntegrated(book) {
+            if !IntegrationCache.shared.isBookIntegrated(book) {
                 do {
-                    try await BookArchiveIntegrator.shared.ensureBookIntegrated(
+                    let didWrite = try await BookMutationEngine.shared.writeBundleBookToArchive(
                         book,
-                        onIntegrating: {},
-                        onProgress: { phase in
-                            await MainActor.run {
-                                progressState.message = "\(phase == .fts ? "FTS" : "Data"): \(book.book)"
+                        callbacks: .init(
+                            onIntegrating: {},
+                            onProgress: { phase in
+                                await MainActor.run {
+                                    progressState.message = "\(phase == .fts ? "FTS" : "Data"): \(book.book)"
+                                }
                             }
-                        }
+                        )
                     )
+                    if didWrite {
+                        integratedBooks.append(book)
+                        if integratedBooks.count >= 10 {
+                            await BookMutationEngine.shared.finalizeBatchBundleIntegrations(integratedBooks)
+                            integratedBooks.removeAll(keepingCapacity: true)
+                        }
+                    }
                 } catch {
                     downloadResults[book.id] = .failure(error)
                 }
@@ -187,6 +197,8 @@ extension LibraryViewModel {
             progressState.detail = "\(completedIntegrations) / \(integrateTotal)"
             progressState.progress = integrateTotal > 0 ? Double(completedIntegrations) / Double(integrateTotal) : 0
         }
+
+        await BookMutationEngine.shared.finalizeBatchBundleIntegrations(integratedBooks)
         return completedIntegrations
     }
 

@@ -52,6 +52,19 @@ class ReaderViewModel: ViewModelBase {
     var totalParts: Int = 0
     var minPageInPart: Int = 0
     var maxPageInPart: Int = 0
+    @ObservationIgnored
+    var navigationLimitsTask: Task<Void, Never>?
+    @ObservationIgnored
+    var lastNavigationLimitsKey: NavigationLimitsKey?
+
+    /// Numeric book IDs are only unique inside one backend generation.
+    struct NavigationLimitsKey: Equatable {
+        let bookId: Int
+        let part: Int
+        let backend: BackendID
+        let backendGeneration: UInt64
+        let usesOtzariaAdapter: Bool
+    }
 
     // MARK: - Backend Navigation & Multi-Backend State
 
@@ -256,12 +269,20 @@ class ReaderViewModel: ViewModelBase {
     var windowTitle: String = ""
     var windowSubtitle: String = ""
 
+    enum ReaderPresentationResetKind {
+        case clearUI
+        case fullReset
+    }
+
+    /// Called when content changes — UI should update text view
     var onContentChanged: ((BookContent) -> Void)?
     var onNeedScrollToTop: (() -> Void)?
     var onError: ((Error) -> Void)?
     var onWindowTitleChanged: ((String, String) -> Void)?
     var onPayloadChanged: ((ContentRenderPayload) -> Void)?
     var onNavigationLimitsChanged: (() -> Void)?
+    /// Called when lifecycle mutation requires clearing or resetting macOS reader UI
+    var onPresentationReset: ((ReaderPresentationResetKind) -> Void)?
     #endif
 
     // MARK: - iOS-Only State
@@ -281,9 +302,26 @@ class ReaderViewModel: ViewModelBase {
         }
     }
 
-    var searchViewModel = SearchViewModel()
+    var searchViewModel = SearchViewModel(tracksCatalogHierarchy: false)
     var bookAnnotationsViewModel = BookAnnotationsViewModel()
-    var readerState: ReaderState = .init()
+    @ObservationIgnored
+    private var readerStateStorage: ReaderState = .init()
+    /// Saved fields stay observable: study layout, qualified locator, selection
+    /// and workspace checkpoints all depend on their publication.
+    var readerState: ReaderState {
+        get {
+            access(keyPath: \.readerState)
+            return readerStateStorage
+        }
+        set {
+            withMutation(keyPath: \.readerState) { readerStateStorage = newValue }
+        }
+    }
+    /// Continuous scrolling keeps the saved position current without
+    /// invalidating every reader view on each scroll callback.
+    func recordLiveScrollPosition(_ position: CGPoint) {
+        readerStateStorage.scrollPosition = position
+    }
     @ObservationIgnored
     var needsScrollRestore: Bool = false
     @ObservationIgnored
@@ -297,7 +335,13 @@ class ReaderViewModel: ViewModelBase {
     /// locator alone cannot attest rendered text or a visible focused segment.
     @ObservationIgnored
     var isNativeReaderTextVisible: (@MainActor (String, NSRange?) -> Bool)?
-    var isPopoverPresented: Bool = false
+    var isShowingNavigationPopover: Bool = false
+    var isShowingOptionsPopover: Bool = false
+    /// The original in-book search sheet blocks native routing like the popovers.
+    var isShowingSearchSheet: Bool = false
+    var isPopoverPresented: Bool {
+        isShowingNavigationPopover || isShowingOptionsPopover || isShowingSearchSheet
+    }
     #endif
 
     // MARK: - Computed Properties
@@ -395,14 +439,21 @@ class ReaderViewModel: ViewModelBase {
         setupNotificationObservers()
     }
 
-    // MARK: - Override
+    // MARK: - Book ID Migration
 
-    override func migrateBookId(from oldId: Int, to newId: Int) {
+    func migrateBookId(from oldId: Int, to newId: Int) {
         guard currentBook?.backendLocator == nil else { return }
         guard let current = currentBook, current.id == oldId else { return }
-        guard let newBookData = LibraryDataManager.shared.booksById[newId] else { return }
+        guard let newBookData = LibraryCatalogStore.shared.booksById[newId] else { return }
 
+        resetNavigationLimits()
         currentBook = newBookData
+        #if os(iOS)
+        bookAnnotationsViewModel.bookId = newId
+        Task { [weak self] in
+            await self?.bookAnnotationsViewModel.loadBookAnnotations(bookId: newId)
+        }
+        #endif
         BookPageCache.shared.remove(bookId: oldId)
         BookPageCache.shared.remove(bookId: newId)
         BookConnection.invalidateTOC(for: oldId)
@@ -411,7 +462,7 @@ class ReaderViewModel: ViewModelBase {
         BookConnection.totalPartsCache.removeObject(forKey: NSString(string: String(newId)))
 
         do {
-            try bookConnection.connect(archive: newBookData.archive)
+            try bookConnection.connect(archive: newBookData.archive, force: true)
         } catch {
             Logger.reader.error("Failed to reconnect after migrateBookId: \(error.localizedDescription, privacy: .public)")
         }
@@ -471,9 +522,6 @@ class ReaderViewModel: ViewModelBase {
         updateWindowTitle(
             book: currentBook, page: currentPage, part: currentPart
         )
-        guard isCurrent?() ?? true else { return }
-        onNavigationLimitsChanged?()
-        guard isCurrent?() ?? true else { return }
         #endif
 
         #if os(iOS)

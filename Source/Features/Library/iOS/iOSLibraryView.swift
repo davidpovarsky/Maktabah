@@ -30,8 +30,14 @@ struct iOSLibraryView: View {
             }
             .sheet(isPresented: $viewModel.showingImportSheet) {
                 NavigationStack {
-                    OfflineImportFormView { url, metadata, authorRow in
-                        await viewModel.importOfflineBook(from: url, metadata: metadata, authorRow: authorRow)
+                    OfflineImportFormView { result in
+                        switch result {
+                        case .success:
+                            viewModel.showImportSuccessAlert = true
+                            viewModel.showingImportSheet = false
+                        case let .failure(error):
+                            viewModel.importErrorMessage = error.localizedDescription
+                        }
                     }
                 }
             }
@@ -57,7 +63,7 @@ struct iOSLibraryView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text(.Library.deleteDownloadedMultipleConfirmation(viewModel.selectedDeleteCount))
+                Text(LibraryViewModel.deleteConfirmationMessage(for: viewModel.selectedDeleteBooks))
             }
             .alert(.Library.deleteDownload, isPresented: singleDeleteBinding) {
                 Button("Delete", role: .destructive) {
@@ -70,7 +76,9 @@ struct iOSLibraryView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text(.Library.deleteDownloadedSingleConfirmation(viewModel.singleBookToDelete?.book ?? ""))
+                if let book = viewModel.singleBookToDelete {
+                    Text(LibraryViewModel.deleteConfirmationMessage(for: [book]))
+                }
             }
     }
 
@@ -99,7 +107,7 @@ struct iOSLibraryView: View {
             nativeQuery: nativeSession?.libraryQueryBinding
         )
         .themeTint()
-        .ignoresSafeArea(edges: [.vertical])
+        .ignoresSafeArea()
         .accessibilityIdentifier("library-contents-list")
         .background { MaktabahNativeLibraryComponentMarker(anchor: .contents, model: viewModel) }
         .overlay {

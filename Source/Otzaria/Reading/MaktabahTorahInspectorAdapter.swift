@@ -1288,7 +1288,7 @@ final class MaktabahTorahInspectorSession {
         switch BackendID(rawValue: providerID) {
         case .sefaria, .sefariaEmbedded:
             let backend: BackendID = (providerID == BackendID.sefariaEmbedded.rawValue) ? .sefariaEmbedded : .sefaria
-            let knownTitles = LibraryDataManager.shared.booksById.values.map(\.book)
+            let knownTitles = LibraryCatalogStore.shared.booksById.values.map(\.book)
             let workKey: String
             if let resolved = SefariaRef.workKey(from: reference, knownTitles: knownTitles) {
                 workKey = resolved

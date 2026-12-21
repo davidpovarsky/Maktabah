@@ -295,6 +295,11 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             for name in migration.filenames {
                 let from = source.appendingPathComponent(name), to = destination.appendingPathComponent(name)
                 let sourceExists = manager.fileExists(atPath: from.path), moved = manager.fileExists(atPath: to.path)
+                // Interrupted after an atomic install but before the source was removed.
+                if sourceExists, moved, manager.contentsEqual(atPath: from.path, andPath: to.path) {
+                    try manager.removeItem(at: from)
+                    continue
+                }
                 guard sourceExists != moved else { throw MaktabahUserDataStorageError.conflict }
                 if sourceExists { try MaktabahUserDataAtomicFile.rename(from, to: to) }
             }

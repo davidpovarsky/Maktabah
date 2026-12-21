@@ -5,6 +5,7 @@
 
 import Combine
 import Foundation
+import Synchronization
 
 final class AnnotationTreeBuilder: @unchecked Sendable {
     static let shared = AnnotationTreeBuilder()
@@ -16,6 +17,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     // MARK: - State & Queues
 
     private let treeQueue = DispatchQueue(label: "com.maktab.annotationTreeBuilder.queue", qos: .userInitiated)
+    private let treeQueueKey = DispatchSpecificKey<Void>()
     private var rootNode: AnnotationNode?
 
     private var groupingMode: AnnotationGroupingMode = UserDefaults.standard.selectedAnnGroupingMode
@@ -26,8 +28,13 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
 
     private var cancellables = Set<AnyCancellable>()
     private var hideMissingObservation: NSKeyValueObservation?
+    private let lifecycleSubscription = Mutex<LifecycleSubscription?>(nil)
+    private var rebuildWorkItem: DispatchWorkItem?
+    private var annotatedBookIds: Set<Int> = []
 
     private init() {
+        treeQueue.setSpecific(key: treeQueueKey, value: ())
+
         AnnotationStore.shared.events
             .sink { [weak self] event in
                 self?.handle(event: event)
@@ -36,6 +43,23 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
 
         hideMissingObservation = UserDefaults.standard.observe(\.hideMissingBookAnnotations, options: [.new]) { [weak self] _, _ in
             self?.buildAnnotationTree()
+        }
+
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                let sub = BookLifecycleBus.shared.subscribe(phase: .domainState) { [weak self] event in
+                    self?.handleBookLifecycleEvent(event)
+                }
+                lifecycleSubscription.withLock { $0 = sub }
+            }
+        } else {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let sub = BookLifecycleBus.shared.subscribe(phase: .domainState) { [weak self] event in
+                    self?.handleBookLifecycleEvent(event)
+                }
+                lifecycleSubscription.withLock { $0 = sub }
+            }
         }
 
         buildAnnotationTree()
@@ -48,14 +72,68 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     // MARK: - Public API
 
     func currentRootNode() -> AnnotationNode? {
-        treeQueue.sync { rootNode }
+        withRootNode { $0 }
+    }
+
+    func withRootNode<T>(_ body: (AnnotationNode?) -> T) -> T {
+        if DispatchQueue.getSpecific(key: treeQueueKey) != nil {
+            return body(rootNode)
+        }
+        return treeQueue.sync { body(rootNode) }
     }
 
     func buildAnnotationTree() {
         treeQueue.async { [weak self] in
             guard let self else { return }
+            rebuildWorkItem?.cancel()
+            rebuildWorkItem = nil
             rebuildTree()
             diffPublisher.send(nil)
+        }
+    }
+
+    private func scheduleBuildAnnotationTreeLocked() {
+        rebuildWorkItem?.cancel()
+        let item = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            rebuildTree()
+            diffPublisher.send(nil)
+        }
+        rebuildWorkItem = item
+        treeQueue.asyncAfter(deadline: .now() + 0.25, execute: item)
+    }
+
+    private func handleBookLifecycleEvent(_ event: BookLifecycleEvent) {
+        switch event {
+        case let .integrated(_, _, insertedByCategory):
+            guard !insertedByCategory.isEmpty else { return }
+            treeQueue.async { [weak self] in
+                self?.scheduleBuildAnnotationTreeLocked()
+            }
+
+        case let .updated(bookIds, _, _):
+            treeQueue.async { [weak self] in
+                guard let self, rootNode == nil || !annotatedBookIds.isDisjoint(with: bookIds) else { return }
+                scheduleBuildAnnotationTreeLocked()
+            }
+
+        case let .deleted(_, _, removedFromCatalog):
+            guard !removedFromCatalog.isEmpty else { return }
+            treeQueue.async { [weak self] in
+                guard let self, rootNode == nil || !annotatedBookIds.isDisjoint(with: removedFromCatalog) else { return }
+                scheduleBuildAnnotationTreeLocked()
+            }
+
+        case let .idChanged(oldId, newId, _, _):
+            treeQueue.async { [weak self] in
+                guard let self, rootNode == nil || annotatedBookIds.contains(oldId) || annotatedBookIds.contains(newId) else { return }
+                scheduleBuildAnnotationTreeLocked()
+            }
+
+        case .libraryFolderChanged, .bundledDataCleaned:
+            treeQueue.async { [weak self] in
+                self?.scheduleBuildAnnotationTreeLocked()
+            }
         }
     }
 
@@ -84,6 +162,23 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         }
     }
 
+    func setSortOptionForTesting(_ option: AnnotationSortOption) {
+        if DispatchQueue.getSpecific(key: treeQueueKey) != nil {
+            sortOption = option
+        } else {
+            treeQueue.sync {
+                sortOption = option
+            }
+        }
+    }
+
+    func currentSortOptionForTesting() -> AnnotationSortOption {
+        if DispatchQueue.getSpecific(key: treeQueueKey) != nil {
+            return sortOption
+        }
+        return treeQueue.sync { sortOption }
+    }
+
     // MARK: - Event Handling
 
     private func handle(event: AnnotationEvent) {
@@ -92,10 +187,14 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             switch event {
             case let .added(annotation):
                 handleAdd(annotation)
+            case let .batchAdded(annotations):
+                handleBatchAdd(annotations)
             case let .updated(annotation):
                 handleUpdate(annotation)
             case let .deleted(id, annotation):
                 handleDelete(id: id, annotation: annotation)
+            case let .batchDeleted(ids, annotations):
+                handleBatchDelete(ids: ids, annotations: annotations)
             case let .batchUpdated(annotations):
                 handleBatchUpdate(annotations)
             case .treeInvalidated, .localEditorCommitted:
@@ -115,7 +214,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         }
 
         if UserDefaults.standard.hideMissingBookAnnotations,
-           LibraryDataManager.shared.getBook([annotation.bkId]).isEmpty
+           LibraryCatalogStore.shared.getBook([annotation.bkId]).isEmpty
         {
             return
         }
@@ -198,7 +297,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         }
 
         if UserDefaults.standard.hideMissingBookAnnotations,
-           LibraryDataManager.shared.getBook([annotation.bkId]).isEmpty
+           LibraryCatalogStore.shared.getBook([annotation.bkId]).isEmpty
         {
             return
         }
@@ -230,71 +329,139 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     }
 
     private func handleDelete(id: Int64, annotation: Annotation?) {
+        let annotations = annotation != nil ? [annotation!] : []
+        handleBatchDelete(ids: [id], annotations: annotations)
+    }
+
+    private func handleBatchDelete(ids: [Int64], annotations: [Annotation]) {
         guard let root = rootNode else {
             rebuildTree()
             diffPublisher.send(nil)
             return
         }
 
-        if UserDefaults.standard.hideMissingBookAnnotations,
-           let bkId = annotation?.bkId,
-           LibraryDataManager.shared.getBook([bkId]).isEmpty
-        {
-            return
+        var effectiveIds = ids
+        var effectiveAnnotations = annotations
+        if UserDefaults.standard.hideMissingBookAnnotations, !annotations.isEmpty {
+            let uniqueBkIds = Array(Set(annotations.map(\.bkId)))
+            let existingBkIds = Set(LibraryCatalogStore.shared.getBook(uniqueBkIds).map(\.id))
+            effectiveAnnotations = annotations.filter { existingBkIds.contains($0.bkId) }
+            let validIds = Set(effectiveAnnotations.compactMap(\.id))
+            effectiveIds = ids.filter { validIds.contains($0) }
         }
+        guard !effectiveIds.isEmpty else { return }
 
         switch groupingMode {
         case .book:
-            let diff = deleteAnnotationFromBookTree(id: id, annotation: annotation, root: root)
-            diffPublisher.send(diff)
-        case .tag, .timeline:
-            let tagDiff = removeAnnotationFromTagTree(id: id, root: root)
+            let bookDiff = deleteAnnotationsFromBookTree(ids: effectiveIds, root: root)
             let diff = AnnotationTreeDiff(
                 changeType: .deleted,
-                annotation: annotation,
-                annotationId: id,
+                annotation: effectiveAnnotations.first,
+                annotationId: effectiveIds.count == 1 ? effectiveIds.first : nil,
+                bookDeletionDiff: bookDiff
+            )
+            diffPublisher.send(diff)
+        case .tag, .timeline:
+            let tagDiff = removeAnnotationsFromTagTree(ids: effectiveIds, root: root)
+            let diff = AnnotationTreeDiff(
+                changeType: .deleted,
+                annotation: effectiveAnnotations.first,
+                annotationId: effectiveIds.count == 1 ? effectiveIds.first : nil,
                 tagDiff: tagDiff
             )
             diffPublisher.send(diff)
         }
     }
 
-    private func deleteAnnotationFromBookTree(id: Int64, annotation: Annotation?, root: AnnotationNode) -> AnnotationTreeDiff {
-        for bookNode in root.children {
-            guard let index = bookNode.children.firstIndex(where: { $0.annotation?.id == id }) else { continue }
-            bookNode.children.remove(at: index)
+    func deleteAnnotationsFromBookTree(ids: [Int64], root: AnnotationNode) -> BookDeletionDiff {
+        let idSet = Set(ids)
+        var removedChildren: [BookDeletionDiff.RemovedChild] = []
+        var removedParents: [BookDeletionDiff.RemovedParent] = []
+        var affectedNonEmptyBooks: [AnnotationNode] = []
 
-            var oldParentIdx: Int?
-            var newParentIdx: Int?
-
-            if bookNode.children.isEmpty {
-                if let bookIndex = root.children.firstIndex(where: { $0 === bookNode }) {
-                    root.children.remove(at: bookIndex)
-                }
-            } else if sortOption.field == .createdAt {
-                if let oldIdx = root.children.firstIndex(where: { $0 === bookNode }) {
-                    oldParentIdx = oldIdx
-                    root.children.remove(at: oldIdx)
-                }
-                let newIdx = root.children.insertionIndex(for: bookNode, using: compareNodes)
-                root.children.insert(bookNode, at: newIdx)
-                newParentIdx = newIdx
+        // Phase 1: Remove children from each bookNode and record original root indices for empty parents
+        for (rootIdx, bookNode) in root.children.enumerated() {
+            var indicesToRemove: [(node: AnnotationNode, index: Int)] = []
+            for (idx, child) in bookNode.children.enumerated() where child.annotation?.id.map(idSet.contains) == true {
+                indicesToRemove.append((node: child, index: idx))
             }
 
-            return AnnotationTreeDiff(
-                changeType: .deleted,
-                annotation: annotation,
-                annotationId: id,
-                oldParentIndex: oldParentIdx,
-                newParentIndex: newParentIdx
+            guard !indicesToRemove.isEmpty else { continue }
+
+            for item in indicesToRemove {
+                removedChildren.append(.init(
+                    annotationNode: item.node,
+                    parentNode: bookNode,
+                    oldChildIndex: item.index
+                ))
+            }
+
+            for item in indicesToRemove.reversed() {
+                bookNode.children.remove(at: item.index)
+            }
+
+            if bookNode.children.isEmpty {
+                removedParents.append(.init(parentNode: bookNode, oldRootIndex: rootIdx))
+            } else {
+                affectedNonEmptyBooks.append(bookNode)
+            }
+        }
+
+        // Phase 2: Remove empty parents from root.children in descending order of oldRootIndex
+        let sortedParents = removedParents.sorted { $0.oldRootIndex > $1.oldRootIndex }
+        for parentEntry in sortedParents {
+            root.children.remove(at: parentEntry.oldRootIndex)
+        }
+
+        // Phase 3: Re-sort affected non-empty books if sorted by createdAt (matching NSOutlineView execution order)
+        let movedParents = updateMovedParentsForDeletions(root: root, affectedBooks: affectedNonEmptyBooks)
+
+        return BookDeletionDiff(
+            removedChildren: removedChildren,
+            removedParents: removedParents,
+            movedParents: movedParents
+        )
+    }
+
+    private func updateMovedParentsForDeletions(
+        root: AnnotationNode,
+        affectedBooks: [AnnotationNode]
+    ) -> [BookDeletionDiff.MovedParent] {
+        guard sortOption.field == .createdAt else { return [] }
+        var moved: [BookDeletionDiff.MovedParent] = []
+        for bookNode in affectedBooks {
+            guard let oldIdx = root.children.firstIndex(where: { $0 === bookNode }) else { continue }
+            root.children.remove(at: oldIdx)
+            let newIdx = root.children.insertionIndex(for: bookNode, using: compareNodes)
+            root.children.insert(bookNode, at: newIdx)
+            if oldIdx != newIdx {
+                moved.append(.init(parentNode: bookNode, oldIndex: oldIdx, newIndex: newIdx))
+            }
+        }
+        return moved
+    }
+
+    func removeAnnotationsFromTagTree(ids: [Int64], root: AnnotationNode) -> TagUpdateDiff {
+        let idSet = Set(ids)
+        var diffEntries: [TagUpdateDiff.RemovedEntry] = []
+
+        for (rootIdx, tagNode) in root.children.enumerated() {
+            let matches = tagNode.children.indices.compactMap { idx -> (node: AnnotationNode, index: Int)? in
+                let child = tagNode.children[idx]
+                guard let childId = child.annotation?.id, idSet.contains(childId) else { return nil }
+                return (child, idx)
+            }
+
+            diffEntries += pruneTagChildrenAndRecord(
+                from: tagNode,
+                rootIndex: rootIdx,
+                indicesToRemove: matches
             )
         }
 
-        return AnnotationTreeDiff(
-            changeType: .deleted,
-            annotation: annotation,
-            annotationId: id
-        )
+        root.children.removeAll { $0.children.isEmpty && $0.kind != .root }
+
+        return TagUpdateDiff(removed: diffEntries, added: [], updated: [])
     }
 
     private func handleBatchUpdate(_ annotations: [Annotation]) {
@@ -307,7 +474,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         var effectiveAnnotations = annotations
         if UserDefaults.standard.hideMissingBookAnnotations {
             let uniqueBkIds = Array(Set(effectiveAnnotations.map(\.bkId)))
-            let existingBkIds = Set(LibraryDataManager.shared.getBook(uniqueBkIds).map(\.id))
+            let existingBkIds = Set(LibraryCatalogStore.shared.getBook(uniqueBkIds).map(\.id))
             effectiveAnnotations = effectiveAnnotations.filter { existingBkIds.contains($0.bkId) }
         }
         guard !effectiveAnnotations.isEmpty else { return }
@@ -322,7 +489,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             let diff = AnnotationTreeDiff(
                 changeType: .updated,
                 annotation: effectiveAnnotations.first,
-                annotationId: repId
+                annotationId: repId,
+                updatedAnnotations: effectiveAnnotations
             )
             diffPublisher.send(diff)
         case .tag:
@@ -332,10 +500,146 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 changeType: .updated,
                 annotation: effectiveAnnotations.first,
                 annotationId: repId,
+                tagDiff: tagDiff,
+                updatedAnnotations: effectiveAnnotations
+            )
+            diffPublisher.send(diff)
+        }
+    }
+
+    private func handleBatchAdd(_ annotations: [Annotation]) {
+        guard let root = rootNode else {
+            rebuildTree()
+            diffPublisher.send(nil)
+            return
+        }
+
+        let effectiveAnnotations = filterNewAnnotations(annotations, in: root)
+        guard !effectiveAnnotations.isEmpty else { return }
+
+        let repId: Int64? = effectiveAnnotations.count == 1 ? effectiveAnnotations.first?.id : nil
+
+        switch groupingMode {
+        case .book:
+            let bookDiff = addAnnotationsToBookTree(effectiveAnnotations, root: root)
+            let diff = AnnotationTreeDiff(
+                changeType: .added,
+                annotation: effectiveAnnotations.first,
+                annotationId: repId,
+                bookAdditionDiff: bookDiff
+            )
+            diffPublisher.send(diff)
+
+        case .tag:
+            let addedEntries = processBatchTagAdditions(root: root, annotations: effectiveAnnotations)
+            let tagDiff = TagUpdateDiff(removed: [], added: addedEntries, updated: [])
+            let diff = AnnotationTreeDiff(
+                changeType: .added,
+                annotation: effectiveAnnotations.first,
+                annotationId: repId,
+                tagDiff: tagDiff
+            )
+            diffPublisher.send(diff)
+
+        case .timeline:
+            let allAddedEntries = effectiveAnnotations.flatMap { addAnnotationToTimelineTree($0, root: root).added }
+            let tagDiff = TagUpdateDiff(removed: [], added: allAddedEntries, updated: [])
+            let diff = AnnotationTreeDiff(
+                changeType: .added,
+                annotation: effectiveAnnotations.first,
+                annotationId: repId,
                 tagDiff: tagDiff
             )
             diffPublisher.send(diff)
         }
+    }
+
+    private func filterNewAnnotations(_ annotations: [Annotation], in root: AnnotationNode) -> [Annotation] {
+        var effective = annotations
+        if UserDefaults.standard.hideMissingBookAnnotations {
+            let uniqueBkIds = Array(Set(effective.map(\.bkId)))
+            let existingBkIds = Set(LibraryCatalogStore.shared.getBook(uniqueBkIds).map(\.id))
+            effective = effective.filter { existingBkIds.contains($0.bkId) }
+        }
+
+        let existingIds = Set(root.children.flatMap { parent in
+            parent.children.compactMap { $0.annotation?.id }
+        })
+        return effective.filter { ann in
+            guard let id = ann.id else { return false }
+            return !existingIds.contains(id)
+        }
+    }
+
+    func addAnnotationsToBookTree(_ annotations: [Annotation], root: AnnotationNode) -> BookAdditionDiff {
+        let initialParents = root.children
+        let initialParentSet = Set(initialParents.map { ObjectIdentifier($0) })
+        let initialParentIndices = Dictionary(uniqueKeysWithValues: initialParents.enumerated().map { (ObjectIdentifier($0.element), $0.offset) })
+
+        var affectedExistingParents = Set<AnnotationNode>()
+
+        for annotation in annotations {
+            let bookNode = findOrCreateBookNode(for: annotation.bkId, in: root)
+            if initialParentSet.contains(ObjectIdentifier(bookNode)) {
+                affectedExistingParents.insert(bookNode)
+            }
+
+            let bTitle = bookNode.title
+            let annotationNode = AnnotationNode(
+                title: displayTitle(for: annotation),
+                kind: .annotation,
+                annotation: annotation,
+                bookTitle: bTitle,
+                normalizedBookTitle: bTitle.normalizeArabic(false)
+            )
+            let insertIdx = bookNode.children.insertionIndex(for: annotationNode, using: compareNodes)
+            bookNode.children.insert(annotationNode, at: insertIdx)
+        }
+
+        let movedParents = calculateMovedParents(
+            root: root,
+            initialParentSet: initialParentSet,
+            initialParentIndices: initialParentIndices
+        )
+
+        var addedParents: [BookAdditionDiff.AddedParent] = []
+        for (idx, node) in root.children.enumerated() where !initialParentSet.contains(ObjectIdentifier(node)) {
+            addedParents.append(.init(parentNode: node, newRootIndex: idx))
+        }
+
+        let addedAnnIds = Set(annotations.compactMap(\.id))
+        var addedChildren: [BookAdditionDiff.AddedChild] = []
+        for parent in affectedExistingParents {
+            for (childIdx, child) in parent.children.enumerated() where child.annotation?.id.map(addedAnnIds.contains) == true {
+                addedChildren.append(.init(annotationNode: child, parentNode: parent, newChildIndex: childIdx))
+            }
+        }
+
+        return BookAdditionDiff(
+            addedChildren: addedChildren,
+            addedParents: addedParents,
+            movedParents: movedParents
+        )
+    }
+
+    private func calculateMovedParents(
+        root: AnnotationNode,
+        initialParentSet: Set<ObjectIdentifier>,
+        initialParentIndices: [ObjectIdentifier: Int]
+    ) -> [BookDeletionDiff.MovedParent] {
+        guard sortOption.field == .createdAt else { return [] }
+        var existingParents = root.children.filter { initialParentSet.contains(ObjectIdentifier($0)) }
+        var cache = [ObjectIdentifier: Int64]()
+        existingParents.sort { compareNodes($0, $1, cache: &cache) }
+
+        var moved: [BookDeletionDiff.MovedParent] = []
+        for (newIdx, node) in existingParents.enumerated() where initialParentIndices[ObjectIdentifier(node)] != newIdx {
+            if let oldIdx = initialParentIndices[ObjectIdentifier(node)] {
+                moved.append(.init(parentNode: node, oldIndex: oldIdx, newIndex: newIdx))
+            }
+        }
+        root.children.sort { compareNodes($0, $1, cache: &cache) }
+        return moved
     }
 
     // MARK: - Tree Rebuilding
@@ -343,16 +647,17 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     private func rebuildTree() {
         let root = AnnotationNode(title: "All Annotations", kind: .root)
         var anns = AnnotationStore.shared.loadAnnotations()
+        annotatedBookIds = Set(anns.map(\.bkId))
 
         if UserDefaults.standard.hideMissingBookAnnotations {
             let uniqueBkIds = Array(Set(anns.map(\.bkId)))
-            let existingBkIds = Set(LibraryDataManager.shared.getBook(uniqueBkIds).map(\.id))
+            let existingBkIds = Set(LibraryCatalogStore.shared.getBook(uniqueBkIds).map(\.id))
             anns = anns.filter { existingBkIds.contains($0.bkId) }
         }
 
         var bookTitles: [Int: String] = [:]
         let uniqueBkIds = Array(Set(anns.map(\.bkId)))
-        for book in LibraryDataManager.shared.getBook(uniqueBkIds) {
+        for book in LibraryCatalogStore.shared.getBook(uniqueBkIds) {
             bookTitles[book.id] = book.book
         }
 
@@ -521,6 +826,9 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     }
 
     private func compareGroupNodes(_ lhs: AnnotationNode, _ rhs: AnnotationNode, cache: inout [ObjectIdentifier: Int64]) -> Bool {
+        if lhs.kind == .untagged { return false }
+        if rhs.kind == .untagged { return true }
+
         if lhs.kind == .dateBucket, rhs.kind == .dateBucket {
             let leftTime = maxCreatedAt(for: lhs, cache: &cache)
             let rightTime = maxCreatedAt(for: rhs, cache: &cache)
@@ -537,13 +845,16 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 return sortOption.isAscending ? orderedAscending : !orderedAscending
             }
         }
-        return lhs.title.localizedCaseInsensitiveCompare(rhs.title) == .orderedAscending
+        let titleOrder = lhs.title.localizedCaseInsensitiveCompare(rhs.title)
+        return sortOption.isAscending
+            ? (titleOrder == .orderedAscending)
+            : (titleOrder == .orderedDescending)
     }
 
     // MARK: - Book Mode Helpers
 
     private func resolveBookTitle(for bkId: Int) -> String? {
-        LibraryDataManager.shared.getBook([bkId]).first?.book
+        LibraryCatalogStore.shared.getBook([bkId]).first?.book
     }
 
     private func findOrCreateBookNode(for bkId: Int, in root: AnnotationNode) -> AnnotationNode {
@@ -558,8 +869,15 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             return existing
         }
 
-        guard let book = LibraryDataManager.shared.getBook([bkId]).first else {
-            let fallbackNode = AnnotationNode(title: "Unknown Book", kind: .book, bookId: bkId)
+        guard let book = LibraryCatalogStore.shared.getBook([bkId]).first else {
+            let fallbackTitle = "Unknown Book (\(bkId))"
+            let fallbackNode = AnnotationNode(
+                title: fallbackTitle,
+                kind: .book,
+                bookId: bkId,
+                bookTitle: fallbackTitle,
+                normalizedBookTitle: fallbackTitle.normalizeArabic(false)
+            )
             let idx = root.children.insertionIndex(for: fallbackNode, using: compareNodes)
             root.children.insert(fallbackNode, at: idx)
             return fallbackNode
@@ -570,7 +888,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             kind: .book,
             bookId: bkId,
             bookTitle: book.book,
-            normalizedBookTitle: book.normalizedBook
+            normalizedBookTitle: book.book.normalizeArabic(false)
         )
         let idx = root.children.insertionIndex(for: bookNode, using: compareNodes)
         root.children.insert(bookNode, at: idx)
@@ -592,38 +910,12 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     // MARK: - Tag Mode Operations
 
     private func addAnnotationToTagTree(_ annotation: Annotation, root: AnnotationNode) -> TagUpdateDiff {
-        let tags = AnnotationRepository.shared.sanitizeTagNames(annotation.tags)
-        let title = displayTitle(for: annotation)
-        var addedEntries: [TagUpdateDiff.AddedEntry] = []
-
-        if tags.isEmpty {
-            addedEntries.append(insertAnnotationIntoUntagged(annotation, title: title, root: root))
-        } else {
-            for tag in tags {
-                addedEntries.append(insertAnnotation(annotation, title: title, intoTag: tag, root: root))
-            }
-        }
-
+        let addedEntries = processBatchTagAdditions(root: root, annotations: [annotation])
         return TagUpdateDiff(removed: [], added: addedEntries, updated: [])
     }
 
     private func updateAnnotationInTagTree(_ annotation: Annotation, root: AnnotationNode) -> TagUpdateDiff {
-        guard annotation.id != nil else {
-            return TagUpdateDiff(removed: [], added: [], updated: [])
-        }
-
-        return performBatchTagTreeUpdate([annotation], root: root)
-    }
-
-    private func removeAnnotationFromTagTree(id: Int64, root: AnnotationNode) -> TagUpdateDiff {
-        var removedEntries: [TagUpdateDiff.RemovedEntry] = []
-        for tagNode in root.children.reversed() {
-            if let entry = removeAnnotationFromTagNode(id: id, tagNode: tagNode, root: root) {
-                removedEntries.append(entry)
-            }
-        }
-
-        return TagUpdateDiff(removed: removedEntries, added: [], updated: [])
+        performBatchTagTreeUpdate([annotation], root: root)
     }
 
     private func performBatchTagTreeUpdate(_ annotations: [Annotation], root: AnnotationNode) -> TagUpdateDiff {
@@ -637,31 +929,6 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         let addedEntries = processBatchTagAdditions(root: root, annotations: annotations)
 
         return TagUpdateDiff(removed: removedEntries, added: addedEntries, updated: updatedNodes)
-    }
-
-    private func removeAnnotationFromTagNode(
-        id: Int64,
-        tagNode: AnnotationNode,
-        root: AnnotationNode
-    ) -> TagUpdateDiff.RemovedEntry? {
-        guard let annIdx = tagNode.children.firstIndex(where: { $0.annotation?.id == id }) else {
-            return nil
-        }
-        let annNode = tagNode.children[annIdx]
-        let becomesEmpty = tagNode.children.count == 1
-        let oldIndex = becomesEmpty ? (root.children.firstIndex(where: { $0 === tagNode }) ?? -1) : annIdx
-
-        tagNode.children.remove(at: annIdx)
-        if becomesEmpty {
-            root.children.removeAll { $0 === tagNode }
-        }
-
-        return .init(
-            annotationNode: annNode,
-            tagNode: tagNode,
-            tagNodeBecomesEmpty: becomesEmpty,
-            oldIndex: oldIndex
-        )
     }
 
     private func insertAnnotationIntoContainer(
@@ -678,35 +945,9 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             bookTitle: bTitle,
             normalizedBookTitle: bTitle?.normalizeArabic(false)
         )
-        if isContainerNew {
-            container.children.append(newNode)
-        } else {
-            let idx = container.children.insertionIndex(for: newNode, using: compareNodes)
-            container.children.insert(newNode, at: idx)
-        }
+        let idx = container.children.insertionIndex(for: newNode, using: compareNodes)
+        container.children.insert(newNode, at: idx)
         return .init(annotationNode: newNode, tagNode: container, tagNodeIsNew: isContainerNew)
-    }
-
-    private func getOrCreateContainerNode(tag: String?, in root: AnnotationNode) -> (container: AnnotationNode, isNew: Bool) {
-        if let tag {
-            if let tagNode = root.children.first(where: { $0.kind == .tag && $0.title == tag }) {
-                return (tagNode, false)
-            }
-            let tagNode = AnnotationNode(title: tag, kind: .tag)
-            let insertIdx = root.children.firstIndex(where: { node in
-                guard node.kind == .tag else { return node.kind == .untagged }
-                return tag.localizedCaseInsensitiveCompare(node.title) == .orderedAscending
-            }) ?? (root.children.firstIndex(where: { $0.kind == .untagged }) ?? root.children.endIndex)
-            root.children.insert(tagNode, at: insertIdx)
-            return (tagNode, true)
-        } else {
-            if let untaggedNode = root.children.first(where: { $0.kind == .untagged }) {
-                return (untaggedNode, false)
-            }
-            let untaggedNode = AnnotationNode(title: String(localized: .Annotation.untagged), kind: .untagged)
-            root.children.append(untaggedNode)
-            return (untaggedNode, true)
-        }
     }
 
     private func insertAnnotation(
@@ -715,8 +956,15 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         intoTag tag: String,
         root: AnnotationNode
     ) -> TagUpdateDiff.AddedEntry {
-        let (container, isNew) = getOrCreateContainerNode(tag: tag, in: root)
-        return insertAnnotationIntoContainer(annotation, title: title, container: container, isContainerNew: isNew)
+        if let existingTagNode = root.children.first(where: { $0.kind == .tag && $0.title == tag }) {
+            return insertAnnotationIntoContainer(annotation, title: title, container: existingTagNode, isContainerNew: false)
+        } else {
+            let tagNode = AnnotationNode(title: tag, kind: .tag)
+            let entry = insertAnnotationIntoContainer(annotation, title: title, container: tagNode, isContainerNew: true)
+            let insertIdx = root.children.insertionIndex(for: tagNode, using: compareNodes)
+            root.children.insert(tagNode, at: insertIdx)
+            return entry
+        }
     }
 
     private func insertAnnotationIntoUntagged(
@@ -724,66 +972,52 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         title: String,
         root: AnnotationNode
     ) -> TagUpdateDiff.AddedEntry {
-        let (container, isNew) = getOrCreateContainerNode(tag: nil, in: root)
-        return insertAnnotationIntoContainer(annotation, title: title, container: container, isContainerNew: isNew)
+        if let untaggedNode = root.children.first(where: { $0.kind == .untagged }) {
+            return insertAnnotationIntoContainer(annotation, title: title, container: untaggedNode, isContainerNew: false)
+        } else {
+            let untaggedNode = AnnotationNode(title: String(localized: .Annotation.untagged), kind: .untagged)
+            let entry = insertAnnotationIntoContainer(annotation, title: title, container: untaggedNode, isContainerNew: true)
+            root.children.append(untaggedNode)
+            return entry
+        }
     }
 
-    private struct TagUpdateContext {
-        let annotation: Annotation
-        let title: String
-        let root: AnnotationNode
-        let existingTagNames: Set<String>
-        let newTags: Set<String>
-        let isCurrentlyUntagged: Bool
-    }
-
-    private func collectRemovedEntriesForUpdate(
-        id: Int64,
-        existingTagNodes: [AnnotationNode],
-        context: TagUpdateContext
+    private func pruneTagChildrenAndRecord(
+        from tagNode: AnnotationNode,
+        rootIndex: Int,
+        indicesToRemove: [(node: AnnotationNode, index: Int)],
+        singleEntryWhenEmpty: Bool = false
     ) -> [TagUpdateDiff.RemovedEntry] {
-        var removedEntries: [TagUpdateDiff.RemovedEntry] = []
-        for tagNode in existingTagNodes where context.existingTagNames.subtracting(context.newTags).contains(tagNode.title) {
-            if let entry = removeAnnotationFromTagNode(id: id, tagNode: tagNode, root: context.root) {
-                removedEntries.append(entry)
-            }
-        }
-        if context.isCurrentlyUntagged, !context.newTags.isEmpty {
-            if let untaggedNode = context.root.children.first(where: { $0.kind == .untagged }),
-               let entry = removeAnnotationFromTagNode(id: id, tagNode: untaggedNode, root: context.root)
-            {
-                removedEntries.append(entry)
-            }
-        }
-        return removedEntries
-    }
+        guard !indicesToRemove.isEmpty else { return [] }
 
-    private func updateExistingAnnotationNodes(
-        id: Int64,
-        context: TagUpdateContext
-    ) -> [AnnotationNode] {
-        var updatedNodes: [AnnotationNode] = []
-        for tagNode in context.root.children where context.existingTagNames.intersection(context.newTags).contains(tagNode.title) {
-            if let node = tagNode.children.first(where: { $0.annotation?.id == id }) {
-                node.title = context.title
-                node.annotation = context.annotation
-                updatedNodes.append(node)
+        var entries: [TagUpdateDiff.RemovedEntry] = []
+        let becomesEmpty = indicesToRemove.count == tagNode.children.count
+
+        if becomesEmpty, singleEntryWhenEmpty {
+            if let first = indicesToRemove.first {
+                entries.append(.init(
+                    annotationNode: first.node,
+                    tagNode: tagNode,
+                    tagNodeBecomesEmpty: true,
+                    oldIndex: rootIndex
+                ))
+            }
+        } else {
+            for item in indicesToRemove {
+                entries.append(.init(
+                    annotationNode: item.node,
+                    tagNode: tagNode,
+                    tagNodeBecomesEmpty: becomesEmpty,
+                    oldIndex: becomesEmpty ? rootIndex : item.index
+                ))
             }
         }
-        return updatedNodes
-    }
 
-    private func collectAddedEntriesForUpdate(
-        context: TagUpdateContext
-    ) -> [TagUpdateDiff.AddedEntry] {
-        var addedEntries: [TagUpdateDiff.AddedEntry] = []
-        for tag in context.newTags.subtracting(context.existingTagNames) {
-            addedEntries.append(insertAnnotation(context.annotation, title: context.title, intoTag: tag, root: context.root))
+        for item in indicesToRemove.reversed() {
+            tagNode.children.remove(at: item.index)
         }
-        if context.newTags.isEmpty, !context.isCurrentlyUntagged {
-            addedEntries.append(insertAnnotationIntoUntagged(context.annotation, title: context.title, root: context.root))
-        }
-        return addedEntries
+
+        return entries
     }
 
     private func processBatchTagUpdates(
@@ -793,8 +1027,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         var removedEntries: [TagUpdateDiff.RemovedEntry] = []
         var updatedNodes: [AnnotationNode] = []
 
-        for tagNode in root.children.reversed() {
-            var indicesToRemove: [Int] = []
+        for (rootIdx, tagNode) in root.children.enumerated() {
+            var indicesToRemove: [(node: AnnotationNode, index: Int)] = []
 
             for (idx, child) in tagNode.children.enumerated() {
                 guard let id = child.annotation?.id, let updatedAnn = updatedAnnsDict[id] else { continue }
@@ -804,7 +1038,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 let shouldRemove = (tagNode.kind == .untagged) ? !newTags.isEmpty : !newTags.contains(tagNode.title)
 
                 if shouldRemove {
-                    indicesToRemove.append(idx)
+                    indicesToRemove.append((node: child, index: idx))
                 } else {
                     child.title = title
                     child.annotation = updatedAnn
@@ -812,23 +1046,25 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 }
             }
 
-            for idx in indicesToRemove.reversed() {
-                if let entry = removeAnnotationFromTagNode(id: tagNode.children[idx].annotation?.id ?? -1, tagNode: tagNode, root: root) {
-                    removedEntries.append(entry)
-                }
-            }
+            removedEntries.append(contentsOf: pruneTagChildrenAndRecord(
+                from: tagNode,
+                rootIndex: rootIdx,
+                indicesToRemove: indicesToRemove,
+                singleEntryWhenEmpty: true
+            ))
         }
         return (removedEntries, updatedNodes)
     }
 
-    private func processBatchTagAdditions(
+    func processBatchTagAdditions(
         root: AnnotationNode,
         annotations: [Annotation]
     ) -> [TagUpdateDiff.AddedEntry] {
         var addedEntries: [TagUpdateDiff.AddedEntry] = []
         for annotation in annotations {
             guard let id = annotation.id else { continue }
-            let newTags = Set(AnnotationRepository.shared.sanitizeTagNames(annotation.tags))
+            let newTags = AnnotationRepository.shared.sanitizeTagNames(annotation.tags)
+                .sorted(by: { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending })
             let title = displayTitle(for: annotation)
 
             if newTags.isEmpty {
@@ -845,6 +1081,25 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 }
             }
         }
+
+        if sortOption.field == .createdAt {
+            var seen = Set<ObjectIdentifier>()
+            let newTagNodes = addedEntries.compactMap { entry -> AnnotationNode? in
+                guard entry.tagNodeIsNew, entry.tagNode.kind == .tag,
+                      seen.insert(ObjectIdentifier(entry.tagNode)).inserted
+                else { return nil }
+                return entry.tagNode
+            }
+
+            if !newTagNodes.isEmpty {
+                root.children.removeAll { seen.contains(ObjectIdentifier($0)) }
+                for tagNode in newTagNodes {
+                    let newIdx = root.children.insertionIndex(for: tagNode, using: compareNodes)
+                    root.children.insert(tagNode, at: newIdx)
+                }
+            }
+        }
+
         return addedEntries
     }
 

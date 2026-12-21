@@ -255,7 +255,7 @@ struct OtzariaTextSearchView: View {
             return
         }
         Task {
-            guard let bookData = LibraryDataManager.shared.getBook([item.bookId]).first else { return }
+            guard let bookData = LibraryCatalogStore.shared.getBook([item.bookId]).first else { return }
             await MainActor.run {
                 navigationManager.openBook(
                     bookData,

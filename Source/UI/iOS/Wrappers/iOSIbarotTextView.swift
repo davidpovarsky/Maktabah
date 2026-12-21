@@ -475,8 +475,6 @@ class iOSCustomIbarotTextView: UITextView {
 }
 
 #if !MAKTABAH_EXTENSION
-// MARK: - Pull Navigation Indicator
-
 final class IbarotContainerView: UIView {
     weak var scrollView: UIScrollView?
     private weak var registeredHost: UIViewController?
@@ -525,6 +523,8 @@ final class IbarotContainerView: UIView {
         return nil
     }
 }
+
+// MARK: - Pull Navigation Indicator
 
 enum PullDirection {
     case prev, next
@@ -749,7 +749,6 @@ struct iOSIbarotTextView: UIViewRepresentable {
         container.backgroundColor = UIColor(state.backgroundColor.color)
 
         let textView = iOSCustomIbarotTextView()
-        container.scrollView = textView
         textView.accessibilityIdentifier = "reader-text"
         textView.translatesAutoresizingMaskIntoConstraints = false
         textView.delegate = context.coordinator
@@ -758,6 +757,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             coordinator?.retireAnnotationMenu()
         }
         textView.alwaysBounceVertical = true
+        container.scrollView = textView
         let tapRecognizer = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTextTap(_:)))
         tapRecognizer.cancelsTouchesInView = false
         tapRecognizer.delaysTouchesBegan = false
@@ -772,7 +772,6 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
 
         setupClosure(for: textView, context: context)
-
         container.addSubview(textView)
 
         // Pull navigation indicators
@@ -1461,7 +1460,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
             else { return }
             let topInset = max(scrollView.adjustedContentInset.top, scrollView.safeAreaInsets.top)
             let docY = max(0, scrollView.contentOffset.y + topInset)
-            lastKnownScrollPosition = CGPoint(x: 0, y: docY)
+            let pos = CGPoint(x: 0, y: docY)
+            lastKnownScrollPosition = pos
+            parent.viewModel.recordLiveScrollPosition(pos)
         }
 
         func scrollViewDidScrollToTop(_ scrollView: UIScrollView) {

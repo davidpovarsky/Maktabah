@@ -42,7 +42,7 @@ import ChavrusaUIRoutingHost
         private let collectionPublication: MaktabahNativeLibraryListPublication.Witness
         private let observation: MaktabahNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
-        private let dataEvents: [AnyCancellable]
+        private let dataEvents: [LifecycleSubscription]
         private var valid = true
 
         init(host: Host, sceneID: UIStableID) throws {
@@ -55,8 +55,7 @@ import ChavrusaUIRoutingHost
             collectionPublication = try controller.libraryNativePublication.capture()
             let dataPublication = NativeComponentSourceObservation(read: {})
             self.dataPublication = dataPublication
-            dataEvents = [Notification.Name.booksChanged, .bookIntegrated, .bookIdMigrated, .libraryFolderChanged]
-                .map { NotificationCenter.default.publisher(for: $0).sink { _ in dataPublication.invalidate() } }
+            dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in dataPublication.invalidate() }]
             observation = MaktabahNativeComponentSourceObservation {
                 _ = model.state; _ = model.hasLoadedLibrary
                 _ = model.loadedBackendID; _ = model.loadedBackendGeneration
@@ -160,7 +159,7 @@ import ChavrusaUIRoutingHost
         fileprivate let collectionPublication: MaktabahNativeLibraryListPublication.BookWitness
         private let observation: MaktabahNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
-        private var dataEvents: [AnyCancellable]
+        private var dataEvents: [LifecycleSubscription]
         private let originalHostIsCurrent: @MainActor () -> Bool
         fileprivate var valid = true
         private var checking = false
@@ -174,7 +173,7 @@ import ChavrusaUIRoutingHost
                          modelPublication: MaktabahNativeLibraryListPublication.Witness,
                          collectionPublication: MaktabahNativeLibraryListPublication.BookWitness,
                          observation: MaktabahNativeComponentSourceObservation,
-                         dataPublication: NativeComponentSourceObservation, dataEvents: [AnyCancellable],
+                         dataPublication: NativeComponentSourceObservation, dataEvents: [LifecycleSubscription],
                          originalHostIsCurrent: @escaping @MainActor () -> Bool) {
             self.requestID = requestID; self.record = record; self.book = book; self.row = row
             originalController = controller; originalControllerIdentity = ObjectIdentifier(controller)
@@ -378,8 +377,7 @@ import ChavrusaUIRoutingHost
         let modelPublication = try model.nativeRoutingPublication.capture()
         let collectionPublication = try controller.libraryNativePublication.captureBookInformationSource()
         let dataPublication = NativeComponentSourceObservation(read: {})
-        let dataEvents = [Notification.Name.booksChanged, .bookIntegrated, .bookIdMigrated, .libraryFolderChanged]
-            .map { NotificationCenter.default.publisher(for: $0).sink { _ in dataPublication.invalidate() } }
+        let dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in dataPublication.invalidate() }]
         let manager = bindings.manager
         let observation = MaktabahNativeComponentSourceObservation {
             _ = manager.libraryViewModel
@@ -388,7 +386,7 @@ import ChavrusaUIRoutingHost
             _ = model.state; _ = model.hasLoadedLibrary; _ = model.loadedBackendID; _ = model.loadedBackendGeneration
             _ = model.updateTrigger; _ = model.displayedCategories; _ = model.searchQuery
             _ = model.viewMode; _ = model.filterMode; _ = model.showOnlyDownloaded
-            _ = model.isFlatMode; _ = model.selectedAuthorId; _ = model.selectedBookName
+            _ = model.isFlatMode; _ = model.selectedAuthorId; _ = model.selectedBookId
             _ = model.isSelectionMode; _ = model.selectedBookIds; _ = model.isBulkDownloading
             _ = model.showingImportSheet; _ = model.showingUpdateSheet; _ = model.showingDeleteConfirmation
             _ = model.singleBookToDelete; _ = model.importErrorMessage; _ = model.showImportSuccessAlert

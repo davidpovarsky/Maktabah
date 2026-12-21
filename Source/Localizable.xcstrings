@@ -1554,7 +1554,22 @@
         }
       }
     },
-    "Application Will Terminate because Folder Location Not Found on %@": {},
+    "Application Will Terminate because Folder Location Not Found on %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتم إنهاء التطبيق لأن موقع المجلد غير موجود على %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi akan ditutup karena lokasi folder tidak ditemukan di %@"
+          }
+        }
+      }
+    },
     "appNeedAccess": {
       "localizations": {
         "ar": {
@@ -1678,7 +1693,28 @@
         }
       }
     },
-    "Author with ID %lld not found.": {},
+    "Author with ID %lld not found.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على المؤلف مع بطاقة الهوية %lld."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author dengan ID %lld tidak ditemukan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצא מחבר עם המזהה %lld."
+          }
+        }
+      }
+    },
     "Background": {
       "localizations": {
         "ar": {
@@ -1825,6 +1861,29 @@
         }
       }
     },
+    "Chapter": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فصل"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bab"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרק"
+          }
+        }
+      }
+    },
     "Choose Folder": {
       "localizations": {
         "ar": {
@@ -1865,6 +1924,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "בחר תיקיית ספרייה…"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bersihkan"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי"
           }
         }
       }
@@ -2653,7 +2734,28 @@
         }
       }
     },
-    "Database error: %@": {},
+    "Database error: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطأ في قاعدة البيانات: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basis data error: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאת מסד נתונים: %@"
+          }
+        }
+      }
+    },
     "Date Created": {
       "extractionState": "manual",
       "localizations": {
@@ -2734,6 +2836,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "מחק %@"
+          }
+        }
+      }
+    },
+    "Delete Book Results": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف نتائج الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Hasil Kitab"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת תוצאות הספר"
           }
         }
       }

@@ -233,6 +233,9 @@ struct SearchModeView: View {
         ) { item in
             guard session.nativeContinuationGeneration == publishedGeneration else { return }
             session.openResult(item, using: navigationManager)
+        } onDeleteItems: { items in
+            guard session.nativeContinuationGeneration == publishedGeneration else { return }
+            session.removeResults(withIds: Set(items.map(\.id)))
         }
         .accessibilityIdentifier("global-search-results")
     }

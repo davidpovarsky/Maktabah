@@ -16,13 +16,13 @@ extension Annotation {
             }
             if locator.backend == .otzaria {
                 let otzariaId = Self.extractOtzariaBookId(from: locator.workKey)
-                if let otzariaId, let book = LibraryDataManager.shared.getBook([otzariaId]).first {
+                if let otzariaId, let book = LibraryCatalogStore.shared.getBook([otzariaId]).first {
                     return book.book
                 }
             }
         }
         if bkId > 0 {
-            if let book = LibraryDataManager.shared.getBook([bkId]).first {
+            if let book = LibraryCatalogStore.shared.getBook([bkId]).first {
                 return book.book
             }
             return "ספר #\(bkId)"
@@ -33,7 +33,7 @@ extension Annotation {
             }
             if loc.backend == .sefaria { return loc.workKey }
             if let otzariaId = Self.extractOtzariaBookId(from: loc.workKey),
-               let book = LibraryDataManager.shared.getBook([otzariaId]).first {
+               let book = LibraryCatalogStore.shared.getBook([otzariaId]).first {
                 return book.book
             }
         }
