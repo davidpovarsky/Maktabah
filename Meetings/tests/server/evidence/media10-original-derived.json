@@ -1,0 +1,136 @@
+{
+  "scope": "Read-only derivation from retained original receipt, not a new test",
+  "source": "media-acceptance-10-1797118802567.json",
+  "sourceSHA256": "c57e403ea3afbe47d87e417f043f28187f89cddab92f875376088e11ef0e6421",
+  "status": "FAIL",
+  "phase": "waiting-full-mesh",
+  "receivers": [
+    {
+      "receiverIndex": 0,
+      "audioPaths": 9,
+      "qualifiedAudio": 8,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        6
+      ],
+      "joinMs": 308,
+      "publishMs": 486,
+      "firstAudioObservationMs": 60383
+    },
+    {
+      "receiverIndex": 1,
+      "audioPaths": 9,
+      "qualifiedAudio": 9,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [],
+      "joinMs": 264,
+      "publishMs": 521,
+      "firstAudioObservationMs": 59636
+    },
+    {
+      "receiverIndex": 2,
+      "audioPaths": 9,
+      "qualifiedAudio": 8,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        0
+      ],
+      "joinMs": 303,
+      "publishMs": 584,
+      "firstAudioObservationMs": 58138
+    },
+    {
+      "receiverIndex": 3,
+      "audioPaths": 9,
+      "qualifiedAudio": 9,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [],
+      "joinMs": 326,
+      "publishMs": 820,
+      "firstAudioObservationMs": 56974
+    },
+    {
+      "receiverIndex": 4,
+      "audioPaths": 9,
+      "qualifiedAudio": 8,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        2
+      ],
+      "joinMs": 557,
+      "publishMs": 1550,
+      "firstAudioObservationMs": 55582
+    },
+    {
+      "receiverIndex": 5,
+      "audioPaths": 9,
+      "qualifiedAudio": 8,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        8
+      ],
+      "joinMs": 10223,
+      "publishMs": 20227,
+      "firstAudioObservationMs": 51004
+    },
+    {
+      "receiverIndex": 6,
+      "audioPaths": 9,
+      "qualifiedAudio": 8,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        3
+      ],
+      "joinMs": 2162,
+      "publishMs": 4392,
+      "firstAudioObservationMs": 20868
+    },
+    {
+      "receiverIndex": 7,
+      "audioPaths": 9,
+      "qualifiedAudio": 9,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [],
+      "joinMs": 1925,
+      "publishMs": 5355,
+      "firstAudioObservationMs": 14767
+    },
+    {
+      "receiverIndex": 8,
+      "audioPaths": 9,
+      "qualifiedAudio": 7,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [
+        4,
+        5
+      ],
+      "joinMs": 1436,
+      "publishMs": 5274,
+      "firstAudioObservationMs": 5528
+    },
+    {
+      "receiverIndex": 9,
+      "audioPaths": 9,
+      "qualifiedAudio": 9,
+      "audioSamplesPositive": 9,
+      "videoDecodedDisplayed": 9,
+      "zeroAmplitudeAudioOrdinals": [],
+      "joinMs": 2498,
+      "publishMs": 7068,
+      "firstAudioObservationMs": 7307
+    }
+  ],
+  "qualifiedAudio": 83,
+  "requiredAudio": 90,
+  "audioSamplesPositive": 90,
+  "videoDecodedDisplayed": 90
+}

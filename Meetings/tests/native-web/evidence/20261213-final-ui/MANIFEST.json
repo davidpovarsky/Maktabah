@@ -1,0 +1,138 @@
+{
+  "sourceCommit": "46df31dbb738a7fd2bafabb385d1a755e51ba41b",
+  "webBuildID": "yOSIiR_Cr5JoZ-zJ5pMiO",
+  "run": "1797128561739",
+  "scope": "Native SDK and final web UI; no full app, physical or public acceptance",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3237,
+      "sha256": "f159aaa186f2cc1fb23df507384d9a0ef993bfdc1b4fedb09f2c60d4c2110313"
+    },
+    {
+      "path": "accepted-1797128561739/browser-result.json",
+      "bytes": 2144,
+      "sha256": "d260ef52d095cd1081073db103debaca28ea131204ce44fb212f8f5ad3ddcf70"
+    },
+    {
+      "path": "accepted-1797128561739/browser.log",
+      "bytes": 63,
+      "sha256": "a8fec81a7608640657c4c22b83efdc7314cd3f4167afeb47161fe5472cee913a"
+    },
+    {
+      "path": "accepted-1797128561739/native-browser-clean-end.png",
+      "bytes": 40128,
+      "sha256": "49122be161f5076d968548845a7114fce136d1056737c6e586f4979984efcb7c"
+    },
+    {
+      "path": "accepted-1797128561739/native-browser-consent-declined.json",
+      "bytes": 20,
+      "sha256": "c967e30594d327e4f111260f7bf27e42b5608274baa6883933db7a9c8e7f36eb"
+    },
+    {
+      "path": "accepted-1797128561739/native-browser-rich-chat.png",
+      "bytes": 170424,
+      "sha256": "57cd4d72efa1d6595b2a06d3f083cbbab36c2ac4fc4ebb8ecc8c53e89141d6c5"
+    },
+    {
+      "path": "accepted-1797128561739/native-chat-edited.json",
+      "bytes": 20,
+      "sha256": "c967e30594d327e4f111260f7bf27e42b5608274baa6883933db7a9c8e7f36eb"
+    },
+    {
+      "path": "accepted-1797128561739/native-chat-sent.json",
+      "bytes": 129,
+      "sha256": "acb5a232046919ea537dd8a80fb246c6166eea1d41e02849584555dee2019d1c"
+    },
+    {
+      "path": "accepted-1797128561739/native-complete.json",
+      "bytes": 316,
+      "sha256": "22f3527e89782120d8b176aaf2ddc228abdfd53f67bf2f5458cb5ba6738cc0d7"
+    },
+    {
+      "path": "accepted-1797128561739/native-followed-selection.json",
+      "bytes": 40,
+      "sha256": "50e9bc5d6125ec07475381d1b587b8abea238e4dfb57e0c4adcce650ec344dcb"
+    },
+    {
+      "path": "accepted-1797128561739/native-independent-before-delete.json",
+      "bytes": 20,
+      "sha256": "c967e30594d327e4f111260f7bf27e42b5608274baa6883933db7a9c8e7f36eb"
+    },
+    {
+      "path": "accepted-1797128561739/native-opted-out.json",
+      "bytes": 20,
+      "sha256": "c967e30594d327e4f111260f7bf27e42b5608274baa6883933db7a9c8e7f36eb"
+    },
+    {
+      "path": "accepted-1797128561739/native-presenter-and-shared-source.png",
+      "bytes": 154279,
+      "sha256": "83ea6e193ca7ac9fe95b5474e838b26cdcd1f6205c67e951fa524d9783a5561f"
+    },
+    {
+      "path": "accepted-1797128561739/native-published-source.json",
+      "bytes": 98,
+      "sha256": "ad03755b91e16374ce2a088b3a7ae2bf5203b32bda3b94079029bfe615c5af14"
+    },
+    {
+      "path": "accepted-1797128561739/native-ready.json",
+      "bytes": 215,
+      "sha256": "734e8acadb5e8a8590900cf162e6cecc5235db2f40129c77bc9db62b2c8a9a2c"
+    },
+    {
+      "path": "accepted-1797128561739/native-returned-to-shared-source.json",
+      "bytes": 20,
+      "sha256": "c967e30594d327e4f111260f7bf27e42b5608274baa6883933db7a9c8e7f36eb"
+    },
+    {
+      "path": "accepted-1797128561739/native-share-revoked.json",
+      "bytes": 113,
+      "sha256": "67409e389e8795dfa67ef04b4776d64f120c73ba80ad14df9b9a593835b338f3"
+    },
+    {
+      "path": "accepted-1797128561739/native.log",
+      "bytes": 930,
+      "sha256": "13327e6f676eb1021ae0f9c717771654be4fa7dd9859f5e0dfc7c5d54bc9580a"
+    },
+    {
+      "path": "accepted-1797128561739/runner-result.json",
+      "bytes": 4499,
+      "sha256": "f52baab48598fcbdbff2c84364d61f865f35332e1bd726455ff2131a9c9cd191"
+    },
+    {
+      "path": "independent-cleanup.json",
+      "bytes": 818,
+      "sha256": "6a8772af269220eca91e705b43dbd0bdf81f5374908b33719c2b4f2031f93e79"
+    },
+    {
+      "path": "web-build-1797128422/next-build.log",
+      "bytes": 1124,
+      "sha256": "96a7692e549520abb73dd646b26ca4ab4beff1a340e60455b5d21eb050673c2b"
+    },
+    {
+      "path": "web-build-1797128422/result.json",
+      "bytes": 1062,
+      "sha256": "59fda520ec19eea1a5b157b823a5b416e8b50b4878e1fa0a67847342e581a301"
+    },
+    {
+      "path": "web-build-1797128422/source-receipt-after.json",
+      "bytes": 97290,
+      "sha256": "a54788976b23fd7df62a98c122d2ebda5508825d45db4254b194aac51a676cfd"
+    },
+    {
+      "path": "web-build-1797128422/source-receipt.json",
+      "bytes": 97290,
+      "sha256": "a54788976b23fd7df62a98c122d2ebda5508825d45db4254b194aac51a676cfd"
+    },
+    {
+      "path": "wrapper.json",
+      "bytes": 927,
+      "sha256": "380325c8ac709a8bec988a5d92e1696ab4e41b4abb7421f06e34174059b561c9"
+    },
+    {
+      "path": "wrapper.log",
+      "bytes": 339,
+      "sha256": "0180f3fab4c08084427aaa3cf22c5550a21c06c88df9e27f9d1d8c96f076fa5c"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-13T01:56:33.959449+00:00",
+  "container": {
+    "package": "@next/env@15.5.29",
+    "metadataPath": "node_modules/.pnpm/@next+env@15.5.29/node_modules/@next/env/package.json",
+    "metadataSHA256": "f8a5bf6ace88417029795a0a897066aa95288fc1155b2b74fc26ab7f2362a5d3",
+    "bundleSHA256": "44e84a28e712bca30781e892e3e64d3aecdc46bef9d23b5b7f39bfa1fcef6baa",
+    "declaredBuildInputs": {
+      "@vercel/ncc": "0.34.0",
+      "dotenv": "16.3.1",
+      "dotenv-expand": "10.0.0"
+    }
+  },
+  "packages": [
+    {
+      "name": "dotenv",
+      "version": "16.3.1",
+      "licenseDeclared": "BSD-2-Clause",
+      "repository": {
+        "url": "git://github.com/motdotla/dotenv.git",
+        "type": "git"
+      },
+      "gitHead": "b13ca7bbdae868e2565db1188a033761ff59cb47",
+      "registryURL": "https://registry.npmjs.org/dotenv/16.3.1",
+      "registryResponseSHA256": "3cdc5c6feabb9baa39d75ee4816869eaf6112924d6710a69b7a11b855181cf78",
+      "tarballURL": "https://registry.npmjs.org/dotenv/-/dotenv-16.3.1.tgz",
+      "tarballSHA256": "2e4101233953ae94349e08a26df333a033972e8ba0abf5a80f4e441de188ca8b",
+      "tarballSHA1": "369034de7d7e5b120972693352a3bf112172cc3e",
+      "tarballIntegrity": "sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==",
+      "licenseTarMember": "package/LICENSE",
+      "licensePath": "docs/license-notice-sources/next-env-bundles/dotenv-16.3.1-LICENSE.txt",
+      "licenseBytes": 1294,
+      "licenseSHA256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced",
+      "copyrightLines": [
+        "Copyright (c) 2015, Scott Motte",
+        "* Redistributions of source code must retain the above copyright notice, this",
+        "* Redistributions in binary form must reproduce the above copyright notice,",
+        "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+        "DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE"
+      ],
+      "dependencies": {},
+      "tarMembers": [
+        "package/LICENSE",
+        "package/lib/cli-options.js",
+        "package/config.js",
+        "package/lib/env-options.js",
+        "package/lib/main.js",
+        "package/package.json",
+        "package/CHANGELOG.md",
+        "package/README-es.md",
+        "package/README.md",
+        "package/config.d.ts",
+        "package/lib/main.d.ts"
+      ]
+    },
+    {
+      "name": "dotenv-expand",
+      "version": "10.0.0",
+      "licenseDeclared": "BSD-2-Clause",
+      "repository": {
+        "url": "git+https://github.com/motdotla/dotenv-expand.git",
+        "type": "git"
+      },
+      "gitHead": "4ac51eac991d6ed87d1d56f35f4b85c77bb4ed5f",
+      "registryURL": "https://registry.npmjs.org/dotenv-expand/10.0.0",
+      "registryResponseSHA256": "469565dbe2246a3713575bb410bfacee96c84ca02a86610fbc841a8d8d63fff6",
+      "tarballURL": "https://registry.npmjs.org/dotenv-expand/-/dotenv-expand-10.0.0.tgz",
+      "tarballSHA256": "1c48302f5cb3c45cb97b7186479ed56cbf765461464064157289fcbadaef1938",
+      "tarballSHA1": "12605d00fb0af6d0a592e6558585784032e4ef37",
+      "tarballIntegrity": "sha512-GopVGCpVS1UKH75VKHGuQFqS1Gusej0z4FyQkPdwjil2gNIv+LNsqBlboOzpJFZKVT95GkCyWJbBSdFEFUWI2A==",
+      "licenseTarMember": "package/LICENSE",
+      "licensePath": "docs/license-notice-sources/next-env-bundles/dotenv-expand-10.0.0-LICENSE.txt",
+      "licenseBytes": 1295,
+      "licenseSHA256": "3726b9470c3a6b54e1ebcc1d802d37089b5a5fc97273b52b2cee578a4421ec45",
+      "copyrightLines": [
+        "Copyright (c) 2016, Scott Motte",
+        "* Redistributions of source code must retain the above copyright notice, this",
+        "* Redistributions in binary form must reproduce the above copyright notice,",
+        "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+        "DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE"
+      ],
+      "dependencies": {},
+      "tarMembers": [
+        "package/LICENSE",
+        "package/config.js",
+        "package/lib/main.js",
+        "package/package.json",
+        "package/CHANGELOG.md",
+        "package/README.md",
+        "package/lib/main.d.ts"
+      ]
+    }
+  ],
+  "scope": "Original license text from exact official npm archives declared as next-env build inputs; no package install or code execution."
+}

@@ -1,0 +1,8 @@
+{
+  "gate": "HISTORICAL_CHAT_DELTAS",
+  "status": "PASS",
+  "tests": 4,
+  "durationSeconds": 3.079,
+  "storeSHA256": "cf5f9cf19598f188a19b475453aa083054b50b6eb1c2b8635f87926a8c74d9e7",
+  "output": "test_delta_cannot_be_combined_with_search_or_history_cursor (test_chat_delta.ChatDeltaTests.test_delta_cannot_be_combined_with_search_or_history_cursor) ... ok\ntest_initial_history_and_revision_cursor_use_one_read_snapshot (test_chat_delta.ChatDeltaTests.test_initial_history_and_revision_cursor_use_one_read_snapshot) ... ok\ntest_mutation_between_delta_pages_is_not_lost (test_chat_delta.ChatDeltaTests.test_mutation_between_delta_pages_is_not_lost) ... ok\ntest_old_edits_deletes_reactions_pins_beyond_fifty_and_private_isolation (test_chat_delta.ChatDeltaTests.test_old_edits_deletes_reactions_pins_beyond_fifty_and_private_isolation) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 2.645s\n\nOK\n"
+}

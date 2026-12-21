@@ -1,0 +1,192 @@
+{
+  "scope": "Finite localhost Swift SDK and actual browser application",
+  "startedAtUnix": 1797128561.859591,
+  "physicalDevice": false,
+  "fullOtzariaApp": false,
+  "publicInternet": false,
+  "productionChanged": false,
+  "pythonVersion": "3.12.16",
+  "tlsScope": "Self-signed loopback browser fixture; native SDK uses the same SFU through loopback ws; public TLS is not accepted here",
+  "serverVersion": "livekit-server version 1.13.11",
+  "serverSHA256": "e206308e6b2743e176fb1709c87aaad719684cfcaab5e698f1a20f15c3b1a9d4",
+  "nativeCompileCommit": "6c7dcddb6822288a2ca8653f8197e7f90130fbd9",
+  "nativeSourceReceiptSHA256": "dccdeb12afb9ecdcb6aa4b1e4e4de1d6dda8b4e60efc8783b0b54e5949498b2e",
+  "nativeCompileLogSHA256": "fb2e85f8ea336917def742dbf8a1a8605b0261012b2c5ea4c97e955fd89785c6",
+  "webCompileCommit": "46df31dbb738a7fd2bafabb385d1a755e51ba41b",
+  "verifiedWebInputCount": 30,
+  "webBuildID": "yOSIiR_Cr5JoZ-zJ5pMiO",
+  "candidateCommit": "46df31dbb738a7fd2bafabb385d1a755e51ba41b",
+  "status": "PASS",
+  "resourceSamples": [
+    {
+      "atUnix": 1797128568.5221078,
+      "sfuCPUPercent": 1.5,
+      "sfuRSSKiB": 80528
+    },
+    {
+      "atUnix": 1797128568.95411,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 80528
+    },
+    {
+      "atUnix": 1797128569.486434,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 80528
+    },
+    {
+      "atUnix": 1797128570.03684,
+      "sfuCPUPercent": 0.3,
+      "sfuRSSKiB": 80528
+    },
+    {
+      "atUnix": 1797128570.57969,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 80896
+    },
+    {
+      "atUnix": 1797128571.106449,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 80896
+    },
+    {
+      "atUnix": 1797128571.636729,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 80912
+    },
+    {
+      "atUnix": 1797128572.107851,
+      "sfuCPUPercent": 0.3,
+      "sfuRSSKiB": 80912
+    },
+    {
+      "atUnix": 1797128572.538982,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 80912
+    },
+    {
+      "atUnix": 1797128572.989014,
+      "sfuCPUPercent": 0.6,
+      "sfuRSSKiB": 81984
+    },
+    {
+      "atUnix": 1797128573.4013922,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 81984
+    },
+    {
+      "atUnix": 1797128573.828659,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 81984
+    },
+    {
+      "atUnix": 1797128574.2471218,
+      "sfuCPUPercent": 0.4,
+      "sfuRSSKiB": 81984
+    },
+    {
+      "atUnix": 1797128574.730114,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 81984
+    },
+    {
+      "atUnix": 1797128575.1627,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82000
+    },
+    {
+      "atUnix": 1797128575.631788,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 82032
+    },
+    {
+      "atUnix": 1797128576.1908212,
+      "sfuCPUPercent": 0.5,
+      "sfuRSSKiB": 82032
+    },
+    {
+      "atUnix": 1797128576.648153,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82032
+    },
+    {
+      "atUnix": 1797128577.091834,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 82032
+    },
+    {
+      "atUnix": 1797128577.533061,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82032
+    },
+    {
+      "atUnix": 1797128578.033686,
+      "sfuCPUPercent": 0.7,
+      "sfuRSSKiB": 82048
+    },
+    {
+      "atUnix": 1797128578.445442,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 82048
+    },
+    {
+      "atUnix": 1797128578.8789802,
+      "sfuCPUPercent": 0.2,
+      "sfuRSSKiB": 82048
+    },
+    {
+      "atUnix": 1797128579.4514391,
+      "sfuCPUPercent": 0.2,
+      "sfuRSSKiB": 82048
+    },
+    {
+      "atUnix": 1797128579.885279,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82048
+    },
+    {
+      "atUnix": 1797128580.411211,
+      "sfuCPUPercent": 0.3,
+      "sfuRSSKiB": 82080
+    },
+    {
+      "atUnix": 1797128580.884253,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82080
+    },
+    {
+      "atUnix": 1797128581.4319181,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82080
+    },
+    {
+      "atUnix": 1797128581.973551,
+      "sfuCPUPercent": 0.0,
+      "sfuRSSKiB": 82080
+    },
+    {
+      "atUnix": 1797128582.480481,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 82080
+    },
+    {
+      "atUnix": 1797128582.9817421,
+      "sfuCPUPercent": 0.1,
+      "sfuRSSKiB": 82096
+    }
+  ],
+  "cleanup": {
+    "allOwnedProcessesExited": true,
+    "portsReleased": {
+      "4317": true,
+      "4318": true,
+      "18496": true,
+      "18497": true,
+      "18498": true,
+      "18499": true
+    }
+  },
+  "runDirectory": "1797128561739",
+  "browserExit": 0,
+  "nativeExit": 0,
+  "finishedAtUnix": 1797128583.596118
+}

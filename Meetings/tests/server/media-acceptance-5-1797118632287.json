@@ -1,0 +1,118 @@
+{
+  "gate": "MEDIA_LOOPBACK_5",
+  "startedAt": "2026-12-12T23:37:12.283Z",
+  "status": "PASS",
+  "scope": "Isolated normal-mode LiveKit 1.14.0, Chromium loopback, generated media. No physical device or public network acceptance.",
+  "versions": {
+    "livekitServer": "1.14.0",
+    "livekitClient": "2.25.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19"
+  },
+  "conditions": {
+    "participants": 5,
+    "video": {
+      "width": 160,
+      "height": 90,
+      "fps": 5,
+      "codec": "vp8",
+      "maxBitrate": 80000,
+      "simulcast": false
+    },
+    "audio": {
+      "source": "oscillator",
+      "sampleRate": 48000,
+      "maxBitrate": 16000
+    },
+    "TLS": "self-signed loopback certificate ignored in isolated browser contexts only",
+    "tokenAuthority": "Original producer owner-ticket CLI and single-use v2 invitation redemption",
+    "normalServerMode": true,
+    "cpuScope": "Owned LiveKit process; concurrent app test activity may also contribute",
+    "reconnectTrigger": "Official SDK internal testing hook full-reconnect; actual reconnect and media forwarding measured",
+    "roomModeration": "Real LiveKit RoomService RemoveParticipant and DeleteRoom through authenticated broker",
+    "existingJWTRevocation": "NOT ACCEPTED: LiveKit documents that self-hosted removal does not invalidate already-issued JWTs; this test verifies disconnection and denial of new broker grants only"
+  },
+  "backendSourceHashes": {
+    "broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "store.py": "5fbc1e52a0a522093c920c839f2c285b8fbb0f42c9e14a9ca268954d9dd46213",
+    "upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55"
+  },
+  "assertions": {
+    "originalOwnerAuthority": true,
+    "waitingGuestHasNoMediaToken": true,
+    "allParticipantsPublishedTwoTracks": true,
+    "everyRemoteVideoDecodedAndDisplayed": true,
+    "everyRemoteAudioDecodedNonzeroWaveform": true,
+    "lateJoinReceivedExistingPublishers": true,
+    "sdkFullReconnectRestoredActualMedia": true,
+    "realRoomServiceRemovalDisconnectedParticipant": true,
+    "removedSessionCannotMintToken": true,
+    "realRoomServiceEndDisconnectedRemainingParticipants": true
+  },
+  "participants": [
+    {
+      "index": 0,
+      "joinMs": 232,
+      "publishMs": 400,
+      "startCallMs": 420,
+      "firstAudioMs": 4497,
+      "firstVideoMs": 2132
+    },
+    {
+      "index": 1,
+      "joinMs": 291,
+      "publishMs": 542,
+      "startCallMs": 557,
+      "firstAudioMs": 3674,
+      "firstVideoMs": 428
+    },
+    {
+      "index": 2,
+      "joinMs": 293,
+      "publishMs": 740,
+      "startCallMs": 765,
+      "firstAudioMs": 2438,
+      "firstVideoMs": 452
+    },
+    {
+      "index": 3,
+      "joinMs": 417,
+      "publishMs": 1049,
+      "startCallMs": 1075,
+      "firstAudioMs": 1141,
+      "firstVideoMs": 594
+    },
+    {
+      "index": 4,
+      "joinMs": 498,
+      "publishMs": 1421,
+      "startCallMs": 1472,
+      "firstAudioMs": 1583,
+      "firstVideoMs": 672
+    }
+  ],
+  "measurements": {
+    "beforeLateJoinReady": true,
+    "fullMeshAfterLastPublishMs": 997,
+    "videoSubscriptions": 20,
+    "audioSubscriptions": 20,
+    "forwardingSample": {
+      "durationMs": 5036,
+      "receivedBytes": 416632,
+      "decodedVideoFrames": 504,
+      "audioSamples": 4849920
+    },
+    "fullReconnectAndMediaMs": 2545,
+    "authorizedRemovalToDisconnectMs": 648,
+    "authorizedEndToAllDisconnectMs": 554,
+    "livekitProcess": {
+      "elapsedMs": 17691,
+      "cpuSeconds": 2.51,
+      "averagePercentOfOneCPU": 14.2,
+      "rssBeforeKiB": 100032,
+      "rssAfterKiB": 132848
+    }
+  },
+  "failures": [],
+  "finishedAt": "2026-12-12T23:37:30.162Z"
+}

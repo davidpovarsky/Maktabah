@@ -1,0 +1,8 @@
+test_deleted_selected_source_is_hidden_without_ending_room_or_history (test_share_revocation.ShareRevocationTests.test_deleted_selected_source_is_hidden_without_ending_room_or_history) ... ok
+test_expired_selected_source_is_hidden_before_cleanup_runs (test_share_revocation.ShareRevocationTests.test_expired_selected_source_is_hidden_before_cleanup_runs) ... ok
+test_presenter_change_cannot_revive_revoked_source_and_new_selection_works (test_share_revocation.ShareRevocationTests.test_presenter_change_cannot_revive_revoked_source_and_new_selection_works) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.518s
+
+OK

@@ -1,0 +1,145 @@
+{
+  "gate": "MEDIA_LOOPBACK_2",
+  "startedAt": "2026-12-12T23:31:41.925Z",
+  "status": "FAIL",
+  "scope": "Isolated normal-mode LiveKit 1.14.0, Chromium loopback, generated media. No physical device or public network acceptance.",
+  "versions": {
+    "livekitServer": "1.14.0",
+    "livekitClient": "2.25.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19"
+  },
+  "conditions": {
+    "participants": 2,
+    "video": {
+      "width": 160,
+      "height": 90,
+      "fps": 5,
+      "codec": "vp8",
+      "maxBitrate": 80000,
+      "simulcast": false
+    },
+    "audio": {
+      "source": "oscillator",
+      "sampleRate": 48000,
+      "maxBitrate": 16000
+    },
+    "TLS": "self-signed loopback certificate ignored in isolated browser contexts only",
+    "tokenAuthority": "Original producer owner-ticket CLI and single-use v2 invitation redemption",
+    "normalServerMode": true,
+    "reconnectTrigger": "Official SDK internal testing hook full-reconnect; actual reconnect and media forwarding measured",
+    "roomModeration": "Real LiveKit RoomService RemoveParticipant and DeleteRoom through authenticated broker"
+  },
+  "assertions": {
+    "originalOwnerAuthority": true,
+    "waitingGuestHasNoMediaToken": true
+  },
+  "participants": [
+    {
+      "index": 0,
+      "joinMs": 795,
+      "publishMs": 1054,
+      "startCallMs": 1076
+    },
+    {
+      "index": 1,
+      "joinMs": 180,
+      "publishMs": 387,
+      "startCallMs": 398
+    }
+  ],
+  "measurements": {
+    "beforeLateJoinReady": true
+  },
+  "failures": [
+    "Decoded full-mesh audio/video deadline exceeded for 2 participants"
+  ],
+  "lastMediaState": [
+    {
+      "state": "connected",
+      "remoteParticipants": 1,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 97,
+          "bytes": 37492,
+          "framesDecoded": 97,
+          "samples": 0,
+          "energy": 0,
+          "displayedFrames": 97
+        },
+        {
+          "kind": "audio",
+          "packets": 976,
+          "bytes": 39919,
+          "framesDecoded": 0,
+          "samples": 936960,
+          "energy": 0,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 795,
+      "publishMs": 1054,
+      "firstAudioMs": null,
+      "firstVideoMs": 2647,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 27,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 794,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 1,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 100,
+          "bytes": 36539,
+          "framesDecoded": 100,
+          "samples": 0,
+          "energy": 0,
+          "displayedFrames": 99
+        },
+        {
+          "kind": "audio",
+          "packets": 998,
+          "bytes": 40933,
+          "framesDecoded": 0,
+          "samples": 952800,
+          "energy": 0,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 180,
+      "publishMs": 387,
+      "firstAudioMs": null,
+      "firstVideoMs": 415,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 11,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 157,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "cleanupFailure": "Broker POST /rooms/[redacted]/end status 503 expected 200 code media_moderation_failed",
+  "finishedAt": "2026-12-12T23:32:06.420Z"
+}

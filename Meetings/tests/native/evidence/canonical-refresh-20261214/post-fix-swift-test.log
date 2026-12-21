@@ -1,0 +1,34 @@
+Building for debugging...
+[2 / 6] iTorahCommunicationKit
+[3 / 7] iTorahCommunicationKit
+[8 / 12] iTorahCommunicationKit
+[12 / 20] iTorahCommunicationKitTests-product
+[14 / 22] iTorahCommunicationKitTests-product
+[16 / 19] iTorahCommunicationKitTests-product
+[18 / 19] iTorahCommunicationKitTests-product
+Build complete! (2,45 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:14:58.015.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:14:58.015.
+Test Suite 'StudyShareContractTests' started at 2026-12-14 01:14:58.015.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshCannotReselectRevokedEvent]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshCannotReselectRevokedEvent]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshNavigatesOnlyForAcceptedEvent]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesEmptyPrivateReader]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesPrivateAnchorAcrossFollowChanges]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalLocalRefreshPreservesPrivateAnchorAcrossFollowChanges]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRefreshRetainsRemoteAuthenticationAndEpochRules]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRefreshRetainsRemoteAuthenticationAndEpochRules]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testFollowOptOutPresenterEpochAndDuplicateProtection]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testLocalPublishStillUpdatesPresenterWhileFollowIsPaused]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyShareContractTests testLocalPublishStillUpdatesPresenterWhileFollowIsPaused]' passed (0.001 seconds).
+Test Suite 'StudyShareContractTests' passed at 2026-12-14 01:14:58.023.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-14 01:14:58.023.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:14:58.023.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds

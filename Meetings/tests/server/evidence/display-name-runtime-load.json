@@ -1,0 +1,72 @@
+{
+  "at": 1797126782,
+  "sourceSHA256": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+  "operations": [
+    {
+      "action": "status",
+      "result": {
+        "ownedProcesses": [
+          {
+            "name": "livekit",
+            "running": true
+          },
+          {
+            "name": "tls",
+            "running": true
+          },
+          {
+            "name": "broker",
+            "running": true
+          },
+          {
+            "name": "web",
+            "running": true
+          }
+        ]
+      }
+    },
+    {
+      "action": "stop-web",
+      "result": {
+        "frontendStopped": true,
+        "otherOwnedProcessesUnchanged": true,
+        "productionChanged": false
+      }
+    },
+    {
+      "action": "restart-broker",
+      "result": {
+        "brokerRestarted": true,
+        "otherOwnedProcessesUnchanged": true,
+        "productionChanged": false
+      }
+    },
+    {
+      "action": "status",
+      "result": {
+        "ownedProcesses": [
+          {
+            "name": "livekit",
+            "running": true
+          },
+          {
+            "name": "tls",
+            "running": true
+          },
+          {
+            "name": "broker",
+            "running": true
+          }
+        ]
+      }
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "mode": "private-staging",
+    "apiVersion": 2,
+    "recordingEnabled": false,
+    "canonicalIssuerAccepted": false
+  },
+  "scope": "Owned private frontend/broker only; SFU/TLS source and processes unchanged"
+}

@@ -1,0 +1,44 @@
+{
+  "checkedAtUTC": "2026-12-13T02:33:37.211375+00:00",
+  "method": "Independent PID absence and fresh loopback socket binds after runner cleanup; no process was terminated by this check",
+  "ownedProcesses": [
+    {
+      "name": "livekit",
+      "pid": 69893,
+      "absent": true
+    },
+    {
+      "name": "tls",
+      "pid": 69898,
+      "absent": true
+    },
+    {
+      "name": "broker",
+      "pid": 69900,
+      "absent": true
+    },
+    {
+      "name": "web",
+      "pid": 69902,
+      "absent": true
+    },
+    {
+      "name": "browser",
+      "pid": 69905,
+      "absent": true
+    },
+    {
+      "name": "native",
+      "pid": 69931,
+      "absent": true
+    }
+  ],
+  "portsAvailable": {
+    "4317": true,
+    "4318": true,
+    "18496": true,
+    "18497": true,
+    "18498": true,
+    "18499": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "private-staging",
+  "key": "",
+  "secret": "",
+  "url": "wss://localhost:18496",
+  "adminURL": "http://127.0.0.1:18497",
+  "allowLocalhost": true,
+  "origins": [
+    "http://127.0.0.1:4317"
+  ],
+  "pathPrefix": "",
+  "maxFileBytes": 20971520,
+  "maxRoomBytes": 104857600,
+  "roomTTL": 86400
+}

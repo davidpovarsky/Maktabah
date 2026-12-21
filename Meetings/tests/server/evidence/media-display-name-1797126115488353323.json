@@ -1,0 +1,27 @@
+{
+  "UTC": "2026-12-13T01:41:55.489614+00:00",
+  "scope": "Four focused synthetic local JWT/member/HTTP contract tests. Temporary fixture database and ephemeral loopback HTTP server only. No active fixture DB, LiveKit server, browser, media test, restart or production issuer.",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/server",
+    "-p",
+    "test_media_display_name.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.144216,
+  "sourceUnchangedDuringRun": true,
+  "sourceHashes": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "server/upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55",
+    "tests/server/test_media_display_name.py": "9cc51872d95bc8c9a4885d475ac8369f8c9d13c4b4ad4aafc4d937fd2575fb30"
+  },
+  "log": "tests/server/evidence/media-display-name-1797126115488353323.log",
+  "logSHA256": "ccaab9bd7250dfe2e76306661845140738a441525e2b61673802643502865a9d",
+  "liveUIVerification": "NOT_RUN; root owns boundary/reload"
+}

@@ -1,0 +1,25 @@
+Building for debugging...
+[1 / 5]
+[2 / 5] iTorahCommunicationKitTests-product
+[4 / 7] iTorahCommunicationKitTests-product
+[10 / 12] iTorahCommunicationKitTests-product
+Build complete! (1,76 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:30:22.644.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:30:22.645.
+Test Suite 'ContentAvailabilityTests' started at 2026-12-14 01:30:22.645.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift:238: error: -[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor] : XCTAssertEqual failed: ("mapped(iTorahCommunicationKit.StudyLocalContent(source: iTorahCommunicationKit.StudySharedSource(contentEngineID: "itorah.document", bookID: "git:davidpovarsky/Maktabah:Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift", editionID: "mapped-edition", sourceVersion: "86588c64e5df5e9893c5c229d505f861aacdf9e6", contentHash: "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a"), locationID: "line:3", readable: true, handle: "mapped"), mappingID: "verified-map", mappedSelection: Optional(iTorahCommunicationKit.StudyShareSelection(startUTF16: 30, endUTF16: 47, quoteHash: nil)))") is not equal to ("unavailable(iTorahCommunicationKit.StudyContentUnavailableReason.noAuthorizedMatchingSource)") - An absent source selection must not create a mapped range, valid or invalid
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift:238: error: -[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor] : XCTAssertEqual failed: ("mapped(iTorahCommunicationKit.StudyLocalContent(source: iTorahCommunicationKit.StudySharedSource(contentEngineID: "itorah.document", bookID: "git:davidpovarsky/Maktabah:Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift", editionID: "mapped-edition", sourceVersion: "86588c64e5df5e9893c5c229d505f861aacdf9e6", contentHash: "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a"), locationID: "line:3", readable: true, handle: "mapped"), mappingID: "verified-map", mappedSelection: Optional(iTorahCommunicationKit.StudyShareSelection(startUTF16: -1, endUTF16: 0, quoteHash: nil)))") is not equal to ("unavailable(iTorahCommunicationKit.StudyContentUnavailableReason.noAuthorizedMatchingSource)") - An absent source selection must not create a mapped range, valid or invalid
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingCannotInventSelectionForUnselectedAnchor]' failed (0.045 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' passed (0.001 seconds).
+Test Suite 'ContentAvailabilityTests' failed at 2026-12-14 01:30:22.692.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.046 (0.047) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' failed at 2026-12-14 01:30:22.692.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.046 (0.047) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 01:30:22.692.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.046 (0.048) seconds
+Note: Some test targets reported failures:
+  - iTorahCommunicationKitTests (XCTest)

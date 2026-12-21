@@ -1,0 +1,27 @@
+{
+  "commit": "7951834bedb1a698ed5c707341127df1abb83c08",
+  "startedAtUnix": 1797124056.002362,
+  "scope": "Full SDK compile and tests after additive native chat, typed selection panel and canonical source revocation",
+  "signing": false,
+  "physicalDevice": false,
+  "sourceReceipt": "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/.chat-acceptance-1797124056/source-receipt.json",
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/93895103be7be6895a15d172/SwiftPM",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/3dc5b2d02f026cb189bc2482",
+    "--jobs",
+    "2"
+  ],
+  "freeBytesBefore": 38007590912,
+  "exitCode": 1,
+  "seconds": 9.286,
+  "freeBytesAfter": 38001332224,
+  "sourceUnchanged": true,
+  "log": "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftPackage/.chat-acceptance-1797124056/swift-test.log",
+  "logSHA256": "1a35531e8d9afd965ac292a7deaa507e183d01ca1bd8952f7d5567a109e0682e"
+}

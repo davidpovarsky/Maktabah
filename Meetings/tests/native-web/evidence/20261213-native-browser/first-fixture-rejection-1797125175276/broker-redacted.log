@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/candidate/Meetings/server/broker.py", line 364, in <module>
+    if __name__=="__main__":main()
+  File "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/candidate/Meetings/server/broker.py", line 361, in main
+    server=Server(("127.0.0.1",args.port),settings,args.db,args.storage)
+  File "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/candidate/Meetings/server/broker.py", line 94, in __init__
+    self.store=Store(dbpath,storage_path,settings,clock=clock,moderator=moderator)
+  File "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/candidate/Meetings/server/store.py", line 187, in __init__
+    reject(u.scheme=="wss" and bool(u.hostname) and not u.username and not u.password
+  File "/Users/m1/builds/itorah-meetings-contract-f3696f61/native-web/candidate/Meetings/server/store.py", line 85, in reject
+    raise APIError(status, code)
+store.APIError: invalid_configuration

@@ -1,0 +1,206 @@
+{
+  "timestamp": "2026-12-12T23:25:38Z",
+  "vectors": [
+    {
+      "name": "uint64-max",
+      "expected": true,
+      "accepted": true,
+      "pass": true
+    },
+    {
+      "name": "mixed-hebrew-snapshot",
+      "expected": true,
+      "accepted": true,
+      "pass": true
+    },
+    {
+      "name": "zero-sequence-pdf",
+      "expected": true,
+      "accepted": true,
+      "pass": true
+    },
+    {
+      "name": "numeric-sequence",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "overflow-sequence",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "leading-zero",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "negative-sequence",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "numeric-epoch",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "future-version",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "unknown-event-kind",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "empty-presenter",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "control-character",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "unpaired-surrogate",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "bad-hash",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "empty-book",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "unknown-content-type",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "zero-page",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "boolean-page",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "fractional-page",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "negative-selection",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "reversed-selection",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "unknown-selection-field",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "duplicate-commentary",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "too-many-commentaries",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "null-optional",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "oversized-utf8-id",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "bad-scroll",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "bad-pointer",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "private-inventory-field",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "missing-edition",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "unknown-envelope-field",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "oversized-wire",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    },
+    {
+      "name": "malformed-json",
+      "expected": false,
+      "accepted": false,
+      "pass": true
+    }
+  ],
+  "passed": 33,
+  "total": 33,
+  "fixture": "Meetings/tests/contracts/fixtures/vectors.json"
+}

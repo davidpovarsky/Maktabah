@@ -1,0 +1,37 @@
+--- a/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift
++++ b/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift
+@@ -280,8 +280,13 @@
+     /// Apply only an authenticated canonical server snapshot. A refresh respects
+     /// follow opt-out even when the local participant is the presenter.
+     public mutating func receiveCanonical(_ event: StudyShareEvent, authenticatedSenderID: String) -> StudyShareReceiveResult {
+-        apply(event, authenticatedSenderID: authenticatedSenderID,
+-              local: authenticatedSenderID == localIdentity, navigateLocal: false)
++        if presenterID == localIdentity {
++            let privateAnchor = visibleAnchor
++            let result = apply(event, authenticatedSenderID: authenticatedSenderID, local: true)
++            if !following, let privateAnchor { _ = setPrivateAnchor(privateAnchor) }
++            return StudyShareReceiveResult(accepted: result.accepted, applied: following, reason: result.reason)
++        }
++        return receive(event, authenticatedSenderID: authenticatedSenderID)
+     }
+     public mutating func setFollowing(_ following: Bool) {
+         self.following = following
+@@ -310,8 +315,7 @@
+         lastSequence = nil; seenEventIDs.removeAll(); sharedAnchor = nil
+         return true
+     }
+-    private mutating func apply(_ event: StudyShareEvent, authenticatedSenderID: String,
+-                                local: Bool, navigateLocal: Bool = true) -> StudyShareReceiveResult {
++    private mutating func apply(_ event: StudyShareEvent, authenticatedSenderID: String, local: Bool) -> StudyShareReceiveResult {
+         func refused(_ reason: String) -> StudyShareReceiveResult {
+             StudyShareReceiveResult(accepted: false, applied: false, reason: reason)
+         }
+@@ -326,7 +330,7 @@
+            let incoming = UInt64(event.sequence), incoming <= previousNumber { return refused("stale-sequence") }
+         lastSequence = event.sequence; sharedAnchor = event.anchor
+         seenEventIDs = Array(seenEventIDs.suffix(255)); seenEventIDs.append(event.eventID)
+-        let navigate = (local && navigateLocal) || following
++        let navigate = local || following
+         if navigate { visibleAnchor = event.anchor }
+         return StudyShareReceiveResult(accepted: true, applied: navigate, reason: navigate ? "applied" : "following-paused")
+     }

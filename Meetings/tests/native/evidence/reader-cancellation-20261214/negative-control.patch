@@ -1,0 +1,4 @@
+--- a/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderResolution.swift
++++ b/Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderResolution.swift
+@@ -14 +13,0 @@
+-        work?.cancel()

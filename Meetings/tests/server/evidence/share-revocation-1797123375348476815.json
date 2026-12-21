@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-13T00:56:14.829845+00:00",
+  "finishedAt": "2026-12-13T00:56:15.347963+00:00",
+  "status": "PASS",
+  "testsRun": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "durationSeconds": 0.518159,
+  "scope": "canonical selected public share deletion/expiry; synthetic Store fixture only",
+  "activeDatabaseAccess": false,
+  "serverRestartPerformed": false,
+  "previousStoreSHA256": "cf5f9cf19598f188a19b475453aa083054b50b6eb1c2b8635f87926a8c74d9e7",
+  "storeSHA256": "2c570dc1d121dfe29149d1477687193fe0e3a47ebd5ddac61a93b0c7852554d2",
+  "testSHA256": "517c3b9aa2f44cc4669d89b5b5fd21f36c1b267aab02e42ca71d49b2d2e8bfc8",
+  "logSHA256": "1fdc31abe32e339a41876b999eebf4f0e0470e573403d93a2763ff36268a9846"
+}

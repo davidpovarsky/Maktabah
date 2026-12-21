@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-12T23:25:39Z",
+  "returncode": 0,
+  "source_revision": "90eb26c9a10595c06fba972d3c3044b5a48af474",
+  "suite": "original unchanged producer Server/test_broker.py",
+  "output": "test_bounded_room_creation (test_broker.BrokerTests.test_bounded_room_creation) ... ok\ntest_concurrent_single_use (test_broker.BrokerTests.test_concurrent_single_use) ... ok\ntest_expiry (test_broker.BrokerTests.test_expiry) ... ok\ntest_host_guest_and_claims (test_broker.BrokerTests.test_host_guest_and_claims) ... ok\ntest_invalid_code (test_broker.BrokerTests.test_invalid_code) ... ok\ntest_no_plaintext_codes_stored (test_broker.BrokerTests.test_no_plaintext_codes_stored) ... ok\ntest_single_use_and_role (test_broker.BrokerTests.test_single_use_and_role) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.334s\n\nOK\n"
+}

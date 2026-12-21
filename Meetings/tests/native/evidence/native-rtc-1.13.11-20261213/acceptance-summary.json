@@ -1,0 +1,82 @@
+{
+  "scope": "Native StudySharingTransport RTC/RPC, two actual Swift LiveKit clients, canonical/reader controlled fixtures",
+  "acceptedTest": "StudySharingTransportTests/testOriginalNativeRoomV2PersistenceFollowAndCapabilityRPC",
+  "targetStatus": "PASS",
+  "targetExecuted": 1,
+  "targetSkipped": 0,
+  "xctestSeconds": 4.127,
+  "swiftCommandSeconds": 8.832,
+  "nativeJobID": "job_373441a5c114",
+  "initialFailedJobID": "job_4962d164ef29",
+  "sourceReceiptSHA256": "22df75fedd4108f974b699996a44fa386a56f104d70bd0395af31fa95f6a5173",
+  "sourceUnchanged": true,
+  "sdk": {
+    "liveKitSwift": "2.21.0",
+    "swift": "6.4",
+    "xcode": "27.0 (27A266a)",
+    "architecture": "arm64",
+    "os": "macOS 27.0"
+  },
+  "server": {
+    "version": "1.13.11",
+    "binarySHA256": "e206308e6b2743e176fb1709c87aaad719684cfcaab5e698f1a20f15c3b1a9d4",
+    "binaryBytes": 53693650,
+    "mode": "normal",
+    "downloadPerformed": false
+  },
+  "helperAtNativeRunSHA256": "5417febb466bf6ce290208bb19a5bf9debb68c699bbb9d8b230c7b6138a3e599",
+  "finalHelperSHA256": "249f03a003990368d30144a4efbe0015fd2099c559e9ecae1bfafdf4291438ea",
+  "rawHarnessStatus": "FAIL",
+  "rawHarnessFailure": "Immediate exclusive port rebinding failed after both owned processes exited. Exact target passed.",
+  "cleanupStatus": "PASS in separate subsequent observation: no owned server PID, no listeners, all three ports bindable",
+  "correctionStatus": "Five isolated helper port lifecycle assertions PASS on Mac; TCP TIME_WAIT reproduced as errno48; active TCP/UDP still refused.",
+  "nativeRTCRerunAfterCorrection": false,
+  "gatesNotCovered": [
+    "LiveKit server 1.14.0 native compatibility",
+    "actual canonical HTTP issuer/account integration",
+    "full native reader or app UI",
+    "native to browser",
+    "public internet",
+    "physical camera or microphone",
+    "physical device",
+    "10 participants",
+    "durable self-hosted JWT revocation",
+    "TestFlight"
+  ],
+  "evidenceFiles": [
+    {
+      "name": "native-rtc-raw-result.json",
+      "sha256": "bc5ab8a0cbe92f018872a4b6bb98160607e4fb39f5ba1c258da04d77bc44784c"
+    },
+    {
+      "name": "native-rtc-test.log",
+      "sha256": "1480691d6bf15e7b81f37004d3604292f77b6279d9ada80ff6b0f3ba8e453fe0"
+    },
+    {
+      "name": "native-rtc-server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "first-failure-result.json",
+      "sha256": "a69d62125f848cfad39d1a80530ebf336af3e3a27b3cd295f87ebed5afafb949"
+    },
+    {
+      "name": "source-receipt.json",
+      "sha256": "22df75fedd4108f974b699996a44fa386a56f104d70bd0395af31fa95f6a5173"
+    }
+  ],
+  "precedingFullSDKRun": {
+    "owner": "root",
+    "jobID": "job_ed4dc898219f",
+    "exitCode": 0,
+    "executed": 28,
+    "passed": 25,
+    "skipped": 3,
+    "failed": 0,
+    "durationSeconds": 88.882,
+    "sourceReceiptSHA256": "22df75fedd4108f974b699996a44fa386a56f104d70bd0395af31fa95f6a5173",
+    "log": "resource-test.log",
+    "receipt": "resource-test-result.json",
+    "rerunPerformed": false
+  }
+}

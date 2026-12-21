@@ -1,0 +1,8 @@
+{
+  "gate": "MEDIA_LOOPBACK_10",
+  "status": "INCOMPLETE",
+  "reason": "Initial remote subprocess wrapper deadline expired without a completed driver receipt; no PASS inferred",
+  "recordedAt": "2026-12-12T23:39:46Z",
+  "source": "observed missing completed receipt and absence of driver process after bounded invocation",
+  "productionChanged": false
+}

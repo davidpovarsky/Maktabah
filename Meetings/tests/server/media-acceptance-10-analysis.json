@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "durationSeconds": 97.061,
+  "connected": 10,
+  "localPublications": 20,
+  "videoDecodedDisplayed": 90,
+  "audioPacketsAndSamples": 90,
+  "audioWaveformsNonzeroAtLastSample": 83,
+  "maxJoinMs": 10223,
+  "maxPublishMs": 20227,
+  "cleanupRoomEnded": true,
+  "failedGate": [
+    "Decoded full-mesh audio/video deadline exceeded for 10 participants"
+  ],
+  "backendSourceHashes": {
+    "broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "store.py": "5fbc1e52a0a522093c920c839f2c285b8fbb0f42c9e14a9ca268954d9dd46213",
+    "upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55"
+  },
+  "resourceMeasurements": "Not collected for failed wave; success-path-only instrumentation limitation"
+}

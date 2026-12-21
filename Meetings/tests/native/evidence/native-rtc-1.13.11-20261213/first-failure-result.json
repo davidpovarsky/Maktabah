@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-12T23:54:49.095065+00:00",
+  "scope": "two real Swift LiveKit clients with controlled canonical service and reader adapters",
+  "physicalDevice": false,
+  "publicNetwork": false,
+  "cameraMicrophoneCapture": false,
+  "freeBeforeBytes": 40098488320,
+  "status": "FAIL",
+  "errorType": "StopIteration",
+  "error": "",
+  "finishedAt": "2026-12-12T23:54:49.390618+00:00",
+  "freeAfterBytes": 40098824192
+}
