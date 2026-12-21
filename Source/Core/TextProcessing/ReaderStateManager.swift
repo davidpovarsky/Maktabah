@@ -16,10 +16,92 @@ class ReaderStateManager {
     private var viewerModeState: ReaderState = .init()
     private var searchModeState: ReaderState = .init()
     private var authorModeState: ReaderState = .init()
+    private var lifecycleSubscription: LifecycleSubscription?
+
+    init() {
+        lifecycleSubscription = BookLifecycleBus.shared.subscribe(phase: .domainState) { [weak self] event in
+            self?.applyLifecycleEvent(event)
+        }
+    }
+
+    private func applyLifecycleEvent(_ event: BookLifecycleEvent) {
+        viewerModeState = Self.sanitizedState(viewerModeState, for: event)
+        searchModeState = Self.sanitizedState(searchModeState, for: event)
+        authorModeState = Self.sanitizedState(authorModeState, for: event)
+
+        if case .libraryFolderChanged = event {
+            try? Self.fileManager.removeItem(at: Self.tabsSessionFileURL)
+        } else if case .bundledDataCleaned = event {
+            try? Self.fileManager.removeItem(at: Self.tabsSessionFileURL)
+        }
+    }
+
+    private static func sanitizedState(_ state: ReaderState, for event: BookLifecycleEvent) -> ReaderState {
+        var next = state
+        switch event {
+        case let .deleted(bookIds, _, removedFromCatalog):
+            sanitizeDeleted(&next, bookIds: bookIds, removedFromCatalog: removedFromCatalog)
+
+        case let .idChanged(oldId, newId, _, _):
+            sanitizeIdChanged(&next, oldId: oldId, newId: newId)
+
+        case let .updated(bookIds, _, _), let .integrated(bookIds, _, _):
+            if let currentId = next.currentBook?.id, bookIds.contains(currentId),
+               let fresh = LibraryCatalogStore.shared.booksById[currentId]
+            {
+                next.currentBook = fresh
+            }
+
+        case .libraryFolderChanged, .bundledDataCleaned:
+            next = ReaderState()
+        }
+        return next
+    }
+
+    private static func sanitizeDeleted(_ state: inout ReaderState, bookIds: Set<Int>, removedFromCatalog: Set<Int>) {
+        let deletedTables = Set(bookIds.map { "b\($0)" })
+        if let book = state.currentBook, bookIds.contains(book.id) {
+            let isRemoved = removedFromCatalog.contains(book.id) || (AppConfig.isUsingBundleMode && !IntegrationCache.shared.isBookIntegrated(book))
+            if isRemoved {
+                clearBookFields(&state)
+            }
+        }
+        if let results = state.searchResults {
+            state.searchResults = results.filter { !deletedTables.contains($0.tableName) }
+        }
+    }
+
+    private static func sanitizeIdChanged(_ state: inout ReaderState, oldId: Int, newId: Int) {
+        if state.currentBook?.id == oldId, let fresh = LibraryCatalogStore.shared.booksById[newId] {
+            state.currentBook = fresh
+        }
+        if let results = state.searchResults {
+            let oldTable = "b\(oldId)"
+            let newTable = "b\(newId)"
+            let newTitle = LibraryCatalogStore.shared.booksById[newId]?.book
+            state.searchResults = results.map { item in
+                guard item.tableName == oldTable else { return item }
+                return item.migratingBook(toTable: newTable, bookTitle: newTitle)
+            }
+        }
+    }
+
+    private static func clearBookFields(_ state: inout ReaderState) {
+        state.currentBook = nil
+        state.currentPage = nil
+        state.currentID = nil
+        state.currentPart = nil
+        state.expandedNodeIDs = []
+        state.sidebarScrollPosition = nil
+        state.scrollPosition = nil
+        state.selectedRange = nil
+    }
 
     private static let fileManager = FileManager.default
 
-    private static let statesDirectory: URL = {
+    private static var customStatesDirectory: URL?
+
+    private static let defaultStatesDirectory: URL = {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let maktabahDir = appSupport.appendingPathComponent("Maktabah/States")
         if !fileManager.fileExists(atPath: maktabahDir.path) {
@@ -28,11 +110,21 @@ class ReaderStateManager {
         return maktabahDir
     }()
 
-    private static var tabsSessionFileURL: URL {
+    static var statesDirectory: URL {
+        customStatesDirectory ?? defaultStatesDirectory
+    }
+
+    #if DEBUG
+    static func setCustomStatesDirectoryForTesting(_ url: URL?) {
+        customStatesDirectory = url
+    }
+    #endif
+
+    static var tabsSessionFileURL: URL {
         statesDirectory.appendingPathComponent("tabs_session.json")
     }
 
-    private static func legacyStateFileURL(for mode: AppMode) -> URL {
+    static func legacyStateFileURL(for mode: AppMode) -> URL {
         let filename: String
         switch mode {
         case .viewer: filename = "viewer_state.json"

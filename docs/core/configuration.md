@@ -132,6 +132,14 @@ enum AppConfig {
 !!! tip "Pemulihan Mode Bundel Otomatis (BootstrapManager)"
     Pada siklus inisialisasi aplikasi (khususnya di iOS melalui `BootstrapManager`), apabila konfigurasi diarahkan ke *Custom Mode* namun validasi `hasCustomDatabaseFolder()` gagal menemukan direktori fisik yang sah, sistem secara aman mengalihkan konfigurasi kembali ke *Bundle Mode* (`isUsingBundleMode = true`) guna mencegah kegagalan peluncuran (*crash/unresponsive launch*).
 
+### StorageConfiguration (Struct) & ConfigurationProviding (Protocol)
+
+Selain `AppConfig` yang statis, lapisan penyimpanan modern mengonsumsi abstraksi `ConfigurationProviding` agar *store* dan *engine* dapat diuji secara terisolasi tanpa menyentuh `UserDefaults`:
+
+* **`ConfigurationProviding` (*protocol* `Sendable`)**: Menyediakan resolusi *path* berbasis konfigurasi aktif, seperti `mainDatabasePath`, `specialDatabasePath`, `updatesWorkingDirectory`, `historyDatabaseURL`, `annotationsDatabaseURL`, `resultsDatabaseURL`, `bookFilesPath`, `integrationCacheDirectory` (`integration_cache_v2`), `archiveDatabasePath(archiveId:)`, dan `archiveFtsDatabasePath(archiveId:)`.
+* **`LiveConfigurationProvider` (*struct*)**: Implementasi produksi yang meneruskan pembacaan ke `AppConfig`.
+* **`StaticConfigurationProvider` (*struct*)**: Implementasi statis terisolasi yang membungkus `StorageConfiguration` khusus untuk pengujian unit paralel.
+
 ### SettingsActions (Enum)
 
 `SettingsActions` memfasilitasi interaksi I/O eksternal dan pemindahan berkas.
@@ -186,7 +194,7 @@ final class SettingsViewModel {
 
 **Penjelasan Status Utama:**
 
-* `isVacuuming`: Penanda status (*flag*) untuk menampilkan indikator pemuatan dan menonaktifkan tombol saat `BookArchiveIntegrator.shared.vacuumPendingArchives()` berjalan di latar belakang (*background thread*). Penanda ini digunakan pada `AppDelegate` macOS untuk menjalankan perintah `VACUUM` saat aplikasi ditutup, khususnya pada berkas basis data yang tabel bukunya telah dihapus saat aplikasi berjalan.
+* `isVacuuming`: Penanda status (*flag*) untuk menampilkan indikator pemuatan dan menonaktifkan tombol saat `BookMutationEngine.shared.vacuumPendingArchives()` berjalan di latar belakang (*background thread*). Penanda ini digunakan pada `AppDelegate` macOS untuk menjalankan perintah `VACUUM` saat aplikasi ditutup, khususnya pada berkas basis data yang tabel bukunya telah dihapus saat aplikasi berjalan.
 * `showCollisionAlert`: Menginstruksikan `SettingsView` untuk menampilkan peringatan konflik berkas saat migrasi.
 * `pendingCollisionAction`: Menyimpan titik URL untuk melanjutkan proses migrasi setelah opsi penyelesaian konflik (timpa atau pertahankan) dipilih oleh pengguna.
 
@@ -214,7 +222,7 @@ enum MigrationResolution {
 
 ### StorageError (Enum)
 
-Sistem melemparkan (`throw`) jenis enum `StorageError` apabila instruksi I/O mengalami kegagalan. Karena mengadopsi *protocol* `LocalizedError`, setiap *case* menyediakan deskripsi pesan galat standar.
+Sistem melemparkan (`throw`) jenis enum `StorageError` apabila instruksi I/O mengalami kegagalan. Karena mengadopsi protocol `LocalizedError`, setiap *case* menyediakan deskripsi pesan galat standar.
 
 ```swift
 enum StorageError: Error, LocalizedError {
@@ -233,3 +241,19 @@ enum StorageError: Error, LocalizedError {
 * `cannotAccessSecurityScope`: Mekanisme *sandbox* macOS atau iOS menolak perpanjangan izin `security-scoped bookmark` yang diperlukan untuk operasi baca-tulis berkas secara persisten.
 * `collision`: Terdeteksi berkas identik di direktori tujuan (menyertakan *payload* URL tujuan).
 * `downloadTimeout`: Batas waktu pengunduhan (*timeout*) terlampaui saat sinkronisasi berkas.
+
+---
+
+## Preferensi Pengguna (`UserDefaults.swift`)
+
+### UserDefaults (Extension)
+
+`UserDefaults.swift` mengelola kunci-kunci preferensi pengguna pada tingkat sistem:
+
+* **Tipografi & Pembaca (`TextViewKeys`)**: `fontSize`, `fontName`, `lineHeight`, `showHarakat`, `backgroundColorLight/Dark`, `extendScreenTime`, `enhancedUnderline`.
+* **Anotasi & Navigasi (`AnnotationsKeys`)**:
+    * `selectedAnnSortField`: Kriteria pengurutan (`AnnotationSortField`: tanggal dibuat, posisi halaman/jilid, atau alfabetis).
+    * `selectedAnnSortOrder`: Arah pengurutan (`AnnotationSortOrder`: *ascending* / *descending*).
+    * `selectedAnnGroupingMode`: Mode pengelompokan hierarki (`AnnotationGroupingMode`: kitab, tag, atau linimasa).
+    * `annMaxNumberOfLines` & `ctxMaxNumberOfLines`: Batasan jumlah baris teks catatan dan kutipan konteks pada sel anotasi.
+    * `showAnnotationDate`: Mengontrol visibilitas stempel tanggal pada sel anotasi (`Bool`, *default* `true`). Saat disetel ke `false`, pemformatan tanggal dan pengukuran lebar tanggal di-bypass sepenuhnya pada kalkulasi tinggi baris guna menghindari *frame drop* saat pengguliran cepat.

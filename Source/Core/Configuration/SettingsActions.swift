@@ -175,7 +175,7 @@ enum SettingsActions {
             return false
         }
 
-        DatabaseManager.shared.reloadConnectionAndLibrary()
+        BookMutationEngine.shared.switchLibraryFolder()
 
         FtsMigrationManager.shared.checkNeedsMigration()
 
@@ -220,7 +220,7 @@ enum SettingsActions {
         AppConfig.migrateToBundleMode()
 
         let finishSetup = {
-            DatabaseManager.shared.reloadConnectionAndLibrary()
+            BookMutationEngine.shared.switchLibraryFolder()
             FtsMigrationManager.shared.checkNeedsMigration()
         }
 
@@ -344,23 +344,25 @@ enum SettingsActions {
         }
 
         try validateNewDirectoryURL(newURL, fm: fm)
-
         if let oldURL, oldURL.standardizedFileURL == newURL.standardizedFileURL { return }
-        try MaktabahUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: {
-            if resolution == .ask, let oldURL {
-                for name in MaktabahUserDataStorage.databaseFiles {
-                    if fm.fileExists(atPath: oldURL.appendingPathComponent(name).path),
-                       fm.fileExists(atPath: newURL.appendingPathComponent(name).path) {
-                        throw StorageError.collision(newURL)
-                    }
-                }
-            }
-        }) {
+
+        let checkCollisions: () throws -> Void = {
+            guard resolution == .ask, let oldURL, fm.fileExists(atPath: oldURL.path) else { return }
+            try checkDatabaseFileCollisions(from: oldURL, to: newURL, fm: fm)
+        }
+
+        // 1. Cek collision SEBELUM memutus koneksi database aktif; diulang di dalam lease.
+        try checkCollisions()
+
+        // 2. Putus koneksi, pindahkan file, lalu sambungkan kembali di folder baru. Jika gagal,
+        //    bootstrap menyambungkan kembali folder yang masih aktif.
+        try MaktabahUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: checkCollisions) {
             if let oldURL, fm.fileExists(atPath: oldURL.path) {
                 try migrateDatabaseFiles(from: oldURL, to: newURL, resolution: resolution, fm: fm)
             }
             AppConfig.saveBookmark(url: newURL, key: AppConfig.annotationsAndResultsFolder)
         }
+        AppConfig.releaseRetiredScopedResources()
     }
 
     private static func validateNewDirectoryURL(_ newURL: URL, fm: FileManager) throws {
@@ -372,49 +374,138 @@ enum SettingsActions {
         }
     }
 
-    private static func migrateDatabaseFiles(
+    static let databaseFilesToMove: [String] = [
+        "Annotations.sqlite", "SearchResults.sqlite", "History.sqlite",
+        "Annotations.sqlite-wal", "Annotations.sqlite-shm",
+        "SearchResults.sqlite-wal", "SearchResults.sqlite-shm",
+        "History.sqlite-wal", "History.sqlite-shm",
+    ]
+
+    static func checkDatabaseFileCollisions(
+        from oldURL: URL,
+        to newURL: URL,
+        fm: FileManager = .default
+    ) throws {
+        for fileName in databaseFilesToMove {
+            let sourceFile = oldURL.appendingPathComponent(fileName)
+            guard fm.fileExists(atPath: sourceFile.path) else { continue }
+
+            let destFile = newURL.appendingPathComponent(fileName)
+            if fm.fileExists(atPath: destFile.path) {
+                throw StorageError.collision(newURL)
+            }
+        }
+    }
+
+    private struct MigrationStaging {
+        /// Complete copies under temporary names; `dest` is not touched until all of them exist.
+        var copies: [(source: URL, temporary: URL, dest: URL)] = []
+        /// Destination files that must not stay next to an incoming database.
+        var displacedDestFiles: [URL] = []
+        var backups: [(dest: URL, backup: URL)] = []
+        var installedDestFiles: [URL] = []
+        var sourceFilesToRemove: [URL] = []
+    }
+
+    /// Atomic for the whole set: sources are removed only after every file is installed, and any
+    /// failure restores the destination. Copying under temporary names keeps an interrupted move
+    /// resumable by `MaktabahUserDataStorage`, which never sees a half-copied database.
+    static func migrateDatabaseFiles(
         from oldURL: URL,
         to newURL: URL,
         resolution: AppConfig.MigrationResolution,
-        fm: FileManager
+        fm: FileManager = .default
     ) throws {
-        let filesToMove = [
-            "Annotations.sqlite", "SearchResults.sqlite", "History.sqlite",
-            "Annotations.sqlite-wal", "Annotations.sqlite-shm",
-            "SearchResults.sqlite-wal", "SearchResults.sqlite-shm",
-            "History.sqlite-wal", "History.sqlite-shm",
-        ]
-
-        // Phase 1: Check for collisions
         if resolution == .ask {
-            for fileName in filesToMove {
-                let sourceFile = oldURL.appendingPathComponent(fileName)
-                guard fm.fileExists(atPath: sourceFile.path) else { continue }
-
-                let destFile = newURL.appendingPathComponent(fileName)
-                if fm.fileExists(atPath: destFile.path) {
-                    throw StorageError.collision(newURL)
-                }
-            }
+            try checkDatabaseFileCollisions(from: oldURL, to: newURL, fm: fm)
         }
 
-        // Phase 2: Execute migration
-        for fileName in filesToMove {
-            let sourceFile = oldURL.appendingPathComponent(fileName)
-            let destFile = newURL.appendingPathComponent(fileName)
+        var staging = MigrationStaging()
 
-            guard fm.fileExists(atPath: sourceFile.path) else { continue }
-
-            if fm.fileExists(atPath: destFile.path) {
-                if resolution == .keepDestination {
-                    try? fm.removeItem(at: sourceFile)
-                    continue
-                } else if resolution == .overwriteDestination {
-                    try? fm.removeItem(at: destFile)
-                }
+        do {
+            for name in MaktabahUserDataStorage.databaseNames {
+                try stageDatabaseFamily(
+                    name, from: oldURL, to: newURL, resolution: resolution, fm: fm, staging: &staging
+                )
             }
+            try installStagedFiles(fm: fm, staging: &staging)
+        } catch {
+            rollbackMigration(staging: staging, fm: fm)
+            throw error
+        }
 
-            try fm.moveItem(at: sourceFile, to: destFile)
+        finalizeMigration(staging: staging, fm: fm)
+    }
+
+    /// The main file decides for its sidecars: a WAL/SHM never ends up beside a different database.
+    private static func stageDatabaseFamily(
+        _ name: String,
+        from oldURL: URL,
+        to newURL: URL,
+        resolution: AppConfig.MigrationResolution,
+        fm: FileManager,
+        staging: inout MigrationStaging
+    ) throws {
+        guard fm.fileExists(atPath: oldURL.appendingPathComponent(name).path) else { return }
+
+        let family = [name, name + "-wal", name + "-shm"]
+        let sources = family.filter { fm.fileExists(atPath: oldURL.appendingPathComponent($0).path) }
+
+        if resolution == .keepDestination, fm.fileExists(atPath: newURL.appendingPathComponent(name).path) {
+            staging.sourceFilesToRemove += sources.map { oldURL.appendingPathComponent($0) }
+            return
+        }
+
+        for file in sources {
+            let source = oldURL.appendingPathComponent(file)
+            let dest = newURL.appendingPathComponent(file)
+            let temporary = dest.appendingPathExtension("migrating")
+            try? fm.removeItem(at: temporary)
+            staging.copies.append((source: source, temporary: temporary, dest: dest))
+            try fm.copyItem(at: source, to: temporary)
+            staging.sourceFilesToRemove.append(source)
+        }
+        staging.displacedDestFiles += family.map { newURL.appendingPathComponent($0) }
+            .filter { fm.fileExists(atPath: $0.path) }
+    }
+
+    /// Same-folder renames only.
+    private static func installStagedFiles(fm: FileManager, staging: inout MigrationStaging) throws {
+        for dest in staging.displacedDestFiles {
+            let backup = dest.appendingPathExtension("rollback-\(UUID().uuidString)")
+            try fm.moveItem(at: dest, to: backup)
+            staging.backups.append((dest: dest, backup: backup))
+        }
+        for copy in staging.copies {
+            try fm.moveItem(at: copy.temporary, to: copy.dest)
+            staging.installedDestFiles.append(copy.dest)
+        }
+    }
+
+    private static func rollbackMigration(
+        staging: MigrationStaging,
+        fm: FileManager
+    ) {
+        for destFile in staging.installedDestFiles {
+            try? fm.removeItem(at: destFile)
+        }
+        for entry in staging.backups {
+            try? fm.moveItem(at: entry.backup, to: entry.dest)
+        }
+        for copy in staging.copies {
+            try? fm.removeItem(at: copy.temporary)
+        }
+    }
+
+    private static func finalizeMigration(
+        staging: MigrationStaging,
+        fm: FileManager
+    ) {
+        for sourceFile in staging.sourceFilesToRemove {
+            try? fm.removeItem(at: sourceFile)
+        }
+        for entry in staging.backups {
+            try? fm.removeItem(at: entry.backup)
         }
     }
 

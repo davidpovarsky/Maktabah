@@ -83,7 +83,7 @@ final class OtzariaLibraryUpdateController {
                 // Also resume interrupted readers after a cancelled/failed
                 // download against the still-installed previous snapshot.
                 if acquiredResourceOwner, BackendCoordinator.shared.activeBackendID == .otzaria {
-                    LibraryDataManager.shared.resetState()
+                    LibraryCatalogStore.shared.resetState()
                     NotificationCenter.default.post(name: .otzariaManagedLibraryDidUpdate, object: nil)
                 }
             }

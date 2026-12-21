@@ -46,8 +46,9 @@ struct AnnotationViewControllerWrapper: UIViewControllerRepresentable {
         viewModel.onIncrementalUpdate = { [weak vc] diff in
             vc?.handleIncrementalUpdate(diff: diff)
         }
-        viewModel.onTreeUpdate = { [weak vc] nodes, mode in
-            vc?.handleTreeUpdate(nodes: nodes.map { SwiftUIAnnotationNode(from: $0) }, groupingMode: mode)
+        viewModel.onTreeUpdate = { [weak vc, weak viewModel] _, mode in
+            guard let swiftUINodes = viewModel?.swiftUINodes else { return }
+            vc?.handleTreeUpdate(nodes: swiftUINodes, groupingMode: mode)
         }
         viewModel.onTagsChanged = { [weak vc] _ in
             vc?.updateTagFilterHeader()
@@ -121,7 +122,7 @@ struct AnnotationViewControllerWrapper: UIViewControllerRepresentable {
                     return
                 } else if locator.backend == .otzaria {
                     let otzariaBookId = ann.bkId > 0 ? ann.bkId : (Annotation.extractOtzariaBookId(from: locator.workKey) ?? ann.bkId)
-                    if let book = LibraryDataManager.shared.booksById[otzariaBookId] ?? LibraryDataManager.shared.getBook([otzariaBookId]).first {
+                    if let book = LibraryCatalogStore.shared.booksById[otzariaBookId] ?? LibraryCatalogStore.shared.getBook([otzariaBookId]).first {
                         navigationManager.openBook(
                             book,
                             options: OpenBookOptions(
@@ -134,7 +135,7 @@ struct AnnotationViewControllerWrapper: UIViewControllerRepresentable {
                 }
             }
 
-            if let book = LibraryDataManager.shared.booksById[ann.bkId] ?? LibraryDataManager.shared.getBook([ann.bkId]).first {
+            if let book = LibraryCatalogStore.shared.booksById[ann.bkId] ?? LibraryCatalogStore.shared.getBook([ann.bkId]).first {
                 navigationManager.openBook(
                     book,
                     options: OpenBookOptions(

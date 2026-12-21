@@ -323,7 +323,7 @@ struct iOSMainViewSmokeAutomation {
                 return (false, "backend=\(backend.rawValue) UIKitSnapshot roots=\(model.rootCategories.count)")
             }
             guard validateCanonicalBookIndex(model.rootCategories) else {
-                return (false, "backend=\(backend.rawValue) canonicalIndex roots=\(model.rootCategories.count) indexedBooks=\(LibraryDataManager.shared.booksById.count)")
+                return (false, "backend=\(backend.rawValue) canonicalIndex roots=\(model.rootCategories.count) indexedBooks=\(LibraryCatalogStore.shared.booksById.count)")
             }
         }
         return (true, nil)
@@ -359,14 +359,14 @@ struct iOSMainViewSmokeAutomation {
 
         let located = occurrences.compactMap(\.backendLocator)
         guard !located.isEmpty else {
-            return Set(occurrences.map(\.id)).count == LibraryDataManager.shared.booksById.count
+            return Set(occurrences.map(\.id)).count == LibraryCatalogStore.shared.booksById.count
         }
         let uniqueLocators = Set(located.map { "\($0.backend.rawValue)|\($0.workKey)" })
-        let indexedLocators = Set(LibraryDataManager.shared.booksById.values.compactMap { book in
+        let indexedLocators = Set(LibraryCatalogStore.shared.booksById.values.compactMap { book in
             book.backendLocator.map { "\($0.backend.rawValue)|\($0.workKey)" }
         })
         return uniqueLocators == indexedLocators
-            && Set(LibraryDataManager.shared.booksById.keys).count == LibraryDataManager.shared.booksById.count
+            && Set(LibraryCatalogStore.shared.booksById.keys).count == LibraryCatalogStore.shared.booksById.count
     }
 
     private func prepareSmokeSearch(query: String) async -> SearchResultItem? {

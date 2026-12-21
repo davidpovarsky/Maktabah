@@ -69,7 +69,7 @@ func markAnnotationDirty() {
 Saat aplikasi berpindah ke latar belakang (`applicationDidResignActive`) atau sebelum terminasi, `flushPendingUpdates(forceCloudKit:)` dieksekusi secara asinkron:
 
 1. **Atomisitas Flag**: Membaca dan mereset kedua flag dirty sekaligus di dalam blok `lock.withLock` agar tidak ada pembaruan mutasi yang hilang.
-2. **Kompilasi Snapshot**: Mengompilasi 6 item terbaru dari database riwayat (`HistoryDatabaseManager`) atau anotasi (`AnnotationStore`) beserta resolusi judul kitab dari `LibraryDataManager`.
+2. **Kompilasi Snapshot**: Mengompilasi 6 item terbaru dari database riwayat (`HistoryDatabaseManager`) atau anotasi (`AnnotationStore`) beserta resolusi judul kitab dari `LibraryCatalogStore`.
 3. **Penyimpanan Lokal & Deteksi Perubahan**: Memanggil `snapshot.saveIfChanged(comparingWith:)`. Apabila ada perubahan konten, `WidgetCenter.shared.reloadTimelines(ofKind:)` langsung dipanggil untuk merefresh widget lokal.
 4. **CloudKit Throttling**: Pengunggahan snapshot ke iCloud dibatasi dengan interval 30 menit (`uploadThrottleInterval = 30 * 60`) untuk menghemat kuota jaringan dan baterai, kecuali parameter `bypassThrottle` bernilai `true`.
 
@@ -96,7 +96,7 @@ Setiap provider mengimplementasikan 3 *protocol* esensial:
 
 1. **`placeholder(in:)`**: Menghasilkan data dummy instan (`Kitab Al-Umm`) saat widget pertama kali ditambahkan ke galeri widget sebelum data nyata terbaca.
 2. **`snapshot(for:in:)`**: Mengambil data snapshot tercepat via `Snapshot.loadLocal()` dari file JSON di App Group container untuk ditampilkan pada pratinjau galeri widget.
-3. **`timeline(for:in:)`**: Memanggil `CloudKitFetcher.shared.fetchActive()` (yang memprioritaskan App Group lokal lalu remote fallback), memetakan item menjadi `TimelineEntry`, dan mengembalikan `Timeline(entries: [entry], policy: .nextRefresh)`.
+3. **`timeline(for:in:)`**: Memanggil `CloudKitFetcher.shared.fetchActive()` (yang memuat data App Group lokal secara instan sebagai *local-first*, diikuti sinkronisasi remote dengan batas waktu maksimal 3.0 detik), memetakan item menjadi `TimelineEntry`, dan mengembalikan `Timeline(entries: [entry], policy: .nextRefresh)`.
 
 ### Kebijakan Refresh (`.nextRefresh`)
 Kebijakan `.nextRefresh` menyerahkan kendali jadwal evaluasi ulang kepada sistem operasi berdasarkan frekuensi keterlihatan (*widget budget*), sambil tetap mengizinkan invalidasi instan secara terprogram dari Host App melalui `WidgetCenter.shared.reloadTimelines`.

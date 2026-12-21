@@ -23,7 +23,7 @@ enum OtzariaSearchResultResolver {
 
     static func resolveBook(
         from result: SearchResultItem,
-        libraryDataManager: LibraryDataManager
+        libraryDataManager: LibraryCatalogStore
     ) -> BooksData? {
         guard let bookId = bookId(from: result.tableName) else { return nil }
         return libraryDataManager.getBook([bookId]).first

@@ -9,13 +9,17 @@ import UniformTypeIdentifiers
 
 struct OfflineImportFormView: View {
     @State private var viewModel: BookImportViewModel
-    let onImport: (URL, BookMetadata, [String: any Sendable]?) async -> Void
+    let onImportCompleted: @MainActor (Result<BookMutationReceipt, Error>) -> Void
     @Environment(\.dismiss) var dismiss
     @Environment(\.openURL) var openURL
 
-    init(onImport: @escaping (URL, BookMetadata, [String: any Sendable]?) async -> Void) {
-        self.onImport = onImport
-        _viewModel = .init(wrappedValue: BookImportViewModel.init())
+    @MainActor
+    init(
+        onImportCompleted: @escaping @MainActor (Result<BookMutationReceipt, Error>) -> Void,
+        viewModel: BookImportViewModel? = nil
+    ) {
+        self.onImportCompleted = onImportCompleted
+        _viewModel = .init(wrappedValue: viewModel ?? BookImportViewModel())
     }
 
     var body: some View {
@@ -183,8 +187,7 @@ struct OfflineImportFormView: View {
             HStack {
                 if viewModel.isBookIdTaken {
                     if let id = Int(viewModel.customBookIdText) {
-                        let coreVersion = AppConfig.cachedCoreVersionDouble ?? 0.1
-                        let system = coreVersion < 1.0 ? id <= 32792 : id <= 151_203
+                        let system = CoreBookOriginClassifier.shared.isCoreBook(id: id)
                         statusBadge(
                             text: system
                                 ? String(localized: .Library.idReservedBySystem)
@@ -230,9 +233,9 @@ struct OfflineImportFormView: View {
     }
 
     private var selectBookField: some View {
-        AdaptiveLabeledContent(String(localized: "Select Book")) {
+        AdaptiveLabeledContent("Select Book") {
             let title = viewModel.selectedBookId.flatMap { bookId in
-                LibraryDataManager.shared.booksById[bookId].map { "\($0.book) (ID: \(bookId))" }
+                LibraryCatalogStore.shared.booksById[bookId].map { "\($0.book) (ID: \(bookId))" }
             }
             pickerSelectorButton(title: title) {
                 viewModel.showBookPicker = true
@@ -319,13 +322,9 @@ struct OfflineImportFormView: View {
 
         Toggle("Multi-Language", isOn: $viewModel.isMultiLanguage)
 
-        AdaptiveLabeledContent("Edition") {
-            TextField("", text: $viewModel.betaka, prompt: Text("Optional"))
-        }
+        AdaptiveMultilineField("Edition", text: $viewModel.betaka)
 
-        AdaptiveLabeledContent(.Library.informationInf) {
-            TextField("", text: $viewModel.inf, prompt: Text("Optional"))
-        }
+        AdaptiveMultilineField(.Library.informationInf, text: $viewModel.inf)
 
         AdaptiveLabeledContent("Tafseer Name") {
             TextField("", text: $viewModel.tafseerNam, prompt: Text("Optional"))
@@ -380,13 +379,9 @@ struct OfflineImportFormView: View {
             TextField("", text: $viewModel.authorName, prompt: Text(.Library.placeholderAuthorName))
         }
 
-        AdaptiveLabeledContent(.Library.authorInfo) {
-            TextField("", text: $viewModel.authorInf, prompt: Text("Optional"))
-        }
+        AdaptiveMultilineField(.Library.authorInfo, text: $viewModel.authorInf)
 
-        AdaptiveLabeledContent(.Library.fullNameLng) {
-            TextField("", text: $viewModel.authorLng, prompt: Text("Optional"))
-        }
+        AdaptiveMultilineField(.Library.fullNameLng, text: $viewModel.authorLng)
 
         AdaptiveLabeledContent(.Library.deathYear) {
             TextField("", text: $viewModel.authorHigriD, prompt: Text(.Library.placeholderDeathYear))
@@ -550,7 +545,8 @@ struct OfflineImportFormView: View {
                     if viewModel.importMode == 2 {
                         await viewModel.performChangeBookId()
                     } else {
-                        await viewModel.performImport(onImport: onImport)
+                        let result = await viewModel.performImport()
+                        onImportCompleted(result)
                     }
                 }
             } label: {

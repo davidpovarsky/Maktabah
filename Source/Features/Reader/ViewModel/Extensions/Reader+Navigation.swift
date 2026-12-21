@@ -97,30 +97,61 @@ extension ReaderViewModel {
 
     // MARK: - Navigation Limits
 
+    func resetNavigationLimits() {
+        navigationLimitsTask?.cancel()
+        navigationLimitsTask = nil
+        lastNavigationLimitsKey = nil
+        totalParts = 0
+        minPageInPart = 0
+        maxPageInPart = 0
+    }
+
     func updateNavigationLimits() {
         guard currentBook?.backendLocator == nil else { return }
         guard let part = currentPart, let book = currentBook else { return }
-        let bkid = String(book.id)
+        let bookId = book.id
+        let bkid = String(bookId)
+        let juz = part < 1 ? 1 : part
         let connection = bookConnection
         let database = connection.db
         let archive = connection.currentArchiveId
         let backend = BackendCoordinator.shared.activeBackendID
         let backendGeneration = BackendCoordinator.shared.generation
         let adapterEnabled = OtzariaBookConnectionAdapter.isEnabled
+        let limitsKey = NavigationLimitsKey(
+            bookId: bookId, part: juz, backend: backend,
+            backendGeneration: backendGeneration, usesOtzariaAdapter: adapterEnabled
+        )
 
-        Task.detached { [weak self] in
-            guard let self else { return }
+        if lastNavigationLimitsKey == limitsKey, totalParts > 0 {
+            navigationLimitsTask?.cancel()
+            #if os(macOS)
+            onNavigationLimitsChanged?()
+            #endif
+            return
+        }
+
+        navigationLimitsTask?.cancel()
+        navigationLimitsTask = Task.detached { [weak self] in
+            guard !Task.isCancelled else { return }
             let total = connection.getTotalParts(bkid: bkid)
+            guard !Task.isCancelled else { return }
 
-            let juz = part < 1 ? 1 : part
-            let minPg = connection.getMinPagesInPart(bkid: bkid, part: juz)
-            let maxPg = connection.getPagesInPart(bkid: bkid, part: juz)
+            // The single range query reads the archive table directly, so the
+            // Otzaria adapter keeps its own per-bound entry points.
+            let (minPg, maxPg): (Int, Int) = adapterEnabled
+                ? (connection.getMinPagesInPart(bkid: bkid, part: juz), connection.getPagesInPart(bkid: bkid, part: juz))
+                : connection.getPageRangeInPart(bkid: bkid, part: juz)
+            guard !Task.isCancelled else { return }
 
-            await MainActor.run {
+            await MainActor.run { [weak self] in
+                guard let self else { return }
                 @MainActor func isCurrent() -> Bool {
-                    self.currentBook === book
+                    let activeJuz = (self.currentPart ?? 0) < 1 ? 1 : (self.currentPart ?? 0)
+                    return !Task.isCancelled
+                        && self.currentBook === book
                         && self.currentBook?.backendLocator == nil
-                        && self.currentPart == part
+                        && activeJuz == juz
                         && self.bookConnection === connection
                         && connection.db === database
                         && connection.currentArchiveId == archive
@@ -135,6 +166,7 @@ extension ReaderViewModel {
                 self.minPageInPart = minPg
                 guard isCurrent() else { return }
                 self.maxPageInPart = maxPg
+                self.lastNavigationLimitsKey = limitsKey
                 #if os(macOS)
                 guard isCurrent() else { return }
                 self.onNavigationLimitsChanged?()
@@ -174,6 +206,9 @@ extension ReaderViewModel {
                         && BackendCoordinator.shared.generation == backendGeneration
                         && OtzariaBookConnectionAdapter.isEnabled == adapterEnabled
                 })
+                #if os(macOS)
+                if self.currentBook === book { self.updateNavigationLimits() }
+                #endif
             }
         }
     }

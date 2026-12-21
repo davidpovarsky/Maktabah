@@ -151,6 +151,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     private var observerTokens: [NotificationToken] = []
+    private var lifecycleSubscription: LifecycleSubscription?
     private var lastKnownBackendID: BackendID = BackendCoordinator.shared.activeBackendID
     private var isSwitchingBackend: Bool = false
     @ObservationIgnored var temporaryLibrarySession = false
@@ -169,52 +170,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
     }
 
     private func setupObservers() {
-        observerTokens.append(
-            NotificationToken(
-                token: NotificationCenter.default.addObserver(
-                    forName: .bookIntegrated,
-                    object: nil,
-                    queue: .main
-                ) { [weak self] notification in
-                    guard let bookId = notification.object as? Int else {
-                        return
-                    }
-                    Task { @MainActor [weak self] in
-                        guard let self else { return }
-                        handleBookIntegrationChanged(bookId: bookId)
-                    }
-                }
-            )
-        )
-
-        observerTokens.append(
-            NotificationToken(
-                token: NotificationCenter.default.addObserver(
-                    forName: .libraryFolderChanged,
-                    object: nil,
-                    queue: .main
-                ) { [weak self] _ in
-                    Task { @MainActor [weak self] in
-                        self?.clearAllTabs()
-                    }
-                }
-            )
-        )
-
-        observerTokens.append(
-            NotificationToken(
-                token: NotificationCenter.default.addObserver(
-                    forName: .bookIdMigrated,
-                    object: nil,
-                    queue: .main
-                ) { [weak self] notification in
-                    guard let migration = notification.bookIdMigration else { return }
-                    Task { @MainActor [weak self] in
-                        self?.handleBookIdMigrated(oldId: migration.oldId, newId: migration.newId)
-                    }
-                }
-            )
-        )
+        lifecycleSubscription = BookLifecycleBus.shared.subscribe(phase: .presentation) { [weak self] event in
+            self?.handleBookLifecycleEvent(event)
+        }
 
         observerTokens.append(
             NotificationToken(
@@ -246,8 +204,70 @@ class iOSNavigationManager: BackendSwitchParticipant {
         )
     }
 
+    private func handleDeletedBooks(_ bookIds: Set<Int>, removedFromCatalog: Set<Int>) {
+        let ldm = LibraryCatalogStore.shared
+        let tabsToClose = openTabs.filter { tab in
+            guard bookIds.contains(tab.book.id) else { return false }
+            return removedFromCatalog.contains(tab.book.id)
+                || (AppConfig.isUsingBundleMode && !IntegrationCache.shared.isBookIntegrated(tab.book))
+                || ldm.booksById[tab.book.id] == nil
+        }
+        for tab in tabsToClose {
+            closeTab(id: tab.id)
+        }
+        if let infoBook = selectedBookForInfo, bookIds.contains(infoBook.id) {
+            let infoBookGone = removedFromCatalog.contains(infoBook.id)
+                || (AppConfig.isUsingBundleMode && !IntegrationCache.shared.isBookIntegrated(infoBook))
+                || ldm.booksById[infoBook.id] == nil
+            if infoBookGone {
+                selectedBookForInfo = nil
+            }
+        }
+    }
+
+    private func handleBookLifecycleEvent(_ event: BookLifecycleEvent) {
+        switch event {
+        case .deleted, .updated, .integrated:
+            // Managed Otzaria content does not use legacy archive integration.
+            if OtzariaNavigationAdapter.shouldIgnoreBookIntegrationChange() { return }
+        default:
+            break
+        }
+
+        switch event {
+        case let .deleted(bookIds, _, removedFromCatalog):
+            handleDeletedBooks(bookIds, removedFromCatalog: removedFromCatalog)
+
+        case let .updated(bookIds, _, _), let .integrated(bookIds, _, _):
+            let ldm = LibraryCatalogStore.shared
+            for i in 0 ..< openTabs.count where bookIds.contains(openTabs[i].book.id) {
+                if let freshBook = ldm.booksById[openTabs[i].book.id] {
+                    let oldTab = openTabs[i]
+                    openTabs[i] = ReaderTab(
+                        id: oldTab.id,
+                        book: freshBook,
+                        initialContentId: oldTab.initialContentId,
+                        viewModel: oldTab.viewModel
+                    )
+                    if selectedBook?.id == freshBook.id {
+                        selectedBook = freshBook
+                    }
+                    if selectedBookForInfo?.id == freshBook.id {
+                        selectedBookForInfo = freshBook
+                    }
+                }
+            }
+
+        case let .idChanged(oldId, newId, _, _):
+            handleBookIdMigrated(oldId: oldId, newId: newId)
+
+        case .libraryFolderChanged, .bundledDataCleaned:
+            clearAllTabs(persistActiveState: false)
+        }
+    }
+
     private func handleBookIdMigrated(oldId: Int, newId: Int) {
-        let ldm = LibraryDataManager.shared
+        let ldm = LibraryCatalogStore.shared
         guard let newBookData = ldm.booksById[newId] else { return }
 
         for i in 0 ..< openTabs.count where openTabs[i].book.id == oldId {
@@ -258,7 +278,6 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 initialContentId: oldTab.initialContentId,
                 viewModel: oldTab.viewModel
             )
-            openTabs[i].viewModel.currentBook = newBookData
         }
 
         if selectedBook?.id == oldId {
@@ -266,17 +285,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             selectedBook = newBookData
             selectedBookPresentationMode = presentationMode
         }
-    }
-
-    private func handleBookIntegrationChanged(bookId: Int) {
-        if OtzariaNavigationAdapter.shouldIgnoreBookIntegrationChange() { return }
-        // If a book is no longer integrated, close its tab
-        let tabsToClose = openTabs.filter { tab in
-            tab.book.id == bookId && !BookArchiveIntegrator.shared.isBookIntegrated(tab.book)
-        }
-
-        for tab in tabsToClose {
-            closeTab(id: tab.id)
+        if selectedBookForInfo?.id == oldId {
+            selectedBookForInfo = newBookData
         }
     }
 
@@ -337,7 +347,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
                     nextTab.viewModel.annotationEvent = nil
                     nextTab.viewModel.searchEvent = nil
                     nextTab.viewModel.needsScrollRestore = true
-                    selectedBook = nextTab.book
+                    if selectedBook != nil {
+                        selectedBook = nextTab.book
+                    }
                     selectedContentId = nextTab.viewModel.currentContentId
                 } else {
                     selectedBook = nil
@@ -354,9 +366,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
         }
     }
 
-    func clearAllTabs() {
+    func clearAllTabs(persistActiveState: Bool = true) {
         for tab in openTabs {
-            if activeTabId == tab.id {
+            if persistActiveState, activeTabId == tab.id {
                 tab.viewModel.saveCurrentState()
             }
             tab.viewModel.closeReaderInspector()
@@ -365,7 +377,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
         openTabs.removeAll()
         activeTabId = nil
         selectedBook = nil
+        selectedBookForInfo = nil
         selectedContentId = nil
+        activeIntegrationStates.removeAll()
         showingTabsList = false
         persistCurrentSession(immediate: true)
     }
@@ -601,26 +615,28 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
         Task { [weak self] in
             do {
-                try await BookArchiveIntegrator.shared.ensureBookIntegrated(
+                try await BookMutationEngine.shared.ensureBookIntegrated(
                     book,
-                    onDownloadProgress: { written, total in
-                        let writtenStr = written.formattedByteCount
-                        let totalStr = total > 0 ? total.formattedByteCount : ""
-                        let progress = total > 0 ? min(1.0, Double(written) / Double(total)) : 0
-                        Task { @MainActor in
-                            guard state.mode == .downloading else { return }
-                            state.detail = total > 0 ? "\(writtenStr) / \(totalStr)" : writtenStr
-                            withAnimation(.linear(duration: 0.15)) {
-                                state.progress = progress
+                    callbacks: .init(
+                        onDownloadProgress: { written, total in
+                            let writtenStr = written.formattedByteCount
+                            let totalStr = total > 0 ? total.formattedByteCount : ""
+                            let progress = total > 0 ? min(1.0, Double(written) / Double(total)) : 0
+                            Task { @MainActor in
+                                guard state.mode == .downloading else { return }
+                                state.detail = total > 0 ? "\(writtenStr) / \(totalStr)" : writtenStr
+                                withAnimation(.linear(duration: 0.15)) {
+                                    state.progress = progress
+                                }
                             }
+                        },
+                        onIntegrating: { [weak self] in
+                            await self?.completeDownloadBeforeIntegrating(for: state)
+                        },
+                        onProgress: { [weak self] phase in
+                            await self?.updateProgressPhase(for: state, phase: phase)
                         }
-                    },
-                    onIntegrating: { [weak self] in
-                        await self?.completeDownloadBeforeIntegrating(for: state)
-                    },
-                    onProgress: { [weak self] phase in
-                        await self?.updateProgressPhase(for: state, phase: phase)
-                    }
+                    )
                 )
 
                 withAnimation(.easeInOut(duration: 0.15)) {
@@ -681,7 +697,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             return
         }
         if AppConfig.isUsingBundleMode,
-           !BookArchiveIntegrator.shared.isBookIntegrated(book)
+           !IntegrationCache.shared.isBookIntegrated(book)
         {
             showBookIntegrationConfirmation(for: book, initialContentId: options.contentId)
             return
@@ -1209,7 +1225,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     private func restoreSessionFromData(_ session: iOSReaderSession) {
         var restoredTabs: [ReaderTab] = []
-        let ldm = LibraryDataManager.shared
+        let ldm = LibraryCatalogStore.shared
 
         for tabSession in session.tabs {
             // Find book by ID or backend locator

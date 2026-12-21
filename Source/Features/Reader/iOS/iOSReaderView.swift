@@ -41,7 +41,10 @@ struct iOSReaderView: View {
 
     @State private var showingBookInfo = false
     @State private var showingBookAnnotations = false
+    @State private var showingMeeting = false
+    @State private var showingOptions = false
     @State private var showingAnnotationActionSheet = false
+    @State private var showingSearch = false
     @State private var tappedAnnotationId: Int64?
     @State private var isReading = false
     @ObservedObject private var annotationRefreshCoordinator = ReaderAnnotationRefreshCoordinator.shared
@@ -117,12 +120,84 @@ struct iOSReaderView: View {
         textViewState.isDarkMode
     }
 
-    private var resolvedNavigationTitle: String {
-        bManager.openTabs.count > 1 ? "" : book.book
+    private var displayUnitMenu: some View {
+        Menu {
+            ForEach(viewModel.otzariaAvailableUnitModes) { option in
+                Button {
+                    viewModel.setOtzariaUnitMode(option.mode)
+                } label: {
+                    if option.mode == viewModel.otzariaUnitMode {
+                        Label(option.title, systemImage: "checkmark")
+                    } else {
+                        Text(option.title)
+                    }
+                }
+                .accessibilityIdentifier("reader-display-unit-\(option.mode.storageValue)")
+            }
+        } label: {
+            Label("Display by", systemImage: "text.badge.checkmark")
+        }
+        .accessibilityIdentifier("reader-display-unit-menu")
+    }
+
+    private var moreActionsMenu: some View {
+        Menu {
+            Button(action: {
+                DispatchQueue.main.async {
+                    showingOptions = true
+                }
+            }) {
+                Label("View Options", systemImage: "textformat")
+            }
+            .accessibilityIdentifier("reader-text-options")
+            .accessibilityLabel(String(localized: "Text Options"))
+            .help(String(localized: "Text Options"))
+
+            LibraryStudyLayoutMenu(viewModel: viewModel)
+
+            if !viewModel.otzariaAvailableUnitModes.isEmpty {
+                displayUnitMenu
+            }
+
+            #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+            Button(action: {
+                DispatchQueue.main.async {
+                    showingMeeting = true
+                }
+            }) {
+                Label(StudyWorkspaceText(locale: readerLocale)("Study together", "חברותא"), systemImage: "person.2")
+            }
+            .accessibilityIdentifier("reader-chavrusa-button")
+            #endif
+
+            Button(action: {
+                DispatchQueue.main.async {
+                    showingBookInfo = true
+                }
+            }) {
+                Label(.Library.bookInfo, systemImage: "info.circle")
+            }
+            .accessibilityLabel(String(localized: .Library.bookInfo))
+            .help(String(localized: .Library.bookInfo))
+        } label: {
+            Label("More Reader Actions", systemImage: "ellipsis")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("reader-more-menu")
+        .popover(isPresented: $showingOptions) {
+            ViewOptionsView(readerViewModel: viewModel)
+                .frame(width: 300, height: 500)
+                .presentationCompactAdaptation(.popover)
+        }
+        .popover(isPresented: $showingBookInfo) {
+            iOSBookInfoCardView(book: book)
+                .presentationCompactAdaptation(.popover)
+                .preferredColorScheme(isDarkMode ? .dark : .light)
+        }
     }
 
     var body: some View {
-        LibraryStudyReaderHost(viewModel: viewModel) {
+        LibraryStudyReaderHost(viewModel: viewModel, meetingVisible: $showingMeeting) {
             _ReaderTextContentView(
                 book: book,
                 viewModel: viewModel,
@@ -134,7 +209,7 @@ struct iOSReaderView: View {
             .equatable()
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
-        .navigationTitle(resolvedNavigationTitle)
+        .navigationTitle(book.book)
         .navigationBarTitleDisplayMode(.inline)
         // A hosted tablet Reader inherits the native TabView's one policy
         // owner. Do not publish a conflicting always-visible preference.
@@ -197,35 +272,51 @@ struct iOSReaderView: View {
                 }
             }
 
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: {
+                    showingSearch = true
+                }) {
+                    Image(systemName: "magnifyingglass")
+                }
+                .accessibilityLabel(String(localized: "Search"))
+                .help(String(localized: "Search"))
+            }
+
+            if viewModel.hasActiveSearchHighlight {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        viewModel.clearSearchHighlight()
+                    }) {
+                        Image(systemName: "xmark.circle")
+                    }
+                    .accessibilityIdentifier("reader.clear_search_highlight_button")
+                    .accessibilityLabel(String(localized: "Clear Search Highlights"))
+                    .help(String(localized: "Clear Search Highlights"))
+                }
+            }
+
             if (!isRegularLayout && !ipad) || (!isRegularLayout && bManager.openTabs.count > 1) {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         bManager.showingTabsList.toggle()
                     } label: {
-                        Text(book.book)
-                            .lineLimit(1)
-                            .frame(maxWidth: 190)
-                            .contentShape(Rectangle())
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 4)
+                                .strokeBorder(lineWidth: 1.5)
+                                .frame(width: 20, height: 20)
+                            Text("\(max(1, bManager.openTabs.count))")
+                                .font(.system(size: 11, weight: .bold))
+                        }
+                        .contentShape(Rectangle())
                     }
+                    .accessibilityLabel(String(localized: "Opened Books"))
+                    .help(String(localized: "Opened Books"))
                     .accessibilityIdentifier("reader-open-tabs-button")
                 }
             }
 
-            CustomToolbarSpacer(placement: .topBarTrailing)
-
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showingBookInfo = true
-                } label: {
-                    Label(.Library.bookInfo, systemImage: "info.circle")
-                }
-                .accessibilityLabel(String(localized: .Library.bookInfo))
-                .help(String(localized: .Library.bookInfo))
-                .popover(isPresented: $showingBookInfo) {
-                    iOSBookInfoCardView(book: book)
-                        .presentationCompactAdaptation(.popover)
-                        .preferredColorScheme(isDarkMode ? .dark : .light)
-                }
+                moreActionsMenu
             }
 
             ToolbarItemGroup(placement: .bottomBar) {
@@ -237,6 +328,12 @@ struct iOSReaderView: View {
                 )
             }
         }
+        .onChange(of: showingOptions) { _, newValue in
+            viewModel.isShowingOptionsPopover = newValue
+        }
+        .onChange(of: showingSearch) { _, newValue in
+            viewModel.isShowingSearchSheet = newValue
+        }
         .onChange(of: initialContentId) { _, newValue in
             if viewModel.contentText.isEmpty {
                 viewModel.loadInitialContent(initialContentId: newValue)
@@ -247,6 +344,18 @@ struct iOSReaderView: View {
         }
         .onDisappear {
             viewModel.saveCurrentState()
+        }
+        .sheet(isPresented: $showingSearch) {
+            if let book = viewModel.currentBook {
+                iOSBookSearchView(
+                    book: book,
+                    onSelect: { result, query in
+                        viewModel.didSelectSearch(result: result, query: query)
+                        showingSearch = false
+                    },
+                    viewModel: viewModel.searchViewModel
+                )
+            }
         }
         .sheet(isPresented: $showingBookAnnotations) {
             if let book = viewModel.currentBook {
@@ -369,9 +478,7 @@ private struct _ReaderTextContentView: View {
             onNavigateNext: { viewModel.goToNextPage() },
             onNavigatePrev: { viewModel.goToPrevPage() }
         )
-        .background(textViewState.backgroundColor.color)
         .ignoresSafeArea(edges: .vertical)
-        .legacyVisibleToolbarBackgrounds()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -395,17 +502,5 @@ extension _ReaderTextContentView: @MainActor Equatable {
             lhs.textViewState.fontSize == rhs.textViewState.fontSize &&
             lhs.textViewState.lineHeight == rhs.textViewState.lineHeight &&
             lhs.textViewState.backgroundColorIndex == rhs.textViewState.backgroundColorIndex
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func legacyVisibleToolbarBackgrounds() -> some View {
-        if #unavailable(iOS 26) {
-            toolbarBackground(.visible, for: .navigationBar)
-                .toolbarBackground(.visible, for: .bottomBar)
-        } else {
-            self
-        }
     }
 }

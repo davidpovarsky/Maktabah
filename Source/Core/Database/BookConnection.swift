@@ -6,17 +6,19 @@
 //  Created by MacBook on 02/12/25.
 //
 
-#if canImport(AppKit)
-import AppKit
-#elseif canImport(UIKit)
-import UIKit
-#endif
 import Foundation
 import OSLog
 import SQLite3
 import Synchronization
 
 final class BookConnection: Sendable {
+    /// Injected collaborators. Single place for the live defaults.
+    struct Dependencies: Sendable {
+        var configProvider: any ConfigurationProviding = LiveConfigurationProvider()
+        var availabilityCheck: (@Sendable (Int) -> Bool)?
+        var databaseManager: DatabaseManager = .shared
+    }
+
     private struct ConnectionState {
         var archiveId: Int?
         var db: SQLiteDatabase?
@@ -24,6 +26,9 @@ final class BookConnection: Sendable {
 
     private let _state = Mutex<ConnectionState>(ConnectionState())
     private let _connectLock = Mutex<Void>(())
+    private let configProvider: any ConfigurationProviding
+    private let availabilityCheck: (@Sendable (Int) -> Bool)?
+    private let databaseManager: DatabaseManager
 
     var db: SQLiteDatabase? {
         _state.withLock { $0.db }
@@ -33,10 +38,49 @@ final class BookConnection: Sendable {
         _state.withLock { $0.archiveId }
     }
 
+    private final class CachedChapterEntries: @unchecked Sendable {
+        let entries: [(id: Int, title: String?)]
+        let estimatedByteCost: Int
+
+        init(entries: [(id: Int, title: String?)]) {
+            self.entries = entries
+            estimatedByteCost = entries.reduce(64) { total, entry in
+                total + 32 + (entry.title?.utf8.count ?? 0)
+            }
+        }
+
+        func chapterTitle(for contentId: Int) -> String? {
+            guard !entries.isEmpty else { return nil }
+            var low = 0
+            var high = entries.count - 1
+            var matchIndex: Int?
+
+            while low <= high {
+                let mid = low + (high - low) / 2
+                if entries[mid].id <= contentId {
+                    matchIndex = mid
+                    low = mid + 1
+                } else {
+                    high = mid - 1
+                }
+            }
+
+            guard let matchIndex else { return nil }
+            return entries[matchIndex].title
+        }
+    }
+
     nonisolated(unsafe) static let tocTreeCache: NSCache<NSNumber, NSArray> = {
         let cache = NSCache<NSNumber, NSArray>()
         cache.countLimit = 50
         cache.name = "BookTOCTreeCache"
+        return cache
+    }()
+
+    private nonisolated(unsafe) static let chapterIndexCache: NSCache<NSNumber, CachedChapterEntries> = {
+        let cache = NSCache<NSNumber, CachedChapterEntries>()
+        cache.totalCostLimit = 10 * 1024 * 1024 // 10 MB
+        cache.name = "BookChapterIndexCache"
         return cache
     }()
 
@@ -47,7 +91,13 @@ final class BookConnection: Sendable {
         return cache
     }()
 
-    init() {}
+    init(
+        dependencies: Dependencies = .init()
+    ) {
+        self.configProvider = dependencies.configProvider
+        self.availabilityCheck = dependencies.availabilityCheck
+        self.databaseManager = dependencies.databaseManager
+    }
 
     deinit {
         setDatabase(nil)
@@ -79,12 +129,13 @@ final class BookConnection: Sendable {
                 if isConnected { return }
             }
 
-            guard let archivePath = AppConfig.archiveDatabasePath(archiveId: archive) else {
+            guard let archivePath = configProvider.archiveDatabasePath(archiveId: archive) else {
                 throw ArchiveError.databasePathNotAvailable
             }
 
             // Check apakah archive tersedia
-            guard DatabaseManager.shared.checkArchiveAvailability(archiveId: archive) else {
+            let isAvailable = availabilityCheck?(archive) ?? databaseManager.checkArchiveAvailability(archiveId: archive)
+            guard isAvailable else {
                 throw ArchiveError.archiveNotAvailable(archiveId: archive)
             }
 
@@ -229,7 +280,7 @@ extension BookConnection {
         let id = row.int64(at: 2)
         let part = parsePartValue(row: row, column: 3)
 
-        let shortsMap = DatabaseManager.shared.loadShortsForBook(bkid)
+        let shortsMap = databaseManager.loadShortsForBook(bkid)
         let finalNass = shortsMap.isEmpty ? decompressedNass : applyShortsMapping(to: decompressedNass, with: shortsMap)
 
         var newContent = BookContent(
@@ -269,6 +320,40 @@ extension BookConnection {
         }
 
         return nil
+    }
+
+    /// Mengambil judul bab terdekat sebelum atau tepat pada `contentId`.
+    /// Mengembalikan `nil` jika kitab tidak memiliki tabel TOC atau belum masuk bab pertama.
+    /// Hasil TOC per kitab di-cache di `chapterIndexCache` (maks 50 kitab, 10 MB).
+    func getChapterTitle(bkid: String, contentId: Int) -> String? {
+        if OtzariaBookConnectionAdapter.isEnabled {
+            return nil
+        }
+        guard let numericIdInt = Int(BookTableName.numericIdString(from: bkid)) else { return nil }
+        let key = NSNumber(value: numericIdInt)
+
+        if let cached = Self.chapterIndexCache.object(forKey: key) {
+            return cached.chapterTitle(for: contentId)
+        }
+
+        guard let db else { return nil }
+
+        let querySQL = """
+        SELECT id, tit
+        FROM t\(numericIdInt)
+        ORDER BY id ASC
+        """
+
+        let entries: [(id: Int, title: String?)] = (try? db.fetch(query: querySQL) { row in
+            let id = Int(row.int64(at: 0))
+            let trimmed = row.string(at: 1)?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let title = (trimmed?.isEmpty == false) ? trimmed : nil
+            return (id: id, title: title)
+        }) ?? []
+
+        let cached = CachedChapterEntries(entries: entries)
+        Self.chapterIndexCache.setObject(cached, forKey: key, cost: cached.estimatedByteCost)
+        return cached.chapterTitle(for: contentId)
     }
 
     /// UPDATED: getContent dengan decompress otomatis
@@ -464,6 +549,25 @@ extension BookConnection {
         return getPageAggregate(function: "MIN", bkid: bkid, part: part)
     }
 
+    func getPageRangeInPart(bkid: String, part: Int) -> (min: Int, max: Int) {
+        if let minPage = OtzariaBookConnectionAdapter.getMinPage(bkid: bkid),
+           let maxPage = OtzariaBookConnectionAdapter.getMaxPage(bkid: bkid)
+        {
+            return (minPage, maxPage)
+        }
+        guard let db else { return (0, 0) }
+
+        let querySQL = """
+        SELECT COALESCE(MIN(page), 0), COALESCE(MAX(page), 0)
+        FROM b\(bkid)
+        WHERE part = ?
+        """
+
+        return (try? db.fetch(query: querySQL, parameters: [String(part)]) { row in
+            (Int(row.int64(at: 0)), Int(row.int64(at: 1)))
+        }.first) ?? (0, 0)
+    }
+
     private func getPageAggregate(function: String, bkid: String, part: Int) -> Int {
         guard let db else { return 0 }
 
@@ -528,7 +632,6 @@ extension BookConnection {
             return cached
         }
 
-        var allNodes: [TOCNode] = []
         var levelStacks: [Int: [TOCNode]] = [:]
         var nodesByEntryId: [Int: TOCNode] = [:]
         var hasParentLinks = false
@@ -537,7 +640,6 @@ extension BookConnection {
             if Task.isCancelled { return [] }
 
             let node = TOCNode(from: toc)
-            allNodes.append(node)
             nodesByEntryId[toc.entryId] = node
             if toc.parentId != nil { hasParentLinks = true }
 
@@ -564,11 +666,6 @@ extension BookConnection {
             let success = attachTOCNodesToParents(levelStacks: levelStacks, rootNodes: &rootNodes)
             guard success else { return [] }
         }
-
-        #if os(iOS)
-        // Pass 4: Hitung endID berdasarkan urutan flat list
-        calculateTOCEndIDs(allNodes: allNodes)
-        #endif
 
         Self.tocTreeCache.setObject(rootNodes as NSArray, forKey: key)
         return rootNodes
@@ -610,20 +707,16 @@ extension BookConnection {
         return true
     }
 
-    #if os(iOS)
-    private func calculateTOCEndIDs(allNodes: [TOCNode]) {
-        for (i, node) in allNodes.enumerated() {
-            if i < allNodes.count - 1 {
-                node.endID = allNodes[i + 1].id - 1
-            } else {
-                node.endID = Int.max
-            }
-        }
-    }
-    #endif
-
     static func invalidateTOC(for bookId: Int) {
-        tocTreeCache.removeObject(forKey: NSNumber(value: bookId))
+        let key = NSNumber(value: bookId)
+        tocTreeCache.removeObject(forKey: key)
+        chapterIndexCache.removeObject(forKey: key)
+    }
+
+    static func invalidateAllCaches() {
+        tocTreeCache.removeAllObjects()
+        chapterIndexCache.removeAllObjects()
+        totalPartsCache.removeAllObjects()
     }
 }
 

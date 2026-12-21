@@ -7,7 +7,6 @@
 
 import Foundation
 import OSLog
-import SQLite3
 
 extension BookUpdateManager {
     // MARK: - Fetch Available Updates (untuk UI)
@@ -25,7 +24,13 @@ extension BookUpdateManager {
         Logger.library.debug("📋 [Fetch Updates] Found \(entries.count) entries in CSV")
 
         try await MaktabahBookUpdateSafety.revalidate(safetyContext)
-        let items = try entries.map { try createUpdateItem(from: $0) }
+        // A read failure must surface instead of marking every installed book as new.
+        let versions = try CatalogSQLiteWriter.shared.fetchAllBookVersions()
+        let booksById = LibraryCatalogStore.shared.booksById
+        let categoryMap = LibraryCatalogStore.shared.categoryMap
+        let items = entries.map {
+            createUpdateItem(from: $0, versions: versions, booksById: booksById, categoryMap: categoryMap)
+        }
 
         let needsUpdateCount = items.reduce(into: 0) { count, item in
             if item.needsUpdate { count += 1 }
@@ -35,15 +40,30 @@ extension BookUpdateManager {
         return items
     }
 
-    private func createUpdateItem(from entry: BookIndexEntry) throws -> BookUpdateItem {
-        let bookName = LibraryDataManager.shared.getBook([entry.bkid]).first?.book ?? entry.bk
-        let versionState = try getBookVersionState(bookId: entry.bkid)
+    private func createUpdateItem(
+        from entry: BookIndexEntry,
+        versions: [Int: Int64?],
+        booksById: [Int: BooksData],
+        categoryMap: [Int: CategoryData]
+    ) -> BookUpdateItem {
+        let bookName = booksById[entry.bkid]?.book ?? entry.bk
+        let categoryName = categoryMap[entry.category]?.name ?? ""
+        let versionState: BookVersionState = if let versionEntry = versions[entry.bkid] {
+            if let version = versionEntry {
+                .version(version)
+            } else {
+                .unknownVersion
+            }
+        } else {
+            .notInLibrary
+        }
         let currentVersion = versionState.currentVersion
 
         let item = BookUpdateItem(
             id: entry.bkid,
             bookName: bookName,
             category: entry.category,
+            categoryName: categoryName,
             existsInLibrary: versionState.existsInLibrary,
             currentVersion: currentVersion,
             newVersion: entry.versionName,
@@ -65,35 +85,6 @@ extension BookUpdateManager {
         }
 
         return item
-    }
-
-    private func getBookVersionState(bookId: Int) throws -> BookVersionState {
-        guard let mainPath = AppConfig.mainDatabasePath else {
-            throw MaktabahBookUpdateSafety.Failure.missingFile
-        }
-        try MaktabahBookUpdateSafety.requireCurrent()
-        let db = try MaktabahBookUpdateSafety.openReadOnly(path: mainPath)
-        defer { sqlite3_close_v2(db) }
-
-        let sql =
-            "SELECT `bVer` FROM `0bok` WHERE `bkid` = ? LIMIT 1;"
-        var stmt: OpaquePointer?
-        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else {
-            throw sqliteError(db, message: "Unable to read the installed book version.")
-        }
-        defer { sqlite3_finalize(stmt) }
-
-        sqlite3_bind_int64(stmt, 1, Int64(bookId))
-
-        let rc = sqlite3_step(stmt)
-        if rc == SQLITE_DONE { return .notInLibrary }
-        guard rc == SQLITE_ROW else { throw sqliteError(db, message: "Unable to read the installed book version.") }
-
-        if sqlite3_column_type(stmt, 0) == SQLITE_NULL {
-            return .unknownVersion
-        }
-
-        return .version(sqlite3_column_int64(stmt, 0))
     }
 
     // MARK: - Fetch data yang diperlukan dari internet.
@@ -191,49 +182,6 @@ extension BookUpdateManager {
         {
             return Array(rows.dropFirst())
         }
-        return rows
-    }
-}
-
-private enum CSVParser {
-    static func parse(_ csv: String, separator: Character) -> [[String]] {
-        var rows: [[String]] = []
-        var currentRow: [String] = []
-        var currentField = ""
-        var insideQuotes = false
-
-        for char in csv {
-            switch char {
-            case "\"":
-                insideQuotes.toggle()
-            case separator:
-                if insideQuotes {
-                    currentField.append(char)
-                } else {
-                    currentRow.append(currentField)
-                    currentField = ""
-                }
-            case "\n":
-                if insideQuotes {
-                    currentField.append(char)
-                } else {
-                    currentRow.append(currentField)
-                    rows.append(currentRow)
-                    currentRow = []
-                    currentField = ""
-                }
-            case "\r":
-                continue
-            default:
-                currentField.append(char)
-            }
-        }
-
-        if !currentField.isEmpty || !currentRow.isEmpty {
-            currentRow.append(currentField)
-            rows.append(currentRow)
-        }
-
         return rows
     }
 }

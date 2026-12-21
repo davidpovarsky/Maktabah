@@ -7,6 +7,7 @@
 
 import Foundation
 import OSLog
+import Synchronization
 #if canImport(AppKit)
 import AppKit
 #elseif canImport(iOS)
@@ -23,6 +24,29 @@ enum AppConfig {
     static let bookIndexURLKey = "book_index_url"
     static let appcastURLKey = "appcast_url"
     static var fm: FileManager { .default }
+    private struct CachedBookmark: Sendable {
+        let data: Data
+        let url: URL
+        let didStartAccess: Bool
+    }
+
+    private struct ResolvedPathState: Sendable {
+        var cache: [String: CachedBookmark] = [:]
+        var retiredURLs: [URL] = []
+
+        mutating func retireCachedEntry(for key: String, unlessSameAs currentURL: URL? = nil) {
+            guard let previous = cache.removeValue(forKey: key),
+                  previous.didStartAccess
+            else { return }
+            if let currentURL, (previous.url as NSURL) === (currentURL as NSURL) {
+                return
+            }
+            retiredURLs.append(previous.url)
+        }
+    }
+
+    private static let resolvedPathState = Mutex(ResolvedPathState())
+    private static let bookmarkResolveLock = NSLock()
 
     /// Target FTS index version
     static let currentFtsVersion: Int = 5
@@ -171,21 +195,31 @@ enum AppConfig {
 
     // MARK: - Helper: Get appropriate path untuk buku hasil split (per-kitab)
 
+    static let booksDirectoryName = "Books"
+
     /// Return path untuk file kitab tunggal (bkid.sqlite)
     /// - Bundle Mode: ~/Library/Application Support/Maktabah/Caches/Books/
     /// - Custom Mode: {custom_folder}/Books/
     static var bookFilesPath: String? {
-        if let customPath = customDatabasePath {
-            let path = "\(customPath)/Books"
-            return ensureDirectoryExists(at: path)
+        bookFilesPath(createIfMissing: true)
+    }
+
+    static func bookFilesPath(createIfMissing: Bool) -> String? {
+        let base: String? = if let customPath = customDatabasePath {
+            customPath
+        } else if isUsingBundleMode {
+            createIfMissing
+                ? archiveCachePath
+                : appSupportDir?.appendingPathComponent("Caches", isDirectory: true).path
+        } else {
+            nil
         }
 
-        if isUsingBundleMode, let cachePath = archiveCachePath {
-            let path = "\(cachePath)/Books"
-            return ensureDirectoryExists(at: path)
-        }
-
-        return nil
+        guard let base else { return nil }
+        let path = URL(fileURLWithPath: base, isDirectory: true)
+            .appendingPathComponent(booksDirectoryName, isDirectory: true)
+            .path
+        return createIfMissing ? ensureDirectoryExists(at: path) : (fm.fileExists(atPath: path) ? path : nil)
     }
 
     // MARK: - Download Base URL (per-kitab)
@@ -363,37 +397,78 @@ enum AppConfig {
     }
 
     static func resolvedPath(for key: String) -> URL? {
-        guard let data = UserDefaults.standard.data(forKey: key), !data.isEmpty else {
+        if let data = UserDefaults.standard.data(forKey: key),
+           !data.isEmpty,
+           let cached = resolvedPathState.withLock({ $0.cache[key] }),
+           cached.data == data
+        {
+            return cached.url
+        }
+
+        return bookmarkResolveLock.withLock {
+            guard let latestData = UserDefaults.standard.data(forKey: key), !latestData.isEmpty else {
+                resolvedPathState.withLock { $0.retireCachedEntry(for: key) }
+                return nil
+            }
+
+            if let cached = resolvedPathState.withLock({ $0.cache[key] }), cached.data == latestData {
+                return cached.url
+            }
+
+            var isStale = false
+            do {
+                #if os(macOS)
+                let options: URL.BookmarkResolutionOptions = [.withSecurityScope]
+                #else
+                let options: URL.BookmarkResolutionOptions = []
+                #endif
+
+                let url = try URL(
+                    resolvingBookmarkData: latestData,
+                    options: options,
+                    relativeTo: nil,
+                    bookmarkDataIsStale: &isStale
+                )
+
+                let didStartAccess = url.startAccessingSecurityScopedResource()
+                var storedData = latestData
+                if isStale, let refreshed = writeBookmarkData(url: url, key: key) {
+                    storedData = refreshed
+                }
+                resolvedPathState.withLock { state in
+                    state.retireCachedEntry(for: key, unlessSameAs: url)
+                    state.cache[key] = CachedBookmark(data: storedData, url: url, didStartAccess: didStartAccess)
+                }
+                return url
+            } catch {
+                Logger.app.error("Bookmark resolve error: \(error.localizedDescription, privacy: .public)")
+            }
             return nil
         }
-
-        var isStale = false
-        do {
-            #if os(macOS)
-            let options: URL.BookmarkResolutionOptions = [.withSecurityScope]
-            #else
-            let options: URL.BookmarkResolutionOptions = []
-            #endif
-
-            let url = try URL(
-                resolvingBookmarkData: data,
-                options: options,
-                relativeTo: nil,
-                bookmarkDataIsStale: &isStale
-            )
-
-            _ = url.startAccessingSecurityScopedResource()
-            if isStale {
-                saveBookmark(url: url, key: key)
-            }
-            return url
-        } catch {
-            Logger.app.error("Bookmark resolve error: \(error.localizedDescription, privacy: .public)")
-        }
-        return nil
     }
 
     static func saveBookmark(url: URL, key: String) {
+        bookmarkResolveLock.withLock {
+            guard writeBookmarkData(url: url, key: key) != nil else { return }
+            resolvedPathState.withLock { state in
+                state.retireCachedEntry(for: key)
+            }
+        }
+    }
+
+    static func releaseRetiredScopedResources() {
+        let urls = resolvedPathState.withLock { state -> [URL] in
+            let drained = state.retiredURLs
+            state.retiredURLs.removeAll()
+            return drained
+        }
+        for url in urls {
+            url.stopAccessingSecurityScopedResource()
+        }
+    }
+
+    @discardableResult
+    private static func writeBookmarkData(url: URL, key: String) -> Data? {
         do {
             #if os(macOS)
             let options: URL.BookmarkCreationOptions = .withSecurityScope
@@ -404,8 +479,10 @@ enum AppConfig {
                                                     includingResourceValuesForKeys: nil,
                                                     relativeTo: nil)
             UserDefaults.standard.set(bookmarkData, forKey: key)
+            return bookmarkData
         } catch {
             Logger.app.error("Gagal membuat bookmark: \(error.localizedDescription, privacy: .public)")
+            return nil
         }
     }
 
@@ -583,12 +660,10 @@ enum AppConfig {
     }
 
     static func ensureHasArchiveFiles(folderUrl: URL) -> Bool {
-        let hasArchiveFiles = (1...20).allSatisfy { id in
+        (1 ... 20).allSatisfy { id in
             let fileURL = folderUrl.appendingPathComponent("\(id).sqlite")
             return fm.fileExists(atPath: fileURL.path)
         }
-
-        return hasArchiveFiles
     }
 
     /// Check jika user sudah setup custom database folder
@@ -645,22 +720,39 @@ enum AppConfig {
     }
 
     private static func migrateFiles(from sourceURL: URL, to destURL: URL) throws {
-        let files = ["Annotations.sqlite", "SearchResults.sqlite", "History.sqlite"]
-        let exts = ["", "-wal", "-shm"]
+        for file in ["Annotations.sqlite", "SearchResults.sqlite", "History.sqlite"] {
+            // A WAL/SHM belongs to its exact database: never graft one onto a different database at
+            // the destination, and never move a sidecar without its main file.
+            guard fm.fileExists(atPath: sourceURL.appendingPathComponent(file).path),
+                  !fm.fileExists(atPath: destURL.appendingPathComponent(file).path)
+            else { continue }
+            try migrateDatabaseFamily(file, from: sourceURL, to: destURL)
+        }
+    }
 
-        for file in files {
-            // A WAL/SHM belongs to its exact database; never graft an old WAL
-            // onto a different database that already exists at the destination.
-            guard !fm.fileExists(atPath: destURL.appendingPathComponent(file).path) else { continue }
-            for ext in exts {
-                let fullFile = file + ext
-                let source = sourceURL.appendingPathComponent(fullFile)
-                let destination = destURL.appendingPathComponent(fullFile)
-
-                if fm.fileExists(atPath: source.path), !fm.fileExists(atPath: destination.path) {
-                    try fm.moveItem(at: source, to: destination)
+    /// Moves one database with its sidecars, or puts back everything already moved on failure.
+    private static func migrateDatabaseFamily(_ file: String, from sourceURL: URL, to destURL: URL) throws {
+        var moved: [(from: URL, to: URL)] = []
+        do {
+            for ext in ["", "-wal", "-shm"] {
+                let source = sourceURL.appendingPathComponent(file + ext)
+                let destination = destURL.appendingPathComponent(file + ext)
+                if fm.fileExists(atPath: destination.path) {
+                    // Orphaned sidecar without its database; keep it aside instead of pairing it.
+                    let aside = destination.appendingPathExtension("orphan-\(UUID().uuidString)")
+                    try fm.moveItem(at: destination, to: aside)
+                    moved.append((destination, aside))
                 }
+                guard fm.fileExists(atPath: source.path) else { continue }
+                try fm.moveItem(at: source, to: destination)
+                moved.append((source, destination))
             }
+        } catch {
+            Logger.app.error("migrateFiles \(file, privacy: .public): \(error.localizedDescription, privacy: .public)")
+            for entry in moved.reversed() {
+                try? fm.moveItem(at: entry.to, to: entry.from)
+            }
+            throw error
         }
     }
 
@@ -681,32 +773,49 @@ enum AppConfig {
         resolution: MigrationResolution = .ask,
         completion: @escaping @Sendable (Error?) -> Void
     ) {
-        let oldFolder = AppConfig.folder(for: annotationsAndResultsFolder)
-        do {
-            if use, let source = oldFolder, let destination = MaktabahUserDataBootstrap.defaultFolder,
-               source.standardizedFileURL != destination.standardizedFileURL {
-                try MaktabahUserDataBootstrap.changeFolder(from: source, to: destination) {
-                    try migrateFiles(from: source, to: destination)
-                    UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
-                }
-            }
-            useICloud = use
-            if use {
-                UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
-                setupAnnotationsAndResults()
-                CloudKitSyncManager.shared.setupAndInitialSync()
-            } else {
-                UserDefaults.standard.removeObject(forKey: "CloudKitSyncManager_InitialUploadDone")
-            }
+        guard use else {
+            useICloud = false
+            // Reset flag agar saat re-enable, uploadAllLocalData jalan kembali
+            // sehingga data yang dibuat saat CloudKit off tidak terlewat
+            UserDefaults.standard.removeObject(forKey: "CloudKitSyncManager_InitialUploadDone")
             Task { @MainActor in completion(nil) }
-        } catch {
-            Task { @MainActor in completion(error) }
+            return
+        }
+
+        let oldFolder = AppConfig.folder(for: annotationsAndResultsFolder)
+        Task.detached(priority: .userInitiated) {
+            do {
+                // 1. Disconnect every store, move the files and reopen at the default location. On
+                //    failure the bootstrap reconnects the previous folder and iCloud stays off.
+                if let source = oldFolder, let destination = MaktabahUserDataBootstrap.defaultFolder,
+                   source.standardizedFileURL != destination.standardizedFileURL {
+                    try MaktabahUserDataBootstrap.changeFolder(from: source, to: destination) {
+                        try migrateFiles(from: source, to: destination)
+                        UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
+                    }
+                }
+
+                // 2. Reset bookmark to default local storage to avoid iCloud Drive conflicts
+                useICloud = true
+                UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
+
+                // 3. Re-initialize databases at the default location
+                setupAnnotationsAndResults()
+                if HistoryDatabaseManager.shared.database == nil {
+                    HistoryDatabaseManager.shared.setupDatabase()
+                }
+                releaseRetiredScopedResources()
+
+                CloudKitSyncManager.shared.setupAndInitialSync()
+                await MainActor.run { completion(nil) }
+            } catch {
+                await MainActor.run { completion(error) }
+            }
         }
     }
     #endif
 }
 
 extension Notification.Name {
-    static let libraryFolderChanged = Notification.Name("libraryFolderChanged")
     static let requireCoreDownload = Notification.Name("requireCoreDownload")
 }

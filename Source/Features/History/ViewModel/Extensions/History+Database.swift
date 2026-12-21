@@ -55,7 +55,7 @@ extension HistoryViewModel {
         let fIds = favoriteBookIds
         let allNeededIds = Set(hIds).union(Set(fIds))
 
-        let books = LibraryDataManager.shared.getBook(Array(allNeededIds))
+        let books = LibraryCatalogStore.shared.getBook(Array(allNeededIds))
         let booksDict = Dictionary(uniqueKeysWithValues: books.map { ($0.id, $0) })
 
         historyBooks = hIds.compactMap { booksDict[$0] }
@@ -73,11 +73,11 @@ extension HistoryViewModel {
                 let relevant = qualified.filter { $0.locator.backend == active }
                 self.invalidateQualifiedPublication()
                 self.historyBooks = relevant.filter { $0.lastOpened != .distantPast }.compactMap { entry in
-                    MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryDataManager.shared)
+                    MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryCatalogStore.shared)
                 }
                 self.favoriteBooks = publicationEntries.favoriteLocators
                     .filter { $0.backend == active }.compactMap { locator in
-                        MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryDataManager.shared)
+                        MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared)
                     }
                 self.completeQualifiedPublication(publicationLoad, entries: publicationEntries)
             }

@@ -76,6 +76,19 @@ struct ResultSaveOptions: Sendable {
     var nearDistance: Int = 10
 }
 
+struct ResultsMigrationRollback: Sendable {
+    let oldId: Int
+    let newId: Int
+    let previousOldRows: [SyncResult]
+    let previousConflictingTargetRows: [SyncResult]
+    let deletedCkIds: [String]
+    let migratedResults: [SyncResult]
+
+    var didMutate: Bool {
+        !previousOldRows.isEmpty
+    }
+}
+
 final class ResultsHandler: SyncPendingManaging, Sendable {
     static let shared: ResultsHandler = .init()
 
@@ -164,7 +177,7 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
         return try db.fetch(query: sql, parameters: [id]) { $0.string(at: 0) }.compactMap(\.self).first
     }
 
-    private init() {}
+    init() {}
 
     func disconnect() {
         guard let captured = db else { return }
@@ -177,12 +190,9 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
         }
     }
 
-    func setupResultDatabase(at folderURL: URL?) throws {
+    func setupResultDatabase(at folderURL: URL?, notifyCloudKitReset: Bool = true) throws {
         guard let folderURL else { throw NSError(domain: "maktabah", code: 404) }
-        let url = folderURL.appendingPathComponent("SearchResults.sqlite")
-
-        let fm = FileManager.default
-        let isNewDatabase = !fm.fileExists(atPath: url.path)
+        let (url, isNewDatabase) = try FileManager.default.ensuredDatabase(named: "SearchResults.sqlite", in: folderURL)
 
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
 
@@ -205,7 +215,7 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
         resolveOrphanFolders()
         resolveOrphanResults()
 
-        if isNewDatabase {
+        if isNewDatabase, notifyCloudKitReset {
             CloudKitSyncManager.shared.resetChangeToken()
         }
     }

@@ -714,7 +714,7 @@ final class OtzariaMiniAppsCoordinator {
             do {
                 try requireCurrentLibrary()
                 if let book = manager.openTabs.first(where: { $0.book.id == annotation.bkId })?.book
-                    ?? LibraryDataManager.shared.getBook([annotation.bkId]).first {
+                    ?? LibraryCatalogStore.shared.getBook([annotation.bkId]).first {
                     manager.openBook(book, options: OpenBookOptions(contentId: annotation.contentId,
                         annotationEvent: ReaderAnnotationEvent(annotation: annotation)))
                 }

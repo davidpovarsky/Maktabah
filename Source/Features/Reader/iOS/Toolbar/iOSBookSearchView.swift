@@ -15,6 +15,7 @@ struct iOSBookSearchView: View {
     @Bindable var viewModel: SearchViewModel
     var ftsManager = FtsMigrationManager.shared
     @State private var showFtsMigrationOverlay = false
+    @State private var showingSaveResults = false
 
     private var usesNativeFTS: Bool {
         BackendCoordinator.shared.usesNativeMaktabahDataPath
@@ -22,22 +23,21 @@ struct iOSBookSearchView: View {
 
     var body: some View {
         NavigationStack {
-            ThemeVStack {
-                // Results List
-                SearchResultsListView(
-                    results: viewModel.results,
-                    showsBookTitle: false,
-                    isLoadingMore: viewModel.isLoadingMoreBackendResults,
-                    hasMore: viewModel.hasMoreBackendResults,
-                    onLoadMore: {
-                        viewModel.loadNextBackendPage()
-                    },
-                    query: viewModel.query,
-                    mode: viewModel.searchMode,
-                    nearDistance: viewModel.nearDistance
-                ) { item in
-                    onSelect(item, viewModel.query)
-                }
+            SearchResultsListView(
+                results: viewModel.results,
+                showsBookTitle: false,
+                isLoadingMore: viewModel.isLoadingMoreBackendResults,
+                hasMore: viewModel.hasMoreBackendResults,
+                onLoadMore: {
+                    viewModel.loadNextBackendPage()
+                },
+                query: viewModel.activeQuery,
+                mode: viewModel.activeSearchMode,
+                nearDistance: viewModel.activeNearDistance
+            ) { item in
+                onSelect(item, viewModel.activeQuery)
+            } onDelete: { item in
+                viewModel.removeResults(withIds: [item.id])
             }
             .navigationTitle(book.book)
             .navigationBarTitleDisplayMode(.inline)
@@ -45,7 +45,8 @@ struct iOSBookSearchView: View {
                 SearchToolbar(
                     viewModel: viewModel,
                     onLeadingAction: { dismiss() },
-                    conditionalLeadingButton: false
+                    conditionalLeadingButton: false,
+                    onSaveResults: { showingSaveResults = true }
                 )
             }
             .onAppear {
@@ -77,14 +78,14 @@ struct iOSBookSearchView: View {
                     )
                 }
             }
-        }
-        .searchable(
-            text: $viewModel.query,
-            placement: .toolbar,
-            prompt: "Search"
-        )
-        .onSubmit(of: .search) {
-            Task { await viewModel.startSearch() }
+            .searchable(
+                text: $viewModel.query,
+                placement: .toolbar,
+                prompt: "Search"
+            )
+            .onSubmit(of: .search) {
+                Task { await viewModel.startSearch() }
+            }
         }
         .overlay {
             if showFtsMigrationOverlay {
@@ -105,6 +106,14 @@ struct iOSBookSearchView: View {
             }
         }
         .animation(.easeInOut, value: showFtsMigrationOverlay)
+        .sheet(isPresented: $showingSaveResults) {
+            iOSResultWriterView(
+                results: viewModel.results,
+                query: viewModel.activeQuery,
+                searchMode: viewModel.activeSearchMode,
+                searchViewModel: viewModel
+            )
+        }
     }
 
     @ViewBuilder

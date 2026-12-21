@@ -86,19 +86,24 @@ class iOSAnnotationViewController: UIViewController {
 
         switch diff.changeType {
         case .added:
-            handleAddedAnnotation(annotationId: diff.annotationId, diff: diff.tagDiff, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            handleAddedAnnotation(diff: diff)
         case .updated:
-            handleUpdatedAnnotation(annotationId: diff.annotationId, diff: diff.tagDiff)
+            handleUpdatedAnnotation(annotationId: diff.annotationId, diff: diff.tagDiff, updatedAnnotations: diff.updatedAnnotations)
         case .deleted:
-            handleDeletedAnnotation(annotationId: diff.annotationId, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            handleDeletedAnnotation(diff: diff)
         }
     }
 
     // MARK: - Incremental Updates
 
-    private func handleAddedAnnotation(annotationId: Int64?, diff: TagUpdateDiff?, oldParentIndex: Int?, newParentIndex: Int?) {
-        if let diff {
+    private func handleAddedAnnotation(diff: AnnotationTreeDiff) {
+        if let diff = diff.tagDiff {
             handleTagDiff(diff)
+            return
+        }
+
+        if let bookDiff = diff.bookAdditionDiff {
+            processBookAdditionDiff(bookDiff)
             return
         }
 
@@ -106,14 +111,18 @@ class iOSAnnotationViewController: UIViewController {
         onNeedFullReload?()
     }
 
-    private func handleUpdatedAnnotation(annotationId: Int64?, diff: TagUpdateDiff?) {
+    private func handleUpdatedAnnotation(annotationId: Int64?, diff: TagUpdateDiff?, updatedAnnotations: [Annotation] = []) {
         if let diff {
             handleTagDiff(diff)
             return
         }
 
         // Book mode fallback
-        if let annotationId {
+        if !updatedAnnotations.isEmpty {
+            for ann in updatedAnnotations {
+                updateItemInSections(with: ann)
+            }
+        } else if let annotationId {
             guard let updatedAnnotation = AnnotationStore.shared.loadAnnotationById(annotationId) else {
                 onNeedFullReload?()
                 return
@@ -163,52 +172,58 @@ class iOSAnnotationViewController: UIViewController {
         }
     }
 
-    private func processTagDiffAdditions(_ added: [TagUpdateDiff.AddedEntry]) {
-        for entry in added {
-            let sectionID = SwiftUIAnnotationNode.id(from: entry.tagNode)
-
-            var rootSnap = dataSource.snapshot()
-            if !rootSnap.sectionIdentifiers.contains(sectionID) {
-                if let rootNodes = AnnotationTreeBuilder.shared.currentRootNode()?.children,
-                   let newIndex = rootNodes.firstIndex(where: { $0 === entry.tagNode }),
-                   newIndex + 1 < rootNodes.count
-                {
-                    let nextNode = rootNodes[newIndex + 1]
-                    let nextSectionID = SwiftUIAnnotationNode.id(from: nextNode)
-                    if rootSnap.sectionIdentifiers.contains(nextSectionID) {
-                        rootSnap.insertSections([sectionID], beforeSection: nextSectionID)
-                    } else {
-                        rootSnap.appendSections([sectionID])
-                    }
+    @discardableResult
+    private func ensureSectionExists(for node: AnnotationNode, sectionID: String) -> AnnotationItem {
+        var rootSnap = dataSource.snapshot()
+        if !rootSnap.sectionIdentifiers.contains(sectionID) {
+            if let rootNodes = AnnotationTreeBuilder.shared.withRootNode({ $0?.children }),
+               let newIndex = rootNodes.firstIndex(where: { $0 === node }),
+               newIndex + 1 < rootNodes.count
+            {
+                let nextNode = rootNodes[newIndex + 1]
+                let nextSectionID = SwiftUIAnnotationNode.id(from: nextNode)
+                if rootSnap.sectionIdentifiers.contains(nextSectionID) {
+                    rootSnap.insertSections([sectionID], beforeSection: nextSectionID)
                 } else {
                     rootSnap.appendSections([sectionID])
                 }
-                dataSource.apply(rootSnap, animatingDifferences: true)
+            } else {
+                rootSnap.appendSections([sectionID])
             }
+            dataSource.apply(rootSnap, animatingDifferences: true)
+        }
+
+        var sectionSnap = dataSource.snapshot(for: sectionID)
+        let existingGroupItem = sectionSnap.items.first {
+            if case .group = $0 {
+                return true
+            }
+            return false
+        }
+
+        if let existing = existingGroupItem {
+            return existing
+        } else {
+            let groupNode = SwiftUIAnnotationNode(
+                id: sectionID,
+                title: node.title,
+                kind: node.kind,
+                annotation: nil,
+                children: nil
+            )
+            let groupItem = AnnotationItem.group(groupNode)
+            sectionSnap.append([groupItem])
+            dataSource.apply(sectionSnap, to: sectionID, animatingDifferences: true)
+            return groupItem
+        }
+    }
+
+    private func processTagDiffAdditions(_ added: [TagUpdateDiff.AddedEntry]) {
+        for entry in added {
+            let sectionID = SwiftUIAnnotationNode.id(from: entry.tagNode)
+            let groupItem = ensureSectionExists(for: entry.tagNode, sectionID: sectionID)
 
             var sectionSnap = dataSource.snapshot(for: sectionID)
-            let existingGroupItem = sectionSnap.items.first {
-                if case .group = $0 {
-                    return true
-                }
-                return false
-            }
-
-            let groupItem: AnnotationItem
-            if let existing = existingGroupItem {
-                groupItem = existing
-            } else {
-                let groupNode = SwiftUIAnnotationNode(
-                    id: sectionID,
-                    title: entry.tagNode.title,
-                    kind: entry.tagNode.kind,
-                    annotation: nil,
-                    children: nil
-                )
-                groupItem = AnnotationItem.group(groupNode)
-                sectionSnap.append([groupItem])
-            }
-
             let newNode = SwiftUIAnnotationNode(from: entry.annotationNode, parentId: sectionID)
             let newItem = AnnotationItem.annotation(newNode)
 
@@ -219,8 +234,70 @@ class iOSAnnotationViewController: UIViewController {
         }
     }
 
-    private func handleDeletedAnnotation(annotationId: Int64?, oldParentIndex: Int?, newParentIndex: Int?) {
-        guard let annotationId else {
+    private func appendChildNodes(
+        _ childNodes: [AnnotationNode],
+        toParent parentNode: AnnotationNode
+    ) {
+        guard !childNodes.isEmpty else { return }
+        let sectionID = SwiftUIAnnotationNode.id(from: parentNode)
+        let groupItem = ensureSectionExists(for: parentNode, sectionID: sectionID)
+
+        var sectionSnap = dataSource.snapshot(for: sectionID)
+        var newChildItems: [AnnotationItem] = []
+        for childNode in childNodes {
+            let newNode = SwiftUIAnnotationNode(from: childNode, parentId: sectionID)
+            if !sectionSnap.items.contains(where: { $0.node.annotation?.id == newNode.annotation?.id }) {
+                newChildItems.append(.annotation(newNode))
+            }
+        }
+
+        guard !newChildItems.isEmpty else { return }
+        sectionSnap.append(newChildItems, to: groupItem)
+        let isExpanded = !(viewModel?.searchText.isEmpty ?? true) || expandedGroups.contains(sectionID)
+        if isExpanded {
+            sectionSnap.expand([groupItem])
+        }
+        dataSource.apply(sectionSnap, to: sectionID, animatingDifferences: true)
+    }
+
+    private func processBookAdditionDiff(_ diff: BookAdditionDiff) {
+        guard !diff.isEmpty else { return }
+        if diff.requiresFullReload {
+            onNeedFullReload?()
+            return
+        }
+
+        // 1. Insert new parent sections with initial children
+        for parentEntry in diff.addedParents {
+            appendChildNodes(parentEntry.parentNode.children, toParent: parentEntry.parentNode)
+        }
+
+        // 2. Insert children into existing parents
+        var childrenByParent: [AnnotationNode: [AnnotationNode]] = [:]
+        for childEntry in diff.addedChildren {
+            childrenByParent[childEntry.parentNode, default: []].append(childEntry.annotationNode)
+        }
+
+        for (parentNode, childNodes) in childrenByParent {
+            appendChildNodes(childNodes, toParent: parentNode)
+        }
+    }
+
+    private func handleDeletedAnnotation(diff: AnnotationTreeDiff) {
+        if let tagDiff = diff.tagDiff {
+            handleTagDiff(tagDiff)
+            return
+        }
+
+        let idsToDelete: Set<Int64> = if let bookDiff = diff.bookDeletionDiff {
+            Set(bookDiff.removedChildren.compactMap { $0.annotationNode.annotation?.id })
+        } else if let annotationId = diff.annotationId {
+            [annotationId]
+        } else {
+            []
+        }
+
+        guard !idsToDelete.isEmpty else {
             onNeedFullReload?()
             return
         }
@@ -229,8 +306,8 @@ class iOSAnnotationViewController: UIViewController {
             var sectionSnap = dataSource.snapshot(for: sectionID)
 
             let itemsToDelete = sectionSnap.items.filter {
-                if case let .annotation(node) = $0 {
-                    return node.annotation?.id == annotationId
+                if case let .annotation(node) = $0, let id = node.annotation?.id {
+                    return idsToDelete.contains(id)
                 }
                 return false
             }
@@ -277,6 +354,7 @@ class iOSAnnotationViewController: UIViewController {
                         title: updatedAnnotation.note?.isEmpty == false ? updatedAnnotation.note! : updatedAnnotation.context,
                         kind: .annotation,
                         annotation: updatedAnnotation,
+                        bookTitle: oldItem.node.bookTitle,
                         children: nil
                     )
                     let updatedItem = AnnotationItem.annotation(updatedNode)
@@ -303,7 +381,8 @@ class iOSAnnotationViewController: UIViewController {
     private func setupCollectionView() {
         let layout = createCompositionalLayout()
 
-        collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
+        collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.register(
             iOSTagFilterHeaderView.self,
             forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
@@ -318,8 +397,7 @@ class iOSAnnotationViewController: UIViewController {
         let refreshControl = UIRefreshControl()
         refreshControl.addTarget(self, action: #selector(handleRefresh), for: .valueChanged)
         collectionView.refreshControl = refreshControl
-
-        collectionView.pinToEdges(of: view)
+        view.addSubview(collectionView)
     }
 
     private func createCompositionalLayout() -> UICollectionViewLayout {
@@ -343,7 +421,8 @@ class iOSAnnotationViewController: UIViewController {
                 return NSCollectionLayoutSection.list(using: listConfig, layoutEnvironment: environment)
             }
             let section = NSCollectionLayoutSection.list(using: listConfig, layoutEnvironment: environment)
-            section.contentInsets = sectionInsets
+            section.contentInsets.top = sectionInsets.top
+            section.contentInsets.bottom = sectionInsets.bottom
             return section
         }, configuration: layoutConfig)
     }
@@ -454,7 +533,13 @@ class iOSAnnotationViewController: UIViewController {
     }
 
     private func rebuildSnapshot(animated: Bool) {
-        let newSectionIDs = currentNodes.map(\.id)
+        var seenSectionIDs = Set<String>()
+        var uniqueNodes: [SwiftUIAnnotationNode] = []
+        for node in currentNodes where seenSectionIDs.insert(node.id).inserted {
+            uniqueNodes.append(node)
+        }
+
+        let newSectionIDs = uniqueNodes.map(\.id)
         let currentSectionIDs = dataSource.snapshot().sectionIdentifiers
 
         if newSectionIDs != currentSectionIDs {
@@ -463,46 +548,58 @@ class iOSAnnotationViewController: UIViewController {
             dataSource.apply(rootSnapshot, animatingDifferences: false)
         }
 
-        for node in currentNodes {
+        let isSearching = !(viewModel?.searchText.isEmpty ?? true)
+        for node in uniqueNodes {
             let sectionID = node.id
             let existing = dataSource.snapshot(for: sectionID)
-
-            var sectionSnapshot = NSDiffableDataSourceSectionSnapshot<AnnotationItem>()
-            let groupItem = AnnotationItem.group(node)
-            sectionSnapshot.append([groupItem])
-
-            let isSearching = !(viewModel?.searchText.isEmpty ?? true)
-            let isExpanded = isSearching || expandedGroups.contains(sectionID)
-
-            if let children = node.children, !children.isEmpty {
-                let childItems = children.map { AnnotationItem.annotation($0) }
-                sectionSnapshot.append(childItems, to: groupItem)
-                if isExpanded {
-                    sectionSnapshot.expand([groupItem])
-                }
-            }
-
-            // Ambil expanded state dari existing snapshot agar tidak konflik
-            if !isSearching, !existing.items.isEmpty {
-                let existingExpanded = existing.isExpanded(groupItem)
-                if existingExpanded != isExpanded {
-                    if existingExpanded {
-                        expandedGroups.insert(sectionID)
-                        sectionSnapshot.expand([groupItem])
-                    } else {
-                        expandedGroups.remove(sectionID)
-                    }
-                }
-            }
+            let sectionSnapshot = buildSectionSnapshot(for: node, existing: existing, isSearching: isSearching)
 
             guard existing.items != sectionSnapshot.items ||
                 existing.visibleItems != sectionSnapshot.visibleItems
-            else {
-                continue
-            }
+            else { continue }
 
             dataSource.apply(sectionSnapshot, to: sectionID, animatingDifferences: animated)
         }
+    }
+
+    private func buildSectionSnapshot(
+        for node: SwiftUIAnnotationNode,
+        existing: NSDiffableDataSourceSectionSnapshot<AnnotationItem>,
+        isSearching: Bool
+    ) -> NSDiffableDataSourceSectionSnapshot<AnnotationItem> {
+        let sectionID = node.id
+        var sectionSnapshot = NSDiffableDataSourceSectionSnapshot<AnnotationItem>()
+        let groupItem = AnnotationItem.group(node)
+        sectionSnapshot.append([groupItem])
+
+        let isExpanded = isSearching || expandedGroups.contains(sectionID)
+
+        if let children = node.children, !children.isEmpty {
+            var seenItemIDs = Set<String>()
+            var childItems: [AnnotationItem] = []
+            for child in children where seenItemIDs.insert(child.id).inserted {
+                childItems.append(AnnotationItem.annotation(child))
+            }
+            sectionSnapshot.append(childItems, to: groupItem)
+            if isExpanded {
+                sectionSnapshot.expand([groupItem])
+            }
+        }
+
+        if !isSearching, let existingGroup = existing.items.first(where: { $0.isGroup }) {
+            let existingExpanded = existing.isExpanded(existingGroup)
+            if existingExpanded != isExpanded {
+                if existingExpanded {
+                    expandedGroups.insert(sectionID)
+                    sectionSnapshot.expand([groupItem])
+                } else {
+                    expandedGroups.remove(sectionID)
+                    sectionSnapshot.collapse([groupItem])
+                }
+            }
+        }
+
+        return sectionSnapshot
     }
 
     // MARK: - Expand / Collapse
@@ -597,13 +694,13 @@ extension iOSAnnotationViewController: UICollectionViewDelegate {
 
     private func resolveBook(for groupNode: SwiftUIAnnotationNode) -> BooksData? {
         if let bkId = groupNode.children?.first(where: { $0.annotation != nil })?.annotation?.bkId {
-            return LibraryDataManager.shared.booksById[bkId] ?? LibraryDataManager.shared.getBook([bkId]).first
+            return LibraryCatalogStore.shared.booksById[bkId] ?? LibraryCatalogStore.shared.getBook([bkId]).first
         }
         for sectionID in dataSource.snapshot().sectionIdentifiers {
             let items = dataSource.snapshot(for: sectionID).items
             if items.contains(where: { $0.node.id == groupNode.id }) {
                 if let ann = items.compactMap(\.node.annotation).first {
-                    return LibraryDataManager.shared.booksById[ann.bkId] ?? LibraryDataManager.shared.getBook([ann.bkId]).first
+                    return LibraryCatalogStore.shared.booksById[ann.bkId] ?? LibraryCatalogStore.shared.getBook([ann.bkId]).first
                 }
             }
         }

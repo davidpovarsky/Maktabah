@@ -130,7 +130,7 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
         title: String?,
         in backend: BackendID
     ) throws -> BooksData {
-        let ldm = LibraryDataManager.shared
+        let ldm = LibraryCatalogStore.shared
         var matchedBook: BooksData?
         let registeredLocator = LegacyIdentityRegistry.shared.locator(for: id)
         let requestedWorkKey = backendLocator.map { raw in

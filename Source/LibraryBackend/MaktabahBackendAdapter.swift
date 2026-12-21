@@ -6,7 +6,7 @@ enum MaktabahBackendAdapter {
     /// Resolve the whole selected set through the original, current catalog.
     /// Dropping an unresolved ID would silently turn a book search into a
     /// broader request, especially while the catalog is loading or replacing.
-    static func genericSearchScope(bookIDs: Set<Int>, in manager: LibraryDataManager)
+    static func genericSearchScope(bookIDs: Set<Int>, in manager: LibraryCatalogStore)
         throws -> (workKeys: [String], filters: [String]) {
         guard !bookIDs.isEmpty else { return ([], []) }
         let coordinator = BackendCoordinator.shared
@@ -275,7 +275,7 @@ enum MaktabahBackendAdapter {
         )
     }
 
-    static func resolveBook(for locator: TextLocator, in manager: LibraryDataManager) -> BooksData? {
+    static func resolveBook(for locator: TextLocator, in manager: LibraryCatalogStore) -> BooksData? {
         if locator.backend == .otzaria {
             let numericId = locator.workKey.hasPrefix("book:")
                 ? Int(locator.workKey.dropFirst("book:".count))

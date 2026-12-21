@@ -8,7 +8,7 @@ import Foundation
 extension ResultsViewModel {
     // MARK: - Initial load / indexes
 
-    func getFolders() async {
+    func getFolders(notify: Bool = true) async {
         let nativeLoad = nativeLoadLifetime.beginOriginalLoad()
         defer { nativeLoadLifetime.endOriginalLoad(nativeLoad, cancelled: Task.isCancelled) }
         let roots = await Task.detached {
@@ -27,10 +27,12 @@ extension ResultsViewModel {
 
         folderRoots = roots
         rebuildFolderIndex()
-        notifyChange(.fullReload)
+        if notify {
+            notifyChange(.fullReload)
+        }
     }
 
-    func dbLoadAllResults() async {
+    func dbLoadAllResults(notify: Bool = true) async {
         let nativeLoad = nativeLoadLifetime.beginOriginalLoad()
         defer { nativeLoadLifetime.endOriginalLoad(nativeLoad, cancelled: Task.isCancelled) }
         let allResults = await Task.detached {
@@ -39,7 +41,9 @@ extension ResultsViewModel {
 
         folderResults = allResults
         rebuildResultIndex()
-        notifyChange(.fullReload)
+        if notify {
+            notifyChange(.fullReload)
+        }
     }
 
     func rebuildFolderIndex() {

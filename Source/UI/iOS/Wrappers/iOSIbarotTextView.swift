@@ -475,6 +475,55 @@ class iOSCustomIbarotTextView: UITextView {
 }
 
 #if !MAKTABAH_EXTENSION
+final class IbarotContainerView: UIView {
+    weak var scrollView: UIScrollView?
+    private weak var registeredHost: UIViewController?
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        syncContentScrollViewRegistration(active: window != nil)
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if window != nil {
+            syncContentScrollViewRegistration(active: true)
+        }
+    }
+
+    private func syncContentScrollViewRegistration(active: Bool) {
+        if active {
+            guard let scrollView, let host = findHostingViewController() else { return }
+            if registeredHost !== host ||
+                host.contentScrollView(for: .top) !== scrollView ||
+                host.contentScrollView(for: .bottom) !== scrollView
+            {
+                host.setContentScrollView(scrollView, for: [.top, .bottom])
+                registeredHost = host
+            }
+        } else if let host = registeredHost {
+            if host.contentScrollView(for: .top) === scrollView {
+                host.setContentScrollView(nil, for: .top)
+            }
+            if host.contentScrollView(for: .bottom) === scrollView {
+                host.setContentScrollView(nil, for: .bottom)
+            }
+            registeredHost = nil
+        }
+    }
+
+    private func findHostingViewController() -> UIViewController? {
+        var responder: UIResponder? = self
+        while let next = responder?.next {
+            if let vc = next as? UIViewController {
+                return vc
+            }
+            responder = next
+        }
+        return nil
+    }
+}
+
 // MARK: - Pull Navigation Indicator
 
 enum PullDirection {
@@ -695,8 +744,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> UIView {
-        let container = UIView()
+        let container = IbarotContainerView()
         container.clipsToBounds = true
+        container.backgroundColor = UIColor(state.backgroundColor.color)
 
         let textView = iOSCustomIbarotTextView()
         textView.accessibilityIdentifier = "reader-text"
@@ -707,6 +757,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             coordinator?.retireAnnotationMenu()
         }
         textView.alwaysBounceVertical = true
+        container.scrollView = textView
         let tapRecognizer = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTextTap(_:)))
         tapRecognizer.cancelsTouchesInView = false
         tapRecognizer.delaysTouchesBegan = false
@@ -721,7 +772,6 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
 
         setupClosure(for: textView, context: context)
-
         container.addSubview(textView)
 
         // Pull navigation indicators
@@ -763,7 +813,14 @@ struct iOSIbarotTextView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: UIView, context: Context) {
-        guard let textView = uiView.subviews.first as? iOSCustomIbarotTextView else { return }
+        guard let textView = (uiView as? IbarotContainerView)?.scrollView as? iOSCustomIbarotTextView
+            ?? uiView.subviews.first as? iOSCustomIbarotTextView
+        else { return }
+
+        let targetBg = UIColor(state.backgroundColor.color)
+        if uiView.backgroundColor != targetBg {
+            uiView.backgroundColor = targetBg
+        }
 
         context.coordinator.parent = self
         updateTextAlignmentAndSemantics(for: textView)
@@ -1403,7 +1460,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
             else { return }
             let topInset = max(scrollView.adjustedContentInset.top, scrollView.safeAreaInsets.top)
             let docY = max(0, scrollView.contentOffset.y + topInset)
-            lastKnownScrollPosition = CGPoint(x: 0, y: docY)
+            let pos = CGPoint(x: 0, y: docY)
+            lastKnownScrollPosition = pos
+            parent.viewModel.recordLiveScrollPosition(pos)
         }
 
         func scrollViewDidScrollToTop(_ scrollView: UIScrollView) {

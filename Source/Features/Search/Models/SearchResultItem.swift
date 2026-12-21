@@ -5,6 +5,25 @@
 
 import Foundation
 
+struct SnippetResult: Sendable {
+    let text: String
+    let remainingCount: Int
+}
+
+/// Resolved snippet and chapter of one legacy hit. It lives beside the item so
+/// extension targets that share the row view do not need the app's resolver.
+final class CachedSearchHit: Sendable {
+    nonisolated(unsafe) let snippet: NSAttributedString
+    let chapterTitle: String
+    let remainingCount: Int
+
+    init(snippet: NSAttributedString, chapterTitle: String, remainingCount: Int = 0) {
+        self.snippet = snippet
+        self.chapterTitle = chapterTitle
+        self.remainingCount = remainingCount
+    }
+}
+
 struct SearchHit: Sendable, Identifiable, Hashable {
     let archive: String
     let tableName: String
@@ -28,6 +47,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
     let versionTitle: String?
     let resultLanguage: String?
     let backendHitID: String?
+    let chapterTitle: String?
     private nonisolated(unsafe) let rawAttributedText: NSAttributedString?
 
     var attributedText: NSAttributedString {
@@ -38,16 +58,87 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         rawAttributedText != nil
     }
 
-    var stableID: String {
+    /// Derived once at construction: list diffing and hashing read it constantly.
+    let id: String
+    var stableID: String { id }
+    var uniqueId: String { id }
+
+    private static func makeID(
+        archive: String, tableName: String, bookId: Int, page: Int, part: Int,
+        backendLocator: TextLocator?, versionTitle: String?, resultLanguage: String?, backendHitID: String?
+    ) -> String {
         if let backendHitID { return backendHitID }
         let locator = backendLocator?.persistenceKey
             ?? "legacy:\(archive):\(tableName):\(bookId):\(part):\(page)"
         return "\(locator)|\(versionTitle ?? "")|\(resultLanguage ?? "")"
     }
 
-    var id: String { stableID }
+    /// Only rows of the original numeric archives have content and chapters in
+    /// the legacy SQLite store. Backend hits must never be looked up there.
+    var usesLegacyStore: Bool {
+        backendLocator == nil && Int(archive) != nil
+    }
 
-    var uniqueId: String { stableID }
+    /// Identity of the work this hit belongs to, used for per-book grouping.
+    /// Never derived from the title alone: distinct works can share a title.
+    var bookGroupKey: String {
+        var fields = [archive]
+        if let backendLocator {
+            fields += [backendLocator.backend.rawValue, backendLocator.workKey]
+            // Zayit carries a stronger book key than its numeric locator.
+            if archive == "Zayit" { fields.append(tableName) }
+            // Otzaria maps an unrecognized file path to book 0.
+            if backendLocator.workKey == "book:0" { fields.append(bookTitle) }
+        } else {
+            fields.append(tableName)
+        }
+        return fields.map { "\($0.utf8.count):\($0)" }.joined(separator: "|")
+    }
+
+    /// Creates a migrated item pointing to `newTableName` while preserving lazy-resolution state
+    /// (`nil` stays `nil` rather than turning into an empty attributed string).
+    func migratingBook(toTable newTableName: String, bookTitle updatedTitle: String?) -> SearchResultItem {
+        replacing(
+            tableName: newTableName,
+            bookTitle: updatedTitle ?? bookTitle,
+            chapterTitle: chapterTitle,
+            attributedText: rawAttributedText
+        )
+    }
+
+    /// Fills in the lazily resolved snippet and chapter, keeping the item's identity.
+    func resolved(with hit: CachedSearchHit) -> SearchResultItem {
+        replacing(
+            tableName: tableName,
+            bookTitle: bookTitle,
+            chapterTitle: chapterTitle ?? hit.chapterTitle,
+            attributedText: rawAttributedText ?? hit.snippet
+        )
+    }
+
+    private func replacing(
+        tableName: String,
+        bookTitle: String,
+        chapterTitle: String?,
+        attributedText: NSAttributedString?
+    ) -> SearchResultItem {
+        SearchResultItem(
+            archive: archive,
+            tableName: tableName,
+            bookId: bookId,
+            bookTitle: bookTitle,
+            page: page,
+            part: part,
+            chapterTitle: chapterTitle,
+            attributedText: attributedText,
+            backendLocator: backendLocator,
+            locationDisplayText: locationDisplayText,
+            highlightTerms: highlightTerms,
+            versionTitle: versionTitle,
+            resultLanguage: resultLanguage,
+            backendHitID: backendHitID
+        )
+    }
 
     enum CodingKeys: String, CodingKey {
         case archive
@@ -56,6 +147,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         case bookTitle
         case page
         case part
+        case chapterTitle
         case attributedText
         case backendLocator
         case locationDisplayText
@@ -72,6 +164,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         bookTitle: String,
         page: Int,
         part: Int,
+        chapterTitle: String? = nil,
         attributedText: NSAttributedString? = nil,
         backendLocator: TextLocator? = nil,
         locationDisplayText: String? = nil,
@@ -92,7 +185,13 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         self.versionTitle = versionTitle
         self.resultLanguage = resultLanguage
         self.backendHitID = backendHitID
+        self.chapterTitle = chapterTitle
         rawAttributedText = attributedText
+        id = Self.makeID(
+            archive: archive, tableName: tableName, bookId: bookId, page: page, part: part,
+            backendLocator: backendLocator, versionTitle: versionTitle,
+            resultLanguage: resultLanguage, backendHitID: backendHitID
+        )
     }
 
     func encode(to encoder: Encoder) throws {
@@ -111,6 +210,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         try container.encodeIfPresent(resultLanguage, forKey: .resultLanguage)
         try container.encodeIfPresent(backendHitID, forKey: .backendHitID)
 
+        try container.encodeIfPresent(chapterTitle, forKey: .chapterTitle)
         if let rawAttributedText {
             try container.encode(rawAttributedText.archivedData(), forKey: .attributedText)
         }
@@ -131,6 +231,12 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         versionTitle = try container.decodeIfPresent(String.self, forKey: .versionTitle)
         resultLanguage = try container.decodeIfPresent(String.self, forKey: .resultLanguage)
         backendHitID = try container.decodeIfPresent(String.self, forKey: .backendHitID)
+        chapterTitle = try container.decodeIfPresent(String.self, forKey: .chapterTitle)
+        id = Self.makeID(
+            archive: archive, tableName: tableName, bookId: bookId, page: page, part: part,
+            backendLocator: backendLocator, versionTitle: versionTitle,
+            resultLanguage: resultLanguage, backendHitID: backendHitID
+        )
 
         if let data = try container.decodeIfPresent(Data.self, forKey: .attributedText) {
             rawAttributedText = NSAttributedString.unarchiveSecure(from: data)
@@ -164,9 +270,10 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         }
         let pageArab = String(page).convertToArabicDigits()
         let partArab = String(part).convertToArabicDigits()
+        let title = chapterTitle.map { "\(bookTitle) — \($0)" } ?? bookTitle
         if page != -1, part != -1 {
-            return "\(bookTitle) - ج: \(partArab) • ص: \(pageArab)\n\(attributedText.string)\n\n"
+            return "\(title) — ج: \(partArab) • ص: \(pageArab)\n\(attributedText.string)\n\n"
         }
-        return "\(bookTitle)\n\(attributedText.string)\n\n"
+        return "\(title)\n\(attributedText.string)\n\n"
     }
 }

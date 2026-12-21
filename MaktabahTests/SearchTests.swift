@@ -146,6 +146,89 @@ struct SearchTests {
 
         #expect(viewModel.isSearching == false)
     }
+    @Test("BookTableName mengekstrak dan memformat nama tabel secara konsisten")
+    func testBookTableNameHelpers() {
+        #expect(BookTableName.numericIdString(from: "5") == "5")
+        #expect(BookTableName.numericIdString(from: "b123") == "123")
+        #expect(BookTableName.bookId(from: "5") == 5)
+        #expect(BookTableName.bookId(from: "b123") == 123)
+        #expect(BookTableName.prefixedTableName(from: "5") == "b5")
+        #expect(BookTableName.prefixedTableName(from: "b123") == "b123")
+    }
+
+    // MARK: - 5. Book ID Migration & Table Prefix Tests
+
+    @Test("SearchViewModel.migrateBookId mencocokkan tableName, menjaga rowId bookId, dan migrasi targetBookId")
+    @MainActor
+    func testSearchViewModel_migrateBookId() {
+        let viewModel = SearchViewModel()
+        viewModel.selectedBookIds = [42, 99]
+        viewModel.targetBookId = "b42"
+        viewModel.results = [
+            SearchResultItem(archive: "1", tableName: "b42", bookId: 7, bookTitle: "Lama", page: 7, part: 1),
+            SearchResultItem(
+                archive: "1",
+                tableName: "b42",
+                bookId: 8,
+                bookTitle: "Lama",
+                page: 8,
+                part: 1,
+                attributedText: NSAttributedString(string: "cuplikan lama")
+            ),
+            SearchResultItem(archive: "1", tableName: "b100", bookId: 42, bookTitle: "Kitab Lain", page: 42, part: 1)
+        ]
+
+        viewModel.migrateBookId(from: 42, to: 500)
+
+        #expect(viewModel.selectedBookIds == [99, 500])
+        #expect(viewModel.targetBookId == "b500")
+        #expect(viewModel.results[0].tableName == "b500")
+        #expect(viewModel.results[0].bookId == 7)
+        #expect(viewModel.results[0].hasResolvedSnippet == false)
+        #expect(viewModel.results[1].tableName == "b500")
+        #expect(viewModel.results[1].hasResolvedSnippet == true)
+        #expect(viewModel.results[1].attributedText.string == "cuplikan lama")
+        #expect(viewModel.results[2].tableName == "b100")
+        #expect(viewModel.results[2].bookId == 42)
+    }
+
+    private func backendItem(_ backend: BackendID, work: String, line: Int, title: String) -> SearchResultItem {
+        SearchResultItem(
+            archive: backend.rawValue, tableName: "qualified:\(work)", bookId: line, bookTitle: title,
+            page: 0, part: 0, attributedText: NSAttributedString(string: "hit"),
+            backendLocator: TextLocator(backend: backend, workKey: work, position: .legacyLine(line))
+        )
+    }
+
+    @Test("Grouping keys on backend and work, never on a shared title")
+    func testBookGroupKey_separatesWorksAndBackends() {
+        let first = backendItem(.otzaria, work: "book:1", line: 1, title: "Same")
+        let sameWork = backendItem(.otzaria, work: "book:1", line: 9, title: "Same")
+        let otherWork = backendItem(.otzaria, work: "book:2", line: 1, title: "Same")
+        let otherBackend = backendItem(.sefaria, work: "book:1", line: 1, title: "Same")
+        let legacy = SearchResultItem(archive: "1", tableName: "b1", bookId: 1, bookTitle: "Same", page: 1, part: 1)
+
+        #expect(first.bookGroupKey == sameWork.bookGroupKey)
+        #expect(Set([first, otherWork, otherBackend, legacy].map(\.bookGroupKey)).count == 4)
+        #expect(!first.usesLegacyStore)
+        #expect(legacy.usesLegacyStore)
+    }
+
+    @Test("Deleting a row keeps the projected count equal to the remaining results")
+    func testSearchTableModel_removesRepeatedHitAndEmptyHeader() {
+        let hit = backendItem(.otzaria, work: "book:1", line: 1, title: "A")
+        let other = backendItem(.otzaria, work: "book:2", line: 1, title: "B")
+        var model = SearchTableModel()
+        model.rebuild(from: [hit, other, hit])
+        #expect(model.count == 6)
+
+        let removal = model.removeResultRows(at: IndexSet(integer: 1))
+
+        #expect(removal.removedItemIds == [hit.id])
+        #expect(model.projectedResultCount == 1)
+        #expect(model.count == 2)
+        #expect(model.isGroupHeader(at: 0))
+    }
 }
 
 /// Helper isolation wrapper untuk testing callback asynchronous

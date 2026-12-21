@@ -249,7 +249,9 @@ final class AnnotationOriginalEditorSourceObservation {
         switch event {
         case .added(let annotation), .updated(let annotation): return matches(annotation)
         case .deleted(let deletedID, let annotation): return deletedID == id || annotation.map(matches) == true
-        case .batchUpdated(let annotations): return annotations.contains(where: matches)
+        case .batchDeleted(let deletedIDs, let annotations):
+            return deletedIDs.contains(id) || annotations.contains(where: matches)
+        case .batchAdded(let annotations), .batchUpdated(let annotations): return annotations.contains(where: matches)
         case .treeInvalidated: return true
         case .localEditorCommitted(let committingSessionID):
             // Keep the committing owner alive long enough to deliver its receipt.

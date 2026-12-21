@@ -7,12 +7,12 @@ import Foundation
 
 final class BooksData: Codable, Identifiable, @unchecked Sendable {
     let id: Int
-    let book: String
+    var book: String
     var title: String { book }
-    let normalizedBook: String
+    var normalizedBook: String
 
-    let archive: Int
-    let muallif: Int
+    var archive: Int
+    var muallif: Int
     /// Canonical, source-qualified identity for non-legacy backends.
     var backendLocator: TextLocator?
     /// Backend-native search path (for example Sefaria's catalog `path` filter).
@@ -24,6 +24,7 @@ final class BooksData: Codable, Identifiable, @unchecked Sendable {
     var pdfCs: Int?
     var orderIndex: Int?
     var totalLines: Int?
+    var oNum: Int?
     var isMultiLanguage: Bool {
         pdfCs == 3
     }
@@ -58,7 +59,7 @@ final class BooksData: Codable, Identifiable, @unchecked Sendable {
     ) {
         self.id = id
         self.book = StringInterner.shared.intern(book)
-        normalizedBook = book.normalizeArabic(false)
+        normalizedBook = book.normalizeArabic()
         self.archive = archive
         self.muallif = muallif
         self.backendLocator = backendLocator
@@ -69,5 +70,21 @@ final class BooksData: Codable, Identifiable, @unchecked Sendable {
 
     convenience init(id: Int, title: String, backendLocator: TextLocator? = nil) {
         self.init(id: id, book: title, archive: 0, muallif: 0, backendLocator: backendLocator)
+    }
+
+    func applyMetadata(from updated: BooksData) {
+        guard id == updated.id else { return }
+        book = StringInterner.shared.intern(updated.book)
+        normalizedBook = updated.normalizedBook
+        archive = updated.archive
+        muallif = updated.muallif
+        catId = updated.catId
+        downloadFilename = updated.downloadFilename
+        compressedDownloadSize = updated.compressedDownloadSize
+        tafseerNam = updated.tafseerNam
+        pdfCs = updated.pdfCs
+        oNum = updated.oNum
+        bithoqoh = updated.bithoqoh
+        info = updated.info
     }
 }

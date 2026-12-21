@@ -26,10 +26,16 @@ class LibraryViewManager: NSObject {
     var isUpdatingOutline: Bool = false
 
     var cancellables = Set<AnyCancellable>()
-    let dataManager = LibraryDataManager.shared
+    var lifecycleSubscriptions: [LifecycleSubscription] = []
+    let dataManager = LibraryCatalogStore.shared
     let historyManager = HistoryViewModel.shared
     private let selectionSubject = PassthroughSubject<Int, Never>()
     private var bookInfoPopover: NSPopover?
+
+    private struct BookInfoContext {
+        let book: BooksData
+        let row: Int
+    }
 
     init(
         outlineView: NSOutlineView,
@@ -47,6 +53,7 @@ class LibraryViewManager: NSObject {
         self.downloadView = downloadView
         self.searchField = searchField
         super.init()
+        applyOutlineIndentation()
         setupDSFSearchField()
         setupContextMenu()
         bindToViewModel()
@@ -85,8 +92,9 @@ class LibraryViewManager: NSObject {
     private func handleViewModelUpdate(_ update: LibraryUpdate) {
         switch update {
         case .reloadData:
+            applyOutlineIndentation()
             outlineView.reloadData()
-            restoreSelection(byBookName: viewModel.selectedBookName)
+            restoreSelection(byBookId: viewModel.selectedBookId)
         case let .reloadItem(item, reloadChildren):
             outlineView.reloadItem(item, reloadChildren: reloadChildren)
         case let .expandItem(item):
@@ -104,8 +112,8 @@ class LibraryViewManager: NSObject {
     private func handleExpandUpdate(_ item: Any?) {
         if let category = item as? CategoryData {
             outlineView.expandItem(category, expandChildren: true)
-        } else if let bookName = item as? String {
-            restoreSelection(byBookName: bookName)
+        } else if let bookId = item as? Int {
+            restoreSelection(byBookId: bookId)
         } else {
             outlineView.expandItem(item, expandChildren: true)
         }
@@ -123,8 +131,8 @@ class LibraryViewManager: NSObject {
             outlineView.removeItems(at: indexes, inParent: parent, withAnimation: [.slideUp])
         case let .insertItems(indexes, parent):
             outlineView.insertItems(at: indexes, inParent: parent, withAnimation: [.slideDown])
-            if viewModel.isFlatMode, let selectedBook = viewModel.selectedBookName {
-                restoreFlatSelection(byBookName: selectedBook)
+            if viewModel.isFlatMode, let selectedBookId = viewModel.selectedBookId {
+                restoreFlatSelection(byBookId: selectedBookId)
             }
         case let .moveItem(from, to, parent):
             outlineView.moveItem(at: from, inParent: parent, to: to, inParent: parent)
@@ -147,21 +155,27 @@ class LibraryViewManager: NSObject {
         }
     }
 
+    func applyOutlineIndentation() {
+        outlineView?.indentationPerLevel = viewModel.isFlatMode ? 0 : 12
+    }
+
     func reloadOutlineData() {
         if initialLoad, searchView {
             viewModel.selectAllBook(state: true)
             initialLoad = false
         }
+        applyOutlineIndentation()
         outlineView.reloadData()
         let query = viewModel.searchQuery
         if !query.isEmpty {
             outlineView.expandItem(nil, expandChildren: true)
         }
-        restoreSelection(byBookName: viewModel.selectedBookName)
+        restoreSelection(byBookId: viewModel.selectedBookId)
     }
 
     func applyFilter(_ mode: LibraryFilterMode) {
         viewModel.applyFilter(mode)
+        applyOutlineIndentation()
         if mode == .favorites || mode == .history {
             outlineView?.expandItem(nil, expandChildren: true)
         }
@@ -176,23 +190,23 @@ class LibraryViewManager: NSObject {
 
     private var restoreSelectionTask: Task<Void, Never>?
 
-    func restoreSelection(byBookName bookName: String?) {
-        guard let bookName else { return }
+    func restoreSelection(byBookId bookId: Int?) {
+        guard let bookId else { return }
 
         if viewModel.isFlatMode {
-            restoreFlatSelection(byBookName: bookName)
+            restoreFlatSelection(byBookId: bookId)
             return
         }
 
         restoreSelectionTask?.cancel()
         let categories = viewModel.displayedCategories
         restoreSelectionTask = Task.detached(priority: .userInitiated) { [weak self] in
-            guard let result = self?.findCategoryPathAndBook(for: bookName, in: categories) else {
+            guard let result = self?.findCategoryPathAndBook(for: bookId, in: categories) else {
                 return
             }
             guard !Task.isCancelled else { return }
             await MainActor.run { [weak self] in
-                guard let self, viewModel.selectedBookName == bookName else { return }
+                guard let self, viewModel.selectedBookId == bookId else { return }
                 let wasUpdating = isUpdatingOutline
                 isUpdatingOutline = true
                 defer { isUpdatingOutline = wasUpdating }
@@ -205,11 +219,11 @@ class LibraryViewManager: NSObject {
     }
 
     private nonisolated func findCategoryPathAndBook(
-        for bookName: String,
+        for bookId: Int,
         in categories: [CategoryData]
     ) -> (categoryPath: [CategoryData], book: BooksData)? {
         for category in categories {
-            if let result = searchCategoryHierarchy(category: category, path: [category], targetBookName: bookName) {
+            if let result = searchCategoryHierarchy(category: category, path: [category], targetBookId: bookId) {
                 return result
             }
         }
@@ -219,16 +233,16 @@ class LibraryViewManager: NSObject {
     private nonisolated func searchCategoryHierarchy(
         category: CategoryData,
         path: [CategoryData],
-        targetBookName: String
+        targetBookId: Int
     ) -> (categoryPath: [CategoryData], book: BooksData)? {
         for child in category.children {
-            if let book = child as? BooksData, book.book == targetBookName {
+            if let book = child as? BooksData, book.id == targetBookId {
                 return (path, book)
             } else if let subCategory = child as? CategoryData,
                       let found = searchCategoryHierarchy(
                           category: subCategory,
                           path: path + [subCategory],
-                          targetBookName: targetBookName
+                          targetBookId: targetBookId
                       )
             {
                 return found
@@ -237,10 +251,10 @@ class LibraryViewManager: NSObject {
         return nil
     }
 
-    func restoreFlatSelection(byBookName bookName: String?) {
-        guard let bookName,
+    func restoreFlatSelection(byBookId bookId: Int?) {
+        guard let bookId,
               let firstCat = viewModel.displayedCategories.first,
-              let index = firstCat.children.firstIndex(where: { ($0 as? BooksData)?.book == bookName })
+              let index = firstCat.children.firstIndex(where: { ($0 as? BooksData)?.id == bookId })
         else { return }
 
         selectFlatRow(index)
@@ -295,7 +309,9 @@ class LibraryViewManager: NSObject {
             }
         } else if let book = item as? BooksData {
             viewModel.toggleBookSelection(book)
-            ReusableFunc.updateBuiltInRecents(with: book.book, in: searchField)
+            if let searchField {
+                ReusableFunc.updateBuiltInRecents(with: book.book, in: searchField)
+            }
 
             var parent = outlineView.parent(forItem: book)
             while let currentParent = parent {
@@ -381,9 +397,12 @@ extension LibraryViewManager: NSOutlineViewDelegate {
             guard let cell = outlineView.makeView(withIdentifier: headerIdentifier, owner: self) as? NSTableCellView else { return nil }
             cell.textField?.stringValue = category.name
             if searchView, let checkbox = cell.subviews.first(where: { $0 is NSButton }) as? NSButton {
-                let isSelected = viewModel.isCategorySelected(category)
-                let isPartial = viewModel.isCategoryPartiallySelected(category)
-                checkbox.state = isPartial ? .mixed : (isSelected ? .on : .off)
+                let selectionState = viewModel.categorySelectionState(for: category)
+                checkbox.state = switch selectionState {
+                case .none: .off
+                case .partial: .mixed
+                case .all: .on
+                }
                 checkbox.target = self
                 checkbox.action = #selector(checkboxToggled(_:))
             }
@@ -413,7 +432,7 @@ extension LibraryViewManager: NSOutlineViewDelegate {
 
         selectionSubject.send(selectedRow)
 
-        if let item = outlineView.item(atRow: selectedRow) as? BooksData {
+        if let searchField, let item = outlineView.item(atRow: selectedRow) as? BooksData {
             ReusableFunc.updateBuiltInRecents(with: item.book, in: searchField)
         }
     }
@@ -422,25 +441,26 @@ extension LibraryViewManager: NSOutlineViewDelegate {
         26
     }
 
+    func outlineView(_ outlineView: NSOutlineView, shouldShowOutlineCellForItem item: Any) -> Bool {
+        if viewModel.isFlatMode {
+            return false
+        }
+        return self.outlineView(outlineView, isItemExpandable: item)
+    }
+
     @objc func deleteBookAction(_ sender: NSMenuItem) {
-        guard let books = sender.representedObject as? [BooksData] else { return }
+        guard let books = sender.representedObject as? [BooksData], !books.isEmpty else { return }
         let alert = NSAlert()
         alert.messageText = String(localized: .Library.deleteDownload)
-        alert.informativeText = books.count == 1
-            ? String(localized: .Library.deleteDownloadedSingleConfirmation(books[0].book))
-            : String(localized: .Library.deleteDownloadedMultipleConfirmation(books.count))
+        alert.informativeText = LibraryViewModel.deleteConfirmationMessage(for: books)
         alert.addButton(withTitle: String(localized: "Delete"))
         alert.addButton(withTitle: String(localized: "Cancel"))
         alert.alertStyle = .warning
 
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
-        removeDeletedBooksRows(books)
-
         Task {
-            for book in books {
-                try? await BookArchiveIntegrator.shared.removeBookFromArchive(book)
-            }
+            try? await BookMutationEngine.shared.deleteBooks(books)
         }
     }
 }
@@ -450,9 +470,9 @@ extension LibraryViewManager: NSOutlineViewDelegate {
 extension LibraryViewManager: NSMenuDelegate {
     private func isBookDownloaded(_ book: BooksData) -> Bool {
         if AppConfig.isUsingBundleMode {
-            BookArchiveIntegrator.shared.isBookIntegrated(book)
+            IntegrationCache.shared.isBookIntegrated(book) || CoreBookOriginClassifier.shared.shouldRemoveBook(id: book.id)
         } else {
-            LibraryDataManager.shouldRemoveBook(id: book.id)
+            CoreBookOriginClassifier.shared.shouldRemoveBook(id: book.id)
         }
     }
 
@@ -462,7 +482,7 @@ extension LibraryViewManager: NSMenuDelegate {
         let clickedRow = outlineView.clickedRow
 
         if clickedRow >= 0, let clickedBook = outlineView.item(atRow: clickedRow) as? BooksData {
-            if !searchView, BookArchiveIntegrator.shared.isBookIntegrated(clickedBook) {
+            if !searchView, IntegrationCache.shared.isBookIntegrated(clickedBook) {
                 let openInNewTabItem = NSMenuItem(
                     title: String(localized: .Library.openInNewTab),
                     action: #selector(openInNewTabAction(_:)),
@@ -479,7 +499,7 @@ extension LibraryViewManager: NSMenuDelegate {
                 keyEquivalent: ""
             )
             bookInfoItem.target = self
-            bookInfoItem.representedObject = clickedBook
+            bookInfoItem.representedObject = BookInfoContext(book: clickedBook, row: clickedRow)
             menu.addItem(bookInfoItem)
         }
 
@@ -539,22 +559,54 @@ extension LibraryViewManager: NSMenuDelegate {
     }
 
     @objc func showBookInfoAction(_ sender: NSMenuItem) {
-        guard let book = sender.representedObject as? BooksData else { return }
-        showBookInfo(for: book)
-    }
-
-    func showBookInfo(for book: BooksData) {
-        LibraryDataManager.shared.loadBookInfo(book.id) { [weak self] in
-            guard let self else { return }
-            let resolvedBook = LibraryDataManager.shared.booksById[book.id] ?? book
-            presentBookInfoPopover(for: resolvedBook)
+        if let context = sender.representedObject as? BookInfoContext {
+            showBookInfo(for: context.book, atRow: context.row)
+        } else if let book = sender.representedObject as? BooksData {
+            showBookInfo(for: book)
         }
     }
 
-    private func presentBookInfoPopover(for book: BooksData) {
+    func showBookInfo(for book: BooksData, atRow targetRow: Int? = nil) {
+        LibraryCatalogStore.shared.loadBookInfo(book.id) { [weak self] in
+            guard let self else { return }
+            let resolvedBook = LibraryCatalogStore.shared.booksById[book.id] ?? book
+            if book !== resolvedBook {
+                book.info = resolvedBook.info
+                book.bithoqoh = resolvedBook.bithoqoh
+                book.tafseerNam = resolvedBook.tafseerNam
+            }
+            presentBookInfoPopover(for: resolvedBook, originalBook: book, atRow: targetRow)
+        }
+    }
+
+    private func presentBookInfoPopover(
+        for book: BooksData,
+        originalBook: BooksData? = nil,
+        atRow targetRow: Int? = nil
+    ) {
         bookInfoPopover?.performClose(nil)
 
-        let row = outlineView.row(forItem: book)
+        let row: Int
+        if let targetRow, targetRow >= 0, targetRow < outlineView.numberOfRows {
+            row = targetRow
+        } else {
+            var itemRow = outlineView.row(forItem: book)
+            if itemRow == -1, let originalBook {
+                itemRow = outlineView.row(forItem: originalBook)
+            }
+            if itemRow == -1 {
+                if viewModel.isFlatMode, let firstCat = viewModel.displayedCategories.first {
+                    itemRow = firstCat.children.firstIndex(where: { ($0 as? BooksData)?.id == book.id }) ?? -1
+                } else {
+                    let categories = viewModel.displayedCategories
+                    if let found = findCategoryPathAndBook(for: book.id, in: categories) {
+                        itemRow = outlineView.row(forItem: found.book)
+                    }
+                }
+            }
+            row = itemRow
+        }
+
         let anchor = outlineView.cellAnchor(forRow: row)
 
         let bookInfoVC = BookInfo()

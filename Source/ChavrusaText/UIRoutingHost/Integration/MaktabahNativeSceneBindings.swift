@@ -286,7 +286,7 @@ struct MaktabahNativeSceneBindings {
         let reserved: StudyWorkspaceNativeReaderReservation?
         if content.presentationMode == .newTab {
             guard let workspace,
-                  let book = MaktabahBackendAdapter.resolveBook(for: destination.sectionLocator, in: LibraryDataManager.shared),
+                  let book = MaktabahBackendAdapter.resolveBook(for: destination.sectionLocator, in: LibraryCatalogStore.shared),
                   book.backendLocator?.backend == destination.sectionLocator.backend,
                   book.backendLocator?.workKey == destination.sectionLocator.workKey else {
                 throw UIRouteError(.unavailable, "new_reader_target_unavailable")

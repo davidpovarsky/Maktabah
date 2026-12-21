@@ -17,7 +17,15 @@ class IbarotTextVC: NSViewController {
 
     // MARK: - Properties
 
-    var sidebarVC: SidebarVC?
+    var sidebarVC: SidebarVC? {
+        didSet {
+            sidebarVC?.onSearchCleared = { [weak self] in
+                guard let self, viewModel.currentContentId > 0 else { return }
+                handleNavigationToContent(viewModel.currentContentId, force: true)
+            }
+        }
+    }
+
     var libraryVC: LibraryVC?
     weak var textDelegate: TextViewRenderable?
 
@@ -54,7 +62,6 @@ class IbarotTextVC: NSViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupBindings()
-        setupNotificationObservers()
         textDelegate = textView
     }
 
@@ -108,6 +115,17 @@ class IbarotTextVC: NSViewController {
         viewModel.onError = { error in
             ReusableFunc.showAlert(title: "Error", message: error.localizedDescription, style: .critical)
         }
+
+        viewModel.onPresentationReset = { [weak self] kind in
+            guard let self else { return }
+            switch kind {
+            case .clearUI:
+                clearUI()
+            case .fullReset:
+                cleanUpState()
+                viewModel.tocViewModel.cleanUp()
+            }
+        }
     }
 
     private func bindTextViewAnnotationCallbacks() {
@@ -149,68 +167,31 @@ class IbarotTextVC: NSViewController {
         viewModel.tocViewModel.onTOCLoaded = { [weak self] nodes in
             guard let self else { return }
             sidebarVC?.updateTOC(nodes)
+            let sidebarRestore = (pendingSidebarRestoreState?.bookId == viewModel.currentBook?.id) ? pendingSidebarRestoreState : nil
+            pendingSidebarRestoreState = nil
+            if let sidebarRestore {
+                sidebarVC?.restorePresentation(
+                    expandedNodeIDs: sidebarRestore.expandedNodeIDs,
+                    scrollOrigin: sidebarRestore.scrollOrigin
+                )
+            }
             if viewModel.currentContentId > 0 {
-                handleNavigationToContent(viewModel.currentContentId)
+                handleNavigationToContent(
+                    viewModel.currentContentId,
+                    scrollToSelection: sidebarRestore?.scrollOrigin == nil,
+                    restoreScrollOrigin: sidebarRestore?.scrollOrigin
+                )
             }
         }
     }
 
-    private var observerTokens: [NotificationToken] = []
-
-    private func setupNotificationObservers() {
-        observerTokens.append(NotificationToken(token: NotificationCenter.default.addObserver(
-            forName: .libraryFolderChanged,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { [weak self] in
-                guard let self else { return }
-                cleanUpState()
-                viewModel.cleanUpState()
-                viewModel.tocViewModel.cleanUp()
-            }
-        }))
-
-        observerTokens.append(NotificationToken(token: NotificationCenter.default.addObserver(
-            forName: .bookIntegrated,
-            object: nil,
-            queue: .main
-        ) { [weak self] notification in
-            guard let bookId = notification.object as? Int else { return }
-            MainActor.assumeIsolated { [weak self] in
-                guard let self else { return }
-                if viewModel.currentBook?.id == bookId {
-                    if !BookArchiveIntegrator.shared.isBookIntegrated(viewModel.currentBook!) {
-                        clearUI()
-                    }
-                }
-            }
-        }))
-
-        observerTokens.append(NotificationToken(token: NotificationCenter.default.addObserver(
-            forName: .bookIdMigrated,
-            object: nil,
-            queue: .main
-        ) { [weak self] notification in
-            guard let userInfo = notification.userInfo,
-                  let oldId = userInfo["oldId"] as? Int,
-                  let newId = userInfo["newId"] as? Int
-            else { return }
-
-            MainActor.assumeIsolated { [weak self] in
-                guard let self else { return }
-
-                if viewModel.currentBook?.id == oldId {
-                    // ReaderViewModel handleBookIdMigrated will update its currentBook.
-                    // We just need to make sure IbarotTextVC doesn't crash or holds onto stale state.
-                    // Re-rendering or updating title can be triggered here if necessary.
-                    if let newBookData = LibraryDataManager.shared.booksById[newId] {
-                        viewModel.currentBook = newBookData
-                    }
-                }
-            }
-        }))
+    private struct PendingSidebarRestoreState {
+        let bookId: Int
+        let expandedNodeIDs: [Int]
+        let scrollOrigin: CGPoint?
     }
+
+    private var pendingSidebarRestoreState: PendingSidebarRestoreState?
 
     // MARK: - State Accessors
 
@@ -247,6 +228,7 @@ class IbarotTextVC: NSViewController {
         set {
             guard var state = splitVC?.currentState else { return }
             state.edit { $0.currentRowi = newValue }
+            splitVC?.currentState = state
         }
     }
 
@@ -274,10 +256,10 @@ class IbarotTextVC: NSViewController {
             // upload history to cloudkit and update library sidebar
             libraryVC?.dataVM.viewModel.handleBookSelection(book: book)
         } else {
-            libraryVC?.dataVM.viewModel.selectedBookName = book.book
+            libraryVC?.dataVM.viewModel.selectedBookId = book.id
         }
 
-        libraryVC?.dataVM.restoreSelection(byBookName: book.book)
+        libraryVC?.dataVM.restoreSelection(byBookId: book.id)
     }
 
     func updateLibraryReference(for mode: AppMode, library: LibraryVC?) {
@@ -384,6 +366,9 @@ class IbarotTextVC: NSViewController {
 
     func clearUI() {
         cancelPendingBackendPresentation()
+        pendingRestoreTask?.cancel()
+        pendingRestoreTask = nil
+        pendingSidebarRestoreState = nil
         textView.string.removeAll()
         sidebarVC?.cleanUpOutlineView()
         viewModel.cleanUpState()
@@ -398,10 +383,15 @@ class IbarotTextVC: NSViewController {
 
     private var lastSelectedContentIdFromSidebar: Int?
 
-    private func handleNavigationToContent(_ contentId: Int) {
+    private func handleNavigationToContent(
+        _ contentId: Int,
+        force: Bool = false,
+        scrollToSelection: Bool = true,
+        restoreScrollOrigin: CGPoint? = nil
+    ) {
         guard let sidebarVC else { return }
 
-        if lastSelectedContentIdFromSidebar == contentId {
+        if !force, lastSelectedContentIdFromSidebar == contentId {
             lastSelectedContentIdFromSidebar = nil
             return
         }
@@ -410,7 +400,10 @@ class IbarotTextVC: NSViewController {
         Task.detached { [weak self] in
             if let self, let node = await viewModel.tocViewModel.findNode(forContentId: contentId) {
                 let path = await viewModel.tocViewModel.pathToNode(node)
-                await sidebarVC.selectNode(node, path: path)
+                await sidebarVC.selectNode(node, path: path, scrollToSelection: scrollToSelection)
+                if let restoreScrollOrigin {
+                    await sidebarVC.restoreScrollPosition(restoreScrollOrigin)
+                }
             }
             await MainActor.run {
                 sidebarVC.enableDelegate = true
@@ -458,6 +451,7 @@ extension IbarotTextVC {
         loadContent: Bool = true
     ) async throws {
         cancelPendingBackendPresentation()
+        pendingSidebarRestoreState = nil
         if book.backendLocator != nil {
             didChangeBook(book: book)
             loadContent ? viewModel.loadInitialContent() : viewModel.loadTOC(book: book)
@@ -499,7 +493,7 @@ extension IbarotTextVC {
         cancelPendingBackendPresentation()
         let bkId = annotation.bkId
         let contentId = annotation.contentId
-        guard let book = LibraryDataManager.shared.getBook([bkId]).first else {
+        guard let book = LibraryCatalogStore.shared.getBook([bkId]).first else {
             ReusableFunc.showAlert(
                 title: String(localized: .Library.bookNotFound(bkId)),
                 message: String(localized: .Library.bookMissingOnAnnotationClick)
@@ -689,6 +683,7 @@ extension IbarotTextVC {
     func setRowiDisplayMode() {
         guard var state = splitVC?.currentState else { return }
         state.edit { $0.authorDisplayMode = .bookContent }
+        splitVC?.currentState = state
     }
 
     func setAuthorRowiDisplay(rowi: Rowi) {
@@ -697,6 +692,7 @@ extension IbarotTextVC {
             $0.currentRowi = rowi
             $0.authorDisplayMode = .rowiInfo
         }
+        splitVC?.currentState = state
         Logger.reader.debug("Author mode: display mode (\(String(describing: state.authorDisplayMode), privacy: .public))")
     }
 }
@@ -711,7 +707,7 @@ extension IbarotTextVC: TarjamahBDelegate {
     }
 
     func didSelect(tarjamahB: TarjamahMen, query: String?) async {
-        guard let bookData = LibraryDataManager.shared.getBook([tarjamahB.bk]).first else { return }
+        guard let bookData = LibraryCatalogStore.shared.getBook([tarjamahB.bk]).first else { return }
 
         if viewModel.currentBook?.id != bookData.id {
             try? await displayBook(bookData)
@@ -744,16 +740,19 @@ extension IbarotTextVC: ReaderStateComponent {
             state.selectedRange = pendingBackendSelection
             state.scrollPosition = pendingBackendScrollPosition
         } else if let textView, let ts = textView.textStorage, ts.length > 0 {
-            state.selectedRange = textView.selectedRange()
+            if pendingRestoreTask == nil {
+                let sel = textView.selectedRange()
+                state.selectedRange = (sel.location != NSNotFound && sel.length > 0) ? sel : nil
 
-            if pendingRestoreTask == nil, let scrollView = textView.enclosingScrollView {
-                state.scrollPosition = scrollView.contentView.bounds.origin
+                if let scrollView = textView.enclosingScrollView {
+                    state.scrollPosition = scrollView.contentView.bounds.origin
+                }
             }
         }
 
         if let sidebarVC {
             state.expandedNodeIDs = collectExpandedNodeIDs()
-            state.sidebarScrollPosition = sidebarVC.scrollView.documentVisibleRect.origin
+            state.sidebarScrollPosition = sidebarVC.scrollView.contentView.bounds.origin
         }
 
         viewModel.updateState(&state)
@@ -764,9 +763,10 @@ extension IbarotTextVC: ReaderStateComponent {
               let optionSearchVC = splitVC.optionSearchVC
         else { return }
 
-        while optionSearchVC.viewModel.state != .loaded {
-            await Task.yield()
-            guard !Task.isCancelled else { return }
+        let deadline = ContinuousClock.now + .seconds(5)
+        while optionSearchVC.viewModel.state == .loading {
+            guard !Task.isCancelled, ContinuousClock.now < deadline else { return }
+            try? await Task.sleep(for: .milliseconds(50))
         }
 
         // Tambahkan sedikit delay agar layout split view benar-benar settle
@@ -775,14 +775,17 @@ extension IbarotTextVC: ReaderStateComponent {
     }
 
     func restore(from state: ReaderState) {
-        guard state.hasContent, let book = state.currentBook
+        guard state.hasContent, let stateBook = state.currentBook
         else { clearUI(); return }
 
-        if book.backendLocator != nil {
+        // A backend book is not owned by the original catalog; its saved
+        // locator is authoritative and must be restored before that lookup.
+        if stateBook.backendLocator != nil {
             cancelPendingBackendPresentation()
-            libraryVC?.dataVM.viewModel.selectedBookName = book.book
+            pendingSidebarRestoreState = nil
+            libraryVC?.dataVM.viewModel.selectedBookId = stateBook.id
             if libraryVC?.dataVM.isSetupComplete == true {
-                libraryVC?.dataVM.restoreSelection(byBookName: book.book)
+                libraryVC?.dataVM.restoreSelection(byBookId: stateBook.id)
             }
             guard let load = viewModel.beginMacBackendRestore(from: state) else { return }
             startBackendPresentation(load, selection: state.selectedRange, query: state.searchQuery,
@@ -791,51 +794,70 @@ extension IbarotTextVC: ReaderStateComponent {
             return
         }
 
-        try? viewModel.bookConnection.connect(archive: book.archive)
-
-        if AppConfig.isUsingBundleMode,
-           !BookArchiveIntegrator.shared.isBookIntegrated(book)
-        {
-            viewModel.currentBook = nil
+        guard let book = LibraryCatalogStore.shared.booksById[stateBook.id] else {
+            cleanUpState()
             return
         }
 
-        libraryVC?.dataVM.viewModel.selectedBookName = book.book
+        try? viewModel.bookConnection.connect(archive: book.archive)
+
+        if AppConfig.isUsingBundleMode,
+           !IntegrationCache.shared.isBookIntegrated(book)
+        {
+            cleanUpState()
+            return
+        }
+
+        var resolvedState = state
+        resolvedState.currentBook = book
+        if !state.expandedNodeIDs.isEmpty || state.sidebarScrollPosition != nil {
+            pendingSidebarRestoreState = PendingSidebarRestoreState(
+                bookId: book.id,
+                expandedNodeIDs: state.expandedNodeIDs,
+                scrollOrigin: state.sidebarScrollPosition
+            )
+        } else {
+            pendingSidebarRestoreState = nil
+        }
+
+        libraryVC?.dataVM.viewModel.selectedBookId = book.id
         if libraryVC?.dataVM.isSetupComplete == true {
-            libraryVC?.dataVM.restoreSelection(byBookName: book.book)
+            libraryVC?.dataVM.restoreSelection(byBookId: book.id)
         }
 
         pendingRestoreTask?.cancel()
-        pendingRestoreTask = Task { @MainActor [weak self] in
-            guard let self, !Task.isCancelled else { return }
+        pendingRestoreTask = Task { @MainActor [weak self, resolvedState] in
+            await self?.applyDeferredRestore(resolvedState)
+        }
+    }
 
-            await waitForSearchLayoutSettle()
-            guard !Task.isCancelled else { return }
+    @MainActor
+    private func applyDeferredRestore(_ resolvedState: ReaderState) async {
+        guard !Task.isCancelled else { return }
 
-            viewModel.restore(from: state)
+        await waitForSearchLayoutSettle()
+        guard !Task.isCancelled else { return }
 
-            if let range = state.selectedRange {
-                textView.setSelectedRange(range)
-                if view.window?.isKeyWindow == true {
-                    view.window?.makeFirstResponder(textView)
-                }
-            }
+        viewModel.restore(from: resolvedState)
 
-            if let query = state.searchQuery {
-                let mode = state.searchModeRaw.flatMap { SearchMode(rawValue: $0) }
-                let nearDistance = state.searchNearDistance ?? 10
-                await textDelegate?.highlightAndScrollToText(query, mode: mode, nearDistance: nearDistance)
-            }
+        if let query = resolvedState.searchQuery {
+            let mode = resolvedState.searchModeRaw.flatMap { SearchMode(rawValue: $0) }
+            let nearDistance = resolvedState.searchNearDistance ?? 10
+            await textDelegate?.highlightAndScrollToText(query, mode: mode, nearDistance: nearDistance)
+        }
 
-            guard !Task.isCancelled else { return }
+        guard !Task.isCancelled else { return }
 
-            if let scrollPos = state.scrollPosition {
-                await textDelegate?.scrollTo(scrollPos)            
-            }
+        if let scrollPos = resolvedState.scrollPosition {
+            await textDelegate?.scrollTo(scrollPos)
+        }
 
-            if !Task.isCancelled {
-                self.pendingRestoreTask = nil
-            }
+        if let range = resolvedState.selectedRange {
+            await textDelegate?.restoreSelectedRange(range)
+        }
+
+        if !Task.isCancelled {
+            pendingRestoreTask = nil
         }
     }
 

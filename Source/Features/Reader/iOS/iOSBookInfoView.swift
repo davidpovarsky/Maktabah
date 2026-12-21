@@ -15,10 +15,10 @@ enum BookInfoSegment: Int, CaseIterable, Identifiable {
     var id: Int { rawValue }
 
     var title: String {
-        return switch self {
+        switch self {
         case .bithoqoh: .init(localized: "بطاقة الكتاب")
         case .author: .init(localized: "عن المصنف")
-        case .info:  .init(localized: "عن الكتاب")
+        case .info: .init(localized: "عن الكتاب")
         }
     }
 }
@@ -174,8 +174,8 @@ struct iOSBookInfoView: View {
             if book.backendLocator == nil {
                 await MainActor.run {
                     guard isCurrent() else { return }
-                    let dm = LibraryDataManager.shared
-                    let loadedAuthor = DatabaseManager.shared.getAuthor(book.muallif)
+                    let dm = LibraryCatalogStore.shared
+                    let loadedAuthor = dm.getAuthor(book.muallif)
                     guard isCurrent() else { return }
                     author = loadedAuthor
                     guard isCurrent() else { return }

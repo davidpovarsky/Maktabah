@@ -31,6 +31,12 @@ extension SearchViewModel {
             nearDistance = dist
         }
 
+        #if os(iOS)
+        activeQuery = query
+        activeSearchMode = searchMode
+        activeNearDistance = nearDistance
+        #endif
+
         // Memasukkan kembali daftar hasil pencarian yang tersimpan
         results = savedResults
     }

@@ -5,7 +5,7 @@ extension iOSNavigationManager {
     func openOtzariaLinkedSourceInNewTab(_ source: OtzariaLinkedSource) {
         guard OtzariaBackendActivation.isActive else { return }
 
-        let book = LibraryDataManager.shared.getBook([source.linkedBookId]).first
+        let book = LibraryCatalogStore.shared.getBook([source.linkedBookId]).first
             ?? (try? OtzariaMaktabahBridge.shared.fetchBook(byId: source.linkedBookId))
 
         guard let book else {
@@ -32,7 +32,7 @@ extension iOSNavigationManager {
             var targetLocator = locator
             if case .canonicalRef(let ref) = locator.position {
                 if locator.workKey == ref || locator.workKey.isEmpty {
-                    let knownTitles = LibraryDataManager.shared.booksById.values.map(\.book)
+                    let knownTitles = LibraryCatalogStore.shared.booksById.values.map(\.book)
                     if let resolvedWork = SefariaRef.workKey(from: ref, knownTitles: knownTitles) {
                         targetLocator = TextLocator(backend: locator.backend, workKey: resolvedWork, position: .canonicalRef(ref))
                     } else if let match = ref.range(of: #"\s+\d+.*$"#, options: .regularExpression) {
@@ -44,7 +44,7 @@ extension iOSNavigationManager {
             let resolved = ReaderDestinationResolver.resolve(locator: targetLocator)
             guard let book = MaktabahBackendAdapter.resolveBook(
                 for: resolved.sectionLocator,
-                in: LibraryDataManager.shared
+                in: LibraryCatalogStore.shared
             ) else { return }
             openBookInNewTab(book, destination: resolved.destination)
         }

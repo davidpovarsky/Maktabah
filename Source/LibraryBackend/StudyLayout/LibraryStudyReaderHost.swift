@@ -361,6 +361,8 @@ private struct ReaderBoardLayout<Reader: View>: View {
 /// Inspector, toolbars, search and ordinary Book mode keep their existing owner.
 struct LibraryStudyReaderHost<Original: View>: View {
     let viewModel: ReaderViewModel
+    /// Owned by the reader so its toolbar can open the original meeting panel.
+    @Binding var meetingVisible: Bool
     @ViewBuilder let original: () -> Original
     @Environment(iOSNavigationManager.self) private var navigation
     @Environment(\.dynamicTypeSize) private var dynamicType
@@ -368,7 +370,6 @@ struct LibraryStudyReaderHost<Original: View>: View {
     @Environment(\.locale) private var locale
     @State private var model = LibraryStudyLayoutController()
     @State private var retry = 0
-    @State private var meetingVisible = false
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private var preferences: LibraryStudyLayoutPreferences { viewModel.studyLayoutPreferences }
@@ -434,13 +435,6 @@ struct LibraryStudyReaderHost<Original: View>: View {
             }
         }
         #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
-        .toolbar {
-            ToolbarItem(placement:.secondaryAction) {
-                Button { meetingVisible = true } label: {
-                    Label(text("Study together", "חברותא"),systemImage:"person.2")
-                }
-            }
-        }
         .sheet(isPresented:$meetingVisible) {
             OtzariaMeetingReaderPanel(meeting:navigation.readerMeeting,reader:viewModel)
         }

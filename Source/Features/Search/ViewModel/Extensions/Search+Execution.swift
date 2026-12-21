@@ -87,6 +87,9 @@ extension SearchViewModel {
 
                 let newResults = try page.hits.map(MaktabahBackendAdapter.searchItem)
                 self.results.append(contentsOf: newResults)
+                #if os(macOS)
+                self.searchDidReceiveResult.send()
+                #endif
                 self.paginationState.applyNextPage(requestedOffset: offset, pageTotal: page.total, nextOffset: page.nextOffset, count: newResults.count)
                 self.completedTables = self.results.count
                 self.recordOriginalBackendPage(page, attempt: attempt, mappedCount: newResults.count)
@@ -138,6 +141,20 @@ extension SearchViewModel {
         selectedBookIds = bookIds
     }
 
+    func resetAndUpdateQuery() {
+        results = []
+        SearchHitResolver.shared.clearCache()
+        totalTables = 0
+        completedTables = 0
+        completedRowsInTable = 0
+        totalRowsInTable = 0
+        #if os(iOS)
+        activeQuery = query
+        activeSearchMode = searchMode
+        activeNearDistance = nearDistance
+        #endif
+    }
+
     func startSearch() async {
         guard !Task.isCancelled else { return }
         if query.isEmpty { return }
@@ -176,15 +193,13 @@ extension SearchViewModel {
         backendPaginationErrorMessage = nil
         isPaused = false
         cancelCompletionDismiss()
-
-        results = []
-        SearchHitResolver.shared.clearCache()
-        totalTables = 0
-        completedTables = 0
-        completedRowsInTable = 0
-        totalRowsInTable = 0
+        resetAndUpdateQuery()
 
         if MaktabahBackendAdapter.usesGenericModels {
+            #if os(macOS)
+            // Generic pages replace `results` directly; the table projects them on reload.
+            searchNeedsReload.send(())
+            #endif
             let requestQuery = query
             let resolvedScope: (workKeys: [String], filters: [String])
             do {
@@ -230,6 +245,7 @@ extension SearchViewModel {
                     recordOriginalBackendPage(page, attempt: attempt, mappedCount: results.count)
                     isSearching = false
                     #if os(macOS)
+                    searchNeedsReload.send(())
                     searchDidComplete.send()
                     #endif
                 } catch is CancellationError {
@@ -263,7 +279,11 @@ extension SearchViewModel {
         originalPageLedger.invalidate(generation: backendSearchGeneration)
         let tablesToScan = resolveTablesToScan()
         if tablesToScan.isEmpty {
-            stopSearch(); return
+            stopSearch()
+            #if os(macOS)
+            searchDidComplete.send()
+            #endif
+            return
         }
 
         let task = Task.detached(priority: .userInitiated) { [weak self, tablesToScan] in
@@ -278,7 +298,7 @@ extension SearchViewModel {
             )
             let searchCallbacks = await makeLibrarySearchCallbacks()
 
-            await ldm.performSearch(
+            await LibrarySearchCoordinator.shared.performSearch(
                 params: searchParams,
                 callbacks: searchCallbacks
             )
@@ -289,7 +309,7 @@ extension SearchViewModel {
 
     func handleSearchCompletion() {
         emitComplete()
-        var delay: Double = 0.5
+        var delay = 0.5
         #if os(macOS)
         delay = 1
         #endif
@@ -329,7 +349,13 @@ extension SearchViewModel {
         paginationState.reset()
         #if os(iOS)
         resultKitabFilter = ""
+        activeQuery = ""
         #endif
+    }
+
+    func removeResults(withIds ids: Set<String>) {
+        guard !ids.isEmpty else { return }
+        results.removeAll { ids.contains($0.id) }
     }
 
     func sortResults(by key: SearchSortKey, ascending: Bool) {
@@ -343,7 +369,7 @@ extension SearchViewModel {
             return Set(selectedBookIds.map { "b\($0)" })
         }
         #if os(iOS)
-        return ldm.getCheckedTables(displayedCategories)
+        return LibrarySearchCoordinator.shared.getCheckedTables(displayedCategories)
         #else
         if !targetBookId.isEmpty {
             return [targetBookId]

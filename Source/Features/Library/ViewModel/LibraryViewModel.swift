@@ -14,7 +14,7 @@ import Synchronization
 final class LibraryViewModel: ViewModelBase {
     // MARK: - Shared
 
-    let dataManager: LibraryDataManager = .shared
+    let dataManager: LibraryCatalogStore = .shared
     let historyManager: HistoryViewModel = .shared
 
     // MARK: - State Properties
@@ -32,7 +32,7 @@ final class LibraryViewModel: ViewModelBase {
     }
     var filterMode: LibraryFilterMode = .all
     var isFlatMode: Bool = false
-    var selectedBookName: String?
+    var selectedBookId: Int?
     var rootCategories: [CategoryData] = [] {
         willSet {
             #if os(iOS)
@@ -59,13 +59,21 @@ final class LibraryViewModel: ViewModelBase {
         }
     }
 
+    var isApplyingFilter = false
+
     var showOnlyDownloaded: Bool = UserDefaults.standard.integer(forKey: "filterSegmentIndex") == 1 {
         didSet {
             #if os(iOS)
             UserDefaults.standard.set(showOnlyDownloaded ? 1 : 0, forKey: "filterSegmentIndex")
             #endif
+            guard !isApplyingFilter else { return }
+            #if os(iOS)
+            guard showOnlyDownloaded != oldValue else { return }
+            applyFilter(showOnlyDownloaded ? .downloaded : .all)
+            #else
             resetAuthorPagination()
             updateDisplayedCategories()
+            #endif
         }
     }
 
@@ -153,7 +161,7 @@ final class LibraryViewModel: ViewModelBase {
             #endif
         }
     }
-    var bookLookup: [String: (category: CategoryData, book: BooksData)] = [:]
+    var bookLookup: [Int: (category: CategoryData, book: BooksData)] = [:]
     let lookupQueue = SerialTaskQueue()
 
     var hasLoadedLibrary = false
@@ -172,6 +180,9 @@ final class LibraryViewModel: ViewModelBase {
 
     override init() {
         super.init()
+        #if os(iOS)
+        filterMode = showOnlyDownloaded ? .downloaded : .all
+        #endif
         MainActor.assumeIsolated {
             setupObservers()
         }
@@ -187,7 +198,7 @@ final class LibraryViewModel: ViewModelBase {
                 backendID: locator.backend
             )
         }
-        return BookArchiveIntegrator.shared.isBookIntegrated(book)
+        return IntegrationCache.shared.isBookIntegrated(book)
     }
 
     @MainActor
@@ -271,19 +282,22 @@ final class LibraryViewModel: ViewModelBase {
 
     func setBaseCategories(_ categories: [CategoryData], reload: Bool) {
         baseCategories = categories
+        #if os(macOS)
         buildBookLookup()
+        #endif
     }
 
     func buildBookLookup() {
+        #if os(macOS)
         lookupQueue.cancelAll()
         lookupQueue.enqueue { @MainActor [weak self] in
             guard let self else { return }
-            var newLookup: [String: (category: CategoryData, book: BooksData)] = [:]
+            var newLookup: [Int: (category: CategoryData, book: BooksData)] = [:]
 
             func traverse(_ category: CategoryData) {
                 for child in category.children {
                     if let book = child as? BooksData {
-                        newLookup[book.book] = (category, book)
+                        newLookup[book.id] = (category, book)
                     } else if let sub = child as? CategoryData {
                         traverse(sub)
                     }
@@ -296,20 +310,29 @@ final class LibraryViewModel: ViewModelBase {
 
             bookLookup = newLookup
         }
+        #endif
     }
 
     // MARK: - Migration Support
 
-    override func migrateBookId(from oldId: Int, to newId: Int) {
+    func migrateBookId(from oldId: Int, to newId: Int) {
         if selectedBookIds.contains(oldId) {
             selectedBookIds.remove(oldId)
             selectedBookIds.insert(newId)
+        }
+        if selectedBookId == oldId {
+            selectedBookId = newId
+        }
+        if let entry = bookLookup.removeValue(forKey: oldId),
+           let migratedBook = dataManager.booksById[newId]
+        {
+            bookLookup[newId] = (entry.category, migratedBook)
         }
         if singleBookToDelete?.id == oldId {
             singleBookToDelete = dataManager.getBook([newId]).first
         }
 
-        // Reload all data references from the database manager (which was already reloaded in LibraryDataManager)
+        // Reload all data references from the database manager (which was already reloaded in LibraryCatalogStore)
         rootCategories = dataManager.allRootCategories
         _hasBuiltAuthorHierarchy = false
         if viewMode == .author {
@@ -318,28 +341,11 @@ final class LibraryViewModel: ViewModelBase {
         }
 
         // Apply the filter to rebuild baseCategories, displayedCategories, and bookLookup
+        #if os(iOS)
+        applyFilter(showOnlyDownloaded ? .downloaded : filterMode)
+        #else
         applyFilter(filterMode)
-    }
-
-    func importOfflineBook(from url: URL, metadata: BookMetadata, authorRow: [String: any Sendable]?) async {
-        let updateManager = BookUpdateManager.shared
-        do {
-            let result = try await updateManager.importOfflineUpdate(
-                from: url,
-                providedMetadata: metadata,
-                authorRow: authorRow
-            )
-            try await dataManager.processBookUpdates([result])
-            updateManager.integrateBooks(metadata: metadata)
-            await MainActor.run {
-                showImportSuccessAlert = true
-                showingImportSheet = false
-            }
-        } catch {
-            await MainActor.run {
-                importErrorMessage = error.localizedDescription
-            }
-        }
+        #endif
     }
 
     func isNetworkFailure(_ error: Error) -> Bool {
@@ -349,7 +355,7 @@ final class LibraryViewModel: ViewModelBase {
     // MARK: - Periodic Book Update Check
 
     func checkBookUpdatesPeriodically(force: Bool = false) {
-        dataManager.checkBookUpdatesPeriodically(
+        BookUpdateManager.shared.checkBookUpdatesPeriodically(
             force: force
         ) { [weak self] count in
             self?.availableUpdateCount = count

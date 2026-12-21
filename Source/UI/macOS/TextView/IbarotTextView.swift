@@ -31,6 +31,8 @@ class IbarotTextView: NSTextView {
     private var annotationClickSetting: NSObjectProtocol?
     private var annotationCancellable: AnyCancellable?
     private let taskQueue = SerialTaskQueue()
+    private var loadGeneration = 0
+    private var progressOverlayTask: Task<Void, Never>?
 
     private struct BackendRenderReceipt: Sendable {
         let publication: MacReaderContentPublication
@@ -889,7 +891,7 @@ class IbarotTextView: NSTextView {
         pop.contentViewController = editor
         pop.behavior = .transient
 
-        editor.onSave = { [weak pop] updated in
+        editor.onSave = { [weak self, weak pop] updated in
             do {
                 if updated.id == nil {
                     try AnnotationStore.shared.addAnnotation(updated)
@@ -898,6 +900,9 @@ class IbarotTextView: NSTextView {
                 }
             } catch {
                 Logger.annotations.error("Gagal menyimpan/update anotasi: \(error.localizedDescription, privacy: .public)")
+            }
+            if let sel = self?.selectedRange(), sel.length > 0, NSEqualRanges(sel, displayedRange) {
+                self?.setSelectedRange(NSRange(location: sel.location, length: 0))
             }
             pop?.performClose(nil)
         }
@@ -959,55 +964,58 @@ class IbarotTextView: NSTextView {
         currentRenderResult?.sourceText ?? string
     }
 
-    private func handleAnnotationEvent(_ event: AnnotationEvent) {
+    func handleAnnotationEvent(_ event: AnnotationEvent) {
         guard let ts = textStorage else { return }
-        func isCurrentPage(for annotation: Annotation) -> Bool {
-            annotation.bkId == bkId && annotation.contentId == contentId
-        }
 
         switch event {
-        case let .added(annotation):
-            guard isCurrentPage(for: annotation) else { return }
-            ts.beginEditing()
-            renderer.applyAnnotations(
-                [annotation],
-                to: ts,
-                showHarakat: state.showHarakat,
-                replacementEvents: currentRenderResult?.replacementEvents ?? []
-            )
-            ts.endEditing()
-
-        case let .updated(annotation):
-            guard isCurrentPage(for: annotation), let id = annotation.id else { return }
-            ts.beginEditing()
-            performRemoveAttributes(forAnnotationId: id, in: ts)
-            renderer.applyAnnotations(
-                [annotation],
-                to: ts,
-                showHarakat: state.showHarakat,
-                replacementEvents: currentRenderResult?.replacementEvents ?? []
-            )
-            ts.endEditing()
-
+        case let .added(ann):
+            applyAnnotationsToCurrentPage([ann], in: ts)
+        case let .batchAdded(anns):
+            applyAnnotationsToCurrentPage(anns, in: ts)
+        case let .updated(ann):
+            if let id = ann.id { removeAnnotationsFromCurrentPage([id], in: ts) }
+            applyAnnotationsToCurrentPage([ann], in: ts)
+        case let .batchUpdated(anns):
+            let pageAnns = anns.filter(isCurrentPage)
+            removeAnnotationsFromCurrentPage(pageAnns.compactMap(\.id), in: ts)
+            applyAnnotationsToCurrentPage(pageAnns, in: ts)
         case let .deleted(id, _):
-            // id is unique from database
-            ts.beginEditing()
-            performRemoveAttributes(forAnnotationId: id, in: ts)
-            ts.endEditing()
-
-        case .batchUpdated, .treeInvalidated, .localEditorCommitted:
+            removeAnnotationsFromCurrentPage([id], in: ts)
+        case let .batchDeleted(ids, _):
+            removeAnnotationsFromCurrentPage(ids, in: ts)
+        case .treeInvalidated, .localEditorCommitted:
             refreshAnnotations()
             return
         }
 
         needsDisplay = true
-
-        // UI Cleanup
-        let sel = selectedRange()
-        if sel.length > 0 {
-            setSelectedRange(NSRange(location: sel.location, length: 0))
-        }
         colorMenuView.reloadColors()
+    }
+
+    private func isCurrentPage(for annotation: Annotation) -> Bool {
+        annotation.bkId == bkId && annotation.contentId == contentId
+    }
+
+    private func applyAnnotationsToCurrentPage(_ annotations: [Annotation], in ts: NSTextStorage) {
+        let pageAnns = annotations.filter(isCurrentPage)
+        guard !pageAnns.isEmpty else { return }
+        ts.beginEditing()
+        renderer.applyAnnotations(
+            pageAnns,
+            to: ts,
+            showHarakat: state.showHarakat,
+            replacementEvents: currentRenderResult?.replacementEvents ?? []
+        )
+        ts.endEditing()
+    }
+
+    private func removeAnnotationsFromCurrentPage(_ ids: [Int64], in ts: NSTextStorage) {
+        guard !ids.isEmpty else { return }
+        ts.beginEditing()
+        for id in ids {
+            performRemoveAttributes(forAnnotationId: id, in: ts)
+        }
+        ts.endEditing()
     }
 
     private func performRemoveAttributes(forAnnotationId id: Int64, in ts: NSTextStorage) {
@@ -1022,6 +1030,9 @@ extension IbarotTextView: TextViewRenderable {
     /// Cancel its predecessor's queue before removing the visible native body.
     func clearBackendPresentation() {
         taskQueue.cancelAll()
+        loadGeneration &+= 1
+        progressOverlayTask?.cancel()
+        progressOverlayTask = nil
         queuedBackendRender = nil
         renderedBackendPublication = nil
         renderedBackendIdentity = nil
@@ -1046,11 +1057,14 @@ extension IbarotTextView: TextViewRenderable {
         } else {
             backendPublication = nil
         }
-        ReusableFunc.showProgressWindow(scrollView.contentView)
         taskQueue.cancelAll()
         queuedBackendRender = nil
         renderedBackendPublication = nil
         renderedBackendIdentity = nil
+
+        loadGeneration &+= 1
+        let generation = loadGeneration
+        scheduleProgressOverlay(for: scrollView, generation: generation)
 
         var scrollPercentage: CGFloat = 0
         var visibleRect: NSRect = .zero
@@ -1061,45 +1075,49 @@ extension IbarotTextView: TextViewRenderable {
 
         let targetBkId = options.content != nil ? bkId : (viewModel?.currentBook?.id ?? bkId)
         let targetContentId = options.content?.id ?? (viewModel?.currentContentId ?? contentId)
+        let showHarakat = state.showHarakat
+        let isMultiLanguage = options.isMultiLanguage ?? false
+        let isImported = options.isImported ?? false
+        let highlightColor = options.color ?? .header
 
-        let renderTask = taskQueue.enqueue { [weak self] in
-            guard let self, !Task.isCancelled else { return }
-
-            let renderResult = renderer.render(
-                bookId: targetBkId,
-                contentId: targetContentId,
-                text: text,
-                highlightColor: options.color ?? .header,
-                showHarakat: state.showHarakat,
-                isMultiLanguage: options.isMultiLanguage ?? false,
-                isImported: options.isImported ?? false
-            )
-
-            if Task.isCancelled {
-                return
+        let renderTask = taskQueue.enqueue { [weak self, weak scrollView] in
+            let renderResult: ArabicRenderResult? = if let self, !Task.isCancelled {
+                renderer.render(
+                    bookId: targetBkId,
+                    contentId: targetContentId,
+                    text: text,
+                    highlightColor: highlightColor,
+                    showHarakat: showHarakat,
+                    isMultiLanguage: isMultiLanguage,
+                    isImported: isImported
+                )
+            } else {
+                nil
             }
 
-            await MainActor.run { [weak self] in
-                guard let self, !Task.isCancelled else { return }
-                if let publication = backendPublication {
-                    guard let reader = viewModel, publication.isCurrent(in: reader),
-                          renderResult.sourceText.utf8.elementsEqual(publication.content.nash.utf8) else { return }
+            await MainActor.run { [weak self, weak scrollView] in
+                guard let self else { return }
+                let isCurrent = {
+                    guard let publication = backendPublication else { return true }
+                    guard let reader = self.viewModel else { return false }
+                    return !Task.isCancelled && publication.isCurrent(in: reader)
                 }
-                defer { ReusableFunc.closeProgressWindow(scrollView.contentView) }
-                applyRenderedContent(
-                    renderResult: renderResult,
+                // A backend body may be shown only for the publication that queued it.
+                var applicable = renderResult
+                if let publication = backendPublication, let rendered = renderResult,
+                   !isCurrent() || !rendered.sourceText.utf8.elementsEqual(publication.content.nash.utf8) {
+                    applicable = nil
+                }
+                handleRenderFinished(
+                    generation: generation,
+                    renderResult: applicable,
                     options: options,
-                    scrollPercentage: scrollPercentage,
-                    visibleRect: visibleRect,
+                    scrollState: (scrollPercentage, visibleRect),
                     scrollView: scrollView,
-                    validating: {
-                        guard let publication = backendPublication else { return true }
-                        guard let reader = self.viewModel else { return false }
-                        return !Task.isCancelled && publication.isCurrent(in: reader)
-                    }
+                    validating: isCurrent
                 )
-                if let publication = backendPublication,
-                   let reader = viewModel, publication.isCurrent(in: reader) {
+                if let publication = backendPublication, applicable != nil, scrollView != nil,
+                   generation == loadGeneration, isCurrent() {
                     renderedBackendPublication = publication
                     renderedBackendIdentity = UUID()
                 }
@@ -1107,6 +1125,43 @@ extension IbarotTextView: TextViewRenderable {
         }
         if let publication = backendPublication {
             queuedBackendRender = BackendRenderReceipt(publication: publication, task: renderTask)
+        }
+    }
+
+    @MainActor
+    private func handleRenderFinished(
+        generation: Int,
+        renderResult: ArabicRenderResult?,
+        options: IbarotTextOptions,
+        scrollState: (percentage: CGFloat, rect: NSRect),
+        scrollView: NSScrollView?,
+        validating isCurrent: (() -> Bool)? = nil
+    ) {
+        guard generation == loadGeneration else { return }
+        progressOverlayTask?.cancel()
+        progressOverlayTask = nil
+        defer {
+            if let contentView = scrollView?.contentView {
+                ReusableFunc.closeProgressWindow(contentView)
+            }
+        }
+        guard let renderResult, let scrollView, !Task.isCancelled else { return }
+        applyRenderedContent(
+            renderResult: renderResult,
+            options: options,
+            scrollPercentage: scrollState.percentage,
+            visibleRect: scrollState.rect,
+            scrollView: scrollView,
+            validating: isCurrent
+        )
+    }
+
+    private func scheduleProgressOverlay(for scrollView: NSScrollView, generation: Int) {
+        progressOverlayTask?.cancel()
+        progressOverlayTask = Task { @MainActor [weak self, weak scrollView] in
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled, let self, let scrollView, generation == loadGeneration else { return }
+            ReusableFunc.showProgressWindow(scrollView.contentView)
         }
     }
 
@@ -1156,6 +1211,14 @@ extension IbarotTextView: TextViewRenderable {
             await receipt.task.value
         } onCancel: {
             receipt.task.cancel()
+        }
+        if receipt.task.isCancelled, queuedBackendRender?.publication.token == publication.token {
+            // A cancelled queue entry never reaches handleRenderFinished.
+            progressOverlayTask?.cancel()
+            progressOverlayTask = nil
+            if let scrollView = enclosingScrollView {
+                ReusableFunc.closeProgressWindow(scrollView.contentView)
+            }
         }
         return !Task.isCancelled && !receipt.task.isCancelled
             && publication.isCurrent(in: reader)
@@ -1353,9 +1416,35 @@ extension IbarotTextView: TextViewRenderable {
         }.value
     }
 
+    func restoreSelectedRange(_ range: NSRange) async {
+        guard let owner = captureAnnotationActionOwner() else { return }
+        await taskQueue.enqueue { [weak self] in
+            guard let self, !Task.isCancelled else { return }
+            await MainActor.run { [weak self] in
+                guard let self, !Task.isCancelled, annotationActionIsCurrent(owner),
+                      let ts = textStorage, ts.length > 0,
+                      range.location != NSNotFound, range.length > 0
+                else { return }
+
+                let maxLen = ts.length
+                guard range.location < maxLen else { return }
+                let clampedLen = min(range.length, maxLen - range.location)
+                guard clampedLen > 0 else { return }
+                let validRange = NSRange(location: range.location, length: clampedLen)
+                textLayoutManager?.ensureLayout(for: validRange)
+                setSelectedRange(validRange)
+                if window?.isKeyWindow == true {
+                    window?.makeFirstResponder(self)
+                }
+            }
+        }.value
+    }
+
     private func scrollAndShowFindIndicator(for range: NSRange, validating isCurrent: (() -> Bool)? = nil) {
         guard isCurrent?() ?? true else { return }
-        textLayoutManager?.ensureLayout(for: range)
+        let totalLength = textStorage?.length ?? 0
+        let targetEnd = min(range.location + range.length, totalLength)
+        textLayoutManager?.ensureLayout(for: NSRange(location: 0, length: targetEnd))
         guard isCurrent?() ?? true else { return }
         scrollRangeToVisible(range)
         guard isCurrent?() ?? true else { return }
