@@ -219,11 +219,17 @@ public extension View {
 
 // MARK: - Theme Tint Modifier
 
+extension EnvironmentValues {
+    /// Settings has its own tint, which its inner pages must share.
+    @Entry var themeAccent: Color?
+}
+
 private struct ThemeTintModifier: ViewModifier {
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
+    @Environment(\.themeAccent) private var accent
     
     func body(content: Content) -> some View {
-        content.tint(useDefaultTheme ? nil : Color.iosTint)
+        content.tint(accent ?? (useDefaultTheme ? nil : Color.iosTint))
     }
 }
 

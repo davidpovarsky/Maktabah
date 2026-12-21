@@ -92,41 +92,50 @@ struct OfflineLibraryManagementView: View {
     @StateObject private var model = OfflineLibraryManagementViewModel()
 
     var body: some View {
-        List {
+        ThemeList(isGrouped: true) {
             if let update = model.updateSummary, update.hasUpdates {
-                Section("Updates") {
+                ThemeSection("Updates") {
                     Text("\(update.changedWorkCount) downloaded works have updates.")
                     Button("Update Downloaded Library") { model.update() }
                         .disabled(model.isWorking)
                 }
             }
             if let progress = model.progress, model.isWorking {
-                Section("Progress") {
+                ThemeSection("Progress") {
                     ProgressView(value: progress.totalBytes > 0
                         ? Double(progress.completedBytes) / Double(progress.totalBytes) : nil)
-                    Text([progress.phase.rawValue.capitalized, progress.packageID].compactMap { $0 }.joined(separator: " — "))
-                        .font(.caption).foregroundStyle(.secondary)
+                    if let package = model.packages.first(where: { $0.id == progress.packageID }) {
+                        Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     Button("Cancel", role: .destructive) { model.cancel() }
                 }
             }
-            Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
+            ThemeSection(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
                 ForEach(model.packages) { package in
                     Button { model.toggle(package.id) } label: {
                         HStack {
                             Image(systemName: model.selected.contains(package.id) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(.tint)
                             VStack(alignment: .leading) {
                                 Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
                                 Text(ByteCountFormatter.string(fromByteCount: package.compressedSize, countStyle: .file))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            if model.installed.contains(package.id) { Text("Downloaded").font(.caption) }
+                            if model.installed.contains(package.id) {
+                                Text("Downloaded").font(.caption).foregroundStyle(.secondary)
+                            }
                         }
-                    }.buttonStyle(.plain)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(model.selected.contains(package.id) ? .isSelected : [])
                 }
             }
         }
         .navigationTitle("Offline Library")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking) }
             ToolbarItem(placement: .secondaryAction) {

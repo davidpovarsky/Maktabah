@@ -10,7 +10,8 @@ extension AnnotationEditorKind {
     }
 }
 
-/// Native rows inserted into the existing annotation settings Section.
+/// The note editors that a build adds to the original one. A build without them
+/// has nothing to choose, and shows nothing. Saved choices always stay in effect.
 /// These controls only write presentation preferences.
 @MainActor
 struct AnnotationEditorSettingsRows: View {
@@ -22,7 +23,32 @@ struct AnnotationEditorSettingsRows: View {
         ("text/asciidoc", "AsciiDoc"), ("rich", "Rich document")
     ]
 
+    private var hasOtherEditors: Bool {
+        AnnotationEditorKind.allCases.contains { $0 != .local && isAvailable($0) }
+    }
+
+    /// Opening style and the choice by format follow the default. They are shown
+    /// where a saved choice may need undoing, and in development builds.
+    private var showsTypeChoices: Bool {
+        #if DEBUG
+        true
+        #else
+        types.contains { preferences.typeOverride(for: $0.id) != nil }
+        #endif
+    }
+
     var body: some View {
+        if hasOtherEditors {
+            Section {
+                rows
+            } header: {
+                Text("Note editor", tableName: "UnifiedAnnotationEditors")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var rows: some View {
         Picker(selection: Binding(
             get: { preferences.defaultEditor },
             set: { choice in update { try preferences.setDefault(choice) } }
@@ -36,36 +62,42 @@ struct AnnotationEditorSettingsRows: View {
         .disabled(!preferences.storageIsSupported)
         .accessibilityIdentifier("annotation-editor-default")
 
-        #if os(iOS) && !MAKTABAH_EXTENSION
+        #if DEBUG && os(iOS) && !MAKTABAH_EXTENSION
         AnnotationEditorPresentationSettingsRow()
         #endif
 
-        DisclosureGroup {
-            ForEach(types, id: \.id) { type in
-                Picker(selection: Binding(
-                    get: { preferences.typeOverride(for: type.id) },
-                    set: { choice in update { try preferences.setEditor(choice, for: type.id) } }
-                )) {
-                    Text("Use app default", tableName: "UnifiedAnnotationEditors")
-                        .tag(AnnotationEditorKind?.none)
-                    ForEach(AnnotationEditorKind.allCases) { editor in
-                        Text(editor.localizedTitle).tag(Optional(editor))
-                            .disabled(!isAvailable(editor))
+        if showsTypeChoices {
+            DisclosureGroup {
+                ForEach(types, id: \.id) { type in
+                    Picker(selection: Binding(
+                        get: { preferences.typeOverride(for: type.id) },
+                        set: { choice in update { try preferences.setEditor(choice, for: type.id) } }
+                    )) {
+                        Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                            .tag(AnnotationEditorKind?.none)
+                        ForEach(AnnotationEditorKind.allCases) { editor in
+                            Text(editor.localizedTitle).tag(Optional(editor))
+                                .disabled(!isAvailable(editor))
+                        }
+                    } label: {
+                        Text(LocalizedStringKey(type.title), tableName: "UnifiedAnnotationEditors")
                     }
-                } label: {
-                    Text(LocalizedStringKey(type.title), tableName: "UnifiedAnnotationEditors")
+                    .accessibilityIdentifier("annotation-editor-type-\(type.id)")
+                    .disabled(!preferences.storageIsSupported)
                 }
-                .accessibilityIdentifier("annotation-editor-type-\(type.id)")
-                .disabled(!preferences.storageIsSupported)
+            } label: {
+                Text("Editor by document type", tableName: "UnifiedAnnotationEditors")
             }
-        } label: {
-            Text("Editor by document type", tableName: "UnifiedAnnotationEditors")
         }
 
-        Text("Changing the editor does not move or duplicate your notes.",
-             tableName: "UnifiedAnnotationEditors")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+        #if os(iOS)
+        NavigationLink {
+            AnnotationBackfillView()
+        } label: {
+            Text("Prepare existing notes", tableName: "AnnotationBackfill")
+        }
+        .accessibilityIdentifier("annotation-backfill-settings")
+        #endif
 
         if !preferences.storageIsSupported {
             Text("Saved editor preferences could not be read.",
