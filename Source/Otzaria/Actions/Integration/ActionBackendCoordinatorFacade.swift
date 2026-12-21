@@ -895,6 +895,22 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
                 input = work.workKey + " " + input
             }
         }
+        if query.backend == .sefariaEmbedded || query.backend == .sefaria {
+            let lookupInput = input
+            let task = Task.detached {
+                try Task.checkCancellation()
+                return SefariaRef.localReference(lookupInput, works: works.works)
+            }
+            let local = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+            try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: query.backend)
+            if let local {
+                guard local.archiveSelection == nil,
+                      query.workRef == nil || query.workRef?.workKey == local.workKey else { return .notFound }
+                let ref = try ActionAppIdentityBridge.actionRef(local)
+                do { return .unique(try await validate(ref, invocation: invocation)) }
+                catch ActionPortError.notFound { return .notFound }
+            }
+        }
         // Never use Embedded's trim-only normalizer as identity proof. The work
         // must already come from the shared resolver's actual catalog selection.
         if query.backend == .sefariaEmbedded {

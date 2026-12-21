@@ -290,6 +290,62 @@ extension SefariaLink {
 }
 
 enum SefariaRef {
+    // Reverse the same Sefaria-Mobile address rendering used by the reader.
+    // Keep Hebrew punctuation optional, including ASCII keyboard equivalents.
+    private static let numeralValues = Dictionary(uniqueKeysWithValues: (1...999).map {
+        (bareNumeral(SefariaNavigationParser.hebrewNumeral(from: $0)), $0)
+    })
+
+    private static func bareNumeral(_ word: String) -> String {
+        word.filter { !"׳״'\"".contains($0) }
+    }
+
+    /// A catalog candidate only. The caller must prove the exact text and,
+    /// for an archive, rebind the selected edition to the requested row.
+    static func localReference(_ input: String, works: [LibraryWork]) -> TextLocator? {
+        guard input.count <= 1_000 else { return nil }
+        let text = canonicalInput(input)
+        var matched: LibraryWork?
+        var length = 0
+        var ambiguous = false
+        for work in works where work.locator.backend != .otzaria {
+            for name in [work.title, work.heTitle].compactMap({ $0 }) where !name.isEmpty {
+                guard text.hasPrefix(name + " "), name.count >= length else { continue }
+                if name.count == length {
+                    if matched?.locator != work.locator { ambiguous = true }
+                } else {
+                    matched = work
+                    length = name.count
+                    ambiguous = false
+                }
+            }
+        }
+        guard !ambiguous, let work = matched else { return nil }
+        let tail = String(text.dropFirst(length + 1))
+        let address: String
+        if tail.range(of: #"^[1-9][0-9]*[ab]?(?::[1-9][0-9]*)*$"#, options: .regularExpression) != nil {
+            address = tail
+        } else {
+            let parts = tail.replacingOccurrences(of: ":", with: " ").split(separator: " ").map { bareNumeral(String($0)) }
+            guard (1...4).contains(parts.count) else { return nil }
+            var numbers = [String]()
+            for part in parts {
+                guard let number = numeralValues[part] ?? Int(part), number > 0, number <= 999_999 else { return nil }
+                numbers.append(String(number))
+            }
+            if work.categories.starts(with: ["Talmud", "Bavli"]) {
+                guard parts.count >= 2, let daf = Int(numbers[0]), daf >= 2,
+                      parts[1] == "א" || parts[1] == "ב" else { return nil }
+                let offset = (daf - 2) * 2 + (parts[1] == "ב" ? 1 : 0)
+                numbers.replaceSubrange(0...1, with: [talmudAddress(offset: offset)])
+            }
+            address = numbers.joined(separator: ":")
+        }
+        return TextLocator(backend: work.locator.backend, workKey: work.locator.workKey,
+                           position: .canonicalRef(work.title + " " + address),
+                           archiveSelection: work.locator.archiveSelection)
+    }
+
     static func canonicalInput(_ input: String) -> String {
         var value = input.removingPercentEncoding ?? input
         value = value.replacingOccurrences(of: "_", with: " ")
