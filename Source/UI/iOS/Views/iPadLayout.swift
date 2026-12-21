@@ -16,6 +16,7 @@ struct iPadLayout: View {
 
     @State private var showingAddFavorites = false
     @State private var showingProfilesSheet = false
+    @State private var showingTOCSheet = false
     @State private var preferredLibraryCompactColumn: NavigationSplitViewColumn = .detail
     @State private var tocColumnVisibility: NavigationSplitViewVisibility = .detailOnly
     @State private var isReadingBook = false
@@ -32,16 +33,12 @@ struct iPadLayout: View {
 
     private var localized: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
-    private var readerIsActive: Bool {
-        selectedTab == .viewer && isReadingBook && bManager.activeTab != nil
-    }
-
     private var readerDetailBackground: Color {
         bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
     }
 
     private var windowBackground: Color {
-        readerIsActive ? readerDetailBackground : Color.appBackground
+        isReadingBook && selectedTab == .viewer ? readerDetailBackground : Color.appBackground
     }
 
     var libraryOnly = false
@@ -297,7 +294,6 @@ struct iPadLayout: View {
         }
         .onChange(of: bManager.readerOpenRequestToken) { _, _ in
             selectedTab = .viewer
-            tocColumnVisibility = .detailOnly
             isReadingBook = true
         }
         .onChange(of: bManager.activeTabId) { _, newTabId in
@@ -344,20 +340,7 @@ struct iPadLayout: View {
 
     // MARK: - Tab Contents
 
-    @ViewBuilder
     private var viewerTabContent: some View {
-        if readerIsActive {
-            fullScreenReaderContent
-                .maayanotHidesRootTabBar(true)
-                .maayanotKeepsRootTabSidebarAway(true)
-        } else {
-            libraryBrowserContent
-                .maayanotHidesRootTabBar(false)
-                .maayanotKeepsRootTabSidebarAway(false)
-        }
-    }
-
-    private var libraryBrowserContent: some View {
         NavigationStack {
             iOSLibraryView()
                 .navigationTitle(iOSTab.viewer.title)
@@ -365,7 +348,6 @@ struct iPadLayout: View {
                     if let activeTab = bManager.activeTab {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button {
-                                tocColumnVisibility = .detailOnly
                                 isReadingBook = true
                             } label: {
                                 Label(activeTab.book.book, systemImage: "book.pages")
@@ -377,6 +359,9 @@ struct iPadLayout: View {
                 }
                 .toolbarGeneral(showSettings: $showSettings)
                 .background(Color.appBackground.ignoresSafeArea())
+                .navigationDestination(isPresented: $isReadingBook) {
+                    readerDestinationContent
+                }
         }
         .searchable(
             text: Bindable(bManager.libraryViewModel).searchQuery,
@@ -391,35 +376,21 @@ struct iPadLayout: View {
         .modifier(MaktabahNativeRoutingSurface(kind: .library))
     }
 
-    private var fullScreenReaderContent: some View {
-        NavigationSplitView(
+    private var readerDestinationContent: some View {
+        iOSReaderTabView(
             columnVisibility: $tocColumnVisibility,
             preferredCompactColumn: $preferredLibraryCompactColumn
-        ) {
-            activeReaderTableOfContents
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("toc-column")
-                .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
-        } detail: {
-            iOSReaderTabView(
-                columnVisibility: $tocColumnVisibility,
-                preferredCompactColumn: $preferredLibraryCompactColumn
-            )
-            .background(readerDetailBackground.ignoresSafeArea())
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbarBackground(.hidden, for: .bottomBar)
-            .toolbarBackground(.hidden, for: .tabBar)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("reader-detail-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
-            .modifier(Exact9401ViewerToolbar(manager: bManager))
-            .environment(\.maayanotReturnToLibrary) {
-                tocColumnVisibility = .detailOnly
-                isReadingBook = false
-            }
-        }
-        .navigationSplitViewStyle(.balanced)
+        )
         .background(readerDetailBackground.ignoresSafeArea())
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .bottomBar)
+        .toolbarBackground(.hidden, for: .tabBar)
+        .maayanotHidesRootTabBar(true)
+        .maayanotKeepsRootTabSidebarAway(true)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("reader-detail-column")
+        .modifier(MaktabahNativeRoutingSurface(kind: .reader))
+        .modifier(Exact9401ViewerToolbar(manager: bManager))
         .environment(\.chavrusaReaderSidebar, sidebar)
         .environment(\.chavrusaReaderNavigationChromeVisible, sidebar.navigationChrome.isVisible)
         .onChange(of: bManager.showingTabsList, initial: true) { _, showing in
@@ -467,65 +438,6 @@ struct iPadLayout: View {
         guard finished else { return }
         bManager.showingTabsList = false
         workspace.synchronize(bManager)
-    }
-
-    @ViewBuilder
-    private var activeReaderTableOfContents: some View {
-        if let tab = activeReaderTab {
-            iOSTOCView(
-                tocViewModel: tab.viewModel.tocViewModel,
-                selectedId: selectedTOCNode(for: tab.viewModel)?.id,
-                bookTitle: tab.book.book,
-                onClose: closeTableOfContents,
-                onRetry: { tab.viewModel.loadTOC(book: tab.book) },
-                embedsNavigationStack: true,
-                onSelect: { id in
-                    tab.viewModel.didSelectTOCNode(id: id)
-                    if horizontalSizeClass == .compact { closeTableOfContents() }
-                }
-            )
-            .onAppear {
-                if tab.viewModel.tocViewModel.tocNodes.isEmpty && !tab.viewModel.tocViewModel.isLoading {
-                    tab.viewModel.loadTOC(book: tab.book)
-                }
-            }
-        } else {
-            NavigationStack {
-                ContentUnavailableView(
-                    String(localized: "No Table of Contents"),
-                    systemImage: "list.bullet.rectangle",
-                    description: Text("Select a book to read")
-                )
-                .navigationTitle(String(localized: "Table of Contents"))
-                .navigationBarTitleDisplayMode(.inline)
-            }
-            .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
-            .background(Color.appBackground.ignoresSafeArea())
-        }
-    }
-
-    private var activeReaderTab: iOSNavigationManager.ReaderTab? {
-        bManager.openTabs.first(where: { $0.id == bManager.activeTabId })
-            ?? bManager.openTabs.first
-    }
-
-    private func selectedTOCNode(for viewModel: ReaderViewModel) -> TOCNode? {
-        if let locator = viewModel.backendSection?.locator {
-            if let node = viewModel.tocViewModel.findMatchingNode(for: locator) {
-                return node
-            }
-            if let node = viewModel.tocViewModel.findNode(for: locator) {
-                return node
-            }
-        }
-        return viewModel.tocViewModel.findNode(forContentId: viewModel.currentContentId)
-    }
-
-    private func closeTableOfContents() {
-        preferredLibraryCompactColumn = .detail
-        withAnimation(.snappy(duration: 0.30, extraBounce: 0)) {
-            tocColumnVisibility = .detailOnly
-        }
     }
 
     @ViewBuilder

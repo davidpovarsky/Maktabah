@@ -19,7 +19,6 @@ struct iOSReaderBottomToolbarView: View {
     @State private var showingSearch = false
 
     @Environment(\.layoutDirection) private var layoutDirection
-    @Environment(\.maayanotOpenChavrusa) private var openChavrusa
 
     var isDarkMode: Bool {
         textViewState.isDarkMode
@@ -115,12 +114,14 @@ struct iOSReaderBottomToolbarView: View {
             .accessibilityLabel(String(localized: "Annotations"))
             .help(String(localized: "Annotations"))
 
-            if let openChavrusa {
-                Button(action: openChavrusa) {
-                    Label(String(localized: "חברותא"), systemImage: "person.2")
-                }
-                .accessibilityIdentifier("reader-chavrusa-button")
+            #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+            Button {
+                NotificationCenter.default.post(name: .maayanotOpenChavrusa, object: nil)
+            } label: {
+                Label(String(localized: "חברותא"), systemImage: "person.2")
             }
+            .accessibilityIdentifier("reader-chavrusa-button")
+            #endif
 
             if !viewModel.otzariaAvailableUnitModes.isEmpty {
                 Divider()

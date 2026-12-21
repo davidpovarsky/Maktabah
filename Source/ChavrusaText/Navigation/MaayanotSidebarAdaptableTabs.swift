@@ -1,9 +1,11 @@
 import SwiftUI
 
+extension Notification.Name {
+    static let maayanotOpenChavrusa = Notification.Name("MaayanotOpenChavrusa")
+    static let maayanotShowStudyLayoutOptions = Notification.Name("MaayanotShowStudyLayoutOptions")
+}
+
 /// Routes for the `.sidebarAdaptable` root TabView.
-/// Secondary sidebar items are scoped to the open sidebar and immediately
-/// map back to their owning primary tab so iPadOS never promotes them into
-/// the closed top tab strip.
 enum MaayanotSidebarRoute: Hashable {
     case primary(iOSTab)
     case libraryAll
@@ -43,28 +45,11 @@ struct MaayanotSidebarFooter: View {
     }
 }
 
-/// Native leading `< ספרייה` button inside the full-screen Reader toolbar
-/// to exit Reader mode and restore the root TabView bar.
-struct MaayanotReaderBackToLibraryButton: View {
-    let onReturnToLibrary: () -> Void
-
-    var body: some View {
-        Button(action: onReturnToLibrary) {
-            Label("Library".localized, systemImage: "chevron.backward")
-                .labelStyle(.titleAndIcon)
-        }
-        .accessibilityIdentifier("reader-back-to-library")
-        .accessibilityLabel(String(localized: "Library"))
-        .help(String(localized: "Library"))
-    }
-}
-
-/// Native Reader toolbar Menu for choosing Study Layout modes (Book, Parallel, Mikraot Gedolot)
-/// and configuring commentators, without exposing the unfinished Page ("צורת הדף") layout.
+/// Pure lightweight native Menu for choosing Study Layout modes (Book, Parallel, Mikraot Gedolot).
+/// Never hosts a popover/sheet inside a ToolbarItem — posts notification to open options sheet on the Reader.
 struct MaayanotReaderStudyLayoutMenuButton: View {
     let viewModel: ReaderViewModel
     @Environment(\.locale) private var locale
-    @State private var showingCommentators = false
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private var currentMode: LibraryStudyLayoutMode { viewModel.studyLayoutPreferences.mode }
@@ -89,7 +74,7 @@ struct MaayanotReaderStudyLayoutMenuButton: View {
                 if currentMode != .book {
                     Divider()
                     Button {
-                        showingCommentators = true
+                        NotificationCenter.default.post(name: .maayanotShowStudyLayoutOptions, object: nil)
                     } label: {
                         Label(text("Commentators & Layout…", "מפרשים והגדרות פריסה…"), systemImage: "slider.horizontal.3")
                     }
@@ -101,22 +86,6 @@ struct MaayanotReaderStudyLayoutMenuButton: View {
             }
             .accessibilityLabel(text("Study Layout", "פריסת לימוד"))
             .accessibilityIdentifier("reader-study-layout-toolbar-menu")
-            .popover(isPresented: $showingCommentators) {
-                NavigationStack {
-                    Form {
-                        LibraryStudyLayoutOptions(viewModel: viewModel)
-                    }
-                    .navigationTitle(text("Commentators & Layout", "מפרשים ופריסה"))
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(text("Done", "סיום")) { showingCommentators = false }
-                        }
-                    }
-                }
-                .frame(minWidth: 320, idealWidth: 360, minHeight: 360, idealHeight: 460)
-                .presentationCompactAdaptation(.popover)
-            }
         }
     }
 
@@ -131,27 +100,5 @@ struct MaayanotReaderStudyLayoutMenuButton: View {
             }
         }
         .accessibilityIdentifier("reader-study-mode-\(mode.rawValue)")
-    }
-}
-
-private struct MaayanotOpenChavrusaActionKey: EnvironmentKey {
-    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
-}
-
-extension EnvironmentValues {
-    var maayanotOpenChavrusa: (@MainActor @Sendable () -> Void)? {
-        get { self[MaayanotOpenChavrusaActionKey.self] }
-        set { self[MaayanotOpenChavrusaActionKey.self] = newValue }
-    }
-}
-
-private struct MaayanotReturnToLibraryKey: EnvironmentKey {
-    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
-}
-
-extension EnvironmentValues {
-    var maayanotReturnToLibrary: (@MainActor @Sendable () -> Void)? {
-        get { self[MaayanotReturnToLibraryKey.self] }
-        set { self[MaayanotReturnToLibraryKey.self] = newValue }
     }
 }

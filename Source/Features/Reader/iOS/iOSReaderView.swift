@@ -28,7 +28,6 @@ struct iOSReaderView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.chavrusaReaderSidebar) private var sidebarCoordinator
     @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
-    @Environment(\.maayanotReturnToLibrary) private var returnToLibrary
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
 
@@ -41,6 +40,7 @@ struct iOSReaderView: View {
     }
 
     @State private var showingBookInfo = false
+    @State private var showingStudyLayoutOptions = false
     @State private var showingBookAnnotations = false
     @State private var showingAnnotationActionSheet = false
     @State private var tappedAnnotationId: Int64?
@@ -164,11 +164,6 @@ struct iOSReaderView: View {
         }
         .onChange(of: viewModel.studyLayoutPreferences.mode) { _, _ in isReading = false }
         .toolbar {
-            if let returnToLibrary {
-                ToolbarItem(placement: .topBarLeading) {
-                    MaayanotReaderBackToLibraryButton(onReturnToLibrary: returnToLibrary)
-                }
-            }
             if shouldShowPrimarySidebarButton {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -237,6 +232,25 @@ struct iOSReaderView: View {
         }
         .onDisappear {
             viewModel.saveCurrentState()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .maayanotShowStudyLayoutOptions)) { _ in
+            showingStudyLayoutOptions = true
+        }
+        .sheet(isPresented: $showingStudyLayoutOptions) {
+            NavigationStack {
+                Form {
+                    LibraryStudyLayoutOptions(viewModel: viewModel)
+                }
+                .navigationTitle(StudyWorkspaceText(locale: readerLocale)("Commentators & Layout", "מפרשים ופריסה"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(StudyWorkspaceText(locale: readerLocale)("Done", "סיום")) {
+                            showingStudyLayoutOptions = false
+                        }
+                    }
+                }
+            }
         }
         .sheet(isPresented: $showingBookAnnotations) {
             if let book = viewModel.currentBook {

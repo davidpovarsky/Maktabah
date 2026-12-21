@@ -430,7 +430,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
             }
         }
         #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
-        .environment(\.maayanotOpenChavrusa) {
+        .onReceive(NotificationCenter.default.publisher(for: .maayanotOpenChavrusa)) { _ in
             meetingVisible = true
         }
         .sheet(isPresented:$meetingVisible) {
