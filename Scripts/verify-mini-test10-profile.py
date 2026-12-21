@@ -7,10 +7,27 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import sqlite3
 
 
 EXPECTED_BOOKS = [1, 28, 40, 103, 382, 3152, 3163, 3276, 3764, 3891]
+
+
+def verify_zayit_schema(manifest: dict) -> None:
+    # Release reuse and cache hits skip the packager. Match the app at this checkout.
+    source = Path(__file__).resolve().parents[1] / "Source/ZayitSearch/ZayitSearchDistribution.swift"
+    swift = source.read_text(encoding="utf-8")
+    for name, actual in (
+        ("currentSchemaVersion", manifest["manifestSchemaVersion"]),
+        ("currentIndexSchemaVersion", manifest["engine"]["indexSchemaVersion"]),
+    ):
+        versions = re.findall(rf"^\s*static\s+let\s+{name}\s*=\s*([0-9]+)\s*$", swift, re.MULTILINE)
+        if len(versions) != 1:
+            raise ValueError(f"Cannot determine Zayit {name} from {source}")
+        expected = int(versions[0])
+        if type(actual) is not int or actual != expected:
+            raise ValueError(f"miniTest10 Zayit {name}: app requires {expected}, artifact has {actual!r}")
 
 
 def sha256(path: Path) -> str:
@@ -79,6 +96,7 @@ def main() -> None:
         assert lexical["sha256"] == profile["sharedLexicalDatabase"]["sha256"]
     if args.zayit_manifest:
         manifest = json.loads(args.zayit_manifest.read_text())
+        verify_zayit_schema(manifest)
         assert manifest["profileID"] == "miniTest10" and manifest["profileVersion"] == 6
         assert manifest["requiredDatabase"]["canonicalSHA256"] == db_hash
         assert manifest["requiredDatabase"]["compressedAssetSHA256"] == archive_hash
