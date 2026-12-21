@@ -8,15 +8,20 @@ on:
         required: true
         type: string
       database_tag:
-        description: Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)
+        description: Target Otzaria/SeforimLibrary release tag (e.g. v44-20261218123905, or latest)
         required: false
         type: string
-        default: "v32-20261010190601"
+        default: "v44-20261218123905"
       publish_release:
         description: Publish the verified package as GitHub Release assets
         required: true
         type: boolean
         default: false
+      keep_draft:
+        description: Leave the verified release as a draft for a manual publish
+        required: false
+        type: boolean
+        default: true
   push:
     branches:
       - codex/search-data-unification-parity
@@ -35,10 +40,12 @@ jobs:
     name: Build, validate, and publish production Zayit data
     permissions:
       contents: write
+    outputs:
+      release-tag: ${{ steps.release.outputs.release-tag }}
     runs-on: ${{ vars.ZAYIT_PRODUCTION_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 720
     env:
-      DATABASE_TAG_FALLBACK: v32-20261010190601
+      DATABASE_TAG_FALLBACK: v44-20261218123905
       LEXICAL_TAG: v0.3.0
       LEXICAL_BYTES: "57122816"
       LEXICAL_SHA256: b42e36626802629fed178068e8cf11f0f034d6f24ae3b72ac9999b9311bf299f
@@ -126,8 +133,12 @@ jobs:
           echo "DATABASE_BYTES=$DATABASE_BYTES" >> "$GITHUB_ENV"
           echo "DATABASE_ASSET_SHA256=$DATABASE_ASSET_SHA256" >> "$GITHUB_ENV"
           echo "DATABASE_ARCHIVE_SHA256=$ASSET_COMPRESSED_SHA256" >> "$GITHUB_ENV"
-          echo "DATABASE_SHA256=$DATABASE_SHA256" >> "$GITHUB_ENV"
+          echo "DATABASE_SHA256=$DATABASE_SHA256" | tee -a "$GITHUB_ENV" build/logs/database.env
           sqlite3 "$RUNNER_TEMP/zayit-source/seforim.db" 'PRAGMA quick_check(1);' | grep -qx ok
+          {
+            echo "DATABASE_BOOKS=$(sqlite3 "$RUNNER_TEMP/zayit-source/seforim.db" 'SELECT count(*) FROM book;')"
+            echo "DATABASE_LINES=$(sqlite3 "$RUNNER_TEMP/zayit-source/seforim.db" 'SELECT count(*) FROM line;')"
+          } | tee -a "$GITHUB_ENV" build/logs/database-counts.env
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -161,7 +172,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib
           data=json.loads((pathlib.Path(__import__('os').environ['RUNNER_TEMP'])/'zayit-smoke-index/zayit-index-metadata.json').read_text())
-          assert data['schema_version']==2 and data['books_indexed']==10 and data['index_documents']>0
+          assert data['schema_version']==3 and data['books_indexed']==10 and data['index_documents']>0
           PY
           rm -rf "$RUNNER_TEMP/zayit-smoke-index"
       - name: Live Activity · refresh
@@ -232,7 +243,13 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,pathlib
           root=pathlib.Path('build/zayit-production'); manifest=json.loads((root/'zayit-search-manifest.json').read_text())
-          assert manifest['requiredDatabase']['canonicalSHA256']==__import__('os').environ['DATABASE_SHA256']
+          env=__import__('os').environ
+          assert manifest['requiredDatabase']['canonicalSHA256']==env['DATABASE_SHA256']
+          assert manifest['engine']['indexSchemaVersion']==3
+          counts=manifest['counts']
+          assert counts['books']==int(env['DATABASE_BOOKS']), counts
+          # Lines that are empty after HTML removal are not indexed.
+          assert 0.99*int(env['DATABASE_LINES'])<counts['lines']<=int(env['DATABASE_LINES']), counts
           for part in manifest['parts']:
               path=root/part['assetName']; assert path.stat().st_size==part['packagedBytes']; assert path.stat().st_size < 1900*1024*1024
               assert hashlib.sha256(path.read_bytes()).hexdigest()==part['sha256']
@@ -246,7 +263,8 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Publish idempotent release
+      - name: Upload the package as a draft release
+        id: release
         if: ${{ github.event_name == 'push' || inputs.publish_release }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -257,9 +275,10 @@ jobs:
             gh release download "$TAG" --pattern zayit-search-manifest.json --dir build/existing
             cmp build/existing/zayit-search-manifest.json build/zayit-production/zayit-search-manifest.json
           else
-            gh release create "$TAG" build/zayit-production/* --title "Zayit search data $DATABASE_TAG" --notes "Production Zayit index for $DATABASE_TAG. Artifact identity: $IDENTITY"
+            gh release create "$TAG" build/zayit-production/* --draft --title "Zayit search data $DATABASE_TAG" --notes "Production Zayit index for $DATABASE_TAG. Artifact identity: $IDENTITY"
           fi
           printf '%s\n' "$TAG" > build/logs/zayit-release-tag.txt
+          echo "release-tag=$TAG" >> "$GITHUB_OUTPUT"
       - name: Live Activity · refresh
         if: ${{ github.event_name == 'push' || inputs.publish_release }}
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -269,7 +288,7 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Independently download and validate the published release
+      - name: Independently download and validate the uploaded release
         if: ${{ github.event_name == 'push' || inputs.publish_release }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -277,6 +296,7 @@ jobs:
           set -euo pipefail
           TAG="$(cat build/logs/zayit-release-tag.txt)"
           cp build/zayit-production/zayit-search-manifest.json build/logs/published-manifest.json
+          (cd "$RUNNER_TEMP/zayit-production-index" && find . -type f -size +0c ! -name '.*' -print0 | sort -z | xargs -0 sha256sum) > build/logs/index-files.sha256
           rm -rf "$RUNNER_TEMP/zayit-production-index" build/zayit-production/*.zst
           mkdir -p "$RUNNER_TEMP/release-download" "$RUNNER_TEMP/zayit-release-index"
           gh release download "$TAG" --pattern zayit-search-manifest.json --dir "$RUNNER_TEMP/release-download"
@@ -300,6 +320,8 @@ jobs:
             test "$(stat -c %s "$OUT")" = $((OFFSET + UNCOMPRESSED))
             rm "$PART"
           done < "$RUNNER_TEMP/release-parts.tsv"
+          (cd "$RUNNER_TEMP/zayit-release-index" && sha256sum --check --quiet "$GITHUB_WORKSPACE/build/logs/index-files.sha256")
+          test "$(find "$RUNNER_TEMP/zayit-release-index" -type f | wc -l)" = "$(wc -l < build/logs/index-files.sha256)"
           python3 Scripts/resolve-official-library-asset.py \
             --release-json build/logs/source-release.json --download-dir "$RUNNER_TEMP/release-download" --format shell > "$RUNNER_TEMP/release-source-asset.env"
           EXPECTED_ARCHIVE_SHA256="$DATABASE_ARCHIVE_SHA256"
@@ -316,7 +338,7 @@ jobs:
           result=json.load(open('build/logs/zayit-release-golden.json'))
           assert manifest['requiredDatabase']['releaseTag']==os.environ['DATABASE_TAG']
           assert manifest['requiredDatabase']['canonicalSHA256']==os.environ['DATABASE_SHA256']
-          assert manifest['engine']['indexSchemaVersion']==2
+          assert manifest['engine']['indexSchemaVersion']==3
           assert result.get('hits')
           PY
           df -Pk "$RUNNER_TEMP" | tee build/logs/disk-after-release-verification.txt
@@ -374,3 +396,46 @@ jobs:
         run: |
           test -z "$(git status --short --untracked-files=no)"
           test -z "$(git ls-files '*.db' '*.db.zst' 'build/zayit-production/*')"
+
+  app-policy:
+    name: Validate the package with the app's own Swift rules
+    if: ${{ github.event_name == 'push' || inputs.publish_release }}
+    needs: build-and-publish
+    runs-on: macos-26
+    timeout-minutes: 90
+    permissions:
+      # Draft releases are visible only with write access.
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.build-and-publish.outputs.release-tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || inputs.source_commit }}
+          sparse-checkout: |
+            Scripts
+            Source/Otzaria
+            Source/ZayitSearch
+            Vendor/OtzariaSearchEngine
+      - uses: actions/download-artifact@v4
+        with:
+          name: zayit-production-diagnostics
+          path: build
+      - name: Install the uploaded parts and run both app validators
+        run: |
+          set -euo pipefail
+          command -v zstd >/dev/null || brew install zstd
+          MANIFEST=build/logs/published-manifest.json
+          source build/logs/source-asset.env
+          python3 Scripts/extract-search-artifact.py --manifest "$MANIFEST" \
+            --manifest-name zayit-search-manifest.json --release "$TAG" --output "$RUNNER_TEMP/installed"
+          gh release download "$RELEASE_TAG" --repo Otzaria/SeforimLibrary --pattern "$DATABASE_ASSET_NAME" --dir build/library
+          bash Scripts/check-search-artifact-policy.sh --release build/logs/source-release.json \
+            --library-manifest "build/library/$DATABASE_ASSET_NAME" \
+            --database-bytes "$(jq .requiredDatabase.bytes "$MANIFEST")" \
+            --database-sha256 "$(sed -n 's/^DATABASE_SHA256=//p' build/logs/database.env)" \
+            --zayit-manifest "$MANIFEST" --zayit-index "$RUNNER_TEMP/installed"
+      - name: Publish the verified draft
+        if: ${{ github.event_name == 'push' || !inputs.keep_draft }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

@@ -45,10 +45,25 @@ on:
         type: boolean
         default: false
       source_release_tag:
-        description: Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)
+        description: Target Otzaria/SeforimLibrary release tag (e.g. v44-20261218123905, or latest outside the headless route)
         required: false
         type: string
-        default: "v32-20261010190601"
+        default: "v44-20261218123905"
+      headless_builder:
+        description: Build the index with the pinned engine on Linux instead of inside the simulator app
+        required: false
+        type: boolean
+        default: false
+      parity_release_tag:
+        description: App-built artifact release that the headless builder must match book by book
+        required: false
+        type: string
+        default: "otzaria-search-data-v40-20261123094345-f8fea8efcac5"
+      keep_draft:
+        description: Leave the verified headless release as a draft for a manual publish
+        required: false
+        type: boolean
+        default: true
       existing_release_tag:
         description: Verify an existing artifact release without rebuilding the corpus
         required: false
@@ -70,7 +85,7 @@ concurrency:
 
 jobs:
   lexical-artifact:
-    if: ${{ !inputs.native_existing_v32 }}
+    if: ${{ !inputs.native_existing_v32 && !inputs.headless_builder }}
     runs-on: macos-26
     timeout-minutes: 720
     steps:
@@ -458,3 +473,253 @@ jobs:
             build/hq-stage2/privacy-dependency-inputs/*.xcprivacy
           compression-level: 6
           if-no-files-found: error
+
+  # Headless route: the same pinned engine and bridge source, without building
+  # the app. The parity job proves it on an index that the app itself built.
+  headless-builder:
+    name: Build the headless producer on the pinned engine
+    if: ${{ inputs.headless_builder }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Scripts
+            Vendor/OtzariaSearchEngine
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check out the exact engine commit the app ships
+        working-directory: Vendor/OtzariaSearchEngine
+        run: |
+          set -euo pipefail
+          PIN="$(tr -d '[:space:]' < Upstream/UPSTREAM_COMMIT)"
+          REPOSITORY="$(python3 -c 'import json; print(json.load(open("Upstream/UPSTREAM_MANIFEST.json"))["repository"])')"
+          git clone --quiet "https://github.com/$REPOSITORY.git" Checkout/otzaria_search_engine
+          git -C Checkout/otzaria_search_engine checkout --quiet --detach "$PIN"
+          test "$(git -C Checkout/otzaria_search_engine rev-parse HEAD)" = "$PIN"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Vendor/OtzariaSearchEngine/index_builder/target
+          key: ${{ runner.os }}-${{ runner.arch }}-otzaria-index-builder-${{ hashFiles('Vendor/OtzariaSearchEngine/index_builder/Cargo.lock', 'Vendor/OtzariaSearchEngine/Upstream/*') }}
+      - name: Build with the locked dependencies
+        run: cargo build --release --locked --manifest-path Vendor/OtzariaSearchEngine/index_builder/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otzaria-index-builder
+          path: Vendor/OtzariaSearchEngine/index_builder/target/release/otzaria-index-builder
+          if-no-files-found: error
+
+  headless-parity:
+    name: Match an app-built release book by book
+    needs: headless-builder
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUST_LOG: warn
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: otzaria-index-builder
+          path: build/tools
+      - name: Make room for the database and the index
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Download the app-built index and its source database
+        env:
+          PARITY_TAG: ${{ inputs.parity_release_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/parity
+          gh release download "$PARITY_TAG" --repo "$GITHUB_REPOSITORY" --pattern otzaria-search-manifest.json --dir build/parity
+          SOURCE_TAG="$(jq -r .sourceDatabase.releaseTag build/parity/otzaria-search-manifest.json)"
+          bash Scripts/fetch-official-library.sh "$SOURCE_TAG" "$RUNNER_TEMP/library" build/parity
+          source build/parity/source-asset.env
+          test "$DATABASE_SHA256" = "$(jq -r .sourceDatabase.databaseSHA256 build/parity/otzaria-search-manifest.json)"
+          python3 Scripts/extract-search-artifact.py --manifest-name otzaria-search-manifest.json \
+            --release "$PARITY_TAG" --output "$RUNNER_TEMP/app-built-index"
+      - name: Require the same catalogue, count and per-book fingerprints
+        run: |
+          chmod +x build/tools/otzaria-index-builder
+          build/tools/otzaria-index-builder verify \
+            --database "$RUNNER_TEMP/library/seforim.db" --index "$RUNNER_TEMP/app-built-index" \
+            --expect-catalogue-hash "$(jq -r .lexicalArtifact.catalogueHash build/parity/otzaria-search-manifest.json)" \
+            --expect-documents "$(jq -r .lexicalArtifact.documentCount build/parity/otzaria-search-manifest.json)" \
+            --query 'תנו רבנן' --query 'קריאת שמע' --query 'ואהבת לרעך כמוך' --query 'בראשית ברא אלהים' \
+            --report build/parity/report.json
+          cat build/parity/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: otzaria-headless-parity
+          path: build/parity
+
+  headless-lexical-artifact:
+    name: Build and package the headless lexical index
+    needs: headless-builder
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    outputs:
+      release-tag: ${{ steps.package.outputs.release-tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUST_LOG: warn
+      # lexical.db is byte-identical in later releases; the version stays the
+      # one recorded by the published packages.
+      LEXICAL_TAG: v0.4.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Scripts
+            Vendor/OtzariaSearchEngine
+      - uses: actions/download-artifact@v4
+        with:
+          name: otzaria-index-builder
+          path: build/tools
+      - name: Make room for the database, the index and its package
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge $((28 * 1024 * 1024))
+      - name: Download and authenticate the official database
+        env:
+          SOURCE_TAG: ${{ inputs.source_release_tag }}
+        run: |
+          set -euo pipefail
+          bash Scripts/fetch-official-library.sh "$SOURCE_TAG" "$RUNNER_TEMP/library" build/logs
+          gh api "repos/Otzaria/SeforimMagicIndexer/releases/tags/$LEXICAL_TAG" > build/logs/magic-release.json
+      - name: Build the full lexical index and sample its disk use
+        run: |
+          set -euo pipefail
+          chmod +x build/tools/otzaria-index-builder
+          (while true; do du -sb "$RUNNER_TEMP/index" 2>/dev/null | cut -f1 || true; sleep 5; done) > build/logs/index-bytes.txt &
+          SAMPLER=$!
+          trap 'kill "$SAMPLER" 2>/dev/null || true' EXIT
+          build/tools/otzaria-index-builder build \
+            --database "$RUNNER_TEMP/library/seforim.db" --index "$RUNNER_TEMP/index" \
+            --query 'תנו רבנן' --query 'קריאת שמע' --query 'ואהבת לרעך כמוך' --query 'בראשית ברא אלהים' \
+            --report build/logs/acceptance.json
+          cat build/logs/acceptance.json
+      - name: Package deterministic streaming parts and manifest
+        id: package
+        env:
+          PARITY_TAG: ${{ inputs.parity_release_tag }}
+        run: |
+          set -euo pipefail
+          source build/logs/source-asset.env
+          PEAK=$(($(sort -n build/logs/index-bytes.txt | tail -1) + DATABASE_BYTES))
+          find "$RUNNER_TEMP/index" -name .managed.json -delete
+          python3 Scripts/package-otzaria-search-artifact.py \
+            --index "$RUNNER_TEMP/index" \
+            --database "$RUNNER_TEMP/library/seforim.db" \
+            --database-asset-name "$DATABASE_ASSET_NAME" \
+            --release-json build/logs/source-release.json \
+            --magic-release-json build/logs/magic-release.json \
+            --acceptance-json build/logs/acceptance.json \
+            --output build/otzaria-artifact \
+            --peak-build-bytes "$PEAK" \
+            --build-duration-seconds "$(jq .buildSeconds build/logs/acceptance.json)"
+          gh release download "$PARITY_TAG" --repo "$GITHUB_REPOSITORY" --pattern otzaria-search-manifest.json --dir build/logs/parity
+          # Same engine identity and resources as the app-built release.
+          for FIELD in lexicalEngine resources; do
+            cmp <(jq -S ".$FIELD" build/logs/parity/otzaria-search-manifest.json) \
+                <(jq -S ".$FIELD" build/otzaria-artifact/otzaria-search-manifest.json)
+          done
+          test "$DATABASE_SHA256" = "$(jq -r .sourceDatabase.databaseSHA256 build/otzaria-artifact/otzaria-search-manifest.json)"
+          IDENTITY="$(jq -r .artifactIdentity build/otzaria-artifact/otzaria-search-manifest.json)"
+          echo "release-tag=otzaria-search-data-$RELEASE_TAG-${IDENTITY:0:12}" >> "$GITHUB_OUTPUT"
+          cp build/otzaria-artifact/*.json build/logs/
+          cat build/logs/otzaria-search-build-metrics.json
+      - name: Upload the package as a draft release
+        if: ${{ inputs.publish_release }}
+        env:
+          TAG: ${{ steps.package.outputs.release-tag }}
+        run: |
+          set -euo pipefail
+          source build/logs/source-asset.env
+          IDENTITY="$(jq -r .artifactIdentity build/logs/otzaria-search-manifest.json)"
+          gh release create "$TAG" build/otzaria-artifact/* --draft \
+            --title "Otzaria search data $RELEASE_TAG" \
+            --notes "Prebuilt Otzaria lexical index for the official SeforimLibrary $RELEASE_TAG. Artifact identity: $IDENTITY"
+          rm build/otzaria-artifact/*.zst
+      - name: Reinstall the package and search the installed copy
+        env:
+          TAG: ${{ steps.package.outputs.release-tag }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.publish_release }}" = true ]; then SOURCE=(--release "$TAG"); else SOURCE=(--parts build/otzaria-artifact); fi
+          python3 Scripts/extract-search-artifact.py --manifest build/logs/otzaria-search-manifest.json \
+            --manifest-name otzaria-search-manifest.json "${SOURCE[@]}" \
+            --output "$RUNNER_TEMP/installed" --compare "$RUNNER_TEMP/index" | tee build/logs/extraction.json
+          build/tools/otzaria-index-builder verify \
+            --database "$RUNNER_TEMP/library/seforim.db" --index "$RUNNER_TEMP/installed" \
+            --expect-catalogue-hash "$(jq -r .lexicalArtifact.catalogueHash build/logs/otzaria-search-manifest.json)" \
+            --expect-documents "$(jq -r .lexicalArtifact.documentCount build/logs/otzaria-search-manifest.json)" \
+            --query 'תנו רבנן' --query 'קריאת שמע' --query 'ואהבת לרעך כמוך' --query 'בראשית ברא אלהים' \
+            --report build/logs/installed-report.json
+          df -h /
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: otzaria-headless-artifact
+          path: build/logs
+
+  headless-policy:
+    name: Validate the manifest with the app's own policy
+    needs: [headless-parity, headless-lexical-artifact]
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Scripts
+            Source/Otzaria
+            Source/ZayitSearch
+            Vendor/OtzariaSearchEngine
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: otzaria-headless-*
+          path: build
+      - name: Accept the app-built release, then the new package
+        run: |
+          set -euo pipefail
+          check() {
+            source "$1/source-asset.env"
+            gh release download "$RELEASE_TAG" --repo Otzaria/SeforimLibrary --pattern "$DATABASE_ASSET_NAME" --dir "$1/library"
+            bash Scripts/check-search-artifact-policy.sh --release "$1/source-release.json" \
+              --library-manifest "$1/library/$DATABASE_ASSET_NAME" \
+              --database-bytes "$DATABASE_BYTES" --database-sha256 "$DATABASE_SHA256" \
+              --otzaria-manifest "$1/otzaria-search-manifest.json" --build-report "$1/$2"
+          }
+          check build/otzaria-headless-parity report.json
+          check build/otzaria-headless-artifact installed-report.json
+
+  headless-publish:
+    name: Publish the verified draft
+    if: ${{ inputs.publish_release && !inputs.keep_draft }}
+    needs: [headless-lexical-artifact, headless-policy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.headless-lexical-artifact.outputs.release-tag }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
