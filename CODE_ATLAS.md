@@ -1,5 +1,57 @@
 # Maktabah · חברותא ואוצריא
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`viz/viz-sync-1221680844878936`)
+
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `viz/viz-sync-1221680844878936` · **בסיס מסונכרן:** `2c52b10ba58d` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `871` · **תיקיות קוד:** `115`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (viz/viz-sync-1221680844878936)
+
+```text
+  .gitattributes
+  .github/  (23)
+  .gitignore
+  .gitmodules
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CONTRIBUTING.md
+  EVIDENCE_ARCHIVE.md
+  LICENSE
+  Maktabah.xcodeproj/  (7)
+  Meetings/  (321)
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  README.md
+  README_OTZARIA_PHASE1.md
+  SECURITY.md
+  Screenshots/  (1)
+  Scripts/  (19)
+  Source/  (380)
+  Vendor/  (97)
+  ci_scripts/  (1)
+  docs/  (6)
+  maktabah_otsaria_phase1.zip
+  scripts/  (1)
+```
+
+### התפלגות נתיבים (viz/viz-sync-1221680844878936)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 232 | `Meetings/tests/board/README.md` · `Meetings/tests/board/board.spec.ts` |
+| מימוש | 158 | `Meetings/apps/meetings/app/board-assets/fonts/[family]/[file]/route.ts` · `Meetings/apps/meetings/app/board-proof/page.tsx` |
+| מסכים וממשק | 158 | `Meetings/apps/meetings/components/AccessiblePreJoin.tsx` · `Meetings/apps/meetings/components/MeetingsApp.tsx` |
+| שירותים וליבה | 102 | `Meetings/apps/meetings/app/api/meetings/v2/[...path]/route.ts` · `Meetings/packages/communication-web/SourceCapabilityBridge.ts` |
+| משאבים ונכסים | 84 | `.gitattributes` · `.gitignore` |
+| תיעוד | 69 | `AGENTS.md` · `CLAUDE.md` |
+| בנייה וכלים | 41 | `.github/FUNDING.yml` · `.github/ISSUE_TEMPLATE/bug_report.md` |
+| מודלים וחוזים | 27 | `Source/Models/AnnotationChangeTypes.swift` · `Source/Models/AnnotationJsonDocument.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `dev`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
