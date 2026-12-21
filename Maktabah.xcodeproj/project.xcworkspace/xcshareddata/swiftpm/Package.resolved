@@ -132,6 +132,14 @@
       }
     },
     {
+      "identity" : "itorahdiagnosticskit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/iTorahDiagnosticsKit.git",
+      "state" : {
+        "revision" : "84100a4a8eb9559284f6cdc542a78a26965553f7"
+      }
+    },
+    {
       "identity" : "latexswiftui",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/colinc86/LaTeXSwiftUI",
