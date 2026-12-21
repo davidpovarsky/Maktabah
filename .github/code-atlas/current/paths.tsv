@@ -78,7 +78,7 @@ path	size	category
 .swiftlint.yml	3407	בנייה וכלים
 AGENTS.md	16595	תיעוד
 CLAUDE.md	14787	תיעוד
-CODE_ATLAS.md	11259	תיעוד
+CODE_ATLAS.md	14323	תיעוד
 CONTRIBUTING.md	1008	תיעוד
 CloudKit/ChavrusaText.ckdb	1151	משאבים ונכסים
 DESIGN_LANGUAGE.md	43247	תיעוד
@@ -1630,6 +1630,8 @@ Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift	3947	מימוש
 Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift	6945	מימוש
 Source/Otzaria/Reading/OtzariaTextViewLineSelectionAdapter.swift	948	מסכים וממשק
 Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift	6150	מסכים וממשק
+Source/Otzaria/Reading/TorahExternalLinks.swift	7133	מימוש
+Source/Otzaria/Reading/YUTorahMetadata.swift	5840	מימוש
 Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift	5106	שירותים וליבה
 Source/Otzaria/Search/Distribution/OtzariaPrebuiltSearchAcceptanceRunner.swift	21723	מימוש
 Source/Otzaria/Search/Distribution/OtzariaSearchArtifactDownloader.swift	14671	מימוש
@@ -3710,6 +3712,7 @@ Tests/SpotlightCatalogIdentity/evidence/fixed/compile.log	0	בדיקות
 Tests/SpotlightCatalogIdentity/evidence/fixed/runtime.stderr	0	בדיקות
 Tests/SpotlightCatalogIdentity/evidence/fixed/toolchain.txt	201	בדיקות
 Tests/SpotlightCatalogIdentity/run.py	5106	בדיקות
+Tests/TorahExternalLinks/Driver.swift	3922	בדיקות
 UPSTREAM_SYNC_2026-10-21_BASELINE.md	2218	תיעוד
 UPSTREAM_SYNC_CHANGE_COVERAGE.md	3911	תיעוד
 UPSTREAM_SYNC_CONFLICT_LEDGER.md	17151	תיעוד
