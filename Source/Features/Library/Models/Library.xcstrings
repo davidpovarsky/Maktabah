@@ -10,6 +10,12 @@
             "value" : "عن المصنف"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "על המחבר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عن الكتاب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "על הספר"
           }
         },
         "id" : {
@@ -50,6 +62,12 @@
             "value" : "All %lld books processed successfully."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל %lld הספרים עובדו בהצלחה."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -73,6 +91,12 @@
             "value" : "All books are up to date"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל הספרים מעודכנים"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -88,6 +112,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "محدث بالفعل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כבר מעודכן"
           }
         },
         "id" : {
@@ -107,6 +137,12 @@
             "value" : "معلومات المؤلف"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי המחבר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -124,6 +160,12 @@
             "value" : "معلومات المؤلف"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מידע על המחבר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -139,6 +181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اسم المؤلف"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם המחבר"
           }
         },
         "id" : {
@@ -164,6 +212,12 @@
             "value" : "Begin downloading..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתחיל בהורדה…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -181,6 +235,12 @@
             "value" : "بطاقة الكتاب"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כרטיס הספר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -196,6 +256,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "معلومات الكتاب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי הספר"
           }
         },
         "id" : {
@@ -221,6 +287,12 @@
             "value" : "The book for this annotation was not found. If this is an offline imported book, ensure you have also imported it on this device using the same ID as on your other device, or hide it via Settings."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הספר של ההערה הזאת לא נמצא. אם הוא יובא ממכשיר אחר, יש לייבא אותו גם כאן עם אותו מזהה, או להסתיר את ההערה בהגדרות."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Book Name (bk)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם הספר (bk)"
           }
         },
         "id" : {
@@ -267,6 +345,12 @@
             "value" : "Book with ID %lld not found."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספר עם מזהה %lld לא נמצא."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -282,6 +366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تحديثات الكتب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכוני ספרים"
           }
         },
         "id" : {
@@ -307,6 +397,12 @@
             "value" : "%lld book selected"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נבחרו %lld ספרים"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -328,6 +424,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld books to download."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ספרים להורדה."
           }
         },
         "id" : {
@@ -353,6 +455,12 @@
             "value" : "Are you sure you want to download %lld books?"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להוריד %lld ספרים?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -376,6 +484,12 @@
             "value" : "Category (cat)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קטגוריה (cat)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -393,6 +507,12 @@
             "value" : "تغيير معرف الكتاب"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי מזהה הספר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -408,6 +528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تحقق مرة أخرى"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקה חוזרת"
           }
         },
         "id" : {
@@ -433,6 +559,12 @@
             "value" : "Checking..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בודק…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -454,6 +586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please check your internet connection"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבדוק את החיבור לאינטרנט"
           }
         },
         "id" : {
@@ -479,6 +617,12 @@
             "value" : "%1$lld completed, %2$lld failed."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld הושלמו, %2$lld נכשלו."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -500,6 +644,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completed! %1$lld/%2$lld books successfully updated."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הושלם! %1$lld מתוך %2$lld ספרים עודכנו בהצלחה."
           }
         },
         "id" : {
@@ -525,6 +675,12 @@
             "value" : "Are you sure you want to download \"%@\"?"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להוריד את \"%@\"?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -546,6 +702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Converter Tool & Help"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כלי המרה ועזרה"
           }
         },
         "id" : {
@@ -571,6 +733,12 @@
             "value" : "If your SQLite database doesn't match our required format, use our Web Converter tool to transform your files. Currently only .docx and .epub files are supported."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם מסד הנתונים שלך אינו בפורמט הנדרש, אפשר להמיר את הקבצים בכלי ההמרה באינטרנט. כרגע נתמכים רק קובצי ‎.docx ו־‎.epub."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -592,6 +760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Need Help?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צריך עזרה?"
           }
         },
         "id" : {
@@ -617,6 +791,12 @@
             "value" : "Copying tables and rebuilding FTS index..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעתיק טבלאות ובונה מחדש את אינדקס החיפוש…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -634,6 +814,12 @@
             "value" : "سنة الوفاة"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שנת פטירה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -649,6 +835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حذف التنزيل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת ההורדה"
           }
         },
         "id" : {
@@ -732,6 +924,12 @@
             "value" : "%lld downloaded book(s) will be removed from local storage. They will remain in the catalog and can be downloaded again later."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ספרים שהורדו יוסרו מהמכשיר. הם יישארו בקטלוג ואפשר יהיה להוריד אותם שוב."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -753,6 +951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Are you sure you want to delete the downloaded content for \"%@\"? It will remain in the catalog and can be downloaded again later."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את התוכן שהורד של \"%@\"? הספר יישאר בקטלוג ואפשר יהיה להוריד אותו שוב."
           }
         },
         "id" : {
@@ -801,6 +1005,12 @@
             "value" : "تنزيل الكتاب"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת הספר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -816,6 +1026,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فشل التنزيل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההורדה נכשלה"
           }
         },
         "id" : {
@@ -841,6 +1057,12 @@
             "value" : "Download Complete. Begin integrating..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההורדה הושלמה. מתחיל בשילוב…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -856,6 +1078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم التنزيل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורד"
           }
         },
         "id" : {
@@ -881,6 +1109,12 @@
             "value" : "Failed to download “%@”. Please check your internet connection."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת “%@” נכשלה. יש לבדוק את החיבור לאינטרנט."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -896,6 +1130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التنزيل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוריד"
           }
         },
         "id" : {
@@ -921,6 +1161,12 @@
             "value" : "Downloading book file from server..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוריד את קובץ הספר מהשרת…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -942,6 +1188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading books... (%1$lld/%2$lld)"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוריד ספרים… (%1$lld/%2$lld)"
           }
         },
         "id" : {
@@ -967,6 +1219,12 @@
             "value" : "Downloading %1$lld of %2$lld books..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוריד %1$lld מתוך %2$lld ספרים…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -988,6 +1246,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloading..."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוריד…"
           }
         },
         "id" : {
@@ -1013,6 +1277,12 @@
             "value" : "Download phase completed (%1$lld/%2$lld). Starting processing..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שלב ההורדה הושלם (%1$lld/%2$lld). מתחיל בעיבוד…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1034,6 +1304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Book %lld is not available in the download index."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספר %lld אינו זמין ברשימת ההורדות."
           }
         },
         "id" : {
@@ -1059,6 +1335,12 @@
             "value" : "Failed to decompress book %1$lld: %2$@"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת הקובץ של ספר %1$lld נכשלה: %2$@"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1080,6 +1362,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Failed to download book %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת ספר %lld נכשלה."
           }
         },
         "id" : {
@@ -1105,6 +1393,12 @@
             "value" : "Failed to download book %1$lld (HTTP %2$lld)."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת ספר %1$lld נכשלה (HTTP %2$lld)."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1126,6 +1420,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Index request failed with HTTP status %lld."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשת הרשימה נכשלה (HTTP %lld)."
           }
         },
         "id" : {
@@ -1151,6 +1451,12 @@
             "value" : "Invalid download URL. Please check your configuration."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כתובת ההורדה אינה תקינה. יש לבדוק את ההגדרות."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1172,6 +1478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid server response."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תגובת השרת אינה תקינה."
           }
         },
         "id" : {
@@ -1197,6 +1509,12 @@
             "value" : "No internet connection available."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין חיבור לאינטרנט."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1212,6 +1530,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مؤلف موجود"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחבר קיים"
           }
         },
         "id" : {
@@ -1237,6 +1561,12 @@
             "value" : "ID %1$@ already has %2$lld local annotations, possibly from CloudKit synchronization with another device for a different book. Proceed only if you are sure these annotations belong to this book."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למזהה %1$@ כבר יש %2$lld הערות במכשיר, אולי מסנכרון עם מכשיר אחר עבור ספר אחר. יש להמשיך רק אם ההערות שייכות לספר הזה."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1260,6 +1590,12 @@
             "value" : "Failed: %@"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נכשל: %@"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1275,6 +1611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المفضلة"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מועדפים"
           }
         },
         "id" : {
@@ -1300,6 +1642,12 @@
             "value" : "File: %@"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קובץ: %@"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1321,6 +1669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Found %lld books that need to be updated"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נמצאו %lld ספרים שדורשים עדכון"
           }
         },
         "id" : {
@@ -1346,6 +1700,12 @@
             "value" : "Full Name (Lng)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם מלא (Lng)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1361,6 +1721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "السجل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריה"
           }
         },
         "id" : {
@@ -1386,6 +1752,12 @@
             "value" : "History & Favorites"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריה ומועדפים"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1401,6 +1773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المعرف مأخوذ بالفعل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המזהה כבר בשימוש"
           }
         },
         "id" : {
@@ -1420,6 +1798,12 @@
             "value" : "المعرف محجوز بواسطة النظام"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המזהה שמור למערכת"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1435,6 +1819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استيراد كتاب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא ספר"
           }
         },
         "id" : {
@@ -1454,6 +1844,12 @@
             "value" : "خطأ في الاستيراد"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שגיאת ייבוא"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1469,6 +1865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فشل الاستيراد"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הייבוא נכשל"
           }
         },
         "id" : {
@@ -1494,6 +1896,12 @@
             "value" : "Import Now"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא עכשיו"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1509,6 +1917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نجاح الاستيراد"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הייבוא הצליח"
           }
         },
         "id" : {
@@ -1534,6 +1948,12 @@
             "value" : "Importing Book..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מייבא ספר…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1555,6 +1975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The book has been successfully imported."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הספר יובא בהצלחה."
           }
         },
         "id" : {
@@ -1580,6 +2006,12 @@
             "value" : "Information (inf)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מידע (inf)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +2033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Integrating"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משלב"
           }
         },
         "id" : {
@@ -1626,6 +2064,12 @@
             "value" : "Integrating Book"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שילוב הספר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1643,6 +2087,12 @@
             "value" : "المكتبة"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספרייה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1658,6 +2108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خيارات المكتبة"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשרויות הספרייה"
           }
         },
         "id" : {
@@ -1683,6 +2139,12 @@
             "value" : "Loading Library..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "טוען את הספרייה…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1706,6 +2168,12 @@
             "value" : "Loading update lists..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "טוען רשימות עדכון…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1721,6 +2189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يحتاج إلى تحديث"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דורש עדכון"
           }
         },
         "id" : {
@@ -1740,6 +2214,12 @@
             "value" : "مؤلف جديد"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחבר חדש"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1755,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "معرف المؤلف الجديد"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מזהה מחבר חדש"
           }
         },
         "id" : {
@@ -1774,6 +2260,12 @@
             "value" : "كتاب جديد"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספר חדש"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1791,6 +2283,12 @@
             "value" : "معرف الكتاب الجديد"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מזהה ספר חדש"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1806,6 +2304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يتم تحديد أي كتب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נבחרו ספרים"
           }
         },
         "id" : {
@@ -1831,6 +2335,12 @@
             "value" : "No books were successfully downloaded."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אף ספר לא הורד בהצלחה."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1852,6 +2362,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "There's Nothing Books to Download."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין ספרים להורדה."
           }
         },
         "id" : {
@@ -1877,6 +2393,12 @@
             "value" : "No internet connection. Skipping downloads."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין חיבור לאינטרנט. מדלג על ההורדות."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1892,6 +2414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يتم تحديد أي شيء"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נבחר דבר"
           }
         },
         "id" : {
@@ -1911,6 +2439,12 @@
             "value" : "استيراد كتاب بدون اتصال"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא ספר מקובץ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1928,6 +2462,12 @@
             "value" : "فتح في علامة تبويب جديدة"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחה בלשונית חדשה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1943,6 +2483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح محول الويب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת כלי ההמרה"
           }
         },
         "id" : {
@@ -1968,6 +2514,12 @@
             "value" : "e.g., Al-Bukhari"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למשל: רמב״ם"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1989,6 +2541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "e.g., 32793"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למשל: 32793"
           }
         },
         "id" : {
@@ -2014,6 +2572,12 @@
             "value" : "e.g., Sahih Bukhari"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למשל: משנה תורה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2035,6 +2599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "e.g., 256 AH"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למשל: 1204"
           }
         },
         "id" : {
@@ -2060,6 +2630,12 @@
             "value" : "e.g., %lld"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למשל: %lld"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2081,6 +2657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please wait, this process cannot be cancelled."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נא להמתין, אי אפשר לבטל את הפעולה."
           }
         },
         "id" : {
@@ -2106,6 +2688,12 @@
             "value" : "Preparing Library..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מכין את הספרייה…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2127,6 +2715,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Processing..."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעבד…"
           }
         },
         "id" : {
@@ -2152,6 +2746,12 @@
             "value" : "Processing: %1$@ (%2$lld/%3$lld)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעבד: %1$@ (%2$lld/%3$lld)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2167,6 +2767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جاهز للتنزيل"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוכן להורדה"
           }
         },
         "id" : {
@@ -2192,6 +2798,12 @@
             "value" : "Rename book ID in-place and migrate local annotations."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי מזהה הספר והעברת ההערות שלו במכשיר."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2215,6 +2827,12 @@
             "value" : "Replace Existing Book"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת ספר קיים"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2230,6 +2848,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بحث في المكتبة"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיפוש בספרייה"
           }
         },
         "id" : {
@@ -2255,6 +2879,12 @@
             "value" : "Search books..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיפוש ספרים…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2270,6 +2900,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدد الكتاب للتنزيل."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבחור ספר להורדה."
           }
         },
         "id" : {
@@ -2289,6 +2925,12 @@
             "value" : "حدد الكتاب للاستبدال"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת ספר להחלפה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2306,6 +2948,12 @@
             "value" : "تحديد ملف"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת קובץ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2321,6 +2969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تحديد…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירה…"
           }
         },
         "id" : {
@@ -2346,6 +3000,12 @@
             "value" : "Select a book to read"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבחור ספר לקריאה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2367,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select Category..."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת קטגוריה…"
           }
         },
         "id" : {
@@ -2392,6 +3058,12 @@
             "value" : "Select Registered Author"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת מחבר רשום"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2407,6 +3079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم التخطي"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דולג"
           }
         },
         "id" : {
@@ -2432,6 +3110,12 @@
             "value" : "Starting %lld books update..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתחיל בעדכון %lld ספרים…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2453,6 +3137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stopped. %lld books completed."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נעצר. %lld ספרים הושלמו."
           }
         },
         "id" : {
@@ -2478,6 +3168,12 @@
             "value" : "Stopped downloads. %lld books completed."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההורדות נעצרו. %lld ספרים הושלמו."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2501,6 +3197,12 @@
             "value" : "Stopping downloads. Integrating completed books..."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עוצר את ההורדות. משלב את הספרים שהושלמו…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2516,6 +3218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التحديث فقط"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכון בלבד"
           }
         },
         "id" : {
@@ -2541,6 +3249,12 @@
             "value" : "Update selected (%lld)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכון הנבחרים (%lld)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2556,6 +3270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قيد الانتظار"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ממתין"
           }
         },
         "id" : {

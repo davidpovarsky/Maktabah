@@ -33,6 +33,10 @@ struct iOSSavedResultsView: View {
     @State private var itemToMove: MoveTarget?
     @State private var folderToDelete: FolderNode?
     @State private var itemToRename: RenameTarget?
+    /// A set saved from another library, waiting for the user to agree to switch.
+    @State private var resultToSwitchFor: ResultNode?
+    @State private var openFailure: String?
+    @State private var isOpening = false
 
     var body: some View {
         NavigationStack(path: nativeStateBinding($nativeNavigationPath, field: .path)) {
@@ -63,7 +67,7 @@ struct iOSSavedResultsView: View {
                     makeFolderContentList(folder: nil)
                 }
             }
-            .navigationTitle("Saved Results".localized)
+            .navigationTitle(MaayanotName.savedResults.text)
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: nativeStateBinding($searchText, field: .filter), prompt: "Search globally")
             .navigationDestination(for: FolderNode.self) { folder in
@@ -119,6 +123,29 @@ struct iOSSavedResultsView: View {
             }
             Button("Cancel", role: .cancel) {}
         }
+        .alert(
+            String(localized: "Switch Library?"),
+            isPresented: Binding(
+                get: { resultToSwitchFor != nil },
+                set: { if !$0 { nativeStateBinding($resultToSwitchFor, field: .operation).wrappedValue = nil } }
+            ),
+            presenting: resultToSwitchFor
+        ) { result in
+            Button("Switch and Open") { open(result) }
+            Button("Cancel", role: .cancel) {}
+        } message: { result in
+            Text("These results were saved from \(result.libraryBackend.maayanotName.text). To open them, the app will switch to that library.")
+        }
+        .alert(
+            String(localized: "Couldn't Open Saved Results"),
+            isPresented: Binding(
+                get: { openFailure != nil },
+                set: { if !$0 { nativeStateBinding($openFailure, field: .operation).wrappedValue = nil } }
+            ),
+            presenting: openFailure
+        ) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { Text($0) }
         .task {
             await viewModel.getFolders()
             await viewModel.dbLoadAllResults()
@@ -141,11 +168,13 @@ struct iOSSavedResultsView: View {
     @MainActor private var nativeSheetAccess: MaktabahNativeSavedResultsBinding.SheetAccess {
         let path = $nativeNavigationPath, query = $searchText, loading = $isLoading
         let move = $itemToMove, deleting = $folderToDelete, rename = $itemToRename
+        let switching = $resultToSwitchFor, failure = $openFailure, opening = $isOpening
         let originalPath = nativeStateBinding(path, field: .path)
         return .init(token: nativeSheetOwner, model: viewModel,
             path: { path.wrappedValue }, setPath: { originalPath.wrappedValue = $0 },
             filter: { query.wrappedValue }, loading: { loading.wrappedValue },
-            blocked: { move.wrappedValue != nil || deleting.wrappedValue != nil || rename.wrappedValue != nil })
+            blocked: { move.wrappedValue != nil || deleting.wrappedValue != nil || rename.wrappedValue != nil
+                || switching.wrappedValue != nil || failure.wrappedValue != nil || opening.wrappedValue })
     }
 
     // MARK: - Global Flattened Search
@@ -261,8 +290,59 @@ struct iOSSavedResultsView: View {
     // MARK: - Load result
 
     private func loadResult(_ resultNode: ResultNode) {
-        dismiss()
-        navigationManager.searchViewModel.loadSavedResults(resultNode.items)
+        guard !isOpening else { return }
+        if resultNode.libraryBackend == BackendCoordinator.shared.activeBackendID {
+            open(resultNode)
+        } else {
+            nativeStateBinding($resultToSwitchFor, field: .operation).wrappedValue = resultNode
+        }
+    }
+
+    private func open(_ result: ResultNode) {
+        guard !isOpening else { return }
+        nativeStateBinding($isOpening, field: .operation).wrappedValue = true
+        // The task outlives this sheet if the library switch rebuilds the screen.
+        Task { @MainActor in
+            let failure = await navigationManager.openSavedResults(result)
+            nativeStateBinding($isOpening, field: .operation).wrappedValue = false
+            if let failure {
+                nativeStateBinding($openFailure, field: .operation).wrappedValue = failure
+            } else {
+                dismiss()
+            }
+        }
+    }
+}
+
+private extension ResultNode {
+    /// Sets saved before locators were stored come from the numeric archives of the native library.
+    var libraryBackend: BackendID { items.lazy.compactMap(\.passage).first?.locator.backend ?? .otzaria }
+}
+
+private extension iOSNavigationManager {
+    /// Shows a saved set in the Search tab without searching again. Returns why it could not.
+    func openSavedResults(_ result: ResultNode) async -> String? {
+        let coordinator = BackendCoordinator.shared
+        let backend = result.libraryBackend
+        if coordinator.activeBackendID != backend {
+            if backend == .otzaria, !OtzariaMaktabahBridge.shared.isEnabled {
+                return String(localized: "\(backend.maayanotName.text) is not set up on this device. Choose it in Settings first.")
+            }
+            guard await coordinator.commitAsync(backend), coordinator.activeBackendID == backend else {
+                return coordinator.lastTransitionErrorMessage
+                    ?? String(localized: "The library could not be switched.")
+            }
+        }
+        await searchViewModel.loadSavedResults(result.items).value
+        let loaded = searchViewModel.results
+        guard !loaded.isEmpty else {
+            return String(localized: "The saved passages were not found in this library.")
+        }
+        unifiedSearchSession.showSavedResults(
+            loaded, query: result.items.first?.query ?? "",
+            mode: SearchMode(rawValue: result.searchMode) ?? .phrase, distance: result.nearDistance)
+        if currentMode != .search { switchToMode(.search) }
+        return nil
     }
 }
 
@@ -351,7 +431,7 @@ struct iOSFolderContentList: View {
             try? await Task.sleep(nanoseconds: 1_000_000_000)
         }
         .listStyle(.plain)
-        .navigationTitle(folder?.name ?? "Saved Results".localized)
+        .navigationTitle(folder?.name ?? MaayanotName.savedResults.text)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {

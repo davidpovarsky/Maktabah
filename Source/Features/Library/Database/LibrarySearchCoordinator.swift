@@ -20,6 +20,7 @@ struct LibrarySearchCallbacks {
     var onTableProgress: @MainActor (Int) -> Void
     var onRowProgress: @MainActor (String, String, Int, Int) -> Void
     var completion: @MainActor ([SearchResultItem]) -> Void
+    var onFailure: @MainActor (String) -> Void = { _ in }
     var onComplete: @MainActor () -> Void
 }
 
@@ -146,6 +147,7 @@ final class LibrarySearchCoordinator: Sendable {
             completion: { item in
                 callbacks.completion([item])
             },
+            onFailure: callbacks.onFailure,
             onComplete: callbacks.onComplete
         ) {
             return

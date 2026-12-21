@@ -170,6 +170,13 @@ struct iOSReaderWorkspaceView: View {
         return useWideLayout && librarySidebarIsOpen && contentsIsOpen
     }
 
+    private var studyPanelToggleTitle: String {
+        let format = showPanel
+            ? String(localized: "reader.studyTools.close", defaultValue: "Close %@")
+            : String(localized: "reader.studyTools.open", defaultValue: "Open %@")
+        return String(format: format, MaayanotName.studyTools.text)
+    }
+
     private var showPanel: Bool {
         viewModel.readerInspectorVisible
     }
@@ -458,14 +465,14 @@ struct iOSReaderWorkspaceView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: toggleStudyPanel) {
                     Label {
-                        showPanel ? Text("Close Study Tools") : Text("Open Study Tools")
+                        Text(studyPanelToggleTitle)
                     } icon: {
                         PanelToggleIcon(isOpen: showPanel)
                     }
                 }
-                .accessibilityLabel(showPanel ? Text("Close Study Tools") : Text("Open Study Tools"))
+                .accessibilityLabel(Text(studyPanelToggleTitle))
                 .accessibilityIdentifier("reader-study-toggle")
-                .help(showPanel ? Text("Close Study Tools") : Text("Open Study Tools"))
+                .help(Text(studyPanelToggleTitle))
             }
         }
     }

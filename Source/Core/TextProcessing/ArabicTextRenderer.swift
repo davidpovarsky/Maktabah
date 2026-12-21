@@ -246,7 +246,13 @@ class ArabicTextRenderer: @unchecked Sendable {
         )
 
         for ann in annotations {
+            #if os(iOS)
+            // The events below map from the full text, so start from it too:
+            // the stripped range would be stripped a second time.
+            let sourceRange = ann.rangeDiacritics
+            #else
             let sourceRange = showHarakat ? ann.rangeDiacritics : ann.range
+            #endif
             let range = renderResult.displayedRange(forSourceRange: sourceRange)
             guard range.location + range.length <= textStorage.length else { continue }
 

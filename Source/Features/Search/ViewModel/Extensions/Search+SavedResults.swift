@@ -40,8 +40,15 @@ extension SearchViewModel {
 
             await onProgress?(Double(savedResults.count))
 
-            let grouped = Dictionary(grouping: savedResults, by: \.archive)
+            // Locator results carry their own text; only numeric ones are read from an archive.
+            let grouped = Dictionary(grouping: savedResults.filter { $0.passage == nil }, by: \.archive)
             var buffer = ResultBuffer()
+
+            for passage in savedResults.compactMap(\.passage).sorted(by: { $0.order < $1.order }) {
+                guard !Task.isCancelled else { return }
+                if let result = await passage.searchResult() { buffer.add(result) }
+                if buffer.isFull { await flushBuffer(&buffer, onInsert: onInsert) }
+            }
 
             for (archiveId, items) in grouped {
                 guard !Task.isCancelled,

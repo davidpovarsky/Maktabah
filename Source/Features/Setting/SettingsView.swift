@@ -17,6 +17,12 @@ struct SettingsView: View {
     @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
 
+    /// Bundle mode, library folder, full download and version checks manage the
+    /// original Maktabah library. Otzaria shares its data path, not its files.
+    private var hasMaktabahLibrary: Bool {
+        MaktabahBookUpdateSafety.supportsLegacyUpdates(backendCoordinator.activeBackendID)
+    }
+
     var body: some View {
         Group {
             #if os(macOS)
@@ -26,7 +32,7 @@ struct SettingsView: View {
             #endif
         }
         .onAppear {
-            if backendCoordinator.usesNativeMaktabahDataPath {
+            if hasMaktabahLibrary {
                 ftsManager.checkNeedsMigration()
             }
         }
@@ -72,14 +78,14 @@ extension SettingsView {
     private var macOSForm: some View {
         Form {
             librarySourceSection
-            if backendCoordinator.usesNativeMaktabahDataPath {
+            if hasMaktabahLibrary {
                 databaseModeSection
                 searchIndexSection
                 libraryStorageSection
             }
             annotationsSection
             searchSection
-            if backendCoordinator.usesNativeMaktabahDataPath {
+            if hasMaktabahLibrary {
                 downloadsSection
                 if shouldShowUpdatesSection { updatesSection }
             }
@@ -105,7 +111,7 @@ extension SettingsView {
         Form {
             librarySourceSection
                 .listRowBackground(Color.appCellBackground)
-            if backendCoordinator.usesNativeMaktabahDataPath {
+            if hasMaktabahLibrary {
                 databaseModeSection
                     .listRowBackground(Color.appCellBackground)
                 searchIndexSection
@@ -126,7 +132,7 @@ extension SettingsView {
                     NavigationLink {
                         OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
                     } label: {
-                        Label("Hanlin", systemImage: "sparkles")
+                        Label(MaayanotName.hanlin.text, systemImage: "sparkles")
                     }
                     .accessibilityIdentifier("settings-hanlin-bridge")
                 }
@@ -136,7 +142,7 @@ extension SettingsView {
                 NavigationLink {
                     OtzariaMiniAppsPreferences()
                 } label: {
-                    Label("Mini Apps", systemImage: "square.grid.2x2")
+                    Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
                 }
                 .accessibilityIdentifier("settings-miniapps-preferences")
                 .maktabahSettingsComponent(.miniApps)
@@ -145,7 +151,7 @@ extension SettingsView {
             zayitCreditsSection
                 .listRowBackground(Color.appCellBackground)
 
-            if backendCoordinator.usesNativeMaktabahDataPath,
+            if hasMaktabahLibrary,
                AppConfig.isUsingBundleMode,
                viewModel.hasPendingVacuum || viewModel.isVacuuming
             {
@@ -153,12 +159,12 @@ extension SettingsView {
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if backendCoordinator.usesNativeMaktabahDataPath, shouldShowUpdatesSection {
+            if hasMaktabahLibrary, shouldShowUpdatesSection {
                 updatesSection
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if backendCoordinator.usesNativeMaktabahDataPath {
+            if hasMaktabahLibrary {
                 downloadsSection
                     .listRowBackground(Color.appCellBackground)
             }
@@ -222,13 +228,13 @@ extension SettingsView {
     }
 
     private var zayitCreditsSection: some View {
-        Section("Search") {
-            NavigationLink("Search Data") {
+        Section(MaayanotName.search.text) {
+            NavigationLink(MaayanotName.searchData.text) {
                 SearchDataView()
             }
             .accessibilityIdentifier("settings-component-search-data")
             .maktabahSettingsComponent(.searchData)
-            NavigationLink("Zayit Search Credits") {
+            NavigationLink("\(MaayanotName.zayit.text) Search Credits") {
                 ZayitSearchAttributionView()
             }
             .maktabahSettingsComponent(.searchCredits)
@@ -293,7 +299,7 @@ extension SettingsView {
                 }
             )) {
                 ForEach(BackendID.allCases) { backend in
-                    Text(backend.displayName).tag(backend)
+                    Text(backend.maayanotName.text).tag(backend)
                 }
             }
             .accessibilityIdentifier("settings-library-source-picker")
@@ -329,7 +335,7 @@ extension SettingsView {
                     .foregroundStyle(.red)
             }
 
-            Text(backendCoordinator.activeSourceDescription)
+            Text(backendCoordinator.activeBackendID.maayanotName.summary ?? backendCoordinator.activeSourceDescription)
                 .font(.caption)
                 .foregroundStyle(.secondary)
 

@@ -110,15 +110,9 @@ struct SyncedScrollRow: View {
                     }
                     .frame(maxWidth: 250)
                     .fixedSize(horizontal: true, vertical: false)
-                    .contextMenu {
-                        Button(role: .destructive) {
-                            viewModel.removeHistory(for: book)
-                        } label: {
-                            Label("Remove from History", systemImage: "clock.badge.xmark")
-                        }
-                    }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.nativeHistoryRecordScope, nativeRecordScope)
             .environment(\.nativeHistoryScrollOwner, nativeRecordScroll)
             .environment(navigationManager)
@@ -157,6 +151,8 @@ struct SyncedUIScrollView<Content: View>: UIViewRepresentable {
             hosted.view.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             hosted.view.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             hosted.view.heightAnchor.constraint(equalTo: scrollView.frameLayoutGuide.heightAnchor),
+            // A row shorter than the screen still starts at the reading edge.
+            hosted.view.widthAnchor.constraint(greaterThanOrEqualTo: scrollView.frameLayoutGuide.widthAnchor),
         ])
 
         context.coordinator.hostedController = hosted

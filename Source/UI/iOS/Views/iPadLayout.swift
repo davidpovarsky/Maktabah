@@ -9,9 +9,9 @@ import UIKit
 
 struct iPadLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @Binding var selectedTab: iOSTab
-    @Binding var columnVisibility: NavigationSplitViewVisibility
-    @Binding var showSettings: Bool
+    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
+    @MaktabahNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
+    @MaktabahNativeRecordedBinding var showSettings: Bool
     @Bindable var sidebar: ReaderSidebarPageCoordinator
 
     @State private var showingAddFavorites = false
@@ -19,9 +19,19 @@ struct iPadLayout: View {
     @State private var preferredLibraryCompactColumn: NavigationSplitViewColumn = .detail
     @State private var tocColumnVisibility: NavigationSplitViewVisibility = .detailOnly
     @State private var isReadingBook = false
+    /// The card that opened the current book; nil uses the standard push.
+    /// It must not change while the book is on screen or closing.
+    @State private var readerZoomSource: String?
+    @State private var pendingZoomSource: String?
+    @Namespace private var readerZoom
     @State private var sidebarPresented = false
+    @State private var windowWidth: CGFloat = 0
+    @State private var readerColumnWidth: CGFloat = 0
+    @State private var librarySearch = ReaderSidebarPageCoordinator()
+    @State private var recentAnnotations: [MaayanotRecentAnnotation] = []
     @State private var tabCustomization = TabViewCustomization()
     @StateObject private var rootTabBar = MaayanotRootTabBarVisibility()
+    @AppStorage("maayanot.library.showsList") private var libraryShowsList = false
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var historyViewModel = HistoryViewModel.shared
     @StateObject private var backendCoordinator = BackendCoordinator.shared
@@ -38,6 +48,18 @@ struct iPadLayout: View {
 
     private var readerDetailBackground: Color {
         bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
+    }
+
+    /// Centred on the window, leaving the buttons their room on both sides.
+    private var librarySearchWidth: CGFloat {
+        min(440, max(130, windowWidth - (horizontalSizeClass == .compact ? 270 : 360)))
+    }
+
+    /// The library's stack draws the reader's bottom bar across the window, so
+    /// its buttons start after an open sidebar.
+    private var readerBottomBarInset: CGFloat {
+        guard tocColumnVisibility != .detailOnly, readerColumnWidth > 0, horizontalSizeClass != .compact else { return 0 }
+        return max(0, windowWidth - readerColumnWidth)
     }
 
     private var windowBackground: Color {
@@ -95,9 +117,122 @@ struct iPadLayout: View {
             selectedTab = .history
         case .historyFavorites:
             selectedTab = .history
+        case .recentBook(let id):
+            openSidebarBook(id, in: historyViewModel.historyBooks)
+        case .favoriteBook(let id):
+            openSidebarBook(id, in: historyViewModel.favoriteBooks)
+        case .recentSearch(let query):
+            selectedTab = .search
+            bManager.unifiedSearchSession.query = query
+            bManager.unifiedSearchSession.runSearch()
+        case .recentAnnotation(let id):
+            guard let annotation = AnnotationStore.shared.loadAnnotationById(id) else { return }
+            AnnotationViewControllerWrapper.Coordinator.open(annotation, using: bManager)
         case .settings:
             showSettings = true
         }
+    }
+
+    private func openSidebarBook(_ id: Int, in books: [BooksData]) {
+        guard let book = books.first(where: { $0.id == id }) else { return }
+        bManager.libraryViewModel.selectBook(book, using: bManager)
+    }
+
+    // MARK: - Expanded tab sidebar: shortcuts, then each tab's own recent items
+
+    private static let recentItemCount = 5
+
+    private func sidebarTab(
+        _ title: String, systemImage: String, route: MaayanotSidebarRoute, badge: Int = 0,
+        @ViewBuilder content: @escaping () -> some View
+    ) -> some TabContent<MaayanotSidebarRoute> {
+        Tab(title, systemImage: systemImage, value: route) {
+            content().background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+        }
+        .badge(badge)
+        .defaultVisibility(.hidden, for: .tabBar)
+        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+        .tabPlacement(.sidebarOnly)
+    }
+
+    @TabContentBuilder<MaayanotSidebarRoute>
+    private var librarySidebarSection: some TabContent<MaayanotSidebarRoute> {
+        TabSection(iOSTab.viewer.title) {
+            sidebarTab(localized(.allBooks), systemImage: "books.vertical", route: .libraryAll) { viewerTabContent }
+            if bManager.libraryViewModel.supportsDownloadedFilter {
+                sidebarTab(localized("Downloaded", "ספרים במכשיר"), systemImage: "arrow.down.circle", route: .libraryDownloaded) { viewerTabContent }
+            }
+            if !bManager.openTabs.isEmpty {
+                sidebarTab(localized("Open Tabs", "לשוניות פתוחות"), systemImage: "square.on.square",
+                           route: .libraryOpenTabs, badge: bManager.openTabs.count) { viewerTabContent }
+            }
+            if workspace != nil {
+                sidebarTab(localized(.studyProfiles), systemImage: "person.crop.circle", route: .libraryProfiles) { viewerTabContent }
+            }
+            ForEach(historyViewModel.historyBooks.prefix(Self.recentItemCount)) { book in
+                sidebarTab(book.book, systemImage: "book.closed", route: .recentBook(book.id)) { viewerTabContent }
+            }
+        }
+        .defaultVisibility(.hidden, for: .tabBar)
+        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+        .tabPlacement(.sidebarOnly)
+    }
+
+    @TabContentBuilder<MaayanotSidebarRoute>
+    private var searchSidebarSection: some TabContent<MaayanotSidebarRoute> {
+        TabSection(iOSTab.search.title) {
+            sidebarTab(localized(.searchAllBooks), systemImage: "magnifyingglass", route: .searchAll) { searchTabContent }
+            sidebarTab(localized(.filterByBooks), systemImage: "book", route: .searchBookFilter,
+                       badge: bManager.unifiedSearchSession.selectedBookIds.count) { searchTabContent }
+            ForEach(bManager.searchViewModel.searchHistory.prefix(Self.recentItemCount), id: \.self) { query in
+                sidebarTab(query, systemImage: "clock", route: .recentSearch(query)) { searchTabContent }
+            }
+        }
+        .defaultVisibility(.hidden, for: .tabBar)
+        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+        .tabPlacement(.sidebarOnly)
+    }
+
+    @TabContentBuilder<MaayanotSidebarRoute>
+    private var annotationsSidebarSection: some TabContent<MaayanotSidebarRoute> {
+        TabSection(iOSTab.annotations.title) {
+            sidebarTab(localized("All Annotations", "כל ההערות"), systemImage: "quote.closing", route: .annotationsAll) { annotationsTabContent }
+            sidebarTab(localized("Highlights", "סימונים"), systemImage: "highlighter", route: .annotationsHighlights) { annotationsTabContent }
+            sidebarTab(localized("Notes", "הערות אישיות"), systemImage: "note.text", route: .annotationsNotes) { annotationsTabContent }
+            ForEach(recentAnnotations) { item in
+                sidebarTab(item.title, systemImage: item.hasNote ? "note.text" : "highlighter",
+                           route: .recentAnnotation(item.id)) { annotationsTabContent }
+            }
+        }
+        .defaultVisibility(.hidden, for: .tabBar)
+        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+        .tabPlacement(.sidebarOnly)
+    }
+
+    /// Recent books already lead the Library section, so History lists the
+    /// books the reader chose to keep.
+    @TabContentBuilder<MaayanotSidebarRoute>
+    private var historySidebarSection: some TabContent<MaayanotSidebarRoute> {
+        TabSection(iOSTab.history.title) {
+            sidebarTab(localized("Reading History", "היסטוריית קריאה"), systemImage: "clock", route: .historyRecent) { historyTabContent }
+            ForEach(historyViewModel.favoriteBooks.prefix(Self.recentItemCount)) { book in
+                sidebarTab(book.book, systemImage: "star.fill", route: .favoriteBook(book.id)) { historyTabContent }
+            }
+        }
+        .defaultVisibility(.hidden, for: .tabBar)
+        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+        .tabPlacement(.sidebarOnly)
+    }
+
+    private func loadRecentAnnotations() async {
+        let items = await Task.detached(priority: .userInitiated) {
+            AnnotationStore.shared.loadAnnotations()
+                .sorted { ($0.lastModified ?? 0) > ($1.lastModified ?? 0) }
+                .prefix(5)
+                .compactMap(MaayanotRecentAnnotation.init)
+        }.value
+        guard !Task.isCancelled else { return }
+        recentAnnotations = items
     }
 
     var body: some View {
@@ -145,121 +280,32 @@ struct iPadLayout: View {
             }
 
             if horizontalSizeClass != .compact && sidebarPresented {
-                TabSection(iOSTab.viewer.title) {
-                    Tab(localized("All Books", "כל הספרים"), systemImage: "books.vertical", value: MaayanotSidebarRoute.libraryAll) {
-                        viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                    }
-                    .defaultVisibility(.hidden, for: .tabBar)
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                    .tabPlacement(.sidebarOnly)
-
-                    Tab(localized("Downloaded", "ספרים במכשיר"), systemImage: "arrow.down.circle", value: MaayanotSidebarRoute.libraryDownloaded) {
-                        viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                    }
-                    .defaultVisibility(.hidden, for: .tabBar)
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                    .tabPlacement(.sidebarOnly)
-
-                    if !bManager.openTabs.isEmpty {
-                        Tab(localized("Open Tabs", "לשוניות פתוחות"), systemImage: "square.on.square", value: MaayanotSidebarRoute.libraryOpenTabs) {
-                            viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .badge(bManager.openTabs.count)
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-                    }
-
-                    if workspace != nil {
-                        Tab(localized("Study Profiles", "פרופילי לימוד"), systemImage: "person.crop.circle", value: MaayanotSidebarRoute.libraryProfiles) {
-                            viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-                    }
-                }
-                .defaultVisibility(.hidden, for: .tabBar)
-                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                .tabPlacement(.sidebarOnly)
-
+                librarySidebarSection
                 if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
-                    TabSection(iOSTab.search.title) {
-                        Tab(localized("Search Library", "חיפוש בכל הספרים"), systemImage: "magnifyingglass", value: MaayanotSidebarRoute.searchAll) {
-                            searchTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-
-                        Tab(localized("Filter by Books", "סינון לפי ספרים"), systemImage: "book", value: MaayanotSidebarRoute.searchBookFilter) {
-                            searchTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .badge(bManager.unifiedSearchSession.selectedBookIds.count)
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-                    }
-                    .defaultVisibility(.hidden, for: .tabBar)
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                    .tabPlacement(.sidebarOnly)
+                    searchSidebarSection
                 }
-
                 if !libraryOnly {
-                    TabSection(iOSTab.annotations.title) {
-                        Tab(localized("All Annotations", "כל ההערות"), systemImage: "quote.closing", value: MaayanotSidebarRoute.annotationsAll) {
-                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-
-                        Tab(localized("Highlights", "סימונים"), systemImage: "highlighter", value: MaayanotSidebarRoute.annotationsHighlights) {
-                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-
-                        Tab(localized("Notes", "הערות אישיות"), systemImage: "note.text", value: MaayanotSidebarRoute.annotationsNotes) {
-                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-                    }
-                    .defaultVisibility(.hidden, for: .tabBar)
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                    .tabPlacement(.sidebarOnly)
-
-                    TabSection(iOSTab.history.title) {
-                        Tab(localized("Reading History", "היסטוריית קריאה"), systemImage: "clock", value: MaayanotSidebarRoute.historyRecent) {
-                            historyTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-
-                        Tab(localized("Favorites", "מועדפים"), systemImage: "star", value: MaayanotSidebarRoute.historyFavorites) {
-                            historyTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                        }
-                        .defaultVisibility(.hidden, for: .tabBar)
-                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                        .tabPlacement(.sidebarOnly)
-                    }
-                    .defaultVisibility(.hidden, for: .tabBar)
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                    .tabPlacement(.sidebarOnly)
+                    annotationsSidebarSection
+                    historySidebarSection
                 }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
         .tabViewCustomization($tabCustomization)
         .tabViewSidebarFooter {
             MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
         }
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)
+        }
+        // Above the tabs, so the opened window covers them.
+        .overlay {
+            if readerIsActive {
+                ReaderLibrarySearchMorph(manager: bManager, sidebar: sidebar, sharesCatalogueQuery: false)
+            } else if selectedTab == .viewer {
+                ReaderLibrarySearchMorph(manager: bManager, sidebar: librarySearch, sharesCatalogueQuery: false)
+            }
         }
         .environment(\.maayanotRootTabBarVisibility, rootTabBar)
         .themeTint()
@@ -296,9 +342,18 @@ struct iPadLayout: View {
             }
         }
         .onChange(of: bManager.readerOpenRequestToken) { _, _ in
+            // A book chosen in the open sidebar keeps the sidebar; a book
+            // opened from another screen starts on the full page.
+            if !readerIsActive {
+                tocColumnVisibility = .detailOnly
+                readerZoomSource = pendingZoomSource
+            }
+            pendingZoomSource = nil
             selectedTab = .viewer
-            tocColumnVisibility = .detailOnly
             isReadingBook = true
+        }
+        .task(id: sidebarPresented) {
+            if sidebarPresented { await loadRecentAnnotations() }
         }
         .onChange(of: bManager.activeTabId) { _, newTabId in
             if newTabId == nil {
@@ -346,43 +401,74 @@ struct iPadLayout: View {
 
     @ViewBuilder
     private var viewerTabContent: some View {
-        if readerIsActive {
-            fullScreenReaderContent
-                .maayanotHidesRootTabBar(true)
-                .maayanotKeepsRootTabSidebarAway(true)
-        } else {
-            libraryBrowserContent
-                .maayanotHidesRootTabBar(false)
-                .maayanotKeepsRootTabSidebarAway(false)
-        }
+        libraryBrowserContent
+            .maayanotHidesRootTabBar(readerIsActive)
+            .maayanotKeepsRootTabSidebarAway(readerIsActive)
     }
 
+    /// Shelves are the resting state. The original catalogue list still owns
+    /// search results, multi-selection and every catalogue action.
     private var libraryBrowserContent: some View {
-        NavigationStack {
-            iOSLibraryView()
-                .navigationTitle(iOSTab.viewer.title)
-                .toolbar {
-                    if let activeTab = bManager.activeTab {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button {
-                                tocColumnVisibility = .detailOnly
-                                isReadingBook = true
-                            } label: {
-                                Label(activeTab.book.book, systemImage: "book.pages")
-                                    .lineLimit(1)
-                            }
-                            .accessibilityIdentifier("library-resume-reader")
+        let showsList = libraryShowsList || bManager.libraryViewModel.isSelectionMode
+            || !bManager.libraryViewModel.searchQuery.isEmpty
+        return NavigationStack {
+            Group {
+                if showsList {
+                    iOSLibraryView()
+                } else {
+                    MaayanotLibraryHomeView(zoomNamespace: readerZoom, zoomSource: $pendingZoomSource)
+                }
+            }
+            .navigationTitle(iOSTab.viewer.title)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    LibrarySearchToolbarField(search: librarySearch, width: librarySearchWidth)
+                }
+                if !bManager.libraryViewModel.searchQuery.isEmpty {
+                    // A filter set from outside this screen, such as a shortcut.
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { bManager.libraryViewModel.searchQuery = "" } label: {
+                            Label(localized("Clear Filter", "ביטול הסינון"), systemImage: "xmark.circle")
                         }
                     }
                 }
-                .toolbarGeneral(showSettings: $showSettings)
-                .background(Color.appBackground.ignoresSafeArea())
+                if libraryShowsList {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { libraryShowsList = false } label: {
+                            Label(localized("Show Shelves", "תצוגת מדפים"), systemImage: "books.vertical")
+                        }
+                        .accessibilityIdentifier("library-layout-toggle")
+                    }
+                }
+                if !showsList {
+                    // The list brings its own toolbar commands.
+                    ToolbarItem(placement: .topBarTrailing) {
+                        LibraryShelvesOptionsMenu(viewModel: bManager.libraryViewModel) { libraryShowsList = true }
+                    }
+                }
+                if let activeTab = bManager.activeTab {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { isReadingBook = true } label: {
+                            Label(activeTab.book.book, systemImage: "book.pages")
+                                .lineLimit(1)
+                        }
+                        .accessibilityIdentifier("library-resume-reader")
+                    }
+                }
+            }
+            .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
+            .background(Color.appBackground.ignoresSafeArea())
+            // A real push, so opening and closing a book use the system zoom.
+            .navigationDestination(isPresented: Binding(
+                get: { readerIsActive },
+                set: { if !$0 { isReadingBook = false } }
+            )) {
+                fullScreenReaderContent
+                    .toolbarVisibility(.hidden, for: .navigationBar)
+                    .background { MaayanotReaderBackSwipeGuard() }
+                    .modifier(MaayanotReaderZoom(source: readerZoomSource, namespace: readerZoom))
+            }
         }
-        .searchable(
-            text: Bindable(bManager.libraryViewModel).searchQuery,
-            placement: .toolbar,
-            prompt: String(localized: "Search Library")
-        )
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
@@ -396,15 +482,29 @@ struct iPadLayout: View {
             columnVisibility: $tocColumnVisibility,
             preferredCompactColumn: $preferredLibraryCompactColumn
         ) {
-            activeReaderTableOfContents
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("toc-column")
-                .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+            // Two equal native pages: the original catalogue and the open
+            // book's table of contents. Both stay mounted while paging.
+            ReaderSidebarPager(coordinator: sidebar) { isActive in
+                iOSLibraryView()
+                    .environment(\.readerSidebarCatalogToolbarHidden, !isActive)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("reader-library-column")
+            } contents: { _ in
+                activeReaderTableOfContents
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("toc-column")
+                    .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+            }
+            .environment(\.readerSidebarUsesSharedSearch, true)
+            .navigationSplitViewColumnWidth(min: 280, ideal: 320, max: 380)
         } detail: {
             iOSReaderTabView(
                 columnVisibility: $tocColumnVisibility,
                 preferredCompactColumn: $preferredLibraryCompactColumn
             )
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { readerColumnWidth = $0 }
+            .environment(\.readerBottomBarInset, readerBottomBarInset)
+            .environment(\.readerHasRoomForStudyButtons, readerColumnWidth >= 600)
             .background(readerDetailBackground.ignoresSafeArea())
             .toolbarBackground(.hidden, for: .navigationBar)
             .toolbarBackground(.hidden, for: .bottomBar)
@@ -419,6 +519,9 @@ struct iPadLayout: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
+        // Pushed inside the library's stack, the split must still own the whole
+        // window, so both columns reach behind the status bar as in the original.
+        .ignoresSafeArea()
         .background(readerDetailBackground.ignoresSafeArea())
         .environment(\.chavrusaReaderSidebar, sidebar)
         .environment(\.chavrusaReaderNavigationChromeVisible, sidebar.navigationChrome.isVisible)
@@ -478,7 +581,7 @@ struct iPadLayout: View {
                 bookTitle: tab.book.book,
                 onClose: closeTableOfContents,
                 onRetry: { tab.viewModel.loadTOC(book: tab.book) },
-                embedsNavigationStack: true,
+                embedsNavigationStack: false,
                 onSelect: { id in
                     tab.viewModel.didSelectTOCNode(id: id)
                     if horizontalSizeClass == .compact { closeTableOfContents() }
@@ -490,16 +593,11 @@ struct iPadLayout: View {
                 }
             }
         } else {
-            NavigationStack {
-                ContentUnavailableView(
-                    String(localized: "No Table of Contents"),
-                    systemImage: "list.bullet.rectangle",
-                    description: Text("Select a book to read")
-                )
-                .navigationTitle(String(localized: "Table of Contents"))
-                .navigationBarTitleDisplayMode(.inline)
-            }
-            .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
+            ContentUnavailableView(
+                String(localized: "No Table of Contents"),
+                systemImage: "list.bullet.rectangle",
+                description: Text("Select a book to read")
+            )
             .background(Color.appBackground.ignoresSafeArea())
         }
     }
@@ -534,7 +632,7 @@ struct iPadLayout: View {
             SearchModeView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
-                .toolbarGeneral(showSettings: $showSettings)
+                .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
                 .background(Color.appBackground.ignoresSafeArea())
         }
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -604,6 +702,7 @@ struct iPadLayout: View {
                         .help(String(localized: "Add Favorite"))
                     }
                 }
+                .toolbarGeneral(showSettings: $showSettings)
                 .background(Color.appBackground.ignoresSafeArea())
         }
         .searchable(

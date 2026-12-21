@@ -15,7 +15,16 @@ extension ReaderViewModel {
             readerState.selectedRange = range
         }
         annotationEvent = nil
+        targetAnnotation = nil
         searchEvent = nil
+    }
+
+    /// A chosen heading is shown from its beginning, also when it is the
+    /// section already open.
+    private func showFromTop(_ locator: TextLocator) {
+        if ReaderDestinationResolver.resolve(locator: locator).focusLocator == nil {
+            setPendingReaderScrollTarget(.top, for: locator)
+        }
     }
 
     func didSelectTOCNode(id: Int) {
@@ -23,6 +32,7 @@ extension ReaderViewModel {
         targetAnnotation = nil
         annotationEvent = nil
         if let node = tocViewModel.findNodeById(id), let locator = node.backendLocator {
+            showFromTop(locator)
             loadBackendContent(locator)
             return
         }
@@ -34,6 +44,7 @@ extension ReaderViewModel {
         targetAnnotation = nil
         annotationEvent = nil
         if let locator = node.backendLocator {
+            showFromTop(locator)
             loadBackendContent(locator)
             return
         }

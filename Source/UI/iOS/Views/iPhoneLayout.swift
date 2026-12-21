@@ -11,8 +11,8 @@ import SwiftUI
 
 struct iPhoneLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @Binding var selectedTab: iOSTab
-    @Binding var showSettings: Bool
+    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
+    @MaktabahNativeRecordedBinding var showSettings: Bool
     @State private var showingAddFavorites = false
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var backendCoordinator = BackendCoordinator.shared
@@ -204,14 +204,17 @@ struct HomeToolbarItems: ToolbarContent {
     @Binding var showingAddFavorites: Bool
 
     var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            MaayanotHanlinToolbarButton()
+        }
         ToolbarItem(placement: .topBarLeading) {
             Button {
                 showSettings = true
             } label: {
                 Image(systemName: "gear")
             }
-            .accessibilityLabel(String(localized: "Settings"))
-            .help(String(localized: "Settings"))
+            .accessibilityLabel(MaayanotName.settings.text)
+            .help(MaayanotName.settings.text)
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: { showingAddFavorites = true }) {

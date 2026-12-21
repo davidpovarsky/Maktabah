@@ -37,7 +37,7 @@ struct iOSReaderTabView: View {
                 )
                 .id(activeTab.id)
                 .toolbar {
-                    if usesToolbarDocumentTabs, MaktabahApp.isIpad || bManager.openTabs.count > 1 {
+                    if usesToolbarDocumentTabs, bManager.openTabs.count > 1 {
                         if isRegularLayout || MaktabahApp.isIpad {
                             ToolbarItem(placement: .principal) {
                                 ReaderTabsView()

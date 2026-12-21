@@ -11,6 +11,8 @@ struct iOSBookSearchView: View {
     let book: BooksData
     let onSelect: (SearchResultItem, String) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @Environment(iOSNavigationManager.self) private var navigationManager
 
     @Bindable var viewModel: SearchViewModel
     var ftsManager = FtsMigrationManager.shared
@@ -19,6 +21,28 @@ struct iOSBookSearchView: View {
 
     private var usesNativeFTS: Bool {
         BackendCoordinator.shared.usesNativeMaktabahDataPath
+    }
+
+    private func submit() {
+        // Return during a search starts the new one instead of pausing the old.
+        if viewModel.isSearching { viewModel.stopSearch() }
+        Task { await viewModel.startSearch() }
+    }
+
+    private func repeatSearch() {
+        guard !viewModel.activeQuery.isEmpty,
+              !viewModel.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        submit()
+    }
+
+    /// The same words and mode, in every book, in the regular Search tab.
+    private func searchEverywhere() {
+        let query = viewModel.query
+        viewModel.stopSearch()
+        dismiss()
+        navigationManager.unifiedSearchSession.adopt(
+            query: query, mode: viewModel.searchMode, distance: viewModel.nearDistance)
+        navigationManager.switchToMode(.search)
     }
 
     var body: some View {
@@ -39,6 +63,7 @@ struct iOSBookSearchView: View {
             } onDelete: { item in
                 viewModel.removeResults(withIds: [item.id])
             }
+            .overlay { outcome }
             .navigationTitle(book.book)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -46,7 +71,8 @@ struct iOSBookSearchView: View {
                     viewModel: viewModel,
                     onLeadingAction: { dismiss() },
                     conditionalLeadingButton: false,
-                    onSaveResults: { showingSaveResults = true }
+                    onSaveResults: { showingSaveResults = true },
+                    onSearchEverywhere: searchEverywhere
                 )
             }
             .onAppear {
@@ -57,8 +83,16 @@ struct iOSBookSearchView: View {
                     showFtsMigrationOverlay = false
                 }
             }
-            .safeAreaInset(edge: .top) {
-                ftsMigrationBanner()
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    BookSearchField(text: $viewModel.query,
+                                    prompt: viewModel.searchMode.bookSearchName.text,
+                                    onSubmit: submit)
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
+                    ftsMigrationBanner()
+                }
+                .background(Color.appBackground)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 0) {
@@ -73,18 +107,15 @@ struct iOSBookSearchView: View {
                     // An inset also reserves space in the original result list.
                     SearchHistoryOverlay(
                         viewModel: viewModel,
-                        showsGlobalHistory: false,
+                        showsGlobalHistory: viewModel.results.isEmpty && !viewModel.isSearching,
                         isVisible: .constant(true)
                     )
                 }
             }
-            .searchable(
-                text: $viewModel.query,
-                placement: .toolbar,
-                prompt: "Search"
-            )
-            .onSubmit(of: .search) {
-                Task { await viewModel.startSearch() }
+            // The mode is part of the search: a new one applies to what is on screen.
+            .onChange(of: viewModel.searchMode) { _, _ in repeatSearch() }
+            .onChange(of: viewModel.nearDistance) { _, _ in
+                if viewModel.searchMode == .near { repeatSearch() }
             }
         }
         .overlay {
@@ -113,6 +144,21 @@ struct iOSBookSearchView: View {
                 searchMode: viewModel.activeSearchMode,
                 searchViewModel: viewModel
             )
+        }
+    }
+
+    /// An empty list says why it is empty.
+    @ViewBuilder
+    private var outcome: some View {
+        if viewModel.results.isEmpty, !viewModel.isSearching, !viewModel.activeQuery.isEmpty {
+            let text = StudyWorkspaceText(locale: locale)
+            if case .error(let message) = viewModel.state {
+                ContentUnavailableView(text("Search Failed", "החיפוש נכשל"),
+                                       systemImage: "exclamationmark.triangle", description: Text(message))
+            } else {
+                ContentUnavailableView(text("No Results", "לא נמצאו תוצאות"),
+                                       systemImage: "magnifyingglass", description: Text(viewModel.activeQuery))
+            }
         }
     }
 

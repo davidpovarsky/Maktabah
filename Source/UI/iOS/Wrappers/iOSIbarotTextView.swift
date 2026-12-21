@@ -55,6 +55,11 @@ class iOSCustomIbarotTextView: UITextView {
         // or enable it if this textView takes the whole screen.
         isScrollEnabled = true
         contentInsetAdjustmentBehavior = .always
+        // Text fades out under the bars instead of ending at a drawn line.
+        if #available(iOS 26.0, *) {
+            topEdgeEffect.style = .soft
+            bottomEdgeEffect.style = .soft
+        }
         textContainerInset = UIEdgeInsets(
             top: 10, left: 10, bottom: 10, right: 10
         )
@@ -70,6 +75,7 @@ class iOSCustomIbarotTextView: UITextView {
         if pendingRestoreOffset != nil {
             applyPendingScrollRestore()
         }
+        placePageStart()
     }
 
     private func captureViewportAnchor() -> ViewportAnchor? {
@@ -125,6 +131,7 @@ class iOSCustomIbarotTextView: UITextView {
     private func restorePendingViewportAnchor() {
         guard let anchor = pendingViewportAnchor, textStorage.length > 0 else { return }
         pendingViewportAnchor = nil
+        guard !holdsPageStart else { return }
         if let textLayoutManager {
             let displayedRange = currentRenderResult?.displayedRange(
                 forSourceRange: NSRange(location: anchor.sourceCharacterIndex, length: 1)
@@ -230,8 +237,33 @@ class iOSCustomIbarotTextView: UITextView {
 
     var pendingRestoreOffset: CGFloat?
     var isRestoringScroll: Bool = false
+    /// A page opened at its start stays there while the opening animation is
+    /// still changing its width and bars, until the reader or the app scrolls.
+    private var holdsPageStart = false
+    private var isPlacingPageStart = false
 
+    private func placePageStart() {
+        guard holdsPageStart, bounds.height > 0 else { return }
+        guard !isTracking, !isDragging, !isDecelerating else { holdsPageStart = false; return }
+        let top = -max(adjustedContentInset.top, safeAreaInsets.top)
+        guard abs(contentOffset.y - top) > 0.5 else { return }
+        isPlacingPageStart = true
+        isRestoringScroll = true
+        setContentOffset(CGPoint(x: 0, y: top), animated: false)
+        isRestoringScroll = false
+        isPlacingPageStart = false
+    }
 
+    override func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
+        // Any other deliberate move, such as to a verse, ends the hold.
+        if !isPlacingPageStart { holdsPageStart = false }
+        super.setContentOffset(contentOffset, animated: animated)
+    }
+
+    override func adjustedContentInsetDidChange() {
+        super.adjustedContentInsetDidChange()
+        placePageStart()
+    }
 
     @MainActor
     func applyPendingScrollRestore() {
@@ -243,6 +275,7 @@ class iOSCustomIbarotTextView: UITextView {
         if targetDocY <= 0 {
             let topOffset = CGPoint(x: 0, y: -effectiveTopInset)
             setContentOffset(topOffset, animated: false)
+            holdsPageStart = true
             isRestoringScroll = false
             return
         }
@@ -273,39 +306,53 @@ class iOSCustomIbarotTextView: UITextView {
     }
 
     /// Focus original displayed text using TextKit 2's measured geometry.
-    /// UITextView's range API can leave a laid-out TextKit 2 target offscreen.
+    /// UITextView's range API can leave a laid-out TextKit 2 target offscreen,
+    /// and stops at the first pixel that is visible, which is under a bar.
     @MainActor
     func scrollReaderRangeToVisible(_ range: NSRange) {
         guard range.location >= 0, range.length >= 0,
               range.location <= textStorage.length,
               range.length <= textStorage.length - range.location else { return }
-        guard let textLayoutManager else {
+        let insets = adjustedContentInset
+        let freeHeight = bounds.height - insets.top - insets.bottom
+        guard textLayoutManager != nil, freeHeight > 0, let target = firstLineRect(of: range) else {
             scrollRangeToVisible(range)
             return
         }
-        textLayoutManager.ensureLayout(for: range)
-        guard let start = position(from: beginningOfDocument, offset: range.location) else {
-            scrollRangeToVisible(range)
-            return
+        // A tapped verse that is already in view must not jump.
+        let freeTop = contentOffset.y + insets.top
+        if target.minY >= freeTop, target.maxY <= freeTop + freeHeight - 12 { return }
+        // Far text has only an estimated position until the page around it is
+        // laid out, so the place is measured again after the first move.
+        for _ in 0..<2 {
+            guard let line = firstLineRect(of: range) else { return }
+            let contentHeight = max(contentSize.height, line.maxY + textContainerInset.bottom)
+            let lowest = max(-insets.top, contentHeight - bounds.height + insets.bottom)
+            let y = min(max(line.minY - insets.top - freeHeight / 3, -insets.top), lowest)
+            guard abs(contentOffset.y - y) > 1 else { return }
+            setContentOffset(CGPoint(x: contentOffset.x, y: y), animated: false)
+            textLayoutManager?.textViewportLayoutController.layoutViewport()
         }
-        let targetRect: CGRect
+    }
+
+    /// The first line of displayed text, in the scroll view's own coordinates.
+    private func firstLineRect(of range: NSRange) -> CGRect? {
+        textLayoutManager?.ensureLayout(for: range)
+        guard let start = position(from: beginningOfDocument, offset: range.location) else { return nil }
+        let measured: CGRect
         if range.length == 0 {
-            targetRect = caretRect(for: start)
+            measured = caretRect(for: start)
         } else if let end = position(from: start, offset: range.length),
                   let selection = textRange(from: start, to: end) {
-            targetRect = firstRect(for: selection)
+            measured = firstRect(for: selection)
         } else {
-            scrollRangeToVisible(range)
-            return
+            return nil
         }
-        guard !targetRect.isNull, !targetRect.isInfinite,
-              targetRect.origin.x.isFinite, targetRect.origin.y.isFinite,
-              targetRect.width.isFinite, targetRect.height.isFinite,
-              targetRect.width >= 0, targetRect.height > 0 else {
-            scrollRangeToVisible(range)
-            return
-        }
-        scrollRectToVisible(targetRect, animated: false)
+        guard !measured.isNull, !measured.isInfinite,
+              measured.origin.x.isFinite, measured.origin.y.isFinite,
+              measured.width.isFinite, measured.height.isFinite,
+              measured.width >= 0, measured.height > 0 else { return nil }
+        return convert(measured, from: textInputView)
     }
 
     @MainActor
@@ -464,9 +511,7 @@ class iOSCustomIbarotTextView: UITextView {
     }
 
     func displayedRange(for annotation: Annotation) -> NSRange {
-        let state = TextViewState.shared
-        let range = state.showHarakat ? annotation.rangeDiacritics : annotation.range
-        return displayedRange(forStoredRange: range)
+        displayedRange(forStoredRange: annotation.rangeDiacritics)
     }
 
     private func displayedRange(forStoredRange range: NSRange) -> NSRange {
@@ -478,6 +523,33 @@ class iOSCustomIbarotTextView: UITextView {
 final class IbarotContainerView: UIView {
     weak var scrollView: UIScrollView?
     private weak var registeredHost: UIViewController?
+
+    /// Adds only what UIKit's own safe area is missing.
+    var barInsets = EdgeInsets() {
+        didSet { if barInsets != oldValue { applyBarInsets() } }
+    }
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        applyBarInsets()
+    }
+
+    /// The pull indicators stand clear of the same bars as the text.
+    fileprivate var topIndicatorOffset: NSLayoutConstraint?
+    fileprivate var bottomIndicatorOffset: NSLayoutConstraint?
+
+    private func applyBarInsets() {
+        topIndicatorOffset?.constant = max(barInsets.top, safeAreaInsets.top) + 8
+        bottomIndicatorOffset?.constant = -max(barInsets.bottom, safeAreaInsets.bottom) - 8
+        guard let scrollView else { return }
+        let top = max(0, barInsets.top - safeAreaInsets.top)
+        let bottom = max(0, barInsets.bottom - safeAreaInsets.bottom)
+        guard abs(scrollView.contentInset.top - top) > 0.5 || abs(scrollView.contentInset.bottom - bottom) > 0.5 else { return }
+        scrollView.contentInset.top = top
+        scrollView.contentInset.bottom = bottom
+        scrollView.verticalScrollIndicatorInsets.top = top
+        scrollView.verticalScrollIndicatorInsets.bottom = bottom
+    }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
@@ -711,6 +783,22 @@ private struct ReaderFocusScrollState {
     }
 }
 
+/// The same indicator for readers that scroll in SwiftUI.
+struct PullNavigationIndicator: UIViewRepresentable {
+    let direction: PullDirection
+    let progress: CGFloat
+
+    func makeUIView(context: Context) -> PullNavigationIndicatorView {
+        let view = PullNavigationIndicatorView(direction: direction)
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: PullNavigationIndicatorView, context: Context) {
+        if progress > 0 { view.updateProgress(progress) } else { view.reset() }
+    }
+}
+
 /// SwiftUI Wrapper for iOSCustomIbarotTextView
 struct iOSIbarotTextView: UIViewRepresentable {
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
@@ -737,6 +825,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
     var onNavigateNext: (() -> Void)?
     var onNavigatePrev: (() -> Void)?
 
+    /// Bars covering the page, as SwiftUI lays them out.
+    var barInsets = EdgeInsets()
+
     var state = TextViewState.shared
 
     func makeCoordinator() -> Coordinator {
@@ -757,6 +848,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
             coordinator?.retireAnnotationMenu()
         }
         textView.alwaysBounceVertical = true
+        // Draws the enhanced underline, as in the original.
+        textView.textLayoutManager?.delegate = textView
         container.scrollView = textView
         let tapRecognizer = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTextTap(_:)))
         tapRecognizer.cancelsTouchesInView = false
@@ -792,13 +885,19 @@ struct iOSIbarotTextView: UIViewRepresentable {
             textView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
 
             topIndicator.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-            topIndicator.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor, constant: 8),
             topIndicator.heightAnchor.constraint(equalToConstant: 44),
 
             bottomIndicator.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-            bottomIndicator.bottomAnchor.constraint(equalTo: container.safeAreaLayoutGuide.bottomAnchor, constant: -8),
             bottomIndicator.heightAnchor.constraint(equalToConstant: 44),
         ])
+
+        // Not the safe area guide: a full-screen reader has none, and the
+        // indicators would hide behind the toolbars.
+        let topOffset = topIndicator.topAnchor.constraint(equalTo: container.topAnchor, constant: 8)
+        let bottomOffset = bottomIndicator.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8)
+        NSLayoutConstraint.activate([topOffset, bottomOffset])
+        container.topIndicatorOffset = topOffset
+        container.bottomIndicatorOffset = bottomOffset
 
         context.coordinator.topIndicator = topIndicator
         context.coordinator.bottomIndicator = bottomIndicator
@@ -823,6 +922,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
 
         context.coordinator.parent = self
+        (uiView as? IbarotContainerView)?.barInsets = barInsets
         updateTextAlignmentAndSemantics(for: textView)
         setupViewModelClosure(for: textView, context: context)
 
@@ -1022,6 +1122,25 @@ struct iOSIbarotTextView: UIViewRepresentable {
         let searchRanges: [NSRange]
     }
 
+    /// Bold where the source has it, such as the words a commentary quotes.
+    private func applySourceEmphasis(to attributed: NSMutableAttributedString, renderResult: ArabicRenderResult) {
+        guard let model = viewModel.backendRenderModel, model.mode != .translation,
+              SourceTextIdentity.sameBytes(model.text, text) else { return }
+        for rendered in model.renderedSegments {
+            // "Rashi on Berakhot": a work about another work.
+            let isCommentary = rendered.locator.workKey.contains(" on ")
+            let raw = rendered.segment.sourceText
+            for bold in isCommentary ? raw.readerCommentaryEmphasis : raw.readerBoldRanges {
+                let range = renderResult.displayedRange(forSourceRange:
+                    NSRange(location: rendered.visualRange.location + bold.location, length: bold.length))
+                guard range.location != NSNotFound, range.location >= 0, range.length > 0,
+                      NSMaxRange(range) <= attributed.length,
+                      let font = attributed.attribute(.font, at: range.location, effectiveRange: nil) as? UIFont else { continue }
+                attributed.addAttribute(.font, value: HebrewFont.font(named: state.fontName, size: font.pointSize, weight: 700), range: range)
+            }
+        }
+    }
+
     private func renderAttributedContent(
         textView: iOSCustomIbarotTextView,
         context: Context,
@@ -1042,6 +1161,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         context.coordinator.currentRenderResult = renderResult
 
         let attributedString = NSMutableAttributedString(attributedString: renderResult.attributedString)
+        applySourceEmphasis(to: attributedString, renderResult: renderResult)
         renderer.applyAnnotations(
             annotations,
             to: attributedString,
@@ -1440,6 +1560,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
             }
 
             switch transition.direction {
+            case _ where !scrollView.isTracking:
+                break // released: let the fade finish
             case .prev:
                 topIndicator?.updateProgress(transition.progress)
                 bottomIndicator?.reset()
@@ -1586,7 +1708,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
 
             var actions = suggestedActions
             let miniAppsAction = UIAction(
-                title: String(localized: "Mini Apps"),
+                title: MaayanotName.addOns.text,
                 image: UIImage(systemName: "square.grid.2x2"),
                 identifier: UIAction.Identifier("otzaria-reader-miniapps")
             ) { [weak self, weak textView] _ in

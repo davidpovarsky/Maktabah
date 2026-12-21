@@ -97,7 +97,7 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
         }
     }
 
-    private func scheduleReloadBooksData() {
+    func scheduleReloadBooksData() {
         reloadDebounceTask?.cancel()
         reloadDebounceTask = Task { @MainActor [weak self] in
             try? await Task.sleep(for: .milliseconds(150))
@@ -140,6 +140,12 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
             self?.handleBookLifecycleEvent(event)
         }
 
+        // Until the catalogue is in memory the books are listed by their stored titles.
+        addObserver(forName: .libraryCatalogDidLoad, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.scheduleReloadBooksData()
+            }
+        }
         addObserver(forName: .activeLibraryBackendDidChange, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.loadBooksData()

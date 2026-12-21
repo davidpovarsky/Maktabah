@@ -199,7 +199,15 @@ extension UnicodeScalar {
             (0x06D6 ... 0x06DC).contains(value) ||
             (0x06DF ... 0x06E4).contains(value) ||
             (0x06E7 ... 0x06E8).contains(value) ||
-            (0x06EA ... 0x06ED).contains(value)
+            (0x06EA ... 0x06ED).contains(value) ||
+            isHebrewPoint
+    }
+
+    /// Hebrew vowels and cantillation; the maqaf, paseq and sof pasuq between
+    /// them are punctuation and stay.
+    var isHebrewPoint: Bool {
+        (0x0591 ... 0x05BD).contains(value) || value == 0x05BF ||
+            value == 0x05C1 || value == 0x05C2 || value == 0x05C4 || value == 0x05C5 || value == 0x05C7
     }
 
 }

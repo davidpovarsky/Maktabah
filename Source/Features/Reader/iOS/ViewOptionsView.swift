@@ -15,7 +15,7 @@ struct ViewOptionsView: View {
     @State private var fontToDelete: String = ""
 
     var fontOptions: [String] {
-        ArabicFont.allCases.map(\.rawValue) + userFontManager.userFontNames
+        HebrewFont.allCases.map(\.rawValue) + ArabicFont.allCases.map(\.rawValue) + userFontManager.userFontNames
     }
     let lineHeights = [1.0, 1.1, 1.2, 1.3, 1.4, 1.5]
 
@@ -92,7 +92,7 @@ struct ViewOptionsView: View {
                 ThemeSection("Typography") {
                     Picker("Font", selection: fontNameBinding) {
                         ForEach(fontOptions, id: \.self) { font in
-                            Text(font).tag(font)
+                            Text(HebrewFont.title(for: font, hebrew: LibraryPresentationPolicy.prefersHebrew())).tag(font)
                         }
                     }
 
@@ -129,7 +129,7 @@ struct ViewOptionsView: View {
                             Button(role: .destructive, action: {
                                 let previousFontName = state.fontName
                                 if previousFontName == fontToDelete {
-                                    state.setFont(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue)
+                                    state.setFont(HebrewFont.source.rawValue)
                                 }
                                 switch userFontManager.deleteFont(named: fontToDelete) {
                                 case .success:

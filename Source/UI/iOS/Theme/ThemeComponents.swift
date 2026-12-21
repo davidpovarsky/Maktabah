@@ -111,6 +111,14 @@ extension ThemeSection where Footer == EmptyView {
     }
 }
 
+extension ThemeSection where Header == EmptyView {
+    init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
+        self.header = EmptyView()
+        self.footer = footer()
+        self.content = content()
+    }
+}
+
 extension ThemeSection where Header == Text, Footer == EmptyView {
     /// Inisialisasi menggunakan Localized String sebagai header (contoh: ThemeSection("Judul") { ... })
     init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
@@ -120,6 +128,8 @@ extension ThemeSection where Header == Text, Footer == EmptyView {
     }
 
     /// Inisialisasi menggunakan String biasa sebagai header
+    /// Disfavoured like SwiftUI's own, or a literal title is never translated.
+    @_disfavoredOverload
     init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
         self.header = Text(title)
         self.footer = EmptyView()

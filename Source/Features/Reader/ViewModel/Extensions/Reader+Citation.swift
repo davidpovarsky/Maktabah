@@ -20,6 +20,7 @@ extension ReaderViewModel {
     }
 
     func getCopyBookAndPage() -> String {
+        if let sectionReference { return sectionReference }
         let bookName = currentBook?.book ?? ""
         let pageInfo = getCopyPageInfo()
         var parts: [String] = []
@@ -43,6 +44,13 @@ extension ReaderViewModel {
         return result.isEmpty ? "" : result
     }
 
+    /// "בראשית א׳" for a source that has references instead of printed pages.
+    private var sectionReference: String? {
+        guard currentBook?.backendLocator != nil, let section = backendSection else { return nil }
+        let names = LibraryPresentationPolicy.prefersHebrew() ? [section.heRef, section.displayRef] : [section.displayRef, section.heRef]
+        return names.compactMap { $0 }.first { !$0.isEmpty }
+    }
+
     func getCopyPageInfo() -> String {
         var pageParts: [String] = []
         if let page = currentPage {
@@ -55,6 +63,10 @@ extension ReaderViewModel {
     }
 
     func getCopyCitation() -> String {
+        if let sectionReference {
+            let book = currentBook?.book ?? ""
+            return "— " + (sectionReference.hasPrefix(book) || book.isEmpty ? sectionReference : "\(book), \(sectionReference)")
+        }
         let bookName = currentBook?.book ?? ""
         let pageInfo = getCopyPageInfo()
 

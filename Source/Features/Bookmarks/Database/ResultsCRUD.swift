@@ -202,16 +202,18 @@ extension ResultsHandler {
             let bookTitle = booksById[res.bkId] ?? ""
             let contentsId = res.contentId.components(separatedBy: ",")
             for cid in contentsId {
-                guard let idInt = Int(cid) else { continue }
+                let passage = SavedSearchPassage(token: cid)
+                guard let idInt = passage == nil ? Int(cid) : 0 else { continue }
 
                 let item = SavedResultsItem(
                     archive: String(res.archive),
                     tableName: String(res.bkId),
                     query: res.query,
                     bookId: idInt,
-                    bookTitle: bookTitle,
+                    bookTitle: passage?.title ?? bookTitle,
                     searchMode: res.searchMode,
-                    nearDistance: res.nearDistance
+                    nearDistance: res.nearDistance,
+                    passage: passage
                 )
 
                 if groupedResults[res.name] == nil {

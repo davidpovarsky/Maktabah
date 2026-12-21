@@ -30,7 +30,7 @@ struct iOSBookAnnotationsView: View {
             }
             .environment(\.layoutDirection, .rightToLeft)
             .searchable(text: $viewModel.searchText, prompt: String(localized: .Annotation.searchAnnotations))
-            .navigationTitle("Annotations")
+            .navigationTitle(MaayanotName.annotations.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -109,8 +109,8 @@ struct iOSBookAnnotationsView: View {
 
                         Spacer()
 
-                        if let pgArb = ann.pageArb {
-                            Text(verbatim: "ج \(ann.partArb ?? "") ∙ ص \(pgArb)")
+                        if let place = viewModel.passages[ann.stableId] ?? ann.pageText {
+                            Text(verbatim: place)
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                         }

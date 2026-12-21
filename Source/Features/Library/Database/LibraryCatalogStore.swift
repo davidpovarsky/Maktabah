@@ -37,6 +37,8 @@ final class LibraryCatalogStore: Sendable {
         var loadingBackendID: BackendID?
         var loadingBackendGeneration: UInt64?
         var loadGeneration: UInt64 = 0
+        /// The newest load ended with an error, rather than being replaced.
+        var loadFailed = false
     }
 
     private let state = Mutex(LibraryState())
@@ -63,6 +65,10 @@ final class LibraryCatalogStore: Sendable {
 
     var isDataLoaded: Bool {
         state.withLock { $0.isDataLoaded }
+    }
+
+    var didLoadFail: Bool {
+        state.withLock { $0.loadFailed }
     }
 
     var loadedBackendID: BackendID? {
@@ -118,6 +124,7 @@ final class LibraryCatalogStore: Sendable {
             }
             s.loadingTask?.cancel()
             s.loadGeneration &+= 1
+            s.loadFailed = false
             let loadGeneration = s.loadGeneration
             let newTask = Task { [self] in
                 do {
@@ -137,6 +144,7 @@ final class LibraryCatalogStore: Sendable {
                                 s.loadedBackendID = requestedBackend
                                 s.loadedBackendGeneration = requestedBackendGeneration
                             }
+                            NotificationCenter.default.post(name: .libraryCatalogDidLoad, object: nil)
                         }
                         state.withLock { s in
                             if s.loadGeneration == loadGeneration {
@@ -170,6 +178,7 @@ final class LibraryCatalogStore: Sendable {
                     Logger.library.error("Error loading library: \(error.localizedDescription, privacy: .public)")
                     state.withLock { s in
                         if s.loadGeneration == loadGeneration {
+                            s.loadFailed = !(error is CancellationError)
                             s.loadingTask = nil
                             s.loadingBackendID = nil
                             s.loadingBackendGeneration = nil
@@ -271,6 +280,10 @@ final class LibraryCatalogStore: Sendable {
             }
         } catch {
             Logger.library.error("Error loading data: \(error.localizedDescription, privacy: .public)")
+            state.withLock { state in
+                guard state.loadGeneration == loadGeneration else { return }
+                state.loadFailed = !(error is CancellationError)
+            }
         }
     }
 
@@ -323,6 +336,7 @@ final class LibraryCatalogStore: Sendable {
                 localBooksById[book.id] = book
             }
         }
+        OtzariaLibraryDataAdapter.putBaseTextsFirst(in: allCategories)
 
         return localBooksById
     }
@@ -391,6 +405,7 @@ final class LibraryCatalogStore: Sendable {
             state.loadingBackendID = nil
             state.loadingBackendGeneration = nil
             state.loadGeneration &+= 1
+            state.loadFailed = false
             state.isDataLoaded = false
             state.loadedBackendID = nil
             state.loadedBackendGeneration = nil

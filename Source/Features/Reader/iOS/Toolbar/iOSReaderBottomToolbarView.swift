@@ -55,8 +55,10 @@ struct iOSReaderBottomToolbarView: View {
         }) {
             Image(systemName: "quote.closing")
         }
-        .accessibilityLabel(String(localized: "Annotations"))
-        .help(String(localized: "Annotations"))
+        .accessibilityLabel(MaayanotName.annotations.text)
+        .help(MaayanotName.annotations.text)
+
+        MaayanotHanlinToolbarButton()
 
         Button(action: {
             if let onShowTableOfContents {
@@ -70,10 +72,10 @@ struct iOSReaderBottomToolbarView: View {
         .accessibilityLabel(
             tableOfContentsIsPresented
                 ? String(localized: "Close Table of Contents")
-                : String(localized: "Table of Contents")
+                : MaayanotName.tableOfContents.text
         )
         .accessibilityIdentifier("reader-toc-toggle")
-        .help(String(localized: "Table of Contents"))
+        .help(MaayanotName.tableOfContents.text)
         .sheet(isPresented: Binding(
             get: { onShowTableOfContents == nil && showingTOC },
             set: { showingTOC = $0 }

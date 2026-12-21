@@ -190,6 +190,7 @@ extension SearchViewModel {
         }
 
         isSearching = true
+        if case .error = state { state = .loaded }
         backendPaginationErrorMessage = nil
         isPaused = false
         cancelCompletionDismiss()
@@ -386,6 +387,7 @@ extension SearchViewModel {
                 self?.emitRowProgress(tableName: tableName, current: current, total: total)
             },
             completion: { [weak self] items in self?.emitResults(items: items) },
+            onFailure: { [weak self] message in self?.state = .error(message) },
             onComplete: { [weak self] in self?.handleSearchCompletion() }
         )
     }

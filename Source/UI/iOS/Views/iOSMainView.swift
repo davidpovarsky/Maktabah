@@ -27,11 +27,11 @@ enum iOSTab: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .viewer: "Library".localized
-        case .search, .textSearch, .zayitSearch: "Search".localized
-        case .author: "Narrators".localized
-        case .annotations: "Annotations".localized
-        case .history: "History".localized
+        case .viewer: MaayanotName.library.text
+        case .search, .textSearch, .zayitSearch: MaayanotName.search.text
+        case .author: MaayanotName.narrators.text
+        case .annotations: MaayanotName.annotations.text
+        case .history: MaayanotName.history.text
         }
     }
 
@@ -115,9 +115,6 @@ struct iOSMainView: View {
     private var originalSettingsPresentation: Binding<Bool> {
         nativeRootPublications.settingsBinding($showSettings)
     }
-    private var originalColumnVisibility: Binding<NavigationSplitViewVisibility> {
-        nativeRootPublications.columnVisibilityBinding($columnVisibility)
-    }
 
     var body: some View {
         if libraryOnly {
@@ -133,17 +130,17 @@ struct iOSMainView: View {
             if horizontalSizeClass == .regular || (MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled) {
                 iPadLayout(
                     bManager: bManager,
-                    selectedTab: originalSelectedTab,
-                    columnVisibility: originalColumnVisibility,
-                    showSettings: originalSettingsPresentation,
+                    selectedTab: .init($selectedTab, source: nativeRootPublications, recorded: \.recordsSelection),
+                    columnVisibility: .init($columnVisibility, source: nativeRootPublications, recorded: \.recordsColumnVisibility),
+                    showSettings: .init($showSettings, source: nativeRootPublications, recorded: \.recordsSettings),
                     sidebar: sidebar,
                     libraryOnly: libraryOnly
                 )
             } else {
                 iPhoneLayout(
                     bManager: bManager,
-                    selectedTab: originalSelectedTab,
-                    showSettings: originalSettingsPresentation,
+                    selectedTab: .init($selectedTab, source: nativeRootPublications, recorded: \.recordsSelection),
+                    showSettings: .init($showSettings, source: nativeRootPublications, recorded: \.recordsSettings),
                     libraryOnly: libraryOnly
                 )
             }
@@ -171,7 +168,7 @@ struct iOSMainView: View {
                     .modifier(MaktabahNativeRoutingSurface(kind: .settings))
                     .listRowBackground(Color.appCellBackground)
                     .background(Color.appBackground)
-                    .navigationTitle("Settings".localized)
+                    .navigationTitle(MaayanotName.settings.text)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
@@ -234,8 +231,10 @@ struct iOSMainView: View {
             MaktabahSystemMenuSceneRegistration(manager: navigationManager)
                 .frame(width: 0, height: 0)
         )
-        .modifier(MaktabahNativeRoutingHost(manager: navigationManager, selectedTab: originalSelectedTab,
-            columnVisibility: originalColumnVisibility, showSettings: originalSettingsPresentation,
+        .modifier(MaktabahNativeRoutingHost(manager: navigationManager,
+            selectedTab: .init($selectedTab, source: nativeRootPublications, recorded: \.recordsSelection),
+            columnVisibility: .init($columnVisibility, source: nativeRootPublications, recorded: \.recordsColumnVisibility),
+            showSettings: .init($showSettings, source: nativeRootPublications, recorded: \.recordsSettings),
             sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,
             rootPublications: nativeRootPublications))
         .modifier(CompactStudyWorkspaceHostModifier(manager: navigationManager))
@@ -260,21 +259,13 @@ struct iOSMainView: View {
         Task {
             switch deepLink {
             case let .annotation(annId):
-                if let annotation = AnnotationStore.shared.loadAnnotationById(annId),
-                   let book = LibraryCatalogStore.shared.getBook([annotation.bkId]).first
-                {
-                    await MainActor.run {
-                        bManager.openBook(
-                            book,
-                            options: OpenBookOptions(
-                                contentId: Int(annotation.contentId),
-                                annotationEvent: ReaderAnnotationEvent(annotation: annotation)
-                            )
-                        )
-                    }
-                }
+                // The notes list opens a note of any library; so does a link.
+                guard let annotation = AnnotationStore.shared.loadAnnotationById(annId) else { return }
+                await LibraryCatalogStore.shared.loadData()
+                await MainActor.run { AnnotationViewControllerWrapper.Coordinator.open(annotation, using: bManager) }
 
             case let .history(bkId, contentId):
+                await LibraryCatalogStore.shared.loadData()
                 if let book = LibraryCatalogStore.shared.getBook([bkId]).first {
                     await MainActor.run {
                         bManager.openBook(book, options: OpenBookOptions(contentId: contentId))
@@ -302,20 +293,37 @@ extension View {
         }
     }
 
-    func toolbarGeneral(showSettings: Binding<Bool>) -> some View {
-        toolbar {
-            if !MaktabahApp.isIpad {
+    /// `offersSettings` is false in a window that has no settings sheet.
+    func toolbarGeneral(showSettings: Binding<Bool>, offersSettings: Bool = true) -> some View {
+        modifier(GeneralToolbar(showSettings: showSettings, offersSettings: offersSettings))
+    }
+}
+
+private struct GeneralToolbar: ViewModifier {
+    @Binding var showSettings: Bool
+    let offersSettings: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    func body(content: Content) -> some View {
+        content.toolbar {
+            // A wide iPad window opens Settings from the sidebar's footer; a
+            // narrow one has a plain tab bar without that footer.
+            if offersSettings, !MaktabahApp.isIpad || horizontalSizeClass == .compact {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { showSettings.wrappedValue = true } label: {
+                    Button { showSettings = true } label: {
                         Image(systemName: "gear")
                     }
                     .accessibilityIdentifier("main-settings-button")
-                    .accessibilityLabel(String(localized: "Settings"))
-                    .help(String(localized: "Settings"))
+                    .accessibilityLabel(MaayanotName.settings.text)
+                    .help(MaayanotName.settings.text)
                 }
             }
 
             CustomToolbarSpacer(placement: .topBarLeading)
+
+            ToolbarItem(placement: .topBarTrailing) {
+                MaayanotHanlinToolbarButton()
+            }
         }
     }
 }

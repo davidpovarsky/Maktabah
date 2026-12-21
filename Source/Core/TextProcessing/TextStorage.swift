@@ -35,6 +35,7 @@ extension NSMutableAttributedString {
         }
 
         guard !searchTerms.isEmpty else { return [] }
+        let matchedTerms = (highlightTerms ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
 
         let colors: [PlatformColor] = [
             .highlightText,
@@ -49,7 +50,8 @@ extension NSMutableAttributedString {
         let isHebrew = string.containsHebrewCharacters || searchTerms.contains(where: { $0.containsHebrewCharacters })
 
         if isHebrew {
-            ranges = string.findHebrewMatchingRanges(keywords: searchTerms)
+            ranges = string.findHebrewMatchingRanges(
+                keywords: searchTerms.filter { !matchedTerms.contains($0) }, matchedTerms: matchedTerms)
         } else if searchMode == .near, searchTerms.count > 1 {
             let rangesWithIndex = string.findArabicMatchingRangesWithIndex(keywords: searchTerms)
             ranges = string.filterRangesForNearMode(rangesWithIndex: rangesWithIndex, keywordsCount: searchTerms.count, nearDistance: nearDistance)

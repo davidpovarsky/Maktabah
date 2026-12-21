@@ -4,6 +4,7 @@ struct iOSResultWriterView: View {
     let results: [SearchResultItem]
     let query: String
     var searchMode: SearchMode = .phrase
+    var nearDistance: Int? = nil
     var searchViewModel: SearchViewModel
     @Environment(\.dismiss) var dismiss
 
@@ -89,11 +90,16 @@ struct iOSResultWriterView: View {
         guard !trimmedName.isEmpty else { return }
 
         do {
+            guard try !viewModel.hasSavedResult(named: trimmedName, folderId: selectedFolderId) else {
+                alertMessage = NSLocalizedString("errorSavedResultDesc", comment: "")
+                showAlert = true
+                return
+            }
             try viewModel.saveSearchResults(
                 results: results,
                 query: query,
                 searchMode: searchMode.rawValue,
-                nearDistance: searchViewModel.nearDistance,
+                nearDistance: nearDistance ?? searchViewModel.nearDistance,
                 folderId: selectedFolderId,
                 name: trimmedName
             )

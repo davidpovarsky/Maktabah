@@ -40,11 +40,11 @@ struct CoreDownloadProgressView: View {
         )
 
         static let otzaria = Configuration(
-            title: String(localized: "bootstrap.otzaria.title"),
-            confirmationBadge: String(localized: "bootstrap.otzaria.badge"),
+            title: String(format: String(localized: "bootstrap.otzaria.title"), MaayanotName.otzaria.text),
+            confirmationBadge: MaayanotName.otzaria.text,
             confirmationMessage: String(localized: "bootstrap.otzaria.confirmation"),
-            downloadingMessage: String(localized: "bootstrap.otzaria.preparing"),
-            chooseTitle: String(localized: "bootstrap.action.chooseDatabase"),
+            downloadingMessage: String(format: String(localized: "bootstrap.otzaria.preparing"), MaayanotName.otzaria.text),
+            chooseTitle: String(format: String(localized: "bootstrap.action.chooseDatabase"), MaayanotName.otzaria.text),
             cancelTitle: String(localized: "bootstrap.action.continueLibraryOnly"),
             downloadTitle: String(localized: "bootstrap.action.downloadAll"),
             retryTitle: String(localized: "bootstrap.action.retry"),
@@ -98,17 +98,17 @@ struct CoreDownloadProgressView: View {
             if configuration.showsSearchComponents, case .confirmation = state.phase {
                 VStack(spacing: 8) {
                     searchComponent(
-                        String(localized: "bootstrap.component.library.title"),
+                        String(format: String(localized: "bootstrap.component.library.title"), MaayanotName.otzaria.text),
                         detail: String(localized: "bootstrap.component.library.detail"),
                         selected: true
                     )
                     searchComponent(
-                        String(localized: "bootstrap.component.otzariaSearch.title"),
+                        String(format: String(localized: "bootstrap.component.otzariaSearch.title"), MaayanotName.otzaria.text),
                         detail: String(localized: "bootstrap.component.otzariaSearch.detail"),
                         selected: true
                     )
                     searchComponent(
-                        String(localized: "bootstrap.component.zayit.title"),
+                        String(format: String(localized: "bootstrap.component.zayit.title"), MaayanotName.zayit.text),
                         detail: String(localized: "bootstrap.component.zayit.detail"),
                         selected: true
                     )

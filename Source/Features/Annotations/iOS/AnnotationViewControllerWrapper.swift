@@ -96,12 +96,18 @@ struct AnnotationViewControllerWrapper: UIViewControllerRepresentable {
         @MainActor
         func handleSelection(_ node: SwiftUIAnnotationNode) {
             guard node.kind == .annotation, let ann = node.annotation else { return }
+            Self.open(ann, using: navigationManager)
+        }
+
+        /// Opens the annotated passage; also used by the expanded tab sidebar.
+        @MainActor
+        static func open(_ ann: Annotation, using navigationManager: iOSNavigationManager) {
             let locator = ann.backendLocator ?? (ann.bkId < 0 ? LegacyIdentityRegistry.shared.locator(for: ann.bkId) : nil)
             if let locator {
                 if locator.backend != BackendCoordinator.shared.activeBackendID {
                     BackendCoordinator.shared.commit(locator.backend)
                 }
-                if locator.backend == .sefaria {
+                if locator.backend != .otzaria {
                     let bookTitle = ann.resolvedBookTitle
                     let book = BooksData(
                         id: ann.bkId,

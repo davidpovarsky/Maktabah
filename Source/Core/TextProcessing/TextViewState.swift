@@ -101,7 +101,12 @@ class TextViewState: @unchecked Sendable {
     }
 
     var currentFont: PlatformFont {
+        #if os(iOS)
+        // The studied text is a touch heavier than the commentaries around it.
+        HebrewFont.font(named: fontName, size: fontSize, weight: 500)
+        #else
         PlatformFont(name: fontName, size: fontSize) ?? PlatformFont.systemFont(ofSize: fontSize)
+        #endif
     }
 
     var isThinUnderlineFont: Bool {
@@ -146,6 +151,13 @@ class TextViewState: @unchecked Sendable {
     // Default values
     let defaultFontName = "KFGQPC Uthman Taha Naskh" // Font bagus untuk Arab
 
+    /// Vowels and cantillation need more room than unpointed Arabic did.
+    #if os(iOS)
+    static let defaultFontSize: CGFloat = 23
+    #else
+    static let defaultFontSize: CGFloat = 19
+    #endif
+
     // MARK: - Init
     private init() {
         // Load dari UserDefaults
@@ -153,7 +165,7 @@ class TextViewState: @unchecked Sendable {
         self.lineHeight = defaults.lineHeight
 
         let savedSize = defaults.textViewFontSize
-        self.fontSize = savedSize > 0 ? CGFloat(savedSize) : 19.0
+        self.fontSize = savedSize > 0 ? CGFloat(savedSize) : Self.defaultFontSize
 
         self.fontName = defaults.textViewFontName
         self.backgroundColorIndex = defaults.textViewBackgroundColorLight
@@ -167,7 +179,7 @@ class TextViewState: @unchecked Sendable {
     /// app's presentation snapshot. Existing observers see only actual changes.
     func reloadStoredPreferences() {
         let savedSize = defaults.textViewFontSize
-        let size = savedSize > 0 ? CGFloat(savedSize) : 19.0
+        let size = savedSize > 0 ? CGFloat(savedSize) : Self.defaultFontSize
         if showHarakat != defaults.textViewShowHarakat { showHarakat = defaults.textViewShowHarakat }
         if lineHeight != defaults.lineHeight { lineHeight = defaults.lineHeight }
         if fontSize != size { fontSize = size }

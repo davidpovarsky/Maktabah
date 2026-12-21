@@ -206,6 +206,9 @@ struct SearchResultsListView: View {
                         .foregroundStyle(.secondary)
                         .padding(.top, 4)
                 }
+                // A plain button reacts only to drawn content: without this, taps on
+                // the empty part of a short result (its centre too) do nothing.
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(String(localized: "Preview full search result"))
@@ -220,7 +223,7 @@ struct SearchResultsListView: View {
             }
 
             if isExpanded {
-                SearchResultContextPreview(item: resolvedForCopy(item, keywords: keywords)) {
+                SearchResultContextPreview(item: resolvedForCopy(item, keywords: keywords), keywords: keywords) {
                     onSelect(item)
                 }
                 .id(item.stableID)
@@ -535,6 +538,8 @@ struct SearchResultRow: View {
 #if !MAKTABAH_EXTENSION
 struct SearchResultContextPreview: View {
     let item: SearchResultItem
+    /// Marked when the engine itself did not say which words it found.
+    var keywords: [String] = []
     var onOpen: (() -> Void)? = nil
     @State private var fullSegments: [SearchPreviewSegment] = []
     @State private var previewError: String?
@@ -552,75 +557,73 @@ struct SearchResultContextPreview: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
-                if !fullSegments.isEmpty {
-                    LazyVStack(alignment: .leading, spacing: 14) {
-                        ForEach(fullSegments) { segment in
-                            let hasTranslation = segment.translation?.isEmpty == false
-                            let showPrimary = readerMode == .source || readerMode == .both
-                                || (readerMode == .translation && !hasTranslation)
-                            let showTranslation = hasTranslation
-                                && (readerMode == .translation || readerMode == .both
-                                    || (readerMode == .source && segment.primary.isEmpty))
+        VStack(alignment: .leading, spacing: 8) {
+            if !fullSegments.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(fullSegments) { segment in
+                        let showPrimary = readerMode == .source || readerMode == .both
+                            || segment.translation == nil || segment.primary?.hasMarks == true
+                        let showTranslation = readerMode == .translation || readerMode == .both
+                            || segment.primary == nil || segment.translation?.hasMarks == true
 
-                            VStack(alignment: .leading, spacing: 6) {
-                                if showPrimary && !segment.primary.isEmpty {
-                                    Text(segment.primary)
-                                        .accessibilityIdentifier("search-preview-source-\(item.stableID)-\(segment.id)")
-                                        .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
-                                        .multilineTextAlignment(.leading)
-                                        .environment(\.layoutDirection, segment.primary.isParagraphRTL ? .rightToLeft : .leftToRight)
-                                }
-                                if showTranslation, let translation = segment.translation, !translation.isEmpty {
-                                    Text(translation)
-                                        .accessibilityIdentifier("search-preview-translation-\(item.stableID)-\(segment.id)")
-                                        .font(.body)
-                                        .multilineTextAlignment(.leading)
-                                        .environment(\.layoutDirection, translation.isParagraphRTL ? .rightToLeft : .leftToRight)
-                                        .foregroundStyle(.secondary)
-                                }
+                        VStack(alignment: .leading, spacing: 6) {
+                            if showPrimary, let primary = segment.primary {
+                                Text(primary.text)
+                                    .accessibilityIdentifier("search-preview-source-\(item.stableID)-\(segment.id)")
+                                    .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .environment(\.layoutDirection, primary.isRTL ? .rightToLeft : .leftToRight)
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            if showTranslation, let translation = segment.translation {
+                                Text(translation.text)
+                                    .accessibilityIdentifier("search-preview-translation-\(item.stableID)-\(segment.id)")
+                                    .font(.body)
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .environment(\.layoutDirection, translation.isRTL ? .rightToLeft : .leftToRight)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        // The lines around the match only give it context.
+                        .opacity(segment.isMatch ? 1 : 0.6)
                     }
-                    .textSelection(.enabled)
-                } else if isLoading {
-                    ProgressView(String(localized: "Loading full text…", defaultValue: "טוען טקסט מלא…"))
-                        .accessibilityIdentifier("search-preview-loading-\(item.stableID)")
-                        .frame(maxWidth: .infinity, minHeight: 160)
-                } else if let previewError {
-                    ContentUnavailableView {
-                        Label(String(localized: "Full Text Unavailable", defaultValue: "הטקסט המלא אינו זמין"), systemImage: "exclamationmark.triangle")
-                    } description: {
-                        Text(previewError)
-                    } actions: {
-                        Button(String(localized: "Retry", defaultValue: "נסה שוב")) { retryToken += 1 }
-                            .accessibilityIdentifier("search-preview-retry-\(item.stableID)")
-                    }
-                    .accessibilityIdentifier("search-preview-error-\(item.stableID)")
-                } else if !item.attributedText.string.isEmpty {
-                    Text(AttributedString(item.attributedText))
-                        .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
-                        .multilineTextAlignment(.leading)
-                } else {
-                    ProgressView()
                 }
-
-                if let onOpen {
-                    Button(action: onOpen) {
-                        Label(String(localized: "Open", defaultValue: "פתח"), systemImage: "book")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("search-result-open-\(item.stableID)")
-                    .padding(.top, 8)
+                .textSelection(.enabled)
+            } else if isLoading {
+                ProgressView(String(localized: "Loading full text…", defaultValue: "טוען טקסט מלא…"))
+                    .accessibilityIdentifier("search-preview-loading-\(item.stableID)")
+                    .frame(maxWidth: .infinity, minHeight: 160)
+            } else if let previewError {
+                ContentUnavailableView {
+                    Label(String(localized: "Full Text Unavailable", defaultValue: "הטקסט המלא אינו זמין"), systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(previewError)
+                } actions: {
+                    Button(String(localized: "Retry", defaultValue: "נסה שוב")) { retryToken += 1 }
+                        .accessibilityIdentifier("search-preview-retry-\(item.stableID)")
                 }
+                .accessibilityIdentifier("search-preview-error-\(item.stableID)")
+            } else if !item.attributedText.string.isEmpty {
+                Text(AttributedString(item.attributedText))
+                    .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
+                    .multilineTextAlignment(.leading)
+            } else {
+                ProgressView()
             }
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if let onOpen {
+                Button(action: onOpen) {
+                    Label(String(localized: "Open", defaultValue: "פתח"), systemImage: "book")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("search-result-open-\(item.stableID)")
+                .padding(.top, 8)
+            }
         }
-        .frame(maxWidth: .infinity, minHeight: 180, alignment: .leading)
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.secondary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(alignment: .topLeading) {
             Color.clear
@@ -662,16 +665,8 @@ struct SearchResultContextPreview: View {
                 }
                 try Task.checkCancellation()
                 guard activePreviewRequestID == requestID else { return }
-                fullSegments = section.segments.compactMap { segment in
-                    let primary = segment.primaryText.readerPlainText
-                    let translation = segment.translation?.readerPlainText
-                    guard !primary.isEmpty || translation?.isEmpty == false else { return nil }
-                    return SearchPreviewSegment(
-                        id: segment.locator.persistenceKey,
-                        primary: primary,
-                        translation: translation
-                    )
-                }
+                fullSegments = SearchPreviewSegment.around(
+                    locator, in: section.segments, terms: item.highlightTerms ?? keywords)
                 if fullSegments.isEmpty {
                     previewError = String(localized: "The full text for this result is empty.", defaultValue: "הטקסט המלא עבור תוצאה זו ריק.")
                 }
@@ -685,9 +680,82 @@ struct SearchResultContextPreview: View {
     }
 }
 
+/// A line of the expanded result: the one that was found, or one beside it.
+@MainActor
 private struct SearchPreviewSegment: Identifiable {
-    let id: String
-    let primary: String
-    let translation: String?
+    struct Line {
+        let text: AttributedString
+        let isRTL: Bool
+        /// The found words are shown also when the reader hides this language.
+        let hasMarks: Bool
+    }
+
+    nonisolated let id: String
+    let primary: Line?
+    let translation: Line?
+    let isMatch: Bool
+
+    /// The found line with two lines on each side. A page kept as one long
+    /// line is cut around the first marked word.
+    static func around(_ locator: TextLocator, in segments: [LibraryTextSegment], terms: [String]) -> [Self] {
+        let lines = segments.map { segment in
+            (id: segment.locator.persistenceKey, locator: segment.locator, primary: segment.primaryText.readerPlainText,
+             translation: segment.translation?.readerPlainText ?? "")
+        }.filter { !$0.primary.isEmpty || !$0.translation.isEmpty }
+        guard !lines.isEmpty else { return [] }
+        let found = position(of: locator, in: lines.map(\.locator))
+            ?? lines.firstIndex { !ranges(of: terms, in: $0.primary).isEmpty || !ranges(of: terms, in: $0.translation).isEmpty }
+        let center = found ?? 0
+        return (max(0, center - 2)...min(lines.count - 1, center + 2)).map { index in
+            let isMatch = index == found
+            @MainActor func line(_ text: String) -> Line? {
+                guard !text.isEmpty else { return nil }
+                return Line(text: excerpt(text, marking: isMatch ? terms : [], endsAtMatch: index < center),
+                            isRTL: text.isParagraphRTL, hasMarks: isMatch && !ranges(of: terms, in: text).isEmpty)
+            }
+            return Self(id: lines[index].id, primary: line(lines[index].primary),
+                        translation: line(lines[index].translation), isMatch: isMatch || found == nil)
+        }
+    }
+
+    private static func position(of locator: TextLocator, in lines: [TextLocator]) -> Int? {
+        if let exact = lines.firstIndex(of: locator) { return exact }
+        guard locator.backend != .otzaria, case .canonicalRef(let ref) = locator.position else { return nil }
+        return LibraryCanonicalAddress.index(of: ref, in: lines.map(\.position.description))
+    }
+
+    private static func ranges(of terms: [String], in text: String) -> [NSRange] {
+        guard !terms.isEmpty, !text.isEmpty else { return [] }
+        return NSMutableAttributedString(string: text).highlightSearchText(
+            searchText: "", mode: nil, baseColor: .highlightText, highlightTerms: terms)
+    }
+
+    private static func excerpt(_ text: String, marking terms: [String], endsAtMatch: Bool) -> AttributedString {
+        let limit = terms.isEmpty ? 260 : 900
+        let source = text as NSString
+        var window = NSRange(location: 0, length: source.length)
+        let marks = ranges(of: terms, in: text).sorted { $0.location < $1.location }
+        if source.length > limit {
+            let start = terms.isEmpty
+                ? (endsAtMatch ? source.length - limit : 0)
+                : min(max(0, (marks.first?.location ?? 0) - limit / 3), source.length - limit)
+            window = source.rangeOfComposedCharacterSequences(for: NSRange(location: start, length: limit))
+        }
+        var result = AttributedString()
+        if window.location > 0 { result += AttributedString("… ") }
+        var end = window.location
+        for mark in marks where mark.location >= end && NSMaxRange(mark) <= NSMaxRange(window) {
+            result += AttributedString(source.substring(with: NSRange(location: end, length: mark.location - end)))
+            // The same mark as in the collapsed result.
+            var word = AttributedString(source.substring(with: mark))
+            word.swiftUI.foregroundColor = Color(uiColor: .systemRed)
+            word.inlinePresentationIntent = .stronglyEmphasized
+            result += word
+            end = NSMaxRange(mark)
+        }
+        result += AttributedString(source.substring(with: NSRange(location: end, length: NSMaxRange(window) - end)))
+        if NSMaxRange(window) < source.length { result += AttributedString(" …") }
+        return result
+    }
 }
 #endif

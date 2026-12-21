@@ -123,6 +123,8 @@ class ReaderViewModel: ViewModelBase {
     var otzariaLinkedSources: [OtzariaLinkedSource] = []
     @ObservationIgnored
     private(set) var nativeInspectorPresentationRevision: UInt64? = 0
+    /// The chooser of commentaries for the study layouts, opened from several places.
+    var studyCommentatorsPresented = false
     var readerInspectorVisible: Bool = false {
         willSet {
             // Passive original publication metadata. Equal writes count too;
@@ -201,9 +203,9 @@ class ReaderViewModel: ViewModelBase {
               content.backendLocator == section.locator,
               section.locator.backend == token.backend,
               section.locator.workKey == token.workKey,
+              // A book without chapters loads whole, whichever paragraph was asked for.
               (section.locator == token.sectionLocator
-                || (token.backend == .otzaria
-                    && section.segments.contains { $0.locator == token.sectionLocator })),
+                || section.segments.contains { $0.locator == token.sectionLocator }),
               content.id == currentContentId, content.nash == contentText else { return nil }
         return content
     }
@@ -506,7 +508,10 @@ class ReaderViewModel: ViewModelBase {
         guard isCurrent?() ?? true else { return }
 
         if recordHistory, let locator = content.backendLocator, let title = currentBook?.book {
-            Task { try? await QualifiedLocatorStore.shared.record(locator, title: title) }
+            Task {
+                try? await QualifiedLocatorStore.shared.record(locator, title: title)
+                HistoryViewModel.shared.scheduleReloadBooksData()
+            }
             guard isCurrent?() ?? true else { return }
         } else if recordHistory, let bookId = currentBook?.id {
             historyVM.updateLastContentId(content.id, for: bookId)

@@ -1,6 +1,215 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Manage %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניהול %@"
+          }
+        }
+      }
+    },
+    "No %@ Yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No %@ Yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין עדיין %@"
+          }
+        }
+      }
+    },
+    "Open the companion app once, and its %@ will appear here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the companion app once, and its %@ will appear here."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו פעם אחת את האפליקציה הנלווית, וה%@ שלה יופיעו כאן."
+          }
+        }
+      }
+    },
+    "%@ run in the Hanlin MiniApps app, which is not installed on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ run in the Hanlin MiniApps app, which is not installed on this device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ה%@ פועלים דרך האפליקציה Hanlin MiniApps, שאינה מותקנת במכשיר הזה."
+          }
+        }
+      }
+    },
+    "Open App": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open App"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת האפליקציה"
+          }
+        }
+      }
+    },
+    "Shown %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ מוצגים"
+          }
+        }
+      }
+    },
+    "Open in a New Window": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in a New Window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחה בחלון חדש"
+          }
+        }
+      }
+    },
+    "Hide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרה"
+          }
+        }
+      }
+    },
+    "Text Source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור"
+          }
+        }
+      }
+    },
+    "Volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרך"
+          }
+        }
+      }
+    },
+    "Page Count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמודים"
+          }
+        }
+      }
+    },
+    "Line Count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורות"
+          }
+        }
+      }
+    },
+    "File Type": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג קובץ"
+          }
+        }
+      }
+    },
     "otzaria.reader.sourceUnresolved": {
       "localizations": {
         "en": {
@@ -411,34 +620,18 @@
         }
       }
     },
-    "Share Mini App Files": {
+    "Share %@ Files": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share Mini App Files"
+            "value": "Share %@ Files"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שיתוף קבצים ממיני־אפליקציות"
-          }
-        }
-      }
-    },
-    "Mini Apps": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mini Apps"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מיני אפליקציות"
+            "value": "שיתוף קבצים מ%@"
           }
         }
       }
@@ -459,66 +652,66 @@
         }
       }
     },
-    "The note changed while the Mini App was open. Your result is kept in MiniApps.": {
+    "The note changed while the %@ was open. Your result is kept in %@.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The note changed while the Mini App was open. Your result is kept in MiniApps."
+            "value": "The note changed while the %1$@ was open. Your result is kept in %2$@."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ההערה השתנתה בזמן שהמיני אפליקציה הייתה פתוחה. התוצאה שלך נשמרת ב־MiniApps."
+            "value": "ההערה השתנתה בזמן שה%1$@ היה פתוח. התוצאה שלך נשמרת ב%2$@."
           }
         }
       }
     },
-    "Open the original library to receive this Mini App result.": {
+    "Open the original library to receive this %@ result.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the original library to receive this Mini App result."
+            "value": "Open the original library to receive this %@ result."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לפתוח את הספרייה המקורית כדי לקבל את תוצאת המיני אפליקציה."
+            "value": "יש לפתוח את הספרייה המקורית כדי לקבל את תוצאת ה%@."
           }
         }
       }
     },
-    "Hanlin MiniApps could not be opened.": {
+    "Hanlin %@ could not be opened.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanlin MiniApps could not be opened."
+            "value": "Hanlin %@ could not be opened."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן לפתוח את Hanlin MiniApps."
+            "value": "לא ניתן לפתוח את ה%@ של Hanlin."
           }
         }
       }
     },
-    "The Mini App did not return any content.": {
+    "The %@ did not return any content.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Mini App did not return any content."
+            "value": "The %@ did not return any content."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "המיני אפליקציה לא החזירה תוכן."
+            "value": "ה%@ לא החזיר תוכן."
           }
         }
       }
@@ -579,6 +772,12 @@
             "state": "translated",
             "value": "Pembaruan indeks selalu tersedia di Pengaturan."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לעדכן את האינדקס גם אחר כך, בהגדרות."
+          }
         }
       }
     },
@@ -601,6 +800,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pembaruan Indeks"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון האינדקס"
           }
         }
       }
@@ -625,6 +830,12 @@
             "state": "translated",
             "value": "Peningkatan pencarian FTS (Light10 Stemming) tersedia."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש שדרוג לחיפוש (Light10 Stemming)."
+          }
         }
       }
     },
@@ -647,6 +858,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peningkatan pencarian tersedia untuk buku ini."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש שדרוג לחיפוש בספר הזה."
           }
         }
       }
@@ -671,6 +888,12 @@
             "state": "translated",
             "value": "Batal"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
+          }
         }
       }
     },
@@ -693,6 +916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peningkatan ini menggunakan Light10 Arabic Stemming, memungkinkan pencarian dengan mengabaikan awalan dan akhiran umum."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השדרוג מוסיף Light10 Stemming: חיפוש בטקסט בערבית שמתעלם מתחיליות ומסופיות נפוצות."
           }
         }
       }
@@ -717,6 +946,12 @@
             "state": "translated",
             "value": "Contoh: Mencari \"كتب\" juga akan menemukan \"وكتب\", \"فكتب\", \"الكتب\", dll."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דוגמה: חיפוש \"كتب\" ימצא גם \"وكتب\",‏ \"فكتب\",‏ \"الكتب\" ועוד."
+          }
         }
       }
     },
@@ -739,6 +974,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jangan tampilkan lagi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא להציג שוב"
           }
         }
       }
@@ -763,6 +1004,12 @@
             "state": "translated",
             "value": "Arsip %(archive)lld: Mengoptimalkan..."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון %1$(archive)lld: מתבצע מיטוב…"
+          }
         }
       }
     },
@@ -785,6 +1032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memperbarui Arsip %1$lld/%2$lld — Buku %3$lld/%4$lld (%5$lld%%)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעדכן ארכיון %1$lld/%2$lld — ספר %3$lld/%4$lld (%5$lld%%)"
           }
         }
       }
@@ -809,6 +1062,12 @@
             "state": "translated",
             "value": "Arsip %1$lld: Buku %2$lld/%3$lld"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ארכיון %1$lld: ספר %2$lld/%3$lld"
+          }
         }
       }
     },
@@ -831,6 +1090,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memperbarui Arsip — Buku %1$lld/%2$lld (%3$lld%%)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעדכן ארכיון — ספר %1$lld/%2$lld (%3$lld%%)"
           }
         }
       }
@@ -855,6 +1120,12 @@
             "state": "translated",
             "value": "Peningkatan Mesin Pencari"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שדרוג מנוע החיפוש"
+          }
         }
       }
     },
@@ -877,6 +1148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perbarui Sekarang"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון עכשיו"
           }
         }
       }
@@ -901,6 +1178,12 @@
             "state": "translated",
             "value": "Perbarui Indeks (%1$lld arsip)"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון האינדקס (%1$lld ארכיונים)"
+          }
         }
       }
     },
@@ -923,6 +1206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perbarui Sekarang (%1$lld arsip)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון עכשיו (%1$lld ארכיונים)"
           }
         }
       }
@@ -947,6 +1236,12 @@
             "state": "translated",
             "value": "Indeks pencarian sudah yang terbaru ✓"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אינדקס החיפוש מעודכן ✓"
+          }
         }
       }
     },
@@ -969,6 +1264,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimasi Indeks Pencarian FTS tersedia."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לבצע מיטוב לאינדקס החיפוש."
           }
         }
       }
@@ -993,6 +1294,12 @@
             "state": "translated",
             "value": "Optimasi indeks pencarian tersedia untuk buku ini."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לבצע מיטוב לאינדקס החיפוש של הספר הזה."
+          }
         }
       }
     },
@@ -1015,6 +1322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimasi Sekarang"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיטוב עכשיו"
           }
         }
       }
@@ -1039,6 +1352,12 @@
             "state": "translated",
             "value": "Pembaruan ini menghapus tabel indeks lama untuk meningkatkan efisiensi penyimpanan dan mengoptimalkan performa pencarian."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העדכון מנקה טבלאות ישנות של אינדקס החיפוש, חוסך מקום אחסון ומשפר את מהירות החיפוש."
+          }
         }
       }
     },
@@ -1061,6 +1380,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tabel lama akan dihapus, indeks FTS akan dioptimasi, dan basis data akan dipadatkan (vacuum) untuk menghemat ruang disk."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטבלאות הישנות יימחקו, האינדקס ימוטב ומסד הנתונים יידחס כדי לפנות מקום."
           }
         }
       }
@@ -1085,6 +1410,12 @@
             "state": "translated",
             "value": "Optimasi Sekarang (%1$lld arsip)"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיטוב עכשיו (%1$lld ארכיונים)"
+          }
         }
       }
     },
@@ -1107,6 +1438,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimasi Mesin Pencari"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיטוב מנוע החיפוש"
           }
         }
       }
@@ -1436,6 +1773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dan"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "וגם"
           }
         }
       }
@@ -2793,6 +3136,12 @@
             "state": "translated",
             "value": "Tangal Dimodifikasi"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך שינוי"
+          }
         }
       }
     },
@@ -2942,6 +3291,12 @@
             "state": "translated",
             "value": "Batalkan Seleksi"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול הבחירה"
+          }
         }
       }
     },
@@ -3086,6 +3441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pertegas Garis Bawah"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קו תחתון מודגש"
           }
         }
       }
@@ -3610,6 +3971,12 @@
             "state": "translated",
             "value": "Ekspor ke JSON..."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא לקובץ JSON…"
+          }
         }
       }
     },
@@ -3884,6 +4251,12 @@
             "state": "translated",
             "value": "Proses Migrasi FTS"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון אינדקס החיפוש"
+          }
         }
       }
     },
@@ -3906,6 +4279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mohon tunggu migrasi selesai."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להמתין לסיום העדכון."
           }
         }
       }
@@ -4077,6 +4456,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impor dari JSON..."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייבוא מקובץ JSON…"
           }
         }
       }
@@ -4262,6 +4647,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "גובה שורה"
+          }
+        }
+      }
+    },
+    "Load more results": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load more results"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת תוצאות נוספות"
+          }
+        }
+      }
+    },
+    "Unknown Book (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown Book (%lld)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספר לא מזוהה (%lld)"
           }
         }
       }
@@ -4726,6 +5145,12 @@
             "state": "translated",
             "value": "Mencari kata-kata yang dipisahkan oleh koma (,) yang muncul berdekatan satu sama lain dalam jarak kata maksimum yang ditetapkan di bidang angka. (contoh: الإيمان, العمل)"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחפש מילים שמופיעות זו ליד זו, עד המרחק שנקבע במספר."
+          }
         }
       }
     },
@@ -4748,6 +5173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "4. Pencarian Kata Berdekatan"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. מילים קרובות"
           }
         }
       }
@@ -5109,6 +5540,12 @@
             "state": "translated",
             "value": "Optimasi Indeks"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיטוב האינדקס"
+          }
         }
       }
     },
@@ -5180,6 +5617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timpa Yang Ada"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת הקיימות"
           }
         }
       }
@@ -5364,6 +5807,12 @@
             "state": "translated",
             "value": "Silakan pilih satu atau lebih anotasi atau buku untuk diekspor."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור הערות או ספרים לייצוא."
+          }
         }
       }
     },
@@ -5414,6 +5863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menyiapkan Migrasi..."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מכין את העדכון…"
           }
         }
       }
@@ -5482,6 +5937,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kueri"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאילתה"
           }
         }
       }
@@ -5805,7 +6266,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שורש"
+            "value": "ראשי"
           }
         }
       }
@@ -6663,6 +7124,12 @@
             "state": "translated",
             "value": "Lewati Duplikat"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דילוג על כפולות"
+          }
         }
       }
     },
@@ -7061,6 +7528,12 @@
             "state": "translated",
             "value": "Judul"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כותרת"
+          }
         }
       }
     },
@@ -7179,6 +7652,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perbarui Indeks"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון האינדקס"
           }
         }
       }
@@ -7586,13 +8065,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria database integrity and schema verified"
+            "value": "%@ database integrity and schema verified"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "תקינות מסד הנתונים והמבנה של אוצריא אומתו"
+            "value": "תקינות מסד הנתונים והמבנה של %@ אומתו"
           }
         }
       }
@@ -7637,13 +8116,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extracting the Otzaria library… %1$@ of %2$@"
+            "value": "Extracting the %3$@ library… %1$@ of %2$@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מחלץ את ספריית אוצריא… %1$@ מתוך %2$@"
+            "value": "מחלץ את ספריית %3$@… %1$@ מתוך %2$@"
           }
         }
       }
@@ -7654,13 +8133,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installing the Otzaria library…"
+            "value": "Installing the %@ library…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מתקין את ספריית אוצריא…"
+            "value": "מתקין את ספריית %@…"
           }
         }
       }
@@ -7671,13 +8150,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Otzaria library is ready"
+            "value": "The %@ library is ready"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ספריית אוצריא מוכנה"
+            "value": "ספריית %@ מוכנה"
           }
         }
       }
@@ -7688,13 +8167,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifying the Otzaria database…"
+            "value": "Verifying the %@ database…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מאמת את מסד הנתונים של אוצריא…"
+            "value": "מאמת את מסד הנתונים של %@…"
           }
         }
       }
@@ -7705,13 +8184,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifying the Otzaria download…"
+            "value": "Verifying the %@ download…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מאמת את ההורדה של אוצריא…"
+            "value": "מאמת את ההורדה של %@…"
           }
         }
       }
@@ -7739,13 +8218,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose Otzaria Database…"
+            "value": "Choose %@ Database…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחר מסד נתונים של אוצריא…"
+            "value": "בחר מסד נתונים של %@…"
           }
         }
       }
@@ -7807,13 +8286,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Required · about 1.55 GB"
+            "value": "Required · about 2.2 GB"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נדרש · כ־1.55 ג״ב"
+            "value": "נדרש · כ־2.2 ג״ב"
           }
         }
       }
@@ -7824,13 +8303,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria library database"
+            "value": "%@ library database"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מסד ספריית אוצריא"
+            "value": "מסד ספריית %@"
           }
         }
       }
@@ -7858,13 +8337,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria search index"
+            "value": "%@ search index"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אינדקס החיפוש של אוצריא"
+            "value": "אינדקס החיפוש של %@"
           }
         }
       }
@@ -7926,13 +8405,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zayit search index"
+            "value": "%@ search index"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אינדקס החיפוש זית"
+            "value": "אינדקס החיפוש %@"
           }
         }
       }
@@ -7943,13 +8422,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install or choose an Otzaria database before continuing."
+            "value": "Install or choose an %@ database before continuing."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש להתקין או לבחור מסד נתונים של אוצריא לפני שממשיכים."
+            "value": "יש להתקין או לבחור מסד נתונים של %@ לפני שממשיכים."
           }
         }
       }
@@ -7960,13 +8439,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria database required"
+            "value": "%@ database required"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נדרש מסד נתונים של אוצריא"
+            "value": "נדרש מסד נתונים של %@"
           }
         }
       }
@@ -7994,13 +8473,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please try again, choose an existing Otzaria database, or continue with the library only."
+            "value": "Please try again, choose an existing %@ database, or continue with the library only."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אפשר לנסות שוב, לבחור מסד נתונים קיים של אוצריא, או להמשיך עם הספרייה בלבד."
+            "value": "אפשר לנסות שוב, לבחור מסד נתונים קיים של %@, או להמשיך עם הספרייה בלבד."
           }
         }
       }
@@ -8011,13 +8490,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria installation failed"
+            "value": "%@ installation failed"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התקנת אוצריא נכשלה"
+            "value": "התקנת %@ נכשלה"
           }
         }
       }
@@ -8028,13 +8507,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose the Otzaria database again or download a new copy."
+            "value": "Choose the %@ database again or download a new copy."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחר שוב את מסד הנתונים של אוצריא או הורד עותק חדש."
+            "value": "בחר שוב את מסד הנתונים של %@ או הורד עותק חדש."
           }
         }
       }
@@ -8062,13 +8541,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a valid Otzaria database and try again."
+            "value": "Choose a valid %@ database and try again."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחר מסד נתונים תקין של אוצריא ונסה שוב."
+            "value": "בחר מסד נתונים תקין של %@ ונסה שוב."
           }
         }
       }
@@ -8096,13 +8575,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria needs about %1$@ to install. %2$@ is currently available, so about %3$@ more is needed."
+            "value": "%4$@ needs about %1$@ to install. %2$@ is currently available, so about %3$@ more is needed."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "להתקנת ספריית אוצריא נדרשים כ־%1$@. במכשיר פנויים כ־%2$@, ולכן חסרים כ־%3$@."
+            "value": "להתקנת ספריית %4$@ נדרשים כ־%1$@. במכשיר פנויים כ־%2$@, ולכן חסרים כ־%3$@."
           }
         }
       }
@@ -8175,36 +8654,19 @@
         }
       }
     },
-    "bootstrap.otzaria.badge": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otzaria"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אוצריא"
-          }
-        }
-      }
-    },
     "bootstrap.otzaria.confirmation": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install the library and recommended search data together, or continue with the library only."
+            "value": "Install the library and the recommended search data, or continue with the library only. The search data downloads in the background after the library. It takes several more gigabytes, and is available only if it was published for this library version."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אפשר להתקין יחד את הספרייה ואת נתוני החיפוש המומלצים, או להמשיך עם הספרייה בלבד."
+            "value": "אפשר להתקין את הספרייה ואת נתוני החיפוש המומלצים, או להמשיך עם הספרייה בלבד. נתוני החיפוש יורדים ברקע אחרי הספרייה. הם תופסים עוד כמה ג״ב, וזמינים רק אם פורסמו לגרסת הספרייה הזאת."
           }
         }
       }
@@ -8215,13 +8677,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preparing the Otzaria library…"
+            "value": "Preparing the %@ library…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מכין את ספריית אוצריא…"
+            "value": "מכין את ספריית %@…"
           }
         }
       }
@@ -8232,13 +8694,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria Library Required"
+            "value": "%@ Library Required"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נדרשת ספריית אוצריא"
+            "value": "נדרשת ספריית %@"
           }
         }
       }
@@ -8311,70 +8773,19 @@
         }
       }
     },
-    "bootstrap.source.otzaria.detail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local library for offline use"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ספרייה מקומית לשימוש ללא חיבור לאינטרנט"
-          }
-        }
-      }
-    },
-    "bootstrap.source.otzaria.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otzaria"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אוצריא"
-          }
-        }
-      }
-    },
-    "bootstrap.source.sefaria.detail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloud library; an internet connection is required"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ספרייה מהענן; נדרש חיבור לאינטרנט"
-          }
-        }
-      }
-    },
     "bootstrap.source.sefaria.confirmation": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read from Sefaria's cloud library now. Offline packages remain optional and can be managed later."
+            "value": "Read from %@'s cloud library now. Offline packages remain optional and can be managed later."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אפשר להתחיל לקרוא כעת מספריית הענן של ספריא. חבילות לקריאה לא מקוונת הן אופציונליות וניתן לנהל אותן בהמשך."
+            "value": "אפשר להתחיל לקרוא כעת מספריית הענן של %@. חבילות לקריאה לא מקוונת הן אופציונליות וניתן לנהל אותן בהמשך."
           }
         }
       }
@@ -8385,30 +8796,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue with Sefaria"
+            "value": "Continue with %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "המשך עם ספריא"
-          }
-        }
-      }
-    },
-    "bootstrap.source.sefaria.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sefaria"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ספריא"
+            "value": "המשך עם %@"
           }
         }
       }
@@ -8436,13 +8830,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connecting to the Otzaria library…"
+            "value": "Connecting to the %@ library…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מתחבר לספריית אוצריא…"
+            "value": "מתחבר לספריית %@…"
           }
         }
       }
@@ -8470,13 +8864,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installing Otzaria search data…"
+            "value": "Installing %@ search data…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מתקין את נתוני החיפוש של אוצריא…"
+            "value": "מתקין את נתוני החיפוש של %@…"
           }
         }
       }
@@ -8504,13 +8898,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installing Zayit search data…"
+            "value": "Installing %@ search data…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מתקין את נתוני החיפוש של זית…"
+            "value": "מתקין את נתוני החיפוש של %@…"
           }
         }
       }
@@ -9664,6 +10058,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sinkronisasi Lintas-Platform"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סנכרון בין פלטפורמות"
           }
         }
       }
@@ -11353,6 +11753,12 @@
             "state": "translated",
             "value": "Beri tahu platform lain untuk melakukan sinkronisasi saat terdapat perubahan."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הודעה לפלטפורמות אחרות לסנכרן כשיש שינויים."
+          }
         }
       }
     },
@@ -11854,6 +12260,12 @@
             "state": "translated",
             "value": "Indeks Pencarian"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אינדקס החיפוש"
+          }
         }
       }
     },
@@ -12202,18 +12614,18 @@
         }
       }
     },
-    "Close Study Tools": {
+    "reader.studyTools.close": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close Study Tools"
+            "value": "Close %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סגירת כלי לימוד"
+            "value": "סגירת %@"
           }
         }
       }
@@ -12250,18 +12662,18 @@
         }
       }
     },
-    "Open Study Tools": {
+    "reader.studyTools.open": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Study Tools"
+            "value": "Open %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת כלי לימוד"
+            "value": "פתיחת %@"
           }
         }
       }
@@ -12528,6 +12940,12 @@
             "state": "translated",
             "value": "%d anotasi berhasil diimpor"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יובאו %d הערות"
+          }
         }
       }
     },
@@ -12549,6 +12967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekspor Anotasi (JSON)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא הערות (JSON)"
           }
         }
       }
@@ -12572,6 +12996,12 @@
             "state": "translated",
             "value": "Impor Anotasi"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייבוא הערות"
+          }
         }
       }
     },
@@ -12593,6 +13023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impor Anotasi (JSON)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייבוא הערות (JSON)"
           }
         }
       }
@@ -12616,6 +13052,12 @@
             "state": "translated",
             "value": "Gagal Mengimpor"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הייבוא נכשל"
+          }
         }
       }
     },
@@ -12638,6 +13080,12 @@
             "state": "translated",
             "value": "Tidak ada anotasi yang ditemukan dalam file yang dipilih."
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצאו הערות בקובץ שנבחר."
+          }
         }
       }
     },
@@ -12659,6 +13107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beberapa anotasi mungkin sudah ada. Bagaimana Anda ingin menangani duplikat?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייתכן שחלק מההערות כבר קיימות. מה לעשות עם כפולות?"
           }
         }
       }
@@ -12683,6 +13137,12 @@
             "state": "translated",
             "value": "Riwayat Membaca"
           }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היסטוריית קריאה"
+          }
         }
       }
     },
@@ -12705,6 +13165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tambahkan buku yang dibuka dari hasil pencarian ke riwayat bacaan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת ספרים שנפתחו מתוצאות חיפוש להיסטוריית הקריאה."
           }
         }
       }
@@ -13411,19 +13877,19 @@
         }
       }
     },
-    "Sefaria Packages": {
+    "%@ Packages": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sefaria Packages"
+            "value": "%@ Packages"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חבילות ספריא"
+            "value": "חבילות %@"
           }
         }
       }
@@ -13496,155 +13962,19 @@
         }
       }
     },
-    "Otzaria Search Modes": {
+    "%@ Search Modes": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria Search Modes"
+            "value": "%@ Search Modes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מצבי חיפוש באוצריא"
-          }
-        }
-      }
-    },
-    "Find a phrase or words in the exact order entered. This is the fastest search mode.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find a phrase or words in the exact order entered. This is the fastest search mode."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "איתור ביטוי או מילים ברצף המדויק כפי שנכתבו. זהו מצב החיפוש המהיר ביותר."
-          }
-        }
-      }
-    },
-    "Advanced": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Advanced"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מתקדם"
-          }
-        }
-      }
-    },
-    "Powerful search with word distance, exclusions, grammatical prefixes and suffixes, spelling variants, Aramaic, and alternative words.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powerful search with word distance, exclusions, grammatical prefixes and suffixes, spelling variants, Aramaic, and alternative words."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חיפוש רב־עוצמה הכולל מרחק בין מילים, החרגות, קידומות וסיומות, כתיב מלא וחסר, ארמית ומילים חלופיות."
-          }
-        }
-      }
-    },
-    "Fuzzy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuzzy"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מקורב"
-          }
-        }
-      }
-    },
-    "Find words despite minor spelling errors or letter changes.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find words despite minor spelling errors or letter changes."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "איתור מילים גם כאשר קיימות שגיאות כתיב קלות או שינויי אותיות."
-          }
-        }
-      }
-    },
-    "Zayit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zayit"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "זית"
-          }
-        }
-      }
-    },
-    "Fast semantic search for sources by meaning and topic.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search the Zayit index using exact or flexible text matching."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חיפוש מילולי באינדקס זית, בהתאמה מדויקת או גמישה."
-          }
-        }
-      }
-    },
-    "Sefaria Search Modes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sefaria Search Modes"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מצבי חיפוש בספריא"
+            "value": "מצבי חיפוש ב%@"
           }
         }
       }
@@ -13683,36 +14013,36 @@
         }
       }
     },
-    "Smart search that recognizes roots, grammatical forms, and variants using Sefaria's dictionary, with configurable word distance.": {
+    "Smart search that recognizes roots, grammatical forms, and variants using %@'s dictionary, with configurable word distance.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart search that recognizes roots, grammatical forms, and variants using Sefaria's dictionary, with configurable word distance."
+            "value": "Smart search that recognizes roots, grammatical forms, and variants using %@'s dictionary, with configurable word distance."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חיפוש חכם המזהה שורשים, הטיות וצורות מילים שונות לפי מילון ספריא, עם מרחק מילים ניתן להגדרה."
+            "value": "חיפוש חכם המזהה שורשים, הטיות וצורות מילים שונות לפי מילון %@, עם מרחק מילים ניתן להגדרה."
           }
         }
       }
     },
-    "Sefaria Settings": {
+    "%@ Settings": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sefaria Settings"
+            "value": "%@ Settings"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגדרות ספריא"
+            "value": "הגדרות %@"
           }
         }
       }
@@ -14369,13 +14699,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download the latest complete Otzaria library. The current library stays available until the download and database are verified. Your notes, bookmarks and reading groups are kept."
+            "value": "Download the latest complete %@ library. The current library stays available until the download and database are verified. Your notes, bookmarks and reading groups are kept."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הורדת ספריית אוצריא המלאה והעדכנית. הספרייה הנוכחית נשמרת עד לאימות ההורדה ומסד הנתונים. ההערות, הסימניות וקבוצות הלימוד שלך נשמרות."
+            "value": "הורדת ספריית %@ המלאה והעדכנית. הספרייה הנוכחית נשמרת עד לאימות ההורדה ומסד הנתונים. ההערות, הסימניות וקבוצות הלימוד שלך נשמרות."
           }
         }
       }
@@ -14744,22 +15074,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "חיפוש בתוכן העניינים"
-          }
-        }
-      }
-    },
-    "Study Tools": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Study Tools"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "כלי לימוד"
           }
         }
       }
@@ -16649,31 +16963,31 @@
         }
       }
     },
-    "Otzaria. Text and book information may be shared with your connected model.": {
+    "%@. Text and book information may be shared with your connected model.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria. Text and book information may be shared with your connected model."
+            "value": "%@. Text and book information may be shared with your connected model."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אוצריא. טקסט ומידע על הספר עשויים להישלח למודל המחובר."
+            "value": "%@. טקסט ומידע על הספר עשויים להישלח למודל המחובר."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أوتساريا. قد تتم مشاركة النص ومعلومات الكتاب مع النموذج المتصل."
+            "value": "%@. قد تتم مشاركة النص ومعلومات الكتاب مع النموذج المتصل."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otzaria. Teks dan informasi buku dapat dibagikan kepada model yang terhubung."
+            "value": "%@. Teks dan informasi buku dapat dibagikan kepada model yang terhubung."
           }
         }
       }
@@ -16882,18 +17196,18 @@
         }
       }
     },
-    "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message.": {
+    "Saved models and provider keys use %@’s original settings for this app. Selecting a model does not send a message.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message."
+            "value": "Saved models and provider keys use %@’s original settings for this app. Selecting a model does not send a message."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מודלים שמורים ומפתחות ספקים מנוהלים בהגדרות Hanlin של יישום זה. בחירת מודל אינה שולחת הודעה."
+            "value": "מודלים שמורים ומפתחות ספקים מנוהלים בהגדרות %@ של יישום זה. בחירת מודל אינה שולחת הודעה."
           }
         }
       }
@@ -17114,6 +17428,291 @@
           "stringUnit": {
             "state": "translated",
             "value": "אינדקס החיפוש אינו מעודכן. הורידו אינדקס עדכני או ייבאו חבילה מעודכנת."
+          }
+        }
+      }
+    },
+    "Display by": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה לפי"
+          }
+        }
+      }
+    },
+    "Text": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט"
+          }
+        }
+      }
+    },
+    "Library Source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library Source"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור הספרייה"
+          }
+        }
+      }
+    },
+    "Source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור"
+          }
+        }
+      }
+    },
+    "Switching library backend...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switching library source…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחליף את מקור הספרייה…"
+          }
+        }
+      }
+    },
+    "Manage Offline Library": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage Offline Library"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניהול הספרים במכשיר"
+          }
+        }
+      }
+    },
+    "%@ Search Credits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Search Credits"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קרדיטים לחיפוש %@"
+          }
+        }
+      }
+    },
+    "%lld downloaded works have updates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld downloaded works have updates."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש עדכונים ל־%lld ספרים שהורדו."
+          }
+        }
+      }
+    },
+    "library.load.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library could not be loaded. Check the internet connection or the library file on this device, and try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לטעון את הספרייה. יש לבדוק את החיבור לאינטרנט או את קובץ הספרייה במכשיר, ולנסות שוב."
+          }
+        }
+      }
+    },
+    "bootstrap.searchData.missing.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some search data was not installed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מנתוני החיפוש לא הותקנו"
+          }
+        }
+      }
+    },
+    "bootstrap.searchData.missing.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library is ready to read. Not installed: %1$@. A package that matches this library version may not have been published yet. You can try again in %2$@ > %3$@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הספרייה מוכנה לקריאה. לא הותקנו: %1$@. ייתכן שעדיין לא פורסמה חבילה שמתאימה לגרסת הספרייה הזאת. אפשר לנסות שוב ב%2$@ > %3$@."
+          }
+        }
+      }
+    },
+    "Switch Library?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch Library?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להחליף ספרייה?"
+          }
+        }
+      }
+    },
+    "Switch and Open": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch and Open"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלף ופתח"
+          }
+        }
+      }
+    },
+    "These results were saved from %@. To open them, the app will switch to that library.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These results were saved from %@. To open them, the app will switch to that library."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוצאות נשמרו מתוך %@. כדי לפתוח אותן, היישום יעבור לספרייה זו."
+          }
+        }
+      }
+    },
+    "Couldn't Open Saved Results": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Open Saved Results"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את התוצאות השמורות"
+          }
+        }
+      }
+    },
+    "%@ is not set up on this device. Choose it in Settings first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not set up on this device. Choose it in Settings first."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ אינה מוגדרת במכשיר זה. יש לבחור בה תחילה בהגדרות."
+          }
+        }
+      }
+    },
+    "The library could not be switched.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library could not be switched."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה להחליף את הספרייה."
+          }
+        }
+      }
+    },
+    "The saved passages were not found in this library.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved passages were not found in this library."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטעים השמורים לא נמצאו בספרייה זו."
           }
         }
       }

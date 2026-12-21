@@ -42,7 +42,9 @@ extension ReaderViewModel {
         switch action {
         case .loadBackendLocator(let locator, let scrollTarget):
             #if os(iOS)
-            setPendingReaderScrollTarget(scrollTarget == .top ? .top : .bottom, for: locator)
+            if studyLayoutPreferences.mode == .book {
+                setPendingReaderScrollTarget(scrollTarget == .top ? .top : .bottom, for: locator)
+            }
             #endif
             loadBackendContent(locator)
         case .noOpBoundaryReached:
@@ -53,7 +55,9 @@ extension ReaderViewModel {
         }
     }
 
-    func goToPrevPage() {
+    /// Pulling down continues into the end of the previous section; the buttons
+    /// and the keyboard open it from its beginning, as in the original.
+    func goToPrevPage(landsAtEnd: Bool = false) {
         let action = ReaderBackendPagingCoordinator.resolvePagingAction(
             direction: .previous,
             isBackendBook: currentBook?.backendLocator != nil,
@@ -65,7 +69,9 @@ extension ReaderViewModel {
         switch action {
         case .loadBackendLocator(let locator, let scrollTarget):
             #if os(iOS)
-            setPendingReaderScrollTarget(scrollTarget == .top ? .top : .bottom, for: locator)
+            if studyLayoutPreferences.mode == .book {
+                setPendingReaderScrollTarget(scrollTarget == .top || !landsAtEnd ? .top : .bottom, for: locator)
+            }
             #endif
             loadBackendContent(locator)
         case .noOpBoundaryReached:

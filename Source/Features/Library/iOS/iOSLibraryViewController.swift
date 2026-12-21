@@ -200,6 +200,8 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
         guard let viewModel, !viewModel.isSelectionMode else { return [] }
 
         let infoAction = makeBookInfoAction(for: book)
+        // Every Otzaria book is in place: nothing to download, delete or select.
+        guard !OtzariaLibraryPolicy.isEnabled else { return [infoAction] }
 
         let selectAction = UIAction(
             title: String(localized: "Select") + "...",
@@ -211,7 +213,7 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
 
         let isDownloaded = viewModel.isBookDownloaded(book)
         let isCustomBook = CoreBookOriginClassifier.shared.shouldRemoveBook(id: book.id)
-        let mainAction: UIAction? = if AppConfig.isUsingBundleMode {
+        let mainAction: UIAction? = if viewModel.managesOfflineWorks || AppConfig.isUsingBundleMode {
             if isDownloaded || isCustomBook {
                 UIAction(
                     title: String(localized: .Library.deleteDownload),

@@ -105,7 +105,7 @@ final class iOSBootstrapManager {
         } catch {
             presentError(
                 title: String(localized: "bootstrap.error.savedDatabase.title"),
-                detail: String(localized: "bootstrap.error.savedDatabase.detail")
+                detail: String(format: String(localized: "bootstrap.error.savedDatabase.detail"), MaayanotName.otzaria.text)
             )
             return
         }
@@ -157,7 +157,7 @@ final class iOSBootstrapManager {
         } catch {
             presentError(
                 title: String(localized: "bootstrap.error.selectedDatabase.title"),
-                detail: String(localized: "bootstrap.error.selectedDatabase.detail")
+                detail: String(format: String(localized: "bootstrap.error.selectedDatabase.detail"), MaayanotName.otzaria.text)
             )
         }
     }
@@ -165,11 +165,11 @@ final class iOSBootstrapManager {
     func handleDatabaseImportFailure() {
         presentError(
             title: String(localized: "bootstrap.error.selectedDatabase.title"),
-            detail: String(localized: "bootstrap.error.selectedDatabase.detail")
+            detail: String(format: String(localized: "bootstrap.error.selectedDatabase.detail"), MaayanotName.otzaria.text)
         )
     }
 
-    func startDownload() {
+    func startDownload(includingSearchData: Bool = true) {
         isInitialDownload = true
         managedDownloadTask?.cancel()
         managedDownloadGeneration = UUID()
@@ -178,7 +178,7 @@ final class iOSBootstrapManager {
         coreDownloadState.phase = .downloading
         coreDownloadState.progress = 0
         coreDownloadState.errorPresentation = nil
-        coreDownloadState.detail = String(localized: "bootstrap.status.connecting")
+        coreDownloadState.detail = String(format: String(localized: "bootstrap.status.connecting"), MaayanotName.otzaria.text)
 
         managedDownloadTask = Task { [weak self] in
             guard let self else { return }
@@ -195,7 +195,7 @@ final class iOSBootstrapManager {
                     Task { @MainActor in
                         guard let self, self.managedDownloadGeneration == generation else { return }
                         self.coreDownloadState.phase = .downloading
-                        self.coreDownloadState.progress = update.fraction * 0.25
+                        self.coreDownloadState.progress = update.fraction
                         self.coreDownloadState.detail = update.detail
                     }
                 }
@@ -204,15 +204,9 @@ final class iOSBootstrapManager {
                 backendCoordinator.commit(.otzaria)
                 finishSetup()
 
-                // Decouple search package download/install into a background task without blocking UI setup
-                Task.detached(priority: .utility) {
-                    do {
-                        _ = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: false)
-                        OtzariaFileLogger.shared.log("[BootstrapManager] Background search package install completed successfully")
-                    } catch {
-                        OtzariaFileLogger.shared.log("[BootstrapManager] Background search package install skipped or failed: \(error.localizedDescription)")
-                    }
-                }
+                // The books can be read now; the search data follows in the background.
+                guard includingSearchData else { return }
+                Task { [weak self] in await self?.installRecommendedSearchData() }
             } catch let error as OtzariaDatabaseBootstrapError {
                 guard managedDownloadGeneration == generation else { return }
                 if case .cancelled = error {
@@ -248,76 +242,81 @@ final class iOSBootstrapManager {
         coreDownloadState.errorPresentation = nil
     }
 
+    /// Installs the library if there is none yet, without the search data.
     func continueWithLibraryOnly() {
         if OtzariaMaktabahBridge.shared.isEnabled {
             backendCoordinator.commit(.otzaria)
             finishSetup()
         } else {
-            presentError(
-                title: String(localized: "bootstrap.error.databaseRequired.title"),
-                detail: String(localized: "bootstrap.error.databaseRequired.detail")
-            )
+            startDownload(includingSearchData: false)
         }
     }
 
-    private func installRecommendedSearchData(generation: UUID) async throws {
-        coreDownloadState.detail = String(localized: "bootstrap.status.sharedLexical")
-        do {
-            _ = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: true)
-        } catch {
-            OtzariaFileLogger.shared.log("[BootstrapManager] Shared lexical dictionary refresh skipped: \(error.localizedDescription)")
+    /// The parts of "Download and install all" that search needs: the shared
+    /// dictionary and both indexes, one after another to limit peak storage.
+    /// An index exists only if one was published for this exact library version.
+    private func installRecommendedSearchData() async {
+        func log(_ message: String) {
+            OtzariaFileLogger.shared.log("[BootstrapManager] Search data: \(message)")
         }
-        coreDownloadState.progress = 0.35
-        guard managedDownloadGeneration == generation,
-              let databasePath = OtzariaMaktabahBridge.shared.databasePath,
-              let databaseURL = OtzariaMaktabahBridge.shared.databaseURL else {
+        var missing: [String] = []
+
+        do {
+            _ = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: false)
+            log("shared dictionary ready")
+        } catch {
+            missing.append(String(localized: "bootstrap.component.sharedLexical.title"))
+            log("shared dictionary not installed: \(error.localizedDescription)")
+        }
+
+        guard let databasePath = OtzariaMaktabahBridge.shared.databasePath else {
+            log("stopped, the library database is no longer selected")
             return
         }
-        let lexicalURL = OtzariaMagicDictionaryManager.shared.validatedDatabaseURL
-
-        do {
-            _ = try await OtzariaSearchArtifactService.shared.install(databasePath: databasePath) { [weak self] update in
-                Task { @MainActor in
-                    guard let self, self.managedDownloadGeneration == generation else { return }
-                    let fraction = update.totalBytes > 0
-                        ? Double(update.completedBytes) / Double(update.totalBytes) : 0
-                    self.coreDownloadState.progress = 0.35 + min(1, fraction) * 0.35
-                    self.coreDownloadState.detail = String(localized: "bootstrap.status.otzariaSearch")
-                }
-            }
-        } catch {
-            OtzariaFileLogger.shared.log("[BootstrapManager] Otzaria search artifact install skipped: \(error.localizedDescription)")
+        let hasOtzariaIndex = await Task.detached(priority: .utility) {
+            (try? OtzariaSearchIndexManager.shared.validateCurrentIndex(databasePath: databasePath)) != nil
+        }.value
+        let otzaria = OtzariaTextSearchViewModel()
+        var otzariaIsReady = hasOtzariaIndex
+        if !otzariaIsReady { otzariaIsReady = await otzaria.installManagedArtifactAndWait() }
+        if otzariaIsReady {
+            log("Otzaria index ready")
+        } else {
+            missing.append(String(format: String(localized: "bootstrap.component.otzariaSearch.title"), MaayanotName.otzaria.text))
+            log("Otzaria index not installed: \(otzaria.errorMessage ?? "unknown reason")")
         }
 
-        if let lexicalURL {
-            do {
-                try await ZayitSearchArtifactService.shared.install(
-                    databaseURL: databaseURL,
-                    lexicalDatabaseURL: lexicalURL
-                ) { [weak self] state in
-                    Task { @MainActor in
-                        guard let self, self.managedDownloadGeneration == generation else { return }
-                        switch state {
-                        case .downloading(let completed, let total), .installing(let completed, let total):
-                            let fraction = total > 0 ? Double(completed) / Double(total) : 0
-                            self.coreDownloadState.progress = 0.70 + min(1, fraction) * 0.30
-                        default: break
-                        }
-                        self.coreDownloadState.detail = String(localized: "bootstrap.status.zayitSearch")
-                    }
-                }
-            } catch {
-                OtzariaFileLogger.shared.log("[BootstrapManager] Zayit search artifact install skipped: \(error.localizedDescription)")
-            }
+        // The shared controller also tells an open search screen about the change.
+        let zayit = ZayitSearchDataController.shared
+        await zayit.refresh()
+        if !zayit.state.isReady { await zayit.install() }
+        if zayit.state.isReady {
+            log("Zayit index ready")
+        } else {
+            missing.append(String(format: String(localized: "bootstrap.component.zayit.title"), MaayanotName.zayit.text))
+            log("Zayit index not installed: \(zayit.state)")
         }
-        coreDownloadState.progress = 1
+
+        guard !missing.isEmpty else {
+            log("all components installed")
+            return
+        }
+        log("finished with \(missing.count) missing component(s)")
+        guard backendCoordinator.activeBackendID == .otzaria else { return }
+        ReusableFunc.showAlert(
+            title: String(localized: "bootstrap.searchData.missing.title"),
+            message: String(
+                format: String(localized: "bootstrap.searchData.missing.detail"),
+                missing.joined(separator: ", "), MaayanotName.settings.text, MaayanotName.searchData.text
+            )
+        )
     }
 
     private func presentBootstrapError(_ error: OtzariaDatabaseBootstrapError) {
         if !presentStorageErrorIfNeeded(error) {
             presentError(
-                title: String(localized: "bootstrap.error.install.title"),
-                detail: String(localized: "bootstrap.error.install.detail")
+                title: String(format: String(localized: "bootstrap.error.install.title"), MaayanotName.otzaria.text),
+                detail: String(format: String(localized: "bootstrap.error.install.detail"), MaayanotName.otzaria.text)
             )
         }
     }
@@ -325,8 +324,8 @@ final class iOSBootstrapManager {
     private func presentInstallError(_ error: Error) {
         if !presentStorageErrorIfNeeded(error) {
             presentError(
-                title: String(localized: "bootstrap.error.install.title"),
-                detail: String(localized: "bootstrap.error.install.detail")
+                title: String(format: String(localized: "bootstrap.error.install.title"), MaayanotName.otzaria.text),
+                detail: String(format: String(localized: "bootstrap.error.install.detail"), MaayanotName.otzaria.text)
             )
         }
     }
@@ -361,7 +360,8 @@ final class iOSBootstrapManager {
                 locale: .current,
                 formatter.string(fromByteCount: required),
                 formatter.string(fromByteCount: available),
-                formatter.string(fromByteCount: missing)
+                formatter.string(fromByteCount: missing),
+                MaayanotName.otzaria.text
             )
         } else if let available = failure.availableBytes {
             let format = String(localized: "bootstrap.error.space.detail.availableOnly")
@@ -533,6 +533,8 @@ final class iOSBootstrapManager {
     }
 
     private func showSourceSelection() {
+        // Only a new installation gets here, and it has no older version to compare.
+        WelcomeScreenManager.suppressForFreshInstall()
         requiresInitialSourceSelection = true
         requiresSefariaConfirmation = false
         isChecking = false

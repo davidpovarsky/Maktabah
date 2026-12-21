@@ -172,23 +172,34 @@ extension HistoryViewModel {
         entriesByBookId[bookId]?.isFavorite ?? false
     }
 
+    /// A star belongs to the book, not to the place where it was given: a card
+    /// in History carries its last position, a cover on the shelf none.
     func toggleFavorite(_ book: BooksData) {
         guard let locator = book.backendLocator else { toggleFavorite(book.id); return }
+        let favorite = !isFavorite(book)
+        // An older star of the same book, kept by number.
+        if !favorite, entriesByBookId[book.id]?.isFavorite == true { toggleFavorite(book.id) }
+        let whole = LibraryCatalogStore.shared.booksById[book.id]?.backendLocator ?? locator
         Task { [weak self] in
-            try? await QualifiedLocatorStore.shared.toggleFavorite(locator, title: book.book)
+            try? await QualifiedLocatorStore.shared.setWorkFavorite(favorite, locator: whole, title: book.book)
             await MainActor.run { self?.loadBooksData() }
         }
     }
 
     func isFavorite(_ book: BooksData) -> Bool {
-        guard let locator = book.backendLocator else { return isFavorite(book.id) }
-        return favoriteBooks.contains { $0.backendLocator?.persistenceKey == locator.persistenceKey }
+        guard book.backendLocator != nil else { return isFavorite(book.id) }
+        return favoriteBooks.contains { $0.id == book.id }
     }
 
     func removeHistory(for book: BooksData) {
         guard let locator = book.backendLocator else { removeHistory(for: book.id); return }
+        if historyOrder.contains(book.id) { removeHistory(for: book.id) }
         Task { [weak self] in
-            try? await QualifiedLocatorStore.shared.removeHistory(locator)
+            // The card stands for all recorded positions of this book.
+            for entry in await QualifiedLocatorStore.shared.entries()
+            where entry.locator.backend == locator.backend && entry.locator.workKey == locator.workKey {
+                try? await QualifiedLocatorStore.shared.removeHistory(entry.locator)
+            }
             await MainActor.run { self?.loadBooksData() }
         }
     }

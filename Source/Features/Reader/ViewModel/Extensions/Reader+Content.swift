@@ -314,8 +314,10 @@ extension ReaderViewModel {
                                             restoringSourceIsCurrent: (@Sendable () throws -> Void)? = nil) {
         tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
+        // A section that comes with its passage was already resolved; "2a:7"
+        // alone would be cut again to its page.
         let resolved = ReaderDestinationResolver.resolve(locator: locator)
-        let effectiveSection = resolved.sectionLocator
+        let effectiveSection = focusLocator == nil ? resolved.sectionLocator : locator
         let effectiveFocus = focusLocator ?? resolved.focusLocator
         let destination = LibraryReaderDestination(sectionLocator: effectiveSection, focusLocator: effectiveFocus)
         guard contentLoadCoordinator.recordInitialContentDestination(destination, request: request) else { return }
@@ -356,11 +358,11 @@ extension ReaderViewModel {
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 let sourceUnitMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
                 #endif
-                let section: LibraryTextSection
-                if let version {
-                    section = try await BackendCoordinator.shared.section(at: effectiveSection, version: version)
-                } else {
-                    section = try await BackendCoordinator.shared.section(at: effectiveSection)
+                let section = try await ReaderDestinationResolver.loadSection(for: destination) { target in
+                    if let version {
+                        return try await BackendCoordinator.shared.section(at: target, version: version)
+                    }
+                    return try await BackendCoordinator.shared.section(at: target)
                 }
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
@@ -436,7 +438,8 @@ extension ReaderViewModel {
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
                 }
                 #endif
-                self.selectedSegmentLocator = self.currentDestination?.focusLocator
+                self.selectedSegmentLocator = Self.displayedFocus(
+                    of: self.currentDestination, in: section, renderModel: renderModel)
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.state = .loaded
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
@@ -489,6 +492,23 @@ extension ReaderViewModel {
                 if self.contentRequestIsCurrent(request, book: book) { self.contentLoadCoordinator.finishInitialContentRequest(request) }
             }
         }
+    }
+
+    /// The displayed line of the requested passage: a range is marked at its
+    /// first line, and a request that turned out to be the section itself is
+    /// simply shown from its start.
+    private static func displayedFocus(of destination: LibraryReaderDestination?, in section: LibraryTextSection,
+                                       renderModel: LibraryReaderRenderModel) -> TextLocator? {
+        guard let destination else { return nil }
+        guard section.locator.backend != .otzaria else { return destination.focusLocator }
+        if let focus = destination.focusLocator {
+            return focus == section.locator ? nil : renderModel.renderedSegment(for: focus)?.locator ?? focus
+        }
+        // A book without chapters opens whole, also when one paragraph was chosen.
+        guard destination.sectionLocator != section.locator,
+              let line = renderModel.renderedSegment(for: destination.sectionLocator),
+              line.locator != renderModel.renderedSegments.first?.locator else { return nil }
+        return line.locator
     }
 
     func loadTOC(book: BooksData) {

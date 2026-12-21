@@ -69,10 +69,32 @@ extension ResultsViewModel {
         }
     }
 
+    /// Rows of one name are read back as one set, so a second set must not join it.
+    func hasSavedResult(named name: String, folderId: Int64?) throws -> Bool {
+        let folder = folderId == nil ? "\(db.colFolderId) IS NULL" : "\(db.colFolderId) = ?"
+        let parameters: [Any] = folderId.map { [name, $0] as [Any] } ?? [name]
+        return try !db.fetchSyncResults(whereClause: "WHERE \(db.colName) = ? AND \(folder) LIMIT 1",
+                                        parameters: parameters).isEmpty
+    }
+
     func saveSearchResults(results: [SearchResultItem], query: String, searchMode: Int = 0, nearDistance: Int = 10, folderId: Int64?, name: String) throws {
         var groupedResults: [String: GroupedResult] = [:]
+        var savedPassages: Set<String> = []
+        var passagesPerBook: [String: Int] = [:]
 
-        for item in results {
+        for (order, item) in results.enumerated() {
+            if let passage = SavedSearchPassage(item, order: order), let token = passage.token {
+                let work = "\(passage.locator.backend.rawValue)|\(passage.locator.workKey)"
+                let edition = "\(passage.locator.persistenceKey)|\(passage.version ?? "")|\(passage.language ?? "")"
+                guard savedPassages.insert(edition).inserted else { continue }
+                // A long list in one book is split, to stay below CloudKit's 1 MB per record.
+                let count = passagesPerBook[work, default: 0]
+                passagesPerBook[work] = count + 1
+                let rowKey = passage.rowKey(part: count / 200)
+                groupedResults["passage_\(rowKey)", default: GroupedResult(archive: 0, bkId: rowKey)]
+                    .contentIds.append(token)
+                continue
+            }
             let origTable = BookTableName.numericIdString(from: item.tableName)
             guard let arc = Int(item.archive),
                   let table = Int(origTable) else { continue }
@@ -91,6 +113,8 @@ extension ResultsViewModel {
                 groupedResults[key] = newGroup
             }
         }
+
+        guard !groupedResults.isEmpty else { throw CocoaError(.fileWriteUnknown) }
 
         let options = ResultSaveOptions(
             folderId: folderId,

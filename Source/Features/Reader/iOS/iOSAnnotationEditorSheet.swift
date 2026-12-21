@@ -295,7 +295,7 @@ struct iOSAnnotationEditorSheet: View {
                             Image(systemName: "square.and.arrow.up")
                         }
                         .accessibilityIdentifier("otzaria-note-share-files")
-                        .accessibilityLabel(String(localized: "Share Mini App Files"))
+                        .accessibilityLabel(String(localized: "Share \(MaayanotName.addOn.text) Files"))
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -310,7 +310,7 @@ struct iOSAnnotationEditorSheet: View {
                     }
                     .disabled(!allowsPlainEditing || isEditingOperationActive)
                     .accessibilityIdentifier("otzaria-note-miniapps")
-                    .accessibilityLabel(String(localized: "Mini Apps"))
+                    .accessibilityLabel(MaayanotName.addOns.text)
                 }
                 #endif
                 ToolbarItem(placement: .cancellationAction) {

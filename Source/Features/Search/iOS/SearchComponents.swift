@@ -143,15 +143,13 @@ struct SearchHistoryOverlay: View {
     private var legacyInputControls: some View {
         HStack(spacing: 12) {
             Picker("Mode", selection: $viewModel.searchMode) {
-                Image(systemName: SearchMode.imageNameForMode(.phrase))
-                    .tag(SearchMode.phrase)
-                Image(systemName: SearchMode.imageNameForMode(.contains))
-                    .tag(SearchMode.contains)
-                Image(systemName: SearchMode.imageNameForMode(.or))
-                    .tag(SearchMode.or)
-                Image(systemName: SearchMode.imageNameForMode(.near))
-                    .tag(SearchMode.near)
+                ForEach(SearchMode.allCases) { mode in
+                    Image(systemName: SearchMode.imageNameForMode(mode))
+                        .accessibilityLabel(mode.bookSearchName.text)
+                        .tag(mode)
+                }
             }
+            .accessibilityIdentifier("book-search-mode")
             .controlSize(.regular)
             .pickerStyle(.segmented)
             .frame(maxWidth: .infinity)
@@ -178,7 +176,7 @@ struct SearchHistoryOverlay: View {
                     .foregroundStyle(.foreground)
             }
             .popover(isPresented: $showingHelp) {
-                SearchHelpView()
+                BookSearchHelpView()
                     .frame(width: 300, height: 450)
                     .presentationCompactAdaptation(.popover)
                     .presentationBackground(Color.appBackground)
@@ -377,6 +375,43 @@ struct SearchInputBar: View {
     }
 }
 
+// MARK: - Search modes of an open book
+
+extension SearchMode {
+    var bookSearchName: MaayanotName {
+        switch self {
+        case .phrase: .bookSearchPhrase
+        case .contains: .bookSearchAllWords
+        case .or: .bookSearchAnyWord
+        case .near: .bookSearchNear
+        }
+    }
+}
+
+/// The original four-mode help, for the four modes of the picker beside it.
+struct BookSearchHelpView: View {
+    var body: some View {
+        ThemeScrollView {
+            ThemeVStack(alignment: .leading, spacing: 12) {
+                Label(String(localized: "search.optionsHelpTitle"), systemImage: "questionmark.circle")
+                    .font(.headline)
+                    .padding(.bottom, 4)
+                ForEach(SearchMode.allCases) { mode in
+                    if mode != SearchMode.allCases.first { Divider() }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label(mode.bookSearchName.text, systemImage: SearchMode.imageNameForMode(mode))
+                            .font(.subheadline).bold()
+                        Text(mode.bookSearchName.summary ?? "")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
+                }
+            }
+            .padding()
+        }
+    }
+}
+
 // MARK: - Search Help View
 
 struct SearchHelpView: View {
@@ -410,16 +445,16 @@ struct SearchHelpView: View {
     private var otzariaModesHelp: some View {
         VStack(alignment: .leading, spacing: 12) {
             if isSefaria == nil {
-                Text(String(localized: "Otzaria Search Modes"))
+                Text(String(localized: "\(MaayanotName.otzaria.text) Search Modes"))
                     .font(.subheadline)
                     .bold()
                     .foregroundColor(.secondary)
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Label(String(localized: "Exact"), systemImage: "text.quote")
+                Label(MaayanotName.searchExact.text, systemImage: "text.quote")
                     .font(.subheadline).bold()
-                Text(String(localized: "Find a phrase or words in the exact order entered. This is the fastest search mode."))
+                Text(MaayanotName.searchExact.summary ?? "")
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -427,9 +462,9 @@ struct SearchHelpView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 4) {
-                Label(String(localized: "Advanced"), systemImage: "slider.horizontal.3")
+                Label(MaayanotName.searchAdvanced.text, systemImage: "slider.horizontal.3")
                     .font(.subheadline).bold()
-                Text(String(localized: "Powerful search with word distance, exclusions, grammatical prefixes and suffixes, spelling variants, Aramaic, and alternative words."))
+                Text(MaayanotName.searchAdvanced.summary ?? "")
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -437,9 +472,9 @@ struct SearchHelpView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 4) {
-                Label(String(localized: "Fuzzy"), systemImage: "character.bubble")
+                Label(MaayanotName.searchFuzzy.text, systemImage: "character.bubble")
                     .font(.subheadline).bold()
-                Text(String(localized: "Find words despite minor spelling errors or letter changes."))
+                Text(MaayanotName.searchFuzzy.summary ?? "")
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -447,9 +482,9 @@ struct SearchHelpView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 4) {
-                Label(String(localized: "Zayit"), systemImage: "sparkles")
+                Label(MaayanotName.zayit.text, systemImage: "sparkles")
                     .font(.subheadline).bold()
-                Text(String(localized: "Fast semantic search for sources by meaning and topic."))
+                Text(MaayanotName.zayit.summary ?? "")
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -459,14 +494,14 @@ struct SearchHelpView: View {
     private var sefariaModesHelp: some View {
         VStack(alignment: .leading, spacing: 12) {
             if isSefaria == nil {
-                Text(String(localized: "Sefaria Search Modes"))
+                Text(String(localized: "\(MaayanotName.sefaria.text) Search Modes"))
                     .font(.subheadline)
                     .bold()
                     .foregroundColor(.secondary)
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Label(String(localized: "Exact"), systemImage: "text.quote")
+                Label(MaayanotName.searchExact.text, systemImage: "text.quote")
                     .font(.subheadline).bold()
                 Text(String(localized: "Search for words or phrases exactly as entered."))
                     .font(.footnote)
@@ -478,7 +513,7 @@ struct SearchHelpView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Label(String(localized: "Lemmatized (Advanced)"), systemImage: "character.book.closed")
                     .font(.subheadline).bold()
-                Text(String(localized: "Smart search that recognizes roots, grammatical forms, and variants using Sefaria's dictionary, with configurable word distance."))
+                Text(String(localized: "Smart search that recognizes roots, grammatical forms, and variants using \(MaayanotName.sefaria.text)'s dictionary, with configurable word distance."))
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -559,6 +594,11 @@ struct SearchToolbar: ToolbarContent {
     var onSortChange: ((SearchSortKey, Bool) -> Void)?
     var onSaveResults: (() -> Void)?
     var onSavedResults: (() -> Void)?
+    var onSearchEverywhere: (() -> Void)?
+
+    private var offersSaving: Bool {
+        !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil
+    }
 
     var body: some ToolbarContent {
         // Leading
@@ -594,19 +634,16 @@ struct SearchToolbar: ToolbarContent {
             }
         }
 
-        // Play/Pause + Stop
+        // Search tab + Stop
         ToolbarItemGroup(placement: .topBarTrailing) {
-            Toggle(
-                "",
-                systemImage: viewModel.isSearching && !viewModel.isPaused
-                    ? "pause" : "play",
-                isOn: Binding(
-                    get: { viewModel.isSearching },
-                    set: { _, _ in Task { await viewModel.startSearch() }}
-                )
-            )
-            .labelStyle(.iconOnly)
-            .toggleStyle(.button)
+            // Return and the field's magnifying glass start a search.
+            if let onSearchEverywhere {
+                Button(action: onSearchEverywhere) {
+                    Label(MaayanotName.searchEverywhere.text, systemImage: "rectangle.and.text.magnifyingglass")
+                }
+                .help(MaayanotName.searchEverywhere.text)
+                .accessibilityIdentifier("book-search-everywhere")
+            }
 
             if viewModel.isSearching {
                 Button(action: { viewModel.stopSearch() }) {
@@ -620,18 +657,19 @@ struct SearchToolbar: ToolbarContent {
             }
         }
 
+        // Save menu, only when it has something to offer
+        if showSaveMenu || offersSaving {
         CustomToolbarSpacer(placement: .topBarTrailing)
 
-        // Save menu
         ToolbarItemGroup(placement: .topBarTrailing) {
             Menu {
                 if showSaveMenu {
                     Button(action: { onSavedResults?() }) {
-                        Label("Saved Results", systemImage: "bookmark")
+                        Label(MaayanotName.savedResults.text, systemImage: "bookmark")
                     }
                 }
 
-                if !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil {
+                if offersSaving {
                     Button(action: { onSaveResults?() }) {
                         Label("Save Results", systemImage: "pencil.line")
                     }
@@ -641,6 +679,7 @@ struct SearchToolbar: ToolbarContent {
             }
             .accessibilityLabel("Search Options")
             .help("Search Options")
+        }
         }
     }
 
@@ -791,7 +830,7 @@ struct UnifiedSearchToolbar: ToolbarContent {
             Menu {
                 if showSaveMenu {
                     Button(action: { onSavedResults?() }) {
-                        Label("Saved Results", systemImage: "bookmark")
+                        Label(MaayanotName.savedResults.text, systemImage: "bookmark")
                     }
                 }
 
@@ -931,7 +970,7 @@ struct SearchAdvancedOptionsView: View {
 
     @ViewBuilder
     private var sefariaOptionsSection: some View {
-        Section(header: Text(String(localized: "Sefaria Settings"))) {
+        Section(header: Text(String(localized: "\(MaayanotName.sefaria.text) Settings"))) {
             Picker(String(localized: "Match Mode"), selection: $session.sefariaMatchMode) {
                 Text(String(localized: "Exact")).tag(LibrarySearchMatchMode.exact)
                 Text(String(localized: "Lemmatized (Grammatical Forms)")).tag(LibrarySearchMatchMode.hebrewLemmatized)

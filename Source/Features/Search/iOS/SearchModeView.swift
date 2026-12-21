@@ -15,7 +15,7 @@ struct SearchModeView: View {
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
 
     private var canSaveResults: Bool {
-        BackendCoordinator.shared.usesNativeMaktabahDataPath && navigationManager.unifiedSearchSession.results.contains { Int($0.archive) != nil }
+        navigationManager.unifiedSearchSession.results.contains { $0.backendLocator != nil || $0.usesLegacyStore }
     }
 
     var body: some View {
@@ -31,7 +31,9 @@ struct SearchModeView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             ftsMigrationBanner()
         }
-        .navigationBarTitleDisplayMode(session.results.isEmpty ? .automatic : .inline)
+        // The selected tab already names this screen; the field starts at the top.
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(removing: .title)
         .toolbar {
             GlobalSearchToolbar(
                 session: session,
@@ -53,6 +55,7 @@ struct SearchModeView: View {
                 results: session.results,
                 query: session.query,
                 searchMode: session.scope == .exact ? .phrase : (session.scope == .fuzzy ? .contains : .near),
+                nearDistance: session.nearDistanceForReader,
                 searchViewModel: viewModel
             )
         }

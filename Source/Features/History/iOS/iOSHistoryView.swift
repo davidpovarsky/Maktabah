@@ -34,7 +34,7 @@ struct iOSHistoryView: View {
                         navigationManager.openBook(book, options: OpenBookOptions(contentId: lastId))
                     }
                 )
-            } else if filteredFavorites.isEmpty {
+            } else if filteredHistory.isEmpty {
                 HistoryEmptyState(searchText: viewModel.searchText)
             }
 
@@ -100,7 +100,7 @@ struct iOSAddFavoriteSheet: View {
                 searchViewModel.updateDisplayedCategories()
             }
             .onAppear {
-                searchViewModel.setSelectedBooks(Set(viewModel.favoriteBookIds))
+                searchViewModel.setSelectedBooks(Set(viewModel.favoriteBooks.map(\.id)))
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -109,12 +109,11 @@ struct iOSAddFavoriteSheet: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") {
                         let newFavs = searchViewModel.selectedBookIds
-                        let currentFavs = Set(viewModel.favoriteBookIds)
-                        for id in newFavs.subtracting(currentFavs) {
-                            viewModel.toggleFavorite(id)
-                        }
-                        for id in currentFavs.subtracting(newFavs) {
-                            viewModel.toggleFavorite(id)
+                        let currentFavs = Set(viewModel.favoriteBooks.map(\.id))
+                        // By book, not by number: online libraries have no row
+                        // in the local database for a number to match.
+                        for book in LibraryCatalogStore.shared.getBook(Array(newFavs.symmetricDifference(currentFavs))) {
+                            viewModel.toggleFavorite(book)
                         }
                         dismiss()
                     }

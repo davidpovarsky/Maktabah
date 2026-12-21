@@ -86,11 +86,14 @@ struct iOSBootstrapView: View {
             }
         }
         .onChange(of: bootstrapManager.isReady) { oldValue, newValue in
-            if !libraryOnly, newValue, AppConfig.useICloud {
+            guard !libraryOnly, newValue else { return }
+            if AppConfig.useICloud {
                 CloudKitSyncManager.shared.fetchChanges()
-                if WelcomeScreenManager.shouldShow {
-                    showWelcomeScreen = true
-                }
+            }
+            // Not tied to iCloud. The app is ready only after the first-run
+            // source chooser, so the news never covers it.
+            if WelcomeScreenManager.shouldShow {
+                showWelcomeScreen = true
             }
         }
         .sheet(isPresented: $showWelcomeScreen) {
@@ -150,12 +153,12 @@ private struct BootstrapSefariaConfirmationView: View {
             .buttonStyle(.plain)
             .foregroundStyle(.tint)
 
-            Label(String(localized: "bootstrap.source.sefaria.title"), systemImage: "cloud.fill")
+            Label(MaayanotName.sefaria.text, systemImage: "cloud.fill")
                 .font(.headline)
-            Text(String(localized: "bootstrap.source.sefaria.confirmation"))
+            Text(String(format: String(localized: "bootstrap.source.sefaria.confirmation"), MaayanotName.sefaria.text))
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            Button(String(localized: "bootstrap.source.sefaria.continue"), action: onContinue)
+            Button(String(format: String(localized: "bootstrap.source.sefaria.continue"), MaayanotName.sefaria.text), action: onContinue)
                 .buttonStyle(.borderedProminent)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -209,14 +212,14 @@ private struct BootstrapSourceSelectionView: View {
 
             VStack(spacing: 10) {
                 sourceButton(
-                    title: String(localized: "bootstrap.source.otzaria.title"),
-                    detail: String(localized: "bootstrap.source.otzaria.detail"),
+                    title: MaayanotName.otzaria.text,
+                    detail: MaayanotName.otzaria.summary ?? "",
                     systemImage: "externaldrive.fill",
                     source: .otzaria
                 )
                 sourceButton(
-                    title: String(localized: "bootstrap.source.sefaria.title"),
-                    detail: String(localized: "bootstrap.source.sefaria.detail"),
+                    title: MaayanotName.sefaria.text,
+                    detail: MaayanotName.sefaria.summary ?? "",
                     systemImage: "cloud.fill",
                     source: .sefaria
                 )

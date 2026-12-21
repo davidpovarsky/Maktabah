@@ -6,6 +6,8 @@ import UIKit
 struct iOSLibraryView: View {
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
     @Environment(\.maktabahNativeRoutingSession) private var nativeSession
+    @Environment(\.readerSidebarCatalogToolbarHidden) private var sidebarHidesToolbar
+    @Environment(\.otzariaHanlinChatOwner) private var studyChatOwner
 
     var body: some View {
         @Bindable var viewModel = navigationManager.libraryViewModel
@@ -26,7 +28,7 @@ struct iOSLibraryView: View {
                 handleSelectionChange(viewModel: viewModel)
             }
             .toolbar {
-                toolbarContent(viewModel: viewModel)
+                if !sidebarHidesToolbar { toolbarContent(viewModel: viewModel) }
             }
             .sheet(isPresented: $viewModel.showingImportSheet) {
                 NavigationStack {
@@ -117,6 +119,10 @@ struct iOSLibraryView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .themeBackground()
+            } else if case let .error(message) = viewModel.state {
+                LibraryLoadFailureView(message: message) { await viewModel.refreshLibrary() }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .themeBackground()
             }
         }
         .withActiveIntegrationStates()
@@ -160,20 +166,25 @@ struct iOSLibraryView: View {
 
     @ToolbarContentBuilder
     private func standardToolbarItems(viewModel: LibraryViewModel) -> some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            groupByMenu(viewModel: viewModel)
+        if viewModel.supportsAuthorGrouping {
+            ToolbarItem(placement: .topBarTrailing) {
+                groupByMenu(viewModel: viewModel)
+            }
         }
 
-        ToolbarItem(placement: .topBarTrailing) {
-            if AppConfig.isUsingBundleMode {
+        if viewModel.supportsDownloadedFilter {
+            ToolbarItem(placement: .topBarTrailing) {
                 downloadedFilterToggle(viewModel: viewModel)
             }
         }
 
         CustomToolbarSpacer(placement: .topBarTrailing)
 
-        ToolbarItem(placement: .topBarTrailing) {
-            optionsMenu(viewModel: viewModel)
+        // Without any of these the menu would open empty.
+        if viewModel.managesOfflineWorks || viewModel.canImportBooks || studyChatOwner != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                optionsMenu(viewModel: viewModel)
+            }
         }
     }
 
@@ -212,14 +223,35 @@ struct iOSLibraryView: View {
 
     private func optionsMenu(viewModel: LibraryViewModel) -> some View {
         Menu {
+            LibraryOptionsMenuItems(viewModel: viewModel)
+        } label: {
+            Image(systemName: "ellipsis")
+        }
+        .accessibilityLabel(String(localized: .Library.libraryOptions))
+        .help(String(localized: .Library.libraryOptions))
+        .accessibilityIdentifier("library-options")
+        .background { MaktabahNativeLibraryComponentMarker(anchor: .options, model: viewModel) }
+    }
+}
+
+/// The commands of the original options menu, for the list and the shelves.
+private struct LibraryOptionsMenuItems: View {
+    let viewModel: LibraryViewModel
+    /// The sheets belong to the list, so the shelves switch to it first.
+    var showList: () -> Void = {}
+
+    var body: some View {
+        if viewModel.managesOfflineWorks {
             Button {
                 viewModel.enterSelectionMode()
             } label: {
                 Label(.Library.select, systemImage: "checkmark.circle")
             }
+        }
 
-            if MaktabahBookUpdateSafety.isMaktabahActive {
+        if MaktabahBookUpdateSafety.isMaktabahActive {
             Button {
+                showList()
                 viewModel.showingUpdateSheet = true
             } label: {
                 let bookUpdates = String(localized: .Library.booksUpdates)
@@ -230,21 +262,59 @@ struct iOSLibraryView: View {
                     systemImage: "arrow.triangle.2.circlepath"
                 )
             }
-            }
+        }
 
-            OtzariaHanlinChatLaunchButton(identifier: "otzaria-hanlin-global-launch")
+        OtzariaHanlinChatLaunchButton(identifier: "otzaria-hanlin-global-launch")
 
+        if viewModel.canImportBooks {
             Button {
+                showList()
                 viewModel.showingImportSheet = true
             } label: {
                 Label(String(localized: .Library.importBook), systemImage: "plus.viewfinder")
             }
+        }
+    }
+}
+
+/// The list's toolbar commands in one menu, for the shelves. Selecting books
+/// opens the list by itself, because only the list can show a selection.
+struct LibraryShelvesOptionsMenu: View {
+    let viewModel: LibraryViewModel
+    let showList: () -> Void
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Menu {
+            Button(action: showList) {
+                Label(StudyWorkspaceText(locale: locale)("Show List", "תצוגת רשימה"), systemImage: "list.bullet")
+            }
+            .accessibilityIdentifier("library-layout-toggle")
+            if viewModel.supportsAuthorGrouping {
+                Picker("Group By", selection: Binding(
+                    get: { viewModel.viewMode },
+                    set: { viewModel.viewMode = $0 }
+                )) {
+                    Label("Category", systemImage: "folder").tag(LibraryViewMode.category)
+                    Label("Author", systemImage: "person").tag(LibraryViewMode.author)
+                }
+                .pickerStyle(.inline)
+            }
+            if viewModel.supportsDownloadedFilter {
+                Toggle(isOn: Binding(
+                    get: { viewModel.showOnlyDownloaded },
+                    set: { viewModel.showOnlyDownloaded = $0 }
+                )) {
+                    Label(StudyWorkspaceText(locale: locale)("Downloaded", "ספרים במכשיר"),
+                          systemImage: "line.3.horizontal.decrease")
+                }
+            }
+            LibraryOptionsMenuItems(viewModel: viewModel, showList: showList)
         } label: {
             Image(systemName: "ellipsis")
         }
         .accessibilityLabel(String(localized: .Library.libraryOptions))
         .help(String(localized: .Library.libraryOptions))
         .accessibilityIdentifier("library-options")
-        .background { MaktabahNativeLibraryComponentMarker(anchor: .options, model: viewModel) }
     }
 }

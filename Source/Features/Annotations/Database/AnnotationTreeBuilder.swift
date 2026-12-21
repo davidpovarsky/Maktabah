@@ -232,7 +232,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     }
 
     private func handleAddBookGrouping(_ annotation: Annotation, root: AnnotationNode, annotationId: Int64) {
-        let bookNode = findOrCreateBookNode(for: annotation.bkId, in: root)
+        let bookNode = findOrCreateBookNode(for: annotation, in: root)
         let annotationNode = AnnotationNode(
             title: displayTitle(for: annotation),
             kind: .annotation,
@@ -579,7 +579,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         var affectedExistingParents = Set<AnnotationNode>()
 
         for annotation in annotations {
-            let bookNode = findOrCreateBookNode(for: annotation.bkId, in: root)
+            let bookNode = findOrCreateBookNode(for: annotation, in: root)
             if initialParentSet.contains(ObjectIdentifier(bookNode)) {
                 affectedExistingParents.insert(bookNode)
             }
@@ -679,7 +679,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
 
         for bkId in grouped.keys {
             let annsForBook = grouped[bkId] ?? []
-            let bookTitle = bookTitles[bkId] ?? "Unknown Book (\(bkId))"
+            let bookTitle = bookTitles[bkId] ?? annsForBook.first?.resolvedBookTitle ?? String(localized: "Unknown Book (\(bkId))")
             let bookNode = AnnotationNode(
                 title: bookTitle,
                 kind: .book,
@@ -857,7 +857,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         LibraryCatalogStore.shared.getBook([bkId]).first?.book
     }
 
-    private func findOrCreateBookNode(for bkId: Int, in root: AnnotationNode) -> AnnotationNode {
+    private func findOrCreateBookNode(for note: Annotation, in root: AnnotationNode) -> AnnotationNode {
+        let bkId = note.bkId
         if let existing = root.children.first(where: { node in
             if node.kind == .book, let nodeBkId = node.bookId, nodeBkId == bkId {
                 return true
@@ -870,7 +871,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         }
 
         guard let book = LibraryCatalogStore.shared.getBook([bkId]).first else {
-            let fallbackTitle = "Unknown Book (\(bkId))"
+            // The catalogue may still be loading; the note itself knows its book.
+            let fallbackTitle = LegacyIdentityRegistry.shared.title(for: bkId) ?? note.resolvedBookTitle
             let fallbackNode = AnnotationNode(
                 title: fallbackTitle,
                 kind: .book,

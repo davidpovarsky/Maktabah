@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "Widget Anotasi"
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ווידג׳ט הערות"
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anotasi"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערות"
           }
         }
       }
@@ -67,6 +79,12 @@
             "state" : "translated",
             "value" : "Menampilkan anotasi terbaru Anda."
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג את ההערות האחרונות שלך."
+          }
         }
       }
     },
@@ -89,6 +107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menampilkan buku yang baru saja Anda baca."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג את הספרים האחרונים שקראת."
           }
         }
       }
@@ -113,6 +137,12 @@
             "state" : "translated",
             "value" : "Riwayat"
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריה"
+          }
         }
       }
     },
@@ -135,6 +165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Widget Riwayat"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ווידג׳ט היסטוריה"
           }
         }
       }
@@ -159,6 +195,12 @@
             "state" : "translated",
             "value" : "Tidak ada anotasi yang ditemukan."
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נמצאו הערות."
+          }
         }
       }
     },
@@ -181,6 +223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tidak ada riwayat yang ditemukan."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין עדיין היסטוריה."
           }
         }
       }
@@ -205,6 +253,12 @@
             "state" : "translated",
             "value" : "Akses cepat ke kitab yang baru saja dibaca."
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גישה מהירה לספרים האחרונים שקראת."
+          }
         }
       }
     },
@@ -227,6 +281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Akses cepat ke anotasi terbaru."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גישה מהירה להערות האחרונות שלך."
           }
         }
       }
@@ -251,6 +311,12 @@
             "state" : "translated",
             "value" : "Anotasi Terbaru"
           }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערות אחרונות"
+          }
         }
       }
     },
@@ -273,6 +339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riwayat Terbaru"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נקראו לאחרונה"
           }
         }
       }

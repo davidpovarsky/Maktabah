@@ -116,12 +116,13 @@ class AnnotationContentView: UIView, UIContentView {
         secondaryLabel.textColor = secondaryInfo.color
         secondaryLabel.isHidden = secondaryInfo.isHidden
 
-        if let pgArb = ann.pageArb {
-            pageLabel.text = "ج \(ann.partArb ?? "") ∙ ص \(pgArb)"
-            pageLabel.isHidden = false
-        } else {
-            pageLabel.isHidden = true
+        let place = ann.pageText ?? ann.backendLocator.flatMap { locator -> String? in
+            // A line of Otzaria's needs the database, which a list cell must not read.
+            guard locator.backend != .otzaria else { return nil }
+            return BookAnnotationsViewModel.passage(at: locator)
         }
+        pageLabel.text = place
+        pageLabel.isHidden = place == nil
     }
 
     private struct SecondaryInfo {
@@ -156,7 +157,7 @@ class AnnotationContentView: UIView, UIContentView {
             if let title, !title.isEmpty {
                 return SecondaryInfo(text: title, color: .secondaryLabel, isHidden: false)
             } else {
-                return SecondaryInfo(text: "Book #\(ann.bkId) not found", color: .systemRed, isHidden: false)
+                return SecondaryInfo(text: String(localized: "Unknown Book (\(ann.bkId))"), color: .systemRed, isHidden: false)
             }
         } else {
             if !ann.tags.isEmpty {

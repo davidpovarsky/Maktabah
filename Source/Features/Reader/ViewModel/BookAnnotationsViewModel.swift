@@ -25,6 +25,8 @@ final class BookAnnotationsViewModel {
     var filteredAnnotations: [Annotation] = []
     var scrollPositionId: Int64?
     private(set) var hasLoaded: Bool = false
+    /// The passage of each note, by `stableId`; read with the notes, not while drawing.
+    private(set) var passages: [Int64: String] = [:]
 
     private var searchDebounceTask: Task<Void, Never>?
     @ObservationIgnored
@@ -95,7 +97,35 @@ final class BookAnnotationsViewModel {
         self.bookAnnotations = anns
         self.filterAnnotations(with: self.searchText)
         self.hasLoaded = true
+
+        #if os(iOS)
+        let places: [Int64: TextLocator] = anns.reduce(into: [:]) { result, note in
+            result[note.stableId] = LegacyIdentityRegistry.shared.locator(for: note.contentId) ?? note.backendLocator
+                ?? (BackendCoordinator.shared.activeBackendID == .otzaria && note.bkId > 0
+                    ? TextLocator(backend: .otzaria, workKey: "book:\(note.bkId)", position: .legacyLine(note.contentId)) : nil)
+        }
+        let found = await Task.detached(priority: .userInitiated) { places.compactMapValues(Self.passage) }.value
+        guard loadGeneration == generation, self.bookId == bookId else { return }
+        passages = found
+        #endif
     }
+
+    #if os(iOS)
+    nonisolated static func passage(at locator: TextLocator) -> String? {
+        switch (locator.backend, locator.position) {
+        case (.otzaria, .legacyLine(let line)):
+            return Annotation.extractOtzariaBookId(from: locator.workKey).flatMap {
+                OtzariaMaktabahBridge.shared.reference(bookID: $0, atOrAfterLine: line)
+            }
+        case (_, .canonicalRef(let reference)):
+            guard LibraryPresentationPolicy.prefersHebrew(), let place = MaayanotReadingPlace.label(for: locator) else { return reference }
+            let verses = reference.split(separator: ":").dropFirst().compactMap { Int($0) }.map(TalmudHebrewAddressFormatter.hebrewDafNumeral)
+            return ([place] + verses).joined(separator: ", ")
+        default:
+            return nil
+        }
+    }
+    #endif
 
     private func filterAnnotations(with query: String) {
         guard !query.isEmpty else {

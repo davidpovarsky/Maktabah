@@ -42,10 +42,11 @@ private enum Lang {
         Locale.current.language.languageCode?.identifier ?? "en"
     }
 
-    static func pick(ar: String, id: String, en: String) -> String {
+    static func pick(ar: String, id: String, en: String, he: String) -> String {
         switch code {
         case "ar": ar
         case "id": id
+        case "he": he
         default: en
         }
     }
@@ -82,11 +83,13 @@ private extension FeatureItem {
                 ar: "بحث أسرع بكثير",
                 id: "Pencarian Jauh Lebih Cepat",
                 en: "Much Faster Search",
+                he: "חיפוש מהיר בהרבה",
             ),
             description: Lang.pick(
                 ar: "البحث في آلاف الكتب الذي كان يستغرق دقائق أصبح ينتهي في ثوانٍ (بعد تحديث الفهرس). وتُحمَّل مقتطفات النصوص أثناء التمرير.",
                 id: "Pencarian di ribuan kitab yang sebelumnya memakan waktu bermenit-menit kini selesai dalam hitungan detik (setelah pembaruan indeks). Cuplikan teks dimuat saat daftar digulir.",
                 en: "Searching across thousands of books that previously took minutes now finishes in seconds (after index update). Text snippets load as you scroll.",
+                he: "חיפוש באלפי ספרים שנמשך דקות מסתיים עכשיו בתוך שניות (אחרי עדכון האינדקס). קטעי הטקסט נטענים תוך כדי גלילה.",
             ),
             badge: badge,
         )
@@ -102,11 +105,13 @@ private extension FeatureItem {
                 ar: "خطوط ملونة",
                 id: "Garis Bawah Berwarna",
                 en: "Colored Underlines",
+                he: "קו תחתון צבעוני",
             ),
             description: Lang.pick(
                 ar: "ميّز النصوص بخطوط ملونة تحت الكلمات كبديل للتظليل المعتاد.",
                 id: "Tandai teks dengan garis bawah berwarna sebagai alternatif dari sorotan stabilo.",
                 en: "Annotate text with colored underlines as an alternative to standard highlights.",
+                he: "אפשר לסמן טקסט בקו תחתון צבעוני במקום בהדגשה הרגילה.",
             ),
             badge: badge,
         )
@@ -122,11 +127,13 @@ private extension FeatureItem {
                 ar: "ترتيب زمني للملاحظات",
                 id: "Lini Masa Anotasi",
                 en: "Annotation Timeline",
+                he: "הערות לפי זמן",
             ),
             description: Lang.pick(
                 ar: "يمكن الآن تجميع الملاحظات والتظليلات حسب وقت إنشائها.",
                 id: "Catatan dan sorotan kini dapat dikelompokkan berdasarkan tanggal pembuatan.",
                 en: "Notes and highlights can now be grouped by creation date.",
+                he: "אפשר לקבץ הערות וסימונים לפי תאריך היצירה.",
             ),
             badge: badge,
         )
@@ -142,11 +149,13 @@ private extension FeatureItem {
                 ar: "تقدم تنزيل الكتب",
                 id: "Progres Unduhan Kitab",
                 en: "Download Progress",
+                he: "התקדמות ההורדה",
             ),
             description: Lang.pick(
                 ar: "تابع نسبة وتقدم التنزيل مباشرة عند تحميل كتب جديدة إلى المكتبة.",
                 id: "Persentase dan progres unduhan diperbarui secara real-time saat mengunduh kitab baru.",
                 en: "Download progress and status now real-time updated when adding new books to your library.",
+                he: "התקדמות ההורדה מתעדכנת בזמן אמת כשמוסיפים ספרים לספרייה.",
             ),
             badge: badge,
         )
@@ -163,11 +172,13 @@ private extension FeatureItem {
                 ar: "تصميم متكيف",
                 id: "Tata Letak Adaptif",
                 en: "Adaptive Layout",
+                he: "תצוגה מותאמת",
             ),
             description: Lang.pick(
                 ar: "تتكيف واجهة القراءة والتنقل بين الأقسام تلقائياً في الوضعين الرأسي والأفقي.",
                 id: "Tampilan ruang baca dan perpindahan tab kini otomatis menyesuaikan di mode portrait maupun landscape.",
                 en: "The reader layout and tab transitions now adapt automatically between portrait and landscape.",
+                he: "תצוגת הקריאה והמעבר בין הלשוניות מותאמים אוטומטית למסך לאורך ולרוחב.",
             ),
         )
         #else
@@ -180,11 +191,13 @@ private extension FeatureItem {
                 ar: "مزامنة CloudKit",
                 id: "Sinkronisasi CloudKit",
                 en: "CloudKit Sync",
+                he: "סנכרון CloudKit",
             ),
             description: Lang.pick(
                 ar: "أصبحت مزامنة الملاحظات والسجل ونتائج البحث أكثر استقراراً عبر جميع أجهزتك، بما فيها أندرويد.",
                 id: "Sinkronisasi catatan, riwayat, dan hasil pencarian kini lebih stabil di semua perangkat, termasuk Android.",
                 en: "Notes, history, and saved search sync is now more reliable across all your devices, including Android.",
+                he: "הסנכרון של ההערות, ההיסטוריה והחיפושים השמורים אמין יותר בכל המכשירים, כולל Android.",
             ),
         )
         #endif
@@ -192,7 +205,7 @@ private extension FeatureItem {
 }
 
 private func makeFeatures() -> [FeatureItem] {
-    let newBadge = Lang.pick(ar: "جديد", id: "Baru", en: "New")
+    let newBadge = Lang.pick(ar: "جديد", id: "Baru", en: "New", he: "חדש")
     return [
         .search(badge: newBadge),
         .underline(badge: newBadge),
@@ -217,8 +230,8 @@ struct WelcomeScreenView: View {
 
     private var actionButtonTitle: String {
         isLastPage
-            ? Lang.pick(ar: "متابعة", id: "Lanjutkan", en: "Continue")
-            : Lang.pick(ar: "التالي", id: "Lanjut", en: "Next")
+            ? Lang.pick(ar: "متابعة", id: "Lanjutkan", en: "Continue", he: "המשך")
+            : Lang.pick(ar: "التالي", id: "Lanjut", en: "Next", he: "הבא")
     }
 
     private func go(to index: Int) {
@@ -313,6 +326,7 @@ struct WelcomeScreenView: View {
                 ar: "ما الجديد في ٤٫٠",
                 id: "Yang Baru di 4.0",
                 en: "What's New in 4.0",
+                he: "מה חדש בגרסה 4.0",
             ))
             .font(.headline.weight(.bold))
             .padding(.horizontal, 64)
@@ -320,7 +334,7 @@ struct WelcomeScreenView: View {
             HStack {
                 Spacer()
                 Button(action: onDismiss) {
-                    Text(verbatim: Lang.pick(ar: "تخطي", id: "Lewati", en: "Skip"))
+                    Text(verbatim: Lang.pick(ar: "تخطي", id: "Lewati", en: "Skip", he: "דילוג"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -517,6 +531,7 @@ private struct PageIndicator: View {
                     ar: "الصفحة \(index + 1) من \(count)",
                     id: "Halaman \(index + 1) dari \(count)",
                     en: "Page \(index + 1) of \(count)",
+                    he: "עמוד \(index + 1) מתוך \(count)",
                 ))
                 .accessibilityAddTraits(index == current ? .isSelected : [])
             }

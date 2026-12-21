@@ -60,6 +60,13 @@ extension Annotation {
 }
 
 extension Annotation {
+    /// Part and page in the language of the app, for a printed book.
+    var pageText: String? {
+        guard backendLocator == nil, pageArb != nil else { return nil }
+        let place = "\(String(localized: "Page")) \(page)"
+        return part > 0 ? "\(String(localized: "Part")) \(part) ∙ \(place)" : place
+    }
+
     static func extractOtzariaBookId(from workKey: String) -> Int? {
         if workKey.hasPrefix("book:") {
             return Int(workKey.dropFirst("book:".count))

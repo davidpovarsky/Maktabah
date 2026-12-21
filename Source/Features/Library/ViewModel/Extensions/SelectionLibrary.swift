@@ -132,6 +132,7 @@ extension LibraryViewModel {
     }
 
     private func selectedDeletePredicate(for selected: [BooksData]) -> (BooksData) -> Bool {
+        if managesOfflineWorks { return { self.isBookDownloaded($0) } }
         let shouldRemove = CoreBookOriginClassifier.shared.makeShouldRemoveBookPredicate()
         guard AppConfig.isUsingBundleMode else {
             return shouldRemove
@@ -158,6 +159,9 @@ extension LibraryViewModel {
     }
 
     private func selectedDownloadBooks(orderedByDisplay: Bool) -> [BooksData] {
+        if managesOfflineWorks {
+            return selectedBooksInMemory(orderedByDisplay: orderedByDisplay).filter { !isBookDownloaded($0) }
+        }
         guard AppConfig.isUsingBundleMode else { return [] }
         let selected = selectedBooksInMemory(orderedByDisplay: orderedByDisplay)
         guard !selected.isEmpty else { return [] }
@@ -227,13 +231,41 @@ extension LibraryViewModel {
         let books = orderedSelectedDeleteBooks()
         guard !books.isEmpty else { return }
         Task { [weak self] in
-            _ = try? await BookMutationEngine.shared.deleteBooks(books)
+            if let self, managesOfflineWorks {
+                // A failure keeps the selection for another attempt.
+                guard await removeOfflineWorks(books) else { return onFinished() }
+            } else {
+                _ = try? await BookMutationEngine.shared.deleteBooks(books)
+            }
             self?.exitSelectionMode()
             onFinished()
         }
     }
 
+    /// Sefaria's downloads belong to its own provider, not to the archives
+    /// that `BookMutationEngine` edits. Returns false after a failure.
+    private func removeOfflineWorks(_ books: [BooksData]) async -> Bool {
+        guard let provider = BackendCoordinator.shared.offlineWorkProvider() else { return false }
+        let backendID = BackendCoordinator.shared.activeBackendID
+        let workKeys = Set(books.compactMap(\.backendLocator).filter { $0.backend == backendID }.map(\.workKey))
+        guard !workKeys.isEmpty else { return true }
+        var failure: Error?
+        do { try await provider.remove(workKeys: workKeys) } catch { failure = error }
+        // Some works may be gone even after an error.
+        await LibraryOfflineAvailabilityController.shared.refresh()
+        updateDisplayedCategories()
+        guard let failure else { return true }
+        ReusableFunc.showAlert(title: String(localized: .Library.deleteDownload), message: failure.localizedDescription)
+        return false
+    }
+
     nonisolated func deleteSingleBook(_ book: BooksData) async {
+        if await managesOfflineWorks {
+            if await removeOfflineWorks([book]) {
+                await MainActor.run { _ = selectedBookIds.remove(book.id) }
+            }
+            return
+        }
         do {
             _ = try await BookMutationEngine.shared.deleteBook(book)
             await MainActor.run {

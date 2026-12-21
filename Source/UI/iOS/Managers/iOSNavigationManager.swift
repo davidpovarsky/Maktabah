@@ -843,9 +843,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 updatedTab.viewModel.searchMode = mode
             }
             updatedTab.viewModel.nearDistance = options.nearDistance
-            if let target = options.targetAnnotation {
-                updatedTab.viewModel.targetAnnotation = target
-            }
+            // Also when there is none: an earlier target would pull a new
+            // search result back to the old note.
+            updatedTab.viewModel.targetAnnotation = options.targetAnnotation
             if let contentId = options.contentId {
                 let isSameContent = updatedTab.viewModel.currentContentId == contentId
                 if let event = options.searchEvent {

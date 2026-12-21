@@ -294,13 +294,20 @@ struct SearchFilterModalView: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> UINavigationController {
         let filterVC = iOSSearchFilterViewController()
-        filterVC.title = "סינון לפי ספרים"
+        filterVC.title = MaayanotName.filterByBooks.hebrew
         filterVC.selectedBookIds = session.selectedBookIds
         filterVC.onSelectionChanged = { [weak filterVC] ids in
             guard let filterVC else { return }
             session.selectedBookIds = ids
             viewModel.setSelectedBooks(ids)
             context.coordinator.updateToolbar(in: filterVC)
+        }
+        filterVC.onShowBookInfo = { [weak filterVC] book in
+            // The root's info sheet cannot appear above this one, and an active
+            // search field is itself a presented controller: present from the top.
+            var presenter: UIViewController? = filterVC
+            while let next = presenter?.presentedViewController { presenter = next }
+            presenter?.present(UIHostingController(rootView: iOSBookInfoView(book: book)), animated: true)
         }
         filterVC.applyCategories(viewModel.displayedCategories)
 

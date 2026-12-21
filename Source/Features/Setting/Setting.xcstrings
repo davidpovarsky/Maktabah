@@ -16,6 +16,12 @@
                   "value": "Existing Annotations Found"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "נמצאו הערות קיימות"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -33,16 +39,22 @@
                   "value": "التعليقات ونتائج البحث"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Anotasi & Hasil Pencarian"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Annotations & Search Results"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הערות ותוצאות חיפוש"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Anotasi & Hasil Pencarian"
                }
             }
          }
@@ -60,6 +72,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Annotations already exist in the destination folder. Would you like to keep them (and delete the old ones) or overwrite them with the old ones?"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בתיקיית היעד כבר יש הערות. להשאיר אותן (ולמחוק את הישנות) או להחליף אותן בישנות?"
                }
             },
             "id": {
@@ -85,6 +103,12 @@
                   "value": "Appearance"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מראה"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -106,6 +130,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Application Update"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "עדכון האפליקציה"
                }
             },
             "id": {
@@ -131,6 +161,12 @@
                   "value": "Archive Files"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "קובצי הספרים"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -148,16 +184,22 @@
                   "value": "فحص دوري نصف سنوي حتى إيقاف المفتاح وإعادة تشغيله."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Pemeriksaan rutin setengah tahunan hingga tombol dinonaktifkan dan dinyalakan ulang."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Bi-Annual Routine Check until toggled off and on again."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בדיקה שגרתית פעמיים בשנה, עד לכיבוי והפעלה מחדש."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Pemeriksaan rutin setengah tahunan hingga tombol dinonaktifkan dan dinyalakan ulang."
                }
             }
          }
@@ -171,16 +213,22 @@
                   "value": "وضع الحزمة"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Mode Bundel"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Bundle Mode"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מצב מובנה"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Mode Bundel"
                }
             }
          }
@@ -194,16 +242,22 @@
                   "value": "استخدم قاعدة البيانات المدمجة في التطبيق (للقراءة فقط). بالنسبة للمكتبة الكاملة، قم بتعطيل هذا واختر مجلدا مخصصا."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Gunakan basis data bawaan aplikasi (hanya baca). Untuk Perpustakaan Lengkap, nonaktifkan ini dan pilih folder khusus."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Use the app's built-in database (read-only). For the Full Library, disable this and choose a custom folder."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "שימוש במסד הנתונים המובנה באפליקציה (לקריאה בלבד). לספרייה המלאה יש לכבות ולבחור תיקייה."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Gunakan basis data bawaan aplikasi (hanya baca). Untuk Perpustakaan Lengkap, nonaktifkan ini dan pilih folder khusus."
                }
             }
          }
@@ -221,6 +275,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Check Updates when App Open"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בדיקת עדכונים בפתיחת האפליקציה"
                }
             },
             "id": {
@@ -246,6 +306,12 @@
                   "value": "Choose Annotations Folder…"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בחירת תיקיית הערות…"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -269,6 +335,12 @@
                   "value": "Choose Library Folder…"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בחירת תיקיית ספרייה…"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -286,16 +358,22 @@
                   "value": "تنظيف البيانات التي تم تنزيلها (وضع الحزمة)"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Bersihkan Data yang Diunduh (Mode Bundel)"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Cleanup Downloaded Data (Bundle Mode)"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ניקוי נתונים שהורדו (מצב מובנה)"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Bersihkan Data yang Diunduh (Mode Bundel)"
                }
             }
          }
@@ -309,16 +387,22 @@
                   "value": "سيؤدي هذا إلى حذف جميع ملفات SQLite التي تم تنزيلها، والفهرس، وذاكرة التخزين المؤقت من تخزين وضع الحزمة."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Ini akan menghapus semua file SQLite yang diunduh, indeks, dan cache dari penyimpanan mode bundel."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "This will delete all downloaded SQLite files, index, and cache from the bundle mode storage."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הפעולה תמחק את כל קובצי ה־SQLite, האינדקס והמטמון שהורדו במצב המובנה."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Ini akan menghapus semua file SQLite yang diunduh, indeks, dan cache dari penyimpanan mode bundel."
                }
             }
          }
@@ -332,16 +416,22 @@
                   "value": "تم إعادة تعيين رمز CloudKit. ستبدأ المزامنة الكاملة."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Token CloudKit telah diatur ulang. Sinkronisasi penuh akan dimulai."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "CloudKit token has been reset. Full sync will start."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אסימון CloudKit אופס. סנכרון מלא יתחיל."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Token CloudKit telah diatur ulang. Sinkronisasi penuh akan dimulai."
                }
             }
          }
@@ -355,16 +445,22 @@
                   "value": "المزامنة عبر الأنظمة الأساسية"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Sinkronisasi Lintas-Platform"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Cross-Platform Sync"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "סנכרון בין פלטפורמות"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Sinkronisasi Lintas-Platform"
                }
             }
          }
@@ -378,16 +474,22 @@
                   "value": "قم بإخطار الأنظمة الأساسية الأخرى بالمزامنة عند إجراء التغييرات."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Beri tahu platform lain untuk melakukan sinkronisasi saat terdapat perubahan."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Notify other platforms to sync when changes are made."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הודעה לפלטפורמות אחרות לסנכרן כשיש שינויים."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Beri tahu platform lain untuk melakukan sinkronisasi saat terdapat perubahan."
                }
             }
          }
@@ -405,6 +507,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Current Path"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הנתיב הנוכחי"
                }
             },
             "id": {
@@ -430,6 +538,12 @@
                   "value": "Database Files"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "קובצי מסד הנתונים"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -447,16 +561,22 @@
                   "value": "وضع قاعدة البيانات"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Mode Basis Data"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Database Mode"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מצב מסד הנתונים"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Mode Basis Data"
                }
             }
          }
@@ -476,6 +596,12 @@
                   "value": "Debug Worker URL"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "כתובת Worker לבדיקות"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -493,16 +619,22 @@
                   "value": "قم بتنزيل المكتبة الكاملة (Google Drive)"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Unduh Perpustakaan Lengkap (Google Drive)"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Download Full Library (Google Drive)"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הורדת הספרייה המלאה (Google Drive)"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Unduh Perpustakaan Lengkap (Google Drive)"
                }
             }
          }
@@ -522,6 +654,12 @@
                   "value": "Download Selective Library…"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הורדת ספרים נבחרים…"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -539,16 +677,22 @@
                   "value": "التنزيلات"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Unduhan"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Downloads"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הורדות"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Unduhan"
                }
             }
          }
@@ -566,6 +710,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Annotations Folder Not Found"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "תיקיית ההערות לא נמצאה"
                }
             },
             "id": {
@@ -591,6 +741,12 @@
                   "value": "An error occurred when trying to download a file in iCloud Drive"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אירעה שגיאה בהורדת קובץ מ־iCloud Drive"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -608,16 +764,22 @@
                   "value": "ستفتح المكتبة الكاملة رابط التنزيل في متصفحك."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Perpustakaan Lengkap akan membuka tautan unduhan di peramban Anda."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Full Library will open the download link in your browser."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הספרייה המלאה תיפתח להורדה בדפדפן."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Perpustakaan Lengkap akan membuka tautan unduhan di peramban Anda."
                }
             }
          }
@@ -631,16 +793,22 @@
                   "value": "إخفاء حواشي الكتب المفقودة"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Sembunyikan Anotasi Kitab yang Hilang"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Hide Missing Book Annotations"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הסתרת הערות של ספרים חסרים"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Sembunyikan Anotasi Kitab yang Hilang"
                }
             }
          }
@@ -654,16 +822,22 @@
                   "value": "إخفاء الحواشي إذا لم يتم العثور على الكتاب المقابل في المكتبة المحلية."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Sembunyikan anotasi jika kitab yang bersangkutan tidak ditemukan di perpustakaan lokal."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Hide annotations if the corresponding book is not found in the local library."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הסתרת הערות שהספר שלהן לא נמצא בספרייה שבמכשיר."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Sembunyikan anotasi jika kitab yang bersangkutan tidak ditemukan di perpustakaan lokal."
                }
             }
          }
@@ -681,6 +855,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "History"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "היסטוריה"
                }
             },
             "id": {
@@ -706,6 +886,12 @@
                   "value": "Keep Existing (Delete Old)"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "השארת הקיימות (מחיקת הישנות)"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -723,16 +909,22 @@
                   "value": "تخزين المكتبة"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Penyimpanan Perpustakaan"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Library Storage"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אחסון הספרייה"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Penyimpanan Perpustakaan"
                }
             }
          }
@@ -746,16 +938,22 @@
                   "value": "تحديث المكتبة"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Pembaruan Perpustakaan"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Updating Library"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "עדכון הספרייה"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Pembaruan Perpustakaan"
                }
             }
          }
@@ -773,6 +971,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Optimization"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מיטוב"
                }
             },
             "id": {
@@ -798,6 +1002,12 @@
                   "value": "Optimization is needed to reclaim disk space after deleting books."
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "המיטוב מפנה שטח אחסון לאחר מחיקת ספרים."
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -819,6 +1029,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Optimize Database"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מיטוב מסד הנתונים"
                }
             },
             "id": {
@@ -844,6 +1060,12 @@
                   "value": "Overwrite Existing"
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "החלפת הקיימות"
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -861,16 +1083,22 @@
                   "value": "إعادة مزامنة جميع البيانات"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Sinkronkan Ulang Semua Data"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Re-Synchronise All Data"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "סנכרון מחדש של כל הנתונים"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Sinkronkan Ulang Semua Data"
                }
             }
          }
@@ -888,6 +1116,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Reading History"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "היסטוריית קריאה"
                }
             },
             "id": {
@@ -913,6 +1147,12 @@
                   "value": "Add books opened from search results to reading history."
                }
             },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הוספת ספרים שנפתחו מתוצאות חיפוש להיסטוריית הקריאה."
+               }
+            },
             "id": {
                "stringUnit": {
                   "state": "translated",
@@ -930,16 +1170,22 @@
                   "value": "فهرس البحث"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Indeks Pencarian"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Search Index"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אינדקס החיפוש"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Indeks Pencarian"
                }
             }
          }
@@ -953,16 +1199,22 @@
                   "value": "فحص نصف سنوي"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Pengecekan Setengah Tahunan"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Semi-Annual Check"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בדיקה חצי־שנתית"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Pengecekan Setengah Tahunan"
                }
             }
          }
@@ -976,16 +1228,22 @@
                   "value": "التبديل إلى وضع الحزمة"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Beralih ke Mode Bundel"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Switch to Bundle Mode"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מעבר למצב מובנה"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Beralih ke Mode Bundel"
                }
             }
          }
@@ -999,16 +1257,22 @@
                   "value": "تحديثات"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Pembaruan"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Updates"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "עדכונים"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Pembaruan"
                }
             }
          }
@@ -1022,16 +1286,22 @@
                   "value": "استخدام CloudKit"
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Gunakan CloudKit"
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Use CloudKit"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "שימוש ב־CloudKit"
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Gunakan CloudKit"
                }
             }
          }
@@ -1045,16 +1315,22 @@
                   "value": "قم بمزامنة التعليقات التوضيحية والنتائج عبر الأجهزة باستخدام CloudKit."
                }
             },
-            "id": {
-               "stringUnit": {
-                  "state": "translated",
-                  "value": "Selaraskan anotasi dan hasil pencarian di seluruh perangkat dengan CloudKit."
-               }
-            },
             "en": {
                "stringUnit": {
                   "state": "translated",
                   "value": "Sync annotations and search results across devices with CloudKit."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "סנכרון הערות ותוצאות חיפוש בין מכשירים באמצעות CloudKit."
+               }
+            },
+            "id": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Selaraskan anotasi dan hasil pencarian di seluruh perangkat dengan CloudKit."
                }
             }
          }
@@ -1072,6 +1348,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Use System Theme"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "שימוש בעיצוב המערכת"
                }
             },
             "id": {
@@ -1095,6 +1377,12 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Replace the default sepia theme with standard iOS system appearance."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "החלפת עיצוב הנייר המקורי במראה הרגיל של iOS."
                }
             },
             "id": {

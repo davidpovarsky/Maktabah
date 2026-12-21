@@ -84,12 +84,12 @@ struct iOSReaderNavigationPopoverView: View {
                         }
 
                         HStack {
-                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.first?.locator, fallback: viewModel.navigationItems.first?.title ?? "")
+                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.first?.locator, fallback: viewModel.navigationItems.first?.title ?? "", showsWorkTitle: false)
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                             Spacer()
-                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.last?.locator, fallback: viewModel.navigationItems.last?.title ?? "")
+                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.last?.locator, fallback: viewModel.navigationItems.last?.title ?? "", showsWorkTitle: false)
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
@@ -101,7 +101,7 @@ struct iOSReaderNavigationPopoverView: View {
                 if viewModel.totalParts > 1 {
                     VStack(spacing: 8) {
                         if isSlidingPart {
-                            Text("\(String(localized: "Part")): \(LibraryPresentationPolicy.localizedNumber(Int(localPart)))")
+                            Text(verbatim: "\(String(localized: "Part")): \(LibraryPresentationPolicy.localizedNumber(Int(localPart)))")
                                 .font(.headline)
                                 .foregroundColor(.accentColor)
                         } else {
@@ -137,7 +137,7 @@ struct iOSReaderNavigationPopoverView: View {
                 if viewModel.maxPageInPart > viewModel.minPageInPart {
                     VStack(spacing: 8) {
                         if isSlidingPage {
-                            Text("\(String(localized: "Page")): \(LibraryPresentationPolicy.localizedNumber(Int(localPage)))")
+                            Text(verbatim: "\(String(localized: "Page")): \(LibraryPresentationPolicy.localizedNumber(Int(localPage)))")
                             .font(.headline)
                             .foregroundColor(.accentColor)
                         } else {

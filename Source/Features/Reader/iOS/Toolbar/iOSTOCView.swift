@@ -110,25 +110,6 @@ struct iOSTOCView: View {
             Color.appBackground.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                if tocViewModel.navigationStructures.count > 1 {
-                    Picker("Structure", selection: Binding(
-                        get: { tocViewModel.selectedStructureID },
-                        set: { newID in
-                            tocViewModel.selectStructure(id: newID)
-                        }
-                    )) {
-                        ForEach(tocViewModel.navigationStructures) { structItem in
-                            Text(structItem.title).tag(structItem.id)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("toc-structure-picker")
-                    .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: tocViewModel) }
-                    .padding(.horizontal)
-                    .padding(.vertical, 8)
-                    .background(Color.appBackground)
-                }
-
                 if let failure = tocViewModel.loadFailure {
                     ContentUnavailableView {
                         Label(String(localized: "Table of Contents Unavailable"),
@@ -153,7 +134,7 @@ struct iOSTOCView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityElement(children: .contain)
-                } else if identifiableNodes.isEmpty {
+                } else if identifiableNodes.isEmpty, searchText.isEmpty {
                     ContentUnavailableView(
                         String(localized: "No Table of Contents"),
                         systemImage: "list.bullet.rectangle"
@@ -161,7 +142,7 @@ struct iOSTOCView: View {
                     .accessibilityIdentifier("toc-empty")
                 } else {
                     ScrollViewReader { proxy in
-                        ThemeList(isGrouped: false) {
+                        ThemeList(isGrouped: true) {
                             ForEach(identifiableNodes) { item in
                                 TOCNodeRow(
                                     item: item,
@@ -172,6 +153,10 @@ struct iOSTOCView: View {
                             }
                         }
                         .environment(\.layoutDirection, .rightToLeft)
+                        // The list stays, and with it the field that can clear the search.
+                        .overlay {
+                            if identifiableNodes.isEmpty { ContentUnavailableView.search(text: searchText) }
+                        }
                         .modifier(MaktabahNativeTOCComponentContainer(
                             model: tocViewModel, selectedId: selectedId, searchText: $searchText,
                             expandedPaths: $expandedPaths, proxy: proxy,
@@ -191,29 +176,16 @@ struct iOSTOCView: View {
                                 MaktabahNativeTOCQueryCopy(context: nativeQueryField,
                                     binding: $0, model: tocViewModel)
                             }))
-                        .navigationBarTitleDisplayMode(.inline)
+                        .modifier(ReaderContentsTitleMode(isShared: sidebarUsesSharedSearch))
                         .modifier(ReaderContentsNavigationTitle(bookTitle: bookTitle))
                         .toolbar {
                             if !sidebarOwnsToggle {
-                                ToolbarItem(placement: .topBarLeading) {
-                                    Button {
-                                        if let onClose {
-                                            onClose()
-                                        } else {
-                                            dismiss()
-                                        }
-                                    } label: {
-                                        ContentsToggleIcon(isOpen: true)
-                                    }
-                                    .accessibilityLabel(String(localized: "Close Table of Contents"))
-                                    .accessibilityIdentifier("toc-close")
-                                    .help(String(localized: "Close Table of Contents"))
-                                }
+                                ToolbarItem(placement: .topBarLeading) { closeButton }
                             }
                             if !sidebarUsesSharedSearch {
                                 ToolbarItem(placement: .principal) {
                                     VStack(spacing: 1) {
-                                        Text(String(localized: "Table of Contents"))
+                                        Text(MaayanotName.tableOfContents.text)
                                             .font(.headline)
                                         if let bookTitle, !bookTitle.isEmpty {
                                             Text(bookTitle)
@@ -244,9 +216,51 @@ struct iOSTOCView: View {
                     }
                 }
             }
+            // Part of the list's own safe area. As a row above the list it was laid
+            // out before the bar had its height, and stayed under it.
+            .safeAreaInset(edge: .top, spacing: 0) { structurePicker }
+        }
+        .toolbar {
+            // While loading, failed or empty there is no list to carry it.
+            if !sidebarOwnsToggle, identifiableNodes.isEmpty, searchText.isEmpty {
+                ToolbarItem(placement: .topBarLeading) { closeButton }
+            }
         }
         .toolbarBackground(Color.appBackground, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+    }
+
+    @ViewBuilder
+    private var structurePicker: some View {
+        if tocViewModel.navigationStructures.count > 1 {
+            Picker("Structure", selection: Binding(
+                get: { tocViewModel.selectedStructureID },
+                set: { newID in
+                    tocViewModel.selectStructure(id: newID)
+                }
+            )) {
+                ForEach(tocViewModel.navigationStructures) { structItem in
+                    Text(structItem.title).tag(structItem.id)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("toc-structure-picker")
+            .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: tocViewModel) }
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(Color.appBackground)
+        }
+    }
+
+    private var closeButton: some View {
+        Button {
+            if let onClose { onClose() } else { dismiss() }
+        } label: {
+            ContentsToggleIcon(isOpen: true)
+        }
+        .accessibilityLabel(String(localized: "Close Table of Contents"))
+        .accessibilityIdentifier("toc-close")
+        .help(String(localized: "Close Table of Contents"))
     }
 
     /// Only ORIGINAL user edits retire the retained presentation. The component
@@ -349,3 +363,12 @@ private enum SefariaTOCOwnerAcceptance {
     }
 }
 #endif
+
+/// The sidebar owns one title for both of its pages; only the standalone
+/// contents sheet chooses its own compact title.
+private struct ReaderContentsTitleMode: ViewModifier {
+    let isShared: Bool
+    func body(content: Content) -> some View {
+        if isShared { content } else { content.navigationBarTitleDisplayMode(.inline) }
+    }
+}

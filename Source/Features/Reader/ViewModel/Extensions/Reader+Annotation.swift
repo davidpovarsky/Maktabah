@@ -153,12 +153,22 @@ extension ReaderViewModel {
         #endif
     }
 
+    /// On iOS a selection is always mapped back to the full text, with its
+    /// vowels, before it arrives here, also while they are hidden.
+    private var selectsInFullText: Bool {
+        #if os(iOS)
+        true
+        #else
+        showHarakat
+        #endif
+    }
+
     func findBestAnnotation(for range: NSRange) -> Annotation? {
         guard currentBook != nil else { return nil }
         return annotationCoordinator.findBestAnnotation(
             overlapping: range,
             in: currentAnnotations,
-            showHarakat: TextViewState.shared.showHarakat
+            showHarakat: selectsInFullText
         )
     }
 
@@ -183,7 +193,7 @@ extension ReaderViewModel {
             page: currentPage ?? 0,
             part: currentPart ?? 0,
             diacriticsText: diacriticsText,
-            showHarakat: showHarakat,
+            showHarakat: selectsInFullText,
             mode: mode,
             backendLocator: locator
         )
@@ -213,7 +223,7 @@ extension ReaderViewModel {
             page: currentPage ?? 0,
             part: currentPart ?? 0,
             diacriticsText: diacriticsText,
-            showHarakat: showHarakat,
+            showHarakat: selectsInFullText,
             mode: mode,
             backendLocator: locator
         )
@@ -269,7 +279,7 @@ extension ReaderViewModel {
         }
 
         let source = contentText as NSString
-        let range = showHarakat ? annotation.rangeDiacritics : annotation.range
+        let range = selectsInFullText ? annotation.rangeDiacritics : annotation.range
         guard range.location != NSNotFound,
               range.length > 0,
               range.location <= source.length,

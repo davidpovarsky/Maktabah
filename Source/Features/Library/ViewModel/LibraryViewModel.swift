@@ -201,11 +201,24 @@ final class LibraryViewModel: ViewModelBase {
         return IntegrationCache.shared.isBookIntegrated(book)
     }
 
+    /// The engine downloads and removes single works (Sefaria). Otzaria has
+    /// every book in place, so there is nothing to download, select or delete.
     @MainActor
-    var supportsDownloadedFilter: Bool {
-        OtzariaLibraryImportActions.isEnabled || AppConfig.isUsingBundleMode
-            || LibraryOfflineAvailabilityController.shared.supportsWorkOfflineManagement
+    var managesOfflineWorks: Bool {
+        LibraryOfflineAvailabilityController.shared.supportsWorkOfflineManagement
     }
+
+    @MainActor
+    var supportsDownloadedFilter: Bool { managesOfflineWorks }
+
+    @MainActor
+    var supportsAuthorGrouping: Bool {
+        BackendCoordinator.shared.activeCapabilities.contains(.authors)
+    }
+
+    /// Matches the check that `BookMutationEngine` makes before an import.
+    @MainActor
+    var canImportBooks: Bool { MaktabahBookUpdateSafety.isMaktabahActive }
 
     // MARK: - Data Preparation (Unified)
 
@@ -257,15 +270,26 @@ final class LibraryViewModel: ViewModelBase {
         guard !Task.isCancelled,
               requestGeneration == libraryLoadGeneration,
               BackendCoordinator.shared.activeBackendID == backendID,
-              BackendCoordinator.shared.generation == backendGeneration,
+              BackendCoordinator.shared.generation == backendGeneration else { return }
+        guard dataManager.isDataLoaded,
               dataManager.loadedBackendID == backendID,
-              dataManager.loadedBackendGeneration == backendGeneration else { return }
+              dataManager.loadedBackendGeneration == backendGeneration else {
+            // A load that a newer one replaced has not failed; the newer one
+            // publishes its own state.
+            if dataManager.didLoadFail { showLoadFailure() }
+            return
+        }
         await LibraryOfflineAvailabilityController.shared.refresh()
         guard !Task.isCancelled,
               requestGeneration == libraryLoadGeneration,
               BackendCoordinator.shared.activeBackendID == backendID,
               BackendCoordinator.shared.generation == backendGeneration else { return }
+        #if os(iOS)
+        dropOptionsTheEngineLacks()
+        #endif
         rootCategories = dataManager.allRootCategories
+        // An unused author list may still belong to the previous engine.
+        _hasBuiltAuthorHierarchy = false
         if viewMode == .author {
             _authorHierarchy = dataManager.buildAuthorHierarchy()
             _hasBuiltAuthorHierarchy = true
@@ -279,6 +303,30 @@ final class LibraryViewModel: ViewModelBase {
         loadedBackendID = backendID
         loadedBackendGeneration = backendGeneration
     }
+
+    /// Books of a previous engine must not stay behind the error.
+    @MainActor
+    private func showLoadFailure() {
+        rootCategories = []
+        _authorHierarchy = []
+        _hasBuiltAuthorHierarchy = true
+        setBaseCategories([], reload: false)
+        resetAuthorPagination()
+        updateDisplayedCategories()
+        _hasBuiltAuthorHierarchy = false
+        state = .error(String(localized: "library.load.failed"))
+    }
+
+    #if os(iOS)
+    /// An option saved with another engine would stay on without a control
+    /// that turns it off.
+    @MainActor
+    private func dropOptionsTheEngineLacks() {
+        if viewMode == .author, !supportsAuthorGrouping { viewMode = .category }
+        if showOnlyDownloaded, !supportsDownloadedFilter { showOnlyDownloaded = false }
+        if isSelectionMode, !managesOfflineWorks { exitSelectionMode() }
+    }
+    #endif
 
     func setBaseCategories(_ categories: [CategoryData], reload: Bool) {
         baseCategories = categories

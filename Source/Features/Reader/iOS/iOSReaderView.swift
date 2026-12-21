@@ -29,6 +29,10 @@ struct iOSReaderView: View {
     @Environment(\.chavrusaReaderSidebar) private var sidebarCoordinator
     @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
     @Environment(\.maayanotReturnToLibrary) private var returnToLibrary
+    @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
+    @Environment(\.exact9401Workspace) private var studyWorkspace
+    @Environment(\.readerBottomBarInset) private var bottomBarInset
+    @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
 
@@ -121,6 +125,15 @@ struct iOSReaderView: View {
         textViewState.isDarkMode
     }
 
+    private func displayUnitTitle(_ mode: OtzariaUnitMode) -> String {
+        let text = StudyWorkspaceText(locale: readerLocale)
+        return switch mode {
+        case .line: text("Line", "שורה")
+        case .paragraph: text("Paragraph", "פסקה")
+        case .chapter: text("Chapter", "פרק")
+        }
+    }
+
     private var displayUnitMenu: some View {
         Menu {
             ForEach(viewModel.otzariaAvailableUnitModes) { option in
@@ -128,9 +141,9 @@ struct iOSReaderView: View {
                     viewModel.setOtzariaUnitMode(option.mode)
                 } label: {
                     if option.mode == viewModel.otzariaUnitMode {
-                        Label(option.title, systemImage: "checkmark")
+                        Label(displayUnitTitle(option.mode), systemImage: "checkmark")
                     } else {
-                        Text(option.title)
+                        Text(displayUnitTitle(option.mode))
                     }
                 }
                 .accessibilityIdentifier("reader-display-unit-\(option.mode.storageValue)")
@@ -154,7 +167,9 @@ struct iOSReaderView: View {
             .accessibilityLabel(String(localized: "Text Options"))
             .help(String(localized: "Text Options"))
 
-            LibraryStudyLayoutMenu(viewModel: viewModel)
+            if !showsStudyButtons {
+                LibraryStudyLayoutMenu(viewModel: viewModel)
+            }
 
             if !viewModel.otzariaAvailableUnitModes.isEmpty {
                 displayUnitMenu
@@ -166,7 +181,7 @@ struct iOSReaderView: View {
                     showingMeeting = true
                 }
             }) {
-                Label(StudyWorkspaceText(locale: readerLocale)("Study together", "חברותא"), systemImage: "person.2")
+                Label(StudyWorkspaceText(locale: readerLocale)(.chavruta), systemImage: "person.2")
             }
             .accessibilityIdentifier("reader-chavrusa-button")
             #endif
@@ -180,6 +195,23 @@ struct iOSReaderView: View {
             }
             .accessibilityLabel(String(localized: .Library.bookInfo))
             .help(String(localized: .Library.bookInfo))
+
+            if let presentStudyProfiles {
+                Divider()
+                Button {
+                    sidebarCoordinator?.presentLibrarySearch()
+                } label: {
+                    Label(StudyWorkspaceText(locale: readerLocale)("Find a Book", "חיפוש ספר בספרייה"), systemImage: "books.vertical")
+                }
+                .accessibilityIdentifier("reader-command-palette-launcher")
+                Button { bManager.showingTabsList = true } label: {
+                    Label(String(localized: "Opened Books"), systemImage: "square.on.square")
+                }
+                .accessibilityIdentifier("reader-open-tabs-menu")
+                if let studyWorkspace, !showsStudyButtons {
+                    StudyProfileMenu(workspace: studyWorkspace, manager: bManager, isMenuRow: true, onManage: presentStudyProfiles)
+                }
+            }
         } label: {
             Label("More Reader Actions", systemImage: "ellipsis")
                 .labelStyle(.iconOnly)
@@ -215,7 +247,7 @@ struct iOSReaderView: View {
         // A hosted tablet Reader inherits the native TabView's one policy
         // owner. Do not publish a conflicting always-visible preference.
         .readerModifier(when: readerSystemTabReveal == nil, transform: { view in
-            view.platformTabBarVisibility(hiddenOnPhone: isReading)
+            view.platformTabBarVisibility(hiddenOnPhone: true)
         })
         .background(backgroundColor.ignoresSafeArea())
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -255,6 +287,17 @@ struct iOSReaderView: View {
                     }
                     .accessibilityLabel(String(localized: "Show Sidebar"))
                     .help(String(localized: "Show Sidebar"))
+                }
+            }
+
+            // The two study choices the owner wants always in sight. A narrow
+            // reader keeps them in the "…" menu instead.
+            if showsStudyButtons {
+                ToolbarItemGroup(placement: .topBarLeading) {
+                    LibraryStudyLayoutMenu(viewModel: viewModel)
+                    if let studyWorkspace, let presentStudyProfiles {
+                        StudyProfileMenu(workspace: studyWorkspace, manager: bManager, usesNativeToolbar: true, onManage: presentStudyProfiles)
+                    }
                 }
             }
 
@@ -302,11 +345,14 @@ struct iOSReaderView: View {
             }
 
             ToolbarItem(placement: .topBarTrailing) {
-                MaayanotReaderStudyLayoutMenuButton(viewModel: viewModel)
+                moreActionsMenu
             }
 
-            ToolbarItem(placement: .topBarTrailing) {
-                moreActionsMenu
+            if bottomBarInset > 0 {
+                ToolbarItem(placement: .bottomBar) {
+                    Color.clear.frame(width: bottomBarInset, height: 1).accessibilityHidden(true)
+                }
+                .readerSourceGlassBackground()
             }
 
             ToolbarItemGroup(placement: .bottomBar) {
@@ -426,6 +472,7 @@ private struct _ReaderTextContentView: View {
     @Binding var tappedAnnotationId: Int64?
     @Binding var showingAnnotationActionSheet: Bool
     @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
+    @State private var barInsets = EdgeInsets()
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -466,10 +513,16 @@ private struct _ReaderTextContentView: View {
                 viewModel.clearSearchHighlight()
             },
             onNavigateNext: { viewModel.goToNextPage() },
-            onNavigatePrev: { viewModel.goToPrevPage() }
+            onNavigatePrev: { viewModel.goToPrevPage(landsAtEnd: true) },
+            barInsets: barInsets
         )
         .ignoresSafeArea(edges: .vertical)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Inside the library's stack UIKit does not report the reader's bars to
+        // the text view, so it gets them from the layout that does know them.
+        .background {
+            Color.clear.onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { barInsets = $0 }
+        }
     }
 }
 
