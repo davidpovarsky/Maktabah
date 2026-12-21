@@ -458,11 +458,19 @@ extension BackendComposition {
         guard canImportEditions, !importing else { throw LibraryBackendError.unavailableOffline }
         try await prepareEditionImport()
         guard canImportEditions, !importing, let admission else { throw LibraryBackendError.unavailableOffline }
+        // A document picker grant can use an iPadOS path alias. Keep that grant
+        // alive in the caller and pass the directory's canonical path to the
+        // archive reader, which rejects symlinks in the signed directory tree.
+        let properties = try source.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard source.isFileURL, (source.host ?? "").isEmpty,
+              properties.isDirectory == true, properties.isSymbolicLink == false
+        else { throw LibraryBackendError.invalidLocator }
+        let canonicalSource = source.standardizedFileURL.resolvingSymlinksInPath()
         importing = true
         defer { importing = false }
         let store = try editionStore()
         let worker = Task.detached(priority: .userInitiated) {
-            try PrivateEditionMount.stage(source, store: store, admission: admission)
+            try PrivateEditionMount.stage(canonicalSource, store: store, admission: admission)
         }
         let mount = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
         do {
