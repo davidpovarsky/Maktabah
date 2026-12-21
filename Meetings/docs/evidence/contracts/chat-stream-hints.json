@@ -1,8 +1,0 @@
-{
-  "at": "2026-12-13T00:56:25.783679+00:00",
-  "returncode": 0,
-  "sourceSHA256": "1dd2ba808525fba9753aed158d7ab7dd9505e3e106ffd55c6aea00501b1d2fd8",
-  "testSHA256": "ef55661348d49fd65ae6192d7fdd2f0e248410dfa622dd7ff5496d1745324235",
-  "stdout": "\u2714 wire payload contains exactly protocolVersion and canonical roomID (2.804967ms)\n\u2714 wrong room, version, extra content, malformed JSON and nonobjects are refused (0.444408ms)\n\u2714 UTF8 byte limit is enforced independently of JavaScript string length (0.580397ms)\n\u2714 chunked finite stream is read and validated without an inventory payload (0.741165ms)\n\u2714 declared oversized stream is cancelled without reading its body (0.292028ms)\n\u2714 unknown-sized stream is cancelled as soon as cumulative UTF8 bytes exceed256 (0.280801ms)\n\u2714 wrong topic and incomplete declared length are refused (0.410982ms)\n\u2714 aborted or stalled stream is cancelled without a refresh result (0.735833ms)\n\u2714 only an authenticated public canonical mutation produces a hint (0.702935ms)\n\u2714 disconnected transport and send failure preserve the committed REST result (0.430976ms)\n\u2139 tests 10\n\u2139 suites 0\n\u2139 pass 10\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 354.40245\n",
-  "stderr": ""
-}
