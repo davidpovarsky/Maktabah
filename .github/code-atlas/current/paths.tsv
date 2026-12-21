@@ -1,0 +1,435 @@
+path	size	category
+.gitattributes	51	משאבים ונכסים
+.github/ISSUE_TEMPLATE/bug_report.md	644	בנייה וכלים
+.github/ISSUE_TEMPLATE/feature_request.md	595	בנייה וכלים
+.github/workflows/codeql.yml	1734	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/ios-build.yml	36549	בנייה וכלים
+.github/workflows/otzaria-search-artifacts.yml	16690	בנייה וכלים
+.github/workflows/otzaria-search-gates.yml	39097	בנייה וכלים
+.github/workflows/release.yml	18539	בנייה וכלים
+.github/workflows/zayit-demo-data.yml	15098	בנייה וכלים
+.github/workflows/zayit-search-gates.yml	5916	בנייה וכלים
+.gitignore	2614	משאבים ונכסים
+AGENTS.md	7608	תיעוד
+CLAUDE.md	2239	תיעוד
+CONTRIBUTING.md	1008	תיעוד
+EVIDENCE_ARCHIVE.md	1261	תיעוד
+LICENSE	35149	משאבים ונכסים
+Maktabah.xcodeproj/project.pbxproj	275452	בנייה וכלים
+Maktabah.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
+Maktabah.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
+Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	643	משאבים ונכסים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-Direct.xcscheme	2872	בנייה וכלים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-iOS.xcscheme	2902	בנייה וכלים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah.xcscheme	3856	בנייה וכלים
+PROJECT_BOARD.md	1330	תיעוד
+README.md	2558	תיעוד
+README_OTZARIA_PHASE1.md	1819	תיעוד
+SECURITY.md	1550	תיעוד
+Screenshots/AppMode.gif	696710	מסכים וממשק
+Scripts/CI/cache-key-inputs.py	865	מימוש
+Scripts/CI/ensure-otzaria-upstream-checkout.sh	4043	מימוש
+Scripts/CI/select-xcode-26.sh	339	מימוש
+Scripts/CI/verify-otzaria-xcode-project.py	2012	מימוש
+Scripts/CI/verify-xcframework.sh	808	מימוש
+Scripts/Tests/test_package_otzaria_search_artifact.py	2507	בדיקות
+Scripts/package-otzaria-search-artifact.py	9340	מימוש
+Scripts/repair-otzaria-search-artifact-manifest.py	2548	מימוש
+Scripts/run-otzaria-corpus-acceptance.sh	4681	מימוש
+Scripts/run-otzaria-native-bootstrap-acceptance.sh	5437	מימוש
+Scripts/run-otzaria-prebuilt-acceptance.sh	3810	מימוש
+Source/Add-On View/BundledArabicButton.swift	296	מסכים וממשק
+Source/Add-On View/BundledArabicTextField.swift	264	מסכים וממשק
+Source/Add-On View/InitProgress.swift	638	מסכים וממשק
+Source/Add-On View/InitProgress.xib	1999	מסכים וממשק
+Source/Add-On View/SearchField/DSFSearchField.swift	9188	מסכים וממשק
+Source/Add-On View/TableCellViews/AnnotationCellView.swift	714	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/FolderCellView.xib	3740	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/ResultCellView.swift	487	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/ResultCellView.xib	3766	מסכים וממשק
+Source/Add-On View/TableCellViews/CellIViewIdentifier.swift	628	מסכים וממשק
+Source/Add-On View/TableCellViews/LoadMoreCell.swift	179	מסכים וממשק
+Source/Add-On View/TableCellViews/LoadMoreCell.xib	2040	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Data.xib	3195	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Header.xib	3291	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Tag.xib	2371	מסכים וממשק
+Source/Add-On View/TableCellViews/Result.xib	2416	מסכים וממשק
+Source/Add-On View/TableCellViews/SearchCellView.swift	256	מסכים וממשק
+Source/Add-On View/TableCellViews/SearchCellView.xib	1171	מסכים וממשק
+Source/Al-Qur'an/QuranNashVC.swift	6446	מימוש
+Source/Al-Qur'an/QuranNashVC.xib	7716	משאבים ונכסים
+Source/Al-Qur'an/QuranSidebarVC.swift	6919	מימוש
+Source/Al-Qur'an/QuranSplitVC.swift	5719	מימוש
+Source/Al-Qur'an/QuranTafseerVC.swift	3488	מימוש
+Source/Al-Qur'an/QuranWindow.swift	8596	מימוש
+Source/Assets.xcassets/AccentColor.colorset/Contents.json	123	משאבים ונכסים
+Source/Assets.xcassets/BgDark.colorset/Contents.json	320	משאבים ונכסים
+Source/Assets.xcassets/BgGray.colorset/Contents.json	320	משאבים ונכסים
+Source/Assets.xcassets/BgSepia.colorset/Contents.json	329	משאבים ונכסים
+Source/Assets.xcassets/BgSepiaDark.colorset/Contents.json	326	משאבים ונכסים
+Source/Assets.xcassets/Contents.json	63	משאבים ונכסים
+Source/Assets.xcassets/FontResize.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/HeaderColor.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/HighlightBlue.colorset/Contents.json	321	משאבים ונכסים
+Source/Assets.xcassets/HighlightText.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/iosTint.colorset/Contents.json	695	משאבים ונכסים
+Source/BooksLibrary/BulkDownloadVC.swift	17865	מימוש
+Source/BooksLibrary/LibraryViewManager.swift	13742	מסכים וממשק
+Source/Direct-Info.plist	478	בנייה וכלים
+Source/IconMaktabah.icon/Assets/Background.svg	884	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Garis Poli.svg	983	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Kertas.svg	1143	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Lines.svg	5473	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Penyangga.svg	1744	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Tengah Penyangga.svg	978	משאבים ונכסים
+Source/IconMaktabah.icon/icon.json	2848	משאבים ונכסים
+Source/Info.plist	242	בנייה וכלים
+Source/Localizable.xcstrings	271013	משאבים ונכסים
+Source/Maktabah.entitlements	873	בנייה וכלים
+Source/MaktabahDirect.entitlements	1002	בנייה וכלים
+Source/Managers/Annotations/AnnotationCoordinator.swift	5455	שירותים וליבה
+Source/Managers/App Config/AppConfig.swift	23924	שירותים וליבה
+Source/Managers/App Config/AppUpdate.swift	887	שירותים וליבה
+Source/Managers/App Config/Fonts/ArabicFont.swift	1930	שירותים וליבה
+Source/Managers/App Config/Fonts/Lateef-Bold.ttf	239660	שירותים וליבה
+Source/Managers/App Config/Fonts/Lateef-Regular.ttf	237496	שירותים וליבה
+Source/Managers/App Config/Fonts/ScheherazadeNew-Regular.ttf	326808	שירותים וליבה
+Source/Managers/App Config/Fonts/UthmanTN1-Ver10.otf	172980	שירותים וליבה
+Source/Managers/App Config/ReusableFunc.swift	16424	שירותים וליבה
+Source/Managers/App Config/SettingsActions.swift	14834	שירותים וליבה
+Source/Managers/App Config/StorageError.swift	699	שירותים וליבה
+Source/Managers/App Config/UserDefaults.swift	9779	שירותים וליבה
+Source/Managers/App Config/ZstdShim.swift	2064	שירותים וליבה
+Source/Managers/BookUpdate/BookImportView.swift	34380	מסכים וממשק
+Source/Managers/BookUpdate/BookUpdateVM.swift	10366	שירותים וליבה
+Source/Managers/BookUpdate/BookUpdateView.swift	10412	מסכים וממשק
+Source/Managers/CloudKit/AnnotationSyncHandler.swift	3140	שירותים וליבה
+Source/Managers/CloudKit/CloudKitCoreManager.swift	4486	שירותים וליבה
+Source/Managers/CloudKit/HistorySyncHandler.swift	1760	שירותים וליבה
+Source/Managers/CloudKit/ResultSyncHandler.swift	2675	שירותים וליבה
+Source/Managers/Database/AnnotationManager.swift	90566	שירותים וליבה
+Source/Managers/Database/ArchiveDatabaseTools.swift	5904	שירותים וליבה
+Source/Managers/Database/BookArchiveIntegrator.swift	27362	שירותים וליבה
+Source/Managers/Database/BookConnection.swift	18239	שירותים וליבה
+Source/Managers/Database/BookDownloadManager.swift	18494	שירותים וליבה
+Source/Managers/Database/BookUpdateManager.swift	58841	שירותים וליבה
+Source/Managers/Database/CloudKitSyncManager.swift	24522	שירותים וליבה
+Source/Managers/Database/CoreDatabaseDownloader.swift	30132	שירותים וליבה
+Source/Managers/Database/CoreUpdateAlert.swift	12890	שירותים וליבה
+Source/Managers/Database/DatabaseError.swift	993	שירותים וליבה
+Source/Managers/Database/DatabaseManager.swift	13011	שירותים וליבה
+Source/Managers/Database/HistoryViewModel.swift	18586	מסכים וממשק
+Source/Managers/Database/IntegrationCache.swift	9534	שירותים וליבה
+Source/Managers/Database/LibraryDataManager.swift	35644	שירותים וליבה
+Source/Managers/Database/QuranDataManager.swift	4808	שירותים וליבה
+Source/Managers/Database/ResultsHandler.swift	47681	שירותים וליבה
+Source/Managers/Database/SQLiteDatabase.swift	5302	שירותים וליבה
+Source/Managers/Engine/SearchEngine.swift	24145	שירותים וליבה
+Source/Managers/Engine/SearchMode.swift	168	שירותים וליבה
+Source/Managers/Engine/TOCLoader.swift	3192	שירותים וליבה
+Source/Managers/Library/BookPageCache.swift	1902	שירותים וליבה
+Source/Managers/Narrator/RowiDataManager.swift	7422	שירותים וליבה
+Source/Managers/Narrator/TarjamahDataManager.swift	14416	שירותים וליבה
+Source/Managers/String/ArabicTextRenderer.swift	19002	שירותים וליבה
+Source/Managers/String/StringExt.swift	33868	שירותים וליבה
+Source/Managers/String/StringInterner.swift	1419	שירותים וליבה
+Source/Managers/String/TextStorage.swift	5010	שירותים וליבה
+Source/Managers/TextView/ReaderStateManager.swift	6929	מסכים וממשק
+Source/Managers/TextView/TextViewState.swift	6423	מסכים וממשק
+Source/Managers/ViewCordinatoor/AppMode.swift	304	מסכים וממשק
+Source/Managers/ViewCordinatoor/ScreenTimeManager.swift	1734	מסכים וממשק
+Source/Managers/ViewModels/AnnotationViewModel.swift	11643	מסכים וממשק
+Source/Managers/ViewModels/Base/ViewModelBase.swift	1781	מסכים וממשק
+Source/Managers/ViewModels/BookTOCViewModel.swift	4395	מסכים וממשק
+Source/Managers/ViewModels/LibraryViewModel.swift	40253	מסכים וממשק
+Source/Managers/ViewModels/NarratorViewModel.swift	13027	מסכים וממשק
+Source/Managers/ViewModels/Protocols/ViewModelProtocols.swift	1539	מסכים וממשק
+Source/Managers/ViewModels/ReaderViewModel.swift	24617	מסכים וממשק
+Source/Managers/ViewModels/SearchViewModel.swift	18358	מסכים וממשק
+Source/Models/Annotations.swift	4474	מודלים וחוזים
+Source/Models/ArchiveErrors.swift	2837	מודלים וחוזים
+Source/Models/BackgroundOptions.swift	5749	מודלים וחוזים
+Source/Models/BookUpdateModels.swift	4274	מודלים וחוזים
+Source/Models/BookmarkModel.swift	1902	מודלים וחוזים
+Source/Models/DataModel.swift	10745	מודלים וחוזים
+Source/Models/Narrator.swift	790	מודלים וחוזים
+Source/Models/NotificationName.swift	614	מודלים וחוזים
+Source/Models/Quran.swift	536	מודלים וחוזים
+Source/Models/ReaderState.swift	3088	מודלים וחוזים
+Source/Models/ResultsViewModel.swift	20927	מסכים וממשק
+Source/Models/RowiModel.swift	9069	מודלים וחוזים
+Source/Narrator/RowiResultsVC.swift	12845	מימוש
+Source/Narrator/RowiSidebarVC.swift	8271	מימוש
+Source/Otzaria/App/OtzariaAppContainer.swift	23345	מימוש
+Source/Otzaria/App/OtzariaIntegratedLibraryView.swift	4011	מסכים וממשק
+Source/Otzaria/App/OtzariaIntegratedNavigationState.swift	1082	מימוש
+Source/Otzaria/App/OtzariaIntegratedReaderDetailView.swift	1860	מסכים וממשק
+Source/Otzaria/App/OtzariaRootSplitView.swift	4407	מסכים וממשק
+Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift	4746	מימוש
+Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift	7322	שירותים וליבה
+Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift	7439	מודלים וחוזים
+Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift	20772	מימוש
+Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift	16996	מימוש
+Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift	2435	מימוש
+Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift	4720	שירותים וליבה
+Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift	18563	מימוש
+Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift	8073	מימוש
+Source/Otzaria/Compatibility/OtzariaBookConnectionAdapter.swift	4103	מימוש
+Source/Otzaria/Compatibility/OtzariaDatabaseManagerAdapter.swift	2582	שירותים וליבה
+Source/Otzaria/Compatibility/OtzariaLibraryDataAdapter.swift	5134	מימוש
+Source/Otzaria/Compatibility/OtzariaLibraryImportActions.swift	2571	מימוש
+Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift	861	מימוש
+Source/Otzaria/Compatibility/OtzariaSearchResultResolver.swift	802	מימוש
+Source/Otzaria/Core/OtzariaDatabaseAccessController.swift	10789	מימוש
+Source/Otzaria/Core/OtzariaSQLiteConnection.swift	2281	מימוש
+Source/Otzaria/Core/OtzariaSQLiteError.swift	1363	מימוש
+Source/Otzaria/Core/OtzariaSQLiteStatement.swift	2259	מימוש
+Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift	967	מימוש
+Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift	1546	שירותים וליבה
+Source/Otzaria/Core/String+OtzariaText.swift	1711	מימוש
+Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift	3949	מודלים וחוזים
+Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift	3277	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift	5604	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift	4540	שירותים וליבה
+Source/Otzaria/Data/OtzariaSchema.swift	1229	מודלים וחוזים
+Source/Otzaria/Debug/OtzariaFileLogger.swift	2005	מימוש
+Source/Otzaria/Domain/OtzariaModels.swift	2982	מודלים וחוזים
+Source/Otzaria/Domain/OtzariaRepositories.swift	480	מימוש
+Source/Otzaria/Features/Authors/OtzariaAuthorsModeView.swift	5631	מסכים וממשק
+Source/Otzaria/Features/Authors/OtzariaAuthorsViewModel.swift	1645	מסכים וממשק
+Source/Otzaria/Features/Library/OtzariaLibraryView.swift	3370	מסכים וממשק
+Source/Otzaria/Features/Library/OtzariaLibraryViewModel.swift	1542	מסכים וממשק
+Source/Otzaria/Features/Reader/OtzariaReaderView.swift	4157	מסכים וממשק
+Source/Otzaria/Features/Reader/OtzariaReaderViewModel.swift	1790	מסכים וממשק
+Source/Otzaria/Features/Settings/OtzariaReaderSettingsView.swift	1530	מסכים וממשק
+Source/Otzaria/Features/Sources/OtzariaSourcesView.swift	2512	מסכים וממשק
+Source/Otzaria/Features/Sources/OtzariaSourcesViewModel.swift	1712	מסכים וממשק
+Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift	2105	מימוש
+Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift	571	מימוש
+Source/Otzaria/Reading/OtzariaLineAnchor.swift	199	מימוש
+Source/Otzaria/Reading/OtzariaLineSourcesInspectorView.swift	9244	מסכים וממשק
+Source/Otzaria/Reading/OtzariaLineSourcesService.swift	4176	שירותים וליבה
+Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift	14486	מימוש
+Source/Otzaria/Reading/OtzariaLinkedSourcePreview.swift	269	מסכים וממשק
+Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift	2250	שירותים וליבה
+Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift	6012	שירותים וליבה
+Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift	1194	מימוש
+Source/Otzaria/Reading/OtzariaReadingUnit.swift	2663	מימוש
+Source/Otzaria/Reading/OtzariaReadingUnitService.swift	18475	שירותים וליבה
+Source/Otzaria/Reading/OtzariaTextViewLineSelectionAdapter.swift	823	מסכים וממשק
+Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift	3838	מסכים וממשק
+Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift	1557	שירותים וליבה
+Source/Otzaria/Search/Distribution/OtzariaPrebuiltSearchAcceptanceRunner.swift	11753	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactDownloader.swift	11646	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift	9820	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift	5014	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift	5442	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactReleaseClient.swift	6665	שירותים וליבה
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift	5752	שירותים וליבה
+Source/Otzaria/Search/OtzariaCorpusAcceptanceRunner.swift	9232	מימוש
+Source/Otzaria/Search/OtzariaIndexFileLogger.swift	3920	מימוש
+Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift	8736	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchEngineBridge.swift	15231	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchIndexManager.swift	17679	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchIndexer.swift	32646	מימוש
+Source/Otzaria/Search/OtzariaSearchIndexingPolicy.swift	1545	מימוש
+Source/Otzaria/Search/OtzariaSearchMode.swift	507	מימוש
+Source/Otzaria/Search/OtzariaSearchModels.swift	16495	מודלים וחוזים
+Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift	977	מימוש
+Source/Otzaria/Search/OtzariaTantivySearchRepository.swift	7559	שירותים וליבה
+Source/Otzaria/Search/OtzariaTextSearchView.swift	12036	מסכים וממשק
+Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	15418	מסכים וממשק
+Source/Otzaria/SharedUI/OtzariaStateViews.swift	1183	מסכים וממשק
+Source/PrivacyInfo.xcprivacy	1132	משאבים ונכסים
+Source/Protocols/AnnotationDelegate.swift	1275	מימוש
+Source/Protocols/AppDelegate.swift	23289	מימוש
+Source/Protocols/CloudKitSyncable.swift	750	מימוש
+Source/Protocols/CopyableResult.swift	1972	מימוש
+Source/Protocols/Protocols.swift	2388	מימוש
+Source/Protocols/RowiProtocols.swift	181	מימוש
+Source/Reader/Annotations/AnnotationColorMenuView.swift	5985	מסכים וממשק
+Source/Reader/Annotations/AnnotationEditorVC.swift	4914	מימוש
+Source/Reader/Annotations/AnnotationTagVC.swift	14347	מימוש
+Source/Reader/Annotations/AnnotationsOutlineDataSource.swift	40260	מימוש
+Source/Reader/Annotations/AnnotationsVC.swift	21918	מימוש
+Source/Reader/Annotations/TagMergePopoverVC.swift	4471	מימוש
+Source/Reader/BookInfo.swift	1536	מימוש
+Source/Reader/IbarotTextVC.swift	17503	מימוש
+Source/Reader/LibraryVC.swift	8499	מימוש
+Source/Reader/Navigation.swift	3606	מימוש
+Source/Reader/SidebarVC.swift	9864	מימוש
+Source/Reader/ViewOptions.swift	10965	מסכים וממשק
+Source/Reader/ViewerSplitVC.swift	9597	מסכים וממשק
+Source/Search/Bookmark/ResultWriter.swift	4399	מימוש
+Source/Search/Bookmark/ResultsViewManager.swift	20035	מסכים וממשק
+Source/Search/Bookmark/SavedResults.swift	3369	מימוש
+Source/Search/OptionSearchVC.swift	17831	מימוש
+Source/Search/SearchSidebarVC.swift	1036	מימוש
+Source/View/BulkDownloadModalCenter.swift	9483	מסכים וממשק
+Source/View/CoreDownloadProgressView.swift	9867	מסכים וממשק
+Source/View/CustomSplitView.swift	1172	מסכים וממשק
+Source/View/IbarotTextView.swift	33497	מסכים וממשק
+Source/View/MainWindow.swift	18491	מסכים וממשק
+Source/View/ProgressBooksDownload.swift	17267	מסכים וממשק
+Source/View/SettingsView.swift	22456	מסכים וממשק
+Source/View/SharedPopover.swift	315	מסכים וממשק
+Source/View/SplitVC.swift	16833	מסכים וממשק
+Source/View/SplitVCAccessoryItem.swift	4064	מסכים וממשק
+Source/View/Toolbar.swift	10835	מסכים וממשק
+Source/View/WelcomeScreenView.swift	10051	מסכים וממשק
+Source/View/WindowController.swift	1984	מסכים וממשק
+Source/XIB/Base.lproj/AnnotationEditorVC.xib	14167	משאבים ונכסים
+Source/XIB/Base.lproj/AnnotationsVC.xib	62918	משאבים ונכסים
+Source/XIB/Base.lproj/BookInfo.xib	10650	משאבים ונכסים
+Source/XIB/Base.lproj/LibraryVC.xib	8047	משאבים ונכסים
+Source/XIB/Base.lproj/MainMenu.xib	33440	משאבים ונכסים
+Source/XIB/Base.lproj/Navigation.xib	19680	משאבים ונכסים
+Source/XIB/Base.lproj/OptionSearchVC.xib	31214	משאבים ונכסים
+Source/XIB/Base.lproj/ResultWriter.xib	12640	משאבים ונכסים
+Source/XIB/Base.lproj/RowiResultsVC.xib	29825	משאבים ונכסים
+Source/XIB/Base.lproj/SavedResults.xib	12282	משאבים ונכסים
+Source/XIB/Base.lproj/SearchSidebarVC.xib	16280	משאבים ונכסים
+Source/XIB/Base.lproj/SidebarVC.xib	14987	משאבים ונכסים
+Source/XIB/Base.lproj/ViewOptions.xib	22636	מסכים וממשק
+Source/XIB/IbarotTextVC.xib	4491	משאבים ונכסים
+Source/XIB/mul.lproj/AnnotationEditorVC.xcstrings	4571	משאבים ונכסים
+Source/XIB/mul.lproj/AnnotationsVC.xcstrings	11224	משאבים ונכסים
+Source/XIB/mul.lproj/BookInfo.xcstrings	3206	משאבים ונכסים
+Source/XIB/mul.lproj/LibraryVC.xcstrings	765	משאבים ונכסים
+Source/XIB/mul.lproj/MainMenu.xcstrings	56345	משאבים ונכסים
+Source/XIB/mul.lproj/Navigation.xcstrings	2471	משאבים ונכסים
+Source/XIB/mul.lproj/OptionSearchVC.xcstrings	8671	משאבים ונכסים
+Source/XIB/mul.lproj/ResultWriter.xcstrings	2057	משאבים ונכסים
+Source/XIB/mul.lproj/RowiResultsVC.xcstrings	7992	משאבים ונכסים
+Source/XIB/mul.lproj/SavedResults.xcstrings	1350	משאבים ונכסים
+Source/XIB/mul.lproj/SearchSidebarVC.xcstrings	1511	משאבים ונכסים
+Source/XIB/mul.lproj/SidebarVC.xcstrings	737	משאבים ונכסים
+Source/XIB/mul.lproj/ViewOptions.xcstrings	2122	מסכים וממשק
+Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift	153	שירותים וליבה
+Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift	803	מימוש
+Source/ZayitSearch/ZayitSearchSessionController.swift	2330	מימוש
+Source/ar.lproj/InfoPlist.strings	147	משאבים ונכסים
+Source/en.lproj/InfoPlist.strings	135	משאבים ונכסים
+Source/he.lproj/InfoPlist.strings	107	משאבים ונכסים
+Source/iOS-Info.plist	427	בנייה וכלים
+Source/iOS/LaunchScreen.storyboard	1860	מסכים וממשק
+Source/iOS/MaktabahApp.swift	8224	מימוש
+Source/iOS/Managers/BootstrapManager.swift	7096	שירותים וליבה
+Source/iOS/Managers/UserFontManager.swift	4011	שירותים וליבה
+Source/iOS/Managers/iOSNavigationManager.swift	14648	שירותים וליבה
+Source/iOS/Theme/ThemeComponents.swift	6808	מסכים וממשק
+Source/iOS/Views/Annotation/AnnotationContentView.swift	8041	מסכים וממשק
+Source/iOS/Views/Annotation/AnnotationViewControllerWrapper.swift	2616	מסכים וממשק
+Source/iOS/Views/Annotation/iOSAnnotationViewController.swift	18897	מסכים וממשק
+Source/iOS/Views/AnnotationListView.swift	3892	מסכים וממשק
+Source/iOS/Views/AuthorModeView.swift	2700	מסכים וממשק
+Source/iOS/Views/Bootstrap/BootstrapView.swift	3414	מסכים וממשק
+Source/iOS/Views/Bootstrap/iOSCoreUpdateProgressOverlayView.swift	1867	מסכים וממשק
+Source/iOS/Views/Common/ActiveIntegrationStatesView.swift	1497	מסכים וממשק
+Source/iOS/Views/Common/BaseHierarchicalListViewController.swift	7427	מסכים וממשק
+Source/iOS/Views/Common/ListContentView.swift	8904	מסכים וממשק
+Source/iOS/Views/Common/ListLayoutMetrics.swift	1921	מסכים וממשק
+Source/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift	8523	מסכים וממשק
+Source/iOS/Views/Common/iOSRowiHierarchicalCollectionViewController.swift	6946	מסכים וממשק
+Source/iOS/Views/Common/iOSSearchFilterViewController.swift	9054	מסכים וממשק
+Source/iOS/Views/LaunchScreen.storyboard	1967	מסכים וממשק
+Source/iOS/Views/LibraryViewControllerWrapper.swift	3930	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/ReaderTabItemView.swift	3515	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/TOCNodeRow.swift	3605	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSBookAnnotationsView.swift	4701	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSBookSearchView.swift	2087	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderBottomToolbarView.swift	5871	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderNavigationPopoverView.swift	5827	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderTabsPopoverView.swift	4191	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSTOCView.swift	3701	מסכים וממשק
+Source/iOS/Views/Reader/iOSAnnotationEditorSheet.swift	4118	מסכים וממשק
+Source/iOS/Views/Reader/iOSBookInfoView.swift	2878	מסכים וממשק
+Source/iOS/Views/Reader/iOSReaderTabView.swift	3128	מסכים וממשק
+Source/iOS/Views/Reader/iOSReaderView.swift	10378	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSFolderSelectionGroup.swift	2790	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSMoveItemView.swift	3143	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSResultWriterView.swift	3357	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSSavedResultsView.swift	13956	מסכים וממשק
+Source/iOS/Views/Search/SearchComponents.swift	15529	מסכים וממשק
+Source/iOS/Views/SearchModeView.swift	6503	מסכים וממשק
+Source/iOS/Views/SearchResultsListView.swift	2978	מסכים וממשק
+Source/iOS/Views/ViewOptionsView.swift	6583	מסכים וממשק
+Source/iOS/Views/iOSHistoryView.swift	5596	מסכים וממשק
+Source/iOS/Views/iOSLibraryView.swift	10804	מסכים וממשק
+Source/iOS/Views/iOSLibraryViewController.swift	7874	מסכים וממשק
+Source/iOS/Views/iOSMainView.swift	4997	מסכים וממשק
+Source/iOS/Views/iOSRowiSidebarView.swift	1401	מסכים וממשק
+Source/iOS/Views/iPadLayout.swift	12224	מסכים וממשק
+Source/iOS/Views/iPhoneLayout.swift	7014	מסכים וממשק
+Source/iOS/Wrappers/BookListViewController.swift	2889	מסכים וממשק
+Source/iOS/Wrappers/BookListWrapper.swift	989	מימוש
+Source/iOS/Wrappers/iOSIbarotTextView.swift	36550	מסכים וממשק
+Source/id.lproj/InfoPlist.strings	135	משאבים ונכסים
+Vendor/OtzariaBootstrapTests/integration.swift	12340	בדיקות
+Vendor/OtzariaBootstrapTests/main.swift	7219	בדיקות
+Vendor/OtzariaSearchEngine/README.md	4904	תיעוד
+Vendor/OtzariaSearchEngine/Resources/Acronyms.json	1366445	שירותים וליבה
+Vendor/OtzariaSearchEngine/Resources/dictionary.json	451576	שירותים וליבה
+Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py	11256	שירותים וליבה
+Vendor/OtzariaSearchEngine/Scripts/verify-api-parity.py	947	שירותים וליבה
+Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/Fixtures/otzaria-search-manifest-v22-fixed.json	5813	בדיקות
+Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/main.swift	7783	בדיקות
+Vendor/OtzariaSearchEngine/Tests/IndexingPolicyHarness/main.swift	3910	בדיקות
+Vendor/OtzariaSearchEngine/Upstream/RESOURCE_MANIFEST.json	2006	שירותים וליבה
+Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT	41	שירותים וליבה
+Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json	408	שירותים וליבה
+Vendor/OtzariaSearchEngine/build_xcframework.sh	2333	שירותים וליבה
+Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h	2136	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock	62882	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml	772	בנייה וכלים
+Vendor/OtzariaSearchEngine/ios_bridge/build.rs	2741	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs	51742	שירותים וליבה
+Vendor/OtzariaSearchEngine/module.modulemap	94	שירותים וליבה
+Vendor/ZayitSearchPort/CI/build-prebuilt-index.workflow.example.yml	1089	בנייה וכלים
+Vendor/ZayitSearchPort/CODEX-INTEGRATION-INSTRUCTIONS.md	10078	תיעוד
+Vendor/ZayitSearchPort/DataFolder/manifest.example.json	242	משאבים ונכסים
+Vendor/ZayitSearchPort/LICENSES/THIRD_PARTY_NOTICES.md	459	תיעוד
+Vendor/ZayitSearchPort/PACKAGE-CONTENTS.md	1329	תיעוד
+Vendor/ZayitSearchPort/README.md	1871	תיעוד
+Vendor/ZayitSearchPort/Rust/Cargo.lock	36841	משאבים ונכסים
+Vendor/ZayitSearchPort/Rust/Cargo.toml	521	בנייה וכלים
+Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h	423	מימוש
+Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs	19258	מימוש
+Vendor/ZayitSearchPort/Rust/src/engine.rs	12554	שירותים וליבה
+Vendor/ZayitSearchPort/Rust/src/ffi.rs	2487	מימוש
+Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs	2199	מימוש
+Vendor/ZayitSearchPort/Rust/src/index_schema.rs	1438	מודלים וחוזים
+Vendor/ZayitSearchPort/Rust/src/lib.rs	258	מימוש
+Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs	5754	מימוש
+Vendor/ZayitSearchPort/Rust/src/models.rs	1344	מודלים וחוזים
+Vendor/ZayitSearchPort/Rust/src/query_builder.rs	2354	מימוש
+Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs	2132	מימוש
+Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs	5381	מימוש
+Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs	5380	בדיקות
+Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh	1057	מימוש
+Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.ps1	735	משאבים ונכסים
+Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.sh	285	מימוש
+Vendor/ZayitSearchPort/Scripts/configure-xcode.rb	1368	מימוש
+Vendor/ZayitSearchPort/Scripts/sync-zayit-upstream.py	1064	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchAttributionView.swift	309	מסכים וממשק
+Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift	1467	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift	2945	שירותים וליבה
+Vendor/ZayitSearchPort/Swift/ZayitSearchFolderAccess.swift	4214	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift	1671	מודלים וחוזים
+Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift	655	שירותים וליבה
+Vendor/ZayitSearchPort/Swift/ZayitSearchView.swift	4494	מסכים וממשק
+Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift	2061	מסכים וממשק
+Vendor/ZayitSearchPort/Tools/index-builder/README.md	1258	תיעוד
+Vendor/ZayitSearchPort/Upstream/README.md	364	תיעוד
+Vendor/ZayitSearchPort/Upstream/UPSTREAM_COMMIT	41	משאבים ונכסים
+Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json	1394	משאבים ונכסים
+Vendor/ZayitSearchPort/VERIFICATION.md	872	תיעוד
+ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
+docs/Optimasi Disk.md	3102	תיעוד
+docs/Struktur Kitab.md	9835	תיעוד
+docs/otzaria-search-artifacts.md	2977	תיעוד
+docs/v1.md	1725	תיעוד
+docs/v2.md	676	תיעוד
+maktabah_otsaria_phase1.zip	24434	משאבים ונכסים
+scripts/validate-project-board.sh	500	מימוש
