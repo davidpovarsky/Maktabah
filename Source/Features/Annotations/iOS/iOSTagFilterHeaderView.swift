@@ -115,8 +115,9 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         NSLayoutConstraint.activate([
             containerStack.topAnchor.constraint(equalTo: topAnchor, constant: 4),
             containerStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4),
-            containerStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ListLayoutMetrics.defaultPadding),
-            containerStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ListLayoutMetrics.defaultPadding),
+            // The safe area keeps the row clear of a sidebar that floats over the list.
+            containerStack.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: ListLayoutMetrics.defaultPadding),
+            containerStack.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -ListLayoutMetrics.defaultPadding),
             containerStack.heightAnchor.constraint(greaterThanOrEqualToConstant: 36),
         ])
     }

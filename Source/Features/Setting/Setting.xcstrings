@@ -1868,6 +1868,40 @@
                }
             }
          }
+      },
+      "searchDataInstallFailed": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Could not install %1$@. %2$@"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ההתקנה של %1$@ נכשלה. %2$@"
+               }
+            }
+         }
+      },
+      "searchDataTryAgain": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "You can try again from this page."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אפשר לנסות שוב מהמסך הזה."
+               }
+            }
+         }
       }
    },
    "version": "1.0"

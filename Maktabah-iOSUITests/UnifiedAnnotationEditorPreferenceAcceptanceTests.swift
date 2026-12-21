@@ -143,8 +143,6 @@ final class UnifiedAnnotationEditorPreferenceAcceptanceTests: FaithfulReaderUIBa
         XCTAssertTrue(settings.isHittable)
         tap(settings)
         XCTAssertTrue(app.buttons["settings-done-button"].waitForExistence(timeout: 15))
-        try reveal(app.buttons["settings-advanced"])
-        tap(app.buttons["settings-advanced"])
         try reveal(app.buttons["annotation-editor-default"])
     }
 

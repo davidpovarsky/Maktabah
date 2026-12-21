@@ -603,14 +603,14 @@ struct SearchDataView: View {
                                     case .otzariaIndex:
                                         otzaria.refreshStatus()
                                         if !otzaria.isReady, !(await otzaria.installManagedArtifactAndWait()) {
-                                            throw SearchDataInstallError.component("אינדקס \(MaayanotName.otzaria.hebrew)", otzaria.errorMessage)
+                                            throw SearchDataInstallError.component(String(localized: .Setting.searchDataIndex(MaayanotName.otzaria.text)), otzaria.errorMessage)
                                         }
                                     case .zayitIndex:
                                         await zayit.refresh(discover: true)
                                         if !zayit.state.isReady {
                                             await zayit.install()
                                             guard zayit.state.isReady else {
-                                                throw SearchDataInstallError.component("אינדקס \(MaayanotName.zayit.hebrew)", zayitLabel)
+                                                throw SearchDataInstallError.component(String(localized: .Setting.searchDataIndex(MaayanotName.zayit.text)), zayitLabel)
                                             }
                                         }
                                     }
@@ -802,7 +802,7 @@ private enum SearchDataInstallError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .component(let name, let detail):
-            return "התקנת \(name) נכשלה. \(detail ?? "ניתן לנסות שוב מהמסך הזה.")"
+            return String(localized: .Setting.searchDataInstallFailed(name, detail ?? String(localized: .Setting.searchDataTryAgain)))
         }
     }
 }

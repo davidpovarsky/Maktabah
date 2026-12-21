@@ -13,7 +13,6 @@ struct SettingsView: View {
     var ftsManager = FtsMigrationManager.shared
     #if os(iOS)
     @State private var showFtsMigrationOverlay = false
-    @State private var isAdvancedOpen = false
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
@@ -122,6 +121,14 @@ extension SettingsView {
             }
             annotationsSection
                 .listRowBackground(Color.appCellBackground)
+            #if !MAKTABAH_EXTENSION
+            AnnotationEditorSettingsRows()
+                .listRowBackground(Color.appCellBackground)
+            #endif
+            #if DEBUG
+            debugSyncSection
+                .listRowBackground(Color.appCellBackground)
+            #endif
             searchSection
                 .listRowBackground(Color.appCellBackground)
             appearanceSection
@@ -151,7 +158,7 @@ extension SettingsView {
                 .listRowBackground(Color.appCellBackground)
         }
         .modifier(SettingsPageStyle())
-        .alert(.Setting.annotationMoveFolderFileExistsTitle, isPresented: collisionAlert(onAdvancedPage: false)) {
+        .alert(.Setting.annotationMoveFolderFileExistsTitle, isPresented: $viewModel.showCollisionAlert) {
             collisionAlertButtons
         } message: {
             Text(.Setting.annotationsMoveFolderFileExistsDesc)
@@ -239,62 +246,12 @@ extension SettingsView {
             .accessibilityIdentifier("settings-search-diagnostics")
             #endif
             NavigationLink {
-                advancedPage
-            } label: {
-                Text(.Setting.advanced)
-            }
-            .accessibilityIdentifier("settings-advanced")
-            NavigationLink {
                 ZayitSearchAttributionView()
             } label: {
                 Text(.Setting.credits)
             }
             .maktabahSettingsComponent(.searchCredits)
         }
-    }
-
-    /// Only what cannot be decided for the user, and only the rows that apply now.
-    private var advancedPage: some View {
-        Form {
-            Section {
-                if viewModel.useICloud {
-                    resynchroniseButton
-                } else {
-                    PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
-                    chooseAnnotationsFolderButton
-                }
-            } header: {
-                Text(MaayanotName.annotations.text)
-            } footer: {
-                if viewModel.useICloud { Text(.Setting.reSynchroniseAllDataDesc) }
-            }
-            .listRowBackground(Color.appCellBackground)
-            #if !MAKTABAH_EXTENSION
-            AnnotationEditorSettingsRows()
-                .listRowBackground(Color.appCellBackground)
-            #endif
-            #if DEBUG
-            debugSyncSection
-                .listRowBackground(Color.appCellBackground)
-            #endif
-        }
-        .modifier(SettingsPageStyle())
-        .navigationTitle(Text(.Setting.advanced))
-        .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("settings-advanced-page")
-        .onAppear { isAdvancedOpen = true }
-        .onDisappear { isAdvancedOpen = false }
-        .alert(.Setting.annotationMoveFolderFileExistsTitle, isPresented: collisionAlert(onAdvancedPage: true)) {
-            collisionAlertButtons
-        } message: {
-            Text(.Setting.annotationsMoveFolderFileExistsDesc)
-        }
-    }
-
-    /// Both pages can start a move; only the visible one asks about it.
-    private func collisionAlert(onAdvancedPage: Bool) -> Binding<Bool> {
-        Binding(get: { viewModel.showCollisionAlert && isAdvancedOpen == onAdvancedPage },
-                set: { if isAdvancedOpen == onAdvancedPage { viewModel.showCollisionAlert = $0 } })
     }
 
     #if DEBUG
@@ -551,9 +508,21 @@ extension SettingsView {
                 resynchroniseButton
             }
             .padding(.top, 4)
+            #else
+            // Only the action that applies now; the original showed the other one disabled.
+            if viewModel.useICloud {
+                resynchroniseButton
+            } else {
+                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
+                chooseAnnotationsFolderButton
+            }
             #endif
         } header: {
             Text(MaayanotName.annotations.text)
+        } footer: {
+            #if os(iOS)
+            if viewModel.useICloud { Text(.Setting.reSynchroniseAllDataDesc) }
+            #endif
         }
     }
 
@@ -716,6 +685,8 @@ private struct SettingsPageStyle: ViewModifier {
             .controlSize(.large)
             .scrollContentBackground(.hidden)
             .background(Color.appBackground)
+            // The original's Settings switches take its orange, not the app's green.
+            .toggleStyle(SwitchToggleStyle(tint: .header))
     }
 }
 #endif

@@ -87,6 +87,8 @@ class AnnotationContentView: UIView, UIContentView {
         contextLabel.attributedText = buildAttributedContext(
             for: ann, font: UIFontMetrics(forTextStyle: .body).scaledFont(for: bookFont)
         )
+        // A note added to a whole passage has no marked words.
+        contextLabel.isHidden = Self.isBlank(ann.context.readerPlainText)
 
         if let note = ann.note, !note.isEmpty {
             noteLabel.attributedText = NSAttributedString.autoDirectionString(
@@ -142,7 +144,14 @@ class AnnotationContentView: UIView, UIContentView {
         var parts = [place(for: ann, config: config).text, ann.context.readerPlainText, mark]
         if let note = ann.note, !note.isEmpty { parts.append(note) }
         parts.append(contentsOf: ann.tags)
-        return parts.compactMap(\.self).joined(separator: ", ")
+        return parts.compactMap(\.self).filter { !isBlank($0) }.joined(separator: ", ")
+    }
+
+    /// Direction marks alone are not text.
+    static func isBlank(_ text: String) -> Bool {
+        text.unicodeScalars.allSatisfy {
+            CharacterSet.whitespacesAndNewlines.contains($0) || $0.properties.generalCategory == .format
+        }
     }
 
     private func buildAttributedContext(for ann: Annotation, font: UIFont) -> NSAttributedString {
