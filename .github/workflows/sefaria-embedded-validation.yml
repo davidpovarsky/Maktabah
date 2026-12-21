@@ -130,6 +130,11 @@ jobs:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Select the original Debug SDK-matched installed Apple toolchain
         run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION"
       - uses: actions/setup-node@v4
@@ -212,6 +217,11 @@ jobs:
         with:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Select an existing SDK-matched runtime for the full device matrix
         env:
           CURRENT_RUNTIME_MODE: ${{ inputs.runtime27_mode }}
@@ -399,6 +409,11 @@ jobs:
         with:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Select the identical admitted SDK and runtime
         run: |
           python3 Scripts/CI/select-runtime27-toolchain.py --github-env \
@@ -686,6 +701,11 @@ jobs:
         with:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Use the existing pinned native dependency toolchain
         uses: actions/setup-node@v4
         with:
@@ -743,6 +763,11 @@ jobs:
           echo "::error::SDK-only mode cannot request baseline or production acceptance."
           exit 1
       - uses: actions/checkout@v4
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Select the same existing SDK and runtime pair as Native acceptance
         run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/artifacts/ui-acceptance-typecheck.toolchain.json
       - name: Typecheck black-box tests with the actual iPad SDK
@@ -780,6 +805,11 @@ jobs:
           submodules: recursive
           fetch-depth: 1
           ref: ${{ inputs.source_ref || github.sha }}
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
 
       - name: Stage black-box visual tests for an immutable baseline
         if: ${{ inputs.source_ref != '' }}

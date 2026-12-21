@@ -2,6 +2,10 @@ name: Build Otzaria Search Artifacts
 
 on:
   workflow_call:
+    secrets:
+      DIAGNOSTICS_KIT_TOKEN:
+        description: Read-only token for the private iTorahDiagnosticsKit
+        required: false
     inputs:
       native_existing_v32:
         description: Run original full v32 app installation/query/relaunch only; never publish
@@ -83,6 +87,11 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - uses: actions/checkout@v4
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -396,6 +405,11 @@ jobs:
         with:
           ref: ${{ inputs.native_expected_sha }}
           fetch-depth: 0
+      - name: Private iTorahDiagnosticsKit access
+        if: hashFiles('.github/actions/diagnostics-kit-access/action.yml') != ''
+        uses: ./.github/actions/diagnostics-kit-access
+        with:
+          token: ${{ secrets.DIAGNOSTICS_KIT_TOKEN }}
       - name: Select the existing matching Xcode27 and iOS runtime
         run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/hq-v32-prebuilt-native/toolchain.json
       - uses: actions/setup-node@v4
