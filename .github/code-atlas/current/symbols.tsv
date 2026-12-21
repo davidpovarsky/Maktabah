@@ -2,7 +2,7 @@ path	line	symbol
 Package.swift	62	exclusions
 Package.swift	73	visit
 Package.swift	90	originalPackage
-Package.swift	173	unrelatedPaths
+Package.swift	174	unrelatedPaths
 Scripts/CI/OfflineTransportProbe.swift	15	urlSession
 Scripts/CI/OfflineTransportProbe.swift	22	urlSession
 Scripts/CI/OfflineTransportProbe.swift	27	urlSession
@@ -5149,6 +5149,12 @@ Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	136	invalidateSourceReadi
 Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	151	refreshStatus
 Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	340	rebuildIndex
 Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	398	cancelIndexing
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	8	CatalogGraphReviewProvider
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	9	Failure
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	10	Overlay
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	21	Citation
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	26	Relation
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	116	links
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	7	OtzariaCorpusProvenance
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	14	ValidationError
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	47	source
@@ -5341,7 +5347,3 @@ Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift	14	top
 Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift	11	SefariaEmbeddedSearchAdapter
 Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift	18	search
 Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift	22	search
-Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift	11	SefariaEmbeddedTextAdapter
-Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift	18	section
-Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift	160	versions
-Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift	193	related

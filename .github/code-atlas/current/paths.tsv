@@ -78,7 +78,7 @@ path	size	category
 .swiftlint.yml	3407	בנייה וכלים
 AGENTS.md	16595	תיעוד
 CLAUDE.md	14787	תיעוד
-CODE_ATLAS.md	14323	תיעוד
+CODE_ATLAS.md	14580	תיעוד
 CONTRIBUTING.md	1008	תיעוד
 CloudKit/ChavrusaText.ckdb	1151	משאבים ונכסים
 DESIGN_LANGUAGE.md	43247	תיעוד
@@ -144,7 +144,7 @@ Maktabah-iOSUITests/canonical-miniTest10-metadata.json	349131	בדיקות
 Maktabah-iOSUITests/canonical-miniTest10-reader-lines.json	8134	בדיקות
 Maktabah-iOSUITests/canonical-miniTest10-toc-current-selection.json	1737	בדיקות
 Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift	6181	בדיקות
-Maktabah.xcodeproj/project.pbxproj	1069893	בנייה וכלים
+Maktabah.xcodeproj/project.pbxproj	1073358	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	14282	משאבים ונכסים
@@ -184,7 +184,7 @@ MiniApps/FileWorkshop/source/nativescript/app/package.json	327	בנייה וכל
 MiniApps/FileWorkshop/source/script.json	709	משאבים ונכסים
 PROJECT_AGENT_GUIDANCE.md	6019	תיעוד
 PROJECT_BOARD.md	68272	תיעוד
-Package.swift	14279	בנייה וכלים
+Package.swift	14344	בנייה וכלים
 Podfile	4701	משאבים ונכסים
 README.md	4768	תיעוד
 README_OTZARIA_PHASE1.md	1819	תיעוד
@@ -1630,7 +1630,7 @@ Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift	3947	מימוש
 Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift	6945	מימוש
 Source/Otzaria/Reading/OtzariaTextViewLineSelectionAdapter.swift	948	מסכים וממשק
 Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift	6150	מסכים וממשק
-Source/Otzaria/Reading/TorahExternalLinks.swift	7133	מימוש
+Source/Otzaria/Reading/TorahExternalLinks.swift	8449	מימוש
 Source/Otzaria/Reading/YUTorahMetadata.swift	5840	מימוש
 Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift	5106	שירותים וליבה
 Source/Otzaria/Search/Distribution/OtzariaPrebuiltSearchAcceptanceRunner.swift	21723	מימוש
@@ -1655,6 +1655,7 @@ Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift	1174	מימוש
 Source/Otzaria/Search/OtzariaTantivySearchRepository.swift	39182	שירותים וליבה
 Source/Otzaria/Search/OtzariaTextSearchView.swift	12036	מסכים וממשק
 Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	38875	מסכים וממשק
+Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	8730	מסכים וממשק
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	5900	מימוש
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift	7156	שירותים וליבה
 Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift	12507	מימוש
@@ -3680,6 +3681,7 @@ Tests/NotebookSavedReceipt/evidence/fixed.cases.log	871	בדיקות
 Tests/NotebookSavedReceipt/evidence/fixed.compile.log	0	בדיקות
 Tests/NotebookSavedReceipt/evidence/fixed.toolchain.log	75	בדיקות
 Tests/NotebookSavedReceipt/run.py	5529	בדיקות
+Tests/OtzariaSharedCorpusTests/CatalogGraphReview.swift	6081	בדיקות
 Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift	19922	בדיקות
 Tests/OtzariaSharedZayitTests/OtzariaSharedZayitTests.swift	3864	בדיקות
 Tests/SearchResultIdentity/main.swift	6252	בדיקות
@@ -3712,7 +3714,7 @@ Tests/SpotlightCatalogIdentity/evidence/fixed/compile.log	0	בדיקות
 Tests/SpotlightCatalogIdentity/evidence/fixed/runtime.stderr	0	בדיקות
 Tests/SpotlightCatalogIdentity/evidence/fixed/toolchain.txt	201	בדיקות
 Tests/SpotlightCatalogIdentity/run.py	5106	בדיקות
-Tests/TorahExternalLinks/Driver.swift	3922	בדיקות
+Tests/TorahExternalLinks/Driver.swift	5298	בדיקות
 UPSTREAM_SYNC_2026-10-21_BASELINE.md	2218	תיעוד
 UPSTREAM_SYNC_CHANGE_COVERAGE.md	3911	תיעוד
 UPSTREAM_SYNC_CONFLICT_LEDGER.md	17151	תיעוד
@@ -6521,6 +6523,12 @@ tools/ai-team/ensure-team.ps1	1732	משאבים ונכסים
 tools/assemble_and_verify_bundle.py	13839	מימוש
 tools/assemble_batch_b_payload.py	4880	מימוש
 tools/build_maktabah_ios.sh	1385	מימוש
+tools/cleanroom/README.md	3102	תיעוד
+tools/cleanroom/catalog_graph.py	7508	מימוש
+tools/cleanroom/check_graph.py	1632	מימוש
+tools/cleanroom/check_review.py	2552	מסכים וממשק
+tools/cleanroom/review_topics.py	8745	מסכים וממשק
+tools/cleanroom/test_graph.py	1819	מימוש
 tools/exact-source-archive.py	3464	מימוש
 tools/faithful-ui-reference/GELATIN_LICENSE.txt	1066	תיעוד
 tools/faithful-ui-reference/MyApp.swift	27302	מימוש

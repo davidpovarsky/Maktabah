@@ -1,6 +1,6 @@
-# Maktabah · מפת תיקיות מימוש חיה (feat/yu-links-1221)
+# Maktabah · מפת תיקיות מימוש חיה (integration/maayanot-external-graph-1221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feat/yu-links-1221` · גרסה `47e79b50da` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/maayanot-external-graph-1221` · גרסה `5c7da997d1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -190,6 +190,7 @@
 | `docs/hq-integration/otz-pro02-search-20261201/ui-inputs/common` | 5 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-search-20261201/ui-inputs/common/Boundaries.swift` |
 | `docs/hq-native-binding-integration/mount-wait-owner` | 5 | מימוש | `docs/hq-native-binding-integration/mount-wait-owner/N_MOUNT_WAIT_NATIVE_BOUNDARY_20261115.swift` |
 | `docs/hq-ui-inventory/wave3-saved-results-reveal-20261127/original-write-paths/Source/Features/Bookmarks/ViewModel/Extensions` | 5 | מסכים וממשק | `docs/hq-ui-inventory/wave3-saved-results-reveal-20261127/original-write-paths/Source/Features/Bookmarks/ViewModel/Extensions/Results+FolderOps.swift` |
+| `tools/cleanroom` | 5 | מימוש · מסכים וממשק | `tools/cleanroom/catalog_graph.py` |
 | `Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests` | 4 | בדיקות | `Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/OriginalTabsBarLayoutTests.swift` |
 | `Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort` | 4 | מסכים וממשק | `Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/AdaptiveTabContent.swift` |
 | `Source/ChavrusaText/SystemIntegration/Background/Core` | 4 | מודלים וחוזים · מימוש | `Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift` |
@@ -209,6 +210,7 @@
 | `Source/Features/Widget/History` | 4 | מודלים וחוזים · מימוש · מסכים וממשק | `Source/Features/Widget/History/HistoryModel.swift` |
 | `Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports` | 4 | מימוש | `Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift` |
 | `Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver` | 4 | בדיקות | `Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift` |
+| `Source/Otzaria/SharedCorpus` | 4 | מימוש · מסכים וממשק · שירותים וליבה | `Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift` |
 | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry` | 4 | מימוש | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDestinationDescriptor.swift` |
 | `Source/Sefaria/Downloads` | 4 | מימוש · שירותים וליבה | `Source/Sefaria/Downloads/SefariaBundleDownloadService.swift` |
 | `Source/Sefaria/Network` | 4 | מודלים וחוזים · מימוש · שירותים וליבה | `Source/Sefaria/Network/SefariaDTOs.swift` |
@@ -274,7 +276,6 @@
 | `Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy` | 3 | מימוש | `Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift` |
 | `Source/Otzaria/DataProfiles` | 3 | מימוש | `Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift` |
 | `Source/Otzaria/Domain` | 3 | מודלים וחוזים · מימוש | `Source/Otzaria/Domain/OtzariaCorpusIdentity.swift` |
-| `Source/Otzaria/SharedCorpus` | 3 | מימוש · שירותים וליבה | `Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift` |
 | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec` | 3 | מודלים וחוזים · מימוש | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec/PublicNavigationV2Codec.swift` |
 | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Ports` | 3 | מימוש | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Ports/PublicNavigationLocalBinding.swift` |
 | `Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Codec` | 3 | בדיקות | `Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Codec/CodecTests.swift` |
@@ -403,6 +404,5 @@
 | `Source/UI/macOS/Add-On View/TableCellViews` | 2 | מסכים וממשק | `Source/UI/macOS/Add-On View/TableCellViews/CellIViewIdentifier.swift` |
 | `Source/UI/macOS/ScrollView` | 2 | מסכים וממשק | `Source/UI/macOS/ScrollView/RTLScrollView.swift` |
 | `Tests/AnnotationDateBuckets` | 2 | בדיקות | `Tests/AnnotationDateBuckets/Cases.swift` |
-| `Tests/AnnotationEditorIdentity` | 2 | בדיקות | `Tests/AnnotationEditorIdentity/IdentityAcceptance.swift` |
 
-_ועוד 431 תיקיות קוד נוספות (ראו `paths.tsv`)._
+_ועוד 432 תיקיות קוד נוספות (ראו `paths.tsv`)._
