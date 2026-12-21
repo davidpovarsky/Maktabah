@@ -103,7 +103,7 @@ class iOSAnnotationViewController: UIViewController {
     var isListEmpty: Bool { dataSource.snapshot().numberOfSections == 0 }
 
     private func groupCount(_ node: SwiftUIAnnotationNode) -> Int {
-        dataSource.snapshot(for: node.id).items.count { !$0.isGroup }
+        dataSource.snapshot(for: node.id).items.count(where: { !$0.isGroup })
     }
 
     /// The group item does not change with its children, so its cell is told directly.

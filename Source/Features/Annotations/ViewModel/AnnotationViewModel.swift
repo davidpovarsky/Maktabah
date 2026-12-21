@@ -252,11 +252,7 @@ class AnnotationViewModel: ViewModelBase {
                     // One annotation appears once under each of its tags.
                     guard let ann = node.annotation, let id = ann.id, ids.insert(id).inserted else { continue }
                     if books.insert(ann.bkId).inserted {
-                        #if os(iOS)
                         let title = group.kind == .book ? group.title : node.bookTitle ?? ann.resolvedBookTitle
-                        #else
-                        let title = group.kind == .book ? group.title : node.bookTitle ?? ""
-                        #endif
                         options.books.append(.init(id: ann.bkId, title: title))
                     }
                     let color = ann.colorHex.uppercased()
