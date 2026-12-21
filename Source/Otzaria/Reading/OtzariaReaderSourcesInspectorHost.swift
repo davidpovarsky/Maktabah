@@ -243,7 +243,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 entryMode: .relationships,
                 chrome: chrome,
                 selectedTool: extensibleTool,
-                configuration: .legacy,
+                configuration: .maayanotPanel,
                 presentationOptions: .init(),
                 actions: actions
             )
@@ -368,7 +368,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             return value
         })
         return TorahInspectorSearchCapability(registry: scope.registry, ownerID: scope.ownerID,
-            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.legacy.theme,
+            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.maayanotPanel.theme,
             validate: scope.validate)
     }
 
@@ -858,3 +858,13 @@ private struct FullV32InspectorCacheObservation: UIViewRepresentable {
 #endif
 
 #endif
+
+private extension TorahInspectorConfiguration {
+    /// The panel's surfaces are a shade of the page, so they sit right on white,
+    /// sepia, grey and black paper alike.
+    static var maayanotPanel: Self {
+        var configuration = Self.legacy
+        configuration.theme.elevatedSurface = Color.primary.opacity(0.05)
+        return configuration
+    }
+}
