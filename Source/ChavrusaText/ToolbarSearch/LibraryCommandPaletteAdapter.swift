@@ -116,6 +116,13 @@ struct LibraryPassageMatch {
 
     static func find(_ text: String) async -> [LibraryPassageMatch] {
         let backend = BackendCoordinator.shared.activeBackendID
+        #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+        if backend == .sefariaEmbedded, BackendComposition.hasMountedEditions,
+           let match = await installedEditionMatch(text) {
+            return [match]
+        }
+        #endif
+        guard !Task.isCancelled else { return [] }
         var locators = await resolve(text, backend: backend)
         if locators.isEmpty, backend == .sefariaEmbedded {
             // Both Sefaria sources use the same canonical references.
@@ -130,6 +137,29 @@ struct LibraryPassageMatch {
         }
     }
 
+    #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+    private static func installedEditionMatch(_ text: String) async -> LibraryPassageMatch? {
+        let coordinator = BackendCoordinator.shared
+        guard let catalog = try? await coordinator.catalog(for: .sefariaEmbedded) else { return nil }
+        let works = catalog.flatMap(installedWorks)
+        guard let provisional = SefariaRef.localReference(text, works: works),
+              case .canonicalRef(let reference) = provisional.position,
+              let locator = try? await coordinator.editionLocator(from: provisional, reference: reference),
+              let section = try? await coordinator.section(at: locator), section.origin == .offline,
+              let segment = section.segments.first(where: { $0.locator == locator }),
+              coordinator.activeBackendID == .sefariaEmbedded, !Task.isCancelled,
+              let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared)
+        else { return nil }
+        let detail = preview(reference: segment.heRef ?? section.heRef ?? reference, text: segment.primaryText)
+        return LibraryPassageMatch(query: text, locator: locator, book: book, detail: detail)
+    }
+
+    private static func installedWorks(_ node: LibraryCatalogNode) -> [LibraryWork] {
+        if let work = node.work, work.locator.archiveSelection != nil { return [work] }
+        return node.children.flatMap(installedWorks)
+    }
+    #endif
+
     private static func resolve(_ text: String, backend: BackendID) async -> [TextLocator] {
         let found = try? await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend)
         return (found ?? []).compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }
@@ -137,11 +167,16 @@ struct LibraryPassageMatch {
 
     /// The place's own name and opening words, once they are available.
     func loadDetail() async -> String? {
-        guard let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
-        let opening = section.segments.first?.primaryText
-            .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
+        guard locator.archiveSelection == nil,
+              let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1)
+        else { return nil }
+        return Self.preview(reference: section.heRef ?? section.displayRef, text: section.segments.first?.primaryText ?? "")
+    }
+
+    private static func preview(reference: String, text: String) -> String {
+        let opening = text.replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
             .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")
-        return [section.heRef ?? section.displayRef, opening].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        return [reference, opening].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     /// The reader resolves the registered place into its section and marks it,
