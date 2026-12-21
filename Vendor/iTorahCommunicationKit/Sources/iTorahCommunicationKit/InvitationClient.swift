@@ -9,12 +9,16 @@ public struct InvitationConfiguration: Sendable {
     }
     public var isValid: Bool {
         guard brokerURL.scheme == "https", signalingURL.scheme == "wss" else { return false }
-        for url in [brokerURL, signalingURL] {
+        for (isBroker, url) in [(true, brokerURL), (false, signalingURL)] {
             guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
                   let host = parts.host, !host.isEmpty,
                   parts.user == nil, parts.password == nil,
                   parts.query == nil, parts.fragment == nil else { return false }
-            if !parts.path.isEmpty && parts.path != "/" { return false }
+            if parts.percentEncodedPath.isEmpty || parts.percentEncodedPath == "/" { continue }
+            // Only the canonical iTorah broker may use the deployed path prefix.
+            guard isBroker, host.lowercased() == "api.itorah.pp.ua",
+                  parts.port == nil || parts.port == 443,
+                  parts.percentEncodedPath == "/meetings" else { return false }
         }
         return true
     }
