@@ -41,6 +41,8 @@ enum BackendComposition {
 }
 
 #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+import CryptoKit
+
 /// Only the host supplies these detached admissions and trust anchors. Never
 /// interpret a key or a policy from the folder presented by the document picker.
 struct PrivateEditionAdmission: Sendable {
@@ -54,9 +56,27 @@ struct PrivateEditionAdmission: Sendable {
         let signature: Data
     }
     var graph: Graph? = nil
+    var workLinks: SefariaEmbeddedTextAdapter.WorkLinkAuthority? = nil
+    var deltaSHA256: String? = nil
+
+    /// The same reviewed catalog may have several independently authorized
+    /// graphs, semantic recipes or companions. Transport pins are not content.
+    func generation() throws -> String {
+        let identity = EditionHostPolicy.Entry(
+            bookPublicKey: books.ed25519PublicKey, semanticPublicKey: semantic.ed25519PublicKey,
+            catalogSHA256: books.catalogSHA256, reviewSHA256: books.reviewSHA256, scope: books.scope,
+            bookPayload: bookPayload, bookSignature: bookSignature,
+            semanticPayload: semanticPayload, semanticSignature: semanticSignature,
+            graph: graph.map { .init(publicKey: $0.authority.ed25519PublicKey, signature: $0.signature,
+                graphSHA256: $0.authority.graphSHA256, sourceSHA256: $0.authority.sourceSHA256) },
+            workLinks: workLinks.map { .init(publicKey: $0.ed25519PublicKey, signature: $0.signature,
+                sourceSHA256: $0.sourceSHA256, payloadSHA256: $0.payloadSHA256) },
+            deltaSHA256: nil)
+        return try EditionDelta.digest(EditionDelta.canonical(identity))
+    }
 
     func reader(_ root: URL) throws -> SefariaEmbeddedTextAdapter {
-        let reader = try SefariaEmbeddedTextAdapter.signedEditionReader(root: root, payload: bookPayload,
+        var reader = try SefariaEmbeddedTextAdapter.signedEditionReader(root: root, payload: bookPayload,
             signature: bookSignature, authority: books)
         // Directory enumeration also exposes dangling symlinks. Never silently
         // downgrade a present, unsigned or damaged index to a graphless reader.
@@ -69,8 +89,10 @@ struct PrivateEditionAdmission: Sendable {
               }),
               !names.contains("graph.required") || graph != nil
         else { throw LibraryBackendError.invalidLocator }
-        guard let graph else { return reader }
-        return try reader.withSignedRelationshipIndex(signature: graph.signature, authority: graph.authority)
+        if let graph {
+            reader = try reader.withSignedRelationshipIndex(signature: graph.signature, authority: graph.authority)
+        }
+        return try reader.withWorkLinks(root: root, authority: workLinks)
     }
 
     func profile() throws -> String {
@@ -277,13 +299,135 @@ private extension SefariaMobileEmbeddedBackend {
     }
 }
 
-private struct PrivateEditionMount: Sendable {
+/// Transport metadata is independently pinned by the app. Only changed files
+/// are supplied. The signed target inventory, never this list, defines the mount.
+struct EditionDelta: Codable, Sendable {
+    struct File: Codable, Sendable {
+        let path: String
+        let size: UInt64
+        let sha256: String
+    }
+    let schema, baseSHA256, targetSHA256: String
+    let files: [File]
+
+    private static let invalid = LibraryBackendError.invalidLocator
+
+    static func canonical<T: Encodable>(_ value: T) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(value)
+    }
+
+    static func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func regularSize(_ file: URL) throws -> UInt64 {
+        let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
+        guard file.isFileURL, (file.host ?? "").isEmpty,
+              file.standardizedFileURL.resolvingSymlinksInPath().path == file.path,
+              attributes[.type] as? FileAttributeType == .typeRegular,
+              let size = attributes[.size] as? NSNumber else { throw invalid }
+        return size.uint64Value
+    }
+
+    static func read(_ file: URL, limit: Int, pin: String) throws -> Data {
+        let size = try regularSize(file)
+        guard size <= limit else { throw invalid }
+        let handle = try FileHandle(forReadingFrom: file)
+        defer { try? handle.close() }
+        let bytes = try handle.read(upToCount: limit + 1) ?? Data()
+        guard bytes.count == size, digest(bytes) == pin else { throw invalid }
+        return bytes
+    }
+
+    private static func validHash(_ value: String) -> Bool {
+        value.utf8.count == 64 && value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+    }
+
+    private struct Inventory: Decodable {
+        struct Book: Decodable { let size: UInt64; let sha256: String }
+        let books: [String: Book]
+    }
+
+    struct Plan {
+        let changed: [String: File]
+        let paths: [String]
+    }
+
+    static func plan(source: URL, active: URL, pin: String, base: String, target: String,
+                     catalog: String, dependencies: [String]) throws -> Plan {
+        let bytes = try read(source.appendingPathComponent("delta.json"), limit: 16 << 20, pin: pin)
+        let manifest = try JSONDecoder().decode(Self.self, from: bytes)
+        guard try canonical(manifest) == bytes, manifest.schema == "maayanot.edition-delta.v1",
+              manifest.baseSHA256 == base, manifest.targetSHA256 == target, base != target
+        else { throw invalid }
+        var changed = [String: File]()
+        for item in manifest.files {
+            guard validHash(item.sha256), item.size > 0,
+                  changed.updateValue(item, forKey: item.path) == nil else { throw invalid }
+        }
+        let folder = changed["catalog.json"] == nil ? active : source
+        let data = try read(folder.appendingPathComponent("catalog.json"), limit: 32 << 20, pin: catalog)
+        let inventory = try JSONDecoder().decode(Inventory.self, from: data)
+        guard !inventory.books.isEmpty else { throw invalid }
+        var paths = dependencies + ["catalog.json"]
+        for (name, book) in inventory.books {
+            guard name.hasSuffix(".zip"), validHash(String(name.dropLast(4))), validHash(book.sha256),
+                  (1...(128 << 20)).contains(book.size) else { throw invalid }
+            let path = "Library/" + name
+            if let entry = changed[path] {
+                guard entry.sha256 == book.sha256, entry.size == book.size else { throw invalid }
+            }
+            paths.append(path)
+        }
+        guard Set(changed.keys).isSubset(of: Set(paths)) else { throw invalid }
+        // Reject even a dangling symlink, stale policy, extra file or undeclared directory.
+        var expected = ["": Set(["delta.json"])]
+        for path in changed.keys {
+            var parent = ""
+            for component in path.split(separator: "/") {
+                expected[parent, default: []].insert(String(component))
+                parent = parent.isEmpty ? String(component) : parent + "/" + component
+            }
+        }
+        for (path, names) in expected {
+            let dir = path.isEmpty ? source : source.appendingPathComponent(path)
+            guard dir.standardizedFileURL.resolvingSymlinksInPath().path == dir.path,
+                  Set(try FileManager.default.contentsOfDirectory(atPath: dir.path)) == names else { throw invalid }
+        }
+        // Verify supplied bytes before cloning a potentially multi-GB unchanged corpus.
+        return Plan(changed: changed, paths: manifest.files.map(\.path) + paths.filter { changed[$0] == nil })
+    }
+
+    static func copy(_ input: URL, to output: URL, expected: File?) throws {
+        try Task.checkCancellation()
+        let size = try regularSize(input)
+        if let expected, size != expected.size { throw invalid }
+        try FileManager.default.copyItem(at: input, to: output)
+        guard try regularSize(output) == size else { throw invalid }
+        guard let expected else { return }
+        let handle = try FileHandle(forReadingFrom: output)
+        defer { try? handle.close() }
+        var hash = SHA256()
+        while let chunk = try handle.read(upToCount: 1 << 20), !chunk.isEmpty {
+            try Task.checkCancellation()
+            hash.update(data: chunk)
+        }
+        guard hash.finalize().map({ String(format: "%02x", $0) }).joined() == expected.sha256
+        else { throw invalid }
+    }
+}
+
+struct PrivateEditionMount: Sendable {
+    let admission: PrivateEditionAdmission
     let id: UUID
     let reader: SefariaEmbeddedTextAdapter
     let search: any LibrarySearchProviding
 
     static func open(_ id: UUID, store: URL, admission: PrivateEditionAdmission) throws -> Self {
         let root = store.appendingPathComponent(id.uuidString)
+        try checkIdentity(root, admission: admission)
         let profile = try admission.profile()
         let files = FileManager.default
         let directories = [
@@ -310,54 +454,88 @@ private struct PrivateEditionMount: Sendable {
         let local = EditionLiteralSearch(reader: reader)
         let search = SefariaHybridSearchStore(local: local, remote: local, isOffline: { true },
                                              semantic: { try await pair.search($0) })
-        return Self(id: id, reader: reader, search: search)
+        return Self(admission: admission, id: id, reader: reader, search: search)
     }
 
-    /// The new UUID stays unreachable until both signatures, every copied book,
-    /// the SQLite bundles and the reader inventory have passed on the private copy.
-    static func stage(_ source: URL, store: URL, admission: PrivateEditionAdmission) throws -> Self {
+    /// A folder with no delta manifest uses the original complete import.
+    /// A present but invalid delta must never silently try the less specific path.
+    static func stage(_ source: URL, store: URL, admission: PrivateEditionAdmission,
+                      baseID: UUID? = nil, baseAdmission: PrivateEditionAdmission? = nil) throws -> Self {
         let profile = try admission.profile()
-        _ = try admission.reader(source)
         let files = FileManager.default
+        let overlay = "semantic/addons/" + profile
+        var dependencies = ["semantic/addons/manifest.json"]
+            + PrivateSemanticInstall.baseFiles.map { "semantic/" + $0 }
+            + ["semantic-config.json", "semantic-content.sqlite", "e5-fp16.sqlite"].map { overlay + "/" + $0 }
+        if admission.graph != nil { dependencies.append("relationships.sqlite") }
+        if admission.workLinks != nil { dependencies.append("work-links.json") }
+        let names = try files.contentsOfDirectory(atPath: source.path)
+        let reuse: URL
+        let plan: EditionDelta.Plan
+        if names.contains(where: { $0.lowercased() == "delta.json" }) {
+            guard let baseID, let baseAdmission, let pin = admission.deltaSHA256,
+                  try currentID(in: store) == baseID else { throw LibraryBackendError.invalidLocator }
+            reuse = store.appendingPathComponent(baseID.uuidString)
+            try checkIdentity(reuse, admission: baseAdmission)
+            plan = try EditionDelta.plan(source: source, active: reuse, pin: pin,
+                base: baseAdmission.generation(), target: admission.generation(),
+                catalog: admission.books.catalogSHA256, dependencies: dependencies)
+        } else {
+            _ = try admission.reader(source)
+            let books = try files.contentsOfDirectory(atPath: source.appendingPathComponent("Library").path)
+            reuse = source
+            plan = .init(changed: [:], paths: dependencies + ["catalog.json"] + books.map { "Library/" + $0 })
+        }
         let id = UUID(), root = store.appendingPathComponent(id.uuidString)
         try files.createDirectory(at: root, withIntermediateDirectories: false)
         do {
-            let overlay = "semantic/addons/" + profile
             for directory in ["Library", "semantic", "semantic/addons", overlay] {
                 try files.createDirectory(at: root.appendingPathComponent(directory), withIntermediateDirectories: false)
             }
-            let books = try files.contentsOfDirectory(atPath: source.appendingPathComponent("Library").path)
-            var paths = ["catalog.json", "semantic/addons/manifest.json"]
-                + books.map { "Library/" + $0 }
-                + PrivateSemanticInstall.baseFiles.map { "semantic/" + $0 }
-                + ["semantic-config.json", "semantic-content.sqlite", "e5-fp16.sqlite"].map { overlay + "/" + $0 }
             if admission.graph != nil {
-                paths.append("relationships.sqlite")
                 try Data().write(to: root.appendingPathComponent("graph.required"), options: .withoutOverwriting)
             }
-            for path in paths {
-                try Task.checkCancellation()
-                let input = source.appendingPathComponent(path), output = root.appendingPathComponent(path)
-                guard input.resolvingSymlinksInPath().path == input.path,
-                      try files.attributesOfItem(atPath: input.path)[.type] as? FileAttributeType == .typeRegular
-                else { throw LibraryBackendError.invalidLocator }
-                try files.copyItem(at: input, to: output)
-                guard try files.attributesOfItem(atPath: output.path)[.type] as? FileAttributeType == .typeRegular
-                else { throw LibraryBackendError.invalidLocator }
+            let identity = try Data(admission.generation().utf8)
+            try identity.write(to: root.appendingPathComponent("generation.sha256"), options: .withoutOverwriting)
+            for path in plan.paths {
+                let item = plan.changed[path]
+                let folder = item == nil ? reuse : source
+                try EditionDelta.copy(folder.appendingPathComponent(path), to: root.appendingPathComponent(path),
+                                      expected: item)
             }
+            try Task.checkCancellation()
             return try open(id, store: store, admission: admission)
         } catch {
             try? files.removeItem(at: root)
             throw error
         }
     }
+
+    static func currentID(in store: URL) throws -> UUID? {
+        let marker = store.appendingPathComponent("active.json")
+        guard FileManager.default.fileExists(atPath: marker.path) else { return nil }
+        return try JSONDecoder().decode([UUID].self, from: Data(contentsOf: marker)).first
+    }
+
+    private static func checkIdentity(_ root: URL, admission: PrivateEditionAdmission) throws {
+        let file = root.appendingPathComponent("generation.sha256")
+        let names = try FileManager.default.contentsOfDirectory(atPath: root.path)
+        // Pre-delta generations carried no identity file and never had a companion.
+        guard names.contains(file.lastPathComponent) else {
+            guard admission.workLinks == nil else { throw LibraryBackendError.invalidLocator }
+            return
+        }
+        guard try EditionDelta.regularSize(file) == 64,
+              try Data(contentsOf: file) == Data(admission.generation().utf8)
+        else { throw LibraryBackendError.invalidLocator }
+    }
 }
 
 /// Provisioned by the authorized host in its code-signed main bundle only.
 /// The selected folder never supplies either trust anchors or admission policy.
-private struct EditionHostPolicy: Decodable {
-    struct Entry: Decodable {
-        struct Graph: Decodable {
+struct EditionHostPolicy: Codable {
+    struct Entry: Codable {
+        struct Graph: Codable {
             let publicKey, signature: Data
             let graphSHA256, sourceSHA256: String
         }
@@ -365,6 +543,12 @@ private struct EditionHostPolicy: Decodable {
         let catalogSHA256, reviewSHA256, scope: String
         let bookPayload, bookSignature, semanticPayload, semanticSignature: Data
         let graph: Graph?
+        struct WorkLinks: Codable {
+            let publicKey, signature: Data
+            let sourceSHA256, payloadSHA256: String
+        }
+        let workLinks: WorkLinks?
+        let deltaSHA256: String?
 
         var admission: PrivateEditionAdmission {
             .init(books: .init(ed25519PublicKey: bookPublicKey, catalogSHA256: catalogSHA256,
@@ -374,7 +558,11 @@ private struct EditionHostPolicy: Decodable {
                   semanticPayload: semanticPayload, semanticSignature: semanticSignature,
                   graph: graph.map { .init(authority: .init(ed25519PublicKey: $0.publicKey,
                       catalogSHA256: catalogSHA256, graphSHA256: $0.graphSHA256, sourceSHA256: $0.sourceSHA256),
-                      signature: $0.signature) })
+                      signature: $0.signature) },
+                  workLinks: workLinks.map { .init(ed25519PublicKey: $0.publicKey, scope: scope,
+                      catalogSHA256: catalogSHA256, sourceSHA256: $0.sourceSHA256,
+                      payloadSHA256: $0.payloadSHA256, signature: $0.signature) },
+                  deltaSHA256: deltaSHA256)
         }
     }
     let current: Entry
@@ -402,7 +590,18 @@ extension BackendComposition {
 
     private static var admission: PrivateEditionAdmission?
     private static var importing = false
-    private static var mountedID: UUID?
+    private static var mounted: PrivateEditionMount?
+    private static var mountedID: UUID? { mounted?.id }
+
+    static func workLinkTargets(from source: TextLocator) async throws -> [String] {
+        guard let mounted, canImportEditions else { throw LibraryBackendError.unavailableOffline }
+        return try await mounted.reader.workLinkTargets(from: source)
+    }
+
+    static func workLinks(from source: TextLocator, targetEditionID: String) async throws -> [LibraryStudyLink] {
+        guard let mounted, canImportEditions else { throw LibraryBackendError.unavailableOffline }
+        return try await mounted.reader.workLinks(from: source, targetEditionID: targetEditionID)
+    }
 
     static var hasMountedEditions: Bool { mountedID != nil }
 
@@ -451,8 +650,10 @@ extension BackendComposition {
         importing = true
         defer { importing = false }
         let store = try editionStore()
+        let base = mounted
         let worker = Task.detached(priority: .userInitiated) {
-            try PrivateEditionMount.stage(source, store: store, admission: admission)
+            try PrivateEditionMount.stage(source, store: store, admission: admission,
+                                          baseID: base?.id, baseAdmission: base?.admission)
         }
         let mount = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
         do {
@@ -468,11 +669,16 @@ extension BackendComposition {
         try Task.checkCancellation()
         let coordinator = BackendCoordinator.shared
         try await coordinator.withExclusiveResourceUpdate(for: .sefariaEmbedded, prepare: {
+            try Task.checkCancellation()
+            if let mountedID {
+                guard try PrivateEditionMount.currentID(in: marker.deletingLastPathComponent()) == mountedID
+                else { throw LibraryBackendError.invalidLocator }
+            }
             try receipt.write(to: marker, options: .atomic)
         }) {
             SefariaMobileEmbeddedBackend.shared.register(with: .shared, editionReader: mount.reader,
                                                          editionSearch: mount.search)
-            mountedID = mount.id
+            mounted = mount
         }
         // Only a committed generation may replace a previously loaded catalog.
         let generation = coordinator.generation
