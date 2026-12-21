@@ -101,8 +101,8 @@ struct iOSAnnotationEditorSheet: View {
                         plainDraftControl.attach($0, id: nativeEditorViewID)
                         #endif
                         onNativeTextView?($0)
-                    })
-                        .frame(minHeight: 80)
+                    }, focusesWhenShown: startsWithKeyboard)
+                        .frame(minHeight: 100)
                         .disabled(!allowsPlainEditing || isEditingOperationActive)
                         #if !MAKTABAH_EXTENSION
                         .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
@@ -146,66 +146,12 @@ struct iOSAnnotationEditorSheet: View {
                    })
                 #endif
 
-                ThemeSection {
-                    Button(action: saveAnnotation) {
-                        HStack {
-                            Spacer()
-                            if isSaving {
-                                ProgressView().accessibilityLabel(String(localized: "Saving Note", table: "SystemIntegration"))
-                            } else {
-                                Text("Save").bold()
-                            }
-                            Spacer()
-                        }
-                    }
-                    .disabled(!allowsPlainEditing || isEditingOperationActive)
-                    .accessibilityIdentifier("annotation-save")
-                    .accessibilityLabel("Save")
-
-                    if let annotationID = annotation.id {
-                        Button(role: .destructive, action: {
-                            deleteAnnotation(annotationID)
-                        }) {
-                            HStack {
-                                Spacer()
-                                Text("Delete Annotation")
-                                Spacer()
-                            }
-                        }
-                        .disabled(isEditingOperationActive)
-                        .accessibilityIdentifier("annotation-delete")
-                        .accessibilityLabel("Delete Annotation")
-                    }
-
-                    Button(role: .cancel, action: cancelEditing) {
-                        HStack {
-                            Spacer()
-                            Text("Cancel")
-                            Spacer()
-                        }
-                    }
-                    .disabled(isEditingOperationActive)
-                    .accessibilityIdentifier("annotation-cancel")
-                    .accessibilityLabel("Cancel")
-                }
-
                 ThemeSection("Style") {
-                    Toggle("Underline", isOn: nativeEditorBinding($isUnderline))
+                    Toggle("Underline", isOn: underlineBinding)
                         #if !MAKTABAH_EXTENSION
                         .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .style))
                         #endif
-                        .onChange(of: isUnderline) { _, newValue in
-                            if newValue {
-                                let underlineColor = UserDefaults.standard.recentUnderlineColors.first ?? .label
-                                nativeEditorStateWillChange()
-                                selectedColorHex = (underlineColor == .label) ? "#000000" : underlineColor.hexString()
-                            } else {
-                                let highlightColor = UserDefaults.standard.recentHighlightColors.first ?? .yellow
-                                nativeEditorStateWillChange()
-                                selectedColorHex = highlightColor.hexString()
-                            }
-                        }
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
@@ -223,15 +169,13 @@ struct iOSAnnotationEditorSheet: View {
                                         Circle()
                                             .stroke(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
                                     )
-                                    .onTapGesture {
-                                        if isUnderline, color == .label {
-                                            nativeEditorStateWillChange()
-                                            selectedColorHex = "#000000"
-                                        } else {
-                                            nativeEditorStateWillChange()
-                                            selectedColorHex = color.hexString()
-                                        }
-                                    }
+                                    // The original circle, with a finger-sized touch area.
+                                    .contentShape(Rectangle().inset(by: -4))
+                                    .onTapGesture { selectColor(color) }
+                                    .accessibilityElement()
+                                    .accessibilityLabel(color.accessibilityName)
+                                    .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+                                    .accessibilityAction { selectColor(color) }
                             }
                         }
                         .padding(4)
@@ -252,23 +196,25 @@ struct iOSAnnotationEditorSheet: View {
                 }
                 .disabled(!allowsPlainEditing || isEditingOperationActive)
                 #if !MAKTABAH_EXTENSION
-                ThemeSection {
-                    Button(role: .destructive, action: {
-                        if let id = annotation.id {
-                            deleteAnnotation(id)
-                        } else {
-                            nativeEditorStateWillChange(); dismiss()
-                        }
-                    }) {
-                        HStack {
-                            Spacer()
-                            Text(.Annotation.deleteAnnotation)
-                            Spacer()
-                        }
-                    }
-                    .disabled(isEditingOperationActive)
-                }
+                addOnsSection
                 #endif
+
+                // A note that was never saved has nothing to delete.
+                if let annotationID = annotation.id {
+                    ThemeSection {
+                        Button(role: .destructive, action: {
+                            deleteAnnotation(annotationID)
+                        }) {
+                            HStack {
+                                Spacer()
+                                Text(.Annotation.deleteAnnotation)
+                                Spacer()
+                            }
+                        }
+                        .disabled(isEditingOperationActive)
+                        .accessibilityIdentifier("annotation-delete")
+                    }
+                }
             }
             .background { nativeSurface?() }
             #if !MAKTABAH_EXTENSION
@@ -280,39 +226,10 @@ struct iOSAnnotationEditorSheet: View {
                         blocked: nativeEditorIsBlocked)
                 }, bodyTextView: { editorTextView }, focusTags: { nativeTagsFocused = true }))
             #endif
-            .interactiveDismissDisabled(isEditingOperationActive)
-            .navigationTitle(.Annotation.editAnnotation)
+            .interactiveDismissDisabled(isEditingOperationActive || hasUnsavedChanges)
+            .navigationTitle(annotation.id == nil ? Text("Add Note") : Text(.Annotation.editAnnotation))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                #if !MAKTABAH_EXTENSION
-                if hasRetainedMiniAppFiles {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            nativeEditorStateWillChange()
-                            OtzariaMiniAppsCoordinator.shared.shareRetainedFiles(
-                                for: annotation, sourceView: editorTextView)
-                        } label: {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                        .accessibilityIdentifier("otzaria-note-share-files")
-                        .accessibilityLabel(String(localized: "Share \(MaayanotName.addOn.text) Files"))
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        nativeEditorStateWillChange()
-                        OtzariaMiniAppsCoordinator.shared.showEditor(annotation: annotation,
-                            draft: editorTextView?.text ?? noteText,
-                            selection: editorTextView?.selectedRange,
-                            editorID: miniAppsEditorID, textView: editorTextView)
-                    } label: {
-                        Image(systemName: "square.grid.2x2")
-                    }
-                    .disabled(!allowsPlainEditing || isEditingOperationActive)
-                    .accessibilityIdentifier("otzaria-note-miniapps")
-                    .accessibilityLabel(MaayanotName.addOns.text)
-                }
-                #endif
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
                         cancelEditing()
@@ -321,21 +238,15 @@ struct iOSAnnotationEditorSheet: View {
                     .accessibilityIdentifier("annotation-cancel-toolbar")
                     .accessibilityLabel("Cancel")
                 }
-                if let annotationID = annotation.id {
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button(role: .destructive) {
-                            deleteAnnotation(annotationID)
-                        } label: {
-                            Image(systemName: "trash")
-                        }
-                        .disabled(isEditingOperationActive)
-                        .accessibilityIdentifier("annotation-delete-toolbar")
-                        .accessibilityLabel("Delete Annotation")
-                    }
-                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button {
                         saveAnnotation()
+                    } label: {
+                        if isSaving {
+                            ProgressView().accessibilityLabel(String(localized: "Saving Note", table: "SystemIntegration"))
+                        } else {
+                            Text("Save")
+                        }
                     }
                     .disabled(!allowsPlainEditing || isEditingOperationActive)
                     .accessibilityIdentifier("annotation-save-toolbar")
@@ -353,7 +264,11 @@ struct iOSAnnotationEditorSheet: View {
                 editorIsVisible = true
                 #if !MAKTABAH_EXTENSION
                 OtzariaMiniAppsCoordinator.shared.registerEditor(id: miniAppsEditorID,
-                    currentText: { editorTextView?.window == nil ? nil : editorTextView?.text ?? noteText },
+                    currentText: {
+                        // The add-ons row can be reached with the note scrolled out of view.
+                        guard editorTextView?.window != nil else { return editorIsVisible ? noteText : nil }
+                        return editorTextView?.text ?? noteText
+                    },
                     didCommit: { saved in
                         nativeEditorStateWillChange()
                         annotation = saved
@@ -453,6 +368,82 @@ struct iOSAnnotationEditorSheet: View {
         })
         #endif
     }
+
+    /// Only the user's own switch picks a new colour. Reacting to the state
+    /// itself also ran while opening, and repainted every underlined note.
+    private var underlineBinding: Binding<Bool> {
+        Binding(get: { isUnderline }, set: { newValue in
+            guard newValue != isUnderline else { return }
+            nativeEditorStateWillChange()
+            isUnderline = newValue
+            if newValue {
+                let underlineColor = UserDefaults.standard.recentUnderlineColors.first ?? .label
+                selectedColorHex = (underlineColor == .label) ? "#000000" : underlineColor.hexString()
+            } else {
+                let highlightColor = UserDefaults.standard.recentHighlightColors.first ?? .yellow
+                selectedColorHex = highlightColor.hexString()
+            }
+        })
+    }
+
+    private func selectColor(_ color: UIColor) {
+        nativeEditorStateWillChange()
+        selectedColorHex = isUnderline && color == .label ? "#000000" : color.hexString()
+    }
+
+    /// Only an accidental swipe is held back; Cancel leaves at once, as in the original.
+    private var hasUnsavedChanges: Bool {
+        guard hasInitialized else { return false }
+        return noteText != (annotation.note ?? "")
+            || isUnderline != (annotation.type == .underline)
+            || selectedColorHex.caseInsensitiveCompare(initialColorHex) != .orderedSame
+            || tagsText != annotation.tags.joined(separator: ", ")
+    }
+
+    /// Adding a note starts with typing; opening an existing one starts with reading.
+    private var startsWithKeyboard: Bool {
+        #if MAKTABAH_EXTENSION
+        false
+        #else
+        annotation.id == nil
+        #endif
+    }
+
+    private var initialColorHex: String {
+        annotation.type == .underline && annotation.colorHex.isEmpty ? "#000000" : annotation.colorHex
+    }
+
+    #if !MAKTABAH_EXTENSION
+    /// Our addition to the original form. It stays out of the toolbar and
+    /// away from the fields, which keep the original's order.
+    private var addOnsSection: some View {
+        ThemeSection {
+            Button {
+                nativeEditorStateWillChange()
+                OtzariaMiniAppsCoordinator.shared.showEditor(annotation: annotation,
+                    draft: editorTextView?.text ?? noteText,
+                    selection: editorTextView?.selectedRange,
+                    editorID: miniAppsEditorID, textView: editorTextView)
+            } label: {
+                Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+            }
+            .disabled(!allowsPlainEditing || isEditingOperationActive)
+            .accessibilityIdentifier("otzaria-note-miniapps")
+
+            if hasRetainedMiniAppFiles {
+                Button {
+                    nativeEditorStateWillChange()
+                    OtzariaMiniAppsCoordinator.shared.shareRetainedFiles(
+                        for: annotation, sourceView: editorTextView)
+                } label: {
+                    Label(String(localized: "Share \(MaayanotName.addOn.text) Files"),
+                          systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("otzaria-note-share-files")
+            }
+        }
+    }
+    #endif
 
     private func saveAnnotation() {
         guard !isEditingOperationActive else { return }
@@ -580,6 +571,14 @@ final class AccessibleAutoDirectionTextView: UITextView {
     static weak var activeInstance: AccessibleAutoDirectionTextView?
     static var lastEnteredText: String?
     var onTextChange: ((String) -> Void)?
+    var focusesWhenShown = false
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard focusesWhenShown, window != nil else { return }
+        focusesWhenShown = false
+        DispatchQueue.main.async { [weak self] in _ = self?.becomeFirstResponder() }
+    }
 
     func checkSmokeNoteInput() {
         #if DEBUG
@@ -683,6 +682,7 @@ final class AccessibleAutoDirectionTextView: UITextView {
 struct iOSAutoDirectionTextView: UIViewRepresentable {
     @Binding var text: String
     var onCreated: ((UITextView) -> Void)? = nil
+    var focusesWhenShown = false
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -690,10 +690,11 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> AccessibleAutoDirectionTextView {
         let textView = AccessibleAutoDirectionTextView()
+        textView.focusesWhenShown = focusesWhenShown
         AccessibleAutoDirectionTextView.activeInstance = textView
         textView.isAccessibilityElement = true
         textView.accessibilityIdentifier = "annotation-note-text"
-        textView.accessibilityLabel = "Note text"
+        textView.accessibilityLabel = String(localized: "Note")
         textView.delegate = context.coordinator
         textView.font = UIFont.preferredFont(forTextStyle: .body)
         textView.adjustsFontForContentSizeCategory = true
@@ -731,6 +732,15 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
             let clampedLocation = min(selectedRange.location, (uiView.text as NSString).length)
             uiView.selectedRange = NSRange(location: clampedLocation, length: 0)
         }
+    }
+
+    /// A short note keeps the original height; a longer one is read without
+    /// scrolling inside a two-line window, up to a limit that leaves the form in view.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: AccessibleAutoDirectionTextView,
+                      context: Context) -> CGSize? {
+        guard let width = proposal.width, width.isFinite, width > 0 else { return nil }
+        let content = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        return CGSize(width: width, height: min(max(content, 100), 260))
     }
 
     @MainActor

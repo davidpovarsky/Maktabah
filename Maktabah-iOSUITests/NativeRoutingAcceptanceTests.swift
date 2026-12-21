@@ -2036,12 +2036,12 @@ extension NativeRoutingAcceptanceTests {
         let text = app.textViews["annotation-note-text"]
         XCTAssertTrue(text.waitForExistence(timeout: 10)); XCTAssertTrue(text.isHittable)
         XCTAssertEqual(text.value as? String, "טיוטה ללא שמירה \(token.uuidString)")
-        XCTAssertTrue(app.buttons["annotation-save"].exists)
+        XCTAssertTrue(app.buttons["annotation-save-toolbar"].exists)
         XCTAssertFalse(app.buttons["annotation-delete"].exists, "The original editor must hold a new unsaved draft")
         try requireActionReceipt(result, destination: "native.reader.noteDraft", presentation: "sheet", before: before)
         try requirePreservedOriginalWorkspace(original)
         capture("native-core-original-unsaved-note-editor")
-        let cancel = app.buttons["annotation-cancel"]
+        let cancel = app.buttons["annotation-cancel-toolbar"]
         XCTAssertTrue(cancel.exists); XCTAssertTrue(cancel.isHittable); cancel.tap()
         let closed = try readOriginalActionProof("notes", token: token, phase: "closed.json")
         XCTAssertEqual(closed["originalStoreUnchanged"] as? Bool, true)
@@ -2619,7 +2619,7 @@ extension NativeRoutingAcceptanceTests {
         let text = app.textViews["annotation-note-text"]
         XCTAssertTrue(text.waitForExistence(timeout: 10)); XCTAssertTrue(text.isHittable)
         XCTAssertEqual(text.value as? String, "טיוטת מסע \(token.uuidString)")
-        XCTAssertTrue(app.buttons["annotation-save"].exists)
+        XCTAssertTrue(app.buttons["annotation-save-toolbar"].exists)
         XCTAssertFalse(app.buttons["annotation-delete"].exists)
         try requireSemanticReceipts([
             (result: opened, destination: "native.reader", presentation: "newTab"),
@@ -2627,7 +2627,7 @@ extension NativeRoutingAcceptanceTests {
         ], before: before)
         capture("native-semantic-commentary-original-unsaved-editor")
 
-        let cancel = app.buttons["annotation-cancel"]
+        let cancel = app.buttons["annotation-cancel-toolbar"]
         XCTAssertTrue(cancel.exists); XCTAssertTrue(cancel.isHittable); cancel.tap()
         let closed = try readOriginalActionProof(kind, token: token, phase: "closed.json")
         for key in ["originalStoreUnchanged", "originalEditorDismissed", "originalSceneReady", "originalEditorOwnerUnchanged"] {

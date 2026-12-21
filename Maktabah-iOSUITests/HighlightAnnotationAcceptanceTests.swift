@@ -27,7 +27,7 @@ final class HighlightAnnotationAcceptanceTests: MaktabahUITestBase {
         noteTextView.tap()
         noteTextView.typeText(testNote)
 
-        let saveButton = app.buttons["annotation-save"]
+        let saveButton = app.buttons["annotation-save-toolbar"]
         XCTAssertTrue(
             waitForElement(saveButton, timeout: 5.0),
             "Annotation save button must exist"
