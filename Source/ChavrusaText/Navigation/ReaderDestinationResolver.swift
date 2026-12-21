@@ -59,6 +59,15 @@ enum ReaderDestinationResolver: Sendable {
                 )
             }
 
+            // A signed archive row is already a bounded reading unit. Its
+            // ordinal authenticates this exact ref, not the parent chapter.
+            if locator.backend == .sefariaEmbedded, locator.archiveSelection != nil {
+                return ResolvedReaderDestination(
+                    destination: LibraryReaderDestination(sectionLocator: locator, focusLocator: locator),
+                    isSegmentLevelFocus: true
+                )
+            }
+
             let canonical = SefariaRef.canonicalInput(rawRef)
             let ancestors = SefariaRef.sectionAncestors(of: canonical)
 

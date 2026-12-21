@@ -107,6 +107,20 @@ struct NavigationFocusRegression {
               embeddedFinished && embedded.currentDestination == expectedEmbedded && embedded.selectedSegmentLocator == embeddedHit,
               detail(embedded))
 
+        for (title, address) in [("Genesis", "3:5"), ("Berakhot", "2a:1"), ("Mishnah Berakhot", "1:2")] {
+            let key = "sefaria:" + title
+            let source = LibrarySearchHit.ArchiveSource(catalogSHA256: "catalog", editionID: "edition",
+                segmentsSHA256: "segments", revision: "revision", title: title, ordinal: 42)
+            var row = ref(title + " " + address, backend: .sefariaEmbedded, work: key)
+            row.archiveSelection = .init(source: source, versionTitle: "edition", language: "he")
+            let book = ref(key, backend: .sefariaEmbedded, work: key)
+            let resolved = ReaderDestinationResolver.resolve(contentID: -42, in: book, registeredLocator: row)
+            let reloaded = resolved.map { ReaderDestinationResolver.resolve(locator: $0.sectionLocator) }
+            check("signed_archive_row_and_focus_" + title,
+                  resolved?.sectionLocator == row && resolved?.focusLocator == row
+                    && resolved?.isSegmentLevelFocus == true && reloaded == resolved)
+        }
+
         let commentary = ref("Rashi on Berakhot 15b:3:1", work: "Rashi on Berakhot")
         let (_, nested) = await prepare(commentary)
         let expectedNested = ReaderDestinationResolver.resolve(locator: commentary).destination
