@@ -17,6 +17,7 @@ struct iOSReaderBottomToolbarView: View {
     @State private var showingOptions = false
     @State private var showingTOC = false
     @State private var showingSearch = false
+    @State private var availableOtzariaUnitModes: [OtzariaUnitLevelOption] = []
 
     @Environment(\.layoutDirection) private var layoutDirection
 
@@ -123,11 +124,11 @@ struct iOSReaderBottomToolbarView: View {
             .accessibilityIdentifier("reader-chavrusa-button")
             #endif
 
-            if !viewModel.otzariaAvailableUnitModes.isEmpty {
+            if !availableOtzariaUnitModes.isEmpty {
                 Divider()
 
                 Menu {
-                    ForEach(viewModel.otzariaAvailableUnitModes) { option in
+                    ForEach(availableOtzariaUnitModes) { option in
                         Button {
                             viewModel.setOtzariaUnitMode(option.mode)
                         } label: {
@@ -149,6 +150,18 @@ struct iOSReaderBottomToolbarView: View {
                 .labelStyle(.iconOnly)
         }
         .accessibilityIdentifier("reader-more-menu")
+        .task(id: viewModel.currentBook?.id) {
+            guard OtzariaBackendActivation.isActive,
+                  let bookId = viewModel.currentBook?.id else {
+                availableOtzariaUnitModes = []
+                return
+            }
+            let modes = await Task.detached(priority: .userInitiated) {
+                OtzariaMaktabahBridge.shared.getAvailableReadingUnitModes(bookId: bookId)
+            }.value
+            guard !Task.isCancelled else { return }
+            availableOtzariaUnitModes = modes
+        }
         .popover(isPresented: $showingOptions) {
             ViewOptionsView(readerViewModel: viewModel)
                 .frame(width: 300, height: 500)
