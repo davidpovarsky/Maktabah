@@ -1,7 +1,8 @@
-"""Build the internal QA work-link payload only. Never signs or supplies host trust.
+"""Build the exact approved Catalog14 internal projection; never supply host trust.
 
-The prior receipt binds the matrix and provider row hashes. It does not contain
-raw seven-field CSV records. The matrix projection is a QA witness only.
+The signed input domain and original QA projection identifier stay byte-stable
+because the independent publisher receipt attests the entire existing artifact.
+The matrix-only payload() helper remains exclusively for reduced QA fixtures.
 """
 import argparse
 import hashlib
@@ -77,7 +78,39 @@ def reviewed_rows(matrix):
     return result
 
 
+RECEIPT_SHA = "443fef450f5e8e9dcf9add1350c8faadf29c4e61241f2740ee918839da07c96f"
+CATALOG14 = "54289733f04044e121a74add5a7ef03bdf4b7dbd8d864e880cf85b60409799c1"
+
+
+def approved_payload(receipt, catalog_sha):
+    """Derive rows solely from the exact independently verified source receipt."""
+    data = receipt.read_bytes()
+    if sha(data) != RECEIPT_SHA:
+        raise ValueError("publisher provenance pin")
+    proof = json.loads(data, object_pairs_hook=unique)
+    if not (proof["scope"] == "INTERNAL_ONLY" and proof["catalogSHA256"] == catalog_sha == CATALOG14
+            and proof["publisherManifestSHA256"] == SOURCE
+            and proof["approvalAsana"] == "https://app.asana.com/0/0/1221587340482478/1221680959570255"
+            and proof["casesWithSingleApprovedSourceMatch"] == len(proof["cases"]) == 20):
+        raise ValueError("publisher scope")
+    shards = {s["name"]: s["generation"] for s in proof["verifiedPublisherShards"]}
+    rows = []
+    for row in sorted(proof["cases"], key=lambda case: case["case"]):
+        witness, = row.pop("approvedPublisherOccurrences")
+        if (witness["providerRowSHA256"] != row["providerRowSHA256"]
+                or shards[witness["member"]] != witness["publisherGeneration"]
+                or witness["physicalLine"] <= 0 or row.pop("case") != f"CR5-Q{71 + len(rows):03d}"):
+            raise ValueError("provider row mismatch")
+        rows.append(row)
+    result = canonical(dict(schema="maayanot.work-links.v1", scope=proof["scope"],
+                            catalogSHA256=catalog_sha, sourceSHA256=SOURCE, proof=PROOF, rows=rows))
+    if sha(canonical(rows)) != REVIEWED_ROWS or sha(result) != proof["candidateArtifactSHA256"]:
+        raise ValueError("projection differs from approved artifact")
+    return result
+
+
 def payload(matrix, catalog_sha):
+    """QA fixture only. Never used by the approved producer CLI."""
     if len(catalog_sha) != 64 or any(c not in "0123456789abcdef" for c in catalog_sha):
         raise ValueError("catalog pin")
     return canonical(dict(schema="maayanot.work-links.v1", scope="INTERNAL_ONLY",
@@ -87,16 +120,16 @@ def payload(matrix, catalog_sha):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("matrix", type=Path)
+    parser.add_argument("receipt", type=Path, help="approved-publisher-provenance.json")
     parser.add_argument("catalog", type=Path)
     parser.add_argument("catalog_sha256")
     parser.add_argument("out", type=Path, help="empty staging directory")
     args = parser.parse_args()
     if sha(args.catalog.read_bytes()) != args.catalog_sha256:
         parser.error("catalog SHA mismatch")
-    data = payload(args.matrix, args.catalog_sha256)
+    data = approved_payload(args.receipt, args.catalog_sha256)
     with (args.out / "work-links.json").open("xb") as file:
         file.write(data)
-    print(json.dumps(dict(payloadSHA256=sha(data), sourceSHA256=SOURCE,
+    print(json.dumps(dict(payloadSHA256=sha(data), sourceSHA256=SOURCE, receiptSHA256=RECEIPT_SHA,
                           catalogSHA256=args.catalog_sha256, scope="INTERNAL_ONLY",
                           messageSHA256=sha(DOMAIN + data), bytes=len(data)), sort_keys=True))
