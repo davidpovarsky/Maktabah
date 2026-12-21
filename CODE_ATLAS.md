@@ -1,5 +1,79 @@
 # Maktabah · חברותא ואוצריא
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`fix/pnm-shortcuts-suspension-20261220`)
+
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `fix/pnm-shortcuts-suspension-20261220` · **בסיס מסונכרן:** `f0d8804ae872` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,689` · **תיקיות קוד:** `830`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (fix/pnm-shortcuts-suspension-20261220)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .gitattributes
+  .github/  (49)
+  .gitignore
+  .gitmodules
+  .swiftformat
+  .swiftlint.yml
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CONTRIBUTING.md
+  CloudKit/  (1)
+  DESIGN_LANGUAGE.md
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  LICENSE
+  Maktabah-iOSNativeTests/  (9)
+  Maktabah-iOSUITests/  (50)
+  Maktabah.xcodeproj/  (13)
+  MaktabahTests/  (18)
+  MiniApps/  (7)
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  Package.swift
+  Podfile
+  README.md
+  README_OTZARIA_PHASE1.md
+  SECURITY.md
+  SOURCE_TO_PORT_DIFF.md
+  Screenshots/  (1)
+  Scripts/  (490)
+  Source/  (1147)
+  Tests/  (1882)
+  UPSTREAM_SYNC_2026-10-21_BASELINE.md
+  UPSTREAM_SYNC_CHANGE_COVERAGE.md
+  UPSTREAM_SYNC_CONFLICT_LEDGER.md
+  UPSTREAM_SYNC_DOWNSTREAM_PRESERVATION.md
+  UPSTREAM_SYNC_FINAL_REPORT.md
+  UPSTREAM_SYNC_V42_FEATURE_PARITY.md
+  UPSTREAM_SYNC_VALIDATION_MATRIX.md
+  Vendor/  (256)
+  ci_scripts/  (1)
+  docs/  (2538)
+  maktabah_otsaria_phase1.zip
+  mkdocs.yml
+  tools/  (174)
+```
+
+### התפלגות נתיבים (fix/pnm-shortcuts-suspension-20261220)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 2180 | `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` · `Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift` |
+| מימוש | 2017 | `MiniApps/FileWorkshop/build.py` · `MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs` |
+| משאבים ונכסים | 674 | `.gitattributes` · `.gitignore` |
+| מסכים וממשק | 608 | `Screenshots/AppMode.gif` · `Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json` |
+| שירותים וליבה | 448 | `Scripts/CI/OriginalEditorDistributionAPICheck.swift` · `Scripts/CI/OriginalEditorLocalAnnotationAPICheck.swift` |
+| מודלים וחוזים | 347 | `Scripts/CI/cloud-import-identity-apple.inputs.json` · `Scripts/CI/cloud-import-identity-apple.py` |
+| תיעוד | 317 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| בנייה וכלים | 98 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `dev`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
