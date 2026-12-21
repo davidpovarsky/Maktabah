@@ -59,7 +59,7 @@ enum iOSTab: Int, CaseIterable, Identifiable {
     func isAvailable(for capabilities: BackendCapabilities) -> Bool {
         switch canonical {
         case .search: capabilities.contains(.search)
-        case .author: capabilities.contains(.authors) && !OtzariaBackendActivation.isActive
+        case .author: capabilities.contains(.authors) && BackendCoordinator.shared.activeBackendID != .otzaria
         default: true
         }
     }
