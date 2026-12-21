@@ -7,12 +7,22 @@ enum UnifiedSearchScope: String, CaseIterable, Identifiable, Sendable {
     case zayit
 
     var id: Self { self }
-    var title: String {
-        switch self {
-        case .exact: "מדויק"
-        case .advanced: "מתקדם"
-        case .fuzzy: "מקורב"
-        case .zayit: "זית"
+
+    init(_ mode: OtzariaSearchMode) {
+        self = switch mode {
+        case .exact: .exact
+        case .advanced: .advanced
+        case .fuzzy: .fuzzy
         }
+    }
+
+    var title: String {
+        let name: MaayanotName = switch self {
+        case .exact: .searchExact
+        case .advanced: .searchAdvanced
+        case .fuzzy: .searchFuzzy
+        case .zayit: .zayit
+        }
+        return StudyWorkspaceText.appLanguage(name)
     }
 }

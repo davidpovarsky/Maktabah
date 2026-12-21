@@ -722,6 +722,16 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         return result
     }
 
+    /// Declared "comments on" pairs, when the library has them.
+    func fetchBaseTextPairs() throws -> [(book: Int, base: Int)] {
+        try withDatabase { db in
+            guard try OtzariaDatabaseCapabilities(database: db).hasTable(OtzariaSchema.Table.bookBaseText) else { return [] }
+            return try db.fetch(query: "SELECT bookId, baseBookId FROM book_base_text WHERE bookId <> baseBookId") {
+                (book: $0.int(at: 0), base: $0.int(at: 1))
+            }
+        }
+    }
+
     func fetchBooksGroupedByCategory() throws -> [Int: [BooksData]] {
         Dictionary(grouping: try fetchAllBooks()) { $0.catId ?? 0 }
     }
@@ -1013,25 +1023,25 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
             let authorsList = authorsString.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
             var fields: [LibraryMetadataField] = []
             if !authorsString.isEmpty {
-                fields.append(LibraryMetadataField(key: "authors", label: "מחבר", value: authorsString))
+                fields.append(LibraryMetadataField(key: "authors", label: NSLocalizedString("Author", comment: ""), value: authorsString))
             }
             if !categoryName.isEmpty {
-                fields.append(LibraryMetadataField(key: "category", label: "קטגוריה", value: categoryName))
+                fields.append(LibraryMetadataField(key: "category", label: NSLocalizedString("Category", comment: ""), value: categoryName))
             }
             if !sourceName.isEmpty {
-                fields.append(LibraryMetadataField(key: "source", label: "מקור", value: sourceName))
+                fields.append(LibraryMetadataField(key: "source", label: NSLocalizedString("Text Source", comment: ""), value: sourceName))
             }
             if !volume.isEmpty {
-                fields.append(LibraryMetadataField(key: "volume", label: "כרך", value: volume))
+                fields.append(LibraryMetadataField(key: "volume", label: NSLocalizedString("Volume", comment: ""), value: volume))
             }
             if !pages.isEmpty {
-                fields.append(LibraryMetadataField(key: "pages", label: "עמודים", value: pages))
+                fields.append(LibraryMetadataField(key: "pages", label: NSLocalizedString("Page Count", comment: ""), value: pages))
             }
             if totalLines > 0 {
-                fields.append(LibraryMetadataField(key: "lines", label: "שורות", value: "\(totalLines)"))
+                fields.append(LibraryMetadataField(key: "lines", label: NSLocalizedString("Line Count", comment: ""), value: "\(totalLines)"))
             }
             if !fileType.isEmpty {
-                fields.append(LibraryMetadataField(key: "fileType", label: "סוג קובץ", value: fileType))
+                fields.append(LibraryMetadataField(key: "fileType", label: NSLocalizedString("File Type", comment: ""), value: fileType))
             }
 
             return LibraryWorkMetadata(

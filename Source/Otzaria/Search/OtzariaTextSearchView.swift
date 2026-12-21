@@ -54,7 +54,7 @@ struct OtzariaTextSearchView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                TextField("חפש בכל טקסטי אוצריא", text: $viewModel.query)
+                TextField("חפש בכל טקסטי \(MaayanotName.otzaria.hebrew)", text: $viewModel.query)
                     .textFieldStyle(.roundedBorder)
                     .focused($searchFocused)
                     .submitLabel(.search)
@@ -73,7 +73,7 @@ struct OtzariaTextSearchView: View {
             HStack(spacing: 12) {
                 Picker("מצב", selection: $viewModel.mode) {
                     ForEach(OtzariaSearchMode.allCases) { mode in
-                        Text(mode.title).tag(mode)
+                        Text(UnifiedSearchScope(mode).title).tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -236,11 +236,11 @@ struct OtzariaTextSearchView: View {
             Image(systemName: "text.magnifyingglass")
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
-            Text("חיפוש טקסטים באוצריא")
+            Text("חיפוש טקסטים ב\(MaayanotName.otzaria.hebrew)")
                 .font(.headline)
             Text(OtzariaDatabaseAccessController.shared.source == .managedInternal
-                ? "הורד והתקן את חבילת החיפוש המוכנה. לאחר מכן החיפוש נפתח דרך מנוע Rust/Tantivy של אוצריא, בלי לבנות מיליוני שורות במכשיר."
-                : "במסד חיצוני ניתן לבנות אינדקס מקומי. לאחר מכן החיפוש רץ דרך מנוע Rust/Tantivy של אוצריא.")
+                ? "הורד והתקן את חבילת החיפוש המוכנה. לאחר מכן החיפוש נפתח דרך מנוע Rust/Tantivy של \(MaayanotName.otzaria.hebrew), בלי לבנות מיליוני שורות במכשיר."
+                : "במסד חיצוני ניתן לבנות אינדקס מקומי. לאחר מכן החיפוש רץ דרך מנוע Rust/Tantivy של \(MaayanotName.otzaria.hebrew).")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

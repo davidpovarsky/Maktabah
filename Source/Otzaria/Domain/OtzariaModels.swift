@@ -65,6 +65,13 @@ public struct OtzariaTOCEntry: Identifiable, Hashable, Sendable {
     }
 }
 
+/// Where the linked book stands towards the open one. A link's type alone is
+/// not enough: a commentary on another book that cites this passage is stored
+/// with the same type as a commentary on the passage itself.
+enum OtzariaBookRelation: Int, Sendable {
+    case unknown = 0, commentsOnCurrent, baseOfCurrent, elsewhere
+}
+
 public struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
     public let id: Int
     public let connectionType: String
@@ -84,6 +91,8 @@ public struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
     public let targetBookId: Int
     public let linkedBookIsBaseBook: Bool
     public let linkedBookDependenceType: String?
+    /// Whether the linked book comments on the open one; see `OtzariaBookRelation`.
+    var relation: OtzariaBookRelation = .unknown
 
     init(
         id: Int,

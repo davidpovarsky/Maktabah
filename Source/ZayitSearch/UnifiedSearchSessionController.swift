@@ -289,7 +289,6 @@ final class UnifiedSearchSessionController {
     }
 
     var availableScopes: [UnifiedSearchScope] {
-        if BackendCoordinator.shared.activeBackendID == .sefariaEmbedded { return [.exact] }
         return isSefaria ? [.exact, .advanced] : UnifiedSearchScope.allCases
     }
 
@@ -321,24 +320,29 @@ final class UnifiedSearchSessionController {
     }
 
     var statusText: String {
+        let text = StudyWorkspaceText.appLanguage
         if isSefaria {
-            let backendName = BackendCoordinator.shared.activeBackendID.displayName
-            if isSearching { return "מחפש ב־\(backendName)…" }
+            let backendName = text(BackendCoordinator.shared.activeBackendID.maayanotName)
+            if isSearching { return text("Searching \(backendName)…", "מחפש ב־\(backendName)…") }
             if !results.isEmpty {
                 let total = searchViewModel?.totalTables ?? results.count
-                return "\(results.count) מתוך \(total) תוצאות"
+                return text("\(results.count) of \(total) results", "\(results.count) מתוך \(total) תוצאות")
             }
-            return selectedBookIds.isEmpty ? backendName : "סינון ל־\(selectedBookIds.count) ספרים"
+            return selectedBookIds.isEmpty ? backendName
+                : text("Filtered to \(selectedBookIds.count) books", "סינון ל־\(selectedBookIds.count) ספרים")
         }
         if scope == .zayit {
             if case .failed(let error) = zayitSession.state { return error }
-            if zayitSession.state == .restoring { return "משחזר את מנוע זית…" }
-            if zayitSession.state == .notConfigured { return "חבילת אינדקס זית אינה מותקנת." }
+            if zayitSession.state == .restoring { return text("Restoring the \(text(.zayit)) engine…", "משחזר את מנוע \(text(.zayit))…") }
+            if zayitSession.state == .notConfigured {
+                return text("The \(text(.zayit)) index package is not installed.", "חבילת אינדקס \(text(.zayit)) אינה מותקנת.")
+            }
             if let error = zayitSession.model.errorMessage { return error }
-            return zayitSession.model.hits.isEmpty ? "זית" : "תוצאות זית (\(results.count))"
+            return zayitSession.model.hits.isEmpty ? text(.zayit)
+                : text("\(text(.zayit)) results (\(results.count))", "תוצאות \(text(.zayit)) (\(results.count))")
         }
-        if isSearching { return "מחפש באוצריא…" }
-        if !results.isEmpty { return "\(results.count) תוצאות" }
+        if isSearching { return text("Searching \(text(.otzaria))…", "מחפש ב\(text(.otzaria))…") }
+        if !results.isEmpty { return text("\(results.count) results", "\(results.count) תוצאות") }
         return otzaria.status.label
     }
 
@@ -361,7 +365,8 @@ final class UnifiedSearchSessionController {
         hasMore = false
         guard availableScopes.contains(scope) else {
             results = []
-            errorMessage = "שיטת חיפוש זו אינה נתמכת במקור הפעיל. בחרו שיטה זמינה."
+            errorMessage = StudyWorkspaceText.appLanguage("The active source does not support this search mode. Choose an available one.",
+                                                          "שיטת חיפוש זו אינה נתמכת במקור הפעיל. בחרו שיטה זמינה.")
             return
         }
         if let message = optionsValidationMessage {
@@ -486,7 +491,7 @@ final class UnifiedSearchSessionController {
                 await MainActor.run {
                     self.isSearching = false
                     if self.packageMissing {
-                        self.errorMessage = String(localized: "Zayit index package is not installed.", defaultValue: "חבילת אינדקס זית אינה מותקנת.")
+                        self.errorMessage = String(localized: "Zayit index package is not installed.", defaultValue: "חבילת אינדקס \(MaayanotName.zayit.hebrew) אינה מותקנת.")
                     }
                 }
                 return
@@ -701,10 +706,10 @@ final class UnifiedSearchSessionController {
         if item.archive == "Zayit" {
             guard scope == .zayit, let hitID = item.backendHitID,
                   let hit = zayitHits[hitID] else {
-                errorMessage = "תוצאת זית אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
+                errorMessage = "תוצאת \(MaayanotName.zayit.hebrew) אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
                 return
             }
-            ZayitSearchReaderNavigationAdapter.open(hit, using: manager)
+            ZayitSearchReaderNavigationAdapter.open(hit, query: query, using: manager)
             return
         }
 
@@ -719,7 +724,8 @@ final class UnifiedSearchSessionController {
                 do { targetContentId = try LegacyIdentityRegistry.shared.id(for: backendLocator) }
                 catch { errorMessage = error.localizedDescription; return }
             } else {
-                targetContentId = item.page
+                // Numeric archives address a passage by its row id, not its printed page.
+                targetContentId = item.usesLegacyStore ? item.bookId : item.page
             }
             let mode = searchModeForReader
             let dist = nearDistanceForReader
@@ -794,6 +800,28 @@ final class UnifiedSearchSessionController {
         )
     }
 
+    /// Displays a stored set as the current results. No engine runs, so there is
+    /// no next page; editing the query or options marks it outdated as usual.
+    func showSavedResults(_ items: [SearchResultItem], query: String, mode: SearchMode, distance: Int) {
+        clearResults()
+        self.query = query
+        selectedBookIds = []
+        searchViewModel?.setSelectedBooks([])
+        // The inverse of the mode stored by SearchModeView.
+        let preferred: UnifiedSearchScope = switch mode {
+        case .phrase: .exact
+        case .contains: .fuzzy
+        case .or, .near: .advanced
+        }
+        scope = availableScopes.contains(preferred) ? preferred : .advanced
+        // nearDistanceForReader reports an unset distance as 10.
+        let gap = mode == .near && distance != 10 ? max(0, distance) : 0
+        if isSefaria { sefariaWordDistance = gap } else { otzariaDistance = gap }
+        results = items
+        hasSubmitted = true
+        submittedConfiguration = requestConfiguration
+    }
+
     func clearResults() {
         stopEngineWork()
         removedResultIDs.removeAll()
@@ -830,14 +858,31 @@ final class UnifiedSearchSessionController {
     func cancelSearch() {
         guard isSearching || isLoadingMore || originalBackendIsBusy else { return }
         cancellationRevision += 1
-        stopEngineWork()
-        results = []
+        if !stopLoadingMoreOnly() {
+            // Stopping resets the engines, but rows already shown stay and still open.
+            let shownZayitHits = zayitHits
+            stopEngineWork()
+            if !results.isEmpty { zayitHits = shownZayitHits }
+            hasMore = false
+            wasCancelled = results.isEmpty
+        }
         errorMessage = nil
-        hasMore = false
-        wasCancelled = true
         #if DEBUG
         NSLog("[GlobalSearch] cancel revision=%d generation=%d", cancellationRevision, searchGeneration)
         #endif
+    }
+
+    /// Stops a running next page and keeps its cursor, so it can be asked for again.
+    /// The Zayit engine only offers a full stop; its loaded rows are kept without a next page.
+    private func stopLoadingMoreOnly() -> Bool {
+        guard acceptsEngineUpdates, !isSearching, !results.isEmpty,
+              searchBookResolutionTask == nil, isSefaria || scope != .zayit else { return false }
+        nativeContinuationInputChanged()
+        if isSefaria { searchViewModel?.stopSearch() } else { otzaria.cancelNextPage() }
+        isLoadingMore = false
+        // The visible last rows would otherwise start the same page again.
+        allowsAutomaticPaging = false
+        return true
     }
 
     func configurationDidChange() {
@@ -946,7 +991,8 @@ final class UnifiedSearchSessionController {
                 part: 1,
                 attributedText: attr,
                 backendLocator: locator,
-                locationDisplayText: hit.reference.isEmpty ? nil : hit.reference,
+                locationDisplayText: OtzariaMaktabahBridge.shared.readableReference(hit.reference,
+                    title: hit.bookTitle, bookID: Int(hit.bookId), lineIndex: hit.lineIndex),
                 highlightTerms: hit.matchedTerms,
                 backendHitID: zayitHitID(hit)
             )
@@ -981,11 +1027,12 @@ final class UnifiedSearchSessionController {
 extension OtzariaWordMatchMode: Identifiable {
     public var id: String { rawValue }
     var label: String {
+        let text = StudyWorkspaceText.appLanguage
         switch self {
-        case .all: return "כל המילים"
-        case .anyWord: return "כל מילה שהיא"
-        case .mostWords: return "רוב המילים"
-        case .atLeast: return "לפחות X מילים"
+        case .all: return text("All words", "כל המילים")
+        case .anyWord: return text("Any word", "כל מילה שהיא")
+        case .mostWords: return text("Most words", "רוב המילים")
+        case .atLeast: return text("At least X words", "לפחות X מילים")
         }
     }
 }

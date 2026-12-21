@@ -59,7 +59,7 @@ enum OtzariaNavigationAdapter {
         guard isEnabled else { return nil }
         return iOSNavigationManager.AlertMessage(
             title: NSLocalizedString("Download Book", comment: "Bulk download window title"),
-            message: NSLocalizedString("Books are already available from the selected Otzaria database.", comment: "Otzaria bulk download not needed")
+            message: String(localized: "Books are already available from the selected \(MaayanotName.otzaria.english) database.", comment: "Bulk download not needed")
         )
     }
 }

@@ -601,7 +601,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
             status = .notBuilt
             errorMessage = OtzariaDatabaseAccessController.shared.source == .managedInternal
                 ? "האינדקס אינו מוכן. הורד והתקן חבילת חיפוש תואמת לפני החיפוש."
-                : "האינדקס אינו מוכן. בנה או המשך את אינדקס אוצריא לפני החיפוש."
+                : "האינדקס אינו מוכן. בנה או המשך את אינדקס \(MaayanotName.otzaria.hebrew) לפני החיפוש."
             return
         }
 
@@ -753,6 +753,16 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                 }
             }
         }
+    }
+
+    /// Drops only the page being loaded; accepted pages and the cursor stay.
+    func cancelNextPage() {
+        guard isLoadingMore else { return }
+        searchGeneration += 1
+        originalPageLedger.invalidate(generation: UInt64(searchGeneration))
+        paginationTask?.cancel()
+        paginationTask = nil
+        isLoadingMore = false
     }
 
     func clear() {

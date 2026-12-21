@@ -116,8 +116,8 @@ struct OtzariaSecurityScopedBookmarkStore {
     }
 
     private func removeLegacyDefaults() {
-        UserDefaults.standard.removeObject(forKey: key)
-        UserDefaults.standard.removeObject(forKey: legacyKey)
+        UserDefaults.standard.removeIfPresent(forKey: key)
+        UserDefaults.standard.removeIfPresent(forKey: legacyKey)
     }
 
     private func file() throws -> BackgroundSharedBookmarkFile {
@@ -148,5 +148,20 @@ struct OtzariaSecurityScopedBookmarkStore {
             throw BackgroundSharedStorageError.operationFailed
         }
         return result
+    }
+}
+
+/// Any write, even of the same value, tells every view that reads a preference
+/// to update. The selection is checked while views are drawn, so an
+/// unconditional write there redraws the app without end.
+extension UserDefaults {
+    func setIfChanged(_ value: Bool, forKey key: String) {
+        guard object(forKey: key) as? Bool != value else { return }
+        set(value, forKey: key)
+    }
+
+    func removeIfPresent(forKey key: String) {
+        guard object(forKey: key) != nil else { return }
+        removeObject(forKey: key)
     }
 }

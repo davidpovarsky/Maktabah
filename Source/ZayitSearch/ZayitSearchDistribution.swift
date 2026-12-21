@@ -103,19 +103,19 @@ enum ZayitSearchDistributionError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .unavailable: "אין עדיין חבילה תואמת לגרסת מסד זו"
-        case .malformedManifest(let detail): "The Zayit manifest is invalid: \(detail)"
-        case .incompatible(let detail): "The Zayit index is incompatible: \(detail)"
-        case .missingPart(let name): "The Zayit package is missing \(name)."
-        case .unsafePath(let path): "The Zayit package contains an unsafe path: \(path)"
+        case .malformedManifest(let detail): "The \(MaayanotName.zayit.english) manifest is invalid: \(detail)"
+        case .incompatible(let detail): "The \(MaayanotName.zayit.english) index is incompatible: \(detail)"
+        case .missingPart(let name): "The \(MaayanotName.zayit.english) package is missing \(name)."
+        case .unsafePath(let path): "The \(MaayanotName.zayit.english) package contains an unsafe path: \(path)"
         case .insufficientStorage(let required, let available):
-            "Zayit installation requires \(Self.bytes(required)); \(Self.bytes(available)) is available."
-        case .invalidResponse(let status): "The Zayit download failed (HTTP \(status))."
-        case .sizeMismatch(let name): "The downloaded Zayit part has the wrong size: \(name)."
-        case .digestMismatch(let name): "The downloaded Zayit part failed SHA-256 validation: \(name)."
-        case .extractionFailed(let detail): "The Zayit index could not be extracted: \(detail)"
-        case .validationFailed(let detail): "The Zayit index failed validation: \(detail)"
-        case .cancelled: "The Zayit download was cancelled and can be resumed later."
-        case .operationInProgress: "A Zayit installation is already in progress. Cancel it before replacing or removing the index."
+            "\(MaayanotName.zayit.english) installation requires \(Self.bytes(required)); \(Self.bytes(available)) is available."
+        case .invalidResponse(let status): "The \(MaayanotName.zayit.english) download failed (HTTP \(status))."
+        case .sizeMismatch(let name): "The downloaded \(MaayanotName.zayit.english) part has the wrong size: \(name)."
+        case .digestMismatch(let name): "The downloaded \(MaayanotName.zayit.english) part failed SHA-256 validation: \(name)."
+        case .extractionFailed(let detail): "The \(MaayanotName.zayit.english) index could not be extracted: \(detail)"
+        case .validationFailed(let detail): "The \(MaayanotName.zayit.english) index failed validation: \(detail)"
+        case .cancelled: "The \(MaayanotName.zayit.english) download was cancelled and can be resumed later."
+        case .operationInProgress: "A \(MaayanotName.zayit.english) installation is already in progress. Cancel it before replacing or removing the index."
         }
     }
 

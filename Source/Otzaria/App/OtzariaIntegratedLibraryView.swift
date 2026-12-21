@@ -54,7 +54,7 @@ struct OtzariaIntegratedLibraryView: View {
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
-                    .accessibilityLabel("אפשרויות אוצריא")
+                    .accessibilityLabel("אפשרויות \(MaayanotName.otzaria.hebrew)")
                 }
             }
             .task {

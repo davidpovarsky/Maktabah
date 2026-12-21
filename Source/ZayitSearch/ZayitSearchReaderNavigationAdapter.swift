@@ -5,6 +5,7 @@ enum ZayitSearchReaderNavigationAdapter {
     @discardableResult
     static func open(
         _ hit: ZayitSearchHit,
+        query: String,
         using navigationManager: iOSNavigationManager
     ) -> Bool {
         let bookID = Int(hit.bookId)
@@ -15,8 +16,8 @@ enum ZayitSearchReaderNavigationAdapter {
 
         guard let book else {
             navigationManager.alertMessage = .init(
-                title: "Zayit Search",
-                message: "The search index does not match the installed library. Update or repair Search Data before opening results."
+                title: "\(MaayanotName.zayit.english) Search",
+                message: "The search index does not match the installed library. Update or repair \(MaayanotName.searchData.english) before opening results."
             )
             return false
         }
@@ -36,10 +37,9 @@ enum ZayitSearchReaderNavigationAdapter {
             book,
             options: OpenBookOptions(
                 contentId: contentID,
-                // These are provider-authored matched terms, not a legacy FTS
-                // expression. Retain them verbatim in the renderer's existing
-                // term path instead of joining them into a synthetic query event.
-                searchText: hit.matchedTerms.joined(separator: " "),
+                // The engine's matched terms are not a query: joined into one, their
+                // shorter forms would be looked for inside every word.
+                searchText: query,
                 highlightTerms: hit.matchedTerms
             )
         )

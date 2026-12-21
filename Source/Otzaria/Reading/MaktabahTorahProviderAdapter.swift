@@ -67,7 +67,7 @@ final class MaktabahTorahProviderAdapter {
         if backend == .sefaria, supported.contains(.links) { capabilities.insert(.topics) }
 
         let descriptor = TorahProviderDescriptor(
-            id: backend.rawValue, displayName: backend.displayName,
+            id: backend.rawValue, displayName: backend.maayanotName.hebrew,
             connectivity: backend == .otzaria ? .local : .online,
             capabilities: capabilities,
             attribution: .init(title: backend.englishDisplayName),
@@ -104,7 +104,7 @@ final class MaktabahTorahProviderAdapter {
             try self.validateHost()
             if useZayit {
                 try await registry.register(.init(descriptor: .init(
-                    id: "zayit", displayName: "זית", connectivity: .local,
+                    id: "zayit", displayName: MaayanotName.zayit.hebrew, connectivity: .local,
                     capabilities: [.search], attribution: .init(title: "Zayit"), corpusID: "otzaria"),
                     search: { [weak self] request in
                         guard let self else { throw TorahProviderError.unavailable("zayit") }

@@ -262,7 +262,7 @@ enum OtzariaBootstrapAdapter {
             )
         }.value
         await service.finishSuccessfulCorpusInstall(storage: storage)
-        progress(.init(stage: .ready, fraction: 1, detail: String(localized: "bootstrap.status.ready")))
+        progress(.init(stage: .ready, fraction: 1, detail: String(format: String(localized: "bootstrap.status.ready"), MaayanotName.otzaria.text)))
         return result(preparation, finalURL: finalURL)
     }
 }

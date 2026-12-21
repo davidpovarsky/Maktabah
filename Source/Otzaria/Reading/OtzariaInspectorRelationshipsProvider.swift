@@ -130,6 +130,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
 
     static func studyGraph(section: LibraryTextSection, rows: [OtzariaAnchoredLinkedSource]) -> LibraryStudyGraph {
         let locators = Dictionary(section.segments.map { ($0.locator.position, $0.locator) }, uniquingKeysWith: { first, _ in first })
+        var printed = Set<String>()
         var groups: [String: [OtzariaAnchoredLinkedSource]] = [:]
         var order: [String] = []
         for row in rows {
@@ -150,7 +151,13 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             let targets = Array(Set(members.flatMap(\.linkedLineIndices))).sorted().map {
                 TextLocator(backend: .otzaria, workKey: source.locator.workKey, position: .legacyLine($0))
             }
-            return LibraryStudyLink(id: id, sourceLocators: anchors, targetLocators: targets, source: source)
+            let link = LibraryStudyLink(id: id, sourceLocators: anchors, targetLocators: targets, source: source)
+            // A page beside the text prints whole books: a mention in the same
+            // commentary would otherwise appear as its comment on this verse.
+            guard link.isCommentary || source.type == "מקור" else { return nil }
+            // The same comment may be recorded by more than one link.
+            let content = (anchors + targets).map(\.persistenceKey).joined(separator: "|")
+            return printed.insert(content).inserted ? link : nil
         }
         return .init(sectionLocator: section.locator, links: links, unanchoredSources: [])
     }
@@ -201,6 +208,19 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
         map(source, currentBookIsBaseBook: true)
     }
 
+    /// The panel's list: commentaries first, then references shelf by shelf
+    /// (the rows already arrive in catalogue order), every line of a book once.
+    static func panelSources(_ rows: [OtzariaLinkedSource]) -> [LibraryRelatedSource] {
+        let ranked = rows.map(Self.map).enumerated().map { index, source in
+            let isCommentary = OtzariaRelationshipClassifier.classify(category: source.category, type: source.type)
+                .relationshipKind == .commentary
+            return (rank: isCommentary ? -1 : OtzariaRelationshipClassifier.shelfRank(ofCategory: source.category),
+                    index: index, source: source)
+        }.sorted { ($0.rank, $0.index) < ($1.rank, $1.index) }
+        var seen = Set<String>()
+        return ranked.map(\.source).filter { seen.insert($0.locator.persistenceKey).inserted }
+    }
+
     private static func map(_ source: OtzariaLinkedSource, currentBookIsBaseBook: Bool) -> LibraryRelatedSource {
         let classification = OtzariaRelationshipClassifier.classify(
             rawConnectionType: source.rawConnectionType,
@@ -211,7 +231,8 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             linkedBookTitle: source.bookTitle,
             linkedBookIsBaseBook: source.linkedBookIsBaseBook,
             linkedBookDependenceType: source.linkedBookDependenceType,
-            linkedCategoryPath: source.linkedCategoryPath
+            linkedCategoryPath: source.linkedCategoryPath,
+            relation: source.relation
         )
         let resolved = OtzariaCommentatorResolver.resolve(
             bookID: source.linkedBookId,
@@ -379,7 +400,8 @@ enum OtzariaCommentatorResolver {
         var name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         let prefixesToStrip = ["פירוש ", "ביאור ", "חידושי ", "הערות ", "הגהות ", "קונטרס ", "ספר "]
         for prefix in prefixesToStrip {
-            if name.hasPrefix(prefix) {
+            // "הערות ומקורות" is one name; only a person's name may follow the word.
+            if name.hasPrefix(prefix), !name.dropFirst(prefix.count).hasPrefix("ו") {
                 name = String(name.dropFirst(prefix.count)).trimmingCharacters(in: .whitespacesAndNewlines)
             }
         }

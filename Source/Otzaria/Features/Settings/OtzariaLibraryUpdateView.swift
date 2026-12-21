@@ -189,19 +189,19 @@ struct OtzariaLibraryUpdateView: View {
     @Bindable private var controller = OtzariaLibraryUpdateController.shared
 
     var body: some View {
-        Form {
-            Section {
-                Text("otzaria.update.explanation")
+        ThemeForm {
+            ThemeSection {
+                Text(String(format: String(localized: "otzaria.update.explanation"), MaayanotName.otzaria.text))
                 if let tag = controller.installedTag {
                     LabeledContent("otzaria.update.installedVersion", value: tag)
                 }
             }
             if controller.isChecking {
-                Section { ProgressView("otzaria.update.checking") }
+                ThemeSection { ProgressView("otzaria.update.checking") }
             } else if controller.isInstalling {
-                Section {
+                ThemeSection {
                     ProgressView(value: controller.progress?.fraction ?? 0)
-                    Text(controller.progress?.detail ?? String(localized: "bootstrap.status.connecting"))
+                    Text(controller.progress?.detail ?? String(format: String(localized: "bootstrap.status.connecting"), MaayanotName.otzaria.text))
                         .font(.callout)
                         .accessibilityIdentifier("otzaria-update-progress")
                     if controller.canCancel {
@@ -211,7 +211,7 @@ struct OtzariaLibraryUpdateView: View {
                 }
             } else {
                 if let release = controller.availableRelease {
-                    Section {
+                    ThemeSection {
                         LabeledContent("otzaria.update.availableVersion", value: release.tag)
                         LabeledContent(
                             "otzaria.update.downloadSize",
@@ -228,19 +228,19 @@ struct OtzariaLibraryUpdateView: View {
                     }
                 }
                 if let error = controller.errorMessage {
-                    Section {
+                    ThemeSection {
                         Text(error).foregroundStyle(.red)
                             .accessibilityIdentifier("otzaria-update-error")
                     }
                 }
                 if controller.status == .current {
-                    Section { Label("otzaria.update.current", systemImage: "checkmark.circle") }
+                    ThemeSection { Label("otzaria.update.current", systemImage: "checkmark.circle") }
                 } else if controller.status == .installed {
-                    Section { Label("otzaria.update.completed", systemImage: "checkmark.circle") }
+                    ThemeSection { Label("otzaria.update.completed", systemImage: "checkmark.circle") }
                 } else if controller.status == .cancelled {
-                    Section { Text("otzaria.update.cancelled") }
+                    ThemeSection { Text("otzaria.update.cancelled") }
                 }
-                Section {
+                ThemeSection {
                     Button("otzaria.update.check") {
                         Task { await controller.checkForUpdate() }
                     }

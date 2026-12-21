@@ -11,6 +11,110 @@ import notify
 import UIKit
 #endif
 
+/// Citations of this passage found by the library's automatic linker. They are
+/// numerous and unreviewed, so they stay closed under the list, with their
+/// count, and are read only when opened.
+struct OtzariaAutomaticLinksGroup: View {
+    struct Scope: Hashable, Sendable {
+        let generation: UInt64
+        let bookID: Int
+        let line: Int
+        let wholeUnit: Bool
+
+        nonisolated func lineIndices() -> [Int] {
+            guard wholeUnit else { return [line] }
+            let bridge = OtzariaMaktabahBridge.shared
+            return bridge.getReadingUnit(bookId: bookID, containingLineIndex: line,
+                                         mode: bridge.currentReadingUnitMode)?.sourceLineIndices ?? [line]
+        }
+    }
+
+    let scope: Scope
+    let open: (TextLocator) -> Void
+    @State private var count = 0
+    @State private var isExpanded = false
+    @State private var sources: [OtzariaLinkedSource]?
+    @State private var error: String?
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        // The stack exists before the count does: tasks need a view to run on.
+        VStack(spacing: 0) {
+            if count > 0 {
+                Divider()
+                DisclosureGroup(isExpanded: $isExpanded) { rows } label: {
+                    HStack {
+                        Text(StudyWorkspaceText(locale: locale)("Detected Automatically", "קישורים שזוהו אוטומטית"))
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 8)
+                        Text(count, format: .number).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    }
+                    .frame(minHeight: 32)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 6)
+                .accessibilityIdentifier("torah-inspector-automatic-links")
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .background(.bar)
+        .task {
+            // The panel's own links come first on the shared database connection.
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            let scope = self.scope
+            let work = Task.detached(priority: .utility) {
+                try OtzariaMaktabahBridge.shared.countAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
+            }
+            let found = try? await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+            if !Task.isCancelled { count = found ?? 0 }
+        }
+        .task(id: isExpanded) {
+            guard isExpanded, sources == nil else { return }
+            error = nil
+            let scope = self.scope
+            let work = Task.detached(priority: .userInitiated) {
+                try OtzariaMaktabahBridge.shared.getAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
+            }
+            do {
+                let found = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+                if !Task.isCancelled { sources = found }
+            } catch is CancellationError {
+            } catch { self.error = error.localizedDescription }
+        }
+    }
+
+    @ViewBuilder
+    private var rows: some View {
+        if let sources {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(sources) { source in
+                        Button {
+                            open(TextLocator(backend: .otzaria, workKey: "book:\(source.linkedBookId)",
+                                             position: .legacyLine(source.linkedLineIndex)))
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(source.heRef ?? source.bookTitle).font(.subheadline)
+                                Text(source.linkedCategoryPath.first ?? "").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        Divider()
+                    }
+                }
+            }
+            .frame(maxHeight: 280)
+        } else if let error {
+            Text(error).font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            ProgressView().frame(maxWidth: .infinity, minHeight: 44)
+        }
+    }
+}
+
 struct OtzariaReaderSourcesInspectorHost: View {
     var viewModel: ReaderViewModel
     var navigationManager: iOSNavigationManager
@@ -144,6 +248,15 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 actions: actions
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if selectedToolID == .links, backendCoordinator.activeBackendID == .otzaria,
+                   let scope = originalSession.automaticLinksScope(for: selection) {
+                    OtzariaAutomaticLinksGroup(scope: scope) {
+                        navigationManager.openTorahInspectorLocationInNewTab($0)
+                    }
+                    .id(scope)
+                }
+            }
             .id(ObjectIdentifier(repository))
             .task(id: ObjectIdentifier(repository)) {
                 await originalSession.prepareProviderRegistry(zayit: navigationManager.unifiedSearchSession.zayitSession)

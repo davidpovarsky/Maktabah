@@ -43,13 +43,16 @@ enum OtzariaRelationshipClassifier {
         linkedBookTitle: String,
         linkedBookIsBaseBook: Bool,
         linkedBookDependenceType: String?,
-        linkedCategoryPath: [String]
+        linkedCategoryPath: [String],
+        relation: OtzariaBookRelation = .unknown
     ) -> OtzariaRelationshipClassification {
         let normalizedType = rawConnectionType.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
 
         // Case 1: Commentary types
         if commentaryTypes.contains(normalizedType) {
-            if matchedSide == 0 {
+            if relation == .elsewhere { return reference("מראה מקום", path: linkedCategoryPath) }
+            if relation == .baseOfCurrent { return reference("מקור", path: linkedCategoryPath) }
+            if matchedSide == 0 || relation == .commentsOnCurrent {
                 // Current book is source (base text), linked book is target (commentary)
                 return OtzariaRelationshipClassification(
                     relationshipKind: .commentary,
@@ -61,13 +64,7 @@ enum OtzariaRelationshipClassifier {
                 // matchedSide == 1: Current book is target, linked book is source
                 // If linked book is a base text (reader is in commentary looking at base text)
                 if linkedBookIsBaseBook {
-                    let cat = categoryFromPath(linkedCategoryPath) ?? .tanakh
-                    return OtzariaRelationshipClassification(
-                        relationshipKind: .link,
-                        semanticCategory: cat,
-                        displayCategory: "Source",
-                        displayType: "מקור"
-                    )
+                    return reference("מקור", path: linkedCategoryPath)
                 } else if currentBookIsBaseBook || linkedBookDependenceType == "commentary" || isCommentaryByPathOrTitle(path: linkedCategoryPath, title: linkedBookTitle) {
                     // Current book is base text, linked book is the commentary found via inverse link
                     return OtzariaRelationshipClassification(
@@ -77,12 +74,7 @@ enum OtzariaRelationshipClassifier {
                         displayType: localizedType(normalizedType)
                     )
                 } else {
-                    return OtzariaRelationshipClassification(
-                        relationshipKind: .link,
-                        semanticCategory: categoryFromPath(linkedCategoryPath) ?? .other,
-                        displayCategory: "Source",
-                        displayType: "מקור"
-                    )
+                    return reference("מקור", path: linkedCategoryPath)
                 }
             }
         }
@@ -90,6 +82,7 @@ enum OtzariaRelationshipClassifier {
         // Case 2: Specific canonical connection types
         switch normalizedType {
         case "TARGUM":
+            if relation == .elsewhere { return reference("מראה מקום", path: linkedCategoryPath) }
             return OtzariaRelationshipClassification(
                 relationshipKind: .link,
                 semanticCategory: .targum,
@@ -122,57 +115,42 @@ enum OtzariaRelationshipClassifier {
             )
 
         case "QUOTATION":
-            if linkedBookDependenceType == "commentary" || isCommentaryByPathOrTitle(path: linkedCategoryPath, title: linkedBookTitle) {
-                return OtzariaRelationshipClassification(
-                    relationshipKind: .quotingCommentary,
-                    semanticCategory: .quotingCommentary,
-                    displayCategory: "Quoting Commentary",
-                    displayType: "ציטוט פירוש"
-                )
-            }
-            return OtzariaRelationshipClassification(
-                relationshipKind: .link,
-                semanticCategory: categoryFromPath(linkedCategoryPath) ?? .other,
-                displayCategory: "Quotation",
-                displayType: "ציטוט"
-            )
+            // A book that quotes this passage does not explain it.
+            return reference("ציטוט", path: linkedCategoryPath)
 
         case "SOURCE":
-            return OtzariaRelationshipClassification(
-                relationshipKind: .link,
-                semanticCategory: categoryFromPath(linkedCategoryPath) ?? .other,
-                displayCategory: "Source",
-                displayType: "מקור"
-            )
+            return reference("מקור", path: linkedCategoryPath)
 
         case "REFERENCE":
-            return OtzariaRelationshipClassification(
-                relationshipKind: .link,
-                semanticCategory: categoryFromPath(linkedCategoryPath) ?? .other,
-                displayCategory: "Reference",
-                displayType: "מראה מקום"
-            )
+            return reference("מראה מקום", path: linkedCategoryPath)
 
         default:
-            // "OTHER", "LINKER", "RELATED", or other unlisted
-            // If current book is base book and linked book is a commentary
-            if currentBookIsBaseBook && !linkedBookIsBaseBook && (linkedBookDependenceType == "commentary" || isCommentaryByPathOrTitle(path: linkedCategoryPath, title: linkedBookTitle)) {
-                return OtzariaRelationshipClassification(
-                    relationshipKind: .commentary,
-                    semanticCategory: .commentary,
-                    displayCategory: "Commentary",
-                    displayType: "פירוש"
-                )
-            }
-            let cat = categoryFromPath(linkedCategoryPath) ?? .other
-            let displayCat = linkedCategoryPath.isEmpty ? "Other" : linkedCategoryPath.joined(separator: " / ")
-            return OtzariaRelationshipClassification(
-                relationshipKind: .link,
-                semanticCategory: cat,
-                displayCategory: displayCat,
-                displayType: "קישור"
-            )
+            // "OTHER", "LINKER", "RELATED": a mention, also when the book that
+            // mentions the passage is a commentary on something else.
+            return reference("קישור", path: linkedCategoryPath)
         }
+    }
+
+    /// The category is what readers see and what `classify(category:type:)`
+    /// reads back, so it names the shelf and never the inner folder "מפרשים".
+    private static func reference(_ type: String, path: [String]) -> OtzariaRelationshipClassification {
+        // "Targum" is a translation of the open text, which a mention is not.
+        let shelf = categoryFromPath(path) ?? .other
+        let semantic = shelf == .targum ? .tanakh : shelf
+        let category: String = switch semantic {
+        case .tanakh: "Tanakh"
+        case .talmud: path.first == "משנה" ? "Mishnah" : "Talmud"
+        case .midrash: "Midrash"
+        case .halakhah: "Halakhah"
+        default: path.first ?? "Other"
+        }
+        return OtzariaRelationshipClassification(relationshipKind: .link, semanticCategory: semantic,
+                                                 displayCategory: category, displayType: type)
+    }
+
+    /// The study order of the shelves; categories without a rank follow in catalogue order.
+    static func shelfRank(ofCategory category: String) -> Int {
+        ["Targum", "Tanakh", "Mishnah", "Talmud", "Midrash", "Halakhah"].firstIndex(of: category) ?? 6
     }
 
     static func classify(
@@ -189,11 +167,38 @@ enum OtzariaRelationshipClassifier {
             linkedBookTitle: source.bookTitle,
             linkedBookIsBaseBook: source.linkedBookIsBaseBook,
             linkedBookDependenceType: source.linkedBookDependenceType,
-            linkedCategoryPath: source.linkedCategoryPath
+            linkedCategoryPath: source.linkedCategoryPath,
+            relation: source.relation
         )
     }
 
+    /// The shelves Sefaria itself names in each link, with their Hebrew names there.
+    private static let sefariaShelves: [String: (semantic: TorahSourceCategory, hebrew: String)] = [
+        "Tanakh": (.tanakh, "תנ״ך"), "Targum": (.targum, "תרגום"), "Mishnah": (.talmud, "משנה"),
+        "Tosefta": (.talmud, "תוספתא"), "Talmud": (.talmud, "תלמוד"), "Midrash": (.midrash, "מדרש"),
+        "Halakhah": (.halakhah, "הלכה"), "Kabbalah": (.other, "קבלה"), "Liturgy": (.other, "סדר התפילה"),
+        "Jewish Thought": (.other, "מחשבת ישראל"), "Chasidut": (.other, "חסידות"), "Musar": (.other, "ספרי מוסר"),
+        "Responsa": (.other, "שו״ת"), "Second Temple": (.other, "בית שני"),
+        "Reference": (.other, "מילונים וספרי יעץ"), "Essay": (.other, "מאמרים"), "Guides": (.other, "מדריכים")
+    ]
+
+    /// The heading of a shelf that has no category of its own in the panel.
+    static func shelfTitle(ofCategory category: String, hebrew: Bool) -> String {
+        guard hebrew, let shelf = sefariaShelves[category], shelf.semantic == .other else { return category }
+        return shelf.hebrew
+    }
+
     static func classify(category: String, type: String) -> OtzariaRelationshipClassification {
+        // A named shelf is certain. The type only tells how the link was found:
+        // "quotation_auto_tanakh" is a Hasidic book that quotes a verse.
+        if let shelf = sefariaShelves[category] {
+            return OtzariaRelationshipClassification(
+                relationshipKind: .link,
+                semanticCategory: shelf.semantic,
+                displayCategory: category,
+                displayType: type.isEmpty ? "קישור" : type
+            )
+        }
         let tokens = "\(category) \(type)".lowercased()
         if tokens.contains("quoting commentary") || tokens.contains("ציטוט פירוש") {
             return OtzariaRelationshipClassification(
@@ -245,7 +250,7 @@ enum OtzariaRelationshipClassifier {
                 displayType: "הלכה"
             )
         }
-        if tokens.contains("mesorat_hashas") || tokens.contains("מסורת הש״ס") || tokens.contains("talmud") || tokens.contains("תלמוד") {
+        if tokens.contains("mishnah") || tokens.contains("mesorat_hashas") || tokens.contains("מסורת הש״ס") || tokens.contains("talmud") || tokens.contains("תלמוד") {
             return OtzariaRelationshipClassification(
                 relationshipKind: .link,
                 semanticCategory: .talmud,
@@ -295,6 +300,16 @@ enum OtzariaRelationshipClassifier {
     }
 
     private static func categoryFromPath(_ path: [String]) -> TorahSourceCategory? {
+        // The library's own shelves come first: the words below also occur
+        // inside other names ("משנה תורה", "על התורה").
+        switch path.first?.replacingOccurrences(of: "\"", with: "״") {
+        case "תנ״ך": return .tanakh
+        case "משנה", "תוספתא", "תלמוד", "תלמוד בבלי", "תלמוד ירושלמי": return .talmud
+        case "מדרש": return .midrash
+        case "הלכה": return .halakhah
+        case "קבלה", "חסידות", "מחשבת ישראל", "ספרי מוסר", "שו״ת": return nil
+        default: break
+        }
         let joined = path.joined(separator: " ").lowercased()
         if joined.contains("תנ״ך") || joined.contains("תנ\"ך") || joined.contains("תורה") || joined.contains("נביאים") || joined.contains("כתובים") || joined.contains("tanakh") {
             return .tanakh

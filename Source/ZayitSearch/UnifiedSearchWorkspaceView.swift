@@ -118,7 +118,7 @@ struct UnifiedSearchWorkspaceView: View {
                 } description: {
                     Text("ניתן להתקין או לתקן את רכיב החיפוש במסך נתוני החיפוש.")
                 } actions: {
-                    Button("פתח נתוני חיפוש") { showsSearchData = true }
+                    Button("פתח \(MaayanotName.searchData.hebrew)") { showsSearchData = true }
                         .buttonStyle(.borderedProminent)
                 }
             case .empty:
@@ -135,11 +135,11 @@ struct UnifiedSearchWorkspaceView: View {
                 )
             }
         }
-        .navigationTitle("חיפוש")
+        .navigationTitle(MaayanotName.search.hebrew)
         .searchable(
             text: $query,
             placement: .navigationBarDrawer(displayMode: .always),
-            prompt: "חיפוש בכל הספרים"
+            prompt: MaayanotName.searchAllBooks.hebrew
         )
         .searchScopes($scope) {
             ForEach(availableScopes) { item in Text(item.title).tag(item) }
@@ -220,7 +220,7 @@ struct UnifiedSearchWorkspaceView: View {
             } label: {
                 Label(
                     viewModel.selectedBookIds.isEmpty
-                        ? "סינון לפי ספרים"
+                        ? "\(MaayanotName.filterByBooks.hebrew)"
                         : "ספרים שנבחרו: \(viewModel.selectedBookIds.count)",
                     systemImage: "line.3.horizontal.decrease.circle"
                 )
@@ -394,14 +394,14 @@ struct UnifiedSearchWorkspaceView: View {
     private var statusText: String {
         if isSefaria {
             let model = navigationManager.searchViewModel
-            let backendName = backendCoordinator.activeBackendID.displayName
+            let backendName = backendCoordinator.activeBackendID.maayanotName.hebrew
             if model.isSearching { return "מחפש ב־\(backendName)…" }
             if !model.results.isEmpty { return "\(model.results.count) מתוך \(model.totalTables) תוצאות" }
             return model.selectedBookIds.isEmpty ? backendName : "סינון ל־\(model.selectedBookIds.count) ספרים"
         }
         if scope == .zayit {
             if let error = zayitSession.model.errorMessage { return error }
-            return zayitSession.model.hits.isEmpty ? "זית" : "תוצאות זית"
+            return zayitSession.model.hits.isEmpty ? MaayanotName.zayit.hebrew : "תוצאות \(MaayanotName.zayit.hebrew)"
         }
         return otzaria.status.label
     }
@@ -543,7 +543,7 @@ private struct SefariaBookFilterSheet: View {
                 onTap: {}
             )
             .themeTint()
-            .navigationTitle("סינון לפי ספרים")
+            .navigationTitle(MaayanotName.filterByBooks.hebrew)
             .searchable(text: $viewModel.filterText, prompt: "חיפוש ספר")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -562,8 +562,8 @@ struct SearchDataView: View {
     @State private var installMessage: String?
 
     var body: some View {
-        List {
-            Section("ספרייה") {
+        ThemeForm {
+            ThemeSection(MaayanotName.library.hebrew) {
                 componentRow(
                     title: "מסד ספרים", role: "חובה",
                     status: OtzariaMaktabahBridge.shared.databaseURL == nil ? "לא מותקן" : "מוכן",
@@ -575,11 +575,11 @@ struct SearchDataView: View {
                     statusIdentifier: "search-data-lexical-status"
                 )
             }
-            Section("אינדקסים לחיפוש") {
-                componentRow(title: "אינדקס אוצריא", role: "מומלץ", status: otzaria.status.label, statusIdentifier: "search-data-otzaria-status")
-                componentRow(title: "אינדקס זית", role: "מומלץ", status: zayitLabel, statusIdentifier: "search-data-zayit-status")
+            ThemeSection("אינדקסים לחיפוש") {
+                componentRow(title: "אינדקס \(MaayanotName.otzaria.hebrew)", role: "מומלץ", status: otzaria.status.label, statusIdentifier: "search-data-otzaria-status")
+                componentRow(title: "אינדקס \(MaayanotName.zayit.hebrew)", role: "מומלץ", status: zayitLabel, statusIdentifier: "search-data-zayit-status")
             }
-            Section {
+            ThemeSection {
                 Button("הורד והתקן רכיבים חסרים") {
                     isInstallingAll = true
                     Task {
@@ -599,14 +599,14 @@ struct SearchDataView: View {
                                 case .otzariaIndex:
                                     otzaria.refreshStatus()
                                     if !otzaria.isReady, !(await otzaria.installManagedArtifactAndWait()) {
-                                        throw SearchDataInstallError.component("אינדקס אוצריא", otzaria.errorMessage)
+                                        throw SearchDataInstallError.component("אינדקס \(MaayanotName.otzaria.hebrew)", otzaria.errorMessage)
                                     }
                                 case .zayitIndex:
                                     await zayit.refresh(discover: true)
                                     if !zayit.state.isReady {
                                         await zayit.install()
                                         guard zayit.state.isReady else {
-                                            throw SearchDataInstallError.component("אינדקס זית", zayitLabel)
+                                            throw SearchDataInstallError.component("אינדקס \(MaayanotName.zayit.hebrew)", zayitLabel)
                                         }
                                     }
                                 }
@@ -632,19 +632,19 @@ struct SearchDataView: View {
             } footer: {
                 Text("הרכיבים יורדים ומותקנים ברצף כדי לצמצם שימוש שיא באחסון. לכל רכיב נשמרים גרסה וזהות נפרדים.")
             }
-            Section("מתקדם") {
+            ThemeSection("מתקדם") {
                 NavigationLink("אבחון") { SearchDiagnosticsView() }
-                NavigationLink("ייבוא ידני של תיקיית זית") {
+                NavigationLink("ייבוא ידני של תיקיית \(MaayanotName.zayit.hebrew)") {
                     ZayitSearchView(
                         existingSeforimDB: { ZayitSearchExistingDatabaseProvider.currentURL },
                         openResult: { _ in }
                     )
                 }
-                Button("תקן את זית") { Task { await zayit.refresh(discover: true); await zayit.install() } }
-                Button("הסר את זית", role: .destructive) { zayit.remove() }
-                Button("תקן אינדקס אוצריא") { Task { _ = await otzaria.installManagedArtifactAndWait() } }
+                Button("תקן את \(MaayanotName.zayit.hebrew)") { Task { await zayit.refresh(discover: true); await zayit.install() } }
+                Button("הסר את \(MaayanotName.zayit.hebrew)", role: .destructive) { zayit.remove() }
+                Button("תקן אינדקס \(MaayanotName.otzaria.hebrew)") { Task { _ = await otzaria.installManagedArtifactAndWait() } }
                     .accessibilityIdentifier("search-data-repair-otzaria")
-                Button("הסר אינדקס אוצריא", role: .destructive) {
+                Button("הסר אינדקס \(MaayanotName.otzaria.hebrew)", role: .destructive) {
                     let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
                     Task { await otzaria.removeManagedIndex(selection: selection) }
                 }
@@ -652,7 +652,7 @@ struct SearchDataView: View {
             }
         }
         .accessibilityIdentifier("search-data-screen")
-        .navigationTitle("נתוני חיפוש")
+        .navigationTitle(MaayanotName.searchData.hebrew)
         .task {
             otzaria.refreshStatus()
             await zayit.refresh(discover: true)
@@ -676,8 +676,8 @@ struct SearchDataView: View {
         case .notInstalled: "לא מותקן"
         case .discovering: "בודק זמינות…"
         case .available(let download, let installed): "זמין · הורדה \(ByteCountFormatter.string(fromByteCount: download, countStyle: .file)) · מותקן \(ByteCountFormatter.string(fromByteCount: installed, countStyle: .file))"
-        case .downloading(let completed, let total): "מוריד \(completed)/\(total)"
-        case .installing(let completed, let total): "מתקין \(completed)/\(total)"
+        case .downloading(let completed, let total): "מוריד \(completed.formatted(.byteCount(style: .file)))/\(total.formatted(.byteCount(style: .file)))"
+        case .installing(let completed, let total): "מתקין \(completed.formatted(.byteCount(style: .file)))/\(total.formatted(.byteCount(style: .file)))"
         case .ready(let manifest): "מוכן · \(manifest.version)"
         case .updateAvailable: "קיים עדכון"
         case .repairRequired(let detail): "נדרש תיקון · \(detail)"
@@ -702,13 +702,13 @@ struct SearchDiagnosticsView: View {
     @State private var report = "Loading…"
 
     var body: some View {
-        List {
-            Section {
+        ThemeForm {
+            ThemeSection {
                 Text(report)
                     .font(.system(.caption, design: .monospaced))
                     .textSelection(.enabled)
             }
-            Section {
+            ThemeSection {
                 Button("Copy diagnostics", systemImage: "doc.on.doc") {
                     #if canImport(UIKit)
                     UIPasteboard.general.string = report
@@ -792,7 +792,7 @@ struct UnifiedSearchFeedbackView: View {
                     Text(message)
                 } actions: {
                     Button("נסה שוב") { session.runSearch() }
-                    Button("נתוני חיפוש") { session.showsSearchDataSheet = true }
+                    Button(MaayanotName.searchData.hebrew) { session.showsSearchDataSheet = true }
                 }
             case .missingIndex:
                 ContentUnavailableView {
@@ -800,7 +800,7 @@ struct UnifiedSearchFeedbackView: View {
                 } description: {
                     Text(session.statusText)
                 } actions: {
-                    Button("נתוני חיפוש") { session.showsSearchDataSheet = true }
+                    Button(MaayanotName.searchData.hebrew) { session.showsSearchDataSheet = true }
                     Button("נסה שוב") { session.runSearch() }
                 }
             case .empty:

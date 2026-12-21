@@ -235,8 +235,11 @@ extension OtzariaMaktabahBridge {
                         includeContent: false, preserveAnchors: true)
     }
 
+    /// `automaticOnly` reads just the machine-detected citations of these lines
+    /// in other books. They are one-way by design in the database and can be
+    /// very many, so the ordinary query leaves them out.
     private func getLinkRows(bookID: Int, sourceLineIndices: [Int], includeContent: Bool,
-                             preserveAnchors: Bool) throws -> [OtzariaAnchoredLinkedSource] {
+                             preserveAnchors: Bool, automaticOnly: Bool = false) throws -> [OtzariaAnchoredLinkedSource] {
         try Task.checkCancellation()
         let uniqueIndexes = Array(Set(sourceLineIndices)).sorted()
         guard !uniqueIndexes.isEmpty else { return [] }
@@ -249,6 +252,8 @@ extension OtzariaMaktabahBridge {
                 let schema = try OtzariaBookSchemaCompatibility.projection(in: db, alias: "linked_book")
                 let currentBookSchema = try OtzariaBookSchemaCompatibility.projection(in: db, alias: "book")
                 let capabilities = try OtzariaDatabaseCapabilities(database: db)
+                let relation = Self.relationExpression(capabilities: capabilities)
+                let shelfOrder = Self.shelfOrder(of: categories)
                 let content = includeContent ? OtzariaLineContentCompatibility.projection(
                     capabilities: capabilities,
                     lineAlias: "linked_line",
@@ -304,7 +309,7 @@ extension OtzariaMaktabahBridge {
                         "MISHNAH_IN_TALMUD", "RELATED", "OTHER", "SIFREI_MITZVOT",
                         "ESSAY", "ALLUSION", "LITURGY", "LAW", "SUMMARY",
                     ])
-                    let inverseTypes = capabilities.hasSuppressedLinkSides
+                    let inverseTypes = automaticOnly ? "'LINKER'" : capabilities.hasSuppressedLinkSides
                         ? "\(dependentTypes), \(referenceTypes)"
                         : dependentTypes
                     let inverseSameBook = capabilities.hasSuppressedLinkSides
@@ -362,7 +367,7 @@ extension OtzariaMaktabahBridge {
                             JOIN link ON link.id = matched.linkId
                             LEFT JOIN connection_type ON connection_type.id = link.connectionTypeId
                             WHERE (
-                                matched.matchedSide = 0
+                                matched.matchedSide = \(automaticOnly ? "-1" : "0")
                                 \(forwardSuppression)
                             ) OR (
                                 matched.matchedSide = 1
@@ -387,8 +392,11 @@ extension OtzariaMaktabahBridge {
                                \(schema.dependenceType),
                                linked_line.heRef\(includeContent ? ", \(content?.expression ?? "")" : ""),
                                anchor_line.lineIndex,
-                               \(targetCoverage)
+                               \(targetCoverage),
+                               \(relation)
                         FROM resolved
+                        JOIN link relation_link ON relation_link.id = resolved.linkId
+                        JOIN book current_book ON current_book.id = \(bookID)
                         JOIN line linked_line ON linked_line.id = resolved.linkedLineId
                         \(includeContent ? (content?.join ?? "") : "")
                         JOIN book linked_book ON linked_book.id = resolved.linkedBookId
@@ -413,6 +421,7 @@ extension OtzariaMaktabahBridge {
                         let heRef = row.string(at: 14)
                         let contentText = includeContent ? (try decoder?.decode(row: row, at: 15) ?? "") : ""
                         let categoryPath = resolver.path(for: linkedCategoryID)
+                        let relation = OtzariaBookRelation(rawValue: row.int(at: includeContent ? 18 : 17)) ?? .unknown
 
                         let classification = OtzariaRelationshipClassifier.classify(
                             rawConnectionType: rawConnectionType,
@@ -423,10 +432,11 @@ extension OtzariaMaktabahBridge {
                             linkedBookTitle: bookTitle,
                             linkedBookIsBaseBook: linkedBookIsBaseBook,
                             linkedBookDependenceType: linkedBookDependenceType,
-                            linkedCategoryPath: categoryPath
+                            linkedCategoryPath: categoryPath,
+                            relation: relation
                         )
 
-                        let source = OtzariaLinkedSource(
+                        var source = OtzariaLinkedSource(
                             id: linkId,
                             connectionType: classification.displayType,
                             linkedLineId: linkedLineId,
@@ -446,6 +456,7 @@ extension OtzariaMaktabahBridge {
                             linkedBookIsBaseBook: linkedBookIsBaseBook,
                             linkedBookDependenceType: linkedBookDependenceType
                         )
+                        source.relation = relation
                         let anchorColumn: Int32 = includeContent ? 16 : 15
                         let covered = (row.string(at: anchorColumn + 1) ?? "")
                             .split(separator: ",").compactMap { Int($0) }
@@ -466,7 +477,11 @@ extension OtzariaMaktabahBridge {
                 }
 
                 try Task.checkCancellation()
+                // A book's own number restarts on every shelf, so the shelves decide first.
                 return byIdentity.values.sorted {
+                    let leftShelf = $0.source.linkedCategoryId.flatMap { shelfOrder[$0] } ?? [Int.max]
+                    let rightShelf = $1.source.linkedCategoryId.flatMap { shelfOrder[$0] } ?? [Int.max]
+                    if leftShelf != rightShelf { return leftShelf.lexicographicallyPrecedes(rightShelf) }
                     let left = ($0.source.linkedBookOrderIndex ?? Int.max, $0.source.linkedLineIndex, $0.source.id, $0.anchorLineIndex)
                     let right = ($1.source.linkedBookOrderIndex ?? Int.max, $1.source.linkedLineIndex, $1.source.id, $1.anchorLineIndex)
                     return left < right
@@ -480,6 +495,86 @@ extension OtzariaMaktabahBridge {
                     + "lineCount=\(uniqueIndexes.count) error=\(error.localizedDescription)"
             )
             throw error
+        }
+    }
+
+    /// 1 = the linked book comments on the open one, 2 = the open book comments on
+    /// it, 3 = it comments on another book. The link's own orientation decides,
+    /// then the declared base texts, then a title such as "אבן עזרא על שמות".
+    private static func relationExpression(capabilities: OtzariaDatabaseCapabilities) -> String {
+        var cases: [String] = []
+        if capabilities.hasColumn("baseProvenance", in: OtzariaSchema.Table.link) {
+            cases.append("WHEN relation_link.baseProvenance > 0 THEN CASE resolved.matchedSide WHEN 0 THEN 1 ELSE 2 END")
+        }
+        if capabilities.hasTable(OtzariaSchema.Table.bookBaseText) {
+            cases += [
+                "WHEN EXISTS (SELECT 1 FROM book_base_text bt WHERE bt.bookId = linked_book.id AND bt.baseBookId = current_book.id) THEN 1",
+                "WHEN EXISTS (SELECT 1 FROM book_base_text bt WHERE bt.bookId = current_book.id AND bt.baseBookId = linked_book.id) THEN 2",
+                "WHEN EXISTS (SELECT 1 FROM book_base_text bt WHERE bt.bookId = linked_book.id) THEN 3",
+            ]
+        }
+        cases.append("""
+            WHEN instr(linked_book.title, ' על ') > 0 AND EXISTS (
+                SELECT 1 FROM book subject
+                WHERE subject.title = substr(linked_book.title, instr(linked_book.title, ' על ') + 4)
+                  AND subject.title <> current_book.title) THEN 3
+            """)
+        return "CASE \(cases.joined(separator: " ")) ELSE 0 END"
+    }
+
+    /// Every category's place in the library, from its top shelf down. The
+    /// catalogue marks "after the others" with a negative number.
+    private static func shelfOrder(of categories: [Int: CategoryData]) -> [Int: [Int]] {
+        categories.mapValues { category in
+            var chain: [Int] = [], current: CategoryData? = category, visited = Set<Int>()
+            while let step = current, visited.insert(step.id).inserted {
+                chain += [step.id, step.order >= 0 ? step.order : 1_000 - step.order]
+                current = step.parentId.flatMap { categories[$0] }
+            }
+            return chain.reversed()
+        }
+    }
+
+    /// Citations of these lines that the database's automatic linker found in
+    /// other books, one row per citing line.
+    func getAutomaticLinks(bookID: Int, sourceLineIndices: [Int]) throws -> [OtzariaLinkedSource] {
+        var seen = Set<Int>()
+        return try getLinkRows(bookID: bookID, sourceLineIndices: sourceLineIndices, includeContent: false,
+                               preserveAnchors: false, automaticOnly: true)
+            .map(\.source).filter { seen.insert($0.linkedLineId).inserted }
+    }
+
+    /// The number of rows `getAutomaticLinks` would return, from indexes only.
+    func countAutomaticLinks(bookID: Int, sourceLineIndices: [Int]) throws -> Int {
+        let indexes = Array(Set(sourceLineIndices)).sorted()
+        guard !indexes.isEmpty else { return 0 }
+        return try withDatabase { db in
+            let capabilities = try OtzariaDatabaseCapabilities(database: db)
+            let coverage = capabilities.hasLinkRanges ? """
+                UNION SELECT coverage.linkId FROM win CROSS JOIN link_coverage coverage
+                ON coverage.lineId = win.id AND coverage.side = 1
+                """ : ""
+            let suppression = capabilities.hasSuppressedLinkSides
+                ? "AND NOT EXISTS (SELECT 1 FROM link_suppressed_side hidden WHERE hidden.linkId = link.id AND hidden.side = 1)" : ""
+            var lines = Set<Int>()
+            for start in stride(from: 0, to: indexes.count, by: 400) {
+                try Task.checkCancellation()
+                let chunk = Array(indexes[start..<min(start + 400, indexes.count)])
+                let rows = try db.fetch(query: """
+                    WITH win(id) AS (
+                        SELECT id FROM line WHERE bookId = ?
+                        AND lineIndex IN (\(Array(repeating: "?", count: chunk.count).joined(separator: ",")))
+                    ), hit(id) AS (
+                        SELECT link.id FROM win CROSS JOIN link ON link.targetLineId = win.id
+                        \(coverage)
+                    )
+                    SELECT DISTINCT link.sourceLineId FROM hit CROSS JOIN link ON link.id = hit.id
+                    WHERE link.connectionTypeId = (SELECT id FROM connection_type WHERE name = 'LINKER')
+                      AND link.targetBookId = \(bookID) AND link.sourceBookId <> \(bookID) \(suppression)
+                    """, parameters: [bookID] + chunk) { $0.int(at: 0) }
+                lines.formUnion(rows)
+            }
+            return lines.count
         }
     }
 

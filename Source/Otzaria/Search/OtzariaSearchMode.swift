@@ -7,14 +7,6 @@ enum OtzariaSearchMode: String, CaseIterable, Identifiable, Codable, Sendable {
 
     var id: String { rawValue }
 
-    var title: String {
-        switch self {
-        case .exact: return "מדויק"
-        case .advanced: return "מתקדם"
-        case .fuzzy: return "מקורב"
-        }
-    }
-
     var engineValue: String { rawValue }
 }
 
@@ -26,8 +18,8 @@ enum OtzariaSearchOrder: String, CaseIterable, Identifiable, Codable, Sendable {
 
     var label: String {
         switch self {
-        case .catalogue: return "סדר קטלוגי"
-        case .relevance: return "רלוונטיות"
+        case .catalogue: return LibraryPresentationPolicy.prefersHebrew() ? "סדר קטלוגי" : "Catalogue order"
+        case .relevance: return LibraryPresentationPolicy.prefersHebrew() ? "רלוונטיות" : "Relevance"
         }
     }
 }

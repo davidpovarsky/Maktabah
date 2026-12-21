@@ -414,6 +414,15 @@ final class MaktabahTorahInspectorSession {
         )
     }
 
+    /// The Otzaria lines a selection stands for, for a query beside the kit's own.
+    func automaticLinksScope(for selection: TorahInspectorSelection) -> OtzariaAutomaticLinksGroup.Scope? {
+        guard let locator = locator(for: selection), locator.backend == .otzaria,
+              let bookID = Self.otzariaBookID(from: locator.workKey),
+              case .legacyLine(let line) = locator.position else { return nil }
+        return .init(generation: coordinator.generation, bookID: bookID, line: line,
+                     wholeUnit: selection.scope == .section)
+    }
+
     private func currentUnitSelection() -> TorahInspectorSelection? {
         guard let viewModel = readerViewModel else { return nil }
         if (coordinator.activeBackendID == .sefaria || coordinator.activeBackendID == .sefariaEmbedded),
@@ -562,6 +571,25 @@ final class MaktabahTorahInspectorSession {
         }
     }
 
+    /// Commentators in the order of the study page: the well-known ones as they are
+    /// learned, the others by name. The sources come in the engine's own order.
+    nonisolated private static func inStudyOrder(_ sources: [TorahLinkedSource]) -> [TorahLinkedSource] {
+        func isCommentary(_ source: TorahLinkedSource) -> Bool {
+            source.relationshipKind == .commentary || source.relationshipKind == .quotingCommentary
+        }
+        let ordered = sources.enumerated().filter { isCommentary($0.element) }.map { index, source in
+            (rank: LibraryStudyCommentator.rank(ofTitles: [source.collectiveTitle, source.hebrewCollectiveTitle,
+                                                           source.hebrewWorkTitle, source.workTitle]) ?? .max,
+             name: source.hebrewCommentatorName ?? source.commentatorName ?? source.sourceRef,
+             index: index, source: source)
+        }.sorted {
+            if $0.rank != $1.rank { return $0.rank < $1.rank }
+            let names = $0.name.localizedStandardCompare($1.name)
+            return names == .orderedSame ? $0.index < $1.index : names == .orderedAscending
+        }
+        return ordered.map(\.source) + sources.filter { !isCommentary($0) }
+    }
+
     private func links(for reference: String, providerID: String?, generation: UInt64) async throws -> [TorahLinkedSource] {
         try requireCurrentGeneration(generation)
         let locator = try activeLocator(for: reference, providerID: providerID)
@@ -574,7 +602,12 @@ final class MaktabahTorahInspectorSession {
         if locator.backend == .sefaria || locator.backend == .sefariaEmbedded {
             let sources = try await coordinator.links(for: locator)
             try requireCurrentGeneration(generation)
-            let mappedSources: [TorahLinkedSource] = sources.map { source in
+            // Shelf by shelf, in the study order; the engine's own order inside each.
+            let ordered = sources.enumerated().map {
+                (rank: OtzariaRelationshipClassifier.shelfRank(ofCategory: $0.element.category), index: $0.offset, source: $0.element)
+            }.sorted { ($0.rank, $0.index) < ($1.rank, $1.index) }.map(\.source)
+            let hebrewShelves = LibraryPresentationPolicy.prefersHebrew()
+            let mappedSources: [TorahLinkedSource] = ordered.map { source in
                 let sourceReference = Self.reference(for: source.locator)
                 remember(source.locator, for: sourceReference)
                 let collectiveTitle = source.collectiveTitle
@@ -594,7 +627,7 @@ final class MaktabahTorahInspectorSession {
                 return TorahLinkedSource(
                     sourceRef: sourceReference,
                     sourceHebrewRef: preferredMode != .translation ? source.heRef : nil,
-                    category: source.category,
+                    category: OtzariaRelationshipClassifier.shelfTitle(ofCategory: source.category, hebrew: hebrewShelves),
                     type: source.type,
                     collectiveTitle: collectiveTitle,
                     hebrewCollectiveTitle: hebrewCollectiveTitle,
@@ -615,7 +648,7 @@ final class MaktabahTorahInspectorSession {
                     rawProviderPayload: source.locator.persistenceKey
                 )
             }
-            return mappedSources
+            return Self.inStudyOrder(mappedSources)
         }
 
         let interval = OtzariaPerformanceTelemetry.shared.begin("Inspector.links")
@@ -693,7 +726,7 @@ final class MaktabahTorahInspectorSession {
 
             try Task.checkCancellation()
 
-            let librarySources = rawSources.map(OtzariaInspectorRelationshipsProvider.map)
+            let librarySources = OtzariaInspectorRelationshipsProvider.panelSources(rawSources)
             let bookIds = Array(Set(librarySources.compactMap { source -> Int? in
                 guard source.locator.backend == .otzaria else { return nil }
                 return MaktabahTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
@@ -709,17 +742,20 @@ final class MaktabahTorahInspectorSession {
 
                 let usesHebrewReference = preferredMode != .translation
                 let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
+                let heRef: String? = if let bookID, case .legacyLine(let line) = source.locator.position {
+                    bridge.readableReference(source.heRef, title: source.displayRef, bookID: bookID, lineIndex: line)
+                } else { source.heRef }
                 let authorFromDB = bookID.flatMap { authorNamesByBookId[$0] }
                 let identity = OtzariaCommentatorResolver.resolve(
                     bookID: bookID,
                     bookTitle: source.displayRef,
-                    heRef: source.heRef,
+                    heRef: heRef,
                     authorNameFromDB: authorFromDB
                 )
 
                 return TorahLinkedSource(
                     sourceRef: sourceReference,
-                    sourceHebrewRef: usesHebrewReference ? source.heRef : nil,
+                    sourceHebrewRef: usesHebrewReference ? heRef : nil,
                     category: source.category,
                     type: source.type,
                     collectiveTitle: identity.collectiveTitle,
@@ -742,7 +778,7 @@ final class MaktabahTorahInspectorSession {
                 )
             }
 
-            return (mapped, locatorsToRemember, builtUnit)
+            return (Self.inStudyOrder(mapped), locatorsToRemember, builtUnit)
         }
 
         let backgroundResult = try await withTaskCancellationHandler(
@@ -799,7 +835,10 @@ final class MaktabahTorahInspectorSession {
     private func topics(for reference: String, providerID: String?, generation: UInt64) async throws -> [TorahLinkedTopic] {
         try requireCurrentGeneration(generation)
         let locator = try activeLocator(for: reference, providerID: providerID)
-        let topics = try await coordinator.topics(for: locator)
+        let topics: [LibraryRelatedTopic]
+        do { topics = try await coordinator.topics(for: locator) }
+        // An engine without topics has no such section; that is not an error to show.
+        catch LibraryBackendError.capabilityUnavailable { topics = [] }
         try requireCurrentGeneration(generation)
         return topics.map {
             TorahLinkedTopic(slug: $0.slug, titleHe: $0.titleHe, titleEn: $0.titleEn)

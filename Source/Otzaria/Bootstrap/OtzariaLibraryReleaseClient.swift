@@ -5,9 +5,14 @@ import FoundationNetworking
 #endif
 
 struct OtzariaLibraryReleaseClient: Sendable {
-    static let latestReleaseURL = URL(
-        string: "https://api.github.com/repos/Otzaria/SeforimLibrary/releases/latest"
-    )!
+    /// The newest library release whose search index is published for this app's
+    /// engine. A newer library would install without a working search, so advance
+    /// this only together with an index built for that release.
+    static let supportedRelease = (id: Int64(488_096_196), tag: "v44-20261218123905")
+
+    private static func releaseURL(id: Int64) -> URL {
+        URL(string: "https://api.github.com/repos/Otzaria/SeforimLibrary/releases/\(id)")!
+    }
 
     private let session: URLSession
 
@@ -88,7 +93,7 @@ struct OtzariaLibraryReleaseClient: Sendable {
     }
 
     /// Every phase of a native observation uses the same selected official release.
-    /// Release builds and ordinary app launches always retain the latest-release lookup.
+    /// Release builds and ordinary app launches always use `supportedRelease`.
     static func releaseLookup(environment: [String: String]) throws -> (url: URL, expectedReleaseID: Int64?) {
         #if DEBUG
         if let phase = environment["OTZARIA_NATIVE_BOOTSTRAP_ACCEPTANCE"],
@@ -100,11 +105,10 @@ struct OtzariaLibraryReleaseClient: Sendable {
                     "native production observation requires a canonical positive release ID"
                 )
             }
-            let url = URL(string: "https://api.github.com/repos/Otzaria/SeforimLibrary/releases/\(id)")!
-            return (url, id)
+            return (releaseURL(id: id), id)
         }
         #endif
-        return (latestReleaseURL, nil)
+        return (releaseURL(id: supportedRelease.id), supportedRelease.id)
     }
 
     static func parseLatestRelease(

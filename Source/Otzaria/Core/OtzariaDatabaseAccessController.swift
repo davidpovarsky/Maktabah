@@ -143,18 +143,18 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         if FileManager.default.fileExists(atPath: managedURL.path) {
             try verifyExistsAndIsReadable(managedURL)
             try validateManagedDatabaseForRestore(at: managedURL)
-            defaults.set(true, forKey: managedSelectionKey)
-            defaults.set(false, forKey: legacySelectionKey)
-            defaults.set(true, forKey: legacyMigrationCompletedKey)
-            defaults.removeObject(forKey: legacyPathKey)
+            defaults.setIfChanged(true, forKey: managedSelectionKey)
+            defaults.setIfChanged(false, forKey: legacySelectionKey)
+            defaults.setIfChanged(true, forKey: legacyMigrationCompletedKey)
+            defaults.removeIfPresent(forKey: legacyPathKey)
             publishSelection(url: managedURL, source: .managedInternal)
             return managedURL
         }
 
-        defaults.set(false, forKey: legacySelectionKey)
-        defaults.set(false, forKey: managedSelectionKey)
-        defaults.set(true, forKey: legacyMigrationCompletedKey)
-        defaults.removeObject(forKey: legacyPathKey)
+        defaults.setIfChanged(false, forKey: legacySelectionKey)
+        defaults.setIfChanged(false, forKey: managedSelectionKey)
+        defaults.setIfChanged(true, forKey: legacyMigrationCompletedKey)
+        defaults.removeIfPresent(forKey: legacyPathKey)
         return nil
     }
 
@@ -206,10 +206,10 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         publishSelection(url: url, source: .managedInternal)
 
         let defaults = UserDefaults.standard
-        defaults.set(true, forKey: managedSelectionKey)
-        defaults.set(false, forKey: legacySelectionKey)
-        defaults.set(true, forKey: legacyMigrationCompletedKey)
-        defaults.removeObject(forKey: legacyPathKey)
+        defaults.setIfChanged(true, forKey: managedSelectionKey)
+        defaults.setIfChanged(false, forKey: legacySelectionKey)
+        defaults.setIfChanged(true, forKey: legacyMigrationCompletedKey)
+        defaults.removeIfPresent(forKey: legacyPathKey)
         return url
     }
 
@@ -261,18 +261,18 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         scopedAccess = nil
         publishSelection(url: nil, source: nil)
         let defaults = UserDefaults.standard
-        defaults.set(false, forKey: legacySelectionKey)
-        defaults.set(false, forKey: managedSelectionKey)
-        defaults.set(true, forKey: legacyMigrationCompletedKey)
-        defaults.removeObject(forKey: legacyPathKey)
+        defaults.setIfChanged(false, forKey: legacySelectionKey)
+        defaults.setIfChanged(false, forKey: managedSelectionKey)
+        defaults.setIfChanged(true, forKey: legacyMigrationCompletedKey)
+        defaults.removeIfPresent(forKey: legacyPathKey)
     }
 
     private func markExternalSelection() {
         let defaults = UserDefaults.standard
-        defaults.set(false, forKey: legacySelectionKey)
-        defaults.set(false, forKey: managedSelectionKey)
-        defaults.set(true, forKey: legacyMigrationCompletedKey)
-        defaults.removeObject(forKey: legacyPathKey)
+        defaults.setIfChanged(false, forKey: legacySelectionKey)
+        defaults.setIfChanged(false, forKey: managedSelectionKey)
+        defaults.setIfChanged(true, forKey: legacyMigrationCompletedKey)
+        defaults.removeIfPresent(forKey: legacyPathKey)
     }
 
     func managedInternalDatabaseURL() throws -> URL {

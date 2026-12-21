@@ -81,7 +81,26 @@ extension String {
         String(unicodeScalars.filter { !$0.isHebrewNikudOrTaamim })
     }
 
-    func findHebrewMatchingRanges(keywords: [String]) -> [NSRange] {
+    /// `matchedTerms` are words the engine itself found, written without final
+    /// letters ("לרעכ") and beside shorter forms of them ("לרע"). They mark whole
+    /// words, as in the engine's own excerpt; inside words only if none stands alone.
+    func findHebrewMatchingRanges(keywords: [String], matchedTerms: [String] = []) -> [NSRange] {
+        let inside = hebrewRanges(of: keywords, wholeWords: false)
+        var matched = hebrewRanges(of: matchedTerms, wholeWords: true)
+        if matched.isEmpty { matched = hebrewRanges(of: matchedTerms, wholeWords: false) }
+        let all = Array(Set(inside + matched)).sorted {
+            $0.location != $1.location ? $0.location < $1.location : $0.length > $1.length
+        }
+        // "לרע" inside a marked "לרעך" is the same find.
+        var end = 0
+        return all.filter { range in
+            guard NSMaxRange(range) > end else { return false }
+            end = NSMaxRange(range)
+            return true
+        }
+    }
+
+    private func hebrewRanges(of keywords: [String], wholeWords: Bool) -> [NSRange] {
         guard !keywords.isEmpty, !self.isEmpty else { return [] }
 
         var normalizedScalars: [UnicodeScalar] = []
@@ -98,7 +117,7 @@ extension String {
             // can contain several scalars (combining marks, flags or ZWJ emoji),
             // and a scalar can occupy two UTF16 units. Preserve every source unit.
             for unitOffset in 0..<len { indexMap.append(utf16Offset + unitOffset) }
-            normalizedScalars.append(scalar)
+            normalizedScalars.append(scalar.hebrewBaseLetter)
             utf16Offset += len
         }
 
@@ -110,7 +129,7 @@ extension String {
             var normKeyScalars: [UnicodeScalar] = []
             for scalar in keyword.unicodeScalars {
                 if !scalar.isHebrewNikudOrTaamim {
-                    normKeyScalars.append(scalar)
+                    normKeyScalars.append(scalar.hebrewBaseLetter)
                 }
             }
             let normKey = String(String.UnicodeScalarView(normKeyScalars))
@@ -124,7 +143,8 @@ extension String {
                 guard normalizedRange.location != NSNotFound else { break }
                 let endOffset = NSMaxRange(normalizedRange)
 
-                if normalizedRange.location < indexMap.count, endOffset <= indexMap.count {
+                if normalizedRange.location < indexMap.count, endOffset <= indexMap.count,
+                   !wholeWords || normText.isWholeWord(normalizedRange) {
                     let startUtf16 = indexMap[normalizedRange.location]
                     let endUtf16 = endOffset < indexMap.count ? indexMap[endOffset] : self.utf16.count
                     let range = NSRange(location: startUtf16, length: max(0, endUtf16 - startUtf16))
@@ -141,7 +161,29 @@ extension String {
     }
 }
 
+private extension NSString {
+    func isWholeWord(_ range: NSRange) -> Bool {
+        func isLetter(at index: Int) -> Bool {
+            guard index >= 0, index < length, let scalar = UnicodeScalar(character(at: index)) else { return false }
+            return CharacterSet.alphanumerics.contains(scalar)
+        }
+        return !isLetter(at: range.location - 1) && !isLetter(at: NSMaxRange(range))
+    }
+}
+
 extension UnicodeScalar {
+    /// ך ם ן ף ץ as כ מ נ פ צ, each still one letter.
+    var hebrewBaseLetter: UnicodeScalar {
+        switch self {
+        case "ך": "כ"
+        case "ם": "מ"
+        case "ן": "נ"
+        case "ף": "פ"
+        case "ץ": "צ"
+        default: self
+        }
+    }
+
     var isHebrewNikudOrTaamim: Bool {
         return ((value >= 0x0591 && value <= 0x05AF) || (value >= 0x05B0 && value <= 0x05C7))
             && value != 0x05BE && value != 0x05C0 && value != 0x05C3 && value != 0x05C6

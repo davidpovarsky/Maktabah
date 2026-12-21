@@ -27,7 +27,7 @@ actor OtzariaDatabaseBootstrapService {
         progress(.init(
             stage: .connecting,
             fraction: 0.01,
-            detail: String(localized: "bootstrap.status.connecting")
+            detail: String(format: String(localized: "bootstrap.status.connecting"), MaayanotName.otzaria.text)
         ))
         let pinnedReleaseID = try OtzariaLibraryReleaseClient.releaseLookup(
             environment: ProcessInfo.processInfo.environment
@@ -56,11 +56,10 @@ actor OtzariaDatabaseBootstrapService {
             release = try await releaseClient.fetchLatestRelease()
         } catch {
             try Task.checkCancellation()
-            guard pinnedReleaseID == nil,
-                  OtzariaDataProfileRegistry.activeProfileID == OtzariaDataProfileRegistry.productionID,
+            guard OtzariaDataProfileRegistry.activeProfileID == OtzariaDataProfileRegistry.productionID,
                   let cached = try OtzariaDatabaseDownloader.resumableProductionRelease(
                       workspaceURL: storage.downloadsRoot
-                  ) else {
+                  ), pinnedReleaseID == nil || cached.id == pinnedReleaseID else {
                 throw error
             }
             print(
@@ -123,7 +122,7 @@ actor OtzariaDatabaseBootstrapService {
             progress(.init(
                 stage: .verifyingDownload,
                 fraction: 0.70,
-                detail: String(localized: "bootstrap.status.verifyingDownload")
+                detail: String(format: String(localized: "bootstrap.status.verifyingDownload"), MaayanotName.otzaria.text)
             ))
             let verificationStarted = Date()
             actualSHA256 = try await runPreparationStep {
@@ -159,21 +158,22 @@ actor OtzariaDatabaseBootstrapService {
                             format: String(localized: "bootstrap.status.extracting"),
                             locale: .current,
                             Self.format(consumed),
-                            Self.format(total)
+                            Self.format(total),
+                            MaayanotName.otzaria.text
                         )
                     ))
                 } validationStarted: {
                     progress(.init(
                         stage: .validatingDatabase,
                         fraction: 0.93,
-                        detail: String(localized: "bootstrap.status.verifyingDatabase")
+                        detail: String(format: String(localized: "bootstrap.status.verifyingDatabase"), MaayanotName.otzaria.text)
                     ))
                 }
             }
             progress(.init(
                 stage: .validatingDatabase,
                 fraction: 0.94,
-                detail: String(localized: "bootstrap.status.databaseVerified")
+                detail: String(format: String(localized: "bootstrap.status.databaseVerified"), MaayanotName.otzaria.text)
             ))
             print(
                 "[OtzariaBootstrap] extraction and SQLite validation completed " +
@@ -203,7 +203,7 @@ actor OtzariaDatabaseBootstrapService {
         progress(.init(
             stage: .installing,
             fraction: 0.97,
-            detail: String(localized: "bootstrap.status.installingLibrary")
+            detail: String(format: String(localized: "bootstrap.status.installingLibrary"), MaayanotName.otzaria.text)
         ))
         let finalURL = try await Task.detached(priority: .utility) { [installer] in
             try installer.promote(prepared, storage: storage)
@@ -211,7 +211,7 @@ actor OtzariaDatabaseBootstrapService {
         progress(.init(
             stage: .ready,
             fraction: 1,
-            detail: String(localized: "bootstrap.status.ready")
+            detail: String(format: String(localized: "bootstrap.status.ready"), MaayanotName.otzaria.text)
         ))
         print("[OtzariaBootstrap] managed database promoted path=\(finalURL.path)")
         return finalURL

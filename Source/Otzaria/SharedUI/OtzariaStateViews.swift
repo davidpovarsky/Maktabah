@@ -35,7 +35,7 @@ struct OtzariaDatabaseRequiredView: View {
         ContentUnavailableView {
             Label("בחר seforim.db", systemImage: "externaldrive")
         } description: {
-            Text("בחר את קובץ מסד הנתונים של אוצריא כדי לטעון את הספרייה.")
+            Text("בחר את קובץ מסד הנתונים של \(MaayanotName.otzaria.hebrew) כדי לטעון את הספרייה.")
         } actions: {
             Button("בחר DB", systemImage: "folder", action: chooseDatabase)
                 .buttonStyle(.borderedProminent)
