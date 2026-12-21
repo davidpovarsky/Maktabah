@@ -476,7 +476,7 @@ extension BackendComposition {
         }
         // Only a committed generation may replace a previously loaded catalog.
         let generation = coordinator.generation
-        let manager = LibraryDataManager.shared
+        let manager = LibraryCatalogStore.shared
         await manager.loadData()
         guard coordinator.activeBackendID == .sefariaEmbedded, coordinator.generation == generation,
               manager.loadedBackendID == .sefariaEmbedded, manager.loadedBackendGeneration == generation else { return }
