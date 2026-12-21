@@ -47,6 +47,8 @@ class ListContentView: UIView, UIContentView {
     private let checkboxButton = UIButton(type: .system)
     let chevronIcon = UIImageView()
     private var trailingConstraint: NSLayoutConstraint?
+    private let mainStack = UIStackView()
+    private var leadingStack = UIStackView()
 
     /// Callback ketika checkbox diklik.
     var onCheckboxTap: CheckboxTapHandler?
@@ -65,14 +67,14 @@ class ListContentView: UIView, UIContentView {
     }
 
     private func setupViews() {
-        let leadingStack = UIStackView(arrangedSubviews: [checkboxButton, leadingIcon])
+        leadingStack = UIStackView(arrangedSubviews: [checkboxButton, leadingIcon])
         leadingStack.axis = .horizontal
         leadingStack.alignment = .center
         leadingStack.spacing = ListLayoutMetrics.imageGap
         leadingStack.translatesAutoresizingMaskIntoConstraints = false
         leadingStack.semanticContentAttribute = .unspecified
 
-        let mainStack = UIStackView(arrangedSubviews: [label, leadingStack, chevronIcon])
+        [label, leadingStack, chevronIcon].forEach(mainStack.addArrangedSubview)
         mainStack.axis = .horizontal
         mainStack.alignment = .center
         mainStack.spacing = ListLayoutMetrics.imageGap
@@ -132,6 +134,12 @@ class ListContentView: UIView, UIContentView {
                 isRoot: config.root,
                 indentationLevel: config.indentationLevel
             )
+
+            let order = config.startsWithAccessory
+                ? [chevronIcon, leadingStack, label] : [label, leadingStack, chevronIcon]
+            if mainStack.arrangedSubviews != order {
+                order.forEach(mainStack.addArrangedSubview)
+            }
 
             chevronIcon.isHidden = !config.root
             label.text = config.text
@@ -219,6 +227,8 @@ struct ListContentConfiguration: UIContentConfiguration, Equatable {
     var isExpanded: Bool = false
     let root: Bool
     var indentationLevel: Int = 0
+    /// The original's order from the reading side: arrow, icon, name.
+    var startsWithAccessory: Bool = false
 
     func makeContentView() -> UIView & UIContentView {
         ListContentView(self)

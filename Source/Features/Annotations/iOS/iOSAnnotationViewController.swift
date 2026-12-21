@@ -36,6 +36,7 @@ class iOSAnnotationViewController: UIViewController {
 
     private var currentNodes: [SwiftUIAnnotationNode] = []
     private var currentGroupingMode: AnnotationGroupingMode = .book
+    private var showsFilterHeader = false
 
     private let sectionInsets: NSDirectionalEdgeInsets = .init(
         top: 5, leading: ListLayoutMetrics.defaultPadding, bottom: 5, trailing: ListLayoutMetrics.defaultPadding
@@ -391,7 +392,7 @@ class iOSAnnotationViewController: UIViewController {
         collectionView.backgroundColor = SettingsViewModel.shared.useDefaultTheme
             ? .systemGroupedBackground : .appBackground
         collectionView.contentInsetAdjustmentBehavior = .automatic
-        collectionView.semanticContentAttribute = .forceLeftToRight
+        collectionView.semanticContentAttribute = .unspecified
         collectionView.delegate = self
 
         let refreshControl = UIRefreshControl()
@@ -414,7 +415,7 @@ class iOSAnnotationViewController: UIViewController {
         header.pinToVisibleBounds = false
 
         let layoutConfig = UICollectionViewCompositionalLayoutConfiguration()
-        layoutConfig.boundarySupplementaryItems = [header]
+        layoutConfig.boundarySupplementaryItems = showsFilterHeader ? [header] : []
 
         return UICollectionViewCompositionalLayout(sectionProvider: { [weak self] _, environment in
             guard let self else {
@@ -425,6 +426,13 @@ class iOSAnnotationViewController: UIViewController {
             section.contentInsets.bottom = sectionInsets.bottom
             return section
         }, configuration: layoutConfig)
+    }
+
+    /// An empty filter row must not leave a gap under the title.
+    func setFilterHeaderVisible(_ visible: Bool) {
+        guard visible != showsFilterHeader, isViewLoaded, collectionView != nil else { return }
+        showsFilterHeader = visible
+        collectionView.setCollectionViewLayout(createCompositionalLayout(), animated: false)
     }
 
     private func createListLayoutConfiguration() -> UICollectionLayoutListConfiguration {
@@ -497,7 +505,8 @@ class iOSAnnotationViewController: UIViewController {
                 leadingAccessory: .icon(iconName),
                 isExpanded: isExpanded,
                 root: true,
-                indentationLevel: 0
+                indentationLevel: 0,
+                startsWithAccessory: true
             )
             cell.contentConfiguration = config
             cell.accessories = []
@@ -663,9 +672,7 @@ class iOSAnnotationViewController: UIViewController {
     }
 
     private func trailingOffset(for item: AnnotationItem) -> CGFloat {
-        item.isGroup
-            ? ListLayoutMetrics.separatorTrailingOffset(isRoot: true, indentationLevel: 0)
-            : ListLayoutMetrics.defaultPadding * 2
+        ListLayoutMetrics.defaultPadding
     }
 
     @objc private func handleRefresh() {

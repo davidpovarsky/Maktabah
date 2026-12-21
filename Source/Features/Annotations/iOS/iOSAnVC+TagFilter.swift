@@ -30,6 +30,8 @@ extension iOSAnnotationViewController {
     }
 
     func updateTagFilterHeader() {
+        guard isViewLoaded, let viewModel else { return }
+        setFilterHeaderVisible(!viewModel.availableTags.isEmpty)
         guard let header = collectionView.visibleSupplementaryViews(
             ofKind: UICollectionView.elementKindSectionHeader
         ).first as? iOSTagFilterHeaderView else {

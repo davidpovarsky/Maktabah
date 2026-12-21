@@ -40,7 +40,7 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
     }
 
     private func setupViews() {
-        semanticContentAttribute = .forceRightToLeft
+        let isRTL = effectiveUserInterfaceLayoutDirection == .rightToLeft
 
         containerStack.axis = .horizontal
         containerStack.spacing = 8
@@ -67,14 +67,14 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         chipsScrollView.showsVerticalScrollIndicator = false
         chipsScrollView.alwaysBounceHorizontal = false
         chipsScrollView.translatesAutoresizingMaskIntoConstraints = false
-        chipsScrollView.transform = CGAffineTransform(scaleX: -1, y: 1)
+        // A mirrored scroll view starts at the first chip in a right-to-left app.
+        if isRTL { chipsScrollView.transform = CGAffineTransform(scaleX: -1, y: 1) }
 
         chipsStackView.axis = .horizontal
         chipsStackView.spacing = 6
         chipsStackView.alignment = .center
         chipsStackView.translatesAutoresizingMaskIntoConstraints = false
-        chipsStackView.semanticContentAttribute = .forceRightToLeft
-        chipsStackView.transform = CGAffineTransform(scaleX: -1, y: 1)
+        if isRTL { chipsStackView.transform = CGAffineTransform(scaleX: -1, y: 1) }
 
         chipsScrollView.addSubview(chipsStackView)
         NSLayoutConstraint.activate([

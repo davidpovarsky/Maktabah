@@ -39,13 +39,12 @@ class AnnotationContentView: UIView, UIContentView {
         bottomStack.axis = .horizontal
         bottomStack.alignment = .center
         bottomStack.spacing = 6
-        bottomStack.semanticContentAttribute = .forceLeftToRight
         bottomStack.addArrangedSubview(pageLabel)
+        bottomStack.addArrangedSubview(secondaryLabel)
 
         let spacer = UIView()
         spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
         bottomStack.addArrangedSubview(spacer)
-        bottomStack.addArrangedSubview(secondaryLabel)
 
         mainStack.axis = .vertical
         mainStack.spacing = 8
@@ -65,7 +64,7 @@ class AnnotationContentView: UIView, UIContentView {
         NSLayoutConstraint.activate([
             topC, bottomC, heightC,
             mainStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -32),
+            mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
         ])
     }
 
