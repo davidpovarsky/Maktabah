@@ -85,6 +85,10 @@ actor SefariaOfflineNavigationStore: LibraryNavigationProviding, LibraryWorkMeta
         for count in stride(from: components.count, through: 1, by: -1) {
             let candidate = components.prefix(count).joined(separator: " ")
             if await offline.contains(workKey: candidate) { return candidate }
+            if candidate.hasSuffix(",") {
+                let title = String(candidate.dropLast())
+                if await offline.contains(workKey: title) { return title }
+            }
         }
         throw LibraryBackendError.unavailableOffline
     }

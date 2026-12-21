@@ -364,11 +364,14 @@ final class BackendCoordinator {
     /// Both boundaries invalidate asynchronous readers of the previous resource.
     func withExclusiveResourceUpdate<Result>(
         for backend: BackendID,
+        prepare: @MainActor () throws -> Void = {},
         operation: @MainActor () async throws -> Result
     ) async throws -> Result {
         guard backend == activeBackendID, !isTransitioning else {
             throw BackendTransitionError.transitionSuperseded
         }
+        // A failed atomic publication must leave the current generation usable.
+        try prepare()
         activeTransitionToken &+= 1
         let token = activeTransitionToken
         transitionPhase = .preparing(from: backend, to: backend, token: token)
@@ -922,3 +925,13 @@ final class BackendCoordinator {
 #if canImport(Combine)
 extension BackendCoordinator: ObservableObject {}
 #endif
+
+extension BackendCoordinator {
+    func editionLocator(from entry: TextLocator, reference: String) async throws -> TextLocator {
+        guard entry.backend == activeBackendID else { throw LibraryBackendError.staleRequest }
+        guard let provider = registrations[entry.backend]?.text as? any LibraryEditionLocatorProviding else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        return try await perform { try await provider.editionLocator(from: entry, reference: reference) }
+    }
+}

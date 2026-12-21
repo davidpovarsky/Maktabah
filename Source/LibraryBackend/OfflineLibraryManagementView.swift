@@ -1,5 +1,6 @@
 #if canImport(SwiftUI)
 import SwiftUI
+import UniformTypeIdentifiers
 
 @MainActor
 final class OfflineLibraryManagementViewModel: ObservableObject {
@@ -81,6 +82,36 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
         }
     }
 
+    #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+    func importEditions(_ result: Result<URL, Error>) {
+        guard !isWorking else { return }
+        guard case let .success(folder) = result else {
+            if case let .failure(error) = result, (error as? CocoaError)?.code != .userCancelled {
+                errorMessage = error.localizedDescription
+            }
+            return
+        }
+        guard folder.startAccessingSecurityScopedResource() else {
+            errorMessage = CocoaError(.fileReadNoPermission).localizedDescription
+            return
+        }
+        work?.cancel()
+        progress = nil
+        isWorking = true
+        work = Task {
+            defer {
+                folder.stopAccessingSecurityScopedResource()
+                isWorking = false
+            }
+            do {
+                try await BackendComposition.importEditions(from: folder)
+                await LibraryOfflineAvailabilityController.shared.refresh()
+            } catch is CancellationError {
+            } catch { errorMessage = error.localizedDescription }
+        }
+    }
+    #endif
+
     func cancel() {
         work?.cancel()
         Task { await BackendCoordinator.shared.offlineProvider()?.cancelInstall() }
@@ -90,6 +121,10 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
 
 struct OfflineLibraryManagementView: View {
     @StateObject private var model = OfflineLibraryManagementViewModel()
+
+    #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+    @State private var choosingEdition = false
+    #endif
 
     var body: some View {
         List {
@@ -130,10 +165,27 @@ struct OfflineLibraryManagementView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking) }
             ToolbarItem(placement: .secondaryAction) {
-                Button("Check for Updates") { model.checkForUpdates() }
+                Button("Check for Updates") { model.checkForUpdates() }.disabled(model.isWorking)
             }
+            #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+            if BackendComposition.canImportEditions {
+                ToolbarItem(placement: .secondaryAction) {
+                    Button(LibraryPresentationPolicy.prefersHebrew() ? "ייבוא ספרייה פרטית" : "Import Private Library") {
+                        choosingEdition = true
+                    }.disabled(model.isWorking)
+                }
+            }
+            #endif
         }
-        .task { model.load() }
+        #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+        .fileImporter(isPresented: $choosingEdition, allowedContentTypes: [.folder]) { result in
+            model.importEditions(result)
+        }
+        #endif
+        .task {
+            if !model.isWorking { model.load() }
+        }
+
         .alert("Offline Library", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK") { model.errorMessage = nil }
         } message: { Text(model.errorMessage ?? "") }

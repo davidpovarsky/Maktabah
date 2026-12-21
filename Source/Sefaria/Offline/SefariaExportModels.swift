@@ -235,7 +235,38 @@ struct SefariaOfflineMetadataDTO: Codable, Sendable {
     }
 }
 
+/// Approved publisher compDate intervals, keyed by the stable work ID across
+/// editions. Never infer these from a title, publication date or edition date.
+struct SefariaCompositionDate: Sendable {
+    let publisherTitle: String
+    let years: ClosedRange<Int>
+    let schemaSHA256: String
+
+    // batch10-schema-pilot/evidence.jsonl and its publisher_schema snapshots.
+    static let evidenceSHA256 = "2dd49fa35d64ba71386c5a858aa70a89c5acedd73d96de5614a3cf4b2c3a65d5"
+    private static let approved: [String: Self] = [
+        "sefaria:midrash-aggadah": .init(publisherTitle: "Midrash Aggadah", years: 1020...1220,
+            schemaSHA256: "e1ed03d1dc228c96c510be2d430378eb6ab1d7134724620dc07649d6303115f9"),
+        "sefaria:maadaney-yom-tov-on-menachot": .init(publisherTitle: "Maadaney Yom Tov on Menachot", years: 1590...1650,
+            schemaSHA256: "d9cccf1968d08673f1fbd15ce9f8cf62c7d926c25c9995a80b1fd54adb451085"),
+        "sefaria:otzar-midrashim": .init(publisherTitle: "Otzar Midrashim", years: 1915...1915,
+            schemaSHA256: "b62d572e990ffb99358e389f28f345b5b71e83d7dccad985f9fc3f0eaaf50b77")
+    ]
+
+    // A legacy ZIP has no signed edition manifest. Require both identities.
+    static func lookup(index: SefariaOfflineIndexDTO) -> Self? {
+        guard let value = lookup(workID: index.workID),
+              value.publisherTitle.utf8.elementsEqual(index.title.utf8) else { return nil }
+        return value
+    }
+
+    static func lookup(workID: String?) -> Self? {
+        workID.flatMap { approved[$0] }
+    }
+}
+
 struct SefariaOfflineIndexDTO: Codable, Sendable {
+    let workID: String?
     let title: String
     let heTitle: String?
     let categories: [String]?
@@ -245,15 +276,18 @@ struct SefariaOfflineIndexDTO: Codable, Sendable {
     let schema: SefariaJSONValue
     let alternateStructures: [String: SefariaJSONValue]?
     let versions: [SefariaVersion]
+    let sectionLinks: [SefariaLink]
 
     private enum CodingKeys: String, CodingKey {
-        case title, heTitle, categories, heCategories, enDesc, heDesc, schema, versions
+        case workID = "work_id"
+        case title, heTitle, categories, heCategories, enDesc, heDesc, schema, versions, sectionLinks
         case alternateStructures = "alt_structs"
         case exportAlternateStructures = "alts"
     }
 
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        workID = try? values.decode(String.self, forKey: .workID)
         title = try values.decode(String.self, forKey: .title)
         heTitle = try values.decodeIfPresent(String.self, forKey: .heTitle)
         categories = try values.decodeIfPresent([String].self, forKey: .categories)
@@ -269,10 +303,12 @@ struct SefariaOfflineIndexDTO: Codable, Sendable {
             forKey: .exportAlternateStructures
         )
         versions = try values.decodeIfPresent([SefariaVersion].self, forKey: .versions) ?? []
+        sectionLinks = try values.decodeIfPresent([SefariaLink].self, forKey: .sectionLinks) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
         var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encodeIfPresent(workID, forKey: .workID)
         try values.encode(title, forKey: .title)
         try values.encodeIfPresent(heTitle, forKey: .heTitle)
         try values.encodeIfPresent(categories, forKey: .categories)
@@ -282,6 +318,7 @@ struct SefariaOfflineIndexDTO: Codable, Sendable {
         try values.encode(schema, forKey: .schema)
         try values.encodeIfPresent(alternateStructures, forKey: .alternateStructures)
         try values.encode(versions, forKey: .versions)
+        if !sectionLinks.isEmpty { try values.encode(sectionLinks, forKey: .sectionLinks) }
     }
 }
 
@@ -290,7 +327,7 @@ enum SefariaOfflineMetadataResolver {
         for requestedRef: String,
         in values: [SefariaOfflineMetadataDTO]
     ) -> SefariaOfflineMetadataDTO? {
-        let candidates = SefariaRef.sectionAncestors(of: requestedRef)
+        let candidates = SefariaRef.sectionAncestors(of: requestedRef, includeNamedSection: true)
         let ranks = Dictionary(uniqueKeysWithValues: candidates.enumerated().map { ($0.element, $0.offset) })
         return values.compactMap { metadata -> (Int, Int, SefariaOfflineMetadataDTO)? in
             let sectionRef = SefariaRef.canonicalInput(metadata.sectionRef)
@@ -315,27 +352,30 @@ enum SefariaOfflineRelationshipMapper {
     ) -> [LibraryRelatedSource] {
         let requested = SefariaRef.canonicalInput(requestedRef)
         let rows: [SefariaLink]
-        if let offset = SefariaRef.segmentOffset(in: requested, relativeTo: sectionRef),
-           linksBySegment.indices.contains(offset - 1) {
-            rows = linksBySegment[offset - 1]
-        } else {
+        let section = SefariaRef.canonicalInput(sectionRef)
+        if requested == section {
             rows = linksBySegment.flatMap { $0 }
-        }
-
-        var seen = Set<String>()
-        return rows.compactMap { link in
-            if requested != SefariaRef.canonicalInput(sectionRef) {
-                let anchors: [String]
-                if let expanded = link.anchorRefExpanded, !expanded.isEmpty {
-                    anchors = expanded
-                } else {
-                    anchors = [link.anchorRef].compactMap { $0 }
-                }
-                if !anchors.isEmpty,
-                   !anchors.contains(where: { SefariaRef.anchorReference($0, contains: requested) }) {
-                    return nil
+        } else {
+            guard requested.hasPrefix(SefariaRef.segmentPrefix(section)) else { return [] }
+            let parts = requested.dropFirst(section.count + 1).split(separator: "-", omittingEmptySubsequences: false)
+            guard (1...2).contains(parts.count), let first = Int(parts[0]), first > 0,
+                  let last = Int(parts.last!), last >= first, first <= linksBySegment.count else { return [] }
+            rows = (first...min(last, linksBySegment.count)).flatMap { ordinal in
+                let segment = SefariaRef.segmentRef(sectionRef: section, offset: ordinal)
+                return linksBySegment[ordinal - 1].filter { link in
+                    let anchors = link.anchorRefExpanded?.isEmpty == false
+                        ? link.anchorRefExpanded ?? [] : [link.anchorRef].compactMap { $0 }
+                    return anchors.isEmpty || anchors.contains { SefariaRef.anchorReference($0, contains: segment) }
                 }
             }
+        }
+
+        return sources(rows: rows, knownTitles: knownTitles)
+    }
+
+    static func sources(rows: [SefariaLink], knownTitles: Set<String>) -> [LibraryRelatedSource] {
+        var seen = Set<String>()
+        return rows.compactMap { link in
             guard let reference = link.sourceRef ?? link.ref else { return nil }
             let workKey = SefariaRef.workKey(from: reference, knownTitles: Array(knownTitles))
                 ?? SefariaRef.inferredWorkKey(from: reference)
@@ -370,8 +410,12 @@ enum SefariaOfflineNavigationBuilder {
     ) -> [LibraryTOCNode] {
         var seen = Set<String>()
         return ordered(metadata).compactMap { entry -> LibraryTOCNode? in
-            let ref = entry.sectionRef.isEmpty ? entry.ref : entry.sectionRef
-            guard ref != workKey else { return nil }
+            var ref = entry.sectionRef.isEmpty ? entry.ref : entry.sectionRef
+            if ref == workKey {
+                // A single-section work needs a bounded destination for the reader.
+                guard metadata.count == 1 else { return nil }
+                ref = SefariaRef.segmentRef(sectionRef: ref, offset: 1)
+            }
             let locator = TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(ref))
             guard seen.insert(locator.persistenceKey).inserted else { return nil }
             return LibraryTOCNode(

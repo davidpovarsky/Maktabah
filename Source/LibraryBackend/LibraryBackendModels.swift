@@ -79,11 +79,26 @@ struct TextLocator: Codable, Hashable, Sendable {
     let workKey: String
     let position: TextPosition
 
+    // Carried through SearchResultItem.backendLocator and the existing content-ID
+    // registry. This is a selection to revalidate, never a grant to read a ZIP.
+    struct ArchiveSelection: Codable, Hashable, Sendable {
+        let source: LibrarySearchHit.ArchiveSource
+        let versionTitle, language: String
+    }
+    var archiveSelection: ArchiveSelection? = nil
+
     var persistenceKey: String {
         let positionKey: String
         switch position {
         case .legacyLine(let value): positionKey = "line:\(value)"
         case .canonicalRef(let value): positionKey = "ref:\(value)"
+        }
+        if let selection = archiveSelection {
+            let source = selection.source
+            let fields = [backend.rawValue, workKey, positionKey, source.catalogSHA256, source.editionID,
+                          source.segmentsSHA256, source.revision, source.title, String(source.ordinal),
+                          selection.versionTitle, selection.language]
+            return "archive-v1:" + fields.map { Data($0.utf8).base64EncodedString() }.joined(separator: ".")
         }
         return "\(backend.rawValue)|\(workKey)|\(positionKey)"
     }
@@ -136,7 +151,7 @@ enum LibraryReadingUnitPolicy {
     static func preferringRecent(_ locator: TextLocator, recentLocator: TextLocator?) -> TextLocator {
         guard isWorkRoot(locator), let recentLocator,
               recentLocator.backend == locator.backend,
-              recentLocator.workKey == locator.workKey,
+              recentLocator.workKey.utf8.elementsEqual(locator.workKey.utf8),
               !isWorkRoot(recentLocator) else { return locator }
         return recentLocator
     }
@@ -252,7 +267,8 @@ struct ReaderTOCStructureSelection: Codable, Equatable, Sendable {
     let structureID: String
 
     func normalized(for locator: TextLocator?) -> Self? {
-        guard let locator, locator.backend == backend, locator.workKey == workKey else { return nil }
+        guard let locator, locator.backend == backend,
+              locator.workKey.utf8.elementsEqual(workKey.utf8) else { return nil }
         return self
     }
 }
@@ -784,9 +800,20 @@ struct LibrarySearchOptions: Codable, Hashable, Sendable {
     var wordDistance: Int = 10
     var sortOrder: LibrarySearchSortOrder = .relevance
     var reverseSort = false
+    var ignoreHebrewNikud: Bool? = nil
 }
 
 struct LibrarySearchHit: Codable, Hashable, Identifiable, Sendable {
+    struct ArchiveSource: Codable, Hashable, Sendable {
+        let catalogSHA256, editionID, segmentsSHA256, revision, title: String
+        let ordinal: Int64
+    }
+    // Absence means a different provider. A ZIP may have no approved date.
+    struct ZIPComposition: Codable, Hashable, Sendable {
+        let years: ClosedRange<Int>?
+    }
+    var zipComposition: ZIPComposition? = nil
+    var archiveSource: ArchiveSource? = nil
     let locator: TextLocator
     let displayRef: String
     let heRef: String?
@@ -795,7 +822,11 @@ struct LibrarySearchHit: Codable, Hashable, Identifiable, Sendable {
     var versionTitle: String? = nil
     var language: String? = nil
     var id: String {
-        "\(locator.persistenceKey)|\(versionTitle ?? "")|\(language ?? "")"
+        if let source = archiveSource, case .canonicalRef(let ref) = locator.position {
+            return "archive:" + [source.catalogSHA256, locator.workKey, source.editionID, source.segmentsSHA256, ref]
+                .map { Data($0.utf8).base64EncodedString() }.joined(separator: ".")
+        }
+        return "\(locator.persistenceKey)|\(versionTitle ?? "")|\(language ?? "")"
     }
 }
 

@@ -1,0 +1,4 @@
+module MaktabahVectorNative {
+    header "MaktabahVector.h"
+    export *
+}

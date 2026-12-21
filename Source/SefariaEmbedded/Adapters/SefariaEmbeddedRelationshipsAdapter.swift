@@ -4,7 +4,10 @@ import OtzariaActionCore
 
 final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, Sendable {
     static let shared = SefariaEmbeddedRelationshipsAdapter()
-    private init() {}
+    private let network = SefariaNetworkState()
+    private init() {
+        Task { [network] in await network.start() }
+    }
 
     func links(for locator: TextLocator) async throws -> [LibraryRelatedSource] {
         let (body, keys) = try await related(locator)
@@ -12,6 +15,41 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
     }
 
     func topics(for locator: TextLocator) async throws -> [LibraryRelatedTopic] {
+        #if targetEnvironment(simulator) && !MAKTABAH_EXTENSION
+        let env = ProcessInfo.processInfo.environment
+        if let pin = env["MAKTABAH_INTERNAL_TOPIC_SHA256"] {
+            guard let catalog = env["MAKTABAH_INTERNAL_CATALOG_SHA256"], catalog.count == 64,
+                  locator.backend == .sefariaEmbedded, !locator.workKey.isEmpty,
+                  case .canonicalRef(let ref) = locator.position, !ref.contains("\0"),
+                  ref.hasPrefix(locator.workKey + " ") || ref.hasPrefix(locator.workKey + ", "),
+                  let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+                throw LibraryBackendError.invalidLocator
+            }
+            let bridge = SefariaJSRPCBridge.shared
+            try await SefariaRuntimeManager.shared.ensureReady()
+            let epoch = await bridge.sessionEpoch
+            try await requireStableJSResources(epoch: epoch)
+            let source = try Self.decodeResponse(await bridge.call(method: "text.source",
+                paramsJson: String(decoding: try JSONEncoder().encode(["ref": ref, "catalogSHA256": catalog]), as: UTF8.self),
+                generation: epoch))
+            guard source.object?["catalogSHA256"]?.string == catalog,
+                  source.object?["title"]?.string == locator.workKey,
+                  source.object?["editionId"]?.string?.isEmpty == false else {
+                throw LibraryBackendError.capabilityUnavailable
+            }
+            let section = try await SefariaEmbeddedTextAdapter.shared.section(at: locator)
+            guard section.origin == .offline, section.segments.contains(where: {
+                $0.locator == locator && !$0.primaryText.isEmpty
+            }) else { throw LibraryBackendError.capabilityUnavailable }
+            let file = documents.resolvingSymlinksInPath().appendingPathComponent("MaktabahInternal/resources.sqlite")
+            let result = try await Task.detached(priority: .userInitiated) {
+                try EmbeddedTopicSample.lookup(file, pin: pin, reference: ref)
+            }.value
+            try await requireStableJSResources(epoch: epoch)
+            try Task.checkCancellation()
+            return result
+        }
+        #endif
         let (body, _) = try await related(locator)
         return try Self.decodeTopics(body)
     }
@@ -31,7 +69,8 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
         let epoch = await bridge.sessionEpoch
         guard await bridge.resourcesAreStable else { throw LibraryBackendError.staleRequest }
         try await requireStableJSResources(epoch: epoch)
-        let params = String(decoding: try JSONEncoder().encode(["ref": ActionJSON.string(ref), "online": .bool(true)]), as: UTF8.self)
+        let offline = await network.isOffline()
+        let params = String(decoding: try JSONEncoder().encode(["ref": ActionJSON.string(ref), "online": .bool(!offline)]), as: UTF8.self)
         let response = try await bridge.call(method: "relationships.links", paramsJson: params, generation: epoch)
         let body = try Self.decodeResponse(response)
         // Fetch the actual current catalog in the same resource epoch. The
@@ -147,3 +186,89 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
         return text
     }
 }
+
+#if targetEnvironment(simulator) && !MAKTABAH_EXTENSION
+import SQLite3
+import CryptoKit
+
+// Only the simulator fixture may open this independently pinned, private sample.
+enum EmbeddedTopicSample {
+    struct Address: Decodable {
+        let format: Int
+        let work: String
+        let nodes: [String]
+        let numbers: [String]
+    }
+
+    static func lookup(_ url: URL, pin: String, reference: String) throws -> [LibraryRelatedTopic] {
+        let error = LibraryBackendError.capabilityUnavailable
+        let info = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        guard url.standardizedFileURL.path == url.resolvingSymlinksInPath().path,
+              info.isRegularFile == true, let size = info.fileSize, size > 0, size <= 100_000_000,
+              pin.count == 64, let space = reference.lastIndex(of: " ") else { throw error }
+        let prefix = String(reference[...space])
+        let numbers = reference[reference.index(after: space)...].components(separatedBy: ":")
+        guard !prefix.isEmpty, let last = numbers.last, let point = Int(last), point > 0,
+              String(point) == last else { throw error }
+        let data = try Data(contentsOf: url)
+        guard data.count == size, SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == pin else {
+            throw error
+        }
+
+        // Query exactly the authenticated bytes, never an adjacent journal or a replacement inode.
+        let fm = FileManager.default
+        let directory = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fm.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? fm.removeItem(at: directory) }
+        let copy = directory.appendingPathComponent("topics.sqlite")
+        try data.write(to: copy, options: .withoutOverwriting)
+        var db: OpaquePointer?
+        defer { sqlite3_close(db) }
+        guard sqlite3_open_v2(copy.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { throw error }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        let sql = """
+            SELECT DISTINCT c.ref, c.start, c.end, r.id, r.titles
+            FROM citation c JOIN resource r ON r.id=c.resource_id
+            WHERE r.kind='topic' AND r.id LIKE 'topic:%'
+            AND (c.ref=?1 OR (instr(c.ref,?2)=1 AND instr(c.ref,'-')>0))
+            AND (SELECT value FROM meta WHERE key='format')='canonical-1'
+            AND (SELECT value FROM meta WHERE key='scope')='internal-review-only'
+            ORDER BY r.id, c.ref
+            """
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK,
+              sqlite3_bind_text(stmt, 1, reference, -1, unsafeBitCast(-1, to: sqlite3_destructor_type.self)) == SQLITE_OK,
+              sqlite3_bind_text(stmt, 2, prefix, -1, unsafeBitCast(-1, to: sqlite3_destructor_type.self)) == SQLITE_OK else { throw error }
+        func field(_ index: Int32) throws -> String {
+            guard let value = sqlite3_column_text(stmt, index) else { throw error }
+            return String(cString: value)
+        }
+        var result = [LibraryRelatedTopic]()
+        var seen = Set<String>()
+        let decoder = JSONDecoder()
+        while true {
+            let status = sqlite3_step(stmt)
+            if status == SQLITE_DONE { break }
+            guard status == SQLITE_ROW else { throw error }
+            let source = try field(0)
+            let a = try decoder.decode(Address.self, from: Data(field(1).utf8))
+            let b = try decoder.decode(Address.self, from: Data(field(2).utf8))
+            guard a.format == 1, b.format == 1, a.work == b.work, a.nodes == b.nodes,
+                  a.numbers.dropLast() == numbers.dropLast(), b.numbers.dropLast() == numbers.dropLast(),
+                  let lo = Int(a.numbers.last ?? ""), let hi = Int(b.numbers.last ?? ""),
+                  lo <= point, point <= hi else { continue }
+            // Exact addresses and explicit ranges wholly inside this named section.
+            let base = prefix + a.numbers.joined(separator: ":")
+            guard (source == reference && lo == hi) ||
+                  source == base + "-" + String(hi) || source == base + "-" + b.numbers.joined(separator: ":") else { continue }
+            let slug = String(try field(3).dropFirst(6))
+            let titles = try decoder.decode([String:String].self, from: Data(field(4).utf8))
+            if !slug.isEmpty, seen.insert(slug).inserted, titles["he"] != nil || titles["en"] != nil {
+                result.append(.init(slug: slug, titleHe: titles["he"], titleEn: titles["en"]))
+            }
+        }
+        guard !result.isEmpty else { throw error }
+        return result
+    }
+}
+#endif
