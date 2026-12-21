@@ -14868,7 +14868,7 @@
 			repositoryURL = "https://github.com/facebook/zstd.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.5.7;
+				version = 1.6.0;
 			};
 		};
 		4B7C91302F834CF700454BE1 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
@@ -14892,7 +14892,7 @@
 			repositoryURL = "https://github.com/facebook/zstd.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.5.7;
+				version = 1.6.0;
 			};
 		};
 		4A9FE1115BECC35F51ABA805 /* XCRemoteSwiftPackageReference "Settings-iOS" */ = {

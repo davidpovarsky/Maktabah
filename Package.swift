@@ -99,7 +99,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
             originalPackage("UnifiedDocumentsSDK"),
             originalPackage("UnifiedDocumentsProvenance"),
             originalPackage("PinkhaAnyEngine"),
-            .package(url: "https://github.com/facebook/zstd.git", exact: "1.5.7"),
+            .package(url: "https://github.com/facebook/zstd.git", exact: "1.6.0"),
             // Preserve the original SDK/provenance lock's transitive resolution.
             // This is an exact constraint, not a fork or a replacement ASN.1 type.
             .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6"),
@@ -189,7 +189,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         products: [.library(name: "OtzariaSharedCorpus", targets: ["OtzariaSharedCorpus"])],
         dependencies: [
             inspectorDependency,
-            .package(url: "https://github.com/facebook/zstd.git", exact: "1.5.7"),
+            .package(url: "https://github.com/facebook/zstd.git", exact: "1.6.0"),
         ],
         targets: [
             .target(
