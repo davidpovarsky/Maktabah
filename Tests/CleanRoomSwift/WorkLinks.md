@@ -1,11 +1,13 @@
 # Internal QA work links
 
-Run Tools/CleanRoom/work_links.py with the CR5 queries.jsonl, catalog.json, its
+Run Tools/CleanRoom/work_links.py with approved-publisher-provenance.json, catalog.json, its
 trusted SHA-256 and an empty staging directory. The tool emits work-links.json
-only. It pins the QA matrix, citation pairs, source batch and per-case provider
-row hashes from the prior receipt. No raw seven-field provider rows or release
-authorization are supplied by this projection. Production issuance remains out
-of scope.
+only. The pinned receipt verifies one match per provider row in 18 verified
+publisher shards, and binds all 20 cases and the exact projected file digest.
+The qa: proof string identifies the original projection witnessed in that
+receipt. The CLI rebuilds the file directly from publisher evidence and refuses
+any other catalog, receipt or output digest. The matrix helper is restricted to
+fixture creation. No issuer key or production signing is provided.
 
 The detached Ed25519 signature covers UTF-8 maayanot.work-links.v1 followed by
 one zero byte and the exact file bytes, without a newline. Only a separately
