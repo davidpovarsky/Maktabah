@@ -1,0 +1,837 @@
+path	size	category
+.gitattributes	51	משאבים ונכסים
+.github/FUNDING.yml	22	בנייה וכלים
+.github/ISSUE_TEMPLATE/bug_report.md	644	בנייה וכלים
+.github/ISSUE_TEMPLATE/feature_request.md	595	בנייה וכלים
+.github/jules-review-rules.md	2641	בנייה וכלים
+.github/workflows/cloudkit-schema.yml	3541	בנייה וכלים
+.github/workflows/codeql.yml	2290	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/ios-build-data-profile.yml	18432	בנייה וכלים
+.github/workflows/ios-build.yml	36549	בנייה וכלים
+.github/workflows/ios-testflight.yml	35991	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1923	בנייה וכלים
+.github/workflows/mini-test10-data-profile.yml	21198	בנייה וכלים
+.github/workflows/otzaria-current-full-v40-native.yml	3225	בנייה וכלים
+.github/workflows/otzaria-current-miniapps-native.yml	5136	בנייה וכלים
+.github/workflows/otzaria-search-artifacts.yml	16690	בנייה וכלים
+.github/workflows/otzaria-search-gates.yml	40607	בנייה וכלים
+.github/workflows/pr-review.yml	1270	בנייה וכלים
+.github/workflows/release.yml	19724	בנייה וכלים
+.github/workflows/upstream-resolved-fast-validation-2026-09-04.yml	9801	בנייה וכלים
+.github/workflows/upstream-resolved-validation-2026-09-04.yml	11358	בנייה וכלים
+.github/workflows/zayit-demo-data.yml	15098	בנייה וכלים
+.github/workflows/zayit-production-data.yml	19133	בנייה וכלים
+.github/workflows/zayit-search-gates.yml	6691	בנייה וכלים
+.gitignore	2752	משאבים ונכסים
+.gitmodules	136	משאבים ונכסים
+AGENTS.md	9008	תיעוד
+CLAUDE.md	2239	תיעוד
+CONTRIBUTING.md	1008	תיעוד
+EVIDENCE_ARCHIVE.md	1574	תיעוד
+LICENSE	35149	משאבים ונכסים
+Maktabah.xcodeproj/project.pbxproj	320613	בנייה וכלים
+Maktabah.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
+Maktabah.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
+Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	643	משאבים ונכסים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-Direct.xcscheme	2872	בנייה וכלים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-iOS.xcscheme	2902	בנייה וכלים
+Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah.xcscheme	3856	בנייה וכלים
+Meetings/.env.example	357	משאבים ונכסים
+Meetings/.gitignore	98	משאבים ונכסים
+Meetings/adapters/otzaria/native-chat-integration.md	9927	תיעוד
+Meetings/adapters/otzaria/native-integration.md	9162	תיעוד
+Meetings/apps/meetings/.gitignore	12	משאבים ונכסים
+Meetings/apps/meetings/IMPLEMENTATION.md	10325	תיעוד
+Meetings/apps/meetings/app/api/meetings/v2/[...path]/route.ts	3182	שירותים וליבה
+Meetings/apps/meetings/app/error.tsx	344	מימוש
+Meetings/apps/meetings/app/globals.css	41032	משאבים ונכסים
+Meetings/apps/meetings/app/layout.tsx	846	מימוש
+Meetings/apps/meetings/app/page.tsx	108	מימוש
+Meetings/apps/meetings/app/pdf-worker/route.ts	1355	מימוש
+Meetings/apps/meetings/components/AccessiblePreJoin.tsx	1700	מסכים וממשק
+Meetings/apps/meetings/components/MeetingsApp.tsx	49400	מסכים וממשק
+Meetings/apps/meetings/components/ShareDialog.tsx	9572	מסכים וממשק
+Meetings/apps/meetings/components/SourceReader.tsx	26025	מסכים וממשק
+Meetings/apps/meetings/components/StudyParticipantTile.tsx	2461	מסכים וממשק
+Meetings/apps/meetings/next-env.d.ts	262	מימוש
+Meetings/apps/meetings/next.config.mjs	817	מימוש
+Meetings/apps/meetings/tsconfig.json	998	משאבים ונכסים
+Meetings/deploy/CANDIDATE.md	22744	תיעוד
+Meetings/deploy/DELIVERY.json	3152	משאבים ונכסים
+Meetings/deploy/README.md	26441	תיעוד
+Meetings/deploy/accept-candidate.py	48287	מימוש
+Meetings/deploy/broker.staging.example.json	306	משאבים ונכסים
+Meetings/deploy/package-candidate.py	36138	מימוש
+Meetings/deploy/release-evidence.example.json	1424	משאבים ונכסים
+Meetings/deploy/web.staging.example.env	370	משאבים ונכסים
+Meetings/docs/ENGINEERING_HANDOFF_20261213.md	20356	תיעוד
+Meetings/docs/REQUIREMENTS_STATUS_20261213.md	21328	תיעוד
+Meetings/docs/UPSTREAM.md	4223	תיעוד
+Meetings/docs/license-notice-manifest.json	480939	משאבים ונכסים
+Meetings/docs/license-notice-sources/before-supplement/license-notice-manifest.json	278337	משאבים ונכסים
+Meetings/docs/license-notice-sources/next-env-bundles/before-adoption/license-notice-manifest.json	324438	משאבים ונכסים
+Meetings/docs/license-notice-sources/next-env-bundles/provenance.json	4390	משאבים ונכסים
+Meetings/docs/license-notice-sources/sharp-adoption/before-adoption/license-notice-manifest.json	330217	משאבים ונכסים
+Meetings/docs/license-notice-sources/sharp-adoption/before-adoption/license-notices.py	26527	מימוש
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/aom/LICENSE.txt	1316	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/archive/COPYING.txt	3089	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/cairo/COPYING-MPL-1.1.txt	25755	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/cairo/COPYING.txt	1576	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/cgif/LICENSE.txt	1099	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/exif/COPYING.txt	26434	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/expat/COPYING.txt	1144	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/ffi/LICENSE.txt	1132	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/fontconfig/COPYING.txt	8616	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/freetype/LICENSE.txt	2149	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/fribidi/COPYING.txt	26419	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/glib/COPYING.txt	30	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/gvdb/COPYING.txt	26445	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/harfbuzz/COPYING.txt	1971	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/heif/COPYING.txt	44366	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/highway/LICENSE.txt	20785	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/lcms/LICENSE.txt	1080	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/libnsgif/COPYING.txt	1133	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/mozjpeg/LICENSE.md	5620	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/pango/COPYING.txt	25292	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/pixman/COPYING.txt	2087	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/png/LICENSE.txt	5345	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/proxy-libintl/COPYING.txt	25292	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/rsvg/COPYING.LIB.txt	26530	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/tiff/LICENSE.md	2416	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/uhdr/LICENSE.txt	12566	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/vips/LICENSE.txt	26530	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/webp/COPYING.txt	1496	תיעוד
+Meetings/docs/license-notice-sources/sharp-bundled/licenses/zlib-ng/LICENSE.md	867	תיעוד
+Meetings/package.json	1396	בנייה וכלים
+Meetings/packages/chat/ChatPanel.tsx	20978	מימוש
+Meetings/packages/chat/ChatStreamHints.ts	3166	מימוש
+Meetings/packages/communication-core/README.md	2515	תיעוד
+Meetings/packages/communication-core/index.ts	16705	מימוש
+Meetings/packages/communication-web/SourceCapabilityBridge.ts	8058	שירותים וליבה
+Meetings/packages/communication-web/api.ts	7703	שירותים וליבה
+Meetings/packages/communication-web/studyNavigation.ts	976	מימוש
+Meetings/packages/content-sharing/README.md	2020	תיעוד
+Meetings/packages/content-sharing/index.ts	6201	מימוש
+Meetings/packages/content-sharing/transfer.ts	6514	מימוש
+Meetings/packages/design-system/i18n.ts	10023	מימוש
+Meetings/pnpm-lock.yaml	48134	בנייה וכלים
+Meetings/pnpm-workspace.yaml	82	בנייה וכלים
+Meetings/scripts/dependency-inventory.py	1484	מימוש
+Meetings/scripts/license-notices.py	33910	מימוש
+Meetings/scripts/prepare-upstream-update.mjs	1736	מימוש
+Meetings/scripts/verify-upstream.mjs	995	מימוש
+Meetings/server/.gitignore	19	משאבים ונכסים
+Meetings/server/DELIVERY.json	2772	משאבים ונכסים
+Meetings/server/PRODUCTION_AUTHORIZATION_GATE.md	4396	תיעוד
+Meetings/server/README.md	16429	תיעוד
+Meetings/server/UPSTREAM.json	468	משאבים ונכסים
+Meetings/server/__init__.py	0	מימוש
+Meetings/server/broker.py	19748	מימוש
+Meetings/server/store.py	52196	שירותים וליבה
+Meetings/server/upstream_broker.py	6585	מימוש
+Meetings/tests/contracts/README.md	2118	בדיקות
+Meetings/tests/contracts/SwiftContractProbe.swift	4978	בדיקות
+Meetings/tests/contracts/chat-stream-hints.test.ts	5923	בדיקות
+Meetings/tests/contracts/content-resolution.test.ts	6028	בדיקות
+Meetings/tests/contracts/fixtures/shared-source.txt	878	בדיקות
+Meetings/tests/contracts/fixtures/vectors.json	49164	בדיקות
+Meetings/tests/contracts/native-fixture-parity.test.ts	971	בדיקות
+Meetings/tests/contracts/source-capability-bridge.test.ts	9461	בדיקות
+Meetings/tests/contracts/study-contract.test.ts	7648	בדיקות
+Meetings/tests/contracts/study-navigation.test.ts	6727	בדיקות
+Meetings/tests/contracts/study-revocation.test.ts	2779	בדיקות
+Meetings/tests/contracts/transfer.test.ts	4892	בדיקות
+Meetings/tests/contracts/verify-swift-parity.ts	1373	בדיקות
+Meetings/tests/e2e/chat-composer-context.mjs	11339	בדיקות
+Meetings/tests/e2e/chat-panel-context.mjs	14517	בדיקות
+Meetings/tests/e2e/content-ui.mjs	26189	בדיקות
+Meetings/tests/e2e/firefox-current-source.py	19736	בדיקות
+Meetings/tests/e2e/firefox-peer-diagnostics.mjs	2931	בדיקות
+Meetings/tests/e2e/firefox-room-diagnostics.py	17357	בדיקות
+Meetings/tests/e2e/fixtures/chat-panel-context.tsx	1812	בדיקות
+Meetings/tests/e2e/fixtures/meeting-session-boundaries.tsx	3021	בדיקות
+Meetings/tests/e2e/fixtures/meeting-session-lifecycle.tsx	990	בדיקות
+Meetings/tests/e2e/fixtures/notes-panel-lifecycle.tsx	1602	בדיקות
+Meetings/tests/e2e/fixtures/share-rights-retry.tsx	1041	בדיקות
+Meetings/tests/e2e/fixtures/source-reader-lifecycle.tsx	3555	בדיקות
+Meetings/tests/e2e/fixtures/source-reader-readiness.tsx	2828	בדיקות
+Meetings/tests/e2e/fixtures/study-navigation-actions.tsx	319	בדיקות
+Meetings/tests/e2e/focus-share-ui.mjs	22073	בדיקות
+Meetings/tests/e2e/functional-continuation.mjs	8590	בדיקות
+Meetings/tests/e2e/functional.mjs	17384	בדיקות
+Meetings/tests/e2e/lifecycle-ui.mjs	27482	בדיקות
+Meetings/tests/e2e/local-stack.py	9637	בדיקות
+Meetings/tests/e2e/meeting-session-lifecycle.mjs	11657	בדיקות
+Meetings/tests/e2e/notes-panel-lifecycle.mjs	12342	בדיקות
+Meetings/tests/e2e/room-control-contrast.mjs	8716	בדיקות
+Meetings/tests/e2e/rtc-stats-metadata.mjs	4335	בדיקות
+Meetings/tests/e2e/rtc-stats-metadata.test.mjs	8167	בדיקות
+Meetings/tests/e2e/share-rights-retry.mjs	12579	בדיקות
+Meetings/tests/e2e/smoke-visual.mjs	20806	בדיקות
+Meetings/tests/e2e/source-reader-lifecycle.mjs	10603	בדיקות
+Meetings/tests/e2e/source-reader-readiness.mjs	11078	בדיקות
+Meetings/tests/e2e/study-navigation-lifecycle.mjs	12328	בדיקות
+Meetings/tests/e2e/study-sync-engines.mjs	38340	בדיקות
+Meetings/tests/e2e/study-sync-firefox-v4.mjs	43173	בדיקות
+Meetings/tests/e2e/study-sync-scroll-final.mjs	41128	בדיקות
+Meetings/tests/e2e/study-sync-ui.mjs	20438	בדיקות
+Meetings/tests/e2e/tls-proxy.py	957	בדיקות
+Meetings/tests/e2e/wheel-local-echo-dom.mjs	5770	בדיקות
+Meetings/tests/native-web/README.md	2293	בדיקות
+Meetings/tests/native-web/browser.mjs	14952	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/MANIFEST.json	4798	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/README.md	3237	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/browser-result.json	2144	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/browser.log	63	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-browser-clean-end.png	40128	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-browser-consent-declined.json	20	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-browser-rich-chat.png	170424	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-chat-edited.json	20	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-chat-sent.json	129	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-complete.json	316	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-followed-selection.json	40	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-independent-before-delete.json	20	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-opted-out.json	20	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-presenter-and-shared-source.png	154279	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-published-source.json	98	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-ready.json	215	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-returned-to-shared-source.json	20	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native-share-revoked.json	113	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/native.log	930	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/accepted-1797128561739/runner-result.json	4499	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/independent-cleanup.json	818	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/web-build-1797128422/next-build.log	1124	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/web-build-1797128422/result.json	1062	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/web-build-1797128422/source-receipt-after.json	97290	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/web-build-1797128422/source-receipt.json	97290	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/wrapper.json	927	בדיקות
+Meetings/tests/native-web/evidence/20261213-final-ui/wrapper.log	339	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/MANIFEST.json	3773	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/README.md	2302	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/browser-result.json	2143	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/browser.log	63	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-browser-clean-end.png	40128	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-browser-rich-chat.png	167425	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-complete.json	316	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-presenter-and-shared-source.png	151010	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-ready.json	215	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-share-revoked.json	113	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native.log	923	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/runner-result.json	4197	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/cleanup-postcheck.json	243	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/first-fixture-rejection-1797125175276/broker-redacted.log	1023	בדיקות
+Meetings/tests/native-web/evidence/20261213-native-browser/first-fixture-rejection-1797125175276/runner-result.json	1195	בדיקות
+Meetings/tests/native-web/run.py	13440	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/PortablePackage.swift	405	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/README.md	2925	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/post-fix-swift-test.log	3283	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/pre-fix-policy.patch	2422	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/pre-fix-swift-test.log	7714	בדיקות
+Meetings/tests/native/evidence/canonical-refresh-20261214/result.json	4569	בדיקות
+Meetings/tests/native/evidence/mapping-selection-20261214/README.md	2061	בדיקות
+Meetings/tests/native/evidence/mapping-selection-20261214/mapping-post-fix-swift-test.log	2174	בדיקות
+Meetings/tests/native/evidence/mapping-selection-20261214/mapping-pre-fix-swift-test.log	3943	בדיקות
+Meetings/tests/native/evidence/mapping-selection-20261214/result.json	5180	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/focused-14/result.json	1280	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/focused-14/source-receipt.json	4675	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/focused-14/swift-test.log	4792	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/initial-parse/result.json	1083	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/initial-parse/source-receipt.json	4675	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/initial-parse/swift-test.log	6267	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/sdk-50-pass/result.json	1084	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/sdk-50-pass/source-receipt.json	4675	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/sdk-50-pass/swift-test.log	21022	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/web-build/next-build.log	1124	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/web-build/result.json	576	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/web-build/source-receipt.json	18021	בדיקות
+Meetings/tests/native/evidence/native-chat-20261213/web-build/upstream.json	174	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/README.md	6107	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/acceptance-summary.json	3058	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/cleanup-postcheck.json	732	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/first-failure-result.json	427	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/harness-port-check.json	473	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/native-rtc-raw-result.json	2608	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/native-rtc-server.log	0	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/native-rtc-test.log	959	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/resource-test-result.json	464	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/resource-test.log	10968	בדיקות
+Meetings/tests/native/evidence/native-rtc-1.13.11-20261213/source-receipt.json	3758	בדיקות
+Meetings/tests/native/evidence/provider-utf8-20261214/README.md	3425	בדיקות
+Meetings/tests/native/evidence/provider-utf8-20261214/identity-post-fix-swift-test.log	4422	בדיקות
+Meetings/tests/native/evidence/provider-utf8-20261214/identity-pre-fix-swift-test.log	14763	בדיקות
+Meetings/tests/native/evidence/provider-utf8-20261214/result.json	4742	בדיקות
+Meetings/tests/native/evidence/reader-cancellation-20261214/README.md	3720	בדיקות
+Meetings/tests/native/evidence/reader-cancellation-20261214/negative-control.patch	230	בדיקות
+Meetings/tests/native/evidence/reader-cancellation-20261214/reader-negative-control-swift-test.log	5477	בדיקות
+Meetings/tests/native/evidence/reader-cancellation-20261214/reader-post-fix-swift-test.log	2267	בדיקות
+Meetings/tests/native/evidence/reader-cancellation-20261214/result.json	5751	בדיקות
+Meetings/tests/native/evidence/selection-continuation-20261214/README.md	3228	בדיקות
+Meetings/tests/native/evidence/selection-continuation-20261214/pre-fix-policy.patch	959	בדיקות
+Meetings/tests/native/evidence/selection-continuation-20261214/result.json	4851	בדיקות
+Meetings/tests/native/evidence/selection-continuation-20261214/selection-post-fix-swift-test.log	3156	בדיקות
+Meetings/tests/native/evidence/selection-continuation-20261214/selection-pre-fix-swift-test.log	5554	בדיקות
+Meetings/tests/native/run-local-native.py	13467	בדיקות
+Meetings/tests/server/.gitignore	19	בדיקות
+Meetings/tests/server/accept_end_before_rtc.py	6624	בדיקות
+Meetings/tests/server/baseline_result_36.json	4997	בדיקות
+Meetings/tests/server/chat_delta_result.json	953	בדיקות
+Meetings/tests/server/evidence/backup-restore-1797120955984464214.json	2327	בדיקות
+Meetings/tests/server/evidence/backup-restore-1797120955984464214.log	281	בדיקות
+Meetings/tests/server/evidence/display-name-runtime-load.json	1525	בדיקות
+Meetings/tests/server/evidence/end-absent-1797131111540188754/result.json	8245	בדיקות
+Meetings/tests/server/evidence/end-absent-1797131111540188754/server-suite.log	13319	בדיקות
+Meetings/tests/server/evidence/end-absent-1797131111540188754/test_media_end_absent-before-fixture-fix.py	8510	בדיקות
+Meetings/tests/server/evidence/end-absent-focused-1797131299608733598/focused.log	266	בדיקות
+Meetings/tests/server/evidence/end-absent-focused-1797131299608733598/result.json	3551	בדיקות
+Meetings/tests/server/evidence/integrated-after-revocation-1797123458.json	618	בדיקות
+Meetings/tests/server/evidence/integrated-after-revocation-1797123458.log	6341	בדיקות
+Meetings/tests/server/evidence/integrated-display-name-1797126181.json	790	בדיקות
+Meetings/tests/server/evidence/integrated-display-name-1797126181.log	7145	בדיקות
+Meetings/tests/server/evidence/media-display-name-1797126115488353323.json	1168	בדיקות
+Meetings/tests/server/evidence/media-display-name-1797126115488353323.log	902	בדיקות
+Meetings/tests/server/evidence/media-display-name.diff	2500	בדיקות
+Meetings/tests/server/evidence/media10-cleanup-initial-health-path.log	1250	בדיקות
+Meetings/tests/server/evidence/media10-driver-review.diff	22512	בדיקות
+Meetings/tests/server/evidence/media10-driver-review.json	1209	בדיקות
+Meetings/tests/server/evidence/media10-full-chromium-cleanup.json	3825	בדיקות
+Meetings/tests/server/evidence/media10-full-chromium-preflight.json	829	בדיקות
+Meetings/tests/server/evidence/media10-full-chromium-run-1797124975663106690.json	3034	בדיקות
+Meetings/tests/server/evidence/media10-full-chromium-run-1797124975663106690.log	1269	בדיקות
+Meetings/tests/server/evidence/media10-original-derived.json	3330	בדיקות
+Meetings/tests/server/evidence/share-revocation-1797123375348476815.json	727	בדיקות
+Meetings/tests/server/evidence/share-revocation-1797123375348476815.log	662	בדיקות
+Meetings/tests/server/latest_result.json	6188	בדיקות
+Meetings/tests/server/media-acceptance-10-1797118802567.json	54687	בדיקות
+Meetings/tests/server/media-acceptance-10-1797124976283.json	216683	בדיקות
+Meetings/tests/server/media-acceptance-10-analysis.json	775	בדיקות
+Meetings/tests/server/media-acceptance-10-incomplete-first-invocation.json	354	בדיקות
+Meetings/tests/server/media-acceptance-10-investigation.md	9181	בדיקות
+Meetings/tests/server/media-acceptance-10-runner-1797118801621.json	196	בדיקות
+Meetings/tests/server/media-acceptance-10-runner-1797118801621.log	317	בדיקות
+Meetings/tests/server/media-acceptance-2-1797118301927.json	3661	בדיקות
+Meetings/tests/server/media-acceptance-2-1797118609350.json	3231	בדיקות
+Meetings/tests/server/media-acceptance-5-1797118632287.json	3712	בדיקות
+Meetings/tests/server/media-acceptance-browser.js	11357	בדיקות
+Meetings/tests/server/media-acceptance-summary.md	11779	בדיקות
+Meetings/tests/server/media-acceptance.mjs	20753	בדיקות
+Meetings/tests/server/media-display-name.md	5262	בדיקות
+Meetings/tests/server/test_backup_restore.py	14025	בדיקות
+Meetings/tests/server/test_chat_delta.py	5307	בדיקות
+Meetings/tests/server/test_media_display_name.py	5724	בדיקות
+Meetings/tests/server/test_media_end_absent.py	8681	בדיקות
+Meetings/tests/server/test_media_moderation.py	2775	בדיקות
+Meetings/tests/server/test_meetings_server.py	26410	בדיקות
+Meetings/tests/server/test_share_revocation.py	3076	בדיקות
+Meetings/tests/server/upstream_result.json	881	בדיקות
+Meetings/tests/server/wire_compatibility.json	3967	בדיקות
+Meetings/upstream.lock.json	478	משאבים ונכסים
+PROJECT_AGENT_GUIDANCE.md	4074	תיעוד
+PROJECT_BOARD.md	1330	תיעוד
+README.md	4742	תיעוד
+README_OTZARIA_PHASE1.md	1819	תיעוד
+SECURITY.md	1645	תיעוד
+Screenshots/AppMode.gif	696710	מסכים וממשק
+Scripts/CI/cache-key-inputs.py	865	מימוש
+Scripts/CI/ensure-otzaria-upstream-checkout.sh	4043	מימוש
+Scripts/CI/select-xcode-26.sh	339	מימוש
+Scripts/CI/verify-otzaria-xcode-project.py	2067	מימוש
+Scripts/CI/verify-xcframework.sh	808	מימוש
+Scripts/DataProfiles/miniTest10.seed.json	705	משאבים ונכסים
+Scripts/Tests/test_data_profiles.py	2668	בדיקות
+Scripts/Tests/test_package_otzaria_search_artifact.py	2507	בדיקות
+Scripts/Tests/test_shared_storage.py	29686	בדיקות
+Scripts/build-otzaria-data-profile.py	13623	מימוש
+Scripts/make-mini-test10-release-json.py	1899	מימוש
+Scripts/package-otzaria-search-artifact.py	9747	מימוש
+Scripts/package-zayit-search-artifact.py	6199	מימוש
+Scripts/repair-otzaria-search-artifact-manifest.py	2548	מימוש
+Scripts/run-mini-test10-bootstrap-acceptance.sh	3071	מימוש
+Scripts/run-otzaria-corpus-acceptance.sh	5205	מימוש
+Scripts/run-otzaria-native-bootstrap-acceptance.sh	5549	מימוש
+Scripts/run-otzaria-prebuilt-acceptance.sh	4037	מימוש
+Scripts/verify-mini-test10-profile.py	4792	מימוש
+Source/Add-On View/BundledArabicButton.swift	296	מסכים וממשק
+Source/Add-On View/BundledArabicTextField.swift	264	מסכים וממשק
+Source/Add-On View/InitProgress.swift	638	מסכים וממשק
+Source/Add-On View/InitProgress.xib	1999	מסכים וממשק
+Source/Add-On View/SearchField/DSFSearchField.swift	9188	מסכים וממשק
+Source/Add-On View/TableCellViews/AnnotationCellView.swift	714	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/FolderCellView.xib	3740	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/ResultCellView.swift	487	מסכים וממשק
+Source/Add-On View/TableCellViews/Bookmark/ResultCellView.xib	3933	מסכים וממשק
+Source/Add-On View/TableCellViews/CellIViewIdentifier.swift	628	מסכים וממשק
+Source/Add-On View/TableCellViews/LoadMoreCell.swift	179	מסכים וממשק
+Source/Add-On View/TableCellViews/LoadMoreCell.xib	2040	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Data.xib	3195	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Header.xib	3291	מסכים וממשק
+Source/Add-On View/TableCellViews/OutlineView/Tag.xib	2371	מסכים וממשק
+Source/Add-On View/TableCellViews/Result.xib	2416	מסכים וממשק
+Source/Add-On View/TableCellViews/SearchCellView.swift	256	מסכים וממשק
+Source/Add-On View/TableCellViews/SearchCellView.xib	1171	מסכים וממשק
+Source/Al-Qur'an/QuranNashVC.swift	5183	מימוש
+Source/Al-Qur'an/QuranNashVC.xib	7798	משאבים ונכסים
+Source/Al-Qur'an/QuranSidebarVC.swift	7382	מימוש
+Source/Al-Qur'an/QuranSplitVC.swift	5719	מימוש
+Source/Al-Qur'an/QuranTafseerVC.swift	3489	מימוש
+Source/Al-Qur'an/QuranWindow.swift	8596	מימוש
+Source/Assets.xcassets/AccentColor.colorset/Contents.json	123	משאבים ונכסים
+Source/Assets.xcassets/BgDark.colorset/Contents.json	320	משאבים ונכסים
+Source/Assets.xcassets/BgGray.colorset/Contents.json	320	משאבים ונכסים
+Source/Assets.xcassets/BgSepia.colorset/Contents.json	329	משאבים ונכסים
+Source/Assets.xcassets/BgSepiaDark.colorset/Contents.json	326	משאבים ונכסים
+Source/Assets.xcassets/Contents.json	63	משאבים ונכסים
+Source/Assets.xcassets/FontResize.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/HeaderColor.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/HighlightBlue.colorset/Contents.json	321	משאבים ונכסים
+Source/Assets.xcassets/HighlightText.colorset/Contents.json	695	משאבים ונכסים
+Source/Assets.xcassets/iosTint.colorset/Contents.json	695	משאבים ונכסים
+Source/BooksLibrary/BulkDownloadVC.swift	17928	מימוש
+Source/BooksLibrary/LibraryViewManager.swift	15235	מסכים וממשק
+Source/ChavrusaText-iOS.entitlements	363	בנייה וכלים
+Source/Direct-Info.plist	478	בנייה וכלים
+Source/Donation.xcstrings	9720	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Background.svg	884	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Garis Poli.svg	983	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Kertas.svg	1143	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Lines.svg	5473	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Penyangga.svg	1744	משאבים ונכסים
+Source/IconMaktabah.icon/Assets/Kurva Tengah Penyangga.svg	978	משאבים ונכסים
+Source/IconMaktabah.icon/icon.json	2848	משאבים ונכסים
+Source/Info.plist	242	בנייה וכלים
+Source/Localizable.xcstrings	268148	משאבים ונכסים
+Source/Maktabah.entitlements	873	בנייה וכלים
+Source/MaktabahDirect.entitlements	1002	בנייה וכלים
+Source/Managers/Annotations/AnnotationCoordinator.swift	5455	שירותים וליבה
+Source/Managers/App Config/AppConfig.swift	24164	שירותים וליבה
+Source/Managers/App Config/AppUpdate.swift	834	שירותים וליבה
+Source/Managers/App Config/DonationManager.swift	4264	שירותים וליבה
+Source/Managers/App Config/Fonts/ArabicFont.swift	1930	שירותים וליבה
+Source/Managers/App Config/Fonts/Lateef-Bold.ttf	239660	שירותים וליבה
+Source/Managers/App Config/Fonts/Lateef-Regular.ttf	237496	שירותים וליבה
+Source/Managers/App Config/Fonts/ScheherazadeNew-Regular.ttf	326808	שירותים וליבה
+Source/Managers/App Config/Fonts/UthmanTN1-Ver10.otf	172980	שירותים וליבה
+Source/Managers/App Config/NetworkMonitor.swift	2484	שירותים וליבה
+Source/Managers/App Config/ReusableFunc.swift	17603	שירותים וליבה
+Source/Managers/App Config/SettingsActions.swift	16878	שירותים וליבה
+Source/Managers/App Config/StorageError.swift	699	שירותים וליבה
+Source/Managers/App Config/UserDefaults.swift	11262	שירותים וליבה
+Source/Managers/App Config/ZSTDContextWrapper.swift	252	שירותים וליבה
+Source/Managers/App Config/ZstdShim.swift	2451	שירותים וליבה
+Source/Managers/BookUpdate/BookImportView.swift	34954	מסכים וממשק
+Source/Managers/BookUpdate/BookUpdateVM.swift	10813	שירותים וליבה
+Source/Managers/BookUpdate/BookUpdateView.swift	11990	מסכים וממשק
+Source/Managers/CloudKit/AnnotationSyncHandler.swift	3140	שירותים וליבה
+Source/Managers/CloudKit/CloudKitCoreManager.swift	7552	שירותים וליבה
+Source/Managers/CloudKit/HistorySyncHandler.swift	1760	שירותים וליבה
+Source/Managers/CloudKit/ResultSyncHandler.swift	2973	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+CRUD.swift	13088	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+Cache.swift	5474	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+CloudKit.swift	12325	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+DB.swift	6830	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+ImportExport.swift	6970	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+TagTree.swift	19872	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+Tags.swift	20255	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnMgr+Tree.swift	13866	שירותים וליבה
+Source/Managers/Database/AnnotationManager/AnnotationManager.swift	4407	שירותים וליבה
+Source/Managers/Database/ArchiveDatabaseTools.swift	8848	שירותים וליבה
+Source/Managers/Database/BookArchiveIntegrator.swift	27372	שירותים וליבה
+Source/Managers/Database/BookConnection.swift	18196	שירותים וליבה
+Source/Managers/Database/BookDownloadManager.swift	17116	שירותים וליבה
+Source/Managers/Database/BookUpdateManager.swift	56620	שירותים וליבה
+Source/Managers/Database/CloudKitSyncManager.swift	40777	שירותים וליבה
+Source/Managers/Database/CoreDatabaseDownloader.swift	29397	שירותים וליבה
+Source/Managers/Database/CoreUpdateAlert.swift	11621	שירותים וליבה
+Source/Managers/Database/DatabaseError.swift	993	שירותים וליבה
+Source/Managers/Database/DatabaseManager.swift	15252	שירותים וליבה
+Source/Managers/Database/FtsMigrationManager.swift	14867	שירותים וליבה
+Source/Managers/Database/HistoryDatabaseManager.swift	18681	שירותים וליבה
+Source/Managers/Database/IntegrationCache.swift	9691	שירותים וליבה
+Source/Managers/Database/LibraryDataManager.swift	37393	שירותים וליבה
+Source/Managers/Database/QuranDataManager.swift	4808	שירותים וליבה
+Source/Managers/Database/ResultsHandler.swift	74612	שירותים וליבה
+Source/Managers/Database/SQLiteDatabase.swift	9588	שירותים וליבה
+Source/Managers/Engine/FtsQueryParser.swift	7057	שירותים וליבה
+Source/Managers/Engine/SearchEngine.swift	37780	שירותים וליבה
+Source/Managers/Engine/SearchMode.swift	512	שירותים וליבה
+Source/Managers/Engine/SerialTaskQueue.swift	1948	שירותים וליבה
+Source/Managers/Engine/TOCLoader.swift	3192	שירותים וליבה
+Source/Managers/Library/BookPageCache.swift	2897	שירותים וליבה
+Source/Managers/Narrator/RowiDataManager.swift	7422	שירותים וליבה
+Source/Managers/Narrator/TarjamahDataManager.swift	25638	שירותים וליבה
+Source/Managers/String/ArabicTextRenderer.swift	19676	שירותים וליבה
+Source/Managers/String/StringExt.swift	52627	שירותים וליבה
+Source/Managers/String/StringInterner.swift	1419	שירותים וליבה
+Source/Managers/String/TextStorage.swift	3066	שירותים וליבה
+Source/Managers/TextView/ReaderStateManager.swift	6929	מסכים וממשק
+Source/Managers/TextView/TextViewState.swift	6423	מסכים וממשק
+Source/Managers/ViewCordinatoor/AppMode.swift	304	מסכים וממשק
+Source/Managers/ViewCordinatoor/ScreenTimeManager.swift	1734	מסכים וממשק
+Source/Managers/ViewModels/AnnotationViewModel.swift	16104	מסכים וממשק
+Source/Managers/ViewModels/Base/ViewModelBase.swift	1781	מסכים וממשק
+Source/Managers/ViewModels/BookTOCViewModel.swift	5384	מסכים וממשק
+Source/Managers/ViewModels/HistoryViewModel.swift	23192	מסכים וממשק
+Source/Managers/ViewModels/LibraryViewModel.swift	42411	מסכים וממשק
+Source/Managers/ViewModels/NarratorViewModel.swift	13079	מסכים וממשק
+Source/Managers/ViewModels/Protocols/ViewModelProtocols.swift	1539	מסכים וממשק
+Source/Managers/ViewModels/ReaderViewModel.swift	28328	מסכים וממשק
+Source/Managers/ViewModels/SearchViewModel.swift	21615	מסכים וממשק
+Source/Managers/ViewModels/SettingsViewModel.swift	10345	מסכים וממשק
+Source/Models/AnnotationChangeTypes.swift	1429	מודלים וחוזים
+Source/Models/AnnotationJsonDocument.swift	844	מודלים וחוזים
+Source/Models/AnnotationJsonSerializer.swift	5879	מודלים וחוזים
+Source/Models/Annotations.swift	4474	מודלים וחוזים
+Source/Models/ArchiveErrors.swift	2837	מודלים וחוזים
+Source/Models/BackgroundOptions.swift	5749	מודלים וחוזים
+Source/Models/BookUpdateModels.swift	4274	מודלים וחוזים
+Source/Models/BookmarkModel.swift	2333	מודלים וחוזים
+Source/Models/Color+Hex.swift	517	מודלים וחוזים
+Source/Models/DataModel.swift	12733	מודלים וחוזים
+Source/Models/DateFormatter.swift	679	מודלים וחוזים
+Source/Models/Narrator.swift	4384	מודלים וחוזים
+Source/Models/NotificationName.swift	732	מודלים וחוזים
+Source/Models/NotificationToken.swift	592	מודלים וחוזים
+Source/Models/Quran.swift	536	מודלים וחוזים
+Source/Models/ReaderState.swift	3149	מודלים וחוזים
+Source/Models/ResultsViewModel.swift	20954	מסכים וממשק
+Source/Models/RowiModel.swift	9069	מודלים וחוזים
+Source/Models/TagFilterMode.swift	92	מודלים וחוזים
+Source/Narrator/RowiResultsVC.swift	13829	מימוש
+Source/Narrator/RowiSidebarVC.swift	8815	מימוש
+Source/Otzaria/App/OtzariaAppContainer.swift	24908	מימוש
+Source/Otzaria/App/OtzariaIntegratedLibraryView.swift	4011	מסכים וממשק
+Source/Otzaria/App/OtzariaIntegratedNavigationState.swift	1082	מימוש
+Source/Otzaria/App/OtzariaIntegratedReaderDetailView.swift	1860	מסכים וממשק
+Source/Otzaria/App/OtzariaRootSplitView.swift	4407	מסכים וממשק
+Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift	4746	מימוש
+Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift	7322	שירותים וליבה
+Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift	7886	מודלים וחוזים
+Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift	20772	מימוש
+Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift	18221	מימוש
+Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift	2435	מימוש
+Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift	5471	שירותים וליבה
+Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift	23477	מימוש
+Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift	8073	מימוש
+Source/Otzaria/Compatibility/OtzariaBookConnectionAdapter.swift	4883	מימוש
+Source/Otzaria/Compatibility/OtzariaDatabaseManagerAdapter.swift	3418	שירותים וליבה
+Source/Otzaria/Compatibility/OtzariaLibraryDataAdapter.swift	5334	מימוש
+Source/Otzaria/Compatibility/OtzariaLibraryImportActions.swift	2571	מימוש
+Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift	924	מימוש
+Source/Otzaria/Compatibility/OtzariaSearchResultResolver.swift	865	מימוש
+Source/Otzaria/Core/OtzariaDatabaseAccessController.swift	11652	מימוש
+Source/Otzaria/Core/OtzariaSQLiteConnection.swift	2281	מימוש
+Source/Otzaria/Core/OtzariaSQLiteError.swift	1363	מימוש
+Source/Otzaria/Core/OtzariaSQLiteStatement.swift	2259	מימוש
+Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift	967	מימוש
+Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift	1546	שירותים וליבה
+Source/Otzaria/Core/String+OtzariaText.swift	1711	מימוש
+Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift	3949	מודלים וחוזים
+Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift	3277	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift	5604	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift	4540	שירותים וליבה
+Source/Otzaria/Data/OtzariaSchema.swift	1229	מודלים וחוזים
+Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift	1897	מימוש
+Source/Otzaria/DataProfiles/OtzariaDataProfile.swift	3950	מימוש
+Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift	2720	מימוש
+Source/Otzaria/DataProfiles/miniTest10.profile.json	1313	משאבים ונכסים
+Source/Otzaria/Debug/OtzariaFileLogger.swift	2005	מימוש
+Source/Otzaria/Domain/OtzariaModels.swift	2982	מודלים וחוזים
+Source/Otzaria/Domain/OtzariaRepositories.swift	480	מימוש
+Source/Otzaria/Features/Authors/OtzariaAuthorsModeView.swift	5631	מסכים וממשק
+Source/Otzaria/Features/Authors/OtzariaAuthorsViewModel.swift	1645	מסכים וממשק
+Source/Otzaria/Features/Library/OtzariaLibraryView.swift	3370	מסכים וממשק
+Source/Otzaria/Features/Library/OtzariaLibraryViewModel.swift	1542	מסכים וממשק
+Source/Otzaria/Features/Reader/OtzariaReaderView.swift	4157	מסכים וממשק
+Source/Otzaria/Features/Reader/OtzariaReaderViewModel.swift	1790	מסכים וממשק
+Source/Otzaria/Features/Settings/OtzariaReaderSettingsView.swift	1530	מסכים וממשק
+Source/Otzaria/Features/Sources/OtzariaSourcesView.swift	2512	מסכים וממשק
+Source/Otzaria/Features/Sources/OtzariaSourcesViewModel.swift	1712	מסכים וממשק
+Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift	2105	מימוש
+Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift	571	מימוש
+Source/Otzaria/Reading/OtzariaLineAnchor.swift	199	מימוש
+Source/Otzaria/Reading/OtzariaLineSourcesInspectorView.swift	9244	מסכים וממשק
+Source/Otzaria/Reading/OtzariaLineSourcesService.swift	4176	שירותים וליבה
+Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift	14486	מימוש
+Source/Otzaria/Reading/OtzariaLinkedSourcePreview.swift	269	מסכים וממשק
+Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift	2250	שירותים וליבה
+Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift	6012	שירותים וליבה
+Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift	1194	מימוש
+Source/Otzaria/Reading/OtzariaReadingUnit.swift	2663	מימוש
+Source/Otzaria/Reading/OtzariaReadingUnitService.swift	18475	שירותים וליבה
+Source/Otzaria/Reading/OtzariaTextViewLineSelectionAdapter.swift	823	מסכים וממשק
+Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift	3936	מסכים וממשק
+Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift	1557	שירותים וליבה
+Source/Otzaria/Search/Distribution/OtzariaPrebuiltSearchAcceptanceRunner.swift	14264	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactDownloader.swift	13010	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift	14150	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift	5236	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift	7461	מימוש
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactReleaseClient.swift	8094	שירותים וליבה
+Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift	6176	שירותים וליבה
+Source/Otzaria/Search/OtzariaCorpusAcceptanceRunner.swift	9504	מימוש
+Source/Otzaria/Search/OtzariaIndexFileLogger.swift	3920	מימוש
+Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift	10448	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchEngineBridge.swift	15947	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchIndexManager.swift	24437	שירותים וליבה
+Source/Otzaria/Search/OtzariaSearchIndexer.swift	32646	מימוש
+Source/Otzaria/Search/OtzariaSearchIndexingPolicy.swift	1545	מימוש
+Source/Otzaria/Search/OtzariaSearchMode.swift	507	מימוש
+Source/Otzaria/Search/OtzariaSearchModels.swift	17128	מודלים וחוזים
+Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift	977	מימוש
+Source/Otzaria/Search/OtzariaTantivySearchRepository.swift	7559	שירותים וליבה
+Source/Otzaria/Search/OtzariaTextSearchView.swift	12036	מסכים וממשק
+Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	18897	מסכים וממשק
+Source/Otzaria/SharedUI/OtzariaStateViews.swift	1183	מסכים וממשק
+Source/Otzaria/Storage/ITorahSharedContainer.swift	37221	מימוש
+Source/PrivacyInfo.xcprivacy	1132	משאבים ונכסים
+Source/Protocols/AnnotationDelegate.swift	1567	מימוש
+Source/Protocols/AppDelegate.swift	24742	מימוש
+Source/Protocols/CloudKitSyncable.swift	750	מימוש
+Source/Protocols/CopyableResult.swift	1972	מימוש
+Source/Protocols/Protocols.swift	2484	מימוש
+Source/Protocols/RowiProtocols.swift	181	מימוש
+Source/Protocols/TextRenderable.swift	569	מימוש
+Source/Reader/Annotations/AnVC+LineMenu.swift	1719	מימוש
+Source/Reader/Annotations/AnVC+Panel.swift	1808	מימוש
+Source/Reader/Annotations/AnVC+Search.swift	1744	מימוש
+Source/Reader/Annotations/AnVC+Share.swift	7191	מימוש
+Source/Reader/Annotations/AnVC+Sort.swift	3760	מימוש
+Source/Reader/Annotations/AnVC+TagFilter.swift	10081	מימוש
+Source/Reader/Annotations/AnVC+TagPopover.swift	3330	מימוש
+Source/Reader/Annotations/AnnotationColorMenuView.swift	5985	מסכים וממשק
+Source/Reader/Annotations/AnnotationEditorVC.swift	4380	מימוש
+Source/Reader/Annotations/AnnotationTagVC.swift	14347	מימוש
+Source/Reader/Annotations/AnnotationsOutlineDataSource.swift	39826	מימוש
+Source/Reader/Annotations/AnnotationsVC.swift	9545	מימוש
+Source/Reader/Annotations/TagFilterSelectionView.swift	5978	מסכים וממשק
+Source/Reader/Annotations/TagMergePopoverVC.swift	4471	מימוש
+Source/Reader/BookInfo.swift	1536	מימוש
+Source/Reader/IbarotTextVC.swift	20190	מימוש
+Source/Reader/LibraryVC.swift	8680	מימוש
+Source/Reader/Navigation.swift	3606	מימוש
+Source/Reader/SidebarVC.swift	10794	מימוש
+Source/Reader/ViewOptions.swift	10965	מסכים וממשק
+Source/Reader/ViewerSplitVC.swift	9597	מסכים וממשק
+Source/Search/Bookmark/ResultWriter.swift	4752	מימוש
+Source/Search/Bookmark/ResultsViewManager.swift	30098	מסכים וממשק
+Source/Search/Bookmark/SavedResults.swift	4312	מימוש
+Source/Search/OptionSearchVC.swift	25193	מימוש
+Source/Search/SearchSidebarVC.swift	1036	מימוש
+Source/View/BulkDownloadModalCenter.swift	10185	מסכים וממשק
+Source/View/CachedArabicLayoutFragment.swift	2400	מסכים וממשק
+Source/View/CoreDownloadProgressView.swift	11174	מסכים וממשק
+Source/View/CustomSplitView.swift	1172	מסכים וממשק
+Source/View/DonationSheetView.swift	10266	מסכים וממשק
+Source/View/FtsMigrationProgressView.swift	4918	מסכים וממשק
+Source/View/IbarotTextView.swift	37279	מסכים וממשק
+Source/View/MainWindow.swift	19078	מסכים וממשק
+Source/View/ProgressBooksDownload.swift	16593	מסכים וממשק
+Source/View/RTLScrollView.swift	910	מסכים וממשק
+Source/View/RightAlignedClipView.swift	1539	מסכים וממשק
+Source/View/SettingsView.swift	15238	מסכים וממשק
+Source/View/SharedPopover.swift	315	מסכים וממשק
+Source/View/SplitVC.swift	16944	מסכים וממשק
+Source/View/SplitVCAccessoryItem.swift	4064	מסכים וממשק
+Source/View/Toolbar.swift	10835	מסכים וממשק
+Source/View/WelcomeScreenView.swift	10051	מסכים וממשק
+Source/View/WindowController.swift	1505	מסכים וממשק
+Source/XIB/Base.lproj/AnnotationEditorVC.xib	12774	משאבים ונכסים
+Source/XIB/Base.lproj/AnnotationsVC.xib	62821	משאבים ונכסים
+Source/XIB/Base.lproj/BookInfo.xib	10725	משאבים ונכסים
+Source/XIB/Base.lproj/LibraryVC.xib	8129	משאבים ונכסים
+Source/XIB/Base.lproj/MainMenu.xib	33543	משאבים ונכסים
+Source/XIB/Base.lproj/Navigation.xib	19680	משאבים ונכסים
+Source/XIB/Base.lproj/OptionSearchVC.xib	31838	משאבים ונכסים
+Source/XIB/Base.lproj/ResultWriter.xib	14001	משאבים ונכסים
+Source/XIB/Base.lproj/RowiResultsVC.xib	29659	משאבים ונכסים
+Source/XIB/Base.lproj/SavedResults.xib	12605	משאבים ונכסים
+Source/XIB/Base.lproj/SearchSidebarVC.xib	16362	משאבים ונכסים
+Source/XIB/Base.lproj/SidebarVC.xib	15147	משאבים ונכסים
+Source/XIB/Base.lproj/ViewOptions.xib	22636	מסכים וממשק
+Source/XIB/IbarotTextVC.xib	4573	משאבים ונכסים
+Source/XIB/mul.lproj/AnnotationEditorVC.xcstrings	4571	משאבים ונכסים
+Source/XIB/mul.lproj/AnnotationsVC.xcstrings	11224	משאבים ונכסים
+Source/XIB/mul.lproj/BookInfo.xcstrings	3206	משאבים ונכסים
+Source/XIB/mul.lproj/LibraryVC.xcstrings	765	משאבים ונכסים
+Source/XIB/mul.lproj/MainMenu.xcstrings	56345	משאבים ונכסים
+Source/XIB/mul.lproj/Navigation.xcstrings	2471	משאבים ונכסים
+Source/XIB/mul.lproj/OptionSearchVC.xcstrings	9089	משאבים ונכסים
+Source/XIB/mul.lproj/ResultWriter.xcstrings	2429	משאבים ונכסים
+Source/XIB/mul.lproj/RowiResultsVC.xcstrings	7992	משאבים ונכסים
+Source/XIB/mul.lproj/SavedResults.xcstrings	1350	משאבים ונכסים
+Source/XIB/mul.lproj/SearchSidebarVC.xcstrings	1511	משאבים ונכסים
+Source/XIB/mul.lproj/SidebarVC.xcstrings	737	משאבים ונכסים
+Source/XIB/mul.lproj/ViewOptions.xcstrings	2122	מסכים וממשק
+Source/ZayitSearch/UnifiedSearchPresentationPolicy.swift	1076	מימוש
+Source/ZayitSearch/UnifiedSearchWorkspaceView.swift	27809	מסכים וממשק
+Source/ZayitSearch/ZayitInstallCapacityPolicy.swift	633	מימוש
+Source/ZayitSearch/ZayitSearchDistribution.swift	28139	מימוש
+Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift	153	שירותים וליבה
+Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift	950	מימוש
+Source/ZayitSearch/ZayitSearchSessionController.swift	2981	מימוש
+Source/ar.lproj/InfoPlist.strings	143	משאבים ונכסים
+Source/en.lproj/InfoPlist.strings	143	משאבים ונכסים
+Source/he.lproj/InfoPlist.strings	107	משאבים ונכסים
+Source/iOS-Info.plist	1000	בנייה וכלים
+Source/iOS/LaunchScreen.storyboard	1860	מסכים וממשק
+Source/iOS/MaktabahApp.swift	8627	מימוש
+Source/iOS/Managers/BootstrapManager.swift	9587	שירותים וליבה
+Source/iOS/Managers/UserFontManager.swift	4011	שירותים וליבה
+Source/iOS/Managers/iOSNavigationManager.swift	17488	שירותים וליבה
+Source/iOS/Theme/ThemeComponents.swift	6808	מסכים וממשק
+Source/iOS/Views/Annotation/AnnotationContentView.swift	8041	מסכים וממשק
+Source/iOS/Views/Annotation/AnnotationViewControllerWrapper.swift	3076	מסכים וממשק
+Source/iOS/Views/Annotation/iOSAnVC+TagFilter.swift	2399	מסכים וממשק
+Source/iOS/Views/Annotation/iOSAnnotationViewController.swift	20743	מסכים וממשק
+Source/iOS/Views/Annotation/iOSTagFilterHeaderView.swift	8006	מסכים וממשק
+Source/iOS/Views/AnnotationListView.swift	9346	מסכים וממשק
+Source/iOS/Views/AuthorModeView.swift	2802	מסכים וממשק
+Source/iOS/Views/Bootstrap/BootstrapView.swift	3643	מסכים וממשק
+Source/iOS/Views/Bootstrap/iOSCoreUpdateProgressOverlayView.swift	1867	מסכים וממשק
+Source/iOS/Views/Common/ActiveIntegrationStatesView.swift	1497	מסכים וממשק
+Source/iOS/Views/Common/BaseHierarchicalListViewController.swift	7427	מסכים וממשק
+Source/iOS/Views/Common/ListContentView.swift	8904	מסכים וממשק
+Source/iOS/Views/Common/ListLayoutMetrics.swift	1921	מסכים וממשק
+Source/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift	8864	מסכים וממשק
+Source/iOS/Views/Common/iOSRowiHierarchicalCollectionViewController.swift	6946	מסכים וממשק
+Source/iOS/Views/Common/iOSSearchFilterViewController.swift	9054	מסכים וממשק
+Source/iOS/Views/HistoryComponents.swift	12020	מסכים וממשק
+Source/iOS/Views/HistoryFavoriteSections.swift	5531	מסכים וממשק
+Source/iOS/Views/LaunchScreen.storyboard	1967	מסכים וממשק
+Source/iOS/Views/LibraryViewControllerWrapper.swift	3930	מסכים וממשק
+Source/iOS/Views/Reader/OtzariaStudyCallReaderPanel.swift	3471	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/ReaderTabItemView.swift	3515	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/TOCNodeRow.swift	3605	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSBookAnnotationsView.swift	4823	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSBookSearchView.swift	4824	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderBottomToolbarView.swift	5806	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderNavigationPopoverView.swift	5827	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSReaderTabsPopoverView.swift	4192	מסכים וממשק
+Source/iOS/Views/Reader/Toolbar/iOSTOCView.swift	3985	מסכים וממשק
+Source/iOS/Views/Reader/iOSAnnotationEditorSheet.swift	6009	מסכים וממשק
+Source/iOS/Views/Reader/iOSBookInfoView.swift	4101	מסכים וממשק
+Source/iOS/Views/Reader/iOSReaderTabView.swift	3128	מסכים וממשק
+Source/iOS/Views/Reader/iOSReaderView.swift	11521	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSFolderSelectionGroup.swift	2790	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSMoveItemView.swift	3232	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSResultWriterView.swift	3548	מסכים וממשק
+Source/iOS/Views/Search/Bookmark/iOSSavedResultsView.swift	14402	מסכים וממשק
+Source/iOS/Views/Search/SearchComponents.swift	17302	מסכים וממשק
+Source/iOS/Views/SearchModeView.swift	10826	מסכים וממשק
+Source/iOS/Views/SearchResultsListView.swift	2978	מסכים וממשק
+Source/iOS/Views/ViewOptionsView.swift	6650	מסכים וממשק
+Source/iOS/Views/iOSHistoryView.swift	4223	מסכים וממשק
+Source/iOS/Views/iOSLibraryView.swift	11460	מסכים וממשק
+Source/iOS/Views/iOSLibraryViewController.swift	7874	מסכים וממשק
+Source/iOS/Views/iOSMainView.swift	5667	מסכים וממשק
+Source/iOS/Views/iOSRowiSidebarView.swift	1401	מסכים וממשק
+Source/iOS/Views/iPadLayout.swift	14186	מסכים וממשק
+Source/iOS/Views/iPhoneLayout.swift	6763	מסכים וממשק
+Source/iOS/Wrappers/BookListViewController.swift	2889	מסכים וממשק
+Source/iOS/Wrappers/BookListWrapper.swift	989	מימוש
+Source/iOS/Wrappers/iOSIbarotTextView.swift	36698	מסכים וממשק
+Source/id.lproj/InfoPlist.strings	143	משאבים ונכסים
+Vendor/OtzariaBootstrapTests/integration.swift	12340	בדיקות
+Vendor/OtzariaBootstrapTests/main.swift	7219	בדיקות
+Vendor/OtzariaDataProfileTests/main.swift	19558	בדיקות
+Vendor/OtzariaSearchEngine/PARITY.md	1520	תיעוד
+Vendor/OtzariaSearchEngine/README.md	4904	תיעוד
+Vendor/OtzariaSearchEngine/Resources/Acronyms.json	1366445	שירותים וליבה
+Vendor/OtzariaSearchEngine/Resources/dictionary.json	451576	שירותים וליבה
+Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py	11256	שירותים וליבה
+Vendor/OtzariaSearchEngine/Scripts/verify-api-parity.py	947	שירותים וליבה
+Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/Fixtures/otzaria-search-manifest-v22-fixed.json	5813	בדיקות
+Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/main.swift	11536	בדיקות
+Vendor/OtzariaSearchEngine/Tests/IndexingPolicyHarness/main.swift	3910	בדיקות
+Vendor/OtzariaSearchEngine/Upstream/RESOURCE_MANIFEST.json	2006	שירותים וליבה
+Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT	41	שירותים וליבה
+Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json	408	שירותים וליבה
+Vendor/OtzariaSearchEngine/build_xcframework.sh	2333	שירותים וליבה
+Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h	2136	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock	62882	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml	772	בנייה וכלים
+Vendor/OtzariaSearchEngine/ios_bridge/build.rs	2741	שירותים וליבה
+Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs	51742	שירותים וליבה
+Vendor/OtzariaSearchEngine/module.modulemap	94	שירותים וליבה
+Vendor/ZayitSearchPort/CI/build-prebuilt-index.workflow.example.yml	1089	בנייה וכלים
+Vendor/ZayitSearchPort/CODEX-INTEGRATION-INSTRUCTIONS.md	10078	תיעוד
+Vendor/ZayitSearchPort/DataFolder/manifest.example.json	242	משאבים ונכסים
+Vendor/ZayitSearchPort/LICENSES/THIRD_PARTY_NOTICES.md	459	תיעוד
+Vendor/ZayitSearchPort/PACKAGE-CONTENTS.md	1329	תיעוד
+Vendor/ZayitSearchPort/README.md	1871	תיעוד
+Vendor/ZayitSearchPort/Rust/Cargo.lock	38484	משאבים ונכסים
+Vendor/ZayitSearchPort/Rust/Cargo.toml	597	בנייה וכלים
+Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h	423	מימוש
+Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs	21690	מימוש
+Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs	1142	מימוש
+Vendor/ZayitSearchPort/Rust/src/engine.rs	13066	שירותים וליבה
+Vendor/ZayitSearchPort/Rust/src/ffi.rs	2487	מימוש
+Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs	2199	מימוש
+Vendor/ZayitSearchPort/Rust/src/index_schema.rs	1559	מודלים וחוזים
+Vendor/ZayitSearchPort/Rust/src/lib.rs	258	מימוש
+Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs	5754	מימוש
+Vendor/ZayitSearchPort/Rust/src/models.rs	1440	מודלים וחוזים
+Vendor/ZayitSearchPort/Rust/src/query_builder.rs	2354	מימוש
+Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs	2132	מימוש
+Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs	5381	מימוש
+Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs	5955	בדיקות
+Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh	1057	מימוש
+Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.ps1	735	משאבים ונכסים
+Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.sh	285	מימוש
+Vendor/ZayitSearchPort/Scripts/configure-xcode.rb	1368	מימוש
+Vendor/ZayitSearchPort/Scripts/sync-zayit-upstream.py	1064	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchAttributionView.swift	309	מסכים וממשק
+Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift	1894	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift	2945	שירותים וליבה
+Vendor/ZayitSearchPort/Swift/ZayitSearchFolderAccess.swift	4214	מימוש
+Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift	5330	מודלים וחוזים
+Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift	655	שירותים וליבה
+Vendor/ZayitSearchPort/Swift/ZayitSearchView.swift	4494	מסכים וממשק
+Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift	2061	מסכים וממשק
+Vendor/ZayitSearchPort/SwiftTests/main.swift	2356	בדיקות
+Vendor/ZayitSearchPort/Tools/index-builder/README.md	1258	תיעוד
+Vendor/ZayitSearchPort/Upstream/README.md	364	תיעוד
+Vendor/ZayitSearchPort/Upstream/UPSTREAM_COMMIT	41	משאבים ונכסים
+Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json	1394	משאבים ונכסים
+Vendor/ZayitSearchPort/VERIFICATION.md	872	תיעוד
+Vendor/iTorahCommunicationKit/Package.resolved	1264	משאבים ונכסים
+Vendor/iTorahCommunicationKit/Package.swift	916	בנייה וכלים
+Vendor/iTorahCommunicationKit/README.md	1196	תיעוד
+Vendor/iTorahCommunicationKit/SOURCE_REVISION.md	574	תיעוד
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift	6596	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationSession.swift	7468	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/ContentAvailability.swift	9245	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/InvitationClient.swift	5031	שירותים וליבה
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingChat.swift	54385	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingChatPanel.swift	43962	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingController.swift	3030	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift	3623	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift	878	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyCanonicalState.swift	3411	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderResolution.swift	1560	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyReaderSyncControls.swift	3801	מימוש
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift	17659	מודלים וחוזים
+Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudySharingTransport.swift	26844	מימוש
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/CommunicationTests.swift	1378	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift	3090	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/ContentAvailabilityTests.swift	16920	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/Fixtures/vectors.json	49164	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/InvitationTests.swift	2128	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/MeetingChatPanelSelectionTests.swift	5789	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/MeetingChatTests.swift	21162	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift	4949	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift	15224	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyCanonicalStateTests.swift	7104	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyFixtureResources.swift	1048	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift	10259	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift	13282	בדיקות
+Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift	10871	בדיקות
+ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
+docs/Optimasi Disk.md	3102	תיעוד
+docs/Struktur Kitab.md	9835	תיעוד
+docs/miniTest10-data-profile.md	1713	תיעוד
+docs/otzaria-search-artifacts.md	2977	תיעוד
+docs/v1.md	1725	תיעוד
+docs/v2.md	676	תיעוד
+maktabah_otsaria_phase1.zip	24434	משאבים ונכסים
+scripts/validate-project-board.sh	500	מימוש
