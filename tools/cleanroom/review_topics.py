@@ -15,6 +15,11 @@ CREATE INDEX topic_inbound ON topic_edge(dst,src);
 CREATE TABLE about(topic TEXT REFERENCES topic,work TEXT,ref TEXT,evidence TEXT,
                    PRIMARY KEY(topic,work,ref,evidence));
 CREATE INDEX about_reverse ON about(work,ref,topic);
+CREATE TABLE requested_span(topic TEXT REFERENCES topic, work TEXT, ref TEXT, evidence TEXT);
+CREATE TABLE rejected_span(evidence TEXT,edition TEXT REFERENCES editions,ref TEXT);
+CREATE TABLE span_point(topic TEXT REFERENCES topic,ref TEXT,evidence TEXT,position INTEGER,
+                        point INTEGER REFERENCES endpoint, PRIMARY KEY(topic,ref,evidence,point));
+CREATE INDEX span_reverse ON span_point(point);
 CREATE TABLE held(evidence TEXT, ref TEXT, reason TEXT);
 """
 
@@ -66,7 +71,14 @@ def import_topics(db, folder, catalog, wanted):
             for ref in refs:
                 title, _, address = ref.rpartition(" ")
                 if "-" in address:
-                    hold("range", ref)
+                    members = local_span(ref)
+                    if not members or len(titles[title]) != 1:
+                        hold("unsupported_range", ref)
+                        continue
+                    work, = titles[title]
+                    wanted.setdefault(work, set()).update(members)
+                    db.execute("INSERT INTO requested_span VALUES(?,?,?,?)",
+                               (links[0]["target"], work, ref, evidence))
                 elif not re.fullmatch(r"[1-9][0-9]*[ab]?(?::[1-9][0-9]*)+", address):
                     hold("section_or_unsupported", ref)
                 elif len(titles[title]) != 1:
@@ -122,3 +134,44 @@ def related(db, topic):
     return db.execute("""SELECT 'out',kind,dst FROM topic_edge WHERE src=?
         UNION SELECT 'in',kind,src FROM topic_edge WHERE dst=? ORDER BY 1,2,3""",
                       (topic, topic)).fetchall()
+
+
+def local_span(ref):
+    """Only explicit same-parent numeric final components are supported."""
+    start, _, end = ref.rpartition("-")
+    prefix, colon, first = start.rpartition(":")
+    if not colon or not re.fullmatch(r".+ [1-9][0-9]*[ab]?(?::[1-9][0-9]*)*", prefix):
+        return ()
+    if not re.fullmatch(r"[1-9][0-9]*", first) or not re.fullmatch(r"[1-9][0-9]*", end):
+        return ()
+    if not 0 < int(end) - int(first) < 512:
+        return ()
+    return tuple(f"{prefix}:{n}" for n in range(int(first), int(end) + 1))
+
+
+def resolve_spans(db):
+    for topic, work, ref, evidence in db.execute("SELECT * FROM requested_span"):
+        members = local_span(ref)
+        for edition, in db.execute("SELECT edition FROM editions WHERE work=?", (work,)):
+            points = db.execute("""SELECT p.id,p.ordinal,p.ref FROM resolution r
+                JOIN endpoint p ON p.id=r.point WHERE r.edition=? AND r.work=?
+                AND r.status='exact' AND r.ref IN (SELECT value FROM json_each(?))
+                ORDER BY p.ordinal""", (edition, work, json.dumps(members))).fetchall()
+            if (tuple(p[2] for p in points) != members
+                    or points[-1][1] - points[0][1] != len(members) - 1):
+                db.execute("INSERT INTO rejected_span VALUES(?,?,?)", (evidence, edition, ref))
+                continue
+            db.executemany("INSERT INTO span_point VALUES(?,?,?,?,?)",
+                           [(topic, ref, evidence, pos, p[0]) for pos, p in enumerate(points)])
+
+
+def span(db, topic, edition, ref):
+    return db.execute("""SELECT DISTINCT position,p.ref,p.textSHA FROM span_point s
+        JOIN endpoint p ON p.id=s.point WHERE s.topic=? AND p.edition=? AND s.ref=?
+        ORDER BY position""", (topic, edition, ref)).fetchall()
+
+
+def covering(db, edition, ref):
+    return db.execute("""SELECT DISTINCT topic,s.ref FROM endpoint p
+        JOIN span_point s ON s.point=p.id WHERE p.edition=? AND p.ref=?
+        ORDER BY topic,s.ref""", (edition, ref)).fetchall()

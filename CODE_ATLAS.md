@@ -1,5 +1,7 @@
 # Maktabah · חברותא ואוצריא
 
+- [Catalog14 · בדיקות קשרים, מהדורות ונושאים](tools/cleanroom/README.md)
+
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`integration/maayanot-11304-20261220`)
 

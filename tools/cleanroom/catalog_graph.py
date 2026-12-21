@@ -130,6 +130,8 @@ def build(root, receipt, output, review=None):
             for name, book in catalog["books"].items():
                 if book["workId"] in wanted:
                     index_book(db, root / "Library" / name, book, wanted[book["workId"]])
+            if review is not None:
+                review_topics.resolve_spans(db)
             check(set(wanted) == {r[0] for r in db.execute("SELECT work FROM editions")}, "missing work")
         output.hardlink_to(stage)
 
