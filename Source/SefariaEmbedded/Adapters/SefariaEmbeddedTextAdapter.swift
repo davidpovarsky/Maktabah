@@ -115,6 +115,16 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
         return .init(archive: archive, graph: graph, workPoints: links.rows)
     }
 
+    /// Cheap visibility hint only. A menu action still requires a verified source and target.
+    func hasWorkLinkCandidate(_ anchor: TextLocator) -> Bool {
+        guard let selection = anchor.archiveSelection, anchor.backend == .sefariaEmbedded,
+              selection.source.catalogSHA256 == editionArchive?.catalogSHA256,
+              case .canonicalRef(let ref) = anchor.position else { return false }
+        return workPoints?.contains {
+            $0.sourceWork.utf8.elementsEqual(anchor.workKey.utf8) && $0.sourceRef.utf8.elementsEqual(ref.utf8)
+        } == true
+    }
+
     private func matchingPoints(_ anchor: TextLocator) async throws -> [WorkPoint] {
         guard let workPoints else { throw LibraryBackendError.capabilityUnavailable }
         guard anchor.archiveSelection != nil, case .canonicalRef(let ref) = anchor.position
@@ -1185,6 +1195,10 @@ extension SefariaEmbeddedTextAdapter {
         return try editionArchive.locator(from: entry, reference: reference)
     }
 
+    func workLinkEditionStarts(for works: Set<String>) -> [TextLocator] {
+        editionArchive?.starts(for: works) ?? []
+    }
+
     var mountedEditionStarts: [(TextLocator, [String])] { editionArchive?.starts ?? [] }
 
     func literalArchiveSearch(_ request: LibrarySearchRequest,
@@ -1243,6 +1257,11 @@ private extension SefariaEditionArchive {
     /// Reuse the initial verified read. Refreshing a catalog never scans the ZIPs again.
     var starts: [(TextLocator, [String])] {
         editions.keys.sorted().compactMap { start(for: $0) }
+    }
+
+    func starts(for works: Set<String>) -> [TextLocator] {
+        editions.values.filter { works.contains($0.book.workId) }
+            .map { $0.book.editionId }.sorted().compactMap { start(for: $0)?.0 }
     }
 
     var workIDs: Set<String> { Set(editions.values.map { $0.book.workId }) }
