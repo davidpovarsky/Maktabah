@@ -311,6 +311,10 @@ private struct OtzariaHanlinExternalDeploymentKey: EnvironmentKey {
     static let defaultValue: OtzariaHanlinExternalDeployment? = nil
 }
 
+private struct OtzariaHanlinBridgeSceneKey: EnvironmentKey {
+    static let defaultValue: HanlinBridgeHostScene? = nil
+}
+
 extension EnvironmentValues {
     /// The canonical native deployment/account owner supplies its real identity
     /// and authorization session. Nil shows disabled original P3 settings.
@@ -318,28 +322,52 @@ extension EnvironmentValues {
         get { self[OtzariaHanlinExternalDeploymentKey.self] }
         set { self[OtzariaHanlinExternalDeploymentKey.self] = newValue }
     }
+
+    /// A projection of the root's existing scene, including its unavailable state.
+    /// Native Settings never creates another connection or lifecycle owner.
+    var otzariaHanlinBridgeScene: HanlinBridgeHostScene? {
+        get { self[OtzariaHanlinBridgeSceneKey.self] }
+        set { self[OtzariaHanlinBridgeSceneKey.self] = newValue }
+    }
 }
 
-/// Projects the SAME original P3 settings inside the local chat. Only the root
-/// modifier observes scene availability; dismissing this sheet during an
-/// exclusive handoff must not suspend or retire the root's pending factory.
+/// Projects the SAME original P3 Form inside native Settings. Only the root
+/// observes scene availability; leaving Settings does not suspend its factory.
 struct OtzariaHanlinBridgeSettingsProjection: View {
     let scene: HanlinBridgeHostScene
-    @State private var showsSettings = false
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        HanlinBridgeSettingsButton(openSettings: { showsSettings = true })
-            .sheet(isPresented: $showsSettings) {
-                NavigationStack {
-                    HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
-                        appearance: .init(), actions: scene.settingsActions)
-                        .toolbar {
-                            ToolbarItem(placement: .confirmationAction) {
-                                Button(String(localized: "Done")) { showsSettings = false }
-                            }
-                        }
+        HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+            appearance: .init(), actions: scene.settingsActions)
+            // Do not carry the SDK Form's pending action/error into a new scene.
+            .id(ObjectIdentifier(scene))
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let connectionNotice {
+                    Text(verbatim: connectionNotice)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
+                        .accessibilityIdentifier("hanlin.bridge.hostNotice")
                 }
             }
+    }
+
+    private var connectionNotice: String? {
+        let language = locale.language.languageCode?.identifier
+        let isHebrew = language == "he" || language == "iw"
+        if scene.lastCleanupError != nil {
+            return isHebrew
+                ? "לא התקבל אישור לניתוק החיבור הקודם של Hanlin או לביטול ההרשאה שלו. יש לבדוק את החיבור לפני התחברות מחדש."
+                : "The previous Hanlin connection has not confirmed disconnection or revocation. Check that connection before reconnecting."
+        }
+        if !scene.hasConnectionSetup && !scene.isConfigured {
+            return isHebrew
+                ? "החיבור ל־Hanlin אינו זמין כרגע באפליקציה זו."
+                : "A Hanlin connection is not available in this app right now."
+        }
+        return nil
     }
 }
 #endif

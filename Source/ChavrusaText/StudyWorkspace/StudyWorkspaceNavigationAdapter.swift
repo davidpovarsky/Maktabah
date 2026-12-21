@@ -985,11 +985,10 @@ final class StudyWorkspaceNavigationAdapter {
                     initialRequest = try reservation.willLoadOriginal(tab: tab)
                 } catch { reservation.recordPublicationFailure(error); invalidateNativeGroupSelection(reservation); return }
             } else { initialRequest = nil }
-            if let locator = document.session.locator {
-                tab.viewModel.loadBackendContent(locator, continuing: initialRequest)
-            } else {
-                tab.viewModel.loadInitialContent(initialContentId: document.session.contentId, continuing: initialRequest)
-            }
+            tab.viewModel.restoreSavedContent(locator: document.session.locator,
+                initialContentId: document.session.contentId,
+                savedBook: .init(bookID: document.session.bookId, title: document.session.bookTitle,
+                    backendLocator: document.session.backendLocator), continuing: initialRequest)
             tab.viewModel.loadTOC(book: tab.book)
             if let reservation = owner {
                 do { try reservation.didLoadOriginal(tab: tab); try validateNativeGroupSelection(reservation) }
@@ -1142,12 +1141,18 @@ final class StudyWorkspaceNavigationAdapter {
             var state = vm.readerState
             state.scrollPosition = vm.fetchScrollPosition?() ?? state.scrollPosition
             state.selectedRange = vm.fetchSelectedRange?() ?? state.selectedRange
+            let pending = state.otzariaRestorationPosition
             return ReaderDocumentTab(backend: backend, session: .init(
-                id: tab.id, bookId: tab.book.id, bookTitle: tab.book.title, backendLocator: tab.book.backendLocator,
-                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID,
-                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
-                page: vm.currentPage ?? state.currentPage, part: vm.currentPart ?? state.currentPart,
-                scrollPosition: state.scrollPosition, selectedRange: state.selectedRange, expandedNodeIDs: state.expandedNodeIDs,
+                id: tab.id, bookId: pending?.book.bookID ?? tab.book.id,
+                bookTitle: pending == nil ? tab.book.title : pending?.book.title,
+                backendLocator: pending == nil ? tab.book.backendLocator : pending?.book.backendLocator,
+                contentId: pending == nil ? (vm.currentID ?? tab.initialContentId ?? state.currentID) : pending?.contentID,
+                locator: pending == nil ? (vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator) : pending?.locator,
+                otzariaSourceAnchor: state.otzariaSourceAnchor,
+                page: pending == nil ? (vm.currentPage ?? state.currentPage) : pending?.page,
+                part: pending == nil ? (vm.currentPart ?? state.currentPart) : pending?.part,
+                scrollPosition: pending == nil ? state.scrollPosition : pending?.scrollPosition,
+                selectedRange: pending == nil ? state.selectedRange : pending?.selectedRange, expandedNodeIDs: state.expandedNodeIDs,
                 sidebarScrollPosition: state.sidebarScrollPosition, isSidebarCollapsed: state.isSidebarCollapsed,
                 searchText: vm.searchText, searchModeRaw: vm.searchMode?.rawValue, nearDistance: vm.nearDistance,
                 highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout,
@@ -1177,6 +1182,8 @@ final class StudyWorkspaceNavigationAdapter {
         vm.readerState.sidebarScrollPosition = state.sidebarScrollPosition
         vm.readerState.isSidebarCollapsed = state.isSidebarCollapsed ?? false
         vm.readerState.currentLocator = state.locator
+        vm.readerState.currentID = state.contentId
+        vm.readerState.otzariaSourceAnchor = state.otzariaSourceAnchor
         vm.readerState.currentPage = state.page
         vm.readerState.currentPart = state.part
         vm.readerState.studyLayout = state.studyLayout?.normalized(for: book.backendLocator ?? state.locator)

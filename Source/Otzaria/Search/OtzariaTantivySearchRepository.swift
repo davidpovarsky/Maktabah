@@ -727,19 +727,30 @@ final class OtzariaTantivySearchRepository: @unchecked Sendable {
         let openTag = "<font color=red>"
         let closeTag = "</font>"
 
+        // Decode fragments without trimming away word boundaries around a hit.
+        // Collapse a shared boundary once, then trim only the complete snippet.
+        func appendFragment(_ text: String, attributes: [NSAttributedString.Key: Any]? = nil) {
+            var fragment = text
+            if mutable.string.hasSuffix(" "), fragment.hasPrefix(" ") {
+                fragment.removeFirst()
+            }
+            mutable.append(NSAttributedString(string: fragment, attributes: attributes))
+        }
+
         while let openRange = remaining.range(of: openTag, options: [.caseInsensitive]) {
             let before = String(remaining[..<openRange.lowerBound])
             if !before.isEmpty {
-                mutable.append(NSAttributedString(string: OtzariaSearchSnippetRenderer.plainText(fromHTML: before)))
+                appendFragment(OtzariaSearchSnippetRenderer.plainText(
+                    fromHTML: before, trimmingBoundaryWhitespace: false
+                ))
             }
             remaining = String(remaining[openRange.upperBound...])
             guard let closeRange = remaining.range(of: closeTag, options: [.caseInsensitive]) else { break }
             let highlighted = String(remaining[..<closeRange.lowerBound])
-            let plainHighlighted = OtzariaSearchSnippetRenderer.plainText(fromHTML: highlighted)
-            mutable.append(NSAttributedString(
-                string: plainHighlighted,
-                attributes: highlightAttributes()
-            ))
+            let plainHighlighted = OtzariaSearchSnippetRenderer.plainText(
+                fromHTML: highlighted, trimmingBoundaryWhitespace: false
+            )
+            appendFragment(plainHighlighted, attributes: highlightAttributes())
             let words = plainHighlighted
                 .components(separatedBy: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -749,7 +760,9 @@ final class OtzariaTantivySearchRepository: @unchecked Sendable {
         }
 
         if !remaining.isEmpty {
-            mutable.append(NSAttributedString(string: OtzariaSearchSnippetRenderer.plainText(fromHTML: remaining)))
+            appendFragment(OtzariaSearchSnippetRenderer.plainText(
+                fromHTML: remaining, trimmingBoundaryWhitespace: false
+            ))
         }
 
         var seen = Set<String>()
@@ -758,7 +771,15 @@ final class OtzariaTantivySearchRepository: @unchecked Sendable {
         if mutable.length == 0 {
             return (NSAttributedString(string: OtzariaSearchSnippetRenderer.plainText(fromHTML: html)), uniqueTerms)
         }
-        return (mutable, uniqueTerms)
+        let string = mutable.string as NSString
+        let visibleCharacters = CharacterSet.whitespacesAndNewlines.inverted
+        let first = string.rangeOfCharacter(from: visibleCharacters)
+        guard first.location != NSNotFound else {
+            return (NSAttributedString(string: ""), uniqueTerms)
+        }
+        let last = string.rangeOfCharacter(from: visibleCharacters, options: .backwards)
+        let visibleRange = NSRange(location: first.location, length: NSMaxRange(last) - first.location)
+        return (mutable.attributedSubstring(from: visibleRange), uniqueTerms)
     }
 
     private func highlightAttributes() -> [NSAttributedString.Key: Any] {

@@ -549,9 +549,15 @@ final class ZayitSearchSessionController: ObservableObject {
         }
         let files = urls.map { url in
             let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
-            return "\(url.path)|\(attributes?[.size] ?? 0)|\(attributes?[.modificationDate] ?? "missing")"
+            // Date's display description drops subsecond precision. Preserve
+            // the exact filesystem timestamp so same-size replacements revalidate.
+            let modificationStamp = (attributes?[.modificationDate] as? Date).map {
+                String($0.timeIntervalSinceReferenceDate.bitPattern)
+            } ?? "missing"
+            return "\(url.path)|\(attributes?[.size] ?? 0)|\(modificationStamp)"
         }
-        return ([OtzariaDataProfileRegistry.activeProfileID, String(describing: OtzariaDatabaseAccessController.shared.source),
+        return (["zayit-index-schema:\(ZayitSearchArtifactManifest.currentIndexSchemaVersion)",
+                 OtzariaDataProfileRegistry.activeProfileID, String(describing: OtzariaDatabaseAccessController.shared.source),
                  String(ZayitSearchDataController.shared.revision),
                  managedDatabaseIdentityStamp(existingSeforimDB: existingSeforimDB)] + files)
             .joined(separator: "\u{1f}")

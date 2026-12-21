@@ -32,17 +32,33 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
         let owner: ObjectIdentifier?
         let deployment: ObjectIdentifier?
     }
+    private struct BridgeAvailability: Hashable {
+        let scene: ObjectIdentifier
+        let isActive: Bool
+    }
     let owner: OtzariaHanlinChatOwner?
+    let openSettings: @MainActor () -> Void
     @Environment(\.otzariaHanlinExternalDeployment) private var deployment
+    @Environment(\.scenePhase) private var phase
     @State private var unavailableBridge = HanlinBridgeHostScene(
         appDisplayName: String(localized: "Otzaria"), deviceDisplayName: UIDevice.current.name)
     func body(content: Content) -> some View {
+        let scene = owner?.bridgeScene ?? unavailableBridge
         let dismissedSessionID = owner?.presentation?.id
         return content
             .environment(\.otzariaHanlinChatOwner, owner)
+            .environment(\.otzariaHanlinBridgeScene, scene)
             // One scene-lived P3 model stays ABOVE every original chat/Inspector
             // sheet. Closing a local chat cannot destroy its external factory.
-            .hanlinBridgeHost(owner?.bridgeScene ?? unavailableBridge, settingsPlacement: .topInset)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                // The original strip owns live-lease visibility and expiry.
+                HanlinBridgeStatusStrip(snapshot: scene.snapshot, openSettings: openSettings)
+            }
+            .task(id: ObjectIdentifier(scene)) { await scene.observe() }
+            .task(id: BridgeAvailability(scene: ObjectIdentifier(scene), isActive: phase == .active)) {
+                await scene.setAvailability(phase == .active ? .visible : .background)
+            }
+            .onDisappear { _ = scene.suspend() }
             .task(id: DeploymentObservation(owner: owner.map(ObjectIdentifier.init),
                                            deployment: deployment.map(ObjectIdentifier.init))) {
                 await owner?.configureExternalDeployment(deployment)
@@ -187,9 +203,6 @@ struct OtzariaHanlinChatView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Close"), action: session.close)
                         .accessibilityIdentifier("otzaria-hanlin-close")
-                }
-                ToolbarItem(placement: .secondaryAction) {
-                    OtzariaHanlinBridgeSettingsProjection(scene: owner.bridgeScene)
                 }
             }
         }

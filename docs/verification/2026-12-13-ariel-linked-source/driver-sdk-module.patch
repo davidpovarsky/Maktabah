@@ -1,0 +1,41 @@
+--- attempt01/run_checks.py
++++ attempt02/run_checks.py
+@@ -64,11 +64,14 @@
+         if digest(ROOT / name) != expected:
+             raise RuntimeError("Pinned source differs: " + name)
+     args.out.mkdir(parents=True, exist_ok=False)
+-    module = args.out / "SQLite3"
+-    module.mkdir()
+-    (module / "module.modulemap").write_text(
+-        'module SQLite3 [system] { header ' + json.dumps(str(args.sqlite_header.resolve()))
+-        + ' link "sqlite3" export * }\n')
++    sdk_module = args.sdk / "usr/include/SQLite3.modulemap" if args.sdk else None
++    module = None
++    if not sdk_module or not sdk_module.is_file():
++        module = args.out / "SQLite3"
++        module.mkdir()
++        (module / "module.modulemap").write_text(
++            'module SQLite3 [system] { header ' + json.dumps(str(args.sqlite_header.resolve()))
++            + ' link "sqlite3" export * }\n')
+     fixture = (ROOT / "Fixture.swift").read_text()
+     resolver = (ROOT / "OriginalBookResolver.swift").read_text()
+     if fixture.count("    // ORIGINAL_BOOK_RESOLVER") != 1:
+@@ -83,6 +86,7 @@
+               "postimage_git_blob": "e852e51e3d19e424c275c509f59dbaa8378edac3",
+               "inputs": {name: digest(ROOT / name) for name in [*PINS, "Fixture.swift", "run_checks.py"]},
+               "commands": commands, "result": "INCOMPLETE",
++              "sqlite_module": str(sdk_module) if module is None else str(module / "module.modulemap"),
+               "app_build": "NOT_RUN", "native": "NOT_RUN", "physical": "NOT_RUN", "testflight": "NOT_RUN"}
+     try:
+         for label, filename, expected_exit, summary in [
+@@ -101,7 +105,9 @@
+             compile_command = [str(args.swiftc), "-swift-version", "5", "-parse-as-library",
+                                "-j", "1",
+                                "-module-cache-path", str(args.out / "module-cache"),
+-                               "-I", str(module), str(generated), "-o", str(binary)]
++                               str(generated), "-o", str(binary), "-lsqlite3"]
++            if module:
++                compile_command.extend(["-I", str(module)])
+             if args.sdk:
+                 compile_command.extend(["-sdk", str(args.sdk)])
+             status, timed_out = execute(compile_command, 45, args.out / (label + "-compile.log"), commands)

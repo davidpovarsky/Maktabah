@@ -1,0 +1,98 @@
+{
+  "agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "conversation_id": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "entry_utc": "2026-12-14T17:02:22.219543+00:00",
+  "deadline_epoch": 1797267862.219543,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 52,
+    "estimated_available_ram": 8933531975,
+    "required_ram": 5905580032,
+    "disk_free": 30512984064,
+    "required_disk": 11945377792,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "5305efcdda686ca16e78642c73f0e724a7929fb3",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "connection_baseline": {
+      "sha256": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+      "git_blob_sha": "035ce54531345b47abc0a0108222bc147634242a"
+    },
+    "connection_candidate": {
+      "sha256": "2c02742551552a809eed51e0fc5cc2982daea9c9bdbfd165b601e168170a22b7",
+      "git_blob_sha": "bf8f42334c60e8e497a1e0c0487c92fcfaf3cea2"
+    },
+    "statement": {
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "git_blob_sha": "bae17dde1ffdac67a705c56edd53ced7b4cca0f2"
+    },
+    "error": {
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "git_blob_sha": "d7c8fd55da61a251eb175434778a6d4ff6e403ff"
+    },
+    "driver": {
+      "sha256": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d",
+      "git_blob_sha": "a694547636eef400e9d9f455844a2d5df3c68c69"
+    },
+    "prior_baseline": {
+      "sha256": "6af8454223ed7b2fdc72e7bd58ea1526dee1ae27ae65ef39fc0817b4a45c7825",
+      "git_blob_sha": "6fecb3406e8af2e5297c4f656aff30ab6f04e8d7"
+    }
+  },
+  "root": "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Noam V5 original SQLite cancellation component; no app/simulator/release",
+  "operator_agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "operator_run_id": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "grant_ref": "Owner PRODUCT-DEVELOPMENT-CONTINUOUS-V5 and Ariel instruction proceed focused native SQLite cancellation + necessary lifecycle; no protected release",
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Inherited original History/SQLite controllerOSreserve"
+      },
+      {
+        "owner": "Pinkha-BFT03",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 4294967296,
+        "source_ref": "Mac2 /Users/m1/builds/pinkha-shira-v5-56df3cb9/bft03/fresh-admission.json SHA24e4186987f5ad198d4a0b6b8b72c2b989136b8eca14f362f92a0415686609ee actualbudget2400s, entry16:53:15Z; wrapper51662 birth17:53:15"
+      },
+      {
+        "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Noam prepared exact3originalproductfiles,27fixturechecks;120swhole thenzero future; rootreview CLEAR"
+      }
+    ]
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [],
+  "controller_sha256": "4770e331964e3e023fc4b67ef15a34f6f41fedc7f25fb7d82eb70db0640c35fa",
+  "source_files": {
+    "OtzariaSQLiteConnection_baseline.swift": "connection_baseline",
+    "OtzariaSQLiteConnection_candidate.swift": "connection_candidate",
+    "OtzariaSQLiteStatement.swift": "statement",
+    "OtzariaSQLiteError.swift": "error",
+    "Driver.swift": "driver",
+    "BASELINE-REFERENCE.json": "prior_baseline"
+  },
+  "private_preferences_before": [],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.noam.sqlite-cancel.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "case_count": 27,
+  "run_budget_contract": "Original downstream product3files; new real SQLite cancellation23 plus cancellation/close4; retained prior baseline13/27 plus one candidatecompile45s and candidateruntime5s, terminal15s reserved inside120s from first allocation; Linux-only lifetime oracle not used",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Inherited History controller resource guards: root/directory/file inode blocks, private preferences actual,1MiB preference allowance and1MiB result reserve inside128MiB; OS/peer forecasts frozen"
+}

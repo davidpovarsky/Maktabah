@@ -1,0 +1,38 @@
+{
+  "CAPTURE.json": {
+    "bytes": 960,
+    "sha256": "24cddda59f01a4eca82894ac81bcf1071b67d812e4154f3e5035f0c4c7d6a44f"
+  },
+  "HanlinQueryBoundary.swift": {
+    "bytes": 2996,
+    "sha256": "0c1b64f3b7eb8b0bd095e5faad38416e9fa66c6f806cacbcebc8c9195f2c927a"
+  },
+  "HanlinQueryCancellationChecks.swift": {
+    "bytes": 5086,
+    "sha256": "1d6d0932ca5119a4b387764088164680434978ad0878c806da67c424fe08f1b3"
+  },
+  "MaktabahHanlinRequestPolicy.swift": {
+    "bytes": 4911,
+    "sha256": "c7412297bcd547bdbd4497576b8ebded80bc649d3fec6b6d870c9d15e2e92dfc"
+  },
+  "ORACLE.json": {
+    "bytes": 1073,
+    "sha256": "15c118b92029b4f6c43b36c1d2342eb6a04f85705b5111225354353da89350ed"
+  },
+  "baseline/CompleteOriginal.swift": {
+    "bytes": 2192,
+    "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+  },
+  "baseline/OriginalQuery.swift": {
+    "bytes": 1357,
+    "sha256": "6544c80b47399508342ab0977f2ed164fe8cb6d68bbffb5c5b6eef8a0e4fd14e"
+  },
+  "candidate/CompleteOriginal.swift": {
+    "bytes": 2733,
+    "sha256": "cad126aff01d0a1ec1759374e6243eb3f9c7403bb99497d197973c9b2fd416f3"
+  },
+  "candidate/OriginalQuery.swift": {
+    "bytes": 1898,
+    "sha256": "9dacbc7215b228a1c30494101fbdf2a1aee5840b9820d5c28e0de8d2e86cf05c"
+  }
+}

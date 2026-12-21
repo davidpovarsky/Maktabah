@@ -1,0 +1,29 @@
+{
+  "host": "host_a7a5c99a2800101b",
+  "root": "/Users/m1/builds/otz-noam-sqlite-cancel-v5-7f1757a3-attempt02-mac2",
+  "observations": [
+    {
+      "utc": "2026-12-14T17:03:32.652411+00:00",
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T17:03:32.740559+00:00",
+      "remaining": []
+    }
+  ],
+  "inputs_unchanged": true,
+  "actual_pins": {
+    "OtzariaSQLiteConnection_baseline.swift": "d18dbbe56e5f240379b3592b7ff680ad1f5c0736e7777cc42b5c60a8ccc79f89",
+    "OtzariaSQLiteConnection_candidate.swift": "2c02742551552a809eed51e0fc5cc2982daea9c9bdbfd165b601e168170a22b7",
+    "OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Driver.swift": "4101cb051219a10b0dcf22772883eb60167a459cf4e12b4c3940c35965bfeb8d",
+    "BASELINE-REFERENCE.json": "6af8454223ed7b2fdc72e7bd58ea1526dee1ae27ae65ef39fc0817b4a45c7825"
+  },
+  "controller_unchanged": true,
+  "controller_sha256": "4770e331964e3e023fc4b67ef15a34f6f41fedc7f25fb7d82eb70db0640c35fa",
+  "result_sha256": "9b0b2d5ae52f8ef27a33e5e2c4264fb154812d02d4b172b66aaccb85d52358b3",
+  "future_RAM": 0,
+  "future_NEW": 0,
+  "qualification": "actual provider terminal0 + original two empty closure observations + independent two snapshots; candidate27/27 with prior exactbaseline13/27"
+}

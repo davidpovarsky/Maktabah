@@ -28,6 +28,8 @@ class ResultsViewManager: NSObject {
     private let resultCellIdentifier = NSUserInterfaceItemIdentifier(CellIViewIdentifier.bookmarkChild.rawValue)
 
     private var isSearching = false
+    // Keep tree changes on the displayed query while the next query debounces.
+    private var appliedSearchQuery = ""
     private var searchResultsByFolder: [Int64?: [ResultNode]] = [:]
     private var matchingFolderIds: Set<Int64> = []
 
@@ -101,6 +103,7 @@ class ResultsViewManager: NSObject {
 
     func applyTreeChange(_ change: BookmarkTreeChange) {
         guard !isSearching else {
+            _ = rebuildSearchResults(for: appliedSearchQuery)
             outlineView.reloadData()
             return
         }
@@ -185,12 +188,8 @@ class ResultsViewManager: NSObject {
             }
 
             let query = text.lowercased()
-            let matchedFolders = vm.searchFoldersInMemory(query)
-            matchingFolderIds = Set(matchedFolders.map(\.id))
-
-            let resultsWithPath = vm.searchResultsWithFolderPath(query)
-            buildGroupedSearchResults(from: resultsWithPath)
-
+            let resultsWithPath = rebuildSearchResults(for: query)
+            appliedSearchQuery = query
             isSearching = true
             applySearchUI(resultsWithPath: resultsWithPath)
         }
@@ -198,9 +197,19 @@ class ResultsViewManager: NSObject {
 
     private func resetSearchState() {
         isSearching = false
+        appliedSearchQuery = ""
         searchResultsByFolder.removeAll()
         matchingFolderIds.removeAll()
         outlineView.reloadData()
+    }
+
+    private func rebuildSearchResults(for query: String) -> [SearchResultWithPath] {
+        let matchedFolders = vm.searchFoldersInMemory(query)
+        matchingFolderIds = Set(matchedFolders.map(\.id))
+
+        let resultsWithPath = vm.searchResultsWithFolderPath(query)
+        buildGroupedSearchResults(from: resultsWithPath)
+        return resultsWithPath
     }
 
     private func buildGroupedSearchResults(from resultsWithPath: [SearchResultWithPath]) {

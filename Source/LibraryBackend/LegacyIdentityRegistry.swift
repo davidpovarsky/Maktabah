@@ -112,8 +112,12 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         guard let snapshot else { return }
         persist(snapshot)
         lock.synchronized {
-            persistedGeneration = max(persistedGeneration, snapshot.3)
             persistenceScheduled = false
+            // A mutation can arrive after the flush snapshot was captured.
+            // Keep it scheduled even when the older queued callback is retired.
+            if mutationGeneration > persistedGeneration {
+                schedulePersistenceLocked()
+            }
         }
     }
 
@@ -133,7 +137,6 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         guard let snapshot else { return }
         persist(snapshot)
         lock.synchronized {
-            persistedGeneration = max(persistedGeneration, snapshot.3)
             persistenceScheduled = false
             if mutationGeneration > persistedGeneration {
                 schedulePersistenceLocked()
@@ -143,14 +146,18 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
 
     private func persist(_ snapshot: ([String: Int], [Int: TextLocator], [String: String], UInt64)) {
         lock.lock(); defer { lock.unlock() }
-        guard sharedDatabase == nil else { return }
+        // Snapshot capture and this write can be separated by a newer flush.
+        // Admit and acknowledge a generation under the same write lock so an
+        // older queued snapshot cannot overwrite already persisted identities.
+        guard sharedDatabase == nil, snapshot.3 > persistedGeneration else { return }
         defaults.set(snapshot.0, forKey: mapKey)
         defaults.set(snapshot.2, forKey: titleKey)
         let storedReverse = Dictionary(uniqueKeysWithValues: snapshot.1.map { (String($0.key), $0.value) })
         if let data = try? JSONEncoder().encode(storedReverse) {
             defaults.set(data, forKey: locatorKey)
         }
-        lock.synchronized { persistenceBatchCount += 1 }
+        persistedGeneration = max(persistedGeneration, snapshot.3)
+        persistenceBatchCount += 1
     }
 }
 
@@ -241,10 +248,10 @@ final class CrossBackendBookIdentityIndex: @unchecked Sendable {
     }
 
     func canonicalID(for work: LibraryWork) -> Int? {
-        if let existing = canonicalID(for: work.locator) { return existing }
         let key = Self.workKey(work.locator.backend, work.locator.workKey)
         let candidates = Set([work.heTitle, work.title].compactMap { $0 }.map(Self.normalizedTitle))
-        let matched: Int? = lock.synchronized {
+        return lock.synchronized {
+            if let existing = canonicalIDsByWork[key] { return existing }
             guard !preparedCatalogWorkKeys.contains(key) else { return nil }
             let matchedIDs = Set(candidates.compactMap { otzariaIDsByTitle[$0] })
             guard matchedIDs.count == 1, let candidate = matchedIDs.first else { return nil }
@@ -253,10 +260,12 @@ final class CrossBackendBookIdentityIndex: @unchecked Sendable {
                     && existingKey.hasPrefix("\(work.locator.backend.rawValue)|")
                     && existingKey != key
             }
-            return alreadyClaimed ? nil : candidate
+            guard !alreadyClaimed else { return nil }
+            // Admit and publish the claim together. A competing work from the
+            // same backend must observe this identity before it can claim it.
+            canonicalIDsByWork[key] = candidate
+            return candidate
         }
-        if let matched { register(work, canonicalID: matched) }
-        return matched
     }
 
     func canonicalID(for locator: TextLocator) -> Int? {

@@ -22,9 +22,11 @@ extension iOSNavigationManager {
         switch locator.backend {
         case .otzaria:
             guard case .legacyLine(let lineIndex) = locator.position,
-                  let bookID = Int(locator.workKey.replacingOccurrences(of: "book:", with: "")),
-                  let book = LibraryDataManager.shared.getBook([bookID]).first
-                    ?? (try? OtzariaMaktabahBridge.shared.fetchBook(byId: bookID)) else { return }
+                  lineIndex >= 0,
+                  let book = try? OtzariaMaktabahBridge.shared.resolveBook(
+                    stableKey: locator.workKey,
+                    expectedBookId: 0
+                  ) else { return }
             openBookInNewTab(book, initialContentId: lineIndex)
         case .sefaria, .sefariaEmbedded:
             var targetLocator = locator

@@ -1,0 +1,18 @@
+DuckDuckGoTabsPort (ChavrusaText Study Workspace Tabs Port)
+
+This directory contains source code derived from DuckDuckGo Apple Browsers
+(https://github.com/duckduckgo/apple-browsers), including components ported from
+commit f1d574485cf2f0586bcb284e8b3ca8c2f6ff7f32 (TabSwitcherPageViewController.swift,
+TabViewCell.swift, TabViewGridCell.swift, TabViewListCell.swift) and iOS tab bar
+layout/view components.
+
+Copyright (c) 2017-2026 DuckDuckGo. All rights reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. A copy of the License is
+included in the LICENSE file in this directory and at
+Source/ChavrusaText/ThirdPartyNotices/DuckDuckGo-apple-browsers.txt.
+
+Modifications:
+- Adapted for Maktabah / ChavrusaText book-domain study workspace integration,
+  RTL/Hebrew reader tab presentation, and lifecycle safety.

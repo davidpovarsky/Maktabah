@@ -1,0 +1,1087 @@
+{
+  "owner": "agent-ade3b7aacce14f4e92ed832ec572302e",
+  "entry_utc": "2026-12-13T04:26:34.858397+00:00",
+  "runner_pid": 38887,
+  "phases": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/cache",
+        "ZayitSearchModels.swift",
+        "baseline-ZayitSearchDataValidator.swift",
+        "OriginalManifestDeclaration.swift",
+        "ZayitIndexVersionAdmission.swift",
+        "-o",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-admission"
+      ],
+      "started_utc": "2026-12-13T04:26:35.046158+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:35.046093+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52192776192,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 45,
+      "pid": 38912,
+      "pgid": 38912,
+      "returncode": 0,
+      "elapsed_seconds": 4.34103425,
+      "completed_utc": "2026-12-13T04:26:39.387193+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": []
+    },
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/cache",
+        "ZayitSearchModels.swift",
+        "candidate-ZayitSearchDataValidator.swift",
+        "OriginalManifestDeclaration.swift",
+        "ZayitIndexVersionAdmission.swift",
+        "-o",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-admission"
+      ],
+      "started_utc": "2026-12-13T04:26:39.489780+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:39.489693+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52161110016,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 45,
+      "pid": 38955,
+      "pgid": 38955,
+      "returncode": 0,
+      "elapsed_seconds": 1.302622458,
+      "completed_utc": "2026-12-13T04:26:40.792407+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": []
+    },
+    {
+      "name": "baseline-at-limit-run",
+      "command": [
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-admission",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-at-limit-VARIANTS.json",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-at-limit-CHECKS.json"
+      ],
+      "started_utc": "2026-12-13T04:26:40.906637+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:40.906565+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52143706112,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 5,
+      "pid": 38972,
+      "pgid": 38972,
+      "returncode": 0,
+      "elapsed_seconds": 0.4136332499999993,
+      "completed_utc": "2026-12-13T04:26:41.320280+00:00",
+      "stdout_sha256": "0a6a8486e298a0d6006672ccc49db70a0cb3ecfb99e80aa11582e841db69e1d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": [],
+      "checks_sha256": "56c1efef4cc03c9cbe56a40aab89dfcdf77b344107bea912c9472a17722b16f0",
+      "checks": [
+        {
+          "name": "schema3/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "schema3/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "schema2/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema2/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "malformed_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "malformed_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_schema/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_schema/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema4/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema4/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "string_schema3/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "string_schema3/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "boolean_schema/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "boolean_schema/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "empty_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "empty_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "metadata_directory/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "metadata_directory/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "regular_file_alias/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "regular_file_alias/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "directory_alias/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "directory_alias/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "unreadable_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "unreadable_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "exact_16MiB_valid_JSON/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "exact_16MiB_valid_JSON/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "managed and generic schema3",
+          "observedAllowed": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-at-limit-run",
+      "command": [
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-admission",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-at-limit-VARIANTS.json",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-at-limit-CHECKS.json"
+      ],
+      "started_utc": "2026-12-13T04:26:41.413018+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:41.412954+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52143751168,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 5,
+      "pid": 38979,
+      "pgid": 38979,
+      "returncode": 0,
+      "elapsed_seconds": 0.19029933399999965,
+      "completed_utc": "2026-12-13T04:26:41.603326+00:00",
+      "stdout_sha256": "0a6a8486e298a0d6006672ccc49db70a0cb3ecfb99e80aa11582e841db69e1d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": [],
+      "checks_sha256": "56c1efef4cc03c9cbe56a40aab89dfcdf77b344107bea912c9472a17722b16f0",
+      "checks": [
+        {
+          "name": "schema3/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "schema3/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "schema2/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema2/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "malformed_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "malformed_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_schema/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "missing_schema/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema4/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "schema4/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "string_schema3/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "string_schema3/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "boolean_schema/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "boolean_schema/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "empty_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "empty_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "metadata_directory/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "metadata_directory/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "regular_file_alias/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "regular_file_alias/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "directory_alias/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "directory_alias/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "unreadable_metadata/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "unreadable_metadata/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "exact_16MiB_valid_JSON/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "exact_16MiB_valid_JSON/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "managed and generic schema3",
+          "observedAllowed": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "baseline-over-limit-run",
+      "command": [
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-admission",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-over-limit-VARIANTS.json",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-over-limit-CHECKS.json"
+      ],
+      "started_utc": "2026-12-13T04:26:41.701776+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:41.701720+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52147929088,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 5,
+      "pid": 38985,
+      "pgid": 38985,
+      "returncode": 0,
+      "elapsed_seconds": 0.18945870900000017,
+      "completed_utc": "2026-12-13T04:26:41.891247+00:00",
+      "stdout_sha256": "0eaa68e7c5d468b8476a1ccfa06b9df1e74834eeda59a9b4d2ffddcf3b443f98",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": [],
+      "checks_sha256": "67b546d8389e0238f39e570689fda7e624c09c173b9d1dc77d67a2c1f79d714e",
+      "checks": [
+        {
+          "name": "16MiB_plus_one_valid_JSON/managed",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "16MiB_plus_one_valid_JSON/manual",
+          "observedAllowed": true,
+          "passed": true
+        },
+        {
+          "name": "managed and generic schema3",
+          "observedAllowed": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-over-limit-run",
+      "command": [
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-admission",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-over-limit-VARIANTS.json",
+        "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-over-limit-CHECKS.json"
+      ],
+      "started_utc": "2026-12-13T04:26:41.981754+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:26:41.981700+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 5368709120,
+        "disk_free_bytes": 52146843648,
+        "required_disk_bytes": 15174991872
+      },
+      "max_seconds": 5,
+      "pid": 38991,
+      "pgid": 38991,
+      "returncode": 0,
+      "elapsed_seconds": 0.19651533399999987,
+      "completed_utc": "2026-12-13T04:26:42.178277+00:00",
+      "stdout_sha256": "0eaa68e7c5d468b8476a1ccfa06b9df1e74834eeda59a9b4d2ffddcf3b443f98",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closure": [],
+      "checks_sha256": "728b30e6fdf61d244692a17542abd571d127f079293e48998f64ebed0f85e572",
+      "checks": [
+        {
+          "name": "16MiB_plus_one_valid_JSON/managed",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "16MiB_plus_one_valid_JSON/manual",
+          "observedAllowed": false,
+          "passed": true
+        },
+        {
+          "name": "managed and generic schema3",
+          "observedAllowed": true,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 348798976,
+  "maximum_new_allocated_bytes": 48848896,
+  "status": "BOUNDED_METADATA_QUALIFIED",
+  "scope": "Whole original Swift validator/models/harness; original manifest declaration. Metadata/file-admission only. Empty DB presence fixtures, not SQLite/index or engine execution.",
+  "race_runtime_executed": false,
+  "native_ui_executed": 0,
+  "engine_queries_executed": 0,
+  "runner_capacity": {
+    "utc": "2026-12-13T04:26:34.931215+00:00",
+    "pressure": 1,
+    "memory_free_percent": 59,
+    "available_memory_estimate_bytes": 10136122818,
+    "required_memory_bytes": 5368709120,
+    "disk_free_bytes": 52192735232,
+    "required_disk_bytes": 15174991872
+  },
+  "source_before": {
+    "ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    "baseline-ZayitSearchDataValidator.swift": {
+      "bytes": 2649,
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+    },
+    "candidate-ZayitSearchDataValidator.swift": {
+      "bytes": 3982,
+      "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+    },
+    "ZayitIndexVersionAdmission.swift": {
+      "bytes": 1684,
+      "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+    },
+    "OriginalManifestDeclaration.swift": {
+      "bytes": 1951,
+      "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+    },
+    "OriginalIndexMetadata.json": {
+      "bytes": 966,
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    "run_mac_metadata.py": {
+      "bytes": 16445,
+      "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f"
+    }
+  },
+  "boundary_exact": {
+    "bytes": 16777216,
+    "sha256": "ef1984f2cf10984c1b6a41f2d6e2f883d302845f5aa98f3ce78483a666d3fdcc",
+    "base_metadata_sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53",
+    "padding": "JSON whitespace"
+  },
+  "boundary_plus_one": {
+    "bytes": 16777217,
+    "sha256": "a8f0ae8397a7f8f293c854e9c2295c59c59961463e3b0e9ebd34526099c77059",
+    "mutation": "one JSON whitespace byte appended after both at-limit runs closed"
+  },
+  "regression": {
+    "original_over_limit_allowed": true,
+    "candidate_over_limit_rejected": true,
+    "baseline_expected_documents_old_behavior": true,
+    "at_limit_both_accepted": true
+  },
+  "source_after": {
+    "ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    "baseline-ZayitSearchDataValidator.swift": {
+      "bytes": 2649,
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+    },
+    "candidate-ZayitSearchDataValidator.swift": {
+      "bytes": 3982,
+      "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a"
+    },
+    "ZayitIndexVersionAdmission.swift": {
+      "bytes": 1684,
+      "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+    },
+    "OriginalManifestDeclaration.swift": {
+      "bytes": 1951,
+      "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+    },
+    "OriginalIndexMetadata.json": {
+      "bytes": 966,
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    "run_mac_metadata.py": {
+      "bytes": 16445,
+      "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f"
+    }
+  },
+  "unreadable_fixture_mode_restored_after_runtime": true,
+  "closure_observation_1": {
+    "utc": "2026-12-13T04:26:42.329822+00:00",
+    "remaining": []
+  },
+  "final_allocated_bytes": 48848896,
+  "disk_free_after_bytes": 52146745344,
+  "completed_utc": "2026-12-13T04:26:42.411563+00:00",
+  "closure_observation_2": {
+    "utc": "2026-12-13T04:26:42.411584+00:00",
+    "remaining": []
+  },
+  "seen_identities": [
+    {
+      "pid": 38887,
+      "ppid": 363,
+      "pgid": 38887,
+      "rss": 14532608,
+      "birth": "Sun Dec 13 05:26:34 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 38912,
+      "ppid": 38887,
+      "pgid": 38912,
+      "rss": 507904,
+      "birth": "Sun Dec 13 05:26:35 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 38917,
+      "ppid": 38912,
+      "pgid": 38917,
+      "rss": 48300032,
+      "birth": "Sun Dec 13 05:26:35 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38940,
+      "ppid": 38912,
+      "pgid": 38940,
+      "rss": 4800512,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38942,
+      "ppid": 38912,
+      "pgid": 38942,
+      "rss": 40304640,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38945,
+      "ppid": 38912,
+      "pgid": 38945,
+      "rss": 115933184,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "(swift-frontend)"
+    },
+    {
+      "pid": 38955,
+      "ppid": 38887,
+      "pgid": 38955,
+      "rss": 671744,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 38957,
+      "ppid": 38955,
+      "pgid": 38957,
+      "rss": 95535104,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38959,
+      "ppid": 38955,
+      "pgid": 38959,
+      "rss": 60162048,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38961,
+      "ppid": 38955,
+      "pgid": 38961,
+      "rss": 5570560,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 38965,
+      "ppid": 38955,
+      "pgid": 38965,
+      "rss": 15302656,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+    },
+    {
+      "pid": 38966,
+      "ppid": 38965,
+      "pgid": 38965,
+      "rss": 27492352,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"
+    },
+    {
+      "pid": 38972,
+      "ppid": 38887,
+      "pgid": 38972,
+      "rss": 32768,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/baseline-admission"
+    },
+    {
+      "pid": 38979,
+      "ppid": 38887,
+      "pgid": 38979,
+      "rss": 32768,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/candidate-admission"
+    },
+    {
+      "pid": 38985,
+      "ppid": 38887,
+      "pgid": 38985,
+      "rss": 6111232,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "(baseline-admissi)"
+    },
+    {
+      "pid": 38991,
+      "ppid": 38887,
+      "pgid": 38991,
+      "rss": 5865472,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "(candidate-admiss)"
+    }
+  ],
+  "reaped_observation_identities": [
+    {
+      "pid": 38907,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:34 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38913,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:35 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38919,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:35 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38921,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:35 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38922,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:36 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38924,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:36 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38928,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:36 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38929,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:36 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38930,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:37 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38932,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:37 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38933,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:37 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38937,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:37 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38938,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:37 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38941,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38943,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38944,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38946,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:38 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38950,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38951,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38956,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38958,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38960,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:39 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38962,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38963,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38967,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38968,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38973,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:40 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38974,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38975,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38980,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38981,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38986,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38987,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38993,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 05:26:41 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38994,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2244608,
+      "birth": "Sun Dec 13 05:26:42 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38995,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:26:42 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38996,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:26:42 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 38998,
+      "ppid": 38887,
+      "pgid": 38887,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:26:42 2026",
+      "comm": "/bin/ps"
+    }
+  ],
+  "known_process_groups": [
+    38912,
+    38917,
+    38940,
+    38942,
+    38945,
+    38955,
+    38957,
+    38959,
+    38961,
+    38965,
+    38972,
+    38979,
+    38985,
+    38991
+  ],
+  "process_guard_origin_sha256": "88b18f70dbe9d9022b17e8ff6316dc22a86834416dc40c8a59fe05d2880e84ad"
+}
