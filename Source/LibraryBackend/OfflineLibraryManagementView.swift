@@ -109,7 +109,7 @@ struct OfflineLibraryManagementView: View {
                     Button("Cancel", role: .destructive) { model.cancel() }
                 }
             }
-            Section("Sefaria Packages") {
+            Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
                 ForEach(model.packages) { package in
                     Button { model.toggle(package.id) } label: {
                         HStack {

@@ -11,8 +11,10 @@ extension Annotation {
             if let cached = LegacyIdentityRegistry.shared.title(for: locator) {
                 return cached
             }
-            if locator.backend == .sefaria {
-                return locator.workKey
+            if locator.backend != .otzaria {
+                // Titles are kept for the book, not for each of its passages.
+                let book = TextLocator(backend: locator.backend, workKey: locator.workKey, position: .canonicalRef(locator.workKey))
+                return LegacyIdentityRegistry.shared.title(for: book) ?? locator.workKey
             }
             if locator.backend == .otzaria {
                 let otzariaId = Self.extractOtzariaBookId(from: locator.workKey)
@@ -31,13 +33,13 @@ extension Annotation {
             if let cached = LegacyIdentityRegistry.shared.title(for: loc) {
                 return cached
             }
-            if loc.backend == .sefaria { return loc.workKey }
+            if loc.backend != .otzaria { return loc.workKey }
             if let otzariaId = Self.extractOtzariaBookId(from: loc.workKey),
                let book = LibraryCatalogStore.shared.getBook([otzariaId]).first {
                 return book.book
             }
         }
-        return "ספר לא מזוהה (\(bkId))"
+        return String(localized: "Unknown Book (\(bkId))")
     }
 #endif
 }

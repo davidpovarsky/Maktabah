@@ -10,6 +10,12 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
     let text: String
     let locator: TextLocator
     var fontSize: CGFloat? = nil
+    /// Set for commentaries only: they read lighter than the studied text.
+    var commentaryFontName: String? = nil
+    var emphasis: [NSRange] = []
+    var alignment: NSTextAlignment? = nil
+    /// Longer text ends in "…" until the caller lifts the limit.
+    var lineLimit = 0
     var annotations: [Annotation] = []
     var selectedSourceRange: NSRange? = nil
     var highlightTerms: [String] = []
@@ -31,6 +37,10 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         text: String,
         locator: TextLocator,
         fontSize: CGFloat? = nil,
+        commentaryFontName: String? = nil,
+        emphasis: [NSRange] = [],
+        alignment: NSTextAlignment? = nil,
+        lineLimit: Int = 0,
         annotations: [Annotation] = [],
         selectedSourceRange: NSRange? = nil,
         highlightTerms: [String] = [],
@@ -46,6 +56,10 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         self.text = text
         self.locator = locator
         self.fontSize = fontSize
+        self.commentaryFontName = commentaryFontName
+        self.emphasis = emphasis
+        self.alignment = alignment
+        self.lineLimit = lineLimit
         self.annotations = annotations
         self.selectedSourceRange = selectedSourceRange
         self.highlightTerms = highlightTerms
@@ -102,7 +116,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         view.accessibilityIdentifier = accessibilityIdentifier ?? "reader-study-text-\(locator.persistenceKey)"
 
         let key = RenderKey(
-            locator: locator, text: text, fontName: state.fontName,
+            locator: locator, text: text, fontName: state.fontName, commentaryFontName: commentaryFontName, emphasis: emphasis, alignment: alignment, lineLimit: lineLimit,
             sourceFontSize: state.fontSize, requestedFontSize: fontSize,
             lineHeight: state.lineHeight, showHarakat: state.showHarakat,
             clickableAnnotations: state.clickableAnnotation,
@@ -127,9 +141,20 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let result = renderer.render(text: text, highlightColor: UIColor.header,
             showHarakat: state.showHarakat, isMultiLanguage: true)
         let attributed = NSMutableAttributedString(attributedString: result.attributedString)
+        view.textContainer.maximumNumberOfLines = lineLimit
+        view.textContainer.lineBreakMode = lineLimit > 0 ? .byTruncatingTail : .byWordWrapping
         applyTypography(to: attributed, traits: view.traitCollection)
+        for source in emphasis {
+            let range = result.displayedRange(forSourceRange: source)
+            guard Self.valid(range, length: attributed.length),
+                  let size = (attributed.attribute(.font, at: range.location, effectiveRange: nil) as? UIFont)?.pointSize else { continue }
+            attributed.addAttributes([
+                .font: HebrewFont.font(named: commentaryFontName ?? state.fontName, size: size, weight: 700),
+                .foregroundColor: UIColor.label,
+            ], range: range)
+        }
         let boundedAnnotations = annotations.filter {
-            Self.valid(state.showHarakat ? $0.rangeDiacritics : $0.range, length: (text as NSString).length)
+            Self.valid($0.rangeDiacritics, length: (text as NSString).length)
         }
         renderer.applyAnnotations(boundedAnnotations, to: attributed, showHarakat: state.showHarakat,
             replacementEvents: result.replacementEvents, harakatEvents: result.harakatEvents,
@@ -207,10 +232,24 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let requested = fontSize.map { min(64, max(12, $0)) } ?? baseSize
         let scaled = UIFontMetrics(forTextStyle: .body).scaledValue(for: requested, compatibleWith: traits)
         let scale = scaled / baseSize
+        let bodyFace = state.currentFont.fontName
         let full = NSRange(location: 0, length: text.length)
         text.enumerateAttribute(.font, in: full) { value, range, _ in
             guard let font = value as? UIFont else { return }
-            text.addAttribute(.font, value: font.withSize(max(1, font.pointSize * scale)), range: range)
+            let size = max(1, font.pointSize * scale)
+            // Footnote and ligature fallbacks keep their own face.
+            let face = commentaryFontName.flatMap { name in
+                font.fontName == bodyFace ? HebrewFont.font(named: name, size: size, weight: 400) : nil
+            }
+            text.addAttribute(.font, value: face ?? font.withSize(size), range: range)
+        }
+        if commentaryFontName != nil {
+            // One quiet colour for the body, a lighter one for its citations;
+            // the reader's coloured punctuation is for the studied text.
+            text.addAttribute(.foregroundColor, value: UIColor.label.withAlphaComponent(0.82), range: full)
+            for citation in Self.citations.matches(in: text.string, range: full) {
+                text.addAttribute(.foregroundColor, value: UIColor.label.withAlphaComponent(0.6), range: citation.range)
+            }
         }
         text.enumerateAttribute(.paragraphStyle, in: full) { value, range, _ in
             guard let paragraph = ((value as? NSParagraphStyle) ?? state.paragraphStyle)
@@ -226,9 +265,14 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                 paragraph.alignment = .natural
                 paragraph.baseWritingDirection = .natural
             }
+            if let alignment { paragraph.alignment = alignment }
+            // Smaller letters need the air that the text gets from its vowels.
+            if commentaryFontName != nil { paragraph.lineHeightMultiple = max(1.18, paragraph.lineHeightMultiple) }
             text.addAttribute(.paragraphStyle, value: paragraph, range: range)
         }
     }
+
+    private static let citations = try! NSRegularExpression(pattern: #"\([^()\n]{2,60}\)"#)
 
     private static func valid(_ range: NSRange, length: Int) -> Bool {
         range.location != NSNotFound && range.location >= 0 && range.length > 0 &&
@@ -239,6 +283,10 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let locator: TextLocator
         let text: String
         let fontName: String
+        let commentaryFontName: String?
+        let emphasis: [NSRange]
+        let alignment: NSTextAlignment?
+        let lineLimit: Int
         let sourceFontSize: CGFloat
         let requestedFontSize: CGFloat?
         let lineHeight: Double
@@ -329,7 +377,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             let sourceRange = selection.sourceRange
             var actions = suggestedActions
             let existing = parent.annotations.first { annotation in
-                let stored = TextViewState.shared.showHarakat ? annotation.rangeDiacritics : annotation.range
+                let stored = annotation.rangeDiacritics
                 return LibraryStudyTextBlock.valid(stored, length: (source as NSString).length) &&
                     NSIntersectionRange(stored, sourceRange).length > 0
             }

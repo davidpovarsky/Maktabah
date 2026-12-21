@@ -12,13 +12,29 @@ struct LibraryStudySourcePane: View {
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Environment(\.locale) private var locale
     @State private var visibleSourceID: String?
+    /// The verse just tapped: it is already on screen and must not jump to the top.
+    @State private var tapped: TextLocator?
+    @State private var shared: LibraryStudySharedText?
+    /// On a narrow screen each verse shows one commentator at a time ("" is all).
+    @State private var chosenByVerse: [String: String] = [:]
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private var preferences: LibraryStudyLayoutPreferences { reader.studyLayoutPreferences }
     private var columns: Int {
         LibraryStudyColumnPlan.columns(width: max(0, Double(width) - 40), requested: preferences.columns,
-            fontSize: preferences.commentaryFontSize, accessibility: dynamicType.isAccessibilitySize)
+            fontSize: preferences.commentarySize, accessibility: dynamicType.isAccessibilitySize)
     }
+    private var isNarrow: Bool { width < 520 }
+    private var verseSize: CGFloat {
+        TextViewState.shared.fontSize * (integrated ? (isNarrow ? 1.1 : 1.35) : 1)
+    }
+    /// A short verse stands centred above its commentaries, as in the printed page.
+    private func alignment(of block: LibraryStudySourceBlock) -> NSTextAlignment {
+        guard integrated, block.number != nil else { return block.number == nil ? .natural : .justified }
+        let letters = CGFloat(LibraryStudyLinkedTexts.letterCount(block.text)) * verseSize * 0.47
+        return letters < (width - 120) * 2.6 ? .center : .justified
+    }
+
     private var highlightTerms: [String] {
         reader.highlightTerms ?? (reader.searchText.isEmpty ? [] : [reader.searchText])
     }
@@ -27,30 +43,12 @@ struct LibraryStudySourcePane: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ForEach(model.blocks) { block in
-                    VStack(alignment: .leading, spacing: 12) {
-                        sourceHeader(block)
-                        LibraryStudyAnnotatedText(context: LibraryStudyTextContext(locator: block.locator,
-                            title: block.title, documentText: block.text,
-                            fragmentRange: NSRange(location: 0, length: (block.text as NSString).length),
-                            readerRange: block.readerRange), reader: reader,
-                            selected: reader.selectedSegmentLocator == block.locator,
-                            highlightTerms: highlightTerms,
-                            sourceIsCurrent: { sourceIsCurrent() && model.isCurrent(reader) }, onTap: { index in
-                                guard sourceIsCurrent(), model.isCurrent(reader) else { return }
-                                if let range = block.readerRange { reader.didTapReaderText(at: range.location + index) }
-                                else { reader.selectedSegmentLocator = block.locator; reader.readerInspectorVisible = true }
-                            })
-                        if integrated, !preferences.collapsedSourceIDs.contains(block.id) {
-                            let links = model.displayedLinks(for: block.locator, groups: selectedGroups)
-                            if !links.isEmpty {
-                                LibraryStudyLinkedTexts(links: links, model: model, reader: reader,
-                                    columns: columns, onOpen: onOpen)
-                                    .padding(.top, 6)
-                            }
-                        }
-                        Divider()
+                    VStack(alignment: .leading, spacing: 0) {
+                        verse(block)
+                        if integrated { commentaries(of: block) }
                     }
-                    .padding(.horizontal, 20).padding(.vertical, 16)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, integrated ? 0 : 3)
                     .id(block.id)
                     .accessibilityIdentifier("study-source-block-\(block.id)")
                 }
@@ -59,6 +57,10 @@ struct LibraryStudySourcePane: View {
             .scrollTargetLayout()
         }
         .scrollPosition(id: $visibleSourceID, anchor: .top)
+        // Above the text, not in it: a row that disappears would move the page.
+        .overlay(alignment: .top) {
+            if integrated, model.isLoadingLinks { loadingCommentaries }
+        }
         .modifier(LibraryStudyPullNavigation(reader: reader, sourceIsCurrent: sourceIsCurrent))
         .onScrollPhaseChange { _, phase in
             guard phase == .interacting, sourceIsCurrent(), model.isCurrent(reader) else { return }
@@ -84,6 +86,7 @@ struct LibraryStudySourcePane: View {
         }
         .onChange(of: preferences.activeSourceLocator) { _, value in
             guard sourceIsCurrent() else { return }
+            if value == tapped { tapped = nil; return }
             if let value, model.blocks.contains(where: { $0.locator == value }), visibleSourceID != value.persistenceKey {
                 visibleSourceID = value.persistenceKey
             }
@@ -97,30 +100,161 @@ struct LibraryStudySourcePane: View {
                 focus(block.locator)
             }
         }
+        .sheet(item: $shared) { LibraryStudyShareSheet(text: $0.text).presentationDetents([.medium, .large]) }
         .accessibilityIdentifier("study-source-scroll")
     }
 
-    private func sourceHeader(_ block: LibraryStudySourceBlock) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(block.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color("HeaderColor"))
-            Spacer(minLength: 0)
-            if integrated, !model.displayedLinks(for: block.locator, groups: selectedGroups).isEmpty {
-                Button {
-                    guard sourceIsCurrent(), model.isCurrent(reader) else { return }
-                    var next = preferences
-                    if next.collapsedSourceIDs.contains(block.id) { next.collapsedSourceIDs.remove(block.id) }
-                    else { next.collapsedSourceIDs.insert(block.id) }
-                    reader.studyLayoutPreferences = next
-                } label: {
-                    Image(systemName: preferences.collapsedSourceIDs.contains(block.id) ? "chevron.down" : "chevron.up")
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(preferences.collapsedSourceIDs.contains(block.id)
-                    ? text("Show commentaries", "הצגת המפרשים") : text("Hide commentaries", "הסתרת המפרשים"))
-                .accessibilityIdentifier("study-source-collapse-\(block.id)")
+    private func isCurrent(_ block: LibraryStudySourceBlock) -> Bool {
+        !integrated && preferences.activeSourceLocator == block.locator
+    }
+
+    private func verse(_ block: LibraryStudySourceBlock) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            if let number = block.number {
+                if integrated { verseMenu(block, number: number) }
+                else { LibraryStudyVerseNumber(number: number, textSize: verseSize, isCurrent: isCurrent(block)) }
+            }
+            LibraryStudyAnnotatedText(context: LibraryStudyTextContext(locator: block.locator,
+                title: block.displayTitle, documentText: block.text,
+                fragmentRange: NSRange(location: 0, length: (block.text as NSString).length),
+                readerRange: block.readerRange), reader: reader,
+                fontSize: verseSize, alignment: alignment(of: block),
+                // Beside its commentary the current verse has its own soft mark.
+                selected: integrated && reader.selectedSegmentLocator == block.locator,
+                highlightTerms: highlightTerms,
+                sourceIsCurrent: { sourceIsCurrent() && model.isCurrent(reader) }, onTap: { index in
+                    tap(block, at: index)
+                })
+            if integrated, !model.displayedLinks(for: block.locator, groups: selectedGroups).isEmpty { foldButton(block) }
+        }
+        .padding(.top, integrated ? 20 : 0)
+        .padding(.horizontal, integrated ? 0 : 8)
+        .background {
+            if isCurrent(block) {
+                RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.iosTint.opacity(0.12))
             }
         }
-        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var loadingCommentaries: some View {
+        ProgressView(text("Loading commentaries…", "טוען פירושים…"))
+            .font(.footnote)
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .background(.regularMaterial, in: .capsule)
+            .padding(.top, 8)
+            .allowsHitTesting(false)
+    }
+
+    private func isFolded(_ block: LibraryStudySourceBlock) -> Bool { preferences.collapsedSourceIDs.contains(block.id) }
+
+    private func toggleFold(_ block: LibraryStudySourceBlock) {
+        guard sourceIsCurrent(), model.isCurrent(reader) else { return }
+        var next = preferences
+        if next.collapsedSourceIDs.remove(block.id) == nil { next.collapsedSourceIDs.insert(block.id) }
+        reader.studyLayoutPreferences = next
+    }
+
+    private func foldTitle(_ block: LibraryStudySourceBlock) -> String {
+        isFolded(block) ? text("Show Commentaries", "הצגת הפירושים") : text("Hide Commentaries", "הסתרת הפירושים")
+    }
+
+    private func foldButton(_ block: LibraryStudySourceBlock) -> some View {
+        Button { toggleFold(block) } label: {
+            Image(systemName: isFolded(block) ? "rectangle.expand.vertical" : "rectangle.compress.vertical")
+                .font(.system(size: 15))
+                .foregroundStyle(.tertiary)
+                .frame(width: 36, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(foldTitle(block))
+        .accessibilityIdentifier("study-source-collapse-\(block.id)")
+    }
+
+    private func verseMenu(_ block: LibraryStudySourceBlock, number: String) -> some View {
+        let quotation = block.text.trimmingCharacters(in: .whitespacesAndNewlines) + "\n(\(block.displayTitle))"
+        return Menu {
+            Button { tap(block, at: 0) } label: {
+                Label(text("Related Sources", "מקורות קשורים"), systemImage: "link")
+            }
+            Button { UIPasteboard.general.string = quotation } label: {
+                Label(text("Copy with Source", "העתקה עם המקור"), systemImage: "doc.on.doc")
+            }
+            Button { shared = .init(text: quotation) } label: {
+                Label(text("Share with Source", "שיתוף עם המקור"), systemImage: "square.and.arrow.up")
+            }
+            Divider()
+            Button { toggleFold(block) } label: {
+                Label(foldTitle(block), systemImage: isFolded(block) ? "rectangle.expand.vertical" : "rectangle.compress.vertical")
+            }
+        } label: {
+            LibraryStudyVerseNumber(number: number, textSize: verseSize).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("study-verse-menu-\(block.id)")
+    }
+
+    private func tap(_ block: LibraryStudySourceBlock, at index: Int) {
+        guard sourceIsCurrent(), model.isCurrent(reader) else { return }
+        guard integrated else {
+            // The commentary is already beside the text: bring it to this verse.
+            tapped = block.locator
+            var next = preferences; next.activeSourceLocator = block.locator; reader.studyLayoutPreferences = next
+            model.requestFollow()
+            return
+        }
+        if let range = block.readerRange { reader.didTapReaderText(at: range.location + index) }
+        else { reader.selectedSegmentLocator = block.locator; reader.readerInspectorVisible = true }
+    }
+
+    @ViewBuilder
+    private func commentaries(of block: LibraryStudySourceBlock) -> some View {
+        let links = model.displayedLinks(for: block.locator, groups: selectedGroups)
+        let present = selectedGroups.filter { id in links.contains { $0.groupID == id } }
+        let single = isNarrow && present.count > 1 ? chosenByVerse[block.id] ?? present[0] : ""
+        VStack(alignment: .leading, spacing: 14) {
+            if isNarrow, present.count > 1, !isFolded(block) { chips(block, groups: present, chosen: single) }
+            if !links.isEmpty, !isFolded(block) {
+                LibraryStudyLinkedTexts(links: single.isEmpty ? links : links.filter { $0.groupID == single },
+                    model: model, reader: reader, columns: columns, width: width - 40,
+                    showsNames: single.isEmpty, onOpen: onOpen)
+            }
+            let others = otherCommentators(of: block)
+            if others > 0, !isFolded(block) {
+                Button { reader.studyCommentatorsPresented = true } label: {
+                    Label(text("More on this passage (\(others))", "מפרשים נוספים לקטע (\(others))"), systemImage: "plus.circle")
+                        .font(.footnote)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("study-more-commentators-\(block.id)")
+            }
+            Divider().padding(.top, 8)
+        }
+        .padding(.top, links.isEmpty ? 6 : 18)
+    }
+
+    private func otherCommentators(of block: LibraryStudySourceBlock) -> Int {
+        let others = model.groups.filter { $0.isCommentary && !selectedGroups.contains($0.id) }.map(\.id)
+        return Set(model.displayedLinks(for: block.locator, groups: others).map(\.groupID)).count
+    }
+
+    private func chips(_ block: LibraryStudySourceBlock, groups: [String], chosen: String) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(groups + [""], id: \.self) { id in
+                    Button {
+                        chosenByVerse[block.id] = id
+                    } label: {
+                        Text(id.isEmpty ? text("All", "הכל") : model.groups.first { $0.id == id }?.title ?? "")
+                            .font(.footnote.weight(id == chosen ? .semibold : .regular))
+                    }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .tint(id == chosen ? Color.iosTint : .secondary)
+                    .accessibilityAddTraits(id == chosen ? .isSelected : [])
+                }
+            }
+        }
     }
 
     @ViewBuilder

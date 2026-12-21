@@ -7,6 +7,8 @@ final class LibraryStudyRepository {
     typealias GraphLoader = @MainActor @Sendable (LibraryTextSection) async throws -> LibraryStudyGraph
     typealias TextLoader = @MainActor @Sendable (LibraryStudyLink, LibraryTextVersionSelection?) async throws -> [LibraryTextSegment]
 
+    static let noMatchingText = "Linked text has no matching segments"
+
     private let resourceGeneration: @MainActor @Sendable () async -> UInt64
     private let graphLoader: GraphLoader
     private let textLoader: TextLoader
@@ -64,7 +66,7 @@ final class LibraryStudyRepository {
         defer { textRequests.release(lease) }
         let result = lease.value
         try await validate(generation: generation, epoch: requestEpoch)
-        guard !result.isEmpty else { throw LibraryBackendError.invalidResponse("Linked text has no matching segments") }
+        guard !result.isEmpty else { throw LibraryBackendError.invalidResponse(Self.noMatchingText) }
         guard result.allSatisfy({ $0.locator.backend == link.source.locator.backend && $0.locator.workKey == link.source.locator.workKey }) else {
             throw LibraryBackendError.invalidResponse("Linked text changed source identity")
         }

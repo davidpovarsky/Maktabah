@@ -4,16 +4,6 @@ enum LibraryStudyLayoutMode: String, Codable, CaseIterable, Identifiable, Sendab
     case book, integrated, page, parallel
 
     var id: String { rawValue }
-    var title: String { title(locale: .current) }
-    func title(locale: Locale) -> String {
-        let hebrew = locale.language.languageCode?.identifier == "he"
-        switch self {
-        case .book: return hebrew ? "ספר" : "Book"
-        case .integrated: return hebrew ? "מקראות גדולות" : "Text and Commentaries"
-        case .page: return hebrew ? "צורת הדף" : "Page Layout"
-        case .parallel: return hebrew ? "מקביל" : "Parallel"
-        }
-    }
     var symbol: String {
         switch self {
         case .book: return "book"
@@ -27,13 +17,19 @@ enum LibraryStudyLayoutMode: String, Codable, CaseIterable, Identifiable, Sendab
 /// Optional additive state in the original reader/tab snapshots. Canonical
 /// identities include the backend; display titles never become storage keys.
 struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
-    static let currentVersion = 1
+    static let currentVersion = 2
+    /// Commentary follows the size of the text until the reader sets its own.
+    static let automaticFontSize: Double = 0
     var mode: LibraryStudyLayoutMode
     /// nil means the default selection; [] is an intentional empty selection.
     var selectedGroupIDs: [String]?
     var rightGroupID: String?
     var leftGroupID: String?
+    /// Parallel shows one commentator; this shows every chosen one there.
+    var showsAllInParallel = false
     var commentaryFontSize: Double
+    /// nil follows the app's commentary face.
+    var commentaryFontName: String?
     /// Zero means automatic; otherwise a requested count in 1...3.
     var columns: Int
     var sideFraction: Double
@@ -49,7 +45,8 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         selectedGroupIDs: [String]? = nil,
         rightGroupID: String? = nil,
         leftGroupID: String? = nil,
-        commentaryFontSize: Double = 20,
+        commentaryFontSize: Double = Self.automaticFontSize,
+        commentaryFontName: String? = nil,
         columns: Int = 0,
         sideFraction: Double = 0.23,
         syncEnabled: Bool = true,
@@ -62,6 +59,7 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         self.rightGroupID = rightGroupID
         self.leftGroupID = leftGroupID
         self.commentaryFontSize = commentaryFontSize
+        self.commentaryFontName = commentaryFontName
         self.columns = columns
         self.sideFraction = sideFraction
         self.syncEnabled = syncEnabled
@@ -73,7 +71,7 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case version, mode, selectedGroupIDs, rightGroupID, leftGroupID
-        case commentaryFontSize, columns, sideFraction, syncEnabled
+        case showsAllInParallel, commentaryFontSize, commentaryFontName, columns, sideFraction, syncEnabled
         case activeSourceLocator, collapsedSourceIDs
     }
 
@@ -86,7 +84,13 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         selectedGroupIDs = try values.decodeIfPresent([String].self, forKey: .selectedGroupIDs)
         rightGroupID = try values.decodeIfPresent(String.self, forKey: .rightGroupID)
         leftGroupID = try values.decodeIfPresent(String.self, forKey: .leftGroupID)
-        commentaryFontSize = try values.decodeIfPresent(Double.self, forKey: .commentaryFontSize) ?? 20
+        showsAllInParallel = try values.decodeIfPresent(Bool.self, forKey: .showsAllInParallel) ?? false
+        let version = try values.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        let savedSize = try values.decodeIfPresent(Double.self, forKey: .commentaryFontSize)
+        // Version 1 always stored its default (20), larger than the text itself.
+        commentaryFontSize = version < 2 && savedSize == 20 ? Self.automaticFontSize
+            : savedSize ?? Self.automaticFontSize
+        commentaryFontName = try values.decodeIfPresent(String.self, forKey: .commentaryFontName)
         columns = try values.decodeIfPresent(Int.self, forKey: .columns) ?? 0
         sideFraction = try values.decodeIfPresent(Double.self, forKey: .sideFraction) ?? 0.23
         syncEnabled = try values.decodeIfPresent(Bool.self, forKey: .syncEnabled) ?? true
@@ -104,7 +108,9 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         try values.encodeIfPresent(value.selectedGroupIDs, forKey: .selectedGroupIDs)
         try values.encodeIfPresent(value.rightGroupID, forKey: .rightGroupID)
         try values.encodeIfPresent(value.leftGroupID, forKey: .leftGroupID)
+        try values.encode(value.showsAllInParallel, forKey: .showsAllInParallel)
         try values.encode(value.commentaryFontSize, forKey: .commentaryFontSize)
+        try values.encodeIfPresent(value.commentaryFontName, forKey: .commentaryFontName)
         try values.encode(value.columns, forKey: .columns)
         try values.encode(value.sideFraction, forKey: .sideFraction)
         try values.encode(value.syncEnabled, forKey: .syncEnabled)
@@ -112,9 +118,18 @@ struct LibraryStudyLayoutPreferences: Codable, Equatable, Sendable {
         try values.encode(value.collapsedSourceIDs.sorted(), forKey: .collapsedSourceIDs)
     }
 
+    #if os(iOS)
+    /// The size on the page: 82% of the text unless the reader chose one.
+    @MainActor var commentarySize: Double {
+        commentaryFontSize > 0 ? commentaryFontSize
+            : max(13, (Double(TextViewState.shared.fontSize) * 0.82).rounded())
+    }
+    #endif
+
     func normalized(for work: TextLocator? = nil) -> Self {
         var value = self
-        value.commentaryFontSize = commentaryFontSize.isFinite ? min(48, max(12, commentaryFontSize)) : 20
+        value.commentaryFontSize = commentaryFontSize.isFinite && commentaryFontSize > 0 ? min(48, max(12, commentaryFontSize)) : Self.automaticFontSize
+        value.commentaryFontName = commentaryFontName.flatMap { $0.isEmpty ? nil : $0 }
         value.columns = min(3, max(0, columns))
         value.sideFraction = sideFraction.isFinite ? min(0.34, max(0.16, sideFraction)) : 0.23
         value.entrySourceCharacterIndex = entrySourceCharacterIndex.flatMap { $0 >= 0 ? $0 : nil }

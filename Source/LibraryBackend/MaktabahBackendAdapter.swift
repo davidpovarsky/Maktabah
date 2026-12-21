@@ -87,6 +87,9 @@ enum MaktabahBackendAdapter {
                     id = try LegacyIdentityRegistry.shared.id(for: work.locator, title: title)
                 }
                 CrossBackendBookIdentityIndex.shared.register(work, canonicalID: id)
+                // A book that shares another library's number skips the line above
+                // that stores its title, and kept the one of an earlier language.
+                LegacyIdentityRegistry.shared.register(title: title, for: work.locator)
                 let book = BooksData(id: id, book: title, archive: 0, muallif: 0,
                     bithoqoh: work.description ?? "", info: work.title)
                 book.backendLocator = work.locator
@@ -201,10 +204,13 @@ enum MaktabahBackendAdapter {
         var page = 0
         var part = 0
 
-        if hit.locator.backend == .sefaria {
+        if hit.locator.backend != .otzaria {
+            // Both Sefaria engines name a passage by its reference, not by a page.
+            // "ספרא, קדושים, פרק ד י״ב" is the book, then ", קדושים…".
+            let separators = CharacterSet.whitespaces.union(CharacterSet(charactersIn: ","))
             let engWork = hit.locator.workKey
             let engLocation: String? = if hit.displayRef.hasPrefix(engWork) {
-                hit.displayRef.dropFirst(engWork.count).trimmingCharacters(in: .whitespaces)
+                hit.displayRef.dropFirst(engWork.count).trimmingCharacters(in: separators)
             } else {
                 nil
             }
@@ -213,7 +219,7 @@ enum MaktabahBackendAdapter {
                 if let registeredTitle = LegacyIdentityRegistry.shared.title(for: workLocator),
                    heRef.hasPrefix(registeredTitle) {
                     bookTitle = registeredTitle
-                    let loc = heRef.dropFirst(registeredTitle.count).trimmingCharacters(in: .whitespaces)
+                    let loc = heRef.dropFirst(registeredTitle.count).trimmingCharacters(in: separators)
                     locationDisplayText = loc.isEmpty ? engLocation : loc
                 } else if let colonIndex = heRef.lastIndex(of: ":") {
                     let isTalmud = (engLocation?.contains("a") == true || engLocation?.contains("b") == true)

@@ -101,6 +101,11 @@ struct LibraryStudyPresentationIndex: Sendable {
         return groups.contains { row[$0]?.isEmpty == false }
     }
 
+    func coveringTarget(for locator: TextLocator?, groups: [String]) -> String? {
+        guard let locator, let rows = firstCoveringRows[locator] else { return nil }
+        return groups.compactMap { rows[$0] }.min().map { sourceLocators[$0].persistenceKey }
+    }
+
     func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
         guard let locator, let position = sourcePositions[locator] else { return nil }
         var covering: Int?

@@ -6,6 +6,16 @@ extension LibraryStudyLayoutMode {
     static var exposedStudyModes: [LibraryStudyLayoutMode] {
         [.book, .parallel, .integrated]
     }
+
+    func title(locale: Locale) -> String {
+        let name: MaayanotName = switch self {
+        case .book: .layoutBook
+        case .integrated: .layoutMikraotGedolot
+        case .page: .layoutPage
+        case .parallel: .layoutParallel
+        }
+        return name.text(locale: locale)
+    }
 }
 
 @MainActor
@@ -80,8 +90,17 @@ struct LibraryStudyLayoutMenu: View {
                     .disabled(mode != .book && !viewModel.studyLayoutAvailable)
                     .accessibilityIdentifier("reader-study-layout-\(mode.rawValue)")
                 }
+                if viewModel.studyLayoutPreferences.mode != .book {
+                    Divider()
+                    Button {
+                        viewModel.studyCommentatorsPresented = true
+                    } label: {
+                        Label(StudyWorkspaceText(locale: locale)("Commentators…", "בחירת מפרשים…"), systemImage: "text.book.closed")
+                    }
+                    .accessibilityIdentifier("reader-study-commentators")
+                }
             } label: {
-                Label(StudyWorkspaceText(locale: locale)("Study Layout", "פריסת הלימוד"), systemImage: "rectangle.split.3x1")
+                Label(StudyWorkspaceText(locale: locale)(.studyLayout), systemImage: "book.pages")
             }
             .accessibilityIdentifier("reader-study-layout-menu")
         }
@@ -110,7 +129,7 @@ struct LibraryStudyLayoutOptions: View {
 
     var body: some View {
         let work = viewModel.studyLayoutWorkIdentity
-        ThemeSection(text("Study Layout", "פריסת הלימוד")) {
+        ThemeSection(text(.studyLayout)) {
             Picker(text("Layout", "פריסה"), selection: Binding(
                 get: { viewModel.studyLayoutPreferences.mode },
                 set: { viewModel.setStudyLayoutMode($0, for: work) }
@@ -127,8 +146,18 @@ struct LibraryStudyLayoutOptions: View {
             }
             .accessibilityIdentifier("reader-study-columns")
 
-            Stepper(value: binding(\.commentaryFontSize), in: 12...48, step: 1) {
-                Text(text("Commentary Size", "גודל המפרשים") + ": " + Int(viewModel.studyLayoutPreferences.commentaryFontSize).formatted())
+            Picker(text("Commentary Font", "גופן המפרשים"), selection: binding(\.commentaryFontName)) {
+                Text(text("Automatic", "אוטומטי")).tag(String?.none)
+                ForEach(HebrewFont.allCases) { font in
+                    Text(HebrewFont.title(for: font.rawValue, hebrew: locale.language.languageCode?.identifier == "he"))
+                        .tag(String?.some(font.rawValue))
+                }
+            }
+            .accessibilityIdentifier("reader-study-commentary-face")
+
+            Stepper(value: Binding(get: { viewModel.studyLayoutPreferences.commentarySize },
+                                   set: { binding(\.commentaryFontSize).wrappedValue = $0 }), in: 12...48, step: 1) {
+                Text(text("Commentary Size", "גודל המפרשים") + ": " + Int(viewModel.studyLayoutPreferences.commentarySize).formatted())
             }
             .accessibilityIdentifier("reader-study-commentary-font")
 

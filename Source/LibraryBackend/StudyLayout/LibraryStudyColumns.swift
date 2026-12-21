@@ -4,8 +4,20 @@ import SwiftUI
 /// A measured, ordered column layout for real native text blocks. The first
 /// column is at the reading-leading edge; Hebrew thus flows right-to-left.
 struct LibraryStudyColumns: Layout {
+    /// Which commentary stands in which column. Once everything has loaded the
+    /// division stays: opening one comment must not move the others.
+    final class Division: @unchecked Sendable {
+        fileprivate var key = ""
+        fileprivate var isFinal = false
+        fileprivate var ranges: [Range<Int>] = []
+    }
+
     var count: Int
     var spacing: CGFloat = 20
+    var division: Division?
+    /// The content and type size that the division belongs to.
+    var key = ""
+    var isLoaded = false
 
     struct Cache {
         var width: CGFloat = 0
@@ -44,8 +56,16 @@ struct LibraryStudyColumns: Layout {
         cache.width = width.isFinite ? max(1, width) : 320
         cache.columnWidth = max(1, (cache.width - CGFloat(columns - 1) * spacing) / CGFloat(columns))
         cache.sizes = subviews.map { $0.sizeThatFits(.init(width: cache.columnWidth, height: nil)) }
-        cache.ranges = LibraryStudyColumnPlan.partition(heights: cache.sizes.map { Double($0.height) },
-                                                       columns: columns, spacing: Double(spacing))
+        let current = "\(key)|\(columns)|\(subviews.count)|\(Int(cache.width))"
+        if let division, division.isFinal, division.key == current {
+            cache.ranges = division.ranges
+        } else {
+            cache.ranges = LibraryStudyColumnPlan.partition(heights: cache.sizes.map { Double($0.height) },
+                                                           columns: columns, spacing: Double(spacing))
+            division?.key = current
+            division?.ranges = cache.ranges
+            division?.isFinal = isLoaded
+        }
         cache.height = cache.ranges.map { range in
             range.reduce(CGFloat(0)) { $0 + cache.sizes[$1].height } + CGFloat(max(0, range.count - 1)) * spacing
         }.max() ?? 0
@@ -90,6 +110,8 @@ struct LibraryStudyPullNavigation: ViewModifier {
     @State private var overscroll: CGFloat = 0
     @State private var interacting = false
     @State private var interactionIsCurrent: (() -> Bool)?
+    /// The original reader's distance.
+    private static let threshold: CGFloat = 80
 
     func body(content: Content) -> some View {
         content
@@ -116,11 +138,22 @@ struct LibraryStudyPullNavigation: ViewModifier {
                     let releaseIsCurrent = interactionIsCurrent?() == true
                     resetInteraction()
                     guard releaseIsCurrent else { return }
-                    if released < -110 { reader.goToPrevPage() }
-                    else if released > 110 { reader.goToNextPage() }
+                    if released <= -Self.threshold { reader.goToPrevPage() }
+                    else if released >= Self.threshold { reader.goToNextPage() }
                 }
             }
             .onDisappear { resetInteraction() }
+            .overlay(alignment: .top) { indicator(.prev, distance: -overscroll) }
+            .overlay(alignment: .bottom) { indicator(.next, distance: overscroll) }
+            .sensoryFeedback(.impact, trigger: abs(overscroll) >= Self.threshold) { _, isArmed in isArmed }
+    }
+
+    private func indicator(_ direction: PullDirection, distance: CGFloat) -> some View {
+        PullNavigationIndicator(direction: direction, progress: max(0, distance) / Self.threshold)
+            .frame(width: 160, height: 44)
+            .padding(8)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     private func resetInteraction() {

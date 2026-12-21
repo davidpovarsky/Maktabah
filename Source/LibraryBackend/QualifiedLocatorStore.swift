@@ -166,6 +166,17 @@ actor QualifiedLocatorStore {
         }
     }
 
+    /// Replaces every star of this work, at whatever position, with one or none.
+    func setWorkFavorite(_ favorite: Bool, locator: TextLocator, title: String) async throws {
+        try storage.mutate { state in
+            for other in state.favorites.values
+            where other.backend == locator.backend && other.workKey == locator.workKey && other != locator {
+                Self.applyFavorite(false, locator: other, title: title, state: &state)
+            }
+            Self.applyFavorite(favorite, locator: locator, title: title, state: &state)
+        }
+    }
+
     func entries() -> [HistoryEntry] { storage.read { $0.history } }
 
     func entriesWithObservation() -> PublishedEntries {
@@ -187,7 +198,8 @@ actor QualifiedLocatorStore {
         if let index = state.history.firstIndex(where: { $0.id == locator.persistenceKey }) {
             state.history[index].isFavorite = favorite
         } else if favorite {
-            state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: true), at: 0)
+            // Starring is not reading: this keeps the title without a place in History.
+            state.history.append(.init(locator: locator, title: title, lastOpened: .distantPast, isFavorite: true))
             state.history = Array(state.history.prefix(500))
         }
     }

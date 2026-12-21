@@ -414,6 +414,11 @@ struct LibraryStudyReaderHost<Original: View>: View {
                             } description: { Text(error) } actions: {
                                 Button(text("Retry", "ניסיון נוסף")) { [sourceKey = loadKey] in
                                     guard isCurrent(sourceKey: sourceKey) else { return }
+                                    // The text itself may be what failed.
+                                    if case .error = viewModel.state,
+                                       let destination = viewModel.currentDestination {
+                                        viewModel.loadBackendContent(destination)
+                                    }
                                     reload()
                                 }
                                 Button(text("Return to Book", "חזרה לספר")) { [sourceKey = loadKey] in
@@ -435,6 +440,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
             OtzariaMeetingReaderPanel(meeting:navigation.readerMeeting,reader:viewModel)
         }
         #endif
+        .sheet(isPresented: Binding(get: { viewModel.studyCommentatorsPresented },
+                                    set: { viewModel.studyCommentatorsPresented = $0 })) { commentatorPicker }
         .task(id: loadKey) {
             guard preferences.mode != .book, viewModel.studyLayoutAvailable else { return }
             await model.load(viewModel)
@@ -449,7 +456,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
     private func effectiveMode(width: CGFloat) -> LibraryStudyLayoutMode {
         if dynamicType.isAccessibilitySize { return .integrated }
         if preferences.mode == .page { return .integrated }
-        let minimumSide = max(210, preferences.commentaryFontSize * 11)
+        let minimumSide = max(210, preferences.commentarySize * 11)
         if preferences.mode == .parallel, width < minimumSide + 326 { return .integrated }
         return preferences.mode
     }
@@ -461,7 +468,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
         case .integrated:
             sourcePane(integrated: true, width: width)
         case .page:
-            let minimumSide = max(210, preferences.commentaryFontSize * 11)
+            let minimumSide = max(210, preferences.commentarySize * 11)
             let sideWidth = min((width - 362) / 2, max(minimumSide, width * preferences.sideFraction))
             HStack(spacing: 0) {
                 commentaryPane(side: .left, width: sideWidth)
@@ -478,7 +485,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
             }
             .environment(\.layoutDirection, .leftToRight)
         case .parallel:
-            let minimumSide = max(210, preferences.commentaryFontSize * 11)
+            let minimumSide = max(210, preferences.commentarySize * 11)
             let commentaryWidth = min(width - 326, max(minimumSide, width * preferences.sideFraction * 2))
             HStack(spacing: 0) {
                 commentaryPane(side: .all, width: commentaryWidth)
@@ -503,12 +510,12 @@ struct LibraryStudyReaderHost<Original: View>: View {
     }
 
     private func commentaryPane(side: LibraryStudyCommentaryPane.Side, width: CGFloat) -> some View {
-        LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,
+        LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side, width: width,
             selectedGroups: selected,
             sourceIsCurrent: { [sourceKey = loadKey] in isCurrent(sourceKey: sourceKey) },
             onOpen: { [sourceKey = loadKey] locator in
                 open(locator, sourceKey: sourceKey)
-            })
+            }, onRetry: reload)
     }
 
     private var sideFraction: Binding<Double> {
@@ -519,76 +526,21 @@ struct LibraryStudyReaderHost<Original: View>: View {
         })
     }
 
-    private func contextBar(effective: LibraryStudyLayoutMode) -> some View {
-        HStack(spacing: 12) {
-            Menu {
-                ForEach(model.groups) { group in
-                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { [sourceKey = loadKey] enabled in
-                        guard isCurrent(sourceKey: sourceKey),
-                              model.groups.contains(where: { $0.id == group.id }) else { return }
-                        var next = preferences
-                        var ids = selected.filter { $0 != group.id }
-                        if enabled { ids.append(group.id) }
-                        next.selectedGroupIDs = ids
-                        viewModel.studyLayoutPreferences = next
-                    })) {
-                        Text(group.title + " (\(group.count))")
-                    }
-                    .accessibilityIdentifier("study-commentary-choice-\(group.id)")
-                }
-                if !model.groups.isEmpty {
-                    Divider()
-                    if selected.count > 1 {
-                        Menu(text("Commentary Order", "סדר המפרשים")) {
-                            ForEach(Array(selected.enumerated()), id: \.element) { index, id in
-                                Menu(model.groups.first(where: { $0.id == id })?.title ?? id) {
-                                    Button(text("Move Earlier", "הקדמה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: -1, sourceKey: sourceKey) }
-                                        .disabled(index == 0)
-                                    Button(text("Move Later", "דחייה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: 1, sourceKey: sourceKey) }
-                                        .disabled(index == selected.count - 1)
-                                }
-                            }
-                        }
-                    }
-                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) { [sourceKey = loadKey] in
-                        guard isCurrent(sourceKey: sourceKey) else { return }
-                        var next = preferences; next.selectedGroupIDs = nil; viewModel.studyLayoutPreferences = next
-                    }
-                    Button(text("Clear Selection", "ניקוי הבחירה")) { [sourceKey = loadKey] in
-                        guard isCurrent(sourceKey: sourceKey) else { return }
-                        var next = preferences; next.selectedGroupIDs = []; viewModel.studyLayoutPreferences = next
-                    }
-                }
-            } label: {
-                Label(text("Commentaries", "מפרשים") + " (\(selected.count))", systemImage: "text.book.closed")
+    /// One choice for both layouts; works missing from this chapter are kept.
+    private var commentatorPicker: some View {
+        LibraryStudyCommentatorPicker(groups: model.groups, selected: selected,
+                                      defaults: model.defaultGroupIDs) { [sourceKey = loadKey] chosen in
+            guard isCurrent(sourceKey: sourceKey) else { return }
+            var next = preferences
+            let present = Set(model.groups.map(\.id))
+            next.selectedGroupIDs = chosen.map { ids in
+                ids + (preferences.selectedGroupIDs ?? []).filter { !present.contains($0) }
             }
-            .accessibilityIdentifier("study-commentary-selection")
-            .disabled(model.groups.isEmpty)
-            if model.isLoadingLinks { ProgressView().controlSize(.mini) }
-            Spacer(minLength: 0)
-            if effective != preferences.mode {
-                Text(text("Adapted to available width", "פריסה מותאמת לרוחב המסך"))
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if model.linksError != nil {
-                Button { [sourceKey = loadKey] in
-                    guard isCurrent(sourceKey: sourceKey) else { return }
-                    reload()
-                } label: { Label(text("Retry", "ניסיון נוסף"), systemImage: "arrow.clockwise") }
-            }
+            viewModel.studyLayoutPreferences = next
         }
-        .font(.callout)
-        .padding(.horizontal, 16).padding(.vertical, 8)
     }
 
     private func reload() { model.retry(); retry += 1 }
-    private func moveGroup(_ id: String, by delta: Int, sourceKey: String) {
-        guard isCurrent(sourceKey: sourceKey) else { return }
-        var groups = selected
-        guard let index = groups.firstIndex(of: id), groups.indices.contains(index + delta) else { return }
-        groups.swapAt(index, index + delta)
-        var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
-    }
     /// Retained controls belong to the same task identity as their source.
     /// Retry changes that identity even when the canonical reader source is equal.
     private func isCurrent(sourceKey: String) -> Bool {

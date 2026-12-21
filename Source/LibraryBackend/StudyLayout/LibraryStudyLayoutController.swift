@@ -18,6 +18,8 @@ struct LibraryStudyCommentaryGroup: Identifiable {
     let category: String
     let isCommentary: Bool
     let count: Int
+    let rank: Int?
+    var era: LibraryStudyCommentator.Era { LibraryStudyCommentator.era(rank: rank, category: category) }
 }
 
 @MainActor @Observable
@@ -182,10 +184,12 @@ final class LibraryStudyLayoutController {
                 groups = grouped.compactMap { id, links in
                     guard let first = links.first else { return nil }
                     return LibraryStudyCommentaryGroup(id: id,
-                        title: first.source.heCollectiveTitle ?? first.source.collectiveTitle ?? first.source.heRef ?? first.source.displayRef,
-                        category: first.source.category, isCommentary: links.contains(where: \.isCommentary), count: links.count)
+                        title: Self.title(of: first.source),
+                        category: first.source.category, isCommentary: links.contains(where: \.isCommentary), count: links.count,
+                        rank: LibraryStudyCommentator.rank(of: first.source))
                 }.sorted {
                     if $0.isCommentary != $1.isCommentary { return $0.isCommentary }
+                    if $0.rank != $1.rank { return ($0.rank ?? .max) < ($1.rank ?? .max) }
                     return $0.title.localizedStandardCompare($1.title) == .orderedAscending
                 }
             } catch is CancellationError { return }
@@ -207,8 +211,33 @@ final class LibraryStudyLayoutController {
     func selectedGroupIDs(_ preferences: LibraryStudyLayoutPreferences) -> [String] {
         let available = Set(groups.map(\.id))
         return preferences.selectedGroupIDs?.filter(available.contains)
-            ?? Array(groups.filter(\.isCommentary).prefix(3).map(\.id))
+            ?? defaultGroupIDs
     }
+
+    /// The five best-known commentaries on this text, or its first three.
+    var defaultGroupIDs: [String] {
+        let commentaries = groups.filter(\.isCommentary)
+        let known = commentaries.filter { LibraryStudyCommentator.isDefault(rank: $0.rank) }.prefix(5)
+        return (known.isEmpty ? commentaries.prefix(3) : known).map(\.id)
+    }
+
+    static func title(of source: LibraryRelatedSource) -> String {
+        let names = LibraryPresentationPolicy.prefersHebrew()
+            ? [source.heCollectiveTitle, source.collectiveTitle, source.heRef]
+            : [source.collectiveTitle, source.heCollectiveTitle, source.displayRef]
+        return LibraryStudyCommentator.shortTitle(names.compactMap { $0 }.first { !$0.isEmpty } ?? source.displayRef)
+    }
+
+    /// Where a commentary discusses this verse: at the verse itself, at an
+    /// earlier one that covers it, or nowhere.
+    func coverage(of locator: TextLocator?, groups: [String]) -> LibraryStudySourceBlock? {
+        guard graph != nil, let id = presentationIndex?.coveringTarget(for: locator, groups: groups) else { return nil }
+        return blocks.first { $0.id == id }
+    }
+
+    /// A tap on the text brings a pane that was scrolled by hand back to it.
+    private(set) var followRequest = 0
+    func requestFollow() { followRequest += 1 }
 
     func links(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
         graph?.orderedLinks(for: locator, groups: groups) ?? []

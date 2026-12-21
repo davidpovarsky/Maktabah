@@ -9,6 +9,10 @@ struct LibraryStudyAnnotatedText: View {
     let context: LibraryStudyTextContext
     let reader: ReaderViewModel
     var fontSize: CGFloat? = nil
+    var commentaryFontName: String? = nil
+    var emphasis: [NSRange] = []
+    var alignment: NSTextAlignment? = nil
+    var lineLimit = 0
     var selected = false
     var highlightTerms: [String] = []
     let sourceIsCurrent: () -> Bool
@@ -21,9 +25,13 @@ struct LibraryStudyAnnotatedText: View {
     private let catalog = LibraryStudyAnnotationCatalog.shared
 
     init(context: LibraryStudyTextContext, reader: ReaderViewModel, fontSize: CGFloat? = nil,
+         commentaryFontName: String? = nil, emphasis: [NSRange] = [],
+         alignment: NSTextAlignment? = nil, lineLimit: Int = 0,
          selected: Bool = false, highlightTerms: [String] = [],
          sourceIsCurrent: @escaping () -> Bool, onTap: ((Int) -> Void)? = nil) {
         self.context = context; self.reader = reader; self.fontSize = fontSize
+        self.commentaryFontName = commentaryFontName; self.emphasis = emphasis
+        self.alignment = alignment; self.lineLimit = lineLimit
         self.selected = selected; self.highlightTerms = highlightTerms
         self.sourceIsCurrent = sourceIsCurrent; self.onTap = onTap
     }
@@ -37,6 +45,8 @@ struct LibraryStudyAnnotatedText: View {
         let sourceReady = sourceIsCurrent()
         Group {
             LibraryStudyTextBlock(text: context.text, locator: context.locator, fontSize: fontSize,
+                commentaryFontName: commentaryFontName, emphasis: emphasis,
+                alignment: alignment, lineLimit: lineLimit,
                 annotations: annotations,
                 selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
                 highlightTerms: highlightTerms,
@@ -125,8 +135,9 @@ struct LibraryStudyAnnotatedText: View {
     }
 
     private func perform(_ operation: () throws -> Void) {
-        do { try operation() }
-        catch { errorMessage = error.localizedDescription; ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
+        let feedback = UINotificationFeedbackGenerator()
+        do { try operation(); feedback.notificationOccurred(.success) }
+        catch { feedback.notificationOccurred(.error); errorMessage = error.localizedDescription; ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
     }
 
     private func selectionActions(owner: Lifetime, locator: TextLocator, range: NSRange, source: String,
@@ -134,7 +145,7 @@ struct LibraryStudyAnnotatedText: View {
         guard isCurrent(owner), locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
               let selection = LibraryStudySelectionDraft(context: context, fragmentRange: range) else { return [] }
         let lifetimeID = owner.id
-        let miniApps = UIAction(title: String(localized: "Mini Apps"), image: UIImage(systemName: "square.grid.2x2"),
+        let miniApps = UIAction(title: MaayanotName.addOns.text, image: UIImage(systemName: "square.grid.2x2"),
                                identifier: .init("study-miniapps")) { [weak textView] _ in
             guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
             perform {
@@ -161,7 +172,7 @@ struct LibraryStudyAnnotatedText: View {
         }
         var result: [UIMenuElement] = [miniApps, share]
         if let hanlinOwner {
-            result.append(UIAction(title: String(localized: "Study chat"), image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
+            result.append(UIAction(title: MaayanotName.studyChat.text, image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
                                    identifier: .init("study-hanlin"),
                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
                 guard let textView, textView.window != nil, owner.id == lifetimeID else { return }

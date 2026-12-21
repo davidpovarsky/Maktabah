@@ -111,6 +111,33 @@ struct LibraryNavigationItem: Codable, Hashable, Identifiable, Sendable {
     var id: String { locator.persistenceKey }
 }
 
+/// The numeric end of a canonical reference, such as the "2a:7" of "Tosafot on Berakhot 2a:7".
+enum LibraryCanonicalAddress {
+    /// How many levels the address has: "Berakhot 2a:7" has two.
+    static func depth(of ref: String) -> Int {
+        let start = rangeStart(ref)
+        guard let range = start.range(of: #"\s[0-9]+[ab]?(?::[0-9]+[ab]?)*$"#, options: .regularExpression) else { return 0 }
+        return start[range].split(separator: ":").count
+    }
+
+    /// "Genesis 1:3-5" and "Genesis 1:3-2:4" begin at "Genesis 1:3".
+    static func rangeStart(_ ref: String) -> String {
+        guard let end = ref.range(of: #"(?<=[0-9ab])-[0-9]+[ab]?(?::[0-9]+[ab]?)*$"#, options: .regularExpression)
+        else { return ref }
+        return String(ref[..<end.lowerBound])
+    }
+
+    /// Where a passage is among the lines of a loaded section. A range is found
+    /// by its first line, and a whole comment ("2a:7") by its own first line.
+    static func index(of ref: String, in lines: [String]) -> Int? {
+        if let exact = lines.firstIndex(of: ref) { return exact }
+        let start = rangeStart(ref)
+        if let first = lines.firstIndex(of: start) { return first }
+        guard depth(of: start) > 1 else { return nil }
+        return lines.firstIndex { $0.hasPrefix(start + ":") }
+    }
+}
+
 enum LibraryReadingUnitPolicy {
     static func isWorkRoot(_ locator: TextLocator) -> Bool {
         switch locator.position {
@@ -596,7 +623,11 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
 
     func renderedSegment(for locator: TextLocator?) -> LibraryRenderedSegment? {
         guard let locator else { return nil }
-        return renderedSegments.first { $0.locator == locator }
+        if let exact = renderedSegments.first(where: { $0.locator == locator }) { return exact }
+        // Links and quotations often name a range or a whole comment.
+        guard locator.backend != .otzaria, case .canonicalRef(let ref) = locator.position else { return nil }
+        let lines = renderedSegments.filter { $0.locator.workKey == locator.workKey && $0.locator.backend == locator.backend }
+        return LibraryCanonicalAddress.index(of: ref, in: lines.map(\.locator.position.description)).map { lines[$0] }
     }
 
     private static func directional(_ value: String, direction: LibraryTextDirection) -> String {
@@ -610,6 +641,36 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
 }
 
 extension String {
+    /// Where the source prints its text in bold (דיבור המתחיל and other quoted
+    /// words), as ranges of `readerPlainText`.
+    var readerBoldRanges: [NSRange] {
+        guard utf8.contains(0x3C) else { return [] }
+        let start: UInt16 = 0xE000, end: UInt16 = 0xE001
+        let marked = replacingOccurrences(of: #"(?i)<(b|strong)>"#, with: "\u{E000}", options: .regularExpression)
+            .replacingOccurrences(of: #"(?i)</(b|strong)>"#, with: "\u{E001}", options: .regularExpression)
+            .readerPlainText
+        var plain: [UInt16] = [], ranges: [NSRange] = [], open: Int?
+        for unit in marked.utf16 {
+            if unit == start { open = open ?? plain.count }
+            else if unit == end {
+                if let from = open, plain.count > from { ranges.append(NSRange(location: from, length: plain.count - from)) }
+                open = nil
+            } else { plain.append(unit) }
+        }
+        // Markers beside outer spaces can shift the text; then claim nothing.
+        return String(decoding: plain, as: UTF16.self) == readerPlainText ? ranges : []
+    }
+
+    /// The same for a commentary. Rashi and Tosafot on the Talmud, and others,
+    /// are not marked but always part the quoted words with a dash.
+    var readerCommentaryEmphasis: [NSRange] {
+        let bold = readerBoldRanges
+        guard bold.isEmpty else { return bold }
+        let text = readerPlainText
+        guard let match = text.range(of: #"^[^\n–—]{2,120}?(?=\s[-–—]\s)"#, options: .regularExpression) else { return [] }
+        return [NSRange(match, in: text)]
+    }
+
     var readerPlainText: String {
         var value = self
         // Preserve transformation order: decoded literal markup must not be

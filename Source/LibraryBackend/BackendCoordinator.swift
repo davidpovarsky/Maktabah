@@ -9,6 +9,8 @@ import Foundation
 extension Notification.Name {
     static let activeLibraryBackendDidChange = Notification.Name("activeLibraryBackendDidChange")
     static let libraryBackendDataDidReload = Notification.Name("libraryBackendDataDidReload")
+    /// The catalogue of the active source is in memory, with its titles.
+    static let libraryCatalogDidLoad = Notification.Name("libraryCatalogDidLoad")
     static let libraryBackendConfigurationRequested = Notification.Name("libraryBackendConfigurationRequested")
 }
 
