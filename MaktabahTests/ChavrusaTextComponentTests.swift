@@ -72,7 +72,7 @@ struct ChavrusaTextComponentTests {
 
         // Delayed write error tracking
         struct AsyncError: Error {}
-        var reportedRev: UInt64? = nil
+        nonisolated(unsafe) var reportedRev: UInt64? = nil
         writer.onDelayedWriteError = { rev, _ in
             reportedRev = rev
         }
@@ -328,6 +328,7 @@ struct ChavrusaTextComponentTests {
 
     // MARK: - 8. BackendCoordinator Two-Phase Switch Orchestration Tests
     @Test("BackendCoordinator: Two-phase switch orchestration and rollback")
+    @MainActor
     func testBackendCoordinatorTwoPhaseSwitch() throws {
         let suiteName = "test.coordinator.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
@@ -696,7 +697,8 @@ struct ChavrusaTextComponentTests {
         let data = try JSONSerialization.data(withJSONObject: progressPayload)
         let jsonStr = String(data: data, encoding: .utf8) ?? ""
         let event = SefariaRPCEvent(
-            eventName: "downloadProgress",
+            event: "downloadProgress",
+            sequence: 1,
             backendID: "sefariaEmbedded",
             payloadJson: jsonStr
         )
