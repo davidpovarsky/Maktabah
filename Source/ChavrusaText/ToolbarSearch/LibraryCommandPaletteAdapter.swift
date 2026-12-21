@@ -8,14 +8,35 @@ struct LibraryCommandPaletteAdapter: View {
     let onDismiss: () -> Void
     @Environment(\.locale) private var locale
 
+    /// The library screen keeps its own text, so typing here does not also
+    /// filter the shelves behind the window. The reader shares the catalogue's.
+    var sharesCatalogueQuery = true
+
     private static let booksSection = "ספרים"
+    private static let passagesSection = "מקורות"
+    @State private var bookCommands: [Command] = []
+    @State private var localQuery = ""
+    @State private var passages: [LibraryPassageMatch] = []
+
+    private var query: String { sharesCatalogueQuery ? manager.libraryViewModel.searchQuery : localQuery }
 
     private var commands: [Command] {
+        let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The row answers what was typed, so it carries that text and ranks first.
+        return passages.filter { $0.query == typed }.map { passage in
+            Command(passage.query, id: "passage:" + passage.locator.persistenceKey, subtitle: passage.detail,
+                    section: Self.passagesSection, symbol: "text.book.closed") {
+                passage.open(using: manager)
+            }
+        } + bookCommands
+    }
+
+    private func loadBooks() {
         // This is the original library's canonical filtered book membership, not another
         // search model or a second search-history store. IDs include the canonical locator.
         let books = manager.libraryViewModel.bookLookup.values.map(\.book)
         var seen = Set<String>()
-        return books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
+        bookCommands = books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
             let id = book.backendLocator?.persistenceKey ?? "book:\(book.id)"
             guard seen.insert(id).inserted else { return nil }
             return Command(book.book, id: id, section: Self.booksSection, symbol: "book.closed") {
@@ -26,22 +47,40 @@ struct LibraryCommandPaletteAdapter: View {
 
     var body: some View {
         palette
+            .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
+            .task(id: query) {
+                let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard LibraryPassageMatch.mayNamePassage(typed) else { passages = []; return }
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !Task.isCancelled else { return }
+                let found = await LibraryPassageMatch.find(typed)
+                guard !Task.isCancelled else { return }
+                passages = found
+                for index in found.indices.prefix(3) {
+                    guard let detail = await found[index].loadDetail(), !Task.isCancelled,
+                          passages.indices.contains(index), passages[index].locator == found[index].locator else { continue }
+                    passages[index].detail = detail
+                }
+            }
     }
 
     private var palette: some View {
         CommandPaletteView(
             commands: commands,
-            placeholder: String(localized: "Search for a book in the library…", locale: locale),
-            initialQuery: manager.libraryViewModel.searchQuery,
+            placeholder: StudyWorkspaceText(locale: locale)("Book, chapter or verse…", "ספר, פרק או פסוק…"),
+            initialQuery: query,
             autofocus: true,
             isActive: isActive,
             drawsSurface: drawsSurface,
             showsFooter: false,
             showsEscapeBadge: false,
-            queryBinding: Bindable(manager.libraryViewModel).searchQuery,
+            queryBinding: sharesCatalogueQuery ? Bindable(manager.libraryViewModel).searchQuery : $localQuery,
             displaySectionTitle: { title in
                 if title == Self.booksSection {
                     return String(localized: "Books", locale: locale)
+                }
+                if title == Self.passagesSection {
+                    return StudyWorkspaceText(locale: locale)("Exact Location", "מיקום מדויק")
                 }
                 if title.caseInsensitiveCompare("Recent") == .orderedSame {
                     return StudyWorkspaceText(locale: locale)("Recent", "אחרונים")
@@ -58,6 +97,58 @@ struct LibraryCommandPaletteAdapter: View {
         .onAppear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterAppeared) }
         .onDisappear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterDisappeared) }
         #endif
+    }
+}
+
+/// One exact place in a book ("בראשית ג ה", "ברכות ב א") recognised by the
+/// app's existing reference resolver; there is no second parser here.
+@MainActor
+struct LibraryPassageMatch {
+    let query: String
+    let locator: TextLocator
+    let book: BooksData
+    var detail: String?
+
+    /// A book's name alone is already covered by the book list.
+    static func mayNamePassage(_ text: String) -> Bool {
+        text.count >= 4 && text.count <= 120 && text.contains(where: \.isWhitespace)
+    }
+
+    static func find(_ text: String) async -> [LibraryPassageMatch] {
+        let backend = BackendCoordinator.shared.activeBackendID
+        var locators = await resolve(text, backend: backend)
+        if locators.isEmpty, backend == .sefariaEmbedded {
+            // Both Sefaria sources use the same canonical references.
+            locators = await resolve(text, backend: .sefaria).map {
+                TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
+            }
+        }
+        guard BackendCoordinator.shared.activeBackendID == backend else { return [] }
+        return locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }.prefix(8).compactMap { locator in
+            guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
+            return LibraryPassageMatch(query: text, locator: locator, book: book, detail: book.book)
+        }
+    }
+
+    private static func resolve(_ text: String, backend: BackendID) async -> [TextLocator] {
+        let found = try? await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend)
+        return (found ?? []).compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }
+    }
+
+    /// The place's own name and opening words, once they are available.
+    func loadDetail() async -> String? {
+        guard let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
+        let opening = section.segments.first?.primaryText
+            .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
+            .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")
+        return [section.heRef ?? section.displayRef, opening].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// The reader resolves the registered place into its section and marks it,
+    /// exactly as it does for a search result.
+    func open(using manager: iOSNavigationManager) {
+        guard let contentID = try? LegacyIdentityRegistry.shared.id(for: locator) else { return }
+        manager.openBook(book, initialContentId: contentID)
     }
 }
 
@@ -207,6 +298,7 @@ struct SafariLibrarySearchField: View {
 struct ReaderLibrarySearchMorph: View {
     let manager: iOSNavigationManager
     @Bindable var sidebar: ReaderSidebarPageCoordinator
+    var sharesCatalogueQuery = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var contentLayoutDirection
     @State private var motionOffset: CGSize = .zero
@@ -294,9 +386,9 @@ struct ReaderLibrarySearchMorph: View {
                 VStack(spacing: 0) {
                     LibrarySearchMotionHandle(offset: $motionOffset, stretch: $motionStretch)
                         .frame(height: 16)
-                    LibraryCommandPaletteAdapter(manager: manager, isActive: isExpanded, drawsSurface: false) {
+                    LibraryCommandPaletteAdapter(manager: manager, isActive: isExpanded, drawsSurface: false, onDismiss: {
                         sidebar.dismissLibrarySearch()
-                    }
+                    }, sharesCatalogueQuery: sharesCatalogueQuery)
                     .frame(height: max(0, expandedHeight - 16), alignment: .top)
                 }
                 .frame(width: expandedWidth, height: expandedHeight, alignment: .topLeading)
@@ -325,11 +417,13 @@ struct ReaderLibrarySearchMorph: View {
 
     private func compactContents(width: CGFloat) -> some View {
         HStack(spacing: 10) {
-            if width >= 140 {
-                Image(systemName: "books.vertical")
-                    .foregroundStyle(.secondary)
+            if width >= 130 {
+                if width >= 200 {
+                    Image(systemName: "books.vertical")
+                        .foregroundStyle(.secondary)
+                }
                 Group {
-                    if manager.libraryViewModel.searchQuery.isEmpty {
+                    if !sharesCatalogueQuery || manager.libraryViewModel.searchQuery.isEmpty {
                         Text("Search Library")
                     } else {
                         Text(verbatim: manager.libraryViewModel.searchQuery)
@@ -337,12 +431,38 @@ struct ReaderLibrarySearchMorph: View {
                 }
                     .font(.callout.weight(.medium))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity)
             }
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 18))
                 .foregroundStyle(.secondary)
         }
-        .padding(.horizontal, width >= 140 ? 16 : 0)
+        .padding(.horizontal, width >= 130 ? 14 : 0)
+    }
+}
+
+/// The library screen's field: a real toolbar button that reserves the place
+/// and takes the tap, while ReaderLibrarySearchMorph draws the glass and grows
+/// it into the results window.
+struct LibrarySearchToolbarField: View {
+    let search: ReaderSidebarPageCoordinator
+    let width: CGFloat
+
+    var body: some View {
+        Button { search.presentLibrarySearch() } label: {
+            Color.clear
+                .frame(width: width, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(LibrarySearchPressStyle { search.librarySearchIsPressed = $0 })
+        .background {
+            ReaderToolbarFrameReader(tracksPosition: true) { owner, frame, window in
+                search.observeLibrarySearchAnchor(owner: owner, frame: frame, window: window)
+            }
+            .accessibilityHidden(true)
+        }
+        .accessibilityLabel(Text("Search Library"))
+        .accessibilityIdentifier("library-search-field")
     }
 }

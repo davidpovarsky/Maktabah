@@ -20,6 +20,8 @@ struct iPadLayout: View {
     @State private var tocColumnVisibility: NavigationSplitViewVisibility = .detailOnly
     @State private var isReadingBook = false
     @State private var sidebarPresented = false
+    @State private var windowWidth: CGFloat = 0
+    @State private var librarySearch = ReaderSidebarPageCoordinator()
     @State private var tabCustomization = TabViewCustomization()
     @StateObject private var rootTabBar = MaayanotRootTabBarVisibility()
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
@@ -42,6 +44,11 @@ struct iPadLayout: View {
 
     private var windowBackground: Color {
         readerIsActive ? readerDetailBackground : Color.appBackground
+    }
+
+    private var librarySearchWidth: CGFloat {
+        if horizontalSizeClass == .compact { return min(260, max(130, windowWidth - 190)) }
+        return min(280, max(130, (windowWidth - 500) / 2))
     }
 
     var libraryOnly = false
@@ -254,12 +261,18 @@ struct iPadLayout: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
         .tabViewCustomization($tabCustomization)
         .tabViewSidebarFooter {
             MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
         }
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)
+        }
+        .overlay {
+            if selectedTab == .viewer, !readerIsActive {
+                ReaderLibrarySearchMorph(manager: bManager, sidebar: librarySearch, sharesCatalogueQuery: false)
+            }
         }
         .environment(\.maayanotRootTabBarVisibility, rootTabBar)
         .themeTint()
@@ -362,6 +375,16 @@ struct iPadLayout: View {
             iOSLibraryView()
                 .navigationTitle(iOSTab.viewer.title)
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        LibrarySearchToolbarField(search: librarySearch, width: librarySearchWidth)
+                    }
+                    .readerSourceGlassBackground()
+                    if !bManager.libraryViewModel.searchQuery.isEmpty {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Clear Search", systemImage: "xmark") { bManager.libraryViewModel.searchQuery = "" }
+                                .labelStyle(.iconOnly)
+                        }
+                    }
                     if let activeTab = bManager.activeTab {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button {
@@ -378,11 +401,6 @@ struct iPadLayout: View {
                 .toolbarGeneral(showSettings: $showSettings)
                 .background(Color.appBackground.ignoresSafeArea())
         }
-        .searchable(
-            text: Bindable(bManager.libraryViewModel).searchQuery,
-            placement: .toolbar,
-            prompt: String(localized: "Search Library")
-        )
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
