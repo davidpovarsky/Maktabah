@@ -592,6 +592,9 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         }
         XCTAssertTrue(settings.waitForExistence(timeout: 15))
         tap(settings)
+        let advanced = app.buttons["settings-advanced"]
+        for _ in 0..<8 where !(advanced.exists && advanced.isHittable) { app.swipeUp() }
+        tap(advanced)
         let picker = app.buttons["annotation-editor-default"]
         for _ in 0..<8 {
             if picker.exists && picker.isHittable { break }
@@ -868,6 +871,9 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(settings.isHittable)
         tap(settings)
         XCTAssertTrue(app.buttons["settings-done-button"].waitForExistence(timeout: 15))
+        let advanced = app.buttons["settings-advanced"]
+        for _ in 0..<8 where !(advanced.exists && advanced.isHittable) { app.swipeUp() }
+        tap(advanced)
         let entry = app.buttons["annotation-backfill-settings"]
         for _ in 0..<8 {
             if entry.exists && entry.isHittable { break }

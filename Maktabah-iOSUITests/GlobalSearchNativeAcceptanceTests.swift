@@ -1391,7 +1391,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
 
     @MainActor
     private func ready(_ value: SearchDataNativeFixture, named name: String, timeout: TimeInterval = 60) {
-        status(NSPredicate(format: "label == %@", "האינדקס מוכן (\(value.documentCount) מסמכים)"), named: name, timeout: timeout)
+        status(NSPredicate(format: "label == %@", "מוכן"), named: name, timeout: timeout)
     }
 
     @MainActor
@@ -1522,7 +1522,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
         XCTAssertEqual(try searchDataFileBytes(meta), corrupt)
         try launchSearchDataReader()
         try openSearchData()
-        status(NSPredicate(format: "label BEGINSWITH %@", "נדרש תיקון לאינדקס:"), named: "search-data-real-corruption-fails-closed")
+        status(NSPredicate(format: "label BEGINSWITH %@", "נדרש תיקון:"), named: "search-data-real-corruption-fails-closed")
         try value.verifyBooksAndOwner()
         let repair = try dataAction("search-data-repair-otzaria")
         let reinstallationStartedAt = Date()
@@ -1541,10 +1541,11 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
         try openSearchData()
         ready(value, named: "search-data-original-remove-precondition")
         tap(try dataAction("search-data-remove-otzaria"))
-        status(NSPredicate(format: "label == %@", "האינדקס עדיין לא נבנה"), named: "search-data-original-removal-is-not-ready")
+        tap(app.buttons["search-data-remove-confirm"])
+        status(NSPredicate(format: "label == %@", "לא הורד"), named: "search-data-original-removal-is-not-ready")
         XCTAssertFalse(FileManager.default.fileExists(atPath: value.index.path))
         try value.verifyBooksAndOwner()
-        let repair = try dataAction("search-data-repair-otzaria")
+        let repair = try dataAction("search-data-install-missing")
         let reinstallationStartedAt = Date()
         tap(repair)
         try verifyRecoveredAndCold(value, reinstallationStartedAt: reinstallationStartedAt)
@@ -1562,7 +1563,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
             .write(to: meta, options: .atomic)
         try launchSearchDataReader()
         try openSearchData()
-        status(NSPredicate(format: "label BEGINSWITH %@", "נדרש תיקון לאינדקס:"), named: "search-data-before-real-install-failure")
+        status(NSPredicate(format: "label BEGINSWITH %@", "נדרש תיקון:"), named: "search-data-before-real-install-failure")
         let beforeFailure = try searchDataIndexInventory(value.index, includeSecondaryIdentity: true)
         let parent = value.index.deletingLastPathComponent()
         // Actual filesystem denial on this disposable miniature index parent.
@@ -1572,7 +1573,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
         try requireSearchDataFixture(!FileManager.default.isWritableFile(atPath: parent.path),
                                      "Require an actual OS write denial; never inject a fake failed status")
         tap(try dataAction("search-data-repair-otzaria"))
-        status(NSPredicate(format: "label BEGINSWITH %@", "שגיאת אינדוקס:"), named: "search-data-real-install-failure-is-visible", timeout: 180)
+        status(NSPredicate(format: "label BEGINSWITH %@", "ההורדה נכשלה:"), named: "search-data-real-install-failure-is-visible", timeout: 180)
         try value.verifyBooksAndOwner()
         XCTAssertEqual(try searchDataIndexInventory(value.index, includeSecondaryIdentity: true), beforeFailure,
                        "A failed replacement must preserve even the original damaged index for recovery")
@@ -1806,8 +1807,8 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
     @MainActor
     private func assertReady() {
         eventually("The original UI must recognize both actual installed v40 packages", timeout: 180) {
-            self.app.staticTexts["search-data-otzaria-status"].label == "האינדקס מוכן (7925185 מסמכים)"
-                && self.app.staticTexts["search-data-zayit-status"].label.hasPrefix("מוכן · ")
+            self.app.staticTexts["search-data-otzaria-status"].label == "מוכן"
+                && self.app.staticTexts["search-data-zayit-status"].label == "מוכן"
         }
     }
 
@@ -1821,13 +1822,13 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: value.zayitManifest.path),
                        "An existing Zayit installation cannot be credited as a new UI installation")
         try openData()
-        XCTAssertNotEqual(try required("search-data-otzaria-status").label, "האינדקס מוכן (7925185 מסמכים)")
+        XCTAssertNotEqual(try required("search-data-otzaria-status").label, "מוכן")
         capture("published-v40-before-original-install")
         try reachDataAction("search-data-install-missing").tap()
         eventually("The original sequential installer must download, validate and activate both published packages",
                    timeout: 5400) {
             let message = self.app.staticTexts["search-data-install-message"]
-            return message.exists && message.label == "כל הרכיבים שנבחרו מוכנים."
+            return message.exists && message.label == "הכול מוכן."
         }
         try verifyPackages(value)
         try verifyUnchanged(value)
@@ -3174,9 +3175,9 @@ final class PublishedProductionSearchAfterBooksUpdateTests: MaktabahUITestBase {
         let zayitMismatch = receipt.after.database.bytes == 4_355_063_808
             ? "the index was built for a different DB release" : "database size/identity mismatch"
         try ui.wait("Both original package statuses must reject the retained v40 source", timeout: 180) {
-            otzaria.label == "נדרש תיקון לאינדקס: " + originalMismatch
+            otzaria.label == "נדרש תיקון: " + originalMismatch
                 && (zayit.label == "אין עדיין חבילה תואמת לגרסת מסד זו"
-                    || zayit.label == "נדרש תיקון · The Zayit index is incompatible: " + zayitMismatch)
+                    || zayit.label == "נדרש תיקון: The Zayit index is incompatible: " + zayitMismatch)
         }
         XCTAssertEqual(try ui.require("search-data-books-status").label, "מוכן")
         let statusLabels = ["otzaria": otzaria.label, "zayit": zayit.label]
@@ -3345,8 +3346,8 @@ struct OriginalSearchDataUpdateReadiness {
         // These runtime status strings are the exact original Source values,
         // including in en_US; this test does not claim their localization.
         try ui.wait("Both actual installed v40 packages must be Ready in this process before the final update", timeout: 180) {
-            books.label == "מוכן" && otzaria.label == "האינדקס מוכן (7925185 מסמכים)"
-                && zayit.label == "מוכן · v40-20261123094345"
+            books.label == "מוכן" && otzaria.label == "מוכן"
+                && zayit.label == "מוכן"
         }
         let actual = try observedProcess("settings-update-warm-ready")
         try requireSearchDataFixture(actual.id == before.id, "Opening original Search Data must not relaunch the app")
@@ -3373,9 +3374,9 @@ struct OriginalSearchDataUpdateReadiness {
         let zayit = try ui.require("search-data-zayit-status")
         let mismatch = updatedDatabaseBytes == 4_355_063_808
             ? "the index was built for a different DB release" : "database size/identity mismatch"
-        let otzariaMismatch = "נדרש תיקון לאינדקס: זהות האינדקס אינה תואמת למסד, למנוע או למשאבים הפעילים."
+        let otzariaMismatch = "נדרש תיקון: זהות האינדקס אינה תואמת למסד, למנוע או למשאבים הפעילים."
         let zayitMismatches: Set<String> = ["אין עדיין חבילה תואמת לגרסת מסד זו",
-                                           "נדרש תיקון · The Zayit index is incompatible: " + mismatch]
+                                           "נדרש תיקון: The Zayit index is incompatible: " + mismatch]
         try ui.wait("The same process must revoke both old v40 readiness states after actual Settings success", timeout: 180) {
             books.label == "מוכן" && otzaria.label == otzariaMismatch && zayitMismatches.contains(zayit.label)
         }

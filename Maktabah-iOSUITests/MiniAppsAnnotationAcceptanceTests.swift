@@ -369,7 +369,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         let note = app.textViews["annotation-note-text"]
         XCTAssertTrue(note.waitForExistence(timeout: 15))
         XCTAssertEqual(note.value as? String ?? "", "")
-        tap(app.buttons["otzaria-note-miniapps"])
+        revealAddOns(); tap(app.buttons["otzaria-note-miniapps"])
         try await verifyPickerEditing(shared: shared, language: .hebrew)
         tap(app.buttons["miniapps-picker-dismiss"])
         XCTAssertTrue(note.waitForExistence(timeout: 15))
@@ -442,7 +442,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(note.value as? String ?? "", "")
 
         let existingRequests = Set(try records(in: shared).map { $0.request.id })
-        tap(app.buttons["otzaria-note-miniapps"])
+        revealAddOns(); tap(app.buttons["otzaria-note-miniapps"])
         if ProcessInfo.processInfo.environment["MINIAPPS_NATIVE_CALLBACK_ACCEPTANCE_ONLY"] != "1" {
             try await verifyPickerEditing(shared: shared)
         }
@@ -536,7 +536,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         // A second actual invocation returns through Apple's URL delivery after
         // the source process is gone. No launch/activate/navigation assists it.
         let beforeCold = Set(try records(in: shared).map { $0.request.id })
-        tap(app.buttons["otzaria-note-miniapps"])
+        revealAddOns(); tap(app.buttons["otzaria-note-miniapps"])
         if !textStudio.waitForExistence(timeout: 3) { tap(app.buttons["miniapps-more"]) }
         XCTAssertTrue(textStudio.waitForExistence(timeout: 15))
         tap(textStudio)
@@ -695,7 +695,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(note.value as? String, originalText)
 
         let before = Set(try records(in: shared).map { $0.request.id })
-        tap(app.buttons["otzaria-note-miniapps"])
+        revealAddOns(); tap(app.buttons["otzaria-note-miniapps"])
         try await openActualTextStudio(producer)
         let pending = try XCTUnwrap(try records(in: shared).first { !before.contains($0.request.id) })
         XCTAssertEqual(pending.request.appID, "nativeapp.textstudio")
@@ -1544,10 +1544,18 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         retainScreenshot(producer, named: "file-workshop-original-import-completed")
     }
 
+    /// The add-ons row follows the original fields, below the keyboard on small sheets.
+    @MainActor
+    private func revealAddOns() {
+        let row = app.buttons["otzaria-note-miniapps"]
+        for _ in 0..<4 where !(row.exists && row.isHittable) { app.swipeUp() }
+    }
+
     @MainActor
     private func launchActualFileWorkshop(_ producer: XCUIApplication, shared: URL,
                                           nativeEditor: Bool = true) async throws -> Record {
         let before = Set(try records(in: shared).map { $0.request.id })
+        if !nativeEditor { revealAddOns() }
         tap(app.buttons[nativeEditor ? "annotation-expanded-editor-miniapps" : "otzaria-note-miniapps"])
         if nativeEditor { try await confirmOriginalMiniAppsSave() }
         let launch = app.buttons["miniapps-launch-org.itorah.miniapps.fileworkshop"]
