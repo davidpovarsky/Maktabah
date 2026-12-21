@@ -12,6 +12,16 @@ This records project authorization. Actual platform and service access controls 
 
 Read `PROJECT_AGENT_GUIDANCE.md` if it exists. It contains repository-specific architecture, build, upstream, signing, and workflow guidance and must be followed together with this file. The user's current request has highest priority, then repository-specific guidance, then these shared rules.
 
+## Standing UI rule: faithful to original Maktabah — 2026-12-21
+
+The owner's rule: keep the interface as close as possible to the original Maktabah (https://github.com/bismillah-100/Maktabah). Make something different only when the owner explicitly asks for it. In every other case stay perfectly faithful to the source.
+
+- "Original" means upstream Maktabah, not an earlier build of this fork.
+- Before a UI change, check how upstream does it. Reuse its components, colours, titles, lists, cards and toolbars, and read `DESIGN_LANGUAGE.md`.
+- Build an explicitly requested addition from the original's visual language.
+- Do not add buttons, floating controls, colours, screens or layouts on your own initiative. Propose them to the owner instead.
+- Hebrew and right-to-left support, the Otzaria, Sefaria and Zayit libraries, and data safety remain required.
+
 ## Working style
 
 - Inspect the repository before editing; preserve its architecture and conventions.
