@@ -2,7 +2,22 @@ import Foundation
 
 @main
 struct CheckExternalLinks {
-    static func main() async throws {
+    @MainActor static func main() async throws {
+        let reader = BackendCoordinator(initialBackend: .sefariaEmbedded)
+        let source = TextLocator(backend: .sefariaEmbedded, workKey: "Bava Kamma", position: .canonicalRef("Bava_Kamma.2b.3"))
+        let outbound = try reader.externalResources(for: source)
+        precondition(outbound.map(\.provider) == [.sefaria, .yuTorah])
+        precondition(outbound.map(\.url.path) == ["/Bava_Kamma.2b.3", "/daf/6023/2/b"])
+        let legacy = BackendCoordinator(initialBackend: .sefaria)
+        let bible = try legacy.externalResources(for: .init(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1:1")))
+        precondition(bible.map(\.provider) == [.sefaria])
+        precondition((try? legacy.externalResources(for: source)) == nil)
+        for position: TextPosition in [.legacyLine(2), .canonicalRef("Bava Batra 2b"), .canonicalRef("Bava Kamma 2b\n")] {
+            precondition((try? reader.externalResources(for: .init(backend: source.backend, workKey: source.workKey, position: position))) == nil)
+        }
+        let local = BackendCoordinator(initialBackend: .otzaria)
+        precondition((try? local.externalResources(for: .init(backend: .otzaria, workKey: source.workKey, position: source.position))) == nil)
+        print("PASS coordinator canonical provider attribution and backend isolation")
         typealias Engine = TorahExternalLinks
         let links = Engine.links(forSefariaReference: "Arakhin.33a.2")
         precondition(links.map(\.url.absoluteString) == [
@@ -58,7 +73,7 @@ struct CheckExternalLinks {
         }
         print("PASS provider routes, aliases, reverse lookup, reference, date, metadata, bounds")
         if CommandLine.arguments.contains("--live") {
-            let live = try await RSS.recent(.series(4031))
+            let live = try await reader.recentYUTorahLessons(matching: .series(4031))
             precondition(!live.isEmpty && live.count <= 100 && live.first?.published != nil)
             print("PASS live series 4031", live.count)
         }

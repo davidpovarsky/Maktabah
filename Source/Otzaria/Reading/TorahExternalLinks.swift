@@ -124,3 +124,27 @@ enum TorahExternalLinks {
         }
     }
 }
+
+/// Outbound navigation is separate from the backend's internal related texts.
+extension BackendCoordinator {
+    /// Pure local lookup. Only a provider-owned canonical reference can identify a source.
+    func externalResources(for locator: TextLocator) throws -> [TorahExternalLink] {
+        guard locator.backend == activeBackendID, !isTransitioning,
+              locator.backend == .sefaria || locator.backend == .sefariaEmbedded else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        guard case let .canonicalRef(input) = locator.position,
+              input.utf8.count <= 512, locator.workKey.utf8.count <= 512,
+              !locator.workKey.isEmpty, !input.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
+              SefariaRef.inferredWorkKey(from: input) == SefariaRef.canonicalInput(locator.workKey) else {
+            throw LibraryBackendError.invalidLocator
+        }
+        return TorahExternalLinks.links(forSefariaReference: input)
+    }
+
+    /// An explicit provider feed is never represented as a match for a reader location.
+    func recentYUTorahLessons(matching filter: YUTorahMetadata.Filter) async throws -> [TorahExternalLink] {
+        try Task.checkCancellation()
+        return try await YUTorahMetadata.recent(filter)
+    }
+}
