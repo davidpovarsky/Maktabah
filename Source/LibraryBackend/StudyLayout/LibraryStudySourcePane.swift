@@ -104,6 +104,15 @@ struct LibraryStudySourcePane: View {
         HStack(alignment: .firstTextBaseline) {
             Text(block.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color("HeaderColor"))
             Spacer(minLength: 0)
+            #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+            if BackendComposition.hasWorkLinkCandidate(block.locator) {
+                StudyWorkLinkMenu(source: block.locator, request: model.requestKey,
+                    label: text("Commentary editions", "מהדורות הפירוש"),
+                    failure: text("Edition unavailable", "המהדורה אינה זמינה"),
+                    isCurrent: { sourceIsCurrent() && model.isCurrent(reader) }, onOpen: onOpen)
+                    .id(block.locator.persistenceKey)
+            }
+            #endif
             if integrated, !model.displayedLinks(for: block.locator, groups: selectedGroups).isEmpty {
                 Button {
                     guard sourceIsCurrent(), model.isCurrent(reader) else { return }
@@ -123,12 +132,20 @@ struct LibraryStudySourcePane: View {
         .accessibilityAddTraits(.isHeader)
     }
 
+    private var hasCompanion: Bool {
+        #if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+        model.blocks.contains { BackendComposition.hasWorkLinkCandidate($0.locator) }
+        #else
+        false
+        #endif
+    }
+
     @ViewBuilder
     private var sectionStatus: some View {
         if let error = model.linksError {
             Label(error, systemImage: "exclamationmark.circle")
                 .font(.footnote).foregroundStyle(.secondary).padding()
-        } else if !model.isLoadingLinks, model.graph?.links.isEmpty == true {
+        } else if !model.isLoadingLinks, model.graph?.links.isEmpty == true, !hasCompanion {
             Text(text("No anchored commentaries are available for this section.", "אין פירושים מקושרים לקטע הזה."))
                 .font(.footnote).foregroundStyle(.secondary).padding()
         }
@@ -148,4 +165,63 @@ struct LibraryStudySourcePane: View {
         visibleSourceID = locator.persistenceKey
     }
 }
+
+#if canImport(MaktabahVector) && !MAKTABAH_EXTENSION
+/// Appears alongside the source in both integrated and split layouts, including
+/// sections for which the independent edition-specific graph has no edges.
+private struct StudyWorkLinkMenu: View {
+    let source: TextLocator
+    let request, label, failure: String
+    let isCurrent: () -> Bool
+    let onOpen: (TextLocator) -> Void
+    @State private var choices: [BackendComposition.WorkLinkChoice] = []
+    @State private var selected: BackendComposition.WorkLinkChoice?
+    @State private var failed = false
+
+    var body: some View {
+        HStack {
+            if !choices.isEmpty {
+                Menu {
+                    ForEach(choices) { choice in
+                        Button("\(choice.title) · \(choice.versionTitle)") {
+                            guard isCurrent(), BackendComposition.isCurrent(choice) else { return }
+                            selected = choice
+                        }
+                    }
+                } label: {
+                    Image(systemName: "book.pages")
+                }
+                .disabled(selected != nil)
+                .accessibilityLabel(label)
+                .accessibilityIdentifier("study-work-links-\(source.persistenceKey)")
+            }
+            if failed { Text(failure).font(.caption).foregroundStyle(.secondary) }
+        }
+        .task(id: request) {
+            choices = []
+            failed = false
+            selected = nil
+            do {
+                let values = try await BackendComposition.workLinkChoices(from: source)
+                guard !Task.isCancelled, isCurrent() else { return }
+                choices = values
+            } catch {
+                if !Task.isCancelled && isCurrent() { failed = true }
+            }
+        }
+        .task(id: selected?.editionID) {
+            guard let choice = selected, choice.source == source, isCurrent() else { return }
+            defer { if !Task.isCancelled { selected = nil } }
+            failed = false
+            do {
+                let target = try await BackendComposition.workLinkTarget(choice)
+                guard !Task.isCancelled, isCurrent(), BackendComposition.isCurrent(choice) else { return }
+                onOpen(target)
+            } catch {
+                if !Task.isCancelled && isCurrent() { failed = true }
+            }
+        }
+    }
+}
+#endif
 #endif

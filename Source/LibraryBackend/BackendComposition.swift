@@ -603,6 +603,50 @@ extension BackendComposition {
         return try await mounted.reader.workLinks(from: source, targetEditionID: targetEditionID)
     }
 
+    struct WorkLinkChoice: Identifiable, Sendable {
+        let source: TextLocator
+        let generation: UUID
+        let backendGeneration: UInt64
+        let workID, editionID, title, versionTitle: String
+        var id: String { editionID }
+    }
+
+    static func hasWorkLinkCandidate(_ source: TextLocator) -> Bool {
+        canImportEditions && mounted?.reader.hasWorkLinkCandidate(source) == true
+    }
+
+    static func workLinkChoices(from source: TextLocator) async throws -> [WorkLinkChoice] {
+        guard let mount = mounted, hasWorkLinkCandidate(source) else { return [] }
+        let generation = BackendCoordinator.shared.generation
+        let works = try await workLinkTargets(from: source)
+        try Task.checkCancellation()
+        guard mount.id == mountedID, canImportEditions, generation == BackendCoordinator.shared.generation
+        else { throw LibraryBackendError.staleRequest }
+        return mount.reader.workLinkEditionStarts(for: Set(works)).compactMap { entry in
+            guard let selection = entry.archiveSelection else { return nil }
+            return WorkLinkChoice(source: source, generation: mount.id, backendGeneration: generation,
+                workID: entry.workKey, editionID: selection.source.editionID,
+                title: selection.source.title, versionTitle: selection.versionTitle)
+        }
+    }
+
+    static func isCurrent(_ choice: WorkLinkChoice) -> Bool {
+        choice.generation == mountedID && canImportEditions &&
+            choice.backendGeneration == BackendCoordinator.shared.generation
+    }
+
+    static func workLinkTarget(_ choice: WorkLinkChoice) async throws -> TextLocator {
+        guard isCurrent(choice) else { throw LibraryBackendError.staleRequest }
+        let links = try await workLinks(from: choice.source, targetEditionID: choice.editionID)
+        try Task.checkCancellation()
+        guard isCurrent(choice) else { throw LibraryBackendError.staleRequest }
+        guard links.count == 1, links[0].sourceLocators == [choice.source],
+              links[0].targetLocators.count == 1, let target = links[0].targetLocators.first,
+              target.workKey == choice.workID, target.archiveSelection?.source.editionID == choice.editionID
+        else { throw LibraryBackendError.invalidLocator }
+        return target
+    }
+
     static var hasMountedEditions: Bool { mountedID != nil }
 
     static var canImportEditions: Bool {
