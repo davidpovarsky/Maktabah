@@ -81,17 +81,24 @@ struct LibraryStudyLinkedTexts: View {
                 } else {
                     ForEach(fragments(link, segments: accepted?.loaded[link.id] ?? [])) { fragment in
                         VStack(alignment: .leading, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline) {
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
                                 referenceButton(link)
                                 if fragment.continued {
                                     Text(StudyWorkspaceText(locale: .current)("continued", "המשך"))
                                         .font(.caption2).foregroundStyle(.secondary)
                                 }
+                                Spacer(minLength: 0)
                             }
                             LibraryStudyAnnotatedText(context: fragment.context, reader: reader,
                                 fontSize: CGFloat(reader.studyLayoutPreferences.commentaryFontSize),
                                 sourceIsCurrent: { accepted.map(isCurrent) ?? false }, onTap: nil)
                         }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(Color.primary.opacity(0.04))
+                        )
                         .accessibilityIdentifier("study-commentary-\(fragment.context.locator.persistenceKey)")
                     }
                 }

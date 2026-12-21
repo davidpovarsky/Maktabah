@@ -15,39 +15,25 @@ struct iPadLayout: View {
     @Bindable var sidebar: ReaderSidebarPageCoordinator
 
     @State private var showingAddFavorites = false
+    @State private var showingProfilesSheet = false
     @State private var preferredLibraryCompactColumn: NavigationSplitViewColumn = .detail
+    @State private var tocColumnVisibility: NavigationSplitViewVisibility = .detailOnly
+    @State private var isReadingBook = false
+    @State private var sidebarPresented = false
+    @State private var tabCustomization = TabViewCustomization()
+    @StateObject private var rootTabBar = MaayanotRootTabBarVisibility()
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var historyViewModel = HistoryViewModel.shared
     @StateObject private var backendCoordinator = BackendCoordinator.shared
-    @State private var searchPresentation = GlobalSearchPresentationCoordinator()
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.exact9401Workspace) private var workspace
     @Environment(\.maktabahNativeRoutingSession) private var routingSession
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
 
-    private var readerSidebarIsOpen: Bool {
-        horizontalSizeClass == .compact
-            ? preferredLibraryCompactColumn == .sidebar
-            : columnVisibility != .detailOnly
-    }
+    private var localized: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
-    private var readerChromeAnimation: Animation? {
-        reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.90)
-    }
-
-    // The actual selected TabView is the single owner of the native system
-    // destinations. Document strip visibility must never reveal these tabs.
     private var readerIsActive: Bool {
-        guard ChavrusaTextReaderUI.isEnabled, selectedTab == .viewer,
-              bManager.activeTab != nil else { return false }
-        // An explicitly opened library-only compact column is not Reader.
-        if horizontalSizeClass == .compact, preferredLibraryCompactColumn == .sidebar,
-           sidebar.page == .library { return false }
-        return true
-    }
-
-    private var readerTabBarVisibility: Visibility? {
-        selectedTab == .viewer ? .visible : nil
+        selectedTab == .viewer && isReadingBook && bManager.activeTab != nil
     }
 
     private var readerDetailBackground: Color {
@@ -55,49 +41,237 @@ struct iPadLayout: View {
     }
 
     private var windowBackground: Color {
-        readerIsActive && !readerSidebarIsOpen ? readerDetailBackground : Color.appBackground
+        readerIsActive ? readerDetailBackground : Color.appBackground
     }
 
     var libraryOnly = false
 
+    private var selectedRoute: Binding<MaayanotSidebarRoute> {
+        Binding(
+            get: { .primary(selectedTab.canonical) },
+            set: { handleSidebarRoute($0) }
+        )
+    }
+
+    private func handleSidebarRoute(_ route: MaayanotSidebarRoute) {
+        switch route {
+        case .primary(let tab):
+            if tab == .viewer && selectedTab == .viewer && isReadingBook {
+                isReadingBook = false
+            }
+            selectedTab = tab.canonical
+        case .libraryAll:
+            bManager.libraryViewModel.showOnlyDownloaded = false
+            isReadingBook = false
+            selectedTab = .viewer
+        case .libraryDownloaded:
+            bManager.libraryViewModel.showOnlyDownloaded = true
+            isReadingBook = false
+            selectedTab = .viewer
+        case .libraryOpenTabs:
+            selectedTab = .viewer
+            if bManager.activeTab != nil {
+                isReadingBook = true
+            } else {
+                bManager.showingTabsList = true
+            }
+        case .libraryProfiles:
+            showingProfilesSheet = true
+        case .searchAll:
+            selectedTab = .search
+        case .searchBookFilter:
+            selectedTab = .search
+            bManager.unifiedSearchSession.showsBookFilterSheet = true
+        case .annotationsAll:
+            bManager.annotationViewModel.searchScope = .all
+            selectedTab = .annotations
+        case .annotationsHighlights:
+            bManager.annotationViewModel.searchScope = .tag
+            selectedTab = .annotations
+        case .annotationsNotes:
+            bManager.annotationViewModel.searchScope = .note
+            selectedTab = .annotations
+        case .historyRecent:
+            selectedTab = .history
+        case .historyFavorites:
+            selectedTab = .history
+        case .settings:
+            showSettings = true
+        }
+    }
+
     var body: some View {
-        TabView(selection: $selectedTab) {
-            Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
+        TabView(selection: selectedRoute) {
+            Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
                 viewerTabContent
                     .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
-                    .modifier(ReaderTabBarVisibility(visibility: readerTabBarVisibility))
+                    .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
             }
+            .customizationID("root.viewer")
+            .customizationBehavior(.disabled, for: .tabBar, .sidebar)
 
             if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
-                Tab(iOSTab.search.title, systemImage: iOSTab.search.icon, value: .search) {
+                Tab(iOSTab.search.title, systemImage: iOSTab.search.icon, value: MaayanotSidebarRoute.primary(.search)) {
                     searchTabContent
-                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .search))
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
                 }
+                .customizationID("root.search")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
             }
 
             if !libraryOnly {
                 if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
-                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
+                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: MaayanotSidebarRoute.primary(.author)) {
                         authorTabContent
-                            .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .author))
+                            .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                    }
+                    .customizationID("root.author")
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                }
+
+                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: MaayanotSidebarRoute.primary(.annotations)) {
+                    annotationsTabContent
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                }
+                .customizationID("root.annotations")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+
+                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: MaayanotSidebarRoute.primary(.history)) {
+                    historyTabContent
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                }
+                .customizationID("root.history")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+            }
+
+            if horizontalSizeClass != .compact && sidebarPresented {
+                TabSection(iOSTab.viewer.title) {
+                    Tab(localized("All Books", "כל הספרים"), systemImage: "books.vertical", value: MaayanotSidebarRoute.libraryAll) {
+                        viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                    }
+                    .defaultVisibility(.hidden, for: .tabBar)
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                    .tabPlacement(.sidebarOnly)
+
+                    Tab(localized("Downloaded", "ספרים במכשיר"), systemImage: "arrow.down.circle", value: MaayanotSidebarRoute.libraryDownloaded) {
+                        viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                    }
+                    .defaultVisibility(.hidden, for: .tabBar)
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                    .tabPlacement(.sidebarOnly)
+
+                    if !bManager.openTabs.isEmpty {
+                        Tab(localized("Open Tabs", "לשוניות פתוחות"), systemImage: "square.on.square", value: MaayanotSidebarRoute.libraryOpenTabs) {
+                            viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .badge(bManager.openTabs.count)
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+                    }
+
+                    if workspace != nil {
+                        Tab(localized("Study Profiles", "פרופילי לימוד"), systemImage: "person.crop.circle", value: MaayanotSidebarRoute.libraryProfiles) {
+                            viewerTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
                     }
                 }
+                .defaultVisibility(.hidden, for: .tabBar)
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                .tabPlacement(.sidebarOnly)
 
-                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
-                    annotationsTabContent
-                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .annotations))
+                if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
+                    TabSection(iOSTab.search.title) {
+                        Tab(localized("Search Library", "חיפוש בכל הספרים"), systemImage: "magnifyingglass", value: MaayanotSidebarRoute.searchAll) {
+                            searchTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+
+                        Tab(localized("Filter by Books", "סינון לפי ספרים"), systemImage: "book", value: MaayanotSidebarRoute.searchBookFilter) {
+                            searchTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .badge(bManager.unifiedSearchSession.selectedBookIds.count)
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+                    }
+                    .defaultVisibility(.hidden, for: .tabBar)
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                    .tabPlacement(.sidebarOnly)
                 }
 
-                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
-                    historyTabContent
-                        .modifier(GlobalTabBarVisibility(isSelected: selectedTab == .history))
+                if !libraryOnly {
+                    TabSection(iOSTab.annotations.title) {
+                        Tab(localized("All Annotations", "כל ההערות"), systemImage: "quote.closing", value: MaayanotSidebarRoute.annotationsAll) {
+                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+
+                        Tab(localized("Highlights", "סימונים"), systemImage: "highlighter", value: MaayanotSidebarRoute.annotationsHighlights) {
+                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+
+                        Tab(localized("Notes", "הערות אישיות"), systemImage: "note.text", value: MaayanotSidebarRoute.annotationsNotes) {
+                            annotationsTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+                    }
+                    .defaultVisibility(.hidden, for: .tabBar)
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                    .tabPlacement(.sidebarOnly)
+
+                    TabSection(iOSTab.history.title) {
+                        Tab(localized("Reading History", "היסטוריית קריאה"), systemImage: "clock", value: MaayanotSidebarRoute.historyRecent) {
+                            historyTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+
+                        Tab(localized("Favorites", "מועדפים"), systemImage: "star", value: MaayanotSidebarRoute.historyFavorites) {
+                            historyTabContent.background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                        }
+                        .defaultVisibility(.hidden, for: .tabBar)
+                        .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                        .tabPlacement(.sidebarOnly)
+                    }
+                    .defaultVisibility(.hidden, for: .tabBar)
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                    .tabPlacement(.sidebarOnly)
                 }
             }
         }
+        .tabViewStyle(.sidebarAdaptable)
+        .tabViewCustomization($tabCustomization)
+        .tabViewSidebarFooter {
+            MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
+        }
+        .overlay(alignment: .topLeading) {
+            MaayanotRootTabSidebarGate(visibility: rootTabBar)
+        }
+        .environment(\.maayanotRootTabBarVisibility, rootTabBar)
         .themeTint()
         .background(windowBackground.ignoresSafeArea())
         .sheet(isPresented: $showingAddFavorites) {
             iOSAddFavoriteSheet(viewModel: historyViewModel)
+        }
+        .sheet(isPresented: $showingProfilesSheet) {
+            if let workspace {
+                StudyProfileManagementView(workspace: workspace, manager: bManager)
+                    .environment(\.maktabahNativeRoutingSession, routingSession)
+            }
         }
         .onAppear {
             guard !libraryOnly else { return }
@@ -121,11 +295,24 @@ struct iPadLayout: View {
                 if !libraryOnly { savedSelectedTab = .viewer }
             }
         }
+        .onChange(of: bManager.readerOpenRequestToken) { _, _ in
+            selectedTab = .viewer
+            tocColumnVisibility = .detailOnly
+            isReadingBook = true
+        }
+        .onChange(of: bManager.activeTabId) { _, newTabId in
+            if newTabId == nil {
+                isReadingBook = false
+            }
+        }
         .onChange(of: selectedTab) { _, newValue in
             let canonical = newValue.canonical
             if !libraryOnly { savedSelectedTab = canonical }
             if selectedTab != canonical {
                 selectedTab = canonical
+            }
+            if canonical != .viewer {
+                isReadingBook = false
             }
             MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
                 manager: bManager, mode: canonical.appMode) {
@@ -159,57 +346,80 @@ struct iPadLayout: View {
 
     @ViewBuilder
     private var viewerTabContent: some View {
-        if ChavrusaTextReaderUI.isEnabled {
-            workspaceViewerTabContent
+        if readerIsActive {
+            fullScreenReaderContent
+                .maayanotHidesRootTabBar(true)
+                .maayanotKeepsRootTabSidebarAway(true)
         } else {
-            originalViewerTabContent
+            libraryBrowserContent
+                .maayanotHidesRootTabBar(false)
+                .maayanotKeepsRootTabSidebarAway(false)
         }
     }
 
-    @ViewBuilder
-    private var workspaceViewerTabContent: some View {
+    private var libraryBrowserContent: some View {
+        NavigationStack {
+            iOSLibraryView()
+                .navigationTitle(iOSTab.viewer.title)
+                .toolbar {
+                    if let activeTab = bManager.activeTab {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button {
+                                tocColumnVisibility = .detailOnly
+                                isReadingBook = true
+                            } label: {
+                                Label(activeTab.book.book, systemImage: "book.pages")
+                                    .lineLimit(1)
+                            }
+                            .accessibilityIdentifier("library-resume-reader")
+                        }
+                    }
+                }
+                .toolbarGeneral(showSettings: $showSettings)
+                .background(Color.appBackground.ignoresSafeArea())
+        }
+        .searchable(
+            text: Bindable(bManager.libraryViewModel).searchQuery,
+            placement: .toolbar,
+            prompt: String(localized: "Search Library")
+        )
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .tabBar)
+        .background(Color.appBackground.ignoresSafeArea())
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("library-column")
+        .modifier(MaktabahNativeRoutingSurface(kind: .library))
+    }
+
+    private var fullScreenReaderContent: some View {
         NavigationSplitView(
-            columnVisibility: $columnVisibility,
+            columnVisibility: $tocColumnVisibility,
             preferredCompactColumn: $preferredLibraryCompactColumn
         ) {
-            ReaderSidebarPager(coordinator: sidebar) { isActive in
-                NavigationStack {
-                    iOSLibraryView()
-                        .navigationTitle(iOSTab.viewer.title)
-                        .toolbarGeneral(showSettings: $showSettings)
-                }
-                .searchable(
-                    text: Bindable(bManager.libraryViewModel).searchQuery,
-                    placement: .toolbar,
-                    prompt: String(localized: "Search Library")
-                )
-                .toolbarBackground(Color.appBackground, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
-                .background(Color.appBackground)
-                .toolbarVisibility(isActive ? .visible : .hidden, for: .navigationBar)
+            activeReaderTableOfContents
                 .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("library-column")
-                .modifier(MaktabahNativeRoutingSurface(kind: .library))
-            } contents: { isActive in
-                activeReaderTableOfContents
-                    .toolbarVisibility(isActive ? .visible : .hidden, for: .navigationBar)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("toc-column")
-                    .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
-            }
+                .accessibilityIdentifier("toc-column")
+                .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
         } detail: {
             iOSReaderTabView(
-                columnVisibility: $columnVisibility,
+                columnVisibility: $tocColumnVisibility,
                 preferredCompactColumn: $preferredLibraryCompactColumn
             )
-            .background(readerDetailBackground.ignoresSafeArea(.container, edges: .vertical))
+            .background(readerDetailBackground.ignoresSafeArea())
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbarBackground(.hidden, for: .bottomBar)
+            .toolbarBackground(.hidden, for: .tabBar)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
             .modifier(Exact9401ViewerToolbar(manager: bManager))
+            .environment(\.maayanotReturnToLibrary) {
+                tocColumnVisibility = .detailOnly
+                isReadingBook = false
+            }
         }
         .navigationSplitViewStyle(.balanced)
-        .background(Color.appBackground.ignoresSafeArea())
+        .background(readerDetailBackground.ignoresSafeArea())
         .environment(\.chavrusaReaderSidebar, sidebar)
         .environment(\.chavrusaReaderNavigationChromeVisible, sidebar.navigationChrome.isVisible)
         .onChange(of: bManager.showingTabsList, initial: true) { _, showing in
@@ -239,9 +449,7 @@ struct iPadLayout: View {
                     onOpenLibrary: {
                         selectedTab = .viewer
                         bManager.switchToMode(.viewer)
-                        sidebar.showLibrary()
-                        columnVisibility = .all
-                        preferredLibraryCompactColumn = .sidebar
+                        isReadingBook = false
                     },
                     onClose: { sidebar.overview.requestClose(id) }
                 )
@@ -261,49 +469,6 @@ struct iPadLayout: View {
         workspace.synchronize(bManager)
     }
 
-    /// Preserve the original flag-off three-column composition from
-    /// 3dc5100900fc25eac1b312d7893eb50e7bd510cb. The current original Library,
-    /// TOC and Reader still own their controls, rendering and data.
-    private var originalViewerTabContent: some View {
-        NavigationSplitView(
-            columnVisibility: $columnVisibility,
-            preferredCompactColumn: $preferredLibraryCompactColumn
-        ) {
-            NavigationStack {
-                iOSLibraryView()
-                    .navigationTitle(iOSTab.viewer.title)
-                    .toolbarGeneral(showSettings: $showSettings)
-            }
-            .searchable(
-                text: Bindable(bManager.libraryViewModel).searchQuery,
-                placement: .toolbar,
-                prompt: String(localized: "Search Library")
-            )
-            .toolbarBackground(Color.appBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .background(Color.appBackground)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("library-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .library))
-        } content: {
-            activeReaderTableOfContents
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("toc-column")
-                .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
-        } detail: {
-            iOSReaderTabView(
-                columnVisibility: $columnVisibility,
-                preferredCompactColumn: $preferredLibraryCompactColumn
-            )
-            .background(Color.appBackground)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("reader-detail-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
-        }
-        .navigationSplitViewStyle(.balanced)
-        .background(Color.appBackground.ignoresSafeArea())
-    }
-
     @ViewBuilder
     private var activeReaderTableOfContents: some View {
         if let tab = activeReaderTab {
@@ -316,7 +481,7 @@ struct iPadLayout: View {
                 embedsNavigationStack: true,
                 onSelect: { id in
                     tab.viewModel.didSelectTOCNode(id: id)
-                    if ChavrusaTextReaderUI.isEnabled && horizontalSizeClass == .compact { closeTableOfContents() }
+                    if horizontalSizeClass == .compact { closeTableOfContents() }
                 }
             )
             .onAppear {
@@ -335,7 +500,7 @@ struct iPadLayout: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
             .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
-            .background(Color.appBackground)
+            .background(Color.appBackground.ignoresSafeArea())
         }
     }
 
@@ -359,63 +524,24 @@ struct iPadLayout: View {
     private func closeTableOfContents() {
         preferredLibraryCompactColumn = .detail
         withAnimation(.snappy(duration: 0.30, extraBounce: 0)) {
-            columnVisibility = .detailOnly
+            tocColumnVisibility = .detailOnly
         }
     }
 
     @ViewBuilder
     private var searchTabContent: some View {
-        NavigationSplitView(columnVisibility: $searchPresentation.columnVisibility) {
-            searchSidebarContent
-        } detail: {
-            NavigationStack {
-                SearchModeView()
-                    .modifier(MaktabahNativeRoutingSurface(kind: .search))
-                    .navigationTitle(iOSTab.search.title)
-                    .toolbarGeneral(showSettings: $showSettings)
-            }
-            .toolbarBackground(Color.appBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .background(Color.appBackground)
+        NavigationStack {
+            SearchModeView()
+                .modifier(MaktabahNativeRoutingSurface(kind: .search))
+                .navigationTitle(iOSTab.search.title)
+                .toolbarGeneral(showSettings: $showSettings)
+                .background(Color.appBackground.ignoresSafeArea())
         }
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
         .environment(\.globalSearchBookChooser) {
-            if horizontalSizeClass == .compact { bManager.unifiedSearchSession.showsBookFilterSheet = true }
-            else { searchPresentation.showBooks() }
-        }
-    }
-
-    @ViewBuilder
-    private var searchSidebarContent: some View {
-        NavigationStack {
-            ZStack {
-                Color.appBackground.ignoresSafeArea()
-                SearchFilterUIKitView(
-                    viewModel: bManager.searchViewModel,
-                    displayedCategories: bManager.searchViewModel.displayedCategories,
-                    updateTrigger: bManager.searchViewModel.updateTrigger,
-                    onTap: {}
-                )
-                .themeTint()
-            }
-            .navigationTitle(String(localized: "search.filterByBooksTitle"))
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(
-                text: $bManager.searchViewModel.filterText,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: String(localized: "Search Book")
-            )
-            .toolbarBackground(Color.appBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    if !bManager.unifiedSearchSession.selectedBookIds.isEmpty {
-                        Button(String(localized: "Clear All")) {
-                            bManager.unifiedSearchSession.clearFilter()
-                        }
-                    }
-                }
-            }
+            bManager.unifiedSearchSession.showsBookFilterSheet = true
         }
     }
 
@@ -427,15 +553,16 @@ struct iPadLayout: View {
             })
             .navigationTitle(iOSTab.author.title)
             .toolbarGeneral(showSettings: $showSettings)
+            .background(Color.appBackground.ignoresSafeArea())
         }
         .searchable(
             text: Bindable(bManager.authorViewModel).searchText,
             placement: .toolbar,
             prompt: String(localized: "Search Narrators")
         )
-        .toolbarBackground(Color.appBackground, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
-        .background(Color.appBackground)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .tabBar)
+        .background(Color.appBackground.ignoresSafeArea())
     }
 
     @ViewBuilder
@@ -445,6 +572,7 @@ struct iPadLayout: View {
                 .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
                 .toolbarGeneral(showSettings: $showSettings)
+                .background(Color.appBackground.ignoresSafeArea())
         }
         .searchable(
             text: Bindable(bManager.annotationViewModel).searchText,
@@ -456,9 +584,9 @@ struct iPadLayout: View {
                 Text(scope.title).tag(scope)
             }
         }
-        .toolbarBackground(Color.appBackground, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
-        .background(Color.appBackground)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .tabBar)
+        .background(Color.appBackground.ignoresSafeArea())
     }
 
     @ViewBuilder
@@ -468,15 +596,6 @@ struct iPadLayout: View {
                 .modifier(MaktabahNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            showSettings = true
-                        } label: {
-                            Image(systemName: "gear")
-                        }
-                        .accessibilityLabel(String(localized: "Settings"))
-                        .help(String(localized: "Settings"))
-                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button(action: { showingAddFavorites = true }) {
                             Image(systemName: "plus")
@@ -485,6 +604,7 @@ struct iPadLayout: View {
                         .help(String(localized: "Add Favorite"))
                     }
                 }
+                .background(Color.appBackground.ignoresSafeArea())
         }
         .searchable(
             text: Binding(
@@ -494,44 +614,8 @@ struct iPadLayout: View {
             placement: .toolbar,
             prompt: String(localized: "Search History & Favorites")
         )
-        .toolbarBackground(Color.appBackground, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
-        .background(Color.appBackground)
-    }
-}
-
-/// Keep Reader content at the same structural position when tab selection
-/// changes. Only this noninteractive background conditionally publishes a
-/// preference, above the Reader's navigation and nested sidebar pager.
-private struct ReaderTabBarVisibility: ViewModifier {
-    let visibility: Visibility?
-
-    func body(content: Content) -> some View {
-        content.background {
-            if let visibility {
-                Color.clear
-                    .toolbarVisibility(visibility, for: .tabBar)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        }
-    }
-}
-
-/// The selected original global destination explicitly owns a visible tab bar.
-/// Give the native tab container a positive request after leaving Reader,
-/// rather than relying on removal of the offscreen Reader's preference.
-/// Keep each destination at the same structural position as selection changes.
-private struct GlobalTabBarVisibility: ViewModifier {
-    let isSelected: Bool
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if ChavrusaTextReaderUI.isEnabled {
-            content.modifier(ReaderTabBarVisibility(visibility: isSelected ? .visible : nil))
-        } else {
-            // The original flags-off destination has no added preference host.
-            content
-        }
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .tabBar)
+        .background(Color.appBackground.ignoresSafeArea())
     }
 }

@@ -21,6 +21,8 @@ public struct CommandPaletteView: View {
     private let autofocus: Bool
     private let isActive: Bool
     private let drawsSurface: Bool
+    private let showsFooter: Bool
+    private let showsEscapeBadge: Bool
     private let queryBinding: Binding<String>?
     private let displaySectionTitle: (String) -> String
     private let onDismiss: () -> Void
@@ -55,6 +57,8 @@ public struct CommandPaletteView: View {
         autofocus: Bool = true,
         isActive: Bool = true,
         drawsSurface: Bool = true,
+        showsFooter: Bool = true,
+        showsEscapeBadge: Bool = true,
         queryBinding: Binding<String>? = nil,
         displaySectionTitle: @escaping (String) -> String = { $0 },
         onDismiss: @escaping () -> Void = {}
@@ -65,6 +69,8 @@ public struct CommandPaletteView: View {
         self.autofocus = autofocus
         self.isActive = isActive
         self.drawsSurface = drawsSurface
+        self.showsFooter = showsFooter
+        self.showsEscapeBadge = showsEscapeBadge
         self.queryBinding = queryBinding
         self.displaySectionTitle = displaySectionTitle
         self.onDismiss = onDismiss
@@ -86,8 +92,10 @@ public struct CommandPaletteView: View {
             searchField
             Divider()
             results
-            Divider()
-            footer
+            if showsFooter {
+                Divider()
+                footer
+            }
         }
         .frame(maxWidth: 640)
         .modifier(CommandPaletteSurface(isEnabled: drawsSurface))
@@ -172,7 +180,14 @@ public struct CommandPaletteView: View {
             }
 
             Button(action: onDismiss) {
-                KeyCap(label: "esc")
+                if showsEscapeBadge {
+                    KeyCap(label: "esc")
+                } else {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                }
             }
             .buttonStyle(.plain)
             #if os(iOS)

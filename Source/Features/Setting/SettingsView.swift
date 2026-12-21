@@ -119,6 +119,8 @@ extension SettingsView {
                 .listRowBackground(Color.appCellBackground)
             appearanceSection
                 .listRowBackground(Color.appCellBackground)
+            MaayanotHanlinLauncherSettingsSection()
+                .listRowBackground(Color.appCellBackground)
             if let hanlinBridgeScene {
                 Section {
                     NavigationLink {

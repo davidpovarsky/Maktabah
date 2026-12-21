@@ -6,8 +6,8 @@ struct GlobalSearchHeader: View {
     let onSubmit: () -> Void
 
     var body: some View {
-        VStack(spacing: 8) {
-            // Semantic leading/trailing mirrors naturally in RTL: options sit left of the field.
+        VStack(spacing: 10) {
+            // System search field + existing popover options button right beside it.
             HStack(spacing: 12) {
                 NativeGlobalSearchField(text: $session.query, onSubmit: onSubmit)
                     .frame(maxWidth: .infinity)
@@ -21,26 +21,63 @@ struct GlobalSearchHeader: View {
                 .buttonBorderShape(.circle)
                 .accessibilityLabel("אפשרויות חיפוש")
                 .accessibilityIdentifier("global-search-options")
-                .sheet(isPresented: $session.showsAdvancedOptions) {
+                .popover(isPresented: $session.showsAdvancedOptions) {
                     GlobalSearchAdvancedOptionsContent(session: session)
-                        // The native form sheet owns a real scroll viewport.
-                        // A popover's zero-sized accessibility ancestor made
-                        // the visible Form impossible to scroll through AX.
-                        .presentationDetents([.large])
+                        .frame(
+                            minWidth: 320,
+                            idealWidth: 360,
+                            minHeight: 400,
+                            idealHeight: 520
+                        )
+                        .presentationCompactAdaptation(.popover)
+                        .presentationBackground(Color.appBackground)
                 }
             }
-            HStack(alignment: .firstTextBaseline) {
+
+            // Single compact native control row below the search field:
+            // Book filter, Sort menu, and Search Mode menu.
+            HStack(spacing: 10) {
                 Button {
                     if let showBookSidebar { showBookSidebar() }
                     else { session.showsBookFilterSheet = true }
                 } label: {
-                    Label(session.selectedBookIds.isEmpty ? "כל הספרים" : "\(session.selectedBookIds.count) ספרים נבחרו",
-                          systemImage: "book")
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
+                    Label(
+                        session.selectedBookIds.isEmpty ? "כל הספרים" : "\(session.selectedBookIds.count) ספרים",
+                        systemImage: "line.3.horizontal.decrease.circle"
+                    )
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
                 .accessibilityIdentifier("global-search-books")
+
+                if session.supportsResultSorting {
+                    Menu {
+                        if session.isSefaria {
+                            Picker("מיון", selection: $session.sefariaSortOrder) {
+                                Text("רלוונטיות").tag(LibrarySearchSortOrder.relevance)
+                                Text("סדר קנוני").tag(LibrarySearchSortOrder.canonical)
+                                    .accessibilityIdentifier("global-search-sort-canonical")
+                                Text("סדר כרונולוגי").tag(LibrarySearchSortOrder.chronological)
+                            }
+                            Toggle("סדר הפוך", isOn: $session.sefariaReverseSort)
+                        } else {
+                            Picker("מיון", selection: $session.otzariaOrder) {
+                                ForEach(OtzariaSearchOrder.allCases, id: \.self) { order in
+                                    Text(order.label).tag(order)
+                                }
+                            }
+                        }
+                    } label: {
+                        Label("מיון", systemImage: "arrow.up.arrow.down")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .accessibilityLabel("מיון תוצאות")
+                    .accessibilityIdentifier("global-search-header-sort")
+                }
+
                 Spacer(minLength: 8)
+
                 Menu {
                     ForEach(session.availableScopes) { scope in
                         Button {
@@ -53,17 +90,13 @@ struct GlobalSearchHeader: View {
                     }
                 } label: {
                     Label(session.scope.title, systemImage: "chevron.down")
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
                 .accessibilityLabel("שיטת חיפוש")
                 .accessibilityValue(session.scope.title)
                 .accessibilityIdentifier("global-search-mode")
             }
-            .font(.subheadline)
-            .buttonStyle(.plain)
-            // These are enabled actions on the app's tinted background, not
-            // secondary metadata. Keep the native dynamic primary contrast.
             .foregroundStyle(.primary)
         }
         .padding(.horizontal)

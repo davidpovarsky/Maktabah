@@ -39,21 +39,35 @@ struct StudyProfileManagementView: View {
             NavigationStack(path: originalBinding($managementPath, change: .navigation)) {
                 List {
                     ForEach((workspace.store.snapshot?.profiles ?? []).sorted { $0.order < $1.order }) { profile in
-                        HStack {
-                            Label { Text(profile.name) } icon: {
-                                StudyProfileIcon(symbol: profile.symbol, color: profile.color)
+                        Button {
+                            originalBinding($editing).wrappedValue = profile
+                        } label: {
+                            HStack(spacing: 12) {
+                                StudyProfileBadge(symbol: profile.symbol, color: profile.color, size: 32)
+                                Text(profile.name)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if workspace.profile?.id == profile.id {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(.tint)
+                                        .accessibilityHidden(true)
+                                }
+                                Image(systemName: "chevron.forward")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
                             }
-                                .accessibilityValue(profile.color?.displayName(using: localized) ?? "")
-                                .accessibilityIdentifier("study-profile-\(profile.id.uuidString)")
-                                .accessibilityAddTraits(workspace.profile?.id == profile.id ? .isSelected : [])
-                            Spacer()
-                            if workspace.profile?.id == profile.id { Image(systemName: "checkmark").accessibilityHidden(true) }
-                            Menu {
-                                Button(localized("Edit", "עריכה"), systemImage: "pencil") { originalBinding($editing).wrappedValue = profile }
-                                Button(localized("Delete", "מחיקה"), systemImage: "trash", role: .destructive) { originalBinding($deleting).wrappedValue = profile }
-                            } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
-                            .accessibilityLabel(localized("Actions for profile \(profile.name)", "פעולות בפרופיל \(profile.name)"))
-                            .accessibilityIdentifier("study-profile-actions-\(profile.id.uuidString)")
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityValue(profile.color?.displayName(using: localized) ?? "")
+                        .accessibilityIdentifier("study-profile-\(profile.id.uuidString)")
+                        .accessibilityAddTraits(workspace.profile?.id == profile.id ? .isSelected : [])
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) {
+                                originalBinding($deleting).wrappedValue = profile
+                            } label: {
+                                Label(localized("Delete", "מחיקה"), systemImage: "trash")
+                            }
                         }
                     }
                     .onMove { source, destination in
@@ -251,6 +265,24 @@ private struct StudyGroupManagementView: View {
     }
 }
 
+private struct StudyProfileBadge: View {
+    let symbol: String
+    let color: StudyProfileColor?
+    var size: CGFloat = 56
+
+    var body: some View {
+        let accent = color?.swiftUIColor ?? Color.accentColor
+        ZStack {
+            Circle()
+                .fill(accent.opacity(0.16))
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.44, weight: .semibold))
+                .foregroundStyle(accent)
+        }
+        .frame(width: size, height: size)
+    }
+}
+
 private struct StudyProfileEditor: View {
     let profile: StudyProfile?
     let onSave: (String, String, StudyProfileColor?) -> Bool
@@ -260,50 +292,117 @@ private struct StudyProfileEditor: View {
     @State private var name: String
     @State private var symbol: String
     @State private var color: StudyProfileColor?
-    private let symbols = ["person.crop.circle", "book.closed", "books.vertical", "graduationcap", "star"]
-    private var symbolLabels: [String: String] {
-        ["person.crop.circle": localized("Personal", "אישי"),
-         "book.closed": localized("Book", "ספר"),
-         "books.vertical": localized("Books", "ספרים"),
-         "graduationcap": localized("Study", "לימוד"),
-         "star": localized("Favorite", "מועדף")]
-    }
+
+    private let symbols: [String] = [
+        "person.crop.circle", "book.closed", "books.vertical", "text.book.closed",
+        "graduationcap", "star", "bookmark", "sparkles",
+        "scroll", "lightbulb", "sun.max", "moon.stars",
+        "flame", "leaf", "building.columns", "house",
+        "briefcase", "folder", "doc.text", "pencil",
+        "highlighter", "magnifyingglass", "globe", "clock",
+        "calendar", "bell", "heart", "crown",
+        "shield", "flag", "tag", "paperplane",
+        "tray", "archivebox", "person.2", "hands.sparkles"
+    ]
+
+    private let iconColumns = [GridItem(.adaptive(minimum: 48), spacing: 10)]
+
     init(profile: StudyProfile?, onSave: @escaping (String, String, StudyProfileColor?) -> Bool) {
         self.profile = profile; self.onSave = onSave
         _name = State(initialValue: profile?.name ?? "")
         _symbol = State(initialValue: profile?.symbol ?? "person.crop.circle")
         _color = State(initialValue: profile?.color)
     }
+
     var body: some View {
         NavigationStack {
             Form {
-                TextField(localized("Profile name", "שם הפרופיל"), text: $name)
-                Picker(localized("Symbol", "סמל"), selection: $symbol) {
-                    ForEach(symbols, id: \.self) { choice in
-                        Image(systemName: choice).accessibilityLabel(symbolLabels[choice] ?? choice).tag(choice)
+                Section {
+                    HStack {
+                        Spacer()
+                        StudyProfileBadge(symbol: symbol, color: color, size: 68)
+                        Spacer()
                     }
+                    .listRowBackground(Color.clear)
+
+                    TextField(localized("Profile name", "שם הפרופיל"), text: $name)
+                        .multilineTextAlignment(.center)
+                        .font(.headline)
                 }
-                Picker(localized("Color", "צבע"), selection: $color) {
-                    Text(localized("Default", "ברירת מחדל")).tag(StudyProfileColor?.none)
-                    ForEach(StudyProfileColor.allCases, id: \.self) { choice in
-                        Label { Text(choice.displayName(using: localized)) } icon: {
-                            StudyProfileIcon(symbol: "circle.fill", color: choice)
-                        }.tag(Optional(choice))
+
+                Section(localized("Color", "צבע")) {
+                    HStack(spacing: 14) {
+                        colorSwatch(nil, label: localized("Default", "ברירת מחדל"))
+                        ForEach(StudyProfileColor.allCases, id: \.self) { choice in
+                            colorSwatch(choice, label: choice.displayName(using: localized))
+                        }
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+                    .accessibilityIdentifier("study-profile-color")
+                    .accessibilityValue(color?.displayName(using: localized) ?? localized("Default", "ברירת מחדל"))
                 }
-                .pickerStyle(.menu)
-                .accessibilityIdentifier("study-profile-color")
-                .accessibilityValue(color?.displayName(using: localized) ?? localized("Default", "ברירת מחדל"))
+
+                Section(localized("Icon", "סמל")) {
+                    LazyVGrid(columns: iconColumns, spacing: 10) {
+                        ForEach(symbols, id: \.self) { choice in
+                            let isSelected = symbol == choice
+                            let accent = color?.swiftUIColor ?? Color.accentColor
+                            Button {
+                                symbol = choice
+                            } label: {
+                                Image(systemName: choice)
+                                    .font(.system(size: 20, weight: .medium))
+                                    .foregroundStyle(isSelected ? .white : accent)
+                                    .frame(width: 44, height: 44)
+                                    .background(
+                                        Circle()
+                                            .fill(isSelected ? accent : accent.opacity(0.12))
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(choice)
+                            .accessibilityAddTraits(isSelected ? .isSelected : [])
+                        }
+                    }
+                    .padding(.vertical, 6)
+                }
             }
             .navigationTitle(profile == nil ? localized("New Profile", "פרופיל חדש") : localized("Edit Profile", "עריכת פרופיל"))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(localized("Cancel", "ביטול")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(localized("Save", "שמירה")) { if onSave(name.trimmingCharacters(in: .whitespacesAndNewlines), symbol, color) { dismiss() } }
-                        .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button(localized("Save", "שמירה")) {
+                        if onSave(name.trimmingCharacters(in: .whitespacesAndNewlines), symbol, color) { dismiss() }
+                    }
+                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }
+    }
+
+    private func colorSwatch(_ choice: StudyProfileColor?, label: String) -> some View {
+        let isSelected = color == choice
+        let swatchColor = choice?.swiftUIColor ?? Color.accentColor
+        return Button {
+            color = choice
+        } label: {
+            ZStack {
+                Circle()
+                    .fill(swatchColor)
+                    .frame(width: 30, height: 30)
+                if isSelected {
+                    Circle()
+                        .strokeBorder(Color.primary, lineWidth: 2.5)
+                        .frame(width: 36, height: 36)
+                }
+            }
+            .frame(width: 38, height: 38)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

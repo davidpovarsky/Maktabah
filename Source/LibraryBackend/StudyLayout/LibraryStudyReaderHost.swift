@@ -404,10 +404,6 @@ struct LibraryStudyReaderHost<Original: View>: View {
                     let effective = effectiveMode(width: geometry.size.width)
                     let sourceIsCurrent = model.isCurrent(viewModel)
                     VStack(spacing: 0) {
-                        if sourceIsCurrent {
-                            contextBar(effective: effective)
-                            Divider()
-                        }
                         if !sourceIsCurrent || (model.isLoading && model.blocks.isEmpty) {
                             ProgressView(text("Loading text…", "טעינת הטקסט…"))
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -434,12 +430,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
             }
         }
         #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
-        .toolbar {
-            ToolbarItem(placement:.secondaryAction) {
-                Button { meetingVisible = true } label: {
-                    Label(text("Study together", "חברותא"),systemImage:"person.2")
-                }
-            }
+        .environment(\.maayanotOpenChavrusa) {
+            meetingVisible = true
         }
         .sheet(isPresented:$meetingVisible) {
             OtzariaMeetingReaderPanel(meeting:navigation.readerMeeting,reader:viewModel)
@@ -458,8 +450,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private func effectiveMode(width: CGFloat) -> LibraryStudyLayoutMode {
         if dynamicType.isAccessibilitySize { return .integrated }
+        if preferences.mode == .page { return .integrated }
         let minimumSide = max(210, preferences.commentaryFontSize * 11)
-        if preferences.mode == .page, width < minimumSide * 2 + 362 { return .integrated }
         if preferences.mode == .parallel, width < minimumSide + 326 { return .integrated }
         return preferences.mode
     }

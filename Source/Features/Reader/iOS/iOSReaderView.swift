@@ -28,6 +28,7 @@ struct iOSReaderView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.chavrusaReaderSidebar) private var sidebarCoordinator
     @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
+    @Environment(\.maayanotReturnToLibrary) private var returnToLibrary
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
 
@@ -141,13 +142,10 @@ struct iOSReaderView: View {
         .readerModifier(when: readerSystemTabReveal == nil, transform: { view in
             view.platformTabBarVisibility(hiddenOnPhone: isReading)
         })
-        .readerModifier(when: readerSystemTabReveal != nil, transform: { view in
-            // Same native, transparent toolbar layering as Zmanim.
-            view.background(backgroundColor.ignoresSafeArea(.container, edges: .vertical))
-                .toolbarBackground(.hidden, for: .navigationBar)
-                .toolbarBackground(.hidden, for: .bottomBar)
-                .toolbarBackground(.hidden, for: .tabBar)
-        })
+        .background(backgroundColor.ignoresSafeArea())
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .bottomBar)
+        .toolbarBackground(.hidden, for: .tabBar)
         .readerModifier(when: !MaktabahApp.isIpad, transform: { view in
             view.toolbarVisibility(
                 isReading ? .hidden : .visible,
@@ -166,21 +164,9 @@ struct iOSReaderView: View {
         }
         .onChange(of: viewModel.studyLayoutPreferences.mode) { _, _ in isReading = false }
         .toolbar {
-            if let reveal = readerSystemTabReveal {
+            if let returnToLibrary {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        reveal.wrappedValue.toggle()
-                    } label: {
-                        Label(
-                            reveal.wrappedValue
-                                ? StudyWorkspaceText(locale: readerLocale)("Hide App Tabs", "הסתרת לשוניות האפליקציה")
-                                : StudyWorkspaceText(locale: readerLocale)("Show App Tabs", "הצגת לשוניות האפליקציה"),
-                            systemImage: reveal.wrappedValue ? "square.grid.2x2.fill" : "square.grid.2x2"
-                        )
-                        .labelStyle(.iconOnly)
-                    }
-                    .accessibilityIdentifier("reader-system-tabs-toggle")
-                    .accessibilityValue(Text(verbatim: reveal.wrappedValue ? "shown" : "hidden"))
+                    MaayanotReaderBackToLibraryButton(onReturnToLibrary: returnToLibrary)
                 }
             }
             if shouldShowPrimarySidebarButton {
@@ -212,6 +198,10 @@ struct iOSReaderView: View {
             }
 
             CustomToolbarSpacer(placement: .topBarTrailing)
+
+            ToolbarItem(placement: .topBarTrailing) {
+                MaayanotReaderStudyLayoutMenuButton(viewModel: viewModel)
+            }
 
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

@@ -1,6 +1,13 @@
 #if os(iOS)
 import SwiftUI
 
+extension LibraryStudyLayoutMode {
+    /// UI-exposed modes: Book, Parallel, and Mikraot Gedolot (Page layout excluded for now).
+    static var exposedStudyModes: [LibraryStudyLayoutMode] {
+        [.book, .parallel, .integrated]
+    }
+}
+
 @MainActor
 extension ReaderViewModel {
     var studyLayoutPreferences: LibraryStudyLayoutPreferences {
@@ -64,7 +71,7 @@ struct LibraryStudyLayoutMenu: View {
         if viewModel.studyLayoutAvailable || viewModel.studyLayoutPreferences.mode != .book {
             let work = viewModel.studyLayoutWorkIdentity
             Menu {
-                ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                ForEach(LibraryStudyLayoutMode.exposedStudyModes) { mode in
                     Button {
                         viewModel.setStudyLayoutMode(mode, for: work)
                     } label: {
@@ -108,7 +115,7 @@ struct LibraryStudyLayoutOptions: View {
                 get: { viewModel.studyLayoutPreferences.mode },
                 set: { viewModel.setStudyLayoutMode($0, for: work) }
             )) {
-                ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                ForEach(LibraryStudyLayoutMode.exposedStudyModes) { mode in
                     Label(mode.title(locale: locale), systemImage: mode.symbol).tag(mode)
                 }
             }
