@@ -107,6 +107,10 @@ public struct CommunicationRoomPanel: View {
                 if session.busy || room.connectionState != .disconnected {
                     ProgressView(t("Connecting", "מתחבר"))
                         .frame(maxWidth: .infinity, minHeight: 100)
+                    Button(t("Cancel connection", "בטל התחברות"), role: .cancel) {
+                        Task { await session.leave() }
+                    }
+                    .accessibilityIdentifier("communication.connection.cancel")
                 } else {
                     Button {
                         Task { await session.join(using: tokenProvider) }

@@ -70,4 +70,37 @@ final class NativeRoomTests: XCTestCase {
         XCTAssertEqual(a.room.connectionState, .disconnected)
         XCTAssertEqual(b.room.connectionState, .disconnected)
     }
+    @MainActor
+    func testCancelInFlightJoinDrainsOriginalRoom() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let address = env["ITC_TEST_URL"], let url = URL(string: address),
+              let token = env["ITC_TEST_TOKEN_A"] else {
+            throw XCTSkip("Requires isolated LiveKit pilot server")
+        }
+        let session = CommunicationSession()
+        let joining = Task {
+            await session.join { CommunicationCredentials(serverURL: url, token: token) }
+        }
+        var observedConnecting = false
+        for _ in 0..<500 {
+            if session.room.connectionState == .connecting {
+                observedConnecting = true
+                break
+            }
+            if session.room.connectionState == .connected { break }
+            try? await Task.sleep(nanoseconds: 1_000_000)
+        }
+        XCTAssertTrue(observedConnecting, "The actual SDK must enter connecting before cancellation")
+        await session.leave()
+        await joining.value
+        XCTAssertEqual(session.room.connectionState, .disconnected)
+        XCTAssertFalse(session.busy)
+        XCTAssertFalse(session.connectionFailed)
+        // Reuse only after the canceled SDK operation and cleanup have both drained.
+        await session.join { CommunicationCredentials(serverURL: url, token: token) }
+        XCTAssertEqual(session.room.connectionState, .connected)
+        await session.leave()
+        XCTAssertEqual(session.room.connectionState, .disconnected)
+    }
+
 }

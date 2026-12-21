@@ -60,6 +60,10 @@ public final class CommunicationSession: ObservableObject {
     private let relay: AnchorRelay
     private var eventTask: Task<Void, Never>?
     private var receivedSequences: [String: UInt64] = [:]
+    private var attemptID: UUID?
+    private var connectionTask: Task<Void, Never>?
+    private var connectingAttemptID: UUID?
+    private var leaving = false
 
     public init() {
         let stream = AsyncStream<AnchorEvent>.makeStream(bufferingPolicy: .bufferingNewest(64))
@@ -87,35 +91,85 @@ public final class CommunicationSession: ObservableObject {
     deinit {
         relay.finish()
         eventTask?.cancel()
+        connectionTask?.cancel()
     }
 
-    public func join(using provider: TokenProvider) async {
+    public func join(using provider: @escaping TokenProvider) async {
         guard !busy, room.connectionState == .disconnected else { return }
+        let id = UUID()
+        attemptID = id
         busy = true
         connectionFailed = false
         receivedSequences.removeAll()
         lastRemoteAnchor = nil
         lastRemoteAnchorEvent = nil
-        defer { busy = false }
-        do {
-            let credentials = try await provider()
-            guard credentials.isValid else { throw CommunicationError.invalidCredentials }
-            // Media is enabled only by an explicit participant action.
-            try await room.connect(url: credentials.serverURL.absoluteString, token: credentials.token)
-        } catch {
-            await room.disconnect()
-            connectionFailed = true
+
+        let task = Task { @MainActor in
+            defer {
+                if self.connectingAttemptID == id { self.connectingAttemptID = nil }
+                if self.attemptID == id {
+                    self.attemptID = nil
+                    self.connectionTask = nil
+                    self.busy = false
+                }
+            }
+            do {
+                try Task.checkCancellation()
+                let credentials = try await provider()
+                guard self.attemptID == id else { return }
+                try Task.checkCancellation()
+                guard credentials.isValid else { throw CommunicationError.invalidCredentials }
+                // Media remains opt-in. A leave cancels this exact SDK connection.
+                self.connectingAttemptID = id
+                try await self.room.connect(url: credentials.serverURL.absoluteString,
+                                            token: credentials.token)
+                try Task.checkCancellation()
+            } catch {
+                guard self.attemptID == id else { return }
+                await self.room.disconnect()
+                guard self.attemptID == id else { return }
+                self.connectionFailed = !(error is CancellationError) && !Task.isCancelled
+            }
+        }
+        connectionTask = task
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
         }
     }
 
     public func leave() async {
-        guard !busy else { return }
+        guard !leaving else { return }
+        leaving = true
+        let id = UUID()
+        let pending = connectionTask
+        let mustDrainConnection = connectingAttemptID != nil
+        attemptID = id
+        connectionTask = nil
+        pending?.cancel()
         busy = true
-        defer { busy = false }
+        defer {
+            leaving = false
+            if attemptID == id {
+                attemptID = nil
+                busy = false
+            }
+        }
         await room.disconnect()
+        // An in-flight SDK connection must finish its own cleanup before reuse.
+        // A credential provider that ignores cancellation cannot hold Leave open.
+        if mustDrainConnection {
+            await pending?.value
+            guard attemptID == id else { return }
+            // The SDK may finish an async connect after the first disconnect.
+            await room.disconnect()
+        }
+        guard attemptID == id else { return }
         receivedSequences.removeAll()
         lastRemoteAnchor = nil
         lastRemoteAnchorEvent = nil
+        connectionFailed = false
     }
 
     public func publish(_ anchor: StudyAnchor) async throws {
