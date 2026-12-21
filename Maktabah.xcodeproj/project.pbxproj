@@ -152,6 +152,8 @@
 		D40200000000000000000001 /* MaktabahTorahProviderAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */; };
 		D40200000000000000000002 /* OtzariaCorpusIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40100000000000000000002 /* OtzariaCorpusIdentity.swift */; };
 		A50000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */; };
+		1770DC0B34A6E64CEABCFA09 /* TorahExternalLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457E50C2CA434569B0FEA032 /* TorahExternalLinks.swift */; };
+		AB6EFF5563FD3D36C4C4AA27 /* YUTorahMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008177DF6323E0250E3F49A4 /* YUTorahMetadata.swift */; };
 		A50000000000000000000003 /* OtzariaRelationshipClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */; };
 		CE1000000000000000000001 /* LibraryBackendModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000001 /* LibraryBackendModels.swift */; };
 		CE1000000000000000000002 /* LibraryBackendProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000002 /* LibraryBackendProtocols.swift */; };
@@ -2055,6 +2057,14 @@
 			isa = PBXBuildFile;
 			fileRef = 31D27BC0A9C46FD5DE42A228 /* OtzariaInspectorRelationshipsProvider.swift */;
 		};
+		FEDA31BF7E092A69907D14B9 /* TorahExternalLinks.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */;
+		};
+		E8DDE9D1AA94D631E49F774B /* YUTorahMetadata.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */;
+		};
 		2A106DF0496B7649DED3EE10 /* OtzariaLineAnchor.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 29903CFD7ADD73E329E26364 /* OtzariaLineAnchor.swift */;
@@ -3274,6 +3284,14 @@
 			isa = PBXBuildFile;
 			fileRef = 31D27BC0A9C46FD5DE42A228 /* OtzariaInspectorRelationshipsProvider.swift */;
 		};
+		9FACD69FDD38AA0477522B40 /* TorahExternalLinks.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */;
+		};
+		2DE1C0017C060D1EBB6A6A4A /* YUTorahMetadata.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */;
+		};
 		4C960F01322B6F68EC07F4D9 /* OtzariaLineAnchor.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 29903CFD7ADD73E329E26364 /* OtzariaLineAnchor.swift */;
@@ -4026,6 +4044,14 @@
 		F6EE8846C901DE282918B80A /* OtzariaInspectorRelationshipsProvider.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 31D27BC0A9C46FD5DE42A228 /* OtzariaInspectorRelationshipsProvider.swift */;
+		};
+		6C08096C952AB017B79B2932 /* TorahExternalLinks.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */;
+		};
+		A7D09579D0484206B17500BF /* YUTorahMetadata.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */;
 		};
 		6E1AE0AA13A3E7FF6C612801 /* OtzariaLineAnchor.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -4944,6 +4970,14 @@
 			isa = PBXBuildFile;
 			fileRef = 31D27BC0A9C46FD5DE42A228 /* OtzariaInspectorRelationshipsProvider.swift */;
 		};
+		BD65D759C6A56E241CCD0E1A /* TorahExternalLinks.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */;
+		};
+		B6D0F92E49C7605929B5D692 /* YUTorahMetadata.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */;
+		};
 		87394EEBA557E035E949C87C /* OtzariaLineAnchor.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 29903CFD7ADD73E329E26364 /* OtzariaLineAnchor.swift */;
@@ -5616,6 +5650,8 @@
 		D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/MaktabahTorahProviderAdapter.swift; sourceTree = "<group>"; };
 		D40100000000000000000002 /* OtzariaCorpusIdentity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Domain/OtzariaCorpusIdentity.swift; sourceTree = "<group>"; };
 		A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/OtzariaInspectorRelationshipsProvider.swift; sourceTree = "<group>"; };
+		457E50C2CA434569B0FEA032 /* TorahExternalLinks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/TorahExternalLinks.swift; sourceTree = "<group>"; };
+		008177DF6323E0250E3F49A4 /* YUTorahMetadata.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/YUTorahMetadata.swift; sourceTree = "<group>"; };
 		A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/OtzariaRelationshipClassifier.swift; sourceTree = "<group>"; };
 		CE0000000000000000000001 /* LibraryBackendModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryBackendModels.swift; sourceTree = "<group>"; };
 		CE0000000000000000000002 /* LibraryBackendProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryBackendProtocols.swift; sourceTree = "<group>"; };
@@ -6935,6 +6971,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Otzaria/Reading/TorahExternalLinks.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Otzaria/Reading/YUTorahMetadata.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		29903CFD7ADD73E329E26364 /* OtzariaLineAnchor.swift */ = {
@@ -8408,6 +8456,8 @@
 				D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */,
 				D40100000000000000000002 /* OtzariaCorpusIdentity.swift */,
 				A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */,
+				457E50C2CA434569B0FEA032 /* TorahExternalLinks.swift */,
+				008177DF6323E0250E3F49A4 /* YUTorahMetadata.swift */,
 				A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */,
 				CE0000000000000000000015 /* OtzariaGenericBackendAdapter.swift */,
 				CE0000000000000000000016 /* OtzariaBackendActivation.swift */,
@@ -10033,6 +10083,8 @@
 				0DA29930D32D3297C296F670 /* OtzariaRepositories.swift */,
 				C57D42B0668BA5C07D7C8DB8 /* OtzariaCategoryPathResolver.swift */,
 				31D27BC0A9C46FD5DE42A228 /* OtzariaInspectorRelationshipsProvider.swift */,
+				8F043C2F3D61E4F5D6851AF1 /* TorahExternalLinks.swift */,
+				D580B158722B6BD0D37704F2 /* YUTorahMetadata.swift */,
 				29903CFD7ADD73E329E26364 /* OtzariaLineAnchor.swift */,
 				EA6A6B201BE85B39D1663796 /* OtzariaLineSourcesService.swift */,
 				4863730CE4CB0AB50FFBB287 /* OtzariaLinkedSourceGrouping.swift */,
@@ -11942,6 +11994,8 @@
 				D40200000000000000000001 /* MaktabahTorahProviderAdapter.swift in Sources */,
 				D40200000000000000000002 /* OtzariaCorpusIdentity.swift in Sources */,
 				A50000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
+				1770DC0B34A6E64CEABCFA09 /* TorahExternalLinks.swift in Sources */,
+				AB6EFF5563FD3D36C4C4AA27 /* YUTorahMetadata.swift in Sources */,
 				A50000000000000000000003 /* OtzariaRelationshipClassifier.swift in Sources */,
 								CF3000000000000000000001 /* BackendAnnotationBridge.swift in Sources */,
 				CF3000000000000000000002 /* ReaderAnnotationRefreshCoordinator.swift in Sources */,
@@ -12661,6 +12715,8 @@
 				48AB506D36FA62C4F03C886F /* OtzariaRepositories.swift in Sources */,
 				8366545EBD5FA4619E4F4D47 /* OtzariaCategoryPathResolver.swift in Sources */,
 				EAC08F94A7CD955E3767C3FB /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
+				FEDA31BF7E092A69907D14B9 /* TorahExternalLinks.swift in Sources */,
+				E8DDE9D1AA94D631E49F774B /* YUTorahMetadata.swift in Sources */,
 				2A106DF0496B7649DED3EE10 /* OtzariaLineAnchor.swift in Sources */,
 				A48916C3D23D02C0DABADBA5 /* OtzariaLineSourcesService.swift in Sources */,
 				13451D70785BC19F0BB821DC /* OtzariaLinkedSourceGrouping.swift in Sources */,
@@ -12853,6 +12909,8 @@
 				803CEF521112D8DF869A1CA8 /* OtzariaRepositories.swift in Sources */,
 				F85BF768C96007F89BB94409 /* OtzariaCategoryPathResolver.swift in Sources */,
 				95DE334C7565B6764BB24A36 /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
+				9FACD69FDD38AA0477522B40 /* TorahExternalLinks.swift in Sources */,
+				2DE1C0017C060D1EBB6A6A4A /* YUTorahMetadata.swift in Sources */,
 				4C960F01322B6F68EC07F4D9 /* OtzariaLineAnchor.swift in Sources */,
 				7E4943B556DB24F75A47A6FC /* OtzariaLineSourcesService.swift in Sources */,
 				C653FB25C80CA6404E457FEA /* OtzariaLinkedSourceGrouping.swift in Sources */,
@@ -13032,6 +13090,8 @@
 				5671D6689D5553696D5CE64E /* OtzariaRepositories.swift in Sources */,
 				B1AB36C32E6996FD7318758D /* OtzariaCategoryPathResolver.swift in Sources */,
 				F6EE8846C901DE282918B80A /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
+				6C08096C952AB017B79B2932 /* TorahExternalLinks.swift in Sources */,
+				A7D09579D0484206B17500BF /* YUTorahMetadata.swift in Sources */,
 				6E1AE0AA13A3E7FF6C612801 /* OtzariaLineAnchor.swift in Sources */,
 				9CCB75BB66EF7CFFB2F02655 /* OtzariaLineSourcesService.swift in Sources */,
 				6A29749508671DE0D459CB81 /* OtzariaLinkedSourceGrouping.swift in Sources */,
@@ -13247,6 +13307,8 @@
 				D8DADB3E9B5D89643561EEA3 /* OtzariaRepositories.swift in Sources */,
 				273784D2F93D7F235D4599B7 /* OtzariaCategoryPathResolver.swift in Sources */,
 				E04A7B9FE2F2EAE94D137A51 /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
+				BD65D759C6A56E241CCD0E1A /* TorahExternalLinks.swift in Sources */,
+				B6D0F92E49C7605929B5D692 /* YUTorahMetadata.swift in Sources */,
 				87394EEBA557E035E949C87C /* OtzariaLineAnchor.swift in Sources */,
 				D152F4028E8017A4FE8E48B2 /* OtzariaLineSourcesService.swift in Sources */,
 				00CE03E4737154FE8CC82C64 /* OtzariaLinkedSourceGrouping.swift in Sources */,

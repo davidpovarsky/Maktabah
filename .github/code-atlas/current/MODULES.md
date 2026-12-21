@@ -1,6 +1,6 @@
-# Maktabah · מפת תיקיות מימוש חיה (integration/maayanot-11304-20261220)
+# Maktabah · מפת תיקיות מימוש חיה (feat/yu-links-1221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/maayanot-11304-20261220` · גרסה `b1236f671f` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feat/yu-links-1221` · גרסה `47e79b50da` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -24,7 +24,7 @@
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate/BackendSessionIntegrityRepair.swift` |
-| `Source/Otzaria/Reading` | 26 | מימוש · מסכים וממשק · שירותים וליבה | `Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift` |
+| `Source/Otzaria/Reading` | 28 | מימוש · מסכים וממשק · שירותים וליבה | `Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate` | 26 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate/BookContent.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate` | 26 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate/BookContent.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/portable-core/candidate` | 26 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/portable-core/candidate/BookContent.swift` |
@@ -405,4 +405,4 @@
 | `Tests/AnnotationDateBuckets` | 2 | בדיקות | `Tests/AnnotationDateBuckets/Cases.swift` |
 | `Tests/AnnotationEditorIdentity` | 2 | בדיקות | `Tests/AnnotationEditorIdentity/IdentityAcceptance.swift` |
 
-_ועוד 430 תיקיות קוד נוספות (ראו `paths.tsv`)._
+_ועוד 431 תיקיות קוד נוספות (ראו `paths.tsv`)._

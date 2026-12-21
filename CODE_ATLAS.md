@@ -5,14 +5,14 @@
 - [Catalog14 · Native Swift review provider](Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift) · [Swift package checks](Tests/OtzariaSharedCorpusTests/CatalogGraphReview.swift) · feat/maayanot-native-graph-21
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`integration/maayanot-11304-20261220`)
+## קטלוג חי לענף הנוכחי (`feat/yu-links-1221`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `integration/maayanot-11304-20261220` · **בסיס מסונכרן:** `b1236f671f6e` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,689` · **תיקיות קוד:** `830`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `feat/yu-links-1221` · **בסיס מסונכרן:** `47e79b50daeb` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,692` · **תיקיות קוד:** `831`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (integration/maayanot-11304-20261220)
+### עץ ברמה העליונה (feat/yu-links-1221)
 
 ```text
   .agents/  (16)
@@ -47,8 +47,8 @@
   SOURCE_TO_PORT_DIFF.md
   Screenshots/  (1)
   Scripts/  (490)
-  Source/  (1147)
-  Tests/  (1882)
+  Source/  (1149)
+  Tests/  (1883)
   UPSTREAM_SYNC_2026-10-21_BASELINE.md
   UPSTREAM_SYNC_CHANGE_COVERAGE.md
   UPSTREAM_SYNC_CONFLICT_LEDGER.md
@@ -64,12 +64,12 @@
   tools/  (174)
 ```
 
-### התפלגות נתיבים (integration/maayanot-11304-20261220)
+### התפלגות נתיבים (feat/yu-links-1221)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| בדיקות | 2180 | `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` · `Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift` |
-| מימוש | 2017 | `MiniApps/FileWorkshop/build.py` · `MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs` |
+| בדיקות | 2181 | `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` · `Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift` |
+| מימוש | 2019 | `MiniApps/FileWorkshop/build.py` · `MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs` |
 | משאבים ונכסים | 674 | `.gitattributes` · `.gitignore` |
 | מסכים וממשק | 608 | `Screenshots/AppMode.gif` · `Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json` |
 | שירותים וליבה | 448 | `Scripts/CI/OriginalEditorDistributionAPICheck.swift` · `Scripts/CI/OriginalEditorLocalAnnotationAPICheck.swift` |
