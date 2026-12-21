@@ -1475,8 +1475,8 @@ Source/Maktabah.entitlements	1008	בנייה וכלים
 Source/MaktabahDirect.entitlements	1160	בנייה וכלים
 Source/Otzaria/Actions/.gitignore	35	משאבים ונכסים
 Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift	9314	מודלים וחוזים
-Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift	71468	מימוש
-Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift	36179	שירותים וליבה
+Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift	73020	מימוש
+Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift	36953	שירותים וליבה
 Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift	12257	מימוש
 Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift	4779	מימוש
 Source/Otzaria/Actions/Package.swift	446	בנייה וכלים
@@ -1580,7 +1580,7 @@ Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift	967	מימוש
 Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift	5653	שירותים וליבה
 Source/Otzaria/Core/String+OtzariaText.swift	5538	מימוש
 Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift	10452	מודלים וחוזים
-Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift	3627	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift	4900	שירותים וליבה
 Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift	5628	שירותים וליבה
 Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift	5025	שירותים וליבה
 Source/Otzaria/Data/OtzariaSchema.swift	8815	מודלים וחוזים
@@ -1658,7 +1658,7 @@ Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	38875	מסכים וממש
 Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift	8730	מסכים וממשק
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	5900	מימוש
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift	7156	שירותים וליבה
-Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift	12507	מימוש
+Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift	13767	מימוש
 Source/Otzaria/SharedUI/OtzariaStateViews.swift	1183	מסכים וממשק
 Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift	12469	שירותים וליבה
 Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift	422	מימוש
@@ -3682,7 +3682,7 @@ Tests/NotebookSavedReceipt/evidence/fixed.compile.log	0	בדיקות
 Tests/NotebookSavedReceipt/evidence/fixed.toolchain.log	75	בדיקות
 Tests/NotebookSavedReceipt/run.py	5529	בדיקות
 Tests/OtzariaSharedCorpusTests/CatalogGraphReview.swift	6081	בדיקות
-Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift	19922	בדיקות
+Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift	22715	בדיקות
 Tests/OtzariaSharedZayitTests/OtzariaSharedZayitTests.swift	3864	בדיקות
 Tests/SearchResultIdentity/main.swift	6252	בדיקות
 Tests/SearchResultIdentity/run.py	5192	בדיקות

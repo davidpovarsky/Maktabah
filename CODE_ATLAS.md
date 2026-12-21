@@ -5,14 +5,14 @@
 - [Catalog14 · Native Swift review provider](Source/Otzaria/SharedCorpus/CatalogGraphReviewProvider.swift) · [Swift package checks](Tests/OtzariaSharedCorpusTests/CatalogGraphReview.swift) · feat/maayanot-native-graph-21
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`integration/maayanot-external-graph-1221`)
+## קטלוג חי לענף הנוכחי (`fix/otzaria-exact-heRef-1221725626896761`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `integration/maayanot-external-graph-1221` · **בסיס מסונכרן:** `5c7da997d1a2` · **תאריך סנכרון:** `2026-12-21`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `fix/otzaria-exact-heRef-1221725626896761` · **בסיס מסונכרן:** `fe32b3856cef` · **תאריך סנכרון:** `2026-12-21`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,700` · **תיקיות קוד:** `832`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (integration/maayanot-external-graph-1221)
+### עץ ברמה העליונה (fix/otzaria-exact-heRef-1221725626896761)
 
 ```text
   .agents/  (16)
@@ -64,7 +64,7 @@
   tools/  (180)
 ```
 
-### התפלגות נתיבים (integration/maayanot-external-graph-1221)
+### התפלגות נתיבים (fix/otzaria-exact-heRef-1221725626896761)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|

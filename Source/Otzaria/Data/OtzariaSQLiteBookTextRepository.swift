@@ -8,6 +8,31 @@ final class OtzariaSQLiteBookTextRepository: OtzariaBookTextRepository {
         self.database = database
     }
 
+    // Shared by the leased SDK reader and the app's active database bridge.
+    // Require the source book index. An indistinguishable second label or
+    // another row at the same logical address cannot authorize a read.
+    static let exactHebrewReferenceSQL = """
+        SELECT CASE WHEN typeof(l.lineIndex) = 'integer' AND NOT EXISTS (
+            SELECT 1 FROM line AS other INDEXED BY idx_line_book_index
+            WHERE other.bookId = l.bookId AND other.lineIndex = l.lineIndex AND other.id <> l.id
+        ) THEN l.lineIndex ELSE -1 END
+        FROM line AS l INDEXED BY idx_line_book_index
+        WHERE l.bookId = ? AND l.heRef = ? COLLATE BINARY
+        LIMIT 2
+        """
+
+    func exactHebrewLine(bookId: Int, reference: String) async throws -> Int? {
+        try await database.read { db in
+            let statement = try OtzariaSQLiteStatement(database: db, sql: Self.exactHebrewReferenceSQL)
+            try statement.bind(bookId, at: 1)
+            try statement.bind(reference, at: 2)
+            guard try statement.step(), statement.columnType(0) == SQLITE_INTEGER else { return nil }
+            let index = statement.columnInt(0)
+            guard index >= 0, try !statement.step() else { return nil }
+            return index
+        }
+    }
+
     func lines(bookId: Int, startingAtLineIndex: Int, limit: Int) async throws -> [OtzariaBookLine] {
         try await database.read { db in
             let capabilities = try OtzariaDatabaseCapabilities(database: db)

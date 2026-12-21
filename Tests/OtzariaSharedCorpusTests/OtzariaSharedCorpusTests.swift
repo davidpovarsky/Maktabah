@@ -152,6 +152,50 @@ struct OtzariaSharedCorpusTests {
         await reader.retire()
     }
 
+    @Test("Exact Hebrew labels require a unique address and a current book token")
+    func exactHebrewReference() async throws {
+        let fixture = try await ReaderFixture.make(splitCompressed: true, duplicateLabel: true)
+        defer { fixture.remove() }
+        let reader = OtzariaCorpusReader(access: fixture.access())
+        let other = OtzariaCorpusReader(access: fixture.access())
+        let book = try await reader.book(stableBookID: ReaderFixture.stableBook)
+        let value = try await reader.read(book, exactHebrewReference: "בראשית ב")
+        #expect(value.source.canonicalRef == "otzaria:v1:1:2")
+        #expect(value.source.editionID == OtzariaCorpusEdition.baseLineContent.rawValue)
+        for invalid in ["בראשית א", "פירוש א", "בראשית, ב", "בראשית ב "] {
+            await #expect(throws: OtzariaCorpusReaderError.lineNotFound) {
+                _ = try await reader.read(book, exactHebrewReference: invalid)
+            }
+        }
+        await #expect(throws: OtzariaCorpusReaderError.foreignBook) {
+            _ = try await other.read(book, exactHebrewReference: "בראשית ב")
+        }
+        try fixture.rotateGeneration()
+        await #expect(throws: OtzariaCorpusReaderError.staleGeneration) {
+            _ = try await reader.read(book, exactHebrewReference: "בראשית ב")
+        }
+        await reader.retire()
+        await other.retire()
+    }
+
+    @Test("Original miniTest10 reference and compressed verse", .enabled(if: ProcessInfo.processInfo.environment["OTZARIA_MINITEST10_DB"] != nil))
+    func exactHebrewOriginal() async throws {
+        let path = try #require(ProcessInfo.processInfo.environment["OTZARIA_MINITEST10_DB"])
+        let db = try OtzariaSQLiteConnection.openReadOnly(url: URL(fileURLWithPath: path))
+        defer { db.close() }
+        let repo = OtzariaSQLiteBookTextRepository(database: db)
+        let label = "בראשית, א, א"
+        let result = try await repo.exactHebrewLine(bookId: 1, reference: label)
+        let index = try #require(result)
+        #expect(index == 2)
+        let rows = try await repo.lines(bookId: 1, startingAtLineIndex: index, limit: 1)
+        #expect(rows.first?.heRef == label)
+        #expect(rows.first?.content.contains("אֱלֹהִ֑ים") == true)
+        let wrong = try await repo.exactHebrewLine(bookId: 28, reference: label)
+        let unsupported = try await repo.exactHebrewLine(bookId: 1, reference: "בראשית א:א")
+        #expect(wrong == nil && unsupported == nil)
+    }
+
     @Test("Book tokens reject another reader and a new canonical generation")
     func tokenFences() async throws {
         let fixture = try await ReaderFixture.make(splitCompressed: false)
@@ -198,7 +242,7 @@ private struct ReaderFixture: Sendable {
     let root: URL
     let paths: TorahCorpusPaths
 
-    static func make(splitCompressed: Bool) async throws -> ReaderFixture {
+    static func make(splitCompressed: Bool, duplicateLabel: Bool = false) async throws -> ReaderFixture {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("OtzariaSharedReader-\(UUID().uuidString)", isDirectory: true)
         let paths = try TorahCorpusPaths(rootURL: root, profileID: "miniTest10")
@@ -243,6 +287,10 @@ private struct ReaderFixture: Sendable {
             INSERT INTO line VALUES(10,1,0,'בראשית א','\(markup)'),(11,1,2,'בראשית ב','שָׁלוֹם'),
                                    (20,2,0,'פירוש א','פירוש ממשי');
             """
+        }
+        sql += "CREATE INDEX idx_line_book_index ON line(bookId,lineIndex);"
+        if duplicateLabel {
+            sql += "INSERT INTO line(id,bookId,lineIndex,heRef) VALUES(12,1,3,'בראשית א');"
         }
         try execute(sql, at: paths.databaseURL)
         try execute("CREATE TABLE lexical_fixture(id INTEGER PRIMARY KEY);", at: paths.lexicalDatabaseURL)

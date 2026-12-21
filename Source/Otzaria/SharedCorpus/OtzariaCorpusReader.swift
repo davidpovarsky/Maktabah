@@ -136,6 +136,30 @@ public actor OtzariaCorpusReader {
         return book
     }
 
+    /// Exact source label in a reader-issued base edition. Preserve the
+    /// original read's generation checks, provenance and content decoding.
+    public func read(_ book: OtzariaCorpusBook, exactHebrewReference reference: String) async throws -> OtzariaCorpusRead {
+        try validateReader(book)
+        guard book.edition == .baseLineContent, !reference.isEmpty,
+              reference.utf8.count <= 4096, !reference.contains("\0") else {
+            throw OtzariaCorpusReaderError.invalidRequest
+        }
+        let id = readerID
+        let index = try await perform { snapshot in
+            try Self.validate(book, snapshot: snapshot, readerID: id)
+            let database = try Self.open(snapshot)
+            defer { database.close() }
+            return try await OtzariaSQLiteBookTextRepository(database: database)
+                .exactHebrewLine(bookId: book.id, reference: reference)
+        }
+        guard let index else { throw OtzariaCorpusReaderError.lineNotFound }
+        let value = try await read(book, startingAtLineIndex: index, limit: 1)
+        guard value.lines.first?.heRef?.utf8.elementsEqual(reference.utf8) == true else {
+            throw OtzariaCorpusReaderError.lineNotFound
+        }
+        return value
+    }
+
     /// The returned range consists solely of actual rows. A missing requested
     /// starting line is rejected instead of silently reading the next line.
     public func read(

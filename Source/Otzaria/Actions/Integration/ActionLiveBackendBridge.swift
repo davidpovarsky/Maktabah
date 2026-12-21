@@ -97,6 +97,17 @@ enum ActionLiveBackendBridge {
                occurrenceCounter: ActionLiveOccurrenceCounter.count,
                searchExecutionPreparation: ActionLiveSearchExecutionPreparation.make,
                searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe,
+                hebrewLineLookup: { bookID, label in
+                    let task = Task.detached(priority: .utility) { () throws -> Int? in
+                        try Task.checkCancellation()
+                        return try OtzariaMaktabahBridge.shared.withDatabase { database in
+                            let rows = try database.fetch(query: OtzariaSQLiteBookTextRepository.exactHebrewReferenceSQL,
+                                                          parameters: [bookID, label]) { Int($0.int64(at: 0)) }
+                            return rows.count == 1 ? rows.first : nil
+                        }
+                    }
+                    return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+                },
                 otzariaWorkLookup: ActionLiveOtzariaWorkIdentity.resolve,
                 otzariaCatalogLookup: ActionLiveOtzariaWorkIdentity.catalog)
     }

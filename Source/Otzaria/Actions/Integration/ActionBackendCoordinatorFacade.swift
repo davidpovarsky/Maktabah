@@ -27,6 +27,8 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
     typealias EmbeddedSearch = @Sendable (ActionSearchQuery, ActionPortInvocation) async throws -> ActionSearchPage
     typealias EmbeddedReferenceProof = @Sendable (ActionTextRef, ActionPortInvocation) async throws -> Void
     typealias EmbeddedCatalog = @Sendable (ActionPortInvocation) async throws -> [LibraryCatalogNode]
+    typealias HebrewLineLookup = @Sendable (Int, String) async throws -> Int?
+    private let hebrewLineLookup: HebrewLineLookup?
     typealias OtzariaWorkLookup = @Sendable (String, ActionPortInvocation) async throws -> ActionOtzariaWorkIdentity
     typealias OtzariaCatalogLookup = @Sendable (ActionPortInvocation) async throws -> [ActionOtzariaWorkIdentity]
     typealias OccurrenceReadiness = @Sendable (ActionBackendSnapshot) async -> ActionReadinessEvidence
@@ -61,12 +63,14 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
          occurrenceCounter: OccurrenceCounter? = nil,
          searchExecutionPreparation: SearchExecutionPreparation? = nil,
          searchPreparationObservation: SearchPreparationObservation? = nil,
+         hebrewLineLookup: HebrewLineLookup? = nil,
          otzariaWorkLookup: OtzariaWorkLookup? = nil,
          otzariaCatalogLookup: OtzariaCatalogLookup? = nil) {
         self.coordinator = coordinator; self.epoch = epoch; self.currentEpoch = currentEpoch; self.readiness = readiness
         self.resourceWitness = resourceWitness
         self.embeddedSearch = embeddedSearch; self.embeddedReferenceProof = embeddedReferenceProof
         self.embeddedCatalog = embeddedCatalog
+        self.hebrewLineLookup = hebrewLineLookup
         self.otzariaWorkLookup = otzariaWorkLookup
         self.otzariaCatalogLookup = otzariaCatalogLookup
         self.occurrenceReadiness = occurrenceReadiness
@@ -920,7 +924,25 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         }
         var normalized: TextLocator
         do { normalized = try await coordinator.normalize(input) }
-        catch LibraryBackendError.invalidLocator { return .notFound }
+        catch LibraryBackendError.invalidLocator {
+            guard query.backend == .otzaria, query.workRef == nil, query.section == nil,
+                  input.contains(", "), !input.contains("\0"), let hebrewLineLookup else { return .notFound }
+            // Preserve the raw label, including punctuation and spacing. Only
+            // a single admitted title may select a book. Never try each edition.
+            let matches = works.works.filter { !$0.title.isEmpty && input.utf8.starts(with: ($0.title + ", ").utf8) }
+            guard matches.count == 1, let key = matches.first?.locator.workKey,
+                  let admitted = works.identitiesByPublicKey[key] else { return .notFound }
+            let identity = try await otzariaIdentity(for: key, invocation: invocation)
+            guard identity.bookID == admitted.bookID, identity.canonicalRoot == admitted.canonicalRoot else {
+                throw ActionPortError.staleState
+            }
+            let index: Int?
+            do { index = try await hebrewLineLookup(identity.bookID, input) }
+            catch { throw safe(error) }
+            try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: .otzaria)
+            guard let index, index >= 0 else { return .notFound }
+            normalized = TextLocator(backend: .otzaria, workKey: key, position: .legacyLine(index))
+        }
         catch { throw safe(error) }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: query.backend)
         var identities: [String: ActionOtzariaWorkIdentity] = [:]

@@ -1,6 +1,6 @@
-# Maktabah · מפת תיקיות מימוש חיה (integration/maayanot-external-graph-1221)
+# Maktabah · מפת תיקיות מימוש חיה (fix/otzaria-exact-heRef-1221725626896761)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/maayanot-external-graph-1221` · גרסה `5c7da997d1` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/otzaria-exact-heRef-1221725626896761` · גרסה `fe32b3856c` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
