@@ -24,14 +24,28 @@ extension UserDefaults {
     // MARK: - fontName (String)
 
     var textViewFontName: String {
-        get { string(forKey: TextViewKeys.fontName) ?? "KFGQPC Uthman Taha Naskh" }
+        get {
+            #if os(iOS)
+            string(forKey: TextViewKeys.fontName) ?? HebrewFont.source.rawValue
+            #else
+            string(forKey: TextViewKeys.fontName) ?? "KFGQPC Uthman Taha Naskh"
+            #endif
+        }
         set { set(newValue, forKey: TextViewKeys.fontName) }
     }
 
     // MARK: - lineHeight (Double)
 
     var lineHeight: Double {
-        get { double(forKey: TextViewKeys.lineHeight) }
+        get {
+            let stored = double(forKey: TextViewKeys.lineHeight)
+            #if os(iOS)
+            // Until the reader chooses: vowels and cantillation need this much air.
+            return stored > 0 ? stored : 1.2
+            #else
+            return stored
+            #endif
+        }
         set { setValue(newValue, forKey: TextViewKeys.lineHeight) }
     }
 

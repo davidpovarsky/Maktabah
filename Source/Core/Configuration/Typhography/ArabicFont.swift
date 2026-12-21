@@ -44,6 +44,9 @@ enum ArabicFont: String, CaseIterable {
     }
 
     static func registerCustomFonts() {
+        #if os(iOS)
+        HebrewFont.files.forEach { registerSingleFont(name: $0, extension: "ttf") }
+        #endif
         let fontFiles = [
             "UthmanTN1-Ver10.otf",
             "Lateef-Regular.ttf",
@@ -84,3 +87,54 @@ enum ArabicFont: String, CaseIterable {
         }
     }
 }
+
+#if os(iOS)
+/// Bundled Hebrew faces (SIL Open Font License; licences ship beside the files).
+/// They join the original Arabic faces and never replace one the reader chose.
+enum HebrewFont: String, CaseIterable, Identifiable {
+    /// The only bundled book face with both vowels and cantillation marks.
+    case notoSerif = "Noto Serif Hebrew"
+    /// Narrow and light: the classic face of commentary columns.
+    case frankRuhl = "Frank Ruhl Libre"
+    case david = "David Libre"
+    case rashi = "Noto Rashi Hebrew"
+
+    static let files = ["NotoSerifHebrew", "FrankRuhlLibre", "DavidLibre-Regular", "DavidLibre-Bold", "NotoRashiHebrew"]
+    static let source = HebrewFont.notoSerif
+    static let commentary = HebrewFont.frankRuhl
+
+    var id: String { rawValue }
+
+    static func title(for name: String, hebrew: Bool) -> String {
+        guard hebrew, let font = HebrewFont(rawValue: name) else { return name }
+        switch font {
+        case .notoSerif: return "נוטו סריף (ניקוד וטעמים)"
+        case .frankRuhl: return "פרנק ריהל"
+        case .david: return "דוד"
+        case .rashi: return "כתב רש״י"
+        }
+    }
+
+    /// Any reader font by name. Letters the face lacks (Hebrew in an Arabic
+    /// face, cantillation in a Hebrew one) come from the bundled source face
+    /// instead of whichever system font happens to have them.
+    static func font(named name: String, size: CGFloat, weight: CGFloat? = nil) -> UIFont {
+        let key = "\(name)|\(size)|\(weight ?? 0)" as NSString
+        if let cached = cache.object(forKey: key) { return cached }
+        let face = name == david.rawValue && (weight ?? 0) >= 600 ? "DavidLibre-Bold" : name
+        let base = UIFont(name: face, size: size) ?? .systemFont(ofSize: size)
+        var attributes: [UIFontDescriptor.AttributeName: Any] = [
+            .cascadeList: [UIFontDescriptor(fontAttributes: [.family: source.rawValue])]
+        ]
+        // "wght": these three files are variable; David ships as separate faces.
+        if let weight, let bundled = HebrewFont(rawValue: name), bundled != .david {
+            attributes[UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String)] = [0x7767_6874: weight]
+        }
+        let font = UIFont(descriptor: base.fontDescriptor.addingAttributes(attributes), size: size)
+        cache.setObject(font, forKey: key)
+        return font
+    }
+
+    nonisolated(unsafe) private static let cache = NSCache<NSString, UIFont>()
+}
+#endif
