@@ -1,4 +1,0 @@
-module GlogNamespaceProbe {
-  header "NAMESPACE-PROBE.mm"
-  export *
-}
