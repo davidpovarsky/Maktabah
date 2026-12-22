@@ -63,6 +63,9 @@ struct LibraryCommandPaletteAdapter: View {
         text.filter { !"\"'\u{05F4}\u{05F3}“”„‘’".contains($0) }
     }
 
+    /// Right after a first install the catalogue is still loading: nothing can match yet.
+    private var libraryLoading: Bool { manager.libraryViewModel.state == .loading }
+
     private func loadBooks() {
         // This is the original library's canonical filtered book membership, not another
         // search model or a second search-history store. IDs include the canonical locator.
@@ -97,9 +100,10 @@ struct LibraryCommandPaletteAdapter: View {
     var body: some View {
         palette
             .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
-            .task(id: query) {
+            // Asked again with the same text once the catalogue has loaded (first install).
+            .task(id: "\(query)|\(libraryLoading)") {
                 let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard LibraryPassageMatch.mayNamePassage(typed) else {
+                guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else {
                     passages = []; isResolvingPassage = false; uncheckedQuery = nil; return
                 }
                 isResolvingPassage = true
@@ -153,6 +157,7 @@ struct LibraryCommandPaletteAdapter: View {
             },
             emptyMessage: { text in
                 if text.isEmpty { return "" }
+                if libraryLoading { return StudyWorkspaceText(locale: locale)("The library is loading…", "הספרייה נטענת…") }
                 if uncheckedQuery == text.trimmingCharacters(in: .whitespacesAndNewlines) {
                     return StudyWorkspaceText(locale: locale)("Couldn't check right now", "לא הצלחנו לבדוק עכשיו")
                 }
