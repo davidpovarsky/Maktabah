@@ -423,7 +423,7 @@ struct LibraryPassageLookupRow: View {
     /// The lookup the row asks; tests replace it with one that never answers.
     nonisolated(unsafe) static var lookup: @Sendable (String) async -> LibraryPassageMatch.Outcome = { await LibraryPassageMatch.find($0) }
     /// Every lookup ends within this, also one that never answers ("could not check").
-    nonisolated(unsafe) static var lookupLimit: Duration = .seconds(12)
+    nonisolated(unsafe) static var lookupLimit: Duration = .seconds(10)
     nonisolated(unsafe) static var retryDelay: Duration = .seconds(3)
     /// Each state the row takes, for tests.
     nonisolated(unsafe) static var stateObserver: ((Lookup) -> Void)?

@@ -335,28 +335,65 @@ struct LibraryPassageMatch: Sendable {
 
     /// How long the online resolver may take before the answer is "could not check".
     static let onlineLimit: Duration = .seconds(8)
-    /// How long the local library may take: on a first launch its session is still being prepared.
-    static let localLimit: Duration = .seconds(8)
+    /// How long a lookup may take in all before the answer is "could not check".
+    static let lookupLimit: Duration = .seconds(8)
+
+    /// Sefaria's name service for a place, as a locator of the active Sefaria library.
+    nonisolated(unsafe) static var nameLookup: @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool) = { text, backend in
+        let remote = await MainActor.run { SefariaBackend.shared.remote }
+        do {
+            let locator = try await remote.normalizedLocator(for: text)
+            return ([TextLocator(backend: backend, workKey: locator.workKey, position: locator.position)], false)
+        } catch LibraryBackendError.invalidLocator {
+            return ([], false)  // Sefaria says this is no place: a real absence.
+        } catch {
+            return ([], true)
+        }
+    }
+
+    private static func nameLookup(_ text: String, as backend: BackendID) async -> (locators: [TextLocator], failed: Bool) {
+        await nameLookup(text, backend)
+    }
+
+    /// Runs the lookups side by side. The first one that finds places answers at once; if none does, the answer
+    /// comes when all have ended or the limit has passed, and "failed" says whether any could not check.
+    static func firstPlaces(_ lookups: [@Sendable () async -> (locators: [TextLocator], failed: Bool)],
+                            limit: Duration) async -> (locators: [TextLocator], failed: Bool) {
+        let tasks = lookups.map { lookup in Task { await lookup() } }
+        defer { tasks.forEach { $0.cancel() } }
+        let gate = TimeLimitGate<(locators: [TextLocator], failed: Bool)>()
+        let tally = PlaceTally(count: tasks.count)
+        let result = await withTaskCancellationHandler {
+            await withCheckedContinuation { (continuation: CheckedContinuation<(locators: [TextLocator], failed: Bool)?, Never>) in
+                gate.arm(continuation)
+                for task in tasks {
+                    Task {
+                        let value = await task.value
+                        if !value.locators.isEmpty { gate.finish(value) }
+                        else if let all = tally.add(failed: value.failed) { gate.finish(([], all)) }
+                    }
+                }
+                Task { try? await Task.sleep(for: limit); gate.finish(nil) }
+            }
+        } onCancel: {
+            gate.finish(nil)
+        }
+        if result == nil { Logger.app.notice("Passage lookup: no answer within the limit") }
+        return result ?? ([], true)
+    }
 
     static func find(_ text: String) async -> Outcome {
         let backend = BackendCoordinator.shared.activeBackendID
         if backend == .otzaria { return Outcome(matches: await findInOtzaria(text)) }
-        guard let local = await withTimeLimit(localLimit, { await resolve(text, backend: backend) }) else {
-            Logger.app.notice("Passage lookup: the local library took too long")
-            return Outcome(couldNotCheck: true)
-        }
-        var (locators, failed) = local
-        if locators.isEmpty, backend == .sefariaEmbedded {
-            // The local library reads English and simple Hebrew references;
-            // the online one also reads other spellings. It gets a short limit.
-            let online = await withTimeLimit(onlineLimit) { await resolve(text, backend: .sefaria) }
-            guard !Task.isCancelled else { return Outcome() }
-            locators = (online?.locators ?? []).map {
-                TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
-            }
-            failed = onlineLookupFailed(online)
-            if online == nil { Logger.app.notice("Passage lookup: the online resolver took too long") }
-        }
+        // The library's resolver runs the whole catalogue through the action engine: on app 5 it took about 25 s
+        // after a clean install, or reported the backend unavailable while the catalogue was still settling.
+        // Sefaria's own name lookup answers the same question in well under a second. Both run side by side,
+        // and the first place found wins; if neither finds one within the limit, the answer is "could not check".
+        let found = await firstPlaces([
+            { await resolve(text, backend: backend) },
+            { await nameLookup(text, as: backend) },
+        ], limit: lookupLimit)
+        let (locators, failed) = found
         guard BackendCoordinator.shared.activeBackendID == backend else {
             Logger.app.notice("Passage lookup dropped: the library changed during the lookup")
             return Outcome()
@@ -783,5 +820,19 @@ private final class TimeLimitGate<T: Sendable>: @unchecked Sendable {
         finished = true
         continuation?.resume(returning: value)
         continuation = nil
+    }
+}
+
+/// Counts lookups that ended without a place; the last one reports whether any failed.
+private final class PlaceTally: @unchecked Sendable {
+    private let lock = NSLock()
+    private var remaining: Int
+    private var anyFailed = false
+    init(count: Int) { remaining = count }
+    func add(failed: Bool) -> Bool? {
+        lock.lock(); defer { lock.unlock() }
+        anyFailed = anyFailed || failed
+        remaining -= 1
+        return remaining == 0 ? anyFailed : nil
     }
 }

@@ -405,8 +405,13 @@ first compiled and run in the second integration build. Until then they are unpr
   waited at its end for the resolver it had cancelled, so not even the online limit took effect.
 - **If undone:** A lookup that never answers keeps the search screen on "looking" for ever.
 - **Where:** `LibraryPassageMatch.find`, `LibraryPassageMatch.withTimeLimit`, `LibraryPassageLookupRow`.
-- **Commit:** this entry's commit.
+- **Commit:** a0ff411b49.
 - **Test:** `LibraryPassageLookupRowTests.testALookupThatNeverAnswersEndsInCouldNotCheckWhileTheListRedraws`.
+- **Then (observed on app 5, 2026-12-23):** with the online library the place was found, but only after about
+  25 s on a clean iPhone (the resolver runs the whole catalogue through the action engine), and on the iPad the
+  first try answered "backend_unavailable" while the catalogue was settling. Sefaria's name service answers the
+  same question in 0.2–0.4 s. `find` now runs both side by side (`firstPlaces`) and takes the first place found;
+  within 8 s it answers "could not check" if neither found one. Test: `PlaceLookupRaceTests`.
 
 ### Online search server faults in plain words
 - **What:** A 5xx answer from Sefaria's search (after the client's one retry) is shown as "השרת לא הצליח לענות
