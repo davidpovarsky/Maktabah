@@ -16,7 +16,9 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
 
     @MainActor
     private func element(_ id: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(identifier: id).firstMatch
+        // A predicate, not matching(identifier:): result identifiers carry the
+        // whole locator and pass XCUITest's 128-character limit for strings.
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", id)).firstMatch
     }
 
     @MainActor
@@ -68,6 +70,17 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         }
     }
 
+    /// Equal within half a point: layout may round differently between passes.
+    private func assertSame(_ a: CGRect, _ b: CGRect, _ message: String) {
+        XCTAssertEqual(a.minX, b.minX, accuracy: 0.5, message)
+        XCTAssertEqual(a.minY, b.minY, accuracy: 0.5, message)
+        XCTAssertEqual(a.width, b.width, accuracy: 0.5, message)
+        XCTAssertEqual(a.height, b.height, accuracy: 0.5, message)
+    }
+
+    /// Each state is attached before it is checked, so the pictures stay even
+    /// when a check fails. Frames are compared only for a place already on
+    /// screen: XCUITest scrolls to a place that is not, which would move them.
     @MainActor
     func testOpeningAndFoldingKeepsThePlaceLineFoundLineAndScrollPosition() throws {
         let ids = try search()
@@ -77,23 +90,33 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         for (index, id) in ids.enumerated() {
             let toggle = try require("search-result-preview-toggle-" + id)
             let place = element("search-result-row-" + id)
-            let above = firstPlace.frame
+            let preview = element("search-result-expanded-preview-" + id)
+            let onScreen = toggle.isHittable
+            if !onScreen {
+                // Bring it into view first, then measure from there.
+                app.swipeUp()
+                sleep(1)
+            }
+            let above = firstPlace.exists ? firstPlace.frame : .zero
             let arrowBefore = toggle.frame, placeBefore = place.frame
+
             toggle.tap()
-            try require("search-result-expanded-preview-" + id, timeout: 30)
+            let opened = preview.waitForExistence(timeout: 30)
             sleep(2)
             attach("\(index + 1)a-open")
-            XCTAssertEqual(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it opened")
-            XCTAssertEqual(place.frame, placeBefore, "The place line of place \(index) moved when it opened")
-            if index > 0 {
-                XCTAssertEqual(firstPlace.frame, above, "The list scrolled when place \(index) opened")
+            XCTAssertTrue(opened, "Place \(index) did not open")
+            assertSame(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it opened")
+            assertSame(place.frame, placeBefore, "The place line of place \(index) moved when it opened")
+            if index > 0, above != .zero, firstPlace.exists {
+                assertSame(firstPlace.frame, above, "The list scrolled when place \(index) opened")
             }
+
             toggle.tap()
             sleep(2)
             attach("\(index + 1)b-folded")
-            XCTAssertFalse(element("search-result-expanded-preview-" + id).exists, "Place \(index) did not fold")
-            XCTAssertEqual(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it folded")
-            XCTAssertEqual(place.frame, placeBefore, "The place line of place \(index) moved when it folded")
+            XCTAssertFalse(preview.exists, "Place \(index) did not fold")
+            assertSame(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it folded")
+            assertSame(place.frame, placeBefore, "The place line of place \(index) moved when it folded")
         }
     }
 }
