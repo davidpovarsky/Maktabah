@@ -14625,6 +14625,23 @@
         }
       }
     },
+    "The server could not answer right now. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server could not answer right now. Try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השרת לא הצליח לענות כרגע. אפשר לנסות שוב."
+          }
+        }
+      }
+    },
     "The server returned HTTP %lld.": {
       "extractionState": "manual",
       "localizations": {

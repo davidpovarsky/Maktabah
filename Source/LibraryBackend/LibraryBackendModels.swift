@@ -974,6 +974,9 @@ enum LibraryBackendError: LocalizedError, Equatable, Sendable {
             ), found, supported.joined(separator: ", "))
         case .invalidResponse(let reason):
             return String(format: NSLocalizedString("Invalid server response: %@", comment: ""), reason)
+        case .httpStatus(let status) where (500...599).contains(status):
+            // A server fault, already retried once: plain words and a retry, not a status code.
+            return NSLocalizedString("The server could not answer right now. Try again.", comment: "")
         case .httpStatus(let status):
             return String(format: NSLocalizedString("The server returned HTTP %lld.", comment: ""), Int64(status))
         case .corruptData(let reason):
