@@ -622,11 +622,11 @@ private struct OtzariaHanlinConnectionView: View {
                     Text(String(localized: "Saved models and provider keys use \(MaayanotName.hanlin.text)’s original settings for this app. Selecting a model does not send a message."))
                         .font(.footnote)
                 } header: {
-                    Text("Models", bundle: HanlinLocalization.bundle)
+                    Text("Models", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()
                 }
                 .disabled(session.isConnecting || session.currentWorkReadScope != nil)
             } else {
-                Section(String(localized: "Model connection")) {
+                Section(header: Text(String(localized: "Model connection")).hanlinHostSecondaryText()) {
                     Toggle(OtzariaHanlinSharedAccountConnection.text("Use a shared iTorah account"), isOn: $usesSharedAccount)
                         .disabled(session.isConnecting || session.currentWorkReadScope != nil)
                         .accessibilityIdentifier("otzaria-hanlin-use-shared-account")
@@ -670,7 +670,7 @@ private struct OtzariaHanlinConnectionView: View {
             }
             if (!usesSavedModel && !usesSharedAccount) || hasBackgroundConnection || backgroundConnectionError != nil
                 || MaktabahHanlinConnectionLifecycle.shared.errorMessage != nil {
-                Section(String(localized: "Shortcuts and extensions", table: "SystemIntegration")) {
+                Section(header: Text(String(localized: "Shortcuts and extensions", table: "SystemIntegration")).hanlinHostSecondaryText()) {
                     if !usesSavedModel && !usesSharedAccount {
                         Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
                             isOn: $allowBackgroundUse)
@@ -717,10 +717,10 @@ private struct OtzariaHanlinConnectionView: View {
                         .font(.footnote)
                 } header: {
                     Text(String(localized: "Book access"))
-                        .accessibilityIdentifier("otzaria-hanlin-current-book-consent")
+                        .accessibilityIdentifier("otzaria-hanlin-current-book-consent").hanlinHostSecondaryText()
                 }
             } else if session.currentWorkReadScope == nil {
-                Section(String(localized: "Book access")) {
+                Section(header: Text(String(localized: "Book access")).hanlinHostSecondaryText()) {
                     Text(String(localized: "Book access is unavailable for the current source."))
                 }
             }
