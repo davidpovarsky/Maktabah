@@ -13,6 +13,7 @@ import XCTest
 final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
     private enum Missing: Error { case element(String) }
     private var environment: [String: String] { ProcessInfo.processInfo.environment }
+    private var groupedQuery: String?
 
     @MainActor
     private func element(_ id: String) -> XCUIElement {
@@ -42,8 +43,8 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
 
     @MainActor
     private func search() throws -> [String] {
-        let fixture = environment["CARDS_TEST_QUERY"] ?? environment["GLOBAL_SEARCH_TEST_QUERY"]
-        let backend = fixture != nil && environment["CARDS_TEST_QUERY"] == nil ? "otzaria" : "sefaria"
+        let fixture = groupedQuery ?? environment["CARDS_TEST_QUERY"] ?? environment["GLOBAL_SEARCH_TEST_QUERY"]
+        let backend = fixture != nil && groupedQuery == nil && environment["CARDS_TEST_QUERY"] == nil ? "otzaria" : "sefaria"
         launchWithTier(.realUI, backend: backend,
                        extraArgs: ["-activeLibraryBackend.v1", backend, "-lastSelectedTab", "0"],
                        language: "he", locale: "he_IL")
@@ -79,6 +80,41 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(a.height, b.height, accuracy: 0.5, message)
     }
 
+    /// Opens and folds one place, picturing each state before checking that its
+    /// arrow and place line stay where they were, and that `anchor` (a place
+    /// above it) does not move, so the list did not scroll.
+    @MainActor
+    private func openAndFold(_ id: String, name: String, anchor: XCUIElement?) throws {
+        let toggle = try require("search-result-preview-toggle-" + id)
+        let place = element("search-result-row-" + id)
+        let preview = element("search-result-expanded-preview-" + id)
+        if !toggle.isHittable {
+            // Bring it into view first, then measure from there.
+            app.swipeUp()
+            sleep(1)
+        }
+        let above = anchor?.exists == true ? anchor!.frame : .zero
+        let arrowBefore = toggle.frame, placeBefore = place.frame
+
+        toggle.tap()
+        let opened = preview.waitForExistence(timeout: 30)
+        sleep(2)
+        attach("\(name)a-open")
+        XCTAssertTrue(opened, "Place \(name) did not open")
+        assertSame(toggle.frame, arrowBefore, "The arrow of place \(name) moved when it opened")
+        assertSame(place.frame, placeBefore, "The place line of place \(name) moved when it opened")
+        if let anchor, above != .zero, anchor.exists {
+            assertSame(anchor.frame, above, "The list scrolled when place \(name) opened")
+        }
+
+        toggle.tap()
+        sleep(2)
+        attach("\(name)b-folded")
+        XCTAssertFalse(preview.exists, "Place \(name) did not fold")
+        assertSame(toggle.frame, arrowBefore, "The arrow of place \(name) moved when it folded")
+        assertSame(place.frame, placeBefore, "The place line of place \(name) moved when it folded")
+    }
+
     /// Each state is attached before it is checked, so the pictures stay even
     /// when a check fails. Frames are compared only for a place already on
     /// screen: XCUITest scrolls to a place that is not, which would move them.
@@ -89,35 +125,38 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         attach("0-results")
         let firstPlace = element("search-result-row-" + ids[0])
         for (index, id) in ids.enumerated() {
-            let toggle = try require("search-result-preview-toggle-" + id)
-            let place = element("search-result-row-" + id)
-            let preview = element("search-result-expanded-preview-" + id)
-            let onScreen = toggle.isHittable
-            if !onScreen {
-                // Bring it into view first, then measure from there.
-                app.swipeUp()
-                sleep(1)
-            }
-            let above = firstPlace.exists ? firstPlace.frame : .zero
-            let arrowBefore = toggle.frame, placeBefore = place.frame
-
-            toggle.tap()
-            let opened = preview.waitForExistence(timeout: 30)
-            sleep(2)
-            attach("\(index + 1)a-open")
-            XCTAssertTrue(opened, "Place \(index) did not open")
-            assertSame(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it opened")
-            assertSame(place.frame, placeBefore, "The place line of place \(index) moved when it opened")
-            if index > 0, above != .zero, firstPlace.exists {
-                assertSame(firstPlace.frame, above, "The list scrolled when place \(index) opened")
-            }
-
-            toggle.tap()
-            sleep(2)
-            attach("\(index + 1)b-folded")
-            XCTAssertFalse(preview.exists, "Place \(index) did not fold")
-            assertSame(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it folded")
-            assertSame(place.frame, placeBefore, "The place line of place \(index) moved when it folded")
+            try openAndFold(id, name: "\(index + 1)", anchor: index > 0 ? firstPlace : nil)
         }
     }
+
+    /// A place in a book with several places: its own place line and arrow stay
+    /// above its own text, and the places of the same book above it stay put.
+    /// The query is CARDS_GROUPED_QUERY, else the same as the other test.
+    @MainActor
+    func testOpeningAPlaceInABookWithSeveralPlaces() throws {
+        if let grouped = environment["CARDS_GROUPED_QUERY"] { setenvQuery(grouped) }
+        _ = try search()
+        let books = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND (label CONTAINS %@ OR label CONTAINS[c] %@)",
+            "search-result-book-", "מקומות", "places"))
+        var tries = 0
+        while !books.firstMatch.exists && tries < 6 { app.swipeUp(); sleep(1); tries += 1 }
+        guard books.firstMatch.exists else {
+            attach("grouped-none")
+            throw XCTSkip("Skipped: no book with several places in the first screens of results.")
+        }
+        let book = books.firstMatch
+        let toggles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "search-result-preview-toggle-"))
+        // The book's first two places are the first two arrows below its title.
+        let below = (0..<toggles.count).map { toggles.element(boundBy: $0) }
+            .filter { $0.frame.minY > book.frame.minY }.sorted { $0.frame.minY < $1.frame.minY }.prefix(2)
+        guard below.count == 2 else { throw XCTSkip("Skipped: the book's places are not on screen.") }
+        let ids = below.map { String($0.identifier.dropFirst("search-result-preview-toggle-".count)) }
+        attach("g0-book")
+        let first = element("search-result-row-" + ids[0])
+        try openAndFold(ids[1], name: "g2", anchor: first)
+        try openAndFold(ids[0], name: "g1", anchor: book)
+    }
+
+    private func setenvQuery(_ query: String) { groupedQuery = query }
 }
