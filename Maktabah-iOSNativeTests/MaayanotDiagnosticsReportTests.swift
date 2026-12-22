@@ -1,4 +1,5 @@
 import Core
+import SwiftUI
 import UIKit
 import XCTest
 @testable import Maktabah

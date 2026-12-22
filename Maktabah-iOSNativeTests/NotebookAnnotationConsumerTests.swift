@@ -1,3 +1,6 @@
+// The consumer under test exists only with NotebookKit and the original editor
+// framework (NotebookAnnotationStorage.swift); a local simulator build has neither.
+#if canImport(NotebookKit) && canImport(AnytypeOriginalEditor)
 import XCTest
 import Foundation
 import NotebookKit
@@ -346,3 +349,13 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
         func retire() { isCurrent = false }
     }
 }
+
+#else
+import XCTest
+
+final class NotebookAnnotationConsumerTests: XCTestCase {
+    func testSkippedInThisBuild() throws {
+        throw XCTSkip("NotebookKit or AnytypeOriginalEditor is not part of this build, so the notebook consumer it tests is not compiled; these tests did not run.")
+    }
+}
+#endif

@@ -1,3 +1,5 @@
+// Uses the DEBUG-only acceptance hooks of MaktabahSystemMenuContent.
+#if DEBUG
 import XCTest
 import UIKit
 @testable import Maktabah
@@ -551,3 +553,13 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
 private extension Array {
     var only: Element? { count == 1 ? self[0] : nil }
 }
+
+#else
+import XCTest
+
+final class SystemMenuNativeAcceptanceTests: XCTestCase {
+    func testSkippedInThisBuild() throws {
+        throw XCTSkip("The system menu acceptance hooks exist only in DEBUG builds; these tests did not run.")
+    }
+}
+#endif
