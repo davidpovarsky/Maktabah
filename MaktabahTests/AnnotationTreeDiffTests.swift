@@ -469,3 +469,36 @@ struct AnnotationPlaceOrderTests {
         #expect(places == [[1, 4], [1, 27], [3], [12, 2], [20, 8]])
     }
 }
+
+#if os(iOS)
+@Suite("Notes colour entries and chapter labels")
+@MainActor
+struct AnnotationColorEntryTests {
+    @Test("Colours with one plain name share one filter entry; stored colours are untouched")
+    func sharedEntry() {
+        let yellow = AnnotationViewModel.colorEntry(for: "#FFCC00")
+        #expect(AnnotationViewModel.colorEntry(for: "#FFD60A") == yellow) // chosen in dark mode
+        #expect(AnnotationViewModel.colorEntry(for: "#ffff00") == yellow) // an older off-palette yellow
+        #expect(AnnotationViewModel.colorEntry(for: "#34C759") != yellow)
+        #expect(AnnotationViewModel.colorEntry(for: "#000000") == "#000000") // the text colour
+    }
+
+    @Test("A whole-chapter label says פרק once, on the notes screen and in the reader's list")
+    func chapterOnce() throws {
+        var note = Annotation(
+            id: 1, bkId: -3, contentId: 1,
+            range: NSRange(location: 0, length: 1), rangeDiacritics: NSRange(location: 0, length: 1),
+            colorHex: "#FFCC00", type: .highlight, note: "x", createdAt: 0, context: " ", page: 1, part: 1
+        )
+        let locator = TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1"))
+        note.backendLocator = locator
+        func times(_ text: String?) -> Int { (text ?? "").components(separatedBy: "פרק").count - 1 }
+        for mode in [AnnotationGroupingMode.book, .tag, .timeline] {
+            let config = AnnotationContentConfiguration(annotation: note, groupingMode: mode)
+            let text = AnnotationContentView.place(for: note, config: config).text
+            #expect(times(text) <= 1, "\(text ?? "")")
+        }
+        #expect(times(BookAnnotationsViewModel.passage(at: locator)) <= 1)
+    }
+}
+#endif

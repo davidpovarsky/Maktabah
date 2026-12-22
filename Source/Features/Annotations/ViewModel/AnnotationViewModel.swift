@@ -207,8 +207,21 @@ class AnnotationViewModel: ViewModelBase {
     struct FilterOptions: Equatable {
         struct Book: Equatable { let id: Int; let title: String }
         var books: [Book] = []
+        /// One entry per colour as the filter lists it (see `colorEntry(for:)`).
         var colors: [String] = []
+        /// The stored colours behind each entry.
+        var colorMembers: [String: Set<String>] = [:]
         var count = 0
+    }
+
+    /// The entry a stored colour is listed and filtered under. On iOS, colours that
+    /// read as one plain name share an entry; elsewhere each stored colour is its own.
+    nonisolated static func colorEntry(for hex: String) -> String {
+        #if os(iOS)
+        AnnotationColorName.listedHex(for: hex.uppercased())
+        #else
+        hex.uppercased()
+        #endif
     }
 
     var selectedBookId: Int? {
@@ -255,8 +268,12 @@ class AnnotationViewModel: ViewModelBase {
                         let title = group.kind == .book ? group.title : node.bookTitle ?? ann.resolvedBookTitle
                         options.books.append(.init(id: ann.bkId, title: title))
                     }
-                    let color = ann.colorHex.uppercased()
-                    if colors.insert(color).inserted { options.colors.append(color) }
+                    let stored = ann.colorHex.uppercased()
+                    if colors.insert(stored).inserted {
+                        let entry = Self.colorEntry(for: stored)
+                        if options.colorMembers[entry] == nil { options.colors.append(entry) }
+                        options.colorMembers[entry, default: []].insert(stored)
+                    }
                 }
             }
             options.count = ids.count
@@ -424,6 +441,7 @@ class AnnotationViewModel: ViewModelBase {
                 return
             }
         }
+        let selectedColors = selectedColorHex.flatMap { filterOptions.colorMembers[$0] } ?? []
 
         if isFiltered {
             let coreNodes = AnnotationTreeBuilder.shared.withRootNode { $0?.children }
@@ -432,7 +450,7 @@ class AnnotationViewModel: ViewModelBase {
                     let (book, color, kind) = (selectedBookId, selectedColorHex, kindFilter)
                     coreNodes = AnnotationTreeFilter.filter(coreNodes) { ann in
                         (book == nil || ann.bkId == book)
-                            && (color == nil || ann.colorHex.uppercased() == color)
+                            && (color == nil || selectedColors.contains(ann.colorHex.uppercased()))
                             && kind.includes(ann)
                     }
                 }
