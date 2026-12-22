@@ -40,6 +40,8 @@ final class SearchResultSectionCache {
     private var showsBookTitle: Bool?
     private(set) var groups: [SearchResultGroup] = []
     private(set) var sections: [SearchResultBookSection] = []
+    /// What each place has loaded; kept for the places still in the results.
+    let states = SearchResultPlaceStates()
 
     func update(_ results: [SearchResultItem], showsBookTitle: Bool) -> [SearchResultBookSection] {
         // Holding the array keeps its storage alive, so equal storage means equal results.
@@ -52,6 +54,7 @@ final class SearchResultSectionCache {
         self.showsBookTitle = showsBookTitle
         groups = Self.grouped(results)
         sections = Self.books(of: groups, showsBookTitle: showsBookTitle)
+        states.keep(only: Set(groups.map(\.id)))
         return sections
     }
 
@@ -119,6 +122,8 @@ struct SearchResultsListView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
+    @State private var listWidth: CGFloat = 375
     @State private var expandedResultIDs: Set<String> = []
     @State private var selectedVersionIndex: [String: Int] = [:]
     @State private var unfoldedBookIDs: Set<String> = []
@@ -146,7 +151,7 @@ struct SearchResultsListView: View {
                     Section {
                         if showsBookTitle { bookTitle(section) }
                         ForEach(section.visibleGroups(unfoldedBookIDs)) { group in
-                            resultRow(group, bookTitle: section.title, keywords: keywords)
+                            placeRows(group, bookTitle: section.title, keywords: keywords)
                         }
                         if section.isFolded(unfoldedBookIDs) { unfoldRow(section) }
                     }
@@ -154,6 +159,7 @@ struct SearchResultsListView: View {
                 pagingSection(rowCount: rowCount)
             }
             .searchCardList()
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
             .coordinateSpace(name: SearchResultZoom.space)
             // Behind the list: UIKit shows a zoom's source again after closing,
             // and there it stays under the row's own card.
@@ -249,45 +255,62 @@ struct SearchResultsListView: View {
 
     // MARK: Row
 
-    private func resultRow(_ group: SearchResultGroup, bookTitle: String, keywords: [String]) -> some View {
+    /// About as many characters as fill the folded found line: three lines of
+    /// body text across the card (five at the largest text sizes). The line
+    /// has no line limit, so a short guess only makes it shorter.
+    private var charactersShown: Int {
+        let width = min(720, max(200, listWidth - 64))
+        let perLine = max(16, Int(width / (bodySize * 0.5)))
+        return perLine * (typeSize.isAccessibilitySize ? 5 : 3)
+    }
+
+    /// The rows of one place (`SearchResultPlacePart`), in one card.
+    @ViewBuilder
+    private func placeRows(_ group: SearchResultGroup, bookTitle: String, keywords: [String]) -> some View {
         let activeIdx = selectedVersionIndex[group.id] ?? 0
         let item = group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem
         let isExpanded = expandedResultIDs.contains(group.id)
-
-        return SearchResultCardRow(
+        let place = SearchResultPlace(
             group: group, item: item, versionIndex: activeIdx, isExpanded: isExpanded,
             bookTitle: showsBookTitle ? bookTitle : "", keywords: keywords, mode: mode, nearDistance: nearDistance,
-            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, actions: actions
-        )
-        .equatable()
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
-            rowFrames.frames[group.id] = $0
-        }
-        .background {
-            if let nativeContinuation {
-                MaktabahSearchContinuationRowHost(source: nativeContinuation,
-                    identity: try? MaktabahSearchContinuationIdentity.bytes(item),
-                    group: group.id, expanded: isExpanded)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .swipeActions(edge: .leading) {
-            Button(String(localized: "Copy", defaultValue: "העתק"), systemImage: "doc.on.doc") {
-                actions.copy(item)
-            }
-            .tint(Color(uiColor: .header))
-        }
-        .swipeActions(edge: .trailing) {
-            if canDelete {
-                Button(String(localized: "Delete", defaultValue: "מחק"), systemImage: "trash", role: .destructive) {
-                    delete([group])
+            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, charactersShown: charactersShown)
+        let state = cache.states.state(for: group.id)
+        ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
+            SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
+                .equatable()
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
+                    rowFrames.parts[group.id, default: [:]][part] = $0
                 }
-            }
+                .background {
+                    if part == .found, let nativeContinuation {
+                        MaktabahSearchContinuationRowHost(source: nativeContinuation,
+                            identity: try? MaktabahSearchContinuationIdentity.bytes(item),
+                            group: group.id, expanded: isExpanded)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .swipeActions(edge: .leading) {
+                    Button(String(localized: "Copy", defaultValue: "העתק"), systemImage: "doc.on.doc") {
+                        actions.copy(item)
+                    }
+                    .tint(Color(uiColor: .header))
+                }
+                .swipeActions(edge: .trailing) {
+                    if canDelete {
+                        Button(String(localized: "Delete", defaultValue: "מחק"), systemImage: "trash", role: .destructive) {
+                            delete([group])
+                        }
+                    }
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.appCellBackground)
+                // One line between places, under the last row of each; none
+                // between the rows of one place.
+                .listRowSeparator(part == .below ? .automatic : .hidden)
+                .modifier(SearchCardSeparator())
+                // The top of the place, where the list scrolls to it.
+                .id(part == .head ? group.id : "\(group.id)#\(part)")
         }
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(Color.appCellBackground)
-        .modifier(SearchCardSeparator())
-        .id(group.id)
     }
 
     // MARK: Paging
@@ -341,24 +364,23 @@ struct SearchResultsListView: View {
     private func updateActions(keywords: [String]) {
         actions.open = { item, group in
             guard let onOpenRow else { return onSelect(item) }
-            zoomSource = rowFrames.frames[group.id].map { (group.id, $0) }
+            zoomSource = rowFrames.frame(of: group.id).map { (group.id, $0) }
             onOpenRow(item, SearchResultZoom.source(group.id))
         }
         actions.toggle = { group in
             nativeContinuation?.originalPresentationWillChange()
-            // Without an animation on purpose: while a List cell's height
-            // animates, UIKit keeps the row centred in the resizing cell, so its
-            // place line and found line showed cut and out of place for the
-            // first frames. The cell now takes its new height at once; inside
-            // it the new lines fade in or out and the arrow turns.
-            if expandedResultIDs.remove(group.id) == nil {
-                expandedResultIDs.insert(group.id)
+            // Animated again: a place opens by growing its rows above and below
+            // the found line, whose own row never changes (SearchResultPlacePart).
+            // Reduce Motion opens it at once.
+            withAnimation(motion) {
+                if expandedResultIDs.remove(group.id) == nil {
+                    expandedResultIDs.insert(group.id)
+                }
             }
         }
         actions.selectVersion = { index, group in
             nativeContinuation?.originalPresentationWillChange()
-            // As above: a new edition changes the row's height.
-            selectedVersionIndex[group.id] = index
+            withAnimation(motion) { selectedVersionIndex[group.id] = index }
         }
         actions.copy = { resolvedForCopy($0, keywords: keywords).copyToClipboard() }
         actions.copyText = {
@@ -388,10 +410,15 @@ struct SearchResultsListView: View {
     }
 }
 
-/// Where each row is, kept without redrawing the list.
+/// Where the rows of each place are, kept without redrawing the list.
 @MainActor
 final class SearchRowFrames {
-    var frames: [String: CGRect] = [:]
+    var parts: [String: [SearchResultPlacePart: CGRect]] = [:]
+
+    /// The whole place: its rows together.
+    func frame(of id: String) -> CGRect? {
+        parts[id]?.values.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }
+    }
 }
 
 /// The place a book zooms out of and closes back onto. It stands behind the

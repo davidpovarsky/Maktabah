@@ -4,9 +4,8 @@ import SwiftUI
 
 /// The study panel on every reader paper (white, sepia, grey, dark brown and
 /// black), under a light and a dark system appearance: its text, secondary
-/// text, accent text, capsule buttons and the current shortcut read at 4.5:1
-/// on the paper and on the panel's card surface. (The system's bordered button
-/// cannot reach 4.5:1 on grey paper with any tint; it is not covered here.)
+/// text, accent text, capsule buttons (Add Note included) and the current
+/// shortcut read at 4.5:1 on the paper and on the panel's card surface.
 final class MaayanotPanelPaletteTests: XCTestCase {
     func testPanelTextAndButtonsReadOnEveryPaperInEitherSystemAppearance() {
         let minimum = MaayanotCoverPalette.minimumContrast
@@ -29,6 +28,10 @@ final class MaayanotPanelPaletteTests: XCTestCase {
                     pairs.append(("secondary text on \(surfaceName)", p.secondaryText, surface))
                     pairs.append(("accent text and capsule buttons on \(surfaceName)", accent, surface))
                 }
+                // Capsule buttons, Add Note among them, are the accent on 5% of
+                // the primary colour over the card.
+                let capsule = MaayanotCoverPalette.mix(p.surface, p.isDark ? [1, 1, 1] : [0, 0, 0], amount: 0.05)
+                pairs.append(("Add Note and other capsule buttons", accent, capsule))
                 // The current shortcut: the paper colour on an accent fill.
                 pairs.append(("current shortcut", p.paper, accent))
                 for (what, a, b) in pairs {

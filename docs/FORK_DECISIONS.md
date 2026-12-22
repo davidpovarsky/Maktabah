@@ -221,13 +221,25 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commits:** df1c7af103, f4672c9338, 89e98d153c, 33fe678a8a.
 - **Test:** `GlobalSearchNativeAcceptanceTests` (UI) uses the field and the chip.
 
-### The found line stays in place when a result opens or folds
-- **What:** The new text replaces the old at once; there is no cross-fade, and its frame is not animated.
-- **Why:** A cross-fade drew the line twice, offset. An animated frame showed it cut or out of place while the
-  card resized.
-- **Where:** `SearchResultCardRow` in `SearchResultCard.swift`.
-- **Commits:** 5a4518e1f5, 59e29cd057.
-- **Test:** no test.
+### Search cards open in rows
+- **What:** Each found place is four List rows of its book's card: the place line and arrow; the lines before
+  the found one; the found line; and the rest of the found line, the lines after it, the buttons and the
+  edition. The found line is the same text folded and open (it starts shortly before the found words and holds
+  about three lines; an open place shows what it leaves out above and below it), so its row never changes
+  height. The rows above and below it are always in the list and grow from no height, with the spring, or at
+  once under Reduce Motion. VoiceOver reads the whole found line once, on its own row.
+- **Why:** While a List cell's height animates, UIKit keeps the cell's content centred, so a place drawn as one
+  row showed its place line missing and its found line cut and offset in the first frames of opening, whatever
+  the SwiftUI layout inside it (second integrated build, 2026-12-22). For one fix round (9c5c298be2) the row
+  took its new height without animation; the approved design has the rows below move smoothly, so that was
+  replaced. Rows inserted and removed instead of growing left a gap in the card while they faded in.
+- **If undone:** The place line and found line are cut or misplaced while a result opens or folds.
+- **Where:** `SearchResultPlacePart`, `SearchResultPlaceRow` and `SearchResultCardContent` in
+  `SearchResultCard.swift`; `placeRows` in `SearchResultsListView.swift`; `defaultMinListRowHeight` 0 in
+  `searchCardList`.
+- **Commits:** 5a4518e1f5, 59e29cd057, 9c5c298be2, and the commit that brought these rows.
+- **Test:** `SearchFoundLineSplitTests` (the found line's three parts). The opening itself was checked in a
+  stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
 
 ### No zoom on iPhone
 - **What:** On iPad a result zooms into the book. On iPhone a result opens with the standard push.

@@ -130,7 +130,9 @@ extension View {
             .listSectionSpacing(12)
             .contentMargins(.horizontal, 16, for: .scrollContent)
             .contentMargins(.top, 4, for: .scrollContent)
-            .environment(\.defaultMinListRowHeight, 1)
+            // A folded place's rows above and below its found line have no
+            // height (SearchResultPlacePart).
+            .environment(\.defaultMinListRowHeight, 0)
             .scrollContentBackground(.hidden)
             .background(Color.appBackground)
     }
