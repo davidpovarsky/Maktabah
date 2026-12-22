@@ -1,4 +1,4 @@
-name: Upstream strings guard
+name: Strings guard
 
 # Fails when a string, or one of its languages, from the upstream Maktabah commit we merged is missing from
 # our string catalogs. No Mac and no secret: it only reads the catalogs with git and Python.
@@ -29,3 +29,5 @@ jobs:
           git cat-file -e "$UPSTREAM_COMMIT^{commit}"
       - name: Compare the string catalogs with upstream
         run: python3 Scripts/CI/check-upstream-string-catalogs.py --upstream-ref "$UPSTREAM_COMMIT"
+      - name: Every assistant string has Hebrew
+        run: python3 Scripts/check-assistant-hebrew.py
