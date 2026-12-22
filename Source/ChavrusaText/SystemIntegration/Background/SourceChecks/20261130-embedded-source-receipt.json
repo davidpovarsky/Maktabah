@@ -20,7 +20,7 @@
   "production_sources_sha256": {
     "Source/LibraryBackend/LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
-    "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift": "9e023dea99912b86c1645633838dd0fe4f238c1008a21d83b14554b39c50494c",
+    "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/LibraryTextSectionWindowVerification.swift": "9e023dea99912b86c1645633838dd0fe4f238c1008a21d83b14554b39c50494c",
     "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js": "3259fa8426f67234b5eea1307cd7de366b9523c75fffd15e7cb56fc4ca1c8a68",
     "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js": "ae2689cbaf594f7a9d51e21dc62ece06c2b1f568032d274ec36e50d3bd3b3567",
     "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920",

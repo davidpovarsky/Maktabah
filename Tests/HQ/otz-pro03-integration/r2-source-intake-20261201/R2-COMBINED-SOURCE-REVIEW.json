@@ -417,7 +417,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-embedded-source-receipt.json",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-embedded-source-receipt.json",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -431,7 +431,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-receipt.json",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-receipt.json",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -445,7 +445,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/LibraryTextSectionWindowVerification.swift",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -459,7 +459,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/ProviderSDKBoundary.swift",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -473,7 +473,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/background-target-sources.initial.txt",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/background-target-sources.initial.txt",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -487,7 +487,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-embedded-storage-paths.js",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-embedded-storage-paths.js",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -501,7 +501,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-embedded-bundle.py",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-embedded-bundle.py",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -515,7 +515,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-native-sources.rb",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -529,7 +529,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-project-allocator.rb",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-project-allocator.rb",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -543,7 +543,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify-original-embedded-transformer.js",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify-original-embedded-transformer.js",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {
@@ -557,7 +557,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify_sdk.py",
       "reason": "R2 original background library/search/text and entity owners; only the Intents extension is included. Native menu and original main application behavior remain under their existing owners. This exact file object equals the retained original component; only source identity is reused. Its historical build is not relabelled as acceptance of the current composition."
     },
     {

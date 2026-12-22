@@ -55,7 +55,7 @@ copies and does not edit the installed source. Receipts bind every input and
 output and do not certify native execution.
 
 Controls:
-ruby Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb
+ruby Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-native-sources.rb
 
 Ten controls cover unchanged surrounding source, changed inputs, exact approved
 occurrence counts, missing/ambiguous connection points, output hashes and linked

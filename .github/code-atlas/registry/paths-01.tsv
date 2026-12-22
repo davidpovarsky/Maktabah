@@ -863,18 +863,18 @@ Source/ChavrusaText/SystemIntegration/Background/Package.swift	בנייה וכל
 Source/ChavrusaText/SystemIntegration/Background/README.md	תיעוד וראיות	ללא התאמה במקור	b695cd2e730e81dfadfa838b54e63e668bf08dba	100644	14766
 Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundActionSessionTests.swift	בדיקות	ללא התאמה במקור	e10748b73cdfcff12df6a51b4522f4c03ad87673	100644	8676
 Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundSharedStorageTests.swift	בדיקות	ללא התאמה במקור	f5409f4adac512f2b2231e1d0e7c5cb418bd267e	100644	7648
-Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-embedded-source-receipt.json	אחר	ללא התאמה במקור	d0d53ce1cd5e0451f444fda863e5188843ae10ee	100644	10633
-Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-receipt.json	אחר	ללא התאמה במקור	80a35f08555289eec83f9745c00df1cb3217a448	100644	1307
-Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift	מימוש נוסף	ללא התאמה במקור	62ad081ea89baefd8e3f404e0fc87904b00c5c0d	100644	2559
-Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift	מימוש נוסף	ללא התאמה במקור	51d1fb3bb71afd719636dcdd7a334346237bf330	100644	3352
-Source/ChavrusaText/SystemIntegration/Background/Verification/background-target-sources.initial.txt	אחר	ללא התאמה במקור	876bad4588c17df40d6909d5585bb8f8f978f0d9	100644	6671
-Source/ChavrusaText/SystemIntegration/Background/Verification/test-embedded-storage-paths.js	מימוש נוסף	ללא התאמה במקור	81f30345b91862d62210891347be05f233222a63	100644	4514
-Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-embedded-bundle.py	מימוש נוסף	ללא התאמה במקור	701aab6db905692f32cc3a5b004c91c55838390e	100644	6297
-Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb	מימוש נוסף	ללא התאמה במקור	88661c49b588219c05021b124289115e35986f6d	100644	4047
-Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb	מימוש נוסף	ללא התאמה במקור	0e052aa5d3307f09e23d27b2a032ce800905c516	100644	10588
-Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-project-allocator.rb	מימוש נוסף	ללא התאמה במקור	75add20a4d4e4bf1cf90ef06bd20be54f69be21f	100644	1880
-Source/ChavrusaText/SystemIntegration/Background/Verification/verify-original-embedded-transformer.js	מימוש נוסף	ללא התאמה במקור	d169531707d2c2ed47d97d2444ed259c2f920514	100644	2164
-Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py	מימוש נוסף	ללא התאמה במקור	d6266e1d14ccd4ac2c537e54deb89b7578001070	100644	4084
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-embedded-source-receipt.json	אחר	ללא התאמה במקור	d0d53ce1cd5e0451f444fda863e5188843ae10ee	100644	10633
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-receipt.json	אחר	ללא התאמה במקור	80a35f08555289eec83f9745c00df1cb3217a448	100644	1307
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/LibraryTextSectionWindowVerification.swift	מימוש נוסף	ללא התאמה במקור	62ad081ea89baefd8e3f404e0fc87904b00c5c0d	100644	2559
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/ProviderSDKBoundary.swift	מימוש נוסף	ללא התאמה במקור	51d1fb3bb71afd719636dcdd7a334346237bf330	100644	3352
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/background-target-sources.initial.txt	אחר	ללא התאמה במקור	876bad4588c17df40d6909d5585bb8f8f978f0d9	100644	6671
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-embedded-storage-paths.js	מימוש נוסף	ללא התאמה במקור	81f30345b91862d62210891347be05f233222a63	100644	4514
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-embedded-bundle.py	מימוש נוסף	ללא התאמה במקור	701aab6db905692f32cc3a5b004c91c55838390e	100644	6297
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-native-sources.rb	מימוש נוסף	ללא התאמה במקור	88661c49b588219c05021b124289115e35986f6d	100644	4047
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-prebuilt-helper.rb	מימוש נוסף	ללא התאמה במקור	0e052aa5d3307f09e23d27b2a032ce800905c516	100644	10588
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-project-allocator.rb	מימוש נוסף	ללא התאמה במקור	75add20a4d4e4bf1cf90ef06bd20be54f69be21f	100644	1880
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify-original-embedded-transformer.js	מימוש נוסף	ללא התאמה במקור	d169531707d2c2ed47d97d2444ed259c2f920514	100644	2164
+Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify_sdk.py	מימוש נוסף	ללא התאמה במקור	d6266e1d14ccd4ac2c537e54deb89b7578001070	100644	4084
 Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift	שירותים וגישור	ללא התאמה במקור	38934d17df6c8311e5ad79253286c7b89f322884	100644	982
 Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift	מימוש נוסף	ללא התאמה במקור	bb458d2295b79440c2ad349e82e67ddb707b401a	100644	468
 Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift	מימוש נוסף	ללא התאמה במקור	3c21ebc3e1a2af39345ea2e9102fa990a1577c3a	100644	2744

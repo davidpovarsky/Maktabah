@@ -3058,7 +3058,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-embedded-source-receipt.json"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-embedded-source-receipt.json"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3071,7 +3071,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-receipt.json"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/20261130-receipt.json"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3084,7 +3084,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/LibraryTextSectionWindowVerification.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3097,7 +3097,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/ProviderSDKBoundary.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3110,7 +3110,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/background-target-sources.initial.txt"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/background-target-sources.initial.txt"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3123,7 +3123,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-embedded-storage-paths.js"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-embedded-storage-paths.js"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3136,7 +3136,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-embedded-bundle.py"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-embedded-bundle.py"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3149,7 +3149,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-native-sources.rb"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3162,7 +3162,7 @@
       },
       "before": null,
       "component": "original_prebuilt_react_helper_05536079",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-prebuilt-helper.rb"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3175,7 +3175,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-project-allocator.rb"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/test-system-extension-project-allocator.rb"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3188,7 +3188,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify-original-embedded-transformer.js"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify-original-embedded-transformer.js"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3201,7 +3201,7 @@
       },
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py"
+      "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify_sdk.py"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
