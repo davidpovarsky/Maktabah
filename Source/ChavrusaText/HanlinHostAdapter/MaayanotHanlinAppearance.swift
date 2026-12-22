@@ -6,6 +6,9 @@ import HanlinPlatformContracts
 /// The app's colours for every Hanlin screen: connection settings, chat, model
 /// and provider lists, history and add-ons. The only place that maps this app's
 /// theme to the SDK, which knows nothing about it.
+///
+/// The Action and Share extensions compile this file too, so it may use only plain
+/// colours, never the app's settings or theme owners.
 enum MaayanotHanlinAppearance {
     /// - Parameter accent: the tint of the screen around it, as in `themeTint()`.
     static func colors(systemTheme: Bool, accent: Color?) -> HanlinHostColors {
@@ -60,7 +63,8 @@ enum MaayanotHanlinAppearance {
 }
 
 private struct MaayanotHanlinColors: ViewModifier {
-    // Read here so a change of theme reaches open Hanlin screens at once.
+    // Read here so a change of theme reaches open Hanlin screens at once. In an extension
+    // MaktabahSystemDefaults has copied the app's choice here before the first screen.
     @AppStorage("useDefaultTheme") private var useDefaultTheme = false
     @Environment(\.themeAccent) private var accent
 
