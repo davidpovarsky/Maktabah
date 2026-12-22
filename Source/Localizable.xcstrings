@@ -16963,147 +16963,950 @@
         }
       }
     },
-    "%@. Text and book information may be shared with your connected model.": {
+    "The chat could not be connected with access to the open book.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Text and book information may be shared with your connected model."
+            "value": "The chat could not be connected with access to the open book."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. טקסט ומידע על הספר עשויים להישלח למודל המחובר."
+            "value": "לא ניתן היה לחבר את השיחה עם גישה לספר הפתוח."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. قد تتم مشاركة النص ومعلومات الكتاب مع النموذج المتصل."
+            "value": "تعذّر توصيل المحادثة مع الوصول إلى الكتاب المفتوح."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Teks dan informasi buku dapat dibagikan kepada model yang terhubung."
+            "value": "Percakapan tidak dapat dihubungkan dengan akses ke buku yang terbuka."
           }
         }
       }
     },
-    "Allow reading and searching this book for this chat": {
+    "Continue without book access": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow reading and searching this book for this chat"
+            "value": "Continue without book access"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לאפשר קריאה וחיפוש בספר הזה בשיחה הזו"
+            "value": "להמשיך בלי גישה לספר"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "السماح بقراءة هذا الكتاب والبحث فيه لهذه المحادثة"
+            "value": "المتابعة دون الوصول إلى الكتاب"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Izinkan membaca dan mencari dalam buku ini untuk percakapan ini"
+            "value": "Lanjutkan tanpa akses buku"
           }
         }
       }
     },
-    "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes.": {
+    "The chat closed before it was connected. Open the assistant again to retry.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."
+            "value": "The chat closed before it was connected. Open the assistant again to retry."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בעת שליחת הודעה, טקסט, תוכן העניינים ומידע על מהדורות הספר עשויים להישלח לשירות ולמודל שמופיעים למעלה. ההרשאה מסתיימת עם סגירת השיחה או שינוי המקור שלה."
+            "value": "השיחה נסגרה לפני שהחיבור הושלם. כדי לנסות שוב, פתחו שוב את העוזר."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عند إرسال رسالة، قد يُرسَل نص هذا الكتاب وفهرس محتوياته ومعلومات طبعاته إلى الخدمة والنموذج الموضّحين أعلاه. ينتهي هذا الإذن عند إغلاق المحادثة أو تغيّر مصدرها."
+            "value": "أُغلقت المحادثة قبل اكتمال الاتصال. افتح المساعد مرة أخرى لإعادة المحاولة."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat Anda mengirim pesan, teks, daftar isi, dan informasi edisi buku ini dapat dikirim ke layanan dan model di atas. Izin ini berakhir ketika percakapan ditutup atau sumbernya berubah."
+            "value": "Percakapan ditutup sebelum terhubung. Buka asisten lagi untuk mencoba kembali."
           }
         }
       }
     },
-    "Book access is unavailable for the current source.": {
+    "The original study window is not ready. Try again from the reader.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book access is unavailable for the current source."
+            "value": "The original study window is not ready. Try again from the reader."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגישה לספר אינה זמינה עבור המקור הנוכחי."
+            "value": "חלון הלימוד אינו מוכן. נסו שוב מתוך הספר."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الوصول إلى الكتاب غير متاح للمصدر الحالي."
+            "value": "نافذة الدراسة غير جاهزة. حاول مرة أخرى من القارئ."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akses buku tidak tersedia untuk sumber saat ini."
+            "value": "Jendela belajar belum siap. Coba lagi dari pembaca."
           }
         }
       }
     },
-    "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared.": {
+    "%@ unavailable": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."
+            "value": "%@ unavailable"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "השיחה משתמשת בהודעות שלך ובמידע מהקטלוג שהותר לשימוש. קריאה וחיפוש כבויים עד למתן הרשאה לספר המוצג. סימוני טקסט בספר אינם נשלחים."
+            "value": "%@: לא זמין"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تستخدم هذه المحادثة رسائلك وبيانات الفهرس الوصفية المسموح بها. تظل القراءة والبحث معطّلين ما لم تسمح بالوصول إلى الكتاب المعروض. لا تتم مشاركة تحديدات النص في الكتاب."
+            "value": "%@: غير متاح"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Percakapan ini menggunakan pesan Anda dan metadata katalog yang diizinkan. Membaca dan mencari dinonaktifkan hingga Anda mengizinkan akses ke buku yang ditampilkan. Pilihan teks dalam buku tidak dibagikan."
+            "value": "%@ tidak tersedia"
+          }
+        }
+      }
+    },
+    "Let the assistant read and search the open book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let the assistant read and search the open book"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאפשר לעוזר לקרוא ולחפש בספר הפתוח"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح للمساعد بقراءة الكتاب المفتوح والبحث فيه"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan asisten membaca dan mencari dalam buku yang terbuka"
+          }
+        }
+      }
+    },
+    "The assistant can’t read this book.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The assistant can’t read this book."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העוזר אינו יכול לקרוא את הספר הזה."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستطيع المساعد قراءة هذا الكتاب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asisten tidak dapat membaca buku ini."
+          }
+        }
+      }
+    },
+    "No book is open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No book is open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין ספר פתוח."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد كتاب مفتوح."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada buku yang terbuka."
+          }
+        }
+      }
+    },
+    "Book access": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גישה לספר"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول إلى الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses buku"
+          }
+        }
+      }
+    },
+    "End book access": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End book access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום הגישה לספר"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الوصول إلى الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhiri akses buku"
+          }
+        }
+      }
+    },
+    "Model connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model connection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיבור למודל"
+          }
+        }
+      }
+    },
+    "Service address": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service address"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובת השירות"
+          }
+        }
+      }
+    },
+    "Model": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם המודל"
+          }
+        }
+      }
+    },
+    "API key": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתח גישה"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחברות"
+          }
+        }
+      }
+    },
+    "The previous study session could not finish closing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous study session could not finish closing."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירת שיחת הלימוד הקודמת לא הושלמה."
+          }
+        }
+      }
+    },
+    "Otzaria": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otzaria"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוצריא"
+          }
+        }
+      }
+    },
+    "Source unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקור אינו זמין"
+          }
+        }
+      }
+    },
+    "The source could not be opened in the original study window.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The source could not be opened in the original study window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את המקור בחלון הלימוד המקורי."
+          }
+        }
+      }
+    },
+    "This source could not be opened in the original window.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This source could not be opened in the original window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את המקור הזה בחלון המקורי."
+          }
+        }
+      }
+    },
+    "Interrupted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נקטע"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעצר"
+          }
+        }
+      }
+    },
+    "Running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פועל"
+          }
+        }
+      }
+    },
+    "Failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נכשל"
+          }
+        }
+      }
+    },
+    "Completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הושלם"
+          }
+        }
+      }
+    },
+    "Denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדחה"
+          }
+        }
+      }
+    },
+    "The conversation could not be saved. Close and reopen it before continuing; the previous saved conversation is preserved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The conversation could not be saved. Close and reopen it before continuing; the previous saved conversation is preserved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשמור את השיחה. יש לסגור אותה ולפתוח אותה שוב לפני שממשיכים. השיחה השמורה הקודמת נשמרה."
+          }
+        }
+      }
+    },
+    "The connection could not be configured. Check the address, model and key.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection could not be configured. Check the address, model and key."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להגדיר את החיבור. יש לבדוק את הכתובת, את שם המודל ואת המפתח."
+          }
+        }
+      }
+    },
+    "The message could not be saved, so it was not sent. Close and reopen this conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message could not be saved, so it was not sent. Close and reopen this conversation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשמור את ההודעה, ולכן היא לא נשלחה. יש לסגור את השיחה ולפתוח אותה שוב."
+          }
+        }
+      }
+    },
+    "The response was stopped.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The response was stopped."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התשובה נעצרה."
+          }
+        }
+      }
+    },
+    "The request could not be completed. The original conversation context may have changed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request could not be completed. The original conversation context may have changed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להשלים את הבקשה. ייתכן שהקשר השיחה המקורי השתנה."
+          }
+        }
+      }
+    },
+    "Close and reopen this conversation to continue sending messages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close and reopen this conversation to continue sending messages."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדי להמשיך לשלוח הודעות, יש לסגור את השיחה ולפתוח אותה שוב."
+          }
+        }
+      }
+    },
+    "Conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחות"
+          }
+        }
+      }
+    },
+    "Thinking": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשיבה"
+          }
+        }
+      }
+    },
+    "Open source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open source"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת המקור"
+          }
+        }
+      }
+    },
+    "Conversation appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation appearance"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מראה השיחה"
+          }
+        }
+      }
+    },
+    "Research": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Research"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחקר"
+          }
+        }
+      }
+    },
+    "Standard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רגיל"
+          }
+        }
+      }
+    },
+    "Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הודעה"
+          }
+        }
+      }
+    },
+    "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחות נשמרות עבור פרופיל הלימוד, הקבוצה והספרייה האלה. מפתח הגישה נשמר רק עד סגירת השיחה."
+          }
+        }
+      }
+    },
+    "No saved conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved conversations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין שיחות שמורות"
+          }
+        }
+      }
+    },
+    "This conversation could not be opened in the current study group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation could not be opened in the current study group."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את השיחה הזאת בקבוצת הלימוד הנוכחית."
+          }
+        }
+      }
+    },
+    "Untitled conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה ללא שם"
+          }
+        }
+      }
+    },
+    "Delete this conversation?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this conversation?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את השיחה הזאת?"
+          }
+        }
+      }
+    },
+    "The conversation changed or could not be deleted. Reload the list before retrying.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The conversation changed or could not be deleted. Reload the list before retrying."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה השתנתה או שלא ניתן למחוק אותה. יש לטעון מחדש את הרשימה לפני ניסיון נוסף."
+          }
+        }
+      }
+    },
+    "Saved conversations are unavailable. Existing data has been preserved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved conversations are unavailable. Existing data has been preserved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחות השמורות אינן זמינות. הנתונים הקיימים נשמרו."
+          }
+        }
+      }
+    },
+    "%@ could not open for this source. Choose another tool and try AI again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ could not open for this source. Choose another tool and try AI again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את %@ עבור המקור הזה. יש לבחור כלי אחר ולנסות שוב את הבינה המלאכותית."
+          }
+        }
+      }
+    },
+    "This conversation uses your messages and permitted catalog metadata. Book selections are not shared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation uses your messages and permitted catalog metadata. Book selections are not shared."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה משתמשת בהודעות שלך ובמידע מהקטלוג שהותר לשימוש. סימוני טקסט בספר אינם נשלחים."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدم هذه المحادثة رسائلك وبيانات الفهرس الوصفية المسموح بها. لا تتم مشاركة تحديدات النص في الكتاب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percakapan ini menggunakan pesan Anda dan metadata katalog yang diizinkan. Pilihan teks dalam buku tidak dibagikan."
           }
         }
       }

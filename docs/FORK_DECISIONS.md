@@ -363,6 +363,75 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** 4ad857eea2.
 - **Test:** `LibraryOpenRequestTests`.
 
+### The assistant reads the open book by default
+- **What:** A new chat connects with access to the open book. The switch in the connection form stays, and
+  "End book access" stays in the chat. Turning either off is remembered on the device for later chats, until the
+  switch is turned on again. The sentences that asked for or announced this sharing were removed.
+- **Why:** Owner decision: access to the open book is on by default, with no consent screen or notice. Before
+  this, access was off and also switched itself off whenever the model or account in the form changed.
+- **Limits:** Only `OtzariaHanlinCurrentWorkReadScope`: reading and searching the one open book. No
+  selections, notes, navigation, other books or changes. Approval of assistant tools is unchanged, and so is the
+  external connection, which refuses to start with this permission. Use by Shortcuts still needs its own switch.
+- **Details:** With no readable book, or with a text-only model, the chat connects without access. Otherwise the
+  default would make those connections fail.
+- **If undone:** Users must find and turn on the switch in every chat before the assistant can read the book.
+- **Where:** `OtzariaHanlinBookAccess` in `OtzariaHanlinChatSession.swift`, `OtzariaHanlinConnectionView`,
+  `OtzariaHanlinChatOwner.endCurrentWorkReadAccess`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinBookAccessTests`; `HanlinConsumerAcceptanceTests` starts from an explicit "off". Written
+  without a build; not yet run.
+
+### The assistant's window: Hebrew strings, system font in the connection form
+- **What:** Every string in the assistant's window has Hebrew, including errors and empty states. The connection form
+  and its toolbar use the system font. The service address and the key read left to right; while a field is empty, its
+  placeholder stands on the interface's side.
+- **Why:** Seen on the iPad in Hebrew: 37 strings had no entry in `Localizable.xcstrings`, so they appeared in English.
+  The form was in the reader's serif font, because the chat sets that font for everything under it
+  (`hanlinHostSurfaceStyle`) and the connection sheet inherits it. The rest of the app's settings use the system font.
+- **Limits:** The chat's own text, its toolbar and the list of saved conversations keep the reader's font. The "Hanlin"
+  title comes from the SDK and stays. The new strings have English and Hebrew only.
+- **If undone:** English words return to the Hebrew form, and the form is again in the reader's font.
+- **Where:** `OtzariaHanlinChatView` (`.environment(\.font, nil)` on the connection sheet, `OtzariaHanlinLatinField`),
+  `Source/Localizable.xcstrings`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Check:** `python3 Scripts/check-assistant-hebrew.py` lists every string in `HanlinHostAdapter` without Hebrew and
+  fails if there is one. No workflow runs it. The direction rule is in `OtzariaHanlinBookAccessTests` (not yet run).
+  The font has no test; it needs a look on a device.
+
+### The assistant reads the open book in every library
+- **What:** Access to the open book works for Otzaria and for both Sefaria libraries. It uses the app's own read path:
+  the active library's text, table of contents and search. When the open book can't be read, the form shows
+  "The assistant can't read this book." instead of a switch.
+- **Why:** Owner decision: the assistant can read the open book, whichever library it is from. The limit to Otzaria
+  was technical, not a decision or a licence condition. The code said "Embedded search cannot scope by work", and
+  since then the embedded engine learned to search one chosen book.
+- **Limits:** The same as in Otzaria: read-only, the one open book, at most 20 actions and 32 KiB for each result.
+  The embedded search accepts one book at a time, and a hit from another book is refused.
+- **Details:** Sefaria can answer a request for a passage with the page that holds it; that page counts as the open
+  book. If the library offers no reading tool when the chat connects, the chat says that it could not connect with
+  the book. The Inspector's extra reading tools stay Otzaria-only; Sefaria uses the ordinary ones. Searching a
+  Sefaria book needs a network connection in the older online library.
+- **If undone:** With a Sefaria book open, the assistant can't read it.
+- **Where:** `OtzariaHanlinCurrentWorkReadScope`, `hanlinCurrentWorkReadOffer`, `hanlinCurrentWorkReadSource`,
+  `ActionSearchSemantics`, `EmbeddedActionRPC.search`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinBookAccessTests` (not yet run) and `BackendSemanticsTests`. No live check with a Sefaria
+  book yet.
+
+### A failed connection with book access keeps the chat
+- **What:** When connecting with access to the open book fails after the chat reopened, the same conversation opens
+  again without that access. It says so and offers "Retry" and "Continue without book access". If the book or window
+  changed meanwhile, a message is shown after the chat closes.
+- **Why:** The chat used to close without a word. With book access on by default, that became the usual path.
+- **Details:** The failed connection's permission still ends, and a retry asks for a new one, so a permission is
+  never reused with another address or key. Continuing without the book covers that chat only and does not store "off".
+- **If undone:** A failed setup makes the chat vanish with no message and no way to continue.
+- **Where:** `OtzariaHanlinSetupRecovery` and `recoverSetup` in `OtzariaHanlinChatSession.swift`,
+  `OtzariaHanlinChatOwner.reopenAfterFailedSetup`, `OtzariaHanlinSetupRecoveryView`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinSetupRecoveryTests` covers the choices and what each does. The reopening itself has no
+  automatic test. Written without a build; not yet run.
+
 ## Libraries and data
 
 ### Sefaria runtime follows a replaced session

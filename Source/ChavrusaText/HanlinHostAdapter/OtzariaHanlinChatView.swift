@@ -90,8 +90,6 @@ struct OtzariaHanlinChatView: View {
                 if let scope = session.currentWorkReadScope {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(scope.title).font(.subheadline)
-                        Text(String(localized: "\(MaayanotName.otzaria.text). Text and book information may be shared with your connected model."))
-                            .font(.caption).hanlinSecondaryForeground()
                         Button(String(localized: "End book access")) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
                             .accessibilityIdentifier("otzaria-hanlin-end-book-access")
                     }
@@ -100,6 +98,10 @@ struct OtzariaHanlinChatView: View {
                     .accessibilityIdentifier("otzaria-hanlin-book-access")
                 }
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
+                if let recovery = session.setupRecovery {
+                    OtzariaHanlinSetupRecoveryView(choices: recovery.choices(hasOpenBook: session.currentWorkReadOffer != nil),
+                        choose: session.recoverSetup)
+                }
                 if session.structuredAnswerRequiresReopen {
                     Text(String(localized: "Close and reopen this conversation to continue sending messages."))
                         .font(.footnote).hanlinSecondaryForeground()
@@ -211,6 +213,9 @@ struct OtzariaHanlinChatView: View {
                     }
                 }
             }
+            // The sheet inherits the reader's font from hanlinHostSurfaceStyle below.
+            // This is a settings form, so it uses the system font like the app's Settings.
+            .environment(\.font, nil)
         }
         .sheet(isPresented: $showsCapabilities, onDismiss: { editingCapabilityID = nil }) {
             capabilitySelection
@@ -547,12 +552,50 @@ struct OtzariaHanlinChatView: View {
     }
 }
 
+private struct OtzariaHanlinSetupRecoveryView: View {
+    let choices: [OtzariaHanlinSetupRecovery.Choice]
+    let choose: (OtzariaHanlinSetupRecovery.Choice) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(String(localized: "The chat could not be connected with access to the open book."))
+                .font(.subheadline)
+            if choices.contains(.retryWithBook) {
+                Button(String(localized: "Retry")) { choose(.retryWithBook) }
+                    .accessibilityIdentifier("otzaria-hanlin-setup-retry")
+            }
+            Button(String(localized: "Continue without book access")) { choose(.continueWithoutBook) }
+                .accessibilityIdentifier("otzaria-hanlin-setup-without-book")
+        }
+        .buttonStyle(.bordered)
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("otzaria-hanlin-setup-failed")
+    }
+}
+
+/// An address or a key reads left to right in every language. While the field is
+/// empty it shows only its placeholder, which belongs on the interface's side.
+struct OtzariaHanlinLatinField: ViewModifier {
+    let text: String
+    @Environment(\.layoutDirection) private var interface
+
+    static func direction(of text: String, interface: LayoutDirection) -> LayoutDirection {
+        text.isEmpty ? interface : .leftToRight
+    }
+
+    func body(content: Content) -> some View {
+        content.environment(\.layoutDirection, Self.direction(of: text, interface: interface))
+    }
+}
+
 private struct OtzariaHanlinConnectionView: View {
     @Bindable var session: OtzariaHanlinChatSession
     @State private var endpoint = "https://api.openai.com/v1"
     @State private var model = ""
     @State private var credential = ""
-    @State private var allowCurrentWorkRead = false
+    // On unless the user turned it off; see OtzariaHanlinBookAccess.
+    @AppStorage(OtzariaHanlinBookAccess.key) private var readsOpenBook = OtzariaHanlinBookAccess.defaultValue
     @State private var allowBackgroundUse = false
     @State private var hasBackgroundConnection = false
     @State private var backgroundConnectionError: String?
@@ -562,6 +605,12 @@ private struct OtzariaHanlinConnectionView: View {
     @State private var catalogModel: HanlinApplicationModel?
     @State private var catalogModelID: UUID?
     @State private var catalogSurface: CatalogSurface?
+
+    private var allowCurrentWorkRead: Bool {
+        OtzariaHanlinBookAccess.shouldRequest(isOn: readsOpenBook,
+            hasOpenBook: session.currentWorkReadOffer != nil,
+            supportsTools: !usesSavedModel || catalogModel?.supportsTools == true)
+    }
 
     private enum CatalogSurface: String, Identifiable {
         case picker, models, providers
@@ -631,13 +680,12 @@ private struct OtzariaHanlinConnectionView: View {
                         .disabled(session.isConnecting || session.currentWorkReadScope != nil)
                         .accessibilityIdentifier("otzaria-hanlin-use-shared-account")
                     if usesSharedAccount {
-                        OtzariaHanlinSharedAccountFields(connection: sharedConnection) {
-                            allowCurrentWorkRead = false
-                        }
+                        OtzariaHanlinSharedAccountFields(connection: sharedConnection) {}
                         .disabled(session.isConnecting || session.currentWorkReadScope != nil)
                     } else {
                         TextField(String(localized: "Service address"), text: $endpoint)
                             .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .modifier(OtzariaHanlinLatinField(text: endpoint))
                             .accessibilityIdentifier("otzaria-hanlin-service-address")
                     }
                     TextField(String(localized: "Model"), text: $model)
@@ -646,6 +694,7 @@ private struct OtzariaHanlinConnectionView: View {
                     if !usesSharedAccount {
                         SecureField(String(localized: "API key"), text: $credential)
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .modifier(OtzariaHanlinLatinField(text: credential))
                             .accessibilityIdentifier("otzaria-hanlin-api-key")
                     }
                     Button(String(localized: "Connect")) {
@@ -707,25 +756,28 @@ private struct OtzariaHanlinConnectionView: View {
                 Section {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
-                    Text(String(localized: "Library: \(MaayanotName.otzaria.english)")).hanlinSecondaryForeground()
-                    Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
-                        .disabled(session.isConnecting || (!allowCurrentWorkRead && usesSavedModel && catalogModel?.supportsTools != true))
+                    Text(ActionAppIdentityBridge.appBackend(scope.workRef.backend).maayanotName.text).hanlinSecondaryForeground()
+                    Toggle(String(localized: "Let the assistant read and search the open book"), isOn: $readsOpenBook)
+                        .disabled(session.isConnecting)
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
-                    Text(String(localized: "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
-                        .font(.footnote)
-                    Text(String(localized: "Connecting with book access reopens this saved conversation. Your messages and draft stay saved."))
-                        .font(.footnote)
                 } header: {
                     Text(String(localized: "Book access"))
                         .accessibilityIdentifier("otzaria-hanlin-current-book-consent").hanlinHostSecondaryText()
                 }
             } else if session.currentWorkReadScope == nil {
                 Section(header: Text(String(localized: "Book access")).hanlinHostSecondaryText()) {
-                    Text(String(localized: "Book access is unavailable for the current source."))
+                    // No switch here: it would be on and do nothing.
+                    if let title = session.openBookTitle {
+                        Text(title).font(.headline)
+                        Text(String(localized: "The assistant can’t read this book."))
+                            .accessibilityIdentifier("otzaria-hanlin-book-unreadable")
+                    } else {
+                        Text(String(localized: "No book is open."))
+                    }
                 }
             }
             Section {
-                Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."))
+                Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Book selections are not shared."))
                 if usesSavedModel {
                     Text(String(localized: "Conversations are saved for this study profile, group and library."))
                 } else if usesSharedAccount {
@@ -739,19 +791,13 @@ private struct OtzariaHanlinConnectionView: View {
         }
         .accessibilityIdentifier("otzaria-hanlin-connection-form")
         .onChange(of: usesSavedModel) { _, _ in
-            allowCurrentWorkRead = false
             allowBackgroundUse = false
         }
-        .onChange(of: catalogModelID) { _, _ in allowCurrentWorkRead = false }
         .onChange(of: usesSharedAccount) { _, isShared in
-            allowCurrentWorkRead = false
             allowBackgroundUse = false
             credential = ""
             if isShared { sharedConnection.refresh() }
             else { sharedConnection.selectProvider(nil) }
-        }
-        .onChange(of: model) { _, _ in
-            if usesSharedAccount { allowCurrentWorkRead = false }
         }
         .sheet(item: $catalogSurface) { surface in
             if let context = session.modelCatalog {

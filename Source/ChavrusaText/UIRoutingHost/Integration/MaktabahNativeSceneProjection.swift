@@ -288,12 +288,11 @@ struct MaktabahNativeSceneProjection {
     func hanlinCurrentWorkReadSource() throws -> HanlinCurrentWorkReadSource? {
         try Task.checkCancellation()
         guard !settingsPresented, selectedTab.canonical == .viewer, manager.currentMode == .viewer,
-              BackendCoordinator.shared.activeBackendID == .otzaria,
               let activeID = manager.activeTabId else { return nil }
         let tabs = manager.openTabs.filter { $0.id == activeID }
         guard tabs.count == 1, let tab = tabs.first,
               MaktabahApp.isIpad || manager.selectedBook === tab.book,
-              let book = tab.book.backendLocator, book.backend == .otzaria,
+              let book = tab.book.backendLocator, book.backend == BackendCoordinator.shared.activeBackendID,
               tab.viewModel.currentBook?.id == tab.book.id,
               tab.viewModel.currentBook?.backendLocator == book,
               case .loaded = tab.viewModel.state,
@@ -317,12 +316,17 @@ struct MaktabahNativeSceneProjection {
             return source.count == 1 && rendered.count == 1
                 && rendered[0].segment == source[0] && rendered[0].visualRange.length > 0
         }
-        if requested.sectionLocator != section.locator {
+        if book.backend != .otzaria {
+            // Sefaria may answer a request for one passage with the page that
+            // holds it, as in readerWitnessDestination below.
+            guard requested.sectionLocator == section.locator
+                    || render.renderedSegment(for: requested.focusLocator ?? requested.sectionLocator) != nil else { return nil }
+        } else if requested.sectionLocator != section.locator {
             guard case .legacyLine(let requestedLine) = requested.sectionLocator.position, requestedLine >= 0,
                   case .legacyLine(let loadedLine) = section.locator.position, loadedLine >= 0,
                   containsRenderedSource(requested.sectionLocator) else { return nil }
         }
-        if let focus = requested.focusLocator {
+        if book.backend == .otzaria, let focus = requested.focusLocator {
             guard focus.backend == book.backend, focus.workKey == book.workKey,
                   containsRenderedSource(focus) else { return nil }
         }
@@ -342,7 +346,7 @@ struct MaktabahNativeSceneProjection {
            tab.viewModel.backendRenderModel?.renderedSegment(for: requested.focusLocator ?? requested.sectionLocator) != nil {
             return .init(sectionLocator: loadedSection, focusLocator: requested.focusLocator)
         }
-        guard includingContainingSection else { return nil }
+        guard includingContainingSection, loadedSection.backend == .otzaria else { return nil }
         // Otzaria may have restored a line inside the currently rendered
         // paragraph. Reuse the verified request token and segment mapping.
         return try hanlinCurrentWorkReadSource()?.loaded

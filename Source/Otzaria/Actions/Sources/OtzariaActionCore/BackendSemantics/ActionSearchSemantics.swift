@@ -33,7 +33,8 @@ public enum ActionSearchSemantics {
         case .sefariaEmbedded:
             if query.searchMode != .phrase || query.matchMode != .exact { return "search_mode_not_supported" }
             if query.sortOrder != .relevance { return "search_sort_not_supported" }
-            if !query.scopeWorkRefs.isEmpty { return "search_scope_not_supported" }
+            // The engine searches one chosen book by itself ("scopeWorkKeys").
+            if query.scopeWorkRefs.count > 1 { return "search_scope_not_supported" }
         }
         return nil
     }
