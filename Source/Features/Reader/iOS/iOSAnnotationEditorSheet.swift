@@ -84,13 +84,7 @@ struct iOSAnnotationEditorSheet: View {
     /// A stored hex and a system colour can differ in the last digit; the original's
     /// recent-colour list treats them as one colour too.
     private static func isSameColor(_ lhs: UIColor, _ rhs: UIColor) -> Bool {
-        // Saved colours are the light-mode values of the system colours.
-        let light = UITraitCollection(userInterfaceStyle: .light)
-        let lhs = lhs.resolvedColor(with: light), rhs = rhs.resolvedColor(with: light)
-        var a: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0), b = a
-        guard lhs.getRed(&a.0, green: &a.1, blue: &a.2, alpha: &a.3),
-              rhs.getRed(&b.0, green: &b.1, blue: &b.2, alpha: &b.3) else { return false }
-        return abs(a.0 - b.0) < 0.02 && abs(a.1 - b.1) < 0.02 && abs(a.2 - b.2) < 0.02
+        AnnotationColorName.isSameColor(lhs, rhs)
     }
 
     var body: some View {
@@ -696,7 +690,7 @@ enum AnnotationColorName {
         ]
         let light = UITraitCollection(userInterfaceStyle: .light)
         let target = color.resolvedColor(with: light)
-        for (candidate, name) in named where isClose(candidate.resolvedColor(with: light), target) {
+        for (candidate, name) in named where isSameColor(candidate, color) {
             return String(localized: name)
         }
         // A colour from outside the palette (an older note's #FFFF00, say) takes the
@@ -715,6 +709,17 @@ enum AnnotationColorName {
     private static func distance(_ lhs: UIColor, _ rhs: UIColor) -> CGFloat {
         guard let a = components(lhs), let b = components(rhs) else { return .greatestFiniteMagnitude }
         return (a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1) + (a.2 - b.2) * (a.2 - b.2)
+    }
+
+    /// A colour is saved as the value it had when it was chosen: in dark mode that is
+    /// the dark value (#FFD60A for the palette's yellow, #FFCC00 in light mode), so
+    /// a saved colour matches a palette colour in either appearance. Comparing the
+    /// light values alone showed every note made in dark mode as an extra circle.
+    static func isSameColor(_ palette: UIColor, _ saved: UIColor) -> Bool {
+        [UIUserInterfaceStyle.light, .dark].contains { style in
+            let trait = UITraitCollection(userInterfaceStyle: style)
+            return isClose(palette.resolvedColor(with: trait), saved.resolvedColor(with: trait))
+        }
     }
 
     private static func isClose(_ lhs: UIColor, _ rhs: UIColor) -> Bool {
