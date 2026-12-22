@@ -1087,7 +1087,11 @@ extension LibraryCatalogStore {
         return titles
     }
 
+    /// The online and the embedded Sefaria library name works by the same Sefaria
+    /// titles ("Exodus"), so they share one key: a note saved with the online
+    /// library is named by the embedded catalogue, and the other way round.
     static func currentTitleKey(workKey: String, backend: BackendID) -> String {
-        "\(backend.rawValue)|\(workKey)"
+        let library = backend == .otzaria ? BackendID.otzaria : .sefaria
+        return "\(library.rawValue)|\(workKey)"
     }
 }

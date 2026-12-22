@@ -699,13 +699,26 @@ enum AnnotationColorName {
         for (candidate, name) in named where isClose(candidate.resolvedColor(with: light), target) {
             return String(localized: name)
         }
-        return color.accessibilityName
+        // A colour from outside the palette (an older note's #FFFF00, say) takes the
+        // nearest plain name; the system's own name read "very bright vivid yellow".
+        let nearest = named.min { distance($0.0.resolvedColor(with: light), target)
+            < distance($1.0.resolvedColor(with: light), target) }
+        return nearest.map { String(localized: $0.1) } ?? color.accessibilityName
+    }
+
+    private static func components(_ color: UIColor) -> (CGFloat, CGFloat, CGFloat)? {
+        var c: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        guard color.getRed(&c.0, green: &c.1, blue: &c.2, alpha: &c.3) else { return nil }
+        return (c.0, c.1, c.2)
+    }
+
+    private static func distance(_ lhs: UIColor, _ rhs: UIColor) -> CGFloat {
+        guard let a = components(lhs), let b = components(rhs) else { return .greatestFiniteMagnitude }
+        return (a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1) + (a.2 - b.2) * (a.2 - b.2)
     }
 
     private static func isClose(_ lhs: UIColor, _ rhs: UIColor) -> Bool {
-        var a: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0), b = a
-        guard lhs.getRed(&a.0, green: &a.1, blue: &a.2, alpha: &a.3),
-              rhs.getRed(&b.0, green: &b.1, blue: &b.2, alpha: &b.3) else { return false }
+        guard let a = components(lhs), let b = components(rhs) else { return false }
         return abs(a.0 - b.0) < 0.02 && abs(a.1 - b.1) < 0.02 && abs(a.2 - b.2) < 0.02
     }
 }
