@@ -37,6 +37,64 @@ def target_phase(p, name, role):
         raise ValueError("Native target phase not found: " + name + "." + role)
     return target_id, phases[role]
 
+def resolved_file_paths(p):
+    """Map each PBXFileReference to its path from the project root, through its groups.
+
+    The project holds references made by Xcode and other tools (group-relative paths)
+    next to this generator's own (SOURCE_ROOT paths); membership is judged by the file,
+    not by who created the reference."""
+    objects = {}
+    # Objects are written either over several lines or on one line by Xcode.
+    multi = re.finditer(r"(?ms)^\t\t([A-F0-9]{24})(?: /\* [^\n]* \*/)? = \{\n(.*?)^\t\t\};", p.text)
+    single = re.finditer(r"(?m)^\t\t([A-F0-9]{24})(?: /\* [^\n]* \*/)? = \{(isa = [^\n]*)\};$", p.text)
+    for match in list(multi) + list(single):
+        identifier, body = match.group(1), match.group(2)
+        isa = re.search(r"\bisa = (\w+);", body)
+        if not isa:
+            continue
+        def field(key):
+            value = re.search(r"(?:^|[\s{])" + key + r' = ("(?:[^"\\]|\\.)*"|[^;]+);', body)
+            if not value:
+                return None
+            return json.loads(value.group(1)) if value.group(1).startswith('"') else value.group(1)
+        children = re.search(r"(?s)\bchildren = \((.*?)\);", body)
+        objects[identifier] = (isa.group(1), field("path"), field("sourceTree"),
+                               re.findall(r"([A-F0-9]{24})", children.group(1)) if children else [])
+    parent = {}
+    for identifier, (isa, _, _, children) in objects.items():
+        if isa in ("PBXGroup", "PBXVariantGroup"):
+            for child in children:
+                parent[child] = identifier
+    def full(identifier, depth=0):
+        isa, path, tree, _ = objects[identifier]
+        if depth > 64:
+            raise ValueError("Group cycle at " + identifier)
+        if tree == "SOURCE_ROOT":
+            return path or ""
+        if tree in ("<group>", None):
+            base = full(parent[identifier], depth + 1) if identifier in parent else ""
+            return (base + "/" + path).strip("/") if path else base
+        return None  # BUILT_PRODUCTS_DIR, SDKROOT, <absolute>: not a source-tree file
+    paths = {}
+    for identifier, (isa, _, _, _) in objects.items():
+        if isa == "PBXFileReference":
+            resolved = full(identifier)
+            if resolved is not None:
+                paths[identifier] = Path(resolved).as_posix()
+    return paths
+
+def build_file_refs(p):
+    """Map every PBXBuildFile to its fileRef, read in one pass over the project."""
+    pairs = re.findall(r"(?m)^\t\t([A-F0-9]{24}) /\* [^\n]* \*/ = \{isa = PBXBuildFile; fileRef = ([A-F0-9]{24})", p.text)
+    pairs += re.findall(r"(?ms)^\t\t([A-F0-9]{24})(?: /\* [^\n]* \*/)? = \{\n\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = ([A-F0-9]{24})", p.text)
+    return dict(pairs)
+
+def phase_file_refs(p, phase, builds=None):
+    """fileRef of every build file listed in one build phase."""
+    builds = build_file_refs(p) if builds is None else builds
+    files = re.search(r"(?ms)^\t\t\tfiles = \((.*?)\);", p.block(phase).group())
+    return [builds[b] for b in re.findall(r"([A-F0-9]{24})", files.group(1) if files else "") if b in builds]
+
 def member(p, root, name, relative, role):
     target_id, phase = target_phase(p, name, role)
     path = Path(relative)
@@ -53,14 +111,31 @@ def member(p, root, name, relative, role):
              ".plist":"text.plist.xml", ".xcprivacy":"text.xml"}
     if path.suffix.lower() not in types:
         raise ValueError("Unsupported member: " + relative)
+    # A file the phase already builds, under any reference, is already a member:
+    # adding this generator's own build file too would build it twice.
+    # Parsed once per run; references created below are added to the map as they are made.
+    if "_resolved_paths" not in p.__dict__:
+        p._resolved_paths = resolved_file_paths(p)
+    paths = p._resolved_paths
+    same_file = sorted(i for i, resolved in paths.items() if resolved == path.as_posix())
+    if "_build_refs" not in p.__dict__:
+        p._build_refs = build_file_refs(p)
+    if set(same_file) & set(phase_file_refs(p, phase, p._build_refs)):
+        return
     ref = p.identifier("file:" + path.as_posix())
     build = p.identifier("build:" + target_id + ":" + path.as_posix())
-    put(p,"PBXFileReference",ref,path.name,["isa = PBXFileReference;",
-        "lastKnownFileType = " + types[path.suffix.lower()] + ";",
-        "path = " + q(path.as_posix()) + ";","sourceTree = SOURCE_ROOT;"])
+    if same_file and ref not in same_file:
+        # Reuse the project's existing reference instead of a second one for the same file.
+        ref = same_file[0]
+    else:
+        put(p,"PBXFileReference",ref,path.name,["isa = PBXFileReference;",
+            "lastKnownFileType = " + types[path.suffix.lower()] + ";",
+            "path = " + q(path.as_posix()) + ";","sourceTree = SOURCE_ROOT;"])
+        p.append(p.identifier("group"),"children",ref + " /* " + path.name + " */,")
+        paths[ref] = path.as_posix()
     put(p,"PBXBuildFile",build,path.name + " in " + role,
         ["isa = PBXBuildFile;","fileRef = " + ref + " /* " + path.name + " */;"])
-    p.append(p.identifier("group"),"children",ref + " /* " + path.name + " */,")
+    p._build_refs[build] = ref
     p.append(phase,"files",build + " /* " + path.name + " in " + role + " */,")
 
 def retire_resource(p, name, relative):
