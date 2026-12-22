@@ -3,6 +3,8 @@ import Foundation
 import Darwin
 #endif
 
+/// Unlike the reader trace, this log is also written in release builds, so it
+/// stays in Caches, is capped, and keeps file names without their folders.
 enum OtzariaIndexFileLogger {
     private static let file = OtzariaLogFile(name: "otzaria-index.log", maximumBytes: 2 * 1024 * 1024)
 
