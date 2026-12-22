@@ -196,6 +196,22 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `ListRowOrderGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the arrow's side in right-to-left and left-to-right
   layout).
 
+### A mark belongs to the text version it was made on
+- **What:** Before a stored mark is drawn, the words it was made on (`context`) are compared with the text at
+  its offsets, vowels and directional marks aside. On a match it is drawn there; if the words are elsewhere in
+  the same text it moves there; otherwise nothing is drawn. A note whose words are only spaces (a whole-chapter
+  note) draws nothing; a mark without stored words keeps its offsets. Stored notes do not change.
+- **Why:** Owner/coordinator request after the third integrated app: a translation shares the content id, so a
+  Hebrew mark was drawn on the same character offsets of the English text, on the wrong words (and the other
+  way round).
+- **If undone:** the user's own marks appear on unrelated words in another language's text.
+- **Not done yet:** a quiet sign on the verse when the mark's own version is not shown (the request's example).
+  It needs a render flag the reader does not have; for now such a mark is simply not drawn.
+- **Where:** `CrossBackendAnnotationResolver.placed(_:in:)`, used by `annotations(forBookID:...)` for the marks
+  stored with the content id.
+- **Commit:** see `git log -- Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift` (2026-12-22).
+- **Test:** `AnnotationTextVersionTests` in `MaktabahTests/AnnotationTreeDiffTests.swift`.
+
 ### English translations read left to right
 - **What:** Text direction follows the first letter that has one, per paragraph. Hebrew and Arabic read right to
   left; Latin text reads left to right.

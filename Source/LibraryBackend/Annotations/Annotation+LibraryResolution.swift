@@ -64,8 +64,12 @@ enum CrossBackendAnnotationResolver {
         repository: AnnotationRepository = .shared,
         manager: AnnotationManager? = nil
     ) -> [Annotation] {
-        let exact = (try? repository.getAnnotations(bkId: bookID, contentId: contentID)) ?? []
-        guard let locator, !text.isEmpty else { return exact }
+        let stored = (try? repository.getAnnotations(bkId: bookID, contentId: contentID)) ?? []
+        guard !text.isEmpty else { return stored }
+        // The same content id can show another version of the text (a translation):
+        // each mark is checked against the words it was made on.
+        let exact = stored.compactMap { placed($0, in: text) }
+        guard let locator else { return exact }
 
         var byID = Dictionary(uniqueKeysWithValues: exact.compactMap { annotation in
             annotation.id.map { ($0, annotation) }
@@ -91,6 +95,35 @@ enum CrossBackendAnnotationResolver {
             if $0.range.location == $1.range.location { return ($0.id ?? 0) < ($1.id ?? 0) }
             return $0.range.location < $1.range.location
         }
+    }
+
+    /// Where a stored mark goes in `text`, or nil when `text` is another version.
+    ///
+    /// A mark belongs to the text it was made on. Its offsets are kept with the
+    /// content id, which a translation shares, so a Hebrew mark was drawn on the
+    /// same offsets of the English text (and the other way round). The words it was
+    /// made on (`context`) decide: at its offsets (vowels and directional marks
+    /// aside) it is drawn there; found elsewhere in the same text it moves there;
+    /// not found, nothing is drawn. Stored notes do not change. A mark without
+    /// stored words keeps its offsets; one whose words are only spaces (a note on a
+    /// whole chapter) has nothing to mark.
+    static func placed(_ annotation: Annotation, in text: String) -> Annotation? {
+        guard !annotation.context.isEmpty else { return annotation }
+        let words = normalized(annotation.context).text
+        guard !words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let source = text as NSString
+        let range = annotation.rangeDiacritics
+        if range.location != NSNotFound, range.length > 0, NSMaxRange(range) <= source.length,
+           normalized(source.substring(with: range)).text == words {
+            return annotation
+        }
+        let exactMatch = source.range(of: annotation.context)
+        let match = exactMatch.location == NSNotFound ? normalizedRange(of: annotation.context, in: text) : exactMatch
+        guard match.location != NSNotFound, match.length > 0 else { return nil }
+        var moved = annotation
+        moved.range = match
+        moved.rangeDiacritics = match
+        return moved
     }
 
     static func normalizedRange(of needle: String, in text: String) -> NSRange {
