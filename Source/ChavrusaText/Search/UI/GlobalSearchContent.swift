@@ -41,9 +41,17 @@ struct GlobalSearchContent<Results: View>: View {
                 VStack(spacing: 0) {
                     GlobalSearchResultsHeader(session: session)
                     if !session.resultKitabFilter.isEmpty && session.filteredResults.isEmpty {
-                        ContentUnavailableView(text("No matches in the loaded results", "אין התאמות בתוצאות שנטענו"), systemImage: "line.3.horizontal.decrease",
-                                               description: Text(text("Try another book name, clear the filter or load more results.", "נסו שם ספר אחר, נקו את הסינון או טענו תוצאות נוספות.")))
-                            .accessibilityIdentifier("global-search-filter-empty")
+                        ContentUnavailableView {
+                            Label(text("No loaded result is from a book by that name", "אין בתוצאות שנטענו ספר בשם הזה"),
+                                  systemImage: "line.3.horizontal.decrease")
+                        } description: {
+                            Text(text("The search itself found results; only the book filter hides them. Try another name or load more results.",
+                                      "החיפוש עצמו מצא תוצאות; רק הסינון לפי ספר מסתיר אותן. נסו שם אחר או טענו תוצאות נוספות."))
+                        } actions: {
+                            Button(text("Clear Filter", "ניקוי הסינון")) { session.resultKitabFilter = "" }
+                                .accessibilityIdentifier("global-search-filter-clear")
+                        }
+                        .accessibilityIdentifier("global-search-filter-empty")
                     }
                     // The original list always remains mounted, including its Load More row at zero matches.
                     results()

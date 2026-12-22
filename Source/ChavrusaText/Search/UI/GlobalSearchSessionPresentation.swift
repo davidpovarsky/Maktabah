@@ -70,9 +70,14 @@ extension UnifiedSearchSessionController {
     }
 
     var filteredResults: [SearchResultItem] {
-        let filter = resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).normalizeArabic(false)
+        let filter = Self.bookFilterText(resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !filter.isEmpty else { return results }
-        return results.filter { $0.bookTitle.normalizeArabic(false).range(of: filter, options: .caseInsensitive) != nil }
+        return results.filter { Self.bookFilterText($0.bookTitle).range(of: filter, options: .caseInsensitive) != nil }
+    }
+
+    /// Book names compare without quote marks: "רש״י" and "רשי" are the same name.
+    private static func bookFilterText(_ value: String) -> String {
+        value.normalizeArabic(false).filter { !"\"'\u{05F4}\u{05F3}\u{201C}\u{201D}`".contains($0) }
     }
 
     var loadedResultsSummary: String {

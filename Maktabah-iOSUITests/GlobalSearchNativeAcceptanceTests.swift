@@ -161,7 +161,6 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
 
     @MainActor
     private func applyNoMatchFilter() throws -> String {
-        try require("global-search-result-filter-toggle").tap()
         let filter = try require("global-search-result-filter")
         let token = "qa-no-book-" + UUID().uuidString
         filter.tap()
@@ -180,7 +179,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
 
     @MainActor
     private func unfilteredLoadedCount() throws -> Int {
-        XCTAssertFalse(element("global-search-result-filter").exists,
+        XCTAssertTrue(resultFilterIsEmpty(element("global-search-result-filter")),
                        "Read the loaded count after leaving the local projection")
         let label = try require("global-search-count").label
         let first = try XCTUnwrap(label.split(separator: " ").first)
@@ -370,10 +369,10 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(element("global-search-books").label, books)
         XCTAssertFalse(element("global-search-dirty").exists)
         XCTAssertFalse(element("global-search-loading").exists)
-        try require("global-search-result-filter-done").tap()
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
         XCTAssertTrue(app.buttons[originalID].waitForExistence(timeout: 20))
         XCTAssertFalse(element("global-search-filter-empty").exists)
-        XCTAssertFalse(element("global-search-result-filter").exists)
+        XCTAssertTrue(resultFilterIsEmpty(element("global-search-result-filter")))
     }
 
     @MainActor
@@ -406,7 +405,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(more.waitForExistence(timeout: 30))
         more.tap()
         try require("global-search-page-error", timeout: 90)
-        try require("global-search-result-filter-done").tap()
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
         XCTAssertTrue(app.buttons[originalID].waitForExistence(timeout: 15))
         let failedCount = try unfilteredLoadedCount()
         try require("global-search-page-retry").tap()
@@ -610,7 +609,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         let canonical = try requireCanonicalZayitRow(row, metadata: metadata)
         XCTAssertEqual(try queryField().value as? String, "בראשית")
         XCTAssertEqual(element("global-search-mode").value as? String, "זית")
-        XCTAssertFalse(element("global-search-sort").exists)
+        XCTAssertFalse(element("global-search-header-sort").exists)
         let evidence = XCTAttachment(string: "Actual observed stable ID: \(row.identifier)\nIndependent SQL [lineID,bookID,lineIndex]: \(canonical)\nOracle SHA256: \(zayitMetadataSHA256)")
         evidence.name = "zayit-observed-row-independent-canonical-identity"
         evidence.lifetime = .keepAlways
@@ -731,7 +730,6 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         }
         let loadedBefore = try unfilteredLoadedCount()
         let booksBefore = try require("global-search-books").label
-        try require("global-search-result-filter-toggle").tap()
         let filter = try require("global-search-result-filter")
         filter.tap()
         filter.typeText("ברכות\n")
@@ -752,7 +750,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertFalse(element("global-search-dirty").exists)
         XCTAssertFalse(element("global-search-loading").exists)
         // Never assert the retained full-index first50 count11 against this List.
-        try require("global-search-result-filter-done").tap()
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
         for _ in 0..<8 {
             if app.buttons[originalID].exists { break }
             try require("global-search-results").swipeDown()
@@ -978,7 +976,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(try queryField().value as? String, "אמר")
         XCTAssertFalse(element("global-search-page-error").exists)
         XCTAssertFalse(element("global-search-dirty").exists)
-        try require("global-search-result-filter-done").tap()
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
         XCTAssertEqual(try unfilteredLoadedCount(), items.count)
         XCTAssertTrue(ids.contains(String(originalID.dropFirst("search-result-preview-toggle-".count))))
 
@@ -1948,7 +1946,6 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
         XCTAssertEqual(try loadedCount(filtered: false), pageSize,
                        "The first visible count must represent the actual first page")
         capture("published-v40-" + engine + "-page-" + String(pageSize))
-        try required("global-search-result-filter-toggle").tap()
         let filter = try required("global-search-result-filter")
         let token = "no-production-book-" + UUID().uuidString
         filter.tap()
@@ -2071,7 +2068,7 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
         XCTAssertEqual(field.value as? String, "בראשית")
         XCTAssertFalse(control("global-search-dirty").exists)
         XCTAssertFalse(control("global-search-page-error").exists)
-        try required("global-search-result-filter-done").tap()
+        try required("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
         XCTAssertEqual(try loadedCount(filtered: false), pages * pageSize)
         try verifyUnchanged(value, hashDatabase: false)
     }
@@ -2204,13 +2201,12 @@ struct OriginalSearchContextUI {
     }
 
     func suppressAutomaticPaging() throws {
-        try require("global-search-result-filter-toggle").tap()
         let filter = try require("global-search-result-filter")
         filter.tap(); filter.typeText("source-acceptance-no-book-" + UUID().uuidString + "\n")
         try require("global-search-filter-empty")
     }
 
-    func closeResultFilter() throws { try require("global-search-result-filter-done").tap() }
+    func closeResultFilter() throws { try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button }
 
     func expand(_ id: String) throws {
         let toggle = try reach("search-result-preview-toggle-" + id)
@@ -2464,7 +2460,7 @@ final class SefariaFullSearchContextAcceptanceTests: MaktabahUITestBase {
         if let clear = query.buttons.allElementsBoundByIndex.first(where: \.isHittable) { clear.tap() }
         query.typeText(source.query + "\n")
         try ui.require("global-search-count", timeout: 120)
-        try ui.require("global-search-sort").tap()
+        try ui.require("global-search-header-sort").tap()
         try ui.require("global-search-sort-canonical").tap()
         try ui.require("global-search-rerun").tap()
         try ui.wait("The original canonical first page must contain exactly 100 results", timeout: 120) {
@@ -3832,4 +3828,11 @@ private extension OriginalSearchContextUI {
         try requireSearchDataFixture(popover.waitForExistence(timeout: 10), "Require the original native View Options popover")
         return popover
     }
+}
+
+/// The results' book filter is always shown; empty, it holds only its prompt.
+@MainActor
+func resultFilterIsEmpty(_ field: XCUIElement) -> Bool {
+    let value = field.value as? String ?? ""
+    return value.isEmpty || value == field.placeholderValue
 }
