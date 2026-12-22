@@ -483,7 +483,9 @@ private struct _ReaderTextContentView: View {
             annotationEvent: viewModel.annotationEvent,
             targetAnnotation: viewModel.targetAnnotation,
             selectedSegmentRange: viewModel.selectedSegmentRange,
-            isMultiLanguage: viewModel.usesNaturalReaderTextDirection,
+            // A translation shown as the main text (English, say) reads left to right.
+            isMultiLanguage: viewModel.usesNaturalReaderTextDirection
+                || !ArabicTextRenderer.startsRightToLeft(viewModel.contentText),
             isImported: viewModel.backendRenderModel == nil && book.isImported,
             enhancedUnderline: textViewState.enhancedUnderline,
             viewModel: viewModel,

@@ -283,10 +283,13 @@ class ArabicTextRenderer: @unchecked Sendable {
         var baseAttributes = state.defaultAttributes
 
         if !isMultiLanguage {
-            let rtlStyle = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
-            rtlStyle.alignment = .right
-            rtlStyle.baseWritingDirection = .rightToLeft
-            baseAttributes[.paragraphStyle] = rtlStyle
+            // One language: Hebrew and Arabic read right to left, a translation
+            // such as English left to right.
+            let isRightToLeft = Self.startsRightToLeft(content.displayText)
+            let style = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+            style.alignment = isRightToLeft ? .right : .left
+            style.baseWritingDirection = isRightToLeft ? .rightToLeft : .leftToRight
+            baseAttributes[.paragraphStyle] = style
         } else {
             baseAttributes.removeValue(forKey: .paragraphStyle)
         }
@@ -317,6 +320,19 @@ class ArabicTextRenderer: @unchecked Sendable {
         return attributedString
     }
 
+    /// Whether the first letter that has a direction of its own is Hebrew or Arabic.
+    static func startsRightToLeft(_ text: String) -> Bool {
+        for scalar in text.unicodeScalars {
+            switch scalar.value {
+            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF: return true
+            case 0x202A, 0x202D: return false
+            default:
+                if scalar.properties.isAlphabetic { return false }
+            }
+        }
+        return true
+    }
+
     private func applyMultiLanguageParagraphStyles(to attributedString: NSMutableAttributedString, displayText: String) {
         let ltrStyle = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
         ltrStyle.alignment = .left
@@ -331,7 +347,7 @@ class ArabicTextRenderer: @unchecked Sendable {
 
         nsString.enumerateSubstrings(in: fullRange, options: .byParagraphs) { substring, substringRange, _, _ in
             guard let substring else { return }
-            let style = (substring.hasPrefix("\u{202A}") || substring.hasPrefix("\u{202D}")) ? ltrStyle : rtlStyle
+            let style = Self.startsRightToLeft(substring) ? rtlStyle : ltrStyle
             attributedString.addAttribute(.paragraphStyle, value: style, range: substringRange)
         }
     }
