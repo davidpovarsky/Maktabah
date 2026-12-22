@@ -1,0 +1,93 @@
+import XCTest
+
+/// Guard for docs/FORK_DECISIONS.md, "Search cards open in rows". A found place
+/// opens by growing rows above and below its found line; the place line, the
+/// arrow and the found line must not move, and the places above must keep
+/// their position (the list does not scroll). Each state is attached as a
+/// screenshot, so a screen recording taken around this test shows the motion.
+///
+/// The query is CARDS_TEST_QUERY or GLOBAL_SEARCH_TEST_QUERY from the runner
+/// (TEST_RUNNER_ prefix with xcodebuild), else "ואהבת לרעך כמוך" on Sefaria.
+final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
+    private enum Missing: Error { case element(String) }
+    private var environment: [String: String] { ProcessInfo.processInfo.environment }
+
+    @MainActor
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    @MainActor
+    @discardableResult
+    private func require(_ id: String, timeout: TimeInterval = 30) throws -> XCUIElement {
+        let target = element(id)
+        guard target.waitForExistence(timeout: timeout) else {
+            XCTFail("Required UI element absent: \(id)")
+            throw Missing.element(id)
+        }
+        return target
+    }
+
+    @MainActor
+    private func attach(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    @MainActor
+    private func search() throws -> [String] {
+        let fixture = environment["CARDS_TEST_QUERY"] ?? environment["GLOBAL_SEARCH_TEST_QUERY"]
+        let backend = fixture != nil && environment["CARDS_TEST_QUERY"] == nil ? "otzaria" : "sefaria"
+        launchWithTier(.realUI, backend: backend,
+                       extraArgs: ["-activeLibraryBackend.v1", backend, "-lastSelectedTab", "0"],
+                       language: "he", locale: "he_IL")
+        let tab = findTabButton(hebrew: "חיפוש", english: "Search")
+        guard tab.waitForExistence(timeout: 120) else {
+            XCTFail("Normal bootstrap did not expose the Search tab")
+            throw Missing.element("Search tab")
+        }
+        tab.tap()
+        let field = try require("global-search-query", timeout: 60)
+        field.tap()
+        field.typeText((fixture ?? "ואהבת לרעך כמוך") + "\n")
+        let toggles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "search-result-preview-toggle-"))
+        guard toggles.firstMatch.waitForExistence(timeout: 180) else {
+            XCTFail("The query produced no result")
+            throw Missing.element("result")
+        }
+        sleep(3)
+        return (0..<min(3, toggles.count)).map {
+            String(toggles.element(boundBy: $0).identifier.dropFirst("search-result-preview-toggle-".count))
+        }
+    }
+
+    @MainActor
+    func testOpeningAndFoldingKeepsThePlaceLineFoundLineAndScrollPosition() throws {
+        let ids = try search()
+        attach("0-results")
+        let firstPlace = element("search-result-row-" + ids[0])
+        for (index, id) in ids.enumerated() {
+            let toggle = try require("search-result-preview-toggle-" + id)
+            let place = element("search-result-row-" + id)
+            let above = firstPlace.frame
+            let arrowBefore = toggle.frame, placeBefore = place.frame
+            toggle.tap()
+            try require("search-result-expanded-preview-" + id, timeout: 30)
+            sleep(2)
+            attach("\(index + 1)a-open")
+            XCTAssertEqual(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it opened")
+            XCTAssertEqual(place.frame, placeBefore, "The place line of place \(index) moved when it opened")
+            if index > 0 {
+                XCTAssertEqual(firstPlace.frame, above, "The list scrolled when place \(index) opened")
+            }
+            toggle.tap()
+            sleep(2)
+            attach("\(index + 1)b-folded")
+            XCTAssertFalse(element("search-result-expanded-preview-" + id).exists, "Place \(index) did not fold")
+            XCTAssertEqual(toggle.frame, arrowBefore, "The arrow of place \(index) moved when it folded")
+            XCTAssertEqual(place.frame, placeBefore, "The place line of place \(index) moved when it folded")
+        }
+    }
+}
