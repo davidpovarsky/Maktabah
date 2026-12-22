@@ -111,6 +111,35 @@ final class ReadingLogGuardTests: XCTestCase {
         XCTAssertTrue(exists(folder.appendingPathComponent("otzaria-reader.log")), "the cleanup ran a second time")
     }
 
+    /// Meant for the Release test build (testability on). A DEBUG app keeps the
+    /// trace on purpose, so there the test skips and says so.
+    func testReleaseBuildWritesNoReaderTrace() throws {
+        guard !OtzariaFileLogger.isEnabled else {
+            throw XCTSkip("Skipped: this app was compiled with DEBUG, which keeps the reader trace on purpose. "
+                          + "This check only means something in the Release test build.")
+        }
+        let manager = FileManager.default
+        let places = [FileManager.SearchPathDirectory.cachesDirectory, .documentDirectory].compactMap {
+            manager.urls(for: $0, in: .userDomainMask).first?
+                .appendingPathComponent("OtzariaLogs/otzaria-reader.log")
+        }
+        let before = places.map { try? Data(contentsOf: $0) }
+        let marker = "fork-guard-\(UUID().uuidString)"
+        var built = false
+        func message() -> String { built = true; return marker }
+
+        OtzariaFileLogger.shared.log(message())
+        Thread.sleep(forTimeInterval: 1) // a queued write would have landed by now
+
+        XCTAssertFalse(built, "a release build must not even build the trace message")
+        XCTAssertEqual(places.map { try? Data(contentsOf: $0) }, before, "a release build wrote to the reader trace")
+        for place in places {
+            if let data = try? Data(contentsOf: place) {
+                XCTAssertFalse(String(decoding: data, as: UTF8.self).contains(marker))
+            }
+        }
+    }
+
     func testLogsLiveInCachesAndStayUnderTheirLimit() throws {
         let file = OtzariaLogFile(name: "fork-guard-\(UUID().uuidString).log", maximumBytes: 1024)
         defer { file.clear() }

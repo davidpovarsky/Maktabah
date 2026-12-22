@@ -241,9 +241,11 @@ first compiled and run in the second integration build. Until then they are unpr
   - `MaayanotReaderZoom` is used only from `iPadLayout.readerDestination`.
   - The `searchResultZoomNamespace` environment entry.
 - **Commits:** 99f84ca2d6 (after a28a485088).
-- **Test:** no test. The decision is made by which layout sets the environment value, in upstream-owned
-  `iPhoneLayout`, `iPadLayout` and `iOSMainView`; a unit test would need that structure changed. A UI test on
-  an iPhone simulator (open a result, close the book, three times) would guard it.
+- **Test:** `iPhoneSearchZoomAcceptanceTests.testOpeningAndClosingAResultThreeTimesKeepsTheResults` (UI, iPhone
+  simulator; skips with a message on iPad). It opens a search result and closes the book three times, and the
+  app must still be running on the results. It uses the installed miniTest10 Otzaria fixture and the runner's
+  `GLOBAL_SEARCH_TEST_QUERY`, like the other search acceptance tests, so it needs no network. A unit test
+  would need the upstream-owned `iPhoneLayout`, `iPadLayout` and `iOSMainView` restructured.
 
 ### Exact-place lookup
 - **What:**
@@ -308,8 +310,11 @@ first compiled and run in the second integration build. Until then they are unpr
   - `OtzariaPerformanceTelemetry`, `OtzariaIndexFileLogger`, `SefariaJSRPCBridge`.
 - **Commits:** 86fb089f66 (the change is complete only with 405fbb2ad1).
 - **Test:** `ReadingLogGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: the cleanup removes only the two old logs, removes the
-  folder only when empty, and runs once; logs sit in Caches and stay under their limit. That release builds
-  write no reader trace was checked by hand in a release simulator build; a Debug unit test cannot see it.
+  folder only when empty, and runs once; logs sit in Caches and stay under their limit.
+  `testReleaseBuildWritesNoReaderTrace` calls the trace and checks that no message is built and no file or line
+  appears. It applies only when the app is compiled without DEBUG (`OtzariaFileLogger.isEnabled`, added for
+  this); in a DEBUG build it skips with a message. The integrated test build is Release with testability on.
+  The timing log goes through the same trace, so it is covered too.
 
 ### Book names resolved when shown; stored data not rewritten
 - **What:** A shown name comes from the loaded catalogue, by backend and work key, before the stored title.
@@ -350,7 +355,9 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Check:** `python3 Scripts/check-torah-inspector-kit-pins.py` (add `--fetch` when the submodules are not
   checked out). It exits 1 when a pin differs. It also notes, without failing, the SDKs' own stand-alone
   `Package.resolved` files and the unused `Scripts/CI/prepare-swift-packages.py`, which name older revisions.
-  No workflow runs it yet.
+  No workflow runs it. Proposal, left to the owner: a step `python3 Scripts/check-torah-inspector-kit-pins.py
+  --fetch` in the fork-owned `sqc-source-hygiene-guard.yml`. It needs the runner to have read access to the
+  HanlinSDK and NotebookEditorSDK repositories, which is the owner's decision.
 
 ### DEBUG_INFORMATION_FORMAT=dwarf in local builds
 - **What:** Local builds on the build Mac pass `DEBUG_INFORMATION_FORMAT=dwarf` on the xcodebuild command line.
