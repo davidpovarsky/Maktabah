@@ -120,6 +120,9 @@ final class BookAnnotationsViewModel {
         case (_, .canonicalRef(let reference)):
             guard LibraryPresentationPolicy.prefersHebrew(), let place = MaayanotReadingPlace.label(for: locator) else { return reference }
             let verses = reference.split(separator: ":").dropFirst().compactMap { Int($0) }.map(TalmudHebrewAddressFormatter.hebrewDafNumeral)
+            // A note on a whole chapter reads "פרק א׳", as on the notes screen;
+            // a bare "א׳" is the short form of the library cards.
+            if verses.isEmpty, !place.hasPrefix("דף ") { return "פרק \(place)" }
             return ([place] + verses).joined(separator: ", ")
         default:
             return nil
