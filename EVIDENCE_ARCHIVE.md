@@ -38,3 +38,17 @@ See [`CODE_ATLAS.md`](CODE_ATLAS.md) and `.github/code-atlas/current/` for the l
 | Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261215/Maktabah/otz__ariel-core-v2-1e6cdadf-20261213/MANIFEST.tsv` |
 
 Restore a file: `git checkout 50ee946977ac9e5ca8243eab1cb86d848236462e -- <path>` (history is unchanged), or extract the archive.
+
+## Offload before the merge to dev (2026-12-22)
+
+| | |
+|---|---|
+| Offload date | 2026-12-22 |
+| Branch | `codex/maayanot-dev-sync-20261222` |
+| Last commit that still contained the offloaded files | `513622cabf6f3b84a9b3356dde7baa3773de8b69` |
+| Files offloaded | 253 (6,327,047 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261222/Maktabah/codex__maayanot-dev-sync-20261222/evidence.tar.zst` |
+| Archive SHA256 | `2476a2a277a97c37042d8bb8edbb8f894e75869a2cc1758781c756ed4b67d746` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261222/Maktabah/codex__maayanot-dev-sync-20261222/MANIFEST.tsv` |
+
+Seven logs under `docs/hq-integration/20261205-original-engine-reuse/producers/` are kept: `Scripts/CI/*.inputs.json` and `Scripts/CI/reviewed_selected15_vendor.py` read them.
