@@ -227,7 +227,9 @@ final class CatalogueTitleGuardTests: XCTestCase {
         let index = LibraryCatalogStore.currentTitleIndex([hebrew, unnamed, legacy])
 
         XCTAssertEqual(index[LibraryCatalogStore.currentTitleKey(workKey: "Exodus", backend: .sefariaEmbedded)], "שמות")
-        XCTAssertNil(index[LibraryCatalogStore.currentTitleKey(workKey: "Exodus", backend: .sefaria)],
+        // Notes saved with the online Sefaria library use the same work keys.
+        XCTAssertEqual(index[LibraryCatalogStore.currentTitleKey(workKey: "Exodus", backend: .sefaria)], "שמות")
+        XCTAssertNil(index[LibraryCatalogStore.currentTitleKey(workKey: "Exodus", backend: .otzaria)],
                      "a name from one library must not name another library's work")
         XCTAssertNil(index[LibraryCatalogStore.currentTitleKey(workKey: "Genesis", backend: .sefariaEmbedded)])
         XCTAssertEqual(index.count, 1)

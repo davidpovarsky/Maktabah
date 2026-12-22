@@ -45,6 +45,14 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             self?.buildAnnotationTree()
         }
 
+        // Group titles come from the catalogue. A tree built before it loaded keeps
+        // the stored names ("Exodus" in Hebrew), so build it again once it is in memory.
+        NotificationCenter.default.publisher(for: .libraryCatalogDidLoad)
+            .sink { [weak self] _ in
+                self?.treeQueue.async { [weak self] in self?.scheduleBuildAnnotationTreeLocked() }
+            }
+            .store(in: &cancellables)
+
         if Thread.isMainThread {
             MainActor.assumeIsolated {
                 let sub = BookLifecycleBus.shared.subscribe(phase: .domainState) { [weak self] event in
