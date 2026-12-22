@@ -355,6 +355,34 @@ struct LibraryPassageMatch: Sendable {
         await nameLookup(text, backend)
     }
 
+    /// The library's resolver, replaceable in tests.
+    nonisolated(unsafe) static var resolverLookup: @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool) = { text, backend in
+        await resolve(text, backend: backend)
+    }
+    /// How long the library on the device has before Sefaria's name service is asked too.
+    nonisolated(unsafe) static var localGrace: Duration = .milliseconds(1500)
+
+    /// The places for the typed text in a Sefaria library. The online library races its resolver with the name
+    /// service. A library on the device answers first: the text goes out only if it has found nothing after
+    /// `localGrace`, or has ended without a place. That keeps typed text on the device when it can answer, and the
+    /// device's own reading ("Berakhot 2a") wins over the name service's ("Berakhot 2").
+    static func places(for text: String, backend: BackendID) async -> (locators: [TextLocator], failed: Bool) {
+        let resolver = resolverLookup, name = nameLookup
+        guard backend == .sefariaEmbedded else {
+            return await firstPlaces([{ await resolver(text, backend) }, { await name(text, backend) }], limit: lookupLimit)
+        }
+        let local = Task { await resolver(text, backend) }
+        defer { local.cancel() }
+        if let early = await withTimeLimit(localGrace, { await local.value }) {
+            if !early.locators.isEmpty { return early }
+            guard let online = await withTimeLimit(lookupLimit - localGrace, { await name(text, backend) }) else {
+                return ([], true)
+            }
+            return online.locators.isEmpty ? ([], early.failed || online.failed) : online
+        }
+        return await firstPlaces([{ await local.value }, { await name(text, backend) }], limit: lookupLimit - localGrace)
+    }
+
     /// Runs the lookups side by side. The first one that finds places answers at once; if none does, the answer
     /// comes when all have ended or the limit has passed, and "failed" says whether any could not check.
     static func firstPlaces(_ lookups: [@Sendable () async -> (locators: [TextLocator], failed: Bool)],
@@ -389,11 +417,7 @@ struct LibraryPassageMatch: Sendable {
         // after a clean install, or reported the backend unavailable while the catalogue was still settling.
         // Sefaria's own name lookup answers the same question in well under a second. Both run side by side,
         // and the first place found wins; if neither finds one within the limit, the answer is "could not check".
-        let found = await firstPlaces([
-            { await resolve(text, backend: backend) },
-            { await nameLookup(text, as: backend) },
-        ], limit: lookupLimit)
-        let (locators, failed) = found
+        let (locators, failed) = await places(for: text, backend: backend)
         guard BackendCoordinator.shared.activeBackendID == backend else {
             Logger.app.notice("Passage lookup dropped: the library changed during the lookup")
             return Outcome()

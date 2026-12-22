@@ -412,6 +412,15 @@ first compiled and run in the second integration build. Until then they are unpr
   first try answered "backend_unavailable" while the catalogue was settling. Sefaria's name service answers the
   same question in 0.2–0.4 s. `find` now runs both side by side (`firstPlaces`) and takes the first place found;
   within 8 s it answers "could not check" if neither found one. Test: `PlaceLookupRaceTests`.
+- **Library on the device first (build 7):** with the embedded Sefaria library the name service is asked only if
+  the local resolver has found nothing after 1.5 s or ended without a place. Typed text stays on the device when it
+  can answer, and the device's reading ("Berakhot 2a") wins over the name service's ("Berakhot 2"). The online
+  library keeps the race. Test: `PlaceLookupRaceTests` (no request after a quick local answer, one after the grace,
+  offline still answers).
+- **Catalogue projection kept (build 7):** the resolver's projection of the whole catalogue (about 25 s per lookup
+  on a clean iPhone) is kept for the active library, keyed by library, coordinator generation and catalogue load,
+  shared by simultaneous lookups and dropped on a reload or switch (`ActionCatalogProjectionCache`). Test:
+  `ActionCatalogProjectionCacheTests`.
 
 ### Online search server faults in plain words
 - **What:** A 5xx answer from Sefaria's search (after the client's one retry) is shown as "השרת לא הצליח לענות

@@ -36,4 +36,71 @@ final class PlaceLookupRaceTests: XCTestCase {
         ], limit: .milliseconds(300))
         XCTAssertTrue(silent.failed, "no answer within the limit is could not check")
     }
+
+    // MARK: The library on the device answers first
+
+    private func withLookups(resolver: @escaping @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool),
+                             name: @escaping @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool),
+                             grace: Duration = .milliseconds(300),
+                             _ body: () async -> Void) async {
+        let saved = (LibraryPassageMatch.resolverLookup, LibraryPassageMatch.nameLookup, LibraryPassageMatch.localGrace)
+        LibraryPassageMatch.resolverLookup = resolver
+        LibraryPassageMatch.nameLookup = name
+        LibraryPassageMatch.localGrace = grace
+        await body()
+        (LibraryPassageMatch.resolverLookup, LibraryPassageMatch.nameLookup, LibraryPassageMatch.localGrace) = saved
+    }
+
+    private var berakhot2a: TextLocator {
+        TextLocator(backend: .sefariaEmbedded, workKey: "Berakhot", position: .canonicalRef("Berakhot 2a"))
+    }
+
+    func testAQuickLocalAnswerSendsNothingOnline() async {
+        let calls = Calls(), place = berakhot2a
+        await withLookups(resolver: { _, _ in ([place], false) }, name: { _, _ in calls.add(); return ([], false) }) {
+            let found = await LibraryPassageMatch.places(for: "ברכות ב", backend: .sefariaEmbedded)
+            XCTAssertEqual(found.locators, [place])
+        }
+        XCTAssertEqual(calls.value, 0, "the typed text must not leave the device")
+    }
+
+    func testASlowLocalLookupAsksTheNameServiceAfterTheGrace() async {
+        let calls = Calls(), online = TextLocator(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus 20"))
+        await withLookups(resolver: { _, _ in try? await Task.sleep(for: .seconds(5)); return ([], false) },
+                          name: { _, _ in calls.add(); return ([online], false) }) {
+            let started = ContinuousClock.now
+            let found = await LibraryPassageMatch.places(for: "שמות כ", backend: .sefariaEmbedded)
+            XCTAssertEqual(found.locators, [online])
+            XCTAssertLessThan(ContinuousClock.now - started, .seconds(2))
+        }
+        XCTAssertEqual(calls.value, 1)
+    }
+
+    func testOfflineTheLocalAnswerStillComes() async {
+        let place = berakhot2a
+        await withLookups(resolver: { _, _ in try? await Task.sleep(for: .milliseconds(600)); return ([place], false) },
+                          name: { _, _ in ([], true) }) {
+            let found = await LibraryPassageMatch.places(for: "ברכות ב", backend: .sefariaEmbedded)
+            XCTAssertEqual(found.locators, [place])
+        }
+    }
+
+    func testTheOnlineLibraryStillRacesBoth() async {
+        let calls = Calls(), place = exodus20
+        await withLookups(resolver: { _, _ in try? await Task.sleep(for: .seconds(5)); return ([], false) },
+                          name: { _, _ in calls.add(); return ([place], false) }) {
+            let started = ContinuousClock.now
+            let found = await LibraryPassageMatch.places(for: "שמות כ", backend: .sefaria)
+            XCTAssertEqual(found.locators, [place])
+            XCTAssertLessThan(ContinuousClock.now - started, .seconds(1))
+        }
+        XCTAssertEqual(calls.value, 1)
+    }
+}
+
+private final class Calls: @unchecked Sendable {
+    private let lock = NSLock()
+    private var count = 0
+    func add() { lock.withLock { count += 1 } }
+    var value: Int { lock.withLock { count } }
 }
