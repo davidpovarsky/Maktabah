@@ -31,6 +31,8 @@ struct GlobalSearchResultsHeader: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
+        // The keyboard takes room from the results, never from the header.
+        .fixedSize(horizontal: false, vertical: true)
         .background(Color.appBackground)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("global-search-results-header")
