@@ -381,6 +381,23 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `OtzariaHanlinBookAccessTests`; `HanlinConsumerAcceptanceTests` starts from an explicit "off". Written
   without a build; not yet run.
 
+### The assistant's window: Hebrew strings, system font in the connection form
+- **What:** Every string in the assistant's window has Hebrew, including errors and empty states. The connection form
+  and its toolbar use the system font. The service address and the key read left to right; while a field is empty, its
+  placeholder stands on the interface's side.
+- **Why:** Seen on the iPad in Hebrew: 37 strings had no entry in `Localizable.xcstrings`, so they appeared in English.
+  The form was in the reader's serif font, because the chat sets that font for everything under it
+  (`hanlinHostSurfaceStyle`) and the connection sheet inherits it. The rest of the app's settings use the system font.
+- **Limits:** The chat's own text, its toolbar and the list of saved conversations keep the reader's font. The "Hanlin"
+  title comes from the SDK and stays. The new strings have English and Hebrew only.
+- **If undone:** English words return to the Hebrew form, and the form is again in the reader's font.
+- **Where:** `OtzariaHanlinChatView` (`.environment(\.font, nil)` on the connection sheet, `OtzariaHanlinLatinField`),
+  `Source/Localizable.xcstrings`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Check:** `python3 Scripts/check-assistant-hebrew.py` lists every string in `HanlinHostAdapter` without Hebrew and
+  fails if there is one. No workflow runs it. The direction rule is in `OtzariaHanlinBookAccessTests` (not yet run).
+  The font has no test; it needs a look on a device.
+
 ### The assistant reads the open book in every library
 - **What:** Access to the open book works for Otzaria and for both Sefaria libraries. It uses the app's own read path:
   the active library's text, table of contents and search. When the open book can't be read, the form shows

@@ -77,6 +77,12 @@ final class OtzariaHanlinBookAccessTests: XCTestCase {
             workRef: .init(backend: .sefaria, workKey: "book:7"), title: "Book"))
     }
 
+    func testAddressAndKeyReadLeftToRightOnceFilled() {
+        XCTAssertEqual(OtzariaHanlinLatinField.direction(of: "", interface: .rightToLeft), .rightToLeft)
+        XCTAssertEqual(OtzariaHanlinLatinField.direction(of: "https://a.test", interface: .rightToLeft), .leftToRight)
+        XCTAssertEqual(OtzariaHanlinLatinField.direction(of: "", interface: .leftToRight), .leftToRight)
+    }
+
     /// Otherwise the chat would say that it reads the book and could not.
     func testReadingCountsOnlyWhenAReadingToolIsOffered() {
         XCTAssertTrue(OtzariaHanlinHostAdapter.readsOpenBook(toolIDs: ["search.query", "reader.get-section"]))

@@ -213,6 +213,9 @@ struct OtzariaHanlinChatView: View {
                     }
                 }
             }
+            // The sheet inherits the reader's font from hanlinHostSurfaceStyle below.
+            // This is a settings form, so it uses the system font like the app's Settings.
+            .environment(\.font, nil)
         }
         .sheet(isPresented: $showsCapabilities, onDismiss: { editingCapabilityID = nil }) {
             capabilitySelection
@@ -571,6 +574,21 @@ private struct OtzariaHanlinSetupRecoveryView: View {
     }
 }
 
+/// An address or a key reads left to right in every language. While the field is
+/// empty it shows only its placeholder, which belongs on the interface's side.
+struct OtzariaHanlinLatinField: ViewModifier {
+    let text: String
+    @Environment(\.layoutDirection) private var interface
+
+    static func direction(of text: String, interface: LayoutDirection) -> LayoutDirection {
+        text.isEmpty ? interface : .leftToRight
+    }
+
+    func body(content: Content) -> some View {
+        content.environment(\.layoutDirection, Self.direction(of: text, interface: interface))
+    }
+}
+
 private struct OtzariaHanlinConnectionView: View {
     @Bindable var session: OtzariaHanlinChatSession
     @State private var endpoint = "https://api.openai.com/v1"
@@ -667,6 +685,7 @@ private struct OtzariaHanlinConnectionView: View {
                     } else {
                         TextField(String(localized: "Service address"), text: $endpoint)
                             .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .modifier(OtzariaHanlinLatinField(text: endpoint))
                             .accessibilityIdentifier("otzaria-hanlin-service-address")
                     }
                     TextField(String(localized: "Model"), text: $model)
@@ -675,6 +694,7 @@ private struct OtzariaHanlinConnectionView: View {
                     if !usesSharedAccount {
                         SecureField(String(localized: "API key"), text: $credential)
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .modifier(OtzariaHanlinLatinField(text: credential))
                             .accessibilityIdentifier("otzaria-hanlin-api-key")
                     }
                     Button(String(localized: "Connect")) {
