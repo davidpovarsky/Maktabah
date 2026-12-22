@@ -64,7 +64,7 @@ struct iOSBookSearchView: View {
                 viewModel.removeResults(withIds: [item.id])
             }
             .overlay { outcome }
-            .navigationTitle(book.book)
+            .navigationTitle(book.shownTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SearchToolbar(

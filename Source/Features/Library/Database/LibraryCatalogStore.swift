@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import Observation
 import OSLog
 import Synchronization
 
@@ -1093,5 +1094,55 @@ extension LibraryCatalogStore {
     static func currentTitleKey(workKey: String, backend: BackendID) -> String {
         let library = backend == .otzaria ? BackendID.otzaria : .sefaria
         return "\(library.rawValue)|\(workKey)"
+    }
+}
+
+extension BooksData {
+    /// The name to show for a book: the loaded catalogue's, in the language it was
+    /// loaded in, as history and notes show it; the stored title otherwise. A tab
+    /// or session restored from another run keeps the title of that run ("בראשית"
+    /// in an English reader); nothing stored is rewritten. A view that shows it
+    /// redraws once when the catalogue has loaded.
+    var shownTitle: String { LibraryCatalogTitles.shared.title(for: self) }
+}
+
+/// One observed value for every name shown from the catalogue. A tab restored at
+/// launch is drawn before the catalogue loads; `revision` changes once for each
+/// `libraryCatalogDidLoad`, so those views redraw once, not on every catalogue read.
+@Observable
+final class LibraryCatalogTitles: @unchecked Sendable {
+    static let shared = LibraryCatalogTitles()
+
+    /// Changed on the main thread only, by one for each catalogue load.
+    private(set) var revision = 0
+    @ObservationIgnored private let lookup: @Sendable (String, BackendID) -> String?
+    @ObservationIgnored private var observer: (any NSObjectProtocol)?
+    @ObservationIgnored private let center: NotificationCenter
+
+    init(center: NotificationCenter = .default,
+         lookup: @escaping @Sendable (String, BackendID) -> String? = {
+             LibraryCatalogStore.shared.currentTitle(forWorkKey: $0, backend: $1)
+         }) {
+        self.lookup = lookup
+        self.center = center
+        observer = center.addObserver(forName: .libraryCatalogDidLoad, object: nil, queue: nil) { [weak self] _ in
+            if Thread.isMainThread {
+                self?.revision += 1
+            } else {
+                DispatchQueue.main.async { self?.revision += 1 }
+            }
+        }
+    }
+
+    deinit {
+        if let observer { center.removeObserver(observer) }
+    }
+
+    func title(for book: BooksData) -> String {
+        _ = revision // a view showing the name redraws when the catalogue has loaded
+        guard let locator = book.backendLocator, locator.backend != .otzaria,
+              let current = lookup(locator.workKey, locator.backend)
+        else { return book.book }
+        return current
     }
 }

@@ -21,7 +21,7 @@ extension ReaderViewModel {
 
     func getCopyBookAndPage() -> String {
         if let sectionReference { return sectionReference }
-        let bookName = currentBook?.book ?? ""
+        let bookName = currentBook?.shownTitle ?? ""
         let pageInfo = getCopyPageInfo()
         var parts: [String] = []
         if !bookName.isEmpty {

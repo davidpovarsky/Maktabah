@@ -327,9 +327,9 @@ private struct MaayanotRecentCard: View {
     var body: some View {
         Button { open(book, source) } label: {
             HStack(spacing: 14) {
-                MaayanotBookCover(title: book.book, palette: palette, isThumbnail: true).frame(width: 58, height: 82)
+                MaayanotBookCover(title: book.shownTitle, palette: palette, isThumbnail: true).frame(width: 58, height: 82)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(book.book).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
+                    Text(book.shownTitle).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
                     if let detail = [category, MaayanotReadingPlace.label(for: book.backendLocator)].compactMap({ $0 }).nonEmpty {
                         Text(detail.joined(separator: " · ")).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }

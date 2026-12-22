@@ -186,7 +186,7 @@ struct iOSReaderWorkspaceView: View {
     private var usesNativeStudySheet: Bool { false }
 
     private var readerHeaderTitle: String {
-        let title = book.book.trimmingCharacters(in: .whitespacesAndNewlines)
+        let title = book.shownTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         if !title.isEmpty {
             return title
         }
@@ -382,7 +382,7 @@ struct iOSReaderWorkspaceView: View {
         iOSTOCView(
             tocViewModel: viewModel.tocViewModel,
             selectedId: selectedTOCNode?.id,
-            bookTitle: book.book,
+            bookTitle: book.shownTitle,
             onClose: closeContents,
             onRetry: { viewModel.loadTOC(book: book) },
             embedsNavigationStack: false,

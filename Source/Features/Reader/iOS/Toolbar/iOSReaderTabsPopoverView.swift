@@ -39,8 +39,8 @@ struct iOSReaderTabsPopoverView: View {
                                 )
                                 .frame(width: 10, height: 10)
                         }
-                        Text(tab.book.book)
-                            .font(tab.book.book.containsArabicCharacters ? ReaderViewModel.kfgqpcTitle : .headline)
+                        Text(tab.book.shownTitle)
+                            .font(tab.book.shownTitle.containsArabicCharacters ? ReaderViewModel.kfgqpcTitle : .headline)
                             .lineLimit(1)
                             .foregroundColor(
                                 currentTabId == tab.id

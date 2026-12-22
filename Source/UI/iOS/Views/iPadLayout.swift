@@ -487,7 +487,7 @@ struct iPadLayout: View {
                 if let activeTab = bManager.activeTab {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { resumeReader() } label: {
-                            Label(activeTab.book.book, systemImage: "book.pages")
+                            Label(activeTab.book.shownTitle, systemImage: "book.pages")
                                 .lineLimit(1)
                         }
                         .accessibilityIdentifier("library-resume-reader")
@@ -619,7 +619,7 @@ struct iPadLayout: View {
             iOSTOCView(
                 tocViewModel: tab.viewModel.tocViewModel,
                 selectedId: selectedTOCNode(for: tab.viewModel)?.id,
-                bookTitle: tab.book.book,
+                bookTitle: tab.book.shownTitle,
                 onClose: closeTableOfContents,
                 onRetry: { tab.viewModel.loadTOC(book: tab.book) },
                 embedsNavigationStack: false,
