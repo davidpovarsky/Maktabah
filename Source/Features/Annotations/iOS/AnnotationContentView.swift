@@ -145,7 +145,7 @@ class AnnotationContentView: UIView, UIContentView {
     static func accessibilityLabel(for config: AnnotationContentConfiguration) -> String? {
         guard let ann = config.annotation else { return nil }
         let mark = ann.type == .underline
-            ? String(localized: "Underline") : (UIColor(hex: ann.colorHex) ?? .label).accessibilityName
+            ? String(localized: "Underline") : AnnotationColorName.name(for: UIColor(hex: ann.colorHex) ?? .label)
         var parts = [place(for: ann, config: config).text, ann.context.readerPlainText, mark]
         if let note = ann.note, !note.isEmpty { parts.append(note) }
         parts.append(contentsOf: ann.tags)

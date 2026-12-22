@@ -176,7 +176,7 @@ struct iOSAnnotationEditorSheet: View {
                                     .contentShape(Rectangle().inset(by: -4))
                                     .onTapGesture { selectColor(color) }
                                     .accessibilityElement()
-                                    .accessibilityLabel(color.accessibilityName)
+                                    .accessibilityLabel(color == .label ? String(localized: .Annotation.filterTextColor) : AnnotationColorName.name(for: color))
                                     .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                                     .accessibilityAction { selectColor(color) }
                             }
@@ -681,6 +681,32 @@ final class AccessibleAutoDirectionTextView: UITextView {
     override func replace(_ range: UITextRange, withText text: String) {
         super.replace(range, withText: text)
         applyNewValue(super.text)
+    }
+}
+
+/// Plain names for the palette's colours. The system's own names can repeat
+/// ("red" for both red and pink) or read oddly; other colours keep the system name.
+enum AnnotationColorName {
+    static func name(for color: UIColor) -> String {
+        let named: [(UIColor, LocalizedStringResource)] = [
+            (.systemYellow, .Annotation.colorYellow), (.systemGreen, .Annotation.colorGreen),
+            (.highlightBlue, .Annotation.colorBlue), (.systemPink, .Annotation.colorPink),
+            (.systemPurple, .Annotation.colorPurple), (.systemRed, .Annotation.colorRed),
+            (.systemBlue, .Annotation.colorBlue), (.systemOrange, .Annotation.colorOrange),
+        ]
+        let light = UITraitCollection(userInterfaceStyle: .light)
+        let target = color.resolvedColor(with: light)
+        for (candidate, name) in named where isClose(candidate.resolvedColor(with: light), target) {
+            return String(localized: name)
+        }
+        return color.accessibilityName
+    }
+
+    private static func isClose(_ lhs: UIColor, _ rhs: UIColor) -> Bool {
+        var a: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0), b = a
+        guard lhs.getRed(&a.0, green: &a.1, blue: &a.2, alpha: &a.3),
+              rhs.getRed(&b.0, green: &b.1, blue: &b.2, alpha: &b.3) else { return false }
+        return abs(a.0 - b.0) < 0.02 && abs(a.1 - b.1) < 0.02 && abs(a.2 - b.2) < 0.02
     }
 }
 

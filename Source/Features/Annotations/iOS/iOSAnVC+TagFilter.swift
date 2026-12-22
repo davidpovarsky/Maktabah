@@ -110,7 +110,7 @@ extension iOSAnnotationViewController {
     }
 
     private static func colorName(_ hex: String) -> String {
-        hex == "#000000" ? String(localized: .Annotation.filterTextColor) : color(hex).accessibilityName
+        hex == "#000000" ? String(localized: .Annotation.filterTextColor) : AnnotationColorName.name(for: color(hex))
     }
 
     private static func swatch(_ hex: String) -> UIImage? {
