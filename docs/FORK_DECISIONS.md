@@ -210,7 +210,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `CrossBackendAnnotationResolver.placed(_:in:)`, used by `annotations(forBookID:...)` for the marks
   stored with the content id.
 - **Commit:** see `git log -- Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift` (2026-12-22).
-- **Test:** `AnnotationTextVersionTests` in `MaktabahTests/AnnotationTreeDiffTests.swift`.
+- **Test:** `AnnotationTextVersionTests` in `Maktabah-iOSNativeTests/AnnotationTextVersionTests.swift`.
 
 ### English translations read left to right
 - **What:** Text direction follows the first letter that has one, per paragraph. Hebrew and Arabic read right to
