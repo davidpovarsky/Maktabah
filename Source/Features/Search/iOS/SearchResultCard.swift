@@ -225,6 +225,8 @@ struct SearchResultCardRow: View, Equatable {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.tint)
                 .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                // The row itself changes without animation; only the arrow turns.
+                .animation(reduceMotion ? nil : SearchCardMotion.toggle, value: isExpanded)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }
@@ -440,7 +442,9 @@ struct SearchResultCardRow: View, Equatable {
             return
         }
         let key = previewKey
-        let motion = reduceMotion ? nil : SearchCardMotion.toggle
+        // Changes of the row's height are not animated (see the list's toggle);
+        // the lines that appear fade in by their own transition.
+        let motion: Animation? = nil
         if failure != nil { withAnimation(motion) { failure = nil } }
         // A fast load shows no placeholder; one that did appear stays long
         // enough not to flash.

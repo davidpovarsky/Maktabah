@@ -346,15 +346,19 @@ struct SearchResultsListView: View {
         }
         actions.toggle = { group in
             nativeContinuation?.originalPresentationWillChange()
-            withAnimation(motion) {
-                if expandedResultIDs.remove(group.id) == nil {
-                    expandedResultIDs.insert(group.id)
-                }
+            // Without an animation on purpose: while a List cell's height
+            // animates, UIKit keeps the row centred in the resizing cell, so its
+            // place line and found line showed cut and out of place for the
+            // first frames. The cell now takes its new height at once; inside
+            // it the new lines fade in or out and the arrow turns.
+            if expandedResultIDs.remove(group.id) == nil {
+                expandedResultIDs.insert(group.id)
             }
         }
         actions.selectVersion = { index, group in
             nativeContinuation?.originalPresentationWillChange()
-            withAnimation(motion) { selectedVersionIndex[group.id] = index }
+            // As above: a new edition changes the row's height.
+            selectedVersionIndex[group.id] = index
         }
         actions.copy = { resolvedForCopy($0, keywords: keywords).copyToClipboard() }
         actions.copyText = {
