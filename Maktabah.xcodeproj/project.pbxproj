@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA1A20261222000000000002 /* Credits.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DA1A20261222000000000001 /* Credits.xcstrings */; };
 		B90CAC855EE74C5D96C79727 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
@@ -5701,6 +5702,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DA1A20261222000000000001 /* Credits.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Credits.xcstrings; path = Source/ChavrusaText/Support/Credits.xcstrings; sourceTree = SOURCE_ROOT; };
 		DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotDiagnosticsReport.swift; path = Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift; sourceTree = SOURCE_ROOT; };
 		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
 		A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift; sourceTree = SOURCE_ROOT; };
@@ -9285,6 +9287,7 @@
 				4BDAB98B2F69E860007D0945 /* SettingsView.swift */,
 				F32BA47A300EDD14002EA1F6 /* SettingsViewModel.swift */,
 				DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */,
+				DA1A20261222000000000001 /* Credits.xcstrings */,
 				F39B6EE030595DC100CB5E1C /* Setting.xcstrings */,
 			);
 			path = Setting;
@@ -10953,6 +10956,7 @@
 		F305774A2FA46222005732C6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				DA1A20261222000000000002 /* Credits.xcstrings in Resources */,
 				F5B7AD9BDB9271AFAEEC9A4B /* Names.xcstrings in Resources */,
 				FF71BCC3BAEFD4862663EF5E /* TorahCorpusUpdate.xcstrings in Resources */,
 				79DA4EE26773BE98954F6D4E /* AnnotationBackfill.xcstrings in Resources */,

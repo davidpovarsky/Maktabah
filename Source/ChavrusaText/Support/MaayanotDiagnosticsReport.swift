@@ -200,10 +200,12 @@ struct ReportProblemRow: View {
 /// MPL 2.0 notice for the credits page.
 struct DiagnosticsKitLicenseSection: View {
     var body: some View {
-        ThemeSection("Problem reports") {
-            Text(verbatim: "The problem report uses iTorahDiagnosticsKit. Parts of it are adapted from Yuedu-reader by CHANG-JUI-LIN and are licensed under the Mozilla Public License 2.0.")
-            Link("Mozilla Public License 2.0", destination: URL(string: "https://mozilla.org/MPL/2.0/")!)
-            Link("Yuedu-reader", destination: URL(string: "https://github.com/CHANG-JUI-LIN/Yuedu-reader")!)
+        ThemeSection(CreditsText.string("credits.reportsHeading")) {
+            Text(verbatim: CreditsText.format("credits.reportsBody", "iTorahDiagnosticsKit", "Yuedu-reader",
+                                              "CHANG-JUI-LIN", "Mozilla Public License 2.0"))
+            // Licence title and project name stay in the original.
+            Link(String("Mozilla Public License 2.0"), destination: URL(string: "https://mozilla.org/MPL/2.0/")!)
+            Link(String("Yuedu-reader"), destination: URL(string: "https://github.com/CHANG-JUI-LIN/Yuedu-reader")!)
         }
     }
 }

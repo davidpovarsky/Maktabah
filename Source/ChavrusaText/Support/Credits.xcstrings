@@ -1,0 +1,74 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "credits.searchHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search technology"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טכנולוגיית החיפוש"
+          }
+        }
+      }
+    },
+    "credits.searchBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@-compatible lexical search, ported from %2$@. Its source and licence information are included with the application source."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש מילולי התואם ל־%1$@, המבוסס על %2$@. קוד המקור ופרטי הרישיון שלו כלולים בקוד המקור של האפליקציה."
+          }
+        }
+      }
+    },
+    "credits.reportsHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem reports"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דיווח על בעיות"
+          }
+        }
+      }
+    },
+    "credits.reportsBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The problem report uses %1$@. Parts of it are adapted from %2$@ by %3$@ and are licensed under the %4$@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדיווח על בעיה משתמש ב־%1$@. חלקים ממנו מבוססים על %2$@ מאת %3$@, ומופצים לפי %4$@."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
