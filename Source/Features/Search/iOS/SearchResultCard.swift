@@ -615,7 +615,8 @@ struct SearchCardGrowingHeight: ViewModifier, Animatable {
     var progress: Double
     let fullHeight: CGFloat
 
-    var animatableData: Double {
+    // Animatable is not main-actor isolated; the value is a plain Double.
+    nonisolated var animatableData: Double {
         get { progress }
         set { progress = newValue }
     }
