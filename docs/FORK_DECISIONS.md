@@ -287,6 +287,29 @@ first compiled and run in the second integration build. Until then they are unpr
   - The two retries are not tested. They are inline in two views, one of them upstream-owned
     (`iOSLibraryView`).
 
+## Reader
+
+### Loading state and retry on the page
+- **What:** While a book's text has not arrived, the page shows the system `ProgressView` on the page's own
+  paper colour, only after 300 ms. If loading fails, a short message with the error and "Try Again" replaces
+  the error text that used to be drawn as page content.
+- **Why:** Coordinator and owner rule, 2026-12-22: a tap must be seen to be received; online books can take
+  seconds. A functional need, not a redesign.
+- **If undone:** An opened book shows an empty page until its text arrives, and a failed load has no way to retry.
+- **Where:** `iOSReaderView.swift`: `ReaderLoadingPhase`, `ReaderLoadingOverlay`.
+- **Commit:** this entry's commit.
+- **Test:** `ReaderLoadingStateTests` (the three states and the delay).
+
+### A shelf book opens in the same update as the tap
+- **What:** `iOSNavigationManager.openBook` presents a book that has a backend locator at once; other books keep
+  the asynchronous path.
+- **Why:** Through a `Task`, the new tab waited for a free main actor, seconds right after launch, and the tap
+  looked lost.
+- **If undone:** Covers seem not to respond after launch or under load.
+- **Where:** `iOSNavigationManager.openBook(_:options:)`.
+- **Commit:** 4ad857eea2.
+- **Test:** `LibraryOpenRequestTests`.
+
 ## Libraries and data
 
 ### Sefaria runtime follows a replaced session
