@@ -1,6 +1,21 @@
 // Existing cross-backend presentation/resolution, separated from the original value model.
 import Foundation
 
+// MARK: - Quoted words
+
+extension Annotation {
+    /// The marked words, or nil when there are none to show. A note on a whole
+    /// chapter stores a blank or a lone direction mark (U+202B); without a letter or
+    /// a digit it is no quote, and a row would draw an empty line for it.
+    var quotedText: String? {
+        Self.hasReadableText(context) ? context : nil
+    }
+
+    static func hasReadableText(_ text: String) -> Bool {
+        text.unicodeScalars.contains { CharacterSet.letters.contains($0) || CharacterSet.decimalDigits.contains($0) }
+    }
+}
+
 // MARK: - Cross-Backend Title Resolution
 
 extension Annotation {

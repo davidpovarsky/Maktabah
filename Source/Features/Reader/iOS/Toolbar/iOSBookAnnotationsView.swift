@@ -84,12 +84,15 @@ struct iOSBookAnnotationsView: View {
                 onSelect(ann)
             }) {
                 VStack(alignment: .leading, spacing: 4) {
-                    iOSAutoDirectionLabel(
-                        text: ann.context,
-                        font: UIFont(name: ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) ?? .preferredFont(forTextStyle: .body),
-                        color: .label,
-                        lineLimit: 2
-                    )
+                    // A whole-chapter note has no marked words; no empty line for it.
+                    if let quote = ann.quotedText {
+                        iOSAutoDirectionLabel(
+                            text: quote,
+                            font: UIFont(name: ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) ?? .preferredFont(forTextStyle: .body),
+                            color: .label,
+                            lineLimit: 2
+                        )
+                    }
 
                     if let note = ann.note, !note.isEmpty {
                         iOSAutoDirectionLabel(text: note)
