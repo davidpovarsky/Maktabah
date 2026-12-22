@@ -5,6 +5,7 @@ import HanlinHostContracts
 import HanlinAgentCore
 import HanlinExternalBridge
 import HanlinExternalBridgeUI
+import HanlinPlatformContracts
 
 /// Installed by the original account/deployment owner. Its process-owned OAuth
 /// client already owns the verified issuer/subject/resource and Keychain actor.
@@ -336,29 +337,25 @@ extension EnvironmentValues {
 struct OtzariaHanlinBridgeSettingsProjection: View {
     let scene: HanlinBridgeHostScene
     @Environment(\.locale) private var locale
-    @Environment(\.themeAccent) private var accent
-    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
 
     var body: some View {
-        // The SDK's own form, in the colours of the Settings around it: its tint and
-        // the page background are ours to give. Its rows keep the SDK's own background.
+        // The SDK's own form. It takes the page, card, text and tint colours from
+        // maayanotHanlinColors() below.
         HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
-            appearance: .init(tint: accent ?? (useDefaultTheme ? .accentColor : Color.iosTint)),
             actions: scene.settingsActions)
             // Do not carry the SDK Form's pending action/error into a new scene.
             .id(ObjectIdentifier(scene))
-            .themeScrollContentBackground()
-            .background(Color.appBackground)
             .safeAreaInset(edge: .top, spacing: 0) {
                 if let connectionNotice {
                     Text(verbatim: connectionNotice)
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding()
                         .accessibilityIdentifier("hanlin.bridge.hostNotice")
                 }
             }
+            .maayanotHanlinColors()
     }
 
     private var connectionNotice: String? {

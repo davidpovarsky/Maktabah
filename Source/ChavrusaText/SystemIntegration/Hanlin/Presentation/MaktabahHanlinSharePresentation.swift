@@ -16,6 +16,7 @@ struct MaktabahHanlinSharePresentation: View {
                     systemImage: "book.closed", description: Text(error))
             } else { ProgressView() }
         }
+        .maayanotHanlinColors()
         .task {
             guard model == nil, error == nil else { return }
             do {

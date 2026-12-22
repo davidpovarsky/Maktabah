@@ -168,6 +168,23 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** 4c6436f2a5.
 - **Test:** no test.
 
+### The assistant's screens use the app's colours
+- **What:** `MaayanotHanlinAppearance` turns the app's theme into the SDK's `HanlinHostColors`: page, cards, text,
+  secondary text, tint and text on the tint. `.maayanotHanlinColors()` puts it on the connection settings, the
+  chat, the launcher, the add-ons catalogue, the share sheet's question screen and the status line. Everything
+  they open inherits it.
+- **Why:** Owner decision, 2026-12-22: the SDK inherits the host app's colours, in settings and every other
+  screen. The connection settings showed white cards on beige, and the app could not reach those rows.
+- **Details:** The system theme passes no colours, so the SDK keeps its system look. The reader's paper stays the
+  conversation's background. Secondary text is darker than the system's, which is 3.0:1 on beige. Text on the tint
+  is white where that reads at 4.5:1 and black otherwise. The tint itself as text is about 3:1 on light beige, as
+  in the app's own Settings; it was left alone to match them.
+- **If undone:** White cards and blue controls inside the beige app.
+- **Where:** `Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinAppearance.swift`. The SDK side is in its own
+  `docs/FORK_DECISIONS.md`, branch `codex/host-appearance-20261222`.
+- **Commit:** 8206470cb3, on `codex/hanlin-host-appearance-20261222`. It compiles only with that SDK branch.
+- **Test:** `MaayanotHanlinAppearanceTests`. Written without a build; not yet run.
+
 ### Diagnostics report: contents and privacy
 - **What the report holds:** OS version, app version and build as numbers, the active library, and plain states
   (ready, missing, needs repair, failed, unknown) for the books, the dictionary and the two search indexes.
