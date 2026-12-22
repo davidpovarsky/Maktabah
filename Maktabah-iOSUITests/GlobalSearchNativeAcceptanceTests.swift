@@ -369,7 +369,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(element("global-search-books").label, books)
         XCTAssertFalse(element("global-search-dirty").exists)
         XCTAssertFalse(element("global-search-loading").exists)
-        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field's own clear button
         XCTAssertTrue(app.buttons[originalID].waitForExistence(timeout: 20))
         XCTAssertFalse(element("global-search-filter-empty").exists)
         XCTAssertTrue(resultFilterIsEmpty(element("global-search-result-filter")))
@@ -405,7 +405,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(more.waitForExistence(timeout: 30))
         more.tap()
         try require("global-search-page-error", timeout: 90)
-        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field's own clear button
         XCTAssertTrue(app.buttons[originalID].waitForExistence(timeout: 15))
         let failedCount = try unfilteredLoadedCount()
         try require("global-search-page-retry").tap()
@@ -750,7 +750,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertFalse(element("global-search-dirty").exists)
         XCTAssertFalse(element("global-search-loading").exists)
         // Never assert the retained full-index first50 count11 against this List.
-        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field's own clear button
         for _ in 0..<8 {
             if app.buttons[originalID].exists { break }
             try require("global-search-results").swipeDown()
@@ -976,7 +976,7 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(try queryField().value as? String, "אמר")
         XCTAssertFalse(element("global-search-page-error").exists)
         XCTAssertFalse(element("global-search-dirty").exists)
-        try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
+        try require("global-search-result-filter").buttons.firstMatch.tap() // the field's own clear button
         XCTAssertEqual(try unfilteredLoadedCount(), items.count)
         XCTAssertTrue(ids.contains(String(originalID.dropFirst("search-result-preview-toggle-".count))))
 
@@ -2068,7 +2068,7 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
         XCTAssertEqual(field.value as? String, "בראשית")
         XCTAssertFalse(control("global-search-dirty").exists)
         XCTAssertFalse(control("global-search-page-error").exists)
-        try required("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button
+        try required("global-search-result-filter").buttons.firstMatch.tap() // the field's own clear button
         XCTAssertEqual(try loadedCount(filtered: false), pages * pageSize)
         try verifyUnchanged(value, hashDatabase: false)
     }
@@ -2206,7 +2206,7 @@ struct OriginalSearchContextUI {
         try require("global-search-filter-empty")
     }
 
-    func closeResultFilter() throws { try require("global-search-result-filter").buttons.firstMatch.tap() // the field\'s own clear button }
+    func closeResultFilter() throws { try require("global-search-result-filter").buttons.firstMatch.tap() }
 
     func expand(_ id: String) throws {
         let toggle = try reach("search-result-preview-toggle-" + id)
