@@ -8,6 +8,12 @@ extension Annotation {
     var resolvedBookTitle: String {
         let locator = backendLocator ?? (bkId < 0 ? LegacyIdentityRegistry.shared.locator(for: bkId) : nil)
         if let locator {
+            // Shown in the language of the loaded catalogue, also for notes on
+            // books whose stored id is not in it (older Sefaria books).
+            if locator.backend != .otzaria,
+               let current = LibraryCatalogStore.shared.currentTitle(forWorkKey: locator.workKey, backend: locator.backend) {
+                return current
+            }
             if let cached = LegacyIdentityRegistry.shared.title(for: locator) {
                 return cached
             }
@@ -30,6 +36,10 @@ extension Annotation {
             return "ספר #\(bkId)"
         }
         if let loc = LegacyIdentityRegistry.shared.locator(for: bkId) {
+            if loc.backend != .otzaria,
+               let current = LibraryCatalogStore.shared.currentTitle(forWorkKey: loc.workKey, backend: loc.backend) {
+                return current
+            }
             if let cached = LegacyIdentityRegistry.shared.title(for: loc) {
                 return cached
             }

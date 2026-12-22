@@ -1058,3 +1058,26 @@ final class LibraryCatalogStore: Sendable {
         }
     }
 }
+
+extension LibraryCatalogStore {
+    private static let currentTitles = Mutex<(generation: UInt64?, count: Int, titles: [String: String])>((nil, -1, [:]))
+
+    /// The loaded catalogue's name for a work, in the language it was loaded in.
+    /// Stored titles keep the language of the run that saved them; a shown name
+    /// follows the catalogue, without rewriting what was stored.
+    func currentTitle(forWorkKey workKey: String, backend: BackendID) -> String? {
+        let generation = loadedBackendGeneration
+        let books = booksById
+        return Self.currentTitles.withLock { cache in
+            if cache.generation != generation || cache.count != books.count {
+                var titles: [String: String] = [:]
+                for book in books.values {
+                    guard let locator = book.backendLocator, !book.book.isEmpty else { continue }
+                    titles["\(locator.backend.rawValue)|\(locator.workKey)"] = book.book
+                }
+                cache = (generation, books.count, titles)
+            }
+            return cache.titles["\(backend.rawValue)|\(workKey)"]
+        }
+    }
+}

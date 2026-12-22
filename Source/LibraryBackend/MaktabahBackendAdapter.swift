@@ -344,7 +344,10 @@ enum MaktabahBackendAdapter {
         // Cold catalog miss: Library catalog hasn't been loaded yet (e.g. user
         // went to Search before opening Library tab).  Synthesise a minimal
         // BooksData so the reader can still open the locator.
-        let title = LegacyIdentityRegistry.shared.title(for: workLocator) ?? locator.workKey
+        // The catalogue's current name first: the stored one keeps the language
+        // of the run that saved it.
+        let title = manager.currentTitle(forWorkKey: locator.workKey, backend: locator.backend)
+            ?? LegacyIdentityRegistry.shared.title(for: workLocator) ?? locator.workKey
         let synthetic = BooksData(id: id, book: title, archive: 0, muallif: 0,
             bithoqoh: "", info: locator.workKey, backendLocator: locator)
         return synthetic
