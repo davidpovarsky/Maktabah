@@ -50,7 +50,10 @@ struct GlobalSearchResultsHeader: View {
     /// system field `.searchable` draws there.
     private var filter: some View {
         ResultsBookFilterField(text: $session.resultKitabFilter, prompt: String(localized: .filterByBooks))
+            // The field's own compact height, in a 44 pt tap target.
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
             .accessibilityIdentifier("global-search-result-filter")
     }
 }
