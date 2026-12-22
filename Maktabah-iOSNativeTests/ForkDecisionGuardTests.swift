@@ -1,5 +1,6 @@
 import UIKit
 import XCTest
+import Observation
 @testable import Maktabah
 
 /// Guards for the deliberate fixes in docs/FORK_DECISIONS.md. Each test names the
@@ -239,6 +240,35 @@ final class CatalogueTitleGuardTests: XCTestCase {
                      "a name from one library must not name another library's work")
         XCTAssertNil(index[LibraryCatalogStore.currentTitleKey(workKey: "Genesis", backend: .sefariaEmbedded)])
         XCTAssertEqual(index.count, 1)
+    }
+}
+
+/// Names a test catalogue knows, and how often a drawn title was told to redraw.
+private final class TitleProbe: @unchecked Sendable {
+    var names: [String: String] = [:]
+    var changes = 0
+}
+
+@MainActor
+final class CatalogueTitleRedrawGuardTests: XCTestCase {
+    func testShownTitleIsStoredBeforeTheLoadAndCurrentAfterItWithOneChange() {
+        let center = NotificationCenter()
+        let probe = TitleProbe()
+        let titles = LibraryCatalogTitles(center: center) { key, _ in probe.names[key] }
+        let book = BooksData(id: -7, title: "בראשית",
+                             backendLocator: TextLocator(backend: .sefariaEmbedded, workKey: "Genesis", position: .canonicalRef("Genesis")))
+
+        // As a view draws it: the title, watched for changes.
+        withObservationTracking { _ = titles.title(for: book) } onChange: { probe.changes += 1 }
+        XCTAssertEqual(titles.title(for: book), "בראשית", "before the load: the stored title")
+
+        probe.names["Genesis"] = "Genesis" // the catalogue arrives, in English
+        XCTAssertEqual(probe.changes, 0, "nothing redraws until the load is announced")
+
+        center.post(name: .libraryCatalogDidLoad, object: nil)
+        XCTAssertEqual(probe.changes, 1, "one redraw for the load")
+        XCTAssertEqual(titles.revision, 1)
+        XCTAssertEqual(titles.title(for: book), "Genesis", "after the load: the catalogue's name")
     }
 }
 
