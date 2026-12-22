@@ -1,7 +1,7 @@
 import SwiftUI
 
 // The search-result card: one book is one inset-grouped section, and every
-// found place in it is one `SearchResultCardRow`.
+// found place in it is the rows of `SearchResultPlacePart`.
 
 // MARK: - Shared look
 
@@ -54,7 +54,7 @@ private struct SearchCardPressStyle: ButtonStyle {
 // MARK: - Actions
 
 /// The list's current callbacks. Rows keep this reference and compare only
-/// their own values, so opening one row does not redraw the others.
+/// their own values, so opening one place does not redraw the others.
 @MainActor
 final class SearchResultCardActions {
     var open: (SearchResultItem, SearchResultGroup) -> Void = { _, _ in }
@@ -66,9 +66,10 @@ final class SearchResultCardActions {
     var delete: (([SearchResultGroup]) -> Void)?
 }
 
-// MARK: - Row
+// MARK: - One place
 
-struct SearchResultCardRow: View, Equatable {
+/// What one found place shows, the same for each of its rows.
+struct SearchResultPlace: Equatable {
     let group: SearchResultGroup
     let item: SearchResultItem
     let versionIndex: Int
@@ -79,7 +80,8 @@ struct SearchResultCardRow: View, Equatable {
     let nearDistance: Int
     let canDelete: Bool
     let canSearchInBook: Bool
-    let actions: SearchResultCardActions
+    /// About as many characters as fill the folded found line.
+    let charactersShown: Int
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.group.id == rhs.group.id && lhs.item == rhs.item && lhs.versionIndex == rhs.versionIndex
@@ -87,83 +89,145 @@ struct SearchResultCardRow: View, Equatable {
             && lhs.isExpanded == rhs.isExpanded && lhs.bookTitle == rhs.bookTitle
             && lhs.keywords == rhs.keywords && lhs.mode == rhs.mode && lhs.nearDistance == rhs.nearDistance
             && lhs.canDelete == rhs.canDelete && lhs.canSearchInBook == rhs.canSearchInBook
+            && lhs.charactersShown == rhs.charactersShown
+    }
+}
+
+/// What one place has loaded. Its rows share it.
+@MainActor @Observable
+final class SearchResultPlaceState {
+    var resolvedHit: CachedSearchHit?
+    var segments: [SearchPreviewSegment] = []
+    var segmentsKey: String?
+    var showsPlaceholder = false
+    var placeholderShownAt: ContinuousClock.Instant?
+    var failure: String?
+    var retryToken = 0
+}
+
+/// The loaded state of each place, kept while the results stay.
+@MainActor
+final class SearchResultPlaceStates {
+    private var states: [String: SearchResultPlaceState] = [:]
+
+    func state(for id: String) -> SearchResultPlaceState {
+        if let state = states[id] { return state }
+        let state = SearchResultPlaceState()
+        states[id] = state
+        return state
+    }
+
+    func keep(only ids: Set<String>) {
+        states = states.filter { ids.contains($0.key) }
+    }
+}
+
+/// The rows of one place, top to bottom. A card is one List section, and
+/// each place in it is these rows:
+///
+/// 1. `head`: the place and the arrow. It never moves.
+/// 2. `above`: the lines before the found one, shown when open.
+/// 3. `found`: the found line. The same text folded and open, so it is never
+///    resized.
+/// 4. `below`: the rest of the found line, the lines after it, the buttons
+///    and the edition, shown when open.
+///
+/// `above` and `below` are always in the list and grow from no height. Their
+/// cells keep the card's background while they grow, so the card stays one
+/// piece with no gap, and no row that is already shown changes its height:
+/// UIKit keeps a cell's content centred while the cell's height animates,
+/// which drew the place line missing and the found line cut while a single
+/// row opened (docs/FORK_DECISIONS.md, "Search cards open in rows").
+enum SearchResultPlacePart: CaseIterable {
+    case head, above, found, below
+}
+
+struct SearchResultPlaceRow: View, Equatable {
+    let place: SearchResultPlace
+    let part: SearchResultPlacePart
+    let state: SearchResultPlaceState
+    let actions: SearchResultCardActions
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.place == rhs.place && lhs.part == rhs.part && lhs.state === rhs.state
     }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("otzaria_reader_unit_mode") private var otzariaUnitMode = "paragraph"
 
-    @State private var resolvedHit: CachedSearchHit?
-    @State private var segments: [SearchPreviewSegment] = []
-    @State private var segmentsKey: String?
-    @State private var showsPlaceholder = false
-    @State private var placeholderShownAt: ContinuousClock.Instant?
-    @State private var failure: String?
-    @State private var retryToken = 0
-    @State private var headerHeight: CGFloat = 44
-
     private var text: StudyWorkspaceText { .appLanguage }
     private var readerMode: LibraryReaderTextMode { TextViewState.shared.readerTextMode }
+    private var group: SearchResultGroup { place.group }
+    private var item: SearchResultItem { place.item }
+    private var isExpanded: Bool { place.isExpanded }
 
     var body: some View {
-        let hit = item.hasResolvedSnippet ? nil : (resolvedHit ?? SearchResultSnippetProvider.original
-            .cached(item, keywords, mode, nearDistance))
+        let hit = item.hasResolvedSnippet ? nil : (state.resolvedHit ?? SearchResultSnippetProvider.original
+            .cached(item, place.keywords, place.mode, place.nearDistance))
         let snippet = item.hasResolvedSnippet ? item.attributedText : hit?.snippet
         let content = SearchResultCardContent(
-            segments: segmentsKey == previewKey ? segments : [],
+            segments: state.segmentsKey == previewKey ? state.segments : [],
             readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded,
-            charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60)
+            charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
+            charactersShown: place.charactersShown)
 
-        VStack(alignment: .leading, spacing: 0) {
-            // The same view in both states, never animated: only the arrow turns.
-            header(chapter: item.chapterTitle ?? hit?.chapterTitle)
-                .transaction { $0.animation = nil }
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                .padding(.bottom, -6)
-
-            if !content.before.isEmpty {
+        switch part {
+        case .head:
+            headRow(chapter: item.chapterTitle ?? hit?.chapterTitle, content: content)
+        case .above:
+            growing(isExpanded && !content.before.isEmpty) {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(content.before) { contextLine($0) }
                 }
+                .padding(.top, 2)
                 .padding(.bottom, 8)
-                .transition(SearchCardMotion.content(reduceMotion: reduceMotion))
             }
-
-            // This text stays the same view folded and expanded: it only moves
-            // and loses its line limit, so the words being read never vanish.
-            foundLine(content.found, badge: isExpanded ? 0 : hit?.remainingCount ?? 0)
-
-            if isExpanded {
+        case .found:
+            foundRow(content.found, badge: isExpanded ? 0 : hit?.remainingCount ?? 0, content: content)
+                .task(id: snippetKey) { await resolveSnippet() }
+                .task(id: isExpanded ? previewKey : nil) { await loadPreview() }
+        case .below:
+            growing(isExpanded) {
                 expandedPart(content)
-                    .transition(SearchCardMotion.content(reduceMotion: reduceMotion))
+                    .padding(.bottom, 13)
+            }
+            .overlay(alignment: .top) {
+                if isExpanded {
+                    Color.clear
+                        .frame(maxWidth: .infinity, maxHeight: 1)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(text("Expanded search preview", "תצוגה מקדימה מורחבת"))
+                        .accessibilityIdentifier("search-result-expanded-preview-\(item.stableID)")
+                }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 2)
-        .padding(.bottom, 13)
-        // Pinned to the top: centred, the place line and the arrow moved with
-        // the cell's animated height while the row opened or folded.
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        // Lines that fade out while the row shrinks stay inside its card.
-        .clipped()
-        .overlay(alignment: .top) { openArea(content) }
-        .overlay(alignment: .topTrailing) { arrow }
-        .overlay(alignment: .top) {
-            if isExpanded {
-                Color.clear
-                    .frame(maxWidth: .infinity, maxHeight: 1)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(text("Expanded search preview", "תצוגה מקדימה מורחבת"))
-                    .accessibilityIdentifier("search-result-expanded-preview-\(item.stableID)")
-            }
-        }
-        .task(id: snippetKey) { await resolveSnippet() }
-        .task(id: isExpanded ? previewKey : nil) { await loadPreview() }
     }
 
-    // MARK: Header
+    /// A row that grows from no height when it opens and shrinks back when it
+    /// folds. Its content is laid out at full size from the start and shown
+    /// through the growing cell, top first; it fades in as it appears.
+    @ViewBuilder
+    private func growing<Content: View>(_ shown: Bool, @ViewBuilder _ content: () -> Content) -> some View {
+        content()
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .opacity(shown ? 1 : 0)
+            .animation(fade(shown), value: shown)
+            .frame(height: shown ? nil : 0, alignment: .top)
+            .clipped()
+            .accessibilityHidden(!shown)
+    }
 
-    private func header(chapter: String?) -> some View {
+    /// New lines fade in after their row starts to grow and leave at once.
+    private func fade(_ shown: Bool) -> Animation {
+        guard shown else { return Animation.easeOut(duration: 0.12) }
+        return reduceMotion ? Animation.easeOut(duration: 0.2) : Animation.easeOut(duration: 0.18).delay(0.06)
+    }
+
+    // MARK: Head
+
+    private func headRow(chapter: String?, content: SearchResultCardContent) -> some View {
         HStack(spacing: 8) {
             if let chapter, chapter != "-", !chapter.isEmpty {
                 Text(chapter)
@@ -185,6 +249,11 @@ struct SearchResultCardRow: View, Equatable {
         .padding(.trailing, 32)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .accessibilityHidden(true)
+        .padding(.horizontal, 16)
+        .padding(.top, 2)
+        .padding(.bottom, -6)
+        .overlay { openArea(content) }
+        .overlay(alignment: .trailing) { arrow }
     }
 
     private var isTranslationHit: Bool {
@@ -192,33 +261,33 @@ struct SearchResultCardRow: View, Equatable {
         return !language.isEmpty && language != "he"
     }
 
-    /// Opens the book. It covers the whole folded row, and only the place line
-    /// once the row is open, so the open text can be selected.
+    /// Opens the book from the place line. VoiceOver reads the place, and in a
+    /// folded place its found text, here.
     private func openArea(_ content: SearchResultCardContent) -> some View {
         Button { actions.open(item, group) } label: {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .buttonStyle(SearchCardPressStyle())
-        .frame(maxHeight: isExpanded ? headerHeight : .infinity)
         .contextMenu { menu }
-        .accessibilityLabel([bookTitle, SearchResultRow.locationText(for: item),
+        .accessibilityLabel([place.bookTitle, SearchResultRow.locationText(for: item),
                              isTranslationHit ? text("Translation", "תרגום") : "",
-                             isExpanded ? "" : String(content.found?.text.characters ?? AttributedString().characters)]
+                             isExpanded ? "" : content.found?.spoken ?? ""]
             .filter { !$0.isEmpty }.joined(separator: ", "))
         .accessibilityHint(text("Opens the book", "פותח את הספר"))
         .accessibilityIdentifier("search-result-row-\(item.stableID)")
         .accessibilityActions {
             Button(isExpanded ? text("Collapse", "צמצום") : text("Expand", "הרחבה")) { actions.toggle(group) }
             Button(text("Copy", "העתקה")) { actions.copy(item) }
-            if canSearchInBook {
+            if place.canSearchInBook {
                 Button(text("Search in this book", "חיפוש בספר")) { actions.searchInBook?(item) }
             }
-            if canDelete {
+            if place.canDelete {
                 Button(text("Delete", "מחיקה")) { actions.delete?([group]) }
             }
         }
     }
 
+    /// Only the arrow opens and folds the place.
     private var arrow: some View {
         Button { actions.toggle(group) } label: {
             Image(systemName: "chevron.down")
@@ -229,45 +298,55 @@ struct SearchResultCardRow: View, Equatable {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .frame(minHeight: headerHeight)
-        .padding(.top, 2)
         .padding(.trailing, 4)
         .accessibilityLabel(isExpanded ? text("Collapse", "צמצום") : text("Expand", "הרחבה"))
         .accessibilityValue(isExpanded ? text("Expanded", "מורחב") : text("Collapsed", "מצומצם"))
         .accessibilityIdentifier("search-result-preview-toggle-\(item.stableID)")
     }
 
-    // MARK: Text
+    // MARK: Found line
 
+    /// The same text and frame folded and open. A tap on the folded line opens
+    /// the book; the open line can be selected.
     @ViewBuilder
-    private func foundLine(_ line: SearchResultCardContent.Line?, badge: Int) -> some View {
-        if let line {
-            Text(line.text)
-                .font(font(for: line))
-                .lineSpacing(3)
-                .lineLimit(isExpanded ? nil : (typeSize.isAccessibilitySize ? 5 : 3))
-                .multilineTextAlignment(.leading)
-                // A new string replaces the old one at once: a cross-fade would
-                // draw both, offset from each other, while the row resizes.
-                .contentTransition(.identity)
-                // Nor is its frame animated: a resized frame would show the new
-                // string cut or out of place until the spring settles. The line
-                // takes its new place at once; the card grows around it.
-                .textSelection(.enabled)
-                .foregroundStyle(.primary)
-                .overlay(alignment: .bottomTrailing) {
-                    if badge > 0 { SearchResultRow.remainingBadge(badge) }
+    private func foundRow(_ line: SearchResultCardContent.Line?, badge: Int, content: SearchResultCardContent) -> some View {
+        Group {
+            if let line {
+                Text(line.text)
+                    .font(font(for: line))
+                    .lineSpacing(3)
+                    .multilineTextAlignment(.leading)
+                    .contentTransition(.identity)
+                    .textSelection(.enabled)
+                    .foregroundStyle(.primary)
+                    .overlay(alignment: .bottomTrailing) {
+                        SearchResultRow.remainingBadge(max(badge, 1))
+                            .opacity(badge > 0 ? 1 : 0)
+                            .accessibilityHidden(true)
+                    }
+                    .modifier(SearchCardTextFrame(isRTL: line.isRTL))
+                    .fixedSize(horizontal: false, vertical: true)
+                    // The whole line, also the parts shown in the rows above
+                    // and below it, so it is read once and in order.
+                    .accessibilityLabel(line.spoken ?? String(line.text.characters))
+                    .accessibilityHidden(!isExpanded)
+                    .accessibilityIdentifier(line.id)
+            } else {
+                SearchPlaceholderLines(widths: [0.92, 0.64])
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 6)
+        .padding(.bottom, 13)
+        .overlay {
+            if !isExpanded {
+                Button { actions.open(item, group) } label: {
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .modifier(SearchCardTextFrame(isRTL: line.isRTL))
-                // Its own height, never one interpolated by the row's spring.
-                .fixedSize(horizontal: false, vertical: true)
-                // After the frames: placed before them, the frames still
-                // animated and drew the new line cut for its first frames.
-                .transaction { $0.animation = nil }
-                .accessibilityHidden(!isExpanded)
-                .accessibilityIdentifier(line.id)
-        } else {
-            SearchPlaceholderLines(widths: [0.92, 0.64])
+                .buttonStyle(SearchCardPressStyle())
+                .contextMenu { menu }
+                .accessibilityHidden(true)
+            }
         }
     }
 
@@ -280,6 +359,7 @@ struct SearchResultCardRow: View, Equatable {
             .textSelection(.enabled)
             .fixedSize(horizontal: false, vertical: true)
             .modifier(SearchCardTextFrame(isRTL: line.isRTL))
+            .accessibilityHidden(line.isPartOfFound)
             .accessibilityIdentifier(line.id)
     }
 
@@ -288,15 +368,18 @@ struct SearchResultCardRow: View, Equatable {
             ? .custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 16) : .body
     }
 
-    // MARK: Expanded part
+    // MARK: Below
 
     private func expandedPart(_ content: SearchResultCardContent) -> some View {
         VStack(alignment: .leading, spacing: 0) {
+            if let rest = content.foundRest {
+                contextLine(rest).padding(.bottom, 2)
+            }
             if let translation = content.translation {
                 contextLine(translation).padding(.top, 6)
             }
             ForEach(content.after) { contextLine($0).padding(.top, 8) }
-            if showsPlaceholder {
+            if state.showsPlaceholder {
                 SearchPlaceholderLines(widths: [0.92, 0.64])
                     .padding(.top, 3)
                     .accessibilityElement(children: .ignore)
@@ -307,7 +390,7 @@ struct SearchResultCardRow: View, Equatable {
                 note(text("There is no translation for this passage. The source is shown.",
                           "אין תרגום לקטע הזה. מוצג המקור."))
             }
-            if failure != nil {
+            if state.failure != nil {
                 note(text("The rest could not be loaded.", "לא ניתן לטעון את ההמשך."))
                     .accessibilityIdentifier("search-preview-error-\(item.stableID)")
             }
@@ -346,11 +429,11 @@ struct SearchResultCardRow: View, Equatable {
 
     @ViewBuilder
     private var secondButton: some View {
-        if failure == nil {
+        if state.failure == nil {
             Button(text("Copy", "העתקה")) { actions.copy(item) }
                 .buttonStyle(SearchCardButtonStyle())
         } else {
-            Button(text("Try Again", "ניסיון חוזר")) { retryToken += 1 }
+            Button(text("Try Again", "ניסיון חוזר")) { state.retryToken += 1 }
                 .buttonStyle(SearchCardButtonStyle())
                 .accessibilityIdentifier("search-preview-retry-\(item.stableID)")
         }
@@ -362,7 +445,7 @@ struct SearchResultCardRow: View, Equatable {
             Menu {
                 ForEach(Array(group.versions.enumerated()), id: \.offset) { index, version in
                     Button { actions.selectVersion(index, group) } label: {
-                        if index == versionIndex {
+                        if index == place.versionIndex {
                             Label(editionName(version) ?? "\(index + 1)", systemImage: "checkmark")
                         } else {
                             Text(editionName(version) ?? "\(index + 1)")
@@ -400,12 +483,12 @@ struct SearchResultCardRow: View, Equatable {
         Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), systemImage: "text.quote") {
             actions.copy(item)
         }
-        if canSearchInBook {
+        if place.canSearchInBook {
             Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), systemImage: "magnifyingglass") {
                 actions.searchInBook?(item)
             }
         }
-        if canDelete {
+        if place.canDelete {
             Button(String(localized: "Delete", defaultValue: "מחק"), systemImage: "trash", role: .destructive) {
                 actions.delete?([group])
             }
@@ -415,41 +498,41 @@ struct SearchResultCardRow: View, Equatable {
     // MARK: Loading
 
     private var snippetKey: AnyHashable? {
-        item.hasResolvedSnippet || keywords.isEmpty ? nil
-            : SearchResultSnippetProvider.original.requestID(item, keywords, mode, nearDistance)
+        item.hasResolvedSnippet || place.keywords.isEmpty ? nil
+            : SearchResultSnippetProvider.original.requestID(item, place.keywords, place.mode, place.nearDistance)
     }
 
-    /// The original archives resolve their snippet when the row is first shown.
+    /// The original archives resolve their snippet when the place is first shown.
     private func resolveSnippet() async {
-        resolvedHit = nil
+        state.resolvedHit = nil
         guard let key = snippetKey else { return }
         try? await Task.sleep(for: .seconds(0.05))
         guard !Task.isCancelled else { return }
-        let hit = await SearchResultSnippetProvider.original.resolve(item, keywords, mode, nearDistance)
+        let hit = await SearchResultSnippetProvider.original.resolve(item, place.keywords, place.mode, place.nearDistance)
         guard !Task.isCancelled, snippetKey == key else { return }
-        resolvedHit = hit
+        state.resolvedHit = hit
     }
 
     private var previewKey: String {
-        "\(item.stableID):\(item.backendLocator?.backend == .otzaria ? otzariaUnitMode : ""):\(retryToken)"
+        "\(item.stableID):\(item.backendLocator?.backend == .otzaria ? otzariaUnitMode : ""):\(state.retryToken)"
     }
 
     private func loadPreview() async {
-        guard isExpanded, let locator = item.backendLocator, segmentsKey != previewKey else {
-            showsPlaceholder = false
+        guard isExpanded, let locator = item.backendLocator, state.segmentsKey != previewKey else {
+            state.showsPlaceholder = false
             return
         }
         let key = previewKey
         let motion = reduceMotion ? nil : SearchCardMotion.toggle
-        if failure != nil { withAnimation(motion) { failure = nil } }
+        if state.failure != nil { withAnimation(motion) { state.failure = nil } }
         // A fast load shows no placeholder; one that did appear stays long
         // enough not to flash.
-        placeholderShownAt = nil
+        state.placeholderShownAt = nil
         let placeholder = Task { @MainActor in
             try await Task.sleep(for: SearchPlaceholderTiming.delay)
             try Task.checkCancellation()
-            withAnimation(motion) { showsPlaceholder = true }
-            placeholderShownAt = .now
+            withAnimation(motion) { state.showsPlaceholder = true }
+            state.placeholderShownAt = .now
         }
         defer { placeholder.cancel() }
         var loaded: [SearchPreviewSegment] = []
@@ -463,7 +546,7 @@ struct SearchResultCardRow: View, Equatable {
             } else {
                 section = try await BackendCoordinator.shared.section(at: locator)
             }
-            loaded = SearchPreviewSegment.around(locator, in: section.segments, terms: item.highlightTerms ?? keywords)
+            loaded = SearchPreviewSegment.around(locator, in: section.segments, terms: item.highlightTerms ?? place.keywords)
         } catch {
             problem = error.localizedDescription
         }
@@ -471,20 +554,20 @@ struct SearchResultCardRow: View, Equatable {
         // Superseded providers may throw an ordinary error after cancellation.
         // Only the current request may publish.
         guard !Task.isCancelled, key == previewKey else {
-            showsPlaceholder = false
+            state.showsPlaceholder = false
             return
         }
-        if let shown = placeholderShownAt { try? await Task.sleep(until: shown + SearchPlaceholderTiming.minimum) }
+        if let shown = state.placeholderShownAt { try? await Task.sleep(until: shown + SearchPlaceholderTiming.minimum) }
         guard !Task.isCancelled, key == previewKey else {
-            showsPlaceholder = false
+            state.showsPlaceholder = false
             return
         }
-        withAnimation(motion) {
-            showsPlaceholder = false
-            failure = problem ?? (loaded.isEmpty ? text("The text is empty.", "הטקסט ריק.") : nil)
-            segments = loaded
-            segmentsKey = failure == nil ? key : nil
-        }
+        // The loaded lines take their place at once: the found line may change
+        // its text here, and it is not resized by an animation.
+        state.showsPlaceholder = false
+        state.failure = problem ?? (loaded.isEmpty ? text("The text is empty.", "הטקסט ריק.") : nil)
+        state.segments = loaded
+        state.segmentsKey = state.failure == nil ? key : nil
     }
 }
 
@@ -500,44 +583,44 @@ private struct SearchCardTextFrame: ViewModifier {
     }
 }
 
-// MARK: - What a row shows
+// MARK: - What a place shows
 
-/// The lines of one row: the found one, and in an open row those around it.
+/// The lines of one place: the found one, and in an open place those around it.
+///
+/// The found line is the same text folded and open, so its row never changes
+/// height when the place opens. It starts shortly before the first found word
+/// and holds about as many characters as fill the folded line; an open place
+/// shows what comes before that in the row above, ending in "…", and the rest
+/// in the row below, starting with "…". VoiceOver reads the whole line once,
+/// on the found row.
 @MainActor
 struct SearchResultCardContent {
     struct Line: Identifiable {
         let id: String
         let text: AttributedString
         let isRTL: Bool
+        /// What VoiceOver reads, when it is more than `text`.
+        var spoken: String?
+        /// A piece of the found line shown beside it; read with the found line.
+        var isPartOfFound = false
     }
 
     var before: [Line] = []
     var found: Line?
+    var foundRest: Line?
     var translation: Line?
     var after: [Line] = []
     var lacksTranslation = false
 
     init(segments: [SearchPreviewSegment], readerMode: LibraryReaderTextMode, item: SearchResultItem,
-         snippet: NSAttributedString?, isExpanded: Bool, charactersBeforeMatch: Int) {
+         snippet: NSAttributedString?, isExpanded: Bool, charactersBeforeMatch: Int, charactersShown: Int) {
         let snippetLine = snippet.map { value in
             Line(id: "search-result-text-\(item.stableID)",
-                 text: SearchMatchStyle.display(value, charactersBeforeMatch: isExpanded ? nil : charactersBeforeMatch),
+                 text: SearchMatchStyle.display(value, charactersBeforeMatch: nil),
                  isRTL: value.string.isParagraphRTL)
         }
         found = snippetLine
         var passedMatch = false
-        defer {
-            if !isExpanded {
-                // Once the book's own line is loaded, the folded row shows it
-                // too, so opening and folding change only what is around it.
-                if passedMatch, let line = found {
-                    found = Line(id: snippetLine?.id ?? line.id,
-                                 text: SearchMatchStyle.trimmed(line.text, charactersBeforeMatch: charactersBeforeMatch),
-                                 isRTL: line.isRTL)
-                }
-                before = []; translation = nil; after = []; lacksTranslation = false
-            }
-        }
         for segment in segments {
             let primary = segment.primary.map {
                 Line(id: "search-preview-source-\(item.stableID)-\(segment.id)", text: $0.text, isRTL: $0.isRTL)
@@ -567,6 +650,29 @@ struct SearchResultCardContent {
         }
         // The page does not say which line was found: keep the result's own text.
         if !passedMatch { after = before + after; before = [] }
+
+        if let whole = found {
+            let parts = SearchMatchStyle.split(whole.text, charactersBeforeMatch: charactersBeforeMatch,
+                                               charactersShown: charactersShown)
+            let shown = (parts.start.characters.isEmpty ? AttributedString() : AttributedString("… "))
+                + parts.shown
+                + (parts.rest.characters.isEmpty ? AttributedString() : AttributedString(" …"))
+            // Folded, the line keeps the result's own identifier; open, the
+            // book's line (the same view either way).
+            found = Line(id: isExpanded ? whole.id : snippetLine?.id ?? whole.id, text: shown,
+                         isRTL: whole.isRTL, spoken: String(whole.text.characters))
+            if !parts.start.characters.isEmpty {
+                before.append(Line(id: "search-found-start-\(item.stableID)",
+                                   text: parts.start + AttributedString(" …"), isRTL: whole.isRTL, isPartOfFound: true))
+            }
+            if !parts.rest.characters.isEmpty {
+                foundRest = Line(id: "search-found-rest-\(item.stableID)",
+                                 text: AttributedString("… ") + parts.rest, isRTL: whole.isRTL, isPartOfFound: true)
+            }
+        }
+        if !isExpanded {
+            before = []; foundRest = nil; translation = nil; after = []; lacksTranslation = false
+        }
     }
 }
 
@@ -608,6 +714,42 @@ extension SearchMatchStyle {
         }
         result += AttributedString(string.substring(from: position))
         return result
+    }
+
+    /// The found line in three: what comes before its start, shortly before the
+    /// first found word; about `charactersShown` characters from there, ending
+    /// on a word; and the rest.
+    static func split(_ text: AttributedString, charactersBeforeMatch: Int, charactersShown: Int)
+        -> (start: AttributedString, shown: AttributedString, rest: AttributedString) {
+        let characters = text.characters
+        let firstMark = text.runs.first(where: { $0.swiftUI.backgroundColor != nil })
+        var from = characters.startIndex
+        if let mark = firstMark?.range.lowerBound {
+            let prefix = characters[characters.startIndex..<mark]
+            if prefix.count > charactersBeforeMatch {
+                let cut = prefix.index(prefix.endIndex, offsetBy: -charactersBeforeMatch)
+                from = prefix[cut...].firstIndex(where: \.isWhitespace).map { prefix.index(after: $0) } ?? cut
+            }
+        }
+        let tail = characters[from...]
+        var to = tail.endIndex
+        if tail.count > charactersShown {
+            let limit = tail.index(tail.startIndex, offsetBy: charactersShown)
+            // Never before the end of the first found words.
+            let floor = max(firstMark?.range.upperBound ?? from, from)
+            if let space = tail[floor..<max(floor, limit)].lastIndex(where: \.isWhitespace) {
+                to = space
+            } else if limit > floor {
+                to = limit
+            } else if let space = tail[floor...].firstIndex(where: \.isWhitespace) {
+                to = space
+            }
+        }
+        var rest = AttributedString(text[to...])
+        while let first = rest.characters.first, first.isWhitespace {
+            rest.characters.removeFirst()
+        }
+        return (AttributedString(text[text.startIndex..<from]), AttributedString(text[from..<to]), rest)
     }
 
     /// Starts a line shortly before its first found word.

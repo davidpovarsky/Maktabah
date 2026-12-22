@@ -243,11 +243,14 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 entryMode: .relationships,
                 chrome: chrome,
                 selectedTool: extensibleTool,
-                configuration: .maayanotPanel,
+                configuration: .maayanotPanel(paper: TextViewState.shared.backgroundColor),
                 presentationOptions: .init(showsDetailsInPlace: chrome == .floatingPanel),
                 actions: actions
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))
+            // The panel's light or dark follows the paper, not the system, so
+            // its text keeps the contrast its palette was checked for.
+            .environment(\.colorScheme, MaayanotPanelPalette(paper: TextViewState.shared.backgroundColor).colorScheme)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if selectedToolID == .links, backendCoordinator.activeBackendID == .otzaria,
                    let scope = originalSession.automaticLinksScope(for: selection) {
@@ -368,7 +371,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             return value
         })
         return TorahInspectorSearchCapability(registry: scope.registry, ownerID: scope.ownerID,
-            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.maayanotPanel.theme,
+            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.maayanotPanel(paper: TextViewState.shared.backgroundColor).theme,
             validate: scope.validate)
     }
 
@@ -859,12 +862,71 @@ private struct FullV32InspectorCacheObservation: UIViewRepresentable {
 
 #endif
 
+#if os(iOS)
+/// The study panel's colours on each reader paper. The panel stands on the
+/// paper itself and its surfaces are a shade of it, so it sits right on white,
+/// sepia, grey, dark-brown and black paper alike (the package's default is the
+/// system background, which left the panel black beside brown paper and white
+/// beside sepia). Text and accent are set here rather than taken from the
+/// system, and the panel's colour scheme follows the paper, so they read at
+/// 4.5:1 on every paper whatever the system appearance is
+/// (MaayanotPanelPaletteTests).
+struct MaayanotPanelPalette {
+    let isDark: Bool
+    /// sRGB channels, 0...1.
+    let paper: [Double]
+    let primaryText: [Double]
+    let secondaryText: [Double]
+    /// The accent as given to the panel; see `drawnAccent`.
+    let accent: [Double]
+
+    init(paper background: BackgroundColor) {
+        isDark = background.isDark
+        let traits = UITraitCollection(userInterfaceStyle: background.isDark ? .dark : .light)
+        paper = MaayanotCoverPalette.rgb(background.nsColor.resolvedColor(with: traits))
+        primaryText = Self.rgb(isDark ? (250, 248, 244) : (28, 24, 20))
+        secondaryText = Self.rgb(isDark ? (236, 232, 226) : (92, 80, 66))
+        // Mid-grey paper leaves little room, so its accent is nearly white.
+        accent = Self.rgb(background == .gray ? (255, 246, 230) : isDark ? (255, 228, 186) : (150, 100, 50))
+    }
+
+    /// Cards and capsules: the paper with 5% of the primary colour, as the
+    /// panel draws them (`Color.primary.opacity(0.05)`).
+    var surface: [Double] {
+        MaayanotCoverPalette.mix(paper, isDark ? [1, 1, 1] : [0, 0, 0], amount: 0.05)
+    }
+
+    /// The accent as the panel draws it: darkened by 30% in light mode
+    /// (TorahStudyTint in the package).
+    var drawnAccent: [Double] { isDark ? accent : accent.map { $0 * 0.7 } }
+
+    var colorScheme: ColorScheme { isDark ? .dark : .light }
+
+    var theme: TorahInspectorTheme {
+        var theme = TorahInspectorConfiguration.legacy.theme
+        theme.background = Self.color(paper)
+        theme.elevatedSurface = Color.primary.opacity(0.05)
+        theme.primaryText = Self.color(primaryText)
+        theme.secondaryText = Self.color(secondaryText)
+        theme.accent = Self.color(accent)
+        theme.divider = Self.color(secondaryText).opacity(0.25)
+        return theme
+    }
+
+    private static func rgb(_ c: (Int, Int, Int)) -> [Double] {
+        [Double(c.0) / 255, Double(c.1) / 255, Double(c.2) / 255]
+    }
+
+    private static func color(_ c: [Double]) -> Color {
+        Color(.sRGB, red: c[0], green: c[1], blue: c[2])
+    }
+}
+
 private extension TorahInspectorConfiguration {
-    /// The panel's surfaces are a shade of the page, so they sit right on white,
-    /// sepia, grey and black paper alike.
-    static var maayanotPanel: Self {
+    static func maayanotPanel(paper: BackgroundColor) -> Self {
         var configuration = Self.legacy
-        configuration.theme.elevatedSurface = Color.primary.opacity(0.05)
+        configuration.theme = MaayanotPanelPalette(paper: paper).theme
         return configuration
     }
 }
+#endif
