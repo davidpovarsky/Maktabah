@@ -23,6 +23,7 @@ struct iOSTOCView: View {
     @State private var selectionScrollTask: Task<Void, Never>?
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.layoutDirection) private var appLayoutDirection
     @Environment(\.readerSidebarOwnsToggle) private var sidebarOwnsToggle
     @Environment(\.readerSidebarUsesSharedSearch) private var sidebarUsesSharedSearch
 
@@ -143,6 +144,10 @@ struct iOSTOCView: View {
                 } else {
                     ScrollViewReader { proxy in
                         ThemeList(isGrouped: true) {
+                            // The first row of the list, so it is always laid out below the
+                            // bar and its search field. As a safe-area inset of the list it sat
+                            // under the iPad sidebar's search field and could not be seen.
+                            if searchText.isEmpty { structurePicker }
                             ForEach(identifiableNodes) { item in
                                 TOCNodeRow(
                                     item: item,
@@ -216,9 +221,6 @@ struct iOSTOCView: View {
                     }
                 }
             }
-            // Part of the list's own safe area. As a row above the list it was laid
-            // out before the bar had its height, and stayed under it.
-            .safeAreaInset(edge: .top, spacing: 0) { structurePicker }
         }
         .toolbar {
             // While loading, failed or empty there is no list to carry it.
@@ -246,9 +248,11 @@ struct iOSTOCView: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("toc-structure-picker")
             .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: tocViewModel) }
-            .padding(.horizontal)
-            .padding(.vertical, 8)
-            .background(Color.appBackground)
+            // The list is drawn right to left for its rows; the segments follow the app's language.
+            .environment(\.layoutDirection, appLayoutDirection)
+            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
         }
     }
 

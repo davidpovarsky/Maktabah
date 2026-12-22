@@ -478,6 +478,9 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** this entry's commit.
 - **Test:** `StructurePickerTraceTests` (coordinator with the online library active; fake provider refuses another
   library); `TOCStructurePickerLayoutTests` (the picker is shown and not under the bar).
+- **Picker placement:** the Chapters/Parasha picker is the first row of the contents list. As a safe-area inset of
+  the list it was drawn under the iPad sidebar's search field (seen on app 4, 2026-12-22: in the hierarchy at
+  y 181–212, behind "Search Contents"), which is why Exodus seemed to have no Parasha structure.
 
 
 ### Sefaria runtime follows a replaced session
