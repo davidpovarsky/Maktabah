@@ -213,6 +213,22 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `ListRowOrderGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the arrow's side in right-to-left and left-to-right
   layout).
 
+### A mark belongs to the text version it was made on
+- **What:** Before a stored mark is drawn, the words it was made on (`context`) are compared with the text at
+  its offsets, vowels and directional marks aside. On a match it is drawn there; if the words are elsewhere in
+  the same text it moves there; otherwise nothing is drawn. A note whose words are only spaces (a whole-chapter
+  note) draws nothing; a mark without stored words keeps its offsets. Stored notes do not change.
+- **Why:** Owner/coordinator request after the third integrated app: a translation shares the content id, so a
+  Hebrew mark was drawn on the same character offsets of the English text, on the wrong words (and the other
+  way round).
+- **If undone:** the user's own marks appear on unrelated words in another language's text.
+- **Not done yet:** a quiet sign on the verse when the mark's own version is not shown (the request's example).
+  It needs a render flag the reader does not have; for now such a mark is simply not drawn.
+- **Where:** `CrossBackendAnnotationResolver.placed(_:in:)`, used by `annotations(forBookID:...)` for the marks
+  stored with the content id.
+- **Commit:** see `git log -- Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift` (2026-12-22).
+- **Test:** `AnnotationTextVersionTests` in `Maktabah-iOSNativeTests/AnnotationTextVersionTests.swift`.
+
 ### English translations read left to right
 - **What:** Text direction follows the first letter that has one, per paragraph. Hebrew and Arabic read right to
   left; Latin text reads left to right.
@@ -303,6 +319,29 @@ first compiled and run in the second integration build. Until then they are unpr
     `Outcome(matches:lookupFailed:)`; behaviour is the same.
   - The two retries are not tested. They are inline in two views, one of them upstream-owned
     (`iOSLibraryView`).
+
+## Reader
+
+### Loading state and retry on the page
+- **What:** While a book's text has not arrived, the page shows the system `ProgressView` on the page's own
+  paper colour, only after 300 ms. If loading fails, a short message with the error and "Try Again" replaces
+  the error text that used to be drawn as page content.
+- **Why:** Coordinator and owner rule, 2026-12-22: a tap must be seen to be received; online books can take
+  seconds. A functional need, not a redesign.
+- **If undone:** An opened book shows an empty page until its text arrives, and a failed load has no way to retry.
+- **Where:** `iOSReaderView.swift`: `ReaderLoadingPhase`, `ReaderLoadingOverlay`.
+- **Commit:** this entry's commit.
+- **Test:** `ReaderLoadingStateTests` (the three states and the delay).
+
+### A shelf book opens in the same update as the tap
+- **What:** `iOSNavigationManager.openBook` presents a book that has a backend locator at once; other books keep
+  the asynchronous path.
+- **Why:** Through a `Task`, the new tab waited for a free main actor, seconds right after launch, and the tap
+  looked lost.
+- **If undone:** Covers seem not to respond after launch or under load.
+- **Where:** `iOSNavigationManager.openBook(_:options:)`.
+- **Commit:** 4ad857eea2.
+- **Test:** `LibraryOpenRequestTests`.
 
 ## Libraries and data
 

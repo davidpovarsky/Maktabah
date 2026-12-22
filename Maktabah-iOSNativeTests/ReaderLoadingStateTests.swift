@@ -1,0 +1,17 @@
+import XCTest
+@testable import Maktabah
+
+/// The page's three states while a book loads (FORK_DECISIONS: reader loading state).
+final class ReaderLoadingStateTests: XCTestCase {
+    func testEmptyPageWaitsTextShowsAndFailureOffersRetry() {
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: true, state: .idle), .waiting)
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: true, state: .loading), .waiting)
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: .loaded), .text)
+        // The failed load also writes its message into the page text; the failure must still win.
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: .error("offline")), .failed("offline"))
+    }
+
+    func testSpinnerWaitsLongEnoughNotToFlash() {
+        XCTAssertEqual(ReaderLoadingOverlay.spinnerDelay, .milliseconds(300))
+    }
+}

@@ -240,6 +240,7 @@ struct iOSReaderView: View {
                 showingAnnotationActionSheet: $showingAnnotationActionSheet
             )
             .equatable()
+            .overlay { ReaderLoadingOverlay(viewModel: viewModel, paper: backgroundColor) }
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
         .navigationTitle(book.shownTitle)
@@ -549,3 +550,75 @@ extension _ReaderTextContentView: @MainActor Equatable {
             lhs.textViewState.backgroundColorIndex == rhs.textViewState.backgroundColorIndex
     }
 }
+
+#if os(iOS)
+/// What the page shows while its text is not there yet (FORK_DECISIONS: reader loading state).
+enum ReaderLoadingPhase: Equatable {
+    case text, waiting, failed(String)
+
+    static func of(contentIsEmpty: Bool, state: ViewModelState) -> ReaderLoadingPhase {
+        if case .error(let message) = state { return .failed(message) }
+        return contentIsEmpty ? .waiting : .text
+    }
+}
+
+/// An online book can take seconds to arrive. Without this the page stayed
+/// empty and a tap looked lost; a failure showed only as page text.
+struct ReaderLoadingOverlay: View {
+    let viewModel: ReaderViewModel
+    let paper: Color
+    @Environment(\.locale) private var locale
+    @State private var spinnerDue = false
+
+    /// A spinner that flashes for a quick load is noise; show it only after this.
+    static let spinnerDelay: Duration = .milliseconds(300)
+
+    var body: some View {
+        let phase = ReaderLoadingPhase.of(contentIsEmpty: viewModel.contentText.isEmpty, state: viewModel.state)
+        let text = StudyWorkspaceText(locale: locale)
+        // A real base view, so the task below runs in every phase (a Group of
+        // EmptyView alone has no view to attach it to); it passes touches on.
+        ZStack {
+            Color.clear.allowsHitTesting(false)
+            switch phase {
+            case .text:
+                EmptyView()
+            case .waiting:
+                if spinnerDue {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(paper)
+                        .accessibilityLabel(text("Loading the text", "טוען את הטקסט"))
+                }
+            case .failed(let message):
+                VStack(spacing: 12) {
+                    Text(text("The text could not be loaded", "לא הצלחנו לטעון את הטקסט")).font(.headline)
+                    Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    Button(text("Try Again", "ניסיון נוסף")) { retry() }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("reader-load-retry")
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(paper)
+            }
+        }
+        .task(id: phase) {
+            spinnerDue = false
+            guard phase == .waiting else { return }
+            try? await Task.sleep(for: Self.spinnerDelay)
+            if !Task.isCancelled { spinnerDue = true }
+        }
+    }
+
+    private func retry() {
+        viewModel.state = .loading
+        viewModel.contentText = ""
+        if let destination = viewModel.currentDestination {
+            viewModel.loadBackendContent(destination)
+        } else {
+            viewModel.loadInitialContent()
+        }
+    }
+}
+#endif
