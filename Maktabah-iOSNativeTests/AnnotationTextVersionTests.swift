@@ -51,3 +51,27 @@ struct AnnotationTextVersionTests {
         #expect(CrossBackendAnnotationResolver.placed(legacy, in: english)?.rangeDiacritics == NSRange(location: 3, length: 4))
     }
 }
+
+@Suite("A quote without letters or digits is no quote")
+struct AnnotationQuotedTextTests {
+    private func note(_ context: String) -> Annotation {
+        Annotation(id: 1, bkId: -3, contentId: 1, range: NSRange(location: 0, length: 1),
+                   rangeDiacritics: NSRange(location: 0, length: 1), colorHex: "#FFCC00", type: .highlight,
+                   note: "Compare with verse 14", createdAt: 0, context: context, page: 1, part: 1)
+    }
+
+    @Test("A lone direction mark, a blank or punctuation draws no quote line")
+    func noQuote() {
+        #expect(note("\u{202B}").quotedText == nil) // as stored for a whole-chapter note
+        #expect(note(" ").quotedText == nil)
+        #expect(note("").quotedText == nil)
+        #expect(note("\u{200F}\u{05C3}").quotedText == nil)
+    }
+
+    @Test("Words and numbers are a quote")
+    func quote() {
+        #expect(note("וַיֹּאמֶר אֱלֹהִים").quotedText == "וַיֹּאמֶר אֱלֹהִים")
+        #expect(note("God said").quotedText == "God said")
+        #expect(note("12").quotedText == "12")
+    }
+}

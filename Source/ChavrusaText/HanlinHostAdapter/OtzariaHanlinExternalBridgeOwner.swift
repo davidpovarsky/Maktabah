@@ -337,25 +337,30 @@ extension EnvironmentValues {
 struct OtzariaHanlinBridgeSettingsProjection: View {
     let scene: HanlinBridgeHostScene
     @Environment(\.locale) private var locale
+    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
 
     var body: some View {
-        // The SDK's own form. It takes the page, card, text and tint colours from
-        // maayanotHanlinColors() below.
-        HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
-            actions: scene.settingsActions)
-            // Do not carry the SDK Form's pending action/error into a new scene.
-            .id(ObjectIdentifier(scene))
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if let connectionNotice {
-                    Text(verbatim: connectionNotice)
-                        .font(.callout)
-                        .hanlinSecondaryForeground()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding()
-                        .accessibilityIdentifier("hanlin.bridge.hostNotice")
-                }
+        // The notice stands above the SDK's form, not in a top inset over it: as an
+        // inset it had no background, so scrolled rows showed through it, and at the
+        // largest text sizes the form's first header ran into its second line.
+        VStack(spacing: 0) {
+            if let connectionNotice {
+                Text(verbatim: connectionNotice)
+                    .font(.callout)
+                    .hanlinSecondaryForeground()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(useDefaultTheme ? Color(uiColor: .systemGroupedBackground) : .appBackground)
+                    .accessibilityIdentifier("hanlin.bridge.hostNotice")
             }
-            .maayanotHanlinColors()
+            // The SDK's own form. It takes the page, card, text and tint colours from
+            // maayanotHanlinColors() below.
+            HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+                actions: scene.settingsActions)
+                // Do not carry the SDK Form's pending action/error into a new scene.
+                .id(ObjectIdentifier(scene))
+        }
+        .maayanotHanlinColors()
     }
 
     private var connectionNotice: String? {

@@ -166,10 +166,9 @@ class AnnotationContentView: UIView, UIContentView {
     }
 
     /// Direction marks alone are not text.
+    /// No letter or digit: a blank or a lone direction mark counts as no quote.
     static func isBlank(_ text: String) -> Bool {
-        text.unicodeScalars.allSatisfy {
-            CharacterSet.whitespacesAndNewlines.contains($0) || $0.properties.generalCategory == .format
-        }
+        !Annotation.hasReadableText(text)
     }
 
     private func buildAttributedContext(for ann: Annotation, font: UIFont) -> NSAttributedString {

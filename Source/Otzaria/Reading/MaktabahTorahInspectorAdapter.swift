@@ -1019,10 +1019,10 @@ final class MaktabahTorahInspectorSession {
             // A note on a whole chapter keeps no marked words (a blank character), which
             // left an empty line in the panel; it names its place, "פרק א׳", as the notes
             // screen does.
-            let quote = annotation.context.trimmingCharacters(in: .whitespacesAndNewlines)
+            // A lone direction mark (U+202B) is no quote either: it drew an empty line.
             return TorahInspectorNote(
                 id: noteID,
-                selectedText: !quote.isEmpty ? annotation.context
+                selectedText: annotation.quotedText != nil ? annotation.context
                     : annLoc.flatMap(BookAnnotationsViewModel.passage(at:)) ?? selection.preferredSegmentRef ?? selection.canonicalRef,
                 note: noteBody,
                 tag: annotation.tags.first
