@@ -115,7 +115,9 @@ struct SearchResultCardRow: View, Equatable {
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60)
 
         VStack(alignment: .leading, spacing: 0) {
+            // The same view in both states, never animated: only the arrow turns.
             header(chapter: item.chapterTitle ?? hit?.chapterTitle)
+                .transaction { $0.animation = nil }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                 .padding(.bottom, -6)
 
@@ -139,7 +141,9 @@ struct SearchResultCardRow: View, Equatable {
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, 13)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        // Pinned to the top: centred, the place line and the arrow moved with
+        // the cell's animated height while the row opened or folded.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         // Lines that fade out while the row shrinks stay inside its card.
         .clipped()
         .overlay(alignment: .top) { openArea(content) }
