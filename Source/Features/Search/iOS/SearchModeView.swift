@@ -214,14 +214,16 @@ struct SearchModeView: View {
     }
 
     private func searchResultsView(session: UnifiedSearchSessionController) -> some View {
-        let filtered = session.filteredResults
+        // In a new search's first 300 ms the previous results stay, unpaged.
+        let held = session.heldResults
+        let filtered = held ?? session.filteredResults
         let publishedGeneration = session.nativeContinuationGeneration
 
         return SearchResultsListView(
             results: filtered,
-            isLoadingMore: session.isLoadingMore,
-            hasMore: session.hasMore,
-            automaticallyLoadsMore: session.allowsAutomaticPaging && session.resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            isLoadingMore: held == nil && session.isLoadingMore,
+            hasMore: held == nil && session.hasMore,
+            automaticallyLoadsMore: held == nil && session.allowsAutomaticPaging && session.resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             nativeContinuation: session.nativeSearchContinuation,
             zoomNamespace: zoomNamespace,
             onLoadMore: {

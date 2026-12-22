@@ -291,6 +291,29 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commits:** df1c7af103, f4672c9338, 89e98d153c, 33fe678a8a.
 - **Test:** `GlobalSearchNativeAcceptanceTests` (UI) uses the field and the chip.
 
+### Search animation
+- **What:** On submit, the main search field's magnifier travels a small circle without turning (3 pt sideways,
+  4 pt up, 1.2 s a round, linear, in the tint colour) and glides back to its place in 0.22 s ease-out when the
+  search ends, fails, is stopped or replaced, when the screen goes away or the app goes to the background. For
+  300 ms nothing else changes: whatever was on screen at submit (results, "no results", an error, the history)
+  stays until the placeholders or the answer arrive, so no other screen flashes in between. After 300 ms without an answer: the placeholder
+  cards and the "searching…" header with Stop, shown at least 400 ms. After 5 s the same line says "still
+  searching…". The results fade in once, 0.25 s, all cards together, over placeholders that stay solid until
+  the fade ends; an answer within 300 ms replaces the old results at once. Reduce Motion: the magnifier does not
+  move, and results appear at once. The results header's book filter field is not affected.
+- **Why:** The owner approved this demo on 2026-12-22 (search-cards-design/search-animation.html).
+- **If undone:** A blank or flashing screen on a quick search, no sign of life in the field while Sefaria
+  answers, and cards that go pale while replacing the placeholders.
+- **Where:** `SearchPlaceholderTiming` (the timing, as pure values) and `GlobalSearchContent.updatePlaceholders`;
+  the magnifier in `GlobalSearchTextField.setSearching` (its leftView layer only, so text and cursor stay put);
+  `heldResults` and `stillSearchingText` in `UnifiedSearchSessionController`; `SearchModeView` shows the held
+  results unpaged.
+- **Late answers:** a late answer of an older query cannot end the newer one: every submission runs
+  `stopEngineWork`, which advances `searchGeneration`; the Sefaria observer and the Zayit task check it before
+  they touch `isSearching`, and the Otzaria engine checks its own `searchGeneration` before `isSearching = false`.
+- **Test:** `SearchLoadingTimingTests` (under 300 ms, over 300 ms, 5 s, stop, a replaced query, Reduce Motion,
+  the magnifier's circle, the screen kept at submit).
+
 ### Search cards open in rows
 - **What:** Each found place is four List rows of its book's card: the place line and arrow; the lines before
   the found one; the found line; and the rest of the found line, the lines after it, the buttons and the

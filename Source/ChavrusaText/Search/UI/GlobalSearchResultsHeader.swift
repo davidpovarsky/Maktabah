@@ -5,6 +5,8 @@ import UIKit
 /// chip above (`global-search-header-sort`); a second sort menu here repeated it.
 struct GlobalSearchResultsHeader: View {
     @Bindable var session: UnifiedSearchSessionController
+    /// While a new search keeps the previous results on screen, their count.
+    var heldSummary: String? = nil
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .subheadline) private var fieldHeight: CGFloat = 36
@@ -43,7 +45,7 @@ struct GlobalSearchResultsHeader: View {
     private var title: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(text("Search Results", "תוצאות חיפוש")).font(.headline)
-            Text(session.loadedResultsSummary)
+            Text(heldSummary ?? session.loadedResultsSummary)
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("global-search-count")

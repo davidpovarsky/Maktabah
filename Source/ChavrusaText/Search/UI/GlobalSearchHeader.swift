@@ -11,7 +11,8 @@ struct GlobalSearchHeader: View {
         VStack(spacing: 10) {
             // System search field + existing popover options button right beside it.
             HStack(spacing: 12) {
-                NativeGlobalSearchField(text: $session.query, onSubmit: onSubmit)
+                // The magnifier circles while the search runs (SearchPlaceholderTiming).
+                NativeGlobalSearchField(text: $session.query, isSearching: session.isSearching, onSubmit: onSubmit)
                     .frame(maxWidth: .infinity)
                 Button {
                     session.showsAdvancedOptions = true

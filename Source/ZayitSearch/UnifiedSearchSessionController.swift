@@ -28,7 +28,19 @@ final class UnifiedSearchSessionController {
         nativeSearchContinuation.originalResultsDidPublish()
         #endif
     } }
-    var isSearching: Bool = false
+    var isSearching: Bool = false {
+        // A finished, failed or stopped search shows its own outcome.
+        didSet { if !isSearching { releaseHeldResults() } }
+    }
+    /// The results shown before this search, kept on screen for its first
+    /// 300 ms so that a quick answer replaces them without a flash (owner-
+    /// approved demo, 2026-12-22). Released when the placeholders appear or
+    /// the search ends.
+    private(set) var heldResults: [SearchResultItem]?
+    private(set) var heldResultsSummary: String?
+    /// Whatever was on screen at submit (results, no results, an error, the
+    /// history…), kept the same way.
+    private(set) var heldScreen: SearchPlaceholderTiming.Kept?
     var errorMessage: String? = nil
     var hasMore: Bool = false
     var isLoadingMore: Bool = false
@@ -319,6 +331,15 @@ final class UnifiedSearchSessionController {
         }
     }
 
+    /// The header line after 5 s of searching: the same text, still searching.
+    var stillSearchingText: String {
+        let text = StudyWorkspaceText.appLanguage
+        let name = isSefaria ? text(BackendCoordinator.shared.activeBackendID.maayanotName)
+            : scope == .zayit ? text(.zayit) : text(.otzaria)
+        return isSefaria ? text("Still searching \(name)…", "עדיין מחפש ב־\(name)…")
+            : text("Still searching \(name)…", "עדיין מחפש ב\(name)…")
+    }
+
     var statusText: String {
         let text = StudyWorkspaceText.appLanguage
         if isSefaria {
@@ -355,6 +376,14 @@ final class UnifiedSearchSessionController {
             return
         }
         guard !(isSearching && submittedConfiguration == requestConfiguration) else { return }
+        // What is on screen now stays for the first 300 ms. A search replaced
+        // while it runs keeps what its own start kept.
+        let wasRunning = isSearching
+        let kept = wasRunning ? heldScreen : SearchPlaceholderTiming.screenAtSubmit(
+            isDirty: resultsAreDirty, hasSubmitted: hasSubmitted, wasCancelled: wasCancelled,
+            resultCount: filteredResults.count, errorMessage: errorMessage, packageMissing: packageMissing)
+        let keptResults = wasRunning ? heldResults : kept == .results ? filteredResults : nil
+        let keptSummary = wasRunning ? heldResultsSummary : keptResults == nil ? nil : loadedResultsSummary
         stopEngineWork()
         removedResultIDs.removeAll()
         submittedConfiguration = requestConfiguration
@@ -375,6 +404,10 @@ final class UnifiedSearchSessionController {
             return
         }
         submissionRevision += 1
+        // Set after stopEngineWork, whose isSearching = false releases them.
+        heldScreen = kept
+        heldResults = keptResults
+        heldResultsSummary = keptSummary
         acceptsEngineUpdates = true
         resultKitabFilter = ""
         allowsAutomaticPaging = true
@@ -825,7 +858,15 @@ final class UnifiedSearchSessionController {
         submittedConfiguration = requestConfiguration
     }
 
+    func releaseHeldResults() {
+        guard heldResults != nil || heldResultsSummary != nil || heldScreen != nil else { return }
+        heldResults = nil
+        heldResultsSummary = nil
+        heldScreen = nil
+    }
+
     func clearResults() {
+        releaseHeldResults()
         stopEngineWork()
         removedResultIDs.removeAll()
         results = []
