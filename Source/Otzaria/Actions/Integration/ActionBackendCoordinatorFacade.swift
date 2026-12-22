@@ -901,6 +901,9 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
             let work: ActionWorkRef
             if let selected = query.workRef { work = selected }
             else {
+                // A Hebrew name with a Hebrew address ("שמות כג:ד") is read
+                // locally; anything else is left to the general resolver.
+                if let english = EmbeddedHebrewReference.english(input, works: works.works) { input = english }
                 let lookupInput = input
                 let matchTask = Task.detached {
                     try ActionBackendInvocationGuard.check(invocation, current: invocation.snapshot, target: query.backend)
@@ -1080,5 +1083,67 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         if let error = error as? ActionPortError { return error }
         if let error = error as? LibraryBackendError, error == .staleRequest { return ActionPortError.staleState }
         return ActionPortError.unavailable
+    }
+}
+
+/// Reads a Hebrew title and Hebrew numerals the way the catalogue names them,
+/// so a Hebrew reference does not need the online resolver.
+enum EmbeddedHebrewReference {
+    static func english(_ input: String, works: [LibraryWork]) -> String? {
+        let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return nil }
+        // The longest Hebrew title that the input starts with.
+        var best: (title: String, key: String)?
+        for work in works {
+            guard let he = work.heTitle?.trimmingCharacters(in: .whitespaces), !he.isEmpty,
+                  text.hasPrefix(he + " "), he.count > (best?.title.count ?? 0) else { continue }
+            best = (he, work.locator.workKey)
+        }
+        guard let best else { return nil }
+        let rest = text.dropFirst(best.title.count).trimmingCharacters(in: .whitespaces)
+        guard let address = address(rest) else { return nil }
+        return best.key + " " + address
+    }
+
+    /// "כג:ד" -> "23:4", "כג ד" -> "23:4", "ב." -> "2a", "ב:" -> "2b".
+    static func address(_ text: String) -> String? {
+        var parts: [String] = []
+        var token = ""
+        var amud: String?
+        func flush() -> Bool {
+            guard !token.isEmpty else { return true }
+            guard let number = number(token) else { return false }
+            parts.append(String(number)); token = ""; return true
+        }
+        let characters = Array(text)
+        for (index, character) in characters.enumerated() {
+            if ("א"..."ת").contains(String(character)) || "ךםןףץ".contains(character) {
+                token.append(character)
+            } else if "׳״'\"".contains(character) {
+                continue
+            } else if character == "." || (character == ":" && index == characters.count - 1) {
+                guard flush(), parts.count == 1 else { return nil }
+                amud = character == "." ? "a" : "b"
+            } else if character == ":" || character == " " || character == "," {
+                guard flush() else { return nil }
+            } else {
+                return nil
+            }
+        }
+        guard flush(), !parts.isEmpty, parts.count <= 3 else { return nil }
+        if let amud { return parts[0] + amud }
+        return parts.joined(separator: ":")
+    }
+
+    static func number(_ letters: String) -> Int? {
+        let values: [Character: Int] = ["א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9,
+            "י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50, "ס": 60, "ע": 70,
+            "פ": 80, "ף": 80, "צ": 90, "ץ": 90, "ק": 100, "ר": 200, "ש": 300, "ת": 400]
+        var total = 0
+        for letter in letters {
+            guard let value = values[letter] else { return nil }
+            total += value
+        }
+        return total > 0 ? total : nil
     }
 }

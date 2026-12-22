@@ -24,13 +24,21 @@ struct LibraryCommandPaletteAdapter: View {
     @State private var passages: [LibraryPassageMatch] = []
     /// The first exact place after launch takes a while to resolve.
     @State private var isResolvingPassage = false
+    /// The text whose places could not be checked (offline or too slow).
+    @State private var uncheckedQuery: String?
+    @State private var isRetrying = false
 
     private var query: String { sharesCatalogueQuery ? manager.libraryViewModel.searchQuery : localQuery }
+    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
     private var commands: [Command] {
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         // The row answers what was typed, so it carries that text and ranks first.
-        return passages.filter { $0.query == typed }.map { passage in
+        let unchecked = uncheckedQuery == typed && !passages.contains { $0.query == typed }
+        let notice = unchecked ? [Command(text("Couldn't check right now", "לא הצלחנו לבדוק עכשיו"), id: "passage:unchecked",
+            subtitle: isRetrying ? text("Trying again…", "מנסה שוב…") : text("Change the text to try again", "אפשר לשנות את הכתוב כדי לנסות שוב"),
+            section: Self.passagesSection, symbol: "exclamationmark.circle") {}] : []
+        return notice + passages.filter { $0.query == typed }.map { passage in
             Command(passage.query, id: "passage:" + passage.locator.persistenceKey, subtitle: passage.detail,
                     section: Self.passagesSection, symbol: "text.book.closed") {
                 passage.open(using: manager)
@@ -91,12 +99,25 @@ struct LibraryCommandPaletteAdapter: View {
             .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
             .task(id: query) {
                 let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard LibraryPassageMatch.mayNamePassage(typed) else { passages = []; isResolvingPassage = false; return }
+                guard LibraryPassageMatch.mayNamePassage(typed) else {
+                    passages = []; isResolvingPassage = false; uncheckedQuery = nil; return
+                }
                 isResolvingPassage = true
+                uncheckedQuery = nil
                 try? await Task.sleep(for: .milliseconds(300))
                 guard !Task.isCancelled else { return }
-                let found = await LibraryPassageMatch.find(typed)
+                var outcome = await LibraryPassageMatch.find(typed)
+                // Could not check: try twice more while the window stays open.
+                for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
+                    uncheckedQuery = typed; isRetrying = true; isResolvingPassage = false
+                    try? await Task.sleep(for: .seconds(3))
+                    guard !Task.isCancelled else { return }
+                    outcome = await LibraryPassageMatch.find(typed)
+                }
                 guard !Task.isCancelled else { return }
+                isRetrying = false
+                uncheckedQuery = outcome.couldNotCheck ? typed : nil
+                let found = outcome.matches
                 passages = found
                 isResolvingPassage = false
                 for index in found.indices.prefix(3) {
@@ -132,6 +153,9 @@ struct LibraryCommandPaletteAdapter: View {
             },
             emptyMessage: { text in
                 if text.isEmpty { return "" }
+                if uncheckedQuery == text.trimmingCharacters(in: .whitespacesAndNewlines) {
+                    return StudyWorkspaceText(locale: locale)("Couldn't check right now", "לא הצלחנו לבדוק עכשיו")
+                }
                 return isResolvingPassage
                     ? StudyWorkspaceText(locale: locale)("Looking for the passage…", "מחפש את המקום…")
                     : StudyWorkspaceText(locale: locale)("No books or passages found", "לא נמצאו ספרים או מקורות")
@@ -298,20 +322,33 @@ struct LibraryPassageMatch {
         text.count >= 4 && text.count <= 120 && text.contains(where: \.isWhitespace)
     }
 
-    static func find(_ text: String) async -> [LibraryPassageMatch] {
+    /// What a lookup could tell: places, a real absence, or that it could not check.
+    struct Outcome {
+        var matches: [LibraryPassageMatch] = []
+        var couldNotCheck = false
+    }
+
+    /// How long the online resolver may take before the answer is "could not check".
+    static let onlineLimit: Duration = .seconds(8)
+
+    static func find(_ text: String) async -> Outcome {
         let backend = BackendCoordinator.shared.activeBackendID
-        if backend == .otzaria { return await findInOtzaria(text) }
-        var locators = await resolve(text, backend: backend)
+        if backend == .otzaria { return Outcome(matches: await findInOtzaria(text)) }
+        var (locators, failed) = await resolve(text, backend: backend)
         if locators.isEmpty, backend == .sefariaEmbedded {
-            // Both Sefaria sources use the same references; only the online
-            // one can read Hebrew names.
-            locators = await resolve(text, backend: .sefaria).map {
+            // The local library reads English and simple Hebrew references;
+            // the online one also reads other spellings. It gets a short limit.
+            let online = await withTimeLimit(onlineLimit) { await resolve(text, backend: .sefaria) }
+            guard !Task.isCancelled else { return Outcome() }
+            locators = (online?.locators ?? []).map {
                 TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
             }
+            failed = online == nil || (online!.failed && locators.isEmpty)
+            if online == nil { Logger.app.notice("Passage lookup: the online resolver took too long") }
         }
         guard BackendCoordinator.shared.activeBackendID == backend else {
             Logger.app.notice("Passage lookup dropped: the library changed during the lookup")
-            return []
+            return Outcome()
         }
         let places = locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }
         let matches: [LibraryPassageMatch] = places.prefix(8).compactMap { locator in
@@ -320,7 +357,19 @@ struct LibraryPassageMatch {
         }
         // Counts only: where a found place can be lost on its way to the list.
         Logger.app.notice("Passage lookup (\(backend.rawValue, privacy: .public)): \(locators.count) found, \(places.count) places, \(matches.count) shown, catalogue loaded \(LibraryCatalogStore.shared.isDataLoaded)")
-        return matches
+        return Outcome(matches: matches, couldNotCheck: matches.isEmpty && failed)
+    }
+
+    /// The operation's value, or nil when it takes longer than the limit.
+    private static func withTimeLimit<T: Sendable>(_ limit: Duration,
+                                                  _ operation: @escaping @Sendable () async -> T) async -> T? {
+        await withTaskGroup(of: T?.self) { group in
+            group.addTask { await operation() }
+            group.addTask { try? await Task.sleep(for: limit); return nil }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
     }
 
     /// The local library has an index of its own references; the general
@@ -340,18 +389,18 @@ struct LibraryPassageMatch {
         }
     }
 
-    private static func resolve(_ text: String, backend: BackendID) async -> [TextLocator] {
+    private static func resolve(_ text: String, backend: BackendID) async -> (locators: [TextLocator], failed: Bool) {
         let found: [BackgroundResolvedLocation]
         do { found = try await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend) }
         catch is CancellationError {
             Logger.app.notice("Passage lookup cancelled (\(backend.rawValue, privacy: .public))")
-            return []
+            return ([], false)
         }
         catch {
             Logger.app.error("Passage lookup failed (\(backend.rawValue, privacy: .public)): \(String(describing: type(of: error)), privacy: .public) \(String(describing: error), privacy: .private)")
-            return []
+            return ([], true)
         }
-        return found.compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }
+        return (found.compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }, false)
     }
 
     /// The place's own name and opening words, once they are available.

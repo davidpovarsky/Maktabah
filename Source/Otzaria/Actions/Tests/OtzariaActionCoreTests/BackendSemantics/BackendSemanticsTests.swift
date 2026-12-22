@@ -205,6 +205,19 @@ final class BackendSemanticsTests: XCTestCase {
             ref: .init(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Genesis 1:1"))))
     }
 
+    func testEmbeddedSectionIsProvenBySectionRefWithoutSegmentRefs() throws {
+        let ref = ActionTextRef(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus 1"))
+        let numbered: ActionJSON = .object(["textContent": .object(["sectionRef": .string("Exodus 1"),
+            "content": .array([.object(["segmentNumber": .string("1"), "he": .string("fixture")])])])])
+        XCTAssertNoThrow(try EmbeddedActionResponseProof.validateText(numbered, ref: ref))
+        // Another section, or segments without text, still do not prove it.
+        XCTAssertThrowsError(try EmbeddedActionResponseProof.validateText(numbered,
+            ref: .init(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus 2"))))
+        let empty: ActionJSON = .object(["textContent": .object(["sectionRef": .string("Exodus 1"),
+            "content": .array([.object(["segmentNumber": .string("1")])])])])
+        XCTAssertThrowsError(try EmbeddedActionResponseProof.validateText(empty, ref: ref))
+    }
+
     func testEmbeddedCatalogRejectsPartialParseAndPreservesSourceAliases() throws {
         let invocation = ActionPortInvocation(requestId: UUID(), snapshot: .init(backend: .sefariaEmbedded, generation: 1, rpcEpoch: 2),
                                              deadlineUptimeNanoseconds: DispatchTime.now().uptimeNanoseconds + 5_000_000_000)

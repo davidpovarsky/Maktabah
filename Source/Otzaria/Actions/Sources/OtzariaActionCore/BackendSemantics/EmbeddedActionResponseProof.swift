@@ -136,6 +136,15 @@ public enum EmbeddedActionResponseProof {
               let section = content["sectionRef"]?.string,
               section == ref.workKey || section.hasPrefix(ref.workKey + " "),
               let segments = content["content"]?.array, !segments.isEmpty, segments.count <= 10_000 else { throw ActionPortError.invalidResponse }
+        // A whole section is proven by the source's own section reference and
+        // its text. The original offline content names its segments by number
+        // only, so asking for references there rejected every chapter lookup.
+        if value == section {
+            guard segments.allSatisfy({ $0.object?["he"]?.string != nil || $0.object?["text"]?.string != nil }) else {
+                throw ActionPortError.invalidResponse
+            }
+            return
+        }
         let references = try segments.map { segment -> String in
             guard let object = segment.object, let actual = object["ref"]?.string,
                   actual == ref.workKey || actual.hasPrefix(ref.workKey + " "),
