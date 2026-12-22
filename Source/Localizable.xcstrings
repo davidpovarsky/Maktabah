@@ -816,25 +816,25 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تحديث البحث FTS (Light10 Stemming) متاح."
+            "value": "تحديث فهرس البحث FTS متاح."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "FTS Search Upgrade (Light10 Stemming) is available."
+            "value": "FTS Search Index Update is available."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peningkatan pencarian FTS (Light10 Stemming) tersedia."
+            "value": "Pembaruan Indeks Pencarian FTS tersedia."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש שדרוג לחיפוש (Light10 Stemming)."
+            "value": "יש עדכון לאינדקס החיפוש."
           }
         }
       }
@@ -903,25 +903,25 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تقدم هذه الترقية تقنية Light10 Stemming، مما يتيح لك البحث في النص العربي مع تجاهل السوابق واللواحق الشائعة."
+            "value": "يقوم هذا التحديث بدمج فهارس البحث في مخطط موحد (Unified FTS) لتسريع البحث عبر الكتب وتحسين كفاءة التخزين."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This upgrade introduces Light10 Stemming, allowing you to search Arabic text by ignoring common prefixes and suffixes."
+            "value": "This update consolidates search indexes into a unified FTS schema to significantly increase multi-book search speed and storage efficiency."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peningkatan ini menggunakan Light10 Arabic Stemming, memungkinkan pencarian dengan mengabaikan awalan dan akhiran umum."
+            "value": "Pembaruan ini menyatukan indeks pencarian ke dalam skema terpadu untuk meningkatkan kecepatan pencarian lintas kitab dan efisiensi penyimpanan."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "השדרוג מוסיף Light10 Stemming: חיפוש בטקסט בערבית שמתעלם מתחיליות ומסופיות נפוצות."
+            "value": "העדכון מאחד את אינדקסי החיפוש למבנה אחד, כך שחיפוש בספרים רבים מהיר יותר ותופס פחות מקום."
           }
         }
       }
@@ -932,25 +932,25 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مثال: البحث عن \"كتب\" سيجد أيضاً \"وكتب\"، \"فكتب\"، \"الكتب\"، إلخ."
+            "value": "البحث عبر آلاف الكتب أصبح أسرع بكثير وأقل استهلاكاً للذاكرة مع عرض مقتطفات النتائج فورياً."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Example: Searching for \"كتب\" will also find \"وكتب\", \"فكتب\", \"الكتب\", etc."
+            "value": "Searching across thousands of books is now significantly faster, uses less memory, and renders snippets instantly."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contoh: Mencari \"كتب\" juga akan menemukan \"وكتب\", \"فكتب\", \"الكتب\", dll."
+            "value": "Pencarian lintas ribuan kitab kini jauh lebih cepat, hemat memori, dan cuplikan teks ditampilkan secara instan."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "דוגמה: חיפוש \"كتب\" ימצא גם \"وكتب\",‏ \"فكتب\",‏ \"الكتب\" ועוד."
+            "value": "חיפוש באלפי ספרים מהיר עכשיו הרבה יותר, משתמש בפחות זיכרון ומציג קטעים מיד."
           }
         }
       }
@@ -7932,7 +7932,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kartu Kitab"
+            "value": "Edisi Kitab"
           }
         },
         "he": {
