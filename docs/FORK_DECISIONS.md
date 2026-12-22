@@ -395,6 +395,25 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** this entry's commit.
 - **Test:** `ReaderLoadingStateTests` (the three states and the delay).
 
+### Library place lookup ends within a limit, even when nothing answers
+- **What:** The place lookup behind the library search (iPhone row and iPad window) gives the local library 8 s,
+  the online one 8 s, and the row a total of 12 s per attempt; after that it says "לא הצלחנו לבדוק עכשיו" and
+  retries twice. `withTimeLimit` no longer waits for an operation that ignores cancellation. Each start, cancel
+  and end is logged (counts and reasons only).
+- **Why:** On app 5 (iPhone, clean install) the row stayed on "מחפש את המקום…" for good although the library had
+  loaded: the local resolver waited for a session without a limit, and the old `withTimeLimit` (a task group)
+  waited at its end for the resolver it had cancelled, so not even the online limit took effect.
+- **If undone:** A lookup that never answers keeps the search screen on "looking" for ever.
+- **Where:** `LibraryPassageMatch.find`, `LibraryPassageMatch.withTimeLimit`, `LibraryPassageLookupRow`.
+- **Commit:** this entry's commit.
+- **Test:** `LibraryPassageLookupRowTests.testALookupThatNeverAnswersEndsInCouldNotCheckWhileTheListRedraws`.
+
+### Online search server faults in plain words
+- **What:** A 5xx answer from Sefaria's search (after the client's one retry) is shown as "השרת לא הצליח לענות
+  כרגע. אפשר לנסות שוב." with the search screen's Try Again button, not "HTTP 500".
+- **Why:** Coordinator, 2026-12-22, after a 500 on the iPhone that the Mac did not see for the same words.
+- **Where:** `LibraryBackendError.errorDescription`. **Test:** `SearchServerErrorMessageTests`.
+
 ### iPhone library search: loading, asking again, and "not found"
 - **What:** While the catalogue is still loading (first install), the search screen says "הספרייה נטענת…" and
   does not look up places; when it has loaded, the same text is looked up again without new typing. When neither

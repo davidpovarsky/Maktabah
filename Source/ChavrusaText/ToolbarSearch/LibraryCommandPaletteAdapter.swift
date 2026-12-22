@@ -316,7 +316,7 @@ private struct LibrarySearchStart: View {
 /// One exact place in a book ("בראשית ג ה", "ברכות ב א") recognised by the
 /// app's existing reference resolver; there is no second parser here.
 @MainActor
-struct LibraryPassageMatch {
+struct LibraryPassageMatch: Sendable {
     let query: String
     let locator: TextLocator
     let book: BooksData
@@ -328,18 +328,24 @@ struct LibraryPassageMatch {
     }
 
     /// What a lookup could tell: places, a real absence, or that it could not check.
-    struct Outcome {
+    struct Outcome: Sendable {
         var matches: [LibraryPassageMatch] = []
         var couldNotCheck = false
     }
 
     /// How long the online resolver may take before the answer is "could not check".
     static let onlineLimit: Duration = .seconds(8)
+    /// How long the local library may take: on a first launch its session is still being prepared.
+    static let localLimit: Duration = .seconds(8)
 
     static func find(_ text: String) async -> Outcome {
         let backend = BackendCoordinator.shared.activeBackendID
         if backend == .otzaria { return Outcome(matches: await findInOtzaria(text)) }
-        var (locators, failed) = await resolve(text, backend: backend)
+        guard let local = await withTimeLimit(localLimit, { await resolve(text, backend: backend) }) else {
+            Logger.app.notice("Passage lookup: the local library took too long")
+            return Outcome(couldNotCheck: true)
+        }
+        var (locators, failed) = local
         if locators.isEmpty, backend == .sefariaEmbedded {
             // The local library reads English and simple Hebrew references;
             // the online one also reads other spellings. It gets a short limit.
@@ -372,16 +378,25 @@ struct LibraryPassageMatch {
         return online.failed && online.locators.isEmpty
     }
 
-    /// The operation's value, or nil when it takes longer than the limit.
+    /// The operation's value, or nil when it takes longer than the limit or the caller is cancelled.
+    /// Does not wait for an operation that ignores cancellation: a task group would wait for it at
+    /// its end, so a resolver that never answered kept "looking" past every limit.
     static func withTimeLimit<T: Sendable>(_ limit: Duration,
                                            _ operation: @escaping @Sendable () async -> T) async -> T? {
-        await withTaskGroup(of: T?.self) { group in
-            group.addTask { await operation() }
-            group.addTask { try? await Task.sleep(for: limit); return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
+        let work = Task { await operation() }
+        let gate = TimeLimitGate<T>()
+        let result = await withTaskCancellationHandler {
+            await withCheckedContinuation { (continuation: CheckedContinuation<T?, Never>) in
+                gate.arm(continuation)
+                if Task.isCancelled { gate.finish(nil) }
+                Task { gate.finish(await work.value) }
+                Task { try? await Task.sleep(for: limit); gate.finish(nil) }
+            }
+        } onCancel: {
+            gate.finish(nil)
         }
+        if result == nil { work.cancel() }
+        return result
     }
 
     /// The local library has an index of its own references; the general
@@ -749,4 +764,24 @@ private struct LibrarySearchFieldProbe: UIViewRepresentable {
     }
 
     func updateUIView(_ view: UIView, context: Context) { place.view = view }
+}
+
+/// Resumes a waiting caller once, with the first of: the answer, the time limit, or cancellation.
+private final class TimeLimitGate<T: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<T?, Never>?
+    private var finished = false
+
+    func arm(_ continuation: CheckedContinuation<T?, Never>) {
+        lock.lock(); defer { lock.unlock() }
+        if finished { continuation.resume(returning: nil) } else { self.continuation = continuation }
+    }
+
+    func finish(_ value: T?) {
+        lock.lock(); defer { lock.unlock() }
+        guard !finished else { return }
+        finished = true
+        continuation?.resume(returning: value)
+        continuation = nil
+    }
 }

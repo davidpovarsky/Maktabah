@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 import UIKit
 
@@ -387,23 +388,29 @@ struct LibraryPassageLookupRow: View {
             }
         }
         // Asked again when the catalogue has loaded, with the same text.
+        .onChange(of: state, initial: true) { _, new in Self.stateObserver?(new) }
+        // Asked again when the catalogue has loaded, with the same text.
         .task(id: LookupKey(query: query, libraryLoading: libraryLoading)) {
             let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             match = nil
             guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; return }
+            // Counts and reasons only, never the typed text.
+            Logger.app.notice("Library place lookup: start, \(typed.count) characters")
+            defer { if Task.isCancelled { Logger.app.notice("Library place lookup: cancelled (text or library state changed)") } }
             state = .looking
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            var outcome = await LibraryPassageMatch.find(typed)
+            var outcome = await Self.limitedLookup(typed)
             for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
                 state = .retrying
-                try? await Task.sleep(for: .seconds(3))
+                try? await Task.sleep(for: Self.retryDelay)
                 guard !Task.isCancelled else { return }
-                outcome = await LibraryPassageMatch.find(typed)
+                outcome = await Self.limitedLookup(typed)
             }
             guard !Task.isCancelled else { return }
             match = outcome.matches.first
             state = Self.ending(for: outcome)
+            Logger.app.notice("Library place lookup: end, \(outcome.matches.count) places, could not check \(outcome.couldNotCheck)")
             if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
                 found.detail = detail
                 match = found
@@ -412,6 +419,19 @@ struct LibraryPassageLookupRow: View {
     }
 
     private struct LookupKey: Equatable { let query: String; let libraryLoading: Bool }
+
+    /// The lookup the row asks; tests replace it with one that never answers.
+    nonisolated(unsafe) static var lookup: @Sendable (String) async -> LibraryPassageMatch.Outcome = { await LibraryPassageMatch.find($0) }
+    /// Every lookup ends within this, also one that never answers ("could not check").
+    nonisolated(unsafe) static var lookupLimit: Duration = .seconds(12)
+    nonisolated(unsafe) static var retryDelay: Duration = .seconds(3)
+    /// Each state the row takes, for tests.
+    nonisolated(unsafe) static var stateObserver: ((Lookup) -> Void)?
+
+    private static func limitedLookup(_ typed: String) async -> LibraryPassageMatch.Outcome {
+        await LibraryPassageMatch.withTimeLimit(lookupLimit) { await lookup(typed) }
+            ?? LibraryPassageMatch.Outcome(couldNotCheck: true)
+    }
 
     @ViewBuilder private var lookupRow: some View {
         Group {

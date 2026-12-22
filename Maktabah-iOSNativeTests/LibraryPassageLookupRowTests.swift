@@ -74,4 +74,45 @@ final class LibraryPassageLookupRowTests: XCTestCase {
         }
         XCTAssertGreaterThan(height, 0, "after loading, the same text must be looked up without new typing")
     }
+
+    /// The app case of app 5: the lookup never answers, and the list around the row keeps redrawing while
+    /// it waits. The row must still end in "could not check" (not "looking" for good), and redrawing must
+    /// not restart the lookup.
+    func testALookupThatNeverAnswersEndsInCouldNotCheckWhileTheListRedraws() async throws {
+        typealias Row = LibraryPassageLookupRow
+        let saved = (Row.lookup, Row.lookupLimit, Row.retryDelay)
+        let calls = CallCount()
+        var states: [Row.Lookup] = []
+        Row.lookup = { _ in
+            calls.add()
+            // Never answers and ignores cancellation, like a session that is never ready.
+            await withCheckedContinuation { (_: CheckedContinuation<Void, Never>) in }
+            return .init()
+        }
+        Row.lookupLimit = .milliseconds(500)
+        Row.retryDelay = .milliseconds(100)
+        Row.stateObserver = { states.append($0) }
+        defer { (Row.lookup, Row.lookupLimit, Row.retryDelay) = saved; Row.stateObserver = nil }
+
+        let manager = iOSNavigationManager()
+        let host = UIHostingController(rootView: Row(query: "שמות כ", manager: manager, libraryLoading: false, listIsEmpty: true))
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 300))
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        for step in 0..<40 where states.last != .couldNotCheck {
+            try await Task.sleep(for: .milliseconds(100))
+            // The list's filtered state changes while the lookup waits.
+            host.rootView = Row(query: "שמות כ", manager: manager, libraryLoading: false, listIsEmpty: step % 2 == 0)
+        }
+        XCTAssertEqual(states.last, .couldNotCheck, "states: \(states)")
+        XCTAssertEqual(calls.value, 3, "one lookup and two retries, not restarted by redraws")
+    }
+}
+
+private final class CallCount: @unchecked Sendable {
+    private let lock = NSLock()
+    private var count = 0
+    func add() { lock.lock(); count += 1; lock.unlock() }
+    var value: Int { lock.lock(); defer { lock.unlock() }; return count }
 }
