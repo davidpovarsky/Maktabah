@@ -802,9 +802,15 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 ? left.createdAt < right.createdAt
                 : contextOrder == .orderedAscending
         case .page:
-            orderedAscending = left.page == right.page
-                ? left.createdAt < right.createdAt
-                : left.page < right.page
+            // A reference such as "Genesis 1:3" is the place in the book; the
+            // printed page, all 1 for such books, decides only without one.
+            if let l = Self.referenceNumbers(left), let r = Self.referenceNumbers(right), l != r {
+                orderedAscending = l.lexicographicallyPrecedes(r)
+            } else {
+                orderedAscending = left.page == right.page
+                    ? left.createdAt < right.createdAt
+                    : left.page < right.page
+            }
         case .part:
             if left.part == right.part {
                 orderedAscending = left.page == right.page
@@ -815,6 +821,14 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             }
         }
         return orderedAscending
+    }
+
+    /// "Genesis 1:3" gives [1, 3]; nil without a reference.
+    static func referenceNumbers(_ annotation: Annotation) -> [Int]? {
+        guard case let .canonicalRef(reference)? = annotation.backendLocator?.position,
+              let numbers = reference.split(separator: " ").last?.split(separator: ":").compactMap({ Int($0) }),
+              !numbers.isEmpty else { return nil }
+        return numbers
     }
 
     private func maxCreatedAt(for node: AnnotationNode, cache: inout [ObjectIdentifier: Int64]) -> Int64 {

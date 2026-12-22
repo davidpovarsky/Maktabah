@@ -438,3 +438,34 @@ struct AnnotationPropertyFilterTests {
         #expect([plain, empty, written].allSatisfy(AnnotationKindFilter.all.includes))
     }
 }
+
+@Suite("Notes list place order")
+struct AnnotationPlaceOrderTests {
+    private func note(_ reference: String?) -> Annotation {
+        var annotation = Annotation(
+            id: 1, bkId: -3, contentId: 1,
+            range: NSRange(location: 0, length: 1), rangeDiacritics: NSRange(location: 0, length: 1),
+            colorHex: "#FFCC00", type: .highlight, note: nil, createdAt: 0, context: "text", page: 1, part: 1
+        )
+        annotation.backendLocator = reference.map {
+            TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef($0))
+        }
+        return annotation
+    }
+
+    @Test("A reference gives its chapter and verse numbers")
+    func numbers() {
+        #expect(AnnotationTreeBuilder.referenceNumbers(note("Genesis 1:3")) == [1, 3])
+        #expect(AnnotationTreeBuilder.referenceNumbers(note("Genesis 12")) == [12])
+        #expect(AnnotationTreeBuilder.referenceNumbers(note("Song of Songs 2:10")) == [2, 10])
+        #expect(AnnotationTreeBuilder.referenceNumbers(note(nil)) == nil)
+    }
+
+    @Test("Places order by number, not by text")
+    func order() {
+        let places = ["Genesis 20:8", "Genesis 1:4", "Genesis 12:2", "Genesis 1:27", "Genesis 3"]
+            .map { AnnotationTreeBuilder.referenceNumbers(note($0))! }
+            .sorted { $0.lexicographicallyPrecedes($1) }
+        #expect(places == [[1, 4], [1, 27], [3], [12, 2], [20, 8]])
+    }
+}

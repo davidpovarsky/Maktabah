@@ -17716,6 +17716,23 @@
           }
         }
       }
+    },
+    "Place in Book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place in Book"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי סדר הספר"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

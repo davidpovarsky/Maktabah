@@ -132,7 +132,7 @@ struct AnnotationListView: View {
             Picker("Sort By", selection: $viewModel.sortField) {
                 Text("Date Created").tag(AnnotationSortField.createdAt)
                 Text("Context").tag(AnnotationSortField.context)
-                Text("Page").tag(AnnotationSortField.page)
+                Text("Place in Book").tag(AnnotationSortField.page)
                 Text("Part").tag(AnnotationSortField.part)
             }
 
