@@ -1,87 +1,110 @@
 import SwiftUI
+import UIKit
 
 struct GlobalSearchResultsHeader: View {
     @Bindable var session: UnifiedSearchSessionController
-    @State private var showsFilter = false
-    @FocusState private var filterFocused: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .subheadline) private var fieldHeight: CGFloat = 36
     private var text: StudyWorkspaceText { .appLanguage }
 
-    private var isFilterVisible: Bool {
-        showsFilter || !session.resultKitabFilter.isEmpty
+    /// Beside the title where there is room; under it on an iPhone and at
+    /// large text sizes, so the title and count are never cut off.
+    private var filterBesideTitle: Bool {
+        horizontalSizeClass == .regular && !typeSize.isAccessibilitySize
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(text("Search Results", "תוצאות חיפוש")).font(.headline)
-                    Text(session.loadedResultsSummary)
-                        .font(.caption).foregroundStyle(.secondary)
-                        .accessibilityIdentifier("global-search-count")
+        Group {
+            if filterBesideTitle {
+                HStack(alignment: .center, spacing: 12) {
+                    title
+                    Spacer(minLength: 8)
+                    filter.frame(width: 240)
                 }
-                Spacer(minLength: 8)
-                GlassEffectContainer {
-                    HStack(spacing: 12) {
-                        Button {
-                            showsFilter = !isFilterVisible
-                            if !showsFilter { session.resultKitabFilter = "" }
-                            filterFocused = showsFilter
-                        } label: {
-                            Image(systemName: "magnifyingglass").frame(minWidth: 44, minHeight: 44)
-                        }
-                        .accessibilityLabel(isFilterVisible ? text("Close the results filter", "סגור סינון תוצאות") : text("Filter results by book", "סינון תוצאות לפי ספר"))
-                        .accessibilityIdentifier("global-search-result-filter-toggle")
-                        if session.supportsResultSorting {
-                            Menu {
-                                if session.isSefaria {
-                                    Picker(text("Sort", "מיון"), selection: $session.sefariaSortOrder) {
-                                        Text(text("Relevance", "רלוונטיות")).tag(LibrarySearchSortOrder.relevance)
-                                        Text(text("Canonical order", "סדר קנוני")).tag(LibrarySearchSortOrder.canonical)
-                                            .accessibilityIdentifier("global-search-sort-canonical")
-                                        Text(text("Chronological order", "סדר כרונולוגי")).tag(LibrarySearchSortOrder.chronological)
-                                    }
-                                    Toggle(text("Reverse order", "סדר הפוך"), isOn: $session.sefariaReverseSort)
-                                } else {
-                                    Picker(text("Sort", "מיון"), selection: $session.otzariaOrder) {
-                                        ForEach(OtzariaSearchOrder.allCases, id: \.self) { order in
-                                            Text(order.label).tag(order)
-                                        }
-                                    }
-                                }
-                            } label: {
-                                Image(systemName: "arrow.up.arrow.down").frame(minWidth: 44, minHeight: 44)
-                            }
-                            .accessibilityLabel(text("Sort results", "מיון תוצאות"))
-                            .accessibilityIdentifier("global-search-sort")
-                        }
-                    }
-                    .buttonStyle(.glass)
-                    .buttonBorderShape(.circle)
-                }
-            }
-            if isFilterVisible {
-                HStack {
-                    TextField(text("Filter loaded results by book name…", "סינון תוצאות שנטענו לפי שם הספר…"), text: $session.resultKitabFilter)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 40)
-                        .background(Color.appCellBackground, in: .capsule)
-                        .focused($filterFocused)
-                        .submitLabel(.done)
-                        .onSubmit { filterFocused = false }
-                        .accessibilityIdentifier("global-search-result-filter")
-                    Button(text("Done", "סיום")) {
-                        session.resultKitabFilter = ""
-                        showsFilter = false
-                        filterFocused = false
-                    }
-                    .accessibilityIdentifier("global-search-result-filter-done")
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    title
+                    filter
                 }
             }
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
+        // The keyboard takes room from the results, never from the header.
+        .fixedSize(horizontal: false, vertical: true)
         .background(Color.appBackground)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("global-search-results-header")
+    }
+
+    private var title: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(text("Search Results", "תוצאות חיפוש")).font(.headline)
+            Text(session.loadedResultsSummary)
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("global-search-count")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The original's filter of the loaded results by book name, in the same
+    /// system field `.searchable` draws there.
+    private var filter: some View {
+        ResultsBookFilterField(text: $session.resultKitabFilter, prompt: String(localized: .filterByBooks))
+            // A compact field that still grows with the text size, in a 44 pt
+            // tap target: the system field alone keeps a fixed height and cuts
+            // large text off.
+            .frame(height: fieldHeight)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+            .accessibilityIdentifier("global-search-result-filter")
+    }
+}
+
+/// A plain system search field: its own magnifier, clear button and keyboard.
+/// It is not the main search field, which carries submit, routing and diagnostics.
+private struct ResultsBookFilterField: UIViewRepresentable {
+    @Binding var text: String
+    let prompt: String
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    func makeUIView(context: Context) -> UISearchTextField {
+        let field = UISearchTextField()
+        field.delegate = context.coordinator
+        field.returnKeyType = .done
+        field.enablesReturnKeyAutomatically = false
+        field.autocorrectionType = .no
+        field.font = .preferredFont(forTextStyle: .subheadline)
+        field.adjustsFontForContentSizeCategory = true
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        return field
+    }
+
+    func updateUIView(_ field: UISearchTextField, context: Context) {
+        context.coordinator.text = $text
+        if field.text != text { field.text = text }
+        if field.placeholder != prompt { field.placeholder = prompt }
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var text: Binding<String>
+        init(text: Binding<String>) { self.text = text }
+
+        @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
+
+        func textFieldShouldReturn(_ field: UITextField) -> Bool {
+            field.resignFirstResponder()
+            return false
+        }
+
+        func textFieldShouldClear(_ field: UITextField) -> Bool {
+            text.wrappedValue = ""
+            return true
+        }
     }
 }

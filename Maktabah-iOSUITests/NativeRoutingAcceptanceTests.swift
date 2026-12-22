@@ -4788,7 +4788,7 @@ extension NativeRoutingAcceptanceTests {
                 XCTAssertEqual(try XCTUnwrap(before["pageRevision"] as? NSNumber), try XCTUnwrap(after["pageRevision"] as? NSNumber))
                 XCTAssertEqual(try XCTUnwrap(before["paginationRevision"] as? Int), try XCTUnwrap(after["paginationRevision"] as? Int))
                 measuredRow = ui.control("search-result-preview-toggle-" + lastID)
-                XCTAssertEqual(measuredRow.value as? String, "Expanded")
+                XCTAssertTrue(OriginalSearchContextUI.isExpanded(measuredRow))
                 let preview = app.scrollViews.matching(identifier: "search-result-expanded-preview-" + lastID).firstMatch
                 XCTAssertTrue(preview.waitForExistence(timeout: 45), "Require the original full-context scroll owner, not its small overlay marker")
                 XCTAssertTrue(preview.isHittable && !preview.frame.isEmpty)
@@ -5153,7 +5153,7 @@ extension NativeRoutingAcceptanceTests {
             XCTAssertEqual(try XCTUnwrap(before["pageRevision"] as? NSNumber), try XCTUnwrap(after["pageRevision"] as? NSNumber))
             XCTAssertEqual(try XCTUnwrap(before["paginationRevision"] as? Int), try XCTUnwrap(after["paginationRevision"] as? Int))
             measuredRow = ui.control("search-result-preview-toggle-" + id)
-            XCTAssertEqual(measuredRow.value as? String, "Expanded")
+            XCTAssertTrue(OriginalSearchContextUI.isExpanded(measuredRow))
             let preview = app.scrollViews.matching(identifier: "search-result-expanded-preview-" + id).firstMatch
             XCTAssertTrue(preview.waitForExistence(timeout: 45)); XCTAssertTrue(preview.isHittable && !preview.frame.isEmpty)
         }

@@ -18,6 +18,9 @@ struct OpenBookOptions {
     var targetAnnotation: Annotation?
     var highlightTerms: [String]?
     var textVersionIntent: LibraryTextVersionIntent
+    /// The tab whose navigation stack shows the book. A book opened from a
+    /// search result opens over the results and returns to them.
+    var presentingMode: AppMode = .viewer
 
     init(
         contentId: Int? = nil,
@@ -29,7 +32,8 @@ struct OpenBookOptions {
         nearDistance: Int = 10,
         targetAnnotation: Annotation? = nil,
         highlightTerms: [String]? = nil,
-        textVersionIntent: LibraryTextVersionIntent = .preserve
+        textVersionIntent: LibraryTextVersionIntent = .preserve,
+        presentingMode: AppMode = .viewer
     ) {
         self.contentId = contentId
         self.searchEvent = searchEvent
@@ -41,5 +45,6 @@ struct OpenBookOptions {
         self.targetAnnotation = targetAnnotation
         self.highlightTerms = highlightTerms
         self.textVersionIntent = textVersionIntent
+        self.presentingMode = presentingMode
     }
 }

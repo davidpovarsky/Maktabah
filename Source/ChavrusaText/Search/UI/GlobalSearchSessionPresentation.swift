@@ -70,28 +70,25 @@ extension UnifiedSearchSessionController {
     }
 
     var filteredResults: [SearchResultItem] {
-        let filter = resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).normalizeArabic(false)
+        let filter = Self.bookFilterText(resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !filter.isEmpty else { return results }
-        return results.filter { $0.bookTitle.normalizeArabic(false).range(of: filter, options: .caseInsensitive) != nil }
+        return results.filter { Self.bookFilterText($0.bookTitle).range(of: filter, options: .caseInsensitive) != nil }
     }
 
+    /// Book names compare without quote marks: "רש״י" and "רשי" are the same name.
+    private static func bookFilterText(_ value: String) -> String {
+        value.normalizeArabic(false).filter { !"\"'\u{05F4}\u{05F3}\u{201C}\u{201D}`".contains($0) }
+    }
+
+    /// A short count of the loaded results; the engines' own totals are not
+    /// shown, since they count documents or groups rather than these rows.
     var loadedResultsSummary: String {
+        let loaded = results.count
         if !resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return text("\(filteredResults.count) of \(results.count) loaded results · filtered by book name only",
-                        "\(filteredResults.count) מתוך \(results.count) תוצאות שנטענו · סינון לפי שם הספר בלבד")
+            return text("\(filteredResults.count) of \(loaded) results", "\(filteredResults.count) מתוך \(loaded) תוצאות")
         }
-        // Engine aggregate totals describe documents/groups, not necessarily displayed occurrences.
-        // Legacy/Embedded precision is not carried through SearchViewModel. Never invent an exact total.
-        var summary = text("\(results.count) loaded results", "\(results.count) תוצאות שנטענו")
-            + (hasMore ? text(" · more results available", " · תוצאות נוספות זמינות") : "")
-        if isSefaria {
-            summary += text(" · the total number is not verified", " · המספר הכולל אינו מאומת")
-        } else if scope == .zayit {
-            summary += text(" · engine report: \(zayitSession.model.totalHits) documents", " · דיווח מנוע: \(zayitSession.model.totalHits) מסמכים")
-        } else if let page = otzaria.enginePage {
-            summary += text(" · engine report before mapping/grouping: \(page.totalCount)", " · דיווח מנוע לפני מיפוי/קיבוץ: \(page.totalCount)")
-        }
-        return summary
+        let count = loaded == 1 ? text("1 result", "1 תוצאה") : text("\(loaded) results", "\(loaded) תוצאות")
+        return hasMore ? count + text(", and more", ", ויש עוד") : count
     }
 
     var optionsValidationMessage: String? {

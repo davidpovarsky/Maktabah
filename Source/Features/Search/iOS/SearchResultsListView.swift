@@ -11,47 +11,51 @@ struct SearchResultGroup: Identifiable {
     }
 }
 
-/// One displayed row together with its position in the displayed list.
-struct SearchResultListRow: Identifiable {
-    let group: SearchResultGroup
-    let displayIndex: Int
-
-    var id: String { group.id }
-}
-
 /// All loaded passages of one work, in provider order.
 struct SearchResultBookSection: Identifiable {
+    /// A book with more places than this shows the first `foldedCount`, so a
+    /// single extra place is never hidden alone.
+    static let foldingThreshold = 4
+    static let foldedCount = 3
+
     let id: String
     let title: String
     let usesLegacyStore: Bool
-    let rows: [SearchResultListRow]
+    let groups: [SearchResultGroup]
+
+    func isFolded(_ unfolded: Set<String>) -> Bool {
+        !id.isEmpty && groups.count > Self.foldingThreshold && !unfolded.contains(id)
+    }
+
+    func visibleGroups(_ unfolded: Set<String>) -> ArraySlice<SearchResultGroup> {
+        isFolded(unfolded) ? groups.prefix(Self.foldedCount) : groups[...]
+    }
 }
 
-struct SearchResultsListView: View {
-    var results: [SearchResultItem] = []
-    /// Results of several books are grouped under one header per book.
-    /// `false` keeps a flat list, for a search inside a single book.
-    var showsBookTitle: Bool = true
-    var isLoadingMore: Bool = false
-    var hasMore: Bool = false
-    var automaticallyLoadsMore: Bool = true
-    var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
-    var onLoadMore: (() -> Void)? = nil
-    var onSearchInBook: ((SearchResultItem) -> Void)? = nil
-    var query: String = ""
-    var mode: SearchMode = .phrase
-    var nearDistance: Int = 10
-    let onSelect: (SearchResultItem) -> Void
-    var onDelete: ((SearchResultItem) -> Void)? = nil
-    /// Removes a whole row or book in one update; falls back to `onDelete` per item.
-    var onDeleteItems: (([SearchResultItem]) -> Void)? = nil
+/// The books of the current results. They are computed when the results change,
+/// not each time a row opens.
+@MainActor
+final class SearchResultSectionCache {
+    private var results: [SearchResultItem] = []
+    private var showsBookTitle: Bool?
+    private(set) var groups: [SearchResultGroup] = []
+    private(set) var sections: [SearchResultBookSection] = []
 
-    @State private var expandedResultIDs: Set<String> = []
-    @State private var selectedVersionIndex: [String: Int] = [:]
+    func update(_ results: [SearchResultItem], showsBookTitle: Bool) -> [SearchResultBookSection] {
+        // Holding the array keeps its storage alive, so equal storage means equal results.
+        let isSame = self.showsBookTitle == showsBookTitle && self.results.count == results.count
+            && self.results.withUnsafeBufferPointer { old in
+                results.withUnsafeBufferPointer { $0.baseAddress == old.baseAddress }
+            }
+        guard !isSame else { return sections }
+        self.results = results
+        self.showsBookTitle = showsBookTitle
+        groups = Self.grouped(results)
+        sections = Self.books(of: groups, showsBookTitle: showsBookTitle)
+        return sections
+    }
 
-    private var canDelete: Bool { onDelete != nil || onDeleteItems != nil }
-
-    private var groupedResults: [SearchResultGroup] {
+    private static func grouped(_ results: [SearchResultItem]) -> [SearchResultGroup] {
         var groups: [SearchResultGroup] = []
         var indexByKey: [String: Int] = [:]
 
@@ -69,7 +73,7 @@ struct SearchResultsListView: View {
         return groups
     }
 
-    private func canonicalKey(for item: SearchResultItem) -> String {
+    private static func canonicalKey(for item: SearchResultItem) -> String {
         if let locator = item.backendLocator {
             return locator.persistenceKey
         }
@@ -78,162 +82,198 @@ struct SearchResultsListView: View {
 
     /// Books appear in order of their first hit and keep the provider's order
     /// inside each book, so a ranked page is never re-sorted here.
-    private func bookSections(of groups: [SearchResultGroup]) -> [SearchResultBookSection] {
+    private static func books(of groups: [SearchResultGroup], showsBookTitle: Bool) -> [SearchResultBookSection] {
         guard showsBookTitle else {
-            let rows = groups.enumerated().map { SearchResultListRow(group: $1, displayIndex: $0) }
-            return rows.isEmpty ? [] : [SearchResultBookSection(id: "", title: "", usesLegacyStore: false, rows: rows)]
+            return groups.isEmpty ? [] : [SearchResultBookSection(id: "", title: "", usesLegacyStore: false, groups: groups)]
         }
-        var nextIndex = 0
         return groups.groupedPreservingOrder { $0.versions[0].bookGroupKey }.map { key, elements in
-            let rows = elements.map { group in
-                defer { nextIndex += 1 }
-                return SearchResultListRow(group: group, displayIndex: nextIndex)
-            }
             let first = elements[0].versions[0]
             return SearchResultBookSection(
-                id: key, title: first.bookTitle, usesLegacyStore: first.usesLegacyStore, rows: rows)
+                id: key, title: first.bookTitle, usesLegacyStore: first.usesLegacyStore, groups: elements)
         }
     }
+}
+
+struct SearchResultsListView: View {
+    var results: [SearchResultItem] = []
+    /// Results of several books are shown as one card per book.
+    /// `false` keeps one untitled card, for a search inside a single book.
+    var showsBookTitle: Bool = true
+    var isLoadingMore: Bool = false
+    var hasMore: Bool = false
+    var automaticallyLoadsMore: Bool = true
+    var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
+    /// Registers each row as the place a book zooms out of.
+    var zoomNamespace: Namespace.ID? = nil
+    var onLoadMore: (() -> Void)? = nil
+    var onSearchInBook: ((SearchResultItem) -> Void)? = nil
+    var query: String = ""
+    var mode: SearchMode = .phrase
+    var nearDistance: Int = 10
+    let onSelect: (SearchResultItem) -> Void
+    /// Opens and names the tapped row, for a screen that zooms the book out of it.
+    var onOpenRow: ((SearchResultItem, String) -> Void)? = nil
+    var onDelete: ((SearchResultItem) -> Void)? = nil
+    /// Removes a whole row or book in one update; falls back to `onDelete` per item.
+    var onDeleteItems: (([SearchResultItem]) -> Void)? = nil
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var expandedResultIDs: Set<String> = []
+    @State private var selectedVersionIndex: [String: Int] = [:]
+    @State private var unfoldedBookIDs: Set<String> = []
+    @State private var cache = SearchResultSectionCache()
+    @State private var actions = SearchResultCardActions()
+    @State private var rowFrames = SearchRowFrames()
+    /// The row the open book zoomed out of, and where it was.
+    @State private var zoomSource: (id: String, frame: CGRect)?
+    /// Rows on screen when the last page was requested without a tap.
+    @State private var automaticPageRowCount: Int?
+    @State private var showsPagingRow = false
+
+    private var canDelete: Bool { onDelete != nil || onDeleteItems != nil }
+    private var text: StudyWorkspaceText { .appLanguage }
+    private var motion: Animation? { reduceMotion ? nil : SearchCardMotion.toggle }
 
     var body: some View {
-        let groups = groupedResults
-        let sections = bookSections(of: groups)
+        let sections = cache.update(results, showsBookTitle: showsBookTitle)
         let keywords = FtsQueryParser.extractKeywords(query: query, mode: mode)
+        let _ = updateActions(keywords: keywords)
+        let rowCount = sections.reduce(0) { $0 + $1.visibleGroups(unfoldedBookIDs).count }
         ScrollViewReader { proxy in
             List {
                 ForEach(sections) { section in
-                    if showsBookTitle {
-                        Section {
-                            rowViews(section.rows, total: groups.count, keywords: keywords)
-                        } header: {
-                            bookHeader(section)
+                    Section {
+                        if showsBookTitle { bookTitle(section) }
+                        ForEach(section.visibleGroups(unfoldedBookIDs)) { group in
+                            resultRow(group, bookTitle: section.title, keywords: keywords)
                         }
-                    } else {
-                        rowViews(section.rows, total: groups.count, keywords: keywords)
+                        if section.isFolded(unfoldedBookIDs) { unfoldRow(section) }
                     }
                 }
-                pagingRow
+                pagingSection(rowCount: rowCount)
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .background(Color.appBackground)
+            .searchCardList()
+            .coordinateSpace(name: SearchResultZoom.space)
+            // Behind the list: UIKit shows a zoom's source again after closing,
+            // and there it stays under the row's own card.
+            .background(alignment: .topLeading) {
+                if let zoomNamespace, let zoomSource {
+                    SearchResultZoom(id: zoomSource.id, frame: zoomSource.frame, namespace: zoomNamespace)
+                }
+            }
             .background {
                 if let nativeContinuation {
                     MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
-                        results: results, groups: groups,
-                        selected: $selectedVersionIndex, expanded: $expandedResultIDs, proxy: proxy)
+                        results: results, groups: cache.groups,
+                        selected: $selectedVersionIndex, expanded: $expandedResultIDs,
+                        unfold: { unfoldBook(containing: $0, in: sections) }, proxy: proxy)
                 }
+            }
+            .onChange(of: isLoadingMore) { _, isLoading in
+                if !isLoading, showsPagingRow { loadNextPageAutomatically(rowCount: rowCount) }
             }
         }
     }
 
-    // MARK: Book header
+    // MARK: Book
 
-    private func bookHeader(_ section: SearchResultBookSection) -> some View {
-        Text(section.title)
+    private func bookTitle(_ section: SearchResultBookSection) -> some View {
+        let name = Text(section.title)
             .font(section.usesLegacyStore
                 ? Font.custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) : .headline)
-            .foregroundStyle(Color.accentColor)
-            .textCase(nil)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
-            .background(Color.appBackground)
-            .contentShape(Rectangle())
-            .contextMenu {
-                if canDelete {
-                    Button(String(localized: "Delete Book Results", defaultValue: "מחק את תוצאות הספר"),
-                           systemImage: "trash", role: .destructive) {
-                        delete(section.rows.map(\.group))
-                    }
+            .foregroundStyle(.primary)
+            .lineLimit(2)
+        let count = section.groups.count > 1
+            ? Text(text("\(section.groups.count) places", "\(section.groups.count) מקומות"))
+                .font(.subheadline)
+                .foregroundStyle(Color.primary.opacity(0.7))
+            : nil
+        return Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) { name; count }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    name
+                    Spacer(minLength: 0)
+                    count?.fixedSize()
                 }
             }
-            .listRowInsets(EdgeInsets())
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier("search-result-book-\(section.id)")
-    }
-
-    // MARK: Rows
-
-    private func rowViews(_ rows: [SearchResultListRow], total: Int, keywords: [String]) -> some View {
-        ForEach(rows) { row in
-            resultRow(row.group, keywords: keywords)
-                .onAppear {
-                    if automaticallyLoadsMore, nativeContinuation?.permitsOriginalAutomaticPaging != false,
-                       row.displayIndex == total - 5, hasMore, !isLoadingMore {
-                        onLoadMore?()
-                    }
-                }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 14)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 2)
+        .contentShape(Rectangle())
+        .contextMenu {
+            if canDelete {
+                Button(String(localized: "Delete Book Results", defaultValue: "מחק את תוצאות הספר"),
+                       systemImage: "trash", role: .destructive) {
+                    delete(section.groups)
+                }
+            }
+        }
+        .listRowInsets(EdgeInsets())
+        .listRowBackground(Color.appCellBackground)
+        .listRowSeparator(.hidden)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityIdentifier("search-result-book-\(section.id)")
     }
 
-    private func resultRow(_ group: SearchResultGroup, keywords: [String]) -> some View {
+    private func unfoldRow(_ section: SearchResultBookSection) -> some View {
+        let hidden = section.groups.count - SearchResultBookSection.foldedCount
+        return Button {
+            nativeContinuation?.originalPresentationWillChange()
+            withAnimation(motion) { _ = unfoldedBookIDs.insert(section.id) }
+        } label: {
+            Text(text("\(hidden) more places in this book", "עוד \(hidden) מקומות בספר"))
+                .font(.subheadline)
+                .foregroundStyle(SearchCardTint())
+                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowInsets(EdgeInsets())
+        .listRowBackground(Color.appCellBackground)
+        .modifier(SearchCardSeparator())
+        .accessibilityIdentifier("search-result-unfold-\(section.id)")
+    }
+
+    private func unfoldBook(containing groupID: String, in sections: [SearchResultBookSection]) {
+        guard let section = sections.first(where: { $0.groups.contains { $0.id == groupID } }),
+              section.isFolded(unfoldedBookIDs) else { return }
+        unfoldedBookIDs.insert(section.id)
+    }
+
+    // MARK: Row
+
+    private func resultRow(_ group: SearchResultGroup, bookTitle: String, keywords: [String]) -> some View {
         let activeIdx = selectedVersionIndex[group.id] ?? 0
         let item = group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem
         let isExpanded = expandedResultIDs.contains(group.id)
 
-        return VStack(alignment: .leading, spacing: 0) {
-            Button {
-                nativeContinuation?.originalPresentationWillChange()
-                withAnimation(.snappy(duration: 0.28, extraBounce: 0)) {
-                    if expandedResultIDs.remove(group.id) == nil {
-                        expandedResultIDs.insert(group.id)
-                    }
-                }
-            } label: {
-                HStack(alignment: .top, spacing: 10) {
-                    SearchResultRow(
-                        item: item,
-                        // The book's section header already names it.
-                        showsBookTitle: false,
-                        isExpanded: isExpanded,
-                        versionCount: group.versions.count,
-                        selectedVersionIndex: Binding(
-                            get: { selectedVersionIndex[group.id] ?? 0 },
-                            set: {
-                                nativeContinuation?.originalPresentationWillChange()
-                                selectedVersionIndex[group.id] = $0
-                            }
-                        ),
-                        versions: group.versions,
-                        keywords: keywords,
-                        mode: mode,
-                        nearDistance: nearDistance
-                    )
-                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 4)
-                }
-                // A plain button reacts only to drawn content: without this, taps on
-                // the empty part of a short result (its centre too) do nothing.
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(String(localized: "Preview full search result"))
-            .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
-            .accessibilityIdentifier("search-result-preview-toggle-\(item.stableID)")
-            .background {
-                if let nativeContinuation {
-                    MaktabahSearchContinuationRowHost(source: nativeContinuation,
-                        identity: try? MaktabahSearchContinuationIdentity.bytes(item),
-                        group: group.id, expanded: isExpanded)
-                }
-            }
-
-            if isExpanded {
-                SearchResultContextPreview(item: resolvedForCopy(item, keywords: keywords), keywords: keywords) {
-                    onSelect(item)
-                }
-                .id(item.stableID)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+        return SearchResultCardRow(
+            group: group, item: item, versionIndex: activeIdx, isExpanded: isExpanded,
+            bookTitle: showsBookTitle ? bookTitle : "", keywords: keywords, mode: mode, nearDistance: nearDistance,
+            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, actions: actions
+        )
+        .equatable()
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
+            rowFrames.frames[group.id] = $0
+        }
+        .background {
+            if let nativeContinuation {
+                MaktabahSearchContinuationRowHost(source: nativeContinuation,
+                    identity: try? MaktabahSearchContinuationIdentity.bytes(item),
+                    group: group.id, expanded: isExpanded)
             }
         }
-        .contextMenu { rowMenu(item, group: group, keywords: keywords) }
+        .accessibilityElement(children: .contain)
         .swipeActions(edge: .leading) {
             Button(String(localized: "Copy", defaultValue: "העתק"), systemImage: "doc.on.doc") {
-                resolvedForCopy(item, keywords: keywords).copyToClipboard()
+                actions.copy(item)
             }
             .tint(Color(uiColor: .header))
         }
@@ -244,62 +284,85 @@ struct SearchResultsListView: View {
                 }
             }
         }
-        .listRowBackground(Color.appBackground)
-        .listRowSeparator(.visible)
-        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+        .listRowInsets(EdgeInsets())
+        .listRowBackground(Color.appCellBackground)
+        .modifier(SearchCardSeparator())
         .id(group.id)
     }
 
+    // MARK: Paging
+
     @ViewBuilder
-    private func rowMenu(_ item: SearchResultItem, group: SearchResultGroup, keywords: [String]) -> some View {
-        Button(String(localized: "Open", defaultValue: "פתח"), systemImage: "book") { onSelect(item) }
-        Button(String(localized: "Copy", defaultValue: "העתק"), systemImage: "doc.on.doc") {
-            UIPasteboard.general.string = resolvedForCopy(item, keywords: keywords).attributedText.string
-        }
-        Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), systemImage: "text.quote") {
-            UIPasteboard.general.string = resolvedForCopy(item, keywords: keywords).formatForClipboard()
-        }
-        if let onSearchInBook {
-            Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), systemImage: "magnifyingglass") {
-                onSearchInBook(item)
-            }
-        }
-        if canDelete {
-            Button(String(localized: "Delete", defaultValue: "מחק"), systemImage: "trash", role: .destructive) {
-                delete([group])
+    private func pagingSection(rowCount: Int) -> some View {
+        if isLoadingMore || hasMore {
+            Section {
+                Group {
+                    if isLoadingMore {
+                        SearchPlaceholderCard(title: 0.28, lines: [0.96, 0.58])
+                            .transition(.opacity)
+                    } else {
+                        Button(action: { onLoadMore?() }) {
+                            Text("Load more results", comment: "Load more search results button")
+                                .font(.subheadline)
+                                .foregroundStyle(SearchCardTint())
+                                .frame(maxWidth: .infinity, minHeight: 46)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(isLoadingMore ? Color.appCellBackground : .clear)
+                .listRowSeparator(.hidden)
+                .onAppear {
+                    showsPagingRow = true
+                    loadNextPageAutomatically(rowCount: rowCount)
+                }
+                .onDisappear {
+                    showsPagingRow = false
+                    // Scrolling back to the end may ask for one more page.
+                    if !isLoadingMore { automaticPageRowCount = nil }
+                }
             }
         }
     }
 
-    @ViewBuilder
-    private var pagingRow: some View {
-        if isLoadingMore {
-            HStack {
-                Spacer()
-                ProgressView()
-                    .padding(.vertical, 8)
-                Spacer()
-            }
-            .listRowBackground(Color.appBackground)
-            .listRowSeparator(.hidden)
-        } else if hasMore {
-            Button(action: { onLoadMore?() }) {
-                HStack {
-                    Spacer()
-                    Text("Load more results", comment: "Load more search results button")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.accentColor)
-                        .padding(.vertical, 8)
-                    Spacer()
-                }
-            }
-            .buttonStyle(.plain)
-            .listRowBackground(Color.appBackground)
-            .listRowSeparator(.hidden)
-        }
+    /// One page each time the end is reached. A page that adds only hidden
+    /// places leaves the row count unchanged and does not start another.
+    private func loadNextPageAutomatically(rowCount: Int) {
+        guard automaticallyLoadsMore, nativeContinuation?.permitsOriginalAutomaticPaging != false,
+              hasMore, !isLoadingMore, automaticPageRowCount != rowCount else { return }
+        automaticPageRowCount = rowCount
+        onLoadMore?()
     }
 
     // MARK: Actions
+
+    private func updateActions(keywords: [String]) {
+        actions.open = { item, group in
+            guard let onOpenRow else { return onSelect(item) }
+            zoomSource = rowFrames.frames[group.id].map { (group.id, $0) }
+            onOpenRow(item, SearchResultZoom.source(group.id))
+        }
+        actions.toggle = { group in
+            nativeContinuation?.originalPresentationWillChange()
+            withAnimation(motion) {
+                if expandedResultIDs.remove(group.id) == nil {
+                    expandedResultIDs.insert(group.id)
+                }
+            }
+        }
+        actions.selectVersion = { index, group in
+            nativeContinuation?.originalPresentationWillChange()
+            withAnimation(motion) { selectedVersionIndex[group.id] = index }
+        }
+        actions.copy = { resolvedForCopy($0, keywords: keywords).copyToClipboard() }
+        actions.copyText = {
+            UIPasteboard.general.string = resolvedForCopy($0, keywords: keywords).attributedText.string
+        }
+        actions.searchInBook = onSearchInBook
+        actions.delete = canDelete ? { delete($0) } : nil
+    }
 
     private func resolvedForCopy(_ item: SearchResultItem, keywords: [String]) -> SearchResultItem {
         item.resolvedForCopy(keywords: keywords, mode: mode, nearDistance: nearDistance)
@@ -318,6 +381,48 @@ struct SearchResultsListView: View {
         } else if let onDelete {
             items.forEach(onDelete)
         }
+    }
+}
+
+/// Where each row is, kept without redrawing the list.
+@MainActor
+final class SearchRowFrames {
+    var frames: [String: CGRect] = [:]
+}
+
+/// The place a book zooms out of and closes back onto. It stands behind the
+/// list at the tapped row, outside the list's recycled cells: a cell may have
+/// left the window by the time the book closes, which UIKit does not allow
+/// for a zoom's source.
+struct SearchResultZoom: View {
+    let id: String
+    let frame: CGRect
+    let namespace: Namespace.ID
+
+    static let space = "search-result-cards"
+
+    /// Prefixed, so a row never shares an identifier with a library shelf.
+    static func source(_ id: String) -> String { "search-\(id)" }
+
+    var body: some View {
+        Color.appCellBackground
+            .frame(width: frame.width, height: frame.height)
+            .matchedTransitionSource(id: Self.source(id), in: namespace) {
+                $0.background(.appCellBackground).clipShape(.rect(cornerRadius: 20))
+            }
+            .offset(x: frame.minX, y: frame.minY)
+            .environment(\.layoutDirection, .leftToRight)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The system separator, inset by the text margin on both sides.
+private struct SearchCardSeparator: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .alignmentGuide(.listRowSeparatorLeading) { _ in 16 }
+            .alignmentGuide(.listRowSeparatorTrailing) { $0.width - 16 }
     }
 }
 
@@ -486,7 +591,7 @@ struct SearchResultRow: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .overlay(alignment: .bottomTrailing) {
                             if let hit, hit.remainingCount > 0 {
-                                remainingBadge(hit.remainingCount)
+                                Self.remainingBadge(hit.remainingCount)
                             }
                         }
                 }
@@ -518,7 +623,7 @@ struct SearchResultRow: View {
     }
 
     /// Matches of the query in this passage beyond those the snippet shows.
-    private func remainingBadge(_ count: Int) -> some View {
+    static func remainingBadge(_ count: Int) -> some View {
         Text("+ " + String(count).convertToArabicDigits())
             .font(.caption)
             .fontWeight(.medium)
@@ -536,153 +641,9 @@ struct SearchResultRow: View {
 
 
 #if !MAKTABAH_EXTENSION
-struct SearchResultContextPreview: View {
-    let item: SearchResultItem
-    /// Marked when the engine itself did not say which words it found.
-    var keywords: [String] = []
-    var onOpen: (() -> Void)? = nil
-    @State private var fullSegments: [SearchPreviewSegment] = []
-    @State private var previewError: String?
-    @State private var isLoading = false
-    @State private var retryToken = 0
-    @State private var activePreviewRequestID: UUID?
-    @AppStorage("otzaria_reader_unit_mode") private var otzariaUnitMode = "paragraph"
-
-    private var isHebrewBackend: Bool {
-        item.archive == "Otzaria" || item.archive == "Sefaria" || item.archive == "Zayit" || item.backendLocator != nil
-    }
-
-    private var readerMode: LibraryReaderTextMode {
-        TextViewState.shared.readerTextMode
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if !fullSegments.isEmpty {
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(fullSegments) { segment in
-                        let showPrimary = readerMode == .source || readerMode == .both
-                            || segment.translation == nil || segment.primary?.hasMarks == true
-                        let showTranslation = readerMode == .translation || readerMode == .both
-                            || segment.primary == nil || segment.translation?.hasMarks == true
-
-                        VStack(alignment: .leading, spacing: 6) {
-                            if showPrimary, let primary = segment.primary {
-                                Text(primary.text)
-                                    .accessibilityIdentifier("search-preview-source-\(item.stableID)-\(segment.id)")
-                                    .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .environment(\.layoutDirection, primary.isRTL ? .rightToLeft : .leftToRight)
-                            }
-                            if showTranslation, let translation = segment.translation {
-                                Text(translation.text)
-                                    .accessibilityIdentifier("search-preview-translation-\(item.stableID)-\(segment.id)")
-                                    .font(.body)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .environment(\.layoutDirection, translation.isRTL ? .rightToLeft : .leftToRight)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        // The lines around the match only give it context.
-                        .opacity(segment.isMatch ? 1 : 0.6)
-                    }
-                }
-                .textSelection(.enabled)
-            } else if isLoading {
-                ProgressView(String(localized: "Loading full text…", defaultValue: "טוען טקסט מלא…"))
-                    .accessibilityIdentifier("search-preview-loading-\(item.stableID)")
-                    .frame(maxWidth: .infinity, minHeight: 160)
-            } else if let previewError {
-                ContentUnavailableView {
-                    Label(String(localized: "Full Text Unavailable", defaultValue: "הטקסט המלא אינו זמין"), systemImage: "exclamationmark.triangle")
-                } description: {
-                    Text(previewError)
-                } actions: {
-                    Button(String(localized: "Retry", defaultValue: "נסה שוב")) { retryToken += 1 }
-                        .accessibilityIdentifier("search-preview-retry-\(item.stableID)")
-                }
-                .accessibilityIdentifier("search-preview-error-\(item.stableID)")
-            } else if !item.attributedText.string.isEmpty {
-                Text(AttributedString(item.attributedText))
-                    .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
-                    .multilineTextAlignment(.leading)
-            } else {
-                ProgressView()
-            }
-
-            if let onOpen {
-                Button(action: onOpen) {
-                    Label(String(localized: "Open", defaultValue: "פתח"), systemImage: "book")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("search-result-open-\(item.stableID)")
-                .padding(.top, 8)
-            }
-        }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.secondary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(alignment: .topLeading) {
-            Color.clear
-                .frame(maxWidth: .infinity, maxHeight: 1)
-                .accessibilityElement(children: .ignore)
-                .accessibilityIdentifier("search-result-expanded-preview-\(item.stableID)")
-                .accessibilityLabel(String(localized: "Expanded search preview", defaultValue: "תצוגה מקדימה מורחבת"))
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("search-result-expanded-preview-\(item.stableID)")
-        .task(id: "\(item.stableID):\(item.backendLocator?.backend == .otzaria ? otzariaUnitMode : ""):\(retryToken)") {
-            // Superseded providers may throw an ordinary error after cancellation.
-            // Only this still-current task may publish preview or loading state.
-            guard !Task.isCancelled else { return }
-            let requestID = UUID()
-            activePreviewRequestID = requestID
-            defer {
-                if activePreviewRequestID == requestID, !Task.isCancelled {
-                    isLoading = false
-                }
-            }
-            guard let locator = item.backendLocator else {
-                if item.attributedText.string.isEmpty {
-                    previewError = String(localized: "The full text for this result is empty.", defaultValue: "הטקסט המלא עבור תוצאה זו ריק.")
-                }
-                return
-            }
-            isLoading = true
-            previewError = nil
-            fullSegments = []
-            do {
-                let section: LibraryTextSection
-                if locator.backend == .sefaria, let language = item.resultLanguage,
-                   let title = item.versionTitle, !title.isEmpty {
-                    section = try await BackendCoordinator.shared.section(at: locator,
-                        version: LibraryTextVersionSelection(title: title, language: language))
-                } else {
-                    section = try await BackendCoordinator.shared.section(at: locator)
-                }
-                try Task.checkCancellation()
-                guard activePreviewRequestID == requestID else { return }
-                fullSegments = SearchPreviewSegment.around(
-                    locator, in: section.segments, terms: item.highlightTerms ?? keywords)
-                if fullSegments.isEmpty {
-                    previewError = String(localized: "The full text for this result is empty.", defaultValue: "הטקסט המלא עבור תוצאה זו ריק.")
-                }
-            } catch is CancellationError {
-                return
-            } catch {
-                guard activePreviewRequestID == requestID, !Task.isCancelled else { return }
-                previewError = error.localizedDescription
-            }
-        }
-    }
-}
-
 /// A line of the expanded result: the one that was found, or one beside it.
 @MainActor
-private struct SearchPreviewSegment: Identifiable {
+struct SearchPreviewSegment: Identifiable {
     struct Line {
         let text: AttributedString
         let isRTL: Bool
@@ -714,7 +675,7 @@ private struct SearchPreviewSegment: Identifiable {
                             isRTL: text.isParagraphRTL, hasMarks: isMatch && !ranges(of: terms, in: text).isEmpty)
             }
             return Self(id: lines[index].id, primary: line(lines[index].primary),
-                        translation: line(lines[index].translation), isMatch: isMatch || found == nil)
+                        translation: line(lines[index].translation), isMatch: isMatch)
         }
     }
 
@@ -747,10 +708,7 @@ private struct SearchPreviewSegment: Identifiable {
         for mark in marks where mark.location >= end && NSMaxRange(mark) <= NSMaxRange(window) {
             result += AttributedString(source.substring(with: NSRange(location: end, length: mark.location - end)))
             // The same mark as in the collapsed result.
-            var word = AttributedString(source.substring(with: mark))
-            word.swiftUI.foregroundColor = Color(uiColor: .systemRed)
-            word.inlinePresentationIntent = .stronglyEmphasized
-            result += word
+            result += SearchMatchStyle.marked(source.substring(with: mark))
             end = NSMaxRange(mark)
         }
         result += AttributedString(source.substring(with: NSRange(location: end, length: NSMaxRange(window) - end)))

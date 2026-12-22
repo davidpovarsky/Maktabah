@@ -289,42 +289,47 @@ final class FullV40InspectorSemanticAcceptanceTests: MaktabahUITestBase {
                         "A visible source/title must not leak its opaque canonical identifier")
         }
     }
+    /// Opening a commentator shows the text of its entries at once; an entry
+    /// beyond the first three appears after the commentator's "more" button.
+    private func revealEntry(_ source: Source, in panel: XCUIElement) throws -> XCUIElement {
+        let entries = panel.descendants(matching: .any).matching(identifier: "torah-inspector-source-" + source.id)
+        if !entries.firstMatch.exists {
+            let more = panel.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "torah-inspector-more-")).firstMatch
+            if more.exists { try seek(more, in: panel, description: "The commentator's more button"); try tap(more, "Show the other entries") }
+        }
+        try seek(entries.firstMatch, in: panel, description: "Actual commentary entry must exist")
+        try require(entries.count == 1, "Single source identity must have exactly one native entry")
+        return entries.firstMatch
+    }
     private func copyExpandedSource(_ source: Source, in panel: XCUIElement) throws {
-        let rows = panel.buttons.matching(identifier: "torah-inspector-source-" + source.id)
-        try seek(rows.firstMatch, in: panel, description: "Actual linked source row must exist")
-        try require(rows.count == 1, "Single source identity must have exactly one native card")
-        let row = rows.firstMatch
-        try require(row.label == source.heRef + ", " + source.category,
-                    "Native source reference/category differs from the independent original SQL payload")
-        try require(row.value as? String == "Collapsed", "The initial card must be collapsed")
-        try tap(row, "Original single-tap expansion")
-        try wait("Single tap must expand the same actual card") { row.value as? String == "Expanded" }
-        let expanded = panel.descendants(matching: .any).matching(identifier: "torah-inspector-source-expanded-" + source.id)
-        try require(expanded.firstMatch.waitForExistence(timeout: 20) && expanded.count == 1 && rows.count == 1,
-                    "Expansion must retain one card and one expansion marker")
+        let entry = try revealEntry(source, in: panel)
+        try require(entry.staticTexts[source.heRef].exists || entry.label.contains(source.heRef),
+                    "Native source reference differs from the independent original SQL payload")
+        let expected = try XCTUnwrap(source.plainText)
+        try wait("Opening the commentator must show the entry's own text") {
+            entry.staticTexts.allElementsBoundByIndex.contains { self.normalized($0.label) == self.normalized(expected) }
+        }
         let beforeCopy = UIPasteboard.general.changeCount
-        row.press(forDuration: 1)
+        entry.press(forDuration: 1)
         let copy = app.buttons.matching(NSPredicate(format: "label IN %@", ["Copy", "העתק"])).firstMatch
         try tap(copy, "Original linked-source context-menu Copy")
         try wait("Original Copy must produce fresh data") { UIPasteboard.general.changeCount > beforeCopy }
         let copied = try XCTUnwrap(UIPasteboard.general.string)
-        let expected = try XCTUnwrap(source.plainText)
         try require(normalized(copied) == normalized(expected),
                     "Original expanded source payload differs from independently decompressed full-v40 line")
-        let accessibleBodies = row.staticTexts.allElementsBoundByIndex.filter {
+        let accessibleBodies = entry.staticTexts.allElementsBoundByIndex.filter {
             self.normalized($0.label) == self.normalized(expected)
         }.count
-        try require(accessibleBodies <= 1, "Expanded card duplicated its source body/snippet")
+        try require(accessibleBodies == 1, "An open entry shows its source body exactly once")
+        let entries = panel.descendants(matching: .any).matching(identifier: "torah-inspector-source-" + source.id)
         try attach(["source_id": source.id, "source_ref": source.sourceRef, "book_id": source.bookID,
                     "line_id": source.lineID, "line_index": source.lineIndex,
-                    "copied_text_sha256": hash(Data(normalized(copied).utf8)), "native_card_count": rows.count,
-                    "native_expansion_marker_count": expanded.count, "accessible_body_occurrences": accessibleBodies,
-                    "body_visibility_scope": accessibleBodies == 1 ? "native body text observed once" : "combined native accessibility; screenshot review still required"],
+                    "copied_text_sha256": hash(Data(normalized(copied).utf8)), "native_card_count": entries.count,
+                    "accessible_body_occurrences": accessibleBodies,
+                    "body_visibility_scope": "native body text observed once"],
                    "v40-inspector-expanded-source-" + String(source.lineID))
         capture("v40-inspector-expanded-source-" + String(source.lineID))
-        try tap(row, "Original single-tap collapse")
-        try wait("Original source must collapse without adding a second card") { row.value as? String == "Collapsed" }
-        try require(rows.count == 1, "Collapse duplicated the source card")
+        try require(entries.count == 1, "Copy duplicated the source entry")
     }
     private func noteLocator(context: Context, token: String) throws -> PersistedLocator? {
         var connection: OpaquePointer?
@@ -445,8 +450,7 @@ final class FullV40InspectorSemanticAcceptanceTests: MaktabahUITestBase {
             try rejectRawVisibleReferences(originalPanel)
             try toggleGroup(david, element: authorCard, in: originalPanel)
             let linked = try XCTUnwrap(sources.last)
-            let card = originalPanel.buttons["torah-inspector-source-" + linked.id]
-            try seek(card, in: originalPanel, description: "Double-tap the same actual linked source card")
+            let card = try revealEntry(linked, in: originalPanel)
             card.doubleTap()
             try wait("Double tap must open the actual linked work and real target text", timeout: 60) {
                 self.app.staticTexts["reader-header-title"].label == linked.bookTitle &&
@@ -485,7 +489,10 @@ final class FullV40InspectorSemanticAcceptanceTests: MaktabahUITestBase {
             let expectedIDs = Set(selectedGroup.memberIDs)
             var seen = Set<String>()
             for _ in 0..<35 {
-                let rows = selectedCard.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "torah-inspector-source-"))
+                let more = selectedPanel.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "torah-inspector-more-")).firstMatch
+                if more.exists, more.isHittable { more.tap() }
+                let rows = selectedPanel.descendants(matching: .any).matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@ AND NOT identifier BEGINSWITH %@", "torah-inspector-source-", "torah-inspector-source-expanded-"))
                 for row in rows.allElementsBoundByIndex where row.isHittable {
                     let id = String(row.identifier.dropFirst("torah-inspector-source-".count))
                     try require(expectedIDs.contains(id), "Selected paragraph leaked a source from another line/unit/cache scope")

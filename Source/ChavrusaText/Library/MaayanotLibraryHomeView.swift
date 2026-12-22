@@ -452,11 +452,19 @@ private struct MaayanotPaperCard: ViewModifier {
 /// While a book is open, a sideways swipe turns the sidebar's pages or the
 /// book's; closing the book belongs to its own back button.
 struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
+    var closing: MaayanotReaderClosing?
+
     func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) { controller.suspend() }
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        closing?.controller = controller
+        controller.suspend()
+    }
 
     final class Controller: UIViewController {
         private weak var owner: UINavigationController?
+
+        /// Drops the zoom from the pushed screen, so it leaves by the plain pop.
+        func usesStandardTransition() { owner?.topViewController?.preferredTransition = nil }
 
         override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); suspend() }
         override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); suspend() }
@@ -483,6 +491,18 @@ struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
             }
         }
     }
+}
+
+/// Lets the layout choose how the open book leaves the screen.
+@MainActor
+final class MaayanotReaderClosing {
+    weak var controller: MaayanotReaderBackSwipeGuard.Controller?
+    func usesStandardTransition() { controller?.usesStandardTransition() }
+}
+
+extension EnvironmentValues {
+    /// Set by the stack that shows a book over the search results.
+    @Entry var searchResultZoomNamespace: Namespace.ID?
 }
 
 /// The system zoom from the tapped card into the book, and back again.

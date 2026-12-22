@@ -5,6 +5,7 @@ struct GlobalSearchContent<Results: View>: View {
     let viewModel: SearchViewModel
     let onSubmit: () -> Void
     @ViewBuilder let results: () -> Results
+    @State private var showsPlaceholders = false
     private var text: StudyWorkspaceText { .appLanguage }
 
     var body: some View {
@@ -24,13 +25,9 @@ struct GlobalSearchContent<Results: View>: View {
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("global-search-dirty")
-            } else if session.isSearching {
-                VStack(spacing: 12) {
-                    ProgressView(session.statusText)
-                    Button(text("Stop Search", "עצור חיפוש")) { session.cancelSearch() }
-                        .accessibilityIdentifier("global-search-cancel")
-                }
-                .accessibilityIdentifier("global-search-loading")
+            } else if session.isSearching || (showsPlaceholders && !session.wasCancelled) {
+                GlobalSearchLoadingContent(session: session, showsPlaceholders: showsPlaceholders)
+                    .transition(.opacity)
             } else if session.wasCancelled {
                 ContentUnavailableView {
                     Label(text("Search cancelled", "החיפוש בוטל"), systemImage: "stop.circle")
@@ -44,9 +41,17 @@ struct GlobalSearchContent<Results: View>: View {
                 VStack(spacing: 0) {
                     GlobalSearchResultsHeader(session: session)
                     if !session.resultKitabFilter.isEmpty && session.filteredResults.isEmpty {
-                        ContentUnavailableView(text("No matches in the loaded results", "אין התאמות בתוצאות שנטענו"), systemImage: "line.3.horizontal.decrease",
-                                               description: Text(text("Try another book name, clear the filter or load more results.", "נסו שם ספר אחר, נקו את הסינון או טענו תוצאות נוספות.")))
-                            .accessibilityIdentifier("global-search-filter-empty")
+                        ContentUnavailableView {
+                            Label(text("No loaded result is from a book by that name", "אין בתוצאות שנטענו ספר בשם הזה"),
+                                  systemImage: "line.3.horizontal.decrease")
+                        } description: {
+                            Text(text("The search itself found results; only the book filter hides them. Try another name or load more results.",
+                                      "החיפוש עצמו מצא תוצאות; רק הסינון לפי ספר מסתיר אותן. נסו שם אחר או טענו תוצאות נוספות."))
+                        } actions: {
+                            Button(text("Clear Filter", "ניקוי הסינון")) { session.resultKitabFilter = "" }
+                                .accessibilityIdentifier("global-search-filter-clear")
+                        }
+                        .accessibilityIdentifier("global-search-filter-empty")
                     }
                     // The original list always remains mounted, including its Load More row at zero matches.
                     results()
@@ -65,6 +70,66 @@ struct GlobalSearchContent<Results: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.appBackground)
         .onChange(of: session.requestConfiguration) { _, _ in session.configurationDidChange() }
+        .task(id: session.isSearching) { await updatePlaceholders() }
+    }
+
+    /// Placeholders appear only for a search that takes a moment, and then stay
+    /// long enough not to flash.
+    private func updatePlaceholders() async {
+        if session.isSearching {
+            showsPlaceholders = false
+            try? await Task.sleep(for: SearchPlaceholderTiming.delay)
+            guard !Task.isCancelled, session.isSearching else { return }
+            withAnimation(.easeOut(duration: 0.2)) { showsPlaceholders = true }
+        } else if showsPlaceholders {
+            if !session.wasCancelled { try? await Task.sleep(for: SearchPlaceholderTiming.minimum) }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.2)) { showsPlaceholders = false }
+            if !session.results.isEmpty, !session.wasCancelled {
+                AccessibilityNotification.Announcement(session.loadedResultsSummary).post()
+            }
+        }
+    }
+}
+
+/// The results header and the shape of the coming cards.
+private struct GlobalSearchLoadingContent: View {
+    let session: UnifiedSearchSessionController
+    let showsPlaceholders: Bool
+    private var text: StudyWorkspaceText { .appLanguage }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(text("Search Results", "תוצאות חיפוש")).font(.headline)
+                    Text(session.statusText)
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                .accessibilityHidden(true)
+                Spacer(minLength: 8)
+                Button(text("Stop", "עצירה")) { session.cancelSearch() }
+                    .font(.subheadline)
+                    .foregroundStyle(SearchCardTint())
+                    .frame(minHeight: 44)
+                    .accessibilityLabel(text("Stop Search", "עצור חיפוש"))
+                    .accessibilityIdentifier("global-search-cancel")
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            if showsPlaceholders {
+                SearchPlaceholderList().transition(.opacity)
+            } else {
+                Spacer(minLength: 0)
+            }
+        }
+        .overlay(alignment: .top) {
+            Color.clear
+                .frame(height: 1)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(text("Loading results", "טוען תוצאות"))
+                .accessibilityIdentifier("global-search-loading")
+        }
     }
 }
 

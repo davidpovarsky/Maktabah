@@ -68,15 +68,20 @@ struct MaayanotSidebarFooter: View {
 /// to exit Reader mode and restore the root TabView bar.
 struct MaayanotReaderBackToLibraryButton: View {
     let onReturnToLibrary: () -> Void
+    @Environment(\.maayanotReaderReturnsToSearch) private var returnsToSearch
+
+    private var title: String {
+        returnsToSearch ? StudyWorkspaceText.appLanguage("Back to Results", "חזרה לתוצאות") : MaayanotName.library.text
+    }
 
     var body: some View {
         Button(action: onReturnToLibrary) {
-            Label(MaayanotName.library.text, systemImage: "chevron.backward")
+            Label(title, systemImage: "chevron.backward")
                 .labelStyle(.titleAndIcon)
         }
         .accessibilityIdentifier("reader-back-to-library")
-        .accessibilityLabel(MaayanotName.library.text)
-        .help(MaayanotName.library.text)
+        .accessibilityLabel(title)
+        .help(title)
     }
 }
 
@@ -85,6 +90,9 @@ private struct MaayanotReturnToLibraryKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
+    /// The open book lies over the search results, and closing it returns there.
+    @Entry var maayanotReaderReturnsToSearch = false
+
     var maayanotReturnToLibrary: (@MainActor @Sendable () -> Void)? {
         get { self[MaayanotReturnToLibraryKey.self] }
         set { self[MaayanotReturnToLibraryKey.self] = newValue }
