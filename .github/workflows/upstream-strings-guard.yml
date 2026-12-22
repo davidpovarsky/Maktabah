@@ -1,0 +1,31 @@
+name: Upstream strings guard
+
+# Fails when a string, or one of its languages, from the upstream Maktabah commit we merged is missing from
+# our string catalogs. No Mac and no secret: it only reads the catalogs with git and Python.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The upstream Maktabah commit merged into the fork (5e053ec8ed). Move it with the next upstream merge.
+  UPSTREAM_REPOSITORY: https://github.com/bismillah-100/Maktabah
+  UPSTREAM_COMMIT: 53bb96bae23a9b558e8cac7b1ed9797e73628346
+
+jobs:
+  strings:
+    name: Upstream keys and languages are kept
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the merged upstream commit
+        # A missing upstream commit must fail this job, never skip the check.
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 "$UPSTREAM_REPOSITORY" "$UPSTREAM_COMMIT"
+          git cat-file -e "$UPSTREAM_COMMIT^{commit}"
+      - name: Compare the string catalogs with upstream
+        run: python3 Scripts/CI/check-upstream-string-catalogs.py --upstream-ref "$UPSTREAM_COMMIT"
