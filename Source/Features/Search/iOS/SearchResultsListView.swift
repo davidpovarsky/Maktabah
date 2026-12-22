@@ -124,6 +124,9 @@ struct SearchResultsListView: View {
     @State private var unfoldedBookIDs: Set<String> = []
     @State private var cache = SearchResultSectionCache()
     @State private var actions = SearchResultCardActions()
+    @State private var rowFrames = SearchRowFrames()
+    /// The row the open book zoomed out of, and where it was.
+    @State private var zoomSource: (id: String, frame: CGRect)?
     /// Rows on screen when the last page was requested without a tap.
     @State private var automaticPageRowCount: Int?
     @State private var showsPagingRow = false
@@ -151,6 +154,14 @@ struct SearchResultsListView: View {
                 pagingSection(rowCount: rowCount)
             }
             .searchCardList()
+            .coordinateSpace(name: SearchResultZoom.space)
+            // Behind the list: UIKit shows a zoom's source again after closing,
+            // and there it stays under the row's own card.
+            .background(alignment: .topLeading) {
+                if let zoomNamespace, let zoomSource {
+                    SearchResultZoom(id: zoomSource.id, frame: zoomSource.frame, namespace: zoomNamespace)
+                }
+            }
             .background {
                 if let nativeContinuation {
                     MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
@@ -249,7 +260,9 @@ struct SearchResultsListView: View {
             canDelete: canDelete, canSearchInBook: onSearchInBook != nil, actions: actions
         )
         .equatable()
-        .modifier(SearchResultZoom(id: group.id, namespace: zoomNamespace))
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
+            rowFrames.frames[group.id] = $0
+        }
         .background {
             if let nativeContinuation {
                 MaktabahSearchContinuationRowHost(source: nativeContinuation,
@@ -327,7 +340,9 @@ struct SearchResultsListView: View {
 
     private func updateActions(keywords: [String]) {
         actions.open = { item, group in
-            if let onOpenRow { onOpenRow(item, SearchResultZoom.source(group.id)) } else { onSelect(item) }
+            guard let onOpenRow else { return onSelect(item) }
+            zoomSource = rowFrames.frames[group.id].map { (group.id, $0) }
+            onOpenRow(item, SearchResultZoom.source(group.id))
         }
         actions.toggle = { group in
             nativeContinuation?.originalPresentationWillChange()
@@ -369,22 +384,36 @@ struct SearchResultsListView: View {
     }
 }
 
-/// The row a book zooms out of and closes back onto.
-struct SearchResultZoom: ViewModifier {
+/// Where each row is, kept without redrawing the list.
+@MainActor
+final class SearchRowFrames {
+    var frames: [String: CGRect] = [:]
+}
+
+/// The place a book zooms out of and closes back onto. It stands behind the
+/// list at the tapped row, outside the list's recycled cells: a cell may have
+/// left the window by the time the book closes, which UIKit does not allow
+/// for a zoom's source.
+struct SearchResultZoom: View {
     let id: String
-    let namespace: Namespace.ID?
+    let frame: CGRect
+    let namespace: Namespace.ID
+
+    static let space = "search-result-cards"
 
     /// Prefixed, so a row never shares an identifier with a library shelf.
     static func source(_ id: String) -> String { "search-\(id)" }
 
-    func body(content: Content) -> some View {
-        if let namespace {
-            content.matchedTransitionSource(id: Self.source(id), in: namespace) {
+    var body: some View {
+        Color.appCellBackground
+            .frame(width: frame.width, height: frame.height)
+            .matchedTransitionSource(id: Self.source(id), in: namespace) {
                 $0.background(.appCellBackground).clipShape(.rect(cornerRadius: 20))
             }
-        } else {
-            content
-        }
+            .offset(x: frame.minX, y: frame.minY)
+            .environment(\.layoutDirection, .leftToRight)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }
 
