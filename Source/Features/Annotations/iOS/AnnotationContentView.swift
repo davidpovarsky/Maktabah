@@ -79,8 +79,13 @@ class AnnotationContentView: UIView, UIContentView {
         let place = Self.place(for: ann, config: config)
         let subheadline = UIFont.preferredFont(forTextStyle: .subheadline)
         placeLabel.font = .systemFont(ofSize: subheadline.pointSize, weight: .semibold)
-        placeLabel.text = place.text
         placeLabel.textColor = place.isMissingBook ? .systemRed : Self.quietText
+        // Without marked words the colour would not show at all; a dot carries it.
+        if Self.isBlank(ann.context.readerPlainText), let text = place.text {
+            placeLabel.attributedText = Self.colorDot(for: ann, font: placeLabel.font, then: text)
+        } else {
+            placeLabel.text = place.text
+        }
         placeLabel.isHidden = place.text == nil
 
         let bookFont = UIFont(name: ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) ?? .systemFont(ofSize: 18)
@@ -145,6 +150,17 @@ class AnnotationContentView: UIView, UIContentView {
         if let note = ann.note, !note.isEmpty { parts.append(note) }
         parts.append(contentsOf: ann.tags)
         return parts.compactMap(\.self).filter { !isBlank($0) }.joined(separator: ", ")
+    }
+
+    private static func colorDot(for ann: Annotation, font: UIFont, then text: String) -> NSAttributedString {
+        let color = ann.colorHex == "#000000" ? UIColor.label : UIColor(hex: ann.colorHex) ?? .label
+        let dot = NSTextAttachment()
+        dot.image = UIImage(systemName: ann.type == .underline ? "underline" : "circle.fill",
+                            withConfiguration: UIImage.SymbolConfiguration(font: font, scale: .small))?
+            .withTintColor(color, renderingMode: .alwaysOriginal)
+        let result = NSMutableAttributedString(attachment: dot)
+        result.append(NSAttributedString(string: "  " + text))
+        return result
     }
 
     /// Direction marks alone are not text.
