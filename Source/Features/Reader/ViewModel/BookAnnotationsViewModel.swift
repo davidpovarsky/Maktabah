@@ -100,6 +100,12 @@ final class BookAnnotationsViewModel {
 
         #if os(iOS)
         let places: [Int64: TextLocator] = anns.reduce(into: [:]) { result, note in
+            // A note's own reference ("Genesis 1:3") is its exact place; the section it
+            // was read in ("Genesis 1") made a verse note read "פרק א׳" in this list.
+            if let own = note.backendLocator, case .canonicalRef = own.position {
+                result[note.stableId] = own
+                return
+            }
             result[note.stableId] = LegacyIdentityRegistry.shared.locator(for: note.contentId) ?? note.backendLocator
                 ?? (BackendCoordinator.shared.activeBackendID == .otzaria && note.bkId > 0
                     ? TextLocator(backend: .otzaria, workKey: "book:\(note.bkId)", position: .legacyLine(note.contentId)) : nil)
