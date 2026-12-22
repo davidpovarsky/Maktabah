@@ -108,3 +108,5 @@ The owner's rule: keep the interface as close as possible to the original Maktab
 - Do not add buttons, floating controls, colours, screens or layouts on your own initiative. Propose them to the owner instead.
 - Hebrew and right-to-left support, the Otzaria, Sefaria and Zayit libraries, and data safety remain required.
 - Read `docs/FORK_DECISIONS.md` before you change or revert an area it lists, and add an entry there with every new deliberate fix.
+
+Technical guide for this fork (build commands, architecture, validation, upstream integrity, unified documents): [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md).
