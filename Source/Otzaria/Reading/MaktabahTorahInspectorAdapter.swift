@@ -1016,9 +1016,14 @@ final class MaktabahTorahInspectorSession {
             guard hasMatchingLocator || isInsideSelectedUnit || overlapsSelectedRange,
                   let noteBody = annotation.note?.trimmingCharacters(in: .whitespacesAndNewlines),
                   !noteBody.isEmpty else { return nil }
+            // A note on a whole chapter keeps no marked words (a blank character), which
+            // left an empty line in the panel; it names its place, "פרק א׳", as the notes
+            // screen does.
+            let quote = annotation.context.trimmingCharacters(in: .whitespacesAndNewlines)
             return TorahInspectorNote(
                 id: noteID,
-                selectedText: annotation.context.isEmpty ? (selection.preferredSegmentRef ?? selection.canonicalRef) : annotation.context,
+                selectedText: !quote.isEmpty ? annotation.context
+                    : annLoc.flatMap(BookAnnotationsViewModel.passage(at:)) ?? selection.preferredSegmentRef ?? selection.canonicalRef,
                 note: noteBody,
                 tag: annotation.tags.first
             )
