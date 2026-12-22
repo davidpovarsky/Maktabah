@@ -8,6 +8,7 @@ struct iOSLibraryView: View {
     @Environment(\.maktabahNativeRoutingSession) private var nativeSession
     @Environment(\.readerSidebarCatalogToolbarHidden) private var sidebarHidesToolbar
     @Environment(\.otzariaHanlinChatOwner) private var studyChatOwner
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         @Bindable var viewModel = navigationManager.libraryViewModel
@@ -23,11 +24,11 @@ struct iOSLibraryView: View {
         )
 
         libraryVC(viewModel: viewModel)
-            // A search that matches no book says so instead of an empty list.
-            .overlay {
-                let query = viewModel.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !query.isEmpty, viewModel.hasLoadedLibrary, viewModel.displayedCategories.isEmpty {
-                    ContentUnavailableView.search(text: query)
+            // On iPhone the original list filter stays; a chapter or verse is
+            // looked up as on iPad and shown above the filtered list.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if horizontalSizeClass == .compact {
+                    LibraryPassageLookupRow(query: viewModel.searchQuery, manager: navigationManager)
                 }
             }
             .modifier(MaktabahNativeLibraryComponentContainer(model: viewModel))
@@ -323,5 +324,82 @@ struct LibraryShelvesOptionsMenu: View {
         .accessibilityLabel(String(localized: .Library.libraryOptions))
         .help(String(localized: .Library.libraryOptions))
         .accessibilityIdentifier("library-options")
+    }
+}
+
+/// The exact place for the typed text, with the same three endings as on iPad:
+/// the place, "not found", or "could not check".
+private struct LibraryPassageLookupRow: View {
+    let query: String
+    let manager: iOSNavigationManager
+    @Environment(\.locale) private var locale
+    @State private var match: LibraryPassageMatch?
+    @State private var state: Lookup = .idle
+
+    private enum Lookup: Equatable { case idle, looking, found, notFound, couldNotCheck, retrying }
+
+    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
+
+    var body: some View {
+        Group {
+            switch state {
+            case .idle:
+                EmptyView()
+            case .found:
+                if let match {
+                    Button { match.open(using: manager) } label: {
+                        row(title: match.query, detail: match.detail ?? match.book.book, symbol: "text.book.closed")
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("library-passage-row")
+                }
+            case .looking:
+                row(title: text("Looking for the passage…", "מחפש את המקום…"), detail: nil, symbol: "magnifyingglass")
+            case .notFound:
+                row(title: text("No such passage", "לא נמצא מקום כזה"), detail: nil, symbol: "magnifyingglass")
+            case .couldNotCheck, .retrying:
+                row(title: text("Couldn't check right now", "לא הצלחנו לבדוק עכשיו"),
+                    detail: state == .retrying ? text("Trying again…", "מנסה שוב…")
+                        : text("Change the text to try again", "אפשר לשנות את הכתוב כדי לנסות שוב"),
+                    symbol: "exclamationmark.circle")
+            }
+        }
+        .task(id: query) {
+            let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            match = nil
+            guard LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; return }
+            state = .looking
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            var outcome = await LibraryPassageMatch.find(typed)
+            for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
+                state = .retrying
+                try? await Task.sleep(for: .seconds(3))
+                guard !Task.isCancelled else { return }
+                outcome = await LibraryPassageMatch.find(typed)
+            }
+            guard !Task.isCancelled else { return }
+            match = outcome.matches.first
+            state = match != nil ? .found : outcome.couldNotCheck ? .couldNotCheck : .notFound
+            if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
+                found.detail = detail
+                match = found
+            }
+        }
+    }
+
+    private func row(title: String, detail: String?, symbol: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.body).lineLimit(1)
+                if let detail { Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(.bar)
+        .contentShape(Rectangle())
     }
 }
