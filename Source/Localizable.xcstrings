@@ -16963,6 +16963,151 @@
         }
       }
     },
+    "The chat could not be connected with access to the open book.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chat could not be connected with access to the open book."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לחבר את השיחה עם גישה לספר הפתוח."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر توصيل المحادثة مع الوصول إلى الكتاب المفتوح."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percakapan tidak dapat dihubungkan dengan akses ke buku yang terbuka."
+          }
+        }
+      }
+    },
+    "Continue without book access": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue without book access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להמשיך בלי גישה לספר"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابعة دون الوصول إلى الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan tanpa akses buku"
+          }
+        }
+      }
+    },
+    "The chat closed before it was connected. Open the assistant again to retry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chat closed before it was connected. Open the assistant again to retry."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה נסגרה לפני שהחיבור הושלם. כדי לנסות שוב, פתחו שוב את העוזר."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُغلقت المحادثة قبل اكتمال الاتصال. افتح المساعد مرة أخرى لإعادة المحاولة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percakapan ditutup sebelum terhubung. Buka asisten lagi untuk mencoba kembali."
+          }
+        }
+      }
+    },
+    "The original study window is not ready. Try again from the reader.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original study window is not ready. Try again from the reader."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון הלימוד אינו מוכן. נסו שוב מתוך הספר."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نافذة الدراسة غير جاهزة. حاول مرة أخرى من القارئ."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jendela belajar belum siap. Coba lagi dari pembaca."
+          }
+        }
+      }
+    },
+    "%@ unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: לא זמין"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: غير متاح"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tidak tersedia"
+          }
+        }
+      }
+    },
     "Let the assistant read and search the open book": {
       "extractionState": "manual",
       "localizations": {

@@ -98,6 +98,10 @@ struct OtzariaHanlinChatView: View {
                     .accessibilityIdentifier("otzaria-hanlin-book-access")
                 }
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
+                if let recovery = session.setupRecovery {
+                    OtzariaHanlinSetupRecoveryView(choices: recovery.choices(hasOpenBook: session.currentWorkReadOffer != nil),
+                        choose: session.recoverSetup)
+                }
                 if session.structuredAnswerRequiresReopen {
                     Text(String(localized: "Close and reopen this conversation to continue sending messages."))
                         .font(.footnote).hanlinSecondaryForeground()
@@ -542,6 +546,28 @@ struct OtzariaHanlinChatView: View {
                 }
             })
             .padding(12)
+    }
+}
+
+private struct OtzariaHanlinSetupRecoveryView: View {
+    let choices: [OtzariaHanlinSetupRecovery.Choice]
+    let choose: (OtzariaHanlinSetupRecovery.Choice) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(String(localized: "The chat could not be connected with access to the open book."))
+                .font(.subheadline)
+            if choices.contains(.retryWithBook) {
+                Button(String(localized: "Retry")) { choose(.retryWithBook) }
+                    .accessibilityIdentifier("otzaria-hanlin-setup-retry")
+            }
+            Button(String(localized: "Continue without book access")) { choose(.continueWithoutBook) }
+                .accessibilityIdentifier("otzaria-hanlin-setup-without-book")
+        }
+        .buttonStyle(.bordered)
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("otzaria-hanlin-setup-failed")
     }
 }
 

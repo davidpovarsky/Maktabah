@@ -381,6 +381,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `OtzariaHanlinBookAccessTests`; `HanlinConsumerAcceptanceTests` starts from an explicit "off". Written
   without a build; not yet run.
 
+### A failed connection with book access keeps the chat
+- **What:** When connecting with access to the open book fails after the chat reopened, the same conversation opens
+  again without that access. It says so and offers "Retry" and "Continue without book access". If the book or window
+  changed meanwhile, a message is shown after the chat closes.
+- **Why:** The chat used to close without a word. With book access on by default, that became the usual path.
+- **Details:** The failed connection's permission still ends, and a retry asks for a new one, so a permission is
+  never reused with another address or key. Continuing without the book covers that chat only and does not store "off".
+- **If undone:** A failed setup makes the chat vanish with no message and no way to continue.
+- **Where:** `OtzariaHanlinSetupRecovery` and `recoverSetup` in `OtzariaHanlinChatSession.swift`,
+  `OtzariaHanlinChatOwner.reopenAfterFailedSetup`, `OtzariaHanlinSetupRecoveryView`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinSetupRecoveryTests` covers the choices and what each does. The reopening itself has no
+  automatic test. Written without a build; not yet run.
+
 ## Libraries and data
 
 ### Sefaria runtime follows a replaced session

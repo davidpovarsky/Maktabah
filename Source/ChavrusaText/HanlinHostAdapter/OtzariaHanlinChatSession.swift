@@ -515,6 +515,34 @@ enum OtzariaHanlinBookAccess {
     }
 }
 
+/// What the chat offers after connecting with book access failed. The failed
+/// connection's book permission has ended; a retry asks for a new one.
+@MainActor
+struct OtzariaHanlinSetupRecovery {
+    enum Choice { case retryWithBook, continueWithoutBook }
+    enum Action {
+        case requestBook(OtzariaHanlinConnectionRequest)
+        case connect(OtzariaHanlinConnectionRequest)
+        case catalogModel(UUID, readsBook: Bool)
+    }
+
+    let request: OtzariaHanlinConnectionRequest
+
+    func choices(hasOpenBook: Bool) -> [Choice] {
+        hasOpenBook ? [.retryWithBook, .continueWithoutBook] : [.continueWithoutBook]
+    }
+
+    func action(for choice: Choice) -> Action {
+        let readsBook = choice == .retryWithBook
+        switch request.source {
+        // A saved model's binding ended with the failed connection, so the
+        // model is prepared again instead of reusing the request.
+        case .catalog(let prepared, _): return .catalogModel(prepared.model.id, readsBook: readsBook)
+        case .temporary: return readsBook ? .requestBook(request) : .connect(request)
+        }
+    }
+}
+
 /// Scene-owned presentation state around the original SDK session and engine.
 /// The original Core/scene adapter remains the only source of host authority.
 @MainActor @Observable
@@ -553,6 +581,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var isConnecting = false
     private(set) var isStreaming = false
     private(set) var errorMessage: String?
+    private(set) var setupRecovery: OtzariaHanlinSetupRecovery?
     let presentationDescriptor: HostPresentationDescriptor
     let currentWorkReadOffer: OtzariaHanlinCurrentWorkReadScope?
     let currentWorkReadScope: OtzariaHanlinCurrentWorkReadScope?
@@ -567,6 +596,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let onPrepareNoteDraft: @MainActor (String) throws -> Void
     @ObservationIgnored private let onConnectionConfigured: @MainActor (UUID) throws -> Void
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
+    @ObservationIgnored private let onReadSetupFailed: @MainActor (OtzariaHanlinConnectionRequest) -> Void
     @ObservationIgnored private let sourceDestination: @MainActor (OtzariaHanlinSourceRequest) throws -> URL?
     @ObservationIgnored private let prepareOriginalLibraryTools: (@MainActor () async throws -> Void)?
     @ObservationIgnored private var originalLibraryPreparationAttempted = false
@@ -631,6 +661,8 @@ final class OtzariaHanlinChatSession: Identifiable {
          prepareOriginalLibraryTools: (@MainActor () async throws -> Void)? = nil,
          onConnectionConfigured: @escaping @MainActor (UUID) throws -> Void = { _ in },
          onRequestReadConnection: @escaping @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void = { _, _ in throw HanlinHostError.denied },
+         onReadSetupFailed: @escaping @MainActor (OtzariaHanlinConnectionRequest) -> Void,
+         setupRecovery: OtzariaHanlinSetupRecovery? = nil,
          sourceDestination: @escaping @MainActor (OtzariaHanlinSourceRequest) throws -> URL?,
          validateOwner: @escaping @MainActor () throws -> Void,
          onClose: @escaping @MainActor () -> Void,
@@ -643,6 +675,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         self.requiredConfigurationID = requiredConfigurationID
         self.prepareOriginalLibraryTools = prepareOriginalLibraryTools
         self.onConnectionConfigured = onConnectionConfigured; self.onRequestReadConnection = onRequestReadConnection
+        self.onReadSetupFailed = onReadSetupFailed; self.setupRecovery = setupRecovery
         guard (currentWorkReadScope == nil) == (requiredConfigurationID == nil) else { throw HanlinHostError.denied }
         let descriptor = try OpenUICatalogs.host(appID: identity.context.namespace.app, research: true)
         presentationDescriptor = descriptor
@@ -796,6 +829,7 @@ extension OtzariaHanlinChatSession {
     /// the SDK's provider/credential generation BEFORE a book-consent handoff.
     func configureCatalogModel(_ modelID: UUID, allowCurrentWorkRead: Bool = false) {
         guard !closed, !storageFailed, !isConfigured, !isConnecting, operation == nil else { return }
+        setupRecovery = nil
         let attempt = UUID()
         connectionOperationID = attempt
         isConnecting = true
@@ -863,6 +897,24 @@ extension OtzariaHanlinChatSession {
         }
     }
 
+    /// The user's answer after connecting with book access failed. Continuing
+    /// without the book covers this chat only; it does not store "off".
+    func recoverSetup(_ choice: OtzariaHanlinSetupRecovery.Choice) {
+        guard !closed, !storageFailed, !isConfigured, !isConnecting, operation == nil,
+              let recovery = setupRecovery else { return }
+        setupRecovery = nil; errorMessage = nil
+        switch recovery.action(for: choice) {
+        case .catalogModel(let id, let readsBook): configureCatalogModel(id, allowCurrentWorkRead: readsBook)
+        case .connect(let request): configure(request)
+        case .requestBook(let request):
+            do {
+                guard let offer = currentWorkReadOffer else { throw HanlinHostError.staleContext }
+                try validateOwner()
+                try onRequestReadConnection(request, offer)
+            } catch { if !closed { setupRecovery = recovery } }
+        }
+    }
+
     /// Explicit native input only. Reading is OFF unless this exact connection
     /// form action requests the displayed current work. That action only queues
     /// a source-bound dismissal/reopen; it never sends a model message.
@@ -878,6 +930,7 @@ extension OtzariaHanlinChatSession {
             OtzariaHanlinConnectionDiagnostic.record(.connectRejected)
             return
         }
+        setupRecovery = nil
         do {
             let request = try OtzariaHanlinConnectionRequest(endpoint: endpoint, modelID: modelID, credential: credential,
                 allowsBackgroundUse: allowBackgroundUse)
@@ -1043,10 +1096,12 @@ extension OtzariaHanlinChatSession {
                 OtzariaHanlinConnectionDiagnostic.record(.configureFailed,
                     reason: OtzariaHanlinConnectionDiagnostic.reason(for: error))
                 if !self.closed {
-                    self.errorMessage = String(localized: "The connection could not be configured. Check the address, model and key.")
                     // A failed granted connection cannot be retried with a new
                     // endpoint/key while retaining the previous user's consent.
-                    if self.currentWorkReadScope != nil { self.onClose() }
+                    // The owner reopens the chat without it and offers a retry;
+                    // only closing here would lose the chat without a word.
+                    if self.currentWorkReadScope != nil { self.onReadSetupFailed(request) }
+                    else { self.errorMessage = String(localized: "The connection could not be configured. Check the address, model and key.") }
                 }
             }
         }

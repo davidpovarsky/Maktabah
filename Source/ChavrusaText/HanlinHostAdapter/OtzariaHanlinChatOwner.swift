@@ -57,8 +57,11 @@ final class OtzariaHanlinChatOwner {
         let conversationID: UUID
         let consent: MaktabahNativeRoutingComposition.HanlinReadConsent?
         let connection: OtzariaHanlinConnectionRequest?
+        var recovery: OtzariaHanlinSetupRecovery? = nil
     }
     @ObservationIgnored private var pendingReadReopen: ReadReopen?
+    /// Shown after dismissal; an alert set while the sheet closes can be lost.
+    @ObservationIgnored private var showsUnfinishedSetupNotice = false
     @ObservationIgnored private var connectionAfterMount: (sessionID: UUID, request: OtzariaHanlinConnectionRequest)?
     @ObservationIgnored private let conversations = OtzariaHanlinConversationStore.shared
     @ObservationIgnored private var navigationTask: Task<Void, Never>?
@@ -212,6 +215,7 @@ final class OtzariaHanlinChatOwner {
         catch {
             read?.consent?.revoke()
             pendingInspectorReopen = nil
+            if read?.connection != nil || read?.recovery != nil { reportUnfinishedSetup() }
         }
     }
 
@@ -500,7 +504,7 @@ final class OtzariaHanlinChatOwner {
             } else { readConnection = nil }
             let prepared = try composition.makeHanlinHostSession(manager: manager, conversationID: conversationID ?? UUID(),
                 readConnection: readConnection) { [weak self] in
-                self?.requestClose()
+                self?.closeReportingUnfinishedSetup()
             }
             issued = prepared.session
             let identity = prepared.session
@@ -543,7 +547,9 @@ final class OtzariaHanlinChatOwner {
                 }, onRequestReadConnection: { [weak self] request, scope in
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.requestReadConnection(request, displayedScope: scope, sessionID: sessionID)
-                },
+                }, onReadSetupFailed: { [weak self] request in
+                    self?.reopenAfterFailedSetup(request, sessionID: sessionID)
+                }, setupRecovery: readReopen?.recovery,
                 sourceDestination: { [weak self] request in
                     guard let self else { throw HanlinHostError.staleContext }
                     return try self.composition.hanlinSourceDestination(request, session: identity)
@@ -588,10 +594,10 @@ final class OtzariaHanlinChatOwner {
         ])
         guard presentation?.id == sessionID, isPresented, !retired else { return }
         guard let nativeSession, sceneID == nativeSession.sceneID.rawValue else {
-            requestClose(sessionID: sessionID); return
+            closeReportingUnfinishedSetup(); return
         }
         do { try inspectorEmbedding?.validateMounted() }
-        catch { requestClose(sessionID: sessionID); return }
+        catch { closeReportingUnfinishedSetup(); return }
         presentedSceneID = sceneID
         if let pending = connectionAfterMount, pending.sessionID == sessionID {
             connectionAfterMount = nil
@@ -683,6 +689,35 @@ final class OtzariaHanlinChatOwner {
         requestClose(sessionID: sessionID, preservingContinuation: true)
     }
 
+    /// The failed connection's permission ends with its chat. The same saved
+    /// conversation opens again without it and offers what to do next.
+    private func reopenAfterFailedSetup(_ request: OtzariaHanlinConnectionRequest, sessionID: UUID) {
+        guard let presentation, presentation.id == sessionID, isPresented else { return }
+        do {
+            try validate(sessionID)
+            guard pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil,
+                  navigationTask == nil else { throw HanlinHostError.staleContext }
+            pendingReadReopen = .init(originalSessionID: sessionID, namespace: presentation.identity.context.namespace,
+                conversationID: presentation.identity.conversationID, consent: nil, connection: nil,
+                recovery: .init(request: request))
+            requestClose(sessionID: sessionID, preservingContinuation: true)
+        } catch { closeReportingUnfinishedSetup() }
+    }
+
+    /// The book or window changed. A chat that was still connecting with book
+    /// access cannot continue, so the user is told instead of seeing it vanish.
+    private func closeReportingUnfinishedSetup() {
+        if isPresented, let presentation, presentation.currentWorkReadScope != nil, !presentation.isConfigured {
+            showsUnfinishedSetupNotice = true
+        }
+        requestClose()
+    }
+
+    private func reportUnfinishedSetup() {
+        manager?.alertMessage = .init(title: MaayanotName.studyChat.text,
+            message: String(localized: "The chat closed before it was connected. Open the assistant again to retry."))
+    }
+
     /// Revocation cancels the original stream now, before asynchronous SDK
     /// invalidation or sheet dismissal. No connection/key follows the reopen.
     func endCurrentWorkReadAccess(sessionID: UUID) {
@@ -764,6 +799,10 @@ final class OtzariaHanlinChatOwner {
         inspectorEmbedding = nil
         closedInspector?.release()
         connectionAfterMount = nil
+        if showsUnfinishedSetupNotice {
+            showsUnfinishedSetupNotice = false
+            if !retired { reportUnfinishedSetup() }
+        }
         if let noteDraft = pendingNoteDraft {
             pendingNoteDraft = nil
             guard !retired, noteDraft.sessionID == sessionID, navigationTask == nil,
