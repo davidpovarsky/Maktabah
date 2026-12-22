@@ -5,7 +5,10 @@ import SwiftUI
 /// The study panel on every reader paper (white, sepia, grey, dark brown and
 /// black), under a light and a dark system appearance: its text, secondary
 /// text, accent text, capsule buttons (Add Note included) and the current
-/// shortcut read at 4.5:1 on the paper and on the panel's card surface.
+/// shortcut read at 4.5:1 on the paper and on the panel's card surface. The
+/// panel draws all of its secondary text (previews, counts, "אין הערות") in the
+/// palette's secondary colour (kit 3d6c052); the system's secondary colour and
+/// 70% of the primary fell under 4.5:1 on some papers.
 final class MaayanotPanelPaletteTests: XCTestCase {
     func testPanelTextAndButtonsReadOnEveryPaperInEitherSystemAppearance() {
         let minimum = MaayanotCoverPalette.minimumContrast

@@ -65,6 +65,23 @@ first compiled and run in the second integration build. Until then they are unpr
   - Commit: 219ca2c48d.
   - Why: reason not recorded.
 
+### The study panel stands on the reader's paper
+- **What:** The panel's background is the reader's paper (white, sepia, grey, dark brown or black), and its
+  cards are a 5% shade of it. Its text, secondary text and accent come from `MaayanotPanelPalette`, chosen per
+  paper, and its light or dark follows the paper, not the system. All of the panel's secondary text (commentator
+  previews, counts, "אין הערות" and the like) uses the palette's secondary colour; Add Note is a capsule like the
+  panel's other buttons.
+- **Why:** The approved card design: the panel's surfaces are a shade of the page. The package's system
+  background left the panel black beside dark-brown paper and white beside sepia (second integrated build). The
+  system's secondary colour and 70% of the primary measured 3.0-4.1:1 and 3.75:1 on some papers, and the system
+  bordered button could not reach 4.5:1 on grey paper with any tint (third integrated build).
+- **If undone:** A black or white block beside the page; faint previews and counts on grey, sepia and white paper.
+- **Where:** `MaayanotPanelPalette` and `maayanotPanel(paper:)` in `OtzariaReaderSourcesInspectorHost.swift`;
+  in the kit, `TorahSegmentDetailView` uses `theme.secondaryText` and `TorahStudyCapsuleStyle`.
+- **Commits:** ab17f31e0c, b7942c301f; kit 49d38b4, 3d6c052, 078bdce.
+- **Test:** `MaayanotPanelPaletteTests` (every paper, system light and dark, 4.5:1 for text, secondary text,
+  accent, capsule buttons and the current shortcut).
+
 ## Note editor
 
 ### The original form, restored
@@ -254,7 +271,9 @@ first compiled and run in the second integration build. Until then they are unpr
   `SearchResultCard.swift`; `placeRows` in `SearchResultsListView.swift`; `defaultMinListRowHeight` 0 in
   `searchCardList`.
 - **Commits:** 5a4518e1f5, 59e29cd057, 9c5c298be2, and the commit that brought these rows.
-- **Test:** `SearchFoundLineSplitTests` (the found line's three parts). The opening itself was checked in a
+- **Test:** `SearchFoundLineSplitTests` (the found line's three parts) and
+  `SearchCardOpeningAcceptanceTests` (UI: opening and folding three places keeps the place line, the arrow and
+  the places above where they were). The opening itself was checked in a
   stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
 
 ### No zoom on iPhone
