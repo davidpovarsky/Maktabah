@@ -52,11 +52,12 @@ extension UICollectionLayoutListConfiguration {
             } else {
                 DispatchQueue.main.sync { trailingOffset(indexPath) }
             }
+            // Under the name, from where the text starts on the reading side.
             separatorConfig.bottomSeparatorInsets = NSDirectionalEdgeInsets(
                 top: 0,
-                leading: ListLayoutMetrics.defaultPadding,
+                leading: trailing,
                 bottom: 0,
-                trailing: trailing
+                trailing: ListLayoutMetrics.defaultPadding
             )
             return separatorConfig
         }

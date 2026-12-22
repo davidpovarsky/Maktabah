@@ -530,7 +530,6 @@ class iOSAnnotationViewController: UIViewController {
                 isExpanded: isExpanded,
                 root: true,
                 indentationLevel: 0,
-                startsWithAccessory: true,
                 detail: groupCount(node).formatted()
             )
             cell.contentConfiguration = config

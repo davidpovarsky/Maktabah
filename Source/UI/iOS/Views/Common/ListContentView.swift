@@ -46,7 +46,7 @@ class ListContentView: UIView, UIContentView {
     private let leadingIcon = UIImageView()
     private let checkboxButton = UIButton(type: .system)
     let chevronIcon = UIImageView()
-    private var trailingConstraint: NSLayoutConstraint?
+    private var indentConstraint: NSLayoutConstraint?
     private let mainStack = UIStackView()
     private let detailLabel = UILabel()
     private var leadingStack = UIStackView()
@@ -75,7 +75,9 @@ class ListContentView: UIView, UIContentView {
         leadingStack.translatesAutoresizingMaskIntoConstraints = false
         leadingStack.semanticContentAttribute = .unspecified
 
-        [label, leadingStack, chevronIcon].forEach(mainStack.addArrangedSubview)
+        // The original's order from the reading side: arrow, icon, name. It drew
+        // that order by forcing left to right; the natural direction does it in both languages.
+        [chevronIcon, leadingStack, label, detailLabel].forEach(mainStack.addArrangedSubview)
         mainStack.axis = .horizontal
         mainStack.alignment = .center
         mainStack.spacing = ListLayoutMetrics.imageGap
@@ -100,11 +102,12 @@ class ListContentView: UIView, UIContentView {
 
     private func setupStackConstraints(mainStack: UIStackView) {
         let trailing = mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ListLayoutMetrics.defaultPadding)
-        trailingConstraint = trailing
 
         let topConstraint = mainStack.topAnchor.constraint(equalTo: topAnchor)
         let bottomConstraint = mainStack.bottomAnchor.constraint(equalTo: bottomAnchor)
+        // Indentation sits on the reading side, where the original put it.
         let leadingConstraint = mainStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ListLayoutMetrics.defaultPadding)
+        indentConstraint = leadingConstraint
         let heightConstraint = heightAnchor.constraint(greaterThanOrEqualToConstant: 50)
 
         [topConstraint, bottomConstraint, leadingConstraint, trailing, heightConstraint].forEach { $0.priority = .init(999) }
@@ -131,16 +134,10 @@ class ListContentView: UIView, UIContentView {
 
         let updateUI = { [weak self] in
             guard let self else { return }
-            trailingConstraint?.constant = ListLayoutMetrics.contentTrailingOffset(
+            indentConstraint?.constant = abs(ListLayoutMetrics.contentTrailingOffset(
                 isRoot: config.root,
                 indentationLevel: config.indentationLevel
-            )
-
-            let order = config.startsWithAccessory
-                ? [chevronIcon, leadingStack, label, detailLabel] : [label, leadingStack, chevronIcon]
-            if mainStack.arrangedSubviews != order {
-                order.forEach(mainStack.addArrangedSubview)
-            }
+            ))
 
             detailLabel.text = config.detail
             detailLabel.isHidden = config.detail == nil
@@ -235,8 +232,6 @@ struct ListContentConfiguration: UIContentConfiguration, Equatable {
     var isExpanded: Bool = false
     let root: Bool
     var indentationLevel: Int = 0
-    /// The original's order from the reading side: arrow, icon, name.
-    var startsWithAccessory: Bool = false
     /// A short value at the far end, such as a count.
     var detail: String?
 

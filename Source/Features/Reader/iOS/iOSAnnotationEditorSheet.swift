@@ -58,25 +58,16 @@ struct iOSAnnotationEditorSheet: View {
     }
     @State private var miniAppsEditorID = UUID()
 
+    /// The five colours always stand in the same order, so a choice does not move
+    /// them. A note with another colour shows it as an extra circle at the end.
+    /// The original listed the recent colours, whose order changed with each use.
     private var availableColors: [UIColor] {
-        if isUnderline {
-            var colors = UserDefaults.standard.recentUnderlineColors
-            if selectedColorHex != "#000000",
-               let current = UIColor(hex: selectedColorHex),
-               !colors.contains(where: { $0.hexString() == current.hexString() })
-            {
-                colors.append(current)
-            }
-            return colors
-        } else {
-            var colors = UserDefaults.standard.recentHighlightColors
-            if let current = UIColor(hex: selectedColorHex),
-               !colors.contains(where: { $0.hexString() == current.hexString() })
-            {
-                colors.append(current)
-            }
-            return colors
-        }
+        var colors = isUnderline ? UserDefaults.defaultUnderlineColors : UserDefaults.defaultHighlightColors
+        guard !(isUnderline && selectedColorHex == "#000000"), let current = UIColor(hex: selectedColorHex),
+              !colors.contains(where: { $0.hexString().caseInsensitiveCompare(current.hexString()) == .orderedSame })
+        else { return colors }
+        colors.append(current)
+        return colors
     }
 
     private func isColorSelected(_ color: UIColor) -> Bool {
@@ -93,7 +84,7 @@ struct iOSAnnotationEditorSheet: View {
     var body: some View {
         NavigationStack {
             ThemeForm {
-                ThemeSection("Note") {
+                ThemeSection(header: { noteHeader }) {
                     iOSAutoDirectionTextView(text: nativeEditorBinding($noteText), onCreated: {
                         nativeEditorStateWillChange()
                         self.editorTextView = $0
@@ -195,10 +186,6 @@ struct iOSAnnotationEditorSheet: View {
                         .environment(\.layoutDirection, .rightToLeft)
                 }
                 .disabled(!allowsPlainEditing || isEditingOperationActive)
-                #if !MAKTABAH_EXTENSION
-                addOnsSection
-                #endif
-
                 // A note that was never saved has nothing to delete.
                 if let annotationID = annotation.id {
                     ThemeSection {
@@ -413,11 +400,25 @@ struct iOSAnnotationEditorSheet: View {
         annotation.type == .underline && annotation.colorHex.isEmpty ? "#000000" : annotation.colorHex
     }
 
-    #if !MAKTABAH_EXTENSION
-    /// Our addition to the original form. It stays out of the toolbar and
-    /// away from the fields, which keep the original's order.
-    private var addOnsSection: some View {
-        ThemeSection {
+    /// The original's "Note" heading. Our add-ons sit at its end as small icons,
+    /// so the form keeps the original's rows and fits without scrolling.
+    private var noteHeader: some View {
+        HStack(spacing: 4) {
+            Text("Note")
+            Spacer(minLength: 0)
+            #if !MAKTABAH_EXTENSION
+            if hasRetainedMiniAppFiles {
+                Button {
+                    nativeEditorStateWillChange()
+                    OtzariaMiniAppsCoordinator.shared.shareRetainedFiles(
+                        for: annotation, sourceView: editorTextView)
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityIdentifier("otzaria-note-share-files")
+                .accessibilityLabel(String(localized: "Share \(MaayanotName.addOn.text) Files"))
+            }
             Button {
                 nativeEditorStateWillChange()
                 OtzariaMiniAppsCoordinator.shared.showEditor(annotation: annotation,
@@ -425,25 +426,17 @@ struct iOSAnnotationEditorSheet: View {
                     selection: editorTextView?.selectedRange,
                     editorID: miniAppsEditorID, textView: editorTextView)
             } label: {
-                Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+                Image(systemName: "square.grid.2x2")
+                    .frame(minWidth: 44, minHeight: 44)
             }
             .disabled(!allowsPlainEditing || isEditingOperationActive)
             .accessibilityIdentifier("otzaria-note-miniapps")
-
-            if hasRetainedMiniAppFiles {
-                Button {
-                    nativeEditorStateWillChange()
-                    OtzariaMiniAppsCoordinator.shared.shareRetainedFiles(
-                        for: annotation, sourceView: editorTextView)
-                } label: {
-                    Label(String(localized: "Share \(MaayanotName.addOn.text) Files"),
-                          systemImage: "square.and.arrow.up")
-                }
-                .accessibilityIdentifier("otzaria-note-share-files")
-            }
+            .accessibilityLabel(MaayanotName.addOns.text)
+            #endif
         }
+        // Without this the header's own text style would shrink the buttons.
+        .textCase(nil)
     }
-    #endif
 
     private func saveAnnotation() {
         guard !isEditingOperationActive else { return }
