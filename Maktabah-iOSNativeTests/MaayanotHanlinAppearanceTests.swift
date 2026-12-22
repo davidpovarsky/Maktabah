@@ -39,14 +39,12 @@ final class MaayanotHanlinAppearanceTests: XCTestCase {
     }
 
     func testTextOnTheTintReads() throws {
-        for systemTheme in [false, true] {
-            for accent in [Color.iosTint, .header] {
-                let colors = MaayanotHanlinAppearance.colors(systemTheme: systemTheme, accent: accent)
-                XCTAssertEqual(colors.accent, accent)
-                for style in [UIUserInterfaceStyle.light, .dark] {
-                    assertReads(rgb(try XCTUnwrap(colors.accentForeground), style), rgb(accent, style),
-                                "text on \(accent)", style)
-                }
+        for accent in [Color.iosTint, .header] {
+            let colors = MaayanotHanlinAppearance.colors(systemTheme: false, accent: accent)
+            XCTAssertEqual(colors.accent, accent)
+            for style in [UIUserInterfaceStyle.light, .dark] {
+                assertReads(rgb(try XCTUnwrap(colors.accentForeground), style), rgb(accent, style),
+                            "text on \(accent)", style)
             }
         }
     }
@@ -60,6 +58,16 @@ final class MaayanotHanlinAppearanceTests: XCTestCase {
 
     func testTheSystemThemeKeepsTheOriginalColours() {
         XCTAssertEqual(MaayanotHanlinAppearance.colors(systemTheme: true, accent: nil), .original)
+    }
+
+    /// Settings passes its orange in the system theme too. Only that tint may reach
+    /// the SDK: labels on filled buttons keep their original colour.
+    func testTheSystemThemeKeepsTheLabelColourOnFilledButtons() {
+        for accent in [Color.iosTint, .header] {
+            let colors = MaayanotHanlinAppearance.colors(systemTheme: true, accent: accent)
+            XCTAssertNil(colors.accentForeground)
+            XCTAssertEqual(colors, .init(accent: accent))
+        }
     }
 
     /// Unequal values on every render would redraw every Hanlin view.

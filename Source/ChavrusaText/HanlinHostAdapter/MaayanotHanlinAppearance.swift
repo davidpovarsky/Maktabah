@@ -10,13 +10,13 @@ enum MaayanotHanlinAppearance {
     /// - Parameter accent: the tint of the screen around it, as in `themeTint()`.
     static func colors(systemTheme: Bool, accent: Color?) -> HanlinHostColors {
         let accent = accent ?? (systemTheme ? nil : .iosTint)
-        let onAccent = accent.map(textOnAccent)
-        // The system theme keeps the SDK's own system colours.
-        guard !systemTheme else { return .init(accent: accent, accentForeground: onAccent) }
+        // The system theme keeps the SDK's own look, label colours on filled buttons
+        // included. Only the tint of the screen around it is passed, as before.
+        guard !systemTheme else { return .init(accent: accent) }
         // No separator: the app's own lists use the system one too.
         return .init(background: .appBackground, surface: .appCellBackground,
                      foreground: Color(uiColor: .label), secondaryForeground: secondaryText,
-                     accent: accent, accentForeground: onAccent)
+                     accent: accent, accentForeground: accent.map(textOnAccent))
     }
 
     private static let onTint = readableText(on: .iosTint)

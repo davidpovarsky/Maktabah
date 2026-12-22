@@ -175,7 +175,8 @@ first compiled and run in the second integration build. Until then they are unpr
   they open inherits it.
 - **Why:** Owner decision, 2026-12-22: the SDK inherits the host app's colours, in settings and every other
   screen. The connection settings showed white cards on beige, and the app could not reach those rows.
-- **Details:** The system theme passes no colours, so the SDK keeps its system look. The reader's paper stays the
+- **Details:** The system theme passes only the tint of the screen around it, as before, so the SDK keeps its
+  system look and the original label colour on filled buttons. The reader's paper stays the
   conversation's background. Secondary text is darker than the system's, which is 3.0:1 on beige. Text on the tint
   is white where that reads at 4.5:1 and black otherwise. The tint itself as text is about 3:1 on light beige, as
   in the app's own Settings; it was left alone to match them.
