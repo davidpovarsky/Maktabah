@@ -243,7 +243,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 entryMode: .relationships,
                 chrome: chrome,
                 selectedTool: extensibleTool,
-                configuration: .maayanotPanel,
+                configuration: .maayanotPanel(page: TextViewState.shared.backgroundColor.color),
                 presentationOptions: .init(showsDetailsInPlace: chrome == .floatingPanel),
                 actions: actions
             )
@@ -368,7 +368,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             return value
         })
         return TorahInspectorSearchCapability(registry: scope.registry, ownerID: scope.ownerID,
-            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.maayanotPanel.theme,
+            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.maayanotPanel(page: TextViewState.shared.backgroundColor.color).theme,
             validate: scope.validate)
     }
 
@@ -860,10 +860,13 @@ private struct FullV32InspectorCacheObservation: UIViewRepresentable {
 #endif
 
 private extension TorahInspectorConfiguration {
-    /// The panel's surfaces are a shade of the page, so they sit right on white,
-    /// sepia, grey and black paper alike.
-    static var maayanotPanel: Self {
+    /// The panel stands on the reader's own paper, and its surfaces are a
+    /// shade of it, so they sit right on white, sepia, grey, brown and black
+    /// paper alike. The package's default background is the system one, which
+    /// left the panel black beside brown paper and white beside sepia.
+    static func maayanotPanel(page: Color) -> Self {
         var configuration = Self.legacy
+        configuration.theme.background = page
         configuration.theme.elevatedSurface = Color.primary.opacity(0.05)
         return configuration
     }
