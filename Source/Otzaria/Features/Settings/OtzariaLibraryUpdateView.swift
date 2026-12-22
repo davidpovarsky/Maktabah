@@ -187,14 +187,24 @@ final class OtzariaLibraryUpdateController {
 
 struct OtzariaLibraryUpdateView: View {
     @Bindable private var controller = OtzariaLibraryUpdateController.shared
+    @ObservedObject private var zayit = ZayitSearchDataController.shared
+    @State private var startedPairedUpdate = false
 
     var body: some View {
         ThemeForm {
             ThemeSection {
-                Text(String(format: String(localized: "otzaria.update.explanation"), MaayanotName.otzaria.text))
                 if let tag = controller.installedTag {
                     LabeledContent("otzaria.update.installedVersion", value: tag)
                 }
+                if let release = controller.availableRelease, !controller.isInstalling {
+                    LabeledContent("otzaria.update.availableVersion", value: release.tag)
+                    LabeledContent(
+                        "otzaria.update.downloadSize",
+                        value: ByteCountFormatter.string(fromByteCount: release.compressedSize, countStyle: .file)
+                    )
+                }
+            } footer: {
+                Text(String(format: String(localized: "otzaria.update.explanation"), MaayanotName.otzaria.text))
             }
             if controller.isChecking {
                 ThemeSection { ProgressView("otzaria.update.checking") }
@@ -210,21 +220,18 @@ struct OtzariaLibraryUpdateView: View {
                     }
                 }
             } else {
-                if let release = controller.availableRelease {
+                if controller.availableRelease != nil {
                     ThemeSection {
-                        LabeledContent("otzaria.update.availableVersion", value: release.tag)
-                        LabeledContent(
-                            "otzaria.update.downloadSize",
-                            value: ByteCountFormatter.string(fromByteCount: release.compressedSize, countStyle: .file)
-                        )
-                        Button("otzaria.update.install") { controller.startUpdate() }
-                            .accessibilityIdentifier("otzaria-update-install")
-                        Button(String(localized: "Update library and search", table: "TorahCorpusUpdate")) {
-                            controller.startUpdate(mode: .databaseAndZayit)
+                        Button("otzaria.update.install") {
+                            startedPairedUpdate = zayit.state.isReady
+                            controller.startUpdate(mode: zayit.state.isReady ? .databaseAndZayit : .databaseOnly)
                         }
-                        .accessibilityIdentifier("otzaria-update-library-and-search")
-                        Text(String(localized: "Library-only installation remains available. A paired update keeps the previous library and search together if preparation fails.", table: "TorahCorpusUpdate"))
-                            .font(.footnote)
+                        .accessibilityIdentifier("otzaria-update-install")
+                        // Offered only after the search data stopped the update.
+                        if startedPairedUpdate, controller.errorMessage != nil {
+                            Button { controller.startUpdate() } label: { Text(.Setting.updateBooksOnly) }
+                                .accessibilityIdentifier("otzaria-update-library-only")
+                        }
                     }
                 }
                 if let error = controller.errorMessage {
@@ -250,7 +257,11 @@ struct OtzariaLibraryUpdateView: View {
         }
         .navigationTitle("otzaria.update.title")
         .accessibilityIdentifier("otzaria-library-update-view")
-        .task { await controller.checkForUpdate() }
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await zayit.refresh()
+            await controller.checkForUpdate()
+        }
     }
 }
 

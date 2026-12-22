@@ -1,0 +1,42 @@
+name: Private iTorahDiagnosticsKit access
+description: >-
+  Lets git, and therefore Swift Package Manager, fetch the private
+  davidpovarsky/iTorahDiagnosticsKit in the later steps of this job. The token
+  stays in this job's environment: it is not written to a git config file, a
+  cache or an artifact, and the clone keeps the plain URL. Without a token, for
+  example on forks, the step skips with a warning and package resolution of the
+  kit fails later.
+inputs:
+  token:
+    description: Read-only token for davidpovarsky/iTorahDiagnosticsKit (the DIAGNOSTICS_KIT_TOKEN secret).
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Configure kit access for this job
+      shell: bash
+      env:
+        KIT_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        kit="https://github.com/davidpovarsky/iTorahDiagnosticsKit.git"
+        if [ -z "${KIT_TOKEN}" ]; then
+          echo "::warning title=iTorahDiagnosticsKit::DIAGNOSTICS_KIT_TOKEN is not available in this run (a fork, or the secret is not set). Skipping; resolving the private package will fail."
+          exit 0
+        fi
+        echo "::add-mask::${KIT_TOKEN}"
+        n="${GIT_CONFIG_COUNT:-0}"
+        key="url.https://x-access-token:${KIT_TOKEN}@github.com/davidpovarsky/iTorahDiagnosticsKit.git.insteadOf"
+        # Only the kit's exact URL is rewritten, and only through environment variables.
+        if ! env "GIT_CONFIG_COUNT=$((n + 1))" "GIT_CONFIG_KEY_${n}=${key}" "GIT_CONFIG_VALUE_${n}=${kit}" \
+            GIT_TERMINAL_PROMPT=0 git ls-remote "${kit}" HEAD > /dev/null 2>&1; then
+          echo "::error title=iTorahDiagnosticsKit::DIAGNOSTICS_KIT_TOKEN cannot read ${kit}. Check that it has read access to that repository and has not expired."
+          exit 1
+        fi
+        {
+          echo "GIT_CONFIG_COUNT=$((n + 1))"
+          echo "GIT_CONFIG_KEY_${n}=${key}"
+          echo "GIT_CONFIG_VALUE_${n}=${kit}"
+        } >> "${GITHUB_ENV}"
+        echo "iTorahDiagnosticsKit access is configured for the rest of this job."

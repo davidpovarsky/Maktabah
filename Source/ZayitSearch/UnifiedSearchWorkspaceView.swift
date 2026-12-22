@@ -555,135 +555,244 @@ private struct SefariaBookFilterSheet: View {
 }
 
 struct SearchDataView: View {
+    /// Settings has its own way back; the search screen opens this page alone.
+    var showsCloseButton = true
     @Environment(\.dismiss) private var dismiss
     @StateObject private var otzaria = OtzariaTextSearchViewModel()
     @StateObject private var zayit = ZayitSearchDataController.shared
     @State private var isInstallingAll = false
     @State private var installMessage: String?
+    @State private var installFailed = false
+    @State private var removal: Removal?
+
+    private enum Removal: Identifiable { case otzaria, zayit; var id: Self { self } }
 
     var body: some View {
         ThemeForm {
-            ThemeSection(MaayanotName.library.hebrew) {
-                componentRow(
-                    title: "מסד ספרים", role: "חובה",
-                    status: OtzariaMaktabahBridge.shared.databaseURL == nil ? "לא מותקן" : "מוכן",
-                    statusIdentifier: "search-data-books-status"
-                )
-                componentRow(
-                    title: "מילון לשוני משותף", role: "מומלץ",
-                    status: OtzariaMagicDictionaryManager.shared.validatedDatabaseURL == nil ? "לא מותקן" : "מוכן",
-                    statusIdentifier: "search-data-lexical-status"
-                )
-            }
-            ThemeSection("אינדקסים לחיפוש") {
-                componentRow(title: "אינדקס \(MaayanotName.otzaria.hebrew)", role: "מומלץ", status: otzaria.status.label, statusIdentifier: "search-data-otzaria-status")
-                componentRow(title: "אינדקס \(MaayanotName.zayit.hebrew)", role: "מומלץ", status: zayitLabel, statusIdentifier: "search-data-zayit-status")
-            }
             ThemeSection {
-                Button("הורד והתקן רכיבים חסרים") {
-                    isInstallingAll = true
-                    Task {
-                        installMessage = nil
-                        do {
-                            var ready: Set<SearchDataComponent> = []
-                            if OtzariaMaktabahBridge.shared.databaseURL != nil { ready.insert(.database) }
-                            if OtzariaMagicDictionaryManager.shared.validatedDatabaseURL != nil { ready.insert(.lexicalDatabase) }
-                            if otzaria.isReady { ready.insert(.otzariaIndex) }
-                            if zayit.state.isReady { ready.insert(.zayitIndex) }
-                            for component in SearchDataInstallPlanner.missingComponents(ready: ready) {
-                                switch component {
-                                case .database:
-                                    try await OtzariaBootstrapAdapter.downloadAndInstallManagedDatabase { _ in }
-                                case .lexicalDatabase:
-                                    _ = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: false)
-                                case .otzariaIndex:
-                                    otzaria.refreshStatus()
-                                    if !otzaria.isReady, !(await otzaria.installManagedArtifactAndWait()) {
-                                        throw SearchDataInstallError.component("אינדקס \(MaayanotName.otzaria.hebrew)", otzaria.errorMessage)
-                                    }
-                                case .zayitIndex:
-                                    await zayit.refresh(discover: true)
-                                    if !zayit.state.isReady {
-                                        await zayit.install()
-                                        guard zayit.state.isReady else {
-                                            throw SearchDataInstallError.component("אינדקס \(MaayanotName.zayit.hebrew)", zayitLabel)
+                componentRow(title: .Setting.searchDataBooks, status: status(isReady: hasBooks),
+                             statusIdentifier: "search-data-books-status")
+                componentRow(title: .Setting.searchDataDictionary, status: status(isReady: hasDictionary),
+                             statusIdentifier: "search-data-lexical-status")
+                componentRow(title: .Setting.searchDataIndex(MaayanotName.otzaria.text), status: otzariaLabel,
+                             statusIdentifier: "search-data-otzaria-status")
+                componentRow(title: .Setting.searchDataIndex(MaayanotName.zayit.text), status: zayitLabel,
+                             statusIdentifier: "search-data-zayit-status")
+            } footer: {
+                Text(.Setting.searchDataFooter)
+            }
+            if !isComplete || isInstallingAll || installMessage != nil {
+                ThemeSection {
+                    Button {
+                        isInstallingAll = true
+                        Task {
+                            installMessage = nil
+                            installFailed = false
+                            do {
+                                var ready: Set<SearchDataComponent> = []
+                                if OtzariaMaktabahBridge.shared.databaseURL != nil { ready.insert(.database) }
+                                if OtzariaMagicDictionaryManager.shared.validatedDatabaseURL != nil { ready.insert(.lexicalDatabase) }
+                                if otzaria.isReady { ready.insert(.otzariaIndex) }
+                                if zayit.state.isReady { ready.insert(.zayitIndex) }
+                                for component in SearchDataInstallPlanner.missingComponents(ready: ready) {
+                                    switch component {
+                                    case .database:
+                                        try await OtzariaBootstrapAdapter.downloadAndInstallManagedDatabase { _ in }
+                                    case .lexicalDatabase:
+                                        _ = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: false)
+                                    case .otzariaIndex:
+                                        otzaria.refreshStatus()
+                                        if !otzaria.isReady, !(await otzaria.installManagedArtifactAndWait()) {
+                                            throw SearchDataInstallError.component(String(localized: .Setting.searchDataIndex(MaayanotName.otzaria.text)), otzaria.errorMessage)
+                                        }
+                                    case .zayitIndex:
+                                        await zayit.refresh(discover: true)
+                                        if !zayit.state.isReady {
+                                            await zayit.install()
+                                            guard zayit.state.isReady else {
+                                                throw SearchDataInstallError.component(String(localized: .Setting.searchDataIndex(MaayanotName.zayit.text)), zayitLabel)
+                                            }
                                         }
                                     }
                                 }
+                                installMessage = String(localized: .Setting.searchDataAllReady)
+                            } catch {
+                                installFailed = true
+                                installMessage = error.localizedDescription
                             }
-                            installMessage = "כל הרכיבים שנבחרו מוכנים."
-                        } catch {
-                            installMessage = error.localizedDescription
+                            isInstallingAll = false
                         }
-                        isInstallingAll = false
+                    } label: {
+                        HStack {
+                            Text(.Setting.searchDataInstallMissing)
+                            if isInstallingAll {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
+                    }
+                    .disabled(isInstallingAll || isComplete)
+                    .accessibilityIdentifier("search-data-install-missing")
+                    if let installMessage {
+                        Text(installMessage)
+                            .accessibilityIdentifier("search-data-install-message")
+                            .font(.footnote)
+                            .foregroundStyle(installFailed ? Color.red : Color.secondary)
                     }
                 }
-                .disabled(isInstallingAll)
-                .accessibilityIdentifier("search-data-install-missing")
-                Button("המשך עם הספרייה בלבד") { dismiss() }
-                    .accessibilityIdentifier("search-data-close")
-                    .foregroundStyle(.secondary)
-                if let installMessage {
-                    Text(installMessage)
-                        .accessibilityIdentifier("search-data-install-message")
-                        .font(.footnote)
-                        .foregroundStyle(installMessage.contains("מוכנים") ? Color.secondary : Color.red)
-                }
-            } footer: {
-                Text("הרכיבים יורדים ומותקנים ברצף כדי לצמצם שימוש שיא באחסון. לכל רכיב נשמרים גרסה וזהות נפרדים.")
             }
-            ThemeSection("מתקדם") {
-                NavigationLink("אבחון") { SearchDiagnosticsView() }
-                NavigationLink("ייבוא ידני של תיקיית \(MaayanotName.zayit.hebrew)") {
-                    ZayitSearchView(
-                        existingSeforimDB: { ZayitSearchExistingDatabaseProvider.currentURL },
-                        openResult: { _ in }
-                    )
+            if !zayit.state.isReady, hasBooks {
+                ThemeSection {
+                    NavigationLink {
+                        ZayitSearchView(
+                            existingSeforimDB: { ZayitSearchExistingDatabaseProvider.currentURL },
+                            openResult: { _ in }
+                        )
+                    } label: {
+                        Text(.Setting.searchDataImportFolder(MaayanotName.zayit.text))
+                    }
                 }
-                Button("תקן את \(MaayanotName.zayit.hebrew)") { Task { await zayit.refresh(discover: true); await zayit.install() } }
-                Button("הסר את \(MaayanotName.zayit.hebrew)", role: .destructive) { zayit.remove() }
-                Button("תקן אינדקס \(MaayanotName.otzaria.hebrew)") { Task { _ = await otzaria.installManagedArtifactAndWait() } }
-                    .accessibilityIdentifier("search-data-repair-otzaria")
-                Button("הסר אינדקס \(MaayanotName.otzaria.hebrew)", role: .destructive) {
-                    let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
-                    Task { await otzaria.removeManagedIndex(selection: selection) }
+            }
+            // Repair appears only when something is wrong, removal only when there is something to remove.
+            if needsOtzariaRepair || needsZayitRepair || otzaria.isReady || zayit.state.isReady {
+                ThemeSection {
+                    if needsOtzariaRepair {
+                        Button { Task { _ = await otzaria.installManagedArtifactAndWait() } } label: {
+                            Text(.Setting.searchDataRepair(MaayanotName.otzaria.text))
+                        }
+                        .accessibilityIdentifier("search-data-repair-otzaria")
+                    }
+                    if needsZayitRepair {
+                        Button { Task { await zayit.refresh(discover: true); await zayit.install() } } label: {
+                            Text(.Setting.searchDataRepair(MaayanotName.zayit.text))
+                        }
+                        .accessibilityIdentifier("search-data-repair-zayit")
+                    }
+                    if otzaria.isReady || needsOtzariaRepair {
+                        Button(role: .destructive) { removal = .otzaria } label: {
+                            Text(.Setting.searchDataRemove(MaayanotName.otzaria.text))
+                        }
+                        .accessibilityIdentifier("search-data-remove-otzaria")
+                    }
+                    if zayit.state.isReady || needsZayitRepair {
+                        Button(role: .destructive) { removal = .zayit } label: {
+                            Text(.Setting.searchDataRemove(MaayanotName.zayit.text))
+                        }
+                        .accessibilityIdentifier("search-data-remove-zayit")
+                    }
                 }
-                    .accessibilityIdentifier("search-data-remove-otzaria")
             }
         }
+        .alert(Text(.Setting.searchDataRemoveQuestion), isPresented: Binding(
+            get: { removal != nil }, set: { if !$0 { removal = nil } }
+        ), presenting: removal) { choice in
+            Button(role: .destructive) { remove(choice) } label: { Text(.Setting.searchDataRemoveConfirm) }
+                .accessibilityIdentifier("search-data-remove-confirm")
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text(.Setting.searchDataRemoveDesc)
+        }
+        .toolbar {
+            if showsCloseButton {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                        .accessibilityIdentifier("search-data-close")
+                }
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("search-data-screen")
-        .navigationTitle(MaayanotName.searchData.hebrew)
+        .navigationTitle(MaayanotName.searchData.text)
         .task {
             otzaria.refreshStatus()
             await zayit.refresh(discover: true)
         }
     }
 
-    private func componentRow(title: String, role: String, status: String, statusIdentifier: String) -> some View {
-        HStack {
-            VStack(alignment: .leading) {
+    private var hasBooks: Bool { OtzariaMaktabahBridge.shared.databaseURL != nil }
+    private var hasDictionary: Bool { OtzariaMagicDictionaryManager.shared.validatedDatabaseURL != nil }
+    private var isComplete: Bool { hasBooks && hasDictionary && otzaria.isReady && zayit.state.isReady }
+
+    private var needsOtzariaRepair: Bool {
+        switch otzaria.status {
+        case .repairRequired, .incompatible, .rebuildRequired, .failed: true
+        default: false
+        }
+    }
+
+    private var needsZayitRepair: Bool {
+        switch zayit.state {
+        case .repairRequired, .failed: true
+        // Without books there is nothing to repair yet; installing them comes first.
+        case .incompatible: hasBooks
+        default: false
+        }
+    }
+
+    private func remove(_ choice: Removal) {
+        switch choice {
+        case .zayit: zayit.remove()
+        case .otzaria:
+            let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+            Task { await otzaria.removeManagedIndex(selection: selection) }
+        }
+    }
+
+    private func componentRow(title: LocalizedStringResource, status: String, statusIdentifier: String) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack {
                 Text(title)
-                Text(role).font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                statusText(status, identifier: statusIdentifier).lineLimit(1)
             }
-            Spacer()
-            Text(status).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
-                .accessibilityIdentifier(statusIdentifier)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                statusText(status, identifier: statusIdentifier)
+            }
+        }
+    }
+
+    private func statusText(_ status: String, identifier: String) -> some View {
+        Text(status).font(.caption).foregroundStyle(.secondary)
+            .accessibilityIdentifier(identifier)
+    }
+
+    private func status(isReady: Bool) -> String {
+        isReady ? String(localized: .Setting.searchDataReady) : String(localized: .Setting.searchDataMissing)
+    }
+
+    private func bytes(_ value: Int64) -> String { value.formatted(.byteCount(style: .file)) }
+
+    private var otzariaLabel: String {
+        switch otzaria.status {
+        case .unavailable, .notBuilt: String(localized: .Setting.searchDataMissing)
+        case .checkingPackage: String(localized: .Setting.searchDataChecking)
+        case .packageAvailable(let download, _, _): String(localized: .Setting.searchDataDownloadSize(bytes(download)))
+        case .updateAvailable: String(localized: .Setting.searchDataUpdate)
+        case .downloadingPackage(let completed, let total), .installingPackage(let completed, let total):
+            String(localized: .Setting.searchDataProgress(bytes(completed), bytes(total)))
+        case .ready: String(localized: .Setting.searchDataReady)
+        case .repairRequired(let reason), .incompatible(let reason), .rebuildRequired(let reason):
+            String(localized: .Setting.searchDataRepairNeeded(reason))
+        case .failed(let reason), .packageUnavailable(let reason):
+            String(localized: .Setting.searchDataFailed(reason))
+        case .building, .paused, .finalizing: otzaria.status.label
         }
     }
 
     private var zayitLabel: String {
         switch zayit.state {
-        case .notInstalled: "לא מותקן"
-        case .discovering: "בודק זמינות…"
-        case .available(let download, let installed): "זמין · הורדה \(ByteCountFormatter.string(fromByteCount: download, countStyle: .file)) · מותקן \(ByteCountFormatter.string(fromByteCount: installed, countStyle: .file))"
-        case .downloading(let completed, let total): "מוריד \(completed.formatted(.byteCount(style: .file)))/\(total.formatted(.byteCount(style: .file)))"
-        case .installing(let completed, let total): "מתקין \(completed.formatted(.byteCount(style: .file)))/\(total.formatted(.byteCount(style: .file)))"
-        case .ready(let manifest): "מוכן · \(manifest.version)"
-        case .updateAvailable: "קיים עדכון"
-        case .repairRequired(let detail): "נדרש תיקון · \(detail)"
+        case .notInstalled: String(localized: .Setting.searchDataMissing)
+        case .discovering: String(localized: .Setting.searchDataChecking)
+        case .available(let download, _): String(localized: .Setting.searchDataDownloadSize(bytes(download)))
+        case .downloading(let completed, let total), .installing(let completed, let total):
+            String(localized: .Setting.searchDataProgress(bytes(completed), bytes(total)))
+        case .ready: String(localized: .Setting.searchDataReady)
+        case .updateAvailable: String(localized: .Setting.searchDataUpdate)
+        case .repairRequired(let detail): String(localized: .Setting.searchDataRepairNeeded(detail))
         case .incompatible(let detail):
-            detail == "אין עדיין חבילה תואמת לגרסת מסד זו" ? detail : "אינו תואם · \(detail)"
-        case .failed(let detail): "נכשל · \(detail)"
+            hasBooks ? String(localized: .Setting.searchDataRepairNeeded(detail)) : String(localized: .Setting.searchDataMissing)
+        case .failed(let detail): String(localized: .Setting.searchDataFailed(detail))
         }
     }
 }
@@ -693,11 +802,13 @@ private enum SearchDataInstallError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .component(let name, let detail):
-            return "התקנת \(name) נכשלה. \(detail ?? "ניתן לנסות שוב מהמסך הזה.")"
+            return String(localized: .Setting.searchDataInstallFailed(name, detail ?? String(localized: .Setting.searchDataTryAgain)))
         }
     }
 }
 
+#if DEBUG
+/// Technical details for development builds; users share the problem report instead.
 struct SearchDiagnosticsView: View {
     @State private var report = "Loading…"
 
@@ -775,6 +886,7 @@ struct SearchDiagnosticsView: View {
         return values.map { "\($0.0)=\($0.1)" }.joined(separator: "\n")
     }
 }
+#endif
 
 /// Native feedback mounted by the existing search screen's narrow empty-state hook.
 struct UnifiedSearchFeedbackView: View {

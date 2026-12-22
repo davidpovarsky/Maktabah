@@ -400,3 +400,41 @@ struct AnnotationTreeDiffTests {
         #expect(root.children[2].title == "TagA")
     }
 }
+
+@Suite("Notes list filters")
+struct AnnotationPropertyFilterTests {
+    private func annotation(_ id: Int64, book: Int, color: String = "#FFCC00", note: String? = nil) -> Annotation {
+        Annotation(
+            id: id, bkId: book, contentId: 1,
+            range: NSRange(location: 0, length: 1), rangeDiacritics: NSRange(location: 0, length: 1),
+            colorHex: color, type: .highlight, note: note, createdAt: 0, context: "text", page: 1, part: 1
+        )
+    }
+
+    private func group(_ title: String, book: Int, _ annotations: [Annotation]) -> AnnotationNode {
+        let node = AnnotationNode(title: title, kind: .book, bookId: book)
+        node.children = annotations.map { AnnotationNode(title: $0.displayTitle, kind: .annotation, annotation: $0) }
+        return node
+    }
+
+    @Test("Empty groups are dropped and the source tree is not changed")
+    func filterKeepsMatchingGroups() {
+        let tree = [
+            group("A", book: 1, [annotation(1, book: 1), annotation(2, book: 1, color: "#34C759")]),
+            group("B", book: 2, [annotation(3, book: 2)]),
+        ]
+        let result = AnnotationTreeFilter.filter(tree) { $0.colorHex == "#34C759" }
+        #expect(result.map(\.title) == ["A"])
+        #expect(result.first?.bookId == 1)
+        #expect(result.first?.children.compactMap { $0.annotation?.id } == [2])
+        #expect(tree[0].children.count == 2)
+    }
+
+    @Test("A highlight is an annotation without a written note")
+    func kinds() {
+        let plain = annotation(1, book: 1), empty = annotation(2, book: 1, note: ""), written = annotation(3, book: 1, note: "x")
+        #expect([plain, empty, written].map(AnnotationKindFilter.highlights.includes) == [true, true, false])
+        #expect([plain, empty, written].map(AnnotationKindFilter.notes.includes) == [false, false, true])
+        #expect([plain, empty, written].allSatisfy(AnnotationKindFilter.all.includes))
+    }
+}

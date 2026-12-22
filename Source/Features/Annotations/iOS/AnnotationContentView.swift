@@ -14,12 +14,14 @@ class AnnotationContentView: UIView, UIContentView {
         didSet { apply(configuration) }
     }
 
+    private let placeLabel = UILabel()
     private let contextLabel = UILabel()
     private let noteLabel = UILabel()
-    private let secondaryLabel = UILabel()
-    private let pageLabel = UILabel()
-    private let bottomStack = UIStackView()
+    private let tagsLabel = UILabel()
     private let mainStack = UIStackView()
+
+    /// Small text that carries meaning needs more contrast than `.secondaryLabel` gives on paper.
+    private static let quietText = UIColor.label.withAlphaComponent(0.7)
 
     init(_ configuration: UIContentConfiguration) {
         self.configuration = configuration
@@ -34,56 +36,32 @@ class AnnotationContentView: UIView, UIContentView {
     }
 
     private func setupViews() {
-        setupLabels()
-
-        bottomStack.axis = .horizontal
-        bottomStack.alignment = .center
-        bottomStack.spacing = 6
-        bottomStack.semanticContentAttribute = .forceLeftToRight
-        bottomStack.addArrangedSubview(pageLabel)
-
-        let spacer = UIView()
-        spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        bottomStack.addArrangedSubview(spacer)
-        bottomStack.addArrangedSubview(secondaryLabel)
+        contextLabel.lineBreakMode = .byTruncatingTail
+        tagsLabel.textColor = Self.quietText
 
         mainStack.axis = .vertical
-        mainStack.spacing = 8
+        mainStack.spacing = 6
         mainStack.alignment = .fill
         mainStack.translatesAutoresizingMaskIntoConstraints = false
-        mainStack.addArrangedSubview(contextLabel)
-        mainStack.addArrangedSubview(noteLabel)
-        mainStack.setCustomSpacing(12, after: noteLabel)
-        mainStack.addArrangedSubview(bottomStack)
+        [placeLabel, contextLabel, noteLabel, tagsLabel].forEach(mainStack.addArrangedSubview)
+        mainStack.setCustomSpacing(4, after: placeLabel)
 
         addSubview(mainStack)
-        let topC = mainStack.topAnchor.constraint(equalTo: topAnchor, constant: 10)
-        let bottomC = mainStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -10)
+        let topC = mainStack.topAnchor.constraint(equalTo: topAnchor, constant: 12)
+        let bottomC = mainStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -12)
         let heightC = heightAnchor.constraint(greaterThanOrEqualToConstant: 50)
         [topC, bottomC, heightC].forEach { $0.priority = .init(999) }
 
         NSLayoutConstraint.activate([
             topC, bottomC, heightC,
-            mainStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -32),
+            mainStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ListLayoutMetrics.defaultPadding),
+            mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ListLayoutMetrics.defaultPadding),
         ])
-    }
 
-    private func setupLabels() {
-        contextLabel.numberOfLines = 2
-        contextLabel.textAlignment = .natural
-        contextLabel.lineBreakMode = .byTruncatingTail
-
-        noteLabel.numberOfLines = 4
-        noteLabel.textColor = .secondaryLabel
-        noteLabel.font = .preferredFont(forTextStyle: .caption1)
-
-        secondaryLabel.font = .preferredFont(forTextStyle: .caption2)
-        secondaryLabel.textColor = .secondaryLabel
-        secondaryLabel.lineBreakMode = .byTruncatingMiddle
-
-        pageLabel.font = .preferredFont(forTextStyle: .caption2)
-        pageLabel.textColor = .secondaryLabel
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitUserInterfaceStyle.self]) {
+            (view: AnnotationContentView, _: UITraitCollection) in
+            view.apply(view.configuration)
+        }
     }
 
     private func apply(_ contentConfig: UIContentConfiguration) {
@@ -91,18 +69,37 @@ class AnnotationContentView: UIView, UIContentView {
               let ann = config.annotation
         else { return }
 
-        let arabicFont = UIFont(name: ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18)
-            ?? .preferredFont(forTextStyle: .body)
+        // Large accessibility sizes show whole texts; cutting them would leave a few words.
+        let isLarge = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        placeLabel.numberOfLines = isLarge ? 0 : 1
+        contextLabel.numberOfLines = isLarge ? 0 : 2
+        noteLabel.numberOfLines = isLarge ? 0 : 4
+        tagsLabel.numberOfLines = isLarge ? 0 : 2
 
-        contextLabel.attributedText = buildAttributedContext(for: ann, font: arabicFont)
+        let place = Self.place(for: ann, config: config)
+        let subheadline = UIFont.preferredFont(forTextStyle: .subheadline)
+        placeLabel.font = .systemFont(ofSize: subheadline.pointSize, weight: .semibold)
+        placeLabel.textColor = place.isMissingBook ? .systemRed : Self.quietText
+        // Without marked words the colour would not show at all; a dot carries it.
+        if Self.isBlank(ann.context.readerPlainText), let text = place.text {
+            placeLabel.attributedText = Self.colorDot(for: ann, font: placeLabel.font, then: text)
+        } else {
+            placeLabel.text = place.text
+        }
+        placeLabel.isHidden = place.text == nil
+
+        let bookFont = UIFont(name: ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) ?? .systemFont(ofSize: 18)
+        contextLabel.attributedText = buildAttributedContext(
+            for: ann, font: UIFontMetrics(forTextStyle: .body).scaledFont(for: bookFont)
+        )
+        // A note added to a whole passage has no marked words.
+        contextLabel.isHidden = Self.isBlank(ann.context.readerPlainText)
 
         if let note = ann.note, !note.isEmpty {
-            let noteFont = noteLabel.font ?? .preferredFont(forTextStyle: .caption1)
-            let displayNote = note.truncatedForCellDisplay(maxCharacters: 350, maxNewlines: 5)
             noteLabel.attributedText = NSAttributedString.autoDirectionString(
-                displayNote,
-                font: noteFont,
-                color: .secondaryLabel,
+                note.truncatedForCellDisplay(maxCharacters: 350, maxNewlines: 5),
+                font: .preferredFont(forTextStyle: .body),
+                color: .label,
                 lineBreakMode: .byTruncatingTail
             )
             noteLabel.isHidden = false
@@ -111,24 +108,66 @@ class AnnotationContentView: UIView, UIContentView {
             noteLabel.isHidden = true
         }
 
-        let secondaryInfo = resolveSecondaryInfo(for: ann, bookTitle: config.bookTitle, groupingMode: config.groupingMode)
-        secondaryLabel.text = secondaryInfo.text
-        secondaryLabel.textColor = secondaryInfo.color
-        secondaryLabel.isHidden = secondaryInfo.isHidden
+        tagsLabel.attributedText = tagsText(ann.tags)
+        tagsLabel.isHidden = ann.tags.isEmpty
+    }
 
-        let place = ann.pageText ?? ann.backendLocator.flatMap { locator -> String? in
+    private func tagsText(_ tags: [String]) -> NSAttributedString {
+        let font = UIFont.preferredFont(forTextStyle: .footnote)
+        let icon = NSTextAttachment()
+        icon.image = UIImage(systemName: "tag.fill", withConfiguration: UIImage.SymbolConfiguration(font: font, scale: .small))?
+            .withTintColor(tintColor, renderingMode: .alwaysOriginal)
+        let text = NSMutableAttributedString(attachment: icon)
+        text.append(NSAttributedString(string: "  " + tags.joined(separator: " · ")))
+        text.addAttribute(.font, value: font, range: NSRange(location: 0, length: text.length))
+        return text
+    }
+
+    override func tintColorDidChange() {
+        super.tintColorDidChange()
+        apply(configuration)
+    }
+
+    /// Inside a book the place is enough; by tag or date the book leads it.
+    static func place(for ann: Annotation, config: AnnotationContentConfiguration) -> (text: String?, isMissingBook: Bool) {
+        let passage = ann.pageText ?? ann.backendLocator.flatMap { locator -> String? in
             // A line of Otzaria's needs the database, which a list cell must not read.
             guard locator.backend != .otzaria else { return nil }
             return BookAnnotationsViewModel.passage(at: locator)
         }
-        pageLabel.text = place
-        pageLabel.isHidden = place == nil
+        guard config.groupingMode != .book else { return (passage, false) }
+        let title = config.bookTitle.flatMap { $0.isEmpty ? nil : $0 } ?? ann.resolvedBookTitle
+        guard !title.isEmpty else { return (String(localized: "Unknown Book (\(ann.bkId))"), true) }
+        return ([title, passage].compactMap(\.self).joined(separator: " "), false)
     }
 
-    private struct SecondaryInfo {
-        let text: String?
-        let color: UIColor
-        let isHidden: Bool
+    /// One sentence for VoiceOver: place, marked words, colour, note, tags.
+    static func accessibilityLabel(for config: AnnotationContentConfiguration) -> String? {
+        guard let ann = config.annotation else { return nil }
+        let mark = ann.type == .underline
+            ? String(localized: "Underline") : (UIColor(hex: ann.colorHex) ?? .label).accessibilityName
+        var parts = [place(for: ann, config: config).text, ann.context.readerPlainText, mark]
+        if let note = ann.note, !note.isEmpty { parts.append(note) }
+        parts.append(contentsOf: ann.tags)
+        return parts.compactMap(\.self).filter { !isBlank($0) }.joined(separator: ", ")
+    }
+
+    private static func colorDot(for ann: Annotation, font: UIFont, then text: String) -> NSAttributedString {
+        let color = ann.colorHex == "#000000" ? UIColor.label : UIColor(hex: ann.colorHex) ?? .label
+        let dot = NSTextAttachment()
+        dot.image = UIImage(systemName: ann.type == .underline ? "underline" : "circle.fill",
+                            withConfiguration: UIImage.SymbolConfiguration(font: font, scale: .small))?
+            .withTintColor(color, renderingMode: .alwaysOriginal)
+        let result = NSMutableAttributedString(attachment: dot)
+        result.append(NSAttributedString(string: "  " + text))
+        return result
+    }
+
+    /// Direction marks alone are not text.
+    static func isBlank(_ text: String) -> Bool {
+        text.unicodeScalars.allSatisfy {
+            CharacterSet.whitespacesAndNewlines.contains($0) || $0.properties.generalCategory == .format
+        }
     }
 
     private func buildAttributedContext(for ann: Annotation, font: UIFont) -> NSAttributedString {
@@ -145,27 +184,6 @@ class AnnotationContentView: UIView, UIContentView {
             effectiveColor: color,
             lineBreakMode: .byTruncatingTail
         )
-    }
-
-    private func resolveSecondaryInfo(
-        for ann: Annotation,
-        bookTitle: String?,
-        groupingMode: AnnotationGroupingMode
-    ) -> SecondaryInfo {
-        if groupingMode == .tag || groupingMode == .timeline {
-            let title = (bookTitle?.isEmpty == false) ? bookTitle : ann.resolvedBookTitle
-            if let title, !title.isEmpty {
-                return SecondaryInfo(text: title, color: .secondaryLabel, isHidden: false)
-            } else {
-                return SecondaryInfo(text: String(localized: "Unknown Book (\(ann.bkId))"), color: .systemRed, isHidden: false)
-            }
-        } else {
-            if !ann.tags.isEmpty {
-                return SecondaryInfo(text: ann.tags.map { " -- \($0)" }.joined(separator: " "), color: .secondaryLabel, isHidden: false)
-            } else {
-                return SecondaryInfo(text: nil, color: .secondaryLabel, isHidden: true)
-            }
-        }
     }
 }
 

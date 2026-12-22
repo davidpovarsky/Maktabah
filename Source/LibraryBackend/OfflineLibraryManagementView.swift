@@ -93,39 +93,9 @@ struct OfflineLibraryManagementView: View {
 
     var body: some View {
         List {
-            if let update = model.updateSummary, update.hasUpdates {
-                Section("Updates") {
-                    Text("\(update.changedWorkCount) downloaded works have updates.")
-                    Button("Update Downloaded Library") { model.update() }
-                        .disabled(model.isWorking)
-                }
-            }
-            if let progress = model.progress, model.isWorking {
-                Section("Progress") {
-                    ProgressView(value: progress.totalBytes > 0
-                        ? Double(progress.completedBytes) / Double(progress.totalBytes) : nil)
-                    Text([progress.phase.rawValue.capitalized, progress.packageID].compactMap { $0 }.joined(separator: " — "))
-                        .font(.caption).foregroundStyle(.secondary)
-                    Button("Cancel", role: .destructive) { model.cancel() }
-                }
-            }
-            Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
-                ForEach(model.packages) { package in
-                    Button { model.toggle(package.id) } label: {
-                        HStack {
-                            Image(systemName: model.selected.contains(package.id) ? "checkmark.circle.fill" : "circle")
-                            VStack(alignment: .leading) {
-                                Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
-                                Text(ByteCountFormatter.string(fromByteCount: package.compressedSize, countStyle: .file))
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if model.installed.contains(package.id) { Text("Downloaded").font(.caption) }
-                        }
-                    }.buttonStyle(.plain)
-                }
-            }
+            rows.listRowBackground(rowBackground)
         }
+        .modifier(OfflineLibraryPageStyle())
         .navigationTitle("Offline Library")
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking) }
@@ -137,6 +107,73 @@ struct OfflineLibraryManagementView: View {
         .alert("Offline Library", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
             Button("OK") { model.errorMessage = nil }
         } message: { Text(model.errorMessage ?? "") }
+    }
+
+    @ViewBuilder
+    private var rows: some View {
+        if let update = model.updateSummary, update.hasUpdates {
+            Section("Updates") {
+                Text("\(update.changedWorkCount) downloaded works have updates.")
+                Button("Update Downloaded Library") { model.update() }
+                    .disabled(model.isWorking)
+            }
+        }
+        if let progress = model.progress, model.isWorking {
+            Section("Progress") {
+                ProgressView(value: progress.totalBytes > 0
+                    ? Double(progress.completedBytes) / Double(progress.totalBytes) : nil)
+                if let package = model.packages.first(where: { $0.id == progress.packageID }) {
+                    Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Button("Cancel", role: .destructive) { model.cancel() }
+            }
+        }
+        Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
+            ForEach(model.packages) { package in
+                Button { model.toggle(package.id) } label: {
+                    HStack {
+                        Image(systemName: model.selected.contains(package.id) ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(.tint)
+                        VStack(alignment: .leading) {
+                            Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
+                            Text(ByteCountFormatter.string(fromByteCount: package.compressedSize, countStyle: .file))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if model.installed.contains(package.id) {
+                            Text("Downloaded").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(model.selected.contains(package.id) ? .isSelected : [])
+            }
+        }
+    }
+
+    private var rowBackground: Color? {
+        #if os(iOS)
+        .appCellBackground
+        #else
+        nil
+        #endif
+    }
+}
+
+/// The app's paper on iPhone and iPad; the Mac keeps its own list.
+private struct OfflineLibraryPageStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Color.appBackground)
+            .navigationBarTitleDisplayMode(.inline)
+        #else
+        content
+        #endif
     }
 }
 #endif

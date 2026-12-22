@@ -431,7 +431,7 @@ final class NativeStudySheetPadTests: NativeStudySheetUIBase {
         XCTAssertTrue(editedRow.firstMatch.waitForExistence(timeout: 15)); XCTAssertEqual(editedRow.count, 1)
         nativeTap(editedRow.firstMatch)
         XCTAssertEqual(app.textViews["annotation-note-text"].value as? String, text + " saved")
-        nativeTap(app.buttons["annotation-delete-toolbar"])
+        nativeTap(app.buttons["annotation-delete"])
         _ = try observe { !$0.actualChild && $0.noteID == nil }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 0"), object: editedRow)], timeout: 15), .completed)
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 0"), object: row)], timeout: 15), .completed)

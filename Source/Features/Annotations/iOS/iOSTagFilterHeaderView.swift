@@ -7,7 +7,18 @@
 
 import UIKit
 
+/// A chip in front of the tags. It opens a menu, or is removed by a tap.
+struct NotesFilterChip {
+    let id: String
+    let title: String
+    let isActive: Bool
+    var image: UIImage?
+    var menu: UIMenu?
+    var onTap: (() -> Void)?
+}
+
 struct TagFilterHeaderConfiguration {
+    var filterChips: [NotesFilterChip] = []
     let allTags: [String]
     let selectedTags: Set<String>
     let isAndMode: Bool
@@ -24,6 +35,9 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
     private let modeButton = UIButton(type: .system)
     private let chipsScrollView = UIScrollView()
     private let chipsStackView = UIStackView()
+    private let filterStackView = UIStackView()
+    private let contentStackView = UIStackView()
+    private var filterButtons: [String: UIButton] = [:]
 
     private var onFilterTap: (() -> Void)?
     private var onModeTap: (() -> Void)?
@@ -40,7 +54,7 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
     }
 
     private func setupViews() {
-        semanticContentAttribute = .forceRightToLeft
+        let isRTL = effectiveUserInterfaceLayoutDirection == .rightToLeft
 
         containerStack.axis = .horizontal
         containerStack.spacing = 8
@@ -67,22 +81,30 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         chipsScrollView.showsVerticalScrollIndicator = false
         chipsScrollView.alwaysBounceHorizontal = false
         chipsScrollView.translatesAutoresizingMaskIntoConstraints = false
-        chipsScrollView.transform = CGAffineTransform(scaleX: -1, y: 1)
+        // A mirrored scroll view starts at the first chip in a right-to-left app.
+        if isRTL { chipsScrollView.transform = CGAffineTransform(scaleX: -1, y: 1) }
 
         chipsStackView.axis = .horizontal
         chipsStackView.spacing = 6
         chipsStackView.alignment = .center
         chipsStackView.translatesAutoresizingMaskIntoConstraints = false
-        chipsStackView.semanticContentAttribute = .forceRightToLeft
-        chipsStackView.transform = CGAffineTransform(scaleX: -1, y: 1)
 
-        chipsScrollView.addSubview(chipsStackView)
+        filterStackView.axis = .horizontal
+        filterStackView.spacing = 6
+        contentStackView.axis = .horizontal
+        contentStackView.spacing = 6
+        contentStackView.translatesAutoresizingMaskIntoConstraints = false
+        contentStackView.addArrangedSubview(filterStackView)
+        contentStackView.addArrangedSubview(chipsStackView)
+        if isRTL { contentStackView.transform = CGAffineTransform(scaleX: -1, y: 1) }
+
+        chipsScrollView.addSubview(contentStackView)
         NSLayoutConstraint.activate([
-            chipsStackView.topAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.topAnchor),
-            chipsStackView.bottomAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.bottomAnchor),
-            chipsStackView.leadingAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.leadingAnchor),
-            chipsStackView.trailingAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.trailingAnchor),
-            chipsStackView.heightAnchor.constraint(equalTo: chipsScrollView.frameLayoutGuide.heightAnchor),
+            contentStackView.topAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.topAnchor),
+            contentStackView.bottomAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.bottomAnchor),
+            contentStackView.leadingAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.leadingAnchor),
+            contentStackView.trailingAnchor.constraint(equalTo: chipsScrollView.contentLayoutGuide.trailingAnchor),
+            contentStackView.heightAnchor.constraint(equalTo: chipsScrollView.frameLayoutGuide.heightAnchor),
         ])
 
         containerStack.addArrangedSubview(chipsScrollView)
@@ -93,9 +115,10 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         NSLayoutConstraint.activate([
             containerStack.topAnchor.constraint(equalTo: topAnchor, constant: 4),
             containerStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4),
-            containerStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ListLayoutMetrics.defaultPadding),
-            containerStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ListLayoutMetrics.defaultPadding),
-            containerStack.heightAnchor.constraint(equalToConstant: 32),
+            // The safe area keeps the row clear of a sidebar that floats over the list.
+            containerStack.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: ListLayoutMetrics.defaultPadding),
+            containerStack.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -ListLayoutMetrics.defaultPadding),
+            containerStack.heightAnchor.constraint(greaterThanOrEqualToConstant: 36),
         ])
     }
 
@@ -104,8 +127,10 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         self.onModeTap = config.onModeTap
         self.onTagToggle = config.onTagToggle
 
-        isHidden = config.allTags.isEmpty
-        if config.allTags.isEmpty { return }
+        isHidden = config.allTags.isEmpty && config.filterChips.isEmpty
+        filterButton.isHidden = config.allTags.isEmpty
+        modeButton.isHidden = config.allTags.isEmpty
+        configureFilterChips(config.filterChips)
 
         // Update mode button appearance
         modeButton.configurationUpdateHandler = { button in
@@ -153,6 +178,38 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         modeButton.setNeedsUpdateConfiguration()
     }
 
+    /// Buttons are kept and updated, so that a refresh does not close an open menu.
+    private func configureFilterChips(_ chips: [NotesFilterChip]) {
+        for (id, button) in filterButtons where !chips.contains(where: { $0.id == id }) {
+            button.removeFromSuperview()
+            filterButtons[id] = nil
+        }
+        for (index, chip) in chips.enumerated() {
+            let button = filterButtons[chip.id] ?? UIButton(type: .system)
+            filterButtons[chip.id] = button
+            var config: UIButton.Configuration = chip.isActive ? .filled() : .bordered()
+            config.cornerStyle = .capsule
+            config.buttonSize = .medium
+            config.title = chip.title
+            config.image = chip.image
+            config.imagePadding = 6
+            if chip.menu != nil { config.indicator = .popup }
+            button.configuration = config
+            button.menu = chip.menu
+            button.showsMenuAsPrimaryAction = chip.menu != nil
+            button.removeAction(identifiedBy: .init(chip.id), for: .touchUpInside)
+            if let onTap = chip.onTap {
+                button.addAction(UIAction(identifier: .init(chip.id)) { _ in onTap() }, for: .touchUpInside)
+            }
+            button.accessibilityIdentifier = "annotations-filter-" + chip.id
+            button.accessibilityTraits = chip.isActive ? [.button, .selected] : .button
+            button.setContentCompressionResistancePriority(.required, for: .horizontal)
+            button.setContentHuggingPriority(.required, for: .horizontal)
+            filterStackView.insertArrangedSubview(button, at: index)
+        }
+        filterStackView.isHidden = chips.isEmpty
+    }
+
     private func makeChipButton(tag: String, isSelected: Bool) -> UIButton {
         let btn = UIButton(type: .system)
         btn.isSelected = isSelected
@@ -176,14 +233,10 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
         tag: String,
         isSelected: Bool
     ) -> UIButton.Configuration {
-        var config: UIButton.Configuration = .bordered()
+        var config: UIButton.Configuration = isSelected ? .filled() : .bordered()
         config.cornerStyle = .capsule
         config.title = tag
         config.buttonSize = .medium
-        config.image = isSelected ? .init(systemName: "circle.fill") : nil
-        config.imagePlacement = .leading
-        config.imagePadding = 4
-        config.preferredSymbolConfigurationForImage = .init(pointSize: 6, weight: .semibold)
         return config
     }
 

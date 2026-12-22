@@ -46,7 +46,10 @@ class ListContentView: UIView, UIContentView {
     private let leadingIcon = UIImageView()
     private let checkboxButton = UIButton(type: .system)
     let chevronIcon = UIImageView()
-    private var trailingConstraint: NSLayoutConstraint?
+    private var indentConstraint: NSLayoutConstraint?
+    private let mainStack = UIStackView()
+    private let detailLabel = UILabel()
+    private var leadingStack = UIStackView()
 
     /// Callback ketika checkbox diklik.
     var onCheckboxTap: CheckboxTapHandler?
@@ -65,14 +68,16 @@ class ListContentView: UIView, UIContentView {
     }
 
     private func setupViews() {
-        let leadingStack = UIStackView(arrangedSubviews: [checkboxButton, leadingIcon])
+        leadingStack = UIStackView(arrangedSubviews: [checkboxButton, leadingIcon])
         leadingStack.axis = .horizontal
         leadingStack.alignment = .center
         leadingStack.spacing = ListLayoutMetrics.imageGap
         leadingStack.translatesAutoresizingMaskIntoConstraints = false
         leadingStack.semanticContentAttribute = .unspecified
 
-        let mainStack = UIStackView(arrangedSubviews: [label, leadingStack, chevronIcon])
+        // The original's order from the reading side: arrow, icon, name. It drew
+        // that order by forcing left to right; the natural direction does it in both languages.
+        [chevronIcon, leadingStack, label, detailLabel].forEach(mainStack.addArrangedSubview)
         mainStack.axis = .horizontal
         mainStack.alignment = .center
         mainStack.spacing = ListLayoutMetrics.imageGap
@@ -97,11 +102,12 @@ class ListContentView: UIView, UIContentView {
 
     private func setupStackConstraints(mainStack: UIStackView) {
         let trailing = mainStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -ListLayoutMetrics.defaultPadding)
-        trailingConstraint = trailing
 
         let topConstraint = mainStack.topAnchor.constraint(equalTo: topAnchor)
         let bottomConstraint = mainStack.bottomAnchor.constraint(equalTo: bottomAnchor)
+        // Indentation sits on the reading side, where the original put it.
         let leadingConstraint = mainStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: ListLayoutMetrics.defaultPadding)
+        indentConstraint = leadingConstraint
         let heightConstraint = heightAnchor.constraint(greaterThanOrEqualToConstant: 50)
 
         [topConstraint, bottomConstraint, leadingConstraint, trailing, heightConstraint].forEach { $0.priority = .init(999) }
@@ -128,10 +134,17 @@ class ListContentView: UIView, UIContentView {
 
         let updateUI = { [weak self] in
             guard let self else { return }
-            trailingConstraint?.constant = ListLayoutMetrics.contentTrailingOffset(
+            indentConstraint?.constant = abs(ListLayoutMetrics.contentTrailingOffset(
                 isRoot: config.root,
                 indentationLevel: config.indentationLevel
-            )
+            ))
+
+            detailLabel.text = config.detail
+            detailLabel.isHidden = config.detail == nil
+            detailLabel.font = .preferredFont(forTextStyle: .subheadline)
+            detailLabel.textColor = UIColor.label.withAlphaComponent(0.7)
+            detailLabel.setContentHuggingPriority(.required, for: .horizontal)
+            detailLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
 
             chevronIcon.isHidden = !config.root
             label.text = config.text
@@ -219,6 +232,8 @@ struct ListContentConfiguration: UIContentConfiguration, Equatable {
     var isExpanded: Bool = false
     let root: Bool
     var indentationLevel: Int = 0
+    /// A short value at the far end, such as a count.
+    var detail: String?
 
     func makeContentView() -> UIView & UIContentView {
         ListContentView(self)

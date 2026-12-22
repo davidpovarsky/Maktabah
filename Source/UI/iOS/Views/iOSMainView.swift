@@ -178,6 +178,7 @@ struct iOSMainView: View {
                     }
             }
             .tint(.header)
+            .environment(\.themeAccent, .header)
         }
         .sheet(isPresented: $donationManager.showDonationSheet) {
             DonationSheetView(onDismiss: {

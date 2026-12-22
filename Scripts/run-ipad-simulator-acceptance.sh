@@ -315,7 +315,7 @@ ui_tap_id() {
       label_fallback="Cancel"
       ;;
     annotation-delete)
-      target_ident="annotation-delete-toolbar"
+      target_ident="annotation-delete"
       label_fallback="Delete Annotation"
       ;;
   esac

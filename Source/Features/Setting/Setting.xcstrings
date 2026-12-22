@@ -419,13 +419,13 @@
             "en": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "CloudKit token has been reset. Full sync will start."
+                  "value": "A full sync will start now."
                }
             },
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "אסימון CloudKit אופס. סנכרון מלא יתחיל."
+                  "value": "סנכרון מלא יתחיל כעת."
                }
             },
             "id": {
@@ -512,7 +512,7 @@
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "הנתיב הנוכחי"
+                  "value": "מיקום נוכחי"
                }
             },
             "id": {
@@ -825,13 +825,13 @@
             "en": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "Hide annotations if the corresponding book is not found in the local library."
+                  "value": "Notes whose book is not in this library are hidden, not deleted."
                }
             },
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "הסתרת הערות שהספר שלהן לא נמצא בספרייה שבמכשיר."
+                  "value": "הערות שהספר שלהן אינו בספרייה יוסתרו, ולא יימחקו."
                }
             },
             "id": {
@@ -1086,13 +1086,13 @@
             "en": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "Re-Synchronise All Data"
+                  "value": "Sync Everything Again"
                }
             },
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "סנכרון מחדש של כל הנתונים"
+                  "value": "סנכרון הכול מחדש"
                }
             },
             "id": {
@@ -1289,13 +1289,13 @@
             "en": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "Use CloudKit"
+                  "value": "Sync with iCloud"
                }
             },
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "שימוש ב־CloudKit"
+                  "value": "סנכרון עם iCloud"
                }
             },
             "id": {
@@ -1318,13 +1318,13 @@
             "en": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "Sync annotations and search results across devices with CloudKit."
+                  "value": "Notes and saved search results appear on all your devices."
                }
             },
             "he": {
                "stringUnit": {
                   "state": "translated",
-                  "value": "סנכרון הערות ותוצאות חיפוש בין מכשירים באמצעות CloudKit."
+                  "value": "ההערות ותוצאות החיפוש השמורות יופיעו בכל המכשירים שלך."
                }
             },
             "id": {
@@ -1389,6 +1389,516 @@
                "stringUnit": {
                   "state": "translated",
                   "value": "Ganti tema sepia bawaan dengan tampilan sistem iOS standar."
+               }
+            }
+         }
+      },
+      "reSynchroniseAllDataDesc": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Use this only if notes are missing on one of your devices."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "לשימוש רק אם חסרות הערות באחד המכשירים."
+               }
+            }
+         }
+      },
+      "bookSource": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Book Source"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מקור הספרים"
+               }
+            }
+         }
+      },
+      "assistantAndAddOns": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Assistant and Add-ons"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "עוזר ותוספים"
+               }
+            }
+         }
+      },
+      "assistantConnection": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Assistant Connection"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "חיבור העוזר"
+               }
+            }
+         }
+      },
+      "reportProblem": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Report a Problem"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "דיווח על בעיה"
+               }
+            }
+         }
+      },
+      "advanced": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Advanced"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מתקדם"
+               }
+            }
+         }
+      },
+      "credits": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Credits"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "קרדיטים"
+               }
+            }
+         }
+      },
+      "updateBooksOnly": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Update Books Only"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "עדכון הספרים בלבד"
+               }
+            }
+         }
+      },
+      "searchDataBooks": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Books"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ספרים"
+               }
+            }
+         }
+      },
+      "searchDataDictionary": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Search Dictionary"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מילון לחיפוש"
+               }
+            }
+         }
+      },
+      "searchDataIndex": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ Search"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "חיפוש %@"
+               }
+            }
+         }
+      },
+      "searchDataFooter": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "These downloads let you search without an internet connection."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ההורדות האלה מאפשרות לחפש בספרים גם בלי חיבור לאינטרנט."
+               }
+            }
+         }
+      },
+      "searchDataInstallMissing": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Download What Is Missing"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הורדת מה שחסר"
+               }
+            }
+         }
+      },
+      "searchDataAllReady": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Everything is ready."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "הכול מוכן."
+               }
+            }
+         }
+      },
+      "searchDataImportFolder": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Import %@ Search from a Folder"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ייבוא חיפוש %@ מתיקייה"
+               }
+            }
+         }
+      },
+      "searchDataRepair": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Repair %@ Search"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "תיקון חיפוש %@"
+               }
+            }
+         }
+      },
+      "searchDataRemove": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %@ Search"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מחיקת חיפוש %@"
+               }
+            }
+         }
+      },
+      "searchDataRemoveQuestion": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete this search data?"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "למחוק את נתוני החיפוש האלה?"
+               }
+            }
+         }
+      },
+      "searchDataRemoveDesc": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "This frees up space. Your books and notes are kept, and you can download it again."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "המחיקה מפנה מקום. הספרים וההערות נשמרים, ואפשר להוריד שוב בכל עת."
+               }
+            }
+         }
+      },
+      "searchDataRemoveConfirm": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מחיקה"
+               }
+            }
+         }
+      },
+      "searchDataReady": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Ready"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "מוכן"
+               }
+            }
+         }
+      },
+      "searchDataMissing": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Not Downloaded"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "לא הורד"
+               }
+            }
+         }
+      },
+      "searchDataChecking": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Checking…"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "בודק…"
+               }
+            }
+         }
+      },
+      "searchDataUpdate": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Update Available"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "יש עדכון"
+               }
+            }
+         }
+      },
+      "searchDataDownloadSize": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ to Download"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "להורדה: %@"
+               }
+            }
+         }
+      },
+      "searchDataProgress": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@ of %2$@"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@ מתוך %2$@"
+               }
+            }
+         }
+      },
+      "searchDataRepairNeeded": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Needs repair: %@"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "נדרש תיקון: %@"
+               }
+            }
+         }
+      },
+      "searchDataFailed": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Download failed: %@"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ההורדה נכשלה: %@"
+               }
+            }
+         }
+      },
+      "searchDataInstallFailed": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "Could not install %1$@. %2$@"
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "ההתקנה של %1$@ נכשלה. %2$@"
+               }
+            }
+         }
+      },
+      "searchDataTryAgain": {
+         "extractionState": "manual",
+         "localizations": {
+            "en": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "You can try again from this page."
+               }
+            },
+            "he": {
+               "stringUnit": {
+                  "state": "translated",
+                  "value": "אפשר לנסות שוב מהמסך הזה."
                }
             }
          }

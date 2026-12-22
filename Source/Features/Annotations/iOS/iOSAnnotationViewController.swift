@@ -36,6 +36,10 @@ class iOSAnnotationViewController: UIViewController {
 
     private var currentNodes: [SwiftUIAnnotationNode] = []
     private var currentGroupingMode: AnnotationGroupingMode = .book
+    private var showsFilterHeader = false
+    private var hasChosenInitialExpansion = false
+    /// A short collection is read at a glance; a long one opens closed, as in the original.
+    private static let openGroupsLimit = 30
 
     private let sectionInsets: NSDirectionalEdgeInsets = .init(
         top: 5, leading: ListLayoutMetrics.defaultPadding, bottom: 5, trailing: ListLayoutMetrics.defaultPadding
@@ -91,6 +95,27 @@ class iOSAnnotationViewController: UIViewController {
             handleUpdatedAnnotation(annotationId: diff.annotationId, diff: diff.tagDiff, updatedAnnotations: diff.updatedAnnotations)
         case .deleted:
             handleDeletedAnnotation(diff: diff)
+        }
+        updateTagFilterHeader()
+        refreshGroupCounts()
+    }
+
+    var isListEmpty: Bool { dataSource.snapshot().numberOfSections == 0 }
+
+    private func groupCount(_ node: SwiftUIAnnotationNode) -> Int {
+        dataSource.snapshot(for: node.id).items.count(where: { !$0.isGroup })
+    }
+
+    /// The group item does not change with its children, so its cell is told directly.
+    private func refreshGroupCounts() {
+        for indexPath in collectionView.indexPathsForVisibleItems {
+            guard let item = dataSource.itemIdentifier(for: indexPath), item.isGroup,
+                  let cell = collectionView.cellForItem(at: indexPath),
+                  var config = cell.contentConfiguration as? ListContentConfiguration else { continue }
+            let count = groupCount(item.node)
+            config.detail = count.formatted()
+            cell.contentConfiguration = config
+            cell.accessibilityValue = String(localized: .Annotation.noteCount(count))
         }
     }
 
@@ -391,7 +416,7 @@ class iOSAnnotationViewController: UIViewController {
         collectionView.backgroundColor = SettingsViewModel.shared.useDefaultTheme
             ? .systemGroupedBackground : .appBackground
         collectionView.contentInsetAdjustmentBehavior = .automatic
-        collectionView.semanticContentAttribute = .forceLeftToRight
+        collectionView.semanticContentAttribute = .unspecified
         collectionView.delegate = self
 
         let refreshControl = UIRefreshControl()
@@ -414,7 +439,7 @@ class iOSAnnotationViewController: UIViewController {
         header.pinToVisibleBounds = false
 
         let layoutConfig = UICollectionViewCompositionalLayoutConfiguration()
-        layoutConfig.boundarySupplementaryItems = [header]
+        layoutConfig.boundarySupplementaryItems = showsFilterHeader ? [header] : []
 
         return UICollectionViewCompositionalLayout(sectionProvider: { [weak self] _, environment in
             guard let self else {
@@ -425,6 +450,13 @@ class iOSAnnotationViewController: UIViewController {
             section.contentInsets.bottom = sectionInsets.bottom
             return section
         }, configuration: layoutConfig)
+    }
+
+    /// An empty filter row must not leave a gap under the title.
+    func setFilterHeaderVisible(_ visible: Bool) {
+        guard visible != showsFilterHeader, isViewLoaded, collectionView != nil else { return }
+        showsFilterHeader = visible
+        collectionView.setCollectionViewLayout(createCompositionalLayout(), animated: false)
     }
 
     private func createListLayoutConfiguration() -> UICollectionLayoutListConfiguration {
@@ -497,10 +529,16 @@ class iOSAnnotationViewController: UIViewController {
                 leadingAccessory: .icon(iconName),
                 isExpanded: isExpanded,
                 root: true,
-                indentationLevel: 0
+                indentationLevel: 0,
+                detail: groupCount(node).formatted()
             )
             cell.contentConfiguration = config
             cell.accessories = []
+            cell.isAccessibilityElement = true
+            cell.accessibilityLabel = node.title
+            cell.accessibilityValue = String(localized: .Annotation.noteCount(groupCount(node)))
+            cell.accessibilityTraits = [.button, .header]
+            cell.accessibilityExpandedStatus = isExpanded ? .expanded : .collapsed
             cell.applyThemeConfigurationUpdateHandler()
         }
     }
@@ -515,6 +553,10 @@ class iOSAnnotationViewController: UIViewController {
             )
             cell.contentConfiguration = config
             cell.accessories = []
+            cell.isAccessibilityElement = true
+            cell.accessibilityLabel = AnnotationContentView.accessibilityLabel(for: config)
+            cell.accessibilityHint = String(localized: .Annotation.openPlaceHint)
+            cell.accessibilityTraits = .button
             cell.applyThemeConfigurationUpdateHandler()
         }
     }
@@ -548,7 +590,14 @@ class iOSAnnotationViewController: UIViewController {
             dataSource.apply(rootSnapshot, animatingDifferences: false)
         }
 
-        let isSearching = !(viewModel?.searchText.isEmpty ?? true)
+        if !hasChosenInitialExpansion, !uniqueNodes.isEmpty {
+            hasChosenInitialExpansion = true
+            if uniqueNodes.reduce(0, { $0 + ($1.children?.count ?? 0) }) <= Self.openGroupsLimit {
+                expandedGroups = Set(newSectionIDs)
+            }
+        }
+
+        let isSearching = viewModel?.isFiltered ?? false
         for node in uniqueNodes {
             let sectionID = node.id
             let existing = dataSource.snapshot(for: sectionID)
@@ -560,6 +609,8 @@ class iOSAnnotationViewController: UIViewController {
 
             dataSource.apply(sectionSnapshot, to: sectionID, animatingDifferences: animated)
         }
+        refreshGroupCounts()
+        updateEmptyState()
     }
 
     private func buildSectionSnapshot(
@@ -607,7 +658,7 @@ class iOSAnnotationViewController: UIViewController {
     private func toggleGroup(_ node: SwiftUIAnnotationNode) {
         nativeRoutingPublication.willPublish()
         let wasExpanded = expandedGroups.contains(node.id)
-        setOriginalGroupExpanded(node, willExpand: !wasExpanded, animated: true)
+        setOriginalGroupExpanded(node, willExpand: !wasExpanded, animated: !UIAccessibility.isReduceMotionEnabled)
     }
 
     /// The existing expansion owner serves both ordinary taps and the single
@@ -639,7 +690,8 @@ class iOSAnnotationViewController: UIViewController {
            let cell = collectionView.cellForItem(at: indexPath)
         {
             guard isCurrent?() ?? true else { return }
-            UIView.animate(withDuration: 0.25, delay: 0, options: .curveEaseInOut) {
+            cell.accessibilityExpandedStatus = willExpand ? .expanded : .collapsed
+            UIView.animate(withDuration: animated ? 0.25 : 0, delay: 0, options: .curveEaseInOut) {
                 guard isCurrent?() ?? true else { return }
                 if var config = cell.contentConfiguration as? ListContentConfiguration {
                     guard isCurrent?() ?? true else { return }
@@ -663,9 +715,7 @@ class iOSAnnotationViewController: UIViewController {
     }
 
     private func trailingOffset(for item: AnnotationItem) -> CGFloat {
-        item.isGroup
-            ? ListLayoutMetrics.separatorTrailingOffset(isRoot: true, indentationLevel: 0)
-            : ListLayoutMetrics.defaultPadding * 2
+        ListLayoutMetrics.defaultPadding
     }
 
     @objc private func handleRefresh() {

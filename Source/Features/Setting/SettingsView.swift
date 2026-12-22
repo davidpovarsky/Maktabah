@@ -121,34 +121,19 @@ extension SettingsView {
             }
             annotationsSection
                 .listRowBackground(Color.appCellBackground)
+            #if !MAKTABAH_EXTENSION
+            AnnotationEditorSettingsRows()
+                .listRowBackground(Color.appCellBackground)
+            #endif
+            #if DEBUG
+            debugSyncSection
+                .listRowBackground(Color.appCellBackground)
+            #endif
             searchSection
                 .listRowBackground(Color.appCellBackground)
             appearanceSection
                 .listRowBackground(Color.appCellBackground)
-            MaayanotHanlinLauncherSettingsSection()
-                .listRowBackground(Color.appCellBackground)
-            if let hanlinBridgeScene {
-                Section {
-                    NavigationLink {
-                        OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
-                    } label: {
-                        Label(MaayanotName.hanlin.text, systemImage: "sparkles")
-                    }
-                    .accessibilityIdentifier("settings-hanlin-bridge")
-                }
-                .listRowBackground(Color.appCellBackground)
-            }
-            Section {
-                NavigationLink {
-                    OtzariaMiniAppsPreferences()
-                } label: {
-                    Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
-                }
-                .accessibilityIdentifier("settings-miniapps-preferences")
-                .maktabahSettingsComponent(.miniApps)
-            }
-            .listRowBackground(Color.appCellBackground)
-            zayitCreditsSection
+            assistantSection
                 .listRowBackground(Color.appCellBackground)
 
             if hasMaktabahLibrary,
@@ -168,11 +153,11 @@ extension SettingsView {
                 downloadsSection
                     .listRowBackground(Color.appCellBackground)
             }
+
+            helpSection
+                .listRowBackground(Color.appCellBackground)
         }
-        .formStyle(.grouped)
-        .controlSize(.large)
-        .scrollContentBackground(.hidden)
-        .background(Color.appBackground)
+        .modifier(SettingsPageStyle())
         .alert(.Setting.annotationMoveFolderFileExistsTitle, isPresented: $viewModel.showCollisionAlert) {
             collisionAlertButtons
         } message: {
@@ -227,19 +212,63 @@ extension SettingsView {
         }
     }
 
-    private var zayitCreditsSection: some View {
-        Section(MaayanotName.search.text) {
-            NavigationLink(MaayanotName.searchData.text) {
-                SearchDataView()
+    /// The assistant and the add-ons are ours; the original has neither.
+    private var assistantSection: some View {
+        Section {
+            MaayanotHanlinLauncherSettingsRow()
+            if let hanlinBridgeScene {
+                NavigationLink {
+                    OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
+                } label: {
+                    Text(.Setting.assistantConnection)
+                }
+                .accessibilityIdentifier("settings-hanlin-bridge")
             }
-            .accessibilityIdentifier("settings-component-search-data")
-            .maktabahSettingsComponent(.searchData)
-            NavigationLink("\(MaayanotName.zayit.text) Search Credits") {
+            NavigationLink(MaayanotName.addOns.text) {
+                OtzariaMiniAppsPreferences()
+            }
+            .accessibilityIdentifier("settings-miniapps-preferences")
+            .maktabahSettingsComponent(.miniApps)
+        } header: {
+            Text(.Setting.assistantAndAddOns)
+        }
+    }
+
+    private var helpSection: some View {
+        Section {
+            ReportProblemRow()
+            #if DEBUG
+            NavigationLink {
+                SearchDiagnosticsView()
+            } label: {
+                Text(verbatim: "Search Diagnostics")
+            }
+            .accessibilityIdentifier("settings-search-diagnostics")
+            #endif
+            NavigationLink {
                 ZayitSearchAttributionView()
+            } label: {
+                Text(.Setting.credits)
             }
             .maktabahSettingsComponent(.searchCredits)
         }
     }
+
+    #if DEBUG
+    /// The app has no address to notify unless a developer enters one, so the
+    /// switch has no effect outside development builds.
+    private var debugSyncSection: some View {
+        Section {
+            crossPlatformSyncToggle
+            TextField(String(localized: .Setting.debugWorkerURL), text: Binding(
+                get: { viewModel.customWorkerURL },
+                set: { viewModel.setCustomWorkerURL($0) }
+            ))
+            .font(.caption)
+            .controlSize(.regular)
+        }
+    }
+    #endif
 
     private var optimizationSection: some View {
         Section {
@@ -273,8 +302,8 @@ extension SettingsView {
 
 extension SettingsView {
     private var librarySourceSection: some View {
-        Section("Library Source") {
-            Picker("Source", selection: Binding(
+        Section {
+            Picker(selection: Binding(
                 get: { backendCoordinator.activeBackendID },
                 set: { requestedBackend in
                     guard !backendCoordinator.isTransitioning else { return }
@@ -301,6 +330,8 @@ extension SettingsView {
                 ForEach(BackendID.allCases) { backend in
                     Text(backend.maayanotName.text).tag(backend)
                 }
+            } label: {
+                Text(.Setting.bookSource)
             }
             .accessibilityIdentifier("settings-library-source-picker")
             .maktabahSettingsComponent(.backend)
@@ -335,10 +366,6 @@ extension SettingsView {
                     .foregroundStyle(.red)
             }
 
-            Text(backendCoordinator.activeBackendID.maayanotName.summary ?? backendCoordinator.activeSourceDescription)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
             #if os(iOS)
             if backendCoordinator.activeBackendID == .otzaria {
                 NavigationLink("otzaria.update.title") {
@@ -356,6 +383,18 @@ extension SettingsView {
                 }
                 .maktabahSettingsComponent(.offline)
             }
+
+            #if os(iOS)
+            NavigationLink(MaayanotName.searchData.text) {
+                SearchDataView(showsCloseButton: false)
+            }
+            .accessibilityIdentifier("settings-component-search-data")
+            .maktabahSettingsComponent(.searchData)
+            #endif
+        } header: {
+            Text(MaayanotName.library.text)
+        } footer: {
+            Text(backendCoordinator.activeBackendID.maayanotName.summary ?? backendCoordinator.activeSourceDescription)
         }
     }
 
@@ -430,30 +469,6 @@ extension SettingsView {
 
     private var annotationsSection: some View {
         Section {
-            #if !MAKTABAH_EXTENSION
-            AnnotationEditorSettingsRows()
-            #endif
-
-            #if os(iOS)
-            NavigationLink {
-                AnnotationBackfillView()
-            } label: {
-                Text("Prepare existing notes", tableName: "AnnotationBackfill")
-            }
-            .accessibilityIdentifier("annotation-backfill-settings")
-            #endif
-
-            Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.hideMissingBookAnnotations)
-                    Text(.Setting.hideMissingBookAnnotationsDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .controlSize(.regular)
-            .maktabahSettingsComponent(.annotations)
-
             Toggle(isOn: Binding(
                 get: { viewModel.useICloud },
                 set: { viewModel.setICloud($0) }
@@ -467,45 +482,63 @@ extension SettingsView {
             }
             .controlSize(.regular)
             .disabled(viewModel.isProcessingICloud)
+            .accessibilityIdentifier("settings-component-cloud")
             .maktabahSettingsComponent(.cloud)
 
-            if viewModel.useICloud {
-                Toggle(isOn: Binding(
-                    get: { viewModel.useCrossPlatformSync },
-                    set: { viewModel.setCrossPlatformSync($0) }
-                )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(.Setting.crossPlatformSync)
-                        Text(.Setting.crossPlatformSyncDesc)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+            Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(.Setting.hideMissingBookAnnotations)
+                    Text(.Setting.hideMissingBookAnnotationsDesc)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .controlSize(.regular)
-
-                #if DEBUG
-                TextField(String(localized: .Setting.debugWorkerURL), text: Binding(
-                    get: { viewModel.customWorkerURL },
-                    set: { viewModel.setCustomWorkerURL($0) }
-                ))
-                .font(.caption)
-                .controlSize(.regular)
-                #endif
             }
-
-            if !viewModel.useICloud {
-                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
-            }
+            .controlSize(.regular)
+            .accessibilityIdentifier("settings-component-missing-books")
+            .maktabahSettingsComponent(.annotations)
 
             #if os(macOS)
-            HStack { actionButtons }
-                .padding(.top, 4)
+            if viewModel.useICloud {
+                crossPlatformSyncToggle
+            } else {
+                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
+            }
+            HStack {
+                chooseAnnotationsFolderButton
+                resynchroniseButton
+            }
+            .padding(.top, 4)
             #else
-            actionButtons
+            // Only the action that applies now; the original showed the other one disabled.
+            if viewModel.useICloud {
+                resynchroniseButton
+            } else {
+                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
+                chooseAnnotationsFolderButton
+            }
             #endif
         } header: {
-            Text(.Setting.annotationsAndSearchResults)
+            Text(MaayanotName.annotations.text)
+        } footer: {
+            #if os(iOS)
+            if viewModel.useICloud { Text(.Setting.reSynchroniseAllDataDesc) }
+            #endif
         }
+    }
+
+    private var crossPlatformSyncToggle: some View {
+        Toggle(isOn: Binding(
+            get: { viewModel.useCrossPlatformSync },
+            set: { viewModel.setCrossPlatformSync($0) }
+        )) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(.Setting.crossPlatformSync)
+                Text(.Setting.crossPlatformSyncDesc)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .controlSize(.regular)
     }
 
     @ViewBuilder
@@ -525,21 +558,22 @@ extension SettingsView {
         .disabled(viewModel.isBundleMode)
     }
 
-    @ViewBuilder
-    private var actionButtons: some View {
+    private var chooseAnnotationsFolderButton: some View {
         Button {
             viewModel.chooseAnnotationsFolder()
         } label: {
             Text(.Setting.chooseAnnotationsFolder)
         }
         .disabled(viewModel.useICloud)
+    }
 
+    private var resynchroniseButton: some View {
         Button {
             viewModel.resetCloudKitToken()
         } label: {
             Text(.Setting.reSynchroniseAllData)
         }
-        .foregroundColor(.red)
+        // It fetches everything again and deletes nothing, so it is not shown as destructive.
         .disabled(!viewModel.useICloud)
     }
 
@@ -641,6 +675,21 @@ extension SettingsView {
 }
 
 // MARK: - Helpers
+
+#if os(iOS)
+/// The look of the original's one Settings form, shared by its pages.
+private struct SettingsPageStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .formStyle(.grouped)
+            .controlSize(.large)
+            .scrollContentBackground(.hidden)
+            .background(Color.appBackground)
+            // The original's Settings switches take its orange, not the app's green.
+            .toggleStyle(SwitchToggleStyle(tint: .header))
+    }
+}
+#endif
 
 private struct PathRow: View {
     let label: LocalizedStringResource

@@ -162,8 +162,8 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
     }
 }
 
-/// Native Settings section for configuring the Hanlin SDK launcher (like Lorvex).
-struct MaayanotHanlinLauncherSettingsSection: View {
+/// One choice for the assistant button: whether it shows, and where.
+struct MaayanotHanlinLauncherSettingsRow: View {
     @AppStorage(MaayanotHanlinLauncherDefaults.styleKey)
     private var launcherStyleRaw: String = HanlinLauncherStyle.toolbarCapsule.rawValue
     @AppStorage(MaayanotHanlinLauncherDefaults.visibleKey)
@@ -172,20 +172,24 @@ struct MaayanotHanlinLauncherSettingsSection: View {
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
+    /// Both saved values keep their meaning, so hiding remembers the place.
+    private var choice: Binding<HanlinLauncherStyle?> {
+        Binding(get: {
+            showLauncher ? HanlinLauncherStyle(rawValue: launcherStyleRaw) ?? .toolbarCapsule : nil
+        }, set: { style in
+            if let style { launcherStyleRaw = style.rawValue }
+            showLauncher = style != nil
+        })
+    }
+
     var body: some View {
-        Section(text("\(MaayanotName.hanlin.english) Assistant", "עוזר \(MaayanotName.hanlin.hebrew)")) {
-            Toggle(text("Show \(MaayanotName.hanlin.english) Button", "הצג כפתור \(MaayanotName.hanlin.hebrew)"), isOn: $showLauncher)
-            if showLauncher {
-                Picker(text("Launcher Style", "סגנון כפתור"), selection: $launcherStyleRaw) {
-                    Text(text("Toolbar Button", "כפתור בסרגל הכלים"))
-                        .tag(HanlinLauncherStyle.toolbarCapsule.rawValue)
-                    Text(text("Floating Capsule", "קפסולה צפה"))
-                        .tag(HanlinLauncherStyle.floatingCapsule.rawValue)
-                    Text(text("Quick Composer", "שורת שאלה מהירה"))
-                        .tag(HanlinLauncherStyle.quickComposer.rawValue)
-                }
-            }
+        Picker(text("\(MaayanotName.hanlin.english) Button", "כפתור \(MaayanotName.hanlin.hebrew)"), selection: choice) {
+            Text(text("In the Toolbar", "בסרגל הכלים")).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
+            Text(text("Floating", "צף")).tag(HanlinLauncherStyle?.some(.floatingCapsule))
+            Text(text("Question Field", "שורת שאלה")).tag(HanlinLauncherStyle?.some(.quickComposer))
+            Text(text("Hidden", "מוסתר")).tag(HanlinLauncherStyle?.none)
         }
+        .accessibilityIdentifier("settings-assistant-button")
     }
 }
 #endif

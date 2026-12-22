@@ -900,7 +900,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     @MainActor
     private func deleteOriginalAnnotation(_ row: AnnotationRow) throws {
         try editOriginalAnnotation(row)
-        tap(try requireControl("annotation-delete-toolbar"))
+        tap(try requireControl("annotation-delete"))
         try waitFor("Original annotation Delete removes only the selected stored row") {
             (try? self.annotationRows(after: 0, exactID: row.id).isEmpty) == true
                 && !self.control("annotation-note-text").exists
