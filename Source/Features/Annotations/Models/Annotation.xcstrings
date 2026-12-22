@@ -1287,6 +1287,23 @@
           }
         }
       }
+    },
+    "wholeChapter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter %@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרק %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

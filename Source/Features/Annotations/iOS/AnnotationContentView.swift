@@ -132,8 +132,12 @@ class AnnotationContentView: UIView, UIContentView {
     static func place(for ann: Annotation, config: AnnotationContentConfiguration) -> (text: String?, isMissingBook: Bool) {
         let passage = ann.pageText ?? ann.backendLocator.flatMap { locator -> String? in
             // A line of Otzaria's needs the database, which a list cell must not read.
-            guard locator.backend != .otzaria else { return nil }
-            return BookAnnotationsViewModel.passage(at: locator)
+            guard locator.backend != .otzaria, let place = BookAnnotationsViewModel.passage(at: locator) else { return nil }
+            // A note added with no verse selected belongs to the whole chapter; say so.
+            if case let .canonicalRef(reference) = locator.position, !reference.contains(":") {
+                return String(localized: .Annotation.wholeChapter(place))
+            }
+            return place
         }
         guard config.groupingMode != .book else { return (passage, false) }
         let title = config.bookTitle.flatMap { $0.isEmpty ? nil : $0 } ?? ann.resolvedBookTitle
