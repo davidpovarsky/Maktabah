@@ -1095,3 +1095,16 @@ extension LibraryCatalogStore {
         return "\(library.rawValue)|\(workKey)"
     }
 }
+
+extension BooksData {
+    /// The name to show for a book: the loaded catalogue's, in the language it was
+    /// loaded in, as history and notes show it; the stored title otherwise. A tab
+    /// or session restored from another run keeps the title of that run ("בראשית"
+    /// in an English reader); nothing stored is rewritten.
+    var shownTitle: String {
+        guard let locator = backendLocator, locator.backend != .otzaria,
+              let current = LibraryCatalogStore.shared.currentTitle(forWorkKey: locator.workKey, backend: locator.backend)
+        else { return book }
+        return current
+    }
+}

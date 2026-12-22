@@ -242,7 +242,7 @@ struct iOSReaderView: View {
             .equatable()
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
-        .navigationTitle(book.book)
+        .navigationTitle(book.shownTitle)
         .navigationBarTitleDisplayMode(.inline)
         // A hosted tablet Reader inherits the native TabView's one policy
         // owner. Do not publish a conflicting always-visible preference.

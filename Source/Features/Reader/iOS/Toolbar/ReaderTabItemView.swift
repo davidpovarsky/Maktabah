@@ -94,7 +94,7 @@ struct ReaderTabItemView: View {
             }
 
             Button(action: onSelect) {
-                Text(tab.book.book)
+                Text(tab.book.shownTitle)
                     .fontWeight(isActive ? .medium : .regular)
                     .lineLimit(1)
                     .truncationMode(.tail)
