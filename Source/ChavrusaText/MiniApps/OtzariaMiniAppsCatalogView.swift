@@ -33,6 +33,7 @@ struct OtzariaMiniAppsCatalogView: View {
         .onChange(of: session.isRetired) { _, retired in if retired { dismiss() } }
         .onAppear { if session.isRetired { dismiss() } }
         .accessibilityIdentifier("otzaria-miniapps-catalog")
+        .maayanotHanlinColors()
     }
 
     private var closeButton: some View {

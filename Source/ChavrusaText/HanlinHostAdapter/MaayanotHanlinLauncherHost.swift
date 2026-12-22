@@ -109,6 +109,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
                             }
                         }
                     )
+                    .maayanotHanlinColors()
                     .padding(.trailing, 18)
                     .padding(.bottom, bottomClearance)
                 }

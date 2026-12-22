@@ -52,6 +52,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
             .safeAreaInset(edge: .top, spacing: 0) {
                 // The original strip owns live-lease visibility and expiry.
                 HanlinBridgeStatusStrip(snapshot: scene.snapshot, openSettings: openSettings)
+                    .maayanotHanlinColors()
             }
             .task(id: ObjectIdentifier(scene)) { await scene.observe() }
             .task(id: BridgeAvailability(scene: ObjectIdentifier(scene), isActive: phase == .active)) {
@@ -90,7 +91,7 @@ struct OtzariaHanlinChatView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(scope.title).font(.subheadline)
                         Text(String(localized: "\(MaayanotName.otzaria.text). Text and book information may be shared with your connected model."))
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                         Button(String(localized: "End book access")) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
                             .accessibilityIdentifier("otzaria-hanlin-end-book-access")
                     }
@@ -101,7 +102,7 @@ struct OtzariaHanlinChatView: View {
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
                 if session.structuredAnswerRequiresReopen {
                     Text(String(localized: "Close and reopen this conversation to continue sending messages."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
                         .accessibilityIdentifier("otzaria-hanlin-structured-reopen")
                 }
@@ -112,7 +113,7 @@ struct OtzariaHanlinChatView: View {
                             Text(String(localized: "Remove the attached tools or skills to send with this model."))
                         }
                     }
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).hanlinSecondaryForeground()
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
                     .accessibilityIdentifier("otzaria-hanlin-text-only-model")
                 }
@@ -243,6 +244,9 @@ struct OtzariaHanlinChatView: View {
             return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
         })
         .hanlinHostSurfaceStyle(hostSurfaceDescriptor)
+        // Outside the reader's surface, so the reader's paper stays the conversation's background.
+        // Here and not at each mount: the inspector hosts this view in UIKit, which passes no environment.
+        .maayanotHanlinColors()
         .accessibilityIdentifier("otzaria-hanlin-chat")
     }
 
@@ -308,6 +312,7 @@ struct OtzariaHanlinChatView: View {
                 }
             }
             .padding()
+            .hanlinHostScreen()
             .navigationTitle(String(localized: "Tools and skills"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -564,7 +569,7 @@ private struct OtzariaHanlinConnectionView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Picker(String(localized: "Model connection"), selection: $usesSavedModel) {
                     Text(String(localized: "Temporary connection")).tag(false)
@@ -584,16 +589,16 @@ private struct OtzariaHanlinConnectionView: View {
                                 Image(systemName: "sparkles")
                             }
                             Spacer()
-                            if let catalogModel { Text(catalogModel.displayName).foregroundStyle(.secondary) }
+                            if let catalogModel { Text(catalogModel.displayName).hanlinSecondaryForeground() }
                         }
                     }
                     .accessibilityIdentifier("otzaria-hanlin-original-model-picker")
                     if let catalogModel {
                         Text(catalogModel.provider + " · " + catalogModel.baseModelID)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                         if !catalogModel.supportsTools {
                             Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
-                                .font(.footnote).foregroundStyle(.secondary)
+                                .font(.footnote).hanlinSecondaryForeground()
                                 .accessibilityIdentifier("otzaria-hanlin-selected-text-only-model")
                         }
                         Button(String(localized: "Connect")) {
@@ -702,7 +707,7 @@ private struct OtzariaHanlinConnectionView: View {
                 Section {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
-                    Text(String(localized: "Library: \(MaayanotName.otzaria.english)")).foregroundStyle(.secondary)
+                    Text(String(localized: "Library: \(MaayanotName.otzaria.english)")).hanlinSecondaryForeground()
                     Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
                         .disabled(session.isConnecting || (!allowCurrentWorkRead && usesSavedModel && catalogModel?.supportsTools != true))
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
@@ -830,7 +835,7 @@ private struct OtzariaHanlinHistoryView: View {
     @State private var error: String?
     @State private var pendingDelete: OtzariaHanlinConversationSummary?
     var body: some View {
-        List {
+        HanlinHostList {
             if let error { Text(error).foregroundStyle(.red) }
             if rows.isEmpty && error == nil {
                 ContentUnavailableView(String(localized: "No saved conversations"), systemImage: "bubble.left.and.bubble.right")
@@ -842,7 +847,7 @@ private struct OtzariaHanlinHistoryView: View {
                 } label: {
                     VStack(alignment: .leading) {
                         Text(row.title.isEmpty ? String(localized: "Untitled conversation") : row.title).lineLimit(2)
-                        Text(row.updatedAt, style: .date).font(.caption).foregroundStyle(.secondary)
+                        Text(row.updatedAt, style: .date).font(.caption).hanlinSecondaryForeground()
                     }
                 }
                 .accessibilityIdentifier("otzaria-hanlin-saved-" + row.id.uuidString)
