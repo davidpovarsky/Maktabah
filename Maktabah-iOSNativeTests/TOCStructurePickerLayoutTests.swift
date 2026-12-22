@@ -24,7 +24,10 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
     private func host(_ model: BookTOCViewModel, embedsNavigationStack: Bool) -> (UIWindow, UIViewController) {
         let view = iOSTOCView(tocViewModel: model, selectedId: nil, bookTitle: "Exodus",
                               embedsNavigationStack: embedsNavigationStack, onSelect: { (_: Int) in })
-        let root: AnyView = embedsNavigationStack ? AnyView(view) : AnyView(NavigationStack { view })
+        // iOSTOCView reads the app's navigation manager from the environment, as in the app.
+        let manager = iOSNavigationManager()
+        let root: AnyView = embedsNavigationStack ? AnyView(view.environment(manager))
+            : AnyView(NavigationStack { view }.environment(manager))
         let controller = UIHostingController(rootView: root)
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 700))
         window.rootViewController = controller
