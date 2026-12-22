@@ -192,24 +192,30 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
 
     private func sourceCatalogWorks(backend: ActionBackendID, invocation: ActionPortInvocation) async throws -> ActionAppCatalogSnapshot {
         try await require("catalog.resolveWork", backend: backend, invocation: invocation)
-        let nodes: [LibraryCatalogNode]
-        do {
-            if backend == .sefariaEmbedded {
-                guard let embeddedCatalog else { throw ActionPortError.notSupported }
-                nodes = try await embeddedCatalog(invocation)
-            } else { nodes = try await coordinator.catalog(for: ActionAppIdentityBridge.appBackend(backend)) }
-        }
-        catch {
+        // Projecting the whole catalogue took about 25 s per place lookup on a clean iPhone (app 5). The projection
+        // is kept for the active library and reused while its generation and catalogue load are unchanged.
+        let key = ActionCatalogProjectionCache.Key(backend: backend, generation: invocation.snapshot.generation,
+                                                    catalogRevision: ActionCatalogProjectionCache.shared.catalogRevision)
+        let result = try await ActionCatalogProjectionCache.shared.snapshot(for: key) { [self] in
+            let nodes: [LibraryCatalogNode]
+            do {
+                if backend == .sefariaEmbedded {
+                    guard let embeddedCatalog else { throw ActionPortError.notSupported }
+                    nodes = try await embeddedCatalog(invocation)
+                } else { nodes = try await coordinator.catalog(for: ActionAppIdentityBridge.appBackend(backend)) }
+            }
+            catch {
+                try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
+                throw safe(error)
+            }
             try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
-            throw safe(error)
+            guard !nodes.isEmpty else { throw ActionPortError.unavailable }
+            let task = Task.detached {
+                let works = try ActionLibraryProjection.works(nodes, invocation: invocation)
+                return ActionAppCatalogSnapshot(works: works, workKeys: Set(works.map { $0.locator.workKey }))
+            }
+            return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
         }
-        try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
-        guard !nodes.isEmpty else { throw ActionPortError.unavailable }
-        let task = Task.detached {
-            let works = try ActionLibraryProjection.works(nodes, invocation: invocation)
-            return ActionAppCatalogSnapshot(works: works, workKeys: Set(works.map { $0.locator.workKey }))
-        }
-        let result = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
         guard !result.works.isEmpty else { throw ActionPortError.unavailable }
         return result
@@ -1145,5 +1151,57 @@ enum EmbeddedHebrewReference {
             total += value
         }
         return total > 0 ? total : nil
+    }
+}
+
+/// The catalogue projection of the active library, shared by every lookup while the library, its generation and
+/// its catalogue load are unchanged. Holds one snapshot only, so a library switch frees the previous one; two
+/// lookups at the same time share one projection.
+final class ActionCatalogProjectionCache: @unchecked Sendable {
+    static let shared = ActionCatalogProjectionCache()
+
+    struct Key: Equatable, Sendable {
+        let backend: ActionBackendID
+        let generation: UInt64
+        let catalogRevision: Int
+    }
+
+    private let lock = NSLock()
+    private var entry: (key: Key, task: Task<ActionAppCatalogSnapshot, Error>)?
+    private var revision = 0
+    private var projectionsStarted = 0
+    private var observer: (any NSObjectProtocol)?
+
+    init(center: NotificationCenter = .default) {
+        observer = center.addObserver(forName: .libraryCatalogDidLoad, object: nil, queue: nil) { [weak self] _ in
+            self?.catalogDidLoad()
+        }
+    }
+
+    /// Changes with every catalogue load; part of the key.
+    var catalogRevision: Int { lock.withLock { revision } }
+    /// How many projections were started, for tests.
+    var projectionCount: Int { lock.withLock { projectionsStarted } }
+
+    func catalogDidLoad() {
+        lock.withLock { revision += 1; entry = nil }
+    }
+
+    func snapshot(for key: Key, make: @escaping @Sendable () async throws -> ActionAppCatalogSnapshot) async throws -> ActionAppCatalogSnapshot {
+        let (task, shared): (Task<ActionAppCatalogSnapshot, Error>, Bool) = lock.withLock {
+            if let entry, entry.key == key { return (entry.task, true) }
+            let task = Task { try await make() }
+            entry = (key, task)
+            projectionsStarted += 1
+            return (task, false)
+        }
+        do {
+            return try await task.value
+        } catch {
+            lock.withLock { if entry?.key == key, entry?.task == task { entry = nil } }
+            // A shared projection can fail for another lookup's reason (its cancellation): try once with our own.
+            guard shared, !Task.isCancelled else { throw error }
+            return try await make()
+        }
     }
 }
