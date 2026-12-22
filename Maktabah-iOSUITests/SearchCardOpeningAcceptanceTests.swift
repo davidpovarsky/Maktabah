@@ -60,6 +60,7 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         // No result here says nothing about the cards' layout: without network,
         // or with no hit on Sefaria, the test is skipped with the reason.
         guard toggles.firstMatch.waitForExistence(timeout: 180) else {
+            attach("no-results")
             let query = fixture ?? "ואהבת לרעך כמוך"
             throw XCTSkip("Skipped: no search result for \"\(query)\" on \(backend) within 180 s "
                 + "(no network, or no hit). Opening and folding were not checked.")
