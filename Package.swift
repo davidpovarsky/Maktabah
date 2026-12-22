@@ -142,7 +142,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         // Vendor/HanlinSDK and Vendor/NotebookEditorSDK (docs/FORK_DECISIONS.md).
         inspectorDependency = .package(
             url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-            revision: "9b09ea0eb8d5fea2845882d42ce12f8600121321"
+            revision: "ce2eb4e70790da003deee18754542ade192717e7"
         )
     }
 
