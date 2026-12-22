@@ -28,7 +28,9 @@ struct iOSLibraryView: View {
             // looked up as on iPad and shown above the filtered list.
             .safeAreaInset(edge: .top, spacing: 0) {
                 if horizontalSizeClass == .compact {
-                    LibraryPassageLookupRow(query: viewModel.searchQuery, manager: navigationManager)
+                    LibraryPassageLookupRow(query: viewModel.searchQuery, manager: navigationManager,
+                                            libraryLoading: viewModel.state == .loading,
+                                            listIsEmpty: viewModel.displayedCategories.isEmpty)
                 }
             }
             .modifier(MaktabahNativeLibraryComponentContainer(model: viewModel))
@@ -332,6 +334,12 @@ struct LibraryShelvesOptionsMenu: View {
 struct LibraryPassageLookupRow: View {
     let query: String
     let manager: iOSNavigationManager
+    /// Right after a first install the catalogue is still loading: the list is
+    /// empty and the lookup cannot answer yet, so the row says so and asks
+    /// again once it has loaded, without new typing.
+    var libraryLoading = false
+    /// The filtered book list has nothing for the typed text.
+    var listIsEmpty = false
     @Environment(\.locale) private var locale
     @State private var match: LibraryPassageMatch?
     @State private var state: Lookup = .idle
@@ -343,9 +351,69 @@ struct LibraryPassageLookupRow: View {
         !outcome.matches.isEmpty ? .found : outcome.couldNotCheck ? .couldNotCheck : .notFound
     }
 
+    /// What the search screen shows besides the book list. Never nothing while
+    /// text is typed: loading, looking, the place, or "not found".
+    enum Shown: Equatable { case nothing, libraryLoading, lookup, nothingFound }
+
+    static func shown(query: String, libraryLoading: Bool, listIsEmpty: Bool, lookup: Lookup) -> Shown {
+        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .nothing }
+        if libraryLoading { return .libraryLoading }
+        switch lookup {
+        case .idle, .notFound: return listIsEmpty ? .nothingFound : (lookup == .notFound ? .lookup : .nothing)
+        default: return .lookup
+        }
+    }
+
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
     var body: some View {
+        Group {
+            switch Self.shown(query: query, libraryLoading: libraryLoading, listIsEmpty: listIsEmpty, lookup: state) {
+            case .nothing, .lookup: lookupRow
+            case .libraryLoading:
+                row(title: text("The library is loading…", "הספרייה נטענת…"), detail: nil, symbol: "books.vertical")
+                    .accessibilityIdentifier("library-search-loading")
+            case .nothingFound:
+                VStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").font(.title2).foregroundStyle(.secondary)
+                    Text(text("Not found", "לא נמצא")).font(.headline)
+                    Text(text("No book or passage by that name", "אין ספר או מקום בשם הזה"))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 32)
+                .background(Color.appBackground)
+                .accessibilityIdentifier("library-search-not-found")
+            }
+        }
+        // Asked again when the catalogue has loaded, with the same text.
+        .task(id: LookupKey(query: query, libraryLoading: libraryLoading)) {
+            let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            match = nil
+            guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; return }
+            state = .looking
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            var outcome = await LibraryPassageMatch.find(typed)
+            for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
+                state = .retrying
+                try? await Task.sleep(for: .seconds(3))
+                guard !Task.isCancelled else { return }
+                outcome = await LibraryPassageMatch.find(typed)
+            }
+            guard !Task.isCancelled else { return }
+            match = outcome.matches.first
+            state = Self.ending(for: outcome)
+            if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
+                found.detail = detail
+                match = found
+            }
+        }
+    }
+
+    private struct LookupKey: Equatable { let query: String; let libraryLoading: Bool }
+
+    @ViewBuilder private var lookupRow: some View {
         Group {
             switch state {
             case .idle:
@@ -372,28 +440,6 @@ struct LibraryPassageLookupRow: View {
                     symbol: "exclamationmark.circle")
             }
         }
-        .task(id: query) {
-            let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-            match = nil
-            guard LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; return }
-            state = .looking
-            try? await Task.sleep(for: .milliseconds(300))
-            guard !Task.isCancelled else { return }
-            var outcome = await LibraryPassageMatch.find(typed)
-            for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
-                state = .retrying
-                try? await Task.sleep(for: .seconds(3))
-                guard !Task.isCancelled else { return }
-                outcome = await LibraryPassageMatch.find(typed)
-            }
-            guard !Task.isCancelled else { return }
-            match = outcome.matches.first
-            state = Self.ending(for: outcome)
-            if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
-                found.detail = detail
-                match = found
-            }
-        }
     }
 
     private func row(title: String, detail: String?, symbol: String) -> some View {
@@ -407,7 +453,9 @@ struct LibraryPassageLookupRow: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(.bar)
+        // The app's own paper, not the bar material: that drew a white strip
+        // over the beige list and changed the header colour with it.
+        .background(Color.appBackground)
         .contentShape(Rectangle())
     }
 }

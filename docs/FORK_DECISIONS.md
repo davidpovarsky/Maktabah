@@ -372,6 +372,18 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** this entry's commit.
 - **Test:** `ReaderLoadingStateTests` (the three states and the delay).
 
+### iPhone library search: loading, asking again, and "not found"
+- **What:** While the catalogue is still loading (first install), the search screen says "הספרייה נטענת…" and
+  does not look up places; when it has loaded, the same text is looked up again without new typing. When neither
+  a book nor a place matches, "לא נמצא" is shown as the list's empty state, also for text without a space. The
+  lookup row uses the app's background, not the bar material.
+- **Why:** Coordinator, 2026-12-22: on a clean install the screen stayed empty or said "could not check" and never
+  recovered; nonsense text showed an empty screen; the row drew a white strip over the beige list.
+- **If undone:** A first search after install looks broken until the user types again.
+- **Where:** `iOSLibraryView.swift`: `LibraryPassageLookupRow` (`libraryLoading`, `listIsEmpty`, `shown`).
+- **Commit:** this entry's commit.
+- **Test:** `LibraryPassageLookupRowTests`.
+
 ### A shelf book opens in the same update as the tap
 - **What:** `iOSNavigationManager.openBook` presents a book that has a backend locator at once; other books keep
   the asynchronous path.
