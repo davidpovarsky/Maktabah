@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B90CAC855EE74C5D96C79727 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		95AC139B33AD4C11A14A5557 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
@@ -13240,6 +13241,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B90CAC855EE74C5D96C79727 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				9790A05A32195A5C57418509 /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				AB067F7AC98AFE498FC46716 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				584FC2933FE55D5DE9A3F30E /* ReaderDestinationResolver.swift in Sources */,
