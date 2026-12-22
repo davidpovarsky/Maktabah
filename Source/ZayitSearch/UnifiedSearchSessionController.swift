@@ -28,7 +28,16 @@ final class UnifiedSearchSessionController {
         nativeSearchContinuation.originalResultsDidPublish()
         #endif
     } }
-    var isSearching: Bool = false
+    var isSearching: Bool = false {
+        // A finished, failed or stopped search shows its own outcome.
+        didSet { if !isSearching { releaseHeldResults() } }
+    }
+    /// The results shown before this search, kept on screen for its first
+    /// 300 ms so that a quick answer replaces them without a flash (owner-
+    /// approved demo, 2026-12-22). Released when the placeholders appear or
+    /// the search ends.
+    private(set) var heldResults: [SearchResultItem]?
+    private(set) var heldResultsSummary: String?
     var errorMessage: String? = nil
     var hasMore: Bool = false
     var isLoadingMore: Bool = false
@@ -319,6 +328,15 @@ final class UnifiedSearchSessionController {
         }
     }
 
+    /// The header line after 5 s of searching: the same text, still searching.
+    var stillSearchingText: String {
+        let text = StudyWorkspaceText.appLanguage
+        let name = isSefaria ? text(BackendCoordinator.shared.activeBackendID.maayanotName)
+            : scope == .zayit ? text(.zayit) : text(.otzaria)
+        return isSefaria ? text("Still searching \(name)…", "עדיין מחפש ב־\(name)…")
+            : text("Still searching \(name)…", "עדיין מחפש ב\(name)…")
+    }
+
     var statusText: String {
         let text = StudyWorkspaceText.appLanguage
         if isSefaria {
@@ -375,6 +393,10 @@ final class UnifiedSearchSessionController {
             return
         }
         submissionRevision += 1
+        // Before the engines clear `results`, and before the book filter resets.
+        let shown = filteredResults
+        heldResults = shown.isEmpty || isSearching ? nil : shown
+        heldResultsSummary = heldResults == nil ? nil : loadedResultsSummary
         acceptsEngineUpdates = true
         resultKitabFilter = ""
         allowsAutomaticPaging = true
@@ -825,7 +847,14 @@ final class UnifiedSearchSessionController {
         submittedConfiguration = requestConfiguration
     }
 
+    func releaseHeldResults() {
+        guard heldResults != nil || heldResultsSummary != nil else { return }
+        heldResults = nil
+        heldResultsSummary = nil
+    }
+
     func clearResults() {
+        releaseHeldResults()
         stopEngineWork()
         removedResultIDs.removeAll()
         results = []

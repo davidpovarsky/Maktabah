@@ -1,10 +1,69 @@
 import SwiftUI
 
+/// The timing of a running search, as in the owner-approved demo
+/// (search-animation.html, 2026-12-22; docs/FORK_DECISIONS.md, "Search
+/// animation"): the magnifier circles at once; old results stay for 300 ms;
+/// then placeholders and "searching…"; after 5 s "still searching…"; results
+/// fade in over the placeholders. Pure values, so the decisions are tested
+/// (SearchLoadingTimingTests).
 enum SearchPlaceholderTiming {
-    /// A faster load shows no placeholder at all.
+    /// A faster load shows no placeholder at all, and the old results stay.
     static let delay = Duration.milliseconds(300)
     /// One that did appear stays long enough not to flash.
     static let minimum = Duration.milliseconds(400)
+    /// From here the header says the search is still running.
+    static let stillSearching = Duration.seconds(5)
+    /// The results fade in over the placeholders, all cards together.
+    static let resultsFade = 0.25
+    /// One round of the magnifier, and its glide back to rest.
+    static let lensRound = 1.2
+    static let lensReturn = 0.22
+
+    enum Stage: Equatable {
+        /// Nothing changes yet; old results stay.
+        case quiet
+        /// Placeholders and "searching…".
+        case placeholders
+        /// Placeholders and "still searching…".
+        case stillSearching
+    }
+
+    static func stage(after elapsed: Duration) -> Stage {
+        elapsed < delay ? .quiet : elapsed < stillSearching ? .placeholders : .stillSearching
+    }
+
+    /// How an answer replaces what is shown.
+    enum Reveal: Equatable {
+        /// At once: no placeholder was shown, or Reduce Motion is on.
+        case replace(after: Duration)
+        /// One fade over the placeholders, which stay solid underneath.
+        case fade(after: Duration, seconds: Double)
+    }
+
+    /// `placeholdersShownFor` is nil when no placeholder appeared. A shown
+    /// placeholder still waits out its minimum, with or without motion.
+    static func reveal(placeholdersShownFor shown: Duration?, reduceMotion: Bool) -> Reveal {
+        guard let shown else { return .replace(after: .zero) }
+        let wait = max(.zero, minimum - shown)
+        return reduceMotion ? .replace(after: wait) : .fade(after: wait, seconds: resultsFade)
+    }
+
+    /// The magnifier moves only while a search runs, and never under Reduce Motion.
+    static func lensMoves(isSearching: Bool, reduceMotion: Bool) -> Bool {
+        isSearching && !reduceMotion
+    }
+
+    /// Where the magnifier is, `seconds` into a search: a small circle it
+    /// travels without turning, like a lens over a page, starting from and
+    /// coming back to its place; 3 pt each way sideways, 4 pt up.
+    static func lensOffset(at seconds: Double) -> (x: Double, y: Double) {
+        let angle = seconds / lensRound * 2 * Double.pi
+        return (-3 * sin(angle), -2 * (1 - cos(angle)))
+    }
+
+    /// A run belongs to one submission: a late answer of an older one changes
+    /// nothing in the newer run.
+    static func isCurrent(run: Int, latest: Int) -> Bool { run == latest }
 }
 
 /// One light band that sweeps over the bars of a card in reading direction.
