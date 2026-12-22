@@ -1117,7 +1117,8 @@ struct iOSReaderWorkspaceView: View {
                 in: resolvedRange,
                 mode: .highlight,
                 sourceText: viewModel.contentText,
-                color: UIColor(named: "HighlightText") ?? .systemYellow
+                // The first colour of the editor's palette, so a new note starts on one of its circles.
+                color: UserDefaults.defaultHighlightColors.first ?? .systemYellow
             )
             if let locator = targetLocator {
                 draft.backendLocator = locator
