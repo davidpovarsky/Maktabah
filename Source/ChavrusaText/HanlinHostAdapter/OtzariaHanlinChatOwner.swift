@@ -687,6 +687,8 @@ final class OtzariaHanlinChatOwner {
     /// invalidation or sheet dismissal. No connection/key follows the reopen.
     func endCurrentWorkReadAccess(sessionID: UUID) {
         guard let presentation, presentation.id == sessionID, presentation.currentWorkReadScope != nil else { return }
+        // Remembered, or the default would turn access on again at the next connection.
+        OtzariaHanlinBookAccess.turnOff()
         do {
             try validate(sessionID)
             guard pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil,

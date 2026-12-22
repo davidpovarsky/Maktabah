@@ -22,6 +22,21 @@ private func originalCurrentBookConsentSwitch(in row: XCUIElement,
     return control
 }
 
+/// Book access is on by default and the user's choice is remembered between
+/// launches, so a case that starts from "off" must set it.
+@MainActor
+private func originalTurnOffCurrentBookAccess(_ row: XCUIElement, in app: XCUIApplication) throws {
+    guard row.value as? String != "0" else { return }
+    let form = app.descendants(matching: .any)["otzaria-hanlin-connection-form"].firstMatch
+    let control = try originalCurrentBookConsentSwitch(in: row)
+    for _ in 0..<4 where !control.isHittable { form.swipeUp() }
+    control.tap()
+    XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+        predicate: NSPredicate(format: "value == %@", "0"), object: row)], timeout: 10), .completed)
+    let model = app.textFields["otzaria-hanlin-model"]
+    for _ in 0..<4 where !model.isHittable { form.swipeDown() }
+}
+
 /// Actual app bootstrap, native scene presentation and durable history UI.
 /// The explicit unused credential configures the original SDK without sending
 /// a model request. Provider and source-opening acceptance are separate gates.
@@ -200,10 +215,11 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
                       "The real reader entry must expose the explicit original model configuration")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(
             format: "label == %@",
-            "This conversation uses your messages and permitted catalog metadata. Book search is off unless you allow the displayed book. Selections are not shared."
-        )).element.exists, "Opening the reader chat must not imply permission to read the current book")
-        XCTAssertEqual(app.switches["otzaria-hanlin-allow-current-book"].value as? String, "0",
-                       "The actual source-bound read offer must default to OFF")
+            "This conversation uses your messages and permitted catalog metadata. Book selections are not shared."
+        )).element.exists, "Opening the reader chat must say what it shares")
+        // Its value is the remembered choice; OtzariaHanlinBookAccessTests checks the default.
+        XCTAssertTrue(app.switches["otzaria-hanlin-allow-current-book"].exists,
+                      "The user must be able to turn off reading the open book")
         capture("hanlin-reader-original-chat-presented")
 
         XCTAssertTrue(close.isHittable)
@@ -241,7 +257,7 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         tapNative(app.buttons["otzaria-hanlin-reader-launch"])
         let consent = app.switches["otzaria-hanlin-allow-current-book"]
         XCTAssertTrue(consent.waitForExistence(timeout: 30))
-        XCTAssertEqual(consent.value as? String, "0")
+        try originalTurnOffCurrentBookAccess(consent, in: app)
         XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, expectedTitle)
         let form = app.descendants(matching: .any)["otzaria-hanlin-connection-form"].firstMatch
         XCTAssertTrue(form.waitForExistence(timeout: 20))
@@ -298,7 +314,7 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         tapNative(app.buttons["otzaria-hanlin-reader-launch"])
         let consent = app.switches["otzaria-hanlin-allow-current-book"]
         XCTAssertTrue(consent.waitForExistence(timeout: 30))
-        XCTAssertEqual(consent.value as? String, "0")
+        try originalTurnOffCurrentBookAccess(consent, in: app)
         XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, expectedTitle)
         let endpoint = "https://generativelanguage.googleapis.com/v1beta/openai/"
         let service = app.textFields["otzaria-hanlin-service-address"]
@@ -450,7 +466,7 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         try openChatFromOriginalReader()
         let consent = app.switches["otzaria-hanlin-allow-current-book"]
         XCTAssertTrue(consent.waitForExistence(timeout: 20))
-        XCTAssertEqual(consent.value as? String, "0")
+        try originalTurnOffCurrentBookAccess(consent, in: app)
         XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, expectedTitle)
         fillConnection()
         tap(app.buttons["otzaria-hanlin-connect"])
@@ -470,7 +486,7 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         requireDraft(editor, draft)
         tap(app.buttons["otzaria-hanlin-reconnect"])
         XCTAssertTrue(consent.waitForExistence(timeout: 20))
-        XCTAssertEqual(consent.value as? String, "0", "History must not restore read consent")
+        XCTAssertEqual(consent.value as? String, "0", "A remembered off must survive reopening the conversation")
         let form = app.descendants(matching: .any)["otzaria-hanlin-connection-form"].firstMatch
         XCTAssertTrue(form.waitForExistence(timeout: 20))
         let nativeConsent = try originalCurrentBookConsentSwitch(in: consent)
@@ -636,7 +652,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         press(app.buttons["otzaria-hanlin-reader-launch"])
         let consent = app.switches["otzaria-hanlin-allow-current-book"]
         XCTAssertTrue(consent.waitForExistence(timeout: 30))
-        XCTAssertEqual(consent.value as? String, "0")
+        try originalTurnOffCurrentBookAccess(consent, in: app)
         XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, title)
         XCTAssertEqual(app.textFields["otzaria-hanlin-service-address"].value as? String,
                        "https://generativelanguage.googleapis.com/v1beta/openai/")
@@ -932,7 +948,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         press(app.buttons["otzaria-hanlin-reader-launch"])
         let consent = app.switches["otzaria-hanlin-allow-current-book"]
         XCTAssertTrue(consent.waitForExistence(timeout: 30))
-        XCTAssertEqual(consent.value as? String, "0")
+        try originalTurnOffCurrentBookAccess(consent, in: app)
         XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, title)
         XCTAssertEqual(app.textFields["otzaria-hanlin-service-address"].value as? String,
             "https://generativelanguage.googleapis.com/v1beta/openai/")

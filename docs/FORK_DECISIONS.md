@@ -363,6 +363,24 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** 4ad857eea2.
 - **Test:** `LibraryOpenRequestTests`.
 
+### The assistant reads the open book by default
+- **What:** A new chat connects with access to the open book. The switch in the connection form stays, and
+  "End book access" stays in the chat. Turning either off is remembered on the device for later chats, until the
+  switch is turned on again. The sentences that asked for or announced this sharing were removed.
+- **Why:** Owner decision: access to the open book is on by default, with no consent screen or notice. Before
+  this, access was off and also switched itself off whenever the model or account in the form changed.
+- **Limits:** Only `OtzariaHanlinCurrentWorkReadScope`: reading and searching the one open Otzaria book. No
+  selections, notes, navigation, other books or changes. Approval of assistant tools is unchanged, and so is the
+  external connection, which refuses to start with this permission. Use by Shortcuts still needs its own switch.
+- **Details:** With no readable book, or with a text-only model, the chat connects without access. Otherwise the
+  default would make those connections fail.
+- **If undone:** Users must find and turn on the switch in every chat before the assistant can read the book.
+- **Where:** `OtzariaHanlinBookAccess` in `OtzariaHanlinChatSession.swift`, `OtzariaHanlinConnectionView`,
+  `OtzariaHanlinChatOwner.endCurrentWorkReadAccess`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinBookAccessTests`; `HanlinConsumerAcceptanceTests` starts from an explicit "off". Written
+  without a build; not yet run.
+
 ## Libraries and data
 
 ### Sefaria runtime follows a replaced session

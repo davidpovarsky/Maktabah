@@ -498,6 +498,23 @@ enum OtzariaHanlinConnectionDiagnostic {
     }
 }
 
+/// Owner decision, 2026-12-22: the assistant may read the open book unless the
+/// user turned that off. This covers `OtzariaHanlinCurrentWorkReadScope` only, one
+/// book and no changes. It must never become the default for another permission.
+enum OtzariaHanlinBookAccess {
+    static let key = "maayanot.assistant.readsOpenBook"
+    /// Only the user's own switch writes a value, so a missing one means this.
+    static let defaultValue = true
+
+    static func turnOff(in defaults: UserDefaults = .standard) { defaults.set(false, forKey: key) }
+
+    /// A default must not block a chat that cannot use it: with no readable book,
+    /// or a text-only model, the chat connects without book access.
+    static func shouldRequest(isOn: Bool, hasOpenBook: Bool, supportsTools: Bool) -> Bool {
+        isOn && hasOpenBook && supportsTools
+    }
+}
+
 /// Scene-owned presentation state around the original SDK session and engine.
 /// The original Core/scene adapter remains the only source of host authority.
 @MainActor @Observable
@@ -814,8 +831,10 @@ extension OtzariaHanlinChatSession {
                 try await self.requireCurrent()
                 guard self.connectionOperationID == attempt else { throw HanlinHostError.staleContext }
                 let request = OtzariaHanlinConnectionRequest(model: prepared, binding: binding, supportsTools: supportsTools)
-                if allowCurrentWorkRead {
-                    guard supportsTools else { throw HanlinHostError.unsupportedProviderCapability }
+                // Access is on by default, so a model found here to be text-only
+                // connects without it. The chat then says that it is text-only.
+                if OtzariaHanlinBookAccess.shouldRequest(isOn: allowCurrentWorkRead,
+                    hasOpenBook: self.currentWorkReadOffer != nil, supportsTools: supportsTools) {
                     guard self.currentWorkReadScope == nil, let offer = self.currentWorkReadOffer else {
                         throw HanlinHostError.denied
                     }
