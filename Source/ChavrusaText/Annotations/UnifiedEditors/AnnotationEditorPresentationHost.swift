@@ -395,8 +395,30 @@ private struct AnnotationRetainedEditorContent: View {
     }
 }
 
+/// The window-wide column exists only where an editor can open in it. Attached
+/// without one, UIKit sometimes showed the column empty beside every screen, and
+/// kept it open, after a visit to the notes list.
+private struct AnnotationEditorSidebarColumn<Column: View>: ViewModifier {
+    let enabled: Bool
+    @Binding var isPresented: Bool
+    @ViewBuilder let column: () -> Column
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if enabled {
+            content.inspector(isPresented: $isPresented, content: column)
+        } else {
+            content
+        }
+    }
+}
+
 @MainActor
 private struct AnnotationEditorPresentationHost: ViewModifier {
+    /// Fixed for the life of the app: editors register when the registry starts.
+    static let hasSidebarEditor = AnnotationEditorKind.allCases.contains {
+        AnnotationEditorViewRegistry.shared.factory(for: $0)?.presentationModes.contains(.sidebar) == true
+    }
+
     @Environment(\.openWindow) private var openWindow
     @State private var presenter = AnnotationEditorScenePresenter()
     @State private var resumeFailed = false
@@ -404,14 +426,15 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
     func body(content: Content) -> some View {
         content
             .environment(\.annotationEditorScenePresenter, presenter)
-            .inspector(isPresented: $presenter.isSidebarPresented) {
+            .modifier(AnnotationEditorSidebarColumn(enabled: Self.hasSidebarEditor,
+                                                    isPresented: $presenter.isSidebarPresented) {
                 if let presentation = presenter.presentation, presentation.mode == .sidebar {
                     AnnotationRetainedEditorContent(presentation: presentation, closeContainer: {},
                         hideContainer: { presenter.isSidebarPresented = false })
                         .inspectorColumnWidth(min: 320, ideal: 460, max: 720)
                         .accessibilityIdentifier("annotation-editor-sidebar")
                 }
-            }
+            })
             .fullScreenCover(isPresented: $presenter.isFullScreenPresented) {
                 if let presentation = presenter.presentation, presentation.mode == .fullScreen {
                     AnnotationRetainedEditorContent(presentation: presentation)
