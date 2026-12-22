@@ -218,7 +218,9 @@ final class OtzariaHanlinChatOwner {
     init(manager: iOSNavigationManager, session: MaktabahNativeSceneSession,
          composition: MaktabahNativeRoutingComposition) {
         self.manager = manager; nativeSession = session; self.composition = composition
-        bridgeScene = HanlinBridgeHostScene(appDisplayName: String(localized: "Otzaria"),
+        // Shown on the connection page: the app's own name, from its one central source.
+        // A real deployment keeps the name it was registered with (rebuildBridgeScene).
+        bridgeScene = HanlinBridgeHostScene(appDisplayName: MaayanotName.appName.text,
                                            deviceDisplayName: UIDevice.current.name)
     }
 
@@ -284,7 +286,7 @@ final class OtzariaHanlinChatOwner {
             }
         } else { factory = nil }
         bridgeScene = HanlinBridgeHostScene(
-            appDisplayName: deployment?.device.appName ?? String(localized: "Otzaria"),
+            appDisplayName: deployment?.device.appName ?? MaayanotName.appName.text,
             deviceDisplayName: deployment?.device.deviceName ?? UIDevice.current.name,
             scope: deployment?.scope ?? .init(), makeInstallation: factory)
     }
