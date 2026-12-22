@@ -16,7 +16,9 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
 
     @MainActor
     private func element(_ id: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(identifier: id).firstMatch
+        // A predicate, not matching(identifier:): result identifiers carry the
+        // whole locator and pass XCUITest's 128-character limit for strings.
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", id)).firstMatch
     }
 
     @MainActor
