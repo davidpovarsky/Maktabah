@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
+		F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
+		95AC139B33AD4C11A14A5557 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */; };
 		DA1A20261221000000000005 /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A20261221000000000004 /* iTorahDiagnosticsKit */; };
 		F5B7AD9BDB9271AFAEECC004 /* Names.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */; };
@@ -12844,6 +12847,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				C9051EA339322415785D12C7 /* AnnotationCloudImportIdentity.swift in Sources */,
 				291D6512E074D8E7A41C3B6F /* AnnotationExchangeIdentity.swift in Sources */,
 				E602FEC1146810DC21FE74CA /* AnnotationExchangeLedger.swift in Sources */,
@@ -13041,6 +13045,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				95AC139B33AD4C11A14A5557 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				F53368152320F8A6FBCF955F /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
 				D82D84C0C21BD664F244A657 /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				E3CE9916330E15121224B490 /* TalmudHebrewAddressFormatter.swift in Sources */,
@@ -13414,6 +13419,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				2DCAADA0CAB422FD40BB38BD /* AnnotationCloudImportIdentity.swift in Sources */,
 				D018CC50E3B7DFDC9E7A2388 /* AnnotationExchangeIdentity.swift in Sources */,
 				AC4BFEDA9EA05D9BE837F2FF /* AnnotationExchangeLedger.swift in Sources */,
