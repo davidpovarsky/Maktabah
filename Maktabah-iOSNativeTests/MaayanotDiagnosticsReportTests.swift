@@ -1,3 +1,4 @@
+import Core
 import UIKit
 import XCTest
 @testable import Maktabah
