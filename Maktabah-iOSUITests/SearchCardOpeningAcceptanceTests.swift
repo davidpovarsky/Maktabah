@@ -8,6 +8,8 @@ import XCTest
 ///
 /// The query is CARDS_TEST_QUERY or GLOBAL_SEARCH_TEST_QUERY from the runner
 /// (TEST_RUNNER_ prefix with xcodebuild), else "ואהבת לרעך כמוך" on Sefaria.
+/// Without results (no network, or no hit) it is skipped with that reason, not
+/// passed and not failed.
 final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
     private enum Missing: Error { case element(String) }
     private var environment: [String: String] { ProcessInfo.processInfo.environment }
@@ -53,9 +55,12 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
         field.tap()
         field.typeText((fixture ?? "ואהבת לרעך כמוך") + "\n")
         let toggles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "search-result-preview-toggle-"))
+        // No result here says nothing about the cards' layout: without network,
+        // or with no hit on Sefaria, the test is skipped with the reason.
         guard toggles.firstMatch.waitForExistence(timeout: 180) else {
-            XCTFail("The query produced no result")
-            throw Missing.element("result")
+            let query = fixture ?? "ואהבת לרעך כמוך"
+            throw XCTSkip("Skipped: no search result for \"\(query)\" on \(backend) within 180 s "
+                + "(no network, or no hit). Opening and folding were not checked.")
         }
         sleep(3)
         return (0..<min(3, toggles.count)).map {
@@ -66,6 +71,7 @@ final class SearchCardOpeningAcceptanceTests: FaithfulReaderUIBase {
     @MainActor
     func testOpeningAndFoldingKeepsThePlaceLineFoundLineAndScrollPosition() throws {
         let ids = try search()
+        guard !ids.isEmpty else { throw XCTSkip("Skipped: the results had no place to open.") }
         attach("0-results")
         let firstPlace = element("search-result-row-" + ids[0])
         for (index, id) in ids.enumerated() {
