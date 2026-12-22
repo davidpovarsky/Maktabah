@@ -329,14 +329,19 @@ struct LibraryShelvesOptionsMenu: View {
 
 /// The exact place for the typed text, with the same three endings as on iPad:
 /// the place, "not found", or "could not check".
-private struct LibraryPassageLookupRow: View {
+struct LibraryPassageLookupRow: View {
     let query: String
     let manager: iOSNavigationManager
     @Environment(\.locale) private var locale
     @State private var match: LibraryPassageMatch?
     @State private var state: Lookup = .idle
 
-    private enum Lookup: Equatable { case idle, looking, found, notFound, couldNotCheck, retrying }
+    enum Lookup: Equatable { case idle, looking, found, notFound, couldNotCheck, retrying }
+
+    /// The ending a finished lookup shows: the place, "not found", or "could not check".
+    static func ending(for outcome: LibraryPassageMatch.Outcome) -> Lookup {
+        !outcome.matches.isEmpty ? .found : outcome.couldNotCheck ? .couldNotCheck : .notFound
+    }
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
@@ -344,7 +349,10 @@ private struct LibraryPassageLookupRow: View {
         Group {
             switch state {
             case .idle:
-                EmptyView()
+                // Not EmptyView: a Group holding only EmptyView has no view for
+                // `.task` to attach to, so the lookup never started and the
+                // iPhone search stayed blank.
+                Color.clear.frame(height: 0)
             case .found:
                 if let match {
                     Button { match.open(using: manager) } label: {
@@ -380,7 +388,7 @@ private struct LibraryPassageLookupRow: View {
             }
             guard !Task.isCancelled else { return }
             match = outcome.matches.first
-            state = match != nil ? .found : outcome.couldNotCheck ? .couldNotCheck : .notFound
+            state = Self.ending(for: outcome)
             if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
                 found.detail = detail
                 match = found
