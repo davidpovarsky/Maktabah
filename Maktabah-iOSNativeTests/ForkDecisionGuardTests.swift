@@ -25,12 +25,15 @@ final class AnnotationEditorSidebarColumnGuardTests: XCTestCase {
 @MainActor
 final class SefariaSessionEpochGuardTests: XCTestCase {
     func testWaitingOnAReplacedSessionEndsAtOnce() async throws {
+        // Read-only against the live runtime the test host always has: waiting on an
+        // epoch older than the current one is exactly a replaced session. Only a
+        // bridge that never had a session is given one first.
         let bridge = SefariaJSRPCBridge.shared
-        if await bridge.hasTransport {
-            throw XCTSkip("A live Sefaria runtime is attached; a test must not replace its session.")
-        }
         var current = await bridge.sessionEpoch
-        if current == 0 { current = await bridge.bumpSessionEpoch() }
+        if current == 0 {
+            if await bridge.hasTransport { throw XCTSkip("A transport is attached at epoch 0.") }
+            current = await bridge.bumpSessionEpoch()
+        }
         let start = Date()
         do {
             try await bridge.waitForReady(timeoutSeconds: 5, expectedGeneration: current - 1)
@@ -43,9 +46,12 @@ final class SefariaSessionEpochGuardTests: XCTestCase {
     }
 
     func testARuntimeThatNeverBecomesReadyStillTimesOut() async throws {
+        // Needs a runtime that is not ready. The test host always has a live one, and
+        // the bridge is a single shared instance, so in the test host this skips; it
+        // runs only where no Sefaria runtime is attached (see docs/FORK_DECISIONS.md).
         let bridge = SefariaJSRPCBridge.shared
         if await bridge.hasTransport {
-            throw XCTSkip("A live Sefaria runtime is attached.")
+            throw XCTSkip("Skipped: a live Sefaria runtime is attached, and the bridge is shared; nothing here can be not ready.")
         }
         let current = await bridge.sessionEpoch
         do {
@@ -264,10 +270,31 @@ final class TranslationDirectionGuardTests: XCTestCase {
 
 @MainActor
 final class ListRowOrderGuardTests: XCTestCase {
+    private var window: UIWindow?
+
+    override func tearDown() {
+        window?.isHidden = true
+        window = nil
+        super.tearDown()
+    }
+
+    /// Lays the row out in a real window of the test host. Off-window, the row's
+    /// stack did not see the forced direction (the first run measured Hebrew
+    /// left to right), so the test measured nothing real.
     private func frames(direction: UITraitEnvironmentLayoutDirection) throws -> (chevron: CGRect, name: CGRect, width: CGFloat) {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
+                                  "the test host has no window scene")
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 360, height: 200)
+        window.traitOverrides.layoutDirection = direction
+        let host = UIViewController()
+        host.view.semanticContentAttribute = direction == .rightToLeft ? .forceRightToLeft : .forceLeftToRight
+        window.rootViewController = host
+        window.isHidden = false
+        self.window = window
         let container = UIView(frame: CGRect(x: 0, y: 0, width: 360, height: 60))
         container.semanticContentAttribute = direction == .rightToLeft ? .forceRightToLeft : .forceLeftToRight
-        container.traitOverrides.layoutDirection = direction
+        host.view.addSubview(container)
         var configuration = ListContentConfiguration(root: true)
         configuration.text = "בראשית"
         configuration.leadingAccessory = .icon("book")
@@ -279,7 +306,10 @@ final class ListRowOrderGuardTests: XCTestCase {
             row.trailingAnchor.constraint(equalTo: container.trailingAnchor),
             row.topAnchor.constraint(equalTo: container.topAnchor),
         ])
+        window.layoutIfNeeded()
         container.layoutIfNeeded()
+        XCTAssertEqual(row.effectiveUserInterfaceLayoutDirection, direction == .rightToLeft ? .rightToLeft : .leftToRight,
+                       "the row must actually be laid out in the direction under test")
 
         func label(in view: UIView) -> UILabel? {
             if let label = view as? UILabel, label.text == "בראשית" { return label }
