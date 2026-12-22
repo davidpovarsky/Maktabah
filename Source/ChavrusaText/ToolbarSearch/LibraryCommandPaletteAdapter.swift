@@ -369,25 +369,44 @@ struct LibraryPassageMatch: Sendable {
     static func places(for text: String, backend: BackendID) async -> (locators: [TextLocator], failed: Bool) {
         let resolver = resolverLookup, name = nameLookup
         guard backend == .sefariaEmbedded else {
-            return await firstPlaces([{ await resolver(text, backend) }, { await name(text, backend) }], limit: lookupLimit)
+            return await firstPlaces([{ await resolver(text, backend) }, { await name(text, backend) }],
+                                     labels: ["resolver", "name service"], limit: lookupLimit)
         }
         let local = Task { await resolver(text, backend) }
         defer { local.cancel() }
         if let early = await withTimeLimit(localGrace, { await local.value }) {
-            if !early.locators.isEmpty { return early }
+            if !early.locators.isEmpty {
+                Logger.app.notice("Passage lookup: device library found \(early.locators.count) places within the grace")
+                return early
+            }
             guard let online = await withTimeLimit(lookupLimit - localGrace, { await name(text, backend) }) else {
                 return ([], true)
             }
+            if !online.locators.isEmpty { Logger.app.notice("Passage lookup: name service found \(online.locators.count) places after the device library found none") }
             return online.locators.isEmpty ? ([], early.failed || online.failed) : online
         }
-        return await firstPlaces([{ await local.value }, { await name(text, backend) }], limit: lookupLimit - localGrace)
+        return await firstPlaces([{ await local.value }, { await name(text, backend) }],
+                                 labels: ["device library", "name service"], limit: lookupLimit - localGrace)
     }
 
     /// Runs the lookups side by side. The first one that finds places answers at once; if none does, the answer
     /// comes when all have ended or the limit has passed, and "failed" says whether any could not check.
     static func firstPlaces(_ lookups: [@Sendable () async -> (locators: [TextLocator], failed: Bool)],
+                            labels: [String] = [],
                             limit: Duration) async -> (locators: [TextLocator], failed: Bool) {
-        let tasks = lookups.map { lookup in Task { await lookup() } }
+        let started = ContinuousClock.now
+        let tasks = lookups.enumerated().map { index, lookup in
+            Task {
+                let value = await lookup()
+                // Which source answered, after how long, with how many places; never the text or a reference.
+                if !value.locators.isEmpty, index < labels.count {
+                    let ms = (ContinuousClock.now - started).components.seconds * 1000
+                        + (ContinuousClock.now - started).components.attoseconds / 1_000_000_000_000_000
+                    Logger.app.notice("Passage lookup: \(labels[index], privacy: .public) found \(value.locators.count) places after \(ms) ms")
+                }
+                return value
+            }
+        }
         defer { tasks.forEach { $0.cancel() } }
         let gate = TimeLimitGate<(locators: [TextLocator], failed: Bool)>()
         let tally = PlaceTally(count: tasks.count)
