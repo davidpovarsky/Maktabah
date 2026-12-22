@@ -334,7 +334,10 @@ first compiled and run in the second integration build. Until then they are unpr
   found line and the card below then move together over the whole spring (about 16 steps instead of 1), and a
   line that arrives during the opening retargets smoothly. Inserting rows instead also moves smoothly but shows
   a gap while the new cell fades in; a ScrollView with a LazyVStack would lose the List's swipe actions. The
-  per-place state is written only when a value changes.
+  per-place state is written only when a value changes. Folded, the growing rows are laid out for the open
+  state (hidden from VoiceOver and taps), so their height is known before the first opening; text that loads
+  while a place is open grows its row with the same spring; folding during an opening reverses from the
+  current height.
 - **Where:** `SearchResultPlacePart`, `SearchResultPlaceRow` and `SearchResultCardContent` in
   `SearchResultCard.swift`; `placeRows` in `SearchResultsListView.swift`; `defaultMinListRowHeight` 0 in
   `searchCardList`.

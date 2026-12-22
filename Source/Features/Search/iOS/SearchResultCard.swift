@@ -171,14 +171,22 @@ struct SearchResultPlaceRow: View, Equatable {
             readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded,
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
             charactersShown: place.charactersShown)
+        // The growing rows are laid out for the open state even while folded,
+        // so their full height is measured before they open: the first frame
+        // of an opening already grows toward the right height.
+        let open = isExpanded ? content : SearchResultCardContent(
+            segments: state.segmentsKey == previewKey ? state.segments : [],
+            readerMode: readerMode, item: item, snippet: snippet, isExpanded: true,
+            charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
+            charactersShown: place.charactersShown)
 
         switch part {
         case .head:
             headRow(chapter: item.chapterTitle ?? hit?.chapterTitle, content: content)
         case .above:
-            growing(isExpanded && !content.before.isEmpty) {
+            growing(isExpanded && !open.before.isEmpty) {
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(content.before) { contextLine($0) }
+                    ForEach(open.before) { contextLine($0) }
                 }
                 .padding(.top, 2)
                 .padding(.bottom, 8)
@@ -189,7 +197,7 @@ struct SearchResultPlaceRow: View, Equatable {
                 .task(id: isExpanded ? previewKey : nil) { await loadPreview() }
         case .below:
             growing(isExpanded) {
-                expandedPart(content)
+                expandedPart(open)
                     .padding(.bottom, 13)
             }
             .overlay(alignment: .top) {
@@ -216,7 +224,10 @@ struct SearchResultPlaceRow: View, Equatable {
                 .opacity(shown ? 1 : 0)
                 .animation(fade(shown), value: shown)
         }
+        // Folded, its content is there but hidden: not read by VoiceOver and
+        // not tappable through the rows around it.
         .accessibilityHidden(!shown)
+        .allowsHitTesting(shown)
     }
 
     /// New lines fade in after their row starts to grow and leave at once.
@@ -557,12 +568,12 @@ struct SearchResultPlaceRow: View, Equatable {
         // Superseded providers may throw an ordinary error after cancellation.
         // Only the current request may publish.
         guard !Task.isCancelled, key == previewKey else {
-            state.showsPlaceholder = false
+            if state.showsPlaceholder { state.showsPlaceholder = false }
             return
         }
         if let shown = state.placeholderShownAt { try? await Task.sleep(until: shown + SearchPlaceholderTiming.minimum) }
         guard !Task.isCancelled, key == previewKey else {
-            state.showsPlaceholder = false
+            if state.showsPlaceholder { state.showsPlaceholder = false }
             return
         }
         // The loaded lines take their place at once: the found line may change
@@ -599,13 +610,20 @@ private struct SearchCardTextFrame: ViewModifier {
 struct SearchCardGrowingRow<Content: View>: View {
     let shown: Bool
     @ViewBuilder let content: Content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The content's own height, measured at full size.
     @State private var fullHeight: CGFloat = 0
 
     var body: some View {
         content
             .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fullHeight = $0 }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                // Lines that arrive while the row is open (the loaded text)
+                // grow it with the same spring instead of moving the rows below
+                // in one step; a folded row has nothing to show yet.
+                let animated = shown && fullHeight > 0 && !reduceMotion
+                withAnimation(animated ? SearchCardMotion.toggle : nil) { fullHeight = height }
+            }
             .modifier(SearchCardGrowingHeight(progress: shown ? 1 : 0, fullHeight: fullHeight))
     }
 }
@@ -613,12 +631,12 @@ struct SearchCardGrowingRow<Content: View>: View {
 /// The visible part of a growing row: `progress` of its full height, top first.
 struct SearchCardGrowingHeight: ViewModifier, Animatable {
     var progress: Double
-    let fullHeight: CGFloat
+    var fullHeight: CGFloat
 
-    // Animatable is not main-actor isolated; the value is a plain Double.
-    nonisolated var animatableData: Double {
-        get { progress }
-        set { progress = newValue }
+    // Animatable is not main-actor isolated; the values are plain numbers.
+    nonisolated var animatableData: AnimatablePair<Double, CGFloat> {
+        get { AnimatablePair(progress, fullHeight) }
+        set { progress = newValue.first; fullHeight = newValue.second }
     }
 
     func body(content: Content) -> some View {
