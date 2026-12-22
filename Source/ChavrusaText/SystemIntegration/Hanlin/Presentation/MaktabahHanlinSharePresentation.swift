@@ -16,7 +16,7 @@ struct MaktabahHanlinSharePresentation: View {
                     systemImage: "book.closed", description: Text(error))
             } else { ProgressView() }
         }
-        .maayanotHanlinColors()
+        .hostColors()
         .task {
             guard model == nil, error == nil else { return }
             do {
@@ -43,6 +43,19 @@ struct MaktabahHanlinSharePresentation: View {
             } catch { self.error = MaktabahHanlinFailure.message(error) }
         }
         .onDisappear { model?.cancel() }
+    }
+}
+private extension View {
+    /// The app's colours for this Hanlin screen. The Action and Share extensions
+    /// compile this file too, but the app palette (MaayanotHanlinAppearance and
+    /// the app theme colours) is built only into the app, so there it keeps the
+    /// SDK's colours.
+    @ViewBuilder func hostColors() -> some View {
+        #if MAKTABAH_EXTENSION
+        self
+        #else
+        maayanotHanlinColors()
+        #endif
     }
 }
 #endif
