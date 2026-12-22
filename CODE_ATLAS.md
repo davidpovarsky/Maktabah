@@ -1,53 +1,77 @@
 # Maktabah · חברותא ואוצריא
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`dev`)
+## קטלוג חי לענף הנוכחי (`codex/maayanot-dev-sync-20261222`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `dev` · **בסיס מסונכרן:** `b9e439ee163c` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `514` · **תיקיות קוד:** `83`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/maayanot-dev-sync-20261222` · **בסיס מסונכרן:** `0f1179382567` · **תאריך סנכרון:** `2026-12-22`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,745` · **תיקיות קוד:** `836`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (dev)
+### עץ ברמה העליונה (codex/maayanot-dev-sync-20261222)
 
 ```text
+  .agents/  (16)
+  .codex/  (7)
   .gitattributes
-  .github/  (23)
+  .github/  (49)
   .gitignore
+  .gitmodules
+  .swiftformat
+  .swiftlint.yml
   AGENTS.md
   CLAUDE.md
   CODE_ATLAS.md
   CONTRIBUTING.md
+  CloudKit/  (1)
+  DESIGN_LANGUAGE.md
   EVIDENCE_ARCHIVE.md
+  GEMINI.md
   LICENSE
-  Maktabah.xcodeproj/  (7)
+  Maktabah-iOSNativeTests/  (17)
+  Maktabah-iOSUITests/  (51)
+  Maktabah.xcodeproj/  (13)
+  MaktabahTests/  (27)
+  MiniApps/  (7)
   PROJECT_AGENT_GUIDANCE.md
   PROJECT_BOARD.md
+  Package.swift
+  Podfile
   README.md
   README_OTZARIA_PHASE1.md
   SECURITY.md
+  SOURCE_TO_PORT_DIFF.md
   Screenshots/  (1)
-  Scripts/  (19)
-  Source/  (379)
-  Vendor/  (63)
+  Scripts/  (491)
+  Source/  (1183)
+  Tests/  (1882)
+  UPSTREAM_SYNC_2026-10-21_BASELINE.md
+  UPSTREAM_SYNC_CHANGE_COVERAGE.md
+  UPSTREAM_SYNC_CONFLICT_LEDGER.md
+  UPSTREAM_SYNC_DOWNSTREAM_PRESERVATION.md
+  UPSTREAM_SYNC_FINAL_REPORT.md
+  UPSTREAM_SYNC_V42_FEATURE_PARITY.md
+  UPSTREAM_SYNC_VALIDATION_MATRIX.md
+  Vendor/  (256)
   ci_scripts/  (1)
-  docs/  (6)
+  docs/  (2539)
   maktabah_otsaria_phase1.zip
-  scripts/  (1)
+  mkdocs.yml
+  tools/  (174)
 ```
 
-### התפלגות נתיבים (dev)
+### התפלגות נתיבים (codex/maayanot-dev-sync-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| מסכים וממשק | 136 | `Screenshots/AppMode.gif` · `Source/Add-On View/BundledArabicButton.swift` |
-| מימוש | 118 | `Scripts/CI/cache-key-inputs.py` · `Scripts/CI/ensure-otzaria-upstream-checkout.sh` |
-| שירותים וליבה | 97 | `Source/Managers/Annotations/AnnotationCoordinator.swift` · `Source/Managers/App Config/AppConfig.swift` |
-| משאבים ונכסים | 64 | `.gitattributes` · `.gitignore` |
-| בנייה וכלים | 37 | `.github/FUNDING.yml` · `.github/ISSUE_TEMPLATE/bug_report.md` |
-| מודלים וחוזים | 26 | `Source/Models/AnnotationChangeTypes.swift` · `Source/Models/AnnotationJsonDocument.swift` |
-| תיעוד | 25 | `AGENTS.md` · `CLAUDE.md` |
-| בדיקות | 11 | `Scripts/Tests/test_data_profiles.py` · `Scripts/Tests/test_package_otzaria_search_artifact.py` |
+| בדיקות | 2198 | `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` · `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` |
+| מימוש | 2033 | `MiniApps/FileWorkshop/build.py` · `MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs` |
+| משאבים ונכסים | 681 | `.gitattributes` · `.gitignore` |
+| מסכים וממשק | 611 | `Screenshots/AppMode.gif` · `Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json` |
+| שירותים וליבה | 451 | `Scripts/CI/OriginalEditorDistributionAPICheck.swift` · `Scripts/CI/OriginalEditorLocalAnnotationAPICheck.swift` |
+| מודלים וחוזים | 350 | `Scripts/CI/cloud-import-identity-apple.inputs.json` · `Scripts/CI/cloud-import-identity-apple.py` |
+| תיעוד | 323 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| בנייה וכלים | 98 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
 <!-- /code-atlas-live-sync-20261221 -->
 
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
