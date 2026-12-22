@@ -465,6 +465,21 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ## Libraries and data
 
+### Contents structures come only from the active library (no cross-library lookup)
+- **What:** The contents screen asks the coordinator, which serves only the active library. A work of the other
+  Sefaria library is not mapped to the active one for its contents, and `navigationItems(for:)` gets no extra guard.
+- **Why:** Checked 2026-12-22 (StructurePickerTraceTests): with the online library active the coordinator passes
+  every structure on (Chapters and Parasha for Exodus). A book of the other library cannot reach the reader:
+  Recently Opened, history and favourites keep only the active library's entries (`History+Database`), and its text
+  would fail first (`BackendCoordinator.section(at:)` refuses a locator of another library). A mapping would have
+  no reachable case and would weaken the rule that only the active library serves reads.
+- **If undone:** Adding a mapping or routing by the work's library lets a non-active library serve reads.
+- **Where:** `BackendCoordinator.navigationStructures(for:)`, `tableOfContents(for:)`.
+- **Commit:** this entry's commit.
+- **Test:** `StructurePickerTraceTests` (coordinator with the online library active; fake provider refuses another
+  library); `TOCStructurePickerLayoutTests` (the picker is shown and not under the bar).
+
+
 ### Sefaria runtime follows a replaced session
 - **What:** `waitForReady` throws `SESSION_REPLACED` as soon as the bridge epoch moves past the awaited one.
   Bootstrap then follows the newest epoch within the same deadline. Two counters in the app defaults record
