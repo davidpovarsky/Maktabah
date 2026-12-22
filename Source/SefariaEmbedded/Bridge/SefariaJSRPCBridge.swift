@@ -282,6 +282,12 @@ actor SefariaJSRPCBridge {
         NSLog("[SefariaJSRPCBridge] waitForReady: awaiting ready event (timeout: %.1fs)...", timeoutSeconds)
         let deadline = Date().addingTimeInterval(timeoutSeconds)
         while Date() < deadline {
+            // Epochs only grow: a newer host session can never become the
+            // awaited one, so waiting on would only run into the timeout.
+            if let expected = expectedGeneration, sessionEpoch != expected {
+                throw SefariaRPCError(code: "SESSION_REPLACED",
+                    message: "The Sefaria runtime session \(expected) was replaced by \(sessionEpoch)", retryable: true)
+            }
             if isReady && transport != nil && hasActiveListeners {
                 if let expected = expectedGeneration, sessionEpoch != expected {
                     // Waiting for matching epoch

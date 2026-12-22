@@ -185,10 +185,25 @@ actor SefariaRuntimeManager {
         guard lifecycle == expected else { throw CancellationError() }
         state = .bootstrapping
         let bridge = SefariaJSRPCBridge.shared
-        let epoch = await bridge.sessionEpoch
+        var epoch = await bridge.sessionEpoch
 
-        // 2. Await verified JS bridge listener ready handshake
-        try await bridge.waitForReady(timeoutSeconds: timeoutSeconds, expectedGeneration: epoch)
+        // 2. Await verified JS bridge listener ready handshake. The host may
+        // attach or replace its session after the epoch was read; follow the
+        // newest session within the same time limit.
+        let deadline = Date().addingTimeInterval(timeoutSeconds)
+        while true {
+            do {
+                try await bridge.waitForReady(timeoutSeconds: max(1, deadline.timeIntervalSinceNow),
+                                              expectedGeneration: epoch)
+                break
+            } catch let error as SefariaRPCError where error.code == "SESSION_REPLACED" && Date() < deadline {
+                try Task.checkCancellation()
+                guard lifecycle == expected else { throw CancellationError() }
+                epoch = await bridge.sessionEpoch
+                SefariaRuntimeStartupCount.increment(SefariaRuntimeStartupCount.followedKey)
+            }
+        }
+        SefariaRuntimeStartupCount.increment(SefariaRuntimeStartupCount.readyKey)
         try await check(lifecycle: expected, epoch: epoch)
 
         // 3. Send runtime.initialize to JS (verifies live bidirectional Swift <-> Hermes communication)
@@ -317,5 +332,16 @@ actor SefariaRuntimeManager {
     /// Marks runtime as failed with an authoritative message.
     func markFailed(message: String, retryable: Bool = true) {
         state = .failed(message: message, retryable: retryable)
+    }
+}
+
+/// How often the runtime became ready, and how often it had to follow a replaced
+/// session first. Two numbers only; they tell whether the recovery path runs.
+enum SefariaRuntimeStartupCount {
+    static let readyKey = "sefaria.runtime.readyCount"
+    static let followedKey = "sefaria.runtime.followedSessionCount"
+
+    static func increment(_ key: String) {
+        UserDefaults.standard.set(UserDefaults.standard.integer(forKey: key) + 1, forKey: key)
     }
 }
