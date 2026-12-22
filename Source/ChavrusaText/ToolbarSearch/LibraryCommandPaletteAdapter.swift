@@ -343,7 +343,7 @@ struct LibraryPassageMatch {
             locators = (online?.locators ?? []).map {
                 TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
             }
-            failed = online == nil || (online!.failed && locators.isEmpty)
+            failed = onlineLookupFailed(online)
             if online == nil { Logger.app.notice("Passage lookup: the online resolver took too long") }
         }
         guard BackendCoordinator.shared.activeBackendID == backend else {
@@ -357,12 +357,19 @@ struct LibraryPassageMatch {
         }
         // Counts only: where a found place can be lost on its way to the list.
         Logger.app.notice("Passage lookup (\(backend.rawValue, privacy: .public)): \(locators.count) found, \(places.count) places, \(matches.count) shown, catalogue loaded \(LibraryCatalogStore.shared.isDataLoaded)")
-        return Outcome(matches: matches, couldNotCheck: matches.isEmpty && failed)
+        return Outcome(matches: matches, lookupFailed: failed)
+    }
+
+    /// The online lookup failed when it ran out of time (nil), or reported an
+    /// error and found nothing.
+    static func onlineLookupFailed(_ online: (locators: [TextLocator], failed: Bool)?) -> Bool {
+        guard let online else { return true }
+        return online.failed && online.locators.isEmpty
     }
 
     /// The operation's value, or nil when it takes longer than the limit.
-    private static func withTimeLimit<T: Sendable>(_ limit: Duration,
-                                                  _ operation: @escaping @Sendable () async -> T) async -> T? {
+    static func withTimeLimit<T: Sendable>(_ limit: Duration,
+                                           _ operation: @escaping @Sendable () async -> T) async -> T? {
         await withTaskGroup(of: T?.self) { group in
             group.addTask { await operation() }
             group.addTask { try? await Task.sleep(for: limit); return nil }
@@ -422,6 +429,14 @@ struct LibraryPassageMatch {
             return
         }
         manager.openBook(book, initialContentId: contentID)
+    }
+}
+
+extension LibraryPassageMatch.Outcome {
+    /// Nothing found after a lookup that failed or ran out of time is "could not
+    /// check"; nothing found after a lookup that answered is "not found".
+    init(matches: [LibraryPassageMatch], lookupFailed: Bool) {
+        self.init(matches: matches, couldNotCheck: matches.isEmpty && lookupFailed)
     }
 }
 

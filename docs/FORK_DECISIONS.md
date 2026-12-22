@@ -7,6 +7,9 @@ Each entry gives: what we do, why, what breaks if it is undone, where (file and 
 test that guards it. "Reason not recorded" means no commit, spec or note gives the reason; do not invent one.
 Commits are on `codex/maayanot-integration-20261222` unless noted.
 
+Guard tests written for this file are in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. They were written without a build; they are
+first compiled and run in the second integration build. Until then they are unproven.
+
 ## UI fidelity
 
 ### Stay faithful to the original Maktabah
@@ -51,10 +54,16 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
   - Where: `SettingsView.assistantSection`, `MaayanotHanlinLauncherSettingsRow`.
   - Commit: 5e58492f5b.
   - Test: no test.
-- **Search results as one card per book, the zoom from a result into the book (iPad), and link details shown
-  inside the study panel.**
-  - Commits: 1b755d39b2, 22794bd24c, 219ca2c48d.
-  - Why: The commits say what was done, not who asked for it: reason not recorded.
+- **Search result cards, panel cards, loading placeholders and the zoom from a result into the book.**
+  - What: One card per book in search results; the study panel's card surfaces; placeholder cards while an
+    online search loads (after 300 ms, for at least 400 ms); the system zoom from the tapped result.
+  - Why: The design in `search-cards-design/SPEC.md`, which the owner approved on 2026-12-21 ("implement
+    exactly"). The spec is kept outside this repository.
+  - Commits: 1b755d39b2, cfd073b1f9, 024ffb104c, 22794bd24c.
+  - Test: no test for the design itself. See also "No zoom on iPhone" and "The found line stays in place".
+- **Link details shown inside the study panel.**
+  - Commit: 219ca2c48d.
+  - Why: reason not recorded.
 
 ## Note editor
 
@@ -115,9 +124,12 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Why:** Attached with no such editor, UIKit showed an empty ~255 pt column beside every iPad screen after a
   visit to the notes list, and kept it on every tab.
 - **If undone:** The empty column returns. Making the decision change at run time rebuilds the root view.
-- **Where:** `AnnotationEditorPresentationHost.hasSidebarEditor`, `AnnotationEditorSidebarColumn`.
-- **Commit:** 3e1727d4c0.
-- **Test:** no test.
+- **Where:** `AnnotationEditorPresentationHost.hasSidebarEditor`, `AnnotationEditorSidebarColumnPolicy.isNeeded`,
+  `AnnotationEditorSidebarColumn`.
+- **Commit:** 3e1727d4c0. The rule was moved into `AnnotationEditorSidebarColumnPolicy` (same behaviour) so that
+  it can be tested.
+- **Test:** `AnnotationEditorSidebarColumnGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. It guards the rule, not the modifier:
+  attaching `.inspector` without the `enabled` check would not fail it.
 
 ## Settings
 
@@ -181,7 +193,8 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Where:** `ListContentView` (arranged order, `indentConstraint`) and
   `BaseHierarchicalListViewController.setStandardItemSeparatorHandler`. Both are upstream-owned.
 - **Commits:** 24c3dd20a7 (also 2ca84c3476).
-- **Test:** no test.
+- **Test:** `ListRowOrderGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the arrow's side in right-to-left and left-to-right
+  layout).
 
 ### English translations read left to right
 - **What:** Text direction follows the first letter that has one, per paragraph. Hebrew and Arabic read right to
@@ -191,7 +204,8 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Where:** `ArabicTextRenderer.startsRightToLeft` and `iOSReaderView` (`_ReaderTextContentView`). Both are
   upstream-owned.
 - **Commit:** 09cd30a06a.
-- **Test:** no test.
+- **Test:** `TranslationDirectionGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the first-letter rule and the rendered
+  paragraph direction).
 
 ## Search
 
@@ -199,8 +213,10 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **What:** The round sort button is gone; sorting is the header's Sort chip (`global-search-header-sort`).
   The original's "filter by books" field (`global-search-result-filter`) sits beside the title, or under it on
   iPhone and at large text sizes. The header keeps its height when the keyboard opens.
-- **Why:** The round button repeated the chip's menu. The magnifier opened a separate filter row the original
-  does not have. At large sizes the keyboard squeezed the header, and the field covered the count.
+- **Why:** The owner's own requests (commits dated 2026-12-22): one sort control, and a small search field that
+  is the original's own filter field. The round button repeated the chip's menu; the magnifier opened a
+  separate filter row the original does not have. At large sizes the keyboard squeezed the header, and the
+  field covered the count.
 - **Where:** `GlobalSearchResultsHeader`, `ResultsBookFilterField`, `GlobalSearchHeader`.
 - **Commits:** df1c7af103, f4672c9338, 89e98d153c, 33fe678a8a.
 - **Test:** `GlobalSearchNativeAcceptanceTests` (UI) uses the field and the chip.
@@ -218,13 +234,16 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Why:** On iPhone, closing the book crashed. UIKit asserts that a zoom's source is in a window, and the search
   screen holding it had already left the window when the pop started. A stand-in source did not help.
 - **If undone:** A crash on closing a book opened from search on iPhone.
+- **Next step:** The zoom is off on iPhone only because of this crash. Try it again with a newer SDK.
 - **Where:**
   - `iPhoneLayout`: no `searchResultZoomNamespace`.
   - `iOSMainView.adaptiveReaderPush`: no zoom argument.
   - `MaayanotReaderZoom` is used only from `iPadLayout.readerDestination`.
   - The `searchResultZoomNamespace` environment entry.
 - **Commits:** 99f84ca2d6 (after a28a485088).
-- **Test:** no test.
+- **Test:** no test. The decision is made by which layout sets the environment value, in upstream-owned
+  `iPhoneLayout`, `iPadLayout` and `iOSMainView`; a unit test would need that structure changed. A UI test on
+  an iPhone simulator (open a result, close the book, three times) would guard it.
 
 ### Exact-place lookup
 - **What:**
@@ -244,9 +263,15 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
   - `EmbeddedActionResponseProof`.
   - `iOSLibraryView`.
 - **Commits:** 466c7f2bc5, 843a5f49f1, 3515af8ad9 (counts-only logs).
-- **Test:** `BackendSemanticsTests.testEmbeddedSectionIsProvenBySectionRefWithoutSegmentRefs` (section proof)
-  and the existing strict segment test. No test for the 8 s limit, "could not check", the retries or Hebrew
-  numerals.
+- **Test:**
+  - `BackendSemanticsTests.testEmbeddedSectionIsProvenBySectionRefWithoutSegmentRefs` (section proof) and the
+    existing strict segment test.
+  - `PassageLookupGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: the 8 s limit, the time limit itself, "could not check" versus
+    "not found", Hebrew numerals, addresses and titles. For the tests, `withTimeLimit` is no longer private,
+    and the two "could not check" rules are now `LibraryPassageMatch.onlineLookupFailed` and
+    `Outcome(matches:lookupFailed:)`; behaviour is the same.
+  - The two retries are not tested. They are inline in two views, one of them upstream-owned
+    (`iOSLibraryView`).
 
 ## Libraries and data
 
@@ -260,7 +285,10 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **If undone:** Intermittent READY_TIMEOUT at cold launch.
 - **Where:** `SefariaJSRPCBridge.waitForReady`, `SefariaRuntimeManager` bootstrap, `SefariaRuntimeStartupCount`.
 - **Commit:** 2f69164899.
-- **Test:** no test.
+- **Test:** `SefariaSessionEpochGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: a wait on a replaced session ends at once with
+  SESSION_REPLACED; a runtime that never becomes ready still ends in READY_TIMEOUT. Both skip when a live
+  runtime is attached. The bootstrap loop that follows the newest session is not tested: it is inline in
+  `SefariaRuntimeManager` and drives the real host.
 
 ### No reading log in release builds
 - **What:**
@@ -279,7 +307,9 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
     upstream-owned).
   - `OtzariaPerformanceTelemetry`, `OtzariaIndexFileLogger`, `SefariaJSRPCBridge`.
 - **Commits:** 86fb089f66 (the change is complete only with 405fbb2ad1).
-- **Test:** no test. It was checked by hand in a release simulator build.
+- **Test:** `ReadingLogGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: the cleanup removes only the two old logs, removes the
+  folder only when empty, and runs once; logs sit in Caches and stay under their limit. That release builds
+  write no reader trace was checked by hand in a release simulator build; a Debug unit test cannot see it.
 
 ### Book names resolved when shown; stored data not rewritten
 - **What:** A shown name comes from the loaded catalogue, by backend and work key, before the stored title.
@@ -290,7 +320,9 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Where:** `LibraryCatalogStore.currentTitle(forWorkKey:backend:)`, `Annotation+LibraryResolution`,
   `MaktabahBackendAdapter`.
 - **Commits:** 97fe5575c7 (also 879e0877bb).
-- **Test:** no test.
+- **Test:** `CatalogueTitleGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`, on `LibraryCatalogStore.currentTitleIndex`, which was
+  moved out of `currentTitle` (same behaviour). It guards the name index, not the order of lookups in
+  `Annotation.resolvedBookTitle` and `MaktabahBackendAdapter`, which use shared singletons.
 - **Known gap:** Old Sefaria notes whose book is not in the catalogue can still show the stored English title.
 
 ### Rashi first among the commentators
@@ -315,7 +347,10 @@ Commits are on `codex/maayanot-integration-20261222` unless noted.
 - **Why:** The app and both SDKs must resolve one kit revision.
 - **If undone:** Moving one place alone leaves two different revisions of the kit in one package graph.
 - **Commits:** c51e23d16c (before it: 219ca2c48d, a4d6a7ea86, 53cb222175).
-- **Test:** no test, and no CI check compares the five.
+- **Check:** `python3 Scripts/check-torah-inspector-kit-pins.py` (add `--fetch` when the submodules are not
+  checked out). It exits 1 when a pin differs. It also notes, without failing, the SDKs' own stand-alone
+  `Package.resolved` files and the unused `Scripts/CI/prepare-swift-packages.py`, which name older revisions.
+  No workflow runs it yet.
 
 ### DEBUG_INFORMATION_FORMAT=dwarf in local builds
 - **What:** Local builds on the build Mac pass `DEBUG_INFORMATION_FORMAT=dwarf` on the xcodebuild command line.
