@@ -1,3 +1,8 @@
+// The original editor framework comes from the CI distribution step
+// (Scripts/CI/hq-original-editor-distribution.py). Where it is not built, as
+// in a local simulator build, the app leaves it out (canImport) and so do
+// these tests; the placeholder below makes the skip visible in the results.
+#if canImport(AnytypeOriginalEditor)
 import XCTest
 import Foundation
 import CryptoKit
@@ -653,3 +658,13 @@ private final class BatchEvidence {
                 "total": values.reduce(0, +)]
     }
 }
+
+#else
+import XCTest
+
+final class OriginalAnnotationBatchNativeAcceptanceTests: XCTestCase {
+    func testOriginalEditorFrameworkIsPresent() throws {
+        throw XCTSkip("AnytypeOriginalEditor is not part of this build; the original editor batch acceptance tests did not run.")
+    }
+}
+#endif

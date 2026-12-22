@@ -14525,10 +14525,13 @@
 					"@loader_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
+				MAKTABAH_ORIGINAL_EDITOR_LDFLAGS = (
 					"-framework",
 					AnytypeOriginalEditor,
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(MAKTABAH_ORIGINAL_EDITOR_LDFLAGS)",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.davidpovarsky.chavrusatext.Maktabah-iOSNativeTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -14569,10 +14572,13 @@
 					"@loader_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
+				MAKTABAH_ORIGINAL_EDITOR_LDFLAGS = (
 					"-framework",
 					AnytypeOriginalEditor,
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(MAKTABAH_ORIGINAL_EDITOR_LDFLAGS)",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.davidpovarsky.chavrusatext.Maktabah-iOSNativeTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
