@@ -1,9 +1,6 @@
 name: Current Otzaria and original MiniApps native acceptance
 
 on:
-  push:
-    branches:
-      - codex/otzaria-current-miniapps-native-20261129
   workflow_dispatch:
     inputs:
       expected_sha:
