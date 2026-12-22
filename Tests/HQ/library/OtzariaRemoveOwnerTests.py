@@ -175,7 +175,7 @@ def main(args):
     if "final class OtzariaMaktabahBridge: @unchecked Sendable {" not in bridge:
         raise RuntimeError("Actual App bridge, not verification fixture, is required")
     inputs["originalBridgeSource"] = BRIDGE
-    inputs["excludedBridgeFixture"] = "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift"
+    inputs["excludedBridgeFixture"] = "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/ProviderSDKBoundary.swift"
 
     fixture = (repo / FIXTURE).read_bytes()
     controls = (repo / CONTROLS).read_bytes()

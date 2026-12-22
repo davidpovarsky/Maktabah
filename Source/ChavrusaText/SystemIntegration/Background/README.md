@@ -39,7 +39,7 @@ After shared Legacy Sefaria migration, extensions keep canonical installed packa
 
 Fourteen tests passed on Windows Swift 6.3.3 and on actual Mac Swift 6.4/Darwin. They exercise original ActionExecutor policy/outputs through controlled source ports, and real file moves/receipt recovery/tombstones. They do not claim a live corpus read.
 
-Actual iPhoneOS 27 SDK checking passed for the new intent APIs, source models, identity adapter, service, bookmark owner and offline paths with an explicit provider type boundary. This found and fixed the nested session's MainActor isolation. Use Verification/verify_sdk.py to reproduce on an integrated source; its receipt identifies every source hash and explicitly reports that providers were not executed.
+Actual iPhoneOS 27 SDK checking passed for the new intent APIs, source models, identity adapter, service, bookmark owner and offline paths with an explicit provider type boundary. This found and fixed the nested session's MainActor isolation. Use SourceChecks/verify_sdk.py to reproduce on an integrated source; its receipt identifies every source hash and explicitly reports that providers were not executed.
 
 Full original-provider extension linking, cold engine execution, shared Embedded JS data paths, device behavior and TestFlight acceptance remain integration gates. They are not replaced by these tests.
 
@@ -66,7 +66,7 @@ Authorized focus correction: original downstream ActionBackendCoordinatorFacade.
 ### Embedded source follow-up evidence and integration
 
 - Actual Mac job `job_e252a8fec5b1` compiled and executed the original-model focused-window checks (root, middle, last, full, missing and foreign focus); all passed.
-- The original installed Expo/SVG Babel transformer accepted both exact patched original files, the current facade and path module. Eight path/pinned-input controls passed. Source hashes, original input/output hashes and patch cache key are recorded in the versioned patch manifest and `Verification/20261130-embedded-source-receipt.json`.
+- The original installed Expo/SVG Babel transformer accepted both exact patched original files, the current facade and path module. Eight path/pinned-input controls passed. Source hashes, original input/output hashes and patch cache key are recorded in the versioned patch manifest and `SourceChecks/20261130-embedded-source-receipt.json`.
 - The actual iOS27 SDK check passed for original ActionCore, BackgroundCore and the actual service/intents/storage owner with the documented provider boundary. The previous actual Darwin run passed16 package tests.
 - Native startup uses the original host-only React factory API. A read-only nonce/path proof verifies that the loaded facade and original DownloadControl actually use the admitted library directory. Extension text requests use the original API's silent-error flag so network errors cannot wait on an invisible alert. No app history/auth/preferences filesystem is relocated.
 - Integrators should call `SefariaEmbeddedSharedStorage.prepareForRuntime()` once at normal app startup, before any Hermes import, to prepare the original library owner's receipt without starting an engine. All native hosts need the new shared storage owner and `LibraryTextSectionWindow.swift` plus the original bridge. The line-separated initial source manifest is a compiler starting point; root owns the real native closure and original compact-renderer dependencies.

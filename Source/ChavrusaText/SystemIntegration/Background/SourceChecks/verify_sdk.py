@@ -47,7 +47,7 @@ commands = [
     ("background-core-sdk", base + ["-parse-as-library", "-emit-module", "-module-name", "MaktabahBackgroundCore",
      "-emit-module-path", str(modules / "MaktabahBackgroundCore.swiftmodule")] + list(map(str, background_core))),
     ("service-and-intents-sdk", base + ["-typecheck", "-application-extension", "-D", "MAKTABAH_EXTENSION",
-     "-module-name", "MaktabahBackgroundSDKCheck", str(background / "Verification/ProviderSDKBoundary.swift")]
+     "-module-name", "MaktabahBackgroundSDKCheck", str(background / "SourceChecks/ProviderSDKBoundary.swift")]
      + list(map(str, production))),
 ]
 if args.tests:
