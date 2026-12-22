@@ -140,7 +140,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
     } else {
         inspectorDependency = .package(
             url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-            revision: "47fa5ef5d1b897251653918513c53249410843b3"
+            revision: "900870075d52478cf96a4f92c78c3bf718f3fe15"
         )
     }
 
