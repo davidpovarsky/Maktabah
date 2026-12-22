@@ -5,6 +5,7 @@ struct GlobalSearchResultsHeader: View {
     @Bindable var session: UnifiedSearchSessionController
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .subheadline) private var fieldHeight: CGFloat = 36
     private var text: StudyWorkspaceText { .appLanguage }
 
     /// Beside the title where there is room; under it on an iPhone and at
@@ -22,7 +23,7 @@ struct GlobalSearchResultsHeader: View {
                     filter.frame(width: 240)
                 }
             } else {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 12) {
                     title
                     filter
                 }
@@ -50,8 +51,10 @@ struct GlobalSearchResultsHeader: View {
     /// system field `.searchable` draws there.
     private var filter: some View {
         ResultsBookFilterField(text: $session.resultKitabFilter, prompt: String(localized: .filterByBooks))
-            // The field's own compact height, in a 44 pt tap target.
-            .fixedSize(horizontal: false, vertical: true)
+            // A compact field that still grows with the text size, in a 44 pt
+            // tap target: the system field alone keeps a fixed height and cuts
+            // large text off.
+            .frame(height: fieldHeight)
             .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
             .accessibilityIdentifier("global-search-result-filter")
