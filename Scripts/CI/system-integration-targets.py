@@ -286,6 +286,7 @@ def main():
               "HanlinScriptUI":"7ACD0375437AEDE1033DEFB5",
               "HanlinHostContracts":"7ACD0375437AEDE1033DEFB5",
               "HanlinChatUI":"7ACD0375437AEDE1033DEFB5",
+              "HanlinPlatformContracts":"7ACD0375437AEDE1033DEFB5",
               "HanlinPresentationKit":"7ACD0375437AEDE1033DEFB5"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
     for definition in manifest.get("hostRemotePackages", []):

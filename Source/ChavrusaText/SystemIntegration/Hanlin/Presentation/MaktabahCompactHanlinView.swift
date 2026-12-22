@@ -1,6 +1,7 @@
 #if os(iOS)
 import SwiftUI
 import HanlinChatUI
+import HanlinPlatformContracts
 import HanlinPresentationKit
 import HanlinScriptUI
 
@@ -25,7 +26,7 @@ struct MaktabahCompactHanlinView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Text(model.response?.source.title ?? model.passageTitle).font(.headline)
                             Text(String(localized: "Only your question and this passage are sent to the selected saved model. No tools or conversation history are included.", table: "SystemIntegration"))
-                                .font(.footnote).foregroundStyle(.secondary)
+                                .font(.footnote).hanlinSecondaryForeground()
                             if let error = model.errorMessage {
                                 HanlinChatErrorBanner(errorMessage: error)
                                     .accessibilityIdentifier("system-hanlin-error")

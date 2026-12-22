@@ -203,6 +203,25 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** 8206470cb3, on `codex/hanlin-host-appearance-20261222`. It compiles only with that SDK branch.
 - **Test:** `MaayanotHanlinAppearanceTests`. Written without a build; not yet run.
 
+### The Action and Share extensions use the same assistant colours
+- **What:** The "Ask about a passage" screen uses `.maayanotHanlinColors()` in both extensions. It is the only
+  Hanlin screen there, and the app itself does not compile it. Its privacy line uses the host's secondary text.
+- **Why:** Owner decision, 2026-12-22: the colours are inherited everywhere. Build 4 failed because the extensions
+  lacked the mapping, so 04802e0cd6 left them with the SDK's colours, white inside a beige share sheet.
+- **Which theme:** The one chosen in the app. `useDefaultTheme` was already published to the existing App Group by
+  `MaktabahSystemDefaults` and is copied when the extension opens. No group or entitlement was added. With no
+  choice, or before the app has ever run, it is the app's default palette in the system's light or dark.
+- **Shared files:** The mapping, `MaayanotCoverPalette` (moved unchanged out of `MaayanotBookCover.swift`, so the
+  cover view stays out) and, for Action, `ThemeComponents.swift`, which Share already had. No settings owner.
+- **Membership:** `Targets/targets.json` lists the files and `HanlinPlatformContracts`. That module was already
+  linked through HanlinChatUI. Only these entries were added to the project: a full run of the generator also
+  changes unrelated entries, because the project had already drifted from it.
+- **If undone:** White assistant screen in the beige share sheet. If only the membership is undone, both
+  extensions fail to compile.
+- **Where:** `MaktabahHanlinSharePresentation`, `MaktabahCompactHanlinView`, `MaayanotCoverPalette.swift`.
+- **Commit:** on `codex/hanlin-extension-appearance-20261222`.
+- **Test:** `testTheExtensionsReceiveTheChosenTheme`. Written without a build; not yet run.
+
 ### Diagnostics report: contents and privacy
 - **What the report holds:** OS version, app version and build as numbers, the active library, and plain states
   (ready, missing, needs repair, failed, unknown) for the books, the dictionary and the two search indexes.

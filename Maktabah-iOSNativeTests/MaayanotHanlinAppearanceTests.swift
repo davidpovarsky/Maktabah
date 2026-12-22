@@ -78,6 +78,29 @@ final class MaayanotHanlinAppearanceTests: XCTestCase {
         }
     }
 
+    /// The Action and Share extensions run in their own process and learn the theme
+    /// only from what the app publishes to the shared App Group.
+    @MainActor
+    func testTheExtensionsReceiveTheChosenTheme() {
+        let defaults = UserDefaults.standard
+        defer {
+            // tearDown restores the app's own value; the shared copy must follow it.
+            defaults.set(savedTheme, forKey: "useDefaultTheme")
+            MaktabahSystemDefaults.publish()
+        }
+        for (choice, expected) in [(true, true), (false, false), (nil, false)] as [(Bool?, Bool)] {
+            defaults.set(choice, forKey: "useDefaultTheme")
+            MaktabahSystemDefaults.publish()
+            defaults.set(!expected, forKey: "useDefaultTheme")
+            XCTAssertTrue(MaktabahSystemDefaults.applyPresentationToExtensionDefaults())
+            let systemTheme = defaults.bool(forKey: "useDefaultTheme")
+            XCTAssertEqual(systemTheme, expected, "choice: \(String(describing: choice))")
+            // With no choice the app's own palette is the default, as in the app.
+            XCTAssertEqual(MaayanotHanlinAppearance.colors(systemTheme: systemTheme, accent: nil).background,
+                           expected ? nil : .appBackground)
+        }
+    }
+
     private func rgb(_ color: Color, _ style: UIUserInterfaceStyle) -> [Double] {
         MaayanotCoverPalette.rgb(UIColor(color).resolvedColor(with: UITraitCollection(userInterfaceStyle: style)))
     }

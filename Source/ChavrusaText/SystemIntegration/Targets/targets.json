@@ -54,7 +54,8 @@
     "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
     "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
     "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
-    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift"
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+    "Source/ChavrusaText/Library/MaayanotCoverPalette.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -224,7 +225,10 @@
         "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
         "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
         "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
-        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinAppearance.swift",
+        "Source/ChavrusaText/Library/MaayanotCoverPalette.swift",
+        "Source/UI/iOS/Theme/ThemeComponents.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
@@ -235,6 +239,7 @@
         "HanlinChatCore",
         "HanlinHostContracts",
         "HanlinScriptExtensions",
+        "HanlinPlatformContracts",
         "HanlinChatUI",
         "HanlinPresentationKit",
         "HanlinScriptUI"
@@ -365,7 +370,9 @@
         "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
         "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
         "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
-        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinAppearance.swift",
+        "Source/ChavrusaText/Library/MaayanotCoverPalette.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
@@ -376,6 +383,7 @@
         "HanlinChatCore",
         "HanlinHostContracts",
         "HanlinScriptExtensions",
+        "HanlinPlatformContracts",
         "HanlinChatUI",
         "HanlinPresentationKit",
         "HanlinScriptUI"

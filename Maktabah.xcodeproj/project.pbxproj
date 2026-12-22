@@ -5562,6 +5562,38 @@
 		AE1220261220000000000021 /* OtzariaMeetingReaderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000020 /* OtzariaMeetingReaderPanel.swift */; };
 		AE1220261220000000000011 /* OtzariaStudyCommunicationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000010 /* OtzariaStudyCommunicationAdapter.swift */; };
 		AE1220261220000000000001 /* OtzariaStudySourceDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1220261220000000000000 /* OtzariaStudySourceDescriptor.swift */; };
+		DB33CB958C4F463DAD9FDEF9 /* MaayanotCoverPalette.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DBC33A6536942C534E121C99 /* MaayanotCoverPalette.swift */;
+		};
+		3292C8E12F349DD900BC8383 /* MaayanotHanlinAppearance.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 44E2F7069A2E109F284D68E8 /* MaayanotHanlinAppearance.swift */;
+		};
+		8D771A9F1DB9A737A7CAC6B6 /* MaayanotCoverPalette.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DBC33A6536942C534E121C99 /* MaayanotCoverPalette.swift */;
+		};
+		AB923BA48A74A017A2894A94 /* HanlinPlatformContracts in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 143531B6ECC320D19DE9F3FE /* HanlinPlatformContracts */;
+		};
+		F7B6032C4B82601D45371517 /* MaayanotHanlinAppearance.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 44E2F7069A2E109F284D68E8 /* MaayanotHanlinAppearance.swift */;
+		};
+		2BE4C077C8AE81F372CCC179 /* MaayanotCoverPalette.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DBC33A6536942C534E121C99 /* MaayanotCoverPalette.swift */;
+		};
+		166F7D0A1B4A5B234BE9D664 /* HanlinPlatformContracts in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 5F75A47791A01DC6C8EF18B0 /* HanlinPlatformContracts */;
+		};
+		93F692303B280159A81AE9A9 /* ThemeComponents.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3A6F53C47C25699D638E9287 /* ThemeComponents.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -8187,6 +8219,18 @@
 		AE1220261220000000000020 /* OtzariaMeetingReaderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaMeetingReaderPanel.swift; path = Source/Otzaria/Reading/OtzariaMeetingReaderPanel.swift; sourceTree = SOURCE_ROOT; };
 		AE1220261220000000000010 /* OtzariaStudyCommunicationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudyCommunicationAdapter.swift; path = Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift; sourceTree = SOURCE_ROOT; };
 		AE1220261220000000000000 /* OtzariaStudySourceDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaStudySourceDescriptor.swift; path = Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift; sourceTree = SOURCE_ROOT; };
+		DBC33A6536942C534E121C99 /* MaayanotCoverPalette.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/Library/MaayanotCoverPalette.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		44E2F7069A2E109F284D68E8 /* MaayanotHanlinAppearance.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinAppearance.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -8325,6 +8369,7 @@
 				FDA842E8323169170A399660 /* HanlinPresentationKit in Frameworks */,
 				829D49E8D53B17F8DC941D5C /* HanlinScriptUI in Frameworks */,
 				2FD51BEC2F73D12A7CB4B534 /* OtzariaSearchEngine.xcframework in Frameworks */,
+				AB923BA48A74A017A2894A94 /* HanlinPlatformContracts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -8357,6 +8402,7 @@
 				33561C2D6E9041BF6E86CEF9 /* HanlinPresentationKit in Frameworks */,
 				51A6352C060B54D792D8CF36 /* HanlinScriptUI in Frameworks */,
 				3D851852623876894425762E /* OtzariaSearchEngine.xcframework in Frameworks */,
+				166F7D0A1B4A5B234BE9D664 /* HanlinPlatformContracts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -10449,6 +10495,8 @@
 				F22E370DB3CAD49E6A452A98 /* AnnotationFirstSaveSession.swift */,
 				3D3792256D62745129E587C9 /* OtzariaHanlinSharedAccountConnection.swift */,
 				DE08418B93194C672B121F61 /* ITorahSharedAccounts.xcstrings */,
+				DBC33A6536942C534E121C99 /* MaayanotCoverPalette.swift */,
+				44E2F7069A2E109F284D68E8 /* MaayanotHanlinAppearance.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -10704,6 +10752,7 @@
 				F2F46D51E31664311782BB11 /* HanlinChatUI */,
 				98195D2650647DF6F5479C4C /* HanlinPresentationKit */,
 				1AA32897E053350B80855946 /* HanlinScriptUI */,
+				143531B6ECC320D19DE9F3FE /* HanlinPlatformContracts */,
 			);
 			productName = "MaktabahAction";
 			productReference = 4AE28A8895E70981BBF9A597;
@@ -10760,6 +10809,7 @@
 				10A7EC2AEAF3C4E637A5465B /* HanlinChatUI */,
 				33E54208628A41FCCFBD6A1F /* HanlinPresentationKit */,
 				3D17E18ED4F1550D676A14B3 /* HanlinScriptUI */,
+				5F75A47791A01DC6C8EF18B0 /* HanlinPlatformContracts */,
 			);
 			productName = "MaktabahShare";
 			productReference = 6F517BF5DD2D94B51AC8A9FB;
@@ -12843,6 +12893,7 @@
 				F4B493F7A35DA0D92C31B1C7 /* AnnotationFirstSavePersistence.swift in Sources */,
 				F50A9AE19C95B965A609BB7F /* AnnotationFirstSaveSession.swift in Sources */,
 				30EA901A400772BE9E30A87D /* OtzariaHanlinSharedAccountConnection.swift in Sources */,
+				DB33CB958C4F463DAD9FDEF9 /* MaayanotCoverPalette.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -13242,6 +13293,9 @@
 				56A8269342D03099E2A9DE06 /* iOSIbarotTextView.swift in Sources */,
 				418FF6C26EDB69DBB8F4A09A /* ChavrusaSefariaBridgeModule.m in Sources */,
 				635A6431F5753966AC44386D /* ChavrusaSefariaBridgeModule.swift in Sources */,
+				3292C8E12F349DD900BC8383 /* MaayanotHanlinAppearance.swift in Sources */,
+				8D771A9F1DB9A737A7CAC6B6 /* MaayanotCoverPalette.swift in Sources */,
+				93F692303B280159A81AE9A9 /* ThemeComponents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -13639,6 +13693,8 @@
 				9B146494284942200A3BB80C /* iOSIbarotTextView.swift in Sources */,
 				F39F0DF9495DFB4053017593 /* ChavrusaSefariaBridgeModule.m in Sources */,
 				3A470D7E46A8543C5B71A8E4 /* ChavrusaSefariaBridgeModule.swift in Sources */,
+				F7B6032C4B82601D45371517 /* MaayanotHanlinAppearance.swift in Sources */,
+				2BE4C077C8AE81F372CCC179 /* MaayanotCoverPalette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -15414,6 +15470,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4A9FE1115BECC35F51ABA805;
 			productName = "ITorahSharedAccountAdapter";
+		};
+		143531B6ECC320D19DE9F3FE /* HanlinPlatformContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7ACD0375437AEDE1033DEFB5;
+			productName = "HanlinPlatformContracts";
+		};
+		5F75A47791A01DC6C8EF18B0 /* HanlinPlatformContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7ACD0375437AEDE1033DEFB5;
+			productName = "HanlinPlatformContracts";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

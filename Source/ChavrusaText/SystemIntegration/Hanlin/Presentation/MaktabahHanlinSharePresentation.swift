@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import HanlinPlatformContracts
 
 /// Capture from the actual original compact reader once, then revalidate the
 /// same source bytes before any inference. This view never auto-sends a prompt.
@@ -16,7 +17,10 @@ struct MaktabahHanlinSharePresentation: View {
                     systemImage: "book.closed", description: Text(error))
             } else { ProgressView() }
         }
-        .hostColors()
+        // The loading and error states have no Hanlin screen behind them yet.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .hanlinHostScreen()
+        .maayanotHanlinColors()
         .task {
             guard model == nil, error == nil else { return }
             do {
@@ -43,19 +47,6 @@ struct MaktabahHanlinSharePresentation: View {
             } catch { self.error = MaktabahHanlinFailure.message(error) }
         }
         .onDisappear { model?.cancel() }
-    }
-}
-private extension View {
-    /// The app's colours for this Hanlin screen. The Action and Share extensions
-    /// compile this file too, but the app palette (MaayanotHanlinAppearance and
-    /// the app theme colours) is built only into the app, so there it keeps the
-    /// SDK's colours.
-    @ViewBuilder func hostColors() -> some View {
-        #if MAKTABAH_EXTENSION
-        self
-        #else
-        maayanotHanlinColors()
-        #endif
     }
 }
 #endif
