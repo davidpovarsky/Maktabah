@@ -327,11 +327,19 @@ first compiled and run in the second integration build. Until then they are unpr
   took its new height without animation; the approved design has the rows below move smoothly, so that was
   replaced. Rows inserted and removed instead of growing left a gap in the card while they faded in.
 - **If undone:** The place line and found line are cut or misplaced while a result opens or folds.
+- **Height by progress (2026-12-23):** a List row whose final height alone changes takes it in one step: in
+  build 5 the found line and the cards below jumped at once and only the new lines faded in (measured frame by
+  frame). The growing rows now show a fraction of their measured full height, driven by an Animatable progress
+  that the toggle's spring moves, so the List gets a new height in every frame; in a stand-alone sample the
+  found line and the card below then move together over the whole spring (about 16 steps instead of 1), and a
+  line that arrives during the opening retargets smoothly. Inserting rows instead also moves smoothly but shows
+  a gap while the new cell fades in; a ScrollView with a LazyVStack would lose the List's swipe actions. The
+  per-place state is written only when a value changes.
 - **Where:** `SearchResultPlacePart`, `SearchResultPlaceRow` and `SearchResultCardContent` in
   `SearchResultCard.swift`; `placeRows` in `SearchResultsListView.swift`; `defaultMinListRowHeight` 0 in
   `searchCardList`.
 - **Commits:** 5a4518e1f5, 59e29cd057, 9c5c298be2, and the commit that brought these rows.
-- **Test:** `SearchFoundLineSplitTests` (the found line's three parts) and
+- **Test:** `SearchCardGrowthTests` (height by progress), `SearchFoundLineSplitTests` (the found line's three parts) and
   `SearchCardOpeningAcceptanceTests` (UI: opening and folding three places keeps the place line, the arrow and
   the places above where they were). The opening itself was checked in a
   stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
