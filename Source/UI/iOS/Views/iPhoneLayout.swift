@@ -18,8 +18,6 @@ struct iPhoneLayout: View {
     @StateObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.maktabahNativeRoutingSession) private var routingSession
 
-    @Namespace private var searchZoom
-
     var libraryOnly = false
 
     /// A result's book lies over the search tab, while its own mode stays
@@ -166,11 +164,12 @@ struct iPhoneLayout: View {
             SearchModeView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
-                .environment(\.searchResultZoomNamespace, searchZoom)
+                // No zoom on iPhone: when the book closes, UIKit asserts that the
+                // zoom's source is in a window, and here the search screen that
+                // holds it is not, even with the source outside the list.
                 .adaptiveReaderPush(
                     item: readerSelection(in: .search),
-                    manager: bManager,
-                    zoomNamespace: searchZoom
+                    manager: bManager
                 )
                 .toolbarGeneral(showSettings: $showSettings)
         }

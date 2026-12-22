@@ -279,9 +279,7 @@ struct iOSMainView: View {
 // MARK: - Navigation Helper
 
 extension View {
-    /// With `zoomNamespace`, the book zooms out of the row it was opened from.
-    func adaptiveReaderPush(item: Binding<BooksData?>, manager: iOSNavigationManager,
-                            zoomNamespace: Namespace.ID? = nil) -> some View {
+    func adaptiveReaderPush(item: Binding<BooksData?>, manager: iOSNavigationManager) -> some View {
         navigationDestination(item: item) { book in
             let tab = manager.openTabs.first(where: { $0.book.id == book.id && $0.id == manager.activeTabId })
                 ?? manager.openTabs.first(where: { $0.book.id == book.id })
@@ -292,34 +290,12 @@ extension View {
             )
             .id(tab?.id)
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
-            .modifier(SearchHostedReader(manager: manager, zoomNamespace: zoomNamespace))
         }
     }
 
     /// `offersSettings` is false in a window that has no settings sheet.
     func toolbarGeneral(showSettings: Binding<Bool>, offersSettings: Bool = true) -> some View {
         modifier(GeneralToolbar(showSettings: showSettings, offersSettings: offersSettings))
-    }
-}
-
-/// The iPhone's reader over the search results: the system zoom without its
-/// pull down, which would close the book instead of turning the page.
-private struct SearchHostedReader: ViewModifier {
-    let manager: iOSNavigationManager
-    let zoomNamespace: Namespace.ID?
-    @State private var closing = MaayanotReaderClosing()
-
-    func body(content: Content) -> some View {
-        if let zoomNamespace {
-            content
-                .background { MaayanotReaderBackSwipeGuard(scope: .pullDown, closing: closing) }
-                .onChange(of: manager.activeTabId) { _, _ in
-                    if !manager.closesOntoSearchRow { closing.usesStandardTransition() }
-                }
-                .modifier(MaayanotReaderZoom(source: manager.readerSourceRow, namespace: zoomNamespace))
-        } else {
-            content
-        }
     }
 }
 

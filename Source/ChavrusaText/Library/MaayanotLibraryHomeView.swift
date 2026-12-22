@@ -452,26 +452,15 @@ private struct MaayanotPaperCard: ViewModifier {
 /// While a book is open, a sideways swipe turns the sidebar's pages or the
 /// book's; closing the book belongs to its own back button.
 struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
-    enum Scope {
-        /// Every swipe that closes the book.
-        case all
-        /// Only the zoom's pull down, which here turns to the previous
-        /// chapter; swiping back from the edge still closes the book.
-        case pullDown
-    }
-
-    var scope = Scope.all
     var closing: MaayanotReaderClosing?
 
     func makeUIViewController(context: Context) -> Controller { Controller() }
     func updateUIViewController(_ controller: Controller, context: Context) {
-        controller.scope = scope
         closing?.controller = controller
         controller.suspend()
     }
 
     final class Controller: UIViewController {
-        var scope = Scope.all
         private weak var owner: UINavigationController?
 
         /// Drops the zoom from the pushed screen, so it leaves by the plain pop.
@@ -487,10 +476,8 @@ struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
         }
 
         private func set(_ enabled: Bool) {
-            if scope == .all {
-                owner?.interactivePopGestureRecognizer?.isEnabled = enabled
-                if #available(iOS 26.0, *) { owner?.interactiveContentPopGestureRecognizer?.isEnabled = enabled }
-            }
+            owner?.interactivePopGestureRecognizer?.isEnabled = enabled
+            if #available(iOS 26.0, *) { owner?.interactiveContentPopGestureRecognizer?.isEnabled = enabled }
             // The zoom adds its own ways to close: a pull down, which here
             // turns to the previous chapter, and a drag from the edge, which
             // opens the sidebar. They sit on the pushed screen's own view.
@@ -498,7 +485,6 @@ struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
             while let current = next, current !== owner?.view {
                 for gesture in current.gestureRecognizers ?? [] {
                     guard let name = gesture.name, name.contains("ZoomInteractiveDismiss"), !name.contains("Pinch") else { continue }
-                    if scope == .pullDown, name.contains("Edge") { continue }
                     gesture.isEnabled = enabled
                 }
                 next = current.superview
