@@ -23,6 +23,13 @@ struct iOSLibraryView: View {
         )
 
         libraryVC(viewModel: viewModel)
+            // A search that matches no book says so instead of an empty list.
+            .overlay {
+                let query = viewModel.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !query.isEmpty, viewModel.hasLoadedLibrary, viewModel.displayedCategories.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                }
+            }
             .modifier(MaktabahNativeLibraryComponentContainer(model: viewModel))
             .onChange(of: viewModel.selectedBookIds) { _, _ in
                 handleSelectionChange(viewModel: viewModel)
