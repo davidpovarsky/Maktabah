@@ -15043,7 +15043,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/TorahInspectorKit.git";
 			requirement = {
 				kind = revision;
-				revision = e856a2ce36460f5a29ff71447fdb764f60446865;
+				revision = 9b09ea0eb8d5fea2845882d42ce12f8600121321;
 			};
 		};
 		CEF000000000000000000001 /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {
