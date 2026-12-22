@@ -154,3 +154,7 @@ Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift
 Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift
 Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift
 Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift
+Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift
+Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift
+Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift
+Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift

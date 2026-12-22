@@ -185,7 +185,12 @@
         "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
         "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
         "Source/PrivacyInfo.xcprivacy",
-        "Source/Features/Annotations/Models/Annotation.xcstrings"
+        "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Bold.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/FrankRuhlLibre.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoRashiHebrew.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoSerifHebrew.ttf"
       ]
     },
     {
@@ -254,7 +259,12 @@
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings",
-        "Source/Features/Annotations/Models/Annotation.xcstrings"
+        "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Bold.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/FrankRuhlLibre.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoRashiHebrew.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoSerifHebrew.ttf"
       ],
       "swiftObjCInteropMode": "objc"
     },
@@ -302,7 +312,12 @@
         "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
-        "Source/Features/Annotations/Models/Annotation.xcstrings"
+        "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Bold.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/FrankRuhlLibre.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoRashiHebrew.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoSerifHebrew.ttf"
       ],
       "swiftObjCInteropMode": "objc"
     },
@@ -395,7 +410,12 @@
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
-        "Source/Features/Annotations/Models/Annotation.xcstrings"
+        "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Bold.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/DavidLibre-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/FrankRuhlLibre.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoRashiHebrew.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/NotoSerifHebrew.ttf"
       ],
       "swiftObjCInteropMode": "objc"
     }
