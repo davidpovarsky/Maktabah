@@ -501,7 +501,9 @@ final class MaayanotReaderClosing {
 }
 
 extension EnvironmentValues {
-    /// Set by the stack that shows a book over the search results.
+    /// Set by the stack that shows a book over the search results, on iPad only.
+    /// On iPhone the search screen leaves the window before the pop, and UIKit
+    /// asserts (crashes) when a zoom closes onto a source outside a window.
     @Entry var searchResultZoomNamespace: Namespace.ID?
 }
 

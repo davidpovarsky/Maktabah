@@ -1,0 +1,369 @@
+# Fork decisions
+
+Deliberate choices in this fork that differ from the original Maktabah or from what the code looked like
+before. Read the entry for an area before you change or revert it. Add an entry with every new deliberate fix.
+
+Each entry gives: what we do, why, what breaks if it is undone, where (file and symbol), the commit, and the
+test that guards it. "Reason not recorded" means no commit, spec or note gives the reason; do not invent one.
+Commits are on `codex/maayanot-integration-20261222` unless noted.
+
+Guard tests written for this file are in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. They were written without a build; they are
+first compiled and run in the second integration build. Until then they are unproven.
+
+## UI fidelity
+
+### Stay faithful to the original Maktabah
+- **What:** The interface follows upstream Maktabah (bismillah-100/Maktabah). Its components, colours, titles,
+  lists and toolbars are reused. Something new appears only where the owner asked for it.
+- **Why:** Owner rule, 2026-12-21.
+- **If undone:** Screens drift from the original and the owner rejects them.
+- **Where:** `AGENTS.md`, "Standing UI rule"; `DESIGN_LANGUAGE.md`.
+- **Commit:** 067f0d26ff.
+- **Test:** none.
+
+### Deviations the owner approved
+- **Notes screen improvements.**
+  - What: Place, quote, note and tags on each row. Group counts. Book, colour and kind filter chips beside the
+    original tag chips. Short lists (30 notes or fewer) open expanded. Explained empty and no-match states.
+  - Why: Owner approved after a mockup. Kept in its own commit so that it can be taken or dropped alone.
+  - Where: `iOSAnnotationViewController`, `iOSAnVC+TagFilter`, `iOSTagFilterHeaderView`, `AnnotationContentView`,
+    `AnnotationViewModel` (`selectedBookId`, `selectedColorHex`, `kindFilter`), `AnnotationTreeFilter`
+    (`AnnotationKindFilter`), and the sidebar Highlights/Notes rows in `iPadLayout`.
+  - Commit: 878cdf19bd.
+  - Test: `MaktabahTests/AnnotationTreeDiffTests.swift`, suite "Notes list filters".
+- **"Sort by place in the book" and "פרק" for whole-chapter notes.**
+  - What: Notes order by reference (Genesis 1:3), where the printed page is 1 for every note. A note on a whole
+    chapter shows "פרק א׳". Nothing stored changes.
+  - Why: Owner request.
+  - Where: `AnnotationTreeBuilder.referenceNumbers`, `AnnotationContentView`, `AnnotationListView`.
+  - Commit: 291035a93d.
+  - Test: "Notes list place order" in `AnnotationTreeDiffTests.swift`.
+- **Add-ons and share icons in the editor's "Note" heading.**
+  - What: The icons sit at the end of the original's Note heading, not in the toolbar or in rows of their own.
+  - Why: Owner feedback. The form keeps the original's rows and fits without scrolling.
+  - Where: `iOSAnnotationEditorSheet.noteHeader`.
+  - Commit: 02fe38b5b6.
+  - Test: `MiniAppsAnnotationAcceptanceTests` (UI).
+- **"Report a problem" row (`settings-report-problem`).**
+  - Why: Owner request. It uses the shared iTorahDiagnosticsKit (see Diagnostics report below).
+  - Commits: 5ef0554cf3, 564d5e0ba1.
+  - Test: no test for the row itself.
+- **The "Assistant and add-ons" settings section.**
+  - What: The Hanlin launcher (one picker: hidden or one of three styles) and the add-ons preferences.
+  - Why: These are ours; the original has neither.
+  - Where: `SettingsView.assistantSection`, `MaayanotHanlinLauncherSettingsRow`.
+  - Commit: 5e58492f5b.
+  - Test: no test.
+- **Search result cards, panel cards, loading placeholders and the zoom from a result into the book.**
+  - What: One card per book in search results; the study panel's card surfaces; placeholder cards while an
+    online search loads (after 300 ms, for at least 400 ms); the system zoom from the tapped result.
+  - Why: The design in `search-cards-design/SPEC.md`, which the owner approved on 2026-12-21 ("implement
+    exactly"). The spec is kept outside this repository.
+  - Commits: 1b755d39b2, cfd073b1f9, 024ffb104c, 22794bd24c.
+  - Test: no test for the design itself. See also "No zoom on iPhone" and "The found line stays in place".
+- **Link details shown inside the study panel.**
+  - Commit: 219ca2c48d.
+  - Why: reason not recorded.
+
+## Note editor
+
+### The original form, restored
+- **What:**
+  - One Cancel and one Save in the toolbar: `annotation-cancel-toolbar`, `annotation-save-toolbar`.
+  - Sections in the order Note, Style, Tags, Delete. Delete (`annotation-delete`) appears only for a saved note.
+  - New notes open with the keyboard.
+  - A changed note cannot be swiped away (`interactiveDismissDisabled` when `hasUnsavedChanges`).
+  - The text view grows up to 260 pt.
+- **Why:** Duplicate Save/Delete/Cancel rows and toolbar icons were added in the fork; the owner wants the
+  original editor.
+- **If undone:** Two of each control, and a swipe loses edits.
+- **Where:** `Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift` (upstream-owned).
+- **Commit:** 834f9859da.
+- **Test:** `ProductionAnnotationEditorAcceptanceTests`, `HighlightAnnotationAcceptanceTests` and
+  `NativeRoutingAcceptanceTests` (UI, by those ids).
+
+### Opening an underlined note keeps its colour
+- **What:** The underline switch is a binding (`underlineBinding`), not `.onChange` on the state.
+- **Why:** `.onChange` also ran while the editor opened and repainted every underlined note.
+- **Where:** `iOSAnnotationEditorSheet.underlineBinding`.
+- **Commit:** 834f9859da.
+- **Test:** no test.
+
+### Fixed palette
+- **What:** The five colours keep their order. A note with another colour shows it as one extra circle.
+  Colours within 0.02 of each other, or that differ only by light/dark mode, count as the same circle.
+- **Why:** The order moved with the last choice, and stored hex values made duplicate circles.
+- **Where:** `UserDefaults.defaultHighlightColors`, `iOSAnnotationEditorSheet.isSameColor`.
+- **Commits:** 02fe38b5b6, ee60aeb5d7.
+- **Test:** no test.
+
+### Plain colour names
+- **What:** Simple colour names in the menu, on the circles and for VoiceOver.
+- **Why:** The system's names repeated ("red" for both red and pink).
+- **Where:** `AnnotationColorName`.
+- **Commit:** a7e7247306.
+- **Test:** no test.
+
+### A new panel note starts on the first palette colour
+- **What:** Uses `UserDefaults.defaultHighlightColors.first`, not the yellow #FFFF00.
+- **Why:** That yellow is outside the palette and showed as a sixth circle.
+- **Where:** `iOSReaderWorkspaceView`, the study panel's new-note presentation.
+- **Commit:** f3a5e28fbd.
+- **Test:** no test.
+
+### The study panel's note sheet has one height
+- **What:** No medium/large detents.
+- **Why:** With two heights, the sheet jumped when the keyboard closed.
+- **Where:** `iOSReaderWorkspaceView`.
+- **Commit:** 4c6436f2a5.
+- **Test:** no test.
+
+### The editor column is attached only when a docked editor exists
+- **What:** The window-wide `.inspector` for rich editors is attached only if a registered editor supports
+  `.sidebar`. This is decided once per process (`hasSidebarEditor`), so the root view never changes.
+- **Why:** Attached with no such editor, UIKit showed an empty ~255 pt column beside every iPad screen after a
+  visit to the notes list, and kept it on every tab.
+- **If undone:** The empty column returns. Making the decision change at run time rebuilds the root view.
+- **Where:** `AnnotationEditorPresentationHost.hasSidebarEditor`, `AnnotationEditorSidebarColumnPolicy.isNeeded`,
+  `AnnotationEditorSidebarColumn`.
+- **Commit:** 3e1727d4c0. The rule was moved into `AnnotationEditorSidebarColumnPolicy` (same behaviour) so that
+  it can be tested.
+- **Test:** `AnnotationEditorSidebarColumnGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. It guards the rule, not the modifier:
+  attaching `.inspector` without the `enabled` check would not fail it.
+
+## Settings
+
+### Hidden settings, and how to restore them
+- **What:**
+  - Choices the app can make itself are automatic and hidden. Every saved value stays in effect.
+  - Development and qualification rows exist only in DEBUG builds:
+    - search diagnostics (`settings-search-diagnostics`)
+    - the active backend id and transition state
+    - cross-platform sync and its worker address (`debugSyncSection`)
+    - the editor presentation row
+  - Editor type choices show only in DEBUG, or when an override is saved, so that it can be undone.
+  - "Prepare existing notes" (`annotation-backfill-settings`) moved into the editor settings. It is hidden in
+    ordinary builds and never runs by itself.
+  - The one-row Advanced page is gone; its row is back in the notes section.
+- **Why:** Owner: fewer technical rows; debug and qualification screens only in debug builds.
+- **Restore:** Use a Debug build, or remove the `#if DEBUG` around the row. Stored keys were not renamed.
+- **Where:**
+  - `SettingsView` (upstream-owned): `helpSection`, `debugSyncSection`, the library source section.
+  - `AnnotationEditorSettingsRows` in `AnnotationEditorSettingsUI.swift`.
+- **Commits:** 5e58492f5b, 4c6436f2a5.
+- **Test:** `UnifiedAnnotationEditorPreferenceAcceptanceTests` and `ProductionAnnotationEditorAcceptanceTests`
+  (UI) cover the editor rows. No test for the other hidden rows.
+
+### Full resync uses the normal action colour
+- **What:** The full resync action is no longer red.
+- **Why:** It fetches everything again and deletes nothing. Red marks a destructive action.
+- **Where:** `SettingsView`, the notes section.
+- **Commit:** 26afc83d9c.
+- **Test:** no test.
+
+### Settings switches use the original's orange
+- **What:** `SwitchToggleStyle(tint: .header)`, not the app's green.
+- **Why:** The original's switches are orange.
+- **Where:** `SettingsPageStyle`.
+- **Commit:** 4c6436f2a5.
+- **Test:** no test.
+
+### Diagnostics report: contents and privacy
+- **What the report holds:** OS version, app version and build as numbers, the active library, and plain states
+  (ready, missing, needs repair, failed, unknown) for the books, the dictionary and the two search indexes.
+  It also holds the library release number.
+- **What it never holds:** Notes, searches, history, book names, paths, release tags or error text.
+- **How it is used:** Each tap reads local state once, with no network, download or repair. The user sees the
+  report and shares it from the system sheet; nothing is sent by the app. The file is `Maayanot-report.json`.
+- **Why:** Owner request for a shared, private report. SearchDiagnosticsView stays debug-only and is not
+  polished, because the kit replaces it.
+- **Where:** `Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift`, `ReportProblemRow`. The adapter lives
+  in the fork layer because `Source/Features` is upstream-protected.
+- **Commits:** 5ef0554cf3, 564d5e0ba1, ef3a621ab0.
+- **Test:** `Maktabah-iOSNativeTests/MaayanotDiagnosticsReportTests.swift`.
+
+## Lists and direction
+
+### Original row order in Hebrew
+- **What:** The shared list row puts the arrow, icon and name in that order from the reading side, with the
+  indentation on that side. Separators start under the name.
+- **Why:** The row had been switched to the natural direction, but its subviews kept the forced left-to-right
+  order. That reversed rows in Hebrew in the library tree, the search book filter, narrators and note groups.
+- **If undone:** Hebrew rows read backwards.
+- **Where:** `ListContentView` (arranged order, `indentConstraint`) and
+  `BaseHierarchicalListViewController.setStandardItemSeparatorHandler`. Both are upstream-owned.
+- **Commits:** 24c3dd20a7 (also 2ca84c3476).
+- **Test:** `ListRowOrderGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the arrow's side in right-to-left and left-to-right
+  layout).
+
+### English translations read left to right
+- **What:** Text direction follows the first letter that has one, per paragraph. Hebrew and Arabic read right to
+  left; Latin text reads left to right.
+- **Why:** The reader forced right-to-left on any text in one language, a rule from the Arabic original. English
+  was right-aligned, with its punctuation at the wrong end.
+- **Where:** `ArabicTextRenderer.startsRightToLeft` and `iOSReaderView` (`_ReaderTextContentView`). Both are
+  upstream-owned.
+- **Commit:** 09cd30a06a.
+- **Test:** `TranslationDirectionGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift` (the first-letter rule and the rendered
+  paragraph direction).
+
+## Search
+
+### One sort control, and the original's book filter in the results header
+- **What:** The round sort button is gone; sorting is the header's Sort chip (`global-search-header-sort`).
+  The original's "filter by books" field (`global-search-result-filter`) sits beside the title, or under it on
+  iPhone and at large text sizes. The header keeps its height when the keyboard opens.
+- **Why:** The owner's own requests (commits dated 2026-12-22): one sort control, and a small search field that
+  is the original's own filter field. The round button repeated the chip's menu; the magnifier opened a
+  separate filter row the original does not have. At large sizes the keyboard squeezed the header, and the
+  field covered the count.
+- **Where:** `GlobalSearchResultsHeader`, `ResultsBookFilterField`, `GlobalSearchHeader`.
+- **Commits:** df1c7af103, f4672c9338, 89e98d153c, 33fe678a8a.
+- **Test:** `GlobalSearchNativeAcceptanceTests` (UI) uses the field and the chip.
+
+### The found line stays in place when a result opens or folds
+- **What:** The new text replaces the old at once; there is no cross-fade, and its frame is not animated.
+- **Why:** A cross-fade drew the line twice, offset. An animated frame showed it cut or out of place while the
+  card resized.
+- **Where:** `SearchResultCardRow` in `SearchResultCard.swift`.
+- **Commits:** 5a4518e1f5, 59e29cd057.
+- **Test:** no test.
+
+### No zoom on iPhone
+- **What:** On iPad a result zooms into the book. On iPhone a result opens with the standard push.
+- **Why:** On iPhone, closing the book crashed. UIKit asserts that a zoom's source is in a window, and the search
+  screen holding it had already left the window when the pop started. A stand-in source did not help.
+- **If undone:** A crash on closing a book opened from search on iPhone.
+- **Next step:** The zoom is off on iPhone only because of this crash. Try it again with a newer SDK.
+- **Where:**
+  - `iPhoneLayout`: no `searchResultZoomNamespace`.
+  - `iOSMainView.adaptiveReaderPush`: no zoom argument.
+  - `MaayanotReaderZoom` is used only from `iPadLayout.readerDestination`.
+  - The `searchResultZoomNamespace` environment entry.
+- **Commits:** 99f84ca2d6 (after a28a485088).
+- **Test:** `iPhoneSearchZoomAcceptanceTests.testOpeningAndClosingAResultThreeTimesKeepsTheResults` (UI, iPhone
+  simulator; skips with a message on iPad). It opens a search result and closes the book three times, and the
+  app must still be running on the results. It uses the installed miniTest10 Otzaria fixture and the runner's
+  `GLOBAL_SEARCH_TEST_QUERY`, like the other search acceptance tests, so it needs no network. A unit test
+  would need the upstream-owned `iPhoneLayout`, `iPadLayout` and `iOSMainView` restructured.
+
+### Exact-place lookup
+- **What:**
+  - A chapter or verse ("Genesis 1:3", "שמות כג:ד", "ברכות ב.") is answered from the local Sefaria library.
+    Hebrew titles and numerals are read locally.
+  - A whole section is proven by its section reference and its text. A single verse still needs a real segment
+    reference.
+  - The online resolver, used for other spellings, has an 8 s limit.
+  - "Could not check right now" (`couldNotCheck`) is shown apart from "no such passage" and retries twice while
+    the window is open.
+  - The same lookup runs above the iPhone library's list filter.
+- **Why:** Every chapter lookup was rejected as an invalid response, because the original offline content names
+  segments by number only. Slow or offline lookups were shown as "not found".
+- **Where:**
+  - `LibraryPassageMatch` (`onlineLimit`, `Outcome.couldNotCheck`) in `LibraryCommandPaletteAdapter.swift`.
+  - `EmbeddedHebrewReference` in `ActionBackendCoordinatorFacade.swift`.
+  - `EmbeddedActionResponseProof`.
+  - `iOSLibraryView`.
+- **Commits:** 466c7f2bc5, 843a5f49f1, 3515af8ad9 (counts-only logs).
+- **Test:**
+  - `BackendSemanticsTests.testEmbeddedSectionIsProvenBySectionRefWithoutSegmentRefs` (section proof) and the
+    existing strict segment test.
+  - `PassageLookupGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: the 8 s limit, the time limit itself, "could not check" versus
+    "not found", Hebrew numerals, addresses and titles. For the tests, `withTimeLimit` is no longer private,
+    and the two "could not check" rules are now `LibraryPassageMatch.onlineLookupFailed` and
+    `Outcome(matches:lookupFailed:)`; behaviour is the same.
+  - The two retries are not tested. They are inline in two views, one of them upstream-owned
+    (`iOSLibraryView`).
+
+## Libraries and data
+
+### Sefaria runtime follows a replaced session
+- **What:** `waitForReady` throws `SESSION_REPLACED` as soon as the bridge epoch moves past the awaited one.
+  Bootstrap then follows the newest epoch within the same deadline. Two counters in the app defaults record
+  how often the runtime became ready and how often it followed a replacement.
+- **Why:** Epochs only grow. When the React Native host attached or replaced its transport after the epoch was
+  read (more likely under load), the library failed after 25 s with READY_TIMEOUT although the runtime was
+  ready. Before the change, 3 of 4 cold launches under load failed.
+- **If undone:** Intermittent READY_TIMEOUT at cold launch.
+- **Where:** `SefariaJSRPCBridge.waitForReady`, `SefariaRuntimeManager` bootstrap, `SefariaRuntimeStartupCount`.
+- **Commit:** 2f69164899.
+- **Test:** `SefariaSessionEpochGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: a wait on a replaced session ends at once with
+  SESSION_REPLACED; a runtime that never becomes ready still ends in READY_TIMEOUT. Both skip when a live
+  runtime is attached. The bootstrap loop that follows the newest session is not tested: it is inline in
+  `SefariaRuntimeManager` and drives the real host.
+
+### No reading log in release builds
+- **What:**
+  - Release builds neither write nor build the reader trace or timing log; messages are autoclosures behind
+    `#if DEBUG`.
+  - Debug builds keep them in Caches, capped.
+  - The index log is written in all builds but sits in Caches, is capped, and keeps file names without folders.
+  - On first launch the two old logs in Documents/OtzariaLogs are removed, and the folder too if it is empty.
+  - The Sefaria bridge does not log whole events in release builds.
+  - References, queries and tag names in logs are private.
+- **Why:** The reader log recorded every tap with book, line and reference. It had no size limit and sat in
+  Documents, which the Files app shows.
+- **If undone:** Reading history is exposed in Files and grows without limit.
+- **Where:**
+  - `OtzariaFileLogger.log`, `OtzariaLogFile`, `OtzariaLegacyLogCleanup` (called from `MaktabahApp`, which is
+    upstream-owned).
+  - `OtzariaPerformanceTelemetry`, `OtzariaIndexFileLogger`, `SefariaJSRPCBridge`.
+- **Commits:** 86fb089f66 (the change is complete only with 405fbb2ad1).
+- **Test:** `ReadingLogGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: the cleanup removes only the two old logs, removes the
+  folder only when empty, and runs once; logs sit in Caches and stay under their limit.
+  `testReleaseBuildWritesNoReaderTrace` calls the trace and checks that no message is built and no file or line
+  appears. It applies only when the app is compiled without DEBUG (`OtzariaFileLogger.isEnabled`, added for
+  this); in a DEBUG build it skips with a message. The integrated test build is Release with testability on.
+  The timing log goes through the same trace, so it is covered too.
+
+### Book names resolved when shown; stored data not rewritten
+- **What:** A shown name comes from the loaded catalogue, by backend and work key, before the stored title.
+  Nothing stored is rewritten.
+- **Why:** A stored title keeps the language of the run that saved it, so history, recent books and notes on
+  older Sefaria books showed "Exodus" in Hebrew or "שמות" in English.
+- **If undone:** Mixed-language names. Rewriting stored titles instead would change user data.
+- **Where:** `LibraryCatalogStore.currentTitle(forWorkKey:backend:)`, `Annotation+LibraryResolution`,
+  `MaktabahBackendAdapter`.
+- **Commits:** 97fe5575c7 (also 879e0877bb).
+- **Test:** `CatalogueTitleGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`, on `LibraryCatalogStore.currentTitleIndex`, which was
+  moved out of `currentTitle` (same behaviour). It guards the name index, not the order of lookups in
+  `Annotation.resolvedBookTitle` and `MaktabahBackendAdapter`, which use shared singletons.
+- **Known gap:** Old Sefaria notes whose book is not in the catalogue can still show the stored English title.
+
+### Rashi first among the commentators
+- **What:** `LibraryStudyCommentator.known` lists Rashi first. The order of that list is the order on the page.
+- **Why:** The commit says "Commentators follow the study order". The reason for Rashi's place: reason not
+  recorded.
+- **Where:** `Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift`.
+- **Commit:** 879e0877bb.
+- **Test:** no test.
+
+## Build
+
+### TorahInspectorKit is pinned in five places that move together
+- **What:** The same revision (now e856a2c) is named in five places:
+  1. `Package.swift` (`inspectorDependency`)
+  2. `Maktabah.xcodeproj/project.pbxproj`
+  3. `Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+  4. the `Vendor/HanlinSDK` submodule commit
+  5. the `Vendor/NotebookEditorSDK` submodule commit
+
+  Each submodule commit pins the kit itself.
+- **Why:** The app and both SDKs must resolve one kit revision.
+- **If undone:** Moving one place alone leaves two different revisions of the kit in one package graph.
+- **Commits:** c51e23d16c (before it: 219ca2c48d, a4d6a7ea86, 53cb222175).
+- **Check:** `python3 Scripts/check-torah-inspector-kit-pins.py` (add `--fetch` when the submodules are not
+  checked out). It exits 1 when a pin differs. It also notes, without failing, the SDKs' own stand-alone
+  `Package.resolved` files and the unused `Scripts/CI/prepare-swift-packages.py`, which name older revisions.
+  No workflow runs it. Proposal, left to the owner: a step `python3 Scripts/check-torah-inspector-kit-pins.py
+  --fetch` in the fork-owned `sqc-source-hygiene-guard.yml`. It needs the runner to have read access to the
+  HanlinSDK and NotebookEditorSDK repositories, which is the owner's decision.
+
+### DEBUG_INFORMATION_FORMAT=dwarf in local builds
+- **What:** Local builds on the build Mac pass `DEBUG_INFORMATION_FORMAT=dwarf` on the xcodebuild command line.
+  The project file is unchanged.
+- **Why:** The Crashlytics build phase runs `upload-symbols` on every dSYM. On the build Mac those uploads kept
+  running for more than a day. With dwarf there is no dSYM and nothing to upload.
+- **Where:** Build commands only; not in the repository.
+- **Commit:** none.
+- **Test:** none.

@@ -395,6 +395,15 @@ private struct AnnotationRetainedEditorContent: View {
     }
 }
 
+/// Whether any registered editor can open in the window-wide column. Separate
+/// from the view so the rule can be tested; see docs/FORK_DECISIONS.md.
+@MainActor
+enum AnnotationEditorSidebarColumnPolicy {
+    static func isNeeded(modes: (AnnotationEditorKind) -> Set<AnnotationEditorPresentationMode>?) -> Bool {
+        AnnotationEditorKind.allCases.contains { modes($0)?.contains(.sidebar) == true }
+    }
+}
+
 /// The window-wide column exists only where an editor can open in it. Attached
 /// without one, UIKit sometimes showed the column empty beside every screen, and
 /// kept it open, after a visit to the notes list.
@@ -415,8 +424,8 @@ private struct AnnotationEditorSidebarColumn<Column: View>: ViewModifier {
 @MainActor
 private struct AnnotationEditorPresentationHost: ViewModifier {
     /// Fixed for the life of the app: editors register when the registry starts.
-    static let hasSidebarEditor = AnnotationEditorKind.allCases.contains {
-        AnnotationEditorViewRegistry.shared.factory(for: $0)?.presentationModes.contains(.sidebar) == true
+    static let hasSidebarEditor = AnnotationEditorSidebarColumnPolicy.isNeeded {
+        AnnotationEditorViewRegistry.shared.factory(for: $0)?.presentationModes
     }
 
     @Environment(\.openWindow) private var openWindow

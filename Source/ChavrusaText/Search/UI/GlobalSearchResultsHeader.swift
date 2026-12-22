@@ -1,6 +1,8 @@
 import SwiftUI
 import UIKit
 
+/// Title, count and the original's book filter. Sorting stays in the one Sort
+/// chip above (`global-search-header-sort`); a second sort menu here repeated it.
 struct GlobalSearchResultsHeader: View {
     @Bindable var session: UnifiedSearchSessionController
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

@@ -5,6 +5,13 @@ import Foundation
 final class OtzariaFileLogger: Sendable {
     static let shared = OtzariaFileLogger()
 
+    /// Whether this build writes the trace. Tests read it to tell a release build.
+    #if DEBUG
+    static let isEnabled = true
+    #else
+    static let isEnabled = false
+    #endif
+
     #if DEBUG
     private let file = OtzariaLogFile(name: "otzaria-reader.log", maximumBytes: 8 * 1024 * 1024)
     #endif

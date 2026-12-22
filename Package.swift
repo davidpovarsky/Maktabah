@@ -138,6 +138,8 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
     if let local = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"], !local.isEmpty {
         inspectorDependency = .package(name: "TorahInspectorKit", path: local)
     } else {
+        // Moves together with project.pbxproj, Package.resolved and the pins inside
+        // Vendor/HanlinSDK and Vendor/NotebookEditorSDK (docs/FORK_DECISIONS.md).
         inspectorDependency = .package(
             url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
             revision: "e856a2ce36460f5a29ff71447fdb764f60446865"

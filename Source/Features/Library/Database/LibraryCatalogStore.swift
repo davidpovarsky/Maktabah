@@ -1070,14 +1070,24 @@ extension LibraryCatalogStore {
         let books = booksById
         return Self.currentTitles.withLock { cache in
             if cache.generation != generation || cache.count != books.count {
-                var titles: [String: String] = [:]
-                for book in books.values {
-                    guard let locator = book.backendLocator, !book.book.isEmpty else { continue }
-                    titles["\(locator.backend.rawValue)|\(locator.workKey)"] = book.book
-                }
-                cache = (generation, books.count, titles)
+                cache = (generation, books.count, Self.currentTitleIndex(books.values))
             }
-            return cache.titles["\(backend.rawValue)|\(workKey)"]
+            return cache.titles[Self.currentTitleKey(workKey: workKey, backend: backend)]
         }
+    }
+
+    /// The name of every catalogue work that has a locator and a name, by
+    /// `currentTitleKey`.
+    static func currentTitleIndex(_ books: some Sequence<BooksData>) -> [String: String] {
+        var titles: [String: String] = [:]
+        for book in books {
+            guard let locator = book.backendLocator, !book.book.isEmpty else { continue }
+            titles[currentTitleKey(workKey: locator.workKey, backend: locator.backend)] = book.book
+        }
+        return titles
+    }
+
+    static func currentTitleKey(workKey: String, backend: BackendID) -> String {
+        "\(backend.rawValue)|\(workKey)"
     }
 }
