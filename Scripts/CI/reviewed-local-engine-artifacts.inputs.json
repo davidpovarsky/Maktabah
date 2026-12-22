@@ -186,15 +186,15 @@
           "bytes": 2137,
           "sha256": "6676db03422a8e74c5dab3905e706e32286ea489173abba2a7d089ece2032381"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/otz/native-occurrence-tests.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/otz/native-occurrence-tests.log": {
           "bytes": 15739,
           "sha256": "d7d5f6250c51bc17b285806cccdd47d7ac015a132a65d37394713559cb7082fe"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-framework-verify.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/otz/original-framework-verify.log": {
           "bytes": 418,
           "sha256": "2d99794eba4594692d3654e17f88ee0c4c8064b11d0dfa58f0669a03df1eb796"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-xcframework.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/otz/original-xcframework.log": {
           "bytes": 22877,
           "sha256": "c96799bc761724e7e5dfcd786ece4e8cb231fd15383a47149d2c1ac0239a3a6c"
         }
@@ -388,19 +388,19 @@
           "bytes": 15601,
           "sha256": "b1d4ee93d3d908993f0c61f43a469a0baa9a5f0bea1d5fc2b942970cee0e7387"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log": {
           "bytes": 11966,
           "sha256": "923aacca4d2014f0218ead0f230c4d825f565948cb96bfdba5b0a86fbf81c22f"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-swift-native-r2.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/zayit/original-swift-native-r2.log": {
           "bytes": 2117,
           "sha256": "1f7449a43afe61f5a3701f401c6de9690fb0bab07e4d516d968c110f053e07f8"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/rust-component-tests.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/zayit/rust-component-tests.log": {
           "bytes": 5826,
           "sha256": "403dd40357c8985b850182eb6b6a7b57a0006c96735627cbea8c4d8bb1dc4c36"
         },
-        "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/verify-xcframework-r3.log": {
+        "Tests/CI/fixtures/original-engine-reuse/producers/zayit/verify-xcframework-r3.log": {
           "bytes": 398,
           "sha256": "1b95a6045df1a0ef8f0b81a66d1a61b21b6d51b0591155488e2c3ef9584b5976"
         }
