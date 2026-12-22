@@ -584,6 +584,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var setupRecovery: OtzariaHanlinSetupRecovery?
     let presentationDescriptor: HostPresentationDescriptor
     let currentWorkReadOffer: OtzariaHanlinCurrentWorkReadScope?
+    /// The book in the reader, also when the assistant cannot read it.
+    let openBookTitle: String?
     let currentWorkReadScope: OtzariaHanlinCurrentWorkReadScope?
     private let requiredConfigurationID: UUID?
 
@@ -656,6 +658,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     init(identity: HanlinHostSession, host: OtzariaHanlinHostAdapter,
          store: OtzariaHanlinScopedConversationStore,
          currentWorkReadOffer: OtzariaHanlinCurrentWorkReadScope? = nil,
+         openBookTitle: String? = nil,
          currentWorkReadScope: OtzariaHanlinCurrentWorkReadScope? = nil,
          requiredConfigurationID: UUID? = nil,
          prepareOriginalLibraryTools: (@MainActor () async throws -> Void)? = nil,
@@ -671,6 +674,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         self.identity = identity; self.host = host; self.store = store; self.sourceDestination = sourceDestination
         self.validateOwner = validateOwner; self.onClose = onClose; self.onNavigate = onNavigate
         self.onPrepareNoteDraft = onPrepareNoteDraft
+        self.openBookTitle = openBookTitle
         self.currentWorkReadOffer = currentWorkReadOffer; self.currentWorkReadScope = currentWorkReadScope
         self.requiredConfigurationID = requiredConfigurationID
         self.prepareOriginalLibraryTools = prepareOriginalLibraryTools
@@ -1154,6 +1158,11 @@ extension OtzariaHanlinChatSession {
         try await requireCurrent()
         let nativeCatalog = try await host.catalog(for: identity.context)
         try await requireCurrent()
+        // Otherwise the chat would say that it reads the book and could not.
+        guard currentWorkReadScope == nil || OtzariaHanlinHostAdapter.readsOpenBook(
+            toolIDs: nativeCatalog.tools.map(\.route.logicalToolID.localToolID.rawValue)) else {
+            throw HanlinHostError.unsupportedProviderCapability
+        }
         updateToolReferences(nativeCatalog)
         guard let appIdentifier = Bundle.main.bundleIdentifier else { throw HanlinHostError.invalidContext }
         // The original runtime must retain this same model container even

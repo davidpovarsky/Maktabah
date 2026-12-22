@@ -43,18 +43,45 @@ final class OtzariaHanlinBookAccessTests: XCTestCase {
         XCTAssertFalse(OtzariaHanlinBookAccess.shouldRequest(isOn: true, hasOpenBook: true, supportsTools: false))
     }
 
-    func testAccessCoversOneBookAndNoChanges() throws {
-        let metadata = ActionExecutionContext(subjectID: "test", origin: .internalAI, allowedBackends: [.otzaria],
-            scopes: [.discovery, .navigation, .userDataWrite], foregroundSceneID: "scene")
-        let book = try OtzariaHanlinCurrentWorkReadScope(
-            workRef: .init(backend: .otzaria, workKey: "book:7"), title: "Book")
-        let granted = try book.readContext(from: metadata)
-        XCTAssertEqual(granted.scopes, [.discovery, .contentRead])
-        XCTAssertEqual(granted.allowedWorkKeys, [.otzaria: ["book:7"]])
+    /// The owner does not distinguish between libraries.
+    func testAccessCoversOneBookAndNoChangesInEveryLibrary() throws {
+        for (library, key) in [(ActionBackendID.otzaria, "book:7"), (.sefaria, "Genesis"), (.sefariaEmbedded, "Genesis")] {
+            let metadata = ActionExecutionContext(subjectID: "test", origin: .internalAI, allowedBackends: [library],
+                scopes: [.discovery, .navigation, .userDataWrite], foregroundSceneID: "scene",
+                maxActions: 100, maxResultBytes: 262_144)
+            let book = try OtzariaHanlinCurrentWorkReadScope(
+                workRef: .init(backend: library, workKey: key), title: "Book")
+            let granted = try book.readContext(from: metadata)
+            XCTAssertEqual(granted.scopes, [.discovery, .contentRead])
+            XCTAssertEqual(granted.allowedBackends, [library])
+            XCTAssertEqual(granted.allowedWorkKeys, [library: [key]])
+            XCTAssertEqual(granted.maxActions, 20)
+            XCTAssertEqual(granted.maxResultBytes, 32_768)
+            XCTAssertTrue(try book.modelInstructions().contains("backend \"" + library.rawValue + "\""))
+        }
         XCTAssertEqual(OtzariaHanlinHostAdapter.currentWorkReadActions, [
             "reader.getSection", "reader.getTOC", "reader.getNavigationStructures", "reader.navigationItems",
             "reader.listVersions", "reader.relatedSources", "search.query"
         ])
+    }
+
+    func testAPermissionOfOneLibraryIsNotValidInAnother() throws {
+        let book = try OtzariaHanlinCurrentWorkReadScope(
+            workRef: .init(backend: .sefaria, workKey: "Genesis"), title: "Book")
+        let otzaria = ActionExecutionContext(subjectID: "test", origin: .internalAI, allowedBackends: [.otzaria],
+            scopes: [.discovery], foregroundSceneID: "scene")
+        XCTAssertThrowsError(try book.readContext(from: otzaria))
+        XCTAssertThrowsError(try OtzariaHanlinCurrentWorkReadScope(
+            workRef: .init(backend: .otzaria, workKey: "Genesis"), title: "Book"))
+        XCTAssertThrowsError(try OtzariaHanlinCurrentWorkReadScope(
+            workRef: .init(backend: .sefaria, workKey: "book:7"), title: "Book"))
+    }
+
+    /// Otherwise the chat would say that it reads the book and could not.
+    func testReadingCountsOnlyWhenAReadingToolIsOffered() {
+        XCTAssertTrue(OtzariaHanlinHostAdapter.readsOpenBook(toolIDs: ["search.query", "reader.get-section"]))
+        XCTAssertTrue(OtzariaHanlinHostAdapter.readsOpenBook(toolIDs: ["torah_get_section"]))
+        XCTAssertFalse(OtzariaHanlinHostAdapter.readsOpenBook(toolIDs: ["search.query", "catalog.resolve-work"]))
     }
 
     /// What a chat, or the external connection, has without the book permission.

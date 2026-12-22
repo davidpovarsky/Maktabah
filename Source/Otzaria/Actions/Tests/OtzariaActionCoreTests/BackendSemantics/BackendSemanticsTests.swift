@@ -129,6 +129,24 @@ final class BackendSemanticsTests: XCTestCase {
             scopeWorkRefs: [.init(backend: .sefariaEmbedded, workKey: "Genesis")]), catalog: []))
     }
 
+    func testEmbeddedSearchAcceptsOneBookAndRejectsHitsFromAnother() throws {
+        let books = ["Genesis", "Exodus"].map { ActionWorkRef(backend: .sefariaEmbedded, workKey: $0) }
+        func query(_ scope: [ActionWorkRef]) -> ActionSearchQuery {
+            .init(backend: .sefariaEmbedded, text: "fixture", scopeWorkRefs: scope, limit: 5)
+        }
+        XCTAssertNil(ActionSearchSemantics.unsupportedReason(query([books[0]])))
+        XCTAssertEqual(ActionSearchSemantics.unsupportedReason(query(books)), "search_scope_not_supported")
+        func page(_ title: String) throws -> ActionJSON {
+            try JSONDecoder().decode(ActionJSON.self, from: Data("""
+            {"start":0,"size":5,"hits":[{"ref":"\(title) 1:1","workKey":"\(title)","title":"\(title)","snippet":"fixture"}],
+             "fidelity":{"schemaVersion":1,"rawHitsPresent":true,"rawHitCount":1,"processedHitCount":1,"rawStart":0,"rawSize":5,
+             "totalPresent":true,"totalValue":1,"totalRelation":"eq","sourceCursorPresent":false,"sourceCursorValid":false}}
+            """.utf8))
+        }
+        XCTAssertEqual(try EmbeddedActionResponseProof.searchPage(page("Genesis"), query: query([books[0]])).hits.count, 1)
+        XCTAssertThrowsError(try EmbeddedActionResponseProof.searchPage(page("Exodus"), query: query([books[0]])))
+    }
+
     func testArgumentProjectionRefusesTypeCoercionsAndCrossBackendScope() throws {
         let value = try ActionSearchArgumentMapping.query(["text": .string("fixture")], backend: .otzaria)
         XCTAssertEqual(value.wordDistance, 0); XCTAssertEqual(value.matchMode, .exact)

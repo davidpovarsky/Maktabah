@@ -187,7 +187,7 @@ enum OtzariaHanlinSourceReceipt {
     }
 }
 
-/// One original Otzaria work, confirmed by the native reader owner. A license
+/// The one open book of any library, confirmed by the native reader owner. A license
 /// string, opening a chat, selection text, or model argument never constructs
 /// this permission. The explicit native connection consent is its issuer.
 struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
@@ -195,13 +195,21 @@ struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
     let title: String
 
     init(workRef: ActionWorkRef, title: String) throws {
-        guard workRef.backend == .otzaria, workRef.catalogRevision == nil,
-              workRef.workKey.hasPrefix("book:"),
-              let bookID = Int64(workRef.workKey.dropFirst(5)), bookID > 0,
-              Int(exactly: bookID) != nil, workRef.workKey == "book:" + String(bookID),
+        guard workRef.catalogRevision == nil, Self.isBookKey(workRef),
               !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               title.utf8.count <= 4_096 else { throw HanlinHostError.denied }
         self.workRef = workRef; self.title = title
+    }
+
+    /// Otzaria names a book by number, both Sefaria libraries by title.
+    private static func isBookKey(_ workRef: ActionWorkRef) -> Bool {
+        let key = workRef.workKey
+        guard workRef.backend == .otzaria else {
+            return !key.hasPrefix("book:") && key.utf8.count <= 512
+                && !key.isEmpty && key == key.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        guard key.hasPrefix("book:"), let bookID = Int64(key.dropFirst(5)), bookID > 0 else { return false }
+        return Int(exactly: bookID) != nil && key == "book:" + String(bookID)
     }
 
     func searchContext(from metadata: ActionExecutionContext) throws -> ActionExecutionContext {
@@ -211,26 +219,27 @@ struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
     /// This is the original work-scoped content authority, shared by search
     /// and the fixed read-only reader surface; it never grants navigation.
     func readContext(from metadata: ActionExecutionContext) throws -> ActionExecutionContext {
-        guard metadata.origin == .internalAI, metadata.allowedBackends == [.otzaria],
+        let library = workRef.backend
+        guard metadata.origin == .internalAI, metadata.allowedBackends == [library],
               metadata.scopes.contains(.discovery),
               let scene = metadata.foregroundSceneID, !scene.isEmpty,
               metadata.contentRights.isEmpty, !metadata.scopes.contains(.contentRead) else {
             throw HanlinHostError.denied
         }
         return .init(subjectID: metadata.subjectID, correlationID: metadata.correlationID,
-            origin: metadata.origin, allowedBackends: [.otzaria], contentRights: [.otzaria],
+            origin: metadata.origin, allowedBackends: [library], contentRights: [library],
             // Original Core discovery executes system.listBackends before it
             // advertises search. Retain that existing permission, without
             // carrying the metadata context's navigation authority.
-            scopes: [.discovery, .contentRead], allowedWorkKeys: [.otzaria: [workRef.workKey]],
+            scopes: [.discovery, .contentRead], allowedWorkKeys: [library: [workRef.workKey]],
             foregroundSceneID: scene, maxActions: min(metadata.maxActions, 20),
             maxResultBytes: min(metadata.maxResultBytes, 32_768))
     }
 
     func modelInstructions() throws -> String {
         let scope = String(decoding: try JSONEncoder().encode([workRef]), as: UTF8.self)
-        return "The user authorized bounded read-only access to exactly the current Otzaria work for this connection. "
-            + "Use search.query only with backend \"otzaria\" and scopeWorkRefs " + scope
+        return "The user authorized bounded read-only access to exactly the current work for this connection. "
+            + "Use search.query only with backend \"" + workRef.backend.rawValue + "\" and scopeWorkRefs " + scope
             + ". Include this exact scope in every search. Reader text, table-of-contents, navigation-structure, navigation-item and version queries must use this same work in their workRef or sectionLocator. "
             + "Do not read selections, change library data, or infer access to other works. "
             + "Catalog metadata actions retain their original public metadata scope."
@@ -334,6 +343,12 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         "reader.navigationItems", "reader.listVersions", "reader.relatedSources",
     ]
     public static let currentWorkReadActions = currentWorkReaderActions.union(["search.query"])
+
+    /// Whether the open book can really be read now. A permission alone does not
+    /// show it: a library that is not ready offers no reading tool.
+    static func readsOpenBook(toolIDs: [String]) -> Bool {
+        toolIDs.contains("reader.get-section") || toolIDs.contains("torah_get_section")
+    }
 
     // Explicit transport names. Do not sanitize arbitrary untrusted identifiers.
     private static let names: [String: String] = [

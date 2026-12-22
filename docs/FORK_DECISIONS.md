@@ -369,7 +369,7 @@ first compiled and run in the second integration build. Until then they are unpr
   switch is turned on again. The sentences that asked for or announced this sharing were removed.
 - **Why:** Owner decision: access to the open book is on by default, with no consent screen or notice. Before
   this, access was off and also switched itself off whenever the model or account in the form changed.
-- **Limits:** Only `OtzariaHanlinCurrentWorkReadScope`: reading and searching the one open Otzaria book. No
+- **Limits:** Only `OtzariaHanlinCurrentWorkReadScope`: reading and searching the one open book. No
   selections, notes, navigation, other books or changes. Approval of assistant tools is unchanged, and so is the
   external connection, which refuses to start with this permission. Use by Shortcuts still needs its own switch.
 - **Details:** With no readable book, or with a text-only model, the chat connects without access. Otherwise the
@@ -380,6 +380,26 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** on `codex/assistant-book-access-20261222`.
 - **Test:** `OtzariaHanlinBookAccessTests`; `HanlinConsumerAcceptanceTests` starts from an explicit "off". Written
   without a build; not yet run.
+
+### The assistant reads the open book in every library
+- **What:** Access to the open book works for Otzaria and for both Sefaria libraries. It uses the app's own read path:
+  the active library's text, table of contents and search. When the open book can't be read, the form shows
+  "The assistant can't read this book." instead of a switch.
+- **Why:** Owner decision: the assistant can read the open book, whichever library it is from. The limit to Otzaria
+  was technical, not a decision or a licence condition. The code said "Embedded search cannot scope by work", and
+  since then the embedded engine learned to search one chosen book.
+- **Limits:** The same as in Otzaria: read-only, the one open book, at most 20 actions and 32 KiB for each result.
+  The embedded search accepts one book at a time, and a hit from another book is refused.
+- **Details:** Sefaria can answer a request for a passage with the page that holds it; that page counts as the open
+  book. If the library offers no reading tool when the chat connects, the chat says that it could not connect with
+  the book. The Inspector's extra reading tools stay Otzaria-only; Sefaria uses the ordinary ones. Searching a
+  Sefaria book needs a network connection in the older online library.
+- **If undone:** With a Sefaria book open, the assistant can't read it.
+- **Where:** `OtzariaHanlinCurrentWorkReadScope`, `hanlinCurrentWorkReadOffer`, `hanlinCurrentWorkReadSource`,
+  `ActionSearchSemantics`, `EmbeddedActionRPC.search`.
+- **Commit:** on `codex/assistant-book-access-20261222`.
+- **Test:** `OtzariaHanlinBookAccessTests` (not yet run) and `BackendSemanticsTests`. No live check with a Sefaria
+  book yet.
 
 ### A failed connection with book access keeps the chat
 - **What:** When connecting with access to the open book fails after the chat reopened, the same conversation opens

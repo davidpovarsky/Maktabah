@@ -736,7 +736,7 @@ private struct OtzariaHanlinConnectionView: View {
                 Section {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
-                    Text(String(localized: "Library: \(MaayanotName.otzaria.english)")).hanlinSecondaryForeground()
+                    Text(ActionAppIdentityBridge.appBackend(scope.workRef.backend).maayanotName.text).hanlinSecondaryForeground()
                     Toggle(String(localized: "Let the assistant read and search the open book"), isOn: $readsOpenBook)
                         .disabled(session.isConnecting)
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
@@ -746,7 +746,14 @@ private struct OtzariaHanlinConnectionView: View {
                 }
             } else if session.currentWorkReadScope == nil {
                 Section(header: Text(String(localized: "Book access")).hanlinHostSecondaryText()) {
-                    Text(String(localized: "Book access is unavailable for the current source."))
+                    // No switch here: it would be on and do nothing.
+                    if let title = session.openBookTitle {
+                        Text(title).font(.headline)
+                        Text(String(localized: "The assistant can’t read this book."))
+                            .accessibilityIdentifier("otzaria-hanlin-book-unreadable")
+                    } else {
+                        Text(String(localized: "No book is open."))
+                    }
                 }
             }
             Section {

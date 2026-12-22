@@ -81,6 +81,7 @@ public enum EmbeddedActionResponseProof {
             guard let values = row.object, let ref = values["ref"]?.string, !ref.isEmpty,
                   let workKey = values["workKey"]?.string, !workKey.isEmpty,
                   ref == workKey || ref.hasPrefix(workKey + " "),
+                  query.scopeWorkRefs.isEmpty || query.scopeWorkRefs.contains(where: { $0.workKey == workKey }),
                   let title = values["title"]?.string, !title.isEmpty, title.count <= 512,
                   ref.count <= 1_000, workKey.count <= 512,
                   let snippet = values["snippet"]?.string, snippet.utf8.count <= 65_536 else { throw ActionPortError.invalidResponse }

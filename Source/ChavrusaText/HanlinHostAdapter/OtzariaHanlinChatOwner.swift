@@ -528,7 +528,9 @@ final class OtzariaHanlinChatOwner {
             let readScope = try composition.hanlinCurrentWorkReadScope(for: identity)
             let readOffer = try? composition.hanlinCurrentWorkReadOffer(manager: manager, session: identity)
             let prepareOriginalTools: (@MainActor () async throws -> Void)?
-            if readScope != nil, let originalInspector = inspectorEmbedding {
+            // The Inspector's extra tools read Otzaria only. In Sefaria the
+            // ordinary reading tools read the book.
+            if readScope?.workRef.backend == .otzaria, let originalInspector = inspectorEmbedding {
                 prepareOriginalTools = { [weak self] in
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.validate(sessionID)
@@ -537,7 +539,9 @@ final class OtzariaHanlinChatOwner {
                 }
             } else { prepareOriginalTools = nil }
             let value = try OtzariaHanlinChatSession(identity: identity, host: prepared.host, store: scopedStore,
-                currentWorkReadOffer: readOffer, currentWorkReadScope: readScope,
+                currentWorkReadOffer: readOffer,
+                openBookTitle: manager.openTabs.first(where: { $0.id == manager.activeTabId })?.book.title,
+                currentWorkReadScope: readScope,
                 requiredConfigurationID: readScope == nil ? nil : readReopen?.connection?.id,
                 prepareOriginalLibraryTools: prepareOriginalTools,
                 onConnectionConfigured: { [weak self] configurationID in

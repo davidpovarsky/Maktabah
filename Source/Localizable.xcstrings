@@ -17137,31 +17137,118 @@
         }
       }
     },
-    "Book access is unavailable for the current source.": {
+    "The assistant can’t read this book.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book access is unavailable for the current source."
+            "value": "The assistant can’t read this book."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגישה לספר אינה זמינה עבור המקור הנוכחי."
+            "value": "העוזר אינו יכול לקרוא את הספר הזה."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الوصول إلى الكتاب غير متاح للمصدر الحالي."
+            "value": "لا يستطيع المساعد قراءة هذا الكتاب."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akses buku tidak tersedia untuk sumber saat ini."
+            "value": "Asisten tidak dapat membaca buku ini."
+          }
+        }
+      }
+    },
+    "No book is open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No book is open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין ספר פתוח."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد كتاب مفتوح."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada buku yang terbuka."
+          }
+        }
+      }
+    },
+    "Book access": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גישה לספר"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول إلى الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses buku"
+          }
+        }
+      }
+    },
+    "End book access": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End book access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום הגישה לספר"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الوصول إلى الكتاب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhiri akses buku"
           }
         }
       }

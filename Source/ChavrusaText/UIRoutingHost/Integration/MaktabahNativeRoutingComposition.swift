@@ -826,22 +826,22 @@ extension MaktabahNativeRoutingComposition {
     }
 
     /// Source metadata labels a bounded offer; it does not itself grant reading.
-    /// Embedded search cannot scope by work; other backends are not enabled here.
+    /// The same for every library: only the book that is open in the reader.
     func hanlinCurrentWorkReadOffer(manager: iOSNavigationManager, session: HanlinHostSession)
         throws -> OtzariaHanlinCurrentWorkReadScope? {
         let (_, entry, active) = try hanlinRegistration(for: session.context)
         guard active.session == session, entry.managerID == ObjectIdentifier(manager) else { throw HanlinHostError.staleContext }
-        guard active.observed.backend.backend == .otzaria,
-              let source = active.observed.currentWorkReadSource,
+        let library = active.observed.backend.backend
+        guard let source = active.observed.currentWorkReadSource,
               let tabID = active.observed.projection.activeTabID, manager.activeTabId == tabID,
               let mapped = active.observed.projection.targets[tabID],
-              mapped.backend == .otzaria, mapped.readerOwner == source.readerOwner else { return nil }
+              ActionAppIdentityBridge.actionBackend(mapped.backend) == library, mapped.readerOwner == source.readerOwner else { return nil }
         let tabs = manager.openTabs.filter { $0.id == tabID }
         guard tabs.count == 1, let tab = tabs.first, ObjectIdentifier(tab.viewModel) == source.readerOwner,
-              let locator = tab.book.backendLocator, locator.backend == .otzaria,
+              let locator = tab.book.backendLocator, locator.backend == mapped.backend,
               mapped.bookID == tab.book.id, mapped.workKey == locator.workKey,
               locator.workKey == source.loaded.sectionLocator.workKey else { return nil }
-        return try .init(workRef: .init(backend: .otzaria, workKey: locator.workKey), title: tab.book.title)
+        return try .init(workRef: .init(backend: library, workKey: locator.workKey), title: tab.book.title)
     }
 
     func makeHanlinCurrentWorkReadConsent(manager: iOSNavigationManager, session: HanlinHostSession,

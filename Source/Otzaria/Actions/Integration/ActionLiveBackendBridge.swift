@@ -552,7 +552,8 @@ private enum EmbeddedActionRPC {
         let body = try await response(method: "search.query", params: [
             "query": .string(query.text), "offset": .integer(Int64(query.offset)), "limit": .integer(Int64(query.limit)),
             "type": .string("text"), "field": .string("exact"), "exact": .bool(true),
-            "appliedFilters": .array([]), "sortType": .string("relevance")
+            "appliedFilters": .array([]), "scopeWorkKeys": .array(query.scopeWorkRefs.map { .string($0.workKey) }),
+            "sortType": .string("relevance")
         ], invocation: invocation)
         return try EmbeddedActionResponseProof.searchPage(body, query: query)
     }
