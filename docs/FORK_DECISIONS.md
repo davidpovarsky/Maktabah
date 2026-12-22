@@ -300,9 +300,11 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `SefariaJSRPCBridge.waitForReady`, `SefariaRuntimeManager` bootstrap, `SefariaRuntimeStartupCount`.
 - **Commit:** 2f69164899.
 - **Test:** `SefariaSessionEpochGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`: a wait on a replaced session ends at once with
-  SESSION_REPLACED; a runtime that never becomes ready still ends in READY_TIMEOUT. Both skip when a live
-  runtime is attached. The bootstrap loop that follows the newest session is not tested: it is inline in
-  `SefariaRuntimeManager` and drives the real host.
+  SESSION_REPLACED, read-only against the live runtime the test host always has. **No working guard** for
+  "a runtime that never becomes ready still ends in READY_TIMEOUT": the bridge is one shared instance with a
+  private initializer, and the test host always has a ready runtime attached, so that test skips there (first
+  unit-test run: skipped). Nor for the bootstrap loop that follows the newest session: it is inline in
+  `SefariaRuntimeManager` and drives the real host. Both would need production code restructured.
 
 ### No reading log in release builds
 - **What:**

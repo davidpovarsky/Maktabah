@@ -681,13 +681,25 @@ final class AccessibleAutoDirectionTextView: UITextView {
 /// Plain names for the palette's colours. The system's own names can repeat
 /// ("red" for both red and pink) or read oddly; other colours keep the system name.
 enum AnnotationColorName {
+    private static let named: [(UIColor, LocalizedStringResource)] = [
+        (.systemYellow, .Annotation.colorYellow), (.systemGreen, .Annotation.colorGreen),
+        (.highlightBlue, .Annotation.colorBlue), (.systemPink, .Annotation.colorPink),
+        (.systemPurple, .Annotation.colorPurple), (.systemRed, .Annotation.colorRed),
+        (.systemBlue, .Annotation.colorBlue), (.systemOrange, .Annotation.colorOrange),
+    ]
+
+    /// The palette colour a stored colour is listed under in the notes filter.
+    /// Colours with one plain name share one entry and its dot: a yellow saved in
+    /// dark mode, the light one and an older #FFFF00 are all "yellow". The stored
+    /// colour does not change. "#000000" is the text colour and stays itself.
+    static func listedHex(for hex: String) -> String {
+        guard hex != "#000000", let color = UIColor(hex: hex) else { return hex }
+        let name = name(for: color)
+        guard let first = named.first(where: { String(localized: $0.1) == name }) else { return hex }
+        return first.0.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).hexString().uppercased()
+    }
+
     static func name(for color: UIColor) -> String {
-        let named: [(UIColor, LocalizedStringResource)] = [
-            (.systemYellow, .Annotation.colorYellow), (.systemGreen, .Annotation.colorGreen),
-            (.highlightBlue, .Annotation.colorBlue), (.systemPink, .Annotation.colorPink),
-            (.systemPurple, .Annotation.colorPurple), (.systemRed, .Annotation.colorRed),
-            (.systemBlue, .Annotation.colorBlue), (.systemOrange, .Annotation.colorOrange),
-        ]
         let light = UITraitCollection(userInterfaceStyle: .light)
         let target = color.resolvedColor(with: light)
         for (candidate, name) in named where isSameColor(candidate, color) {
