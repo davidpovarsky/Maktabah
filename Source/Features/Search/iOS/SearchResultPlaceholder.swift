@@ -61,6 +61,24 @@ enum SearchPlaceholderTiming {
         return (-3 * sin(angle), -2 * (1 - cos(angle)))
     }
 
+    /// What was on screen when a search was submitted. It stays, unchanged,
+    /// until the placeholders or the answer arrive: a quick answer then never
+    /// flashes another screen in between.
+    enum Kept: Equatable {
+        case results, noResults, error(String), missingIndex, cancelled, settingsChanged, history
+    }
+
+    /// The same order of screens as the search content view.
+    static func screenAtSubmit(isDirty: Bool, hasSubmitted: Bool, wasCancelled: Bool, resultCount: Int,
+                               errorMessage: String?, packageMissing: Bool) -> Kept {
+        if isDirty { return .settingsChanged }
+        if wasCancelled { return .cancelled }
+        if resultCount > 0 { return .results }
+        guard hasSubmitted else { return .history }
+        if let errorMessage { return .error(errorMessage) }
+        return packageMissing ? .missingIndex : .noResults
+    }
+
     /// A run belongs to one submission: a late answer of an older one changes
     /// nothing in the newer run.
     static func isCurrent(run: Int, latest: Int) -> Bool { run == latest }

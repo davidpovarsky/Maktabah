@@ -23,34 +23,14 @@ struct GlobalSearchContent<Results: View>: View {
                 // A cleared field is a new start, not outdated results.
                 GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
             } else if session.resultsAreDirty {
-                ContentUnavailableView {
-                    Label(text("The search settings changed", "הגדרות החיפוש השתנו"), systemImage: "arrow.clockwise")
-                } description: {
-                    Text(text("The previous results are out of date. Search again to use the chosen query, books and settings.", "התוצאות הקודמות אינן מעודכנות. הפעילו חיפוש מחדש כדי להשתמש בשאילתה, בספרים ובהגדרות שנבחרו."))
-                } actions: {
-                    Button(text("Search Again", "חפש מחדש"), action: onSubmit)
-                        .disabled(session.optionsValidationMessage != nil || session.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityIdentifier("global-search-rerun")
-                }
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("global-search-dirty")
-            } else if isQuiet, session.heldResults != nil {
-                // The previous results stay until an answer or the placeholders.
-                resultsContent
+                settingsChangedNotice
             } else if isQuiet {
-                // Nothing else changes in the first 300 ms.
-                GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
+                // For 300 ms whatever was on screen at submit stays unchanged.
+                keptScreen(session.heldScreen ?? .history)
             } else if session.isSearching || (showsPlaceholders && !session.wasCancelled) {
                 GlobalSearchLoadingContent(session: session, showsPlaceholders: showsPlaceholders, stillSearching: stillSearching)
             } else if session.wasCancelled {
-                ContentUnavailableView {
-                    Label(text("Search cancelled", "החיפוש בוטל"), systemImage: "stop.circle")
-                } actions: {
-                    Button(text("Search Again", "חפש מחדש"), action: onSubmit)
-                        .accessibilityIdentifier("global-search-rerun")
-                }
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("global-search-cancelled")
+                cancelledNotice
             } else if !session.results.isEmpty {
                 ZStack(alignment: .top) {
                     // Solid under the cards until they have faded in.
@@ -74,6 +54,42 @@ struct GlobalSearchContent<Results: View>: View {
         .task(id: SearchRun(isSearching: session.isSearching, revision: session.submissionRevision)) {
             await updatePlaceholders()
         }
+    }
+
+    @ViewBuilder
+    private func keptScreen(_ kept: SearchPlaceholderTiming.Kept) -> some View {
+        switch kept {
+        case .results where session.heldResults != nil: resultsContent
+        case .noResults, .error, .missingIndex: GlobalSearchEmptyFeedback(session: session, onSubmit: onSubmit, kept: kept)
+        case .cancelled: cancelledNotice
+        case .settingsChanged: settingsChangedNotice
+        default: GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
+        }
+    }
+
+    private var settingsChangedNotice: some View {
+        ContentUnavailableView {
+            Label(text("The search settings changed", "הגדרות החיפוש השתנו"), systemImage: "arrow.clockwise")
+        } description: {
+            Text(text("The previous results are out of date. Search again to use the chosen query, books and settings.", "התוצאות הקודמות אינן מעודכנות. הפעילו חיפוש מחדש כדי להשתמש בשאילתה, בספרים ובהגדרות שנבחרו."))
+        } actions: {
+            Button(text("Search Again", "חפש מחדש"), action: onSubmit)
+                .disabled(session.optionsValidationMessage != nil || session.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityIdentifier("global-search-rerun")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("global-search-dirty")
+    }
+
+    private var cancelledNotice: some View {
+        ContentUnavailableView {
+            Label(text("Search cancelled", "החיפוש בוטל"), systemImage: "stop.circle")
+        } actions: {
+            Button(text("Search Again", "חפש מחדש"), action: onSubmit)
+                .accessibilityIdentifier("global-search-rerun")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("global-search-cancelled")
     }
 
     private struct SearchRun: Equatable {
@@ -214,11 +230,20 @@ private struct GlobalSearchLoadingContent: View {
 private struct GlobalSearchEmptyFeedback: View {
     let session: UnifiedSearchSessionController
     let onSubmit: () -> Void
+    /// Set while a new search keeps this screen from before it.
+    var kept: SearchPlaceholderTiming.Kept? = nil
     private var text: StudyWorkspaceText { .appLanguage }
+
+    private var error: String? {
+        if let kept { if case .error(let message) = kept { return message } else { return nil } }
+        return session.errorMessage
+    }
+
+    private var packageMissing: Bool { kept.map { $0 == .missingIndex } ?? session.packageMissing }
 
     var body: some View {
         Group {
-            if let error = session.errorMessage {
+            if let error {
                 ContentUnavailableView {
                     Label(text("The search failed", "החיפוש נכשל"), systemImage: "exclamationmark.magnifyingglass")
                 } description: { Text(error) } actions: {
@@ -229,7 +254,7 @@ private struct GlobalSearchEmptyFeedback: View {
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("global-search-error")
-            } else if session.packageMissing {
+            } else if packageMissing {
                 ContentUnavailableView {
                     Label(text("The search data is not ready", "נתוני החיפוש אינם מוכנים"), systemImage: "externaldrive.badge.exclamationmark")
                 } description: { Text(session.statusText) } actions: {

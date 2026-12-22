@@ -38,6 +38,9 @@ final class UnifiedSearchSessionController {
     /// the search ends.
     private(set) var heldResults: [SearchResultItem]?
     private(set) var heldResultsSummary: String?
+    /// Whatever was on screen at submit (results, no results, an error, the
+    /// history…), kept the same way.
+    private(set) var heldScreen: SearchPlaceholderTiming.Kept?
     var errorMessage: String? = nil
     var hasMore: Bool = false
     var isLoadingMore: Bool = false
@@ -373,6 +376,14 @@ final class UnifiedSearchSessionController {
             return
         }
         guard !(isSearching && submittedConfiguration == requestConfiguration) else { return }
+        // What is on screen now stays for the first 300 ms. A search replaced
+        // while it runs keeps what its own start kept.
+        let wasRunning = isSearching
+        let kept = wasRunning ? heldScreen : SearchPlaceholderTiming.screenAtSubmit(
+            isDirty: resultsAreDirty, hasSubmitted: hasSubmitted, wasCancelled: wasCancelled,
+            resultCount: filteredResults.count, errorMessage: errorMessage, packageMissing: packageMissing)
+        let keptResults = wasRunning ? heldResults : kept == .results ? filteredResults : nil
+        let keptSummary = wasRunning ? heldResultsSummary : keptResults == nil ? nil : loadedResultsSummary
         stopEngineWork()
         removedResultIDs.removeAll()
         submittedConfiguration = requestConfiguration
@@ -393,10 +404,10 @@ final class UnifiedSearchSessionController {
             return
         }
         submissionRevision += 1
-        // Before the engines clear `results`, and before the book filter resets.
-        let shown = filteredResults
-        heldResults = shown.isEmpty || isSearching ? nil : shown
-        heldResultsSummary = heldResults == nil ? nil : loadedResultsSummary
+        // Set after stopEngineWork, whose isSearching = false releases them.
+        heldScreen = kept
+        heldResults = keptResults
+        heldResultsSummary = keptSummary
         acceptsEngineUpdates = true
         resultKitabFilter = ""
         allowsAutomaticPaging = true
@@ -848,9 +859,10 @@ final class UnifiedSearchSessionController {
     }
 
     func releaseHeldResults() {
-        guard heldResults != nil || heldResultsSummary != nil else { return }
+        guard heldResults != nil || heldResultsSummary != nil || heldScreen != nil else { return }
         heldResults = nil
         heldResultsSummary = nil
+        heldScreen = nil
     }
 
     func clearResults() {

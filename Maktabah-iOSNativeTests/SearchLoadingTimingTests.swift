@@ -55,6 +55,26 @@ final class SearchLoadingTimingTests: XCTestCase {
         XCTAssertFalse(Timing.isCurrent(run: 6, latest: 7))
     }
 
+    /// Whatever was on screen at submit stays for the first 300 ms: results,
+    /// "no results", an error, the history; never another screen in between.
+    func testTheScreenAtSubmitIsKeptWhateverItWas() {
+        func kept(dirty: Bool = false, submitted: Bool = true, cancelled: Bool = false, count: Int = 0,
+                  error: String? = nil, missing: Bool = false) -> Timing.Kept {
+            Timing.screenAtSubmit(isDirty: dirty, hasSubmitted: submitted, wasCancelled: cancelled,
+                                  resultCount: count, errorMessage: error, packageMissing: missing)
+        }
+        XCTAssertEqual(kept(count: 12), .results)
+        XCTAssertEqual(kept(), .noResults)
+        XCTAssertEqual(kept(error: "The network is down"), .error("The network is down"))
+        XCTAssertEqual(kept(missing: true), .missingIndex)
+        XCTAssertEqual(kept(submitted: false), .history)
+        XCTAssertEqual(kept(cancelled: true), .cancelled)
+        XCTAssertEqual(kept(dirty: true, count: 3), .settingsChanged)
+        // An empty or failed search is not turned into the history.
+        XCTAssertNotEqual(kept(), .history)
+        XCTAssertNotEqual(kept(error: "x"), .history)
+    }
+
     func testReduceMotionKeepsTheMagnifierStillAndResultsAppearAtOnce() {
         XCTAssertFalse(Timing.lensMoves(isSearching: true, reduceMotion: true))
         XCTAssertEqual(Timing.reveal(placeholdersShownFor: .milliseconds(100), reduceMotion: true),
