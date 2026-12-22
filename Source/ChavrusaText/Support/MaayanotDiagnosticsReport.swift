@@ -12,23 +12,38 @@ final class MaayanotDiagnosticsReport: HostDiagnosticsAdapter {
     typealias Status = HostDiagnosticsSnapshot.LibraryStatus
 
     /// Owned here because the report sheet holds it weakly.
+    static let fileName = "Maayanot-report.json"
+
     let privacy = DiagnosticsPrivacy()
     private let library: Status
 
-    private init(library: Status) {
+    /// Internal for tests, which inject states the simulator cannot reach.
+    init(library: Status) {
         self.library = library
     }
 
     func snapshot() -> HostDiagnosticsSnapshot {
         let system = ProcessInfo.processInfo.operatingSystemVersion
+        let info = Bundle.main.infoDictionary
         return HostDiagnosticsSnapshot(
             os: .init(major: UInt16(clamping: system.majorVersion),
                       minor: UInt16(clamping: system.minorVersion),
                       patch: UInt16(clamping: system.patchVersion)),
-            build: (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
-                .flatMap(UInt32.init) ?? 0,
-            library: library
+            build: (info?["CFBundleVersion"] as? String).flatMap(UInt32.init) ?? 0,
+            library: library,
+            appVersion: Self.appVersion(info?["CFBundleShortVersionString"] as? String)
         )
+    }
+
+    /// "2.4" or "2.4.1" as numbers; anything else is left out of the report.
+    nonisolated static func appVersion(_ raw: String?) -> HostDiagnosticsSnapshot.OSVersion? {
+        guard let raw else { return nil }
+        let parts = raw.split(separator: ".", omittingEmptySubsequences: false)
+        guard (2...3).contains(parts.count),
+              parts.allSatisfy({ !$0.isEmpty && $0.count <= 5 && $0.allSatisfy { $0.isASCII && $0.isNumber } }),
+              let numbers = Optional(parts.compactMap { UInt16($0) }), numbers.count == parts.count
+        else { return nil }
+        return .init(major: numbers[0], minor: numbers[1], patch: numbers.count == 3 ? numbers[2] : 0)
     }
 
     /// Reads local state once, as the search data page does, without network
@@ -79,6 +94,15 @@ final class MaayanotDiagnosticsReport: HostDiagnosticsAdapter {
         }
     }
 
+    /// A busy storage lock is not a fault; a present index that fails needs repair.
+    nonisolated static func otzariaIndex(_ validation: Result<Void, Error>, indexExists: Bool) -> Status.Component {
+        switch validation {
+        case .success: return .ready
+        case .failure(is ITorahStorageLock.AcquisitionError): return .unknown
+        case .failure: return indexExists ? .needsRepair : .missing
+        }
+    }
+
     /// Only the number of a tag such as "v32-20261010190601".
     nonisolated static func release(tag: String) -> UInt32? {
         OtzariaLibraryUpdatePolicy.version(in: tag).flatMap { UInt32(exactly: $0) }
@@ -104,15 +128,10 @@ final class MaayanotDiagnosticsReport: HostDiagnosticsAdapter {
         /// The same readiness proof as the search data page.
         private static func otzariaIndex(databasePath: String) -> Status.Component {
             let manager = OtzariaSearchIndexManager.shared
-            do {
-                _ = try manager.validateCurrentIndex(databasePath: databasePath)
-                return .ready
-            } catch is ITorahStorageLock.AcquisitionError {
-                return .unknown
-            } catch {
-                return FileManager.default.fileExists(atPath: manager.indexURL(for: databasePath).path)
-                    ? .needsRepair : .missing
-            }
+            let validation = Result { _ = try manager.validateCurrentIndex(databasePath: databasePath) }
+            return MaayanotDiagnosticsReport.otzariaIndex(
+                validation,
+                indexExists: FileManager.default.fileExists(atPath: manager.indexURL(for: databasePath).path))
         }
     }
 }
@@ -148,10 +167,33 @@ struct ReportProblemRow: View {
         .disabled(isPreparing)
         .accessibilityIdentifier("settings-report-problem")
         .sheet(item: $presented) { item in
-            HostReportView(privacy: item.report.privacy, hostAdapter: item.report,
-                           wording: .plain, colors: HostReportColors(background: .appBackground))
+            HostReportView(privacy: item.report.privacy, hostAdapter: item.report, wording: .plain,
+                           colors: HostReportColors(background: .appBackground, rowBackground: .appCellBackground,
+                                                    prominentLabel: Self.shareLabel),
+                           fileName: MaayanotDiagnosticsReport.fileName,
+                           libraryName: Self.libraryName)
                 .themeTint()
         }
+    }
+
+    /// Settings tints with HeaderColor. White reads on its light-mode brown (4.6:1)
+    /// but not on its dark-mode orange (2.2:1), where black reaches 9.4:1.
+    static let shareLabel = Color(uiColor: UIColor { traits in
+        guard !UserDefaults.standard.bool(forKey: "useDefaultTheme") else { return .white }
+        return traits.userInterfaceStyle == .dark ? .black : .white
+    })
+
+    /// The names the library picker shows. Display only: never written to the report.
+    static let libraryName: HostReportLibraryName = { library in
+        let id: BackendID? = switch library {
+        case .otzaria: .otzaria
+        case .sefaria: .sefaria
+        case .sefariaEmbedded: .sefariaEmbedded
+        case .unknown: nil
+        }
+        guard let id else { return nil }
+        let hebrew = Locale.preferredLanguages.first?.hasPrefix("he") ?? false
+        return hebrew ? id.displayName : id.englishDisplayName
     }
 }
 
