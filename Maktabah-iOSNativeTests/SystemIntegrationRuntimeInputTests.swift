@@ -14,10 +14,21 @@ import XCTest
 final class SystemIntegrationRuntimeInputTests: XCTestCase {
     private enum Failure: Error { case unavailable(String) }
 
+    /// These tests read inputs that only Scripts/CI/runtime27_hosted_inputs.py
+    /// provides (run ID, source revision, production Otzaria library). A plain
+    /// test run has none of them and reports a skip; a present but malformed
+    /// run ID still fails below.
+    private static func skipOutsideHostedInputsRun(_ environment: [String: String]) throws {
+        if environment["SYSTEM_SURFACE_INPUT_RUN_ID"] == nil {
+            throw XCTSkip("Needs SYSTEM_SURFACE_INPUT_RUN_ID and the production Otzaria library from Scripts/CI/runtime27_hosted_inputs.py")
+        }
+    }
+
     func testExportOriginalBackendInputsForSystemSurfaces() async throws {
         continueAfterFailure = false
         executionTimeAllowance = 1_800 // Includes a genuine missing production index download.
         let environment = ProcessInfo.processInfo.environment
+        try Self.skipOutsideHostedInputsRun(environment)
         let runID = try XCTUnwrap(environment["SYSTEM_SURFACE_INPUT_RUN_ID"].flatMap(UUID.init(uuidString:)))
         let backend = try XCTUnwrap(environment["SYSTEM_SURFACE_INPUT_BACKEND"].flatMap(BackendID.init(rawValue:)))
         let revision = try XCTUnwrap(environment["SYSTEM_SURFACE_SOURCE_REVISION"])
@@ -571,6 +582,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     private func managedBridgeInput() async throws -> ManagedBridgeInput {
         executionTimeAllowance = 1_800
         let environment = ProcessInfo.processInfo.environment
+        try Self.skipOutsideHostedInputsRun(environment)
         _ = try XCTUnwrap(environment["SYSTEM_SURFACE_INPUT_RUN_ID"].flatMap(UUID.init(uuidString:)))
         let revision = try XCTUnwrap(environment["SYSTEM_SURFACE_SOURCE_REVISION"])
         try require(revision.count == 40, "Require the exact built application revision")
