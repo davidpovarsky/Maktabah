@@ -44,7 +44,8 @@ final class StructurePickerTraceTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "StructurePickerTraceTests-\(UUID().uuidString)"))
         let coordinator = BackendCoordinator(defaults: defaults, initialBackend: .sefaria)
         coordinator.register(LibraryBackendRegistration(id: .sefaria, sourceDescription: "fake", capabilities: [],
-                                                         navigation: FakeNavigation()))
+                                                         navigation: FakeNavigation(), usesNativeMaktabahDataPath: false,
+                                                         invalidateTransientState: {}))
         let structures = try await coordinator.navigationStructures(for: exodus)
         XCTAssertEqual(structures.map(\.id), ["primary", "Parasha"])
 
