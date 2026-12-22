@@ -573,7 +573,7 @@ extension SettingsView {
         } label: {
             Text(.Setting.reSynchroniseAllData)
         }
-        .foregroundColor(.red)
+        // It fetches everything again and deletes nothing, so it is not shown as destructive.
         .disabled(!viewModel.useICloud)
     }
 

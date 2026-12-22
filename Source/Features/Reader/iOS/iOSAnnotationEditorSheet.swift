@@ -64,7 +64,7 @@ struct iOSAnnotationEditorSheet: View {
     private var availableColors: [UIColor] {
         var colors = isUnderline ? UserDefaults.defaultUnderlineColors : UserDefaults.defaultHighlightColors
         guard !(isUnderline && selectedColorHex == "#000000"), let current = UIColor(hex: selectedColorHex),
-              !colors.contains(where: { $0.hexString().caseInsensitiveCompare(current.hexString()) == .orderedSame })
+              !colors.contains(where: { Self.isSameColor($0, current) })
         else { return colors }
         colors.append(current)
         return colors
@@ -75,10 +75,22 @@ struct iOSAnnotationEditorSheet: View {
             if color == .label {
                 return selectedColorHex.isEmpty || selectedColorHex == "#000000" || selectedColorHex.caseInsensitiveCompare(UIColor.label.hexString()) == .orderedSame
             }
-            return selectedColorHex.caseInsensitiveCompare(color.hexString()) == .orderedSame
+            return UIColor(hex: selectedColorHex).map { Self.isSameColor(color, $0) } ?? false
         } else {
-            return selectedColorHex.caseInsensitiveCompare(color.hexString()) == .orderedSame
+            return UIColor(hex: selectedColorHex).map { Self.isSameColor(color, $0) } ?? false
         }
+    }
+
+    /// A stored hex and a system colour can differ in the last digit; the original's
+    /// recent-colour list treats them as one colour too.
+    private static func isSameColor(_ lhs: UIColor, _ rhs: UIColor) -> Bool {
+        // Saved colours are the light-mode values of the system colours.
+        let light = UITraitCollection(userInterfaceStyle: .light)
+        let lhs = lhs.resolvedColor(with: light), rhs = rhs.resolvedColor(with: light)
+        var a: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0), b = a
+        guard lhs.getRed(&a.0, green: &a.1, blue: &a.2, alpha: &a.3),
+              rhs.getRed(&b.0, green: &b.1, blue: &b.2, alpha: &b.3) else { return false }
+        return abs(a.0 - b.0) < 0.02 && abs(a.1 - b.1) < 0.02 && abs(a.2 - b.2) < 0.02
     }
 
     var body: some View {

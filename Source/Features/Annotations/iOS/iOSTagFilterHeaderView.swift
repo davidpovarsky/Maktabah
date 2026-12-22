@@ -204,6 +204,7 @@ final class iOSTagFilterHeaderView: UICollectionReusableView {
             button.accessibilityIdentifier = "annotations-filter-" + chip.id
             button.accessibilityTraits = chip.isActive ? [.button, .selected] : .button
             button.setContentCompressionResistancePriority(.required, for: .horizontal)
+            button.setContentHuggingPriority(.required, for: .horizontal)
             filterStackView.insertArrangedSubview(button, at: index)
         }
         filterStackView.isHidden = chips.isEmpty
