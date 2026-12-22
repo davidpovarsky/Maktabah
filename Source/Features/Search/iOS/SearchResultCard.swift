@@ -243,7 +243,13 @@ struct SearchResultCardRow: View, Equatable {
                 .lineSpacing(3)
                 .lineLimit(isExpanded ? nil : (typeSize.isAccessibilitySize ? 5 : 3))
                 .multilineTextAlignment(.leading)
-                .contentTransition(.opacity)
+                // A new string replaces the old one at once: a cross-fade would
+                // draw both, offset from each other, while the row resizes.
+                .contentTransition(.identity)
+                // Nor is its frame animated: a resized frame would show the new
+                // string cut or out of place until the spring settles. The line
+                // takes its new place at once; the card grows around it.
+                .transaction { $0.animation = nil }
                 .textSelection(.enabled)
                 .foregroundStyle(.primary)
                 .overlay(alignment: .bottomTrailing) {
