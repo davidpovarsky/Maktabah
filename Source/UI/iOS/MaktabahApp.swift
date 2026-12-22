@@ -45,6 +45,7 @@ struct MaktabahApp: App {
             MaktabahNativeRoutingComposition.shared.installIntentDependency()
             return
         }
+        OtzariaLegacyLogCleanup.runOnce()
         // Shortcuts can launch the process for entity discovery without ever
         // connecting a window. Install the existing services, not live stores.
         MaktabahUserDataEnvironment.setSuspended(true)
