@@ -1838,7 +1838,7 @@ extension FullV40ReaderModeAcceptanceTests {
     @MainActor
     private func pendingOpenFocus(_ target: FullV40PendingSQLCatalog.Target, installation value: Installation,
                                   ui: OriginalSearchContextUI) throws {
-        let log = value.container.appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = value.container.appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         func receipts() throws -> [String] {
             guard FileManager.default.fileExists(atPath: log.path) else { return [] }
             return String(decoding: try bounded(log, maximum: 32 * 1024 * 1024), as: UTF8.self)

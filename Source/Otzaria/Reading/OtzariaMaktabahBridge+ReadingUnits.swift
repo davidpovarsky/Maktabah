@@ -124,9 +124,12 @@ extension OtzariaMaktabahBridge {
         )
     }
 
-    private func otzariaLog(_ message: String) {
+    private func otzariaLog(_ message: @autoclosure () -> String) {
+        #if DEBUG
+        let message = message()
         OtzariaFileLogger.shared.log("[OtzariaMaktabahBridge] \(message)")
         NSLog("%@", "[Otzaria] \(message)")
+        #endif
     }
 
     private func otzariaUnitSummary(_ unit: OtzariaReadingUnit?) -> String {

@@ -814,7 +814,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         XCTAssertEqual(afterHistory["draft"] as? String, draft)
         XCTAssertEqual(try json(try XCTUnwrap(afterHistory["activities"])), try json(activities))
         XCTAssertEqual(try json(try XCTUnwrap(afterHistory["sources"])), try json(savedSources))
-        let readerLog = try ownedContainer().appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let readerLog = try ownedContainer().appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let beforeNavigation = try Self.readerReceiptLines(readerLog)
         XCTAssertEqual(links.count, 1)
         XCTAssertEqual(UUID(uuidString: String(links.firstMatch.identifier.dropFirst("otzaria-hanlin-source-".count))), sourceID)
@@ -904,7 +904,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         let originalOwner = try JSONDecoder().decode(Workspace.self,
             from: Data(contentsOf: workspaceSidecarURL())).owner()
         let container = try ownedContainer()
-        let readerLog = container.appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let readerLog = container.appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let originalReaderReceipts = try Self.readerReceiptLines(readerLog)
 
         func press(_ element: XCUIElement, timeout: TimeInterval = 30) {

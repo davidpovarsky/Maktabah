@@ -309,11 +309,18 @@ struct LibraryPassageMatch {
                 TextLocator(backend: .sefariaEmbedded, workKey: $0.workKey, position: $0.position)
             }
         }
-        guard BackendCoordinator.shared.activeBackendID == backend else { return [] }
-        return locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }.prefix(8).compactMap { locator in
+        guard BackendCoordinator.shared.activeBackendID == backend else {
+            Logger.app.notice("Passage lookup dropped: the library changed during the lookup")
+            return []
+        }
+        let places = locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }
+        let matches: [LibraryPassageMatch] = places.prefix(8).compactMap { locator in
             guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
             return LibraryPassageMatch(query: text, locator: locator, book: book, detail: book.book)
         }
+        // Counts only: where a found place can be lost on its way to the list.
+        Logger.app.notice("Passage lookup (\(backend.rawValue, privacy: .public)): \(locators.count) found, \(places.count) places, \(matches.count) shown, catalogue loaded \(LibraryCatalogStore.shared.isDataLoaded)")
+        return matches
     }
 
     /// The local library has an index of its own references; the general
@@ -336,9 +343,12 @@ struct LibraryPassageMatch {
     private static func resolve(_ text: String, backend: BackendID) async -> [TextLocator] {
         let found: [BackgroundResolvedLocation]
         do { found = try await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend) }
-        catch is CancellationError { return [] }
+        catch is CancellationError {
+            Logger.app.notice("Passage lookup cancelled (\(backend.rawValue, privacy: .public))")
+            return []
+        }
         catch {
-            Logger.app.error("Passage lookup failed (\(backend.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
+            Logger.app.error("Passage lookup failed (\(backend.rawValue, privacy: .public)): \(String(describing: type(of: error)), privacy: .public) \(String(describing: error), privacy: .private)")
             return []
         }
         return found.compactMap { try? ActionAppIdentityBridge.appLocator($0.reference) }

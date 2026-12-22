@@ -304,7 +304,7 @@ extension AnnotationOutlineDataSource: NSMenuDelegate {
             do {
                 try viewModel.deleteTag(named: node.title)
             } catch {
-                Logger.annotations.error("Error deleting tag '\(node.title, privacy: .public)': \(error.localizedDescription, privacy: .public)")
+                Logger.annotations.error("Error deleting tag '\(node.title, privacy: .private)': \(error.localizedDescription, privacy: .public)")
             }
         }
     }

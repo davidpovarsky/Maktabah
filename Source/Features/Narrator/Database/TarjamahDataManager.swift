@@ -286,7 +286,7 @@ class TarjamahGlobalManager: @unchecked Sendable {
 
         let cached = shared.withLock { $0.searchStringCache[sanitizedQuery] }
         if let cached {
-            Logger.narrator.debug("📦 Cache Hit for query: \(sanitizedQuery, privacy: .public)")
+            Logger.narrator.debug("📦 Cache Hit for query: \(sanitizedQuery, privacy: .private)")
             await onBatchResult(cached)
             return
         }

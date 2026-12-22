@@ -244,7 +244,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 chrome: chrome,
                 selectedTool: extensibleTool,
                 configuration: .maayanotPanel,
-                presentationOptions: .init(),
+                presentationOptions: .init(showsDetailsInPlace: chrome == .floatingPanel),
                 actions: actions
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))

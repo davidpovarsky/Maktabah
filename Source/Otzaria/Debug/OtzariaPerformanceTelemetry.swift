@@ -4,7 +4,7 @@ import os
 #endif
 
 /// Lightweight telemetry for profiling Otzaria operations.
-/// Emits OSSignposts when available on Apple platforms and structured timing logs.
+/// Emits OSSignposts when available on Apple platforms; development builds also log timings.
 public final class OtzariaPerformanceTelemetry: @unchecked Sendable {
     public static let shared = OtzariaPerformanceTelemetry()
 
@@ -38,16 +38,21 @@ public final class OtzariaPerformanceTelemetry: @unchecked Sendable {
             #endif
         }
 
-        public func end(extra: String? = nil) {
+        public func end(extra: @autoclosure () -> String? = nil) {
+            #if DEBUG
             let elapsedMs = Int(Date().timeIntervalSince(startTime) * 1000)
+            #endif
             #if canImport(os)
             if #available(iOS 15.0, macOS 12.0, *),
                let state = stateValue as? OSSignpostIntervalState {
                 SignposterHolder.readerSignposter.endInterval(name, state)
             }
             #endif
-            let details = extra.map { " \($0)" } ?? ""
+            // Details may name a book or a place: development builds only.
+            #if DEBUG
+            let details = extra().map { " \($0)" } ?? ""
             OtzariaFileLogger.shared.log("[Perf] [\(name)] finished in \(elapsedMs)ms\(details)")
+            #endif
         }
     }
 

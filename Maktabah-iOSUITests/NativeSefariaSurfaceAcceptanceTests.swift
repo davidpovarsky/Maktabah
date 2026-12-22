@@ -21,7 +21,7 @@ extension NativeRoutingAcceptanceTests {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         guard FileManager.default.fileExists(atPath: log.path) else { return [] }
         return Set(try String(contentsOf: log, encoding: .utf8).split(separator: "\n")
             .filter { $0.contains(" [NativeNavigationReceipt] ") }.map(String.init))
