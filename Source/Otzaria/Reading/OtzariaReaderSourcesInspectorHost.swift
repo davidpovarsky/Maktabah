@@ -902,7 +902,8 @@ struct MaayanotPanelPalette {
 
     var colorScheme: ColorScheme { isDark ? .dark : .light }
 
-    var theme: TorahInspectorTheme {
+    // The package's theme and configuration are main-actor types.
+    @MainActor var theme: TorahInspectorTheme {
         var theme = TorahInspectorConfiguration.legacy.theme
         theme.background = Self.color(paper)
         theme.elevatedSurface = Color.primary.opacity(0.05)
