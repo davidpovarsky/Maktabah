@@ -312,6 +312,14 @@ class iOSNavigationManager: BackendSwitchParticipant {
             if options.presentingMode != .search { readerSourceRow = nil }
         }
         readerOpenRequestToken &+= 1
+        // A library book opens in the same update as the tap: the layout sees
+        // the request and the new tab together. Through a Task the reader
+        // waited for a free main actor, seconds while the app was still busy
+        // starting, and the tap looked lost.
+        if book.backendLocator != nil {
+            presentReader(book, options: options)
+            return
+        }
         Task {
             await openBookAsync(book, options: options)
         }
