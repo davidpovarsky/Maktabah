@@ -3784,7 +3784,7 @@ final class StudyGroupStressNativeAcceptanceTests: R27NativeUIBase {
         var container = sidecar
         for _ in 0..<6 { container.deleteLastPathComponent() }
         let reader = GroupStressMetricReader(
-            url: container.appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log"),
+            url: container.appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log"),
             namespace: workspaceNamespace, expected: expected)
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             (try? reader.matched()) != nil
@@ -4624,7 +4624,7 @@ extension StudyGroupStressNativeAcceptanceTests {
     @MainActor
     private func captureProductionGroupApplicationMetrics(sidecar: URL, expected: [GroupStressMetricExpectation],
                                                           rss: [[String: Any]], corpus: FullV40GroupCorpus) throws -> Int32 {
-        let reader = GroupStressMetricReader(url: corpus.container.appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log"),
+        let reader = GroupStressMetricReader(url: corpus.container.appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log"),
                                             namespace: workspaceNamespace, expected: expected)
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (try? reader.matched()) != nil }, object: nil)
         try groupV40Require(XCTWaiter.wait(for: [ready], timeout: 15) == .completed,
@@ -4720,7 +4720,7 @@ private struct FullV32ProductionContext {
     let viewportBasename: String
     var interactionEvidence: [String: Any]? = nil
     var documents: URL { container.appendingPathComponent("Documents") }
-    var readerLog: URL { documents.appendingPathComponent("OtzariaLogs/otzaria-reader.log") }
+    var readerLog: URL { container.appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log") }
     var inspectorBasename: String { viewportBasename.replacingOccurrences(of: "full-v32-reader-", with: "full-v32-inspector-") }
 }
 extension FaithfulProductionReleaseTests {

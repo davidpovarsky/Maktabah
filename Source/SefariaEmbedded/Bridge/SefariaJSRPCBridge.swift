@@ -758,7 +758,10 @@ actor SefariaJSRPCBridge {
     }
 
     func handleIncomingEvent(jsonString: String) {
+        // An event carries references, search words and text.
+        #if DEBUG
         NSLog("[SefariaJSRPCBridge] handleIncomingEvent: %@", jsonString)
+        #endif
         guard let data = jsonString.data(using: .utf8),
               let event = try? JSONDecoder().decode(SefariaRPCEvent.self, from: data) else {
             return
@@ -768,7 +771,11 @@ actor SefariaJSRPCBridge {
         if event.event == "ready" {
             notifyReady()
         } else if event.event == "bootstrapError" {
+            #if DEBUG
             NSLog("[SefariaJSRPCBridge] bootstrapError received: %@", event.payloadJson ?? "")
+            #else
+            NSLog("[SefariaJSRPCBridge] bootstrapError received")
+            #endif
             isReady = false
         }
 

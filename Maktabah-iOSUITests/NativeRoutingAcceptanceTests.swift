@@ -291,7 +291,7 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
         let sidecar = try workspaceSidecarURL().standardizedFileURL, parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let actualContainer = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(actualContainer).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(actualContainer).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let written = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let text = try? String(contentsOf: log, encoding: .utf8) else { return false }
             return text.split(separator: "\n").filter { Self.receiptFields(String($0), request: request, backend: backend) != nil }.count == 1
@@ -388,7 +388,7 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let text = try String(contentsOf: log, encoding: .utf8)
         XCTAssertFalse(text.contains("[NativeNavigationReceipt] request=" + request.uuidString),
                        "A refused backend must never produce a completion receipt")
@@ -502,7 +502,7 @@ extension NativeRoutingAcceptanceTests {
         let sidecar = try workspaceSidecarURL().standardizedFileURL, parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        return parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        return parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
     }
 
     private func readerReceiptLines() throws -> [String] {
@@ -774,7 +774,7 @@ extension NativeRoutingAcceptanceTests {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let appeared = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let text = try? String(contentsOf: log, encoding: .utf8) else { return false }
             return Self.rootReceiptFields(text, request: request, destination: destination).count == 1
@@ -1172,7 +1172,7 @@ extension NativeRoutingAcceptanceTests {
             let parent = try workspaceContainerParent().standardizedFileURL
             XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
             let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-            let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+            let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
             let text = try String(contentsOf: log, encoding: .utf8)
             XCTAssertFalse(text.contains("[NativeNavigationReceipt] request=" + request.uuidString),
                            "Refused backend must never produce a completion receipt")
@@ -1197,7 +1197,7 @@ extension NativeRoutingAcceptanceTests {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         guard FileManager.default.fileExists(atPath: log.path) else { return [] }
         return Set(try String(contentsOf: log, encoding: .utf8).split(separator: "\n")
             .filter { $0.contains(" [NativeNavigationReceipt] ") }.map(String.init))
@@ -1692,7 +1692,7 @@ extension NativeRoutingAcceptanceTests {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let text = try String(contentsOf: log, encoding: .utf8)
         let exact = "[NativeFocusReceipt] request=\(request) scene=\(scene) component=native.search.query"
         XCTAssertEqual(text.split(separator: "\n").filter { $0.hasSuffix(exact) }.count, 1,
@@ -2861,7 +2861,7 @@ extension NativeRoutingAcceptanceTests {
         let parent = try workspaceContainerParent().standardizedFileURL
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
-        let log = parent.appendingPathComponent(container).appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let log = parent.appendingPathComponent(container).appendingPathComponent("Library/Caches/OtzariaLogs/otzaria-reader.log")
         let exact = "[NativeFocusReceipt] request=\(request) scene=\(scene) component=\(anchor)"
         let componentLines = try String(contentsOf: log, encoding: .utf8).split(separator: "\n").filter { $0.hasSuffix(exact) }
         XCTAssertEqual(componentLines.count, 1, "Exactly the requested original target must belong to the same canonical receipt")

@@ -167,7 +167,7 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
         }
         if received > rows.count || !unknown.isEmpty {
             let skipped = unknown.sorted { $0.key < $1.key }.prefix(20).map { "\($0.key) ×\($0.value)" }.joined(separator: ", ")
-            logger.notice("\(reference, privacy: .public): \(result.count) of \(received) links; skipped \(skipped, privacy: .public)")
+            logger.notice("\(reference, privacy: .private): \(result.count) of \(received) links; skipped \(skipped, privacy: .public)")
         }
         return result
     }
