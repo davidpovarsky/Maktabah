@@ -73,7 +73,7 @@ struct MaayanotHanlinToolbarButton: View {
     var body: some View {
         if let launch {
             Button { launch.controller.present() } label: {
-                Image(systemName: "sparkles")
+                Image(icon: .assistant)
             }
             .accessibilityLabel(launch.title)
             .help(launch.title)
@@ -93,7 +93,7 @@ struct MaayanotHanlinReaderMenuRow: View {
                 // Like the menu's other rows: the chat opens once the menu is on its way out.
                 DispatchQueue.main.async { launch.controller.present() }
             } label: {
-                Label(launch.title, systemImage: "sparkles")
+                Label(launch.title, icon: .assistant)
             }
             .accessibilityIdentifier("hanlin-launcher-reader-menu")
         }

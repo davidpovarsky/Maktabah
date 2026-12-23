@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1C0A1C0A2026122300000001 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000002 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000004 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000005 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000006 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
+		1C0A1C0A2026122300000007 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
 		DA1A20261222000000000002 /* Credits.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DA1A20261222000000000001 /* Credits.xcstrings */; };
 		B90CAC855EE74C5D96C79727 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
@@ -6505,6 +6512,7 @@
 		06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/MaayanotAddOnsSheet.swift; sourceTree = SOURCE_ROOT; };
 		9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Naming/MaayanotName.swift; sourceTree = SOURCE_ROOT; };
+		1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Naming/MaayanotIcon.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Source/ChavrusaText/Naming/Names.xcstrings; sourceTree = SOURCE_ROOT; };
 		98DC3F27BE9F0C698B5BC2FB /* MaayanotRootTabBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Navigation/MaayanotRootTabBarVisibility.swift; sourceTree = SOURCE_ROOT; };
 		65D6C94C0073D31FBB308828 /* MaayanotHanlinLauncherHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinLauncherHost.swift; sourceTree = SOURCE_ROOT; };
@@ -10189,6 +10197,7 @@
 				06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */,
 				9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */,
 				06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */,
+				1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */,
 				06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */,
 				98DC3F27BE9F0C698B5BC2FB /* MaayanotRootTabBarVisibility.swift */,
 				65D6C94C0073D31FBB308828 /* MaayanotHanlinLauncherHost.swift */,
@@ -11308,6 +11317,7 @@
 		4B3202242EDAFE85003B95D1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				1C0A1C0A2026122300000001 /* MaayanotIcon.swift in Sources */,
 				F5B7AD9BDB9271AFAEECC001 /* MaayanotName.swift in Sources */,
 				060ED93EE3005565B9A6231C /* LibraryStudyTextContext.swift in Sources */,
 				BAA21C9A2F82DA26DFD61EB4 /* LibraryStudyRepository.swift in Sources */,
@@ -11723,6 +11733,7 @@
 		4B7C90A52F83494200454BE1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				1C0A1C0A2026122300000002 /* MaayanotIcon.swift in Sources */,
 				F5B7AD9BDB9271AFAEECC003 /* MaayanotName.swift in Sources */,
 				A9DC01113D997D09D34BE012 /* LibraryStudyTextContext.swift in Sources */,
 				BC07377FD94194D7BDDF1395 /* LibraryStudyRepository.swift in Sources */,
@@ -12143,6 +12154,7 @@
 		F30576E22FA46222005732C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */,
 				DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
 				2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */,
@@ -12931,6 +12943,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C0A1C0A2026122300000004 /* MaayanotIcon.swift in Sources */,
 				F4588B14151C49439ED24376 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				C9051EA339322415785D12C7 /* AnnotationCloudImportIdentity.swift in Sources */,
 				291D6512E074D8E7A41C3B6F /* AnnotationExchangeIdentity.swift in Sources */,
@@ -13129,6 +13142,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C0A1C0A2026122300000005 /* MaayanotIcon.swift in Sources */,
 				95AC139B33AD4C11A14A5557 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				F53368152320F8A6FBCF955F /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
 				D82D84C0C21BD664F244A657 /* ChavrusaTextLocalizationResolver.swift in Sources */,
@@ -13327,6 +13341,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C0A1C0A2026122300000006 /* MaayanotIcon.swift in Sources */,
 				B90CAC855EE74C5D96C79727 /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				9790A05A32195A5C57418509 /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				AB067F7AC98AFE498FC46716 /* TalmudHebrewAddressFormatter.swift in Sources */,
@@ -13507,6 +13522,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C0A1C0A2026122300000007 /* MaayanotIcon.swift in Sources */,
 				F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */,
 				2DCAADA0CAB422FD40BB38BD /* AnnotationCloudImportIdentity.swift in Sources */,
 				D018CC50E3B7DFDC9E7A2388 /* AnnotationExchangeIdentity.swift in Sources */,

@@ -51,7 +51,7 @@ struct MaayanotSidebarFooter: View {
         Button {
             showSettings = true
         } label: {
-            Label(MaayanotName.settings.text, systemImage: "gearshape")
+            Label(MaayanotName.settings.text, icon: .settings)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderless)
@@ -76,7 +76,7 @@ struct MaayanotReaderBackToLibraryButton: View {
 
     var body: some View {
         Button(action: onReturnToLibrary) {
-            Label(title, systemImage: "chevron.backward")
+            Label(title, icon: .back)
                 .labelStyle(.titleAndIcon)
         }
         .accessibilityIdentifier("reader-back-to-library")

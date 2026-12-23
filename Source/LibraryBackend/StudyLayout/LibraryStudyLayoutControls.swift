@@ -16,6 +16,15 @@ extension LibraryStudyLayoutMode {
         }
         return name.text(locale: locale)
     }
+
+    var icon: MaayanotIcon {
+        switch self {
+        case .book: .layoutBook
+        case .integrated: .layoutMikraotGedolot
+        case .page: .layoutPage
+        case .parallel: .layoutParallel
+        }
+    }
 }
 
 @MainActor
@@ -85,7 +94,7 @@ struct LibraryStudyLayoutMenu: View {
                     Button {
                         viewModel.setStudyLayoutMode(mode, for: work)
                     } label: {
-                        Label(mode.title(locale: locale), systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
+                        Label(mode.title(locale: locale), icon: viewModel.studyLayoutPreferences.mode == mode ? .selected : mode.icon)
                     }
                     .disabled(mode != .book && !viewModel.studyLayoutAvailable)
                     .accessibilityIdentifier("reader-study-layout-\(mode.rawValue)")
@@ -95,12 +104,12 @@ struct LibraryStudyLayoutMenu: View {
                     Button {
                         viewModel.studyCommentatorsPresented = true
                     } label: {
-                        Label(StudyWorkspaceText(locale: locale)("Commentators…", "בחירת מפרשים…"), systemImage: "text.book.closed")
+                        Label(StudyWorkspaceText(locale: locale)("Commentators…", "בחירת מפרשים…"), icon: .commentators)
                     }
                     .accessibilityIdentifier("reader-study-commentators")
                 }
             } label: {
-                Label(StudyWorkspaceText(locale: locale)(.studyLayout), systemImage: "book.pages")
+                Label(StudyWorkspaceText(locale: locale)(.studyLayout), icon: .studyLayout)
             }
             .accessibilityIdentifier("reader-study-layout-menu")
         }
@@ -135,7 +144,7 @@ struct LibraryStudyLayoutOptions: View {
                 set: { viewModel.setStudyLayoutMode($0, for: work) }
             )) {
                 ForEach(LibraryStudyLayoutMode.exposedStudyModes) { mode in
-                    Label(mode.title(locale: locale), systemImage: mode.symbol).tag(mode)
+                    Label(mode.title(locale: locale), icon: mode.icon).tag(mode)
                 }
             }
             .accessibilityIdentifier("reader-study-layout-picker")

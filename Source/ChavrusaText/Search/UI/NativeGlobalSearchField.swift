@@ -159,7 +159,7 @@ extension UISearchTextField {
     /// The magnifying glass runs the search, exactly like Return.
     func makeSearchIconSubmit() {
         var look = UIButton.Configuration.plain()
-        look.image = UIImage(systemName: "magnifyingglass")
+        look.image = UIImage(icon: .search)
         look.preferredSymbolConfigurationForImage = .init(textStyle: .body)
         look.contentInsets = .init(top: 8, leading: 10, bottom: 8, trailing: 6)
         look.baseForegroundColor = .label

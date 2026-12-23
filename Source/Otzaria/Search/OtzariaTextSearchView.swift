@@ -31,21 +31,21 @@ struct OtzariaTextSearchView: View {
                     Button(role: .cancel) {
                         viewModel.cancelIndexing()
                     } label: {
-                        Label("Cancel", systemImage: "xmark.circle")
+                        Label("Cancel", icon: .cancel)
                     }
                 }
 
                 Button {
                     viewModel.rebuildIndex()
                 } label: {
-                    Label(indexActionTitle, systemImage: "arrow.triangle.2.circlepath")
+                    Label(indexActionTitle, icon: .rebuildIndex)
                 }
                 .disabled(viewModel.isIndexing || viewModel.isSearching)
 
                 Button {
                     copyIndexLog()
                 } label: {
-                    Label("העתק לוג אינדוקס", systemImage: "doc.on.doc")
+                    Label("העתק לוג אינדוקס", icon: .copy)
                 }
             }
         }
@@ -64,7 +64,7 @@ struct OtzariaTextSearchView: View {
                     viewModel.search()
                     searchFocused = false
                 } label: {
-                    Label("חפש", systemImage: "magnifyingglass")
+                    Label("חפש", icon: .search)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(viewModel.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isSearching || viewModel.isIndexing)
@@ -176,7 +176,7 @@ struct OtzariaTextSearchView: View {
             }
 
             if viewModel.resultsTruncated {
-                Label("ייתכן שהתוצאות חלקיות — צמצמו את החיפוש", systemImage: "exclamationmark.triangle")
+                Label("ייתכן שהתוצאות חלקיות — צמצמו את החיפוש", icon: .warning)
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }
@@ -233,7 +233,7 @@ struct OtzariaTextSearchView: View {
 
     private var emptyState: some View {
         VStack(spacing: 14) {
-            Image(systemName: "text.magnifyingglass")
+            Image(icon: .searchInText)
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
             Text("חיפוש טקסטים ב\(MaayanotName.otzaria.hebrew)")

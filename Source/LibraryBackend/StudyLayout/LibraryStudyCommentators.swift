@@ -203,7 +203,7 @@ struct LibraryStudyCommentatorPicker: View {
                         HStack {
                             Text(group.title).foregroundStyle(Color.primary)
                             Spacer()
-                            if chosen.contains(group.id) { Image(systemName: "checkmark").fontWeight(.semibold) }
+                            if chosen.contains(group.id) { Image(icon: .selected).fontWeight(.semibold) }
                         }
                         .contentShape(Rectangle())
                     }

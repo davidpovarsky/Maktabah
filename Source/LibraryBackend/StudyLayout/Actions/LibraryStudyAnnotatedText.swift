@@ -145,7 +145,7 @@ struct LibraryStudyAnnotatedText: View {
         guard isCurrent(owner), locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
               let selection = LibraryStudySelectionDraft(context: context, fragmentRange: range) else { return [] }
         let lifetimeID = owner.id
-        let miniApps = UIAction(title: MaayanotName.addOns.text, image: UIImage(systemName: "square.grid.2x2"),
+        let miniApps = UIAction(title: MaayanotName.addOns.text, image: UIImage(icon: .addOns),
                                identifier: .init("study-miniapps")) { [weak textView] _ in
             guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
             perform {
@@ -157,7 +157,7 @@ struct LibraryStudyAnnotatedText: View {
                     range: documentRange, title: context.title, textView: textView)
             }
         }
-        let share = UIAction(title: String(localized: "Share with Reference"), image: UIImage(systemName: "square.and.arrow.up"),
+        let share = UIAction(title: String(localized: "Share with Reference"), image: UIImage(icon: .share),
                              identifier: .init("study-share-reference")) { [weak textView] _ in
             guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
             perform {
@@ -172,7 +172,7 @@ struct LibraryStudyAnnotatedText: View {
         }
         var result: [UIMenuElement] = [miniApps, share]
         if let hanlinOwner {
-            result.append(UIAction(title: MaayanotName.studyChat.text, image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
+            result.append(UIAction(title: MaayanotName.studyChat.text, image: UIImage(icon: .studyChat),
                                    identifier: .init("study-hanlin"),
                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
                 guard let textView, textView.window != nil, owner.id == lifetimeID else { return }

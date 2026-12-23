@@ -10,7 +10,7 @@ struct GlobalSearchHistoryContent: View {
         List {
             Section {
                 if viewModel.searchHistory.isEmpty {
-                    ContentUnavailableView("Search Book Text", systemImage: "magnifyingglass",
+                    ContentUnavailableView("Search Book Text", icon: .search,
                                            description: Text("Enter words and press Search.")
                                                .foregroundStyle(Color.primary))
                         // The separator starts at the text, so under a centred message it is a stray half line.
@@ -21,7 +21,7 @@ struct GlobalSearchHistoryContent: View {
                             session.query = query
                             onSubmit()
                         } label: {
-                            Label(query, systemImage: "clock")
+                            Label(query, icon: .history)
                                 .foregroundStyle(.primary)
                         }
                         .accessibilityIdentifier("global-search-history-\(query)")

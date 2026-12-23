@@ -31,3 +31,5 @@ jobs:
         run: python3 Scripts/CI/check-upstream-string-catalogs.py --upstream-ref "$UPSTREAM_COMMIT"
       - name: Every assistant string has Hebrew
         run: python3 Scripts/check-assistant-hebrew.py
+      - name: Our own screens take their icons from MaayanotIcon
+        run: python3 Scripts/check-icon-literals.py

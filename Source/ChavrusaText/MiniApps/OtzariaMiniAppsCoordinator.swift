@@ -852,7 +852,7 @@ struct OtzariaMiniAppsPreferences: View {
                 ThemeView {
                     if let errorMessage {
                         ContentUnavailableView {
-                            Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+                            Label(MaayanotName.addOns.text, icon: .addOns)
                         } description: { Text(errorMessage) }
                     } else {
                         ProgressView()

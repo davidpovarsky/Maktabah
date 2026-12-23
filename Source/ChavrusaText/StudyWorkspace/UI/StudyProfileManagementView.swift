@@ -48,11 +48,11 @@ struct StudyProfileManagementView: View {
                                     .foregroundStyle(.primary)
                                 Spacer()
                                 if workspace.profile?.id == profile.id {
-                                    Image(systemName: "checkmark")
+                                    Image(icon: .selected)
                                         .foregroundStyle(.tint)
                                         .accessibilityHidden(true)
                                 }
-                                Image(systemName: "chevron.forward")
+                                Image(icon: .forward)
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.tertiary)
                             }
@@ -66,7 +66,7 @@ struct StudyProfileManagementView: View {
                             Button(role: .destructive) {
                                 originalBinding($deleting).wrappedValue = profile
                             } label: {
-                                Label(localized("Delete", "מחיקה"), systemImage: "trash")
+                                Label(localized("Delete", "מחיקה"), icon: .delete)
                             }
                         }
                     }
@@ -80,7 +80,7 @@ struct StudyProfileManagementView: View {
                             }
                         } catch { workspace.errorMessage = error.localizedDescription }
                     }
-                    Button(localized("New \(MaayanotName.studyProfile.english)", "\(MaayanotName.studyProfile.hebrew) חדש"), systemImage: "plus") { originalBinding($createsProfile).wrappedValue = true }
+                    Button(localized("New \(MaayanotName.studyProfile.english)", "\(MaayanotName.studyProfile.hebrew) חדש"), icon: .add) { originalBinding($createsProfile).wrappedValue = true }
                         .accessibilityIdentifier("study-profile-create")
                         .maktabahWorkspaceProfilesComponent(.newProfile, workspace: workspace, manager: manager)
                     NavigationLink(value: ManagementPage.groups) {
@@ -221,7 +221,7 @@ private struct StudyGroupManagementView: View {
                             Text(group.name)
                             Spacer()
                             Menu {
-                                Button(localized("Rename", "שינוי שם"), systemImage: "pencil") { name = group.name; renaming = group }
+                                Button(localized("Rename", "שינוי שם"), icon: .edit) { name = group.name; renaming = group }
                                 Menu(localized("Move to Profile", "העברה לפרופיל")) {
                                     ForEach((workspace.store.snapshot?.profiles ?? []).filter { $0.id != profile.id }) { target in
                                         Button(target.name) {
@@ -230,7 +230,7 @@ private struct StudyGroupManagementView: View {
                                         }
                                     }
                                 }
-                            } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
+                            } label: { Image(icon: .moreCircled).frame(width: 44, height: 44) }
                             .accessibilityLabel(localized("Actions for group \(group.name)", "פעולות בקבוצה \(group.name)"))
                         }
                     }

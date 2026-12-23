@@ -109,8 +109,8 @@ class TabsBarViewController: UIViewController {
         currentIndex: { [weak self] in self?.currentIndex },
         fillColor: { [weak self] in self?.theme.omniBarBackgroundColor ?? .systemBackground }
     )
-    lazy var addTabButton = createButton(image: UIImage(systemName: "plus")!)
-    lazy var tabSwitcherButton = createButton(image: UIImage(systemName: "square.on.square")!)
+    lazy var addTabButton = createButton(image: UIImage(icon: .newTab)!)
+    lazy var tabSwitcherButton = createButton(image: UIImage(icon: .allTabs)!)
     weak var delegate: TabsBarDelegate?
     private var tabsModel: ReaderBookTabsModel?
     private var cancellables = Set<AnyCancellable>()
@@ -647,7 +647,7 @@ extension TabsBarViewController {
         guard let tab = tabsModel?.tabs.first(where: { $0.id == id }) else { return nil }
 
         let closeTab = UIAction(title: labels.closeTab,
-                                image: UIImage(systemName: "xmark"),
+                                image: UIImage(icon: .close),
                                 attributes: .destructive) { [weak self] _ in
             self?.closeTabFromContextMenu(tab)
         }
@@ -657,7 +657,7 @@ extension TabsBarViewController {
         }
 
         let closeOtherTabs = UIAction(title: labels.closeOtherTabs,
-                                      image: UIImage(systemName: "rectangle.stack.badge.minus"),
+                                      image: UIImage(icon: .closeOtherTabs),
                                       attributes: .destructive) { [weak self] _ in
             self?.closeOtherTabsFromContextMenu(keeping: tab)
         }

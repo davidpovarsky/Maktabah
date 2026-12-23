@@ -74,7 +74,7 @@ struct MaktabahCompactShareView: View {
                     .onSubmit { model.search() }
                     .accessibilityIdentifier("system-share-query")
                 Button { model.search() } label: {
-                    Image(systemName: "magnifyingglass")
+                    Image(icon: .search)
                 }
                 .accessibilityLabel(MaktabahShareCopy.search)
                 .accessibilityIdentifier("system-share-submit")
@@ -104,7 +104,7 @@ struct MaktabahCompactShareView: View {
             if model.hits.isEmpty && !model.isSearching {
                 ContentUnavailableView(
                     model.hasSearched ? MaktabahShareCopy.noResults : MaktabahShareCopy.enterQuery,
-                    systemImage: "magnifyingglass")
+                    icon: .search)
             } else {
                 List {
                     ForEach(model.hits, id: \.id) { hit in
@@ -112,7 +112,7 @@ struct MaktabahCompactShareView: View {
                             if let item = model.resultItem(hit) {
                                 SearchResultRow(item: item)
                             } else {
-                                Label(MaktabahShareCopy.sourceUnavailable, systemImage: "exclamationmark.book.closed")
+                                Label(MaktabahShareCopy.sourceUnavailable, icon: .book)
                             }
                         }
                         .buttonStyle(.plain)
@@ -136,7 +136,7 @@ struct MaktabahCompactShareView: View {
             ProgressView(MaktabahShareCopy.loading).frame(maxHeight: .infinity)
         } else if let error = model.catalogError {
             ContentUnavailableView {
-                Label(MaktabahShareCopy.failure, systemImage: "books.vertical")
+                Label(MaktabahShareCopy.failure, icon: .library)
             } description: {
                 Text(error)
             } actions: {
@@ -168,14 +168,14 @@ struct MaktabahCompactShareView: View {
                         isTruncated: model.isTruncated, mode: TextViewState.shared.readerTextMode,
                         selectionActions: { locator, range, text, _ in
                             [UIAction(title: MaktabahShareCopy.useSelection,
-                                image: UIImage(systemName: "text.badge.checkmark")) { _ in
+                                image: UIImage(icon: .textIntegrity)) { _ in
                                 model.select(sourceText: text, range: range, locator: locator)
                             }]
                         })
                 }
             } else {
                 ContentUnavailableView {
-                    Label(MaktabahShareCopy.sourceUnavailable, systemImage: "book.closed")
+                    Label(MaktabahShareCopy.sourceUnavailable, icon: .book)
                 } description: {
                     Text(model.readerError ?? "")
                 } actions: {
@@ -191,7 +191,7 @@ struct MaktabahCompactShareView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button(String(localized: "Ask about this passage", table: "SystemIntegration"), systemImage: "sparkles") {
+                    Button(String(localized: "Ask about this passage", table: "SystemIntegration"), icon: .assistant) {
                         showsPassageQuestion = true
                     }
                     .accessibilityIdentifier("system-share-ask-passage")
@@ -204,17 +204,17 @@ struct MaktabahCompactShareView: View {
                         .accessibilityIdentifier("system-share-use-source")
                     }
                     if let addFavorite {
-                        Button(MaktabahShareCopy.addFavorite, systemImage: "star", action: addFavorite)
+                        Button(MaktabahShareCopy.addFavorite, icon: .addFavorite, action: addFavorite)
                             .accessibilityIdentifier("system-share-add-favorite")
                     }
-                    Button(MaktabahShareCopy.contents, systemImage: "list.bullet") {
+                    Button(MaktabahShareCopy.contents, icon: .contents) {
                         model.sourcePanel = .contents
                     }
-                    Button(MaktabahShareCopy.related, systemImage: "link") {
+                    Button(MaktabahShareCopy.related, icon: .relatedSources) {
                         model.sourcePanel = .related
                     }
                 } label: {
-                    Label(MaktabahShareCopy.sourceActions, systemImage: "ellipsis.circle")
+                    Label(MaktabahShareCopy.sourceActions, icon: .moreCircled)
                 }
                 .disabled(model.section == nil || model.isReading)
                 .accessibilityIdentifier("system-share-source-actions")
@@ -248,7 +248,7 @@ private struct MaktabahCompactCatalogList: View {
         List(nodes, id: \.id) { node in
             if let work = node.work {
                 Button { model.open(work.locator) } label: {
-                    Label(model.title(node), systemImage: "book.closed")
+                    Label(model.title(node), icon: .book)
                 }
                 .buttonStyle(.plain)
             } else if !node.children.isEmpty {
@@ -256,10 +256,10 @@ private struct MaktabahCompactCatalogList: View {
                     MaktabahCompactCatalogList(nodes: node.children, model: model)
                         .navigationTitle(model.title(node))
                 } label: {
-                    Label(model.title(node), systemImage: "folder")
+                    Label(model.title(node), icon: .folder)
                 }
             } else {
-                Label(model.title(node), systemImage: "folder")
+                Label(model.title(node), icon: .folder)
                     .foregroundStyle(.secondary)
             }
         }

@@ -28,7 +28,7 @@ struct OtzariaLineSourcesInspectorView: View {
                             Button {
                                 goBack()
                             } label: {
-                                Label("חזרה", systemImage: "chevron.right")
+                                Label("חזרה", icon: .backInHebrew)
                             }
                             .accessibilityLabel(Text("חזרה"))
                         }
@@ -37,7 +37,7 @@ struct OtzariaLineSourcesInspectorView: View {
                             Button {
                                 onClose()
                             } label: {
-                                Image(systemName: "xmark")
+                                Image(icon: .close)
                             }
                             .accessibilityLabel(Text("סגור"))
                         }
@@ -49,17 +49,17 @@ struct OtzariaLineSourcesInspectorView: View {
     @ViewBuilder
     private var panelContent: some View {
         if selectedLine == nil {
-            ContentUnavailableView("בחר שורה", systemImage: "link")
+            ContentUnavailableView("בחר שורה", icon: .noLinks)
         } else if isLoading {
             ProgressView()
         } else if let error {
             Text(error)
         } else if sources.isEmpty {
-            ContentUnavailableView("לא נמצאו קישורים", systemImage: "link.badge.plus")
+            ContentUnavailableView("לא נמצאו קישורים", icon: .addLink)
         } else if selectedBookID != nil, selectedBookGroup == nil {
-            ContentUnavailableView("אין מקור מתאים לשורה זו", systemImage: "link")
+            ContentUnavailableView("אין מקור מתאים לשורה זו", icon: .noLinks)
         } else if selectedGroupID != nil, selectedGroup == nil {
-            ContentUnavailableView("אין מקורות מתאימים לשורה זו", systemImage: "link")
+            ContentUnavailableView("אין מקורות מתאימים לשורה זו", icon: .noLinks)
         } else if let selectedBookGroup {
             bookSourcesContent(bookGroup: selectedBookGroup)
         } else if let selectedGroup {
@@ -96,7 +96,7 @@ struct OtzariaLineSourcesInspectorView: View {
                         selectedBookID = nil
                         expandedSourceIDs.removeAll()
                     } label: {
-                        Label("\(group.title) (\(group.count))", systemImage: group.systemImage)
+                        Label("\(group.title) (\(group.count))", icon: group.icon)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
                     .buttonStyle(.plain)
@@ -232,7 +232,7 @@ private struct OtzariaLinkedSourceSnippetSection: View {
                     Button {
                         onOpenSource(source)
                     } label: {
-                        Label("פתח בטאב חדש", systemImage: "plus.square.on.square")
+                        Label("פתח בטאב חדש", icon: .openInNewTab)
                     }
                 }
         } header: {
@@ -240,12 +240,12 @@ private struct OtzariaLinkedSourceSnippetSection: View {
                 Button {
                     onOpenSource(source)
                 } label: {
-                    Label("פתח בטאב חדש", systemImage: "plus.square.on.square")
+                    Label("פתח בטאב חדש", icon: .openInNewTab)
                         .labelStyle(.iconOnly)
                 }
                 .accessibilityLabel("פתח בטאב חדש")
             } label: {
-                Label(sourceTitle, systemImage: isExpanded ? "chevron.down" : "chevron.left")
+                Label(sourceTitle, icon: isExpanded ? .expand : .collapsedInHebrew)
                     .onTapGesture(count: 2) {
                         onOpenSource(source)
                     }

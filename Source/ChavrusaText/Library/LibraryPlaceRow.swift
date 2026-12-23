@@ -140,15 +140,15 @@ struct LibraryPlaceRow: View {
                 .frame(width: Self.coverSize.width, height: Self.coverSize.height)
                 ZStack(alignment: .leading) { details }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+                Image(icon: .forward).font(.footnote.bold()).foregroundStyle(.tertiary)
                     .opacity(showsPlace ? 1 : 0)
             }
             .transition(.opacity)
         case .notFound:
-            message(symbol: "magnifyingglass", Text(.Library.placeNotFound), detail: nil, retry: false)
+            message(icon: .search, Text(.Library.placeNotFound), detail: nil, retry: false)
                 .transition(.opacity)
         case let .couldNotCheck(retrying):
-            message(symbol: "exclamationmark.circle", Text(.Library.placeNotChecked),
+            message(icon: .problem, Text(.Library.placeNotChecked),
                     detail: retrying ? Text(.Library.placeTryingAgain) : nil, retry: true)
                 .transition(.opacity)
         }
@@ -185,11 +185,11 @@ struct LibraryPlaceRow: View {
         }
     }
 
-    private func message(symbol: String, _ title: Text, detail: Text?, retry: Bool) -> some View {
+    private func message(icon: MaayanotIcon, _ title: Text, detail: Text?, retry: Bool) -> some View {
         // The largest text sizes put the button under the message; both fit in the row's height.
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 12) {
-                Image(systemName: symbol).foregroundStyle(.secondary)
+                Image(icon: icon).foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 1) {
                     title.fixedSize()
                     detail?.font(.footnote).foregroundStyle(.secondary)

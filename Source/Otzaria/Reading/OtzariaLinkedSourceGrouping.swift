@@ -27,7 +27,7 @@ struct OtzariaLinkedSourceDisplaySection: Identifiable {
 struct OtzariaSourceIndexGroup: Identifiable, Hashable {
     let id: String
     let title: String
-    let systemImage: String
+    let icon: MaayanotIcon
     let count: Int
     let sources: [OtzariaLinkedSource]
 }
@@ -123,7 +123,7 @@ enum OtzariaLinkedSourceGrouping {
             return OtzariaSourceIndexGroup(
                 id: groupId,
                 title: descriptor.title,
-                systemImage: systemImage(for: descriptor.title),
+                icon: icon(for: descriptor.title),
                 count: sources.count,
                 sources: sources.sorted(by: compareSources)
             )
@@ -226,20 +226,20 @@ enum OtzariaLinkedSourceGrouping {
         return nil
     }
 
-    private static func systemImage(for title: String) -> String {
+    private static func icon(for title: String) -> MaayanotIcon {
         switch title {
         case "מפרשים":
-            return "book"
+            return .kindCommentaryGroup
         case "תרגומים":
-            return "character.book.closed"
+            return .kindTranslation
         case "מראי מקומות":
-            return "link"
+            return .kindReference
         case "מקורות":
-            return "doc.text"
+            return .kindSource
         case "אחר":
-            return "books.vertical"
+            return .kindOtherGroup
         default:
-            return "book"
+            return .kindCommentaryGroup
         }
     }
 

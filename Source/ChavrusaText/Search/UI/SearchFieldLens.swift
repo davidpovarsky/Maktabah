@@ -103,7 +103,7 @@ struct SearchLensIcon: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> Icon {
-        let icon = Icon(image: UIImage(systemName: "magnifyingglass",
+        let icon = Icon(image: UIImage(icon: .search,
                                        withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)))
         icon.contentMode = .center
         icon.isAccessibilityElement = false

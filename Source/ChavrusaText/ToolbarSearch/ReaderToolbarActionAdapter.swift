@@ -139,7 +139,7 @@ struct ReaderToolbarActionAdapter: View {
     var body: some View {
         GlassButtonGroup {
             Button(action: onToggleSidebar) {
-                Image(systemName: layoutDirection == .rightToLeft ? "sidebar.right" : "sidebar.left")
+                Image(icon: layoutDirection == .rightToLeft ? .sidebarOnRight : .sidebarOnLeft)
                     .font(.system(size: 19, weight: .regular))
                     .frame(width: 39, height: 44)
                     .contentShape(Rectangle())

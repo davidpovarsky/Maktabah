@@ -20,7 +20,7 @@ struct GlobalSearchHeader: View {
                 Button {
                     session.showsAdvancedOptions = true
                 } label: {
-                    Image(systemName: "slider.horizontal.3")
+                    Image(icon: .searchOptions)
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.glass)
@@ -73,7 +73,7 @@ struct GlobalSearchHeader: View {
             Label(
                 session.selectedBookIds.isEmpty ? text(.allBooks) : session.selectedBookIds.count == 1 ? text("One book", "ספר אחד")
                     : text("\(session.selectedBookIds.count) books", "\(session.selectedBookIds.count) ספרים"),
-                systemImage: "line.3.horizontal.decrease.circle"
+                icon: .filterCircled
             )
         }
         .buttonStyle(.bordered)
@@ -98,7 +98,7 @@ struct GlobalSearchHeader: View {
                     }
                 }
             } label: {
-                Label(text("Sort", "מיון"), systemImage: "arrow.up.arrow.down")
+                Label(text("Sort", "מיון"), icon: .sort)
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
@@ -113,13 +113,13 @@ struct GlobalSearchHeader: View {
                 Button {
                     session.scope = scope
                 } label: {
-                    if session.scope == scope { Label(scope.title, systemImage: "checkmark") }
+                    if session.scope == scope { Label(scope.title, icon: .selected) }
                     else { Text(scope.title) }
                 }
                 .accessibilityIdentifier("global-search-mode-\(scope.rawValue)")
             }
         } label: {
-            Label(session.scope.title, systemImage: "chevron.down")
+            Label(session.scope.title, icon: .expand)
         }
         .buttonStyle(.bordered)
         .controlSize(.small)

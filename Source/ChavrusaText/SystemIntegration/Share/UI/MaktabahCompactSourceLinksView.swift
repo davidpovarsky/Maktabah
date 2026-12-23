@@ -13,7 +13,7 @@ struct MaktabahCompactSourceLinksView: View {
                 ProgressView(MaktabahShareCopy.loading)
             } else if let error = model.sourceEntriesError {
                 ContentUnavailableView {
-                    Label(MaktabahShareCopy.failure, systemImage: "book.closed")
+                    Label(MaktabahShareCopy.failure, icon: .book)
                 } description: {
                     Text(error)
                 } actions: {
@@ -21,7 +21,7 @@ struct MaktabahCompactSourceLinksView: View {
                 }
             } else if model.sourceEntries.isEmpty {
                 ContentUnavailableView(panel == .contents ? MaktabahShareCopy.noContents : MaktabahShareCopy.noRelated,
-                                       systemImage: panel == .contents ? "list.bullet" : "link")
+                                       icon: panel == .contents ? .contents : .relatedSources)
             } else {
                 List {
                     ForEach(model.sourceEntries) { entry in

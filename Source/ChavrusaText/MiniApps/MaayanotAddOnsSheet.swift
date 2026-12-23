@@ -117,7 +117,7 @@ struct MaayanotAddOnsSheet: View {
                 if !model.items.isEmpty {
                     ToolbarItem(placement: .topBarTrailing) {
                         NavigationLink { MaayanotAddOnsSettingsList(model: model) } label: {
-                            Image(systemName: "slider.horizontal.3")
+                            Image(icon: .searchOptions)
                         }
                         .accessibilityLabel(String(localized: "Manage \(MaayanotName.addOns.text)"))
                         .accessibilityIdentifier("miniapps-more")
@@ -144,7 +144,7 @@ struct MaayanotAddOnsSheet: View {
                 .contextMenu {
                     favoriteButton(item)
                     Button { model.setVisible(item, false) } label: {
-                        Label(String(localized: "Hide"), systemImage: "eye.slash")
+                        Label(String(localized: "Hide"), icon: .hide)
                     }
                 }
         }
@@ -153,8 +153,8 @@ struct MaayanotAddOnsSheet: View {
     private func favoriteButton(_ item: MiniAppCatalogItem) -> some View {
         let isFavorite = model.preferences.favorites.contains(item.id)
         return Button { model.setFavorite(item, !isFavorite) } label: {
-            if isFavorite { Label(String(localized: "Remove Favorite"), systemImage: "star.slash") }
-            else { Label(String(localized: "Add Favorite"), systemImage: "star") }
+            if isFavorite { Label(String(localized: "Remove Favorite"), icon: .removeFavorite) }
+            else { Label(String(localized: "Add Favorite"), icon: .addFavorite) }
         }
     }
 
@@ -164,7 +164,7 @@ struct MaayanotAddOnsSheet: View {
             ProgressView()
         } else if available.isEmpty {
             ContentUnavailableView {
-                Label(String(localized: "No \(MaayanotName.addOns.text) Yet"), systemImage: "square.grid.2x2")
+                Label(String(localized: "No \(MaayanotName.addOns.text) Yet"), icon: .addOns)
             } description: {
                 Text(MaayanotAddOnsModel.isCompanionInstalled
                     ? String(localized: "Open the companion app once, and its \(MaayanotName.addOns.text) will appear here.")
@@ -222,7 +222,7 @@ private struct MaayanotAddOnRow: View {
             }
             Spacer(minLength: 0)
             if showsChevron {
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                Image(icon: .forward).font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
             }
         }
         .contentShape(.rect)

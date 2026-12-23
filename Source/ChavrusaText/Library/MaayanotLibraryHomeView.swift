@@ -85,7 +85,7 @@ struct MaayanotLibraryHomeView: View {
             } else if library.state == .loading {
                 ProgressView { Text(.Library.loadingLibrary) }
             } else if library.showOnlyDownloaded {
-                ContentUnavailableView(text("No Downloaded Books", "אין ספרים במכשיר"), systemImage: "arrow.down.circle")
+                ContentUnavailableView(text("No Downloaded Books", "אין ספרים במכשיר"), icon: .downloads)
             }
         }
     }
@@ -110,7 +110,7 @@ struct LibraryLoadFailureView: View {
     var body: some View {
         let text = StudyWorkspaceText(locale: locale)
         ContentUnavailableView {
-            Label(text("Library Unavailable", "הספרייה אינה זמינה"), systemImage: "books.vertical")
+            Label(text("Library Unavailable", "הספרייה אינה זמינה"), icon: .library)
         } description: { Text(message) } actions: {
             Button(text("Try Again", "ניסיון נוסף")) { Task { await retry() } }
         }
@@ -184,7 +184,7 @@ private struct MaayanotShelfRow: View {
             NavigationLink(value: MaayanotCategoryRoute(category: shelf.category, palette: shelf.palette, rootName: shelf.category.name)) {
                 HStack(spacing: 6) {
                     Text(shelf.category.name).font(.title2.bold())
-                    Image(systemName: "chevron.forward").font(.subheadline.bold()).foregroundStyle(.secondary)
+                    Image(icon: .forward).font(.subheadline.bold()).foregroundStyle(.secondary)
                     Spacer(minLength: 8)
                     MaayanotBookCount(count: shelf.bookCount)
                 }
@@ -263,7 +263,7 @@ private struct MaayanotCategoryView: View {
 
     private func folderCard(_ folder: CategoryData) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: "books.vertical.fill").font(.title3).foregroundStyle(palette.ink)
+            Image(icon: .libraryFilled).font(.title3).foregroundStyle(palette.ink)
                 .frame(width: 44, height: 44)
                 .background(LinearGradient(colors: palette.colors, startPoint: .topLeading, endPoint: .bottomTrailing),
                             in: .rect(cornerRadius: 12))
@@ -272,7 +272,7 @@ private struct MaayanotCategoryView: View {
                 MaayanotBookCount(count: folder.totalBookCount)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.secondary)
+            Image(icon: .forward).font(.footnote.bold()).foregroundStyle(.secondary)
         }
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
@@ -338,7 +338,7 @@ private struct MaayanotRecentCard: View {
                         Text(detail.joined(separator: " · ")).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 0)
-                    Label(text("Continue", "המשך קריאה"), systemImage: "book.pages")
+                    Label(text("Continue", "המשך קריאה"), icon: .continueReading)
                         .font(.footnote.weight(.semibold)).foregroundStyle(palette.text)
                 }
                 .padding(.vertical, 4)
@@ -385,24 +385,24 @@ struct MaayanotBookMenu: ViewModifier {
     func body(content: Content) -> some View {
         content.contextMenu {
             Button(action: open) {
-                Label(StudyWorkspaceText(locale: locale)("Open", "פתיחה"), systemImage: "book")
+                Label(StudyWorkspaceText(locale: locale)("Open", "פתיחה"), icon: .openBook)
             }
             Button { history.toggleFavorite(book) } label: {
-                if history.isFavorite(book) { Label(String(localized: "Remove Favorite"), systemImage: "star.slash") }
-                else { Label(String(localized: "Add Favorite"), systemImage: "star") }
+                if history.isFavorite(book) { Label(String(localized: "Remove Favorite"), icon: .removeFavorite) }
+                else { Label(String(localized: "Add Favorite"), icon: .addFavorite) }
             }
             Button { navigationManager.selectedBookForInfo = book } label: { BookInfoLabel() }
             if isDownloadable {
                 if library.isBookDownloaded(book) {
                     Button(role: .destructive) { confirmsDeletion = true } label: {
-                        Label(.Library.deleteDownload, systemImage: "trash")
+                        Label(.Library.deleteDownload, icon: .delete)
                     }
                 } else {
                     Button {
                         OtzariaLibraryImportActions.handleDownloadSingleBook(
                             book, viewModel: library, navigationManager: navigationManager)
                     } label: {
-                        Label(String(localized: "Download"), systemImage: "icloud.and.arrow.down")
+                        Label(String(localized: "Download"), icon: .download)
                     }
                 }
             }

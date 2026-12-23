@@ -147,13 +147,13 @@ public struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
         }
     }
 
-    public var systemImage: String {
+    var icon: MaayanotIcon {
         switch connectionType {
-        case "COMMENTARY": return "text.quote"
-        case "TARGUM": return "character.book.closed"
-        case "REFERENCE": return "link"
-        case "SOURCE": return "doc.text"
-        default: return "arrow.triangle.branch"
+        case "COMMENTARY": return .kindCommentary
+        case "TARGUM": return .kindTranslation
+        case "REFERENCE": return .kindReference
+        case "SOURCE": return .kindSource
+        default: return .kindOther
         }
     }
 }
@@ -168,7 +168,7 @@ public struct OtzariaLibraryNode: Identifiable, Hashable, Sendable {
     public let id: String
     public let title: String
     public let subtitle: String?
-    public let systemImage: String
+    let icon: MaayanotIcon
     public let book: OtzariaBook?
     public let children: [OtzariaLibraryNode]?
 

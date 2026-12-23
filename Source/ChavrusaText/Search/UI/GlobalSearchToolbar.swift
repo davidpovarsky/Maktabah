@@ -10,25 +10,25 @@ struct GlobalSearchToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            Button(action: onSavedResults) { Label(text(.savedResults), systemImage: "bookmark") }
+            Button(action: onSavedResults) { Label(text(.savedResults), icon: .bookmark) }
                 .accessibilityIdentifier("global-search-saved")
             Menu {
                 if canSaveResults && !session.resultsAreDirty && !session.isSearching {
-                    Button(text("Save Results", "שמור תוצאות"), systemImage: "square.and.arrow.down", action: onSaveResults)
+                    Button(text("Save Results", "שמור תוצאות"), icon: .save, action: onSaveResults)
                         .accessibilityIdentifier("global-search-save")
                 }
-                Button(text(.savedResults), systemImage: "bookmark", action: onSavedResults)
+                Button(text(.savedResults), icon: .bookmark, action: onSavedResults)
                 if !session.isSefaria {
-                    Button(text(.searchData), systemImage: "internaldrive") { session.showsSearchDataSheet = true }
+                    Button(text(.searchData), icon: .searchData) { session.showsSearchDataSheet = true }
                         .accessibilityIdentifier("global-search-data")
                 }
-                Button(text("Help", "עזרה"), systemImage: "questionmark.circle") { showsHelp = true }
-                Button(text("Clear Query and Results", "אפס שאילתה ותוצאות"), systemImage: "xmark.circle") {
+                Button(text("Help", "עזרה"), icon: .help) { showsHelp = true }
+                Button(text("Clear Query and Results", "אפס שאילתה ותוצאות"), icon: .cancel) {
                     session.clearResults()
                     session.query = ""
                 }
                 .accessibilityIdentifier("global-search-reset")
-            } label: { Label(text("More Options", "אפשרויות נוספות"), systemImage: "ellipsis") }
+            } label: { Label(text("More Options", "אפשרויות נוספות"), icon: .more) }
             .accessibilityIdentifier("global-search-more")
             .sheet(isPresented: $showsHelp) { SearchHelpView(isSefaria: session.isSefaria) }
         }

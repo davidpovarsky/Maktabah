@@ -8,7 +8,7 @@ struct MaktabahUserDataPreparationView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(String(localized: "Notes unavailable", table: "SystemIntegration"), systemImage: "folder.badge.questionmark")
+            Label(String(localized: "Notes unavailable", table: "SystemIntegration"), icon: .notesUnavailable)
         } description: {
             Text(message == String(localized: "The shared notes location could not be verified. Open the app and try again.", table: "SystemIntegration")
                 ? String(localized: "Cannot verify the shared notes location.", table: "SystemIntegration")

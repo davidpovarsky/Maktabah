@@ -44,17 +44,17 @@ struct OtzariaRootSplitView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                Button("בחר DB", systemImage: "externaldrive") {
+                Button("בחר DB", icon: .chooseDatabase) {
                     showDatabaseImporter = true
                 }
 
-                Button("הגדרות", systemImage: "textformat.size") {
+                Button("הגדרות", icon: .textSize) {
                     showReaderSettings = true
                 }
             }
 
             ToolbarItemGroup(placement: .secondaryAction) {
-                Button("שכח DB", systemImage: "trash", role: .destructive) {
+                Button("שכח DB", icon: .delete, role: .destructive) {
                     selectedBook = nil
                     selectedLineID = nil
                     sourcesViewModel.reset()

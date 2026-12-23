@@ -128,7 +128,7 @@ struct NativeStudySheetPeek: View {
                 }
                 Spacer(minLength: 8)
                 Button(action: close) {
-                    Image(systemName: "xmark").frame(width: 30, height: 30)
+                    Image(icon: .close).frame(width: 30, height: 30)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(TorahStrings.close)
@@ -146,7 +146,7 @@ struct NativeStudySheetPeek: View {
                 HStack {
                     Text(selectedTool.localizedTitle(locale: locale))
                     Spacer(minLength: 8)
-                    Label(TorahStrings.viewDetails, systemImage: "chevron.up")
+                    Label(TorahStrings.viewDetails, icon: .collapse)
                 }
                 .font(.caption.weight(.semibold))
                 .contentShape(Rectangle())

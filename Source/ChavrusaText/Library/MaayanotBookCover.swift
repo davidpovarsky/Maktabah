@@ -31,7 +31,7 @@ struct MaayanotBookCover: View {
                 .scaleEffect(x: spineOnRight ? -1 : 1)
 
                 if isThumbnail {
-                    Image(systemName: "book.closed.fill")
+                    Image(icon: .bookFilled)
                         .font(.system(size: width * 0.34))
                         .foregroundStyle(palette.ink.opacity(0.9))
                         .offset(x: spineOnRight ? -spine / 2 : spine / 2)

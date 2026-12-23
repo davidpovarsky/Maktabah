@@ -64,7 +64,7 @@ struct StudyGroupsOverview: View {
             .overlay {
                 if workspace.group?.tabs.isEmpty != false {
                     ContentUnavailableView {
-                        Label(localized("No tabs in this group", "אין כרטיסיות בקבוצה"), systemImage: "book.closed")
+                        Label(localized("No tabs in this group", "אין כרטיסיות בקבוצה"), icon: .book)
                     } actions: {
                         Button(localized("Open a book from the library", "פתח ספר מהספרייה")) { onClose(); onOpenLibrary() }
                     }
@@ -101,7 +101,7 @@ struct StudyGroupsOverview: View {
                     } label: {
                         Label(
                             tabSwitcherLayout == .grid ? localized("List view", "תצוגת רשימה") : localized("Grid view", "תצוגת רשת"),
-                            systemImage: tabSwitcherLayout == .grid ? "list.bullet" : "square.grid.2x2"
+                            icon: tabSwitcherLayout == .grid ? .showAsList : .showAsGrid
                         )
                     }
                     .accessibilityIdentifier("study-tabs-layout-toggle")
@@ -109,13 +109,13 @@ struct StudyGroupsOverview: View {
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
-                        Button(localized("New empty group", "קבוצה ריקה"), systemImage: "plus") { prompt(copy: false) }
-                        Button(localized("New group from current tabs", "קבוצה מהכרטיסיות הנוכחיות"), systemImage: "square.on.square") { prompt(copy: true) }
-                        Button(localized("Rename group", "שינוי שם הקבוצה"), systemImage: "pencil") {
+                        Button(localized("New empty group", "קבוצה ריקה"), icon: .add) { prompt(copy: false) }
+                        Button(localized("New group from current tabs", "קבוצה מהכרטיסיות הנוכחיות"), icon: .duplicate) { prompt(copy: true) }
+                        Button(localized("Rename group", "שינוי שם הקבוצה"), icon: .edit) {
                             originalBinding($renamesCurrent).wrappedValue = true; originalBinding($name).wrappedValue = workspace.group?.name ?? ""; originalBinding($showsNamePrompt).wrappedValue = true
                         }
-                        Button(localized("Delete group", "מחיקת קבוצה"), systemImage: "trash", role: .destructive) { originalBinding($confirmsDelete).wrappedValue = true }
-                    } label: { Label(localized(.tabGroups), systemImage: "ellipsis.circle") }
+                        Button(localized("Delete group", "מחיקת קבוצה"), icon: .delete, role: .destructive) { originalBinding($confirmsDelete).wrappedValue = true }
+                    } label: { Label(localized(.tabGroups), icon: .moreCircled) }
                     .accessibilityLabel(localized("Tab group actions", "פעולות בקבוצת הכרטיסיות"))
                     .accessibilityIdentifier("study-group-actions-menu")
                     .maktabahWorkspaceOverviewComponent(.actions, workspace: workspace, manager: manager)
@@ -222,7 +222,7 @@ struct StudyGroupsOverview: View {
         let targets = (workspace.store.snapshot?.groups ?? []).filter { $0.id != workspace.group?.id }
         let move = UIMenu(
             title: localized("Move to Group", "העברה לקבוצה"),
-            image: UIImage(systemName: "arrow.right.square"),
+            image: UIImage(icon: .moveToGroup),
             children: targets.map { target in
                 UIAction(title: target.name) { _ in
                     workspace.moveTab(document.id, to: target.id, copy: false, manager: manager)
@@ -231,14 +231,14 @@ struct StudyGroupsOverview: View {
         )
         let copy = UIMenu(
             title: localized("Copy to Group", "העתקה לקבוצה"),
-            image: UIImage(systemName: "square.on.square"),
+            image: UIImage(icon: .duplicate),
             children: targets.map { target in
                 UIAction(title: target.name) { _ in
                     workspace.moveTab(document.id, to: target.id, copy: true, manager: manager)
                 }
             }
         )
-        let close = UIAction(title: localized("Close Tab", "סגירת כרטיסייה"), image: UIImage(systemName: "xmark"), attributes: .destructive) { _ in
+        let close = UIAction(title: localized("Close Tab", "סגירת כרטיסייה"), image: UIImage(icon: .close), attributes: .destructive) { _ in
             closeDocument(document)
         }
         return UIMenu(children: targets.isEmpty ? [close] : [move, copy, close])

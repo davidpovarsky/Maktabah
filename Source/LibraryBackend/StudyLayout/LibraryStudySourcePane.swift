@@ -160,7 +160,7 @@ struct LibraryStudySourcePane: View {
 
     private func foldButton(_ block: LibraryStudySourceBlock) -> some View {
         Button { toggleFold(block) } label: {
-            Image(systemName: isFolded(block) ? "rectangle.expand.vertical" : "rectangle.compress.vertical")
+            Image(icon: isFolded(block) ? .unfoldPassage : .foldPassage)
                 .font(.system(size: 15))
                 .foregroundStyle(.tertiary)
                 .frame(width: 36, height: 44)
@@ -175,17 +175,17 @@ struct LibraryStudySourcePane: View {
         let quotation = block.text.trimmingCharacters(in: .whitespacesAndNewlines) + "\n(\(block.displayTitle))"
         return Menu {
             Button { tap(block, at: 0) } label: {
-                Label(text("Related Sources", "מקורות קשורים"), systemImage: "link")
+                Label(text("Related Sources", "מקורות קשורים"), icon: .relatedSources)
             }
             Button { UIPasteboard.general.string = quotation } label: {
-                Label(text("Copy with Source", "העתקה עם המקור"), systemImage: "doc.on.doc")
+                Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSourceInPanel)
             }
             Button { shared = .init(text: quotation) } label: {
-                Label(text("Share with Source", "שיתוף עם המקור"), systemImage: "square.and.arrow.up")
+                Label(text("Share with Source", "שיתוף עם המקור"), icon: .share)
             }
             Divider()
             Button { toggleFold(block) } label: {
-                Label(foldTitle(block), systemImage: isFolded(block) ? "rectangle.expand.vertical" : "rectangle.compress.vertical")
+                Label(foldTitle(block), icon: isFolded(block) ? .unfoldPassage : .foldPassage)
             }
         } label: {
             LibraryStudyVerseNumber(number: number, textSize: verseSize).contentShape(Rectangle())
@@ -221,7 +221,7 @@ struct LibraryStudySourcePane: View {
             let others = otherCommentators(of: block)
             if others > 0, !isFolded(block) {
                 Button { reader.studyCommentatorsPresented = true } label: {
-                    Label(text("More on this passage (\(others))", "מפרשים נוספים לקטע (\(others))"), systemImage: "plus.circle")
+                    Label(text("More on this passage (\(others))", "מפרשים נוספים לקטע (\(others))"), icon: .morePassageSources)
                         .font(.footnote)
                 }
                 .buttonStyle(.plain)
@@ -260,7 +260,7 @@ struct LibraryStudySourcePane: View {
     @ViewBuilder
     private var sectionStatus: some View {
         if let error = model.linksError {
-            Label(error, systemImage: "exclamationmark.circle")
+            Label(error, icon: .problem)
                 .font(.footnote).foregroundStyle(.secondary).padding()
         } else if !model.isLoadingLinks, model.graph?.links.isEmpty == true {
             Text(text("No anchored commentaries are available for this section.", "אין פירושים מקושרים לקטע הזה."))

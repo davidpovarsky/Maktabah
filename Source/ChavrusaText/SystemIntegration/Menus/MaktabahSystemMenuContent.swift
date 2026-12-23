@@ -62,7 +62,7 @@ enum MaktabahSystemMenuContent {
             let work = node.work.flatMap { $0.locator.backend == source.backend ? $0 : nil }
             let open: UIAction? = work.map { work in
                 UIAction(title: node.children.isEmpty ? label : MaktabahSystemMenuText.string("Open book in new tab"),
-                         image: UIImage(systemName: "book"),
+                         image: UIImage(icon: .openBook),
                          identifier: .init(identity("catalog.open", path: location)),
                          attributes: source.isAvailable(destination: "native.library") ? [] : .disabled) { _ in
                     MaktabahSystemMenuActions.open(work, source: source)
@@ -73,7 +73,7 @@ enum MaktabahSystemMenuContent {
                     identifier: .init(identity("catalog.empty", path: location)),
                     attributes: .disabled) { _ in }
             }
-            return UIMenu(title: label, image: UIImage(systemName: work == nil ? "folder" : "book"),
+            return UIMenu(title: label, image: UIImage(icon: work == nil ? .folder : .openBook),
                           identifier: .init(identity("catalog.node", path: location)), children: [deferred {
                 guard source.owner() != nil else { return unavailable() }
                 var children: [UIMenuElement] = []
@@ -105,7 +105,7 @@ enum MaktabahSystemMenuContent {
         if model.isLoading { return unavailable("Loading Table of Contents…") }
         if model.loadFailure != nil {
             return unavailable("Table of Contents unavailable") + [UIAction(
-                title: MaktabahSystemMenuText.string("Retry"), image: UIImage(systemName: "arrow.clockwise")) { _ in
+                title: MaktabahSystemMenuText.string("Retry"), image: UIImage(icon: .retry)) { _ in
                 guard let current = lease.reader(requireFocus: true), let book = current.currentBook else { return }
                 current.loadTOC(book: book)
             }]
@@ -208,7 +208,7 @@ enum MaktabahSystemMenuContent {
             let item = snapshot.items[index]
             let action = UIAction(
                 title: item.title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : item.title,
-                image: UIImage(systemName: snapshot.kind == .history ? "clock" : "bookmark"),
+                image: UIImage(icon: snapshot.kind == .history ? .history : .bookmark),
                 identifier: .init(identity(snapshot.kind.rawValue + ".open", path: [index]))) { _ in
                 MaktabahSystemMenuActions.open(item.locator, title: item.title, source: snapshot.source,
                                                hasExplicitLocator: item.hasExplicitLocator) {
@@ -272,7 +272,7 @@ enum MaktabahSystemMenuContent {
                 title: first.collectiveTitle ?? first.displayRef,
                 heTitle: first.heCollectiveTitle ?? first.heRef)
             return UIMenu(title: title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title,
-                          image: UIImage(systemName: "text.book.closed"),
+                          image: UIImage(icon: .commentators),
                           identifier: .init(identity("commentary.work", path: [index])),
                           children: [deferred {
                 commentaryLinks(links, bounds: links.indices, group: index, passage: passage)
@@ -325,7 +325,7 @@ enum MaktabahSystemMenuContent {
             let tab = tabs[index]
             let title = tab.book.book.isEmpty ? MaktabahSystemMenuText.string("Untitled") : tab.book.book
             let stillPresent = manager.openTabs.filter { $0.id == tab.id && $0.book === tab.book && $0.viewModel === tab.viewModel }.count == 1
-            return UIAction(title: title, image: UIImage(systemName: "book"),
+            return UIAction(title: title, image: UIImage(icon: .openBook),
                             identifier: .init("org.otzaria.system.tab." + tab.id.uuidString),
                             attributes: stillPresent ? [] : .disabled,
                             state: manager.activeTabId == tab.id ? .on : .off) { _ in

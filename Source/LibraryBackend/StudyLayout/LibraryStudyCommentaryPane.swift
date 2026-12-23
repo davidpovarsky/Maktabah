@@ -90,17 +90,17 @@ struct LibraryStudyCommentaryPane: View {
                 }
                 Divider()
                 Button { reader.studyCommentatorsPresented = true } label: {
-                    Label(text("Add or Remove Commentators…", "הוספה והסרה של מפרשים…"), systemImage: "text.book.closed")
+                    Label(text("Add or Remove Commentators…", "הוספה והסרה של מפרשים…"), icon: .commentators)
                 }
                 if groupIDs.count == 1, let link = currentLink {
                     Button { onOpen(link.source.locator) } label: {
-                        Label(text("Open in a New Tab", "פתיחה בלשונית חדשה"), systemImage: "plus.square.on.square")
+                        Label(text("Open in a New Tab", "פתיחה בלשונית חדשה"), icon: .openInNewTab)
                     }
                 }
             } label: {
                 HStack(spacing: 5) {
                     Text(title).font(.headline).lineLimit(1)
-                    Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                    Image(icon: .expand).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
                 }
                 .contentShape(Rectangle())
             }
@@ -110,7 +110,7 @@ struct LibraryStudyCommentaryPane: View {
             if !followsSource, preferences.syncEnabled {
                 Button(action: resume) {
                     Label(activeNumber.map { text("Back to \($0)", "חזרה ל־\($0)") }
-                            ?? text("Back to the Text", "חזרה לטקסט"), systemImage: "arrow.uturn.backward")
+                            ?? text("Back to the Text", "חזרה לטקסט"), icon: .returnToText)
                         .font(.footnote)
                 }
                 .accessibilityIdentifier("study-resume-sync-\(String(describing: side))")
@@ -148,14 +148,14 @@ struct LibraryStudyCommentaryPane: View {
             ProgressView(text("Loading commentaries…", "טוען פירושים…"))
         } else if model.linksError != nil {
             ContentUnavailableView {
-                Label(text("The commentaries could not be loaded", "טעינת הפירושים נכשלה"), systemImage: "wifi.exclamationmark")
+                Label(text("The commentaries could not be loaded", "טעינת הפירושים נכשלה"), icon: .connectionProblem)
             } actions: {
                 Button(text("Try Again", "ניסיון נוסף"), action: onRetry)
             }
         } else {
             ContentUnavailableView {
                 Label(name.map { text("\($0) has no comment here", "אין ל\($0) פירוש כאן") }
-                        ?? text("No commentator chosen", "לא נבחרו מפרשים"), systemImage: "text.book.closed")
+                        ?? text("No commentator chosen", "לא נבחרו מפרשים"), icon: .commentators)
             } actions: {
                 Button(text("Choose Commentators", "בחירת מפרשים")) { reader.studyCommentatorsPresented = true }
             }

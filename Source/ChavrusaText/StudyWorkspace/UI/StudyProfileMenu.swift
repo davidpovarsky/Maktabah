@@ -40,7 +40,7 @@ struct StudyProfileMenu: View {
                 .accessibilityAddTraits(workspace.profile?.id == profile.id ? .isSelected : [])
             }
             Divider()
-            Button(localized("Manage \(MaayanotName.studyProfiles.english)", "ניהול \(MaayanotName.studyProfiles.hebrew)"), systemImage: "person.crop.circle.badge.plus", action: onManage)
+            Button(localized("Manage \(MaayanotName.studyProfiles.english)", "ניהול \(MaayanotName.studyProfiles.hebrew)"), icon: .manageProfiles, action: onManage)
         } label: {
             if isMenuRow {
                 Label(workspace.profile?.name ?? localized(.studyProfiles),

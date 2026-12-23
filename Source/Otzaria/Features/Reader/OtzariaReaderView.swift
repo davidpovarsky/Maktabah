@@ -26,7 +26,7 @@ struct OtzariaReaderView: View {
             } else if viewModel.lines.isEmpty && viewModel.isLoading {
                 OtzariaLoadingStateView(title: "טוען את \(book.title)")
             } else if viewModel.lines.isEmpty {
-                ContentUnavailableView("אין שורות להצגה", systemImage: "text.book.closed")
+                ContentUnavailableView("אין שורות להצגה", icon: .passage)
             } else {
                 readerList
             }
@@ -36,7 +36,7 @@ struct OtzariaReaderView: View {
         .toolbar {
             if !viewModel.tocEntries.isEmpty {
                 ToolbarItem(placement: .primaryAction) {
-                    Menu("תוכן", systemImage: "list.bullet") {
+                    Menu("תוכן", icon: .contents) {
                         ForEach(viewModel.tocEntries.prefix(160)) { entry in
                             Button(entry.menuTitle) {
                                 Task { await viewModel.jump(to: entry) }
@@ -110,6 +110,6 @@ struct OtzariaReaderLineRow: View {
 
 struct OtzariaReaderPlaceholderView: View {
     var body: some View {
-        ContentUnavailableView("בחר ספר", systemImage: "book", description: Text("בחר ספר מהספרייה כדי להתחיל לקרוא."))
+        ContentUnavailableView("בחר ספר", icon: .openBook, description: Text("בחר ספר מהספרייה כדי להתחיל לקרוא."))
     }
 }

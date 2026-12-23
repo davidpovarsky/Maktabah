@@ -367,7 +367,7 @@ struct OtzariaGuidedTourButton: View {
                     }.disabled(readingDestination == nil)
                 }
             } label: {
-                Image(systemName: "questionmark.circle")
+                Image(icon: .help)
             }
             .accessibilityLabel(title)
             .accessibilityIdentifier("otzaria-guided-tour")

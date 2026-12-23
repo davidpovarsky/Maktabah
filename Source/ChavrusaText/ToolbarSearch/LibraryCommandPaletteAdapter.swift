@@ -43,7 +43,7 @@ struct LibraryCommandPaletteAdapter: View {
         return placeCommand(typed) + passages.filter { $0.query == typed }.dropFirst().map { passage in
             Command(passage.query, id: "passage:" + passage.locator.persistenceKey,
                     subtitle: [passage.name ?? passage.book.shownTitle, passage.opening].compactMap { $0 }.joined(separator: " · "),
-                    section: Self.passagesSection, symbol: "text.book.closed") {
+                    section: Self.passagesSection, symbol: MaayanotIcon.passage.systemName) {
                 passage.open(using: manager)
             }
         } + matchingBooks(typed)
@@ -61,7 +61,7 @@ struct LibraryCommandPaletteAdapter: View {
         }) { return [] }
         // Until this text's own lookup ends, the row may still show the previous one's place.
         let match = progress.opensPlace ? passages.first { $0.query == typed } : nil
-        return [Command(typed, id: Self.placeID, section: Self.passagesSection, symbol: "text.book.closed",
+        return [Command(typed, id: Self.placeID, section: Self.passagesSection, symbol: MaayanotIcon.passage.systemName,
                         role: match != nil ? .run : progress.offersRetry ? .runInPlace : .status) {
             if let match { match.open(using: manager) } else { attempt += 1 }
         }]
@@ -113,7 +113,7 @@ struct LibraryCommandPaletteAdapter: View {
         bookCommands = books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
             let id = book.backendLocator?.persistenceKey ?? "book:\(book.id)"
             guard seen.insert(id).inserted else { return nil }
-            return Command(book.book, id: id, section: Self.booksSection, symbol: "book.closed") {
+            return Command(book.book, id: id, section: Self.booksSection, symbol: MaayanotIcon.book.systemName) {
                 manager.openBook(book)
             }
         }
@@ -263,7 +263,7 @@ private struct LibrarySearchRow: View {
     var body: some View {
         HStack(spacing: 14) {
             if isPassage {
-                Image(systemName: "text.quote").font(.title3.weight(.semibold)).foregroundStyle(.white)
+                Image(icon: .passagePlace).font(.title3.weight(.semibold)).foregroundStyle(.white)
                     .frame(width: 46, height: 46)
                     .background(Color.accentColor.gradient, in: .rect(cornerRadius: 13))
             } else {
@@ -279,7 +279,7 @@ private struct LibrarySearchRow: View {
                 }
             }
             Spacer(minLength: 8)
-            Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+            Image(icon: .forward).font(.footnote.bold()).foregroundStyle(.tertiary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, isPassage ? 12 : 8)
@@ -313,7 +313,7 @@ private struct LibrarySearchStart: View {
                     HStack(spacing: 8) {
                         ForEach(examples, id: \.self) { example in
                             Button { choose(example) } label: {
-                                Label(example, systemImage: "text.quote").font(.subheadline.weight(.medium))
+                                Label(example, icon: .passagePlace).font(.subheadline.weight(.medium))
                                     .padding(.horizontal, 14).frame(minHeight: 40)
                                     .background(Color.accentColor.opacity(0.14), in: .capsule)
                             }
@@ -728,7 +728,7 @@ struct SafariLibrarySearchField: View {
 
     var body: some View {
         HStack(spacing: 11) {
-            Image(systemName: "books.vertical")
+            Image(icon: .library)
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(.secondary)
             TextField("Search Library", text: $query)
@@ -747,7 +747,7 @@ struct SafariLibrarySearchField: View {
                 .onSubmit(onExpand)
                 .accessibilityLabel(Text("Search Library"))
                 .accessibilityIdentifier("reader-library-search-field")
-            Image(systemName: "magnifyingglass")
+            Image(icon: .search)
                 .font(.system(size: 18, weight: .regular))
                 .foregroundStyle(.secondary)
         }
@@ -870,14 +870,14 @@ private struct LibrarySearchFieldLabel: View {
     var body: some View {
         HStack(spacing: 10) {
             if width >= 200 {
-                Image(systemName: "books.vertical").foregroundStyle(.secondary)
+                Image(icon: .library).foregroundStyle(.secondary)
             }
             Text("Search Library")
                 .font(.callout.weight(.medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity)
-            Image(systemName: "magnifyingglass").font(.system(size: 18)).foregroundStyle(.secondary)
+            Image(icon: .search).font(.system(size: 18)).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 14)
     }
