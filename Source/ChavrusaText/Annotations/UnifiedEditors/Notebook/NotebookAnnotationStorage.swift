@@ -1,4 +1,4 @@
-#if os(iOS) && canImport(NotebookKit) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+#if os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
 import Foundation
 import NotebookKit
 
@@ -10,6 +10,9 @@ protocol NotebookAnnotationEditorStorage: NotebookEditorStorage {
     var committedWithoutDelivery: AnnotationExchangeCommit? { get }
     func requireCurrent() throws
     func preferenceScope() throws -> AnnotationEditorPreferenceScope
+    /// Reads the saved note again and refuses if anything changed since this
+    /// editor loaded it. Called before the note sheet's own Save replaces it.
+    func requireUnchangedSource() async throws
     func retire()
 }
 
@@ -188,7 +191,7 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
                 // prepareSave validates an in-memory intent and performs no
                 // write. Refusal here can safely release the SDK operation.
                 intent = try local.prepareSave(snapshot: snapshot, mutationID: changes.operationID,
-                    body: body, textPreview: NotebookAnnotationProjection.preview(of: changedSource),
+                    body: body, textPreview: NotebookAnnotationProjection.preview(of: changedSource, syntax: baseline.syntax),
                     editorRevision: changes.operationID.uuidString)
             } catch { throw NotebookEditorStorageError.unsupportedProjection }
             operation = .init(changes: changes, baseline: baseline, intent: intent)
@@ -264,6 +267,17 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
     func preferenceScope() throws -> AnnotationEditorPreferenceScope {
         try requireCurrent()
         return try .init(profileID: sourceOwner.profileID, documentID: sourceOwner.annotationUUID.uuidString)
+    }
+
+    func requireUnchangedSource() async throws {
+        guard !busy else { throw NotebookEditorError.busy }
+        guard pending == nil else { throw NotebookEditorError.unresolvedSave }
+        try requireCurrent()
+        busy = true
+        defer { busy = false }
+        let loaded = try await local.read()
+        try requireCurrent()
+        try requireSameSavedSource(snapshot ?? initialSnapshot, loaded)
     }
 
     func retire() {
@@ -459,7 +473,7 @@ final class NotebookAnnotationFirstSaveStorage: NotebookAnnotationEditorStorage 
             let prepared: AnnotationFirstSaveOperation
             do {
                 prepared = try first.prepareSave(mutationID: request.operationID, body: body,
-                    textPreview: NotebookAnnotationProjection.preview(of: request.source),
+                    textPreview: NotebookAnnotationProjection.preview(of: request.source, syntax: request.syntax),
                     editorRevision: request.operationID.uuidString)
             } catch { throw NotebookEditorStorageError.unsupportedProjection }
             operation = .init(request: request, operation: prepared)
@@ -533,6 +547,13 @@ final class NotebookAnnotationFirstSaveStorage: NotebookAnnotationEditorStorage 
             if let receipt = savedStorage.committedWithoutDelivery { committedWithoutDelivery = receipt }
             throw error
         }
+    }
+
+    func requireUnchangedSource() async throws {
+        guard !busy else { throw NotebookEditorError.busy }
+        guard pending == nil else { throw NotebookEditorError.unresolvedCreation }
+        try requireCurrent()
+        try await savedStorage?.requireUnchangedSource()
     }
 
     func retire() {

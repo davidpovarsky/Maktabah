@@ -38,6 +38,8 @@ struct iOSAnnotationEditorSheet: View {
     @State private var originalEditorAvailability: AnnotationOriginalEditorAvailability = .checking
     @State private var originalEditorModal: AnnotationOriginalEditorModal?
     @State private var plainDraftControl = AnnotationOriginalEditorPlainDraftControl()
+    #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+    @State private var expandedNote = AnnotationExpandedNoteModel()
     #endif
 
     private var showsLegacyExpandedEditorButton: Bool {
@@ -52,8 +54,25 @@ struct iOSAnnotationEditorSheet: View {
         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         AnnotationOriginalEditorProductionEntry.qualificationOwnsEntry
             || annotation.id == nil || originalEditorAvailability.allowsPlainEditing
+        #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+        expandedNote.allowsPlainEditing
         #else
         true
+        #endif
+    }
+    /// A note formatted in the expanded editor is read here; its tags can still change.
+    private var allowsTagEditing: Bool {
+        #if os(iOS) && canImport(NotebookKit) && !canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+        allowsPlainEditing || expandedNote.state == .formatted
+        #else
+        allowsPlainEditing
+        #endif
+    }
+    private var allowsScrollingText: Bool {
+        #if os(iOS) && canImport(NotebookKit) && !canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+        true
+        #else
+        allowsPlainEditing
         #endif
     }
     @State private var miniAppsEditorID = UUID()
@@ -96,11 +115,13 @@ struct iOSAnnotationEditorSheet: View {
                         self.editorTextView = $0
                         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
                         plainDraftControl.attach($0, id: nativeEditorViewID)
+                        #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+                        expandedNote.attach($0, id: nativeEditorViewID)
                         #endif
                         onNativeTextView?($0)
                     }, focusesWhenShown: startsWithKeyboard)
                         .frame(minHeight: 100)
-                        .disabled(!allowsPlainEditing || isEditingOperationActive)
+                        .disabled(!allowsScrollingText || isEditingOperationActive)
                         #if !MAKTABAH_EXTENSION
                         .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .body, bodyTextView: { editorTextView }))
@@ -191,7 +212,7 @@ struct iOSAnnotationEditorSheet: View {
                         #endif
                         .environment(\.layoutDirection, .rightToLeft)
                 }
-                .disabled(!allowsPlainEditing || isEditingOperationActive)
+                .disabled(!allowsTagEditing || isEditingOperationActive)
                 // A note that was never saved has nothing to delete.
                 if let annotationID = annotation.id {
                     ThemeSection {
@@ -241,7 +262,7 @@ struct iOSAnnotationEditorSheet: View {
                             Text("Save")
                         }
                     }
-                    .disabled(!allowsPlainEditing || isEditingOperationActive)
+                    .disabled(!allowsTagEditing || isEditingOperationActive)
                     .accessibilityIdentifier("annotation-save-toolbar")
                     .accessibilityLabel("Save")
                 }
@@ -250,6 +271,10 @@ struct iOSAnnotationEditorSheet: View {
             // Own the expanded editor at the sheet root so scrolling or
             // removing a row from the Form cannot end its presentation.
             .fullScreenCover(item: nativeEditorBinding($originalEditorModal), onDismiss: { nativeEditorStateWillChange(); dismiss() }) { modal in
+                modal.content.interactiveDismissDisabled(true)
+            }
+            #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            .fullScreenCover(item: $expandedNote.modal, onDismiss: returnFromExpandedNote) { modal in
                 modal.content.interactiveDismissDisabled(true)
             }
             #endif
@@ -303,6 +328,8 @@ struct iOSAnnotationEditorSheet: View {
                 editorIsVisible = false
                 #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
                 plainDraftControl.sourceDidDisappear()
+                #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+                expandedNote.sheetDidDisappear()
                 #endif
                 asyncSaveTask?.cancel()
                 nativeEditorStateWillChange()
@@ -331,6 +358,8 @@ struct iOSAnnotationEditorSheet: View {
     private var isEditingOperationActive: Bool {
         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         isSaving || plainDraftControl.isLocked
+        #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+        isSaving || expandedNote.isLocked
         #else
         isSaving
         #endif
@@ -339,6 +368,8 @@ struct iOSAnnotationEditorSheet: View {
     private var nativeEditorIsBlocked: Bool {
         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         isEditingOperationActive || operationErrorMessage != nil || originalEditorModal != nil
+        #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+        isEditingOperationActive || operationErrorMessage != nil || expandedNote.modal != nil
         #else
         isEditingOperationActive || operationErrorMessage != nil
         #endif
@@ -346,6 +377,8 @@ struct iOSAnnotationEditorSheet: View {
     private func nativeEditorStateWillChange() {
         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         plainDraftControl.sourceWillChange()
+        #elseif os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
+        expandedNote.plainDraftControl.sourceWillChange()
         #endif
         #if !MAKTABAH_EXTENSION
         nativeControls?.controls.originalStateWillChange(viewID: nativeEditorViewID)
@@ -412,6 +445,14 @@ struct iOSAnnotationEditorSheet: View {
         HStack(spacing: 4) {
             Text("Note")
             Spacer(minLength: 0)
+            #if os(iOS) && canImport(NotebookKit) && !canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+            AnnotationExpandNoteButton(model: expandedNote, annotation: annotation, draft: {
+                .init(text: noteText, nativeText: editorTextView?.text,
+                      nativeEditorIsMounted: editorTextView?.window != nil,
+                      selectedColorHex: selectedColorHex, isUnderline: isUnderline, tagsText: tagsText,
+                      allowsPlainDraftTransfer: allowsPlainEditing && !isSaving && operationErrorMessage == nil)
+            })
+            #endif
             #if !MAKTABAH_EXTENSION
             if hasRetainedMiniAppFiles {
                 Button {
@@ -444,9 +485,44 @@ struct iOSAnnotationEditorSheet: View {
         .textCase(nil)
     }
 
+    #if os(iOS) && canImport(NotebookKit) && !canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+    /// Cancel comes back to this form as it was. Text without formatting is saved
+    /// here, by the form's own Save; a formatted note is already saved.
+    private func returnFromExpandedNote() {
+        nativeEditorStateWillChange()
+        switch expandedNote.takeOutcome() {
+        case .closed:
+            break
+        case .saved:
+            dismiss()
+        case .plainText(let text):
+            noteText = text
+            editorTextView?.text = text
+            saveAnnotation()
+        }
+    }
+
+    private func saveTagsOfFormattedNote() {
+        do {
+            try AnnotationExpandedNoteModel.saveTags(enteredTags, of: annotation)
+            nativeEditorStateWillChange(); dismiss()
+        } catch { operationErrorMessage = error.localizedDescription }
+    }
+    #endif
+
+    private var enteredTags: [String] {
+        tagsText
+            .replacing("،", with: ",")
+            .split(separator: ",")
+            .compactMap { let t = String($0).trimmingCharacters(in: .whitespacesAndNewlines); return t.isEmpty ? nil : t }
+    }
+
     private func saveAnnotation() {
         guard !isEditingOperationActive else { return }
         nativeEditorStateWillChange()
+        #if os(iOS) && canImport(NotebookKit) && !canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+        if expandedNote.state == .formatted { return saveTagsOfFormattedNote() }
+        #endif
         guard allowsPlainEditing else {
             nativeEditorStateWillChange()
             operationErrorMessage = String(localized: "Use the expanded editor to change this formatted note.",
@@ -471,10 +547,7 @@ struct iOSAnnotationEditorSheet: View {
         updated.colorHex = finalHex
         updated.type = isUnderline ? .underline : .highlight
 
-        updated.tags = tagsText
-            .replacing("،", with: ",")
-            .split(separator: ",")
-            .compactMap { let t = String($0).trimmingCharacters(in: .whitespacesAndNewlines); return t.isEmpty ? nil : t }
+        updated.tags = enteredTags
 
         #if DEBUG
         Self.appendDebugLog("[saveAnnotation] rawCandidate='\(rawCandidate)', trimmed='\(trimmed)', tags='\(updated.tags)', id=\(String(describing: updated.id))\n")

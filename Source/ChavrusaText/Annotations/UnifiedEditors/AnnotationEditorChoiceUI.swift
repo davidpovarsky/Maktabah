@@ -41,6 +41,8 @@ struct AnnotationEditorViewRequest {
     let validateSavedDraft: @MainActor () throws -> Void
     var captureFirstSaveDraft: (@MainActor () throws -> Annotation)? = nil
     var savedPlainDraft: AnnotationEditorSavedPlainDraftInput? = nil
+    /// Set only by the note sheet's single expand button; see AnnotationExpandedNoteReturn.
+    var returnToNote: AnnotationExpandedNoteReturn? = nil
 
     /// The sheet captures its real scene/profile once. A callback from that
     /// sheet cannot retarget itself to whichever account became current later.
@@ -55,6 +57,20 @@ struct AnnotationEditorViewRequest {
             throw AnnotationEditorSwitchError.wrongIdentity
         }
     }
+}
+
+/// The way back from the expanded editor to the note sheet that opened it.
+/// Without it the editor keeps its own lifecycle, as the editor chooser expects.
+@MainActor
+struct AnnotationExpandedNoteReturn {
+    enum Outcome: Equatable {
+        case closed, saved
+        /// Nothing was formatted, so the sheet saves the text with its own ordinary Save.
+        case plainText(String)
+    }
+    /// False once the sheet is gone; the editor must then save by itself.
+    let canReceiveText: @MainActor () -> Bool
+    let finish: @MainActor (Outcome) -> Void
 }
 
 @MainActor
@@ -76,12 +92,16 @@ final class AnnotationEditorViewRegistry {
         #if canImport(AnytypeOriginalEditor)
         let original = AnnotationOriginalPinkhaViewFactory()
         factories[original.editor] = original
+        #endif
         #if canImport(NotebookKit)
         let notebook = NotebookAnnotationViewFactory()
         factories[notebook.editor] = notebook
         #endif
-        #endif
     }
+
+    /// With one expanded editor there is nothing to choose: the note sheet has a
+    /// single expand button, and settings show no editor or format choices.
+    var offersEditorChoice: Bool { hasFactory(for: .pinkha) }
 
     func hasFactory(for editor: AnnotationEditorKind) -> Bool {
         factories[editor] != nil

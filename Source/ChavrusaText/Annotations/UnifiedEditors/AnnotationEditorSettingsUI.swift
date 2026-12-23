@@ -23,8 +23,13 @@ struct AnnotationEditorSettingsRows: View {
         ("text/asciidoc", "AsciiDoc"), ("rich", "Rich document")
     ]
 
-    private var hasOtherEditors: Bool {
-        AnnotationEditorKind.allCases.contains { $0 != .local && isAvailable($0) }
+    /// One expanded editor opens from the note itself, so it leaves nothing to choose here.
+    private var offersChoice: Bool {
+        #if os(iOS) && !MAKTABAH_EXTENSION
+        AnnotationEditorViewRegistry.shared.offersEditorChoice
+        #else
+        false
+        #endif
     }
 
     /// Opening style and the choice by format follow the default. They are shown
@@ -38,7 +43,7 @@ struct AnnotationEditorSettingsRows: View {
     }
 
     var body: some View {
-        if hasOtherEditors {
+        if offersChoice {
             Section {
                 rows
             } header: {
