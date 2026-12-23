@@ -1,6 +1,6 @@
 # Maktabah · מפת תיקיות מימוש חיה (codex/maayanot-integration-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `16021baeff` · סונכרן `2026-12-23`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `adfb21767c` · סונכרן `2026-12-23`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -18,13 +18,13 @@
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/Annotation.swift` |
 | `Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207/Sources` | 37 | בדיקות | `Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207/Sources/BackendTransitionAcceptanceTests.swift` |
 | `Tests/HQ/reader` | 37 | בדיקות | `Tests/HQ/reader/BridgeSupport.swift` |
+| `Maktabah-iOSNativeTests` | 35 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt1/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt1/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate/BackendSessionIntegrityRepair.swift` |
-| `Maktabah-iOSNativeTests` | 34 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
 | `MaktabahTests` | 26 | בדיקות | `MaktabahTests/AnnotationTagsEqualTests.swift` |
 | `Scripts` | 26 | מודלים וחוזים · מימוש · מסכים וממשק | `Scripts/build-otzaria-data-profile.py` |
 | `Source/Otzaria/Reading` | 26 | מימוש · מסכים וממשק · שירותים וליבה | `Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift` |

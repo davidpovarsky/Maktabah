@@ -3,8 +3,8 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`codex/maayanot-integration-20261222`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/maayanot-integration-20261222` · **בסיס מסונכרן:** `16021baeff40` · **תאריך סנכרון:** `2026-12-23`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,775` · **תיקיות קוד:** `836`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/maayanot-integration-20261222` · **בסיס מסונכרן:** `adfb21767ccf` · **תאריך סנכרון:** `2026-12-23`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,771` · **תיקיות קוד:** `836`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
@@ -28,7 +28,7 @@
   EVIDENCE_ARCHIVE.md
   GEMINI.md
   LICENSE
-  Maktabah-iOSNativeTests/  (34)
+  Maktabah-iOSNativeTests/  (35)
   Maktabah-iOSUITests/  (52)
   Maktabah.xcodeproj/  (13)
   MaktabahTests/  (27)
@@ -43,7 +43,7 @@
   SOURCE_TO_PORT_DIFF.md
   Screenshots/  (1)
   Scripts/  (494)
-  Source/  (1191)
+  Source/  (1186)
   Tests/  (1882)
   UPSTREAM_SYNC_2026-10-21_BASELINE.md
   UPSTREAM_SYNC_CHANGE_COVERAGE.md
@@ -64,9 +64,9 @@
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| בדיקות | 2216 | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` · `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` |
+| בדיקות | 2217 | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` · `Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift` |
 | מימוש | 2042 | `MiniApps/FileWorkshop/build.py` · `MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs` |
-| משאבים ונכסים | 681 | `.gitattributes` · `.gitignore` |
+| משאבים ונכסים | 676 | `.gitattributes` · `.gitignore` |
 | מסכים וממשק | 613 | `Screenshots/AppMode.gif` · `Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json` |
 | שירותים וליבה | 451 | `Scripts/CI/OriginalEditorDistributionAPICheck.swift` · `Scripts/CI/OriginalEditorLocalAnnotationAPICheck.swift` |
 | מודלים וחוזים | 350 | `Scripts/CI/cloud-import-identity-apple.inputs.json` · `Scripts/CI/cloud-import-identity-apple.py` |
