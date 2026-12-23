@@ -232,6 +232,7 @@ extension Label where Title == Text, Icon == Image {
         self.init { Text(title) } icon: { Image(icon: icon) }
     }
 
+    @_disfavoredOverload
     init(_ title: LocalizedStringResource, icon: MaayanotIcon) {
         self.init { Text(title) } icon: { Image(icon: icon) }
     }
@@ -242,13 +243,15 @@ extension Label where Title == Text, Icon == Image {
     }
 }
 
+// `@preconcurrency`, as on SwiftUI's own: a plain `() -> Void` is accepted as the action.
 extension Button where Label == SwiftUI.Label<Text, Image> {
+    @preconcurrency
     init(_ title: LocalizedStringKey, icon: MaayanotIcon, role: ButtonRole? = nil,
          action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { SwiftUI.Label(title, icon: icon) }
     }
 
-    @_disfavoredOverload
+    @_disfavoredOverload @preconcurrency
     init(_ title: some StringProtocol, icon: MaayanotIcon, role: ButtonRole? = nil,
          action: @escaping @MainActor () -> Void) {
         self.init(role: role, action: action) { SwiftUI.Label(title, icon: icon) }
