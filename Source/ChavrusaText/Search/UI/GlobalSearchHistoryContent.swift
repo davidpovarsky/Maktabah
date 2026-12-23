@@ -13,6 +13,8 @@ struct GlobalSearchHistoryContent: View {
                     ContentUnavailableView("Search Book Text", systemImage: "magnifyingglass",
                                            description: Text("Enter words and press Search.")
                                                .foregroundStyle(Color.primary))
+                        // The separator starts at the text, so under a centred message it is a stray half line.
+                        .listRowSeparator(.hidden)
                 } else {
                     ForEach(viewModel.searchHistory, id: \.self) { query in
                         Button {
@@ -29,10 +31,10 @@ struct GlobalSearchHistoryContent: View {
                     }
                 }
             } header: {
-                HStack {
-                    NativeSearchHistoryHeading()
-                    Spacer()
-                    if !viewModel.searchHistory.isEmpty {
+                if !viewModel.searchHistory.isEmpty {
+                    HStack {
+                        NativeSearchHistoryHeading()
+                        Spacer()
                         Button("Clear All") {
                             for query in viewModel.searchHistory { viewModel.removeFromHistory(query) }
                         }
