@@ -118,9 +118,13 @@ final class ReaderStageTests: XCTestCase {
         let page = CGRect(x: 0, y: 0, width: 820, height: 1180), card = CGRect(x: 40, y: 700, width: 740, height: 120)
         let held = MaayanotReaderPinch(scale: 0.6, start: CGPoint(x: 300, y: 500), now: CGPoint(x: 380, y: 620))
         let rest = held.landing(on: card, page: page), center = held.center(of: page)
-        XCTAssertEqual(page.width * held.scale * rest.scale, card.width, accuracy: 0.01)
+        XCTAssertEqual(page.height * held.scale * rest.scale, card.height, accuracy: 0.01, "inside the card")
+        XCTAssertLessThan(rest.scale, 1, "a pinched page must not grow again on its way to a wide card")
+        XCTAssertLessThanOrEqual(held.landing(on: page, page: page).scale, 1)
         XCTAssertEqual(page.midX + rest.scale * (center.x - page.midX) + rest.offset.width, card.midX, accuracy: 0.01)
         XCTAssertEqual(page.midY + rest.scale * (center.y - page.midY) + rest.offset.height, card.midY, accuracy: 0.01)
+        XCTAssertEqual(page.width * MaayanotReaderPinch.none.landing(on: card, page: page).scale, card.width, accuracy: 0.01,
+                       "the Back button and opening use the card's width")
         XCTAssertEqual(MaayanotReaderPinch.none.center(of: page), CGPoint(x: page.midX, y: page.midY))
     }
 

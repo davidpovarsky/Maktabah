@@ -606,9 +606,12 @@ struct MaayanotReaderPinch: Equatable {
         CGPoint(x: now.x + scale * (page.midX - start.x), y: now.y + scale * (page.midY - start.y))
     }
 
-    /// What is still to be done to the held page so that it covers the card.
+    /// What is still to be done to the page so that it ends on the card. A result
+    /// is almost as wide as the window, so a pinched page fitted to its width grew
+    /// back under the fingers' last move: it shrinks into the card's height instead.
     func landing(on card: CGRect, page: CGRect) -> (scale: CGFloat, offset: CGSize) {
-        let rest = max(0.05, card.width / max(1, page.width)) / scale
+        let wide = card.width / max(1, page.width), high = card.height / max(1, page.height)
+        let rest = max(0.05, self == .none ? wide : min(wide, high, scale)) / scale
         let held = center(of: page)
         return (rest, CGSize(width: card.midX - page.midX - rest * (held.x - page.midX),
                              height: card.midY - page.midY - rest * (held.y - page.midY)))
