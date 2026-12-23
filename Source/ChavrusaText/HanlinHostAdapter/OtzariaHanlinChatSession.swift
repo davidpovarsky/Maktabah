@@ -1408,8 +1408,7 @@ extension OtzariaHanlinChatSession {
                     ? HanlinMediaCatalog.modelGuidance
                         + "\nUse only A2UI action name continue_conversation with context {message: the exact follow-up shown to the user}. No action may execute a tool or change application data directly."
                     : OpenUICatalogs.instructions(for: profile)
-                let instructions = (self.modelSystemPrompt.map { $0 + "\n\n" } ?? "")
-                    + presentationInstructions
+                let hostRules = presentationInstructions
                     + "\nUse only the host's current advertised catalog. " + readInstructions
                     + " Do not invent citations or application actions."
                     + " The host adds an Open source control for successful catalog.resolveReference and reader.getSection receipts."
@@ -1417,6 +1416,8 @@ extension OtzariaHanlinChatSession {
                         " An optional original OpenUI Button may use {type: \"open_source\", params: {resultID: \"the exact requestId of that successful receipt in this answer\"}} as its action."
                         + " For a user-selected conversational follow-up, an original OpenUI Button may use {type: \"continue_conversation\", params: {message: \"the exact follow-up question shown to the user\"}}. This starts another conversation turn only after the user activates it.")
                     + " The host resolves the destination; do not generate application URLs or emit tool, note, or write actions."
+                let instructions = MaayanotHanlinNames.chatInstructions(
+                    agentPrompt: self.modelSystemPrompt, hostRules: hostRules)
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpening)
                 guard !stop.isRequested else { throw CancellationError() }
                 let structuredResponse: HanlinNativeStructuredResponse?

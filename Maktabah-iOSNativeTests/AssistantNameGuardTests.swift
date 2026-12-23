@@ -25,6 +25,18 @@ final class AssistantNameGuardTests: XCTestCase {
         }
     }
 
+    func testTheChatIsToldItsNameFromTheTableAndStaysTruthful() throws {
+        try MaayanotName.$strings.withValue(table(hebrew: "רב", english: "Al")) {
+            let prompt = MaayanotHanlinNames.chatInstructions(agentPrompt: nil, hostRules: "RULES")
+            XCTAssertTrue(prompt.contains("your name is Al (in Hebrew: רב)"))
+            XCTAssertTrue(prompt.contains("never deny being an AI"))
+            XCTAssertTrue(prompt.contains("which model or provider you run on, answer truthfully"))
+            XCTAssertTrue(prompt.hasSuffix("\n\nRULES"))
+        }
+        // A configured agent keeps its own name.
+        XCTAssertEqual(MaayanotHanlinNames.chatInstructions(agentPrompt: "AGENT", hostRules: "RULES"), "AGENT\n\nRULES")
+    }
+
     func testTheAppGivesTheSDKItsNamesAtLaunch() {
         XCTAssertEqual(HanlinHostNames.current.assistant, MaayanotName.hanlin.text)
         XCTAssertNotEqual(HanlinHostNames.current.application, "Hanlin")

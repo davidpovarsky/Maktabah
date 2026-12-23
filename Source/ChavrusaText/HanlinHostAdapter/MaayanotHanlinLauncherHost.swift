@@ -17,6 +17,14 @@ enum MaayanotHanlinNames {
             application: Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
                 ?? MaayanotName.appName.text)
     }
+
+    /// The main chat's whole system prompt. Without the first sentence the model
+    /// introduces itself by its own name. An agent the user configured already has
+    /// a name in its prompt, so it is not given a second one.
+    static func chatInstructions(agentPrompt: String?, hostRules: String) -> String {
+        (agentPrompt ?? "In this app your name is \(MaayanotName.hanlin.english) (in Hebrew: \(MaayanotName.hanlin.hebrew)); give it when asked who you are, but never deny being an AI, and if asked which model or provider you run on, answer truthfully or say you do not know.")
+            + "\n\n" + hostRules
+    }
 }
 
 extension HanlinLauncherLabels {
