@@ -1176,6 +1176,7 @@ final class StudyWorkspaceNavigationAdapter {
         vm.applyTextVersion(.init(selection: state.selectedTextVersion))
         vm.restoreTOCStructureSelection(state.selectedTOCStructure)
         vm.recordHistory = false
+        vm.recordsHistoryOnceRestored = true
         vm.readerState.scrollPosition = state.scrollPosition
         vm.readerState.selectedRange = state.selectedRange
         vm.readerState.expandedNodeIDs = state.expandedNodeIDs ?? []

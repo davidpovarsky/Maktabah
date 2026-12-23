@@ -1109,6 +1109,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 viewModel.applyTextVersion(.init(selection: staged.selectedTextVersion))
                 viewModel.restoreTOCStructureSelection(staged.selectedTOCStructure)
                 viewModel.recordHistory = false
+                viewModel.recordsHistoryOnceRestored = true
                 viewModel.needsScrollRestore = true
                 if let pos = staged.scrollPosition { viewModel.readerState.scrollPosition = pos }
                 if let range = staged.selectedRange { viewModel.readerState.selectedRange = range }
@@ -1276,6 +1277,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             viewModel.applyTextVersion(.init(selection: tabSession.selectedTextVersion))
             viewModel.restoreTOCStructureSelection(tabSession.selectedTOCStructure)
             viewModel.recordHistory = false
+            viewModel.recordsHistoryOnceRestored = true
             viewModel.needsScrollRestore = true
             if let pos = tabSession.scrollPosition {
                 viewModel.readerState.scrollPosition = pos

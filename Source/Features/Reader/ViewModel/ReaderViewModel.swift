@@ -30,6 +30,9 @@ class ReaderViewModel: ViewModelBase {
     var currentHeRef: String?
     var currentContentId: Int = 0
     var recordHistory: Bool = true
+    /// Set for a restored tab: loading its saved place is not a new reading,
+    /// but what is read in it afterwards is recorded again.
+    @ObservationIgnored var recordsHistoryOnceRestored = false
 
     var contentText: String = ""
     #if os(macOS)
@@ -516,6 +519,10 @@ class ReaderViewModel: ViewModelBase {
         } else if recordHistory, let bookId = currentBook?.id {
             historyVM.updateLastContentId(content.id, for: bookId)
             guard isCurrent?() ?? true else { return }
+        }
+        if recordsHistoryOnceRestored {
+            recordsHistoryOnceRestored = false
+            recordHistory = true
         }
 
         loadAnnotations()

@@ -643,6 +643,11 @@ struct SearchCardGrowingHeight: ViewModifier, Animatable {
         content
             .frame(height: SearchCardGrowth.height(progress: progress, fullHeight: fullHeight), alignment: .top)
             .clipped()
+            // A List pads a row around its text baselines. Those of the hidden
+            // text lie outside a folded row, which then took about 20 pt of
+            // blank card instead of none (SearchCardGrowthTests).
+            .alignmentGuide(.firstTextBaseline) { $0[.top] }
+            .alignmentGuide(.lastTextBaseline) { $0[.bottom] }
     }
 }
 

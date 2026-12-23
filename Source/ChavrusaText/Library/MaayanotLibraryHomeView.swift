@@ -66,7 +66,7 @@ struct MaayanotLibraryHomeView: View {
                 ForEach(history.historyBooks.prefix(12)) { book in
                     let place = categories[book.id]
                     MaayanotRecentCard(book: book, category: place?.name, palette: place?.palette ?? .forCategory(book.book),
-                                       zoomNamespace: zoomNamespace, open: open)
+                                       zoomNamespace: zoomNamespace, open: continueReading)
                 }
             }
             .scrollTargetLayout()
@@ -93,6 +93,11 @@ struct MaayanotLibraryHomeView: View {
     private func open(_ book: BooksData, from source: String) {
         zoomSource = source
         library.selectBook(book, using: navigationManager)
+    }
+
+    private func continueReading(_ book: BooksData, from source: String) {
+        zoomSource = source
+        library.continueReading(book, using: navigationManager)
     }
 }
 

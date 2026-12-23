@@ -203,10 +203,7 @@ struct SearchPlaceholderCard: View {
         }
         .modifier(SearchPlaceholderShimmer())
         .padding(.horizontal, 16)
-        // A real card is 157 pt high with one line and 180 with two (measured in
-        // app 6): it has about 43 pt more under its text than its rows ask for,
-        // reason not found. If that is ever removed there, remove it here too.
-        .padding(.bottom, 13 + 43)
+        .padding(.bottom, 13)
         .accessibilityHidden(true)
     }
 }

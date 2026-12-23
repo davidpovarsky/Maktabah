@@ -19,4 +19,36 @@ final class LibraryOpenRequestTests: XCTestCase {
         XCTAssertEqual(manager.activeTab?.book.id, book.id, "the request and the open tab must arrive together")
         XCTAssertEqual(manager.selectedBook?.id, book.id)
     }
+
+    /// The card of a recent book named chapter 20 while its restored tab stood
+    /// at chapter 1, and the reader opened at chapter 1.
+    func testRecentCardOpensAtThePlaceItNames() {
+        let manager = iOSNavigationManager()
+        manager.temporaryLibrarySession = true
+        manager.openBook(exodus(1))
+        manager.activeTab?.viewModel.readerState.currentLocator = exodus(1).backendLocator
+
+        manager.libraryViewModel.continueReading(exodus(20), using: manager)
+
+        XCTAssertEqual(manager.openTabs.count, 1)
+        XCTAssertEqual(manager.activeTab?.viewModel.currentDestination?.sectionLocator, exodus(20).backendLocator)
+    }
+
+    /// Loading a restored place is not a new reading; what follows it is, or
+    /// the card would keep naming an old place.
+    func testRestoredTabRecordsReadingAfterItsPlaceLoaded() {
+        let reader = ReaderViewModel(book: exodus(1))
+        reader.recordHistory = false
+        reader.recordsHistoryOnceRestored = true
+
+        reader.updateContentState(with: BookContent(id: 1, nash: ""))
+
+        XCTAssertTrue(reader.recordHistory)
+        XCTAssertFalse(reader.recordsHistoryOnceRestored)
+    }
+
+    private func exodus(_ chapter: Int) -> BooksData {
+        BooksData(id: -21, title: "Exodus", backendLocator: TextLocator(
+            backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus \(chapter)")))
+    }
 }
