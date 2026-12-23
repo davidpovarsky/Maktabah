@@ -1,4 +1,5 @@
 #if os(iOS)
+import Combine
 import Foundation
 import TorahInspectorCore
 
@@ -8,6 +9,7 @@ final class MaktabahTorahInspectorSession {
     private let otzaria: OtzariaMaktabahBridge
     private var resourceGeneration: UInt64
     private var cachedRepository: TorahInspectorRepository?
+    private var noteChanges: AnyCancellable?
     private var cachedSourceRegistry: TorahProviderRegistry?
     private var cachedProviderAdapters: [BackendID: MaktabahTorahProviderAdapter] = [:]
     private var fixedProviderSessions: [BackendID: MaktabahTorahInspectorSession] = [:]
@@ -74,6 +76,14 @@ final class MaktabahTorahInspectorSession {
         self.preferredMode = preferredMode
         self.readerViewModel = viewModel
         self.cachedSourceRegistry = sourceRegistry
+        // The panel keeps the notes it loaded. Only the ordinary form told it of
+        // a change; a note saved in the expanded editor stayed missing, "no
+        // notes", until the next launch. Every writer sends a store event.
+        noteChanges = AnnotationStore.shared.events
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated { self?.cachedRepository?.invalidateAllNotes() }
+            }
     }
 
     isolated deinit {

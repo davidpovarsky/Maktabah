@@ -1,8 +1,10 @@
 #if os(iOS) && canImport(NotebookKit)
 import XCTest
+import Combine
 import Foundation
 import UIKit
 import NotebookKit
+import TorahInspectorCore
 @testable import Maktabah
 
 /// The note sheet's expanded editor over the original SQLite tables, ledger and
@@ -152,6 +154,18 @@ final class NotebookExpandedNoteTests: XCTestCase {
         await model.waitUntilFinished()
         XCTAssertEqual(outcomes, [.saved])
         XCTAssertEqual(try fixture.persistence.read().revision, 2)
+    }
+
+    /// The study panel said "no notes" after a note was saved in the expanded
+    /// editor: its loaded notes were dropped only by the ordinary form.
+    func testTheStudyPanelDropsItsNotesWhenAnyEditorSaves() async throws {
+        let session = MaktabahTorahInspectorSession()
+        let repository = session.repository
+        let dropped = expectation(forNotification: .torahInspectorNotesDidChange, object: nil)
+        dropped.assertForOverFulfill = false
+        AnnotationStore.shared.events.send(.treeInvalidated)
+        await fulfillment(of: [dropped], timeout: 5)
+        withExtendedLifetime((session, repository)) {}
     }
 
     // MARK: Tags, colour and the cloud

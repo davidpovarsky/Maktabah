@@ -198,6 +198,9 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
     /// The iPhone's contents take the reader's place inside a screen pushed over the searchable library.
     /// Their own search field was folded to no height there, with its space left empty (app 8).
     func testSearchFieldShowsAndHidesThePickerWhenContentsReplaceTheReader() async throws {
+        guard UIDevice.current.userInterfaceIdiom == .phone else {
+            throw XCTSkip("On the iPad the contents stand in the sidebar, with its shared field.")
+        }
         let model = model(chapters: 40)
         model.navigationStructures = structures
         model.selectedStructureID = "primary"
@@ -265,6 +268,15 @@ private struct SwappedContents: View {
     let contents: AnyView
     @State private var libraryQuery = ""
     var body: some View {
+        // In tabs, as in the app. Without them the iPhone puts the contents'
+        // field at the bottom of the screen, where it has no UISearchBar.
+        TabView {
+            Tab("Library", systemImage: "books.vertical") { library }
+            Tab("Notes", systemImage: "quote.closing") { Text("Notes") }
+        }
+    }
+
+    private var library: some View {
         NavigationStack {
             List { Text("Library") }
                 .navigationTitle("Library")
