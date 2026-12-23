@@ -144,8 +144,12 @@ struct NativeGlobalSearchField: UIViewRepresentable {
 
 /// UISearchTextField keeps every touch for its text; its icon is a button here.
 class SubmittingSearchField: UISearchTextField {
+    /// UIKit moves the left view to the right view when the field turns right to
+    /// left after it was made (seen on iOS 27.2), so the icon is looked for in both.
+    var submitIcon: UIButton? { leftView as? UIButton ?? rightView as? UIButton }
+
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        if isUserInteractionEnabled, !isHidden, let button = leftView as? UIButton,
+        if isUserInteractionEnabled, !isHidden, let button = submitIcon,
            convert(button.bounds, from: button).insetBy(dx: -4, dy: -8).contains(point) { return button }
         return super.hitTest(point, with: event)
     }
@@ -279,10 +283,14 @@ private final class GlobalSearchTextField: SubmittingSearchField {
     private let lens = SearchFieldLens()
 
     func setSearching(_ searching: Bool, reduceMotion: Bool) {
-        guard lens.setSearching(searching, reduceMotion: reduceMotion, icon: leftView) else { return }
-        if let button = leftView as? UIButton {
-            UIView.animate(withDuration: 0.2) {
+        guard lens.setSearching(searching, reduceMotion: reduceMotion, icon: submitIcon) else { return }
+        if let button = submitIcon {
+            // The button applies a new configuration in its next layout, so the
+            // layout belongs inside the change for the fade to start at once.
+            UIView.transition(with: button, duration: reduceMotion ? 0 : 0.2,
+                              options: [.transitionCrossDissolve, .allowUserInteraction]) {
                 button.configuration?.baseForegroundColor = searching ? self.tintColor : .label
+                button.layoutIfNeeded()
             }
         }
     }
