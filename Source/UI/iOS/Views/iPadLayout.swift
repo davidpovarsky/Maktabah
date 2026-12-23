@@ -25,6 +25,8 @@ struct iPadLayout: View {
     /// The tab that shows the open book. The selection stays on the
     /// reader's own `.viewer`, which routes and menu commands rely on.
     @State private var readerHost: iOSTab = .viewer
+    /// The screen a book was opened over, until the book covers it.
+    @State private var screenBelowOpening: iOSTab?
     @State private var sidebarPresented = false
     @State private var windowWidth: CGFloat = 0
     @State private var readerColumnWidth: CGFloat = 0
@@ -49,7 +51,8 @@ struct iPadLayout: View {
 
     /// The tab on screen: the search tab also while it shows a book.
     private var shownTab: iOSTab {
-        selectedTab == .viewer && isReadingBook && readerHost == .search ? .search : selectedTab.canonical
+        guard selectedTab == .viewer, isReadingBook else { return selectedTab.canonical }
+        return readerHost == .search ? .search : screenBelowOpening ?? .viewer
     }
 
     /// Closes the book onto the screen it was opened from.
@@ -58,10 +61,27 @@ struct iPadLayout: View {
         // Another book was chosen meanwhile, so the row is not its place.
         if readerHost == .search, !bManager.closesOntoSearchRow { readerZoom.source = nil }
         isReadingBook = false
+        screenBelowOpening = nil
         if readerHost == .search, selectedTab == .viewer { selectedTab = .search }
     }
 
+    /// What the Back button does: leaves the reader, whose tab stays open at its place.
+    private func leaveReader() {
+        tocColumnVisibility = .detailOnly
+        closeReader()
+    }
+
+    /// Only a book its search result opened leaves by a pinch: elsewhere the
+    /// reader is for study and must not close by accident (owner's decision).
+    private var pinchBack: (() -> Void)? {
+        // The search window and the open books lie over the page in the same view.
+        guard readerHost == .search, bManager.closesOntoSearchRow,
+              !sidebar.librarySearchIsPresented, !sidebar.overview.isRequested else { return nil }
+        return { leaveReader() }
+    }
+
     private func resumeReader() {
+        screenBelowOpening = nil
         readerHost = .viewer
         readerZoom.source = nil
         isReadingBook = true
@@ -325,10 +345,16 @@ struct iPadLayout: View {
         }
     }
 
+    private var stage: some View {
+        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom, onPinchBack: pinchBack,
+                            // Covered now, so Back finds the library its label names.
+                            onLanded: { screenBelowOpening = nil }) { tabs } reader: { fullScreenReaderContent }
+    }
+
     /// The book in place, as in the original. Never push it into a screen's
     /// NavigationStack: see MaayanotReaderStage.
     var body: some View {
-        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom) { tabs } reader: { fullScreenReaderContent }
+        stage
         // Above the tabs, so the opened window covers them.
         .overlay {
             if readerIsActive {
@@ -378,6 +404,7 @@ struct iPadLayout: View {
             if !readerIsActive {
                 tocColumnVisibility = .detailOnly
                 readerHost = bManager.readerHost == .search ? .search : .viewer
+                screenBelowOpening = iOSTab(appMode: bManager.readerOpenedOver)
                 readerZoom.source = readerHost == .search ? bManager.readerSourceRow : pendingZoomSource
             }
             pendingZoomSource = nil
@@ -531,17 +558,11 @@ struct iPadLayout: View {
             .toolbarBackground(.hidden, for: .tabBar)
             .accessibilityElement(children: .contain)
             // VoiceOver's two-finger scrub: there is no stack around the book to answer it.
-            .accessibilityAction(.escape) {
-                tocColumnVisibility = .detailOnly
-                closeReader()
-            }
+            .accessibilityAction(.escape, leaveReader)
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
             .modifier(Exact9401ViewerToolbar(manager: bManager))
-            .environment(\.maayanotReturnToLibrary) {
-                tocColumnVisibility = .detailOnly
-                closeReader()
-            }
+            .environment(\.maayanotReturnToLibrary) { leaveReader() }
             .environment(\.maayanotReaderReturnsToSearch, readerHost == .search)
         }
         .navigationSplitViewStyle(.balanced)

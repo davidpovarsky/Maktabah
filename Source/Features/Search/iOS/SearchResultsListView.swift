@@ -158,7 +158,7 @@ struct SearchResultsListView: View {
             }
             .searchCardList()
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
-            .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { rowFrames.listOrigin = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowFrames.list = $0 }
             .coordinateSpace(name: SearchResultZoom.space)
             .background {
                 if let nativeContinuation {
@@ -356,8 +356,7 @@ struct SearchResultsListView: View {
     private func updateActions(keywords: [String]) {
         actions.open = { item, group in
             guard let onOpenRow else { return onSelect(item) }
-            let origin = rowFrames.listOrigin
-            zoom?.place(SearchResultZoom.source(group.id), at: rowFrames.frame(of: group.id)?.offsetBy(dx: origin.x, dy: origin.y))
+            zoom?.place(SearchResultZoom.source(group.id)) { [rowFrames] in rowFrames.windowFrame(of: group.id) }
             onOpenRow(item, SearchResultZoom.source(group.id))
         }
         actions.toggle = { group in
@@ -406,13 +405,21 @@ struct SearchResultsListView: View {
 /// Where the rows of each place are, kept without redrawing the list.
 @MainActor
 final class SearchRowFrames {
-    /// The list's corner in the window; the rows are measured from it.
-    var listOrigin: CGPoint = .zero
+    /// The list in the window; the rows are measured from its corner.
+    var list: CGRect = .zero
     var parts: [String: [SearchResultPlacePart: CGRect]] = [:]
 
     /// The whole place: its rows together.
     func frame(of id: String) -> CGRect? {
         parts[id]?.values.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }
+    }
+
+    /// The same in the window, or nil when the place is not on screen.
+    func windowFrame(of id: String) -> CGRect? {
+        // A recycled row keeps the frame it had, and after a rotation that no longer fits the list, whose rows
+        // stand in its middle.
+        guard let row = frame(of: id), abs(row.midX - list.width / 2) < 2, row.maxY > 0, row.minY < list.height else { return nil }
+        return row.offsetBy(dx: list.minX, dy: list.minY)
     }
 }
 

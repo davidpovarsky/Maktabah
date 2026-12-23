@@ -458,10 +458,17 @@ private struct MaayanotPaperCard: ViewModifier {
 final class MaayanotReaderZoom {
     /// Nil opens and closes the book with the standard sideways slide.
     var source: String?
+    /// Where the fingers left the page that is now closing; nil for the Back button.
+    fileprivate var pinch: MaayanotReaderPinch?
     fileprivate var frames: [String: CGRect] = [:]
-    fileprivate var sourceFrame: CGRect? { source.flatMap { frames[$0] } }
-    /// For a card whose view may be recycled while the book is open.
-    func place(_ id: String, at frame: CGRect?) { frames[id] = frame }
+    private var placed: (id: String, frame: () -> CGRect?)?
+    fileprivate var sourceFrame: CGRect? {
+        guard let source else { return nil }
+        return frames[source] ?? (placed?.id == source ? placed?.frame() : nil)
+    }
+    /// For a card whose view may be recycled while the book is open. Asked again
+    /// on closing: after a rotation the card stands elsewhere, or is not on screen.
+    func place(_ id: String, at frame: @escaping () -> CGRect?) { placed = (id, frame) }
 }
 
 extension EnvironmentValues {
@@ -490,10 +497,17 @@ struct MaayanotReaderZoomSource: ViewModifier {
 struct MaayanotReaderStage<Screens: View, Reader: View>: View {
     let isOpen: Bool
     let zoom: MaayanotReaderZoom
+    /// Pinching in leaves the book, as the Back button does. Nil where it must not.
+    var onPinchBack: (() -> Void)?
+    /// The book covers the screens completely.
+    var onLanded: () -> Void = {}
     @ViewBuilder let screens: Screens
     @ViewBuilder let reader: () -> Reader
     @State private var showsReader = false
     @State private var hasLanded = false
+    /// `isOpen` as last seen, for work that runs after the update that changed it.
+    @State private var isWanted = false
+    @State private var pinch: MaayanotReaderPinch?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
 
@@ -505,25 +519,228 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
             if showsReader {
                 reader()
                     .environment(\.maayanotReaderHasLanded, hasLanded)
+                    .modifier(MaayanotReaderPinchEffect(pinch: pinch, reduceMotion: reduceMotion))
                     .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft))
                     .zIndex(1)
             }
         }
+        .background {
+            MaayanotReaderPinchGesture(isEnabled: onPinchBack != nil && isOpen && (hasLanded || pinch != nil),
+                                       changed: follow, ended: release)
+        }
         .onChange(of: isOpen, initial: true) { wasOpen, open in
+            isWanted = open
             // A book restored at launch is there at once.
             guard wasOpen != open else { showsReader = open; hasLanded = open; return }
             // The screen below stays in the window, so its search field would keep the keyboard over the book.
             if open { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+            guard !open, hasLanded else { return move(open) }
             hasLanded = false
-            withAnimation(.smooth(duration: 0.45)) { showsReader = open } completion: { hasLanded = showsReader }
+            // One update later: a view being removed no longer hears of changes,
+            // and the bottom bar would keep its buttons over the screen below.
+            Task { if !isWanted { move(false) } }
+        }
+        .onChange(of: hasLanded) { _, landed in if landed { onLanded() } }
+    }
+
+    private func move(_ open: Bool) {
+        hasLanded = false
+        zoom.pinch = open ? nil : pinch
+        // Until the very end: the spring's tail still shows a strip of the screen
+        // below, where the buttons or another tab's screen would be seen.
+        withAnimation(.smooth(duration: 0.45), completionCriteria: .removed) {
+            showsReader = open
+            // A closing page is taken on from where the fingers left it.
+            if open { pinch = nil }
+        } completion: {
+            guard isWanted == open else { return }
+            hasLanded = open
+            pinch = nil
+            zoom.pinch = nil
+        }
+    }
+
+    private func follow(_ fingers: MaayanotReaderPinch) {
+        guard isOpen else { return }
+        hasLanded = false
+        pinch = fingers
+    }
+
+    private func release(_ closes: Bool) {
+        guard isOpen, pinch != nil else { return }
+        if closes, let onPinchBack { return onPinchBack() }
+        withAnimation(.smooth(duration: 0.3)) { pinch = nil } completion: {
+            if isWanted, pinch == nil { hasLanded = true }
         }
     }
 }
 
 extension EnvironmentValues {
-    /// False while the book is still on its way. The routing surfaces inside it
-    /// measure themselves again when it lands; no layout pass would tell them.
+    /// False while the book is on its way or between the fingers. The routing
+    /// surfaces inside it measure themselves again when it lands (no layout pass
+    /// would tell them), and the reader's bottom bar has its buttons only then.
     @Entry var maayanotReaderHasLanded = true
+}
+
+/// Two fingers holding the page: how small it is, and where they took it.
+struct MaayanotReaderPinch: Equatable {
+    static let gestureName = "reader-pinch-back"
+    static let none = MaayanotReaderPinch(scale: 1, start: .zero, now: .zero)
+    var scale: CGFloat
+    /// The middle of the fingers, in the window.
+    var start: CGPoint
+    var now: CGPoint
+
+    /// Never larger than the screen: spreading further only returns the page.
+    static func pageScale(_ fingers: CGFloat) -> CGFloat { min(1, max(0.25, fingers)) }
+
+    /// On release: leaves when the page is small or on its way there, and stays
+    /// when the fingers were spreading again.
+    static func leaves(scale: CGFloat, velocity: CGFloat) -> Bool {
+        let velocity = velocity.isFinite ? velocity : 0
+        return velocity < 0.3 && scale + velocity * 0.2 < 0.75
+    }
+
+    /// Where the middle of the page went.
+    func center(of page: CGRect) -> CGPoint {
+        CGPoint(x: now.x + scale * (page.midX - start.x), y: now.y + scale * (page.midY - start.y))
+    }
+
+    /// What is still to be done to the held page so that it covers the card.
+    func landing(on card: CGRect, page: CGRect) -> (scale: CGFloat, offset: CGSize) {
+        let rest = max(0.05, card.width / max(1, page.width)) / scale
+        let held = center(of: page)
+        return (rest, CGSize(width: card.midX - page.midX - rest * (held.x - page.midX),
+                             height: card.midY - page.midY - rest * (held.y - page.midY)))
+    }
+}
+
+private struct MaayanotReaderPinchEffect: ViewModifier {
+    let pinch: MaayanotReaderPinch?
+    let reduceMotion: Bool
+
+    func body(content: Content) -> some View {
+        let held = pinch ?? .none
+        let moves = reduceMotion ? .none : held
+        content
+            .visualEffect { page, proxy in
+                let full = proxy.frame(in: .global), center = moves.center(of: full)
+                return page
+                    .scaleEffect(moves.scale)
+                    .offset(x: center.x - full.midX, y: center.y - full.midY)
+            }
+            .opacity(reduceMotion ? held.scale : 1)
+    }
+}
+
+/// UIKit's own pinch, on the window. A gesture set on the stage in SwiftUI got
+/// no touches: they go to the split view's UIKit views (seen on iOS 27.2).
+private struct MaayanotReaderPinchGesture: UIViewRepresentable {
+    let isEnabled: Bool
+    let changed: (MaayanotReaderPinch) -> Void
+    let ended: (_ closes: Bool) -> Void
+
+    func makeUIView(context: Context) -> Anchor {
+        let anchor = Anchor()
+        anchor.isUserInteractionEnabled = false
+        return anchor
+    }
+
+    func updateUIView(_ anchor: Anchor, context: Context) {
+        anchor.changed = changed
+        anchor.ended = ended
+        // Turning it off cancels a pinch under way, so only when that is meant.
+        if anchor.pinch.isEnabled != isEnabled { anchor.pinch.isEnabled = isEnabled }
+    }
+
+    /// An empty view that follows the stage in and out of its window.
+    final class Anchor: UIView, UIGestureRecognizerDelegate {
+        let pinch = UIPinchGestureRecognizer()
+        var changed: (MaayanotReaderPinch) -> Void = { _ in }
+        var ended: (Bool) -> Void = { _ in }
+        private var start = CGPoint.zero
+        private var now = CGPoint.zero
+        private var startScale: CGFloat = 1
+        /// The fingers have come closer, so the page is theirs.
+        private var holdsPage = false
+        /// Scrolls that may be running under the same fingers.
+        private let pans = NSHashTable<UIPanGestureRecognizer>.weakObjects()
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            pinch.name = MaayanotReaderPinch.gestureName
+            pinch.isEnabled = false
+            pinch.delegate = self
+            pinch.addTarget(self, action: #selector(pinched))
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            pinch.view?.removeGestureRecognizer(pinch)
+            window?.addGestureRecognizer(pinch)
+        }
+
+        func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            // On the book itself, not on a sheet or popover above it. SwiftUI often names its whole
+            // hosting view as the touched one, so the split view cannot be asked for here.
+            guard let root = window?.rootViewController?.viewIfLoaded else { return false }
+            return touch.view?.isDescendant(of: root) == true
+        }
+
+        /// With two fingers: three are the system's Copy. The scale is still 1
+        /// here, so whether they come closer is only known in `pinched`.
+        override func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard recognizer === pinch, pinch.numberOfTouches == 2 else { return false }
+            holdsPage = false
+            return true
+        }
+
+        /// A picture or web page that zooms keeps its own pinch.
+        func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldRequireFailureOf other: UIGestureRecognizer) -> Bool {
+            (other.view as? UIScrollView).map { $0.pinchGestureRecognizer === other && $0.maximumZoomScale > $0.minimumZoomScale } ?? false
+        }
+
+        func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            // One finger often moves first and starts a scroll, which must not cost the pinch.
+            guard let pan = other as? UIPanGestureRecognizer else { return false }
+            pans.add(pan)
+            return true
+        }
+
+        @objc private func pinched() {
+            switch pinch.state {
+            case .changed:
+                if !holdsPage {
+                    guard pinch.scale < 0.97, pinch.numberOfTouches >= 2 else { return }
+                    holdsPage = true
+                    start = pinch.location(in: nil)
+                    startScale = pinch.scale
+                    stopScrolling()
+                }
+                // With one finger lifted the middle jumps to the other finger.
+                if pinch.numberOfTouches >= 2 { now = pinch.location(in: nil) }
+                changed(MaayanotReaderPinch(scale: MaayanotReaderPinch.pageScale(pinch.scale / startScale), start: start, now: now))
+            case .ended:
+                if holdsPage { ended(MaayanotReaderPinch.leaves(scale: pinch.scale / startScale, velocity: pinch.velocity)) }
+            case .cancelled, .failed:
+                if holdsPage { ended(false) }
+            default:
+                break
+            }
+        }
+
+        /// Ends a scroll these fingers started, so the text stays still in the shrinking page.
+        private func stopScrolling() {
+            for pan in pans.allObjects where pan.isEnabled && (pan.state == .began || pan.state == .changed) {
+                pan.isEnabled = false
+                pan.isEnabled = true
+            }
+            pans.removeAllObjects()
+        }
+    }
 }
 
 /// Grows the book out of its card and back. It only scales and moves the
@@ -536,18 +753,21 @@ private struct MaayanotReaderTransition: Transition {
     func body(content: Content, phase: TransitionPhase) -> some View {
         let away = !phase.isIdentity && !reduceMotion
         let card = away ? zoom.sourceFrame : nil
-        let slides = away && card == nil
+        let held = zoom.pinch
+        // A pinched page whose card is not on screen shrinks a little more and fades.
+        let shrinks = away && card == nil && held != nil
+        let slides = away && card == nil && held == nil
         let fades = !phase.isIdentity && !slides
         // The page is solid while it is large, and gives way to the card near its size.
-        let fade: Animation = phase == .didDisappear ? .easeIn(duration: 0.18).delay(0.2) : .easeOut(duration: 0.18)
+        let fade: Animation = phase == .didDisappear ? .easeIn(duration: 0.18).delay(shrinks ? 0 : 0.2) : .easeOut(duration: 0.18)
         content
             .visualEffect { [rightToLeft] page, proxy in
                 let full = proxy.frame(in: .global)
-                let scale = card.map { max(0.05, $0.width / max(1, full.width)) } ?? 1
+                let landing = card.map { (held ?? .none).landing(on: $0, page: full) }
                 let slide = slides ? full.width * (rightToLeft ? -1 : 1) : 0
                 return page
-                    .scaleEffect(scale)
-                    .offset(x: card.map { $0.midX - full.midX } ?? slide, y: card.map { $0.midY - full.midY } ?? 0)
+                    .scaleEffect(landing?.scale ?? (shrinks ? 0.8 : 1))
+                    .offset(x: landing?.offset.width ?? slide, y: landing?.offset.height ?? 0)
             }
             .animation(fade) { $0.opacity(fades ? 0 : 1) }
     }
