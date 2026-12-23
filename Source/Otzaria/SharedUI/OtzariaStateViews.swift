@@ -19,7 +19,7 @@ struct OtzariaErrorStateView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(title, systemImage: "exclamationmark.triangle")
+            Label(title, icon: .warning)
         } description: {
             Text(message)
                 .multilineTextAlignment(.center)
@@ -33,11 +33,11 @@ struct OtzariaDatabaseRequiredView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("בחר seforim.db", systemImage: "externaldrive")
+            Label("בחר seforim.db", icon: .chooseDatabase)
         } description: {
             Text("בחר את קובץ מסד הנתונים של \(MaayanotName.otzaria.hebrew) כדי לטעון את הספרייה.")
         } actions: {
-            Button("בחר DB", systemImage: "folder", action: chooseDatabase)
+            Button("בחר DB", icon: .chooseFile, action: chooseDatabase)
                 .buttonStyle(.borderedProminent)
         }
     }

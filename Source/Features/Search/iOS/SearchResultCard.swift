@@ -303,7 +303,7 @@ struct SearchResultPlaceRow: View, Equatable {
     /// Only the arrow opens and folds the place.
     private var arrow: some View {
         Button { actions.toggle(group) } label: {
-            Image(systemName: "chevron.down")
+            Image(icon: .expand)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.tint)
                 .rotationEffect(.degrees(isExpanded ? 180 : 0))
@@ -459,7 +459,7 @@ struct SearchResultPlaceRow: View, Equatable {
                 ForEach(Array(group.versions.enumerated()), id: \.offset) { index, version in
                     Button { actions.selectVersion(index, group) } label: {
                         if index == place.versionIndex {
-                            Label(editionName(version) ?? "\(index + 1)", systemImage: "checkmark")
+                            Label(editionName(version) ?? "\(index + 1)", icon: .selected)
                         } else {
                             Text(editionName(version) ?? "\(index + 1)")
                         }
@@ -491,18 +491,18 @@ struct SearchResultPlaceRow: View, Equatable {
 
     @ViewBuilder
     private var menu: some View {
-        Button(String(localized: "Open", defaultValue: "פתח"), systemImage: "book") { actions.open(item, group) }
-        Button(String(localized: "Copy", defaultValue: "העתק"), systemImage: "doc.on.doc") { actions.copyText(item) }
-        Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), systemImage: "text.quote") {
+        Button(String(localized: "Open", defaultValue: "פתח"), icon: .openBook) { actions.open(item, group) }
+        Button(String(localized: "Copy", defaultValue: "העתק"), icon: .copy) { actions.copyText(item) }
+        Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), icon: .copyWithSource) {
             actions.copy(item)
         }
         if place.canSearchInBook {
-            Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), systemImage: "magnifyingglass") {
+            Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), icon: .search) {
                 actions.searchInBook?(item)
             }
         }
         if place.canDelete {
-            Button(String(localized: "Delete", defaultValue: "מחק"), systemImage: "trash", role: .destructive) {
+            Button(String(localized: "Delete", defaultValue: "מחק"), icon: .delete, role: .destructive) {
                 actions.delete?([group])
             }
         }

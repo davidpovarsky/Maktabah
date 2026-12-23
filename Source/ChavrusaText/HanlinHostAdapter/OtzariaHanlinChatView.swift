@@ -20,7 +20,7 @@ struct OtzariaHanlinChatLaunchButton: View {
     var body: some View {
         if let owner {
             Button { owner.open() } label: {
-                Label(MaayanotName.studyChat.text, systemImage: "bubble.left.and.text.bubble.right")
+                Label(MaayanotName.studyChat.text, icon: .studyChat)
             }
             .accessibilityIdentifier(identifier)
         }
@@ -148,7 +148,7 @@ struct OtzariaHanlinChatView: View {
                     ToolbarItem(placement: .primaryAction) {
                         Menu {
                             Button(action: session.openMiniAppsCatalog) {
-                                Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+                                Label(MaayanotName.addOns.text, icon: .addOns)
                             }
                             .disabled(!session.canOpenMiniAppsCatalog)
                             .accessibilityIdentifier("otzaria-hanlin-miniapps-catalog")
@@ -157,12 +157,12 @@ struct OtzariaHanlinChatView: View {
                                     editingCapabilityID = nil; showsCapabilities = true
                                 }
                             } label: {
-                                Label(String(localized: "Tools and skills"), systemImage: "sparkles")
+                                Label(String(localized: "Tools and skills"), icon: .assistantSkills)
                             }
                             .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-choose-capabilities")
                             Button { showsMCPSelection = true } label: {
-                                Label(String(localized: "MCP servers for this chat"), systemImage: "server.rack")
+                                Label(String(localized: "MCP servers for this chat"), icon: .servers)
                             }
                             .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-mcp-selection")
@@ -170,11 +170,11 @@ struct OtzariaHanlinChatView: View {
                                 HanlinAssistantSettingsView(service: services)
                                     .onDisappear { session.refreshCapabilityCatalog() }
                             } label: {
-                                Label(String(localized: "Assistant settings"), systemImage: "gearshape")
+                                Label(String(localized: "Assistant settings"), icon: .settings)
                             }
                             .accessibilityIdentifier("otzaria-hanlin-assistant-settings")
                         } label: {
-                            Label(String(localized: "Capabilities"), systemImage: "wrench.and.screwdriver")
+                            Label(String(localized: "Capabilities"), icon: .assistantTools)
                         }
                         .disabled(session.isStreaming || session.isConnecting)
                         .accessibilityIdentifier("otzaria-hanlin-capabilities-menu")
@@ -191,7 +191,7 @@ struct OtzariaHanlinChatView: View {
                         OtzariaHanlinHistoryView(owner: owner,
                             currentID: session.identity.conversationID, close: session.close)
                     } label: {
-                        Label(String(localized: "Conversations"), systemImage: "clock.arrow.circlepath")
+                        Label(String(localized: "Conversations"), icon: .conversationHistory)
                     }
                     .accessibilityIdentifier("otzaria-hanlin-history")
                 }
@@ -284,7 +284,7 @@ struct OtzariaHanlinChatView: View {
             return .init(background: .init(red: byte(red), green: byte(green),
                                           blue: byte(blue), alpha: byte(alpha)))
         }
-        return .init(title: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? MaayanotName.appName.english), systemImageName: "books.vertical",
+        return .init(title: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? MaayanotName.appName.english), systemImageName: MaayanotIcon.library.systemName,
                      palettes: .init(light: palette(dark: false, contrast: .normal),
                                      dark: palette(dark: true, contrast: .normal),
                                      increasedContrastLight: palette(dark: false, contrast: .high),
@@ -398,7 +398,7 @@ struct OtzariaHanlinChatView: View {
                     if let result = activity.result { HanlinMarkdownView(text: result) }
                 } label: {
                     HanlinToolActivityHeader(title: activity.name, status: activity.status,
-                        symbol: "wrench.and.screwdriver", isActive: activity.isActive)
+                        symbol: MaayanotIcon.assistantTools.systemName, isActive: activity.isActive)
                 }
                 .disclosureGroupStyle(HanlinMotionDisclosureStyle())
             }
@@ -419,7 +419,7 @@ struct OtzariaHanlinChatView: View {
                             Button {
                                 session.requestNoteDraft(messageID: message.id, partID: part.id)
                             } label: {
-                                Label(String(localized: "Prepare note draft"), systemImage: "note.text.badge.plus")
+                                Label(String(localized: "Prepare note draft"), icon: .noteDraft)
                             }
                             .accessibilityIdentifier("otzaria-hanlin-note-draft-" + part.id)
                         }
@@ -440,7 +440,7 @@ struct OtzariaHanlinChatView: View {
             Button {
                 session.requestNavigation(source)
             } label: {
-                Label(title, systemImage: "book")
+                Label(title, icon: .openBook)
             }
             .disabled(!session.canOpenSource(source))
             .accessibilityIdentifier("otzaria-hanlin-source-" + source.id.uuidString)
@@ -476,7 +476,7 @@ struct OtzariaHanlinChatView: View {
     private var structuredUnavailable: some View {
         ContentUnavailableView(
             String(localized: "Content unavailable", bundle: HanlinLocalization.bundle),
-            systemImage: "rectangle.slash",
+            icon: .contentUnavailable,
             description: Text("This content could not be displayed.", bundle: HanlinLocalization.bundle)
         )
         .accessibilityIdentifier("otzaria-hanlin-structured-unavailable")
@@ -530,7 +530,7 @@ struct OtzariaHanlinChatView: View {
                             .accessibilityIdentifier("otzaria-hanlin-composer")
                         if session.isStreaming {
                             Button(action: session.stop) {
-                                Image(systemName: "stop.circle.fill").font(.title)
+                                Image(icon: .stopAnswer).font(.title)
                             }
                             .accessibilityLabel(String(localized: "Stop"))
                             .accessibilityIdentifier("otzaria-hanlin-stop")
@@ -635,7 +635,7 @@ private struct OtzariaHanlinConnectionView: View {
                     } label: {
                         HStack {
                             Label { Text("Models", bundle: HanlinLocalization.bundle) } icon: {
-                                Image(systemName: "sparkles")
+                                Image(icon: .assistant)
                             }
                             Spacer()
                             if let catalogModel { Text(catalogModel.displayName).hanlinSecondaryForeground() }
@@ -884,7 +884,7 @@ private struct OtzariaHanlinHistoryView: View {
         HanlinHostList {
             if let error { Text(error).foregroundStyle(.red) }
             if rows.isEmpty && error == nil {
-                ContentUnavailableView(String(localized: "No saved conversations"), systemImage: "bubble.left.and.bubble.right")
+                ContentUnavailableView(String(localized: "No saved conversations"), icon: .conversations)
             }
             ForEach(rows) { row in
                 Button {

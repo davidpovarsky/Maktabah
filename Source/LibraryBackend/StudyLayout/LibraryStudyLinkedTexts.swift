@@ -221,7 +221,7 @@ struct LibraryStudyLinkedTexts: View {
             if isCut { expanded.insert(speaker.id) } else { expanded.remove(speaker.id) }
         } label: {
             Label(isCut ? text("Continue Reading", "המשך הפירוש") : text("Show Less", "צמצום"),
-                  systemImage: isCut ? "chevron.down" : "chevron.up")
+                  icon: isCut ? .expand : .collapse)
                 .font(.footnote.weight(.medium))
         }
         .buttonStyle(.plain)
@@ -294,23 +294,23 @@ struct LibraryStudyLinkedTexts: View {
         return HStack(spacing: 0) {
             Menu {
                 Button { onOpen(speaker.links[0].source.locator) } label: {
-                    Label(text("Open in a New Tab", "פתיחה בלשונית חדשה"), systemImage: "plus.square.on.square")
+                    Label(text("Open in a New Tab", "פתיחה בלשונית חדשה"), icon: .openInNewTab)
                 }
                 if canTranslate {
                     Button { toggleTranslation(speaker) } label: {
-                        Label(isTranslated ? text("Hide Translation", "הסתרת התרגום") : text("Show Translation", "הצגת התרגום"), systemImage: "globe")
+                        Label(isTranslated ? text("Hide Translation", "הסתרת התרגום") : text("Show Translation", "הצגת התרגום"), icon: .translation)
                     }
                 }
                 Divider()
                 Button { withWholeText(of: speaker) { UIPasteboard.general.string = $0 } } label: {
-                    Label(text("Copy with Source", "העתקה עם המקור"), systemImage: "doc.on.doc")
+                    Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSourceInPanel)
                 }
                 Button { withWholeText(of: speaker) { shared = .init(text: $0) } } label: {
-                    Label(text("Share with Source", "שיתוף עם המקור"), systemImage: "square.and.arrow.up")
+                    Label(text("Share with Source", "שיתוף עם המקור"), icon: .share)
                 }
                 if let hanlinOwner, let draft = draft(speaker, accepted: accepted) {
                     Button { hanlinOwner.openStudySelection(draft) } label: {
-                        Label(text(.studyChat), systemImage: "bubble.left.and.text.bubble.right")
+                        Label(text(.studyChat), icon: .studyChat)
                     }
                 }
                 Divider()
@@ -319,10 +319,10 @@ struct LibraryStudyLinkedTexts: View {
                     next.selectedGroupIDs = model.selectedGroupIDs(next).filter { $0 != speaker.links[0].groupID }
                     reader.studyLayoutPreferences = next
                 } label: {
-                    Label(text("Hide This Commentator", "הסתרת המפרש"), systemImage: "eye.slash")
+                    Label(text("Hide This Commentator", "הסתרת המפרש"), icon: .hide)
                 }
                 Button { reader.studyCommentatorsPresented = true } label: {
-                    Label(text("Choose Commentators…", "בחירת מפרשים…"), systemImage: "text.book.closed")
+                    Label(text("Choose Commentators…", "בחירת מפרשים…"), icon: .commentators)
                 }
             } label: {
                 HStack(spacing: 7) {
@@ -330,7 +330,7 @@ struct LibraryStudyLinkedTexts: View {
                     Text(LibraryStudyLayoutController.title(of: speaker.links[0].source))
                         .font(Font(HebrewFont.font(named: HebrewFont.commentary.rawValue, size: size * 0.97, weight: 700)))
                         .foregroundStyle(Color.primary)
-                    Image(systemName: "chevron.down").font(.system(size: size * 0.5, weight: .bold)).foregroundStyle(.tertiary)
+                    Image(icon: .expand).font(.system(size: size * 0.5, weight: .bold)).foregroundStyle(.tertiary)
                 }
                 .frame(minHeight: 36)
                 .contentShape(Rectangle())
@@ -339,7 +339,7 @@ struct LibraryStudyLinkedTexts: View {
             Spacer(minLength: 8)
             if canTranslate {
                 Button { toggleTranslation(speaker) } label: {
-                    Image(systemName: "globe")
+                    Image(icon: .translation)
                         .font(.system(size: size * 0.85))
                         .symbolVariant(isTranslated ? .fill : .none)
                         .foregroundStyle(isTranslated ? AnyShapeStyle(Color.iosTint) : AnyShapeStyle(.tertiary))

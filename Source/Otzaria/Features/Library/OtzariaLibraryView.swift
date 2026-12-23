@@ -13,7 +13,7 @@ struct OtzariaLibraryView: View {
             .searchable(text: $searchText, placement: .sidebar, prompt: "חיפוש ספר")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("בחר DB", systemImage: "folder") {
+                    Button("בחר DB", icon: .chooseFile) {
                         showDatabaseImporter = true
                     }
                 }
@@ -27,11 +27,11 @@ struct OtzariaLibraryView: View {
             OtzariaLoadingStateView(title: "טוען ספרייה")
         case .empty(let message):
             ContentUnavailableView {
-                Label("אין ספרייה טעונה", systemImage: "books.vertical")
+                Label("אין ספרייה טעונה", icon: .library)
             } description: {
                 Text(message)
             } actions: {
-                Button("בחר seforim.db", systemImage: "folder") {
+                Button("בחר seforim.db", icon: .chooseFile) {
                     showDatabaseImporter = true
                 }
                 .buttonStyle(.borderedProminent)
@@ -77,7 +77,7 @@ struct OtzariaLibraryNodeRow: View {
             }
             .buttonStyle(.plain)
         } else {
-            Label(node.title, systemImage: node.systemImage)
+            Label(node.title, icon: node.icon)
                 .font(.headline)
         }
     }
@@ -100,7 +100,7 @@ struct OtzariaBookResultRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         } icon: {
-            Image(systemName: book.hasLinks ? "book.closed.fill" : "book.closed")
+            Image(icon: book.hasLinks ? .bookLinked : .book)
         }
     }
 }

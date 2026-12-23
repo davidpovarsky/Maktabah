@@ -84,24 +84,24 @@ enum MaktabahSystemMenus {
         guard #available(iOS 26.0, *), builder.system == UIMenuSystem.main else { return }
         let library = UIMenu(title: MaayanotName.library.text, identifier: libraryMenu, children: [
             UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .annotations].map(keyCommand)),
-            UIMenu(title: MaktabahSystemMenuText.string("Book Tree"), image: UIImage(systemName: "books.vertical"), children: [
+            UIMenu(title: MaktabahSystemMenuText.string("Book Tree"), image: UIImage(icon: .library), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.catalog, shouldCacheItems: false)
             ]),
-            UIMenu(title: MaayanotName.history.text, image: UIImage(systemName: "clock"), children: [
+            UIMenu(title: MaayanotName.history.text, image: UIImage(icon: .history), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.history, shouldCacheItems: false),
                 UIMenu(options: .displayInline, children: [keyCommand(.history)])
             ]),
-            UIMenu(title: MaktabahSystemMenuText.string("Bookmarks"), image: UIImage(systemName: "bookmark"), children: [
+            UIMenu(title: MaktabahSystemMenuText.string("Bookmarks"), image: UIImage(icon: .bookmark), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.bookmarks, shouldCacheItems: false)
             ]),
             UIMenu(options: .displayInline, children: [keyCommand(.settings)])
         ])
         let reader = UIMenu(title: MaktabahSystemMenuText.string("Reader"), identifier: readerMenu, children: [
             UIMenu(options: .displayInline, children: [.previousSection, .nextSection].map(keyCommand)),
-            UIMenu(title: MaktabahSystemMenuText.string("Table of Contents"), image: UIImage(systemName: "list.bullet"), children: [
+            UIMenu(title: MaktabahSystemMenuText.string("Table of Contents"), image: UIImage(icon: .contents), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.toc, shouldCacheItems: false)
             ]),
-            UIMenu(title: MaktabahSystemMenuText.string("Commentaries and sources"), image: UIImage(systemName: "text.book.closed"), children: [
+            UIMenu(title: MaktabahSystemMenuText.string("Commentaries and sources"), image: UIImage(icon: .commentators), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.commentaries, shouldCacheItems: false)
             ]),
             keyCommand(.tableOfContents)

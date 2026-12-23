@@ -385,14 +385,14 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             if let id = existing?.id {
                 if parent.onTapAnnotation != nil {
                     annotationActions.append(UIAction(title: String(localized: .Annotation.editNote),
-                        image: UIImage(systemName: "square.and.pencil")) { [weak self] _ in
+                        image: UIImage(icon: .addNote)) { [weak self] _ in
                         guard let self, self.isCurrent(locator, text: source) else { return }
                         self.parent.onTapAnnotation?(locator, id)
                     })
                 }
                 if parent.onDeleteAnnotation != nil {
                     annotationActions.append(UIAction(title: String(localized: .Annotation.deleteHighlightNote),
-                        image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
+                        image: UIImage(icon: .delete), attributes: .destructive) { [weak self] _ in
                         guard let self, self.isCurrent(locator, text: source) else { return }
                         self.parent.onDeleteAnnotation?(locator, id)
                     })
@@ -402,7 +402,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                 let colors: [UIColor] = recent.isEmpty ? [.yellow] : recent
                 let highlights = colors.map { color in
                     UIAction(title: color.accessibilityName.capitalized,
-                        image: UIImage(systemName: "circle.fill")?.withTintColor(color, renderingMode: .alwaysOriginal)) { [weak self] _ in
+                        image: UIImage(icon: .markColor)?.withTintColor(color, renderingMode: .alwaysOriginal)) { [weak self] _ in
                         guard let self, self.isCurrent(locator, text: source) else { return }
                         self.addAnnotation(range: sourceRange, source: source, mode: .highlight, color: color)
                     }
@@ -411,14 +411,14 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                     options: .displayInline, children: highlights))
                 let color = UserDefaults.standard.recentUnderlineColors.first ?? .label
                 annotationActions.append(UIAction(title: String(localized: "Underline"),
-                    image: UIImage(systemName: "underline")) { [weak self] _ in
+                    image: UIImage(icon: .underline)) { [weak self] _ in
                     guard let self, self.isCurrent(locator, text: source) else { return }
                     self.addAnnotation(range: sourceRange, source: source, mode: .underline, color: color)
                 })
             }
             if !annotationActions.isEmpty {
                 actions.insert(UIMenu(title: String(localized: .annotation),
-                    image: UIImage(systemName: "highlighter"), children: annotationActions), at: min(1, actions.count))
+                    image: UIImage(icon: .highlight), children: annotationActions), at: min(1, actions.count))
             }
             if let custom = parent.selectionActions?(locator, sourceRange, source, textView), !custom.isEmpty {
                 actions.insert(contentsOf: custom, at: min(1, actions.count))

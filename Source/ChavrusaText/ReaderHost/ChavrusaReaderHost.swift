@@ -232,10 +232,10 @@ struct ChavrusaReaderHost<Library: View, Contents: View, Reader: View>: View {
     private func safariToolbar(compact: Bool) -> some View {
         HStack(spacing: compact ? 6 : 11) {
             GlassButtonGroup {
-                toolbarButton("square.on.square", title: MaayanotName.allTabs.hebrew, identifier: "reader-tabs-overview") {
+                toolbarButton(.allTabs, title: MaayanotName.allTabs.hebrew, identifier: "reader-tabs-overview") {
                     withAnimation(.smooth(duration: 0.25)) { showsOverview = true }
                 }
-                toolbarButton("plus", title: "פתח ספר מהספרייה", identifier: "reader-open-book", action: openLibrary)
+                toolbarButton(.newTab, title: "פתח ספר מהספרייה", identifier: "reader-open-book", action: openLibrary)
             }
             collapsedSearchField
                 .frame(maxWidth: .infinity)
@@ -256,10 +256,10 @@ struct ChavrusaReaderHost<Library: View, Contents: View, Reader: View>: View {
         .frame(height: 54)
     }
 
-    private func toolbarButton(_ symbol: String, title: String, identifier: String,
+    private func toolbarButton(_ icon: MaayanotIcon, title: String, identifier: String,
                                action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol)
+            Image(icon: icon)
                 .font(.system(size: 19, weight: .regular))
                 .frame(width: 39, height: 44)
                 .contentShape(Rectangle())

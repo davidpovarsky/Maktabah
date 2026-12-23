@@ -159,7 +159,7 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
         icon.translatesAutoresizingMaskIntoConstraints = false
         icon.contentMode = .scaleAspectFit
         icon.tintColor = .systemGreen
-        icon.image = UIImage(systemName: "circle.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 10))
+        icon.image = UIImage(icon: .markColor, withConfiguration: UIImage.SymbolConfiguration(pointSize: 10))
 
         title.translatesAutoresizingMaskIntoConstraints = false
         title.font = .preferredFont(forTextStyle: .headline)
@@ -174,7 +174,7 @@ class TabViewCell: UICollectionViewCell, UIGestureRecognizerDelegate {
         subtitle.primaryColor = .secondaryLabel
 
         removeButton.translatesAutoresizingMaskIntoConstraints = false
-        removeButton.setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)), for: .normal)
+        removeButton.setImage(UIImage(icon: .close, withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)), for: .normal)
         removeButton.tintColor = .secondaryLabel
         removeButton.addTarget(self, action: #selector(deleteTab), for: .touchUpInside)
         removeButton.addTarget(self, action: #selector(removeButtonValueChange), for: .allTouchEvents)

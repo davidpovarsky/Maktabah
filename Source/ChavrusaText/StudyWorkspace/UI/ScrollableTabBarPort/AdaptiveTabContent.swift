@@ -60,7 +60,7 @@ final class AdaptiveTabContent: ScrollableTabBarContent {
 
         var buttonConfiguration = menuButton.configuration ?? .plain()
         buttonConfiguration.title = selectedItem?.title
-        buttonConfiguration.image = UIImage(systemName: "chevron.down")
+        buttonConfiguration.image = UIImage(icon: .expand)
         buttonConfiguration.imagePlacement = .trailing
         buttonConfiguration.imagePadding = 6
         menuButton.configuration = buttonConfiguration

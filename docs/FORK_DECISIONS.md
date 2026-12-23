@@ -757,3 +757,14 @@ first compiled and run in the second integration build. Until then they are unpr
   where they name those separate apps (`name.addOnsApp` for the first); model provider names in the SDK.
 - **If undone:** the old name returns to the SDK's screens, or a rename misses some sentences.
 - **Test:** `AssistantNameGuardTests`; in the SDK, `HanlinHostNamesTests`.
+
+### Icons come from one list, `MaayanotIcon`
+- **What:** `Source/ChavrusaText/Naming/MaayanotIcon.swift` holds one line per meaning. Our own screens name the
+  meaning (`Label("…", icon: .library)`). A line points to an Apple symbol or to a symbol set of our own.
+- **Why:** The owner saw that each screen chose its own symbols, and wants to change one in a single place.
+- **Kept apart on purpose:** the list starts with the symbols that were on the screens, so one meaning may still
+  have two lines (for example `copyWithSource` and `copyWithSourceInPanel`). Joining them is the owner's choice.
+- **Not in the list:** files of the original Maktabah, the person's own profile icon, and App Shortcuts, which
+  accept only a literal.
+- **If undone:** symbols are again chosen screen by screen.
+- **Check:** `MaayanotIconTests` (every line is a real symbol) and `Scripts/check-icon-literals.py` (no new names).

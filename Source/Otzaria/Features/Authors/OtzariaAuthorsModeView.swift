@@ -19,7 +19,7 @@ struct OtzariaAuthorsModeView: View {
             } else if let error = viewModel.errorMessage, viewModel.authors.isEmpty {
                 ContentUnavailableView(
                     "טעינת המחברים נכשלה",
-                    systemImage: "exclamationmark.triangle",
+                    icon: .warning,
                     description: Text(error)
                 )
                 .themeBackground()
@@ -85,7 +85,7 @@ private struct OtzariaAuthorBooksView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .themeBackground()
             } else if books.isEmpty {
-                ContentUnavailableView("לא נמצאו ספרים", systemImage: "books.vertical")
+                ContentUnavailableView("לא נמצאו ספרים", icon: .library)
                     .themeBackground()
             } else {
                 List(books, id: \.id) { book in

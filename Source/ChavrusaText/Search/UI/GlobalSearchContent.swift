@@ -62,7 +62,7 @@ struct GlobalSearchContent<Results: View>: View {
 
     private var settingsChangedNotice: some View {
         ContentUnavailableView {
-            Label(text("The search settings changed", "הגדרות החיפוש השתנו"), systemImage: "arrow.clockwise")
+            Label(text("The search settings changed", "הגדרות החיפוש השתנו"), icon: .retry)
         } description: {
             Text(text("The previous results are out of date. Search again to use the chosen query, books and settings.", "התוצאות הקודמות אינן מעודכנות. הפעילו חיפוש מחדש כדי להשתמש בשאילתה, בספרים ובהגדרות שנבחרו."))
         } actions: {
@@ -76,7 +76,7 @@ struct GlobalSearchContent<Results: View>: View {
 
     private var cancelledNotice: some View {
         ContentUnavailableView {
-            Label(text("Search cancelled", "החיפוש בוטל"), systemImage: "stop.circle")
+            Label(text("Search cancelled", "החיפוש בוטל"), icon: .stopSearch)
         } actions: {
             Button(text("Search Again", "חפש מחדש"), action: onSubmit)
                 .accessibilityIdentifier("global-search-rerun")
@@ -98,7 +98,7 @@ struct GlobalSearchContent<Results: View>: View {
             if !session.resultKitabFilter.isEmpty && session.filteredResults.isEmpty {
                 ContentUnavailableView {
                     Label(text("No loaded result is from a book by that name", "אין בתוצאות שנטענו ספר בשם הזה"),
-                          systemImage: "line.3.horizontal.decrease")
+                          icon: .filter)
                 } description: {
                     Text(text("The search itself found results; only the book filter hides them. Try another name or load more results.",
                               "החיפוש עצמו מצא תוצאות; רק הסינון לפי ספר מסתיר אותן. נסו שם אחר או טענו תוצאות נוספות."))
@@ -195,7 +195,7 @@ private struct GlobalSearchEmptyFeedback: View {
         Group {
             if let error {
                 ContentUnavailableView {
-                    Label(text("The search failed", "החיפוש נכשל"), systemImage: "exclamationmark.magnifyingglass")
+                    Label(text("The search failed", "החיפוש נכשל"), icon: .searchFailed)
                 } description: { Text(error) } actions: {
                     Button(text("Try Again", "נסה שוב"), action: onSubmit).accessibilityIdentifier("global-search-retry")
                     if !session.isSefaria {
@@ -206,7 +206,7 @@ private struct GlobalSearchEmptyFeedback: View {
                 .accessibilityIdentifier("global-search-error")
             } else if packageMissing {
                 ContentUnavailableView {
-                    Label(text("The search data is not ready", "נתוני החיפוש אינם מוכנים"), systemImage: "externaldrive.badge.exclamationmark")
+                    Label(text("The search data is not ready", "נתוני החיפוש אינם מוכנים"), icon: .searchDataMissing)
                 } description: { Text(session.statusText) } actions: {
                     Button(text(.searchData)) { session.showsSearchDataSheet = true }
                         .accessibilityIdentifier("global-search-index-status")
@@ -214,7 +214,7 @@ private struct GlobalSearchEmptyFeedback: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("global-search-missing-index")
             } else {
-                ContentUnavailableView(text("No results found", "לא נמצאו תוצאות"), systemImage: "magnifyingglass",
+                ContentUnavailableView(text("No results found", "לא נמצאו תוצאות"), icon: .search,
                                        description: Text(text("Try other search words or other books.", "נסו לשנות את מילות החיפוש או את הספרים שנבחרו.")))
                     .accessibilityIdentifier("global-search-empty")
             }

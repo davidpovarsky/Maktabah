@@ -172,7 +172,7 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
         Button {
             withAnimation(reduceMotion ? nil : .snappy) { coordinator.page = page }
         } label: {
-            Image(systemName: coordinator.page == page ? "circle.fill" : "circle")
+            Image(icon: coordinator.page == page ? .currentPage : .otherPage)
                 .font(.system(size: 8))
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())

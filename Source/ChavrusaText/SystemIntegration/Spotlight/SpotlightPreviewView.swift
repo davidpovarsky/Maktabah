@@ -18,7 +18,7 @@ struct SpotlightPreviewView: View {
             } else {
                 List {
                     Section {
-                        Label(item.title, systemImage: item.identity.kind == .category ? "books.vertical" : "book.closed")
+                        Label(item.title, icon: item.identity.kind == .category ? .library : .book)
                             .font(.title3.weight(.semibold))
                             .accessibilityAddTraits(.isHeader)
                         Text(LibraryPresentationPolicy.prefersHebrew()
@@ -32,7 +32,7 @@ struct SpotlightPreviewView: View {
                     if !item.children.isEmpty {
                         Section(String(localized: "Library", table: "SystemIntegration")) {
                             ForEach(item.children) { child in
-                                Label(child.title, systemImage: child.identity.kind == .category ? "folder" : "book.closed")
+                                Label(child.title, icon: child.identity.kind == .category ? .folder : .book)
                             }
                             if item.childCount > item.children.count {
                                 Text(String(localized: "More items are available in this category.", table: "SystemIntegration"))
@@ -42,7 +42,7 @@ struct SpotlightPreviewView: View {
                     }
                     if let unavailableMessage {
                         Section {
-                            Label(unavailableMessage, systemImage: "exclamationmark.circle")
+                            Label(unavailableMessage, icon: .problem)
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }

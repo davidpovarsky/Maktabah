@@ -14,7 +14,7 @@ struct MaktabahHanlinSharePresentation: View {
             if let model { MaktabahCompactHanlinView(model: model) }
             else if let error {
                 ContentUnavailableView(String(localized: "Passage unavailable", table: "SystemIntegration"),
-                    systemImage: "book.closed", description: Text(error))
+                    icon: .book, description: Text(error))
             } else { ProgressView() }
         }
         // The loading and error states have no Hanlin screen behind them yet.

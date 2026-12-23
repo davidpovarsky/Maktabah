@@ -47,7 +47,7 @@ private struct MaktabahPassageAnswerSnippetView: View {
     let value: MaktabahPassageAnswerSnippet
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(String(localized: "Passage response", table: "SystemIntegration"), systemImage: "sparkles")
+            Label(String(localized: "Passage response", table: "SystemIntegration"), icon: .assistant)
                 .font(.headline)
             Text(value.passageTitle).font(.subheadline).foregroundStyle(.secondary)
             Text(value.showsPassage ? value.sourceText : value.answer)
@@ -58,7 +58,7 @@ private struct MaktabahPassageAnswerSnippetView: View {
                 sourceText: value.sourceText, showsPassage: !value.showsPassage)) {
                 Label(value.showsPassage
                     ? String(localized: "Show response", table: "SystemIntegration")
-                    : String(localized: "Show passage", table: "SystemIntegration"), systemImage: "text.book.closed")
+                    : String(localized: "Show passage", table: "SystemIntegration"), icon: .passage)
             }
             .accessibilityIdentifier("system-hanlin-snippet-toggle")
         }

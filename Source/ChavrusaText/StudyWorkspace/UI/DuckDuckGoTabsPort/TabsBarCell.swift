@@ -168,7 +168,7 @@ class TabsBarCell: UICollectionViewCell {
         leadingSeparatorView.translatesAutoresizingMaskIntoConstraints = false
 
         removeButton.translatesAutoresizingMaskIntoConstraints = false
-        removeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+        removeButton.setImage(UIImage(icon: .close), for: .normal)
         removeButton.isPointerInteractionEnabled = true
         removeButton.pointerStyleProvider = { [weak self] button, _, _ in
             self?.pointerStyle(for: button)
@@ -390,7 +390,7 @@ class TabsBarCell: UICollectionViewCell {
     }
 
     private func applyModel(_ model: ReaderBookTabAdapter) {
-        faviconImage.image = UIImage(systemName: "book.closed")
+        faviconImage.image = UIImage(icon: .book)
         label.text = model.title
         label.accessibilityLabel = model.title
         label.accessibilityIdentifier = "reader-document-tab-" + model.id.uuidString

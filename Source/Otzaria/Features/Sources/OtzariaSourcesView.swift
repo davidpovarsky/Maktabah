@@ -10,9 +10,9 @@ struct OtzariaSourcesView: View {
             } else if let error = viewModel.errorMessage {
                 OtzariaErrorStateView(title: "טעינת המקורות נכשלה", message: error)
             } else if viewModel.selectedLine == nil {
-                ContentUnavailableView("בחר שורה", systemImage: "link", description: Text("לחיצה על שורה בטקסט תציג כאן מפרשים, מקורות ותרגומים."))
+                ContentUnavailableView("בחר שורה", icon: .noLinks, description: Text("לחיצה על שורה בטקסט תציג כאן מפרשים, מקורות ותרגומים."))
             } else if viewModel.sections.isEmpty {
-                ContentUnavailableView("לא נמצאו קישורים", systemImage: "link.badge.plus")
+                ContentUnavailableView("לא נמצאו קישורים", icon: .addLink)
             } else {
                 sourcesList
             }
@@ -50,7 +50,7 @@ struct OtzariaLinkedSourceRow: View {
     var body: some View {
         VStack(alignment: .trailing, spacing: 6) {
             HStack {
-                Image(systemName: item.systemImage)
+                Image(icon: item.icon)
                 Text(item.bookTitle)
                     .font(.headline)
                 Spacer()

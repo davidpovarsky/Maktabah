@@ -103,7 +103,7 @@ struct AnnotationNativeBackfillSection: View {
         case .completed:
             Label {
                 Text("Conversion scan complete", tableName: "AnnotationBackfill")
-            } icon: { Image(systemName: "checkmark.circle") }
+            } icon: { Image(icon: .done) }
                 .accessibilityIdentifier("annotation-native-backfill-complete")
         case .paused:
             if model.batchLimitReached {

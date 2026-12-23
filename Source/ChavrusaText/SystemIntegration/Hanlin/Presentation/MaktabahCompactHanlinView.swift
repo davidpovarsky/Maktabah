@@ -101,11 +101,11 @@ struct MaktabahCompactHanlinView: View {
                         .disabled(model.isRunning)
                         .accessibilityIdentifier("system-hanlin-question")
                     if model.isRunning {
-                        Button(action: model.cancel) { Image(systemName: "stop.circle.fill").font(.title) }
+                        Button(action: model.cancel) { Image(icon: .stopAnswer).font(.title) }
                             .accessibilityLabel(String(localized: "Stop", table: "SystemIntegration"))
                             .accessibilityIdentifier("system-hanlin-stop")
                     } else {
-                        Button(action: model.send) { Image(systemName: "arrow.up.circle.fill").font(.title) }
+                        Button(action: model.send) { Image(icon: .send).font(.title) }
                             .disabled(!model.canSend)
                             .accessibilityLabel(String(localized: "Send question", table: "SystemIntegration"))
                             .accessibilityIdentifier("system-hanlin-send")

@@ -103,7 +103,7 @@ final class OtzariaSQLiteLibraryRepository: OtzariaLibraryRepository {
                         id: "category-\(category.id)",
                         title: category.title,
                         subtitle: nil,
-                        systemImage: "folder",
+                        icon: .folder,
                         book: nil,
                         children: children.isEmpty ? nil : children
                     )
@@ -118,7 +118,7 @@ final class OtzariaSQLiteLibraryRepository: OtzariaLibraryRepository {
                             id: "book-\(book.id)",
                             title: book.title,
                             subtitle: book.subtitle,
-                            systemImage: book.hasLinks ? "book.closed.fill" : "book.closed",
+                            icon: book.hasLinks ? .bookLinked : .book,
                             book: book,
                             children: nil
                         )

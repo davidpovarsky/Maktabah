@@ -133,7 +133,7 @@ struct OfflineLibraryManagementView: View {
             ForEach(model.packages) { package in
                 Button { model.toggle(package.id) } label: {
                     HStack {
-                        Image(systemName: model.selected.contains(package.id) ? "checkmark.circle.fill" : "circle")
+                        Image(icon: model.selected.contains(package.id) ? .checked : .unchecked)
                             .foregroundStyle(.tint)
                         VStack(alignment: .leading) {
                             Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))

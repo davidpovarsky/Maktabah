@@ -11,10 +11,10 @@ struct ContentsToggleIcon: View {
     var body: some View {
         ZStack {
             if isOpen {
-                Image(systemName: "list.bullet.rectangle.fill")
+                Image(icon: .contentsPanelOpen)
                     .transition(.move(edge: .top).combined(with: .opacity))
             } else {
-                Image(systemName: "list.bullet.rectangle")
+                Image(icon: .contentsPanel)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -29,10 +29,10 @@ struct PanelToggleIcon: View {
     var body: some View {
         ZStack {
             if isOpen {
-                Image(systemName: "rectangle.split.2x1.fill")
+                Image(icon: .studyPanelOpen)
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
-                Image(systemName: "rectangle.split.2x1")
+                Image(icon: .studyPanel)
                     .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }

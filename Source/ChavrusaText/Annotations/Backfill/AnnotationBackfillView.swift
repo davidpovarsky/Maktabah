@@ -127,7 +127,7 @@ struct AnnotationBackfillView: View {
                         Label {
                             Text("Preparation complete", tableName: "AnnotationBackfill")
                         } icon: {
-                            Image(systemName: "checkmark.circle")
+                            Image(icon: .done)
                         }
                         .accessibilityIdentifier("annotation-backfill-complete")
                     case .paused:

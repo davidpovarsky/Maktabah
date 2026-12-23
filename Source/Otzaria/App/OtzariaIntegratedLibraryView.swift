@@ -33,12 +33,12 @@ struct OtzariaIntegratedLibraryView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("בחר DB", systemImage: "externaldrive") {
+                    Button("בחר DB", icon: .chooseDatabase) {
                         showDatabaseImporter = true
                     }
                     .accessibilityLabel("בחר מסד נתונים")
 
-                    Button("הגדרות קריאה", systemImage: "textformat.size") {
+                    Button("הגדרות קריאה", icon: .textSize) {
                         showReaderSettings = true
                     }
                     .accessibilityLabel("הגדרות קריאה")
@@ -46,13 +46,13 @@ struct OtzariaIntegratedLibraryView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        Button("שכח DB", systemImage: "trash", role: .destructive) {
+                        Button("שכח DB", icon: .delete, role: .destructive) {
                             navigation.clearBook()
                             app.forgetDatabase()
                         }
                         .disabled(app.repositories == nil && app.databaseURL == nil)
                     } label: {
-                        Image(systemName: "ellipsis.circle")
+                        Image(icon: .moreCircled)
                     }
                     .accessibilityLabel("אפשרויות \(MaayanotName.otzaria.hebrew)")
                 }

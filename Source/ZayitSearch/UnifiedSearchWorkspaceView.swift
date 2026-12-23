@@ -109,12 +109,12 @@ struct UnifiedSearchWorkspaceView: View {
             case .error(let message):
                 ContentUnavailableView(
                     "החיפוש נכשל",
-                    systemImage: "exclamationmark.triangle",
+                    icon: .warning,
                     description: Text(message)
                 )
             case .missingIndex:
                 ContentUnavailableView {
-                    Label("נתוני החיפוש אינם מותקנים", systemImage: "externaldrive.badge.exclamationmark")
+                    Label("נתוני החיפוש אינם מותקנים", icon: .searchDataMissing)
                 } description: {
                     Text("ניתן להתקין או לתקן את רכיב החיפוש במסך נתוני החיפוש.")
                 } actions: {
@@ -124,13 +124,13 @@ struct UnifiedSearchWorkspaceView: View {
             case .empty:
                 ContentUnavailableView(
                     "לא נמצאו תוצאות",
-                    systemImage: "magnifyingglass",
+                    icon: .search,
                     description: Text("נסו לשנות את מילות החיפוש או את האפשרויות.")
                 )
             case .notSearched:
                 ContentUnavailableView(
                     "חיפוש בספרייה",
-                    systemImage: "text.magnifyingglass",
+                    icon: .searchInText,
                     description: Text("הקלידו שאילתה ולחצו חיפוש.")
                 )
             }
@@ -222,7 +222,7 @@ struct UnifiedSearchWorkspaceView: View {
                     viewModel.selectedBookIds.isEmpty
                         ? "\(MaayanotName.filterByBooks.hebrew)"
                         : "ספרים שנבחרו: \(viewModel.selectedBookIds.count)",
-                    systemImage: "line.3.horizontal.decrease.circle"
+                    icon: .filterCircled
                 )
             }
         }
@@ -491,11 +491,11 @@ struct UnifiedSearchWorkspaceView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
-            Button("Open", systemImage: "book") { open(result) }
-            Button("Copy", systemImage: "doc.on.doc") { copy(result.plainText) }
-            Button("Copy with source", systemImage: "text.quote") { copy(result.copyWithSource) }
+            Button("Open", icon: .openBook) { open(result) }
+            Button("Copy", icon: .copy) { copy(result.plainText) }
+            Button("Copy with source", icon: .copyWithSource) { copy(result.copyWithSource) }
             ShareLink(item: result.copyWithSource)
-            Button("Search in book", systemImage: "magnifyingglass") { open(result) }
+            Button("Search in book", icon: .search) { open(result) }
         } preview: {
             VStack(alignment: .leading, spacing: 10) {
                 Text(result.title).font(.headline)
@@ -820,7 +820,7 @@ struct SearchDiagnosticsView: View {
                     .textSelection(.enabled)
             }
             ThemeSection {
-                Button("Copy diagnostics", systemImage: "doc.on.doc") {
+                Button("Copy diagnostics", icon: .copy) {
                     #if canImport(UIKit)
                     UIPasteboard.general.string = report
                     #endif
@@ -899,7 +899,7 @@ struct UnifiedSearchFeedbackView: View {
                 ProgressView("מחפש…")
             case .error(let message):
                 ContentUnavailableView {
-                    Label("החיפוש נכשל", systemImage: "exclamationmark.magnifyingglass")
+                    Label("החיפוש נכשל", icon: .searchFailed)
                 } description: {
                     Text(message)
                 } actions: {
@@ -908,7 +908,7 @@ struct UnifiedSearchFeedbackView: View {
                 }
             case .missingIndex:
                 ContentUnavailableView {
-                    Label("נתוני החיפוש אינם מוכנים", systemImage: "externaldrive.badge.exclamationmark")
+                    Label("נתוני החיפוש אינם מוכנים", icon: .searchDataMissing)
                 } description: {
                     Text(session.statusText)
                 } actions: {
@@ -917,7 +917,7 @@ struct UnifiedSearchFeedbackView: View {
                 }
             case .empty:
                 ContentUnavailableView {
-                    Label("לא נמצאו תוצאות", systemImage: "magnifyingglass")
+                    Label("לא נמצאו תוצאות", icon: .search)
                 } description: {
                     Text("נסו לשנות את מילות החיפוש או את מסנן הספרים.")
                 } actions: {

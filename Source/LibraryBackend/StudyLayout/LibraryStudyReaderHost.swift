@@ -179,7 +179,7 @@ private struct ReaderBoardLayout<Reader: View>: View {
                                 run { choices = try await access.boards(); selecting = true }
                             }
                         }
-                    } label: { Label("לוח", systemImage: "rectangle.and.pencil.and.ellipsis") }
+                    } label: { Label("לוח", icon: .board) }
                     .disabled(busy)
                     .accessibilityIdentifier("reader-board-menu")
                 }
@@ -410,7 +410,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else if let error = model.error {
                             ContentUnavailableView {
-                                Label(text("Text unavailable", "הטקסט אינו זמין"), systemImage: "book.closed")
+                                Label(text("Text unavailable", "הטקסט אינו זמין"), icon: .book)
                             } description: { Text(error) } actions: {
                                 Button(text("Retry", "ניסיון נוסף")) { [sourceKey = loadKey] in
                                     guard isCurrent(sourceKey: sourceKey) else { return }

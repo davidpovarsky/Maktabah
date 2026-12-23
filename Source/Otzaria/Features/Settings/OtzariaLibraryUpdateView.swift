@@ -241,9 +241,9 @@ struct OtzariaLibraryUpdateView: View {
                     }
                 }
                 if controller.status == .current {
-                    ThemeSection { Label("otzaria.update.current", systemImage: "checkmark.circle") }
+                    ThemeSection { Label("otzaria.update.current", icon: .done) }
                 } else if controller.status == .installed {
-                    ThemeSection { Label("otzaria.update.completed", systemImage: "checkmark.circle") }
+                    ThemeSection { Label("otzaria.update.completed", icon: .done) }
                 } else if controller.status == .cancelled {
                     ThemeSection { Text("otzaria.update.cancelled") }
                 }

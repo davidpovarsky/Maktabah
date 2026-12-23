@@ -4,14 +4,6 @@ enum LibraryStudyLayoutMode: String, Codable, CaseIterable, Identifiable, Sendab
     case book, integrated, page, parallel
 
     var id: String { rawValue }
-    var symbol: String {
-        switch self {
-        case .book: return "book"
-        case .integrated: return "text.alignright"
-        case .page: return "rectangle.split.3x1"
-        case .parallel: return "rectangle.split.2x1"
-        }
-    }
 }
 
 /// Optional additive state in the original reader/tab snapshots. Canonical
