@@ -114,7 +114,7 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
     }
 
     private var activeContentsBookTitle: String {
-        navigationManager.openTabs.first(where: { $0.id == activeContentsReaderID })?.book.book ?? ""
+        navigationManager.openTabs.first(where: { $0.id == activeContentsReaderID })?.book.shownTitle ?? ""
     }
 
     private var activeSearchQuery: Binding<String> {
