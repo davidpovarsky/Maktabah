@@ -195,6 +195,44 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
         XCTAssertNil(picker(in: window), "hidden while the contents are searched")
     }
 
+    /// The iPhone's contents take the reader's place inside a screen pushed over the searchable library.
+    /// Their own search field was folded to no height there, with its space left empty (app 8).
+    func testSearchFieldShowsAndHidesThePickerWhenContentsReplaceTheReader() async throws {
+        let model = model(chapters: 40)
+        model.navigationStructures = structures
+        model.selectedStructureID = "primary"
+        let swap = ContentsSwap()
+        let contents = iOSTOCView(tocViewModel: model, selectedId: 9_020, bookTitle: "Exodus",
+                                  embedsNavigationStack: false, onSelect: { (_: Int) in })
+        let (window, _) = try show(AnyView(SwappedContents(swap: swap, contents: AnyView(contents))
+            .environment(iOSNavigationManager())), width: 390)
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(600))
+        swap.isPushed = true
+        try await Task.sleep(for: .milliseconds(1200))
+        swap.showsContents = true
+        let list = try await scrolledList(in: window)
+        XCTAssertNotNil(list, "the list did not open at the current chapter")
+        try await assertPickerVisible(window, "contents in the reader's place")
+
+        func bars(_ view: UIView) -> [UISearchBar] {
+            ((view as? UISearchBar).map { [$0] } ?? []) + view.subviews.flatMap(bars)
+        }
+        let prompt = String(localized: "Search Contents")
+        let bar = try XCTUnwrap(bars(window).first { $0.searchTextField.placeholder == prompt }, "no search field")
+        let frame = bar.convert(bar.bounds, to: nil)
+        XCTAssertGreaterThan(frame.height, 30, "the search field is folded")
+        XCTAssertTrue(window.bounds.contains(frame), "the search field is off screen: \(frame)")
+        let control = try XCTUnwrap(picker(in: window))
+        XCTAssertLessThanOrEqual(frame.maxY, control.convert(control.bounds, to: nil).minY + 0.5)
+
+        bar.searchTextField.text = "Chapter 7"
+        bar.delegate?.searchBar?(bar, textDidChange: "Chapter 7")
+        try await Task.sleep(for: .milliseconds(800))
+        XCTAssertNil(picker(in: window), "hidden while the contents are searched")
+        XCTAssertEqual(list?.numberOfSections == 1 ? list?.numberOfItems(inSection: 0) : nil, 1, "only the chapter searched for")
+    }
+
     func testPickerShowsWhenStructuresAreThereFromTheStart() async throws {
         for embeds in [true, false] {
             let model = model()
@@ -216,6 +254,28 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
             model.selectedStructureID = "primary"
             try await assertPickerVisible(window, "arriving later, embedsNavigationStack \(embeds)")
         }
+    }
+}
+
+@MainActor @Observable
+private final class ContentsSwap { var isPushed = false; var showsContents = false }
+
+private struct SwappedContents: View {
+    @Bindable var swap: ContentsSwap
+    let contents: AnyView
+    @State private var libraryQuery = ""
+    var body: some View {
+        NavigationStack {
+            List { Text("Library") }
+                .navigationTitle("Library")
+                .navigationDestination(isPresented: $swap.isPushed) {
+                    GeometryReader { _ in
+                        if swap.showsContents { contents } else { Text("Reader") }
+                    }
+                    .navigationBarTitleDisplayMode(.inline)
+                }
+        }
+        .searchable(text: $libraryQuery, placement: .toolbar)
     }
 }
 

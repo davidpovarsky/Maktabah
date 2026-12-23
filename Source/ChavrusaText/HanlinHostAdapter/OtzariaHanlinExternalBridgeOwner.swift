@@ -373,8 +373,8 @@ struct OtzariaHanlinBridgeSettingsProjection: View {
         }
         if !scene.hasConnectionSetup && !scene.isConfigured {
             return isHebrew
-                ? "החיבור ל־\(MaayanotName.hanlin.hebrew) אינו זמין כרגע באפליקציה זו."
-                : "A \(MaayanotName.hanlin.english) connection is not available in this app right now."
+                ? "החיבור אל \(MaayanotName.hanlin.hebrew) אינו זמין כרגע באפליקציה זו."
+                : "A connection to \(MaayanotName.hanlin.english) is not available in this app right now."
         }
         return nil
     }

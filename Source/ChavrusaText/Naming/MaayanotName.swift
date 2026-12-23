@@ -11,12 +11,18 @@ import Foundation
 /// - Beside Hebrew/English pairs: `StudyWorkspaceText(locale: locale)(.studyProfiles)`
 /// - App Intents and other places that require a literal:
 ///   `LocalizedStringResource("name.addOns", table: "Names")`
+///
+/// To rename the assistant, change the values of `name.hanlin` in that table and
+/// nothing else. No App Intent title, Siri phrase or Info.plist text holds its
+/// name; `AssistantNameGuardTests` fails if a string table repeats it.
+/// The SDK's screens get the name from `MaayanotHanlinNames`.
 enum MaayanotName: String, CaseIterable, Sendable {
     // MARK: App and assistant
 
     /// The app itself, in running text.
     case appName
-    /// The AI assistant.
+    /// The AI assistant. The case keeps the original project's name, as its
+    /// identifiers and saved data do; what people see is only the table's value.
     case hanlin
     /// The assistant's chat about the open source.
     case studyChat
@@ -88,6 +94,9 @@ enum MaayanotName: String, CaseIterable, Sendable {
 
     case addOns
     case addOn
+    /// The separate companion app that runs the add-ons. This is the name on its
+    /// Home Screen icon: change it only when that app itself is renamed.
+    case addOnsApp
 
     var key: String { "name." + rawValue }
 
@@ -99,6 +108,10 @@ enum MaayanotName: String, CaseIterable, Sendable {
     var summary: String? {
         Self.value(for: "summary." + rawValue)?.replacingOccurrences(of: "%@", with: text)
     }
+
+    /// Where the table is read from. Only a test replaces it, to show that a new
+    /// value reaches the screens.
+    @TaskLocal static var strings: Bundle = .main
 
     // MARK: A chosen language
 
@@ -120,11 +133,11 @@ enum MaayanotName: String, CaseIterable, Sendable {
 
     /// The app's language first, then English where a translation is missing.
     private static func value(for key: String) -> String? {
-        value(for: key, in: .main) ?? value(for: key, language: "en")
+        value(for: key, in: strings) ?? value(for: key, language: "en")
     }
 
     private static func value(for key: String, language: String) -> String? {
-        Bundle.main.path(forResource: language, ofType: "lproj")
+        strings.path(forResource: language, ofType: "lproj")
             .flatMap(Bundle.init(path:))
             .flatMap { value(for: key, in: $0) }
     }

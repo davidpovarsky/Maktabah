@@ -52,19 +52,19 @@
         }
       }
     },
-    "%@ run in the Hanlin MiniApps app, which is not installed on this device.": {
+    "%@ run in the %@ app, which is not installed on this device.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ run in the Hanlin MiniApps app, which is not installed on this device."
+            "value": "%1$@ run in the %2$@ app, which is not installed on this device."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ה%@ פועלים דרך האפליקציה Hanlin MiniApps, שאינה מותקנת במכשיר הזה."
+            "value": "ה%1$@ פועלים דרך האפליקציה %2$@, שאינה מותקנת במכשיר הזה."
           }
         }
       }
@@ -684,18 +684,18 @@
         }
       }
     },
-    "Hanlin %@ could not be opened.": {
+    "%@ %@ could not be opened.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanlin %@ could not be opened."
+            "value": "%1$@ %2$@ could not be opened."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן לפתוח את ה%@ של Hanlin."
+            "value": "לא ניתן לפתוח את ה%2$@ של %1$@."
           }
         }
       }
@@ -18027,7 +18027,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מודלים שמורים ומפתחות ספקים מנוהלים בהגדרות %@ של יישום זה. בחירת מודל אינה שולחת הודעה."
+            "value": "מודלים שמורים ומפתחות ספקים מנוהלים בהגדרות המקוריות של %@ ביישום זה. בחירת מודל אינה שולחת הודעה."
           }
         }
       }

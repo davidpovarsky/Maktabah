@@ -35,6 +35,21 @@ final class NotebookExpandedNoteTests: XCTestCase {
         XCTAssertThrowsError(try NotebookAnnotationProjection.source(in: saved))
     }
 
+    /// The app's own repository keeps to the user's folder: the fixture's guard is not the app's.
+    func testTheAppsGuardStillRefusesAnotherFolder() throws {
+        guard let storage = MaktabahUserDataEnvironment.storage, try storage.publishedLocation() != nil else {
+            throw XCTSkip("The app has not set up its notes folder on this device.")
+        }
+        let elsewhere = FileManager.default.temporaryDirectory
+            .appendingPathComponent("not-the-notes-" + UUID().uuidString, isDirectory: true)
+        XCTAssertThrowsError(try AnnotationRepository().setupAnnotationsDatabase(at: elsewhere)) {
+            guard case MaktabahUserDataStorageError.wrongLocation = $0 else { return XCTFail("\($0)") }
+        }
+        let folder = try XCTUnwrap(storage.publishedFolder())
+        XCTAssertNoThrow(try storage.connectionLease(for: folder.appendingPathComponent("Annotations.sqlite"),
+                                                     extensionProcess: false))
+    }
+
     // MARK: Readable text
 
     func testListsAndSearchGetWordsWithoutMarks() {
@@ -255,7 +270,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
     @MainActor
     private final class Fixture {
         static let foreignFormat = "anytype.native-protobuf-archive"
-        let repository = AnnotationRepository()
+        let repository: AnnotationRepository
         let database: SQLiteDatabase
         let connection: AnnotationLocalEditorConnection
         let persistence: AnnotationLocalEditorPersistence
@@ -264,8 +279,14 @@ final class NotebookExpandedNoteTests: XCTestCase {
         var ledger: AnnotationExchangeLedger { .init(database: database, digest: AnnotationExchangePlatformDigest()) }
 
         init(note: String) throws {
-            _ = try repository.setupAnnotationsDatabase(at: FileManager.default.temporaryDirectory
+            // Once the app has set up its own notes folder, its guard rightly refuses any other
+            // ("wrongLocation"), so the test's folder has the same guard over a root of its own.
+            let storage = MaktabahUserDataStorage(root: FileManager.default.temporaryDirectory
                 .appendingPathComponent("expanded-note-" + UUID().uuidString, isDirectory: true))
+            repository = AnnotationRepository(connectionLifetime: {
+                try storage.connectionLease(for: $0, extensionProcess: false)
+            })
+            _ = try repository.setupAnnotationsDatabase(at: storage.defaultFolder)
             connection = try repository.captureLocalEditorConnection()
             database = connection.database
             annotationID = try repository.insertAnnotationRow(Annotation(id: nil, bkId: 28, contentId: 42,

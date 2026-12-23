@@ -35,6 +35,23 @@
         }
       }
     },
+    "name.addOnsApp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanlin MiniApps"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanlin MiniApps"
+          }
+        }
+      }
+    },
     "name.allBooks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -223,13 +240,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hanlin"
+            "value" : "Navon"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hanlin"
+            "value" : "נבון"
           }
         }
       }

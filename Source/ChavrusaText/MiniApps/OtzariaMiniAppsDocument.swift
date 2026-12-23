@@ -93,7 +93,7 @@ enum OtzariaMiniAppsError: LocalizedError {
         case .differentLibrary:
             String(localized: "Open the original library to receive this \(MaayanotName.addOn.text) result.", comment: "MiniApps bridge error")
         case .unavailable:
-            String(localized: "Hanlin \(MaayanotName.addOns.text) could not be opened.", comment: "MiniApps bridge error")
+            String(localized: "\(MaayanotName.hanlin.text) \(MaayanotName.addOns.text) could not be opened.", comment: "MiniApps bridge error")
         case .noResult:
             String(localized: "The \(MaayanotName.addOn.text) did not return any content.", comment: "MiniApps bridge error")
         }

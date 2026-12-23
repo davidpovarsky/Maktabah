@@ -723,3 +723,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** Build commands only; not in the repository.
 - **Commit:** none.
 - **Test:** none.
+
+### The assistant is called נבון / Navon, from one place
+- **What:** The name is the value of `name.hanlin` in `Source/ChavrusaText/Naming/Names.xcstrings`. Sentences
+  insert it through `MaayanotName.hanlin`. The SDK's own screens get it, with the app's name, from
+  `MaayanotHanlinNames.giveToSDK()` at launch (`HanlinHostNames` in the SDK).
+- **Why:** The owner saw the old name in the reader's menu and the panel's header, and asked for one variable so
+  that the name can change again.
+- **To rename:** change the two values of `name.hanlin`. Nothing else holds the name.
+- **Still Hanlin on purpose:** type, file and storage names; the licence notice; Hanlin MiniApps and Hanlin AI
+  where they name those separate apps (`name.addOnsApp` for the first); model provider names in the SDK.
+- **If undone:** the old name returns to the SDK's screens, or a rename misses some sentences.
+- **Test:** `AssistantNameGuardTests`; in the SDK, `HanlinHostNamesTests`.

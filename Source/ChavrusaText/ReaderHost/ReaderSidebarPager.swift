@@ -279,6 +279,12 @@ struct ReaderSidebarContentsSearch: ViewModifier {
     var nativeQuery: MaktabahNativeTOCQueryCopy? = nil
     @Environment(\.readerSidebarContentsQuery) private var sidebarQuery
 
+    /// On the iPhone the contents take the reader's place on the same screen. There the system folded its
+    /// automatic field to no height, also with the list at its top, and kept its space empty above the picker.
+    private var placement: SearchFieldPlacement {
+        UIDevice.current.userInterfaceIdiom == .phone ? .navigationBarDrawer(displayMode: .always) : .automatic
+    }
+
     func body(content: Content) -> some View {
         if let sidebarQuery {
             content
@@ -291,7 +297,7 @@ struct ReaderSidebarContentsSearch: ViewModifier {
                     if sidebarQuery.wrappedValue != value { sidebarQuery.wrappedValue = value }
                 }
         } else {
-            content.searchable(text: $text, prompt: String(localized: "Search Contents"))
+            content.searchable(text: $text, placement: placement, prompt: String(localized: "Search Contents"))
         }
     }
 }
