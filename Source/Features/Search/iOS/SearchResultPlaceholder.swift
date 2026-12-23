@@ -15,6 +15,11 @@ enum SearchPlaceholderTiming {
     static let stillSearching = Duration.seconds(5)
     /// The results fade in over the placeholders, all cards together.
     static let resultsFade = 0.25
+    /// A layer is in place this long before anything over it fades.
+    static let placing = Duration.milliseconds(34)
+    /// How long the magnifier still circles while the results fade in, so that
+    /// its glide ends when they are fully shown.
+    static let lensRest = Duration.milliseconds(50)
     /// One round of the magnifier, and its glide back to rest.
     static let lensRound = 1.2
     static let lensReturn = 0.22
@@ -38,6 +43,12 @@ enum SearchPlaceholderTiming {
         case replace(after: Duration)
         /// One fade over the placeholders, which stay solid underneath.
         case fade(after: Duration, seconds: Double)
+
+        var wait: Duration {
+            switch self {
+            case .replace(let wait), .fade(let wait, _): wait
+            }
+        }
     }
 
     /// `placeholdersShownFor` is nil when no placeholder appeared. A shown
@@ -66,12 +77,17 @@ enum SearchPlaceholderTiming {
     /// flashes another screen in between.
     enum Kept: Equatable {
         case results, noResults, error(String), missingIndex, cancelled, settingsChanged, history
+        /// Results of the words before the last edit, dimmed; every other
+        /// setting is still the one they were found with.
+        case outdatedResults
     }
 
     /// The same order of screens as the search content view.
-    static func screenAtSubmit(isDirty: Bool, hasSubmitted: Bool, wasCancelled: Bool, resultCount: Int,
-                               errorMessage: String?, packageMissing: Bool) -> Kept {
-        if isDirty { return .settingsChanged }
+    static func screenAtSubmit(isDirty: Bool, onlyWordsChanged: Bool, hasSubmitted: Bool, wasCancelled: Bool,
+                               resultCount: Int, errorMessage: String?, packageMissing: Bool) -> Kept {
+        // Results of other books, another engine or other options would not
+        // match what the controls above them now say.
+        if isDirty { return onlyWordsChanged && resultCount > 0 ? .outdatedResults : .settingsChanged }
         if wasCancelled { return .cancelled }
         if resultCount > 0 { return .results }
         guard hasSubmitted else { return .history }
@@ -156,39 +172,55 @@ struct SearchPlaceholderCard: View {
     let title: CGFloat
     let lines: [CGFloat]
 
-    /// Five cards of a new search, as many as fill the first screen.
-    static let firstPage: [Self] = [
-        .init(title: 0.14, lines: [0.96, 0.58]), .init(title: 0.28, lines: [0.72]),
-        .init(title: 0.24, lines: [0.96, 0.90, 0.62]), .init(title: 0.40, lines: [0.97, 0.92, 0.48]),
-        .init(title: 0.38, lines: [0.95, 0.88, 0.55]),
-    ]
+    /// Five cards of a new search, as many as fill the first screen. A found
+    /// line that takes one or two lines across an iPad takes two or three on a
+    /// narrow screen (measured in app 6), so the cards that follow barely move.
+    static func firstPage(isWide: Bool) -> [Self] {
+        isWide ? [
+            .init(title: 0.14, lines: [0.58]), .init(title: 0.28, lines: [0.72]),
+            .init(title: 0.24, lines: [0.96, 0.62]), .init(title: 0.40, lines: [0.48]),
+            .init(title: 0.38, lines: [0.95, 0.55]),
+        ] : [
+            .init(title: 0.14, lines: [0.96, 0.58]), .init(title: 0.28, lines: [0.92, 0.72]),
+            .init(title: 0.24, lines: [0.96, 0.90, 0.62]), .init(title: 0.40, lines: [0.97, 0.48]),
+            .init(title: 0.38, lines: [0.95, 0.88, 0.55]),
+        ]
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SearchPlaceholderBar(width: title, font: .headline)
                 .padding(.top, 14)
-                .padding(.bottom, 4)
+                .padding(.bottom, 2)
             SearchPlaceholderBar(width: 0.18, font: .subheadline)
                 .frame(minHeight: 44)
+                .padding(.top, 2)
                 .padding(.bottom, -6)
             VStack(alignment: .leading, spacing: 3) {
                 ForEach(lines.indices, id: \.self) { SearchPlaceholderBar(width: lines[$0]) }
             }
+            .padding(.top, 6)
         }
         .modifier(SearchPlaceholderShimmer())
         .padding(.horizontal, 16)
-        .padding(.bottom, 13)
+        // A real card is 157 pt high with one line and 180 with two (measured in
+        // app 6): it has about 43 pt more under its text than its rows ask for,
+        // reason not found. If that is ever removed there, remove it here too.
+        .padding(.bottom, 13 + 43)
         .accessibilityHidden(true)
     }
 }
 
 /// The first page of a new search while it loads.
 struct SearchPlaceholderList: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     var body: some View {
+        let cards = SearchPlaceholderCard.firstPage(isWide: horizontalSizeClass == .regular)
         List {
-            ForEach(SearchPlaceholderCard.firstPage.indices, id: \.self) { index in
+            ForEach(cards.indices, id: \.self) { index in
                 Section {
-                    SearchPlaceholderCard.firstPage[index]
+                    cards[index]
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.appCellBackground)
                 }

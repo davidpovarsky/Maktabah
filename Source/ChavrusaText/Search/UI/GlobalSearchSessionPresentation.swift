@@ -7,6 +7,8 @@ extension StudyWorkspaceText {
     }
 }
 
+extension UnifiedSearchSessionController: SearchHeldScreen {}
+
 extension UnifiedSearchSessionController {
     private var text: StudyWorkspaceText { .appLanguage }
     /// Both Sefaria sources honour every option (see SefariaEmbeddedSearchAdapter).
@@ -67,6 +69,37 @@ extension UnifiedSearchSessionController {
 
     var resultsAreDirty: Bool {
         hasSubmitted && (configurationInvalidated || submittedConfiguration != requestConfiguration)
+    }
+
+    /// The books, engine and options are still those of the shown results, so
+    /// these stay (dimmed) while the words are edited.
+    var onlyWordsChanged: Bool {
+        guard let submittedConfiguration else { return false }
+        return submittedConfiguration.dropFirst() == requestConfiguration.dropFirst()
+    }
+
+    /// The screen of the session as it is now, without a running search.
+    var currentScreen: SearchPlaceholderTiming.Kept {
+        // A cleared field is a new start, not outdated results.
+        if resultsAreDirty, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return .history }
+        return SearchPlaceholderTiming.screenAtSubmit(
+            isDirty: resultsAreDirty, onlyWordsChanged: onlyWordsChanged, hasSubmitted: hasSubmitted,
+            wasCancelled: wasCancelled, resultCount: results.count, errorMessage: errorMessage,
+            packageMissing: packageMissing)
+    }
+
+    /// Stopped, or changed after it was submitted: there is no answer to wait for.
+    var searchIsInterrupted: Bool { wasCancelled || resultsAreDirty }
+
+    func searchLayers(_ phase: GlobalSearchMotion.Phase) -> SearchLayers {
+        SearchLayers(phase: phase, isSearching: isSearching, isInterrupted: searchIsInterrupted,
+                     held: heldScreen, current: currentScreen)
+    }
+
+    /// The words the shown results were found with.
+    var resultsQuery: String {
+        if heldResults != nil { return heldResultsQuery ?? query }
+        return resultsAreDirty ? submittedConfiguration?.first ?? query : query
     }
 
     var filteredResults: [SearchResultItem] {

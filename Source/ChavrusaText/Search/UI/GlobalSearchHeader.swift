@@ -2,6 +2,7 @@ import SwiftUI
 
 struct GlobalSearchHeader: View {
     @Bindable var session: UnifiedSearchSessionController
+    let motion: GlobalSearchMotion
     @Environment(\.globalSearchBookChooser) private var showBookSidebar
     let onSubmit: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -11,8 +12,10 @@ struct GlobalSearchHeader: View {
         VStack(spacing: 10) {
             // System search field + existing popover options button right beside it.
             HStack(spacing: 12) {
-                // The magnifier circles while the search runs (SearchPlaceholderTiming).
-                NativeGlobalSearchField(text: $session.query, isSearching: session.isSearching, onSubmit: onSubmit)
+                // The magnifier circles from the search's start until its answer
+                // is seen, which is later than the engine's end (SearchLayers).
+                NativeGlobalSearchField(text: $session.query, isSearching: session.searchLayers(motion.phase).lensMoves,
+                                        onSubmit: onSubmit)
                     .frame(maxWidth: .infinity)
                 Button {
                     session.showsAdvancedOptions = true

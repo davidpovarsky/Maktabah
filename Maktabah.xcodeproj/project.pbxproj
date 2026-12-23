@@ -1254,6 +1254,7 @@
 		F3E900032FC0000100000001 /* AnnotationJsonSerializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E900012FC0000100000001 /* AnnotationJsonSerializer.swift */; };
 		F3E900042FC0000100000001 /* AnnotationJsonSerializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E900012FC0000100000001 /* AnnotationJsonSerializer.swift */; };
 		F3EB89702FAF94EF00ED75F0 /* SearchResultsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3EB89682FAF72AE00ED75F0 /* SearchResultsListView.swift */; };
+		5CA2D0000000000000000013 /* GlobalSearchMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D0000000000000000003 /* GlobalSearchMotion.swift */; };
 		5CA2D0000000000000000012 /* SearchResultPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D0000000000000000002 /* SearchResultPlaceholder.swift */; };
 		5CA2D0000000000000000011 /* SearchResultCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D0000000000000000001 /* SearchResultCard.swift */; };
 		F3F2D5902FE6B2DE006943DC /* AnnotationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F2D58F2FE6B2DE006943DC /* AnnotationViewModel.swift */; };
@@ -6376,6 +6377,7 @@
 		F3DE7C7E30680A5E00E0FBBF /* BulkDownloadProgressTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkDownloadProgressTracker.swift; sourceTree = "<group>"; };
 		F3E900012FC0000100000001 /* AnnotationJsonSerializer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnnotationJsonSerializer.swift; sourceTree = "<group>"; };
 		F3EB89682FAF72AE00ED75F0 /* SearchResultsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultsListView.swift; sourceTree = "<group>"; };
+		5CA2D0000000000000000003 /* GlobalSearchMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GlobalSearchMotion.swift; path = Source/ChavrusaText/Search/UI/GlobalSearchMotion.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D0000000000000000002 /* SearchResultPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultPlaceholder.swift; sourceTree = "<group>"; };
 		5CA2D0000000000000000001 /* SearchResultCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultCard.swift; sourceTree = "<group>"; };
 		F3F2D58F2FE6B2DE006943DC /* AnnotationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationViewModel.swift; sourceTree = "<group>"; };
@@ -10231,6 +10233,7 @@
 				257668E3097AB6FA4A36791A /* GlobalSearchHistoryContent.swift */,
 				B6D692C750D16893E97E579C /* GlobalSearchPresentationCoordinator.swift */,
 				F704BA2EA205485EE8F24436 /* GlobalSearchResultsHeader.swift */,
+				5CA2D0000000000000000003 /* GlobalSearchMotion.swift */,
 				1F4FE062C3A730319E3E417E /* GlobalSearchSessionPresentation.swift */,
 				5389C28E1836740638EE4ADF /* GlobalSearchToolbar.swift */,
 				5CA2D1220000000000000A03 /* SearchFieldLens.swift */,
@@ -12594,6 +12597,7 @@
 				F30576FE2FA46222005732C6 /* BookUpdateModels.swift in Sources */,
 				F3EB89702FAF94EF00ED75F0 /* SearchResultsListView.swift in Sources */,
 				5CA2D0000000000000000012 /* SearchResultPlaceholder.swift in Sources */,
+				5CA2D0000000000000000013 /* GlobalSearchMotion.swift in Sources */,
 				5CA2D0000000000000000011 /* SearchResultCard.swift in Sources */,
 				F3F2D5912FE6B2DE006943DC /* AnnotationViewModel.swift in Sources */,
 				F3F2D5952FE6B2DE006943DC /* AnnotationTreeFilter.swift in Sources */,

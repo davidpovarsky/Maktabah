@@ -58,9 +58,9 @@ final class SearchLoadingTimingTests: XCTestCase {
     /// Whatever was on screen at submit stays for the first 300 ms: results,
     /// "no results", an error, the history; never another screen in between.
     func testTheScreenAtSubmitIsKeptWhateverItWas() {
-        func kept(dirty: Bool = false, submitted: Bool = true, cancelled: Bool = false, count: Int = 0,
+        func kept(dirty: Bool = false, words: Bool = false, submitted: Bool = true, cancelled: Bool = false, count: Int = 0,
                   error: String? = nil, missing: Bool = false) -> Timing.Kept {
-            Timing.screenAtSubmit(isDirty: dirty, hasSubmitted: submitted, wasCancelled: cancelled,
+            Timing.screenAtSubmit(isDirty: dirty, onlyWordsChanged: words, hasSubmitted: submitted, wasCancelled: cancelled,
                                   resultCount: count, errorMessage: error, packageMissing: missing)
         }
         XCTAssertEqual(kept(count: 12), .results)
@@ -70,6 +70,10 @@ final class SearchLoadingTimingTests: XCTestCase {
         XCTAssertEqual(kept(submitted: false), .history)
         XCTAssertEqual(kept(cancelled: true), .cancelled)
         XCTAssertEqual(kept(dirty: true, count: 3), .settingsChanged)
+        // Edited words keep the old results, dimmed; there is nothing to keep
+        // without results, and results of other settings are not kept.
+        XCTAssertEqual(kept(dirty: true, words: true, count: 3), .outdatedResults)
+        XCTAssertEqual(kept(dirty: true, words: true), .settingsChanged)
         // An empty or failed search is not turned into the history.
         XCTAssertNotEqual(kept(), .history)
         XCTAssertNotEqual(kept(error: "x"), .history)
@@ -81,4 +85,122 @@ final class SearchLoadingTimingTests: XCTestCase {
                        .replace(after: .milliseconds(300)))
         XCTAssertEqual(Timing.reveal(placeholdersShownFor: nil, reduceMotion: true), .replace(after: .zero))
     }
+
+    // MARK: The order of screens
+
+    /// Runs one search as the search view does, and collects every arrangement
+    /// of its layers. `answerAfter` counts from the submission.
+    @MainActor
+    private func screens(from old: Timing.Kept, answerAfter: Duration, answer: Timing.Kept = .results,
+                         reduceMotion: Bool = false) async -> [SearchLayers] {
+        let motion = GlobalSearchMotion(), held = HeldScreen(old)
+        var isSearching = true
+        var seen: [SearchLayers] = []
+        func look() {
+            // As the session: an answer releases the old screen, unless it is leaving.
+            let layers = SearchLayers(phase: motion.phase, isSearching: isSearching, isInterrupted: false,
+                                      held: held.screen, current: isSearching ? .noResults : answer)
+            if seen.last != layers { seen.append(layers) }
+        }
+        look()
+        let search = Task { await motion.follow(isSearching: true, isInterrupted: false, reduceMotion: reduceMotion, held: held) }
+        let clock = ContinuousClock(), start = clock.now
+        while clock.now - start < answerAfter { look(); try? await Task.sleep(for: .milliseconds(2)) }
+        search.cancel()
+        isSearching = false
+        held.answered()
+        look()
+        let reveal = Task { await motion.follow(isSearching: false, isInterrupted: false, reduceMotion: reduceMotion, held: held) }
+        let end = clock.now
+        while clock.now - end < .seconds(1.2) { look(); try? await Task.sleep(for: .milliseconds(2)) }
+        await reveal.value
+        look()
+        return seen
+    }
+
+    @MainActor
+    func testNoOtherScreenAndNoEmptyMomentBetweenTwoSearches() async {
+        // 350 and 450 ms: the answer comes while the old screen still fades.
+        for old in [Timing.Kept.outdatedResults, .results, .settingsChanged, .noResults, .history] {
+            for delay in [120, 350, 450, 900] {
+                for reduceMotion in [false, true] {
+                    let seen = await screens(from: old, answerAfter: .milliseconds(delay), reduceMotion: reduceMotion)
+                    let name = "\(old), \(delay) ms, Reduce Motion \(reduceMotion)"
+                    XCTAssertTrue(seen.allSatisfy { $0.placeholders || ($0.front != nil && $0.frontIsVisible) }, "Empty: " + name)
+                    let fronts = seen.compactMap(\.front)
+                    XCTAssertTrue(fronts.allSatisfy { $0 == old || $0 == .results }, "Another screen: " + name)
+                    XCTAssertEqual(seen.first?.front, old, name)
+                    XCTAssertEqual(seen.last, SearchLayers(phase: .rest, isSearching: false, isInterrupted: false,
+                                                           held: nil, current: .results), name)
+                    XCTAssertEqual(seen.contains(where: \.placeholders), delay >= 300, name)
+                }
+            }
+        }
+    }
+
+    @MainActor
+    func testThePlaceholdersStayUntilTheAnswerCoversThemAndTheMagnifierMovesUntilThen() async throws {
+        let seen = await screens(from: .outdatedResults, answerAfter: .milliseconds(900))
+        let first = try XCTUnwrap(seen.firstIndex(where: \.placeholders)), last = try XCTUnwrap(seen.lastIndex(where: \.placeholders))
+        // One unbroken stretch: a second copy would draw an empty first frame.
+        XCTAssertTrue(seen[first...last].allSatisfy(\.placeholders))
+        // In place under the solid old screen before it fades, and the answer
+        // in place over them before it is seen.
+        XCTAssertEqual(seen[first].front, .outdatedResults)
+        XCTAssertTrue(seen[first].frontIsVisible)
+        XCTAssertEqual(seen[last].front, .results)
+        XCTAssertTrue(seen[last].frontIsVisible)
+        let answer = try XCTUnwrap(seen.firstIndex { $0.front == .results })
+        XCTAssertFalse(seen[answer].frontIsVisible)
+        // The magnifier outlives the engine's end, until the answer is seen.
+        XCTAssertTrue(seen[...answer].allSatisfy(\.lensMoves))
+        XCTAssertFalse(try XCTUnwrap(seen.last).lensMoves)
+    }
+
+    @MainActor
+    func testStopAndAnEditShowTheirScreenAtOnceInEveryPhase() {
+        for phase in [GlobalSearchMotion.Phase.rest, .placing, .leaving, .waiting, .arriving, .covering, .settling] {
+            for screen in [Timing.Kept.cancelled, .outdatedResults, .settingsChanged] {
+                let layers = SearchLayers(phase: phase, isSearching: false, isInterrupted: true, held: .results, current: screen)
+                XCTAssertEqual(layers.front, screen)
+                XCTAssertTrue(layers.frontIsVisible)
+                XCTAssertFalse(layers.placeholders)
+                XCTAssertFalse(layers.lensMoves)
+            }
+        }
+    }
+
+    @MainActor
+    func testTheHeaderSaysStillSearchingAfter5SecondsUntilTheAnswer() async {
+        let motion = GlobalSearchMotion(), held = HeldScreen(.history)
+        await motion.follow(isSearching: true, isInterrupted: false, reduceMotion: false, held: held)
+        XCTAssertTrue(motion.stillSearching)
+        XCTAssertEqual(motion.phase, .waiting)
+        await motion.follow(isSearching: false, isInterrupted: true, reduceMotion: false, held: held)
+        XCTAssertFalse(motion.stillSearching)
+        XCTAssertEqual(motion.phase, .rest)
+    }
+
+    /// The run of an older search is cancelled and may no longer move anything.
+    @MainActor
+    func testACancelledRunMovesNothing() async {
+        let motion = GlobalSearchMotion(), held = HeldScreen(.results)
+        let old = Task { await motion.follow(isSearching: true, isInterrupted: false, reduceMotion: false, held: held) }
+        try? await Task.sleep(for: .milliseconds(100))
+        old.cancel()
+        await old.value
+        XCTAssertEqual(motion.phase, .rest)
+        XCTAssertEqual(held.screen, .results)
+    }
+}
+
+/// The part of the session that keeps the old screen.
+@MainActor
+private final class HeldScreen: SearchHeldScreen {
+    private(set) var screen: SearchPlaceholderTiming.Kept?
+    private var isLeaving = false
+    init(_ screen: SearchPlaceholderTiming.Kept) { self.screen = screen }
+    func answered() { if !isLeaving { screen = nil } }
+    func keepUntilReleased() { isLeaving = true }
+    func releaseHeldResults() { isLeaving = false; screen = nil }
 }
