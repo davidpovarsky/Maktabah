@@ -747,12 +747,12 @@ private struct NoteSourceQuotation: View {
                 .fixedSize(horizontal: false, vertical: true)
             if !quote.isEmpty { words }
         }
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .overlay(alignment: .leading) {
             // In the margin on the side the words start; an offset would not turn with the direction.
-            Capsule().fill(ruleColor).frame(width: 3).padding(.vertical, 2)
+            Capsule().fill(ruleColor).frame(width: 3).padding(.vertical, 1)
                 .alignmentGuide(.leading) { $0[.leading] + 11 }
         }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(.rect)
         .onTapGesture(perform: toggle)
         .accessibilityElement(children: .ignore)
