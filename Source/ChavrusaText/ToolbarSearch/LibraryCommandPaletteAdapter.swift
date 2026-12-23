@@ -412,7 +412,7 @@ struct LibraryPassageMatch: Sendable {
         let resolver = resolverLookup, name = nameLookup
         guard backend == .sefariaEmbedded else {
             return await firstPlaces([{ await resolver(text, backend) }, { await name(text, backend) }],
-                                     labels: ["resolver", "name service"], limit: lookupLimit)
+                                     labels: ["resolver", "name service"], authority: 1, limit: lookupLimit)
         }
         let local = Task { await resolver(text, backend) }
         defer { local.cancel() }
@@ -425,16 +425,19 @@ struct LibraryPassageMatch: Sendable {
                 return ([], true)
             }
             if !online.locators.isEmpty { Logger.app.notice("Passage lookup: name service found \(online.locators.count) places after the device library found none") }
-            return online.locators.isEmpty ? ([], early.failed || online.failed) : online
+            // Sefaria's plain "no such place" stands, also when the device could not check it.
+            return online.locators.isEmpty ? ([], online.failed) : online
         }
         return await firstPlaces([{ await local.value }, { await name(text, backend) }],
-                                 labels: ["device library", "name service"], limit: lookupLimit - localGrace)
+                                 labels: ["device library", "name service"], authority: 1, limit: lookupLimit - localGrace)
     }
 
     /// Runs the lookups side by side. The first one that finds places answers at once; if none does, the answer
     /// comes when all have ended or the limit has passed, and "failed" says whether any could not check.
+    /// `authority` is the lookup whose "no such place" ends it: the resolver beside the name service is often
+    /// unavailable or slow, and that turned a chapter that does not exist into "could not check".
     static func firstPlaces(_ lookups: [@Sendable () async -> (locators: [TextLocator], failed: Bool)],
-                            labels: [String] = [],
+                            labels: [String] = [], authority: Int? = nil,
                             limit: Duration) async -> (locators: [TextLocator], failed: Bool) {
         let started = ContinuousClock.now
         let tasks = lookups.enumerated().map { index, lookup in
@@ -455,10 +458,11 @@ struct LibraryPassageMatch: Sendable {
         let result = await withTaskCancellationHandler {
             await withCheckedContinuation { (continuation: CheckedContinuation<(locators: [TextLocator], failed: Bool)?, Never>) in
                 gate.arm(continuation)
-                for task in tasks {
+                for (index, task) in tasks.enumerated() {
                     Task {
                         let value = await task.value
                         if !value.locators.isEmpty { gate.finish(value) }
+                        else if index == authority, !value.failed { gate.finish(([], false)) }
                         else if let all = tally.add(failed: value.failed) { gate.finish(([], all)) }
                     }
                 }
@@ -561,8 +565,21 @@ struct LibraryPassageMatch: Sendable {
         let opening = section.segments.first?.primaryText
             .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
             .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")
-        let name = LibraryPresentationPolicy.reference(displayRef: section.displayRef, heRef: section.heRef)
-        return (name.isEmpty ? nil : name, opening?.isEmpty == false ? opening : nil)
+        return (Self.placeName(of: locator, in: section), opening?.isEmpty == false ? opening : nil)
+    }
+
+    /// A verse or paragraph by its own reference ("בראשית א׳:ה׳"): the section around it is named after the
+    /// chapter, so its name alone hid the verse that was typed and that the row opens.
+    static func placeName(of locator: TextLocator, in section: LibraryTextSection) -> String? {
+        var displayRef = section.displayRef, heRef = section.heRef
+        if section.locator != locator, case .canonicalRef(let ref) = locator.position {
+            // A range has no segment of its own: the typed text stays its title.
+            guard let segment = section.segments.first(where: { $0.locator == locator }) else { return nil }
+            displayRef = ref
+            heRef = segment.heRef
+        }
+        let name = LibraryPresentationPolicy.reference(displayRef: displayRef, heRef: heRef)
+        return name.isEmpty ? nil : name
     }
 
     /// The finished row, with what is known at once. A whole chapter or page is

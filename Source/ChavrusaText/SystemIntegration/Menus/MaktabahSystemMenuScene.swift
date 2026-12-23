@@ -34,6 +34,11 @@ final class MaktabahSystemMenuRegistrationView: UIView {
 
     override var canBecomeFirstResponder: Bool { true }
 
+    /// An empty input view: iOS gives an opened menu a typing helper over the first responder, and with this
+    /// plain view holding it the software keyboard came up over the reader when its menu was opened.
+    private let noKeyboard = UIView()
+    override var inputView: UIView? { noKeyboard }
+
     func update(manager: iOSNavigationManager, session: MaktabahNativeSceneSession?) {
         menuContext.update(view: self, manager: manager, session: session)
         scheduleDefaultFocus()

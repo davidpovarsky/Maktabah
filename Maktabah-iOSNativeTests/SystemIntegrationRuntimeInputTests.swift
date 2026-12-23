@@ -1121,3 +1121,59 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         attachment.name = "original-owner-system-surface-input"; attachment.lifetime = .keepAlways; add(attachment)
     }
 }
+
+/// What a relaunch brings back on the iPhone, and what holds the keyboard after it.
+@MainActor
+final class RelaunchedReaderStateTests: XCTestCase {
+    /// Left on the notes tab, the app came back to a library without its book and without a tab bar: the
+    /// book was tied to the tab of that moment, and then the library was selected.
+    func testARestoredBookBelongsToTheLibraryWhicheverTabTheAppOpenedOn() {
+        for (opened, saved) in [(AppMode.annotations, AppMode.viewer), (.annotations, .annotations), (.viewer, .viewer)] {
+            let manager = iOSNavigationManager()
+            manager.currentMode = opened
+            let tab = iOSReaderTabSession(bookId: 9_100, bookTitle: "Exodus")
+            manager.restoreSessionFromData(.init(activeTabId: tab.id, selectedTabModeRaw: saved.rawValue, tabs: [tab]))
+            XCTAssertEqual(manager.selectedBook?.id, 9_100)
+            XCTAssertEqual(manager.selectedBookPresentationMode, .viewer, "opened on \(opened), saved \(saved)")
+            XCTAssertEqual(manager.currentMode, saved)
+        }
+    }
+
+    /// iOS gives an opened menu a typing helper over the first responder. After a launch that is the app's
+    /// invisible menu view, and the software keyboard came up over the reader.
+    func testOpeningAMenuBringsNoKeyboardWhileTheMenuViewIsFirstResponder() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let controller = UIViewController()
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        let holder = MaktabahSystemMenuRegistrationView()
+        let button = UIButton(type: .system)
+        button.frame = CGRect(x: 100, y: 200, width: 100, height: 44)
+        button.menu = UIMenu(children: ["One", "Two"].map { UIAction(title: $0) { _ in } })
+        button.showsMenuAsPrimaryAction = true
+        controller.view.addSubview(holder)
+        controller.view.addSubview(button)
+        XCTAssertTrue(holder.becomeFirstResponder())
+        let keyboard = KeyboardHeight()
+        button.performPrimaryAction()
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertLessThan(keyboard.highest, 100, "the software keyboard came up with the menu")
+        button.contextMenuInteraction?.dismissMenu()
+        holder.resignFirstResponder()
+    }
+}
+
+@MainActor
+private final class KeyboardHeight: NSObject {
+    private(set) var highest: CGFloat = 0
+    override init() {
+        super.init()
+        NotificationCenter.default.addObserver(self, selector: #selector(willShow(_:)),
+                                               name: UIResponder.keyboardWillShowNotification, object: nil)
+    }
+    @objc private func willShow(_ note: Notification) {
+        highest = max(highest, (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect)?.height ?? 0)
+    }
+}

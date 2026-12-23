@@ -70,10 +70,12 @@ final class SearchLoadingTimingTests: XCTestCase {
         XCTAssertEqual(kept(submitted: false), .history)
         XCTAssertEqual(kept(cancelled: true), .cancelled)
         XCTAssertEqual(kept(dirty: true, count: 3), .settingsChanged)
-        // Edited words keep the old results, dimmed; there is nothing to keep
-        // without results, and results of other settings are not kept.
+        // Edited words keep the old results, dimmed; without results the start
+        // screen shows, and the notice is only for changed books or settings.
         XCTAssertEqual(kept(dirty: true, words: true, count: 3), .outdatedResults)
-        XCTAssertEqual(kept(dirty: true, words: true), .settingsChanged)
+        XCTAssertEqual(kept(dirty: true, words: true), .history)
+        XCTAssertEqual(kept(dirty: true, words: true, error: "x"), .history)
+        XCTAssertEqual(kept(dirty: true), .settingsChanged)
         // An empty or failed search is not turned into the history.
         XCTAssertNotEqual(kept(), .history)
         XCTAssertNotEqual(kept(error: "x"), .history)

@@ -1252,7 +1252,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
         }
     }
 
-    private func restoreSessionFromData(_ session: iOSReaderSession) {
+    func restoreSessionFromData(_ session: iOSReaderSession) {
         var restoredTabs: [ReaderTab] = []
         let ldm = LibraryCatalogStore.shared
 
@@ -1337,6 +1337,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
         self.activeTabId = targetActiveId
         if let targetActiveId, let active = restoredTabs.first(where: { $0.id == targetActiveId }) {
             self.selectedBook = active.book
+            // The restored book belongs to the library tab, whichever tab is on screen now. After a launch on
+            // the notes tab it was tied to that tab while the library was selected: no book, and no tab bar.
+            selectedBookPresentationMode = .viewer
             self.selectedContentId = active.initialContentId ?? active.viewModel.currentContentId
         }
         self.currentMode = temporaryLibrarySession ? .viewer : session.selectedTabMode

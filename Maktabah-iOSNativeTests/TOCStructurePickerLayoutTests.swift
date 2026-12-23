@@ -197,10 +197,8 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
 
     /// The iPhone's contents take the reader's place inside a screen pushed over the searchable library.
     /// Their own search field was folded to no height there, with its space left empty (app 8).
+    /// On the iPad a narrow window uses this field too; a wide one searches from the sidebar's.
     func testSearchFieldShowsAndHidesThePickerWhenContentsReplaceTheReader() async throws {
-        guard UIDevice.current.userInterfaceIdiom == .phone else {
-            throw XCTSkip("On the iPad the contents stand in the sidebar, with its shared field.")
-        }
         let model = model(chapters: 40)
         model.navigationStructures = structures
         model.selectedStructureID = "primary"
@@ -231,9 +229,19 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
 
         bar.searchTextField.text = "Chapter 7"
         bar.delegate?.searchBar?(bar, textDidChange: "Chapter 7")
-        try await Task.sleep(for: .milliseconds(800))
+        // The list on screen now, not the one from before the typing: SwiftUI may replace it.
+        func rowCounts(_ view: UIView) -> [Int] {
+            let own = (view as? UICollectionView).map { list in
+                [(0..<list.numberOfSections).reduce(0) { $0 + list.numberOfItems(inSection: $1) }]
+            } ?? []
+            return own + view.subviews.flatMap(rowCounts)
+        }
+        for _ in 0..<30 where !rowCounts(window).contains(1) || picker(in: window) != nil {
+            try await Task.sleep(for: .milliseconds(100))
+        }
         XCTAssertNil(picker(in: window), "hidden while the contents are searched")
-        XCTAssertEqual(list?.numberOfSections == 1 ? list?.numberOfItems(inSection: 0) : nil, 1, "only the chapter searched for")
+        let counts = rowCounts(window)
+        XCTAssertTrue(counts.contains(1) && !counts.contains(40), "only the chapter searched for: \(counts)")
     }
 
     func testPickerShowsWhenStructuresAreThereFromTheStart() async throws {

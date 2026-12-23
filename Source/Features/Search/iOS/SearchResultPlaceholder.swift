@@ -87,7 +87,9 @@ enum SearchPlaceholderTiming {
                                resultCount: Int, errorMessage: String?, packageMissing: Bool) -> Kept {
         // Results of other books, another engine or other options would not
         // match what the controls above them now say.
-        if isDirty { return onlyWordsChanged && resultCount > 0 ? .outdatedResults : .settingsChanged }
+        // With no results to keep, edited words are just a new search being typed: the calm start screen,
+        // not the notice, which told of changed settings that nobody had changed.
+        if isDirty { return onlyWordsChanged ? (resultCount > 0 ? .outdatedResults : .history) : .settingsChanged }
         if wasCancelled { return .cancelled }
         if resultCount > 0 { return .results }
         guard hasSubmitted else { return .history }

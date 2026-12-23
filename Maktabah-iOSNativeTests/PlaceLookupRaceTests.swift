@@ -37,6 +37,46 @@ final class PlaceLookupRaceTests: XCTestCase {
         XCTAssertTrue(silent.failed, "no answer within the limit is could not check")
     }
 
+    /// "שמות תתק": Sefaria says at once that there is no such chapter, while the resolver beside it fails or
+    /// never answers. That is "not found"; "could not check" is kept for a name service that could not be asked.
+    @MainActor
+    func testNoSuchPlaceIsNotFoundEvenWhenTheResolverCannotAnswer() async {
+        for backend in [BackendID.sefaria, .sefariaEmbedded] {
+            for silent in [false, true] {
+                let resolver: @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool) = { _, _ in
+                    if silent { try? await Task.sleep(for: .seconds(6)) }
+                    return ([], true)
+                }
+                let started = ContinuousClock.now
+                await withLookups(resolver: resolver, name: { _, _ in ([], false) }) {
+                    let absent = await LibraryPassageMatch.places(for: "שמות תתק", backend: backend)
+                    XCTAssertTrue(absent.locators.isEmpty)
+                    XCTAssertFalse(absent.failed, "\(backend), silent \(silent)")
+                }
+                XCTAssertLessThan(ContinuousClock.now - started, .seconds(3), "no wait for the resolver")
+                await withLookups(resolver: resolver, name: { _, _ in ([], true) }) {
+                    let unchecked = await LibraryPassageMatch.places(for: "שמות תתק", backend: backend)
+                    XCTAssertTrue(unchecked.failed, "no network: \(backend), silent \(silent)")
+                }
+            }
+        }
+    }
+
+    /// "בראשית א ה" was titled "בראשית א׳": the chapter around the verse, not the verse.
+    @MainActor
+    func testAVerseIsNamedByItsOwnReference() {
+        func place(_ ref: String) -> TextLocator { .init(backend: .sefaria, workKey: "Genesis", position: .canonicalRef(ref)) }
+        let section = LibraryTextSection(
+            locator: place("Genesis 1"), displayRef: "Genesis 1", heRef: "בראשית א׳",
+            segments: [.init(locator: place("Genesis 1:4"), heRef: "בראשית א׳:ד׳", primaryText: "", translation: nil),
+                       .init(locator: place("Genesis 1:5"), heRef: "בראשית א׳:ה׳", primaryText: "", translation: nil)],
+            previous: nil, next: nil, versions: [], links: [], origin: .remote)
+        let hebrew = LibraryPresentationPolicy.prefersHebrew()
+        XCTAssertEqual(LibraryPassageMatch.placeName(of: place("Genesis 1:5"), in: section), hebrew ? "בראשית א׳:ה׳" : "Genesis 1:5")
+        XCTAssertEqual(LibraryPassageMatch.placeName(of: place("Genesis 1"), in: section), hebrew ? "בראשית א׳" : "Genesis 1")
+        XCTAssertNil(LibraryPassageMatch.placeName(of: place("Genesis 1:4-5"), in: section), "a range keeps the typed text")
+    }
+
     // MARK: The library on the device answers first
 
     private func withLookups(resolver: @escaping @Sendable (String, BackendID) async -> (locators: [TextLocator], failed: Bool),
