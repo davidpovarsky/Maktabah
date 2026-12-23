@@ -125,3 +125,24 @@ struct SelectionTests {
         #expect(fallback == "new-folder")
     }
 }
+
+/// A row that only tells something ("still looking") is listed, never chosen.
+@Suite("Status rows")
+struct StatusRowTests {
+    private let rows: [CommandPaletteRow] = [
+        .command(.init(id: "a", command: Command("Looking", id: "looking", role: .status))),
+        .command(.init(id: "b", command: Command("Book", id: "book"))),
+    ]
+
+    @Test func selectionStartsAfterAStatusRowAndSkipsIt() {
+        var selection = CommandPaletteSelection(rows: rows)
+        #expect(selection.selectedRowID == "b")
+        selection.moveUp()
+        #expect(selection.selectedRowID == "b")
+        #expect(!selection.select(commandID: "looking"))
+    }
+
+    @Test func rowBecomesSelectableWhenItsRoleChanges() {
+        #expect(Command("Place", id: "p", role: .status) != Command("Place", id: "p"))
+    }
+}

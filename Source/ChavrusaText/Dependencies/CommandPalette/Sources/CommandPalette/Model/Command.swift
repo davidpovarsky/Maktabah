@@ -1,5 +1,15 @@
 import Foundation
 
+/// What choosing a row does.
+public enum CommandRole: Hashable, Sendable {
+    /// Closes the palette and runs the action.
+    case run
+    /// Runs the action and leaves the palette open, such as "try again".
+    case runInPlace
+    /// Tells something, such as "still looking": it is never selected and does nothing.
+    case status
+}
+
 /// One entry of the command palette: a title, how to find it and what it does.
 ///
 /// ```swift
@@ -28,6 +38,8 @@ public struct Command: Identifiable, Sendable {
     public var keywords: [String]
     /// The command's own keyboard shortcut, shown as a hint at the trailing edge of its row.
     public var shortcut: CommandShortcut?
+    /// What choosing the row does; a normal command closes the palette and runs.
+    public var role: CommandRole
     /// What the command does. The palette closes first, then runs it on the main actor.
     public var action: @MainActor @Sendable () -> Void
 
@@ -40,6 +52,7 @@ public struct Command: Identifiable, Sendable {
     ///   - symbol: An SF Symbol name.
     ///   - keywords: Other words that find the command.
     ///   - shortcut: The command's keyboard shortcut, shown as a hint.
+    ///   - role: Whether the row runs, acts in place, or only tells something.
     ///   - action: What the command does.
     public init(
         _ title: String,
@@ -49,6 +62,7 @@ public struct Command: Identifiable, Sendable {
         symbol: String? = nil,
         keywords: [String] = [],
         shortcut: CommandShortcut? = nil,
+        role: CommandRole = .run,
         action: @escaping @MainActor @Sendable () -> Void = {}
     ) {
         self.id = id ?? [section, title].compactMap { $0 }.joined(separator: "/")
@@ -58,6 +72,7 @@ public struct Command: Identifiable, Sendable {
         self.symbol = symbol
         self.keywords = keywords
         self.shortcut = shortcut
+        self.role = role
         self.action = action
     }
 }
@@ -71,6 +86,7 @@ extension Command: Hashable {
             && lhs.symbol == rhs.symbol
             && lhs.keywords == rhs.keywords
             && lhs.shortcut == rhs.shortcut
+            && lhs.role == rhs.role
     }
 
     public func hash(into hasher: inout Hasher) {
