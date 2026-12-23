@@ -314,11 +314,24 @@ final class NotebookAnnotationEditorPresentation {
         // existing source markers remain original Notebook behavior.
         // The sheet's editor has the original bar above the keyboard, limited to
         // editing. Links are left out: this host does not open them.
+        if returnToNote != nil { Self.useThemeAccent() }
         session = NotebookEditorSession(storage: storage, configuration: returnToNote == nil
             ? .init(showsWritingBar: false)
             : .init(supportedCommands: Set(FormatCommand.allCases).subtracting([.link]),
-                    limitsWritingBarToEditing: true))
+                    limitsWritingBarToEditing: true,
+                    // The strip above already shows the place.
+                    showsTitle: false))
         session.mayWriteAssets = { _ in false }
+    }
+
+    /// Notebook draws its caret, check marks and pressed buttons itself, so the
+    /// SwiftUI tint does not reach them. The app's AccentColor asset is empty, and
+    /// Notebook would fall back to its own blue.
+    private static func useThemeAccent() {
+        let colors = MaayanotHanlinAppearance.colors(
+            systemTheme: UserDefaults.standard.bool(forKey: "useDefaultTheme"), accent: nil)
+        NotebookEditorAppearance.use(accent: colors.accent.map { UIColor($0) } ?? .systemBlue,
+                                     onAccent: colors.accentForeground.map { UIColor($0) })
     }
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
@@ -530,7 +543,11 @@ struct NotebookAnnotationEditorView: View {
                     }
                 }
             }
-            .background(model.belongsToNoteSheet ? Color.appBackground : .clear, ignoresSafeAreaEdges: .all)
+            .background {
+                // Every region, the keyboard's too: otherwise black or white shows
+                // around the bar above the keyboard.
+                if model.belongsToNoteSheet { Color.appBackground.ignoresSafeArea() }
+            }
             .navigationTitle(model.belongsToNoteSheet
                 ? Text("Note") : Text("Notebook", tableName: "UnifiedAnnotationEditors"))
             .navigationBarTitleDisplayMode(.inline)
@@ -541,7 +558,12 @@ struct NotebookAnnotationEditorView: View {
                             .font(.callout).lineLimit(4).textSelection(.enabled)
                             .accessibilityIdentifier("annotation-notebook-editor-source-context")
                     } label: {
-                        Label(model.annotation.resolvedBookTitle, systemImage: "book.closed")
+                        Label {
+                            // Text colour, not the accent, which is only 3:1 on beige.
+                            if model.belongsToNoteSheet {
+                                Text(model.annotation.resolvedBookTitle).foregroundStyle(Color.primary)
+                            } else { Text(model.annotation.resolvedBookTitle) }
+                        } icon: { Image(systemName: "book.closed") }
                             .font(.subheadline)
                     }
                     .accessibilityIdentifier("annotation-notebook-editor-source")
@@ -600,6 +622,7 @@ struct NotebookAnnotationEditorView: View {
                 Button("OK", role: .cancel) {}
             }
         }
+        .modifier(NoteSheetColors(isOn: model.belongsToNoteSheet))
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
         .onChange(of: model.isFinished, initial: true) { _, finished in
             if finished { leave() }
@@ -623,6 +646,14 @@ struct NotebookAnnotationEditorView: View {
     private func leave() {
         if let closeRetainedPresentation { closeRetainedPresentation() }
         else { dismiss() }
+    }
+}
+
+/// The note sheet's tint. A root tint does not reach this cover's toolbar.
+private struct NoteSheetColors: ViewModifier {
+    let isOn: Bool
+    func body(content: Content) -> some View {
+        if isOn { content.themeTint().presentationBackground(Color.appBackground) } else { content }
     }
 }
 #endif

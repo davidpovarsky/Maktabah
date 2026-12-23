@@ -205,6 +205,31 @@ final class NotebookExpandedNoteTests: XCTestCase {
         XCTAssertEqual(try store.reviews(destination: destination).count, 1)
     }
 
+    // MARK: Colours and heading
+
+    /// Without this Notebook draws its caret, check marks and buttons in its own blue.
+    func testTheEditorTakesTheThemeAccentAndShowsNoSecondHeading() async throws {
+        let fixture = try Fixture(note: "שלום")
+        let model = try fixture.presentation { _ in }
+        await model.begin()
+        XCTAssertFalse(model.session.configuration.showsTitle)
+        XCTAssertEqual(model.session.source, "שלום", "The place is never part of the note")
+        guard !UserDefaults.standard.bool(forKey: "useDefaultTheme") else { return }
+        let accent = try XCTUnwrap(NotebookEditorAppearance.accent)
+        let onAccent = try XCTUnwrap(NotebookEditorAppearance.onAccent)
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let traits = UITraitCollection(userInterfaceStyle: style)
+            let fill = MaayanotCoverPalette.rgb(accent.resolvedColor(with: traits))
+            XCTAssertEqual(fill, MaayanotCoverPalette.rgb(UIColor.iosTint.resolvedColor(with: traits)))
+            XCTAssertGreaterThanOrEqual(MaayanotCoverPalette.contrast(
+                MaayanotCoverPalette.rgb(onAccent.resolvedColor(with: traits)), fill), 4.5)
+        }
+        let dark = UITraitCollection(userInterfaceStyle: .dark)
+        XCTAssertGreaterThanOrEqual(MaayanotCoverPalette.contrast(
+            MaayanotCoverPalette.rgb(accent.resolvedColor(with: dark)),
+            MaayanotCoverPalette.rgb(UIColor.appCellBackground.resolvedColor(with: dark))), 4.5)
+    }
+
     // MARK: The quick form after Cancel
 
     func testCancelGivesTheQuickFormItsKeyboardBack() throws {
