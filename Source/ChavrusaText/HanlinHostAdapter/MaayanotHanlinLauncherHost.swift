@@ -47,6 +47,24 @@ struct MaayanotHanlinToolbarButton: View {
     }
 }
 
+/// The same button as the last row of the iPhone reader's menu, whose bottom bar has no room for it.
+struct MaayanotHanlinReaderMenuRow: View {
+    @Environment(\.maayanotHanlinLaunch) private var launch
+
+    var body: some View {
+        if UIDevice.current.userInterfaceIdiom == .phone, let launch {
+            Divider()
+            Button {
+                // Like the menu's other rows: the chat opens once the menu is on its way out.
+                DispatchQueue.main.async { launch.controller.present() }
+            } label: {
+                Label(launch.title, systemImage: "sparkles")
+            }
+            .accessibilityIdentifier("hanlin-launcher-reader-menu")
+        }
+    }
+}
+
 /// Official Hanlin SDK launcher and presentation host (same pattern as LorvexMobileApp).
 /// Connects `HanlinLauncher` + `.hanlinChatPresentation(controller:labels:)` to the
 /// existing scene-owned `OtzariaHanlinChatOwner` without replacing its session or bridge logic.

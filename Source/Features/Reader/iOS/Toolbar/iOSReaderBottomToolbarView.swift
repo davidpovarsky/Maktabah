@@ -11,6 +11,8 @@ struct iOSReaderBottomToolbarView: View {
     @Bindable var viewModel: ReaderViewModel
     var onShowTableOfContents: (() -> Void)? = nil
     var tableOfContentsIsPresented = false
+    /// The reader's width, for the place label's share of the iPhone's bar.
+    var readerWidth: CGFloat = 0
     @Binding var showingAnnotationsList: Bool
     var textViewState = TextViewState.shared
     @State private var showingNavigation = false
@@ -26,7 +28,7 @@ struct iOSReaderBottomToolbarView: View {
         Button {
             showingNavigation.toggle()
         } label: {
-            ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: viewModel.statusSubtitle)
+            placeLabel
         }
         .popover(isPresented: $showingNavigation) {
             iOSReaderNavigationPopoverView(viewModel: viewModel)
@@ -58,7 +60,11 @@ struct iOSReaderBottomToolbarView: View {
         .accessibilityLabel(MaayanotName.annotations.text)
         .help(MaayanotName.annotations.text)
 
-        MaayanotHanlinToolbarButton()
+        // On the iPhone the original's buttons fill the bar: one more folds the contents button into a "…"
+        // that opens nothing. The assistant is the last row of the reader's own menu there.
+        if UIDevice.current.userInterfaceIdiom != .phone {
+            MaayanotHanlinToolbarButton()
+        }
 
         Button(action: {
             if let onShowTableOfContents {
@@ -95,6 +101,33 @@ struct iOSReaderBottomToolbarView: View {
             )
         }
     }
+
+    /// On the iPhone the label gives way to the buttons. A name such as "ברכות דף קכ״ב" at its full width
+    /// folded the notes and contents buttons into a "…" that opens nothing. The header shows the full place.
+    @ViewBuilder
+    private var placeLabel: some View {
+        let status = viewModel.statusSubtitle
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            ViewThatFits(in: .horizontal) {
+                ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status)
+                    .lineLimit(1)
+                ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status, showsWorkTitle: false)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .truncationMode(.middle)
+            }
+            .frame(maxWidth: max(Self.narrowestLabel, readerWidth - Self.buttonsWidth))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(status)
+        } else {
+            ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status)
+        }
+    }
+
+    /// The four buttons with their groups and gaps at the largest text size, measured on iOS 27.2.
+    private static let buttonsWidth: CGFloat = 290
+    /// What is left of a 375 pt screen, the narrowest iPhone iOS 27 runs on.
+    private static let narrowestLabel: CGFloat = 85
 
     private var nextButton: some View {
         Button(action: { viewModel.goToNextPage() }) {

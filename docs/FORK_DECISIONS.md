@@ -428,6 +428,21 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** this entry's commit.
 - **Test:** `ReaderLoadingStateTests` (the three states and the delay).
 
+### The iPhone reader's bottom bar holds the original's buttons only
+- **What:** On the iPhone the bar has the original Maktabah's buttons: place, back, forward, notes, contents. The
+  assistant (sparkles) is the last row of the reader's "More Reader Actions" menu there. The place label gives way
+  to the buttons: first without the book's name, then shortened in the middle. The header shows the full place.
+  The iPad's bar is unchanged.
+- **Why:** The bar stays faithful to the original (standing UI rule). The added assistant button, or a long place
+  such as "ברכות דף קכ״ב", folded the contents button into the system's "…". In the simulator (iOS 27.2) that "…"
+  opened nothing, in the app and in a sample with only this bar, so the contents were out of reach in portrait.
+  Not tried on a real iPhone.
+- **If undone:** The contents button disappears from the iPhone reader again.
+- **Rejected:** Ordering the assistant last, so that it alone folds: it leaves a "…" that opens nothing. Shortening
+  the label only by its middle: it cut the chapter or page.
+- **Where:** `iOSReaderBottomToolbarView.placeLabel`, `MaayanotHanlinReaderMenuRow`, `iOSReaderView.moreActionsMenu`.
+- **Test:** `ReaderBottomBarTests` (runs on an iPhone simulator only).
+
 ### Library place lookup ends within a limit, even when nothing answers
 - **What:** The place lookup behind the library search (iPhone row and iPad window) gives the local library 8 s,
   the online one 8 s, and the row a total of 12 s per attempt; after that it says "לא הצלחנו לבדוק עכשיו" and
