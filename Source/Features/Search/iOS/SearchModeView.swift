@@ -129,6 +129,8 @@ struct SearchModeView: View {
             }
         }
         .animation(.easeInOut, value: showFtsMigrationOverlay)
+        // Also behind the keyboard, whose round corners showed the white window.
+        .background { Color.appBackground.ignoresSafeArea() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("global-search-screen")
         .modifier(MaktabahNativeRoutingSurface(kind: .searchResults))

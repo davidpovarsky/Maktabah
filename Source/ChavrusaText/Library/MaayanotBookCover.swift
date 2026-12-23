@@ -8,6 +8,7 @@ struct MaayanotBookCover: View {
     let palette: MaayanotCoverPalette
     /// Thumbnails drop the frame and title and keep the binding.
     var isThumbnail = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// Hebrew books open from the right, so that is where the spine sits.
     private var spineOnRight: Bool { LibraryPresentationPolicy.interfaceDirection(presentedText: title) == .rightToLeft }
@@ -35,8 +36,9 @@ struct MaayanotBookCover: View {
                         .foregroundStyle(palette.ink.opacity(0.9))
                         .offset(x: spineOnRight ? -spine / 2 : spine / 2)
                 } else {
-                    face
-                        .padding(9)
+                    face(titleScale: MaayanotCoverTitle.scale(title, width: width - spine - 2 * (Self.faceInset + Self.titleInset),
+                                                              font: MaayanotCoverTitle.font(for: typeSize)))
+                        .padding(Self.faceInset)
                         .padding(spineOnRight ? .trailing : .leading, spine)
                 }
             }
@@ -57,7 +59,16 @@ struct MaayanotBookCover: View {
                                       bottomTrailingRadius: outer, topTrailingRadius: outer, style: .continuous)
     }
 
-    private var face: some View {
+    private static let faceInset: CGFloat = 9
+    private static let titleInset: CGFloat = 10
+
+    private func titleFont(scale: CGFloat) -> Font {
+        if title.containsArabicCharacters { return ReaderViewModel.kfgqpcList }
+        guard scale < 1 else { return .system(.headline, design: .serif).weight(.bold) }
+        return Font(MaayanotCoverTitle.font(for: typeSize)).scaled(by: scale)
+    }
+
+    private func face(titleScale: CGFloat) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 5, style: .continuous)
                 .strokeBorder(palette.ink.opacity(0.75), lineWidth: 1)
@@ -67,14 +78,14 @@ struct MaayanotBookCover: View {
             VStack(spacing: 8) {
                 ornament
                 Text(title)
-                    .font(title.containsArabicCharacters ? ReaderViewModel.kfgqpcList : .system(.headline, design: .serif).weight(.bold))
+                    .font(titleFont(scale: titleScale))
                     .foregroundStyle(palette.ink)
                                         .multilineTextAlignment(.center)
                     .lineLimit(5)
                     .minimumScaleFactor(0.6)
                 ornament
             }
-            .padding(10)
+            .padding(Self.titleInset)
         }
     }
 
@@ -85,6 +96,27 @@ struct MaayanotBookCover: View {
             Capsule().frame(width: 14, height: 0.8)
         }
         .foregroundStyle(palette.ink.opacity(0.75))
+    }
+}
+
+/// Keeps the words of a Latin title whole on a cover: a word wider than the
+/// face was hyphenated ("Mish-nah"), because wrapping comes before shrinking.
+/// Hebrew titles are left as they are.
+enum MaayanotCoverTitle {
+    static func scale(_ title: String, width: CGFloat, font: UIFont) -> CGFloat {
+        guard width > 0, !title.unicodeScalars.contains(where: { (0x0590...0x08FF).contains($0.value) }) else { return 1 }
+        let widest = title.split(whereSeparator: \.isWhitespace)
+            .map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        // One point to spare for rounding. Below half size a break is easier to read.
+        return widest + 1 > width ? max(0.5, width / (widest + 1)) : 1
+    }
+
+    /// The cover's own headline, serif and bold, for measuring.
+    static func font(for size: DynamicTypeSize) -> UIFont {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .headline, compatibleWith: traits)
+        let serif = base.withDesign(.serif) ?? base
+        return UIFont(descriptor: serif.withSymbolicTraits(.traitBold) ?? serif, size: base.pointSize)
     }
 }
 

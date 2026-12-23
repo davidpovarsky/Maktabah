@@ -323,6 +323,7 @@ private struct MaayanotRecentCard: View {
     let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
     @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .headline) private var typeScale: CGFloat = 1
 
     private var source: String { "recent-\(book.id)" }
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
@@ -344,7 +345,8 @@ private struct MaayanotRecentCard: View {
                 Spacer(minLength: 0)
             }
             .padding(12)
-            .frame(width: 250, height: 106)
+            // Grows with the text size, or large text cuts the title; the width still fits a narrow iPhone.
+            .frame(width: min(max(250, 250 * typeScale), 340), height: min(max(106, 106 * typeScale), 170))
             .background {
                 RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.appCellBackground)
                     .overlay(LinearGradient(colors: [palette.colors[0].opacity(0.20), .clear], startPoint: .leading, endPoint: .trailing)
