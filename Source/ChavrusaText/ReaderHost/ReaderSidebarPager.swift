@@ -55,6 +55,13 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
                 .environment(\.layoutDirection, .leftToRight)
                 .animation(reduceMotion ? nil : .snappy, value: coordinator.page)
+                // Outside the pages: what a page draws at its own top can sit too high and be
+                // cut by the page's edge, and a list row scrolls away with the current chapter.
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    if coordinator.page == .contents, coordinator.contentsQuery.isEmpty, let tab = navigationManager.activeTab {
+                        TOCStructurePicker(model: tab.viewModel.tocViewModel)
+                    }
+                }
             } else {
                 // Each original page owns its NavigationStack (11301 behavior).
                 // An unselected page must not remain in the hierarchy publishing
@@ -109,12 +116,11 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
     }
 
     private var activeContentsReaderID: UUID? {
-        navigationManager.openTabs.first(where: { $0.id == navigationManager.activeTabId })?.id
-            ?? navigationManager.openTabs.first?.id
+        navigationManager.activeTab?.id
     }
 
     private var activeContentsBookTitle: String {
-        navigationManager.openTabs.first(where: { $0.id == activeContentsReaderID })?.book.book ?? ""
+        navigationManager.activeTab?.book.shownTitle ?? ""
     }
 
     private var activeSearchQuery: Binding<String> {

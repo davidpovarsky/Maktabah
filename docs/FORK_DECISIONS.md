@@ -327,11 +327,22 @@ first compiled and run in the second integration build. Until then they are unpr
   took its new height without animation; the approved design has the rows below move smoothly, so that was
   replaced. Rows inserted and removed instead of growing left a gap in the card while they faded in.
 - **If undone:** The place line and found line are cut or misplaced while a result opens or folds.
+- **Height by progress (2026-12-23):** a List row whose final height alone changes takes it in one step: in
+  build 5 the found line and the cards below jumped at once and only the new lines faded in (measured frame by
+  frame). The growing rows now show a fraction of their measured full height, driven by an Animatable progress
+  that the toggle's spring moves, so the List gets a new height in every frame; in a stand-alone sample the
+  found line and the card below then move together over the whole spring (about 16 steps instead of 1), and a
+  line that arrives during the opening retargets smoothly. Inserting rows instead also moves smoothly but shows
+  a gap while the new cell fades in; a ScrollView with a LazyVStack would lose the List's swipe actions. The
+  per-place state is written only when a value changes. Folded, the growing rows are laid out for the open
+  state (hidden from VoiceOver and taps), so their height is known before the first opening; text that loads
+  while a place is open grows its row with the same spring; folding during an opening reverses from the
+  current height.
 - **Where:** `SearchResultPlacePart`, `SearchResultPlaceRow` and `SearchResultCardContent` in
   `SearchResultCard.swift`; `placeRows` in `SearchResultsListView.swift`; `defaultMinListRowHeight` 0 in
   `searchCardList`.
 - **Commits:** 5a4518e1f5, 59e29cd057, 9c5c298be2, and the commit that brought these rows.
-- **Test:** `SearchFoundLineSplitTests` (the found line's three parts) and
+- **Test:** `SearchCardGrowthTests` (height by progress), `SearchFoundLineSplitTests` (the found line's three parts) and
   `SearchCardOpeningAcceptanceTests` (UI: opening and folding three places keeps the place line, the arrow and
   the places above where they were). The opening itself was checked in a
   stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
@@ -562,6 +573,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Picker placement:** the Chapters/Parasha picker is the first row of the contents list. As a safe-area inset of
   the list it was drawn under the iPad sidebar's search field (seen on app 4, 2026-12-22: in the hierarchy at
   y 181–212, behind "Search Contents"), which is why Exodus seemed to have no Parasha structure.
+- **Picker placement, third version (2026-12-23, replaces the previous line):** the picker is fixed above the
+  scrolling rows. In the iPad sidebar `ReaderSidebarPager` draws it as an inset around the paged view, outside the
+  pages; elsewhere (the contents sheet with its own search field) it is an inset of the list. Tried and rejected:
+  - *Inset inside the sidebar's contents page* (app 4): content of a page can be laid out higher than the page
+    itself and is then cut by the page's edge. Seen in app 4 (picker about 39 pt too high) and in a small model of
+    the sidebar (the list 12.5 pt above its page).
+  - *First row of the list* (app 6): the list opens at the current chapter, so with Exodus 20 the picker was
+    scrolled off screen.
+  - Test: `TOCStructurePickerLayoutTests` (list scrolled to a chapter far down, in the sheet and in the paged
+    sidebar; not under the bar, not cut by an ancestor, not covered).
 
 
 ### Sefaria runtime follows a replaced session

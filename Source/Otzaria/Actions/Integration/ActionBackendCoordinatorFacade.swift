@@ -196,7 +196,8 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         // is kept for the active library and reused while its generation and catalogue load are unchanged.
         let key = ActionCatalogProjectionCache.Key(backend: backend, generation: invocation.snapshot.generation,
                                                     catalogRevision: ActionCatalogProjectionCache.shared.catalogRevision)
-        let result = try await ActionCatalogProjectionCache.shared.snapshot(for: key) { [self] in
+        // On the main actor: the closure uses this facade's isolated members; the projection itself is detached below.
+        let result = try await ActionCatalogProjectionCache.shared.snapshot(for: key) { @MainActor [self] in
             let nodes: [LibraryCatalogNode]
             do {
                 if backend == .sefariaEmbedded {

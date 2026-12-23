@@ -171,14 +171,22 @@ struct SearchResultPlaceRow: View, Equatable {
             readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded,
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
             charactersShown: place.charactersShown)
+        // The growing rows are laid out for the open state even while folded,
+        // so their full height is measured before they open: the first frame
+        // of an opening already grows toward the right height.
+        let open = isExpanded ? content : SearchResultCardContent(
+            segments: state.segmentsKey == previewKey ? state.segments : [],
+            readerMode: readerMode, item: item, snippet: snippet, isExpanded: true,
+            charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
+            charactersShown: place.charactersShown)
 
         switch part {
         case .head:
             headRow(chapter: item.chapterTitle ?? hit?.chapterTitle, content: content)
         case .above:
-            growing(isExpanded && !content.before.isEmpty) {
+            growing(isExpanded && !open.before.isEmpty) {
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(content.before) { contextLine($0) }
+                    ForEach(open.before) { contextLine($0) }
                 }
                 .padding(.top, 2)
                 .padding(.bottom, 8)
@@ -189,7 +197,7 @@ struct SearchResultPlaceRow: View, Equatable {
                 .task(id: isExpanded ? previewKey : nil) { await loadPreview() }
         case .below:
             growing(isExpanded) {
-                expandedPart(content)
+                expandedPart(open)
                     .padding(.bottom, 13)
             }
             .overlay(alignment: .top) {
@@ -209,14 +217,17 @@ struct SearchResultPlaceRow: View, Equatable {
     /// through the growing cell, top first; it fades in as it appears.
     @ViewBuilder
     private func growing<Content: View>(_ shown: Bool, @ViewBuilder _ content: () -> Content) -> some View {
-        content()
-            .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .opacity(shown ? 1 : 0)
-            .animation(fade(shown), value: shown)
-            .frame(height: shown ? nil : 0, alignment: .top)
-            .clipped()
-            .accessibilityHidden(!shown)
+        SearchCardGrowingRow(shown: shown) {
+            content()
+                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .opacity(shown ? 1 : 0)
+                .animation(fade(shown), value: shown)
+        }
+        // Folded, its content is there but hidden: not read by VoiceOver and
+        // not tappable through the rows around it.
+        .accessibilityHidden(!shown)
+        .allowsHitTesting(shown)
     }
 
     /// New lines fade in after their row starts to grow and leave at once.
@@ -518,8 +529,11 @@ struct SearchResultPlaceRow: View, Equatable {
     }
 
     private func loadPreview() async {
+        // Writes only real changes: every write of this shared state redraws
+        // the place's rows, and one that comes while the rows grow must not
+        // add a layout pass of its own.
         guard isExpanded, let locator = item.backendLocator, state.segmentsKey != previewKey else {
-            state.showsPlaceholder = false
+            if state.showsPlaceholder { state.showsPlaceholder = false }
             return
         }
         let key = previewKey
@@ -527,7 +541,7 @@ struct SearchResultPlaceRow: View, Equatable {
         if state.failure != nil { withAnimation(motion) { state.failure = nil } }
         // A fast load shows no placeholder; one that did appear stays long
         // enough not to flash.
-        state.placeholderShownAt = nil
+        if state.placeholderShownAt != nil { state.placeholderShownAt = nil }
         let placeholder = Task { @MainActor in
             try await Task.sleep(for: SearchPlaceholderTiming.delay)
             try Task.checkCancellation()
@@ -554,12 +568,12 @@ struct SearchResultPlaceRow: View, Equatable {
         // Superseded providers may throw an ordinary error after cancellation.
         // Only the current request may publish.
         guard !Task.isCancelled, key == previewKey else {
-            state.showsPlaceholder = false
+            if state.showsPlaceholder { state.showsPlaceholder = false }
             return
         }
         if let shown = state.placeholderShownAt { try? await Task.sleep(until: shown + SearchPlaceholderTiming.minimum) }
         guard !Task.isCancelled, key == previewKey else {
-            state.showsPlaceholder = false
+            if state.showsPlaceholder { state.showsPlaceholder = false }
             return
         }
         // The loaded lines take their place at once: the found line may change
@@ -580,6 +594,62 @@ private struct SearchCardTextFrame: ViewModifier {
             .frame(maxWidth: 720, alignment: .leading)
             .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - Growing rows
+
+/// A row of a place that grows from no height. The List takes a row's new
+/// height in one step when only its final height changes, so the found line
+/// and the cards below jumped while the lines faded in (build 5, measured
+/// frame by frame). Here the height follows the opening's progress frame by
+/// frame (an Animatable value moved by the toggle's spring), and the List
+/// gets a new height in every frame: the rows below and the found line move
+/// with the spring. Reduce Motion: the toggle has no animation, so the row
+/// takes its height at once. docs/FORK_DECISIONS.md, "Search cards open in rows".
+struct SearchCardGrowingRow<Content: View>: View {
+    let shown: Bool
+    @ViewBuilder let content: Content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The content's own height, measured at full size.
+    @State private var fullHeight: CGFloat = 0
+
+    var body: some View {
+        content
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                // Lines that arrive while the row is open (the loaded text)
+                // grow it with the same spring instead of moving the rows below
+                // in one step; a folded row has nothing to show yet.
+                let animated = shown && fullHeight > 0 && !reduceMotion
+                withAnimation(animated ? SearchCardMotion.toggle : nil) { fullHeight = height }
+            }
+            .modifier(SearchCardGrowingHeight(progress: shown ? 1 : 0, fullHeight: fullHeight))
+    }
+}
+
+/// The visible part of a growing row: `progress` of its full height, top first.
+struct SearchCardGrowingHeight: ViewModifier, Animatable {
+    var progress: Double
+    var fullHeight: CGFloat
+
+    // Animatable is not main-actor isolated; the values are plain numbers.
+    nonisolated var animatableData: AnimatablePair<Double, CGFloat> {
+        get { AnimatablePair(progress, fullHeight) }
+        set { progress = newValue.first; fullHeight = newValue.second }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .frame(height: SearchCardGrowth.height(progress: progress, fullHeight: fullHeight), alignment: .top)
+            .clipped()
+    }
+}
+
+/// Pure, so it is tested (SearchCardGrowthTests).
+enum SearchCardGrowth {
+    static func height(progress: Double, fullHeight: CGFloat) -> CGFloat {
+        max(0, fullHeight * CGFloat(min(max(progress, 0), 1)))
     }
 }
 
