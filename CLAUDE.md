@@ -143,3 +143,12 @@ Share meaningful progress, newly verified results and remaining uncertainty. Upd
 ## Upstream integrity and evidence
 
 Read docs/architecture/UPSTREAM_INTEGRITY_POLICY.md for the architectural context. Preserve Maktabah's original interface and Otzaria's isolated engines/adapters, use the smallest necessary integration hooks, and verify runtime behavior as well as compilation. The standing owner authorization replaces older per-file, per-hunk, Git, CI, release and Asana approval requirements; technical contracts and truthful source-bound evidence remain in force.
+
+## Shared ideas and features: iOS and Linux (owner decision, 2026-12-24)
+
+Every user-facing idea or feature is recorded once, in the Asana project "iTorah: רעיונות ופיצ'רים" (gid 1221822868345321), for both platforms.
+
+- Before planning or building a user-facing feature, find its card there and follow the shared behaviour, names and Hebrew wording. No card yet: add one under "רעיונות חדשים". The owner decides whether it goes to iOS, Linux or both.
+- Behaviour and wording are shared; the design follows each platform's own app.
+- Execution tasks stay on the existing platform boards. The card holds the status of each platform and links to those tasks. Update it when the status or a decision changes.
+- Keep agent reports, mailboxes, builds and test runs out of that board.

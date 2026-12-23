@@ -90,11 +90,18 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
         16
     }
 
+    /// Space above the first row; nil leaves it to the system.
+    var topRowInset: CGFloat? { nil }
+
     // MARK: - Setup UI
 
     private func setupCollectionView() {
         let config = makeListConfiguration()
-        let layout = UICollectionViewCompositionalLayout.list(using: config)
+        let layout = UICollectionViewCompositionalLayout { [topRowInset] _, environment in
+            let section = NSCollectionLayoutSection.list(using: config, layoutEnvironment: environment)
+            if let topRowInset { section.contentInsets.top = topRowInset }
+            return section
+        }
         collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
         collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.backgroundColor = SettingsViewModel.shared.useDefaultTheme

@@ -142,3 +142,12 @@ Otzaria/Maktabah, Notebook and Pinkha/Anytype share one versioned document infra
 - Preserve each product's original design, Hebrew/RTL and LTR, accessibility, dark appearance, adaptive sizing and original supported platforms. SDK documentation must state installation/version, capabilities, lifecycle/storage contracts, migration and remaining platform gates.
 
 Coordination master: https://app.asana.com/0/0/1221057340293893 . Shared handoffs: /mnt/development/projects/evidence/unified-documents-pro-20261201/ . Development source is on Google Cloud; Apple builds/signing use the existing Scaleway Mac. Preserve Development Archive and all other active work.
+
+## Shared ideas and features: iOS and Linux (owner decision, 2026-12-24)
+
+Every user-facing idea or feature is recorded once, in the Asana project "iTorah: רעיונות ופיצ'רים" (gid 1221822868345321), for both platforms.
+
+- Before planning or building a user-facing feature, find its card there and follow the shared behaviour, names and Hebrew wording. No card yet: add one under "רעיונות חדשים". The owner decides whether it goes to iOS, Linux or both.
+- Behaviour and wording are shared; the design follows each platform's own app.
+- Execution tasks stay on the existing platform boards. The card holds the status of each platform and links to those tasks. Update it when the status or a decision changes.
+- Keep agent reports, mailboxes, builds and test runs out of that board.
