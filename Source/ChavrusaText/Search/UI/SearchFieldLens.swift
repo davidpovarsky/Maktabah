@@ -164,7 +164,7 @@ struct SystemSearchFieldLens: UIViewControllerRepresentable {
 
         func apply() {
             // Once found the icon is kept, so that it can come to rest after this view has left.
-            let found = isSearching ? enclosingSearchController()?.searchBar.searchTextField.leftView ?? icon : icon
+            let found = isSearching ? enclosingSearchController()?.searchBar.searchTextField.magnifier ?? icon : icon
             guard let found else { return }
             if icon !== found { icon = found; restingTint = found.tintColor }
             guard lens.setSearching(isSearching, reduceMotion: reduceMotion, icon: found) else { return }
@@ -172,6 +172,22 @@ struct SystemSearchFieldLens: UIViewControllerRepresentable {
                 found.tintColor = self.isSearching ? self.view.tintColor : self.restingTint
             }
         }
+    }
+}
+
+extension UISearchTextField {
+    /// Its magnifier: the left view, or, where the system leaves that empty and
+    /// draws the icon itself (seen on iOS 27.2), the first picture in the field
+    /// that belongs to no button.
+    var magnifier: UIView? {
+        func picture(in view: UIView) -> UIView? {
+            for child in view.subviews where !child.isHidden && !(child is UIControl) {
+                if let image = child as? UIImageView, image.image != nil { return image }
+                if let found = picture(in: child) { return found }
+            }
+            return nil
+        }
+        return leftView ?? picture(in: self)
     }
 }
 

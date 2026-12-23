@@ -196,6 +196,22 @@ final class LibraryPlacePathTests: XCTestCase {
         XCTAssertNil(still.ring)
     }
 
+    // MARK: The magnifier of the system field
+
+    /// On iOS 27.2 the field has no left view, and its magnifier stood still.
+    func testTheMagnifierIsFoundWithoutALeftView() {
+        let field = UISearchTextField(frame: .init(x: 0, y: 0, width: 300, height: 42))
+        field.leftView = nil
+        field.subviews.forEach { $0.removeFromSuperview() }
+        let clear = UIButton(type: .system)
+        clear.addSubview(UIImageView(image: UIImage(systemName: "xmark")))
+        field.addSubview(clear)
+        XCTAssertTrue(field.magnifier == nil)
+        let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        field.addSubview(icon)
+        XCTAssertTrue(field.magnifier === icon)
+    }
+
     // MARK: VoiceOver and height
 
     func testVoiceOverHearsOneLabelWhileItLooks() {
