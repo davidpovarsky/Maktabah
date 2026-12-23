@@ -148,8 +148,10 @@ struct SearchResultsListView: View {
                 ForEach(sections) { section in
                     Section {
                         if showsBookTitle { bookTitle(section) }
-                        ForEach(section.visibleGroups(unfoldedBookIDs)) { group in
-                            placeRows(group, bookTitle: section.title, keywords: keywords)
+                        let shown = section.visibleGroups(unfoldedBookIDs)
+                        ForEach(shown) { group in
+                            placeRows(group, bookTitle: section.title, keywords: keywords,
+                                      endsCard: group.id == shown.last?.id && !section.isFolded(unfoldedBookIDs))
                         }
                         if section.isFolded(unfoldedBookIDs) { unfoldRow(section) }
                     }
@@ -258,7 +260,8 @@ struct SearchResultsListView: View {
 
     /// The rows of one place (`SearchResultPlacePart`), in one card.
     @ViewBuilder
-    private func placeRows(_ group: SearchResultGroup, bookTitle: String, keywords: [String]) -> some View {
+    private func placeRows(_ group: SearchResultGroup, bookTitle: String, keywords: [String],
+                           endsCard: Bool) -> some View {
         let activeIdx = selectedVersionIndex[group.id] ?? 0
         let item = group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem
         let isExpanded = expandedResultIDs.contains(group.id)
@@ -272,6 +275,10 @@ struct SearchResultsListView: View {
                 .equatable()
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
                     rowFrames.parts[group.id, default: [:]][part] = $0
+                    if part == .below {
+                        let height = min($0.height, SearchCardFoundBackground.cornerRadius)
+                        if state.heightBelow != height { state.heightBelow = height }
+                    }
                 }
                 .background {
                     if part == .found, let nativeContinuation {
@@ -295,7 +302,13 @@ struct SearchResultsListView: View {
                     }
                 }
                 .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.appCellBackground)
+                .listRowBackground(Group {
+                    if part == .found {
+                        SearchCardFoundBackground(endsCard: endsCard, state: state)
+                    } else {
+                        Color.appCellBackground
+                    }
+                })
                 // One line between places, under the last row of each; none
                 // between the rows of one place.
                 .listRowSeparator(part == .below ? .automatic : .hidden)

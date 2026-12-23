@@ -103,6 +103,8 @@ final class SearchResultPlaceState {
     var placeholderShownAt: ContinuousClock.Instant?
     var failure: String?
     var retryToken = 0
+    /// The height of the row under the found line, up to the card's corner radius.
+    var heightBelow: CGFloat = 0
 }
 
 /// The loaded state of each place, kept while the results stay.
@@ -655,6 +657,26 @@ struct SearchCardGrowingHeight: ViewModifier, Animatable {
 enum SearchCardGrowth {
     static func height(progress: Double, fullHeight: CGFloat) -> CGFloat {
         max(0, fullHeight * CGFloat(min(max(progress, 0), 1)))
+    }
+}
+
+/// The found line's background. The system rounds a card's last cell; in a
+/// folded card that is a row without height, which showed square corners. So the
+/// found line draws them, and gives them up as the row below it grows.
+struct SearchCardFoundBackground: View {
+    /// The radius the system gives the other corners of the card.
+    static let cornerRadius: CGFloat = 26
+    let endsCard: Bool
+    let state: SearchResultPlaceState
+
+    static func radius(endsCard: Bool, heightBelow: CGFloat) -> CGFloat {
+        endsCard ? max(0, cornerRadius - max(0, heightBelow)) : 0
+    }
+
+    var body: some View {
+        let radius = Self.radius(endsCard: endsCard, heightBelow: state.heightBelow)
+        UnevenRoundedRectangle(bottomLeadingRadius: radius, bottomTrailingRadius: radius, style: .continuous)
+            .fill(Color.appCellBackground)
     }
 }
 

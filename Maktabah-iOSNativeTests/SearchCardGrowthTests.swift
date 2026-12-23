@@ -55,6 +55,65 @@ final class SearchCardGrowthTests: XCTestCase {
         XCTAssertEqual(folded.frame.height, 0, accuracy: 1)
     }
 
+    func testTheFoundLineRoundsTheCardOnlyWhileNothingIsBelowIt() {
+        typealias Background = SearchCardFoundBackground
+        XCTAssertEqual(Background.radius(endsCard: true, heightBelow: 0), Background.cornerRadius)
+        XCTAssertEqual(Background.radius(endsCard: true, heightBelow: 10), Background.cornerRadius - 10)
+        XCTAssertEqual(Background.radius(endsCard: true, heightBelow: 300), 0)
+        XCTAssertEqual(Background.radius(endsCard: false, heightBelow: 0), 0)
+    }
+
+    /// A card without "more places" ends in a row without height, and its bottom
+    /// corners were square. On the drawn list the bottom corners must be cut as
+    /// far in as the top ones, which the system rounds.
+    @MainActor
+    func testAFoldedCardIsRoundedBelowAsAbove() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let item = SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: 1, part: 1,
+                                    attributedText: NSAttributedString(string: "מצוות תפילין"))
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: [item], onSelect: { _ in }))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        var rows: UICollectionView?
+        for _ in 0..<50 where rows?.numberOfSections != 1 {
+            try await Task.sleep(for: .milliseconds(100))
+            rows = window.rootViewController.flatMap { Self.collectionView(in: $0.view) }
+        }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(rows)
+        let frames = (0..<list.numberOfItems(inSection: 0)).compactMap {
+            list.layoutAttributesForItem(at: IndexPath(item: $0, section: 0))?.frame
+        }
+        let card = list.convert(try XCTUnwrap(frames.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }), to: window)
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.preferredRange = .standard
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        // Columns from the card's left edge until its own colour begins, one point inside the edge.
+        func cut(at y: CGFloat) throws -> Int {
+            let inside = try XCTUnwrap(Self.pixel(image, x: Int(card.midX), y: Int(y)))
+            return try XCTUnwrap((0..<60).first { Self.pixel(image, x: Int(card.minX) + $0, y: Int(y)) == inside })
+        }
+        let top = try cut(at: card.minY + 1), bottom = try cut(at: card.maxY - 2)
+        XCTAssertGreaterThan(top, 5)
+        XCTAssertEqual(Double(bottom), Double(top), accuracy: 4)
+    }
+
+    private static func pixel(_ image: UIImage, x: Int, y: Int) -> [UInt8]? {
+        guard let source = image.cgImage?.cropping(to: CGRect(x: x, y: y, width: 1, height: 1)) else { return nil }
+        var bytes = [UInt8](repeating: 0, count: 4)
+        guard let context = CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.draw(source, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return bytes
+    }
+
     @MainActor
     private static func collectionView(in view: UIView) -> UICollectionView? {
         view as? UICollectionView ?? view.subviews.lazy.compactMap { collectionView(in: $0) }.first
