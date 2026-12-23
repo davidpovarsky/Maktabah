@@ -41,9 +41,9 @@ struct MaayanotRecentAnnotation: Identifiable, Sendable {
     }
 }
 
-/// Native sidebar footer holding the permanent Settings button across every tab
+/// Native sidebar bottom bar holding the permanent Settings button across every tab
 /// and observing sidebar visibility for secondary TabSections.
-struct MaayanotSidebarFooter: View {
+struct MaayanotSidebarBottomBar: View {
     @Binding var showSettings: Bool
     @Binding var sidebarPresented: Bool
 

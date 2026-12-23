@@ -337,8 +337,9 @@ struct iPadLayout: View {
         .tabViewStyle(.sidebarAdaptable)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
         .tabViewCustomization($tabCustomization)
-        .tabViewSidebarFooter {
-            MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
+        // The footer scrolls at the end of the list, out of sight; the bottom bar stands still below it.
+        .tabViewSidebarBottomBar {
+            MaayanotSidebarBottomBar(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
         }
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)
