@@ -252,6 +252,72 @@ struct iPadLayout: View {
         recentAnnotations = items
     }
 
+    private var tabs: some View {
+        TabView(selection: selectedRoute) {
+            Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
+                viewerTabContent
+                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+            }
+            .customizationID("root.viewer")
+            .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+
+            if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
+                Tab(iOSTab.search.title, systemImage: iOSTab.search.icon, value: MaayanotSidebarRoute.primary(.search)) {
+                    searchTabContent
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                }
+                .customizationID("root.search")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+            }
+
+            if !libraryOnly {
+                if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
+                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: MaayanotSidebarRoute.primary(.author)) {
+                        authorTabContent
+                            .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                    }
+                    .customizationID("root.author")
+                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+                }
+
+                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: MaayanotSidebarRoute.primary(.annotations)) {
+                    annotationsTabContent
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                }
+                .customizationID("root.annotations")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+
+                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: MaayanotSidebarRoute.primary(.history)) {
+                    historyTabContent
+                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
+                }
+                .customizationID("root.history")
+                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
+            }
+
+            if horizontalSizeClass != .compact && sidebarPresented {
+                librarySidebarSection
+                if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
+                    searchSidebarSection
+                }
+                if !libraryOnly {
+                    annotationsSidebarSection
+                    historySidebarSection
+                }
+            }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
+        .tabViewCustomization($tabCustomization)
+        .tabViewSidebarFooter {
+            MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
+        }
+        .overlay(alignment: .topLeading) {
+            MaayanotRootTabSidebarGate(visibility: rootTabBar)
+        }
+    }
+
     /// The book in place, as in the original. Never push it into a screen's
     /// NavigationStack: see MaayanotReaderStage.
     var body: some View {
@@ -356,80 +422,11 @@ struct iPadLayout: View {
         }
     }
 
-    private var tabs: some View {
-        TabView(selection: selectedRoute) {
-            Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
-                viewerTabContent
-                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
-                    .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-            }
-            .customizationID("root.viewer")
-            .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-
-            if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
-                Tab(iOSTab.search.title, systemImage: iOSTab.search.icon, value: MaayanotSidebarRoute.primary(.search)) {
-                    searchTabContent
-                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                }
-                .customizationID("root.search")
-                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-            }
-
-            if !libraryOnly {
-                if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
-                    Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: MaayanotSidebarRoute.primary(.author)) {
-                        authorTabContent
-                            .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                    }
-                    .customizationID("root.author")
-                    .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-                }
-
-                Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: MaayanotSidebarRoute.primary(.annotations)) {
-                    annotationsTabContent
-                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                }
-                .customizationID("root.annotations")
-                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-
-                Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: MaayanotSidebarRoute.primary(.history)) {
-                    historyTabContent
-                        .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
-                }
-                .customizationID("root.history")
-                .customizationBehavior(.disabled, for: .tabBar, .sidebar)
-            }
-
-            if horizontalSizeClass != .compact && sidebarPresented {
-                librarySidebarSection
-                if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
-                    searchSidebarSection
-                }
-                if !libraryOnly {
-                    annotationsSidebarSection
-                    historySidebarSection
-                }
-            }
-        }
-        .tabViewStyle(.sidebarAdaptable)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
-        .tabViewCustomization($tabCustomization)
-        .tabViewSidebarFooter {
-            MaayanotSidebarFooter(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
-        }
-        .overlay(alignment: .topLeading) {
-            MaayanotRootTabSidebarGate(visibility: rootTabBar)
-        }
-    }
-
     // MARK: - Tab Contents
 
     @ViewBuilder
     private var viewerTabContent: some View {
         libraryBrowserContent
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("library-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .library))
     }
 
     /// Shelves are the resting state. The original catalogue list still owns
@@ -488,6 +485,9 @@ struct iPadLayout: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("library-column")
+        .modifier(MaktabahNativeRoutingSurface(kind: .library))
     }
 
     private var fullScreenReaderContent: some View {
