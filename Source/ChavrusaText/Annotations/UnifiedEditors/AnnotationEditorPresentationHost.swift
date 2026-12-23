@@ -30,6 +30,8 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     private(set) var isOwnerCurrent = true
     private(set) var isVisible = false
     private(set) var isClosed = false
+    /// Taken off the screen while still open, for example by a jump elsewhere in the app.
+    private(set) var wasHidden = false
     @ObservationIgnored private let owner: StudyWorkspaceMappingObservation
     @ObservationIgnored private weak var workspace: StudyWorkspaceNavigationAdapter?
     @ObservationIgnored private let retireUnopened: @MainActor () -> Void
@@ -127,6 +129,7 @@ final class AnnotationEditorHostedPresentation: Identifiable {
 
     func disappeared() {
         isVisible = false
+        if !isClosed { wasHidden = true }
         // A compact inspector adaptation, background transition or OS window
         // close must not retire an editor or cancel an admitted canonical save.
     }
@@ -378,17 +381,20 @@ private struct AnnotationRetainedEditorContent: View {
         // A programmatic hide still retains it in the original scene/registry.
         .interactiveDismissDisabled(true)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button(action: hide) {
-                Label {
-                    Text("Hide editor", tableName: "UnifiedAnnotationEditors")
-                } icon: { Image(systemName: "rectangle.compress.vertical") }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+            // The single expanded editor has only Cancel and Save, like the note sheet.
+            if AnnotationEditorViewRegistry.shared.offersEditorChoice {
+                Button(action: hide) {
+                    Label {
+                        Text("Hide editor", tableName: "UnifiedAnnotationEditors")
+                    } icon: { Image(systemName: "rectangle.compress.vertical") }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                }
+                .background(.bar)
+                .accessibilityIdentifier("annotation-editor-hide")
+                .accessibilityHint(Text("The open draft stays in this session.",
+                                        tableName: "UnifiedAnnotationEditors"))
             }
-            .background(.bar)
-            .accessibilityIdentifier("annotation-editor-hide")
-            .accessibilityHint(Text("The open draft stays in this session.",
-                                    tableName: "UnifiedAnnotationEditors"))
         }
         .onAppear { presentation.appeared() }
         .onDisappear { presentation.disappeared() }
@@ -452,7 +458,11 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let presentation = presenter.presentation, !presentation.isClosed,
-                   (presentation.mode == .window || !presenter.isSidebarPresented) {
+                   (presentation.mode == .window || !presenter.isSidebarPresented),
+                   // Without a Hide button this bar is only the way back to an editor
+                   // that something else took off the screen with its draft still open.
+                   AnnotationEditorViewRegistry.shared.offersEditorChoice
+                    || (presentation.wasHidden && !presentation.isVisible) {
                     if presentation.mayRenderOriginalContent {
                         Button {
                             do {

@@ -714,6 +714,74 @@
           }
         }
       }
+    },
+    "Expand": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרחבה"
+          }
+        }
+      }
+    },
+    "The note could not be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note could not be opened."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את ההערה."
+          }
+        }
+      }
+    },
+    "The note could not be expanded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note could not be expanded."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להרחיב את ההערה."
+          }
+        }
+      }
+    },
+    "If you changed the colour, underline or tags, save the note first and then expand it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you changed the colour, underline or tags, save the note first and then expand it."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם שיניתם את הצבע, הקו התחתון או התגיות, שמרו תחילה את ההערה ואז הרחיבו אותה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

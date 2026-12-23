@@ -52,6 +52,7 @@ struct iOSReaderView: View {
     @State private var showingSearch = false
     @State private var tappedAnnotationId: Int64?
     @State private var isReading = false
+    @State private var readerWidth: CGFloat = 0
     @ObservedObject private var annotationRefreshCoordinator = ReaderAnnotationRefreshCoordinator.shared
 
     init(
@@ -212,6 +213,8 @@ struct iOSReaderView: View {
                     StudyProfileMenu(workspace: studyWorkspace, manager: bManager, isMenuRow: true, onManage: presentStudyProfiles)
                 }
             }
+
+            MaayanotHanlinReaderMenuRow()
         } label: {
             Label("More Reader Actions", systemImage: "ellipsis")
                 .labelStyle(.iconOnly)
@@ -242,6 +245,7 @@ struct iOSReaderView: View {
             .equatable()
             .overlay { ReaderLoadingOverlay(viewModel: viewModel, paper: backgroundColor) }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { readerWidth = $0 }
         .preferredColorScheme(isDarkMode ? .dark : .light)
         .navigationTitle(book.shownTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -361,6 +365,7 @@ struct iOSReaderView: View {
                     viewModel: viewModel,
                     onShowTableOfContents: toggleTableOfContents,
                     tableOfContentsIsPresented: tableOfContentsIsPresented,
+                    readerWidth: readerWidth,
                     showingAnnotationsList: $showingBookAnnotations
                 )
             }

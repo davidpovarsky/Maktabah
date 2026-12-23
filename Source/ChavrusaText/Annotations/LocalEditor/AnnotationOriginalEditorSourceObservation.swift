@@ -1,7 +1,9 @@
-#if os(iOS) && canImport(AnytypeOriginalEditor)
+#if os(iOS) && (canImport(AnytypeOriginalEditor) || (canImport(NotebookKit) && !MAKTABAH_EXTENSION))
 import Foundation
 @preconcurrency import Combine
+#if canImport(AnytypeOriginalEditor)
 import AnytypeOriginalEditor
+#endif
 
 /// Observes the actual annotation store and the scene's existing native mapping
 /// generation. It reuses the local editor's one-way lifetime and never reads the
@@ -19,9 +21,11 @@ final class AnnotationOriginalEditorSourceObservation {
     private let store: AnnotationStore
     private var mappingSubscription: StudyWorkspaceMappingSubscription?
     private var annotationSubscription: AnyCancellable?
+    #if canImport(AnytypeOriginalEditor)
     private var nativeSource: AnytypeOriginalEditorSourceLifetime?
     private var nativeImport: AnytypeOriginalAnnotationImportSourceLifetime?
     private var localAnnotation: AnytypeOriginalEditorLocalAnnotationSourceLifetime?
+    #endif
     private var localSession: AnnotationLocalEditorSession?
 
     init(annotation: Annotation, store: AnnotationStore,
@@ -98,6 +102,7 @@ final class AnnotationOriginalEditorSourceObservation {
         try requireCurrent()
     }
 
+    #if canImport(AnytypeOriginalEditor)
     /// Install the actual SDK generation only after its real binding exists.
     /// The earlier subscription covers all awaits before this handoff. During
     /// handoff the two idempotent invalidation sinks overlap without a gap.
@@ -226,13 +231,16 @@ final class AnnotationOriginalEditorSourceObservation {
             throw error
         }
     }
+    #endif
 
     func retire() {
         lifetime.retire()
         localSession?.retire()
+        #if canImport(AnytypeOriginalEditor)
         nativeSource?.retire()
         nativeImport?.retire()
         localAnnotation?.retire()
+        #endif
         mappingSubscription?.cancel()
         mappingSubscription = nil
         annotationSubscription?.cancel()
@@ -263,9 +271,11 @@ final class AnnotationOriginalEditorSourceObservation {
     isolated deinit {
         lifetime.retire()
         localSession?.retire()
+        #if canImport(AnytypeOriginalEditor)
         nativeSource?.retire()
         nativeImport?.retire()
         localAnnotation?.retire()
+        #endif
         mappingSubscription?.cancel()
         annotationSubscription?.cancel()
     }

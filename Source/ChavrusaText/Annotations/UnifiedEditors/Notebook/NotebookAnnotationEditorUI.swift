@@ -1,4 +1,4 @@
-#if os(iOS) && canImport(NotebookKit) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+#if os(iOS) && canImport(NotebookKit) && !MAKTABAH_EXTENSION
 import SwiftUI
 import Observation
 import NotebookKit
@@ -8,7 +8,13 @@ import NotebookKit
 @MainActor
 struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEditorSavedPlainDraftViewFactory {
     let editor = AnnotationEditorKind.notebook
+    /// Full screen only when it is the single expanded editor. Offering `.sidebar`
+    /// would also bring back the empty iPad column (FORK_DECISIONS, "Note editor").
+    #if canImport(AnytypeOriginalEditor)
     let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
+    #else
+    let presentationModes: Set<AnnotationEditorPresentationMode> = [.fullScreen]
+    #endif
 
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
         guard request.isReady else { return .sourceUnavailable }
@@ -56,7 +62,8 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEdi
                         workspace: workspace, lifetime: lifetime)
                 }
                 let model = NotebookAnnotationEditorPresentation(annotation: first.annotation,
-                    storage: storage, lifetime: lifetime)
+                    storage: storage, lifetime: lifetime, returnToNote: request.returnToNote,
+                    startsPlain: true)
                 // Install the actual original draft before custody moves or the
                 // quick sheet disappears. This performs no storage operation.
                 try model.beginUnsaved(storage.draft)
@@ -84,7 +91,8 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEdi
             let storage = try Self.savedStorage(annotation: request.annotation, inspected: inspected,
                 workspace: workspace, lifetime: lifetime)
             let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
-                storage: storage, lifetime: lifetime)
+                storage: storage, lifetime: lifetime, returnToNote: request.returnToNote,
+                startsPlain: NotebookAnnotationProjection.documentType(in: inspected) == nil)
             return try AnnotationEditorHostedPresentation(editor: editor, request: request,
                 retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() },
                 canCloseOriginal: { model.canClose },
@@ -196,8 +204,10 @@ private struct NotebookAnnotationPlainDraftFactory: AnnotationEditorDraftFactory
         do {
             let storage = try NotebookAnnotationViewFactory.savedStorage(annotation: request.annotation,
                 inspected: inspected, workspace: workspace, lifetime: lifetime)
+            // The baseline of a restored plain draft has no formatted body.
             let opened = NotebookAnnotationEditorPresentation(annotation: request.annotation,
-                storage: storage, lifetime: lifetime)
+                storage: storage, lifetime: lifetime, returnToNote: request.returnToNote,
+                startsPlain: true)
             model = opened
             try await opened.restorePlainDraft(draft, baseline: baseline)
             try Task.checkCancellation()
@@ -277,17 +287,51 @@ final class NotebookAnnotationEditorPresentation {
     private var saveOperation: Task<Void, Never>?
     private var retainedOpening: Task<Void, Never>?
     @ObservationIgnored private var restoredPlainDraft: RestoredPlainDraft?
+    @ObservationIgnored private let returnToNote: AnnotationExpandedNoteReturn?
+    @ObservationIgnored private let startsPlain: Bool
+    /// Set after a save that also ends the editing; the view then leaves the screen.
+    private(set) var isFinished = false
+    /// Opened by the note sheet's expand button: its words, colours and buttons.
+    var belongsToNoteSheet: Bool { returnToNote != nil }
+    @ObservationIgnored private var handedOverSource: String?
+    /// Text that came from the still-open sheet and was not touched here is not
+    /// a draft to lose: the sheet still has it.
+    var needsDiscardConfirmation: Bool {
+        guard session.hasUnsavedChanges else { return false }
+        guard let handedOverSource, returnToNote?.canReceiveText() == true else { return true }
+        return !session.source.utf8.elementsEqual(handedOverSource.utf8)
+    }
 
     init(annotation: Annotation, storage: any NotebookAnnotationEditorStorage,
-         lifetime: AnnotationLocalEditorLifetime) {
+         lifetime: AnnotationLocalEditorLifetime,
+         returnToNote: AnnotationExpandedNoteReturn? = nil, startsPlain: Bool = false) {
         self.annotation = annotation
         self.storage = storage
         self.lifetime = lifetime
+        self.returnToNote = returnToNote
+        self.startsPlain = startsPlain
         // This adapter does not grant asset-directory access. Formatting and
         // existing source markers remain original Notebook behavior.
-        session = NotebookEditorSession(storage: storage,
-            configuration: .init(showsWritingBar: false))
+        // The sheet's editor has the original bar above the keyboard, limited to
+        // editing. Links are left out: this host does not open them.
+        if returnToNote != nil { Self.useThemeAccent() }
+        session = NotebookEditorSession(storage: storage, configuration: returnToNote == nil
+            ? .init(showsWritingBar: false)
+            : .init(supportedCommands: Set(FormatCommand.allCases).subtracting([.link]),
+                    limitsWritingBarToEditing: true,
+                    // The strip above already shows the place.
+                    showsTitle: false))
         session.mayWriteAssets = { _ in false }
+    }
+
+    /// Notebook draws its caret, check marks and pressed buttons itself, so the
+    /// SwiftUI tint does not reach them. The app's AccentColor asset is empty, and
+    /// Notebook would fall back to its own blue.
+    private static func useThemeAccent() {
+        let colors = MaayanotHanlinAppearance.colors(
+            systemTheme: UserDefaults.standard.bool(forKey: "useDefaultTheme"), accent: nil)
+        NotebookEditorAppearance.use(accent: colors.accent.map { UIColor($0) } ?? .systemBlue,
+                                     onAccent: colors.accentForeground.map { UIColor($0) })
     }
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
@@ -298,6 +342,7 @@ final class NotebookAnnotationEditorPresentation {
         guard !started, !closed else { throw NotebookEditorError.busy }
         try storage.requireCurrent()
         try session.beginDraft(draft)
+        handedOverSource = draft.source
         started = true
         stage = .editing
     }
@@ -319,7 +364,9 @@ final class NotebookAnnotationEditorPresentation {
             stage = .editing
         } catch {
             stage = .failed
-            message = String(localized: "Notebook could not open this note.", table: "UnifiedAnnotationEditors")
+            message = belongsToNoteSheet
+                ? String(localized: "The note could not be opened.", table: "UnifiedAnnotationEditors")
+                : String(localized: "Notebook could not open this note.", table: "UnifiedAnnotationEditors")
         }
     }
 
@@ -348,6 +395,7 @@ final class NotebookAnnotationEditorPresentation {
         try session.select(NSRange(location: 0, length: (session.source as NSString).length))
         try session.replaceSelection(with: source)
         try session.select(selection)
+        handedOverSource = source
         session.configuration.isReadOnly = true
         restoredPlainDraft = .init(draft: draft, baseline: baseline,
             controllerGeneration: session.controller.inspectionGeneration)
@@ -398,8 +446,11 @@ final class NotebookAnnotationEditorPresentation {
         saveOperation = Task { [self] in
             defer { saveOperation = nil }
             do {
+                if try await returnPlainText() { return }
                 _ = try await session.save()
-                if session.hasUnsavedChanges {
+                if returnToNote != nil, !session.hasUnsavedChanges {
+                    finish(.saved)
+                } else if session.hasUnsavedChanges {
                     message = String(localized: "Earlier changes were saved. Your newer draft remains open.",
                                      table: "UnifiedAnnotationEditors")
                 } else {
@@ -413,6 +464,29 @@ final class NotebookAnnotationEditorPresentation {
                                  table: "UnifiedAnnotationEditors")
             }
         }
+    }
+
+    /// A note that never had formatting and still has none stays an ordinary
+    /// note: the sheet's own Save writes it, so it remains editable there and in
+    /// older versions. A formatted body is never turned back into plain text.
+    private func returnPlainText() async throws -> Bool {
+        guard let returnToNote, startsPlain, returnToNote.canReceiveText(),
+              !session.hasUnacknowledgedSave, !session.hasUnacknowledgedCreation,
+              let syntax = session.document?.syntax ?? session.draft?.syntax,
+              NotebookAnnotationProjection.isPlain(session.source, syntax: syntax) else { return false }
+        try await storage.requireUnchangedSource()
+        // Typing can continue during the read; decide on the text as it is now.
+        let source = session.source
+        guard returnToNote.canReceiveText(),
+              NotebookAnnotationProjection.isPlain(source, syntax: syntax) else { return false }
+        finish(.plainText(source))
+        return true
+    }
+
+    private func finish(_ outcome: AnnotationExpandedNoteReturn.Outcome) {
+        returnToNote?.finish(outcome)
+        retire()
+        isFinished = true
     }
 
     func close(discardingDraft: Bool = false) throws {
@@ -454,18 +528,28 @@ struct NotebookAnnotationEditorView: View {
                         Text("Opening the saved note…", tableName: "OriginalAnnotationEditor")
                     }
                 case .editing:
-                    NotebookEditorView(session: model.session)
+                    NotebookEditorView(session: model.session, showsToolbar: !model.belongsToNoteSheet)
                         .accessibilityIdentifier("annotation-notebook-editor-host")
                         .accessibilityElement(children: .contain)
                 case .failed:
                     ContentUnavailableView {
                         Label {
-                            Text("Notebook could not open this note.", tableName: "UnifiedAnnotationEditors")
+                            if model.belongsToNoteSheet {
+                                Text("The note could not be opened.", tableName: "UnifiedAnnotationEditors")
+                            } else {
+                                Text("Notebook could not open this note.", tableName: "UnifiedAnnotationEditors")
+                            }
                         } icon: { Image(systemName: "exclamationmark.triangle") }
                     }
                 }
             }
-            .navigationTitle(Text("Notebook", tableName: "UnifiedAnnotationEditors"))
+            .background {
+                // Every region, the keyboard's too: otherwise black or white shows
+                // around the bar above the keyboard.
+                if model.belongsToNoteSheet { Color.appBackground.ignoresSafeArea() }
+            }
+            .navigationTitle(model.belongsToNoteSheet
+                ? Text("Note") : Text("Notebook", tableName: "UnifiedAnnotationEditors"))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -474,7 +558,12 @@ struct NotebookAnnotationEditorView: View {
                             .font(.callout).lineLimit(4).textSelection(.enabled)
                             .accessibilityIdentifier("annotation-notebook-editor-source-context")
                     } label: {
-                        Label(model.annotation.resolvedBookTitle, systemImage: "book.closed")
+                        Label {
+                            // Text colour, not the accent, which is only 3:1 on beige.
+                            if model.belongsToNoteSheet {
+                                Text(model.annotation.resolvedBookTitle).foregroundStyle(Color.primary)
+                            } else { Text(model.annotation.resolvedBookTitle) }
+                        } icon: { Image(systemName: "book.closed") }
                             .font(.subheadline)
                     }
                     .accessibilityIdentifier("annotation-notebook-editor-source")
@@ -490,18 +579,24 @@ struct NotebookAnnotationEditorView: View {
                             .font(.footnote)
                     }
                 }
-                .padding(.horizontal).padding(.vertical, 8).background(.bar)
+                .padding(.horizontal).padding(.vertical, 8)
+                .background(model.belongsToNoteSheet ? AnyShapeStyle(Color.appCellBackground) : AnyShapeStyle(.bar))
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    AnnotationEditorNextOpeningMenu(isEnabled: model.storage.isCurrent && !model.session.isBusy,
-                        scope: { try model.storage.preferenceScope() })
+                if !model.belongsToNoteSheet {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        AnnotationEditorNextOpeningMenu(isEnabled: model.storage.isCurrent && !model.session.isBusy,
+                            scope: { try model.storage.preferenceScope() })
+                    }
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        if model.session.hasUnsavedChanges { confirmingDiscard = true }
-                        else { close() }
-                    } label: { Text("Close", tableName: "OriginalAnnotationEditor") }
+                        if model.needsDiscardConfirmation { confirmingDiscard = true }
+                        else { close(discardingDraft: model.session.hasUnsavedChanges) }
+                    } label: {
+                        if model.belongsToNoteSheet && model.session.hasUnsavedChanges { Text("Cancel") }
+                        else { Text("Close", tableName: "OriginalAnnotationEditor") }
+                    }
                     .disabled(!model.canClose)
                     .accessibilityIdentifier("annotation-notebook-editor-close")
                 }
@@ -527,7 +622,11 @@ struct NotebookAnnotationEditorView: View {
                 Button("OK", role: .cancel) {}
             }
         }
+        .modifier(NoteSheetColors(isOn: model.belongsToNoteSheet))
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
+        .onChange(of: model.isFinished, initial: true) { _, finished in
+            if finished { leave() }
+        }
         .task {
             if !retainsModelWhenHidden { await model.begin() }
         }
@@ -539,10 +638,22 @@ struct NotebookAnnotationEditorView: View {
     private func close(discardingDraft: Bool = false) {
         do {
             try model.close(discardingDraft: discardingDraft)
-            if let closeRetainedPresentation { closeRetainedPresentation() }
-            else { dismiss() }
+            leave()
         }
         catch { closeFailed = true }
+    }
+
+    private func leave() {
+        if let closeRetainedPresentation { closeRetainedPresentation() }
+        else { dismiss() }
+    }
+}
+
+/// The note sheet's tint. A root tint does not reach this cover's toolbar.
+private struct NoteSheetColors: ViewModifier {
+    let isOn: Bool
+    func body(content: Content) -> some View {
+        if isOn { content.themeTint().presentationBackground(Color.appBackground) } else { content }
     }
 }
 #endif

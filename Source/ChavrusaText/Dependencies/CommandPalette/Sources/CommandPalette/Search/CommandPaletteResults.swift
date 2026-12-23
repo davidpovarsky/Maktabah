@@ -52,8 +52,8 @@ public enum CommandPaletteRow: Identifiable, Hashable, Sendable {
         return nil
     }
 
-    /// Only commands can be selected; headers are skipped.
-    public var isSelectable: Bool { item != nil }
+    /// Only commands can be selected; headers and status rows are skipped.
+    public var isSelectable: Bool { item.map { $0.command.role != .status } ?? false }
 }
 
 /// Turns a query and a list of commands into the sections the palette shows.

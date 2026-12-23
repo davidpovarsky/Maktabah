@@ -262,19 +262,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
 
     /// Only public ancestors of this exact original list are considered.
     private func originalSearchController() -> UISearchController? {
-        var candidates: [UISearchController] = []
-        var current: UIViewController? = self
-        while let controller = current {
-            if let candidate = controller.navigationItem.searchController,
-               !candidates.contains(where: { $0 === candidate }) { candidates.append(candidate) }
-            if let navigation = controller.navigationController,
-               let top = navigation.topViewController,
-               view.isDescendant(of: navigation.view),
-               let candidate = top.navigationItem.searchController,
-               !candidates.contains(where: { $0 === candidate }) { candidates.append(candidate) }
-            current = controller.parent
-        }
-        return candidates.count == 1 ? candidates[0] : nil
+        enclosingSearchController()
     }
 
     private func registerIfSettled() {

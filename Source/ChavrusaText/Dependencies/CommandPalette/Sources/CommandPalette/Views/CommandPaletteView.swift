@@ -11,11 +11,15 @@ public struct CommandPaletteStyle {
     let header: (String) -> AnyView
     /// Shown instead of results while the field is empty.
     let start: AnyView
+    /// Replaces the magnifier of the search field, so that a host can show it working.
+    let searchIcon: AnyView?
 
-    public init(row: @escaping (CommandPaletteItem, Bool) -> AnyView, header: @escaping (String) -> AnyView, start: AnyView) {
+    public init(row: @escaping (CommandPaletteItem, Bool) -> AnyView, header: @escaping (String) -> AnyView, start: AnyView,
+                searchIcon: AnyView? = nil) {
         self.row = row
         self.header = header
         self.start = start
+        self.searchIcon = searchIcon
     }
 }
 
@@ -157,9 +161,13 @@ public struct CommandPaletteView: View {
 
     private var searchField: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 18, weight: .medium))
-                .foregroundStyle(.secondary)
+            if let icon = style?.searchIcon {
+                icon
+            } else {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundStyle(.secondary)
+            }
 
             #if os(iOS)
             PaletteSearchTextField(text: $query, placeholder: placeholder,
@@ -254,6 +262,7 @@ public struct CommandPaletteView: View {
                                 .id(item.id)
                                 .accessibilityIdentifier("command-palette-row-" + item.id)
                                 .accessibilityAddTraits(item.id == selection.selectedRowID ? .isSelected : [])
+                                .accessibilityRemoveTraits(item.command.role == .status ? .isButton : [])
                             }
                         }
                     }
@@ -332,7 +341,8 @@ public struct CommandPaletteView: View {
     private func run(_ item: CommandPaletteItem) {
         guard isActive else { return }
         // Metadata equality can retain a row whose action has since changed.
-        guard let command = commands.first(where: { $0.id == item.command.id }) else { return }
+        guard let command = commands.first(where: { $0.id == item.command.id }), command.role != .status else { return }
+        guard command.role == .run else { command.action(); return }
         recents.record(command)
         onDismiss()
         command.action()

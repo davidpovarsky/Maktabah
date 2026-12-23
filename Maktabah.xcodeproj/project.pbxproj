@@ -1466,6 +1466,9 @@
 		6D1791650F3AFF85633314E5 /* OtzariaHanlinChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B179A7D53E7B5E5F7920D18 /* OtzariaHanlinChatView.swift */; };
 		C602CE80DF39A5B42186166E /* MaayanotSidebarAdaptableTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */; };
 		F5B7AD9BDB9271AFAEEC9A48 /* MaayanotLibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */; };
+		5CA2D1220000000000000B01 /* LibraryPlacePath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A01 /* LibraryPlacePath.swift */; };
+		5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */; };
+		5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A03 /* SearchFieldLens.swift */; };
 		F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */; };
 		F5B7AD9BDB9271AFAEEC9A4C /* MaayanotAddOnsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */; };
 		1336DD656DE138803B43C726 /* LibraryStudyCommentators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */; };
@@ -2522,6 +2525,8 @@
 		0FDE97EDECE2694345504092 /* AnnotationEditorSettingsUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */; };
 		B8BBC2E812E1521C724B7795 /* AnnotationEditorSettingsUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */; };
 		3677D1C4629549D893A43FCA /* AnnotationEditorChoiceUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */; };
+		A17E0C51D2B34F6689E0A101 /* AnnotationEditorEntryShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17E0C51D2B34F6689E0A102 /* AnnotationEditorEntryShared.swift */; };
+		A17E0C51D2B34F6689E0A103 /* AnnotationExpandedNoteEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17E0C51D2B34F6689E0A104 /* AnnotationExpandedNoteEntry.swift */; };
 		218A8F22B62B33E3C3B624DC /* AnnotationEditorPresentationHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */; };
 		84DC3A3583C5624B1A77681E /* OtzariaSourceAnchorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */; };
 		E85391FB191EC7C59A45FE64 /* OtzariaSourceAnchorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */; };
@@ -6493,6 +6498,9 @@
 		0B179A7D53E7B5E5F7920D18 /* OtzariaHanlinChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift; sourceTree = SOURCE_ROOT; };
 		649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1220000000000000A01 /* LibraryPlacePath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlacePath.swift; path = Source/ChavrusaText/Library/LibraryPlacePath.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlaceRow.swift; path = Source/ChavrusaText/Library/LibraryPlaceRow.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1220000000000000A03 /* SearchFieldLens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchFieldLens.swift; path = Source/ChavrusaText/Search/UI/SearchFieldLens.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotBookCover.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/MaayanotAddOnsSheet.swift; sourceTree = SOURCE_ROOT; };
 		9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift; sourceTree = SOURCE_ROOT; };
@@ -7670,6 +7678,8 @@
 		D94E5B27CE2E3BD4D2D8A356 /* AnnotationEditorDraftSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"; sourceTree = "<group>"; };
 		9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift"; sourceTree = "<group>"; };
 		443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift"; sourceTree = "<group>"; };
+		A17E0C51D2B34F6689E0A102 /* AnnotationEditorEntryShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorEntryShared.swift"; sourceTree = "<group>"; };
+		A17E0C51D2B34F6689E0A104 /* AnnotationExpandedNoteEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationExpandedNoteEntry.swift"; sourceTree = "<group>"; };
 		0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift"; sourceTree = "<group>"; };
 		3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift"; sourceTree = "<group>"; };
 		E1519F2DC77081DF487CDB76 /* OtzariaSourceAnchorNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedDocuments/OtzariaSourceAnchorNavigation.swift"; sourceTree = "<group>"; };
@@ -8478,6 +8488,8 @@
 				D94E5B27CE2E3BD4D2D8A356 /* AnnotationEditorDraftSwitch.swift */,
 				9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */,
 				443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */,
+				A17E0C51D2B34F6689E0A102 /* AnnotationEditorEntryShared.swift */,
+				A17E0C51D2B34F6689E0A104 /* AnnotationExpandedNoteEntry.swift */,
 				0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */,
 				3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */,
 				E1519F2DC77081DF487CDB76 /* OtzariaSourceAnchorNavigation.swift */,
@@ -10171,6 +10183,8 @@
 				0B179A7D53E7B5E5F7920D18 /* OtzariaHanlinChatView.swift */,
 				649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */,
 				06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */,
+				5CA2D1220000000000000A01 /* LibraryPlacePath.swift */,
+				5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */,
 				06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */,
 				06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */,
 				9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */,
@@ -10222,6 +10236,7 @@
 				5CA2D0000000000000000003 /* GlobalSearchMotion.swift */,
 				1F4FE062C3A730319E3E417E /* GlobalSearchSessionPresentation.swift */,
 				5389C28E1836740638EE4ADF /* GlobalSearchToolbar.swift */,
+				5CA2D1220000000000000A03 /* SearchFieldLens.swift */,
 				AFA71DFF1B37DDE8B890673D /* NativeGlobalSearchField.swift */,
 			);
 			name = "Global Search UI";
@@ -12236,6 +12251,9 @@
 				6D1791650F3AFF85633314E5 /* OtzariaHanlinChatView.swift in Sources */,
 				C602CE80DF39A5B42186166E /* MaayanotSidebarAdaptableTabs.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A48 /* MaayanotLibraryHomeView.swift in Sources */,
+				5CA2D1220000000000000B01 /* LibraryPlacePath.swift in Sources */,
+				5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */,
+				5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A4C /* MaayanotAddOnsSheet.swift in Sources */,
 				1336DD656DE138803B43C726 /* LibraryStudyCommentators.swift in Sources */,
@@ -12852,6 +12870,8 @@
 				369AA2E22EDA9D483078B700 /* AnnotationEditorDraftSwitch.swift in Sources */,
 				B8BBC2E812E1521C724B7795 /* AnnotationEditorSettingsUI.swift in Sources */,
 				3677D1C4629549D893A43FCA /* AnnotationEditorChoiceUI.swift in Sources */,
+				A17E0C51D2B34F6689E0A101 /* AnnotationEditorEntryShared.swift in Sources */,
+				A17E0C51D2B34F6689E0A103 /* AnnotationExpandedNoteEntry.swift in Sources */,
 				218A8F22B62B33E3C3B624DC /* AnnotationEditorPresentationHost.swift in Sources */,
 				94FD6A6D6463C2665ADE3D32 /* OtzariaSourceAnchorBridge.swift in Sources */,
 				F5D7F49D3942BEE2C9DF590D /* OtzariaSourceAnchorNavigation.swift in Sources */,

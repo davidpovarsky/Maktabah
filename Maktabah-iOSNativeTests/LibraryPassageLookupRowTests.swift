@@ -32,7 +32,7 @@ final class LibraryPassageLookupRowTests: XCTestCase {
         XCTAssertEqual(Row.ending(for: .init(matches: [], couldNotCheck: true)), .couldNotCheck)
         let book = BooksData(id: -31, title: "Exodus",
                              backendLocator: TextLocator(backend: .sefaria, workKey: "Exodus", position: .canonicalRef("Exodus 20")))
-        let match = LibraryPassageMatch(query: "שמות כ", locator: book.backendLocator!, book: book, detail: nil)
+        let match = LibraryPassageMatch(query: "שמות כ", locator: book.backendLocator!, book: book)
         XCTAssertEqual(Row.ending(for: .init(matches: [match], couldNotCheck: false)), .found)
         XCTAssertEqual(Row.ending(for: .init(matches: [match], couldNotCheck: true)), .found)
     }

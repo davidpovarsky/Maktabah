@@ -65,6 +65,7 @@ struct TOCNodeRow: View {
             }
             // Berikan indentasi di sebelah kanan berdasarkan level (RTL: leading = kanan)
             .padding(.leading, CGFloat(max(0, item.level - 1)) * 24)
+            .modifier(ContentsSelectedRowObserver(id: item.id, isSelected: item.id == selectedId))
             .id(item.id)
             .environment(\.layoutDirection, .rightToLeft)
             

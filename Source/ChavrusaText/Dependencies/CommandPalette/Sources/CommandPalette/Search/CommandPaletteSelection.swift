@@ -68,7 +68,7 @@ public struct CommandPaletteSelection: Hashable, Sendable {
     /// command is not listed.
     @discardableResult
     public mutating func select(commandID: Command.ID) -> Bool {
-        guard let found = rows.firstIndex(where: { $0.item?.command.id == commandID }) else { return false }
+        guard let found = rows.firstIndex(where: { $0.item?.command.id == commandID && $0.isSelectable }) else { return false }
         index = found
         return true
     }

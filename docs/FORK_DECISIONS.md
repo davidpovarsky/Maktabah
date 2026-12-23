@@ -148,6 +148,28 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `AnnotationEditorSidebarColumnGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. It guards the rule, not the modifier:
   attaching `.inspector` without the `enabled` check would not fail it.
 
+### One expand button opens the Notebook editor, without Anytype
+- **What:**
+  - The note sheet has one icon button, "Expand" (`annotation-expand`), beside the add-ons icon. It opens the
+    Notebook editor full screen with the text already typed. No editor menu, format choice or conflict rows.
+  - Notebook compiles, registers and opens without the Anytype framework. What both editors share is in
+    `AnnotationEditorEntryShared.swift`. A build that has the framework keeps its editor chooser.
+  - Text left without formatting returns to the sheet and is saved by the sheet's own Save. Only formatted text
+    becomes a formatted note, which the sheet shows read-only, with its tags still editable.
+  - The text kept beside the formatted body is readable text, not Markdown marks.
+  - The bar above the keyboard is Notebook's own, limited to editing (`limitsWritingBarToEditing` in its SDK).
+- **Why:** The owner chose Notebook alone, without Anytype, behind one simple button instead of technical menus
+  (2026-12-23). An ordinary note stays ordinary because a formatted one cannot be edited in the sheet or in the
+  Mac app.
+- **Rejected:** Registering Notebook with all its display modes: `.sidebar` brings back the empty iPad column (see
+  the entry above). Turning a formatted note back into plain text: the storage contract has no such save.
+  Notebook's whole bar: its attachment, drawing and camera buttons need folders this app does not grant.
+- **If undone:** The shipped builds, which have no Anytype framework, have no expanded editor at all.
+- **Where:** `AnnotationExpandedNoteEntry.swift`, `AnnotationEditorEntryShared.swift`, the `Notebook` folder, and small
+  `#elseif` branches in `iOSAnnotationEditorSheet.swift` (upstream-owned).
+- **Commit:** fc39c0b497.
+- **Test:** `NotebookExpandedNoteTests`, `NotebookAnnotationConsumerTests` in `Maktabah-iOSNativeTests`.
+
 ## Settings
 
 ### Hidden settings, and how to restore them
@@ -413,6 +435,21 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Commit:** this entry's commit.
 - **Test:** `ReaderLoadingStateTests` (the three states and the delay).
 
+### The iPhone reader's bottom bar holds the original's buttons only
+- **What:** On the iPhone the bar has the original Maktabah's buttons: place, back, forward, notes, contents. The
+  assistant (sparkles) is the last row of the reader's "More Reader Actions" menu there. The place label gives way
+  to the buttons: first without the book's name, then shortened in the middle. The header shows the full place.
+  The iPad's bar is unchanged.
+- **Why:** The bar stays faithful to the original (standing UI rule). The added assistant button, or a long place
+  such as "ברכות דף קכ״ב", folded the contents button into the system's "…". In the simulator (iOS 27.2) that "…"
+  opened nothing, in the app and in a sample with only this bar, so the contents were out of reach in portrait.
+  Not tried on a real iPhone.
+- **If undone:** The contents button disappears from the iPhone reader again.
+- **Rejected:** Ordering the assistant last, so that it alone folds: it leaves a "…" that opens nothing. Shortening
+  the label only by its middle: it cut the chapter or page.
+- **Where:** `iOSReaderBottomToolbarView.placeLabel`, `MaayanotHanlinReaderMenuRow`, `iOSReaderView.moreActionsMenu`.
+- **Test:** `ReaderBottomBarTests` (runs on an iPhone simulator only).
+
 ### Library place lookup ends within a limit, even when nothing answers
 - **What:** The place lookup behind the library search (iPhone row and iPad window) gives the local library 8 s,
   the online one 8 s, and the row a total of 12 s per attempt; after that it says "לא הצלחנו לבדוק עכשיו" and
@@ -439,6 +476,33 @@ first compiled and run in the second integration build. Until then they are unpr
   on a clean iPhone) is kept for the active library, keyed by library, coordinator generation and catalogue load,
   shared by simultaneous lookups and dropped on a reload or switch (`ActionCatalogProjectionCache`). Test:
   `ActionCatalogProjectionCacheTests`.
+
+### Library place lookup: the path to the place
+- **What:** While a typed place ("שמות כ") is looked up, the row in the library search (iPhone list, iPad window)
+  writes the path to it: the book's small cover, then תנ״ך, a line, תורה, a line, שמות, a line and an empty circle.
+  Nothing is shown for the first 300 ms; after 5 s it says "still looking". The answer fills the line and the
+  circle, and 0.14 s later the row fades into the finished one (0.22 s): full name, path, first words. No answer:
+  "לא הצלחנו לבדוק עכשיו" with "ניסיון חוזר". The magnifier in the field circles as in the main search.
+- **Why:** The owner chose this design on 2026-12-23 out of four (magnifier and shimmer, leafing book, path,
+  shelf; demo search-cards-design/library-place-animation.html).
+- **Rejected:** the other three designs. Reason not recorded.
+- **Rules that hold it together:**
+  - The book comes only from the loaded catalogue and only when it is certain: the longest title the text starts
+    with, one book of that name, followed by an address. Otherwise a plain placeholder, never a guess. An answer
+    in another book does not fill the path; the row fades to that book.
+  - One row height in every state, at every text size, so the books below never move. For the same reason the iPad
+    window does not offer its loose spelling matches until the lookup has ended.
+  - When the path does not fit, the categories give way before the book's name: one that only repeats the start of
+    the name, then the middle one ("…"), then the first. The name is cut only when it does not fit alone.
+  - A new letter in the same book does not write the path again. Every value of the movement follows from the time
+    since the path began, so a redraw cannot restart it.
+  - The lookup itself, its limits and its automatic retries are unchanged; "try again" asks for the same text once more.
+- **If undone:** The row jumps between heights and texts while a place is looked up.
+- **Where:** `LibraryPlacePath.swift` (the decisions, as values), `LibraryPlaceRow.swift`, `SearchFieldLens.swift`
+  (the magnifier, shared with the main search), `LibraryPassageLookupRow`, `LibraryCommandPaletteAdapter`,
+  `CommandRole` in the CommandPalette package.
+- **Commits:** 564e24f1, 63f2d4db, 3972d2ea.
+- **Test:** `LibraryPlacePathTests`, `StatusRowTests` (CommandPalette package).
 
 ### Online search server faults in plain words
 - **What:** A 5xx answer from Sefaria's search (after the client's one retry) is shown as "השרת לא הצליח לענות

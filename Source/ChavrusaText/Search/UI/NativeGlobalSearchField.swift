@@ -275,88 +275,21 @@ private final class GlobalSearchTextField: SubmittingSearchField {
 
     // MARK: Searching magnifier
 
-    /// The search icon (the submit button) travels a small circle without
-    /// turning while a search runs, in the tint colour, and glides back to its
-    /// place when it ends (owner-approved demo, 2026-12-22). Only the icon's
-    /// layer moves: the text, the cursor and the field stay still.
-    private var isSearchingLens = false
-    private var lensReduceMotion = false
-    private var lensObservers: [NSObjectProtocol] = []
-    private static let lensKey = "maayanot.searching-lens"
+    /// The search icon (the submit button) moves while a search runs, in the tint colour.
+    private let lens = SearchFieldLens()
 
     func setSearching(_ searching: Bool, reduceMotion: Bool) {
-        guard searching != isSearchingLens || reduceMotion != lensReduceMotion else { return }
-        isSearchingLens = searching
-        lensReduceMotion = reduceMotion
+        guard lens.setSearching(searching, reduceMotion: reduceMotion, icon: leftView) else { return }
         if let button = leftView as? UIButton {
             UIView.animate(withDuration: 0.2) {
                 button.configuration?.baseForegroundColor = searching ? self.tintColor : .label
             }
         }
-        if SearchPlaceholderTiming.lensMoves(isSearching: searching, reduceMotion: reduceMotion) {
-            startLens()
-        } else {
-            stopLens(animated: !reduceMotion)
-        }
-    }
-
-    private func startLens() {
-        guard window != nil, let layer = leftView?.layer else { return }
-        layer.removeAnimation(forKey: Self.lensKey)
-        let steps = 24
-        let animation = CAKeyframeAnimation(keyPath: "transform.translation")
-        animation.values = (0...steps).map { step in
-            let point = SearchPlaceholderTiming.lensOffset(at: Double(step) / Double(steps) * SearchPlaceholderTiming.lensRound)
-            return NSValue(cgSize: CGSize(width: point.x, height: point.y))
-        }
-        animation.calculationMode = .linear
-        animation.duration = SearchPlaceholderTiming.lensRound
-        animation.repeatCount = .infinity
-        animation.isRemovedOnCompletion = false
-        layer.add(animation, forKey: Self.lensKey)
-    }
-
-    /// From wherever it is on its circle back to its place, without a jump.
-    private func stopLens(animated: Bool) {
-        guard let layer = leftView?.layer, layer.animation(forKey: Self.lensKey) != nil else { return }
-        let current = (layer.presentation()?.value(forKeyPath: "transform.translation") as? NSValue)?.cgSizeValue ?? .zero
-        layer.removeAnimation(forKey: Self.lensKey)
-        guard animated, current != .zero else { return }
-        let back = CABasicAnimation(keyPath: "transform.translation")
-        back.fromValue = NSValue(cgSize: current)
-        back.toValue = NSValue(cgSize: .zero)
-        back.duration = SearchPlaceholderTiming.lensReturn
-        back.timingFunction = CAMediaTimingFunction(name: .easeOut)
-        layer.add(back, forKey: Self.lensKey + ".return")
-    }
-
-    /// Off screen or in the background the icon rests; it moves again when
-    /// it comes back while the search is still running.
-    private func observeLensLifecycle() {
-        guard lensObservers.isEmpty else { return }
-        let center = NotificationCenter.default
-        lensObservers = [
-            center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.stopLens(animated: false) }
-            },
-            center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    guard let self, SearchPlaceholderTiming.lensMoves(isSearching: self.isSearchingLens,
-                                                                      reduceMotion: self.lensReduceMotion) else { return }
-                    self.startLens()
-                }
-            },
-        ]
     }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window == nil {
-            stopLens(animated: false)
-        } else {
-            observeLensLifecycle()
-            if SearchPlaceholderTiming.lensMoves(isSearching: isSearchingLens, reduceMotion: lensReduceMotion) { startLens() }
-        }
+        lens.windowChanged(isAttached: window != nil)
         updateScaledTypography()
         nativeAttachmentDidChange?(self)
         #if DEBUG
