@@ -441,12 +441,13 @@ first compiled and run in the second integration build. Until then they are unpr
   screens' `NavigationStack`s. The zoom out of the tapped cover or result, and back, is built in the app: the page
   is scaled and moved from the card's frame. Without a card it slides in like a push; Reduce Motion fades it.
 - **Why:** Since 867098da the split view was pushed into the library's stack, to get the system zoom. SwiftUI then
-  sometimes laid out the reader and its toolbar without end. A small sample with no app code did the same, in one
-  run up to 34,345 times, and only on a busy machine. In the original Maktabah the split view is the root of
+  sometimes laid out the reader and its toolbar without end. In a small sample with no app code, 20 runs each on a
+  busy Mac (load over 100), the pushed split view looped in 16 runs, and 13 with a note editor over it; this
+  structure in none of 20 and 20. In the original Maktabah the split view is the root of
   the iPad screen. That the push is the cause of the stall in the app itself is not proven yet.
 - **If undone:** Opening a book on iPad can freeze the app while the device is busy.
 - **Rejected:**
-  - The split view in a `fullScreenCover` with the system zoom. In the sample, a sheet asked for by the screen
+  - The split view in a `fullScreenCover` with the system zoom. No loop in 20 runs, but in the sample a sheet asked for by the screen
     below (here settings, book information, error messages) closed the book and did not appear.
   - In place inside the tab, with the tab bar hidden. The library dropped by one row for a frame on opening.
   - Removing the library while a book is open, as before 867098da: it loses its scroll place and open pages.
