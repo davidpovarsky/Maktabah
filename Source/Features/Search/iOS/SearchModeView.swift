@@ -5,6 +5,7 @@ struct SearchModeView: View {
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.isSearching) var isSearching
     @Environment(\.searchResultZoomNamespace) private var zoomNamespace
+    @State private var searchMotion = GlobalSearchMotion()
     @State private var showingSaveResults = false
     @State private var showingSavedResults = false
     @FocusState private var isSearchFieldFocused: Bool
@@ -24,8 +25,8 @@ struct SearchModeView: View {
         @Bindable var viewModel = navigationManager.searchViewModel
 
         VStack(spacing: 0) {
-            GlobalSearchHeader(session: session, onSubmit: submitSearch)
-            GlobalSearchContent(session: session, viewModel: viewModel, onSubmit: submitSearch) {
+            GlobalSearchHeader(session: session, motion: searchMotion, onSubmit: submitSearch)
+            GlobalSearchContent(session: session, motion: searchMotion, viewModel: viewModel, onSubmit: submitSearch) {
                 searchResultsView(session: session)
             }
         }
@@ -234,7 +235,7 @@ struct SearchModeView: View {
                 guard session.nativeContinuationGeneration == publishedGeneration else { return }
                 session.searchInBook(item)
             },
-            query: session.query,
+            query: session.resultsQuery,
             mode: session.searchModeForReader,
             nearDistance: session.nearDistanceForReader
         ) { item in

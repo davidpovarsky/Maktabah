@@ -15,6 +15,11 @@ enum SearchPlaceholderTiming {
     static let stillSearching = Duration.seconds(5)
     /// The results fade in over the placeholders, all cards together.
     static let resultsFade = 0.25
+    /// A layer is in place this long before anything over it fades.
+    static let placing = Duration.milliseconds(34)
+    /// How long the magnifier still circles while the results fade in, so that
+    /// its glide ends when they are fully shown.
+    static let lensRest = Duration.milliseconds(50)
     /// One round of the magnifier, and its glide back to rest.
     static let lensRound = 1.2
     static let lensReturn = 0.22
@@ -38,6 +43,12 @@ enum SearchPlaceholderTiming {
         case replace(after: Duration)
         /// One fade over the placeholders, which stay solid underneath.
         case fade(after: Duration, seconds: Double)
+
+        var wait: Duration {
+            switch self {
+            case .replace(let wait), .fade(let wait, _): wait
+            }
+        }
     }
 
     /// `placeholdersShownFor` is nil when no placeholder appeared. A shown
@@ -66,12 +77,17 @@ enum SearchPlaceholderTiming {
     /// flashes another screen in between.
     enum Kept: Equatable {
         case results, noResults, error(String), missingIndex, cancelled, settingsChanged, history
+        /// Results of the words before the last edit, dimmed; every other
+        /// setting is still the one they were found with.
+        case outdatedResults
     }
 
     /// The same order of screens as the search content view.
-    static func screenAtSubmit(isDirty: Bool, hasSubmitted: Bool, wasCancelled: Bool, resultCount: Int,
-                               errorMessage: String?, packageMissing: Bool) -> Kept {
-        if isDirty { return .settingsChanged }
+    static func screenAtSubmit(isDirty: Bool, onlyWordsChanged: Bool, hasSubmitted: Bool, wasCancelled: Bool,
+                               resultCount: Int, errorMessage: String?, packageMissing: Bool) -> Kept {
+        // Results of other books, another engine or other options would not
+        // match what the controls above them now say.
+        if isDirty { return onlyWordsChanged && resultCount > 0 ? .outdatedResults : .settingsChanged }
         if wasCancelled { return .cancelled }
         if resultCount > 0 { return .results }
         guard hasSubmitted else { return .history }

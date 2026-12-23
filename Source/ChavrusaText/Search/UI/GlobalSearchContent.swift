@@ -2,48 +2,31 @@ import SwiftUI
 
 struct GlobalSearchContent<Results: View>: View {
     @Bindable var session: UnifiedSearchSessionController
+    let motion: GlobalSearchMotion
     let viewModel: SearchViewModel
     let onSubmit: () -> Void
     @ViewBuilder let results: () -> Results
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var showsPlaceholders = false
-    @State private var placeholdersShownAt: ContinuousClock.Instant?
-    @State private var stillSearching = false
-    /// The placeholders stay solid under the results while these fade in.
-    @State private var placeholdersUnderResults = false
-    @State private var resultsOpacity = 1.0
     private var text: StudyWorkspaceText { .appLanguage }
 
-    /// A search in its first 300 ms changes nothing on screen.
-    private var isQuiet: Bool { session.isSearching && !showsPlaceholders }
-
     var body: some View {
-        Group {
-            if session.resultsAreDirty, session.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                // A cleared field is a new start, not outdated results.
-                GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
-            } else if session.resultsAreDirty {
-                settingsChangedNotice
-            } else if isQuiet {
-                // For 300 ms whatever was on screen at submit stays unchanged.
-                keptScreen(session.heldScreen ?? .history)
-            } else if session.isSearching || (showsPlaceholders && !session.wasCancelled) {
-                GlobalSearchLoadingContent(session: session, showsPlaceholders: showsPlaceholders, stillSearching: stillSearching)
-            } else if session.wasCancelled {
-                cancelledNotice
-            } else if !session.results.isEmpty {
-                ZStack(alignment: .top) {
-                    // Solid under the cards until they have faded in.
-                    if placeholdersUnderResults {
-                        GlobalSearchLoadingContent(session: session, showsPlaceholders: true, stillSearching: stillSearching)
-                            .accessibilityHidden(true)
-                    }
-                    resultsContent.opacity(resultsOpacity)
-                }
-            } else if session.hasSubmitted {
-                GlobalSearchEmptyFeedback(session: session, onSubmit: onSubmit)
-            } else {
-                GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
+        let layers = session.searchLayers(motion.phase)
+        // The placeholders are one view from the moment they are placed until
+        // the answer covers them: a second copy would be empty while it is built.
+        ZStack(alignment: .top) {
+            if layers.placeholders {
+                GlobalSearchLoadingContent(session: session, stillSearching: motion.stillSearching)
+                    .accessibilityHidden(layers.front != nil && layers.frontIsVisible)
+                    .transition(.identity)
+            }
+            if let front = layers.front {
+                screen(front)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.appBackground)
+                    .opacity(layers.frontIsVisible ? 1 : 0)
+                    .allowsHitTesting(layers.frontIsVisible)
+                    .accessibilityHidden(!layers.frontIsVisible)
+                    .transition(.identity)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -52,18 +35,28 @@ struct GlobalSearchContent<Results: View>: View {
         // A new submission restarts the timing; the old run's task is cancelled,
         // so its late steps never touch the new one.
         .task(id: SearchRun(isSearching: session.isSearching, revision: session.submissionRevision)) {
-            await updatePlaceholders()
+            let hadPlaceholders = motion.phase != .rest
+            await motion.follow(isSearching: session.isSearching, isInterrupted: session.searchIsInterrupted,
+                                reduceMotion: reduceMotion, held: session)
+            guard !Task.isCancelled, hadPlaceholders, !session.isSearching, !session.searchIsInterrupted,
+                  !session.results.isEmpty else { return }
+            AccessibilityNotification.Announcement(session.loadedResultsSummary).post()
         }
     }
 
     @ViewBuilder
-    private func keptScreen(_ kept: SearchPlaceholderTiming.Kept) -> some View {
-        switch kept {
-        case .results where session.heldResults != nil: resultsContent
-        case .noResults, .error, .missingIndex: GlobalSearchEmptyFeedback(session: session, onSubmit: onSubmit, kept: kept)
+    private func screen(_ screen: SearchPlaceholderTiming.Kept) -> some View {
+        switch screen {
+        case .results, .outdatedResults:
+            // Old results of other words stay to be read, but they no longer
+            // open: a book opens at the words of the search it came from.
+            resultsContent
+                .opacity(screen == .outdatedResults ? 0.45 : 1)
+                .disabled(screen == .outdatedResults)
+        case .noResults, .error, .missingIndex: GlobalSearchEmptyFeedback(session: session, onSubmit: onSubmit, kept: screen)
         case .cancelled: cancelledNotice
         case .settingsChanged: settingsChangedNotice
-        default: GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
+        case .history: GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
         }
     }
 
@@ -124,76 +117,22 @@ struct GlobalSearchContent<Results: View>: View {
             GlobalSearchPagingFeedback(session: session)
         }
     }
-
-    /// Placeholders appear only for a search that takes a moment, and then stay
-    /// long enough not to flash; after 5 s the header says it is still
-    /// searching; the results fade in over them (SearchPlaceholderTiming).
-    private func updatePlaceholders() async {
-        let clock = ContinuousClock()
-        if session.isSearching {
-            let start = clock.now
-            stillSearching = false
-            if !showsPlaceholders {
-                try? await Task.sleep(for: SearchPlaceholderTiming.delay)
-                guard !Task.isCancelled, session.isSearching else { return }
-                // Over held results the placeholders come at once, else they fade in.
-                let overResults = session.heldResults != nil
-                session.releaseHeldResults()
-                withAnimation(overResults || reduceMotion ? nil : .easeOut(duration: SearchPlaceholderTiming.resultsFade)) {
-                    showsPlaceholders = true
-                }
-                placeholdersShownAt = clock.now
-            }
-            try? await Task.sleep(until: start + SearchPlaceholderTiming.stillSearching, clock: clock)
-            guard !Task.isCancelled, session.isSearching else { return }
-            stillSearching = true
-        } else if showsPlaceholders {
-            let shownFor = placeholdersShownAt.map { clock.now - $0 }
-            if session.wasCancelled {
-                // Stopped: the placeholders go at once.
-                showsPlaceholders = false
-                stillSearching = false
-                return
-            }
-            switch SearchPlaceholderTiming.reveal(placeholdersShownFor: shownFor, reduceMotion: reduceMotion) {
-            case .replace(let wait):
-                try? await Task.sleep(for: wait)
-                guard !Task.isCancelled else { return }
-                showsPlaceholders = false
-            case .fade(let wait, let seconds):
-                try? await Task.sleep(for: wait)
-                guard !Task.isCancelled else { return }
-                if session.results.isEmpty {
-                    showsPlaceholders = false
-                } else {
-                    placeholdersUnderResults = true
-                    resultsOpacity = 0
-                    showsPlaceholders = false
-                    withAnimation(.easeOut(duration: seconds)) { resultsOpacity = 1 }
-                    try? await Task.sleep(for: .seconds(seconds))
-                    placeholdersUnderResults = false
-                    resultsOpacity = 1
-                }
-            }
-            stillSearching = false
-            if !session.results.isEmpty {
-                AccessibilityNotification.Announcement(session.loadedResultsSummary).post()
-            }
-        }
-    }
 }
 
 /// The results header and the shape of the coming cards.
 private struct GlobalSearchLoadingContent: View {
     let session: UnifiedSearchSessionController
-    let showsPlaceholders: Bool
     /// After 5 s the same line, at the same height, says it is still searching.
     let stillSearching: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     private var text: StudyWorkspaceText { .appLanguage }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
+            // As high as the results header, whose book filter comes beside
+            // the title or under it, so the cards below do not move.
+            VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(text("Search Results", "תוצאות חיפוש")).font(.headline)
                     Text(stillSearching ? session.stillSearchingText : session.statusText)
@@ -201,21 +140,19 @@ private struct GlobalSearchLoadingContent: View {
                         .lineLimit(1)
                 }
                 .accessibilityHidden(true)
-                Spacer(minLength: 8)
-                Button(text("Stop", "עצירה")) { session.cancelSearch() }
-                    .font(.subheadline)
-                    .foregroundStyle(SearchCardTint())
-                    .frame(minHeight: 44)
-                    .accessibilityLabel(text("Stop Search", "עצור חיפוש"))
-                    .accessibilityIdentifier("global-search-cancel")
+                .frame(maxWidth: .infinity, minHeight: filterBesideTitle ? 44 : nil, alignment: .leading)
+                .overlay(alignment: .trailing) { stopButton }
+                if !filterBesideTitle {
+                    Capsule()
+                        .fill(Color.primary.opacity(0.06))
+                        .frame(height: 36)
+                        .frame(minHeight: 44)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal)
             .padding(.vertical, 8)
-            if showsPlaceholders {
-                SearchPlaceholderList()
-            } else {
-                Spacer(minLength: 0)
-            }
+            SearchPlaceholderList()
         }
         .overlay(alignment: .top) {
             Color.clear
@@ -225,21 +162,34 @@ private struct GlobalSearchLoadingContent: View {
                 .accessibilityIdentifier("global-search-loading")
         }
     }
+
+    private var filterBesideTitle: Bool {
+        GlobalSearchResultsHeader.filterBesideTitle(horizontalSizeClass, typeSize)
+    }
+
+    private var stopButton: some View {
+        Button(text("Stop", "עצירה")) { session.cancelSearch() }
+            .font(.subheadline)
+            .foregroundStyle(SearchCardTint())
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .accessibilityLabel(text("Stop Search", "עצור חיפוש"))
+            .accessibilityIdentifier("global-search-cancel")
+    }
 }
 
 private struct GlobalSearchEmptyFeedback: View {
     let session: UnifiedSearchSessionController
     let onSubmit: () -> Void
-    /// Set while a new search keeps this screen from before it.
-    var kept: SearchPlaceholderTiming.Kept? = nil
+    /// Which of them: the answer's, or the one kept from before a new search.
+    let kept: SearchPlaceholderTiming.Kept
     private var text: StudyWorkspaceText { .appLanguage }
 
     private var error: String? {
-        if let kept { if case .error(let message) = kept { return message } else { return nil } }
-        return session.errorMessage
+        if case .error(let message) = kept { message } else { nil }
     }
 
-    private var packageMissing: Bool { kept.map { $0 == .missingIndex } ?? session.packageMissing }
+    private var packageMissing: Bool { kept == .missingIndex }
 
     var body: some View {
         Group {

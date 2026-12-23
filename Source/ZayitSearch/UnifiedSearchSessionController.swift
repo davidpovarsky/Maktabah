@@ -30,7 +30,7 @@ final class UnifiedSearchSessionController {
     } }
     var isSearching: Bool = false {
         // A finished, failed or stopped search shows its own outcome.
-        didSet { if !isSearching { releaseHeldResults() } }
+        didSet { if !isSearching, !heldScreenIsLeaving { releaseHeldResults() } }
     }
     /// The results shown before this search, kept on screen for its first
     /// 300 ms so that a quick answer replaces them without a flash (owner-
@@ -41,6 +41,11 @@ final class UnifiedSearchSessionController {
     /// Whatever was on screen at submit (results, no results, an error, the
     /// history…), kept the same way.
     private(set) var heldScreen: SearchPlaceholderTiming.Kept?
+    /// The words those results were found with, so that a new search does not
+    /// mark or load them anew.
+    private(set) var heldResultsQuery: String?
+    /// While the old screen fades out, an answer must not take it away.
+    private var heldScreenIsLeaving = false
     var errorMessage: String? = nil
     var hasMore: Bool = false
     var isLoadingMore: Bool = false
@@ -379,10 +384,9 @@ final class UnifiedSearchSessionController {
         // What is on screen now stays for the first 300 ms. A search replaced
         // while it runs keeps what its own start kept.
         let wasRunning = isSearching
-        let kept = wasRunning ? heldScreen : SearchPlaceholderTiming.screenAtSubmit(
-            isDirty: resultsAreDirty, hasSubmitted: hasSubmitted, wasCancelled: wasCancelled,
-            resultCount: filteredResults.count, errorMessage: errorMessage, packageMissing: packageMissing)
-        let keptResults = wasRunning ? heldResults : kept == .results ? filteredResults : nil
+        let kept = wasRunning ? heldScreen : currentScreen
+        let keptResults = wasRunning ? heldResults : kept == .results || kept == .outdatedResults ? filteredResults : nil
+        let keptQuery = wasRunning ? heldResultsQuery : keptResults == nil ? nil : resultsQuery
         let keptSummary = wasRunning ? heldResultsSummary : keptResults == nil ? nil : loadedResultsSummary
         stopEngineWork()
         removedResultIDs.removeAll()
@@ -408,6 +412,7 @@ final class UnifiedSearchSessionController {
         heldScreen = kept
         heldResults = keptResults
         heldResultsSummary = keptSummary
+        heldResultsQuery = keptQuery
         acceptsEngineUpdates = true
         resultKitabFilter = ""
         allowsAutomaticPaging = true
@@ -858,8 +863,12 @@ final class UnifiedSearchSessionController {
         submittedConfiguration = requestConfiguration
     }
 
+    func keepUntilReleased() { heldScreenIsLeaving = true }
+
     func releaseHeldResults() {
+        heldScreenIsLeaving = false
         guard heldResults != nil || heldResultsSummary != nil || heldScreen != nil else { return }
+        heldResultsQuery = nil
         heldResults = nil
         heldResultsSummary = nil
         heldScreen = nil

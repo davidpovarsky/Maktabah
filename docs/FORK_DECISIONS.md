@@ -313,6 +313,13 @@ first compiled and run in the second integration build. Until then they are unpr
   they touch `isSearching`, and the Otzaria engine checks its own `searchGeneration` before `isSearching = false`.
 - **Test:** `SearchLoadingTimingTests` (under 300 ms, over 300 ms, 5 s, stop, a replaced query, Reduce Motion,
   the magnifier's circle, the screen kept at submit).
+- **2026-12-23, after measuring app 6 against the demo:** the old screen, the placeholders and the answer are now
+  layers in one fixed order (`GlobalSearchMotion`, `SearchLayers`), each put in place before the one over it fades.
+  The magnifier rests when the answer is seen, not when the engine ends. While only the words are edited the old
+  results stay, dimmed and not opening; other books, engine or options still show "the search settings changed",
+  because those results no longer match the controls above them.
+- **Rejected:** choosing one screen at a time with an animated change between them. SwiftUI drew the history for
+  25-40 ms while the kept screen was released, and a second, still empty copy of the placeholders under the answer.
 
 ### Search cards open in rows
 - **What:** Each found place is four List rows of its book's card: the place line and arrow; the lines before

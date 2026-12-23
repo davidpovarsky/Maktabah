@@ -14,13 +14,13 @@ struct GlobalSearchResultsHeader: View {
 
     /// Beside the title where there is room; under it on an iPhone and at
     /// large text sizes, so the title and count are never cut off.
-    private var filterBesideTitle: Bool {
-        horizontalSizeClass == .regular && !typeSize.isAccessibilitySize
+    static func filterBesideTitle(_ width: UserInterfaceSizeClass?, _ typeSize: DynamicTypeSize) -> Bool {
+        width == .regular && !typeSize.isAccessibilitySize
     }
 
     var body: some View {
         Group {
-            if filterBesideTitle {
+            if Self.filterBesideTitle(horizontalSizeClass, typeSize) {
                 HStack(alignment: .center, spacing: 12) {
                     title
                     Spacer(minLength: 8)
