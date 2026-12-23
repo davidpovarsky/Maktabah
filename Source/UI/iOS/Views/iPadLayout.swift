@@ -522,6 +522,11 @@ struct iPadLayout: View {
             .toolbarBackground(.hidden, for: .bottomBar)
             .toolbarBackground(.hidden, for: .tabBar)
             .accessibilityElement(children: .contain)
+            // VoiceOver's two-finger scrub: there is no stack around the book to answer it.
+            .accessibilityAction(.escape) {
+                tocColumnVisibility = .detailOnly
+                closeReader()
+            }
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
             .modifier(Exact9401ViewerToolbar(manager: bManager))
