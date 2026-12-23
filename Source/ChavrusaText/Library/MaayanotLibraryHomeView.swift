@@ -10,7 +10,7 @@ struct MaayanotLibraryHomeView: View {
     @State private var shelves: [MaayanotShelf] = []
     /// Top-level category of every book, for its cover colour.
     @State private var categories: [Int: (name: String, palette: MaayanotCoverPalette)] = [:]
-    let zoomNamespace: Namespace.ID
+    let zoom: MaayanotReaderZoom
     @Binding var zoomSource: String?
     var history = HistoryViewModel.shared
 
@@ -31,7 +31,7 @@ struct MaayanotLibraryHomeView: View {
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("library-recent-shelf")
                 }
-                ForEach(shelves) { MaayanotShelfRow(shelf: $0, zoomNamespace: zoomNamespace, open: open) }
+                ForEach(shelves) { MaayanotShelfRow(shelf: $0, zoom: zoom, open: open) }
                 if library.hasMoreAuthors {
                     // Authors arrive a page at a time; the list has a "load more" row.
                     ProgressView()
@@ -47,7 +47,7 @@ struct MaayanotLibraryHomeView: View {
         .themeTint()
         .overlay { placeholder }
         .navigationDestination(for: MaayanotCategoryRoute.self) {
-            MaayanotCategoryView(category: $0.category, palette: $0.palette, rootName: $0.rootName, zoomNamespace: zoomNamespace, open: open)
+            MaayanotCategoryView(category: $0.category, palette: $0.palette, rootName: $0.rootName, zoom: zoom, open: open)
         }
         .task { await library.loadLibrary() }
         .onChange(of: library.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in
@@ -66,7 +66,7 @@ struct MaayanotLibraryHomeView: View {
                 ForEach(history.historyBooks.prefix(12)) { book in
                     let place = categories[book.id]
                     MaayanotRecentCard(book: book, category: place?.name, palette: place?.palette ?? .forCategory(book.book),
-                                       zoomNamespace: zoomNamespace, open: continueReading)
+                                       zoom: zoom, open: continueReading)
                 }
             }
             .scrollTargetLayout()
@@ -176,7 +176,7 @@ private enum MaayanotShelfMetrics {
 
 private struct MaayanotShelfRow: View {
     let shelf: MaayanotShelf
-    let zoomNamespace: Namespace.ID
+    let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
 
     var body: some View {
@@ -200,7 +200,7 @@ private struct MaayanotShelfRow: View {
                         ForEach(shelf.books) { book in
                             MaayanotBookCard(book: book, source: "shelf-\(shelf.category.id)-\(book.id)",
                                              palette: shelf.palette, categoryName: shelf.category.name,
-                                             zoomNamespace: zoomNamespace, open: open)
+                                             zoom: zoom, open: open)
                                 .frame(width: MaayanotShelfMetrics.cardWidth)
                                 .modifier(MaayanotShelfDepth())
                         }
@@ -222,7 +222,7 @@ private struct MaayanotCategoryView: View {
     let category: CategoryData
     let palette: MaayanotCoverPalette
     let rootName: String
-    let zoomNamespace: Namespace.ID
+    let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
 
     private var folders: [CategoryData] {
@@ -246,7 +246,7 @@ private struct MaayanotCategoryView: View {
                         ForEach(books) { book in
                             MaayanotBookCard(book: book, source: "category-\(category.id)-\(book.id)",
                                              palette: palette, categoryName: rootName,
-                                             zoomNamespace: zoomNamespace, open: open)
+                                             zoom: zoom, open: open)
                         }
                     }
                 }
@@ -300,7 +300,7 @@ private struct MaayanotBookCard: View {
     let source: String
     let palette: MaayanotCoverPalette
     let categoryName: String?
-    let zoomNamespace: Namespace.ID
+    let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
 
     var body: some View {
@@ -309,9 +309,7 @@ private struct MaayanotBookCard: View {
                 .frame(height: MaayanotShelfMetrics.cardHeight)
         }
         .buttonStyle(MaayanotCoverPressStyle())
-        .matchedTransitionSource(id: source, in: zoomNamespace) {
-            $0.clipShape(.rect(cornerRadius: 10))
-        }
+        .modifier(MaayanotReaderZoomSource(id: source, zoom: zoom))
         .modifier(MaayanotBookMenu(book: book, palette: palette, categoryName: categoryName) { open(book, source) })
         .accessibilityLabel(book.book)
     }
@@ -322,7 +320,7 @@ private struct MaayanotRecentCard: View {
     let book: BooksData
     let category: String?
     let palette: MaayanotCoverPalette
-    let zoomNamespace: Namespace.ID
+    let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
     @Environment(\.locale) private var locale
 
@@ -355,9 +353,7 @@ private struct MaayanotRecentCard: View {
             }
         }
         .buttonStyle(MaayanotCoverPressStyle())
-        .matchedTransitionSource(id: source, in: zoomNamespace) {
-            $0.background(.appCellBackground).clipShape(.rect(cornerRadius: 20))
-        }
+        .modifier(MaayanotReaderZoomSource(id: source, zoom: zoom))
         .modifier(MaayanotBookMenu(book: book, palette: palette, categoryName: category) { open(book, source) })
         .accessibilityElement(children: .combine)
     }
@@ -454,78 +450,106 @@ private struct MaayanotPaperCard: ViewModifier {
     }
 }
 
-/// While a book is open, a sideways swipe turns the sidebar's pages or the
-/// book's; closing the book belongs to its own back button.
-struct MaayanotReaderBackSwipeGuard: UIViewControllerRepresentable {
-    var closing: MaayanotReaderClosing?
+// MARK: - The open book on iPad
 
-    func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) {
-        closing?.controller = controller
-        controller.suspend()
-    }
-
-    final class Controller: UIViewController {
-        private weak var owner: UINavigationController?
-
-        /// Drops the zoom from the pushed screen, so it leaves by the plain pop.
-        func usesStandardTransition() { owner?.topViewController?.preferredTransition = nil }
-
-        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); suspend() }
-        override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); suspend() }
-        override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated); set(true) }
-
-        func suspend() {
-            if owner == nil { owner = navigationController }
-            set(false)
-        }
-
-        private func set(_ enabled: Bool) {
-            owner?.interactivePopGestureRecognizer?.isEnabled = enabled
-            if #available(iOS 26.0, *) { owner?.interactiveContentPopGestureRecognizer?.isEnabled = enabled }
-            // The zoom adds its own ways to close: a pull down, which here
-            // turns to the previous chapter, and a drag from the edge, which
-            // opens the sidebar. They sit on the pushed screen's own view.
-            var next: UIView? = view
-            while let current = next, current !== owner?.view {
-                for gesture in current.gestureRecognizers ?? [] {
-                    guard let name = gesture.name, name.contains("ZoomInteractiveDismiss"), !name.contains("Pinch") else { continue }
-                    gesture.isEnabled = enabled
-                }
-                next = current.superview
-            }
-        }
-    }
-}
-
-/// Lets the layout choose how the open book leaves the screen.
+/// Where the cards on screen are, and which of them opened the current book.
+/// Not observed: a frame is only read when a book opens or closes.
 @MainActor
-final class MaayanotReaderClosing {
-    weak var controller: MaayanotReaderBackSwipeGuard.Controller?
-    func usesStandardTransition() { controller?.usesStandardTransition() }
+final class MaayanotReaderZoom {
+    /// Nil opens and closes the book with the standard sideways slide.
+    var source: String?
+    fileprivate var frames: [String: CGRect] = [:]
+    fileprivate var sourceFrame: CGRect? { source.flatMap { frames[$0] } }
+    /// For a card whose view may be recycled while the book is open.
+    func place(_ id: String, at frame: CGRect?) { frames[id] = frame }
 }
 
 extension EnvironmentValues {
-    /// Set by the stack that shows a book over the search results, on iPad only.
-    /// On iPhone the search screen leaves the window before the pop, and UIKit
-    /// asserts (crashes) when a zoom closes onto a source outside a window.
-    @Entry var searchResultZoomNamespace: Namespace.ID?
+    /// Set by the screen that shows a book over the search results, on iPad only.
+    @Entry var searchResultZoom: MaayanotReaderZoom?
 }
 
-/// The system zoom from the tapped card into the book, and back again.
-/// Reduce Motion and books opened without a card keep the standard push.
-struct MaayanotReaderZoom: ViewModifier {
-    let source: String?
-    let namespace: Namespace.ID
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+/// A card the open book grows out of and returns to.
+struct MaayanotReaderZoomSource: ViewModifier {
+    let id: String
+    let zoom: MaayanotReaderZoom
 
     func body(content: Content) -> some View {
-        if let source, !reduceMotion {
-            content
-                .navigationTransition(.zoom(sourceID: source, in: namespace))
-        } else {
-            content
+        content
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { zoom.frames[id] = $0 }
+            .onDisappear { zoom.frames[id] = nil }
+    }
+}
+
+/// The open book stands above the whole tab view, beside the screens'
+/// NavigationStacks and never pushed into one: the reader is a
+/// NavigationSplitView, and SwiftUI can lay out a split view inside a stack
+/// endlessly on a busy device (docs/FORK_DECISIONS.md, "The iPad reader is
+/// never pushed"). The screens stay below, so their place and pages are kept,
+/// and the tab bar is covered: hiding it moved the library by a row for a frame.
+struct MaayanotReaderStage<Screens: View, Reader: View>: View {
+    let isOpen: Bool
+    let zoom: MaayanotReaderZoom
+    @ViewBuilder let screens: Screens
+    @ViewBuilder let reader: () -> Reader
+    @State private var showsReader = false
+    @State private var hasLanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    var body: some View {
+        ZStack {
+            screens
+                .allowsHitTesting(!isOpen)
+                .accessibilityHidden(isOpen)
+            if showsReader {
+                reader()
+                    .environment(\.maayanotReaderHasLanded, hasLanded)
+                    .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft))
+                    .zIndex(1)
+            }
         }
+        .onChange(of: isOpen, initial: true) { wasOpen, open in
+            // A book restored at launch is there at once.
+            guard wasOpen != open else { showsReader = open; hasLanded = open; return }
+            // The screen below stays in the window, so its search field would keep the keyboard over the book.
+            if open { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+            hasLanded = false
+            withAnimation(.smooth(duration: 0.45)) { showsReader = open } completion: { hasLanded = showsReader }
+        }
+    }
+}
+
+extension EnvironmentValues {
+    /// False while the book is still on its way. The routing surfaces inside it
+    /// measure themselves again when it lands; no layout pass would tell them.
+    @Entry var maayanotReaderHasLanded = true
+}
+
+/// Grows the book out of its card and back. It only scales and moves the
+/// finished page, so the text is not laid out again on every frame.
+private struct MaayanotReaderTransition: Transition {
+    let zoom: MaayanotReaderZoom
+    let reduceMotion: Bool
+    let rightToLeft: Bool
+
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        let away = !phase.isIdentity && !reduceMotion
+        let card = away ? zoom.sourceFrame : nil
+        let slides = away && card == nil
+        let fades = !phase.isIdentity && !slides
+        // The page is solid while it is large, and gives way to the card near its size.
+        let fade: Animation = phase == .didDisappear ? .easeIn(duration: 0.18).delay(0.2) : .easeOut(duration: 0.18)
+        content
+            .visualEffect { [rightToLeft] page, proxy in
+                let full = proxy.frame(in: .global)
+                let scale = card.map { max(0.05, $0.width / max(1, full.width)) } ?? 1
+                let slide = slides ? full.width * (rightToLeft ? -1 : 1) : 0
+                return page
+                    .scaleEffect(scale)
+                    .offset(x: card.map { $0.midX - full.midX } ?? slide, y: card.map { $0.midY - full.midY } ?? 0)
+            }
+            .animation(fade) { $0.opacity(fades ? 0 : 1) }
     }
 }
 #endif

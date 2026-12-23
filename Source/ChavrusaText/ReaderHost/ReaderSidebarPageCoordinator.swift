@@ -161,10 +161,6 @@ private struct ReaderHasRoomForStudyButtonsKey: EnvironmentKey {
     static let defaultValue = false
 }
 
-private struct ReaderBottomBarInsetKey: EnvironmentKey {
-    static let defaultValue: CGFloat = 0
-}
-
 private struct ReaderPresentsStudyProfilesKey: EnvironmentKey {
     static var defaultValue: (@MainActor () -> Void)? { nil }
 }
@@ -182,11 +178,6 @@ extension EnvironmentValues {
     var readerHasRoomForStudyButtons: Bool {
         get { self[ReaderHasRoomForStudyButtonsKey.self] }
         set { self[ReaderHasRoomForStudyButtonsKey.self] = newValue }
-    }
-
-    var readerBottomBarInset: CGFloat {
-        get { self[ReaderBottomBarInsetKey.self] }
-        set { self[ReaderBottomBarInsetKey.self] = newValue }
     }
 
     var readerPresentsStudyProfiles: (@MainActor () -> Void)? {

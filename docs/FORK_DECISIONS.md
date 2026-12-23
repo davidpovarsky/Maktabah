@@ -56,7 +56,8 @@ first compiled and run in the second integration build. Until then they are unpr
   - Test: no test.
 - **Search result cards, panel cards, loading placeholders and the zoom from a result into the book.**
   - What: One card per book in search results; the study panel's card surfaces; placeholder cards while an
-    online search loads (after 300 ms, for at least 400 ms); the system zoom from the tapped result.
+    online search loads (after 300 ms, for at least 400 ms); the zoom from the tapped result
+    (built in the app since 2026-12-23, see "The iPad reader is never pushed").
   - Why: The design in `search-cards-design/SPEC.md`, which the owner approved on 2026-12-21 ("implement
     exactly"). The spec is kept outside this repository.
   - Commits: 1b755d39b2, cfd073b1f9, 024ffb104c, 22794bd24c.
@@ -383,10 +384,10 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** A crash on closing a book opened from search on iPhone.
 - **Next step:** The zoom is off on iPhone only because of this crash. Try it again with a newer SDK.
 - **Where:**
-  - `iPhoneLayout`: no `searchResultZoomNamespace`.
+  - `iPhoneLayout`: no `searchResultZoom`.
   - `iOSMainView.adaptiveReaderPush`: no zoom argument.
-  - `MaayanotReaderZoom` is used only from `iPadLayout.readerDestination`.
-  - The `searchResultZoomNamespace` environment entry.
+  - `MaayanotReaderZoom` is used only from `iPadLayout`.
+  - The `searchResultZoom` environment entry.
 - **Commits:** 99f84ca2d6 (after a28a485088).
 - **Test:** `iPhoneSearchZoomAcceptanceTests.testOpeningAndClosingAResultThreeTimesKeepsTheResults` (UI, iPhone
   simulator; skips with a message on iPad). It opens a search result and closes the book three times, and the
@@ -434,6 +435,26 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `iOSReaderView.swift`: `ReaderLoadingPhase`, `ReaderLoadingOverlay`.
 - **Commit:** this entry's commit.
 - **Test:** `ReaderLoadingStateTests` (the three states and the delay).
+
+### The iPad reader is never pushed
+- **What:** On iPad the open book (a `NavigationSplitView`) stands in place above the tab view, as a sibling of the
+  screens' `NavigationStack`s. The zoom out of the tapped cover or result, and back, is built in the app: the page
+  is scaled and moved from the card's frame. Without a card it slides in like a push; Reduce Motion fades it.
+- **Why:** Since 867098da the split view was pushed into the library's stack, to get the system zoom. SwiftUI then
+  sometimes laid out the reader and its toolbar without end. A small sample with no app code did the same, in one
+  run up to 34,345 times, and only on a busy machine. In the original Maktabah the split view is the root of
+  the iPad screen. That the push is the cause of the stall in the app itself is not proven yet.
+- **If undone:** Opening a book on iPad can freeze the app while the device is busy.
+- **Rejected:**
+  - The split view in a `fullScreenCover` with the system zoom. In the sample, a sheet asked for by the screen
+    below (here settings, book information, error messages) closed the book and did not appear.
+  - In place inside the tab, with the tab bar hidden. The library dropped by one row for a frame on opening.
+  - Removing the library while a book is open, as before 867098da: it loses its scroll place and open pages.
+- **Differs from the system zoom:** no pinch to close the book, and no rounded corners while it moves.
+- **Where:** `MaayanotReaderStage`, `MaayanotReaderZoom`, `MaayanotReaderTransition` in
+  `MaayanotLibraryHomeView.swift`; `iPadLayout.body`; `MaktabahNativeRoutingWitness` measures again on landing.
+- **Commit:** this entry's commit, on `codex/ipad-stall-fix-20261223`.
+- **Test:** `ReaderStageTests` (iPad simulator only): the reader of the real layout is in no stack and no tab.
 
 ### The iPhone reader's bottom bar holds the original's buttons only
 - **What:** On the iPhone the bar has the original Maktabah's buttons: place, back, forward, notes, contents. The

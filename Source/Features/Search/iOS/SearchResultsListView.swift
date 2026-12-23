@@ -107,7 +107,7 @@ struct SearchResultsListView: View {
     var automaticallyLoadsMore: Bool = true
     var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
     /// Registers each row as the place a book zooms out of.
-    var zoomNamespace: Namespace.ID? = nil
+    var zoom: MaayanotReaderZoom? = nil
     var onLoadMore: (() -> Void)? = nil
     var onSearchInBook: ((SearchResultItem) -> Void)? = nil
     var query: String = ""
@@ -130,8 +130,6 @@ struct SearchResultsListView: View {
     @State private var cache = SearchResultSectionCache()
     @State private var actions = SearchResultCardActions()
     @State private var rowFrames = SearchRowFrames()
-    /// The row the open book zoomed out of, and where it was.
-    @State private var zoomSource: (id: String, frame: CGRect)?
     /// Rows on screen when the last page was requested without a tap.
     @State private var automaticPageRowCount: Int?
     @State private var showsPagingRow = false
@@ -160,14 +158,8 @@ struct SearchResultsListView: View {
             }
             .searchCardList()
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
+            .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { rowFrames.listOrigin = $0 }
             .coordinateSpace(name: SearchResultZoom.space)
-            // Behind the list: UIKit shows a zoom's source again after closing,
-            // and there it stays under the row's own card.
-            .background(alignment: .topLeading) {
-                if let zoomNamespace, let zoomSource {
-                    SearchResultZoom(id: zoomSource.id, frame: zoomSource.frame, namespace: zoomNamespace)
-                }
-            }
             .background {
                 if let nativeContinuation {
                     MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
@@ -364,7 +356,8 @@ struct SearchResultsListView: View {
     private func updateActions(keywords: [String]) {
         actions.open = { item, group in
             guard let onOpenRow else { return onSelect(item) }
-            zoomSource = rowFrames.frame(of: group.id).map { (group.id, $0) }
+            let origin = rowFrames.listOrigin
+            zoom?.place(SearchResultZoom.source(group.id), at: rowFrames.frame(of: group.id)?.offsetBy(dx: origin.x, dy: origin.y))
             onOpenRow(item, SearchResultZoom.source(group.id))
         }
         actions.toggle = { group in
@@ -413,6 +406,8 @@ struct SearchResultsListView: View {
 /// Where the rows of each place are, kept without redrawing the list.
 @MainActor
 final class SearchRowFrames {
+    /// The list's corner in the window; the rows are measured from it.
+    var listOrigin: CGPoint = .zero
     var parts: [String: [SearchResultPlacePart: CGRect]] = [:]
 
     /// The whole place: its rows together.
@@ -421,31 +416,13 @@ final class SearchRowFrames {
     }
 }
 
-/// The place a book zooms out of and closes back onto. It stands behind the
-/// list at the tapped row, outside the list's recycled cells: a cell may have
-/// left the window by the time the book closes, which UIKit does not allow
-/// for a zoom's source.
-struct SearchResultZoom: View {
-    let id: String
-    let frame: CGRect
-    let namespace: Namespace.ID
-
+/// Names the place a book zooms out of and closes back onto. Its frame is taken
+/// at the tap: the list's recycled cells may be gone when the book closes.
+enum SearchResultZoom {
     static let space = "search-result-cards"
 
     /// Prefixed, so a row never shares an identifier with a library shelf.
     static func source(_ id: String) -> String { "search-\(id)" }
-
-    var body: some View {
-        Color.appCellBackground
-            .frame(width: frame.width, height: frame.height)
-            .matchedTransitionSource(id: Self.source(id), in: namespace) {
-                $0.background(.appCellBackground).clipShape(.rect(cornerRadius: 20))
-            }
-            .offset(x: frame.minX, y: frame.minY)
-            .environment(\.layoutDirection, .leftToRight)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
 }
 
 /// The system separator, inset by the text margin on both sides.

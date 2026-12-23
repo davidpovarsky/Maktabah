@@ -19,17 +19,12 @@ struct iPadLayout: View {
     @State private var preferredLibraryCompactColumn: NavigationSplitViewColumn = .detail
     @State private var tocColumnVisibility: NavigationSplitViewVisibility = .detailOnly
     @State private var isReadingBook = false
-    /// The card that opened the current book; nil uses the standard push.
-    /// It must not change while the book is on screen or closing.
-    @State private var readerZoomSource: String?
+    /// The cards on screen, and the one that opened the current book.
+    @State private var readerZoom = MaayanotReaderZoom()
     @State private var pendingZoomSource: String?
-    @Namespace private var readerZoom
-    /// Rows of the search results; each stack zooms within its own namespace.
-    @Namespace private var searchZoom
-    /// The tab whose stack shows the open book. The selection stays on the
+    /// The tab that shows the open book. The selection stays on the
     /// reader's own `.viewer`, which routes and menu commands rely on.
     @State private var readerHost: iOSTab = .viewer
-    @State private var readerClosing = MaayanotReaderClosing()
     @State private var sidebarPresented = false
     @State private var windowWidth: CGFloat = 0
     @State private var readerColumnWidth: CGFloat = 0
@@ -61,22 +56,15 @@ struct iPadLayout: View {
     private func closeReader() {
         guard isReadingBook else { return }
         // Another book was chosen meanwhile, so the row is not its place.
-        if readerHost == .search, !bManager.closesOntoSearchRow { readerClosing.usesStandardTransition() }
+        if readerHost == .search, !bManager.closesOntoSearchRow { readerZoom.source = nil }
         isReadingBook = false
         if readerHost == .search, selectedTab == .viewer { selectedTab = .search }
     }
 
     private func resumeReader() {
         readerHost = .viewer
-        readerZoomSource = nil
+        readerZoom.source = nil
         isReadingBook = true
-    }
-
-    private func readerIsPresented(in tab: iOSTab) -> Binding<Bool> {
-        Binding(
-            get: { readerIsActive && readerHost == tab },
-            set: { if !$0, readerHost == tab { closeReader() } }
-        )
     }
 
     private var readerDetailBackground: Color {
@@ -86,13 +74,6 @@ struct iPadLayout: View {
     /// Centred on the window, leaving the buttons their room on both sides.
     private var librarySearchWidth: CGFloat {
         min(440, max(130, windowWidth - (horizontalSizeClass == .compact ? 270 : 360)))
-    }
-
-    /// The library's stack draws the reader's bottom bar across the window, so
-    /// its buttons start after an open sidebar.
-    private var readerBottomBarInset: CGFloat {
-        guard tocColumnVisibility != .detailOnly, readerColumnWidth > 0, horizontalSizeClass != .compact else { return 0 }
-        return max(0, windowWidth - readerColumnWidth)
     }
 
     private var windowBackground: Color {
@@ -271,7 +252,111 @@ struct iPadLayout: View {
         recentAnnotations = items
     }
 
+    /// The book in place, as in the original. Never push it into a screen's
+    /// NavigationStack: see MaayanotReaderStage.
     var body: some View {
+        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom) { tabs } reader: { fullScreenReaderContent }
+        // Above the tabs, so the opened window covers them.
+        .overlay {
+            if readerIsActive {
+                ReaderLibrarySearchMorph(manager: bManager, sidebar: sidebar, sharesCatalogueQuery: false)
+            } else if selectedTab == .viewer {
+                ReaderLibrarySearchMorph(manager: bManager, sidebar: librarySearch, sharesCatalogueQuery: false)
+            }
+        }
+        .environment(\.maayanotRootTabBarVisibility, rootTabBar)
+        .themeTint()
+        .background(windowBackground.ignoresSafeArea())
+        .onChange(of: readerIsActive, initial: true) { _, active in bManager.isReaderOnScreen = active }
+        .sheet(isPresented: $showingAddFavorites) {
+            iOSAddFavoriteSheet(viewModel: historyViewModel)
+        }
+        .sheet(isPresented: $showingProfilesSheet) {
+            if let workspace {
+                StudyProfileManagementView(workspace: workspace, manager: bManager)
+                    .environment(\.maktabahNativeRoutingSession, routingSession)
+            }
+        }
+        .onAppear {
+            guard !libraryOnly else { return }
+            if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
+                selectedTab = .search
+                savedSelectedTab = .search
+            } else {
+                selectedTab = savedSelectedTab.canonical
+            }
+            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
+                selectedTab = .viewer
+                savedSelectedTab = .viewer
+            }
+            if bManager.unifiedSearchSession.selectedBookIds != bManager.searchViewModel.selectedBookIds {
+                bManager.unifiedSearchSession.selectedBookIds = bManager.searchViewModel.selectedBookIds
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in
+            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
+                selectedTab = .viewer
+                if !libraryOnly { savedSelectedTab = .viewer }
+            }
+        }
+        .onChange(of: bManager.readerOpenRequestToken) { _, _ in
+            // A book chosen in the open sidebar keeps the sidebar; a book
+            // opened from another screen starts on the full page.
+            if !readerIsActive {
+                tocColumnVisibility = .detailOnly
+                readerHost = bManager.readerHost == .search ? .search : .viewer
+                readerZoom.source = readerHost == .search ? bManager.readerSourceRow : pendingZoomSource
+            }
+            pendingZoomSource = nil
+            selectedTab = .viewer
+            isReadingBook = true
+        }
+        .task(id: sidebarPresented) {
+            if sidebarPresented { await loadRecentAnnotations() }
+        }
+        .onChange(of: bManager.activeTabId) { _, newTabId in
+            if newTabId == nil {
+                closeReader()
+            }
+        }
+        .onChange(of: selectedTab) { _, newValue in
+            let canonical = newValue.canonical
+            if !libraryOnly { savedSelectedTab = canonical }
+            if selectedTab != canonical {
+                selectedTab = canonical
+            }
+            if canonical != .viewer {
+                isReadingBook = false
+            }
+            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
+                manager: bManager, mode: canonical.appMode) {
+                bManager.switchToMode(canonical.appMode)
+            }
+        }
+        .onChange(of: bManager.currentMode) { _, newMode in
+            let matchingTab = iOSTab(appMode: newMode)
+            if libraryOnly && matchingTab != .viewer && matchingTab != .search {
+                bManager.switchToMode(.viewer)
+                selectedTab = .viewer
+                return
+            }
+            if selectedTab != matchingTab {
+                selectedTab = matchingTab
+            }
+        }
+        .onChange(of: bManager.searchViewModel.selectedBookIds) { _, newIds in
+            if bManager.unifiedSearchSession.selectedBookIds != newIds {
+                bManager.unifiedSearchSession.selectedBookIds = newIds
+            }
+        }
+        .onChange(of: bManager.unifiedSearchSession.selectedBookIds) { _, newIds in
+            if bManager.searchViewModel.selectedBookIds != newIds {
+                bManager.searchViewModel.setSelectedBooks(newIds)
+            }
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: selectedRoute) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
                 viewerTabContent
@@ -335,104 +420,6 @@ struct iPadLayout: View {
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)
         }
-        // Above the tabs, so the opened window covers them.
-        .overlay {
-            if readerIsActive {
-                ReaderLibrarySearchMorph(manager: bManager, sidebar: sidebar, sharesCatalogueQuery: false)
-            } else if selectedTab == .viewer {
-                ReaderLibrarySearchMorph(manager: bManager, sidebar: librarySearch, sharesCatalogueQuery: false)
-            }
-        }
-        .environment(\.maayanotRootTabBarVisibility, rootTabBar)
-        .themeTint()
-        .background(windowBackground.ignoresSafeArea())
-        .onChange(of: readerIsActive, initial: true) { _, active in bManager.isReaderOnScreen = active }
-        .sheet(isPresented: $showingAddFavorites) {
-            iOSAddFavoriteSheet(viewModel: historyViewModel)
-        }
-        .sheet(isPresented: $showingProfilesSheet) {
-            if let workspace {
-                StudyProfileManagementView(workspace: workspace, manager: bManager)
-                    .environment(\.maktabahNativeRoutingSession, routingSession)
-            }
-        }
-        .onAppear {
-            guard !libraryOnly else { return }
-            if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
-                selectedTab = .search
-                savedSelectedTab = .search
-            } else {
-                selectedTab = savedSelectedTab.canonical
-            }
-            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
-                selectedTab = .viewer
-                savedSelectedTab = .viewer
-            }
-            if bManager.unifiedSearchSession.selectedBookIds != bManager.searchViewModel.selectedBookIds {
-                bManager.unifiedSearchSession.selectedBookIds = bManager.searchViewModel.selectedBookIds
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in
-            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
-                selectedTab = .viewer
-                if !libraryOnly { savedSelectedTab = .viewer }
-            }
-        }
-        .onChange(of: bManager.readerOpenRequestToken) { _, _ in
-            // A book chosen in the open sidebar keeps the sidebar; a book
-            // opened from another screen starts on the full page.
-            if !readerIsActive {
-                tocColumnVisibility = .detailOnly
-                readerHost = bManager.readerHost == .search ? .search : .viewer
-                readerZoomSource = readerHost == .search ? bManager.readerSourceRow : pendingZoomSource
-            }
-            pendingZoomSource = nil
-            selectedTab = .viewer
-            isReadingBook = true
-        }
-        .task(id: sidebarPresented) {
-            if sidebarPresented { await loadRecentAnnotations() }
-        }
-        .onChange(of: bManager.activeTabId) { _, newTabId in
-            if newTabId == nil {
-                closeReader()
-            }
-        }
-        .onChange(of: selectedTab) { _, newValue in
-            let canonical = newValue.canonical
-            if !libraryOnly { savedSelectedTab = canonical }
-            if selectedTab != canonical {
-                selectedTab = canonical
-            }
-            if canonical != .viewer {
-                isReadingBook = false
-            }
-            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
-                manager: bManager, mode: canonical.appMode) {
-                bManager.switchToMode(canonical.appMode)
-            }
-        }
-        .onChange(of: bManager.currentMode) { _, newMode in
-            let matchingTab = iOSTab(appMode: newMode)
-            if libraryOnly && matchingTab != .viewer && matchingTab != .search {
-                bManager.switchToMode(.viewer)
-                selectedTab = .viewer
-                return
-            }
-            if selectedTab != matchingTab {
-                selectedTab = matchingTab
-            }
-        }
-        .onChange(of: bManager.searchViewModel.selectedBookIds) { _, newIds in
-            if bManager.unifiedSearchSession.selectedBookIds != newIds {
-                bManager.unifiedSearchSession.selectedBookIds = newIds
-            }
-        }
-        .onChange(of: bManager.unifiedSearchSession.selectedBookIds) { _, newIds in
-            if bManager.searchViewModel.selectedBookIds != newIds {
-                bManager.searchViewModel.setSelectedBooks(newIds)
-            }
-        }
     }
 
     // MARK: - Tab Contents
@@ -440,8 +427,9 @@ struct iPadLayout: View {
     @ViewBuilder
     private var viewerTabContent: some View {
         libraryBrowserContent
-            .maayanotHidesRootTabBar(readerIsActive && readerHost == .viewer)
-            .maayanotKeepsRootTabSidebarAway(readerIsActive && readerHost == .viewer)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("library-column")
+            .modifier(MaktabahNativeRoutingSurface(kind: .library))
     }
 
     /// Shelves are the resting state. The original catalogue list still owns
@@ -454,7 +442,7 @@ struct iPadLayout: View {
                 if showsList {
                     iOSLibraryView()
                 } else {
-                    MaayanotLibraryHomeView(zoomNamespace: readerZoom, zoomSource: $pendingZoomSource)
+                    MaayanotLibraryHomeView(zoom: readerZoom, zoomSource: $pendingZoomSource)
                 }
             }
             .navigationTitle(iOSTab.viewer.title)
@@ -496,25 +484,10 @@ struct iPadLayout: View {
             }
             .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
             .background(Color.appBackground.ignoresSafeArea())
-            .navigationDestination(isPresented: readerIsPresented(in: .viewer)) {
-                readerDestination(namespace: readerZoom)
-            }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("library-column")
-        .modifier(MaktabahNativeRoutingSurface(kind: .library))
-    }
-
-    /// A real push, so opening and closing a book use the system zoom. Only
-    /// the stack that hosts the book presents it.
-    private func readerDestination(namespace: Namespace.ID) -> some View {
-        fullScreenReaderContent
-            .toolbarVisibility(.hidden, for: .navigationBar)
-            .background { MaayanotReaderBackSwipeGuard(closing: readerClosing) }
-            .modifier(MaayanotReaderZoom(source: readerZoomSource, namespace: namespace))
     }
 
     private var fullScreenReaderContent: some View {
@@ -543,7 +516,6 @@ struct iPadLayout: View {
                 preferredCompactColumn: $preferredLibraryCompactColumn
             )
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { readerColumnWidth = $0 }
-            .environment(\.readerBottomBarInset, readerBottomBarInset)
             .environment(\.readerHasRoomForStudyButtons, readerColumnWidth >= 600)
             .background(readerDetailBackground.ignoresSafeArea())
             .toolbarBackground(.hidden, for: .navigationBar)
@@ -560,8 +532,8 @@ struct iPadLayout: View {
             .environment(\.maayanotReaderReturnsToSearch, readerHost == .search)
         }
         .navigationSplitViewStyle(.balanced)
-        // Pushed inside the library's stack, the split must still own the whole
-        // window, so both columns reach behind the status bar as in the original.
+        // The split owns the whole window, so both columns reach behind the
+        // status bar as in the original.
         .ignoresSafeArea()
         .background(readerDetailBackground.ignoresSafeArea())
         .environment(\.chavrusaReaderSidebar, sidebar)
@@ -675,13 +647,8 @@ struct iPadLayout: View {
                 .navigationTitle(iOSTab.search.title)
                 .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
                 .background(Color.appBackground.ignoresSafeArea())
-                .environment(\.searchResultZoomNamespace, searchZoom)
-                .navigationDestination(isPresented: readerIsPresented(in: .search)) {
-                    readerDestination(namespace: searchZoom)
-                }
+                .environment(\.searchResultZoom, readerZoom)
         }
-        .maayanotHidesRootTabBar(readerIsActive && readerHost == .search)
-        .maayanotKeepsRootTabSidebarAway(readerIsActive && readerHost == .search)
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())

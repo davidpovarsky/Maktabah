@@ -519,8 +519,11 @@ struct MaktabahNativeRoutingWitness: View {
     let kind: MaktabahNativeSceneProjection.Surface
     var inspectorReader: ReaderViewModel? = nil
     @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotReaderHasLanded) private var readerHasLanded
 
     var body: some View {
+        // Read so that the witness measures itself again once the book has landed.
+        let _ = readerHasLanded
         if let session,
            kind != .inspector || inspectorReader.map({ session.ownsInspectorReader($0) }) == true,
            let state = try? session.surface(kind) {
