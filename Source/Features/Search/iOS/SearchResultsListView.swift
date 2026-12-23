@@ -159,7 +159,6 @@ struct SearchResultsListView: View {
             .searchCardList()
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowFrames.list = $0 }
-            .coordinateSpace(name: SearchResultZoom.space)
             .background {
                 if let nativeContinuation {
                     MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
@@ -270,7 +269,7 @@ struct SearchResultsListView: View {
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
                 .equatable()
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                     rowFrames.parts[group.id, default: [:]][part] = $0
                 }
                 .background {
@@ -405,7 +404,8 @@ struct SearchResultsListView: View {
 /// Where the rows of each place are, kept without redrawing the list.
 @MainActor
 final class SearchRowFrames {
-    /// The list in the window; the rows are measured from its corner.
+    /// The list in the window, as are its rows. Measured from the list's corner they came out lower by the
+    /// height of what stands above it, and the book opened from, and closed onto, a card further down.
     var list: CGRect = .zero
     var parts: [String: [SearchResultPlacePart: CGRect]] = [:]
 
@@ -418,16 +418,14 @@ final class SearchRowFrames {
     func windowFrame(of id: String) -> CGRect? {
         // A recycled row keeps the frame it had, and after a rotation that no longer fits the list, whose rows
         // stand in its middle.
-        guard let row = frame(of: id), abs(row.midX - list.width / 2) < 2, row.maxY > 0, row.minY < list.height else { return nil }
-        return row.offsetBy(dx: list.minX, dy: list.minY)
+        guard let row = frame(of: id), abs(row.midX - list.midX) < 2, row.maxY > list.minY, row.minY < list.maxY else { return nil }
+        return row
     }
 }
 
 /// Names the place a book zooms out of and closes back onto. Its frame is taken
 /// at the tap: the list's recycled cells may be gone when the book closes.
 enum SearchResultZoom {
-    static let space = "search-result-cards"
-
     /// Prefixed, so a row never shares an identifier with a library shelf.
     static func source(_ id: String) -> String { "search-\(id)" }
 }

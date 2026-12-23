@@ -174,7 +174,7 @@ final class ReaderStageTests: XCTestCase {
     func testARowCountsOnlyWhereItIsOnScreen() {
         let rows = SearchRowFrames()
         rows.list = CGRect(x: 0, y: 100, width: 800, height: 900)
-        rows.parts["row"] = [.found: CGRect(x: 20, y: 300, width: 760, height: 90)]
+        rows.parts["row"] = [.found: CGRect(x: 20, y: 400, width: 760, height: 90)]
         XCTAssertEqual(rows.windowFrame(of: "row"), CGRect(x: 20, y: 400, width: 760, height: 90))
         rows.list.size.width = 1100
         XCTAssertNil(rows.windowFrame(of: "row"), "measured before a rotation")
