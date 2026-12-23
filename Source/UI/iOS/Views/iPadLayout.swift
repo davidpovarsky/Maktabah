@@ -76,6 +76,13 @@ struct iPadLayout: View {
         min(440, max(130, windowWidth - (horizontalSizeClass == .compact ? 270 : 360)))
     }
 
+    /// The reader's bottom bar spans the window, also with the book in place:
+    /// without this its first button covers the open sidebar (seen in app 10).
+    private var readerBottomBarInset: CGFloat {
+        guard tocColumnVisibility != .detailOnly, readerColumnWidth > 0, horizontalSizeClass != .compact else { return 0 }
+        return max(0, windowWidth - readerColumnWidth)
+    }
+
     private var windowBackground: Color {
         readerIsActive ? readerDetailBackground : Color.appBackground
     }
@@ -516,6 +523,7 @@ struct iPadLayout: View {
                 preferredCompactColumn: $preferredLibraryCompactColumn
             )
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { readerColumnWidth = $0 }
+            .environment(\.readerBottomBarInset, readerBottomBarInset)
             .environment(\.readerHasRoomForStudyButtons, readerColumnWidth >= 600)
             .background(readerDetailBackground.ignoresSafeArea())
             .toolbarBackground(.hidden, for: .navigationBar)

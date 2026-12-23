@@ -31,6 +31,7 @@ struct iOSReaderView: View {
     @Environment(\.maayanotReturnToLibrary) private var returnToLibrary
     @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
     @Environment(\.exact9401Workspace) private var studyWorkspace
+    @Environment(\.readerBottomBarInset) private var bottomBarInset
     @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
@@ -350,6 +351,13 @@ struct iOSReaderView: View {
 
             ToolbarItem(placement: .topBarTrailing) {
                 moreActionsMenu
+            }
+
+            if bottomBarInset > 0 {
+                ToolbarItem(placement: .bottomBar) {
+                    Color.clear.frame(width: bottomBarInset, height: 1).accessibilityHidden(true)
+                }
+                .readerSourceGlassBackground()
             }
 
             ToolbarItemGroup(placement: .bottomBar) {
