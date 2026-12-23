@@ -652,3 +652,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** Build commands only; not in the repository.
 - **Commit:** none.
 - **Test:** none.
+
+### Trial: the packaged original Anytype editor does not connect to the current app (2026-12-23)
+- **What:** The package from producer run 46588607805 (source 38d217775b) was tried and not connected.
+- **Ruled out, and why:**
+  1. Building with Xcode 27.2: the compiler refuses a module built with the 27.0 simulator SDK. The package has
+     no `.swiftinterface`.
+  2. Letting the package own Hanlin, as it was designed: it holds Hanlin 9bcdecfc, and the app uses types that
+     exist only in later revisions.
+  3. Two copies side by side: not built. At least 186 Objective-C class names, Firebase core among them, would
+     exist twice.
+- **What does work:** a small host built with Xcode 27.0 opens, saves and reopens a note.
+- **Where:** `tools/anytype-editor-trial/`. Trial only; no app target or workflow uses it.
+- **Test:** none in the app.

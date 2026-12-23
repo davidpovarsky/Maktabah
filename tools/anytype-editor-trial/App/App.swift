@@ -59,7 +59,7 @@ final class Home: UIViewController {
             status.text = "opening"; let t = ContinuousClock.now
             let body: AnytypeOriginalEditorLocalAnnotationBody, sha: String?
             if let d = try? Data(contentsOf: saved) {
-                body = .nativeSnapshot(try AnytypeOriginalEditorSnapshot(bodyBytes: d, maximumBodyBytes: 8 << 20)); sha = hex(d); trialLog("open from saved \(d.count) bytes")
+                body = .nativeSnapshot(try AnytypeOriginalEditorSnapshot(bodyBytes: d, maximumBodyBytes: 1_064_976)); sha = hex(d); trialLog("open from saved \(d.count) bytes")
             } else { body = .plainText("הערה לדוגמה על הפסוק הראשון"); sha = nil; trialLog("open from plain text") }
             let src = try AnytypeOriginalEditorLocalAnnotationSource(hostProfileID: "trial", annotationUUID: uuid, expectedRevision: revision,
                 sourceWitnessSHA256: hex(Data("trial-\(revision)".utf8)), payloadSHA256: sha)
@@ -76,7 +76,7 @@ final class Home: UIViewController {
     private func save() async {
         guard let s = session else { return }
         do {
-            let c = try await s.captureNativeSnapshot(maximumBodyBytes: 8 << 20)
+            let c = try await s.captureNativeSnapshot(maximumBodyBytes: 1_064_976)
             try c.nativeCapture.snapshot.bodyBytes.write(to: saved, options: .atomic); revision += 1
             trialLog("saved \(c.nativeCapture.snapshot.bodyBytes.count) bytes text=[\(c.fullPlainText.replacingOccurrences(of: "\n", with: " | "))]")
             s.retire(); lifetime?.retire(); session = nil

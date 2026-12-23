@@ -13,8 +13,10 @@ final class TrialTests: XCTestCase {
         let app = XCUIApplication(); app.launch(); shot("1-home")
         XCTAssertTrue(openEditor(app, "2-first-open"), "editor did not open")
         print("TRIALTREE", app.debugDescription)
-        let v = app.textViews.allElementsBoundByIndex.last!; v.tap(); v.typeText("\n")
-        app.typeText("# "); app.typeText("כותרת בעברית\n"); app.typeText("* "); app.typeText("פריט ראשון\n"); app.typeText("פריט שני")
+        // Enter goes through the engine and makes a new block; wait for it, as a person would.
+        let v = app.textViews.allElementsBoundByIndex.last!; v.tap()
+        func type(_ t: String) { app.typeText(t); Thread.sleep(forTimeInterval: 2.5) }
+        type("\n"); type("# "); type("כותרת בעברית"); type("\n"); type("* "); type("פריט ראשון"); type("\n"); type("פריט שני")
         shot("3-typed"); print("TRIALTREE2", app.debugDescription)
         app.buttons["TrialSave"].tap(); XCTAssertTrue(app.buttons["TrialOpen"].waitForExistence(timeout: 60)); shot("4-saved")
         XCTAssertTrue(openEditor(app, "5-reopened")); app.buttons["TrialSave"].tap(); XCTAssertTrue(app.buttons["TrialOpen"].waitForExistence(timeout: 60))
