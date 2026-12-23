@@ -259,6 +259,35 @@ final class NotebookExpandedNoteTests: XCTestCase {
             MaayanotCoverPalette.rgb(UIColor.appCellBackground.resolvedColor(with: dark))), 4.5)
     }
 
+    /// Without this the note's text is Notebook's blue-grey on the warm page, and the bar's tools black.
+    func testTheEditorTakesTheAppTextColourAndTheBarTheTint() throws {
+        _ = try Fixture(note: "שלום").presentation { _ in }
+        XCTAssertEqual(NotebookEditorAppearance.text, .label)
+        XCTAssertEqual(NotebookEditorAppearance.barTools, NotebookEditorAppearance.accent)
+    }
+
+    // MARK: The source above the note
+
+    func testTheSourceNamesTheVerseOnlyWhenTheNoteHoldsIt() {
+        func reference(_ place: String) -> String {
+            NoteSourceReference.text(for: Annotation(id: nil, bkId: -7, contentId: 1,
+                range: NSRange(location: 0, length: 4), rangeDiacritics: NSRange(location: 0, length: 4),
+                colorHex: "#FFCC00", type: .highlight, note: nil, createdAt: 1, context: "וידבר", page: 1, part: 1,
+                backendLocator: TextLocator(backend: .sefaria, workKey: "Exodus", position: .canonicalRef(place))))
+        }
+        let hebrew = LibraryPresentationPolicy.prefersHebrew()
+        XCTAssertTrue(reference("Exodus 6:2").hasSuffix(hebrew ? " ו׳, ב׳" : " 6:2"), reference("Exodus 6:2"))
+        XCTAssertTrue(reference("Exodus 6").hasSuffix(hebrew ? " פרק ו׳" : " 6"), reference("Exodus 6"))
+        XCTAssertFalse(reference("Exodus 6").contains(hebrew ? "," : ":"), "No verse is made up for a chapter")
+    }
+
+    func testTheSourceNamesTheBookOnce() {
+        XCTAssertEqual(NoteSourceReference.joined(title: "שמות", place: "ו׳, ב׳"), "שמות ו׳, ב׳")
+        XCTAssertEqual(NoteSourceReference.joined(title: "שמות", place: "שמות ו, ב"), "שמות ו, ב")
+        XCTAssertEqual(NoteSourceReference.joined(title: "שמות", place: "שמות רבה א, ב"), "שמות רבה א, ב")
+        XCTAssertEqual(NoteSourceReference.joined(title: "שמות", place: nil), "שמות")
+    }
+
     // MARK: The quick form after Cancel
 
     func testCancelGivesTheQuickFormItsKeyboardBack() throws {

@@ -330,8 +330,10 @@ final class NotebookAnnotationEditorPresentation {
     private static func useThemeAccent() {
         let colors = MaayanotHanlinAppearance.colors(
             systemTheme: UserDefaults.standard.bool(forKey: "useDefaultTheme"), accent: nil)
-        NotebookEditorAppearance.use(accent: colors.accent.map { UIColor($0) } ?? .systemBlue,
-                                     onAccent: colors.accentForeground.map { UIColor($0) })
+        let accent = colors.accent.map { UIColor($0) } ?? .systemBlue
+        // Notebook's own ink is blue-grey, foreign on the warm page.
+        NotebookEditorAppearance.use(accent: accent, onAccent: colors.accentForeground.map { UIColor($0) },
+                                     text: .label, barTools: accent)
     }
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
@@ -552,35 +554,24 @@ struct NotebookAnnotationEditorView: View {
                 ? Text("Note") : Text("Notebook", tableName: "UnifiedAnnotationEditors"))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .top, spacing: 0) {
-                VStack(alignment: .leading, spacing: 6) {
-                    DisclosureGroup {
-                        Text(model.annotation.context)
-                            .font(.callout).lineLimit(4).textSelection(.enabled)
-                            .accessibilityIdentifier("annotation-notebook-editor-source-context")
-                    } label: {
-                        Label {
-                            // Text colour, not the accent, which is only 3:1 on beige.
-                            if model.belongsToNoteSheet {
-                                Text(model.annotation.resolvedBookTitle).foregroundStyle(Color.primary)
-                            } else { Text(model.annotation.resolvedBookTitle) }
-                        } icon: { Image(systemName: "book.closed") }
-                            .font(.subheadline)
+                if model.belongsToNoteSheet {
+                    NoteSourceHeader(annotation: model.annotation) { statusLines }
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        DisclosureGroup {
+                            Text(model.annotation.context)
+                                .font(.callout).lineLimit(4).textSelection(.enabled)
+                                .accessibilityIdentifier("annotation-notebook-editor-source-context")
+                        } label: {
+                            Label(model.annotation.resolvedBookTitle, systemImage: "book.closed")
+                                .font(.subheadline)
+                        }
+                        .accessibilityIdentifier("annotation-notebook-editor-source")
+                        statusLines
                     }
-                    .accessibilityIdentifier("annotation-notebook-editor-source")
-                    if let message = model.message {
-                        Text(message).font(.footnote).foregroundStyle(.secondary)
-                            .accessibilityIdentifier("annotation-notebook-editor-status")
-                    }
-                    if (model.session.hasUnacknowledgedSave || model.session.hasUnacknowledgedCreation)
-                        && !model.session.isBusy
-                        && model.storage.committedWithoutDelivery == nil {
-                        Text("The save outcome is unresolved. Keep this draft open and retry when available.",
-                             tableName: "UnifiedAnnotationEditors")
-                            .font(.footnote)
-                    }
+                    .padding(.horizontal).padding(.vertical, 8)
+                    .background(.bar)
                 }
-                .padding(.horizontal).padding(.vertical, 8)
-                .background(model.belongsToNoteSheet ? AnyShapeStyle(Color.appCellBackground) : AnyShapeStyle(.bar))
             }
             .toolbar {
                 if !model.belongsToNoteSheet {
@@ -635,6 +626,20 @@ struct NotebookAnnotationEditorView: View {
         }
     }
 
+    @ViewBuilder private var statusLines: some View {
+        if let message = model.message {
+            Text(message).font(.footnote).foregroundStyle(.secondary)
+                .accessibilityIdentifier("annotation-notebook-editor-status")
+        }
+        if (model.session.hasUnacknowledgedSave || model.session.hasUnacknowledgedCreation)
+            && !model.session.isBusy
+            && model.storage.committedWithoutDelivery == nil {
+            Text("The save outcome is unresolved. Keep this draft open and retry when available.",
+                 tableName: "UnifiedAnnotationEditors")
+                .font(.footnote)
+        }
+    }
+
     private func close(discardingDraft: Bool = false) {
         do {
             try model.close(discardingDraft: discardingDraft)
@@ -646,6 +651,159 @@ struct NotebookAnnotationEditorView: View {
     private func leave() {
         if let closeRetainedPresentation { closeRetainedPresentation() }
         else { dismiss() }
+    }
+}
+
+/// Where a note belongs, in the words of the notes list: "שמות ו׳, ב׳".
+enum NoteSourceReference {
+    /// The book with the place stored in the note itself. A note that knows only its chapter
+    /// says so ("שמות פרק ו׳"); a verse is never worked out from the text.
+    static func text(for annotation: Annotation) -> String {
+        let place = annotation.pageText ?? annotation.backendLocator.flatMap { locator -> String? in
+            // A line of Otzaria's needs the database: `lineReference`.
+            guard locator.backend != .otzaria, let place = BookAnnotationsViewModel.passage(at: locator) else { return nil }
+            // In English the reference carries the book's key, which the title already names.
+            return place.hasPrefix(locator.workKey + " ") ? String(place.dropFirst(locator.workKey.count + 1)) : place
+        }
+        return joined(title: annotation.resolvedBookTitle, place: place)
+    }
+
+    /// The printed reference of exactly this line. The notes list also accepts one of the next
+    /// lines, which could name the verse after the one the note is on.
+    static func lineReference(for annotation: Annotation) async -> String? {
+        guard let locator = annotation.backendLocator, locator.backend == .otzaria,
+              case .legacyLine(let line) = locator.position,
+              let book = Annotation.extractOtzariaBookId(from: locator.workKey) else { return nil }
+        let found = await Task.detached(priority: .userInitiated) {
+            try? OtzariaMaktabahBridge.shared.fetchLineContent(bookId: book, lineIndex: Int(line))?.heRef
+        }.value
+        guard let found, !found.isEmpty else { return nil }
+        return joined(title: annotation.resolvedBookTitle, place: found)
+    }
+
+    /// Otzaria's references already start with the book.
+    static func joined(title: String, place: String?) -> String {
+        guard let place, !place.isEmpty else { return title }
+        guard !title.isEmpty, place != title, !place.hasPrefix(title + " "), !place.hasPrefix(title + ",") else { return place }
+        return title + " " + place
+    }
+}
+
+/// The source above an expanded note, on the same page as the note: its words start where the
+/// note's do, and the note's colour is a thin rule in the margin beside them.
+private struct NoteSourceHeader<Status: View>: View {
+    let annotation: Annotation
+    @ViewBuilder let status: Status
+    @State private var width: CGFloat = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            NoteSourceQuotation(annotation: annotation)
+            status
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, NotebookEditorView.textMargin(forWidth: width))
+        .padding(.top, 6).padding(.bottom, 10)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // The page's own colour, so nothing shows until the note scrolls under it.
+        .background { Color.appBackground.ignoresSafeArea(edges: [.top, .horizontal]) }
+        .overlay(alignment: .bottom) {
+            LinearGradient(colors: [.appBackground, .appBackground.opacity(0)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 14).offset(y: 14)
+                .allowsHitTesting(false)
+        }
+    }
+}
+
+/// The reference and the start of the quoted words; a tap unrolls them and rolls them up again.
+private struct NoteSourceQuotation: View {
+    let annotation: Annotation
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var reference: String
+    @State private var isExpanded = false
+    @State private var lineHeight: CGFloat = 0
+    @State private var fullHeight: CGFloat = 0
+    /// A long source scrolls in its own place, so the note keeps room above the keyboard.
+    private var heightLimit: CGFloat { max(150, min(lineHeight * 5, 230)) }
+    private let quote: String
+
+    init(annotation: Annotation) {
+        self.annotation = annotation
+        _reference = State(initialValue: NoteSourceReference.text(for: annotation))
+        quote = annotation.quotedText?.readerPlainText.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+
+    private var canExpand: Bool { !quote.isEmpty && fullHeight > lineHeight + 1 }
+
+    private var ruleColor: Color {
+        // An underline without a colour of its own is stored as black, unseen on a dark page.
+        annotation.colorHex == "#000000" ? .primary : UIColor(hex: annotation.colorHex).map { Color($0) } ?? .primary
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(reference)
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            if !quote.isEmpty { words }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .overlay(alignment: .leading) {
+            // In the margin on the side the words start; an offset would not turn with the direction.
+            Capsule().fill(ruleColor).frame(width: 3).padding(.vertical, 2)
+                .alignmentGuide(.leading) { $0[.leading] + 11 }
+        }
+        .contentShape(.rect)
+        .onTapGesture(perform: toggle)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(quote.isEmpty ? reference : reference + ", " + (isExpanded ? quote : opening))
+        .accessibilityValue(canExpand ? state : Text(verbatim: ""))
+        .accessibilityAddTraits(canExpand ? .isButton : [])
+        .accessibilityAction { toggle() }
+        .accessibilityIdentifier("annotation-notebook-editor-source")
+        // A Hebrew source is a Hebrew quotation in an English interface too.
+        .environment(\.layoutDirection, LibraryPresentationPolicy.interfaceDirection(
+            presentedText: quote.isEmpty ? reference : quote) == .rightToLeft ? .rightToLeft : .leftToRight)
+        .task {
+            if let line = await NoteSourceReference.lineReference(for: annotation) { reference = line }
+        }
+    }
+
+    /// The whole text is always laid out, and only its height changes: the first line stays where it is.
+    private var words: some View {
+        ZStack(alignment: .topLeading) {
+            ScrollView {
+                Text(quote)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fullHeight = $0 }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDisabled(!isExpanded)
+            .frame(height: isExpanded ? min(fullHeight, heightLimit) : lineHeight)
+            .opacity(isExpanded ? 1 : 0)
+            Text(opening)
+                .lineLimit(1)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { lineHeight = $0 }
+                .opacity(isExpanded ? 0 : 1)
+        }
+        .font(.subheadline)
+        .foregroundStyle(Color.primary.opacity(0.7))
+        .clipped()
+    }
+
+    /// Enough for one line on any screen, without the line breaks of the source.
+    private var opening: String {
+        String(quote.prefix(400)).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+
+    private var state: Text {
+        isExpanded ? Text("Whole source shown", tableName: "UnifiedAnnotationEditors")
+            : Text("Start of the source shown", tableName: "UnifiedAnnotationEditors")
+    }
+
+    private func toggle() {
+        guard canExpand || isExpanded else { return }
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.3)) { isExpanded.toggle() }
     }
 }
 

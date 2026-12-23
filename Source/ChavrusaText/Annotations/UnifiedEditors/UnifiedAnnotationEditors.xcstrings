@@ -782,6 +782,40 @@
           }
         }
       }
+    },
+    "Whole source shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole source shown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקור מוצג במלואו"
+          }
+        }
+      }
+    },
+    "Start of the source shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start of the source shown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגת תחילת המקור"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
