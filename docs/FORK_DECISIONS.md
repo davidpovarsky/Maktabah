@@ -148,6 +148,28 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `AnnotationEditorSidebarColumnGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`. It guards the rule, not the modifier:
   attaching `.inspector` without the `enabled` check would not fail it.
 
+### One expand button opens the Notebook editor, without Anytype
+- **What:**
+  - The note sheet has one icon button, "Expand" (`annotation-expand`), beside the add-ons icon. It opens the
+    Notebook editor full screen with the text already typed. No editor menu, format choice or conflict rows.
+  - Notebook compiles, registers and opens without the Anytype framework. What both editors share is in
+    `AnnotationEditorEntryShared.swift`. A build that has the framework keeps its editor chooser.
+  - Text left without formatting returns to the sheet and is saved by the sheet's own Save. Only formatted text
+    becomes a formatted note, which the sheet shows read-only, with its tags still editable.
+  - The text kept beside the formatted body is readable text, not Markdown marks.
+  - The bar above the keyboard is Notebook's own, limited to editing (`limitsWritingBarToEditing` in its SDK).
+- **Why:** The owner chose Notebook alone, without Anytype, behind one simple button instead of technical menus
+  (2026-12-23). An ordinary note stays ordinary because a formatted one cannot be edited in the sheet or in the
+  Mac app.
+- **Rejected:** Registering Notebook with all its display modes: `.sidebar` brings back the empty iPad column (see
+  the entry above). Turning a formatted note back into plain text: the storage contract has no such save.
+  Notebook's whole bar: its attachment, drawing and camera buttons need folders this app does not grant.
+- **If undone:** The shipped builds, which have no Anytype framework, have no expanded editor at all.
+- **Where:** `AnnotationExpandedNoteEntry.swift`, `AnnotationEditorEntryShared.swift`, the `Notebook` folder, and small
+  `#elseif` branches in `iOSAnnotationEditorSheet.swift` (upstream-owned).
+- **Commit:** fc39c0b497.
+- **Test:** `NotebookExpandedNoteTests`, `NotebookAnnotationConsumerTests` in `Maktabah-iOSNativeTests`.
+
 ## Settings
 
 ### Hidden settings, and how to restore them
