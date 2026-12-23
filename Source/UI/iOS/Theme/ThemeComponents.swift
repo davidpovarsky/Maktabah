@@ -68,7 +68,8 @@ struct ThemeForm<Content: View>: View {
         }
         .themeTint()
         .themeScrollContentBackground()
-        .background(Color.appBackground)
+        // Also behind the keyboard, whose round corners showed the white window.
+        .background { Color.appBackground.ignoresSafeArea() }
     }
 }
 
