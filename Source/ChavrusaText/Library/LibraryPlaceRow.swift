@@ -87,7 +87,6 @@ final class LibraryPlaceModel {
 /// is the same in all of them, so the books below never move.
 struct LibraryPlaceRow: View {
     let progress: LibraryPlaceProgress
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage("useDefaultTheme") private var useDefaultTheme = false
 
     private static let coverSize = CGSize(width: 40, height: 54)
@@ -159,8 +158,12 @@ struct LibraryPlaceRow: View {
         switch progress.screen {
         case let .path(book):
             VStack(alignment: .leading, spacing: 3) {
-                LibraryPlacePathView(steps: book.steps(accessibilitySize: dynamicTypeSize.isAccessibilitySize),
-                                     start: progress.pathStart, isFilled: progress.isFilled)
+                // One line at its ideal width: a name is cut only when no choice fits.
+                ViewThatFits(in: .horizontal) {
+                    ForEach(book.stepChoices, id: \.self) { steps in
+                        LibraryPlacePathView(steps: steps, start: progress.pathStart, isFilled: progress.isFilled)
+                    }
+                }
                     .id(book.workKey)
                 Text(progress.isStillLooking ? .Library.placeStillLooking : .Library.placeLooking)
                     .font(.footnote).foregroundStyle(.secondary).lineLimit(1)

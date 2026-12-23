@@ -153,11 +153,21 @@ final class LibraryPlacePathTests: XCTestCase {
 
     // MARK: Steps and movement
 
-    func testAtMostTwoShelvesAndTheBookOnly_AtTheLargestTextSizes() {
-        let deep = LibraryPlaceBook(workKey: "x", title: "ספר", path: ["א", "ב", "ג", "ד"])
-        XCTAssertEqual(deep.steps(accessibilitySize: false), ["א", "ב", "ספר"])
-        XCTAssertEqual(deep.steps(accessibilitySize: true), ["ספר"])
-        XCTAssertEqual(LibraryPlaceBook(workKey: "x", title: "ספר").steps(accessibilitySize: false), ["ספר"])
+    func testTheShelvesGiveWayBeforeTheNameOfTheBook() {
+        func choices(_ title: String, _ path: [String]) -> [[String]] {
+            LibraryPlaceBook(workKey: "x", title: title, path: path).stepChoices
+        }
+        // At most two shelves; the middle one gives way first, then the first one.
+        XCTAssertEqual(choices("ספר", ["א", "ב", "ג", "ד"]), [["א", "ב", "ספר"], ["א", "…", "ספר"], ["…", "ספר"], ["ספר"]])
+        XCTAssertEqual(choices("ספר", ["א"]), [["א", "ספר"], ["…", "ספר"], ["ספר"]])
+        XCTAssertEqual(choices("ספר", []), [["ספר"]])
+        // A shelf that only repeats the start of the name goes before any other.
+        let repentance = "משנה תורה, הלכות תשובה"
+        XCTAssertEqual(choices(repentance, ["הלכה", "משנה תורה"]),
+                       [["הלכה", "משנה תורה", repentance], ["הלכה", repentance], ["…", repentance], [repentance]])
+        XCTAssertEqual(choices("Mishneh Torah, Repentance", ["Halakhah", "Mishneh Torah"])[1], ["Halakhah", "Mishneh Torah, Repentance"])
+        // The same letters are not the same word.
+        XCTAssertEqual(choices("תורהאור", ["הלכה", "תורה"])[1], ["הלכה", "…", "תורהאור"])
     }
 
     func testThePathIsWrittenStepByStepThenTheLightAndTheRing() throws {

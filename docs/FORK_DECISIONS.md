@@ -448,6 +448,8 @@ first compiled and run in the second integration build. Until then they are unpr
     in another book does not fill the path; the row fades to that book.
   - One row height in every state, at every text size, so the books below never move. For the same reason the iPad
     window does not offer its loose spelling matches until the lookup has ended.
+  - When the path does not fit, the categories give way before the book's name: one that only repeats the start of
+    the name, then the middle one ("…"), then the first. The name is cut only when it does not fit alone.
   - A new letter in the same book does not write the path again. Every value of the movement follows from the time
     since the path began, so a redraw cannot restart it.
   - The lookup itself, its limits and its automatic retries are unchanged; "try again" asks for the same text once more.

@@ -17,8 +17,28 @@ struct LibraryPlaceBook: Equatable, Sendable {
     var shelves: [String] { Array(path.prefix(2)) }
     var palette: MaayanotCoverPalette { .forCategory(path.first ?? title) }
 
-    /// The steps before the circle. The largest text sizes leave room for the book only.
-    func steps(accessibilitySize: Bool) -> [String] { accessibilitySize ? [title] : shelves + [title] }
+    /// The steps before the circle, fullest first; the row takes the first that
+    /// fits. The book matters most, so every choice has its whole name, and only
+    /// the last one, the name alone, may be cut.
+    var stepChoices: [[String]] {
+        let hidden = "…"
+        // "משנה תורה" says nothing before "משנה תורה, הלכות תשובה", so it goes first.
+        let telling = shelves.filter { !title.startsWithWords($0) }
+        var choices = [shelves, telling]
+        if telling.count > 1 { choices.append([telling[0], hidden]) }
+        if !shelves.isEmpty { choices += [[hidden], []] }
+        return choices.reduce(into: []) { result, names in
+            if result.last != names + [title] { result.append(names + [title]) }
+        }
+    }
+}
+
+private extension String {
+    /// Whether it begins with these words, and not only with their letters.
+    func startsWithWords(_ words: String) -> Bool {
+        guard !words.isEmpty, let start = range(of: words, options: [.anchored, .caseInsensitive]) else { return false }
+        return self[start.upperBound...].first.map { !$0.isLetter && !$0.isNumber } ?? true
+    }
 }
 
 /// A place that was found, as the finished row shows it.
