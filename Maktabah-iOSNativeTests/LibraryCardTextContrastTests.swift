@@ -29,3 +29,30 @@ final class LibraryCardTextContrastTests: XCTestCase {
         }
     }
 }
+
+/// A cover's face is narrow, and a word wider than it was hyphenated ("Mish-nah").
+final class MaayanotCoverTitleTests: XCTestCase {
+    /// A shelf cover (122 pt) less its spine, frame and margins.
+    private let face: CGFloat = 122 - 122 * 0.09 - 38
+
+    func testEveryLatinWordFitsTheCoverAtEveryOrdinaryTextSize() {
+        for size in [DynamicTypeSize.small, .large, .xxxLarge] {
+            let font = MaayanotCoverTitle.font(for: size)
+            for title in ["Mishnah Berakhot", "Deuteronomy", "Shulchan Arukh, Orach Chayim"] {
+                let scale = MaayanotCoverTitle.scale(title, width: face, font: font)
+                XCTAssertGreaterThan(scale, 0.5, "\(title) \(size)")
+                let scaled = font.withSize(font.pointSize * scale)
+                for word in title.split(separator: " ") {
+                    let width = (String(word) as NSString).size(withAttributes: [.font: scaled]).width
+                    XCTAssertLessThanOrEqual(width, face, "\(word) \(size)")
+                }
+            }
+        }
+    }
+
+    func testAShortLatinTitleAndEveryHebrewTitleKeepTheirSize() {
+        let font = MaayanotCoverTitle.font(for: .large)
+        XCTAssertEqual(MaayanotCoverTitle.scale("Job", width: face, font: font), 1)
+        XCTAssertEqual(MaayanotCoverTitle.scale("אנציקלופדיהתלמודיתגדולה", width: face, font: font), 1)
+    }
+}
