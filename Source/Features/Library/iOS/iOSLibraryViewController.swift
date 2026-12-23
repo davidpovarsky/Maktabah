@@ -21,6 +21,10 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     var onDeleteBook: ((BooksData) -> Void)?
     var onDownloadBook: ((BooksData) -> Void)?
 
+    /// As in the notes list. The system's own space here is 35 pt in some layouts
+    /// and none in others; in the iPad sidebar it was an empty gap under the search field.
+    override var topRowInset: CGFloat? { 5 }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.delegate = self

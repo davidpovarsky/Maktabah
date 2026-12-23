@@ -56,3 +56,18 @@ final class MaayanotCoverTitleTests: XCTestCase {
         XCTAssertEqual(MaayanotCoverTitle.scale("אנציקלופדיהתלמודיתגדולה", width: face, font: font), 1)
     }
 }
+
+/// The library list in the iPad reader's sidebar stood 35 pt below its search
+/// field: a grouped list's own space above its first row, which holds nothing here.
+@MainActor
+final class LibraryListTopSpaceTests: XCTestCase {
+    func testTheFirstRowStandsAtTheTopWithoutABar() throws {
+        let list = iOSLibraryViewController()
+        list.loadViewIfNeeded()
+        list.view.frame = CGRect(x: 0, y: 0, width: 320, height: 600)
+        list.applyCategories([CategoryData(id: 1, name: "תנ״ך", level: 0, order: 1)])
+        list.view.layoutIfNeeded()
+        let first = try XCTUnwrap(list.collectionView.layoutAttributesForItem(at: IndexPath(item: 0, section: 0)))
+        XCTAssertEqual(first.frame.minY, 5, accuracy: 1)
+    }
+}
