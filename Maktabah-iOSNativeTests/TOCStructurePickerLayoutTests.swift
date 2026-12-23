@@ -16,7 +16,8 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
     @discardableResult
     private func fill(_ model: BookTOCViewModel, chapters: Int) -> BookTOCViewModel {
         let nodes = (1...chapters).map { TOCNode(backendTitle: "Chapter \($0)", level: 1, sub: 0, id: 9_000 + $0) }
-        model.tocNodes = nodes
+        // As the loader does: searching the contents reads the ranges, not the nodes.
+        model.setTOCData(nodes: nodes)
         model.loadingStatus = .loaded
         return model
     }
