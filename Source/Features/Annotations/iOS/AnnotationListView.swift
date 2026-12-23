@@ -284,7 +284,10 @@ private extension View {
         @Bindable var viewModel = viewModel
         return searchable(
             text: $viewModel.searchText,
-            placement: .toolbar,
+            // On an iPhone launched on this tab the system folded its automatic field to no height and
+            // kept its space empty, as in the reader's contents (ReaderSidebarContentsSearch).
+            placement: UIDevice.current.userInterfaceIdiom == .phone
+                ? .navigationBarDrawer(displayMode: .always) : .toolbar,
             prompt: Text(.Annotation.searchAnnotations)
         )
         .searchScopes($viewModel.searchScope) {
