@@ -460,9 +460,12 @@ struct LibraryPassageLookupRow: View {
                 Button(action: activate) {
                     LibraryPlaceRow(progress: place.progress)
                         .padding(.horizontal, 16)
-                        .background(Color.appBackground)
+                        .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                // Behind the button, not in its label: this colour reaches up under the bars, and in the
+                // label it took the button's accessibility frame with it, up to the top of the screen.
+                .background(Color.appBackground)
                 .allowsHitTesting(place.progress.opensPlace || place.progress.offersRetry)
                 .accessibilityRemoveTraits(place.progress.opensPlace || place.progress.offersRetry ? [] : .isButton)
                 .accessibilityIdentifier("library-passage-row")
