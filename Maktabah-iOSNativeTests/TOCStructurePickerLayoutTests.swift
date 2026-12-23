@@ -115,6 +115,54 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
         }
     }
 
+    /// The list gets its size only 900 ms after it appeared, as in a slow opening: a scroll sent after a
+    /// fixed 300 ms met no rows and the contents stayed at chapter 1 (iPad, app 7, one opening in four).
+    func testListLaidOutLateStillOpensAtTheCurrentChapter() async throws {
+        let model = model(chapters: 40)
+        let gate = LayoutGate()
+        let view = iOSTOCView(tocViewModel: model, selectedId: 9_020, bookTitle: "Exodus",
+                              embedsNavigationStack: true, onSelect: { (_: Int) in })
+        let (window, _) = try show(AnyView(GatedLayout(gate: gate, content: AnyView(view))
+            .environment(iOSNavigationManager())), width: 390)
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(900))
+        gate.isOpen = true
+        let list = try await scrolledList(in: window)
+        XCTAssertNotNil(list, "the list did not open at the current chapter")
+    }
+
+    func testPendingScrollWaitsForRowsAndRetriesUntilTheRowArrives() async throws {
+        let scroll = ContentsSelectionScroll()
+        var sent: [Int] = []
+        scroll.request(20) { sent.append($0) }
+        try await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(sent, [], "no rows yet, whatever time has passed")
+        scroll.listDidLayOut(content: CGSize(width: 320, height: 900), container: CGSize(width: 320, height: 700))
+        scroll.listDidLayOut(content: CGSize(width: 320, height: 2000), container: CGSize(width: 320, height: 700))
+        XCTAssertEqual(sent, [20, 20], "the row was missing from the first layout")
+        scroll.listMoved(to: 100...800)
+        scroll.row(20, midY: 1200)
+        XCTAssertEqual(scroll.pendingID, 20, "below the visible part")
+        scroll.row(20, midY: 450)
+        scroll.listDidLayOut(content: CGSize(width: 320, height: 2100), container: CGSize(width: 320, height: 700))
+        XCTAssertEqual(sent, [20, 20], "arrived: a later layout change does not move the list")
+    }
+
+    func testPendingScrollIsDroppedOnceTheReaderTakesOver() async throws {
+        let scroll = ContentsSelectionScroll()
+        var sent: [Int] = []
+        scroll.request(20) { sent.append($0) }
+        scroll.cancel()
+        try await Task.sleep(for: .milliseconds(50))
+        scroll.listDidLayOut(content: CGSize(width: 320, height: 2000), container: CGSize(width: 320, height: 700))
+        XCTAssertEqual(sent, [])
+        // A new structure asks for its own row; the old one is never sought again.
+        scroll.request(20) { sent.append($0) }
+        scroll.request(7) { sent.append($0) }
+        try await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(Set(sent), [7])
+    }
+
     /// The real paged sidebar, opened as the app opens it: from the library page to the contents page.
     func testPickerStaysVisibleInThePagedSidebar() async throws {
         let book = BooksData(id: 9_100, book: "Exodus", archive: 0, muallif: 1)
@@ -169,4 +217,13 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
             try await assertPickerVisible(window, "arriving later, embedsNavigationStack \(embeds)")
         }
     }
+}
+
+@MainActor @Observable
+private final class LayoutGate { var isOpen = false }
+
+private struct GatedLayout: View {
+    let gate: LayoutGate
+    let content: AnyView
+    var body: some View { content.frame(height: gate.isOpen ? nil : 0) }
 }

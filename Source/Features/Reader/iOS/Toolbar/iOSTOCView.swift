@@ -20,7 +20,7 @@ struct iOSTOCView: View {
     @State private var searchText = ""
     @State private var nativeQueryField = MaktabahNativeTOCQueryOriginalField()
     @State private var expandedPaths: Set<ObjectIdentifier> = []
-    @State private var selectionScrollTask: Task<Void, Never>?
+    @State private var selectionScroll = ContentsSelectionScroll()
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.dismiss) private var dismiss
     @Environment(\.layoutDirection) private var appLayoutDirection
@@ -151,6 +151,7 @@ struct iOSTOCView: View {
                                     onSelect: onSelect,
                                     expandedPaths: userExpandedPaths
                                 )
+                                .environment(\.contentsSelectionScroll, selectionScroll)
                             }
                         }
                         .environment(\.layoutDirection, .rightToLeft)
@@ -166,6 +167,7 @@ struct iOSTOCView: View {
                         .overlay {
                             if identifiableNodes.isEmpty { ContentUnavailableView.search(text: searchText) }
                         }
+                        .modifier(ContentsSelectionScrollObserver(scroll: selectionScroll))
                         .modifier(MaktabahNativeTOCComponentContainer(
                             model: tocViewModel, selectedId: selectedId, searchText: $searchText,
                             expandedPaths: $expandedPaths, proxy: proxy,
@@ -273,25 +275,113 @@ struct iOSTOCView: View {
     }
 
     private func cancelPendingSelectionScroll() {
-        selectionScrollTask?.cancel()
-        selectionScrollTask = nil
+        selectionScroll.cancel()
     }
 
     private func scrollSelected(proxy: ScrollViewProxy) {
         cancelPendingSelectionScroll()
         computeExpandedPaths()
         guard let selectedId else { return }
-        selectionScrollTask = Task { @MainActor in
-            do { try await Task.sleep(for: .milliseconds(300)) }
-            catch { return }
-            guard !Task.isCancelled else { return }
-            withAnimation {
-                proxy.scrollTo(selectedId, anchor: .center)
-            }
-            selectionScrollTask = nil
+        selectionScroll.request(selectedId) { id in
+            withAnimation { proxy.scrollTo(id, anchor: .center) }
         }
     }
 }
+
+// ContentsSelectionScroll begin (the layout lab compiles this part on its own)
+/// Brings the current chapter into view once the list has laid out its rows. A fixed 300 ms wait stood
+/// here: `scrollTo` does nothing while the list has no rows or no size, so a slow opening stayed at chapter 1.
+@MainActor
+final class ContentsSelectionScroll {
+    private(set) var pendingID: Int?
+    private var scroll: ((Int) -> Void)?
+    private var attempted = false
+    private var isLaidOut = false
+    private var rowPositions: [Int: CGFloat] = [:]
+    private var listSpan: ClosedRange<CGFloat> = 0...0
+
+    func request(_ id: Int, scroll: @escaping (Int) -> Void) {
+        pendingID = id
+        self.scroll = scroll
+        attempted = false
+        // After this update: rows that changed in it reach the list only when it is committed.
+        Task { [weak self] in self?.attempt() }
+    }
+
+    /// The list's content or container size changed. A new size is a new chance for a row that was missing.
+    func listDidLayOut(content: CGSize, container: CGSize) {
+        isLaidOut = content.height > 0 && container.width > 0 && container.height > 0
+        attempt()
+    }
+
+    /// Vertical positions on the screen; nil once the row is gone.
+    func row(_ id: Int, midY: CGFloat?) {
+        rowPositions[id] = midY
+        finishIfArrived()
+    }
+
+    func listMoved(to span: ClosedRange<CGFloat>) { listSpan = span }
+
+    /// The reader scrolled, searched, expanded or left: the list is theirs from here on.
+    func cancel() {
+        pendingID = nil
+        scroll = nil
+    }
+
+    private func attempt() {
+        guard isLaidOut, let pendingID, let scroll else { return }
+        attempted = true
+        scroll(pendingID)
+        finishIfArrived()
+    }
+
+    private func finishIfArrived() {
+        // Seen before the first attempt is not arrival: the row may stand at the list's very edge.
+        if attempted, let pendingID, let midY = rowPositions[pendingID], listSpan.contains(midY) { cancel() }
+    }
+}
+
+struct ContentsSelectionScrollObserver: ViewModifier {
+    let scroll: ContentsSelectionScroll
+
+    private struct Sizes: Equatable { let content, container: CGSize }
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: Sizes.self) {
+                Sizes(content: $0.contentSize, container: $0.containerSize)
+            } action: { _, sizes in
+                scroll.listDidLayOut(content: sizes.content, container: sizes.container)
+            }
+            .onGeometryChange(for: ClosedRange<CGFloat>.self) { list in
+                let frame = list.frame(in: .global)
+                return frame.minY...max(frame.minY, frame.maxY)
+            } action: { scroll.listMoved(to: $0) }
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { scroll.cancel() }
+            }
+    }
+}
+
+/// Reports where the current chapter's row stands. On the screen: a List gives its rows no `.scrollView` space.
+struct ContentsSelectedRowObserver: ViewModifier {
+    let id: Int
+    let isSelected: Bool
+    @Environment(\.contentsSelectionScroll) private var scroll
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGFloat?.self) { [isSelected] row in
+                isSelected ? row.frame(in: .global).midY : nil
+            } action: { scroll?.row(id, midY: $0) }
+            .onDisappear { scroll?.row(id, midY: nil) }
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var contentsSelectionScroll: ContentsSelectionScroll?
+}
+// ContentsSelectionScroll end
 
 /// Chapters / Parashot: shown when the open book has more than one structure.
 struct TOCStructurePicker: View {
