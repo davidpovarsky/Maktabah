@@ -203,7 +203,10 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case drawn(String, fallback: String)
     }
 
-    var artwork: Artwork { entry.artwork }
+    var artwork: Artwork {
+        // PROPOSAL ONLY: a style chosen at launch replaces the list.
+        MaayanotIconStyle.artwork(for: self, instead: entry.artwork) ?? entry.artwork
+    }
     /// What the icon stands for, in Hebrew. It is never shown in the app.
     var meaning: String { entry.meaning }
 
@@ -286,3 +289,34 @@ extension UIImage {
     }
 }
 #endif
+
+/// PROPOSAL ONLY: the three styles for the owner to choose from. The app shows one
+/// when it is launched with `-MaayanotIconStyle line`, `tone` or `scribe`.
+enum MaayanotIconStyle: String {
+    case line, tone, scribe
+
+    static let current = UserDefaults.standard.string(forKey: "MaayanotIconStyle").flatMap(Self.init)
+
+    static func artwork(for icon: MaayanotIcon, instead of: MaayanotIcon.Artwork) -> MaayanotIcon.Artwork? {
+        guard let current, case let .system(symbol) = of else { return nil }
+        let drawing: String? = switch icon {
+        case .library, .libraryFilled: "library"
+        case .book, .bookFilled, .bookLinked: "book"
+        case .openBook, .continueReading: "openBook"
+        case .contents, .contentsPanel, .contentsPanelOpen: "contents"
+        case .studyPanel, .studyPanelOpen: "studyPanel"
+        case .search: "search"
+        case .addNote, .noteDraft: "addNote"
+        case .history, .conversationHistory: "history"
+        case .bookmark: "bookmark"
+        case .studyLayout: "layout"
+        case .manageProfiles: "profile"
+        case .settings: "settings"
+        case .share: "share"
+        case .addOns: "addOns"
+        case .assistant: "navon"
+        default: nil
+        }
+        return drawing.map { .drawn("\(current.rawValue).\($0)", fallback: symbol) }
+    }
+}

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1C0A1C0A2026122300000011 /* MaayanotIconStyleProposal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F1 /* MaayanotIconStyleProposal.swift */; };
+		1C0A1C0A2026122300000012 /* MaayanotIconStyles.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F2 /* MaayanotIconStyles.xcassets */; };
 		1C0A1C0A2026122300000001 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
 		1C0A1C0A2026122300000002 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
 		1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
@@ -6513,6 +6515,8 @@
 		9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Naming/MaayanotName.swift; sourceTree = SOURCE_ROOT; };
 		1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Naming/MaayanotIcon.swift; sourceTree = SOURCE_ROOT; };
+		1C0A1C0A20261223000000F1 /* MaayanotIconStyleProposal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Naming/MaayanotIconStyleProposal.swift; sourceTree = SOURCE_ROOT; };
+		1C0A1C0A20261223000000F2 /* MaayanotIconStyles.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Source/ChavrusaText/Naming/MaayanotIconStyles.xcassets; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Source/ChavrusaText/Naming/Names.xcstrings; sourceTree = SOURCE_ROOT; };
 		98DC3F27BE9F0C698B5BC2FB /* MaayanotRootTabBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Navigation/MaayanotRootTabBarVisibility.swift; sourceTree = SOURCE_ROOT; };
 		65D6C94C0073D31FBB308828 /* MaayanotHanlinLauncherHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinLauncherHost.swift; sourceTree = SOURCE_ROOT; };
@@ -10198,6 +10202,8 @@
 				9F989767CD2F816903A7BF8C /* LibraryStudyCommentators.swift */,
 				06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */,
 				1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */,
+				1C0A1C0A20261223000000F1 /* MaayanotIconStyleProposal.swift */,
+				1C0A1C0A20261223000000F2 /* MaayanotIconStyles.xcassets */,
 				06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */,
 				98DC3F27BE9F0C698B5BC2FB /* MaayanotRootTabBarVisibility.swift */,
 				65D6C94C0073D31FBB308828 /* MaayanotHanlinLauncherHost.swift */,
@@ -11036,6 +11042,7 @@
 		F305774A2FA46222005732C6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				1C0A1C0A2026122300000012 /* MaayanotIconStyles.xcassets in Resources */,
 				DA1A20261222000000000002 /* Credits.xcstrings in Resources */,
 				F5B7AD9BDB9271AFAEEC9A4B /* Names.xcstrings in Resources */,
 				FF71BCC3BAEFD4862663EF5E /* TorahCorpusUpdate.xcstrings in Resources */,
@@ -12154,6 +12161,7 @@
 		F30576E22FA46222005732C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				1C0A1C0A2026122300000011 /* MaayanotIconStyleProposal.swift in Sources */,
 				1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */,
 				DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
