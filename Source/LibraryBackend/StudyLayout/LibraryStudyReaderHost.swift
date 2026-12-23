@@ -297,7 +297,7 @@ private struct ReaderBoardLayout<Reader: View>: View {
                 }
             }
             HStack {
-                TextField("נבון",text: $scenePrompt)
+                TextField(MaayanotName.hanlin.hebrew,text: $scenePrompt)
                 Button("שליחה") { run {
                     guard let id = UUID(uuidString: model.document.id) else { throw BoardFailure.invalidScope }
                     let ref = try HanlinBoardReference(boardID: id,revision: model.document.revision)

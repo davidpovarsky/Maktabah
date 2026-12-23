@@ -1295,7 +1295,7 @@ extension OtzariaHanlinChatSession {
                     try self.validateMiniAppsCatalog(presentationID, identity: identity, services: services)
                 })
         } catch {
-            errorMessage = String(localized: "Hanlin \(MaayanotName.addOns.text) could not be opened.")
+            errorMessage = String(localized: "\(MaayanotName.hanlin.text) \(MaayanotName.addOns.text) could not be opened.")
         }
     }
 

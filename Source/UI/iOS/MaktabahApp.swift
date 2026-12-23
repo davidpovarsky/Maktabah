@@ -37,6 +37,8 @@ struct MaktabahApp: App {
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
 
     init() {
+        // Before any SDK screen or built-in add-on reads the names.
+        MaayanotHanlinNames.giveToSDK()
         // Keep isolated original corpus diagnostics independent of user-data migration.
         if OtzariaNativeBootstrapAcceptanceRunner.isRequested
             || OtzariaCorpusAcceptanceRunner.isRequested

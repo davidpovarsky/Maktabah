@@ -1,10 +1,37 @@
 #if os(iOS)
 import SwiftUI
 import HanlinChatPresentation
+import HanlinLocalization
 
 enum MaayanotHanlinLauncherDefaults {
     static let styleKey = "maayanot.hanlin.launcherStyle"
     static let visibleKey = "maayanot.hanlin.showLauncher"
+}
+
+/// Gives the SDK the names its own screens insert. Without it they say "Hanlin".
+enum MaayanotHanlinNames {
+    static func giveToSDK() {
+        HanlinHostNames.current = .init(
+            assistant: MaayanotName.hanlin.text,
+            // iOS Settings lists the app by this name, in each app language.
+            application: Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+                ?? MaayanotName.appName.text)
+    }
+}
+
+extension HanlinLauncherLabels {
+    /// `title` heads the panel; `ask` is the toolbar button and the reader's menu row.
+    static func maayanot(_ text: StudyWorkspaceText) -> Self {
+        .init(
+            title: text(.hanlin),
+            ask: text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)"),
+            placeholder: text("Ask about this passage…", "שאל על הסוגיה…"),
+            send: text("Send", "שליחה"),
+            close: text("Close", "סגירה"),
+            sheet: text("Open in sheet", "פתיחה בחלון צף"),
+            inspector: text("Open in inspector", "פתיחה בחלונית צד")
+        )
+    }
 }
 
 /// Lets each screen place the assistant button in its own system toolbar.
@@ -87,17 +114,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
         HanlinLauncherStyle(rawValue: launcherStyleRaw) ?? .toolbarCapsule
     }
 
-    private var labels: HanlinLauncherLabels {
-        HanlinLauncherLabels(
-            title: MaayanotName.hanlin.text,
-            ask: text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)"),
-            placeholder: text("Ask about this passage…", "שאל על הסוגיה…"),
-            send: text("Send", "שליחה"),
-            close: text("Close", "סגירה"),
-            sheet: text("Open in sheet", "פתיחה בחלון צף"),
-            inspector: text("Open in inspector", "פתיחה בחלונית צד")
-        )
-    }
+    private var labels: HanlinLauncherLabels { .maayanot(text) }
 
     private var bottomClearance: CGFloat {
         horizontalSizeClass == .compact ? 74 : 78
@@ -202,7 +219,7 @@ struct MaayanotHanlinLauncherSettingsRow: View {
     }
 
     var body: some View {
-        Picker(text("\(MaayanotName.hanlin.english) Button", "כפתור \(MaayanotName.hanlin.hebrew)"), selection: choice) {
+        Picker(text("\(MaayanotName.hanlin.english) Button", "הכפתור של \(MaayanotName.hanlin.hebrew)"), selection: choice) {
             Text(text("In the Toolbar", "בסרגל הכלים")).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
             Text(text("Floating", "צף")).tag(HanlinLauncherStyle?.some(.floatingCapsule))
             Text(text("Question Field", "שורת שאלה")).tag(HanlinLauncherStyle?.some(.quickComposer))

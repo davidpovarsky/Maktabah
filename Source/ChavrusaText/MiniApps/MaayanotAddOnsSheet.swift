@@ -168,7 +168,7 @@ struct MaayanotAddOnsSheet: View {
             } description: {
                 Text(MaayanotAddOnsModel.isCompanionInstalled
                     ? String(localized: "Open the companion app once, and its \(MaayanotName.addOns.text) will appear here.")
-                    : String(localized: "\(MaayanotName.addOns.text) run in the Hanlin MiniApps app, which is not installed on this device."))
+                    : String(localized: "\(MaayanotName.addOns.text) run in the \(MaayanotName.addOnsApp.text) app, which is not installed on this device."))
             } actions: {
                 // Never offer a button that can only fail.
                 if MaayanotAddOnsModel.isCompanionInstalled, let url = MaayanotAddOnsModel.companionURL {
