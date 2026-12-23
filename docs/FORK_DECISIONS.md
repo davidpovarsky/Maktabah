@@ -422,6 +422,31 @@ first compiled and run in the second integration build. Until then they are unpr
   shared by simultaneous lookups and dropped on a reload or switch (`ActionCatalogProjectionCache`). Test:
   `ActionCatalogProjectionCacheTests`.
 
+### Library place lookup: the path to the place
+- **What:** While a typed place ("שמות כ") is looked up, the row in the library search (iPhone list, iPad window)
+  writes the path to it: the book's small cover, then תנ״ך, a line, תורה, a line, שמות, a line and an empty circle.
+  Nothing is shown for the first 300 ms; after 5 s it says "still looking". The answer fills the line and the
+  circle, and 0.14 s later the row fades into the finished one (0.22 s): full name, path, first words. No answer:
+  "לא הצלחנו לבדוק עכשיו" with "ניסיון חוזר". The magnifier in the field circles as in the main search.
+- **Why:** The owner chose this design on 2026-12-23 out of four (magnifier and shimmer, leafing book, path,
+  shelf; demo search-cards-design/library-place-animation.html).
+- **Rejected:** the other three designs. Reason not recorded.
+- **Rules that hold it together:**
+  - The book comes only from the loaded catalogue and only when it is certain: the longest title the text starts
+    with, one book of that name, followed by an address. Otherwise a plain placeholder, never a guess. An answer
+    in another book does not fill the path; the row fades to that book.
+  - One row height in every state, at every text size, so the books below never move. For the same reason the iPad
+    window does not offer its loose spelling matches until the lookup has ended.
+  - A new letter in the same book does not write the path again. Every value of the movement follows from the time
+    since the path began, so a redraw cannot restart it.
+  - The lookup itself, its limits and its automatic retries are unchanged; "try again" asks for the same text once more.
+- **If undone:** The row jumps between heights and texts while a place is looked up.
+- **Where:** `LibraryPlacePath.swift` (the decisions, as values), `LibraryPlaceRow.swift`, `SearchFieldLens.swift`
+  (the magnifier, shared with the main search), `LibraryPassageLookupRow`, `LibraryCommandPaletteAdapter`,
+  `CommandRole` in the CommandPalette package.
+- **Commits:** 564e24f1, 63f2d4db, 3972d2ea.
+- **Test:** `LibraryPlacePathTests`, `StatusRowTests` (CommandPalette package).
+
 ### Online search server faults in plain words
 - **What:** A 5xx answer from Sefaria's search (after the client's one retry) is shown as "השרת לא הצליח לענות
   כרגע. אפשר לנסות שוב." with the search screen's Try Again button, not "HTTP 500".

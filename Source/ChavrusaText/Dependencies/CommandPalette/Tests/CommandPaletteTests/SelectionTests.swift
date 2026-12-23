@@ -139,7 +139,8 @@ struct StatusRowTests {
         #expect(selection.selectedRowID == "b")
         selection.moveUp()
         #expect(selection.selectedRowID == "b")
-        #expect(!selection.select(commandID: "looking"))
+        let selected = selection.select(commandID: "looking")
+        #expect(!selected)
     }
 
     @Test func rowBecomesSelectableWhenItsRoleChanges() {
