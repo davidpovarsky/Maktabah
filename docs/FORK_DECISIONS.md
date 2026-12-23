@@ -548,6 +548,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Picker placement:** the Chapters/Parasha picker is the first row of the contents list. As a safe-area inset of
   the list it was drawn under the iPad sidebar's search field (seen on app 4, 2026-12-22: in the hierarchy at
   y 181–212, behind "Search Contents"), which is why Exodus seemed to have no Parasha structure.
+- **Picker placement, third version (2026-12-23, replaces the previous line):** the picker is fixed above the
+  scrolling rows. In the iPad sidebar `ReaderSidebarPager` draws it as an inset around the paged view, outside the
+  pages; elsewhere (the contents sheet with its own search field) it is an inset of the list. Tried and rejected:
+  - *Inset inside the sidebar's contents page* (app 4): content of a page can be laid out higher than the page
+    itself and is then cut by the page's edge. Seen in app 4 (picker about 39 pt too high) and in a small model of
+    the sidebar (the list 12.5 pt above its page).
+  - *First row of the list* (app 6): the list opens at the current chapter, so with Exodus 20 the picker was
+    scrolled off screen.
+  - Test: `TOCStructurePickerLayoutTests` (list scrolled to a chapter far down, in the sheet and in the paged
+    sidebar; not under the bar, not cut by an ancestor, not covered).
 
 
 ### Sefaria runtime follows a replaced session

@@ -5,12 +5,17 @@ import XCTest
 
 /// The contents screen shows its structure picker (Chapters / Parasha) when a work has more than one
 /// structure: visible, with a height, and not under the navigation bar. Both when the structures are there
-/// from the start and when they arrive after the screen has appeared.
+/// from the start and when they arrive after the screen has appeared, and with the list scrolled to a
+/// current chapter far down: as a list row the picker was off screen above it (Exodus 20, app 6).
 @MainActor
 final class TOCStructurePickerLayoutTests: XCTestCase {
-    private func model() -> BookTOCViewModel {
-        let model = BookTOCViewModel(connFactory: { BookConnection() })
-        let nodes = (1...3).map { TOCNode(backendTitle: "Chapter \($0)", level: 1, sub: 0, id: 9_000 + $0) }
+    private func model(chapters: Int = 3) -> BookTOCViewModel {
+        fill(BookTOCViewModel(connFactory: { BookConnection() }), chapters: chapters)
+    }
+
+    @discardableResult
+    private func fill(_ model: BookTOCViewModel, chapters: Int) -> BookTOCViewModel {
+        let nodes = (1...chapters).map { TOCNode(backendTitle: "Chapter \($0)", level: 1, sub: 0, id: 9_000 + $0) }
         model.tocNodes = nodes
         model.loadingStatus = .loaded
         return model
@@ -21,15 +26,19 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
         LibraryNavigationStructure(id: "Parasha", title: "Parasha", nodes: []),
     ]
 
-    private func host(_ model: BookTOCViewModel, embedsNavigationStack: Bool) -> (UIWindow, UIViewController) {
-        let view = iOSTOCView(tocViewModel: model, selectedId: nil, bookTitle: "Exodus",
+    private func host(_ model: BookTOCViewModel, selectedId: Int? = nil, embedsNavigationStack: Bool) -> (UIWindow, UIViewController) {
+        let view = iOSTOCView(tocViewModel: model, selectedId: selectedId, bookTitle: "Exodus",
                               embedsNavigationStack: embedsNavigationStack, onSelect: { (_: Int) in })
         // iOSTOCView reads the app's navigation manager from the environment, as in the app.
         let manager = iOSNavigationManager()
         let root: AnyView = embedsNavigationStack ? AnyView(view.environment(manager))
             : AnyView(NavigationStack { view }.environment(manager))
+        return show(root, width: 390)
+    }
+
+    private func show(_ root: AnyView, width: CGFloat) -> (UIWindow, UIViewController) {
         let controller = UIHostingController(rootView: root)
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 700))
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 700))
         window.rootViewController = controller
         window.makeKeyAndVisible()
         return (window, controller)
@@ -63,7 +72,75 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
         print("TOC-PICKER \(label): frame \(frame), bar bottom \(navigationBarBottom(in: window))")
         XCTAssertGreaterThan(frame.height, 0, "\(label): the picker has no height")
         XCTAssertGreaterThanOrEqual(frame.minY + 0.5, navigationBarBottom(in: window), "\(label): the picker is under the bar")
-        XCTAssertTrue(window.bounds.intersects(frame), "\(label): the picker is off screen")
+        XCTAssertTrue(window.bounds.contains(frame), "\(label): the picker is off screen")
+        // A scrolling or paging ancestor cuts what lies outside it without moving the picker's frame.
+        var ancestor = control.superview
+        while let view = ancestor {
+            if view.clipsToBounds {
+                let clip = view.convert(view.bounds, to: nil).insetBy(dx: -0.5, dy: -0.5)
+                XCTAssertTrue(clip.contains(frame), "\(label): \(type(of: view)) cuts the picker")
+            }
+            ancestor = view.superview
+        }
+        let hit = window.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil)
+        XCTAssertTrue(hit?.isDescendant(of: control) == true, "\(label): covered by \(String(describing: hit))")
+    }
+
+    /// The contents list, once it has scrolled to the current chapter.
+    private func scrolledList(in window: UIWindow) async throws -> UICollectionView? {
+        func lists(_ view: UIView) -> [UICollectionView] {
+            ((view as? UICollectionView).map { [$0] } ?? []) + view.subviews.flatMap(lists)
+        }
+        for _ in 0..<30 {
+            try await Task.sleep(for: .milliseconds(100))
+            if let list = lists(window).first(where: { $0.contentOffset.y > 200 }) { return list }
+        }
+        return nil
+    }
+
+    func testPickerStaysVisibleWithTheListScrolledToAChapterFarDown() async throws {
+        for embeds in [true, false] {
+            let model = model(chapters: 40)
+            model.navigationStructures = structures
+            model.selectedStructureID = "primary"
+            let (window, _) = host(model, selectedId: 9_020, embedsNavigationStack: embeds)
+            defer { window.isHidden = true }
+            let list = try await scrolledList(in: window)
+            XCTAssertNotNil(list, "the list did not open at the current chapter")
+            try await assertPickerVisible(window, "scrolled, embedsNavigationStack \(embeds)")
+        }
+    }
+
+    /// The real paged sidebar, opened as the app opens it: from the library page to the contents page.
+    func testPickerStaysVisibleInThePagedSidebar() async throws {
+        let book = BooksData(id: 9_100, book: "Exodus", archive: 0, muallif: 1)
+        let tab = iOSNavigationManager.ReaderTab(id: UUID(), book: book, initialContentId: nil,
+                                                 viewModel: ReaderViewModel(book: book))
+        let model = fill(tab.viewModel.tocViewModel, chapters: 40)
+        model.navigationStructures = structures
+        model.selectedStructureID = "primary"
+        let manager = iOSNavigationManager()
+        manager.openTabs = [tab]
+        manager.activeTabId = tab.id
+        let coordinator = ReaderSidebarPageCoordinator()
+        let sidebar = ReaderSidebarPager(coordinator: coordinator) { _ in
+            List(0..<60, id: \.self) { Text("Book \($0)") }
+        } contents: { _ in
+            iOSTOCView(tocViewModel: model, selectedId: 9_020, bookTitle: "Exodus",
+                       embedsNavigationStack: false, onSelect: { (_: Int) in })
+        }
+        let (window, _) = show(AnyView(sidebar.environment(\.readerSidebarUsesSharedSearch, true)
+            .environment(manager)), width: 320)
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(400))
+        XCTAssertNil(picker(in: window), "the library page has no structure picker")
+        coordinator.page = .contents
+        let list = try await scrolledList(in: window)
+        XCTAssertNotNil(list, "the list did not open at the current chapter")
+        try await assertPickerVisible(window, "paged sidebar")
+        coordinator.contentsQuery = "1"
+        try await Task.sleep(for: .milliseconds(600))
+        XCTAssertNil(picker(in: window), "hidden while the contents are searched")
     }
 
     func testPickerShowsWhenStructuresAreThereFromTheStart() async throws {

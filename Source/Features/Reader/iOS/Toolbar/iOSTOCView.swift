@@ -144,10 +144,6 @@ struct iOSTOCView: View {
                 } else {
                     ScrollViewReader { proxy in
                         ThemeList(isGrouped: true) {
-                            // The first row of the list, so it is always laid out below the
-                            // bar and its search field. As a safe-area inset of the list it sat
-                            // under the iPad sidebar's search field and could not be seen.
-                            if searchText.isEmpty { structurePicker }
                             ForEach(identifiableNodes) { item in
                                 TOCNodeRow(
                                     item: item,
@@ -158,6 +154,14 @@ struct iOSTOCView: View {
                             }
                         }
                         .environment(\.layoutDirection, .rightToLeft)
+                        // Fixed above the scrolling rows. The paged sidebar shows its own, outside
+                        // the page: in here it was drawn too high and cut by the page's edge.
+                        .safeAreaInset(edge: .top, spacing: 0) {
+                            if !sidebarUsesSharedSearch, searchText.isEmpty {
+                                TOCStructurePicker(model: tocViewModel)
+                                    .environment(\.layoutDirection, appLayoutDirection)
+                            }
+                        }
                         // The list stays, and with it the field that can clear the search.
                         .overlay {
                             if identifiableNodes.isEmpty { ContentUnavailableView.search(text: searchText) }
@@ -232,30 +236,6 @@ struct iOSTOCView: View {
         .toolbarBackground(.visible, for: .navigationBar)
     }
 
-    @ViewBuilder
-    private var structurePicker: some View {
-        if tocViewModel.navigationStructures.count > 1 {
-            Picker("Structure", selection: Binding(
-                get: { tocViewModel.selectedStructureID },
-                set: { newID in
-                    tocViewModel.selectStructure(id: newID)
-                }
-            )) {
-                ForEach(tocViewModel.navigationStructures) { structItem in
-                    Text(structItem.title).tag(structItem.id)
-                }
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("toc-structure-picker")
-            .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: tocViewModel) }
-            // The list is drawn right to left for its rows; the segments follow the app's language.
-            .environment(\.layoutDirection, appLayoutDirection)
-            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-        }
-    }
-
     private var closeButton: some View {
         Button {
             if let onClose { onClose() } else { dismiss() }
@@ -309,6 +289,30 @@ struct iOSTOCView: View {
                 proxy.scrollTo(selectedId, anchor: .center)
             }
             selectionScrollTask = nil
+        }
+    }
+}
+
+/// Chapters / Parashot: shown when the open book has more than one structure.
+struct TOCStructurePicker: View {
+    let model: BookTOCViewModel
+
+    var body: some View {
+        if model.navigationStructures.count > 1 {
+            Picker("Structure", selection: Binding(
+                get: { model.selectedStructureID },
+                set: { model.selectStructure(id: $0) }
+            )) {
+                ForEach(model.navigationStructures) { structure in
+                    Text(structure.title).tag(structure.id)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("toc-structure-picker")
+            .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: model) }
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(Color.appBackground)
         }
     }
 }
