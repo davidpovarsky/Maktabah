@@ -26,19 +26,23 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
         LibraryNavigationStructure(id: "Parasha", title: "Parasha", nodes: []),
     ]
 
-    private func host(_ model: BookTOCViewModel, selectedId: Int? = nil, embedsNavigationStack: Bool) -> (UIWindow, UIViewController) {
+    private func host(_ model: BookTOCViewModel, selectedId: Int? = nil, embedsNavigationStack: Bool) throws -> (UIWindow, UIViewController) {
         let view = iOSTOCView(tocViewModel: model, selectedId: selectedId, bookTitle: "Exodus",
                               embedsNavigationStack: embedsNavigationStack, onSelect: { (_: Int) in })
         // iOSTOCView reads the app's navigation manager from the environment, as in the app.
         let manager = iOSNavigationManager()
         let root: AnyView = embedsNavigationStack ? AnyView(view.environment(manager))
             : AnyView(NavigationStack { view }.environment(manager))
-        return show(root, width: 390)
+        return try show(root, width: 390)
     }
 
-    private func show(_ root: AnyView, width: CGFloat) -> (UIWindow, UIViewController) {
+    private func show(_ root: AnyView, width: CGFloat) throws -> (UIWindow, UIViewController) {
         let controller = UIHostingController(rootView: root)
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 700))
+        // In the app's scene: without one nothing animates, so the list never scrolls to the current
+        // chapter and a removed view never leaves (first run of these tests, build 7).
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: 700)
         window.rootViewController = controller
         window.makeKeyAndVisible()
         return (window, controller)
@@ -103,7 +107,7 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
             let model = model(chapters: 40)
             model.navigationStructures = structures
             model.selectedStructureID = "primary"
-            let (window, _) = host(model, selectedId: 9_020, embedsNavigationStack: embeds)
+            let (window, _) = try host(model, selectedId: 9_020, embedsNavigationStack: embeds)
             defer { window.isHidden = true }
             let list = try await scrolledList(in: window)
             XCTAssertNotNil(list, "the list did not open at the current chapter")
@@ -129,7 +133,7 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
             iOSTOCView(tocViewModel: model, selectedId: 9_020, bookTitle: "Exodus",
                        embedsNavigationStack: false, onSelect: { (_: Int) in })
         }
-        let (window, _) = show(AnyView(sidebar.environment(\.readerSidebarUsesSharedSearch, true)
+        let (window, _) = try show(AnyView(sidebar.environment(\.readerSidebarUsesSharedSearch, true)
             .environment(manager)), width: 320)
         defer { window.isHidden = true }
         try await Task.sleep(for: .milliseconds(400))
@@ -148,7 +152,7 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
             let model = model()
             model.navigationStructures = structures
             model.selectedStructureID = "primary"
-            let (window, _) = host(model, embedsNavigationStack: embeds)
+            let (window, _) = try host(model, embedsNavigationStack: embeds)
             defer { window.isHidden = true }
             try await assertPickerVisible(window, "from the start, embedsNavigationStack \(embeds)")
         }
@@ -157,7 +161,7 @@ final class TOCStructurePickerLayoutTests: XCTestCase {
     func testPickerShowsWhenStructuresArriveAfterTheScreenAppeared() async throws {
         for embeds in [true, false] {
             let model = model()
-            let (window, _) = host(model, embedsNavigationStack: embeds)
+            let (window, _) = try host(model, embedsNavigationStack: embeds)
             defer { window.isHidden = true }
             try await Task.sleep(for: .milliseconds(300))
             model.navigationStructures = structures
