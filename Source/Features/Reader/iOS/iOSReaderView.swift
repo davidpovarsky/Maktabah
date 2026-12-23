@@ -32,7 +32,7 @@ struct iOSReaderView: View {
     @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
     @Environment(\.exact9401Workspace) private var studyWorkspace
     @Environment(\.readerBottomBarInset) private var bottomBarInset
-    @Environment(\.maayanotReaderHasLanded) private var readerHasLanded
+    @Environment(\.maayanotReaderShowsBarButtons) private var showsBarButtons
     @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
@@ -361,7 +361,7 @@ struct iOSReaderView: View {
                 .readerSourceGlassBackground()
             }
 
-            if readerHasLanded {
+            if showsBarButtons {
                 ToolbarItemGroup(placement: .bottomBar) {
                     iOSReaderBottomToolbarView(
                         viewModel: viewModel,

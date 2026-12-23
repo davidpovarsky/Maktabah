@@ -128,8 +128,8 @@ final class ReaderStageTests: XCTestCase {
         XCTAssertEqual(MaayanotReaderPinch.none.center(of: page), CGPoint(x: page.midX, y: page.midY))
     }
 
-    /// The reader's bottom bar shows its buttons by this value alone. UIKit draws the bar outside the moving
-    /// page, so while it is true on the way the buttons stand over the library.
+    /// UIKit draws the reader's bottom bar outside the moving page: buttons shown on the way stand over the
+    /// library, and buttons that wait for the spring's invisible end leave the bar empty over a still page.
     func testThePageCountsAsLandedOnlyWhileItStandsStill() async throws {
         let model = StageModel()
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -138,18 +138,26 @@ final class ReaderStageTests: XCTestCase {
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
         try await Task.sleep(for: .milliseconds(200))
+        let opened = CACurrentMediaTime()
         model.isOpen = true
         try await wait("the page to land") { model.seen.last == true }
         XCTAssertEqual(model.seen, [false, true], "opening")
+        XCTAssertEqual(model.buttons.map(\.shown), [false, true], "the bar's buttons, opening")
+        let shown = try XCTUnwrap(model.buttons.last?.at), landed = try XCTUnwrap(model.landedAt)
+        XCTAssertGreaterThan(shown - opened, 0.4, "the buttons came while the page was on its way")
+        XCTAssertLessThan(shown, landed, "the buttons waited for the spring's end")
         model.isOpen = false
         try await wait("the page to leave") { model.isGone }
         XCTAssertEqual(model.seen, [false, true, false], "closing")
+        XCTAssertEqual(model.buttons.map(\.shown), [false, true, false], "the bar's buttons, closing")
     }
 
     @MainActor @Observable
     final class StageModel {
         var isOpen = false
         @ObservationIgnored var seen: [Bool] = []
+        @ObservationIgnored var buttons: [(shown: Bool, at: Double)] = []
+        @ObservationIgnored var landedAt: Double?
         @ObservationIgnored var isGone = false
         @ObservationIgnored let zoom = MaayanotReaderZoom()
     }
@@ -164,9 +172,14 @@ final class ReaderStageTests: XCTestCase {
     private struct Page: View {
         let model: StageModel
         @Environment(\.maayanotReaderHasLanded) private var hasLanded
+        @Environment(\.maayanotReaderShowsBarButtons) private var showsButtons
         var body: some View {
             Color.white
-                .onChange(of: hasLanded, initial: true) { model.seen.append(hasLanded) }
+                .onChange(of: hasLanded, initial: true) {
+                    model.seen.append(hasLanded)
+                    if hasLanded { model.landedAt = CACurrentMediaTime() }
+                }
+                .onChange(of: showsButtons, initial: true) { model.buttons.append((showsButtons, CACurrentMediaTime())) }
                 .onDisappear { model.isGone = true }
         }
     }
