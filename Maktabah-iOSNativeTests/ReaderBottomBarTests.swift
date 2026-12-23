@@ -9,7 +9,7 @@ import XCTest
 /// opened nothing on iOS 27.2 (app 7). The contents were then out of reach in portrait.
 @MainActor
 final class ReaderBottomBarTests: XCTestCase {
-    private func bar(_ place: String, width: CGFloat, large: Bool, rightToLeft: Bool) throws -> UIWindow {
+    private func bar(_ place: String, width: CGFloat, size: (DynamicTypeSize, UIContentSizeCategory), rightToLeft: Bool) throws -> UIWindow {
         let book = BooksData(id: 9_200, book: place, archive: 0, muallif: 1)
         // With a locator and no loaded section the bar shows the book's name: a label of any length.
         book.backendLocator = TextLocator(backend: .sefaria, workKey: "Test", position: .canonicalRef("Test 1"))
@@ -25,11 +25,11 @@ final class ReaderBottomBarTests: XCTestCase {
         }
         .environment(\.layoutDirection, rightToLeft ? .rightToLeft : .leftToRight)
         .environment(\.maayanotHanlinLaunch, MaayanotHanlinLaunchAction(title: "Ask", controller: .init()))
-        .dynamicTypeSize(large ? .accessibility5 : .large)
+        .dynamicTypeSize(size.0)
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: width, height: width > 600 ? 375 : 700)
-        window.traitOverrides.preferredContentSizeCategory = large ? .accessibilityExtraExtraExtraLarge : .large
+        window.traitOverrides.preferredContentSizeCategory = size.1
         window.rootViewController = UIHostingController(rootView: root)
         window.makeKeyAndVisible()
         return window
@@ -45,17 +45,19 @@ final class ReaderBottomBarTests: XCTestCase {
     func testNothingFoldsAwayOnTheIPhone() async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's bar is wider and holds more")
         let places = ["שמות כ׳", "ברכות דף קכ״ב ע״ב", "Song of Songs 3", "Mishneh Torah, Foundations of the Torah 3"]
+        let sizes: [(DynamicTypeSize, UIContentSizeCategory)] = [(.large, .large), (.xLarge, .extraLarge),
+            (.xxxLarge, .extraExtraExtraLarge), (.accessibility5, .accessibilityExtraExtraExtraLarge)]
         for place in places {
             for width in [375, 402, 667] as [CGFloat] {
-                for large in [false, true] {
+                for size in sizes {
                     for rightToLeft in [true, false] {
-                        let window = try bar(place, width: width, large: large, rightToLeft: rightToLeft)
+                        let window = try bar(place, width: width, size: size, rightToLeft: rightToLeft)
                         defer { window.isHidden = true }
                         for _ in 0..<20 where count("BarItemHost", in: window) == 0 {
                             try await Task.sleep(for: .milliseconds(100))
                         }
                         try await Task.sleep(for: .milliseconds(200))
-                        let label = "\(place), \(Int(width)) pt, large text \(large), right to left \(rightToLeft)"
+                        let label = "\(place), \(Int(width)) pt, text size \(size.0), right to left \(rightToLeft)"
                         XCTAssertEqual(count("BarItemHost", in: window), 5, "a button is missing: \(label)")
                         XCTAssertEqual(count("_UIButtonBarButton", in: window), 0, "folded into the system's menu: \(label)")
                     }

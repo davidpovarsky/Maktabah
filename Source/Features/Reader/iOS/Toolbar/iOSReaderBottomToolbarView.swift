@@ -19,6 +19,7 @@ struct iOSReaderBottomToolbarView: View {
     @State private var showingTOC = false
 
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var isDarkMode: Bool {
         textViewState.isDarkMode
@@ -116,7 +117,7 @@ struct iOSReaderBottomToolbarView: View {
                     .minimumScaleFactor(0.75)
                     .truncationMode(.middle)
             }
-            .frame(maxWidth: max(Self.narrowestLabel, readerWidth - Self.buttonsWidth))
+            .frame(maxWidth: max(Self.narrowestLabel, readerWidth - buttonsWidth))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(status)
         } else {
@@ -124,10 +125,11 @@ struct iOSReaderBottomToolbarView: View {
         }
     }
 
-    /// The four buttons with their groups and gaps at the largest text size, measured on iOS 27.2.
-    private static let buttonsWidth: CGFloat = 290
+    /// The four buttons with their groups, gaps and the bar's own margins, measured on an iPhone with iOS 27.2.
+    /// An iPad's margins are narrower: 290 fits there and folds the bar here.
+    private var buttonsWidth: CGFloat { dynamicTypeSize > .large ? 320 : 300 }
     /// What is left of a 375 pt screen, the narrowest iPhone iOS 27 runs on.
-    private static let narrowestLabel: CGFloat = 85
+    private static let narrowestLabel: CGFloat = 55
 
     private var nextButton: some View {
         Button(action: { viewModel.goToNextPage() }) {
