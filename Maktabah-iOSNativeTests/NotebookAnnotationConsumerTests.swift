@@ -210,17 +210,15 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
         catch NotebookEditorError.unresolvedSave {}
         XCTAssertEqual(local.intents.count, 1)
         do { _ = try await storage.save(changes: changes, basedOn: baseline); XCTFail("Normalized acknowledgement bytes were accepted") }
-        catch NotebookEditorError.invalidStorageResponse {}
-        do { _ = try await storage.save(changes: .init(source: "new operation"), basedOn: baseline); XCTFail("The malformed ACK released the operation") }
+        catch NotebookAnnotationDeliveryError.committedWithoutOwnership {}
+        do { _ = try await storage.save(changes: .init(source: "new operation"), basedOn: baseline); XCTFail("The mismatched ACK released the operation") }
         catch NotebookEditorError.unresolvedSave {}
-        let exactSnapshot = try fixture.saved(source: requested, mutationID: operation)
-        local.result = .committed(.init(receipt: fixture.receipt(operation, snapshot: exactSnapshot), snapshot: exactSnapshot))
-        let saved = try await storage.save(changes: changes, basedOn: baseline)
-        XCTAssertEqual(Data(saved.source.utf8), Data(requested.utf8))
-        do { _ = try await storage.save(changes: normalizedChanges, basedOn: baseline); XCTFail("Cached receipt admitted a different exact request") }
-        catch NotebookEditorStorageError.unsupportedProjection {}
+        // The receipt proved a write, so the same operation is never sent again.
+        do { _ = try await storage.save(changes: changes, basedOn: baseline); XCTFail("A proven write was submitted again") }
+        catch NotebookAnnotationDeliveryError.committedWithoutOwnership {}
+        XCTAssertEqual(storage.committedWithoutDelivery?.mutationID, operation)
         XCTAssertEqual(local.preparations, 1)
-        XCTAssertEqual(local.intents.count, 3)
+        XCTAssertEqual(local.intents.count, 2)
         XCTAssertTrue(local.intents.allSatisfy { $0.mutationID == operation && $0.body.bytes == Data(requested.utf8) })
     }
 
@@ -314,7 +312,8 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
     }
 
     private final class LocalPort: NotebookAnnotationLocalSession {
-        let snapshot: AnnotationLocalEditorSnapshot
+        /// Like the real store, a read after a commit returns the committed note.
+        var snapshot: AnnotationLocalEditorSnapshot
         var annotationUUID: UUID { snapshot.annotationUUID }
         var databaseURL: URL { snapshot.databaseURL }
         var isCurrent = true
@@ -343,6 +342,7 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
             if refuseAsSuperseded { throw AnnotationExchangeError.staleRevision }
             beforeReply?()
             guard let result else { throw FixtureFailure.missingReply }
+            if case .committed(let committed) = result { snapshot = committed.snapshot }
             return result
         }
         func retire() { isCurrent = false }

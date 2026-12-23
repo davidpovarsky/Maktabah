@@ -177,7 +177,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
         let committed = try fixture.commit("**שלום**")
         let store = AnnotationCloudEnvelopeStore(connection: fixture.connection, digest: AnnotationExchangePlatformDigest())
         let value = try AnnotationCloudUploadValue.committed(committed, digest: AnnotationExchangePlatformDigest())
-        let destination = try AnnotationExchangeDestination(destination: "cloudkit", account: "fixture", space: "fixture")
+        let destination = try AnnotationExchangeDestination(destination: "cloudkit", account: AnnotationExchangePlatformDigest().sha256(Data("fixture".utf8)), space: "fixture")
         let account = AnnotationLocalEditorLifetime()
         XCTAssertTrue(try store.authorizeUpload(value, remote: .missing, destination: destination, account: account))
         XCTAssertFalse(try store.authorizeUpload(value, remote: .plain(plain, changeTag: "1"),
@@ -189,7 +189,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
     func testAnotherDeviceReceivesTheFormattedNoteButHoldsItsLaterVersions() throws {
         let digest = AnnotationExchangePlatformDigest()
         let sender = try Fixture(note: "שלום"), receiver = try Fixture(note: "הערה אחרת")
-        let destination = try AnnotationExchangeDestination(destination: "cloudkit", account: "fixture", space: "fixture")
+        let destination = try AnnotationExchangeDestination(destination: "cloudkit", account: AnnotationExchangePlatformDigest().sha256(Data("fixture".utf8)), space: "fixture")
         let store = AnnotationCloudEnvelopeStore(connection: receiver.connection, digest: digest)
         func deliver(_ source: String, tag: String) throws -> String? {
             let value = try AnnotationCloudUploadValue.committed(sender.commit(source), digest: digest)
