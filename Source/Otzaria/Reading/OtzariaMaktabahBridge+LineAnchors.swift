@@ -169,7 +169,7 @@ extension OtzariaMaktabahBridge {
 /// line's own reference. It repeats the builder's rules (SeforimLibrary,
 /// `RefKey.kt`): any difference is a silent miss.
 enum OtzariaRefKey {
-    private static let locatorWords: Set<String> = [
+    static let locatorWords: Set<String> = [
         "פרק", "פסוק", "פסקה", "סעיף", "סימן", "הלכה", "משנה", "מאמר", "דף", "עמוד", "אות",
     ]
     private static let number = #"(?:\d+|[א-ת]{1,3}(?:["'״׳][א-ת]{1,2})?)"#

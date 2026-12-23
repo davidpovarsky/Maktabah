@@ -16,6 +16,7 @@ struct LibraryCommandPaletteAdapter: View {
 
     private static let booksSection = "ספרים"
     private static let passagesSection = "מקורות"
+    fileprivate static let placeID = "passage:place"
     @State private var bookCommands: [Command] = []
     /// The titles by command id, without quotation marks.
     @State private var plainTitles: [String: String] = [:]
@@ -26,24 +27,44 @@ struct LibraryCommandPaletteAdapter: View {
     @State private var isResolvingPassage = false
     /// The text whose places could not be checked (offline or too slow).
     @State private var uncheckedQuery: String?
-    @State private var isRetrying = false
+    /// The text whose lookup has ended, one way or another.
+    @State private var resolvedQuery: String?
+    /// What the place row draws of the lookup, with its own times.
+    @State private var place = LibraryPlaceModel()
+    /// Raised by "Try Again", which asks for the same text once more.
+    @State private var attempt = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var query: String { sharesCatalogueQuery ? manager.libraryViewModel.searchQuery : localQuery }
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
     private var commands: [Command] {
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        // The row answers what was typed, so it carries that text and ranks first.
-        let unchecked = uncheckedQuery == typed && !passages.contains { $0.query == typed }
-        let notice = unchecked ? [Command(text("Couldn't check right now", "לא הצלחנו לבדוק עכשיו"), id: "passage:unchecked",
-            subtitle: isRetrying ? text("Trying again…", "מנסה שוב…") : text("Change the text to try again", "אפשר לשנות את הכתוב כדי לנסות שוב"),
-            section: Self.passagesSection, symbol: "exclamationmark.circle") {}] : []
-        return notice + passages.filter { $0.query == typed }.map { passage in
-            Command(passage.query, id: "passage:" + passage.locator.persistenceKey, subtitle: passage.detail,
+        return placeCommand(typed) + passages.filter { $0.query == typed }.dropFirst().map { passage in
+            Command(passage.query, id: "passage:" + passage.locator.persistenceKey,
+                    subtitle: [passage.name ?? passage.book.shownTitle, passage.opening].compactMap { $0 }.joined(separator: " · "),
                     section: Self.passagesSection, symbol: "text.book.closed") {
                 passage.open(using: manager)
             }
         } + matchingBooks(typed)
+    }
+
+    /// The first row, for the whole of a lookup and its ending. One id keeps it one
+    /// view, so the path fades into the place. It answers what was typed, so it
+    /// carries that text and ranks first.
+    private func placeCommand(_ typed: String) -> [Command] {
+        guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else { return [] }
+        let progress = place.progress
+        // With no book either, the window says "not found" as a whole.
+        if resolvedQuery == typed, progress.screen == .notFound, !matchingBooks(typed).contains(where: {
+            CommandPaletteResults.match(typed, command: $0) != nil
+        }) { return [] }
+        // Until this text's own lookup ends, the row may still show the previous one's place.
+        let match = progress.opensPlace ? passages.first { $0.query == typed } : nil
+        return [Command(typed, id: Self.placeID, section: Self.passagesSection, symbol: "text.book.closed",
+                        role: match != nil ? .run : progress.offersRetry ? .runInPlace : .status) {
+            if let match { match.open(using: manager) } else { attempt += 1 }
+        }]
     }
 
     /// Books containing the typed words. Scattered-letter matching is only a
@@ -55,7 +76,9 @@ struct LibraryCommandPaletteAdapter: View {
             let title = plainTitles[command.id] ?? command.title
             return words.allSatisfy { title.localizedStandardContains($0) }
         }
-        return exact.isEmpty && !passages.contains { $0.query == typed } ? bookCommands : exact
+        // Not while a place is looked up: the guesses would vanish under the reader when it is found.
+        let isLookingUp = !libraryLoading && LibraryPassageMatch.mayNamePassage(typed) && resolvedQuery != typed
+        return exact.isEmpty && !isLookingUp && !passages.contains { $0.query == typed } ? bookCommands : exact
     }
 
     /// Keyboards type ״ or ׳ where a title has " or ', and the reverse.
@@ -101,33 +124,44 @@ struct LibraryCommandPaletteAdapter: View {
         palette
             .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
             // Asked again with the same text once the catalogue has loaded (first install).
-            .task(id: "\(query)|\(libraryLoading)") {
+            .task(id: libraryLoading) { if !libraryLoading { LibraryPlaceBookIndex.shared.prepare() } }
+            .task(id: "\(query)|\(libraryLoading)|\(attempt)") {
                 let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else {
-                    passages = []; isResolvingPassage = false; uncheckedQuery = nil; return
+                    passages = []; isResolvingPassage = false; uncheckedQuery = nil; resolvedQuery = nil; place.reset(); return
                 }
                 isResolvingPassage = true
                 uncheckedQuery = nil
+                resolvedQuery = nil
+                place.begin(typed, reduceMotion: reduceMotion)
                 try? await Task.sleep(for: .milliseconds(300))
                 guard !Task.isCancelled else { return }
                 var outcome = await LibraryPassageMatch.find(typed)
                 // Could not check: try twice more while the window stays open.
                 for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
-                    uncheckedQuery = typed; isRetrying = true; isResolvingPassage = false
+                    uncheckedQuery = typed; resolvedQuery = typed; isResolvingPassage = false
+                    place.finish(.couldNotCheck(retrying: true))
                     try? await Task.sleep(for: .seconds(3))
                     guard !Task.isCancelled else { return }
                     outcome = await LibraryPassageMatch.find(typed)
                 }
                 guard !Task.isCancelled else { return }
-                isRetrying = false
-                uncheckedQuery = outcome.couldNotCheck ? typed : nil
                 let found = outcome.matches
+                let answer = await found.first?.answer()
+                guard !Task.isCancelled else { return }
+                uncheckedQuery = outcome.couldNotCheck ? typed : nil
+                if let answer { place.found(answer) } else {
+                    place.finish(outcome.couldNotCheck ? .couldNotCheck(retrying: false) : .notFound)
+                }
                 passages = found
+                resolvedQuery = typed
                 isResolvingPassage = false
                 for index in found.indices.prefix(3) {
                     guard let detail = await found[index].loadDetail(), !Task.isCancelled,
                           passages.indices.contains(index), passages[index].locator == found[index].locator else { continue }
-                    passages[index].detail = detail
+                    passages[index].name = detail.name
+                    passages[index].opening = detail.opening
+                    if index == 0, let answer { place.update(answer.with(detail)) }
                 }
             }
     }
@@ -167,7 +201,11 @@ struct LibraryCommandPaletteAdapter: View {
             },
             style: CommandPaletteStyle(
                 row: { item, isSelected in
-                    AnyView(LibrarySearchRow(item: item, isSelected: isSelected, place: places[item.command.id]))
+                    item.command.id == Self.placeID
+                        ? AnyView(LibraryPlaceRow(progress: place.progress)
+                            .padding(.horizontal, 12)
+                            .background(isSelected ? Color.primary.opacity(0.07) : .clear, in: .rect(cornerRadius: 18, style: .continuous)))
+                        : AnyView(LibrarySearchRow(item: item, isSelected: isSelected, place: places[item.command.id]))
                 },
                 header: { AnyView(LibrarySearchHeader(title: $0)) },
                 start: AnyView(LibrarySearchStart(places: places, choose: { text in
@@ -175,7 +213,8 @@ struct LibraryCommandPaletteAdapter: View {
                 }, open: { book in
                     onDismiss()
                     manager.openBook(book)
-                }))),
+                })),
+                searchIcon: AnyView(SearchLensIcon(isSearching: isResolvingPassage))),
             onDismiss: onDismiss
         )
         .modifier(LibraryPaletteAccent())
@@ -320,7 +359,10 @@ struct LibraryPassageMatch: Sendable {
     let query: String
     let locator: TextLocator
     let book: BooksData
-    var detail: String?
+    /// The place's full name, by the app's reference formatting, once it is known.
+    var name: String?
+    /// The first words of its text, once they are available.
+    var opening: String?
 
     /// A book's name alone is already covered by the book list.
     static func mayNamePassage(_ text: String) -> Bool {
@@ -444,7 +486,7 @@ struct LibraryPassageMatch: Sendable {
         let places = locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }
         let matches: [LibraryPassageMatch] = places.prefix(8).compactMap { locator in
             guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
-            return LibraryPassageMatch(query: text, locator: locator, book: book, detail: book.book)
+            return LibraryPassageMatch(query: text, locator: locator, book: book)
         }
         // Counts only: where a found place can be lost on its way to the list.
         Logger.app.notice("Passage lookup (\(backend.rawValue, privacy: .public)): \(locators.count) found, \(places.count) places, \(matches.count) shown, catalogue loaded \(LibraryCatalogStore.shared.isDataLoaded)")
@@ -491,8 +533,9 @@ struct LibraryPassageMatch: Sendable {
         return (places ?? []).compactMap { place in
             let locator = TextLocator(backend: .otzaria, workKey: "book:\(place.bookID)", position: .legacyLine(place.lineIndex))
             guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
-            let detail = [place.heRef, place.opening].filter { !$0.isEmpty }.joined(separator: " · ")
-            return LibraryPassageMatch(query: text, locator: locator, book: book, detail: detail.isEmpty ? book.book : detail)
+            return LibraryPassageMatch(query: text, locator: locator, book: book,
+                                       name: place.heRef.isEmpty ? nil : place.heRef,
+                                       opening: place.opening.isEmpty ? nil : place.opening)
         }
     }
 
@@ -511,14 +554,35 @@ struct LibraryPassageMatch: Sendable {
     }
 
     /// The place's own name and opening words, once they are available.
-    func loadDetail() async -> String? {
+    func loadDetail() async -> (name: String?, opening: String?)? {
         // Already part of the match.
         guard locator.backend != .otzaria else { return nil }
         guard let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
         let opening = section.segments.first?.primaryText
             .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
             .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")
-        return [LibraryPresentationPolicy.reference(displayRef: section.displayRef, heRef: section.heRef), opening].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        let name = LibraryPresentationPolicy.reference(displayRef: section.displayRef, heRef: section.heRef)
+        return (name.isEmpty ? nil : name, opening?.isEmpty == false ? opening : nil)
+    }
+
+    /// The finished row, with what is known at once. A whole chapter or page is
+    /// named as the library's cards name it ("שמות כ׳"); anything finer keeps the
+    /// typed text until its own name has loaded, because the card's label stops
+    /// at the chapter.
+    func answer() async -> LibraryPlaceAnswer {
+        let workKey = LibraryPlaceBookIndex.workKey(of: book)
+        let known = await LibraryPlaceBookIndex.shared.book(workKey: locator.workKey)
+        let fullName = name ?? Self.chapterName(of: locator, title: known?.title ?? book.shownTitle)
+        return LibraryPlaceAnswer(id: locator.persistenceKey,
+                                  book: known ?? LibraryPlaceBook(workKey: workKey, title: book.shownTitle),
+                                  title: fullName ?? query, isNamed: fullName != nil, opening: opening)
+    }
+
+    static func chapterName(of locator: TextLocator, title: String) -> String? {
+        guard case .canonicalRef(let ref) = locator.position, ref.hasPrefix(locator.workKey + " "),
+              !ref.dropFirst(locator.workKey.count).contains(where: { ":-–".contains($0) }),
+              let place = MaayanotReadingPlace.label(for: locator) else { return nil }
+        return title + " " + place
     }
 
     /// The reader resolves the registered place into its section and marks it,

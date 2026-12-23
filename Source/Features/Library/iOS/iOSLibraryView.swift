@@ -342,8 +342,13 @@ struct LibraryPassageLookupRow: View {
     /// The filtered book list has nothing for the typed text.
     var listIsEmpty = false
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var match: LibraryPassageMatch?
     @State private var state: Lookup = .idle
+    /// What the row draws of the lookup, with its own times.
+    @State private var place = LibraryPlaceModel()
+    /// Raised by "Try Again", which asks for the same text once more.
+    @State private var attempt = 0
 
     enum Lookup: Equatable { case idle, looking, found, notFound, couldNotCheck, retrying }
 
@@ -387,38 +392,46 @@ struct LibraryPassageLookupRow: View {
                 .accessibilityIdentifier("library-search-not-found")
             }
         }
-        // Asked again when the catalogue has loaded, with the same text.
+        .background { SystemSearchFieldLens(isSearching: state == .looking) }
+        .themeTint()
+        .task(id: libraryLoading) { if !libraryLoading { LibraryPlaceBookIndex.shared.prepare() } }
         .onChange(of: state, initial: true) { _, new in Self.stateObserver?(new) }
         // Asked again when the catalogue has loaded, with the same text.
-        .task(id: LookupKey(query: query, libraryLoading: libraryLoading)) {
+        .task(id: LookupKey(query: query, libraryLoading: libraryLoading, attempt: attempt)) {
             let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             match = nil
-            guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; return }
+            guard !libraryLoading, LibraryPassageMatch.mayNamePassage(typed) else { state = .idle; place.reset(); return }
             // Counts and reasons only, never the typed text.
             Logger.app.notice("Library place lookup: start, \(typed.count) characters")
             defer { if Task.isCancelled { Logger.app.notice("Library place lookup: cancelled (text or library state changed)") } }
             state = .looking
+            place.begin(typed, reduceMotion: reduceMotion)
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
             var outcome = await Self.limitedLookup(typed)
             for _ in 0..<2 where outcome.couldNotCheck && !Task.isCancelled {
                 state = .retrying
+                place.finish(.couldNotCheck(retrying: true))
                 try? await Task.sleep(for: Self.retryDelay)
                 guard !Task.isCancelled else { return }
                 outcome = await Self.limitedLookup(typed)
             }
             guard !Task.isCancelled else { return }
+            let answer = await outcome.matches.first?.answer()
+            guard !Task.isCancelled else { return }
             match = outcome.matches.first
             state = Self.ending(for: outcome)
+            if let answer { place.found(answer) } else {
+                place.finish(outcome.couldNotCheck ? .couldNotCheck(retrying: false) : .notFound)
+            }
             Logger.app.notice("Library place lookup: end, \(outcome.matches.count) places, could not check \(outcome.couldNotCheck)")
-            if var found = match, let detail = await found.loadDetail(), !Task.isCancelled, match?.locator == found.locator {
-                found.detail = detail
-                match = found
+            if let found = match, let answer, let detail = await found.loadDetail(), !Task.isCancelled {
+                place.update(answer.with(detail))
             }
         }
     }
 
-    private struct LookupKey: Equatable { let query: String; let libraryLoading: Bool }
+    private struct LookupKey: Equatable { let query: String; let libraryLoading: Bool; let attempt: Int }
 
     /// The lookup the row asks; tests replace it with one that never answers.
     nonisolated(unsafe) static var lookup: @Sendable (String) async -> LibraryPassageMatch.Outcome = { await LibraryPassageMatch.find($0) }
@@ -441,25 +454,25 @@ struct LibraryPassageLookupRow: View {
                 // `.task` to attach to, so the lookup never started and the
                 // iPhone search stayed blank.
                 Color.clear.frame(height: 0)
-            case .found:
-                if let match {
-                    Button { match.open(using: manager) } label: {
-                        row(title: match.query, detail: match.detail ?? match.book.book, symbol: "text.book.closed")
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("library-passage-row")
+            default:
+                // One button in every state: the row then stays the same view, and
+                // only what is inside it fades from the path to the place.
+                Button(action: activate) {
+                    LibraryPlaceRow(progress: place.progress)
+                        .padding(.horizontal, 16)
+                        .background(Color.appBackground)
                 }
-            case .looking:
-                row(title: text("Looking for the passage…", "מחפש את המקום…"), detail: nil, symbol: "magnifyingglass")
-            case .notFound:
-                row(title: text("No such passage", "לא נמצא מקום כזה"), detail: nil, symbol: "magnifyingglass")
-            case .couldNotCheck, .retrying:
-                row(title: text("Couldn't check right now", "לא הצלחנו לבדוק עכשיו"),
-                    detail: state == .retrying ? text("Trying again…", "מנסה שוב…")
-                        : text("Change the text to try again", "אפשר לשנות את הכתוב כדי לנסות שוב"),
-                    symbol: "exclamationmark.circle")
+                .buttonStyle(.plain)
+                .allowsHitTesting(place.progress.opensPlace || place.progress.offersRetry)
+                .accessibilityRemoveTraits(place.progress.opensPlace || place.progress.offersRetry ? [] : .isButton)
+                .accessibilityIdentifier("library-passage-row")
             }
         }
+    }
+
+    private func activate() {
+        if place.progress.offersRetry { attempt += 1 }
+        else if place.progress.opensPlace { match?.open(using: manager) }
     }
 
     private func row(title: String, detail: String?, symbol: String) -> some View {
