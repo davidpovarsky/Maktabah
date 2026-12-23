@@ -55,6 +55,7 @@ final class SearchCardGrowthTests: XCTestCase {
         XCTAssertEqual(folded.frame.height, 0, accuracy: 1)
     }
 
+    @MainActor
     func testTheFoundLineRoundsTheCardOnlyWhileNothingIsBelowIt() {
         typealias Background = SearchCardFoundBackground
         XCTAssertEqual(Background.radius(endsCard: true, heightBelow: 0), Background.cornerRadius)
