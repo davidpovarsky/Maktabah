@@ -69,6 +69,9 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
     private let state = Mutex(State())
     private let onOpenError: (@Sendable (Error) -> Void)?
+    /// The guard on the user's data folder. Only a test that keeps its notes in
+    /// its own folder passes another one, with that folder's own guard.
+    private let connectionLifetime: @Sendable (URL) throws -> (any Sendable)?
 
     var _db: SQLiteDatabase? {
         state.withLock { $0.db }
@@ -90,8 +93,11 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         Int64(Date().timeIntervalSince1970)
     }
 
-    init(onOpenError: (@Sendable (Error) -> Void)? = nil) {
+    init(onOpenError: (@Sendable (Error) -> Void)? = nil,
+         connectionLifetime: @escaping @Sendable (URL) throws -> (any Sendable)?
+            = { try MaktabahUserDataEnvironment.connectionLifetime(for: $0) }) {
         self.onOpenError = onOpenError
+        self.connectionLifetime = connectionLifetime
     }
 
     private static func defaultOpenErrorHandler(_ error: Error) {
@@ -146,7 +152,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
     /// empty store after an alert-only legacy connection failure.
     func connectThrowing() throws {
         guard let dbURL else { throw AnnotationLocalEditorError.noConnection }
-        let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: dbURL)
+        let lifetime = try connectionLifetime(dbURL)
         let db = try SQLiteDatabase(path: dbURL.path, fileLifetime: lifetime)
         db.enableWALMode()
         let store = SyncPendingStore(database: db)
