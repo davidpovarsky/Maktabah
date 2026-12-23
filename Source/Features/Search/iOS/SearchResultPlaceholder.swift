@@ -203,7 +203,10 @@ struct SearchPlaceholderCard: View {
         }
         .modifier(SearchPlaceholderShimmer())
         .padding(.horizontal, 16)
-        .padding(.bottom, 13)
+        // A real card is 157 pt high with one line and 180 with two (measured in
+        // app 6): it has about 43 pt more under its text than its rows ask for,
+        // reason not found. If that is ever removed there, remove it here too.
+        .padding(.bottom, 13 + 43)
         .accessibilityHidden(true)
     }
 }
@@ -217,17 +220,9 @@ struct SearchPlaceholderList: View {
         List {
             ForEach(cards.indices, id: \.self) { index in
                 Section {
-                    Group {
-                        cards[index]
-                        // The folded row under a found line, as in a real card
-                        // (SearchResultPlacePart.below: its buttons and margins).
-                        // The List gives it some height even folded, and the
-                        // same row here gets the same.
-                        SearchCardGrowingRow(shown: false) { Color.clear.frame(height: 14 + 44 + 13) }
-                    }
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.appCellBackground)
-                    .listRowSeparator(.hidden)
+                    cards[index]
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.appCellBackground)
                 }
             }
         }

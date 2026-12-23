@@ -285,10 +285,9 @@ private final class GlobalSearchTextField: SubmittingSearchField {
     func setSearching(_ searching: Bool, reduceMotion: Bool) {
         guard lens.setSearching(searching, reduceMotion: reduceMotion, icon: submitIcon) else { return }
         if let button = submitIcon {
-            // The button applies a new configuration in its next layout, so the
-            // layout belongs inside the change for the fade to start at once.
-            UIView.transition(with: button, duration: reduceMotion ? 0 : 0.2,
-                              options: [.transitionCrossDissolve, .allowUserInteraction]) {
+            // At once: inside a 0.2 s animation or cross-dissolve the new colour
+            // was only seen when that ended, in one step (measured frame by frame).
+            UIView.performWithoutAnimation {
                 button.configuration?.baseForegroundColor = searching ? self.tintColor : .label
                 button.layoutIfNeeded()
             }
