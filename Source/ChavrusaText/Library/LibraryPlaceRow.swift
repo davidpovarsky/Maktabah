@@ -88,6 +88,7 @@ final class LibraryPlaceModel {
 struct LibraryPlaceRow: View {
     let progress: LibraryPlaceProgress
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
 
     private static let coverSize = CGSize(width: 40, height: 54)
 
@@ -96,7 +97,8 @@ struct LibraryPlaceRow: View {
             .hidden()
             .frame(maxWidth: .infinity, minHeight: Self.coverSize.height)
             .overlay { content }
-            .padding(.vertical, 8)
+            // The approved design's row: 76 points around the 54-point cover.
+            .padding(.vertical, 11)
             .contentShape(.rect)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(spokenLabel)
@@ -204,8 +206,18 @@ struct LibraryPlaceRow: View {
 
     /// The whole row is the button, on iPad through the palette's own row.
     private var retryLabel: some View {
-        Text(.Library.placeRetry).fontWeight(.medium).foregroundStyle(.tint)
+        Text(.Library.placeRetry).fontWeight(.medium)
+            .foregroundStyle(useDefaultTheme ? AnyShapeStyle(.tint) : AnyShapeStyle(Self.retryColor))
     }
+
+    /// The tint is too pale for small text on the paper: the same hue, moved to
+    /// the contrast the library cards use.
+    private static let retryColor = Color(uiColor: UIColor { traits in
+        let paper = MaayanotCoverPalette.rgb(UIColor.appBackground.resolvedColor(with: traits))
+        let hue = MaayanotCoverPalette.rgb(UIColor.iosTint.resolvedColor(with: traits))
+        let color = MaayanotCoverPalette.readable(hue, on: [paper], dark: traits.userInterfaceStyle == .dark)
+        return UIColor(red: color[0], green: color[1], blue: color[2], alpha: 1)
+    })
 
     private static func path(of book: LibraryPlaceBook) -> String { book.shelves.joined(separator: " › ") }
 
@@ -286,7 +298,8 @@ struct LibraryPlacePathDrawing: View {
                 Text(verbatim: steps[index])
                     .lineLimit(1)
                     .opacity(shown)
-                    .offset(x: (shown - 1) * LibraryPlacePathMotion.stepShift * (layoutDirection == .rightToLeft ? -1 : 1))
+                    // From the reading side: SwiftUI mirrors this offset for Hebrew by itself.
+                    .offset(x: (shown - 1) * LibraryPlacePathMotion.stepShift)
                 line(index)
                     .frame(minWidth: 14, maxWidth: 44)
                     // Names get the width first; a line keeps at least its 14 points.
