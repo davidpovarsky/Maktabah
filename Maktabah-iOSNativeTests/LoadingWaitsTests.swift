@@ -1,3 +1,4 @@
+import os
 import XCTest
 @testable import Maktabah
 
@@ -62,6 +63,98 @@ final class LoadingWaitsTests: XCTestCase {
         } catch {}
         let dates = try await updates.snapshotIfAvailable(for: ["Genesis"])
         XCTAssertEqual(dates, [:])
+    }
+
+    /// The whole path of the app: the reader shows the first chapter while the
+    /// service still holds the contents, and a book left behind changes nothing.
+    func testTheReaderShowsTextWhileTheContentsAreHeld() async throws {
+        let coordinator = BackendCoordinator.shared, before = coordinator.activeBackendID
+        if before != .sefaria { try coordinator.commitChecked(.sefaria) }
+        URLProtocol.registerClass(HeldContentsProtocol.self)
+        defer {
+            HeldContentsProtocol.release()
+            URLProtocol.unregisterClass(HeldContentsProtocol.self)
+            if before != .sefaria { coordinator.commit(before) }
+        }
+        func book(_ id: Int, _ title: String) -> BooksData {
+            BooksData(id: id, title: title,
+                      backendLocator: TextLocator(backend: .sefaria, workKey: title, position: .canonicalRef(title)))
+        }
+        let run = UUID().uuidString.prefix(8)
+        let first = "Held Book One \(run)", second = "Held Book Two \(run)"
+        let reader = ReaderViewModel(book: book(990_001, first))
+        reader.recordHistory = false
+        let started = Date()
+        reader.loadInitialContent()
+        await shown { [weak reader] in reader?.contentText.contains("text of \(first) 1") == true }
+        print("MEASURE text shown after \(Date().timeIntervalSince(started)) s, contents answered: \(HeldContentsProtocol.answered)")
+        XCTAssertEqual(HeldContentsProtocol.answered, 0)
+
+        reader.currentBook = book(990_002, second)
+        reader.loadInitialContent()
+        await shown { [weak reader] in reader?.contentText.contains("text of \(second) 1") == true }
+        HeldContentsProtocol.release()
+        await shown { HeldContentsProtocol.answered > 0 }
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertTrue(reader.contentText.contains("text of \(second) 1"))
+        XCTAssertFalse(reader.contentText.contains(first))
+    }
+
+    /// XCTest may drop the predicate off the main thread, where a reader must not end.
+    private func shown(_ condition: @escaping @MainActor () -> Bool) async {
+        let predicate = NSPredicate { _, _ in MainActor.assumeIsolated { condition() } }
+        await fulfillment(of: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: 30)
+    }
+
+    /// Answers for the invented books only; everything else goes to the network as usual.
+    private final class HeldContentsProtocol: URLProtocol {
+        private struct State { var open = false; var answered = 0; var waiting: [HeldContentsProtocol] = [] }
+        private static let state = OSAllocatedUnfairLock(uncheckedState: State())
+        static var answered: Int { state.withLock { $0.answered } }
+
+        static func release() {
+            let waiting = state.withLockUnchecked { state in
+                state.open = true
+                defer { state.waiting = [] }
+                return state.waiting
+            }
+            waiting.forEach { $0.answerContents() }
+        }
+
+        override class func canInit(with request: URLRequest) -> Bool {
+            request.url?.path.contains("Held Book") == true
+        }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+        override func stopLoading() {}
+        override func startLoading() {
+            let path = request.url!.path, name = request.url!.lastPathComponent
+            if path.hasPrefix("/api/shape/") {
+                let isHeld = Self.state.withLockUnchecked { state in
+                    if !state.open { state.waiting.append(self) }
+                    return !state.open
+                }
+                if !isHeld { answerContents() }
+            } else if path.hasPrefix("/api/v2/raw/index/") {
+                reply(["title": name, "categories": [String](), "schema": ["nodeType": "JaggedArrayNode",
+                    "depth": 2, "addressTypes": ["Perek", "Pasuk"], "key": name] as [String: Any]] as [String: Any])
+            } else if path.hasPrefix("/api/v3/texts/") {
+                reply(["ref": name, "sectionRef": name, "indexTitle": String(name.dropLast(2)), "versions": [
+                    ["title": name, "versionTitle": "v", "language": "he", "isSource": true,
+                     "text": ["text of " + name]] as [String: Any]]] as [String: Any])
+            } else {
+                reply([String: Any](), status: 404)
+            }
+        }
+        private func answerContents() {
+            Self.state.withLock { $0.answered += 1 }
+            reply([["title": request.url!.lastPathComponent, "isComplex": false, "chapters": [3, 2]] as [String: Any]])
+        }
+        private func reply(_ body: Any, status: Int = 200) {
+            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: (try? JSONSerialization.data(withJSONObject: body)) ?? Data())
+            client?.urlProtocolDidFinishLoading(self)
+        }
     }
 
     private actor HeldNavigation: LibraryNavigationProviding {
