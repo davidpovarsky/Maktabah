@@ -630,6 +630,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `OtzariaHanlinSetupRecoveryTests` covers the choices and what each does. The reopening itself has no
   automatic test. Written without a build; not yet run.
 
+### Connecting with book access records the connection before asking the host
+- **What:** After the chat reopens, its owner is checked, the connection is recorded, and only then is the host asked.
+- **Why:** The host refuses a chat with book access until its connection is recorded. It was asked one line too early,
+  so every connection with book access failed. Found with a debugger on 2026-12-24.
+- **If undone:** Connecting always ends in "could not connect with access to the open book".
+- **Where:** `OtzariaHanlinConnectionActivation`, used by `configure(_:)` in `OtzariaHanlinChatSession.swift`.
+- **Commit:** this entry's commit.
+- **Test:** `OtzariaHanlinSetupRecoveryTests.testTheHostIsAskedOnlyAfterTheConnectionIsRecorded`.
+
 ## Libraries and data
 
 ### Contents structures come only from the active library (no cross-library lookup)

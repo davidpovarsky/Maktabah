@@ -515,6 +515,19 @@ enum OtzariaHanlinBookAccess {
     }
 }
 
+/// The host refuses a chat with book access until its connection is recorded.
+/// Asking the host first made every such connection fail, so it is asked last.
+enum OtzariaHanlinConnectionActivation {
+    @MainActor
+    static func run(checkOwner: @MainActor () throws -> Void,
+                    recordConnection: @MainActor () throws -> Void,
+                    checkHost: @MainActor () async throws -> Void) async throws {
+        try checkOwner()
+        try recordConnection()
+        try await checkHost()
+    }
+}
+
 /// What the chat offers after connecting with book access failed. The failed
 /// connection's book permission has ended; a retry asks for a new one.
 @MainActor
@@ -1000,18 +1013,22 @@ extension OtzariaHanlinChatSession {
                     engine = prepared.engine; reference = prepared.reference; systemPrompt = prepared.systemPrompt
                 }
                 let structuredResponses = HanlinNativeStructuredResponse.supports(await engine.providerDescriptor)
-                try await self.requireCurrent()
-                OtzariaHanlinConnectionDiagnostic.record(.engineConstructed)
-                try self.onConnectionConfigured(request.id)
-                if case .catalog(_, let binding) = request.source {
-                    try binding.activate(identity: self.identity) { [weak self] in
-                        guard let self, !self.closed else { throw HanlinHostError.staleContext }
-                        try self.validateOwner()
+                try await OtzariaHanlinConnectionActivation.run(checkOwner: {
+                    try Task.checkCancellation()
+                    guard !self.closed else { throw HanlinHostError.staleContext }
+                    try self.validateOwner()
+                    OtzariaHanlinConnectionDiagnostic.record(.engineConstructed)
+                }, recordConnection: {
+                    try self.onConnectionConfigured(request.id)
+                    if case .catalog(_, let binding) = request.source {
+                        try binding.activate(identity: self.identity) { [weak self] in
+                            guard let self, !self.closed else { throw HanlinHostError.staleContext }
+                            try self.validateOwner()
+                        }
+                        self.catalogHostBinding = binding
                     }
-                    self.catalogHostBinding = binding
-                }
-                OtzariaHanlinConnectionDiagnostic.record(.configurationActivated)
-                try await self.requireCurrent()
+                    OtzariaHanlinConnectionDiagnostic.record(.configurationActivated)
+                }, checkHost: { try await self.requireCurrent() })
                 // Same retained configuration operation, after original consent
                 // activation and before the FIRST original catalog/SDK Session.
                 try await self.prepareOriginalLibraryBeforeCatalog()
