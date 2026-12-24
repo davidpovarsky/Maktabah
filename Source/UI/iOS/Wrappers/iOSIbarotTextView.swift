@@ -333,6 +333,12 @@ class iOSCustomIbarotTextView: UITextView {
         guard range.location >= 0, range.length >= 0,
               range.location <= textStorage.length,
               range.length <= textStorage.length - range.location else { return }
+        // A place kept from before a change of width is put back in the next layout, over this move:
+        // it is settled first, and what the app was asked to show wins.
+        if pendingViewportAnchor != nil {
+            layoutIfNeeded()
+            pendingViewportAnchor = nil
+        }
         focusedRange = range
         let insets = adjustedContentInset
         let freeHeight = bounds.height - insets.top - insets.bottom

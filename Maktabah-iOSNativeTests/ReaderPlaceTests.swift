@@ -67,6 +67,18 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    /// The found word of a search result can be brought into view between a change of width and its layout.
+    func testAPlaceKeptFromBeforeDoesNotOverrideAFoundWord() throws {
+        let (window, text, _) = try reader()
+        defer { window.isHidden = true }
+        text.scrollReaderRangeToVisible(range(of: 4))
+        text.layoutIfNeeded()
+        text.bounds.size.width = 750
+        text.scrollReaderRangeToVisible(range(of: 13))
+        text.layoutIfNeeded()
+        XCTAssertTrue(try isShown(range(of: 13), in: text))
+    }
+
     func testAPlaceReachedByScrollingStays() throws {
         for verse in [10, 14] {
             let (window, text, turn) = try reader()
