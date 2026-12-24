@@ -915,6 +915,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `SefariaNavigationParser.hebrewSectionNames(of:)`.
 - **Test:** `ContentsLanguageTests`.
 
+### On the iPhone the search inside a book is in the reader's "…" menu (2026-12-24)
+- **What:** The first row of "More Reader Actions", above "Clear Search Highlights". The iPad keeps the button.
+- **Why:** Owner's decision. With four buttons in the top bar even "בראשית" was cut ("ברא...").
+- **Differs from the original:** upstream has the search button in the bar on every device.
+- **Cost:** one more tap to search inside a book.
+- **If undone:** `phoneTitleRoom` must go back to `- 345`, or the system drops a long name altogether.
+- **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
+- **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
+
 ### Navon's window has no close button, and closing it from inside works
 - **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
   either: it closes by pulling it down. The chat in the study panel keeps its button, because it cannot be pulled.

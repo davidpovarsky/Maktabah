@@ -124,7 +124,11 @@ final class ReaderBottomBarTests: XCTestCase {
             let title = try XCTUnwrap(item?.titleView, "no name for \(name)")
             XCTAssertNotNil(title.window, "the name is not in the bar: \(name)")
             XCTAssertGreaterThan(title.bounds.width, 30, "no room for the name: \(name)")
-            XCTAssertEqual(item?.trailingItemGroups.flatMap(\.barButtonItems).count, 4, "study panel, search, open books, more")
+            XCTAssertEqual(item?.trailingItemGroups.flatMap(\.barButtonItems).count, 3, "study panel, open books, more")
+            // With the search button in the bar 57 pt were left here, and even "בראשית" was cut.
+            if name.count > 10, window.bounds.width >= 390 {
+                XCTAssertGreaterThan(title.bounds.width, 80, "the long name has less room than the bar leaves it")
+            }
         }
     }
 }
