@@ -38,7 +38,7 @@ private final class MemoryServer: NotesSyncServer, @unchecked Sendable {
 }
 
 /// The table of the notes and its queue, with the rules of AnnotationRepository.
-private final class MemoryStore: NotesSyncStore {
+final class MemoryStore: NotesSyncStore {
     var notes: [String: Annotation] = [:]
     var queues: [NotesSyncOperation: [String: Int64]] = [.upload: [:], .delete: [:]]
 
@@ -99,7 +99,7 @@ private func makeNote(_ name: String = "a", book: Int = 7, line: Int = 1, words:
                       backendLocator: TextLocator(backend: .otzaria, workKey: "book:\(book)", position: .legacyLine(line)))
 }
 
-private let name = "study.segment.v1.a"
+private let recordName = "study.segment.v1.a"
 
 final class NotesSyncTests: XCTestCase {
     private let server = MemoryServer()
@@ -109,7 +109,7 @@ final class NotesSyncTests: XCTestCase {
         one.store.write(makeNote(note: "שאלה"), at: 100)
         try await one.sync(server)
         try await two.sync(server)
-        let note = try XCTUnwrap(two.store.notes[name])
+        let note = try XCTUnwrap(two.store.notes[recordName])
         XCTAssertEqual([note.bkId, note.contentId, note.page], [70, 2, 2])
         XCTAssertEqual(note.backendLocator, TextLocator(backend: .otzaria, workKey: "book:70", position: .legacyLine(2)))
         XCTAssertEqual(note.note, "שאלה")
@@ -121,7 +121,7 @@ final class NotesSyncTests: XCTestCase {
         two.store.write(answer, at: 200)
         try await two.sync(server)
         try await one.sync(server)
-        let back = try XCTUnwrap(one.store.notes[name])
+        let back = try XCTUnwrap(one.store.notes[recordName])
         XCTAssertEqual([back.bkId, back.contentId], [7, 1])
         XCTAssertEqual(back.note, "תשובה")
     }
@@ -140,13 +140,13 @@ final class NotesSyncTests: XCTestCase {
         one.store.write(makeNote(), at: 100)
         try await one.sync(server)
         try await two.sync(server)
-        two.store.delete(name, at: 100)
+        two.store.delete(recordName, at: 100)
         try await two.sync(server)
         try await one.sync(server)
         XCTAssertTrue(one.store.notes.isEmpty && two.store.notes.isEmpty)
         // iCloud has to be told when it is used again.
-        XCTAssertEqual(one.state.deleted, [name])
-        XCTAssertEqual(two.state.deleted, [name])
+        XCTAssertEqual(one.state.deleted, [recordName])
+        XCTAssertEqual(two.state.deleted, [recordName])
     }
 
     func testTheLaterChangeWins() async throws {
@@ -154,13 +154,13 @@ final class NotesSyncTests: XCTestCase {
         one.store.write(makeNote(), at: 100)
         try await one.sync(server)
         try await two.sync(server)
-        one.store.delete(name, at: 150)
+        one.store.delete(recordName, at: 150)
         two.store.write(makeNote(note: "חשוב"), at: 200)
         try await one.sync(server)
         try await two.sync(server)
         try await one.sync(server)
-        XCTAssertEqual(one.store.notes[name]?.note, "חשוב")
-        XCTAssertEqual(two.store.notes[name]?.note, "חשוב")
+        XCTAssertEqual(one.store.notes[recordName]?.note, "חשוב")
+        XCTAssertEqual(two.store.notes[recordName]?.note, "חשוב")
         XCTAssertTrue(one.state.deleted.isEmpty)
     }
 
@@ -170,7 +170,7 @@ final class NotesSyncTests: XCTestCase {
         try await one.sync(server)
         two.store.write(makeNote(note: "ישן"), at: 200)
         try await two.sync(server)
-        XCTAssertEqual(two.store.notes[name]?.note, "חדש")
+        XCTAssertEqual(two.store.notes[recordName]?.note, "חדש")
         XCTAssertTrue(two.store.queue(.upload).isEmpty)
     }
 
@@ -179,7 +179,7 @@ final class NotesSyncTests: XCTestCase {
         one.store.write(makeNote(), at: 100)
         server.whilePushing = { one.store.write(makeNote(note: "עכשיו"), at: 100) }
         try await one.sync(server)
-        XCTAssertEqual(Array(one.store.queue(.upload).keys), [name])
+        XCTAssertEqual(Array(one.store.queue(.upload).keys), [recordName])
     }
 
     func testANoteWithoutAPlaceWaitsForALibraryThatHasIt() async throws {
@@ -188,11 +188,11 @@ final class NotesSyncTests: XCTestCase {
         try await one.sync(server)
         try await two.sync(server)
         XCTAssertTrue(two.store.notes.isEmpty)
-        XCTAssertEqual(two.state.missing, [name])
+        XCTAssertEqual(two.state.missing, [recordName])
         two.library = second
         two.libraryKey = "two"
         try await two.sync(server)
-        XCTAssertEqual(two.store.notes[name]?.bkId, 70)
+        XCTAssertEqual(two.store.notes[recordName]?.bkId, 70)
         XCTAssertTrue(two.state.missing.isEmpty)
     }
 
@@ -234,7 +234,7 @@ final class NotesSyncTests: XCTestCase {
         var note = makeNote(line: 0, words: "תנו")
         XCTAssertNil(twice.resolve(note, bookTitle: "ברכות"))
         note = Annotation(id: nil, bkId: 9, contentId: 9, range: NSRange(location: 4, length: 3), rangeDiacritics: NSRange(location: 4, length: 3),
-                          colorHex: "", type: .highlight, note: nil, createdAt: 0, context: "רבא", page: 9, part: 1, ckRecordId: name)
+                          colorHex: "", type: .highlight, note: nil, createdAt: 0, context: "רבא", page: 9, part: 1, ckRecordId: recordName)
         XCTAssertNil(twice.resolve(note, bookTitle: "ברכות"))
         // Counted in a section and not in a line, so the words in other line prove nothing.
         note.ckRecordId = "legacy"
@@ -287,7 +287,7 @@ final class NotesSyncTests: XCTestCase {
     }
 }
 
-private final class MemorySecrets: NotesSyncSecretStore, @unchecked Sendable {
+final class MemorySecrets: NotesSyncSecretStore, @unchecked Sendable {
     var data: Data?
     func load() -> Data? { data }
     func save(_ data: Data?) { self.data = data }

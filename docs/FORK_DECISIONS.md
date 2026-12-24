@@ -938,3 +938,18 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `OfflineLibraryManagementViewModel.removals`, `SefariaBundleDownloadService`, `SefariaUpdateManager`,
   `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
 - **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
+
+### Notes can pass to Maayanot on Linux through the iTorah account, and a book is found by its title (2026-12-24)
+- **What:** Every exported or synced note also carries `bookTitle`. On arrival the book is looked up by title, and the
+  note is placed only where its quoted text is; otherwise it waits (`NotesSyncState.missing`) and is tried again when the
+  library changes. Notes use one channel at a time, iCloud or iTorah; saved results and history stay in iCloud. The
+  later change wins.
+- **Why:** A note kept only its book's number, and numbers change between versions of the library, so a note from
+  another device could appear under another book. Owner approved a pilot, one channel at a time (2026-12-24).
+- **Rejected:** both channels together: a note deleted in one returns from the other. Guessing a place when the text is
+  found in several lines.
+- **State:** hidden. `NotesSync.serverURL` is nil until the owner approves opening the service.
+- **Differs from the original:** one more row under the iCloud one in the settings, shown only when there is a service.
+- **If undone:** notes from another device can land in the wrong book; with both channels deleted notes return.
+- **Where:** `Source/ChavrusaText/NotesSync`, `AnnotationJsonSerializer`, `AppConfig.syncsNotesWithICloud`.
+- **Test:** `Tests/HQ/notes-sync`, `NotesSyncStoreTests`. Not yet seen on screen.
