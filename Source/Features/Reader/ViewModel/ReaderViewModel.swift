@@ -327,8 +327,11 @@ class ReaderViewModel: ViewModelBase {
     /// Continuous scrolling keeps the saved position current without
     /// invalidating every reader view on each scroll callback.
     func recordLiveScrollPosition(_ position: CGPoint) {
+        guard unopenedTab == nil else { return }
         readerStateStorage.scrollPosition = position
     }
+    /// Set while a saved tab's book has not opened (TargetBackendBookResolver).
+    var unopenedTab: UnopenedSavedTab?
     @ObservationIgnored
     var needsScrollRestore: Bool = false
     @ObservationIgnored
@@ -550,6 +553,8 @@ class ReaderViewModel: ViewModelBase {
             self.annotationEvent = nil
             guard isCurrent?() ?? true else { return }
         }
+        if unopenedTab != nil { unopenedTab = nil }
+        guard isCurrent?() ?? true else { return }
         // Sync to state
         readerState.currentBook = currentBook
         guard isCurrent?() ?? true else { return }

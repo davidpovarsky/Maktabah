@@ -398,7 +398,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private var studyContent: some View {
         Group {
-            if preferences.mode == .book || !viewModel.studyLayoutAvailable {
+            // Only the ordinary page explains that a saved book is missing.
+            if preferences.mode == .book || !viewModel.studyLayoutAvailable || viewModel.savedBookIsMissing {
                 original()
             } else {
                 GeometryReader { geometry in
@@ -443,7 +444,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
         .sheet(isPresented: Binding(get: { viewModel.studyCommentatorsPresented },
                                     set: { viewModel.studyCommentatorsPresented = $0 })) { commentatorPicker }
         .task(id: loadKey) {
-            guard preferences.mode != .book, viewModel.studyLayoutAvailable else { return }
+            guard preferences.mode != .book, viewModel.studyLayoutAvailable, !viewModel.savedBookIsMissing else { return }
             await model.load(viewModel)
         }
         .onChange(of: preferences.mode) { old, new in

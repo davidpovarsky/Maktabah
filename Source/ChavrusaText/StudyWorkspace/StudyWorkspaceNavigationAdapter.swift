@@ -887,18 +887,25 @@ final class StudyWorkspaceNavigationAdapter {
         // outgoing reader and committed backend are still intact.
         selection.staged = try documents.map { document in
             if let owner { try validateNativeGroupSelection(owner) }
-            let resolved = try ChavrusaTextTargetBackendBookResolver.shared.resolveBook(
-                id: document.session.bookId,
-                backendLocator: document.session.backendLocator?.workKey ?? document.session.locator?.workKey,
-                title: document.session.bookTitle, in: document.backend)
-            if let existing = retained.first(where: { $0.id == document.id }), matches(existing, document),
-               existing.book.backendLocator?.workKey == resolved.backendLocator?.workKey { return existing }
+            let resolved = try ChavrusaTextTargetBackendBookResolver.shared.resolveSavedBook(document.session,
+                workKey: document.session.backendLocator?.workKey ?? document.session.locator?.workKey,
+                in: document.backend)
+            // A tab whose book had not opened is built anew: the book may be back by now.
+            func isReusable(_ existing: iOSNavigationManager.ReaderTab) -> Bool {
+                matches(existing, document) && resolved.standing != .missing && existing.viewModel.unopenedTab == nil
+                    && existing.book.backendLocator?.workKey == resolved.book.backendLocator?.workKey
+            }
+            if let existing = retained.first(where: { $0.id == document.id }), isReusable(existing) { return existing }
             if previousBackend == desiredBackend,
-               let existing = previousTabs.first(where: { $0.id == document.id }), matches(existing, document),
-               existing.book.backendLocator?.workKey == resolved.backendLocator?.workKey { return existing }
-            let hydrated = try hydrate(document)
+               let existing = previousTabs.first(where: { $0.id == document.id }), isReusable(existing) { return existing }
+            let hydrated = try hydrate(document, book: resolved.book, standing: resolved.standing)
             selection.freshlyHydratedIDs.insert(hydrated.id)
             return hydrated
+        }
+        // The assistant's own choice of a group must end on a page with text; it still refuses a missing book.
+        if owner != nil,
+           (selection.staged.first { $0.id == selection.requested } ?? selection.staged.first)?.viewModel.savedBookIsMissing == true {
+            throw StudyWorkspaceError.unavailableBook
         }
     }
 
@@ -977,7 +984,8 @@ final class StudyWorkspaceNavigationAdapter {
         // Nonthrowing publication, before the backend notification.
         guard performOriginalGroupOperation(.installTabs, selection: selection, manager: manager, owner: owner, body: { manager.openTabs = staged }) else { return }
         for document in documents {
-            guard let tab = staged.first(where: { $0.id == document.id }), tab.viewModel.contentText.isEmpty else { continue }
+            guard let tab = staged.first(where: { $0.id == document.id }), tab.viewModel.contentText.isEmpty,
+                  !tab.viewModel.savedBookIsMissing else { continue }
             let initialRequest: ReaderInitialContentRequest?
             if let reservation = owner {
                 do {
@@ -1138,6 +1146,7 @@ final class StudyWorkspaceNavigationAdapter {
     private func capture(_ tabs: [iOSNavigationManager.ReaderTab], backend: BackendID) -> [ReaderDocumentTab] {
         tabs.map { tab in
             let vm = tab.viewModel
+            if let unopened = vm.unopenedTab { return ReaderDocumentTab(backend: backend, session: unopened.session) }
             var state = vm.readerState
             state.scrollPosition = vm.fetchScrollPosition?() ?? state.scrollPosition
             state.selectedRange = vm.fetchSelectedRange?() ?? state.selectedRange
@@ -1161,12 +1170,10 @@ final class StudyWorkspaceNavigationAdapter {
         }
     }
 
-    private func hydrate(_ document: ReaderDocumentTab) throws -> iOSNavigationManager.ReaderTab {
+    private func hydrate(_ document: ReaderDocumentTab, book: BooksData,
+                         standing: SavedBookStanding) throws -> iOSNavigationManager.ReaderTab {
         let state = document.session
-        let book = try ChavrusaTextTargetBackendBookResolver.shared.resolveBook(
-            id: state.bookId, backendLocator: state.backendLocator?.workKey ?? state.locator?.workKey,
-            title: state.bookTitle, in: document.backend)
-        guard TargetBackendBookIdentity.matches(id: state.bookId, backend: document.backend,
+        guard standing != .found || TargetBackendBookIdentity.matches(id: state.bookId, backend: document.backend,
             workKey: state.backendLocator?.workKey ?? state.locator?.workKey ?? book.backendLocator?.workKey,
             candidateID: book.id, candidateBackend: book.backendLocator?.backend,
             candidateWorkKey: book.backendLocator?.workKey) else {
@@ -1193,6 +1200,11 @@ final class StudyWorkspaceNavigationAdapter {
         vm.nearDistance = state.nearDistance ?? 10
         vm.highlightTerms = state.highlightTerms
         vm.needsScrollRestore = true
+        switch standing {
+        case .found: break
+        case .unconfirmed: vm.unopenedTab = .init(session: state, bookIsMissing: false)
+        case .missing: vm.showMissingSavedBook(state)
+        }
         // Loading is deferred until this tab becomes live, after any backend commit.
         return .init(id: state.id, book: book, initialContentId: state.contentId, viewModel: vm)
     }

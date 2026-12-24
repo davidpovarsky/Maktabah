@@ -9,6 +9,9 @@ final class ReaderLoadingStateTests: XCTestCase {
         XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: .loaded), .text)
         // The failed load also writes its message into the page text; the failure must still win.
         XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: .error("offline")), .failed("offline"))
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: true, state: .error("x"), bookIsMissing: true), .missingBook)
+        // The book came back and is loading: the notice makes way.
+        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: true, state: .loading, bookIsMissing: true), .waiting)
     }
 
     func testSpinnerWaitsLongEnoughNotToFlash() {

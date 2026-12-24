@@ -8,11 +8,14 @@ import Foundation
 extension ReaderViewModel {
     func saveCurrentState() {
         readerState.selectedTextVersion = selectedTextVersion
-        if let scroll = fetchScrollPosition?() {
-            readerState.scrollPosition = scroll
-        }
-        if let range = fetchSelectedRange?() {
-            readerState.selectedRange = range
+        // The page of a book that has not opened is empty: its scroll place would erase the saved one.
+        if unopenedTab == nil {
+            if let scroll = fetchScrollPosition?() {
+                readerState.scrollPosition = scroll
+            }
+            if let range = fetchSelectedRange?() {
+                readerState.selectedRange = range
+            }
         }
         annotationEvent = nil
         targetAnnotation = nil
