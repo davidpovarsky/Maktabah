@@ -32,7 +32,7 @@ struct iOSReaderView: View {
     @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
     @Environment(\.exact9401Workspace) private var studyWorkspace
     @Environment(\.readerBottomBarInset) private var bottomBarInset
-    @Environment(\.maayanotReaderShowsBarButtons) private var showsBarButtons
+    @Environment(\.maayanotReaderHasLanded) private var showsBarButtons
     @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager

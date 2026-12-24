@@ -806,3 +806,13 @@ first compiled and run in the second integration build. Until then they are unpr
   `MaayanotLibraryHomeView.swift`; `iPadLayout.pinchBack`.
 - **Test:** `ReaderStageTests`, and `ReaderPinchBackAcceptanceTests` with two real fingers (iPad simulator, needs
   `READER_PINCH_QUERY`).
+
+### The iPad book opens with a motion that ends, not a spring (2026-12-24)
+- **What:** The page grows out of its card with a 0.4 s ease-out, and its paper is drawn to the window's edges by the
+  stage itself. The bottom bar's buttons come when the page lands.
+- **Why:** In build 13 a strip of the library stayed beside the page. Frame by frame there were two causes: the
+  spring's tail (15 pt and less, for about 0.3 s), and about 25 pt above the bottom edge that the page covered only
+  once it stood exactly in place.
+- **Rejected:** Showing the buttons at the spring's "logically complete": the strip was then still in sight.
+- **Where:** `MaayanotReaderStage` (`move`, `paper`) in `MaayanotLibraryHomeView.swift`.
+- **Test:** `ReaderStageTests.testThePageCountsAsLandedOnlyWhileItStandsStill`, `testThePagesPaperReachesTheWindowsEdges`.

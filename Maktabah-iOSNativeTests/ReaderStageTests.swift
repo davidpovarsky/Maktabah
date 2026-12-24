@@ -229,7 +229,7 @@ final class ReaderStageTests: XCTestCase {
     }
 
     /// UIKit draws the reader's bottom bar outside the moving page: buttons shown on the way stand over the
-    /// library, and buttons that wait for the spring's invisible end leave the bar empty over a still page.
+    /// library. And a motion with a long tail, as a spring's, keeps a strip of the library beside the page.
     func testThePageCountsAsLandedOnlyWhileItStandsStill() async throws {
         let model = StageModel()
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -242,21 +242,45 @@ final class ReaderStageTests: XCTestCase {
         model.isOpen = true
         try await wait("the page to land") { model.seen.last == true }
         XCTAssertEqual(model.seen, [false, true], "opening")
-        XCTAssertEqual(model.buttons.map(\.shown), [false, true], "the bar's buttons, opening")
-        let shown = try XCTUnwrap(model.buttons.last?.at), landed = try XCTUnwrap(model.landedAt)
-        XCTAssertGreaterThan(shown - opened, 0.4, "the buttons came while the page was on its way")
-        XCTAssertLessThan(shown, landed, "the buttons waited for the spring's end")
+        let landed = try XCTUnwrap(model.landedAt)
+        XCTAssertGreaterThan(landed - opened, 0.3, "the page counted as landed while it was on its way")
+        XCTAssertLessThan(landed - opened, 0.8, "the motion has a tail (a 0.45 s spring took 0.9 s and more)")
         model.isOpen = false
         try await wait("the page to leave") { model.isGone }
         XCTAssertEqual(model.seen, [false, true, false], "closing")
-        XCTAssertEqual(model.buttons.map(\.shown), [false, true, false], "the bar's buttons, closing")
+    }
+
+    /// The moving page ended above the home indicator, and the library showed in the strip below it.
+    func testThePagesPaperReachesTheWindowsEdges() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        // A reader that stays inside the safe area, as the real one did while it moved.
+        window.rootViewController = UIHostingController(rootView: MaayanotReaderStage(
+            isOpen: true, zoom: MaayanotReaderZoom(), paper: Color(.sRGB, red: 1, green: 0, blue: 0)) {
+                Color(.sRGB, red: 0, green: 0, blue: 1).ignoresSafeArea()
+            } reader: { Color.clear })
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(500))
+        try XCTSkipUnless(window.safeAreaInsets.bottom > 0, "this device has no home indicator")
+        let size = window.bounds.size
+        for y in [2, size.height / 2, size.height - 2] {
+            var pixel = [UInt8](repeating: 0, count: 4)
+            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            let image = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { _ in
+                window.drawHierarchy(in: CGRect(origin: CGPoint(x: -size.width / 2, y: -y), size: size), afterScreenUpdates: true)
+            }
+            context.draw(try XCTUnwrap(image.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            XCTAssertGreaterThan(pixel[0], 200, "no paper at \(y) of \(size.height)")
+            XCTAssertLessThan(pixel[2], 60, "the screen below shows at \(y) of \(size.height)")
+        }
     }
 
     @MainActor @Observable
     final class StageModel {
         var isOpen = false
         @ObservationIgnored var seen: [Bool] = []
-        @ObservationIgnored var buttons: [(shown: Bool, at: Double)] = []
         @ObservationIgnored var landedAt: Double?
         @ObservationIgnored var isGone = false
         @ObservationIgnored let zoom = MaayanotReaderZoom()
@@ -272,14 +296,12 @@ final class ReaderStageTests: XCTestCase {
     private struct Page: View {
         let model: StageModel
         @Environment(\.maayanotReaderHasLanded) private var hasLanded
-        @Environment(\.maayanotReaderShowsBarButtons) private var showsButtons
         var body: some View {
             Color.white
                 .onChange(of: hasLanded, initial: true) {
                     model.seen.append(hasLanded)
                     if hasLanded { model.landedAt = CACurrentMediaTime() }
                 }
-                .onChange(of: showsButtons, initial: true) { model.buttons.append((showsButtons, CACurrentMediaTime())) }
                 .onDisappear { model.isGone = true }
         }
     }

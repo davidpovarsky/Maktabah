@@ -347,7 +347,7 @@ struct iPadLayout: View {
     }
 
     private var stage: some View {
-        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom, onPinchBack: pinchBack,
+        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom, paper: readerDetailBackground, onPinchBack: pinchBack,
                             // Covered now, so Back finds the library its label names.
                             onLanded: { screenBelowOpening = nil }) { tabs } reader: { fullScreenReaderContent }
     }
