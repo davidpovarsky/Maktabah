@@ -38,8 +38,8 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
         let url = try configuration.readonlyURL(path:
             "\(SefariaExportContract.rootPath(schema: SefariaExportContract.currentSchema))/packages.json")
         let manifest = try await client.get([SefariaPackageManifestEntry].self, url: url)
-        try FileManager.default.createDirectory(at: paths.root, withIntermediateDirectories: true)
-        try JSONEncoder().encode(manifest).write(to: paths.manifestCache, options: .atomic)
+        try? FileManager.default.createDirectory(at: paths.root, withIntermediateDirectories: true)
+        try? JSONEncoder().encode(manifest).write(to: paths.manifestCache, options: .atomic)
         return manifest.map(\.package)
     }
 
@@ -255,7 +255,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
             guard !titles.isEmpty else {
                 throw LibraryBackendError.corruptData("package \(package.id) contains no book archives")
             }
-            let titleUpdates = try await updates.snapshot(for: titles)
+            let titleUpdates = try await updates.snapshotIfAvailable(for: titles)
             try Task.checkCancellation()
             try SefariaFileTransaction.atomicReplace(payload, target: target)
             state.packages[package.id] = .init(id: package.id, installedAt: Date(),
@@ -304,7 +304,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
             try SefariaArchiveValidator.validateBookArchive(target, expectedTitle: title)
         }
 
-        let timestamps = try await updates.snapshot(for: workKeys)
+        let timestamps = try await updates.snapshotIfAvailable(for: workKeys)
         try Task.checkCancellation()
         try manager.createDirectory(at: paths.schemaRoot, withIntermediateDirectories: true)
         try SefariaFileTransaction.atomicReplace(staged, target: paths.standaloneWorks)

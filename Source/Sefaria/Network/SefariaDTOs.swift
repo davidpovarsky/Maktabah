@@ -158,8 +158,9 @@ struct SefariaNameDTO: Decodable, Sendable {
     let isRef: Bool?
     let ref: String?
     let completions: [String]?
+    var index: String?
 
-    enum CodingKeys: String, CodingKey { case isRef = "is_ref", ref, completions }
+    enum CodingKeys: String, CodingKey { case isRef = "is_ref", ref, completions, index }
 }
 
 struct SefariaTOCEntryDTO: Codable, Sendable {
@@ -700,7 +701,15 @@ struct SefariaIndexDTO: Decodable, Sendable {
 }
 
 
-struct SefariaShapeDTO: Decodable, Sendable {
+/// What the contents list of one book is built from, as kept on the device.
+struct SefariaWorkContents: Codable, Sendable {
+    let title: String
+    let schema: SefariaJSONValue
+    let alternateStructures: [String: SefariaJSONValue]?
+    var shapes: [SefariaShapeDTO]?
+}
+
+struct SefariaShapeDTO: Codable, Sendable {
     let isComplex: Bool?
     let heTitle: String?
     let title: String
@@ -721,6 +730,15 @@ struct SefariaShapeDTO: Decodable, Sendable {
             ?? ""
         length = try values.decodeIfPresent(Int.self, forKey: .length)
         chapters = try values.decodeIfPresent(SefariaJSONValue.self, forKey: .chapters) ?? .array([])
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encodeIfPresent(isComplex, forKey: .isComplex)
+        try values.encodeIfPresent(heTitle, forKey: .heTitle)
+        try values.encode(title, forKey: .title)
+        try values.encodeIfPresent(length, forKey: .length)
+        try values.encode(chapters, forKey: .chapters)
     }
 
     init(isComplex: Bool?, heTitle: String?, title: String, length: Int?, chapters: SefariaJSONValue) {

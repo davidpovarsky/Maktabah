@@ -943,3 +943,32 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** a dead close button, and those steps stay stuck on a chat that no longer works.
 - **Where:** `MaayanotHanlinPresentationOverlay`, `OtzariaHanlinChatView.showsClose`.
 - **Test:** `HanlinConsumerAcceptanceTests` closes by pulling the window down and reopens.
+
+### What is ready is shown before what is slow (2026-12-24)
+- **What:** A Sefaria book opens on the first section its own index record names; the contents (`/api/shape`, up to
+  12.9 s measured) load beside it, are tried once for 20 s, and the last good copy is kept and shown first. A silent
+  service is asked twice, not three times. The tab on screen loads before the hidden ones. The shelves no longer wait
+  for the check of the downloaded books, a source switch no longer reloads the library it leaves, and one library that
+  fails keeps the others' snippets. Downloaded books are installed without update dates when those cannot be read.
+- **Why:** The text was ready within a second and stood behind the contents list, or behind a spinner of 91 s.
+- **Rejected:** asking for the whole book instead of its first section: up to 2.7 MB, 400 for complex books, 504 for some.
+- **Cost:** contents fetched without their shape are shown but not kept; books installed without dates are offered again
+  at the next update check.
+- **If undone:** opening a book, launching with several tabs and switching sources wait for the slowest answer again.
+- **Where:** `SefariaRemoteStore.firstReadingUnit`/`workContents`, `SefariaHTTPClient.send`,
+  `ReaderSessionRestoreCoordinator.loadOrder`, `LibraryViewModel.load`, `MaktabahTorahInspectorSession.answers`,
+  `SefariaUpdateManager.snapshotIfAvailable`.
+- **Test:** `SefariaTextBeforeContentsTests` (`Tests/HQ/sefaria-exact`), `LoadingWaitsTests`. Not yet seen on screen.
+
+### Offline packages, downloads, word search and the share window do not wait for one slow part (2026-12-24)
+- **What:** Only a package that the online list names can be removed, and "Apply" waits for that list. "Still preparing"
+  ends after 10 minutes. Single books are checked for updates without the package list. A search by several words keeps
+  what it found when a later part fails, and stops collecting after 6 s once something was found. An attachment gets 5 s
+  in the share window. On a source switch the tab on screen loads first.
+- **Why:** What is downloaded is known before the list, so comparing it with an empty list removed every package. The
+  others were waits without an end, or one failure that hid what was ready.
+- **Cost:** a page of a word search may be shorter; the next page goes on from there.
+- **If undone:** "Apply" before the list arrives deletes all downloaded packages.
+- **Where:** `OfflineLibraryManagementViewModel.removals`, `SefariaBundleDownloadService`, `SefariaUpdateManager`,
+  `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
+- **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
