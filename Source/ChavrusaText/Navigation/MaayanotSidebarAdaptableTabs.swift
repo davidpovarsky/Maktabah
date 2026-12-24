@@ -55,7 +55,10 @@ struct MaayanotSidebarBottomBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderless)
-        .padding(.vertical, 6)
+        // Unlike the list, the bottom bar has no margins: in line with the rows, clear of the window's corner handle.
+        .padding(.leading, 36)
+        .padding(.top, 8)
+        .padding(.bottom, 20)
         .accessibilityIdentifier("main-settings-button")
         .accessibilityLabel(MaayanotName.settings.text)
         .background {
