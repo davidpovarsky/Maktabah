@@ -29,6 +29,9 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
     /// paragraph. Actions receive the exact document identity and source range.
     var selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil
     var onTapCharacter: ((TextLocator, Int) -> Void)? = nil
+    /// A verse number written inside the text itself, and the menu it opens.
+    var numberRange: NSRange? = nil
+    var numberMenu: (() -> UIMenu)? = nil
 
     @Environment(\.sizeCategory) private var sizeCategory
     private var state = TextViewState.shared
@@ -51,7 +54,9 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         onTapAnnotation: ((TextLocator, Int64) -> Void)? = nil,
         onDeleteAnnotation: ((TextLocator, Int64) -> Void)? = nil,
         onTapCharacter: ((TextLocator, Int) -> Void)? = nil,
-        selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil
+        selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil,
+        numberRange: NSRange? = nil,
+        numberMenu: (() -> UIMenu)? = nil
     ) {
         self.text = text
         self.locator = locator
@@ -71,6 +76,8 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         self.onDeleteAnnotation = onDeleteAnnotation
         self.onTapCharacter = onTapCharacter
         self.selectionActions = selectionActions
+        self.numberRange = numberRange
+        self.numberMenu = numberMenu
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -122,7 +129,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             clickableAnnotations: state.clickableAnnotation,
             enhancedUnderline: state.enhancedUnderline,
             annotations: annotations, selectedRange: selectedSourceRange,
-            highlightTerms: highlightTerms, direction: direction,
+            highlightTerms: highlightTerms, direction: direction, numberRange: numberRange,
             sizeCategory: String(describing: sizeCategory)
         )
         // Canonically equal text may have different UTF-16 offsets. Keep
@@ -177,6 +184,15 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             if Self.valid(displayed, length: attributed.length) {
                 ReaderSelectionBackground.apply(to: attributed, range: displayed,
                     attribute: .backgroundColor, color: UIColor.systemBlue.withAlphaComponent(0.14))
+            }
+        }
+
+        if let numberRange, Self.valid(numberRange, length: (text as NSString).length) {
+            let displayed = result.displayedRange(forSourceRange: numberRange)
+            // A mark on the number stays reachable: its link comes first.
+            if Self.valid(displayed, length: attributed.length),
+               attributed.attribute(.link, at: displayed.location, effectiveRange: nil) == nil {
+                attributed.addAttribute(.textItemTag, value: Self.numberTag, range: displayed)
             }
         }
 
@@ -272,6 +288,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         }
     }
 
+    static let numberTag = "study-verse-number"
     private static let citations = try! NSRegularExpression(pattern: #"\([^()\n]{2,60}\)"#)
 
     private static func valid(_ range: NSRange, length: Int) -> Bool {
@@ -297,6 +314,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let selectedRange: NSRange?
         let highlightTerms: [String]
         let direction: LibraryTextDirection
+        let numberRange: NSRange?
         let sizeCategory: String
     }
 
@@ -340,7 +358,9 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             guard view.bounds.contains(point), let position = view.closestPosition(to: point) else { return }
             let displayedIndex = view.offset(from: view.beginningOfDocument, to: position)
             guard displayedIndex >= 0, displayedIndex < view.textStorage.length,
-                  view.textStorage.attribute(.link, at: displayedIndex, effectiveRange: nil) == nil else { return }
+                  view.textStorage.attribute(.link, at: displayedIndex, effectiveRange: nil) == nil,
+                  // The number opens its own menu; the tap must not also open the sources.
+                  view.textStorage.attribute(.textItemTag, at: displayedIndex, effectiveRange: nil) == nil else { return }
             parent.onTapCharacter?(parent.locator, result.sourceCharacterIndex(forDisplayedIndex: displayedIndex))
         }
 
@@ -357,6 +377,8 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
 
         func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem,
                       defaultAction: UIAction) -> UIAction? {
+            // No primary action: a tap on the verse number opens its menu.
+            if case .tag(LibraryStudyTextBlock.numberTag) = textItem.content { return nil }
             guard case .link(let url) = textItem.content,
                   url.scheme == "annotation", let raw = url.host, let id = Int64(raw) else {
                 return defaultAction
@@ -367,6 +389,12 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                 guard let self, self.isCurrent(expectedLocator, text: expectedText) else { return }
                 self.parent.onTapAnnotation?(expectedLocator, id)
             }
+        }
+
+        func textView(_ textView: UITextView, menuConfigurationFor textItem: UITextItem,
+                      defaultMenu: UIMenu) -> UITextItem.MenuConfiguration? {
+            guard case .tag(LibraryStudyTextBlock.numberTag) = textItem.content else { return .init(menu: defaultMenu) }
+            return parent.numberMenu.map { .init(menu: $0()) }
         }
 
         func textView(_ textView: UITextView, editMenuForTextIn range: NSRange,

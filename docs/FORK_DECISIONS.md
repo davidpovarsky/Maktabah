@@ -783,3 +783,13 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why:** The owner asked for as few technical things as possible in notes.
 - **Kept:** a note that already contains code opens, shows and saves unchanged.
 - **Test:** `NotebookExpandedNoteTests.testANoteWithCodeOpensAndSavesUnchangedWithoutACodeTool`.
+
+### Four long-press actions on a passage
+- **What:** Selecting words offers "Copy with Source", "Search the Whole Library" and "Ask Navon", on the book page
+  and in the study layouts. In Otzaria, the "(א)" inside the text opens the verse menu that Sefaria's verses have.
+- **Why:** The owner approved these four on 2026-12-24. They existed only in some layouts or only for Sefaria.
+- **Why the number in the text:** Otzaria's text already carries its numbers; a second one beside it would repeat them.
+- **Why the search text is cleaned:** vowels, cantillation, verse numbers and punctuation make an exact search miss
+  its own source. More than 12 words is a passage, so search is not offered.
+- **If undone:** the actions disappear, or a search from vocalized text finds nothing.
+- **Test:** `ReaderPassageTextTests`, `StudyVerseNumberMenuTests`.

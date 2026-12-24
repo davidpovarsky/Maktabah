@@ -803,6 +803,9 @@ struct PullNavigationIndicator: UIViewRepresentable {
 struct iOSIbarotTextView: UIViewRepresentable {
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager?
+    #if !MAKTABAH_EXTENSION
+    @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
+    #endif
     @Binding var text: String
     var annotations: [Annotation] = []
     var searchEvent: ReaderHighlightEvent? = nil
@@ -1750,9 +1753,54 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 children: menuChildren
             )
             if !menuChildren.isEmpty { actions.insert(customMenu, at: 1) }
+            #if !MAKTABAH_EXTENSION
+            // Straight after the system's own Copy, as the reader looks for them there.
+            actions.insert(contentsOf: passageActions(sourceText: sourceText, sourceRange: sourceRange,
+                original: originalParent, lifetime: miniAppsLifetime), at: min(1, actions.count))
+            #endif
             return UIMenu(children: actions)
         }
 
+
+        #if !MAKTABAH_EXTENSION
+        /// Copy with source, search and ask, for the words selected on the book page.
+        private func passageActions(sourceText: String, sourceRange: NSRange, original: iOSIbarotTextView,
+                                    lifetime: AnnotationLocalEditorLifetime) -> [UIMenuElement] {
+            guard let selected = substring(sourceText, in: sourceRange)?
+                .trimmingCharacters(in: .whitespacesAndNewlines), !selected.isEmpty else { return [] }
+            let reader = original.viewModel
+            let words = StudyWorkspaceText(locale: .current)
+            let referenced = reader.getShareReference(for: selected)
+            // A menu left open over a book that was since replaced does nothing.
+            func action(_ title: String, _ icon: MaayanotIcon, _ identifier: String,
+                        attributes: UIMenuElement.Attributes = [], _ perform: @escaping () -> Void) -> UIAction {
+                UIAction(title: title, image: UIImage(icon: icon), identifier: .init(identifier),
+                         attributes: attributes) { [weak self] _ in
+                    guard let self, self.miniAppsMenuLifetime === lifetime, lifetime.isCurrent,
+                          self.parent.viewModel === reader else { return }
+                    perform()
+                }
+            }
+            var result: [UIMenuElement] = [
+                action(words("Copy with Source", "העתקה עם המקור"), .copyWithSource, "reader-copy-source") {
+                    UIPasteboard.general.string = referenced
+                },
+            ]
+            if let manager = original.navigationManager, let query = ReaderPassageText.searchQuery(from: selected) {
+                result.append(action(words(.searchEverywhere), .search, "reader-search-selection") {
+                    manager.searchEverywhere(query)
+                })
+            }
+            if let owner = original.hanlinOwner {
+                let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation()))
+                result.append(action(MaayanotHanlinNames.ask(words), .studyChat, "reader-ask-assistant",
+                                     attributes: draft.utf8.count <= 32_768 ? [] : .disabled) {
+                    owner.openQuotation(draft)
+                })
+            }
+            return result
+        }
+        #endif
 
         fileprivate func retirePendingShareSource() {
             pendingShareSource?.retire()

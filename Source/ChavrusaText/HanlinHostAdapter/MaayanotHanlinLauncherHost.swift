@@ -10,6 +10,11 @@ enum MaayanotHanlinLauncherDefaults {
 
 /// Gives the SDK the names its own screens insert. Without it they say "Hanlin".
 enum MaayanotHanlinNames {
+    /// "Ask Navon", for the launcher and the reader's selection menus alike.
+    static func ask(_ text: StudyWorkspaceText) -> String {
+        text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)")
+    }
+
     static func giveToSDK() {
         HanlinHostNames.current = .init(
             assistant: MaayanotName.hanlin.text,
@@ -32,7 +37,7 @@ extension HanlinLauncherLabels {
     static func maayanot(_ text: StudyWorkspaceText) -> Self {
         .init(
             title: text(.hanlin),
-            ask: text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)"),
+            ask: MaayanotHanlinNames.ask(text),
             placeholder: text("Ask about this passage…", "שאל על הסוגיה…"),
             send: text("Send", "שליחה"),
             close: text("Close", "סגירה"),

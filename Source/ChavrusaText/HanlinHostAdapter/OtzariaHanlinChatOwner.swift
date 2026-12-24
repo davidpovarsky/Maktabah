@@ -245,8 +245,13 @@ final class OtzariaHanlinChatOwner {
     /// Explicit quotation goes into the original composer for user review.
     /// This neither sends a message nor changes the current-work read consent.
     func openStudySelection(_ selection: LibraryStudySelectionDraft) {
-        guard presentation == nil, selection.composerText.utf8.count <= 32_768 else { return }
-        open(initialDraft: selection.composerText)
+        openQuotation(selection.composerText)
+    }
+
+    /// The book page has no study draft; its quotation follows the same rules.
+    func openQuotation(_ composerText: String) {
+        guard presentation == nil, composerText.utf8.count <= 32_768 else { return }
+        open(initialDraft: composerText)
     }
 
     /// Real deployment injection is observed at the original native root. Nil

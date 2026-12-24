@@ -109,6 +109,62 @@ enum LibraryStudyTextRanges {
     }
 }
 
+/// What the long-press actions copy, search for and recognise. Shared by the
+/// book page and the study layouts, so both offer the same text.
+enum ReaderPassageText {
+    /// A longer selection is a passage, not something to look up as a phrase.
+    static let maximumSearchWords = 12
+    private static let openingNumberPattern = try! NSRegularExpression(
+        pattern: #"\A\s*(\([א-ת]{1,3}(?:["״][א-ת])?['׳]?\))"#)
+
+    /// The "(א)" that opens a verse in Otzaria's own text.
+    static func openingNumber(in text: String) -> NSRange? {
+        openingNumberPattern.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length))?.range(at: 1)
+    }
+
+    static func withoutOpeningNumber(_ text: String) -> String {
+        guard let range = openingNumber(in: text) else { return text }
+        return (text as NSString).substring(from: NSMaxRange(range)).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// The selected words as a person would type them. Vowels, cantillation,
+    /// verse numbers and punctuation would make an exact search miss its own source.
+    static func searchQuery(from selection: String) -> String? {
+        let lines = selection.components(separatedBy: .newlines).map(withoutOpeningNumber).joined(separator: " ")
+            .replacingOccurrences(of: #"\{[פס]\}"#, with: " ", options: .regularExpression)
+        var plain = String.UnicodeScalarView()
+        for scalar in lines.unicodeScalars {
+            // Maqaf, paseq and sof pasuq divide words, though they sit among the vowels.
+            if [0x05BE, 0x05C0, 0x05C3].contains(scalar.value) { plain.append(" ") }
+            else if (0x0591...0x05C7).contains(scalar.value) { continue }
+            else if CharacterSet.alphanumerics.contains(scalar) || "\"'׳״’".unicodeScalars.contains(scalar) { plain.append(scalar) }
+            else { plain.append(" ") }
+        }
+        let words = String(plain).split(separator: " ").compactMap { word -> String? in
+            // Quotation marks around a word go; ר׳ and רמב״ם keep theirs.
+            var word = word.drop { "\"'׳״’".contains($0) }
+            while let last = word.last, "\"״".contains(last) { word.removeLast() }
+            return word.isEmpty ? nil : String(word)
+        }
+        return (1...maximumSearchWords).contains(words.count) ? words.joined(separator: " ") : nil
+    }
+
+    /// The reader's citation line opens with a dash; inside parentheses it does not.
+    static func sourceName(citation: String) -> String {
+        citation.trimmingCharacters(in: CharacterSet(charactersIn: "— "))
+    }
+
+    static func quotation(_ text: String, source: String) -> String {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return source.isEmpty ? text : "\(text)\n(\(source))"
+    }
+
+    static func composerText(_ text: String, source: String) -> String {
+        let quoted = text.components(separatedBy: .newlines).map { "> " + $0 }.joined(separator: "\n")
+        return source.isEmpty ? quoted : "\(source)\n\n\(quoted)"
+    }
+}
+
 struct LibraryStudySelectionDraft: Sendable {
     let locator: TextLocator
     let title: String

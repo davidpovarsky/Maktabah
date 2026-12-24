@@ -305,6 +305,13 @@ class iOSNavigationManager: BackendSwitchParticipant {
         currentMode = mode
     }
 
+    /// Words selected in a book, looked up as written in every book. The same
+    /// hand-off as the search inside a book uses for its "everywhere" button.
+    func searchEverywhere(_ phrase: String) {
+        unifiedSearchSession.adopt(query: phrase, mode: .phrase, distance: 0)
+        switchToMode(.search)
+    }
+
     func openBook(_ book: BooksData, options: OpenBookOptions = .init()) {
         // A book opened from inside the reader stays where the reader is.
         if !isReaderOnScreen {
