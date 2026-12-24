@@ -272,10 +272,8 @@ struct SearchResultPlaceRow: View, Equatable {
         .overlay(alignment: .trailing) { arrow }
     }
 
-    private var isTranslationHit: Bool {
-        guard item.backendLocator?.backend != .otzaria, let language = item.resultLanguage else { return false }
-        return !language.isEmpty && language != "he"
-    }
+    /// Only what the source says; the language of the hit is no evidence (SefariaSearchResponseDTO).
+    private var isTranslationHit: Bool { item.isTranslation == true }
 
     /// Opens the book from the place line. VoiceOver reads the place, and in a
     /// folded place its found text, here.
