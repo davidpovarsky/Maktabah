@@ -82,6 +82,17 @@ struct iOSTOCView: View {
         }
     }
 
+    /// The rows read from the right, in the Hebrew app and for Hebrew or Arabic headings in any app. English
+    /// headings in the English app read from the left; numbers alone have no direction and follow the app.
+    private var listDirection: LayoutDirection {
+        Self.listDirection(app: appLayoutDirection, headings: tocViewModel.tocNodes.map(\.bab))
+    }
+
+    static func listDirection(app: LayoutDirection, headings: [String]) -> LayoutDirection {
+        app == .leftToRight && !headings.contains { $0.contains(where: \.isLetter) && $0.isParagraphRTL }
+            ? .leftToRight : .rightToLeft
+    }
+
     func computeExpandedPaths() {
         guard let targetId = selectedId, let node = tocViewModel.findNodeById(targetId) else { return }
         if let path = tocViewModel.pathToNode(node) {
@@ -154,7 +165,7 @@ struct iOSTOCView: View {
                                 .environment(\.contentsSelectionScroll, selectionScroll)
                             }
                         }
-                        .environment(\.layoutDirection, .rightToLeft)
+                        .environment(\.layoutDirection, listDirection)
                         // Fixed above the scrolling rows. The paged sidebar shows its own, outside
                         // the page: in here it was drawn too high and cut by the page's edge.
                         .safeAreaInset(edge: .top, spacing: 0) {

@@ -30,11 +30,11 @@ struct TOCNodeRow: View {
         Group {
             // Baris item saat ini
             HStack {
-                // Teks bab di sebelah kanan (leading = kanan di RTL)
+                // Teks bab di awal baris; arahnya dari daftar (iOSTOCView.listDirection)
                 nodeLabel
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                // Custom panah di sebelah kiri teks jika memiliki sub-bab
+                // Custom panah di akhir baris jika memiliki sub-bab
                 if !item.children.isEmpty {
                     Button(action: {
                         withAnimation {
@@ -63,11 +63,10 @@ struct TOCNodeRow: View {
                     Spacer().frame(width: 32)
                 }
             }
-            // Berikan indentasi di sebelah kanan berdasarkan level (RTL: leading = kanan)
+            // Berikan indentasi di awal baris berdasarkan level
             .padding(.leading, CGFloat(max(0, item.level - 1)) * 24)
             .modifier(ContentsSelectedRowObserver(id: item.id, isSelected: item.id == selectedId))
             .id(item.id)
-            .environment(\.layoutDirection, .rightToLeft)
             
             // Rekursif untuk menampilkan sub-bab di bawahnya jika sedang diekspansi
             if isExpanded.wrappedValue, !item.children.isEmpty {
