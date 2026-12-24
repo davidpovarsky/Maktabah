@@ -4269,6 +4269,17 @@ extension MaktabahNativeSceneSession {
         } else { try bindings.apply(command, beforeOriginalEffect: originalPublicEffectBoundary(for: command)) }
     }
 
+    /// A new tab of the book already on screen reuses the mounted reader witness.
+    /// Its state was read while the tab was being reserved, and reservation
+    /// ownership is not observed. Ask SwiftUI to read it again; this reports
+    /// nothing itself, so every visibility proof still applies.
+    private func renewReaderWitness(for command: UISceneCommand) {
+        let destination = command.route.route.destination
+        guard destination.rawValue == "native.reader", let current = try? surface(.reader),
+              current != visibilityChecks[destination]?()?.surface else { return }
+        componentRevision &+= 1
+    }
+
     func waitUntilVisible(_ command: UISceneCommand) async throws -> NativeSurfaceState {
         if MaktabahNativeSefariaSurfaceBinding.accepts(command.route.route.destination) {
             guard retainedSefariaSurface, let original = sefariaSurfaceBinding,
@@ -4299,6 +4310,7 @@ extension MaktabahNativeSceneSession {
                 while !Task.isCancelled {
                     guard let self, mounted, submissionID == command.invocation.requestId else { return }
                     if retainedHistoryRecord { historyRecordBinding?.renderOriginalContainer() }
+                    renewReaderWitness(for: command)
                     if let actual = visibilityChecks[command.route.route.destination]?() { observe(actual) }
                     do { try await Task.sleep(for: .milliseconds(33)) } catch { return }
                 }

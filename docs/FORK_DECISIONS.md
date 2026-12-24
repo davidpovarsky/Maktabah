@@ -957,3 +957,11 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Kept:** the visible-text proof itself and its deadline.
 - **If undone:** both errors return.
 - **Test:** none yet; checked in the simulator.
+
+### A second tab of the open book is recognised when it appears (2026-12-25)
+- **What:** While a reader link waits to be seen, a witness whose state differs from the reader's is read again
+  (`MaktabahNativeSceneSession.renewReaderWitness`).
+- **Why:** The new tab showed the right verse, then "Unable to open link" appeared. Without a push the witness of
+  the first tab stays in place, and the ownership of a new tab is not observed, so its state could stay old.
+- **Kept:** every visibility proof and the deadline.
+- **Test:** none yet; to be checked in the simulator.
