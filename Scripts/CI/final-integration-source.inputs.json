@@ -3024,32 +3024,6 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 8676,
-        "kind": "blob",
-        "mode": "100644",
-        "object": "e10748b73cdfcff12df6a51b4522f4c03ad87673",
-        "sha256": "fcf7a50f5597df79eb34c51588cc9aebc3782784ef9244437171cfe0226a74dc"
-      },
-      "before": null,
-      "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundActionSessionTests.swift"
-    },
-    {
-      "adoption": "UNCHANGED_COMPONENT_OBJECT",
-      "after": {
-        "bytes": 7648,
-        "kind": "blob",
-        "mode": "100644",
-        "object": "f5409f4adac512f2b2231e1d0e7c5cb418bd267e",
-        "sha256": "d6b1d270cfa026cc44e2e03a4027a04b5f82b6c28a49d3c1affd12f02abba2c0"
-      },
-      "before": null,
-      "component": "system_r2_retained_original_component_a23a45e8",
-      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundSharedStorageTests.swift"
-    },
-    {
-      "adoption": "UNCHANGED_COMPONENT_OBJECT",
-      "after": {
         "bytes": 10633,
         "kind": "blob",
         "mode": "100644",
@@ -3202,6 +3176,32 @@
       "before": null,
       "component": "system_r2_retained_original_component_a23a45e8",
       "path": "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/verify_sdk.py"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8676,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e10748b73cdfcff12df6a51b4522f4c03ad87673",
+        "sha256": "fcf7a50f5597df79eb34c51588cc9aebc3782784ef9244437171cfe0226a74dc"
+      },
+      "before": null,
+      "component": "system_r2_retained_original_component_a23a45e8",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundActionSessionTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7648,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5409f4adac512f2b2231e1d0e7c5cb418bd267e",
+        "sha256": "d6b1d270cfa026cc44e2e03a4027a04b5f82b6c28a49d3c1affd12f02abba2c0"
+      },
+      "before": null,
+      "component": "system_r2_retained_original_component_a23a45e8",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundSharedStorageTests.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
