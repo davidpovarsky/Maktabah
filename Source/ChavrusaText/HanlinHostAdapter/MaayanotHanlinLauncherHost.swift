@@ -164,7 +164,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
             }
             .hanlinChatPresentation(controller: controller, labels: labels) { _ in
                 if let owner, let session = owner.presentation {
-                    OtzariaHanlinChatView(session: session, owner: owner)
+                    OtzariaHanlinChatView(session: session, owner: owner, showsClose: false)
                         .onAppear {
                             applyPendingQuickPrompt(to: session)
                         }
@@ -196,7 +196,9 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
                     if !controller.isPresented {
                         controller.present()
                     }
-                } else if controller.isPresented, owner?.presentation == nil {
+                } else if controller.isPresented {
+                    // The owner lets go of its session only once this window is gone. Waiting
+                    // for that here left the window open with a chat that no longer worked.
                     controller.dismiss()
                 }
             }

@@ -72,6 +72,8 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
 struct OtzariaHanlinChatView: View {
     @Bindable var session: OtzariaHanlinChatSession
     let owner: OtzariaHanlinChatOwner
+    /// False in the SDK's window, whose own header already has a close button.
+    var showsClose = true
     @State private var showsConnection = false
     @State private var showsCapabilities = false
     @State private var showsMCPSelection = false
@@ -189,15 +191,17 @@ struct OtzariaHanlinChatView: View {
                 ToolbarItem(placement: .primaryAction) {
                     NavigationLink {
                         OtzariaHanlinHistoryView(owner: owner,
-                            currentID: session.identity.conversationID, close: session.close)
+                            currentID: session.identity.conversationID, close: showsClose ? session.close : nil)
                     } label: {
                         Label(String(localized: "Conversations"), icon: .conversationHistory)
                     }
                     .accessibilityIdentifier("otzaria-hanlin-history")
                 }
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Close"), action: session.close)
-                        .accessibilityIdentifier("otzaria-hanlin-close")
+                if showsClose {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "Close"), action: session.close)
+                            .accessibilityIdentifier("otzaria-hanlin-close")
+                    }
                 }
             }
         }
@@ -876,7 +880,7 @@ private struct OtzariaHanlinConnectionView: View {
 private struct OtzariaHanlinHistoryView: View {
     let owner: OtzariaHanlinChatOwner
     let currentID: UUID
-    let close: () -> Void
+    let close: (() -> Void)?
     @State private var rows: [OtzariaHanlinConversationSummary] = []
     @State private var error: String?
     @State private var pendingDelete: OtzariaHanlinConversationSummary?
@@ -906,9 +910,11 @@ private struct OtzariaHanlinHistoryView: View {
         }
         .navigationTitle(String(localized: "Conversations"))
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(String(localized: "Close"), action: close)
-                    .accessibilityIdentifier("otzaria-hanlin-close")
+            if let close {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(String(localized: "Close"), action: close)
+                        .accessibilityIdentifier("otzaria-hanlin-close")
+                }
             }
         }
         .accessibilityIdentifier("otzaria-hanlin-history-list")
