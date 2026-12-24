@@ -32,7 +32,7 @@ struct iOSReaderView: View {
     @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
     @Environment(\.exact9401Workspace) private var studyWorkspace
     @Environment(\.readerBottomBarInset) private var bottomBarInset
-    @Environment(\.maayanotReaderShowsBarButtons) private var showsBarButtons
+    @Environment(\.maayanotReaderHasLanded) private var showsBarButtons
     @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
@@ -156,8 +156,20 @@ struct iOSReaderView: View {
         .accessibilityIdentifier("reader-display-unit-menu")
     }
 
+    private var clearSearchHighlightButton: some View {
+        Button(String(localized: "Clear Search Highlights"), icon: .cancel) { viewModel.clearSearchHighlight() }
+            .accessibilityIdentifier("reader.clear_search_highlight_button")
+            .help(String(localized: "Clear Search Highlights"))
+    }
+
     private var moreActionsMenu: some View {
         Menu {
+            // On the iPhone a fifth button in the bar left the book's name no room, and the system dropped it.
+            if !ipad, viewModel.hasActiveSearchHighlight {
+                clearSearchHighlightButton
+                Divider()
+            }
+
             Button(action: {
                 DispatchQueue.main.async {
                     showingOptions = true
@@ -317,16 +329,9 @@ struct iOSReaderView: View {
                 .help(String(localized: "Search"))
             }
 
-            if viewModel.hasActiveSearchHighlight {
+            if ipad, viewModel.hasActiveSearchHighlight {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {
-                        viewModel.clearSearchHighlight()
-                    }) {
-                        Image(systemName: "xmark.circle")
-                    }
-                    .accessibilityIdentifier("reader.clear_search_highlight_button")
-                    .accessibilityLabel(String(localized: "Clear Search Highlights"))
-                    .help(String(localized: "Clear Search Highlights"))
+                    clearSearchHighlightButton.labelStyle(.iconOnly)
                 }
             }
 

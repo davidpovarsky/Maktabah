@@ -1,0 +1,113 @@
+import SwiftUI
+import UIKit
+import XCTest
+@testable import Maktabah
+
+/// The library and the notes are UIKit lists inside a SwiftUI navigation stack. The bar follows such a list
+/// only while no other UIKit view lies behind it: with one there, rows were printed over the search field
+/// (build 13). The app's invisible screen markers therefore stand in front (`markerInFrontOfList`).
+@MainActor
+final class LibraryListBarTests: XCTestCase {
+    private struct Rows: UIViewControllerRepresentable {
+        final class Controller: UIViewController {
+            private var source: UICollectionViewDiffableDataSource<Int, Int>?
+            override func viewDidLoad() {
+                super.viewDidLoad()
+                let layout = UICollectionViewCompositionalLayout.list(using: .init(appearance: .insetGrouped))
+                let list = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
+                list.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                view.addSubview(list)
+                let cell = UICollectionView.CellRegistration<UICollectionViewListCell, Int> { cell, _, row in
+                    var content = cell.defaultContentConfiguration()
+                    content.text = "Row \(row)"
+                    cell.contentConfiguration = content
+                }
+                source = .init(collectionView: list) {
+                    $0.dequeueConfiguredReusableCell(using: cell, for: $1, item: $2)
+                }
+                var rows = NSDiffableDataSourceSnapshot<Int, Int>()
+                rows.appendSections([0])
+                rows.appendItems(Array(0..<60))
+                source?.apply(rows, animatingDifferences: false)
+            }
+        }
+        func makeUIViewController(context: Context) -> Controller { Controller() }
+        func updateUIViewController(_ controller: Controller, context: Context) {}
+    }
+
+    private struct Marker: UIViewRepresentable {
+        func makeUIView(context: Context) -> UIView { UIView() }
+        func updateUIView(_ view: UIView, context: Context) {}
+    }
+
+    private func views<V: UIView>(_ type: V.Type, in view: UIView) -> [V] {
+        ((view as? V).map { [$0] } ?? []) + view.subviews.flatMap { views(type, in: $0) }
+    }
+
+    func testTheBarFollowsTheListUnderAMarker() async throws {
+        let page = NavigationStack {
+            Rows().ignoresSafeArea().markerInFrontOfList { Marker() }
+                .navigationTitle("Library")
+                .navigationBarTitleDisplayMode(.large)
+        }
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        window.rootViewController = UIHostingController(rootView: page)
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(views(UICollectionView.self, in: window).first)
+        let bar = try XCTUnwrap(views(UINavigationBar.self, in: window).first)
+        list.setContentOffset(CGPoint(x: 0, y: -list.adjustedContentInset.top), animated: false)
+        try await Task.sleep(for: .milliseconds(300))
+        let atRest = bar.frame.height
+        for step in 1...30 {
+            list.setContentOffset(CGPoint(x: 0, y: list.contentOffset.y + CGFloat(10)), animated: false)
+            if step.isMultiple(of: 5) { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertLessThan(bar.frame.height, atRest - 20, "the large title stayed over the rows")
+    }
+
+    /// The Settings row lies on the sidebar's own surface: the list is masked above it and the system's block is off,
+    /// also while the list scrolls. Without the sidebar the list is as it was.
+    func testTheSidebarsListFadesOutAboveSettings() throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 600, height: 700)
+        window.isHidden = false
+        defer { window.isHidden = true }
+        // The system's own arrangement: the list fills the sidebar, and the bar lies beside it, in front.
+        let sidebar = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 700))
+        let list = UICollectionView(frame: sidebar.bounds, collectionViewLayout: UICollectionViewFlowLayout())
+        let bar = UIView(frame: CGRect(x: 0, y: 600, width: 320, height: 100))
+        let probe = MaayanotSidebarListFade.Probe(frame: bar.bounds)
+        probe.rowTop = 20
+        bar.addSubview(probe)
+        sidebar.addSubview(list)
+        sidebar.addSubview(bar)
+        window.addSubview(sidebar)
+        window.layoutIfNeeded()
+
+        func checkFade(height: CGFloat, bar top: CGFloat) throws {
+            let mask = try XCTUnwrap(list.mask)
+            XCTAssertEqual(mask.frame, list.bounds)
+            let places = try XCTUnwrap((mask.layer as? CAGradientLayer)?.locations).map { $0.doubleValue * height }
+            XCTAssertEqual(places[0], top - MaayanotSidebarListFade.Probe.reach, accuracy: 0.5)
+            XCTAssertEqual(places[1], top + 20, accuracy: 0.5)
+        }
+        XCTAssertTrue(list.bottomEdgeEffect.isHidden)
+        try checkFade(height: 700, bar: 600)
+        list.contentOffset.y = 150
+        try checkFade(height: 700, bar: 600)
+        // The iPad is turned.
+        bar.frame.origin.y = 400
+        list.frame.size.height = 500
+        try checkFade(height: 500, bar: 400)
+
+        bar.removeFromSuperview()
+        XCTAssertNil(list.mask)
+        XCTAssertFalse(list.bottomEdgeEffect.isHidden)
+    }
+}

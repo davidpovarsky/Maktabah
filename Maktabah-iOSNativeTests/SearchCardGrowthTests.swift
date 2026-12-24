@@ -69,11 +69,25 @@ final class SearchCardGrowthTests: XCTestCase {
     /// far in as the top ones, which the system rounds.
     @MainActor
     func testAFoldedCardIsRoundedBelowAsAbove() async throws {
+        try await checkCorners(showsBookTitle: true)
+    }
+
+    /// The search inside one book: its first place is the card's top edge.
+    @MainActor
+    func testACardWithoutATitleIsRoundedBelowAsAbove() async throws {
+        try await checkCorners(showsBookTitle: false)
+    }
+
+    @MainActor
+    private func checkCorners(showsBookTitle: Bool) async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         let item = SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: 1, part: 1,
                                     attributedText: NSAttributedString(string: "מצוות תפילין"))
-        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: [item], onSelect: { _ in }))
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(
+            results: [item], showsBookTitle: showsBookTitle, onSelect: { _ in })
+            // At the largest sizes the title row is high enough by itself: the test iPhone was left at one, and passed.
+            .dynamicTypeSize(.large))
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
@@ -90,19 +104,52 @@ final class SearchCardGrowthTests: XCTestCase {
         let card = list.convert(try XCTUnwrap(frames.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }), to: window)
 
         let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
+        format.scale = 3
         format.preferredRange = .standard
         let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
-        // Columns from the card's left edge until its own colour begins, one point inside the edge.
-        func cut(at y: CGFloat) throws -> Int {
-            let inside = try XCTUnwrap(Self.pixel(image, x: Int(card.midX), y: Int(y)))
-            return try XCTUnwrap((0..<60).first { Self.pixel(image, x: Int(card.minX) + $0, y: Int(y)) == inside })
+        // Points from the card's left edge until its own colour begins, four points inside the edge. Nearer the
+        // edge the curve is so flat that a card ending on part of a point gave 19 below and 26 above.
+        func cut(at y: CGFloat) throws -> Double {
+            let row = Int((y * 3).rounded(.down)), left = Int((card.minX * 3).rounded())
+            let inside = try XCTUnwrap(Self.pixel(image, x: Int(card.midX * 3), y: row))
+            return Double(try XCTUnwrap((0..<180).first { Self.pixel(image, x: left + $0, y: row) == inside })) / 3
         }
-        let top = try cut(at: card.minY + 1), bottom = try cut(at: card.maxY - 2)
+        let top = try cut(at: card.minY + 4), bottom = try cut(at: card.maxY - 4)
         XCTAssertGreaterThan(top, 5)
-        XCTAssertEqual(Double(bottom), Double(top), accuracy: 4)
+        XCTAssertEqual(bottom, top, accuracy: 2, "card \(card)")
+    }
+
+    /// The system limits a cell's corners to half its height. The one-line title and "more places" rows were lower
+    /// than twice the card's radius, so their corners were smaller than those at the card's other end.
+    @MainActor
+    func testTheCardsFirstAndLastRowsHaveRoomForItsCorners() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let items = (1...SearchResultBookSection.foldingThreshold + 1).map {
+            SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: $0, part: 1,
+                             attributedText: NSAttributedString(string: "מצוות תפילין"))
+        }
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: items, onSelect: { _ in })
+            .dynamicTypeSize(.large))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        var rows: UICollectionView?
+        for _ in 0..<50 where rows?.numberOfSections != 1 {
+            try await Task.sleep(for: .milliseconds(100))
+            rows = window.rootViewController.flatMap { Self.collectionView(in: $0.view) }
+        }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(rows)
+        // The title, the rows of the places shown, then "more places".
+        let last = 1 + SearchResultBookSection.foldedCount * SearchResultPlacePart.allCases.count
+        XCTAssertEqual(list.numberOfItems(inSection: 0), last + 1)
+        for item in [0, last] {
+            let row = try XCTUnwrap(list.layoutAttributesForItem(at: IndexPath(item: item, section: 0)))
+            XCTAssertGreaterThanOrEqual(row.frame.height, 2 * SearchCardFoundBackground.cornerRadius - 0.5, "row \(item)")
+        }
     }
 
     /// Places of one book ran into each other: the next place's first row hid the

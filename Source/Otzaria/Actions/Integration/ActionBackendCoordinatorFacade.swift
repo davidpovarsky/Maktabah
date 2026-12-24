@@ -538,6 +538,7 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
                                                  snippet: hit.snippet, score: hit.score)
                 projected.versionTitle = hit.versionTitle
                 projected.language = hit.language
+                projected.isTranslation = hit.isTranslation
                 hits.append(projected)
             }
             publicPage = .init(hits: hits, total: page.total, nextOffset: page.nextOffset, sourceEvidence: page.sourceEvidence)

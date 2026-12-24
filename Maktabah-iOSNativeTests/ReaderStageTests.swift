@@ -62,6 +62,7 @@ final class ReaderStageTests: XCTestCase {
     private struct Phone: View {
         let manager: iOSNavigationManager
         let session: iOSReaderSession?
+        var restoresSavedSession = false
         @State var tab: iOSTab
         @State private var settings = false
         @State private var publications = MaktabahNativeRootPublicationSource()
@@ -71,7 +72,10 @@ final class ReaderStageTests: XCTestCase {
                          selectedTab: .init($tab, source: publications, recorded: \.recordsSelection),
                          showSettings: .init($settings, source: publications, recorded: \.recordsSettings))
                 .environment(manager)
-                .onAppear { if let session { manager.restoreSessionFromData(session) } }
+                .onAppear {
+                    if let session { manager.restoreSessionFromData(session) }
+                    if restoresSavedSession { manager.restoreSessionIfNeeded() }
+                }
         }
     }
 
@@ -103,6 +107,68 @@ final class ReaderStageTests: XCTestCase {
             manager.selectedBook = nil
             try await wait("the tab bar in the library after \(last)") { !tabs.isTabBarHidden }
         }
+    }
+
+    private func saveSession(on mode: AppMode) {
+        let id = UUID(), backend = BackendCoordinator.shared.activeBackendID
+        let place = TextLocator(backend: backend, workKey: "Exodus", position: .canonicalRef("Exodus 1"))
+        iOSReaderSessionManager.shared.saveSessionImmediately(iOSReaderSession(
+            activeTabId: id, selectedTabModeRaw: mode.rawValue,
+            tabs: [iOSReaderTabSession(id: id, bookId: -21, bookTitle: "Exodus", backendLocator: place, locator: place)],
+            backend: backend.rawValue))
+    }
+
+    /// A change of tab is saved at once as the last tab, and in the session only later. Launched on the
+    /// last tab, the app moved to the book's tab in sight.
+    func testTheLaunchKnowsTheRestoredScreenBeforeItIsDrawn() {
+        saveSession(on: .viewer)
+        let reader = makeManager()
+        XCTAssertEqual(reader.prepareReaderRestore(), .viewer)
+        XCTAssertTrue(reader.isReaderRestorePending)
+        XCTAssertTrue(reader.openTabs.isEmpty, "only looked up, not restored yet")
+        reader.restoreSessionIfNeeded()
+        XCTAssertEqual(reader.openTabs.count, 1)
+        XCTAssertFalse(reader.isReaderRestorePending)
+
+        saveSession(on: .annotations)
+        let notes = makeManager()
+        XCTAssertEqual(notes.prepareReaderRestore(), .annotations)
+        XCTAssertFalse(notes.isReaderRestorePending, "the notes keep their tab bar")
+
+        iOSReaderSessionManager.shared.clearSession()
+        let empty = makeManager()
+        XCTAssertNotEqual(empty.prepareReaderRestore(), .annotations)
+        empty.restoreSessionIfNeeded()
+        XCTAssertFalse(empty.isReaderRestorePending, "with no book the bar must come back")
+    }
+
+    /// The bar lay over the restored book for 0.23 s after the launch.
+    func testTheTabBarIsNeverSeenOverARestoredBook() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        UserDefaults.standard.set(iOSTab.search.rawValue, forKey: "lastSelectedTab")
+        saveSession(on: .viewer)
+        let manager = makeManager()
+        let mode = try XCTUnwrap(manager.prepareReaderRestore())
+        manager.switchToMode(mode)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Phone(
+            manager: manager, session: nil, restoresSavedSession: true, tab: iOSTab(appMode: mode)))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await wait("the tabs") { self.controllers(UITabBarController.self, in: window).count == 1 }
+        let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+        let first = tabs.selectedIndex
+        for _ in 0..<60 {
+            XCTAssertTrue(tabs.isTabBarHidden, "the tab bar lies over the restored book")
+            XCTAssertEqual(tabs.selectedIndex, first, "the tabs changed after the launch")
+            if !tabs.isTabBarHidden || tabs.selectedIndex != first { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertEqual(manager.openTabs.count, 1)
+        XCTAssertEqual(iOSTab(rawValue: UserDefaults.standard.integer(forKey: "lastSelectedTab")), .viewer)
     }
 
     func testTheFirstBookOpenedFromTheNotesTabHidesTheTabBar() async throws {
@@ -229,7 +295,7 @@ final class ReaderStageTests: XCTestCase {
     }
 
     /// UIKit draws the reader's bottom bar outside the moving page: buttons shown on the way stand over the
-    /// library, and buttons that wait for the spring's invisible end leave the bar empty over a still page.
+    /// library. And a motion with a long tail, as a spring's, keeps a strip of the library beside the page.
     func testThePageCountsAsLandedOnlyWhileItStandsStill() async throws {
         let model = StageModel()
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -242,21 +308,45 @@ final class ReaderStageTests: XCTestCase {
         model.isOpen = true
         try await wait("the page to land") { model.seen.last == true }
         XCTAssertEqual(model.seen, [false, true], "opening")
-        XCTAssertEqual(model.buttons.map(\.shown), [false, true], "the bar's buttons, opening")
-        let shown = try XCTUnwrap(model.buttons.last?.at), landed = try XCTUnwrap(model.landedAt)
-        XCTAssertGreaterThan(shown - opened, 0.4, "the buttons came while the page was on its way")
-        XCTAssertLessThan(shown, landed, "the buttons waited for the spring's end")
+        let landed = try XCTUnwrap(model.landedAt)
+        XCTAssertGreaterThan(landed - opened, 0.3, "the page counted as landed while it was on its way")
+        XCTAssertLessThan(landed - opened, 0.8, "the motion has a tail (a 0.45 s spring took 0.9 s and more)")
         model.isOpen = false
         try await wait("the page to leave") { model.isGone }
         XCTAssertEqual(model.seen, [false, true, false], "closing")
-        XCTAssertEqual(model.buttons.map(\.shown), [false, true, false], "the bar's buttons, closing")
+    }
+
+    /// The moving page ended above the home indicator, and the library showed in the strip below it.
+    func testThePagesPaperReachesTheWindowsEdges() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        // A reader that stays inside the safe area, as the real one did while it moved.
+        window.rootViewController = UIHostingController(rootView: MaayanotReaderStage(
+            isOpen: true, zoom: MaayanotReaderZoom(), paper: Color(.sRGB, red: 1, green: 0, blue: 0)) {
+                Color(.sRGB, red: 0, green: 0, blue: 1).ignoresSafeArea()
+            } reader: { Color.clear })
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(500))
+        try XCTSkipUnless(window.safeAreaInsets.bottom > 0, "this device has no home indicator")
+        let size = window.bounds.size
+        for y in [2, size.height / 2, size.height - 2] {
+            var pixel = [UInt8](repeating: 0, count: 4)
+            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            let image = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { _ in
+                window.drawHierarchy(in: CGRect(origin: CGPoint(x: -size.width / 2, y: -y), size: size), afterScreenUpdates: true)
+            }
+            context.draw(try XCTUnwrap(image.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            XCTAssertGreaterThan(pixel[0], 200, "no paper at \(y) of \(size.height)")
+            XCTAssertLessThan(pixel[2], 60, "the screen below shows at \(y) of \(size.height)")
+        }
     }
 
     @MainActor @Observable
     final class StageModel {
         var isOpen = false
         @ObservationIgnored var seen: [Bool] = []
-        @ObservationIgnored var buttons: [(shown: Bool, at: Double)] = []
         @ObservationIgnored var landedAt: Double?
         @ObservationIgnored var isGone = false
         @ObservationIgnored let zoom = MaayanotReaderZoom()
@@ -272,14 +362,12 @@ final class ReaderStageTests: XCTestCase {
     private struct Page: View {
         let model: StageModel
         @Environment(\.maayanotReaderHasLanded) private var hasLanded
-        @Environment(\.maayanotReaderShowsBarButtons) private var showsButtons
         var body: some View {
             Color.white
                 .onChange(of: hasLanded, initial: true) {
                     model.seen.append(hasLanded)
                     if hasLanded { model.landedAt = CACurrentMediaTime() }
                 }
-                .onChange(of: showsButtons, initial: true) { model.buttons.append((showsButtons, CACurrentMediaTime())) }
                 .onDisappear { model.isGone = true }
         }
     }

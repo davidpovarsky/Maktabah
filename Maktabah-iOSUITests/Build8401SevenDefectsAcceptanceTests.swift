@@ -14,6 +14,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
 
     // MARK: - A1, A2, A3: Search Highlight & Clear 'X' Button Lifecycle
 
+    @MainActor
     func testA1_A2_SearchResultHighlightAndClearButton() throws {
         // Launch into searchOpen scenario which opens the result in reader with search context
         launchWithScenario("searchOpen", backend: "sefaria")
@@ -54,6 +55,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
         }
 
         // A2: Clear 'X' button must be visible when active search highlight exists
+        PhoneReaderMenu.open(in: app)
         let clearButton = app.buttons["reader.clear_search_highlight_button"]
         XCTAssertTrue(waitForElement(clearButton, timeout: 8.0), "Clear 'X' button must appear next to search button")
 
@@ -78,6 +80,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
         }
     }
 
+    @MainActor
     func testA1_RealSearchFlowHighlightAndClear() throws {
         // Launch search results list scenario
         launchWithScenario("searchResults", backend: "sefaria")
@@ -117,6 +120,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
         XCTAssertTrue(waitForElement(readerSurface, timeout: 15.0), "Reader surface must open upon selecting search result")
 
         // Clear button must appear
+        PhoneReaderMenu.open(in: app)
         let clearButton = app.buttons["reader.clear_search_highlight_button"]
         if clearButton.waitForExistence(timeout: 6.0) {
             let snapshot = getRenderedHighlightSnapshot()
@@ -670,6 +674,7 @@ final class FullV40ReaderModeAcceptanceTests: MaktabahUITestBase {
             try ui.openCurrentPreview(id)
             try assertReader(target, installation: installed, ui: ui, requireSearchFocus: true)
             let before = try XCTUnwrap(getRenderedHighlightSnapshot())
+            PhoneReaderMenu.open(in: app)
             try ui.require("reader.clear_search_highlight_button").tap()
             try ui.wait("The original clear action must remove actual search highlighting") {
                 guard let value = self.getRenderedHighlightSnapshot() else { return false }
@@ -1090,6 +1095,7 @@ extension FullV40ReaderModeAcceptanceTests {
         try ui.setReaderUnit("line", fromPreview: id)
         try ui.openCurrentPreview(id)
         try assertReader(target, installation: installed, ui: ui, requireSearchFocus: true)
+        PhoneReaderMenu.open(in: app)
         try ui.require("reader.clear_search_highlight_button").tap()
         try ui.wait("Remove the original search overlay before independently exercising annotation selection") {
             self.getRenderedHighlightSnapshot()?.searchHighlightCount == 0
@@ -1381,9 +1387,10 @@ extension FullV40ReaderModeAcceptanceTests {
             try ui.setReaderUnit(mode, fromPreview: id)
             try ui.openCurrentPreview(id)
             try assertReader(target, installation: installed, ui: ui, requireSearchFocus: false)
+            PhoneReaderMenu.open(in: app)
             if ui.control("reader.clear_search_highlight_button").exists {
                 try ui.require("reader.clear_search_highlight_button").tap()
-            }
+            } else { PhoneReaderMenu.close(in: app) }
             try assertOriginalSelectedTOC(target, installation: installed, ui: ui)
             try reachOriginalTop(target, installation: installed, ui: ui)
             let before = try currentDocument(installed)
@@ -1556,9 +1563,10 @@ extension FullV40ReaderModeAcceptanceTests {
             try ui.setReaderUnit(mode, fromPreview: id)
             try ui.openCurrentPreview(id)
             try assertReader(target, installation: installed, ui: ui, requireSearchFocus: false)
+            PhoneReaderMenu.open(in: app)
             if ui.control("reader.clear_search_highlight_button").exists {
                 try ui.require("reader.clear_search_highlight_button").tap()
-            }
+            } else { PhoneReaderMenu.close(in: app) }
             try assertOriginalSelectedTOC(target, installation: installed, ui: ui)
             try reachOriginalTop(target, installation: installed, ui: ui)
             try originalContinuousPull(target, installation: installed, ui: ui)

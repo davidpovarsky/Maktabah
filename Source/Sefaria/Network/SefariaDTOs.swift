@@ -281,9 +281,11 @@ struct SefariaSearchResponseDTO: Decodable, Sendable {
             let content: String?
             let exact: String?
             let naiveLemmatizer: String?
+            /// False for a translation. `lang` cannot tell: it is only "he" or "en", and Yiddish is "he".
+            let isPrimary: Bool?
 
             enum CodingKeys: String, CodingKey {
-                case ref, heRef, title, path, version, lang, content, exact
+                case ref, heRef, title, path, version, lang, content, exact, isPrimary
                 case indexTitle = "index_title"
                 case naiveLemmatizer = "naive_lemmatizer"
             }

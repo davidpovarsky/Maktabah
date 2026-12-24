@@ -882,7 +882,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             // search result back to the old note.
             updatedTab.viewModel.targetAnnotation = options.targetAnnotation
             if let contentId = options.contentId {
-                let isSameContent = updatedTab.viewModel.currentContentId == contentId
+                // While another place loads, the number is still that of the page before it.
+                let isSameContent = updatedTab.viewModel.currentContentId == contentId && updatedTab.viewModel.state != .loading
                 if let event = options.searchEvent {
                     updatedTab.viewModel.searchEvent = event
                 }
@@ -893,6 +894,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         updatedTab.viewModel.loadBackendContent(destination)
                     } else {
                         updatedTab.viewModel.fetchContentById(contentId)
+                        // Inside the reader the page stays until the next one is there.
+                        if !isReaderOnScreen { updatedTab.viewModel.hidePlaceLeftBehind() }
                     }
                 }
 
@@ -940,14 +943,32 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     private var isRestoringSession = false
 
+    /// True from launch until the saved book is back. The screen is drawn as if the book were already there.
+    private(set) var isReaderRestorePending = false
+
+    /// The screen the saved session will bring back, known before the first draw. Launched on the last tab
+    /// instead, the app changed tabs in sight, and the tab bar lay over the restored book for a moment.
+    func prepareReaderRestore() -> AppMode? {
+        guard openTabs.isEmpty, let session = savedSessionToRestore(), !session.tabs.isEmpty else { return nil }
+        let mode = temporaryLibrarySession ? .viewer : session.selectedTabMode
+        isReaderRestorePending = mode == .viewer
+        return mode
+    }
+
     func restoreSessionIfNeeded() {
+        // Also when nothing comes back: the tab bar waits for this.
+        defer { if isReaderRestorePending { isReaderRestorePending = false } }
         guard openTabs.isEmpty, !isRestoringSession else { return }
         isRestoringSession = true
         defer { isRestoringSession = false }
 
+        if let session = savedSessionToRestore() { restoreSessionFromData(session) }
+    }
+
+    private func savedSessionToRestore() -> iOSReaderSession? {
         guard let session = iOSReaderSessionManager.shared.loadSession(allowMigration: !temporaryLibrarySession),
               !session.tabs.isEmpty else {
-            return
+            return nil
         }
         let activeBackend = BackendCoordinator.shared.activeBackendID
         let (sanitized, foreignTabs, _) = BackendSessionIntegrityRepair.shared.repairSessionSnapshot(
@@ -956,23 +977,21 @@ class iOSNavigationManager: BackendSwitchParticipant {
         )
         if temporaryLibrarySession {
             // Restore only local reader tabs. Never migrate, repair on disk or reopen a notes destination.
-            guard Set(sanitized.tabs.map(\.id)).count == sanitized.tabs.count else { return }
-            restoreSessionFromData(sanitized)
-            return
+            guard Set(sanitized.tabs.map(\.id)).count == sanitized.tabs.count else { return nil }
+            return sanitized
         }
         if !foreignTabs.isEmpty {
-            Logger.app.warning("restoreSessionIfNeeded detected \(foreignTabs.count) foreign tabs for active backend \(activeBackend.rawValue)")
+            Logger.app.warning("savedSessionToRestore detected \(foreignTabs.count) foreign tabs for active backend \(activeBackend.rawValue)")
             if sanitized.tabs.isEmpty {
                 if let backendData = BackendNavigationAdapter.shared.retrieveBackendSessionSnapshot(backend: activeBackend),
                    let backendSession = try? JSONDecoder().decode(iOSReaderSession.self, from: backendData),
                    !backendSession.tabs.isEmpty {
-                    restoreSessionFromData(backendSession)
-                    return
+                    return backendSession
                 }
-                return
+                return nil
             }
         }
-        restoreSessionFromData(sanitized)
+        return sanitized
     }
 
     // MARK: - BackendSwitchParticipant (Two-Phase Fail-Closed Boundary)

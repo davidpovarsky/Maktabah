@@ -377,6 +377,13 @@ first compiled and run in the second integration build. Until then they are unpr
   the places above where they were). The opening itself was checked in a
   stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
 
+- **The folded text is always the result's own (2026-12-24, replaces "the found line is the same text"):** after a
+  place was opened, its folded text was the book's line and no longer the result's, with references the search
+  index leaves out. Now the open line is the book's, cut at the words the folded card shows, never inside a
+  short reference, with no "…" between its pieces. The found row can change height by a line where a reference
+  stands in it. Rejected: the whole found line in one row, which would grow and be cut while it opens (above).
+  Test: `SearchFoundLineSplitTests`.
+
 ### No zoom on iPhone
 - **What:** On iPad a result zooms into the book. On iPhone a result opens with the standard push.
 - **Why:** On iPhone, closing the book crashed. UIKit asserts that a zoom's source is in a window, and the search
@@ -813,3 +820,44 @@ first compiled and run in the second integration build. Until then they are unpr
   written while it opened was dropped and only an empty chat appeared (`draftAfterMount`).
 - **If undone:** the actions disappear, or a search from vocalized text finds nothing.
 - **Test:** `ReaderPassageTextTests`, `StudyVerseNumberMenuTests`.
+
+### The iPad book opens with a motion that ends, not a spring (2026-12-24)
+- **What:** The page grows out of its card with a 0.4 s ease-out, and its paper is drawn to the window's edges by the
+  stage itself. The bottom bar's buttons come when the page lands.
+- **Why:** In build 13 a strip of the library stayed beside the page. Frame by frame there were two causes: the
+  spring's tail (15 pt and less, for about 0.3 s), and about 25 pt above the bottom edge that the page covered only
+  once it stood exactly in place.
+- **Rejected:** Showing the buttons at the spring's "logically complete": the strip was then still in sight.
+- **Where:** `MaayanotReaderStage` (`move`, `paper`) in `MaayanotLibraryHomeView.swift`.
+- **Test:** `ReaderStageTests.testThePageCountsAsLandedOnlyWhileItStandsStill`, `testThePagesPaperReachesTheWindowsEdges`.
+
+### On the iPhone "Clear Search Highlights" is in the reader's "…" menu (2026-12-24)
+- **What:** The first row of "More Reader Actions", only while search marks are shown. The iPad keeps the button.
+- **Why:** The book's name must always show on the iPhone. As a fifth button in the top bar it left the name no
+  room, and the system dropped the name and the place. The original Maktabah has no such action in its reader.
+- **Also:** With four buttons the system still dropped a name, or a place under it, that was wider than what is left
+  (57 pt on a 402 pt iPhone). The title is now limited to that room (`phoneTitleRoom`), so it is shortened instead.
+- **Rejected:** a flexible frame, a smaller font: the bar asks for the title's own width and ignores both. A fixed
+  small width also shortened the name in landscape, where there is room.
+- **Where:** `iOSReaderView.moreActionsMenu`, `clearSearchHighlightButton`; `iOSReaderWorkspaceView.phoneTitleRoom`.
+- **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`.
+
+### One colour for each searched word in the reader (2026-12-24)
+- **What:** Every find of a word has the same mark: the first typed word yellow, as on the search cards, the second
+  pink, and so on. Another form of the word ("תפיליו" for "תפילין") has the colour of the word it is closest to.
+- **Differs from the original:** upstream `highlightSearchText` gives each find the next of five colours, so one word
+  comes out in five. Its reason is not recorded.
+- **Why:** Owner request: the colours should tell which word was found.
+- **If undone:** the colours carry no meaning again.
+- **Where:** `SearchMarkColorOrder` (`String+OtzariaText.swift`), used by `highlightSearchText` (`TextStorage.swift`).
+- **Test:** `SearchMarkColorTests`.
+
+### The iPad sidebar's list fades out above Settings, and nothing is painted there (2026-12-24)
+- **What:** The sidebar's list is masked above the pinned Settings row, and its bottom scroll edge effect is off.
+- **Why:** The lighter block with a line that the system draws behind `tabViewSidebarBottomBar` is that effect
+  (UIKit ties the bar to the list with a scroll edge container). `UIScrollView.bottomEdgeEffect` is its public switch.
+- **Rejected:** a cover in the app's paper over the block (3795021b). The sidebar has a surface of its own, so the
+  cover was seen as a darker block (build 14: 237,217,184 on 239,222,192). A matched colour would fit one theme only.
+- **If undone:** the lighter block, its line and the blurred rows behind Settings return.
+- **Where:** `MaayanotSidebarListFade` in `MaayanotSidebarAdaptableTabs.swift`.
+- **Test:** `LibraryListBarTests.testTheSidebarsListFadesOutAboveSettings`. Not yet seen on screen.

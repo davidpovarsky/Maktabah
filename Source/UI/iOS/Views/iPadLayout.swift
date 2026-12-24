@@ -29,6 +29,7 @@ struct iPadLayout: View {
     @State private var screenBelowOpening: iOSTab?
     @State private var sidebarPresented = false
     @State private var windowWidth: CGFloat = 0
+    @State private var windowBottomInset: CGFloat = 0
     @State private var readerColumnWidth: CGFloat = 0
     @State private var librarySearch = ReaderSidebarPageCoordinator()
     @State private var recentAnnotations: [MaayanotRecentAnnotation] = []
@@ -336,10 +337,12 @@ struct iPadLayout: View {
         }
         .tabViewStyle(.sidebarAdaptable)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { windowBottomInset = $0 }
         .tabViewCustomization($tabCustomization)
         // The footer scrolls at the end of the list, out of sight; the bottom bar stands still below it.
         .tabViewSidebarBottomBar {
-            MaayanotSidebarBottomBar(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
+            MaayanotSidebarBottomBar(showSettings: $showSettings, sidebarPresented: $sidebarPresented,
+                                     windowBottomInset: windowBottomInset)
         }
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)
@@ -347,7 +350,7 @@ struct iPadLayout: View {
     }
 
     private var stage: some View {
-        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom, onPinchBack: pinchBack,
+        MaayanotReaderStage(isOpen: readerIsActive, zoom: readerZoom, paper: readerDetailBackground, onPinchBack: pinchBack,
                             // Covered now, so Back finds the library its label names.
                             onLanded: { screenBelowOpening = nil }) { tabs } reader: { fullScreenReaderContent }
     }
@@ -379,16 +382,9 @@ struct iPadLayout: View {
         }
         .onAppear {
             guard !libraryOnly else { return }
-            if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
-                selectedTab = .search
-                savedSelectedTab = .search
-            } else {
-                selectedTab = savedSelectedTab.canonical
-            }
-            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
-                selectedTab = .viewer
-                savedSelectedTab = .viewer
-            }
+            // iOSMainView has chosen the tab, with the restored book in mind. Choosing the last tab
+            // again here switched tabs in sight.
+            savedSelectedTab = selectedTab.canonical
             if bManager.unifiedSearchSession.selectedBookIds != bManager.searchViewModel.selectedBookIds {
                 bManager.unifiedSearchSession.selectedBookIds = bManager.searchViewModel.selectedBookIds
             }

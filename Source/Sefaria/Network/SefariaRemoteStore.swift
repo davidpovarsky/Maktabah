@@ -544,7 +544,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                         session.uniqueHitsMap[locatorKey] = LibrarySearchHit(
                             locator: best.locator, displayRef: best.displayRef, heRef: best.heRef,
                             snippet: SefariaSnippetMarks.combining([existing.snippet, hit.snippet]),
-                            score: best.score, versionTitle: best.versionTitle, language: best.language
+                            score: best.score, versionTitle: best.versionTitle, language: best.language,
+                            isTranslation: best.isTranslation
                         )
                     } else {
                         session.uniqueHitsMap[locatorKey] = hit
@@ -709,7 +710,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 // Each word is its own request, so each snippet marks only its own word.
                 snippet: SefariaSnippetMarks.combining(
                     session.streams.compactMap { $0.hitsByLocator[key]?.snippet }),
-                score: combinedScore
+                score: combinedScore,
+                isTranslation: first.isTranslation
             ))
         }
 
@@ -753,7 +755,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 snippet: snippet,
                 score: hit.score,
                 versionTitle: hit.source.version,
-                language: hit.source.lang
+                language: hit.source.lang,
+                isTranslation: hit.source.isPrimary.map { !$0 }
             )
         }
     }

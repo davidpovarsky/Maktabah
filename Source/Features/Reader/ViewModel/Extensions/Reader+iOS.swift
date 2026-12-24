@@ -19,6 +19,17 @@ extension ReaderViewModel {
         searchEvent = nil
     }
 
+    /// For an open book asked for at another place while it is out of sight. Its last page stayed until the new one
+    /// arrived, so the reader opened at the old place and then jumped. It now waits as a newly opened book does.
+    func hidePlaceLeftBehind() {
+        guard state == .loading, let shown = backendSection?.locator,
+              shown != currentDestination?.sectionLocator else { return }
+        contentText = ""
+        backendSection = nil
+        backendRenderModel = nil
+        currentAnnotations = []
+    }
+
     /// A chosen heading is shown from its beginning, also when it is the
     /// section already open.
     private func showFromTop(_ locator: TextLocator) {

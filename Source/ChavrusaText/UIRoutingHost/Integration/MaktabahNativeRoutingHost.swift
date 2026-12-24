@@ -494,12 +494,22 @@ private func guideText(_ english: String, _ hebrew: String, language: String) ->
     language == "he" || language == "iw" ? hebrew : english
 }
 
-/// Attach to the actual existing screen. The marker occupies its background,
-/// and derives visibility from the real foreground UIKit session after layout.
+extension View {
+    /// An invisible marker of a screen whose list is a UIKit view. Behind such a list, any UIKit view hides
+    /// it from the navigation bar: the bar then never follows the scrolling, and rows run under the title
+    /// and the search field (LibraryListBarTests). In front, the bar finds the list as in the original.
+    func markerInFrontOfList(@ViewBuilder _ marker: () -> some View) -> some View {
+        overlay { marker().allowsHitTesting(false).accessibilityHidden(true) }
+    }
+}
+
+/// Attach to the actual existing screen. The marker occupies its background
+/// (or, over the UIKit lists of the library and the notes, its front), and derives visibility from the real foreground UIKit session after layout.
 struct MaktabahNativeRoutingSurface: ViewModifier {
     let kind: MaktabahNativeSceneProjection.Surface
     var inspectorReader: ReaderViewModel? = nil
     @Environment(\.otzariaGuidedTour) private var guidedTour
+    private var listIsUIKit: Bool { kind == .library || kind == .annotations }
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
@@ -510,7 +520,9 @@ struct MaktabahNativeRoutingSurface: ViewModifier {
                 OtzariaGuidedTourPanel(run: guidedTour)
             }
         }.background {
-            MaktabahNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader)
+            if !listIsUIKit { MaktabahNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
+        }.markerInFrontOfList {
+            if listIsUIKit { MaktabahNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
         }
     }
 }

@@ -640,7 +640,9 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         let resultID = String(result.identifier.dropFirst("search-result-preview-toggle-".count))
         tap(result)
         tap(try requireControl("search-result-open-" + resultID, timeout: 90))
+        PhoneReaderMenu.open(in: app)
         try requireControl("reader.clear_search_highlight_button")
+        PhoneReaderMenu.close(in: app)
         try demand(app.staticTexts["reader-current-locator"].label == fixture.sectionLocator,
                    "Search opens the ordinary original reading section")
         try chooseMode("integrated")

@@ -190,3 +190,49 @@ extension UnicodeScalar {
     }
 }
 
+/// Which colour a found word is marked with: one for each searched word, the same wherever that word is found.
+/// The original Maktabah gives every find the next colour, so one word came out in five.
+enum SearchMarkColorOrder {
+    /// For each found word, the place of its word in `searched`, which is in the order it was typed.
+    /// A find may be another form ("תפיליו" for "תפילין"), so the most similar searched word wins.
+    static func indexes(of found: [String], searched: [String]) -> [Int] {
+        let words = searched.map(letters)
+        var known: [String: Int] = [:]
+        return found.map { text in
+            let key = letters(text)
+            if let index = known[key] { return index }
+            var best = (index: 0, score: 0.0)
+            if words.count > 1 {
+                for (index, word) in words.enumerated() {
+                    let score = similarity(key, word)
+                    if score > best.score { best = (index, score) }
+                }
+            }
+            known[key] = best.index
+            return best.index
+        }
+    }
+
+    /// Without vowel points, and with a final letter as its plain form, as the search engines write words.
+    private static func letters(_ text: String) -> String {
+        String(String.UnicodeScalarView(text.decomposedStringWithCompatibilityMapping.lowercased().unicodeScalars
+            .filter { $0.properties.generalCategory != .nonspacingMark }
+            .map(\.hebrewBaseLetter)))
+    }
+
+    /// 1 for the same word, 0 for nothing in common: the letters both have in the same order.
+    private static func similarity(_ first: String, _ second: String) -> Double {
+        let a = Array(first), b = Array(second)
+        guard !a.isEmpty, !b.isEmpty else { return 0 }
+        var row = [Int](repeating: 0, count: b.count + 1)
+        for x in a {
+            var diagonal = 0
+            for (index, y) in b.enumerated() {
+                let above = row[index + 1]
+                row[index + 1] = x == y ? diagonal + 1 : max(above, row[index])
+                diagonal = above
+            }
+        }
+        return Double(2 * row[b.count]) / Double(a.count + b.count)
+    }
+}

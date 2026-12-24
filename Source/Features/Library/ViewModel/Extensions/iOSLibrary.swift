@@ -23,6 +23,7 @@ extension LibraryViewModel {
         navigationManager.openBook(book)
         if let reader = openTab?.viewModel, reader.currentLocator != place {
             reader.loadBackendContent(place)
+            if !navigationManager.isReaderOnScreen { reader.hidePlaceLeftBehind() }
         }
     }
 

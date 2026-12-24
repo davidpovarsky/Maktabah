@@ -65,4 +65,44 @@ final class ReaderBottomBarTests: XCTestCase {
             }
         }
     }
+
+    /// A book opened from a search result had a fifth button in the top bar, and the system dropped the name.
+    func testTheBooksNameStaysBesideTheSearchMarks() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's bar has room for the button")
+        for name in ["שמות", "פניני הלכה, תפילה"] {
+            let manager = iOSNavigationManager()
+            manager.temporaryLibrarySession = true
+            defer { BackendCoordinator.shared.removeSwitchParticipant(manager) }
+            let book = BooksData(id: 9_201, book: name, archive: 0, muallif: 1)
+            book.backendLocator = TextLocator(backend: .sefaria, workKey: "Test", position: .canonicalRef("Test 1"))
+            let model = ReaderViewModel(book: book)
+            model.searchText = "תפילין"
+            model.highlightTerms = ["תפילין"]
+            XCTAssertTrue(model.hasActiveSearchHighlight)
+            let root = NavigationStack {
+                Color.clear.navigationDestination(isPresented: .constant(true)) {
+                    iOSReaderWorkspaceView(book: book, viewModel: model)
+                }
+            }
+            .environment(manager)
+            .environment(\.layoutDirection, .rightToLeft)
+            let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: root)
+            window.makeKeyAndVisible()
+            defer { window.isHidden = true }
+            func bar(_ controller: UIViewController?) -> UINavigationController? {
+                (controller as? UINavigationController) ?? controller?.children.lazy.compactMap(bar).first
+            }
+            var item: UINavigationItem?
+            for _ in 0..<50 where item?.titleView?.window == nil {
+                try await Task.sleep(for: .milliseconds(100))
+                item = bar(window.rootViewController)?.topViewController?.navigationItem
+            }
+            let title = try XCTUnwrap(item?.titleView, "no name for \(name)")
+            XCTAssertNotNil(title.window, "the name is not in the bar: \(name)")
+            XCTAssertGreaterThan(title.bounds.width, 30, "no room for the name: \(name)")
+            XCTAssertEqual(item?.trailingItemGroups.flatMap(\.barButtonItems).count, 4, "study panel, search, open books, more")
+        }
+    }
 }

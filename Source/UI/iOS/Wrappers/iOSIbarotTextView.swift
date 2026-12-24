@@ -1199,7 +1199,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 mode: nil,
                 baseColor: .highlightText,
                 nearDistance: 10,
-                highlightTerms: highlightTerms
+                highlightTerms: highlightTerms,
+                colorsFollow: viewModel.searchText
             )
         }
 

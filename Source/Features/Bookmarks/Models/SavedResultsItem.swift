@@ -38,6 +38,8 @@ struct SavedSearchPassage: Codable, Sendable {
     let terms: [String]?
     let version: String?
     let language: String?
+    /// nil in results saved before it was kept.
+    let isTranslation: Bool?
 
     private static let tokenPrefix = "loc1:"
 
@@ -59,9 +61,15 @@ struct SavedSearchPassage: Codable, Sendable {
         guard let locator = item.backendLocator else { return nil }
         let text = item.attributedText
         var marks: [[Int]] = []
-        text.enumerateAttribute(.foregroundColor, in: NSRange(location: 0, length: text.length)) { value, range, _ in
-            // Every engine colours its matches and nothing else.
-            if value != nil { marks.append([range.location, range.length]) }
+        text.enumerateAttributes(in: NSRange(location: 0, length: text.length)) { attributes, range, _ in
+            // The card's own rule: on iOS found words have a background, not a text colour, and looking only
+            // for a text colour lost them in saved results.
+            #if canImport(UIKit)
+            let isFound = SearchMatchStyle.isMark(attributes)
+            #else
+            let isFound = attributes[.foregroundColor] != nil
+            #endif
+            if isFound { marks.append([range.location, range.length]) }
         }
         self.order = order
         self.locator = locator
@@ -72,6 +80,7 @@ struct SavedSearchPassage: Codable, Sendable {
         terms = item.highlightTerms
         version = item.versionTitle
         language = item.resultLanguage
+        isTranslation = item.isTranslation
     }
 
     /// A stable row key per work. Always negative and far from the registry's
@@ -112,7 +121,8 @@ struct SavedSearchPassage: Codable, Sendable {
         return SearchResultItem(
             archive: archive, tableName: table, bookId: bookId, bookTitle: title, page: page, part: 0,
             attributedText: text, backendLocator: locator, locationDisplayText: reference,
-            highlightTerms: terms, versionTitle: version, resultLanguage: language
+            highlightTerms: terms, versionTitle: version, resultLanguage: language,
+            isTranslation: isTranslation
         )
     }
 }

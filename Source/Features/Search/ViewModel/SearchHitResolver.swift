@@ -186,7 +186,7 @@ final class SearchHitResolver {
         let cleaned = content.nash.cleaningLineBreaks()
         let stripped = isImported ? cleaned.stripSpanTags() : cleaned
         let normalized = stripped.convertToArabicDigits(isMultilingual: isMultilingual).normalizeArabic()
-        let keywordsConverted = keywords.map { $0.convertToArabicDigits(isMultilingual: isMultilingual) }
+        let keywordsConverted = keywords.map { $0.convertToArabicDigits(asIn: stripped, isMultilingual: isMultilingual) }
         guard !Task.isCancelled else { return nil }
 
         let snippet: SnippetResult

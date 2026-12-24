@@ -39,7 +39,8 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
                     locator: TextLocator(backend: .sefariaEmbedded, workKey: hit.locator.workKey,
                                          position: hit.locator.position),
                     displayRef: hit.displayRef, heRef: hit.heRef, snippet: hit.snippet,
-                    score: hit.score, versionTitle: hit.versionTitle, language: hit.language
+                    score: hit.score, versionTitle: hit.versionTitle, language: hit.language,
+                    isTranslation: hit.isTranslation
                 )
             },
             total: page.total,

@@ -46,6 +46,8 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
     let highlightTerms: [String]?
     let versionTitle: String?
     let resultLanguage: String?
+    /// Whether the text is a translation, as its source says; nil when it does not say.
+    let isTranslation: Bool?
     let backendHitID: String?
     let chapterTitle: String?
     private nonisolated(unsafe) let rawAttributedText: NSAttributedString?
@@ -136,6 +138,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
             highlightTerms: highlightTerms,
             versionTitle: versionTitle,
             resultLanguage: resultLanguage,
+            isTranslation: isTranslation,
             backendHitID: backendHitID
         )
     }
@@ -154,6 +157,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         case highlightTerms
         case versionTitle
         case resultLanguage
+        case isTranslation
         case backendHitID
     }
 
@@ -171,6 +175,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         highlightTerms: [String]? = nil,
         versionTitle: String? = nil,
         resultLanguage: String? = nil,
+        isTranslation: Bool? = nil,
         backendHitID: String? = nil
     ) {
         self.archive = archive
@@ -184,6 +189,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         self.highlightTerms = highlightTerms
         self.versionTitle = versionTitle
         self.resultLanguage = resultLanguage
+        self.isTranslation = isTranslation
         self.backendHitID = backendHitID
         self.chapterTitle = chapterTitle
         rawAttributedText = attributedText
@@ -208,6 +214,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         try container.encodeIfPresent(highlightTerms, forKey: .highlightTerms)
         try container.encodeIfPresent(versionTitle, forKey: .versionTitle)
         try container.encodeIfPresent(resultLanguage, forKey: .resultLanguage)
+        try container.encodeIfPresent(isTranslation, forKey: .isTranslation)
         try container.encodeIfPresent(backendHitID, forKey: .backendHitID)
 
         try container.encodeIfPresent(chapterTitle, forKey: .chapterTitle)
@@ -230,6 +237,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         highlightTerms = try container.decodeIfPresent([String].self, forKey: .highlightTerms)
         versionTitle = try container.decodeIfPresent(String.self, forKey: .versionTitle)
         resultLanguage = try container.decodeIfPresent(String.self, forKey: .resultLanguage)
+        isTranslation = try container.decodeIfPresent(Bool.self, forKey: .isTranslation)
         backendHitID = try container.decodeIfPresent(String.self, forKey: .backendHitID)
         chapterTitle = try container.decodeIfPresent(String.self, forKey: .chapterTitle)
         id = Self.makeID(
@@ -268,11 +276,10 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
             }
             return "\(bookTitle)\n\(attributedText.string)\n\n"
         }
-        let pageArab = String(page).convertToArabicDigits()
-        let partArab = String(part).convertToArabicDigits()
+        let location = "ج: \(part) • ص: \(page)".convertToArabicDigits()
         let title = chapterTitle.map { "\(bookTitle) — \($0)" } ?? bookTitle
         if page != -1, part != -1 {
-            return "\(title) — ج: \(partArab) • ص: \(pageArab)\n\(attributedText.string)\n\n"
+            return "\(title) — \(location)\n\(attributedText.string)\n\n"
         }
         return "\(title)\n\(attributedText.string)\n\n"
     }

@@ -875,6 +875,8 @@ struct LibrarySearchHit: Codable, Hashable, Identifiable, Sendable {
     let score: Double?
     var versionTitle: String? = nil
     var language: String? = nil
+    /// Whether this edition translates the work, when the source says so; nil when it does not say.
+    var isTranslation: Bool? = nil
     var id: String {
         "\(locator.persistenceKey)|\(versionTitle ?? "")|\(language ?? "")"
     }

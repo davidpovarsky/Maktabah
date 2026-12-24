@@ -239,3 +239,18 @@ class MaktabahUITestBase: XCTestCase {
         UIDevice.current.userInterfaceIdiom == .pad
     }
 }
+
+/// The iPhone keeps "Clear Search Highlights" in the reader's "…" menu, where it exists only while the menu is open.
+@MainActor
+enum PhoneReaderMenu {
+    static func open(in app: XCUIApplication) {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
+        let more = app.descendants(matching: .any).matching(identifier: "reader-more-menu").firstMatch
+        if more.waitForExistence(timeout: 15) { more.tap() }
+    }
+
+    static func close(in app: XCUIApplication) {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
+    }
+}

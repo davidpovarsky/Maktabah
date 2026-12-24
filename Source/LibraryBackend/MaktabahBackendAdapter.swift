@@ -285,7 +285,8 @@ enum MaktabahBackendAdapter {
             locationDisplayText: locationDisplayText,
             highlightTerms: highlightTerms.isEmpty ? nil : highlightTerms,
             versionTitle: hit.versionTitle,
-            resultLanguage: hit.language
+            resultLanguage: hit.language,
+            isTranslation: hit.isTranslation
         )
     }
 

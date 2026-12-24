@@ -499,6 +499,8 @@ struct MaayanotReaderZoomSource: ViewModifier {
 struct MaayanotReaderStage<Screens: View, Reader: View>: View {
     let isOpen: Bool
     let zoom: MaayanotReaderZoom
+    /// The colour of the page, drawn to the window's edges while it moves.
+    var paper: Color = .clear
     /// Pinching in leaves the book, as the Back button does. Nil where it must not.
     var onPinchBack: (() -> Void)?
     /// The book covers the screens completely.
@@ -507,8 +509,8 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
     @ViewBuilder let reader: () -> Reader
     @State private var showsReader = false
     @State private var hasLanded = false
-    /// The page looks still, though the spring's tail still moves it by a few points.
-    @State private var isSettling = false
+    /// How far the window reaches above and below this view.
+    @State private var insets = EdgeInsets()
     /// `isOpen` as last seen, for work that runs after the update that changed it.
     @State private var isWanted = false
     @State private var pinch: MaayanotReaderPinch?
@@ -523,12 +525,16 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
             if showsReader {
                 reader()
                     .environment(\.maayanotReaderHasLanded, hasLanded)
-                    .environment(\.maayanotReaderShowsBarButtons, hasLanded || isSettling)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // The reader ignores the safe area, but until it stood exactly in place it ended above the
+                    // home indicator, and the library showed below it. This padding does not depend on the motion.
+                    .background { paper.padding(.top, -insets.top).padding(.bottom, -insets.bottom) }
                     .modifier(MaayanotReaderPinchEffect(pinch: pinch, reduceMotion: reduceMotion))
                     .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft))
                     .zIndex(1)
             }
         }
+        .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { insets = $0 }
         .background {
             MaayanotReaderPinchGesture(isEnabled: onPinchBack != nil && isOpen && (hasLanded || pinch != nil),
                                        changed: follow, ended: release)
@@ -539,9 +545,8 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
             guard wasOpen != open else { showsReader = open; hasLanded = open; return }
             // The screen below stays in the window, so its search field would keep the keyboard over the book.
             if open { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
-            guard !open, hasLanded || isSettling else { return move(open) }
+            guard !open, hasLanded else { return move(open) }
             hasLanded = false
-            isSettling = false
             // One update later: a view being removed no longer hears of changes,
             // and the bottom bar would keep its buttons over the screen below.
             Task { if !isWanted { move(false) } }
@@ -551,19 +556,13 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
 
     private func move(_ open: Bool) {
         hasLanded = false
-        isSettling = false
         zoom.pinch = open ? nil : pinch
-        var transaction = Transaction(animation: .smooth(duration: 0.45))
-        // The buttons come with the page. Waiting for the spring's invisible end left the bar empty over a still page.
-        transaction.addAnimationCompletion(criteria: .logicallyComplete) {
-            if open, isWanted { isSettling = true }
-        }
-        // Until the very end: the spring's tail still shows a strip of the screen
-        // below, where another tab's screen would be seen.
+        // Not a spring: its tail left a strip of the screen below beside the page for up to 0.6 s.
+        // This motion reaches the edges and stops.
+        var transaction = Transaction(animation: .easeOut(duration: 0.4))
         transaction.addAnimationCompletion(criteria: .removed) {
             guard isWanted == open else { return }
             hasLanded = open
-            isSettling = false
             pinch = nil
             zoom.pinch = nil
         }
@@ -583,7 +582,7 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
     private func release(_ closes: Bool) {
         guard isOpen, pinch != nil else { return }
         if closes, let onPinchBack { return onPinchBack() }
-        withAnimation(.smooth(duration: 0.3)) { pinch = nil } completion: {
+        withAnimation(.easeOut(duration: 0.25)) { pinch = nil } completion: {
             if isWanted, pinch == nil { hasLanded = true }
         }
     }
@@ -592,11 +591,9 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
 extension EnvironmentValues {
     /// False while the book is on its way or between the fingers. The routing
     /// surfaces inside it measure themselves again when it lands (no layout pass
-    /// would tell them).
+    /// would tell them). UIKit draws the reader's bottom bar outside the moving
+    /// page, so its buttons too come only now, and go before the page leaves.
     @Entry var maayanotReaderHasLanded = true
-    /// UIKit draws the reader's bottom bar outside the moving page, so its buttons
-    /// come only when the page looks still, and go before it leaves.
-    @Entry var maayanotReaderShowsBarButtons = true
 }
 
 /// Two fingers holding the page: how small it is, and where they took it.

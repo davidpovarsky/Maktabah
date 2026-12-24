@@ -3472,7 +3472,7 @@ extension NativeRoutingAcceptanceTests {
         let windows = try await system.entities["NativeDestinationEntity"].entities(matching: "History")
         XCTAssertEqual(windows.count, 1)
         let window = try XCTUnwrap(windows.first)
-        let filter = app.searchFields["Search History & Favorites"]
+        let filter = app.searchFields["Search History"]
         XCTAssertTrue(filter.waitForExistence(timeout: 15), "Require the original History search control")
         XCTAssertTrue(filter.isHittable); filter.tap(); filter.typeText(title)
         let queryChanged = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
