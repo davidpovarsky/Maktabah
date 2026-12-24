@@ -105,6 +105,52 @@ final class SearchCardGrowthTests: XCTestCase {
         XCTAssertEqual(Double(bottom), Double(top), accuracy: 4)
     }
 
+    /// Places of one book ran into each other: the next place's first row hid the
+    /// line between them. There is one line between two places, inset by the text
+    /// margin, and none inside a place.
+    @MainActor
+    func testALineSeparatesTwoPlacesOfOneBook() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let items = [1, 2].map {
+            SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: $0, part: 1,
+                             attributedText: NSAttributedString(string: "מצוות תפילין"))
+        }
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: items, onSelect: { _ in }))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        var rows: UICollectionView?
+        for _ in 0..<50 where rows?.numberOfSections != 1 {
+            try await Task.sleep(for: .milliseconds(100))
+            rows = window.rootViewController.flatMap { Self.collectionView(in: $0.view) }
+        }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(rows)
+        // The title, then the rows of each place.
+        let parts = SearchResultPlacePart.allCases.count
+        XCTAssertEqual(list.numberOfItems(inSection: 0), 1 + 2 * parts)
+        func top(_ item: Int) throws -> CGPoint {
+            let frame = try XCTUnwrap(list.layoutAttributesForItem(at: IndexPath(item: item, section: 0))).frame
+            return list.convert(CGPoint(x: frame.midX, y: frame.minY), to: window)
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        format.preferredRange = .standard
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        // The middle of the row holds no words, so any other colour there is a line.
+        func hasLine(at point: CGPoint) throws -> Bool {
+            let colours = try (-6...6).map { try XCTUnwrap(Self.pixel(image, x: Int(point.x * 3), y: Int(point.y * 3) + $0)) }
+            return Set(colours).count > 1
+        }
+        XCTAssertTrue(try hasLine(at: top(1 + parts)), "No line between the two places")
+        XCTAssertFalse(try hasLine(at: top(1)), "A line under the book's name")
+        let found = try XCTUnwrap(SearchResultPlacePart.allCases.firstIndex(of: .found))
+        XCTAssertFalse(try hasLine(at: top(1 + found)), "A line inside a place")
+    }
+
     private static func pixel(_ image: UIImage, x: Int, y: Int) -> [UInt8]? {
         guard let source = image.cgImage?.cropping(to: CGRect(x: x, y: y, width: 1, height: 1)) else { return nil }
         var bytes = [UInt8](repeating: 0, count: 4)

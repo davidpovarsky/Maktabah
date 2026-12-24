@@ -311,7 +311,8 @@ struct SearchResultsListView: View {
                 })
                 // One line between places, under the last row of each; none
                 // between the rows of one place.
-                .listRowSeparator(part == .below ? .automatic : .hidden)
+                // The line needs both rows to allow it, so the head keeps its top edge.
+                .listRowSeparator(.hidden, edges: part == .head ? .bottom : part == .below ? .top : .all)
                 .modifier(SearchCardSeparator())
                 // The top of the place, where the list scrolls to it.
                 .id(part == .head ? group.id : "\(group.id)#\(part)")
