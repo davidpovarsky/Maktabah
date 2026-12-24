@@ -53,7 +53,7 @@ enum SefariaNavigationParser {
             primaryTitle = prefersHebrew ? "דפים" : "Folios"
         } else {
             // "סימן א׳" stands under "סימנים", not under "פרקים".
-            let section = hebrewSectionNames(in: schema, for: baseRef ?? indexTitle, baseRef: baseRef ?? indexTitle)?.first
+            let section = sectionNames(in: schema, for: baseRef ?? indexTitle, baseRef: baseRef ?? indexTitle, prefersHebrew: true)?.first
             let isSimanim = section == "סימן"
             primaryTitle = prefersHebrew ? (isSimanim ? "סימנים" : "פרקים") : (isSimanim ? "Simanim" : "Chapters")
         }
@@ -181,7 +181,7 @@ enum SefariaNavigationParser {
         } else { offsets = [:] }
         return try mobileContentNodes(counts, indexTitle: indexTitle, baseRef: baseRef,
             navigationDepth: declaredDepth - zoom + 1, addressTypes: types,
-            sectionNames: hebrewSectionNames(of: object),
+            sectionNames: sectionNames(of: object, prefersHebrew: prefersHebrew),
             offsets: offsets, referenceDepth: 0, nestingDepth: depth,
             prefersHebrew: prefersHebrew, remaining: &remaining)
     }
@@ -222,11 +222,12 @@ enum SefariaNavigationParser {
             } else { address = String(position + 1) }
             let ref = append(address: address, to: baseRef, depth: referenceDepth)
             let title: String
-            if !prefersHebrew { title = address }
+            if !prefersHebrew, type == "Talmud" || type == "Folio" { title = address }
             else if type == "Talmud" { title = TalmudHebrewAddressFormatter.format(address: address) }
             else if type == "Folio" {
                 title = "\(hebrewNumeral(from: position / 4 + 1)),\(["א", "ב", "ג", "ד"][position % 4])"
-            } else { title = hebrewSectionTitle(position + 1, depth: referenceDepth, names: sectionNames) }
+            } else { title = sectionTitle(position + 1, depth: referenceDepth, names: sectionNames,
+                                          prefersHebrew: prefersHebrew) }
             if navigationDepth > 2 {
                 let childOffsets = try mobileChildOffsets(offsets, index: index)
                 let children = try mobileContentNodes(count, indexTitle: indexTitle, baseRef: ref,
@@ -368,7 +369,7 @@ enum SefariaNavigationParser {
     ) -> [LibraryTOCNode] {
         let addressTypes = firstAddressTypes(in: schema)
         let sectionNames: (String) -> [String?] = { ref in
-            hebrewSectionNames(in: schema, for: ref, baseRef: baseRef) ?? []
+            Self.sectionNames(in: schema, for: ref, baseRef: baseRef, prefersHebrew: prefersHebrew) ?? []
         }
         if let shapes, !shapes.isEmpty {
             let primary: [LibraryTOCNode]
@@ -447,12 +448,12 @@ enum SefariaNavigationParser {
         guard let count = firstCount(object), count > 0 else { return [] }
         let addressTypes = strings(object["addressTypes"])
         let start = firstOffset(object)
-        let names = hebrewSectionNames(of: object)
+        let names = sectionNames(of: object, prefersHebrew: prefersHebrew)
         return (0..<count).map { offset in
             let addressVal = address(offset: offset + start, type: addressTypes?.first)
             let ref = append(address: addressVal, to: baseRef, depth: 0)
-            let display = prefersHebrew && addressTypes?.first != "Talmud"
-                ? hebrewSectionTitle(offset + start + 1, depth: 0, names: names)
+            let display = addressTypes?.first != "Talmud"
+                ? sectionTitle(offset + start + 1, depth: 0, names: names, prefersHebrew: prefersHebrew)
                 : chapterDisplayTitle(offset: offset + start, type: addressTypes?.first, prefersHebrew: prefersHebrew)
             return LibraryTOCNode(
                 locator: locator(indexTitle: indexTitle, ref: ref),
@@ -474,10 +475,10 @@ enum SefariaNavigationParser {
     ) -> [LibraryTOCNode] {
         // The names belong to the work or named part the numbers are counted in, not to "Work 15".
         let workRef = workRef ?? baseRef
-        let names = prefersHebrew ? sectionNames(workRef) : []
+        let names = sectionNames(workRef)
         func title(_ offset: Int) -> String {
-            prefersHebrew && addressTypes[safe: depth] != "Talmud"
-                ? hebrewSectionTitle(offset + 1, depth: depth, names: names)
+            addressTypes[safe: depth] != "Talmud"
+                ? sectionTitle(offset + 1, depth: depth, names: names, prefersHebrew: prefersHebrew)
                 : chapterDisplayTitle(offset: offset, type: addressTypes[safe: depth], prefersHebrew: prefersHebrew)
         }
         switch value {
@@ -715,16 +716,20 @@ enum SefariaNavigationParser {
     ]
 
     /// "פרק ט״ו" and, inside it, "סעיף ו׳". A level the source does not name has the letters alone; at the top it is
-    /// a chapter, as it always was here.
-    private static func hebrewSectionTitle(_ number: Int, depth: Int, names: [String?]) -> String {
+    /// a chapter, as it always was here. In English "Chapter 15", or the number alone.
+    private static func sectionTitle(_ number: Int, depth: Int, names: [String?], prefersHebrew: Bool) -> String {
+        guard prefersHebrew else {
+            return names[safe: depth].flatMap { $0 }.map { "\($0) \(number)" } ?? String(number)
+        }
         let numeral = hebrewNumeral(from: number)
         guard let name = names[safe: depth].flatMap({ $0 }) ?? (depth == 0 ? "פרק" : nil) else { return numeral }
         return "\(name) \(numeral)"
     }
 
-    private static func hebrewSectionNames(of object: [String: SefariaJSONValue]) -> [String?] {
-        let hebrew = strings(object["heSectionNames"]) ?? []
+    private static func sectionNames(of object: [String: SefariaJSONValue], prefersHebrew: Bool) -> [String?] {
         let english = strings(object["sectionNames"]) ?? []
+        guard prefersHebrew else { return english.map { $0.isEmpty ? nil : $0 } }
+        let hebrew = strings(object["heSectionNames"]) ?? []
         return (0..<max(hebrew.count, english.count)).map { index in
             if let name = hebrew[safe: index], !name.isEmpty { return name }
             guard let name = english[safe: index]?.lowercased() else { return nil }
@@ -737,17 +742,18 @@ enum SefariaNavigationParser {
     }
 
     /// The names of the part of a work that `ref` counts in: "Work" is its unnamed part, "Work, Introduction" a named one.
-    private static func hebrewSectionNames(
-        in schema: SefariaJSONValue, for ref: String, baseRef: String
+    private static func sectionNames(
+        in schema: SefariaJSONValue, for ref: String, baseRef: String, prefersHebrew: Bool
     ) -> [String?]? {
         guard case .object(let object) = schema else { return nil }
         guard case .array(let children)? = object["nodes"] else {
-            return ref == baseRef ? hebrewSectionNames(of: object) : nil
+            return ref == baseRef ? sectionNames(of: object, prefersHebrew: prefersHebrew) : nil
         }
         for case .object(let child) in children {
             let key = string(child["key"]) ?? schemaTitle(child, language: "en") ?? ""
-            if let names = hebrewSectionNames(in: .object(child), for: ref,
-                                              baseRef: nodeReference(child, baseRef: baseRef, key: key)) { return names }
+            if let names = sectionNames(in: .object(child), for: ref,
+                                        baseRef: nodeReference(child, baseRef: baseRef, key: key),
+                                        prefersHebrew: prefersHebrew) { return names }
         }
         return nil
     }

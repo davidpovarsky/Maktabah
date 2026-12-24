@@ -587,10 +587,10 @@ extension _ReaderTextContentView: @MainActor Equatable {
 #if os(iOS)
 /// What the page shows while its text is not there yet (FORK_DECISIONS: reader loading state).
 enum ReaderLoadingPhase: Equatable {
-    case text, waiting, failed(String)
+    case text, waiting, failed(String), missingBook
 
-    static func of(contentIsEmpty: Bool, state: ViewModelState) -> ReaderLoadingPhase {
-        if case .error(let message) = state { return .failed(message) }
+    static func of(contentIsEmpty: Bool, state: ViewModelState, bookIsMissing: Bool = false) -> ReaderLoadingPhase {
+        if case .error(let message) = state { return bookIsMissing ? .missingBook : .failed(message) }
         return contentIsEmpty ? .waiting : .text
     }
 }
@@ -607,7 +607,8 @@ struct ReaderLoadingOverlay: View {
     static let spinnerDelay: Duration = .milliseconds(300)
 
     var body: some View {
-        let phase = ReaderLoadingPhase.of(contentIsEmpty: viewModel.contentText.isEmpty, state: viewModel.state)
+        let phase = ReaderLoadingPhase.of(contentIsEmpty: viewModel.contentText.isEmpty, state: viewModel.state,
+                                          bookIsMissing: viewModel.savedBookIsMissing)
         let text = StudyWorkspaceText(locale: locale)
         // A real base view, so the task below runs in every phase (a Group of
         // EmptyView alone has no view to attach it to); it passes touches on.
@@ -634,10 +635,23 @@ struct ReaderLoadingOverlay: View {
                 .padding(24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(paper)
+            case .missingBook:
+                VStack(spacing: 12) {
+                    Text(text("This book isn't in this library", "הספר הזה לא נמצא בספרייה הזו")).font(.headline)
+                    Text(text("Your tab and your place are saved. If the book comes back to this library, it will open where you stopped.",
+                              "הלשונית והמקום שבו עצרתם נשמרו. אם הספר יחזור לספרייה הזו, הוא ייפתח באותו מקום."))
+                        .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(paper)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("reader-missing-book")
             }
         }
         .task(id: phase) {
             spinnerDue = false
+            if case .failed = phase { await viewModel.checkWhetherSavedBookIsMissing() }
             guard phase == .waiting else { return }
             try? await Task.sleep(for: Self.spinnerDelay)
             if !Task.isCancelled { spinnerDue = true }

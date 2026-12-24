@@ -155,6 +155,7 @@ struct iPhoneLayout: View {
             iOSLibraryView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .library))
                 .navigationTitle(iOSTab.viewer.title)
+                .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .viewer),
                     manager: bManager
@@ -208,6 +209,7 @@ struct iPhoneLayout: View {
             AnnotationListView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
+                .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .annotations),
                     manager: bManager
@@ -221,6 +223,7 @@ struct iPhoneLayout: View {
             iOSHistoryView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
+                .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .history),
                     manager: bManager
@@ -241,6 +244,15 @@ struct iPhoneLayout: View {
             placement: .navigationBarDrawer(displayMode: .always),
             prompt: String(localized: "Search History & Favorites")
         )
+    }
+}
+
+extension View {
+    /// The bar with the title and the search field has the page's own colour, as in the contents: no band beside
+    /// the page, and no rows behind it. The system's edge effects give one or the other.
+    func pageColouredBar() -> some View {
+        toolbarBackground(Color.appBackground, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 

@@ -10,12 +10,18 @@ final class ReaderPlaceTests: XCTestCase {
         "(\($0.offset + 1)) " + Array(repeating: "מלאכה", count: $0.element).joined(separator: " ")
     }
 
-    private func reader() throws -> (UIWindow, iOSCustomIbarotTextView, (Bool) -> Void) {
+    /// A finger cannot be faked, so a test says when it scrolls.
+    private final class DraggedTextView: iOSCustomIbarotTextView {
+        var isScrolledByFinger = false
+        override var isDragging: Bool { isScrolledByFinger || super.isDragging }
+    }
+
+    private func reader(_ string: String? = nil) throws -> (UIWindow, DraggedTextView, (Bool) -> Void) {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.rootViewController = UIViewController()
         window.isHidden = false
-        let box = UIView(), text = iOSCustomIbarotTextView()
+        let box = UIView(), text = DraggedTextView()
         text.contentInsetAdjustmentBehavior = .never
         text.translatesAutoresizingMaskIntoConstraints = false
         window.rootViewController?.view.addSubview(box)
@@ -36,7 +42,7 @@ final class ReaderPlaceTests: XCTestCase {
         style.baseWritingDirection = .rightToLeft
         style.alignment = .right
         style.lineSpacing = 6
-        text.attributedText = NSAttributedString(string: verses.joined(separator: "\n\n\n"),
+        text.attributedText = NSAttributedString(string: string ?? verses.joined(separator: "\n\n\n"),
                                                  attributes: [.font: UIFont.systemFont(ofSize: 24), .paragraphStyle: style])
         text.layoutIfNeeded()
         return (window, text, turn)
@@ -96,6 +102,68 @@ final class ReaderPlaceTests: XCTestCase {
             XCTAssertEqual(try top(), before, accuracy: 160, "verse \(verse) in landscape")
             turn(false)
             XCTAssertEqual(try top(), before, accuracy: 160, "verse \(verse) back in portrait")
+        }
+    }
+
+    /// One turn of the device reaches the text in steps: the height and the bars can change before the width, and
+    /// the width changes again for the camera's side. The found word is outside the screen in some of them (app 15).
+    func testAFoundWordSurvivesTheStepsOfATurn() throws {
+        for verse in [13, 16] {
+            let (window, text, turn) = try reader()
+            defer { window.isHidden = true }
+            text.scrollReaderRangeToVisible(range(of: verse))
+            text.layoutIfNeeded()
+            let box = try XCTUnwrap(text.superview)
+            for size in [CGSize(width: 402, height: 402), CGSize(width: 874, height: 402)] {
+                box.frame.size = size
+                box.layoutIfNeeded()
+                text.layoutIfNeeded()
+            }
+            turn(true)
+            XCTAssertTrue(try isShown(range(of: verse), in: text), "verse \(verse) in landscape")
+            // UIKit cuts the scroll position while the text's height is only estimated.
+            text.contentOffset.y = -text.contentInset.top
+            text.layoutIfNeeded()
+            XCTAssertTrue(try isShown(range(of: verse), in: text), "verse \(verse) after a cut")
+            turn(false)
+            XCTAssertTrue(try isShown(range(of: verse), in: text), "verse \(verse) back in portrait")
+        }
+    }
+
+    private var longParagraph: String {
+        (0..<900).map { "מילה\($0)" }.joined(separator: " ")
+    }
+
+    func testAFoundWordDeepInALongParagraphStays() throws {
+        let (window, text, turn) = try reader(longParagraph)
+        defer { window.isHidden = true }
+        let found = (longParagraph as NSString).range(of: "מילה600")
+        text.scrollReaderRangeToVisible(found)
+        text.layoutIfNeeded()
+        for landscape in [true, false, true, false] {
+            turn(landscape)
+            XCTAssertTrue(try isShown(found, in: text), "landscape \(landscape)")
+        }
+    }
+
+    func testAfterScrollingThePlaceBeingReadIsKeptAndNotTheFoundWord() throws {
+        let (window, text, turn) = try reader(longParagraph)
+        defer { window.isHidden = true }
+        text.scrollReaderRangeToVisible((longParagraph as NSString).range(of: "מילה600"))
+        text.layoutIfNeeded()
+        text.isScrolledByFinger = true
+        text.contentOffset.y -= 1200
+        text.setNeedsLayout()
+        text.layoutIfNeeded()
+        text.isScrolledByFinger = false
+        func top() throws -> Int {
+            let point = CGPoint(x: text.bounds.midX, y: text.contentOffset.y + text.contentInset.top + 4)
+            return text.offset(from: text.beginningOfDocument, to: try XCTUnwrap(text.closestPosition(to: point)))
+        }
+        let before = try top()
+        for landscape in [true, false] {
+            turn(landscape)
+            XCTAssertEqual(try top(), before, accuracy: 160, "landscape \(landscape)")
         }
     }
 }

@@ -49,6 +49,8 @@ struct PreparedBackendTransition: Sendable, Equatable {
         let selectedTextVersion: LibraryTextVersionSelection?
         let selectedTOCStructure: ReaderTOCStructureSelection?
         let retainedBook: (any AnyObject & Sendable)?
+        /// `retainedBook` is a stand-in unless this is `.found`.
+        let bookStanding: SavedBookStanding
 
         init(
             id: UUID,
@@ -71,7 +73,8 @@ struct PreparedBackendTransition: Sendable, Equatable {
             studyLayout: LibraryStudyLayoutPreferences? = nil,
             selectedTextVersion: LibraryTextVersionSelection? = nil,
             selectedTOCStructure: ReaderTOCStructureSelection? = nil,
-            retainedBook: (any AnyObject & Sendable)? = nil
+            retainedBook: (any AnyObject & Sendable)? = nil,
+            bookStanding: SavedBookStanding = .found
         ) {
             self.id = id
             self.bookId = bookId
@@ -94,6 +97,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             self.selectedTextVersion = selectedTextVersion
             self.selectedTOCStructure = selectedTOCStructure
             self.retainedBook = retainedBook
+            self.bookStanding = bookStanding
         }
 
         static func == (lhs: StagedTabSession, rhs: StagedTabSession) -> Bool {
@@ -117,7 +121,8 @@ struct PreparedBackendTransition: Sendable, Equatable {
             lhs.studyLayout == rhs.studyLayout &&
             lhs.selectedTextVersion == rhs.selectedTextVersion &&
             lhs.selectedTOCStructure == rhs.selectedTOCStructure &&
-            lhs.retainedBook === rhs.retainedBook
+            lhs.retainedBook === rhs.retainedBook &&
+            lhs.bookStanding == rhs.bookStanding
         }
     }
 
@@ -143,6 +148,28 @@ struct PreparedBackendTransition: Sendable, Equatable {
         self.targetActiveTabId = targetActiveTabId
         self.targetModeRaw = targetModeRaw
         self.createdAt = createdAt
+    }
+}
+
+/// What a library can say about a book named in a saved session or study group.
+enum SavedBookStanding: Equatable, Sendable {
+    case found
+    /// Nobody can tell yet: the index is loading, partial or unreadable, or the book is there under another number.
+    case unconfirmed
+    case missing
+
+    /// The books a library lists, and whether that list is known to be whole.
+    struct Index: Equatable, Sendable {
+        let workKeys: Set<String>
+        let isComplete: Bool
+    }
+
+    /// For a book that did not resolve. Only a whole index may call it missing: offline the index holds the
+    /// downloaded books alone, and every other open book would be reported as gone.
+    static func ofUnresolved(workKey: String?, index: Index?, isOnDevice: Bool = false) -> SavedBookStanding {
+        guard let index, index.isComplete, !index.workKeys.isEmpty,
+              let workKey, !workKey.isEmpty, !isOnDevice, !index.workKeys.contains(workKey) else { return .unconfirmed }
+        return .missing
     }
 }
 
@@ -729,6 +756,17 @@ final class BackendCoordinator {
         let nodes = try await provider.catalog(forceRefresh: forceRefresh)
         try Task.checkCancellation()
         return nodes
+    }
+
+    /// The catalogue together with its mark of completeness, which `catalog(for:)` drops. A provider without
+    /// a mark of its own answers with its whole list or throws.
+    func catalogSnapshot(for backend: BackendID) async throws -> LibraryCatalogSnapshot {
+        guard let provider = registrations[backend]?.catalog as? any LibraryCatalogSnapshotProviding else {
+            return .init(nodes: try await catalog(for: backend), origin: .sourceCatalog)
+        }
+        let snapshot = try await provider.catalogSnapshot(forceRefresh: false)
+        try Task.checkCancellation()
+        return snapshot
     }
 
     func catalog(forceRefresh: Bool = false) async throws -> [LibraryCatalogNode] {

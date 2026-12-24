@@ -19,21 +19,68 @@ class iOSCustomIbarotTextView: UITextView {
         let sourceCharacterIndex: Int
         /// From the lower edge of the top bar, whose height differs between portrait and landscape.
         let verticalOffset: CGFloat
+        /// The height between the bars when the place was taken.
+        let freeHeight: CGFloat
     }
 
-    private var pendingViewportAnchor: ViewportAnchor?
-    /// The passage the app last brought into view (a found word, a tapped verse, a note), as displayed.
-    var focusedRange: NSRange?
+    /// Where the reader is: the passage the app brought it to (a found word, a tapped verse, a note), or the first
+    /// line when the width changed. Kept until someone scrolls. One turn of the device is several changes of size
+    /// and bars, and measuring the place again in the middle of them lost it for good.
+    private var keptPlace: ViewportAnchor?
+    /// The scroll position with the place on the screen; nil accepts the next one.
+    private var keptOffset: CGFloat?
+    private var needsPlacing = false
+    private var settlesUntil: CFTimeInterval = 0
+    private var placements = 0
+    /// UIKit's own corrections and ours are not a reader who scrolls away.
+    private var keepsPlaceWhileMoving = false
 
     override var bounds: CGRect {
         willSet {
+            let changesWidth = abs(newValue.width - bounds.width) > 0.5
             guard bounds.width > 0,
-                  abs(newValue.width - bounds.width) > 0.5,
+                  changesWidth || (keptPlace != nil && abs(newValue.height - bounds.height) > 0.5),
                   !isDragging,
-                  !isDecelerating,
-                  // A second change before the layout would measure the new width at the old offset.
-                  pendingViewportAnchor == nil else { return }
-            pendingViewportAnchor = captureViewportAnchor(prefersFocus: true)
+                  !isDecelerating else { return }
+            if keptPlace != nil {
+                holdsPageStart = false
+            } else if !holdsPageStart {
+                keptPlace = captureViewportAnchor()
+            }
+            needsPlacing = keptPlace != nil
+            settlesUntil = CACurrentMediaTime() + 1
+            placements = 0
+        }
+    }
+
+    func releasePlace() {
+        keptPlace = nil
+        keptOffset = nil
+        needsPlacing = false
+    }
+
+    /// The same page drawn again, with other marks for example, keeps the place.
+    func replaceReaderText(_ text: NSAttributedString) {
+        let kept = keepsPlaceWhileMoving
+        keepsPlaceWhileMoving = true
+        attributedText = text
+        keepsPlaceWhileMoving = kept
+        keptOffset = nil
+    }
+
+    private func keepPlace() {
+        guard keptPlace != nil else { return }
+        guard !isDragging, !isDecelerating else { releasePlace(); return }
+        // After a turn the bars and the estimated heights arrive in later passes, and UIKit then cuts the scroll
+        // position to a height that is still too small. The limit only guards against heights that never agree.
+        if needsPlacing || (CACurrentMediaTime() < settlesUntil && placements < 12) {
+            placements += 1
+            if putPlaceBack() { needsPlacing = false }
+            keptOffset = contentOffset.y
+        } else if let keptOffset, abs(contentOffset.y - keptOffset) > 1 {
+            releasePlace() // scrolled without a finger: VoiceOver, a keyboard, the status bar
+        } else if keptOffset == nil {
+            keptOffset = contentOffset.y
         }
     }
 
@@ -75,27 +122,24 @@ class iOSCustomIbarotTextView: UITextView {
     }
 
     override func layoutSubviews() {
+        let kept = keepsPlaceWhileMoving
+        keepsPlaceWhileMoving = true
         super.layoutSubviews()
-        restorePendingViewportAnchor()
+        keepPlace()
+        keepsPlaceWhileMoving = kept
         if pendingRestoreOffset != nil {
             applyPendingScrollRestore()
         }
         placePageStart()
     }
 
-    private func captureViewportAnchor(prefersFocus: Bool = false) -> ViewportAnchor? {
+    private var freeHeight: CGFloat {
+        bounds.height - adjustedContentInset.top - adjustedContentInset.bottom
+    }
+
+    private func captureViewportAnchor() -> ViewportAnchor? {
         guard textStorage.length > 0 else { return nil }
         let freeTop = contentOffset.y + adjustedContentInset.top
-        // Landscape shows a third of the lines: with the top line kept, the passage the reader was
-        // brought to, further down, left the screen.
-        if prefersFocus, textLayoutManager != nil, let focusedRange,
-           focusedRange.location < textStorage.length, NSMaxRange(focusedRange) <= textStorage.length,
-           let line = firstLineRect(of: focusedRange),
-           line.minY >= freeTop - 1, line.maxY <= contentOffset.y + bounds.height - adjustedContentInset.bottom {
-            let source = currentRenderResult?.sourceCharacterIndex(forDisplayedIndex: focusedRange.location)
-                ?? focusedRange.location
-            return ViewportAnchor(sourceCharacterIndex: source, verticalOffset: line.minY - freeTop)
-        }
         // Query the active engine before touching layoutManager: that getter
         // irreversibly switches a TextKit 2 UITextView into compatibility mode.
         if textLayoutManager != nil {
@@ -114,7 +158,7 @@ class iOSCustomIbarotTextView: UITextView {
             let sourceIndex = currentRenderResult?
                 .sourceCharacterIndex(forDisplayedIndex: characterIndex) ?? characterIndex
             return ViewportAnchor(sourceCharacterIndex: sourceIndex,
-                                  verticalOffset: caret.minY - freeTop)
+                                  verticalOffset: caret.minY - freeTop, freeHeight: freeHeight)
         }
         layoutManager.ensureLayout(for: textContainer)
 
@@ -141,39 +185,41 @@ class iOSCustomIbarotTextView: UITextView {
         let verticalOffset = glyphRect.minY + textContainerInset.top - freeTop
         let sourceIndex = currentRenderResult?
             .sourceCharacterIndex(forDisplayedIndex: characterIndex) ?? characterIndex
-        return ViewportAnchor(sourceCharacterIndex: sourceIndex, verticalOffset: verticalOffset)
+        return ViewportAnchor(sourceCharacterIndex: sourceIndex, verticalOffset: verticalOffset, freeHeight: freeHeight)
     }
 
-    private func restorePendingViewportAnchor() {
-        guard let anchor = pendingViewportAnchor, textStorage.length > 0 else { return }
-        pendingViewportAnchor = nil
-        guard !holdsPageStart else { return }
+    /// False while there is nothing to measure yet.
+    private func putPlaceBack() -> Bool {
+        guard let anchor = keptPlace, textStorage.length > 0, freeHeight > 0 else { return false }
         if let textLayoutManager {
             let displayedRange = currentRenderResult?.displayedRange(
                 forSourceRange: NSRange(location: anchor.sourceCharacterIndex, length: 1)
             ) ?? NSRange(location: anchor.sourceCharacterIndex, length: 1)
             guard displayedRange.location != NSNotFound,
-                  displayedRange.location < textStorage.length else { return }
+                  displayedRange.location < textStorage.length else { return false }
             let minimumY = -adjustedContentInset.top
-            let freeHeight = bounds.height - adjustedContentInset.top - adjustedContentInset.bottom
-            // In a lower window the kept line stays in its upper third, with what follows it in view.
-            let offset = min(anchor.verticalOffset, max(0, freeHeight / 3))
             // After a change of width everything above has only an estimated height, and so has the whole text,
             // until the page is laid out: the place is measured again, as in scrollReaderRangeToVisible.
             for _ in 0..<3 {
                 textLayoutManager.ensureLayout(for: displayedRange)
-                guard let position = position(from: beginningOfDocument, offset: displayedRange.location) else { return }
+                guard let position = position(from: beginningOfDocument, offset: displayedRange.location) else { return false }
                 let caret = convert(caretRect(for: position), from: textInputView)
-                guard caret.minY.isFinite, caret.height.isFinite, caret.height > 0 else { return }
+                guard caret.minY.isFinite, caret.height.isFinite, caret.height > 0 else { return false }
+                // In a lower window the kept line stays in its upper third, with what follows it in view. Back in the
+                // higher one it returns to where it was.
+                let fits = freeHeight >= anchor.freeHeight * 0.9 && anchor.verticalOffset + caret.height <= freeHeight
+                let offset = fits ? anchor.verticalOffset : min(anchor.verticalOffset, freeHeight / 3)
                 let contentHeight = max(contentSize.height, caret.maxY + textContainerInset.bottom)
                 let maximumY = max(minimumY, contentHeight - bounds.height + adjustedContentInset.bottom)
                 let y = min(max(caret.minY - adjustedContentInset.top - offset, minimumY), maximumY)
                 guard abs(contentOffset.y - y) > 1 else { break }
+                // As in applyPendingScrollRestore: UIKit cuts a position below the height it knows.
+                if contentHeight > contentSize.height { contentSize.height = contentHeight }
                 setContentOffset(CGPoint(x: contentOffset.x, y: y), animated: false)
                 textLayoutManager.textViewportLayoutController.layoutViewport()
             }
             updateViewportAccessibilityMetadata()
-            return
+            return true
         }
         layoutManager.ensureLayout(for: textContainer)
 
@@ -181,18 +227,19 @@ class iOSCustomIbarotTextView: UITextView {
             forSourceRange: NSRange(location: anchor.sourceCharacterIndex, length: 1)
         ) ?? NSRange(location: anchor.sourceCharacterIndex, length: 1)
         guard displayedRange.location != NSNotFound,
-              displayedRange.location < textStorage.length else { return }
+              displayedRange.location < textStorage.length else { return false }
 
         let glyphRange = layoutManager.glyphRange(
             forCharacterRange: NSRange(location: displayedRange.location, length: 1),
             actualCharacterRange: nil
         )
-        guard glyphRange.location < layoutManager.numberOfGlyphs else { return }
+        guard glyphRange.location < layoutManager.numberOfGlyphs else { return false }
         let glyphRect = layoutManager.boundingRect(
             forGlyphRange: NSRange(location: glyphRange.location, length: 1),
             in: textContainer
         )
-        let proposedY = glyphRect.minY + textContainerInset.top - adjustedContentInset.top - anchor.verticalOffset
+        let proposedY = glyphRect.minY + textContainerInset.top - adjustedContentInset.top
+            - min(anchor.verticalOffset, freeHeight / 3)
         let minimumY = -adjustedContentInset.top
         let maximumY = max(
             minimumY,
@@ -203,6 +250,7 @@ class iOSCustomIbarotTextView: UITextView {
             animated: false
         )
         updateViewportAccessibilityMetadata()
+        return true
     }
 
     func updateViewportAccessibilityMetadata() {
@@ -265,6 +313,7 @@ class iOSCustomIbarotTextView: UITextView {
     private func placePageStart() {
         guard holdsPageStart, bounds.height > 0 else { return }
         guard !isTracking, !isDragging, !isDecelerating else { holdsPageStart = false; return }
+        keptOffset = nil
         let top = -max(adjustedContentInset.top, safeAreaInsets.top)
         guard abs(contentOffset.y - top) > 0.5 else { return }
         isPlacingPageStart = true
@@ -276,12 +325,16 @@ class iOSCustomIbarotTextView: UITextView {
 
     override func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
         // Any other deliberate move, such as to a verse, ends the hold.
-        if !isPlacingPageStart { holdsPageStart = false }
+        if !isPlacingPageStart {
+            holdsPageStart = false
+            if !keepsPlaceWhileMoving { releasePlace() }
+        }
         super.setContentOffset(contentOffset, animated: animated)
     }
 
     override func adjustedContentInsetDidChange() {
         super.adjustedContentInsetDidChange()
+        keptOffset = nil
         placePageStart()
     }
 
@@ -335,13 +388,25 @@ class iOSCustomIbarotTextView: UITextView {
               range.length <= textStorage.length - range.location else { return }
         // A place kept from before a change of width is put back in the next layout, over this move:
         // it is settled first, and what the app was asked to show wins.
-        if pendingViewportAnchor != nil {
-            layoutIfNeeded()
-            pendingViewportAnchor = nil
-        }
-        focusedRange = range
+        if needsPlacing { layoutIfNeeded() }
+        let kept = keepsPlaceWhileMoving
+        keepsPlaceWhileMoving = true
+        bringIntoView(range)
+        keepsPlaceWhileMoving = kept
+        // Measured as it will be put back, by the caret. Without a measure it goes to the upper third.
+        let line = textLayoutManager != nil && freeHeight > 0
+            ? firstLineRect(of: NSRange(location: range.location, length: 0)) : nil
+        keptPlace = ViewportAnchor(
+            sourceCharacterIndex: currentRenderResult?.sourceCharacterIndex(forDisplayedIndex: range.location) ?? range.location,
+            verticalOffset: line.map { $0.minY - contentOffset.y - adjustedContentInset.top } ?? .greatestFiniteMagnitude,
+            freeHeight: line == nil ? 0 : freeHeight
+        )
+        keptOffset = nil
+    }
+
+    private func bringIntoView(_ range: NSRange) {
         let insets = adjustedContentInset
-        let freeHeight = bounds.height - insets.top - insets.bottom
+        let freeHeight = self.freeHeight
         guard textLayoutManager != nil, freeHeight > 0, let target = firstLineRect(of: range) else {
             scrollRangeToVisible(range)
             return
@@ -956,7 +1021,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         updateTextAlignmentAndSemantics(for: textView)
         if context.coordinator.restoredContentId != viewModel.currentContentId
             || context.coordinator.restoredBookId != viewModel.currentBook?.id {
-            textView.focusedRange = nil // a place in the page before this one
+            textView.releasePlace() // a place in the page before this one
         }
         setupViewModelClosure(for: textView, context: context)
 
@@ -1114,7 +1179,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         context.coordinator.lastRenderKey = currentKey
         context.coordinator.lastRenderedContent = newlyRendered
 
-        textView.attributedText = newlyRendered.attributedString
+        textView.replaceReaderText(newlyRendered.attributedString)
         textView.invalidateIntrinsicContentSize()
         textView.setNeedsLayout()
         textView.layoutIfNeeded()

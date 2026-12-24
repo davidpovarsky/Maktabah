@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Maktabah
 
@@ -36,8 +37,29 @@ final class ContentsLanguageTests: XCTestCase {
         let result = try structures(peninei, title: "Peninei Halakhah, Prayer", chapters: "[[4,4],[5]]",
                                     alternates: topic, hebrew: false)
         XCTAssertEqual(result.map(\.title), ["Chapters", "Topics"])
-        XCTAssertEqual(result[0].nodes.map(\.title), ["1", "2"])
-        XCTAssertEqual(result[0].nodes[0].children.map(\.title), ["1", "2"])
+        XCTAssertEqual(result[0].nodes.map(\.title), ["Chapter 1", "Chapter 2"])
+        XCTAssertEqual(result[0].nodes[0].children.map(\.title), ["Section 1", "Section 2"])
+    }
+
+    /// The name is the source's own; a level without one has the number alone.
+    func testEnglishContentsNameTheirRealDivisions() throws {
+        func first(_ names: String, _ types: String = #"["Integer","Integer"]"#) throws -> [String] {
+            let result = try structures(#"{"nodeType":"JaggedArrayNode","depth":2,"addressTypes":\#(types)\#(names)}"#,
+                                        title: "Work", chapters: "[[1]]", hebrew: false)
+            return [result[0].nodes[0].title, result[0].nodes[0].children[0].title]
+        }
+        XCTAssertEqual(try first(#","sectionNames":["Siman","Seif"]"#), ["Siman 1", "Seif 1"])
+        XCTAssertEqual(try first(#","sectionNames":["Chapter","Mishnah"]"#), ["Chapter 1", "Mishnah 1"])
+        XCTAssertEqual(try first(""), ["1", "1"])
+        XCTAssertEqual(try first(#","sectionNames":["Daf","Line"]"#, #"["Talmud","Integer"]"#), ["2a", "Line 1"])
+    }
+
+    @MainActor func testOnlyEnglishRowsOfTheEnglishAppReadFromTheLeft() {
+        XCTAssertEqual(iOSTOCView.listDirection(app: .leftToRight, headings: ["Chapter 1", "Chapter 2"]), .leftToRight)
+        XCTAssertEqual(iOSTOCView.listDirection(app: .leftToRight, headings: ["1", "2a"]), .leftToRight)
+        XCTAssertEqual(iOSTOCView.listDirection(app: .leftToRight, headings: ["פרק א׳"]), .rightToLeft)
+        XCTAssertEqual(iOSTOCView.listDirection(app: .rightToLeft, headings: ["פרק א׳"]), .rightToLeft)
+        XCTAssertEqual(iOSTOCView.listDirection(app: .rightToLeft, headings: ["1"]), .rightToLeft)
     }
 
     func testTheSourceNamesItsSections() throws {
@@ -68,7 +90,7 @@ final class ContentsLanguageTests: XCTestCase {
 
     /// The slider spans the whole book, and its ends read "חלק א׳" and "חלק ג׳" of two different chapters.
     @MainActor func testAPlaceOnTheSliderNamesItsChapter() throws {
-        for (hebrew, places) in [(true, ["פרק א׳, סעיף א׳", "פרק ב׳, סעיף ג׳"]), (false, ["1:1", "2:3"])] {
+        for (hebrew, places) in [(true, ["פרק א׳, סעיף א׳", "פרק ב׳, סעיף ג׳"]), (false, ["Chapter 1, Section 1", "Chapter 2, Section 3"])] {
             let model = BookTOCViewModel(connFactory: { BookConnection() })
             model.navigationStructures = try structures(peninei, title: "Peninei Halakhah, Prayer",
                                                         chapters: "[[4,4],[5,1,2]]", alternates: topic, hebrew: hebrew)

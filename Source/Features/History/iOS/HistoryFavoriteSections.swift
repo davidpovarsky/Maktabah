@@ -17,13 +17,30 @@ struct HistorySection: View {
     var viewModel: HistoryViewModel
 
     var body: some View {
-        Section(header: Text(.Library.history)) {
+        Section(header: Text(.Library.history).modifier(PinnedHeadingBackground())) {
             HistoryHorizontalGrid(books: books, viewModel: viewModel)
                 .padding(.top, 12)
         }
         .listRowSeparator(.hidden)
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+    }
+}
+
+/// The heading stays under the iPhone's bar while its cards pass below it, and the system gives it no background:
+/// a card's name showed through it. The page's colour from edge to edge continues the bar (`pageColouredBar`).
+private struct PinnedHeadingBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if MaktabahApp.isIpad {
+            content
+        } else {
+            content
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.appBackground)
+                .listRowInsets(EdgeInsets())
+        }
     }
 }
 
@@ -39,7 +56,7 @@ struct FavoritesSection: View {
     @ScaledMetric(relativeTo: .headline) private var nameLine: CGFloat = 23
 
     var body: some View {
-        Section(header: Text(.Library.favorites)) {
+        Section(header: Text(.Library.favorites).modifier(PinnedHeadingBackground())) {
             ForEach(books, id: \.id) { book in
                 BookCard(
                     book: book,

@@ -933,6 +933,34 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
 
+### The iPhone's list bars have the page's own colour (2026-12-24, replaces "the system's hard edge")
+- **What:** Library, notes and history give the navigation bar the page's colour through `toolbarBackground`, as the
+  contents always did. The pinned headings of history have the same colour behind them on the iPhone.
+- **Why:** The system offers two edges and neither fits. The hard one is a lighter band with a line, also at rest
+  (build 15: 249,225,183 on 237,217,184), and still lets blurred rows through. The soft one leaves rows readable.
+- **Differs from the original:** upstream uses the system's automatic edge.
+- **Not a cover:** it is the bar's own background, on a page that has one plain colour. The iPad's sidebar has a surface
+  of its own, so it keeps its mask.
+- **If undone:** the band and its line return, and card names show through the heading "היסטוריה".
+- **Where:** `pageColouredBar` in `iPhoneLayout.swift`; `PinnedHeadingBackground` in `HistoryFavoriteSections.swift`.
+- **Test:** `LibraryListBarTests.testTheIPhonesBarIsOneSurfaceWithThePage`. Not yet compiled or seen on screen.
+
+### A missing book takes its own tab, not the library (2026-12-24)
+- **What:** A switch of library or study group goes through when a saved book does not resolve. A book that is truly
+  absent leaves a tab with a plain notice. Any other unresolved book opens as it was saved, as at launch. Both kinds are
+  saved again word for word until their text is on screen, so the place is there when the book returns.
+- **"Truly absent"** needs an index known to be whole (`LibraryCatalogSnapshot.isComplete`; for Otzaria, a database
+  that answers). Loading, offline, an empty list, a downloaded copy, or the same book under another number: not absent.
+- **Why:** One removed book refused the whole library, at every try. The reason for the old refusal is not recorded.
+- **Rejected:** dropping the tab (loses the learner's place); treating every unresolved book as missing (offline the index
+  lists only the downloaded books); saving the empty page's own state (it writes the top of the page as the place).
+- **Still refused:** a session that mixes two libraries, an unreadable session, and the assistant's own choice of a
+  group whose selected book is missing, because that command must end on a page with text.
+- **If undone:** one removed book locks its library again.
+- **Where:** `SavedBookStanding` in `BackendCoordinator.swift`; `resolveSavedBook` and `UnopenedSavedTab` in
+  `TargetBackendBookResolver.swift`; `ReaderLoadingOverlay`.
+- **Test:** `MissingBookSwitchTests`. The notice is not yet seen on screen.
+
 ### Navon's window has no close button, and closing it from inside works
 - **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
   either: it closes by pulling it down. The chat in the study panel keeps its button, because it cannot be pulled.
