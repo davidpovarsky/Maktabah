@@ -164,9 +164,18 @@ struct iOSReaderView: View {
 
     private var moreActionsMenu: some View {
         Menu {
-            // On the iPhone a fifth button in the bar left the book's name no room, and the system dropped it.
-            if !ipad, viewModel.hasActiveSearchHighlight {
-                clearSearchHighlightButton
+            // The iPhone's bar has room for the book's name only without these two buttons (owner's decision).
+            if !ipad {
+                Button {
+                    // As the rows below: a sheet asked for while the menu closes may not open.
+                    DispatchQueue.main.async { showingSearch = true }
+                } label: {
+                    Label(String(localized: "Search In Book"), systemImage: "magnifyingglass")
+                }
+                .accessibilityIdentifier("reader-search-in-book")
+                if viewModel.hasActiveSearchHighlight {
+                    clearSearchHighlightButton
+                }
                 Divider()
             }
 
@@ -319,14 +328,17 @@ struct iOSReaderView: View {
                 }
             }
 
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: {
-                    showingSearch = true
-                }) {
-                    Image(systemName: "magnifyingglass")
+            // The iPhone has it in the "…" menu.
+            if ipad {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        showingSearch = true
+                    }) {
+                        Image(systemName: "magnifyingglass")
+                    }
+                    .accessibilityLabel(String(localized: "Search"))
+                    .help(String(localized: "Search"))
                 }
-                .accessibilityLabel(String(localized: "Search"))
-                .help(String(localized: "Search"))
             }
 
             if ipad, viewModel.hasActiveSearchHighlight {

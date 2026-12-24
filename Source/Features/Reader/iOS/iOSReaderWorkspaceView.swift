@@ -193,8 +193,9 @@ struct iOSReaderWorkspaceView: View {
     }
 
     /// The iPhone's bar drops a title whose own width does not fit between its buttons; it does not shorten it.
-    /// Back and the four buttons take 343 pt (measured on iOS 27.2, the same on every width), so the name gets the rest.
-    private var phoneTitleRoom: CGFloat { max(28, detailColumnWidth - 345) }
+    /// With four buttons, Back and they took 343 pt (measured on iOS 27.2, the same on every width). The search button,
+    /// about 50 pt, is in the "…" menu now, so the name gets the rest of 293.
+    private var phoneTitleRoom: CGFloat { max(28, detailColumnWidth - 295) }
 
     private var readerHeaderSubtitle: String {
         let status = viewModel.statusSubtitle.trimmingCharacters(in: .whitespacesAndNewlines)
