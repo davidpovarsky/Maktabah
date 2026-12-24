@@ -9,9 +9,9 @@ import Foundation
 extension ReaderViewModel {
     // MARK: - Shared: Copy References
 
-    /// Helper for copy functionality
-    func getCopyReference(for selectedText: String) -> String {
-        buildReference(for: selectedText)
+    /// Helper for copy functionality. The range names the verse the words came from.
+    func getCopyReference(for selectedText: String, at range: NSRange? = nil) -> String {
+        buildReference(for: selectedText, at: range)
     }
 
     /// Helper for share functionality
@@ -62,8 +62,11 @@ extension ReaderViewModel {
         return pageParts.joined(separator: " - ")
     }
 
-    func getCopyCitation() -> String {
-        if let sectionReference {
+    func getCopyCitation(at range: NSRange? = nil) -> String {
+        let chosen = range.flatMap {
+            backendRenderModel?.sourceName(of: $0, hebrew: LibraryPresentationPolicy.prefersHebrew())
+        }
+        if let sectionReference = chosen ?? sectionReference {
             let book = currentBook?.book ?? ""
             return "— " + (sectionReference.hasPrefix(book) || book.isEmpty ? sectionReference : "\(book), \(sectionReference)")
         }
@@ -101,11 +104,11 @@ extension ReaderViewModel {
         return citation.isEmpty ? "" : "— " + citation
     }
 
-    private func buildReference(for selectedText: String) -> String {
+    private func buildReference(for selectedText: String, at range: NSRange? = nil) -> String {
         let trimmedText = selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedText.isEmpty else { return "" }
 
-        let citation = getCopyCitation()
+        let citation = getCopyCitation(at: range)
         if citation.isEmpty {
             return "\(trimmedText)"
         } else {

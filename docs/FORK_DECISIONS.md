@@ -630,6 +630,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `OtzariaHanlinSetupRecoveryTests` covers the choices and what each does. The reopening itself has no
   automatic test. Written without a build; not yet run.
 
+### Connecting with book access records the connection before asking the host
+- **What:** After the chat reopens, its owner is checked, the connection is recorded, and only then is the host asked.
+- **Why:** The host refuses a chat with book access until its connection is recorded. It was asked one line too early,
+  so every connection with book access failed. Found with a debugger on 2026-12-24.
+- **If undone:** Connecting always ends in "could not connect with access to the open book".
+- **Where:** `OtzariaHanlinConnectionActivation`, used by `configure(_:)` in `OtzariaHanlinChatSession.swift`.
+- **Commit:** this entry's commit.
+- **Test:** `OtzariaHanlinSetupRecoveryTests.testTheHostIsAskedOnlyAfterTheConnectionIsRecorded`.
+
 ## Libraries and data
 
 ### Contents structures come only from the active library (no cross-library lookup)
@@ -807,6 +816,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `ReaderStageTests`, and `ReaderPinchBackAcceptanceTests` with two real fingers (iPad simulator, needs
   `READER_PINCH_QUERY`).
 
+### Four long-press actions on a passage
+- **What:** Selecting words offers "Copy with Source", "Search the Whole Library" and "Ask Navon", on the book page
+  and in the study layouts. In Otzaria, the "(א)" inside the text opens the verse menu that Sefaria's verses have.
+- **Why:** The owner approved these four on 2026-12-24. They existed only in some layouts or only for Sefaria.
+- **Why the number in the text:** Otzaria's text already carries its numbers; a second one beside it would repeat them.
+- **Why the search text is cleaned:** vowels, cantillation, verse numbers and punctuation make an exact search miss
+  its own source. More than 12 words is a passage, so search is not offered.
+- **Why the source follows the selection:** the reader's citation names the place the page opened at, so words
+  copied from verse 2 were credited to verse 1. The chosen lines' own references are used instead.
+- **Why the quotation waits for the chat window:** the chat refuses edits until it is on screen, so a quotation
+  written while it opened was dropped and only an empty chat appeared (`draftAfterMount`).
+- **If undone:** the actions disappear, or a search from vocalized text finds nothing.
+- **Test:** `ReaderPassageTextTests`, `StudyVerseNumberMenuTests`.
+
 ### The iPad book opens with a motion that ends, not a spring (2026-12-24)
 - **What:** The page grows out of its card with a 0.4 s ease-out, and its paper is drawn to the window's edges by the
   stage itself. The bottom bar's buttons come when the page lands.
@@ -909,6 +932,17 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** `phoneTitleRoom` must go back to `- 345`, or the system drops a long name altogether.
 - **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
+
+### Navon's window has no close button, and closing it from inside works
+- **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
+  either: it closes by pulling it down. The chat in the study panel keeps its button, because it cannot be pulled.
+- **Why:** Owner request (2026-12-24): too many buttons. "Close" also did nothing: the window waited for the session
+  to be released, and the session is released only once the window is gone. The same wait held every step that
+  closes the chat first: another conversation, a source in the book, connecting with book access.
+- **Side:** The window opens on the side of its button. That is fixed in HanlinSDK (its own `FORK_DECISIONS.md`).
+- **If undone:** a dead close button, and those steps stay stuck on a chat that no longer works.
+- **Where:** `MaayanotHanlinPresentationOverlay`, `OtzariaHanlinChatView.showsClose`.
+- **Test:** `HanlinConsumerAcceptanceTests` closes by pulling the window down and reopens.
 
 ### What is ready is shown before what is slow (2026-12-24)
 - **What:** A Sefaria book opens on the first section its own index record names; the contents (`/api/shape`, up to

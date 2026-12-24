@@ -17,8 +17,11 @@ struct LibraryStudyAnnotatedText: View {
     var highlightTerms: [String] = []
     let sourceIsCurrent: () -> Bool
     var onTap: ((Int) -> Void)? = nil
+    var numberRange: NSRange? = nil
+    var numberMenu: (() -> UIMenu)? = nil
 
     @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
+    @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager?
     @State private var lifetime = Lifetime()
     @State private var editing: Editing?
     @State private var errorMessage: String?
@@ -28,12 +31,14 @@ struct LibraryStudyAnnotatedText: View {
          commentaryFontName: String? = nil, emphasis: [NSRange] = [],
          alignment: NSTextAlignment? = nil, lineLimit: Int = 0,
          selected: Bool = false, highlightTerms: [String] = [],
-         sourceIsCurrent: @escaping () -> Bool, onTap: ((Int) -> Void)? = nil) {
+         sourceIsCurrent: @escaping () -> Bool, onTap: ((Int) -> Void)? = nil,
+         numberRange: NSRange? = nil, numberMenu: (() -> UIMenu)? = nil) {
         self.context = context; self.reader = reader; self.fontSize = fontSize
         self.commentaryFontName = commentaryFontName; self.emphasis = emphasis
         self.alignment = alignment; self.lineLimit = lineLimit
         self.selected = selected; self.highlightTerms = highlightTerms
         self.sourceIsCurrent = sourceIsCurrent; self.onTap = onTap
+        self.numberRange = numberRange; self.numberMenu = numberMenu
     }
 
     var body: some View {
@@ -79,7 +84,7 @@ struct LibraryStudyAnnotatedText: View {
                     onTap?(context.fragmentRange.location + index)
                 }, selectionActions: { locator, range, source, textView in
                     selectionActions(owner: owner, locator: locator, range: range, source: source, textView: textView)
-                })
+                }, numberRange: numberRange, numberMenu: numberMenu)
                 // A retained native menu must not acquire a new coordinator parent
                 // after the same document is published under another request.
                 .id(ObjectIdentifier(owner))
@@ -171,9 +176,26 @@ struct LibraryStudyAnnotatedText: View {
                 presenter?.present(controller, animated: true)
             }
         }
-        var result: [UIMenuElement] = [miniApps, share]
+        let words = StudyWorkspaceText(locale: .current)
+        // Straight after the system's own Copy, as the reader looks for them there.
+        var result: [UIMenuElement] = [UIAction(title: words("Copy with Source", "העתקה עם המקור"),
+            image: UIImage(icon: .copyWithSource), identifier: .init("study-copy-source")) { _ in
+            guard owner.id == lifetimeID else { return }
+            perform {
+                try requireCurrent(owner: owner, locator: locator, source: source)
+                UIPasteboard.general.string = ReaderPassageText.quotation(selection.selectedText,
+                    source: context.title == locator.position.description ? ReaderPassageText.sourceName(citation: reader.getCopyCitation()) : context.title)
+            }
+        }]
+        if let navigationManager, let query = ReaderPassageText.searchQuery(from: selection.selectedText) {
+            result.append(UIAction(title: words(.searchEverywhere), image: UIImage(icon: .search),
+                                   identifier: .init("study-search-selection")) { _ in
+                guard owner.id == lifetimeID, isCurrent(owner) else { return }
+                navigationManager.searchEverywhere(query)
+            })
+        }
         if let hanlinOwner {
-            result.append(UIAction(title: MaayanotName.studyChat.text, image: UIImage(icon: .studyChat),
+            result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .studyChat),
                                    identifier: .init("study-hanlin"),
                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
                 guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
@@ -183,6 +205,7 @@ struct LibraryStudyAnnotatedText: View {
                 }
             })
         }
+        result += [share, miniApps]
         return result
     }
 
