@@ -191,7 +191,7 @@ struct OtzariaHanlinChatView: View {
                 ToolbarItem(placement: .primaryAction) {
                     NavigationLink {
                         OtzariaHanlinHistoryView(owner: owner,
-                            currentID: session.identity.conversationID, close: showsClose ? session.close : nil)
+                            currentID: session.identity.conversationID, showsClose: showsClose, close: session.close)
                     } label: {
                         Label(String(localized: "Conversations"), icon: .conversationHistory)
                     }
@@ -880,7 +880,8 @@ private struct OtzariaHanlinConnectionView: View {
 private struct OtzariaHanlinHistoryView: View {
     let owner: OtzariaHanlinChatOwner
     let currentID: UUID
-    let close: (() -> Void)?
+    let showsClose: Bool
+    let close: () -> Void
     @State private var rows: [OtzariaHanlinConversationSummary] = []
     @State private var error: String?
     @State private var pendingDelete: OtzariaHanlinConversationSummary?
@@ -910,7 +911,7 @@ private struct OtzariaHanlinHistoryView: View {
         }
         .navigationTitle(String(localized: "Conversations"))
         .toolbar {
-            if let close {
+            if showsClose {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(String(localized: "Close"), action: close)
                         .accessibilityIdentifier("otzaria-hanlin-close")
