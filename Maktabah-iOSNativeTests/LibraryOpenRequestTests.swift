@@ -34,6 +34,33 @@ final class LibraryOpenRequestTests: XCTestCase {
         XCTAssertEqual(manager.activeTab?.viewModel.currentDestination?.sectionLocator, exodus(20).backendLocator)
     }
 
+    /// A second result in an open book showed the old place first, and moved when the new text came.
+    func testAnotherPlaceInAnOpenBookDoesNotShowTheOldOneFirst() throws {
+        let chapter = try XCTUnwrap(exodus(20).backendLocator)
+        let contentID = try LegacyIdentityRegistry.shared.id(for: chapter)
+        for isInsideTheReader in [false, true] {
+            let manager = iOSNavigationManager()
+            manager.temporaryLibrarySession = true
+            defer { BackendCoordinator.shared.removeSwitchParticipant(manager) }
+            manager.openBook(exodus(1))
+            let reader = try XCTUnwrap(manager.activeTab?.viewModel)
+            reader.backendLoadTask?.cancel()
+            reader.contentText = "old place"
+            reader.backendSection = LibraryTextSection(locator: try XCTUnwrap(exodus(1).backendLocator), displayRef: "Exodus 1",
+                heRef: nil, segments: [], previous: nil, next: nil, versions: [], links: [], origin: .offline)
+            reader.state = .loaded
+            manager.isReaderOnScreen = isInsideTheReader
+
+            manager.openBook(exodus(1), initialContentId: contentID)
+
+            XCTAssertEqual(manager.openTabs.count, 1)
+            XCTAssertEqual(reader.currentDestination?.sectionLocator, chapter)
+            XCTAssertEqual(reader.contentText, isInsideTheReader ? "old place" : "")
+            XCTAssertEqual(reader.backendSection == nil, !isInsideTheReader, "the bar must not name the old place")
+            reader.backendLoadTask?.cancel()
+        }
+    }
+
     /// Loading a restored place is not a new reading; what follows it is, or
     /// the card would keep naming an old place.
     func testRestoredTabRecordsReadingAfterItsPlaceLoaded() {

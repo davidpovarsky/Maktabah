@@ -875,7 +875,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             // search result back to the old note.
             updatedTab.viewModel.targetAnnotation = options.targetAnnotation
             if let contentId = options.contentId {
-                let isSameContent = updatedTab.viewModel.currentContentId == contentId
+                // While another place loads, the number is still that of the page before it.
+                let isSameContent = updatedTab.viewModel.currentContentId == contentId && updatedTab.viewModel.state != .loading
                 if let event = options.searchEvent {
                     updatedTab.viewModel.searchEvent = event
                 }
@@ -886,6 +887,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         updatedTab.viewModel.loadBackendContent(destination)
                     } else {
                         updatedTab.viewModel.fetchContentById(contentId)
+                        // Inside the reader the page stays until the next one is there.
+                        if !isReaderOnScreen { updatedTab.viewModel.hidePlaceLeftBehind() }
                     }
                 }
 
