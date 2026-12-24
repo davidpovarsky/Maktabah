@@ -41,9 +41,9 @@ struct MaayanotRecentAnnotation: Identifiable, Sendable {
     }
 }
 
-/// Native sidebar footer holding the permanent Settings button across every tab
+/// Native sidebar bottom bar holding the permanent Settings button across every tab
 /// and observing sidebar visibility for secondary TabSections.
-struct MaayanotSidebarFooter: View {
+struct MaayanotSidebarBottomBar: View {
     @Binding var showSettings: Bool
     @Binding var sidebarPresented: Bool
 
@@ -55,7 +55,10 @@ struct MaayanotSidebarFooter: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderless)
-        .padding(.vertical, 6)
+        // Unlike the list, the bottom bar has no margins: in line with the rows, clear of the window's corner handle.
+        .padding(.leading, 36)
+        .padding(.top, 8)
+        .padding(.bottom, 20)
         .accessibilityIdentifier("main-settings-button")
         .accessibilityLabel(MaayanotName.settings.text)
         .background {

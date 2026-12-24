@@ -69,7 +69,7 @@ path	size	category
 .github/workflows/upstream-boundary-guard.yml	2756	בנייה וכלים
 .github/workflows/upstream-resolved-fast-validation-2026-09-04.yml	9801	בנייה וכלים
 .github/workflows/upstream-resolved-validation-2026-09-04.yml	11358	בנייה וכלים
-.github/workflows/upstream-strings-guard.yml	1242	בנייה וכלים
+.github/workflows/upstream-strings-guard.yml	1359	בנייה וכלים
 .github/workflows/zayit-demo-data.yml	15098	בנייה וכלים
 .github/workflows/zayit-production-data.yml	20031	בנייה וכלים
 .github/workflows/zayit-search-gates.yml	6792	בנייה וכלים
@@ -77,8 +77,8 @@ path	size	category
 .gitmodules	383	משאבים ונכסים
 .swiftformat	335	משאבים ונכסים
 .swiftlint.yml	3407	בנייה וכלים
-AGENTS.md	14700	תיעוד
-CLAUDE.md	12760	תיעוד
+AGENTS.md	15506	תיעוד
+CLAUDE.md	13566	תיעוד
 CODE_ATLAS.md	14326	תיעוד
 CONTRIBUTING.md	1008	תיעוד
 CloudKit/ChavrusaText.ckdb	1151	משאבים ונכסים
@@ -91,15 +91,16 @@ Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift	19964	בדיק�
 Maktabah-iOSNativeTests/AnnotationTextVersionTests.swift	4001	בדיקות
 Maktabah-iOSNativeTests/AssistantNameGuardTests.swift	5030	בדיקות
 Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift	18344	בדיקות
-Maktabah-iOSNativeTests/LibraryCardTextContrastTests.swift	1700	בדיקות
+Maktabah-iOSNativeTests/LibraryCardTextContrastTests.swift	3831	בדיקות
 Maktabah-iOSNativeTests/LibraryOpenRequestTests.swift	2395	בדיקות
 Maktabah-iOSNativeTests/LibraryPassageLookupRowTests.swift	6950	בדיקות
 Maktabah-iOSNativeTests/LibraryPlacePathTests.swift	12780	בדיקות
 Maktabah-iOSNativeTests/MaayanotDiagnosticsReportTests.swift	4256	בדיקות
 Maktabah-iOSNativeTests/MaayanotHanlinAppearanceTests.swift	5325	בדיקות
+Maktabah-iOSNativeTests/MaayanotIconTests.swift	1364	בדיקות
 Maktabah-iOSNativeTests/MaayanotPanelPaletteTests.swift	2998	בדיקות
 Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift	22408	בדיקות
-Maktabah-iOSNativeTests/NotebookExpandedNoteTests.swift	21775	בדיקות
+Maktabah-iOSNativeTests/NotebookExpandedNoteTests.swift	24957	בדיקות
 Maktabah-iOSNativeTests/OriginalAnnotationBatchNativeAcceptanceTests.swift	33198	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinBookAccessTests.swift	5363	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinSetupRecoveryTests.swift	1520	בדיקות
@@ -107,8 +108,8 @@ Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift	7990	ב�
 Maktabah-iOSNativeTests/PlaceLookupRaceTests.swift	8280	בדיקות
 Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	3960	בדיקות
 Maktabah-iOSNativeTests/ReaderLoadingStateTests.swift	876	בדיקות
-Maktabah-iOSNativeTests/ReaderStageTests.swift	4014	בדיקות
-Maktabah-iOSNativeTests/SearchCardGrowthTests.swift	2940	בדיקות
+Maktabah-iOSNativeTests/ReaderStageTests.swift	17787	בדיקות
+Maktabah-iOSNativeTests/SearchCardGrowthTests.swift	9116	בדיקות
 Maktabah-iOSNativeTests/SearchFoundLineSplitTests.swift	2652	בדיקות
 Maktabah-iOSNativeTests/SearchLoadingTimingTests.swift	11399	בדיקות
 Maktabah-iOSNativeTests/SearchServerErrorMessageTests.swift	711	בדיקות
@@ -118,7 +119,7 @@ Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift	15771	בדיקות
 Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift	74465	בדיקות
 Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift	32451	בדיקות
 Maktabah-iOSNativeTests/TOCCurrentParashaTests.swift	2026	בדיקות
-Maktabah-iOSNativeTests/TOCStructurePickerLayoutTests.swift	15900	בדיקות
+Maktabah-iOSNativeTests/TOCStructurePickerLayoutTests.swift	15995	בדיקות
 Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift	29310	בדיקות
 Maktabah-iOSNativeTests/ZayitHighlightPlaceTests.swift	2385	בדיקות
 Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift	5997	בדיקות
@@ -154,6 +155,7 @@ Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift	148817	בד�
 Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift	72871	בדיקות
 Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift	4954	בדיקות
 Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift	36297	בדיקות
+Maktabah-iOSUITests/ReaderPinchBackAcceptanceTests.swift	7375	בדיקות
 Maktabah-iOSUITests/SearchCardOpeningAcceptanceTests.swift	8317	בדיקות
 Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift	32332	בדיקות
 Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift	19775	בדיקות
@@ -173,7 +175,7 @@ Maktabah-iOSUITests/canonical-miniTest10-reader-lines.json	8134	בדיקות
 Maktabah-iOSUITests/canonical-miniTest10-toc-current-selection.json	1737	בדיקות
 Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift	6181	בדיקות
 Maktabah-iOSUITests/iPhoneSearchZoomAcceptanceTests.swift	4418	בדיקות
-Maktabah.xcodeproj/project.pbxproj	1106077	בנייה וכלים
+Maktabah.xcodeproj/project.pbxproj	1107844	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
 Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	14547	משאבים ונכסים
@@ -699,6 +701,7 @@ Scripts/Tests/test_package_otzaria_search_artifact.py	4121	בדיקות
 Scripts/Tests/test_shared_storage.py	29686	בדיקות
 Scripts/build-otzaria-data-profile.py	14928	מימוש
 Scripts/check-assistant-hebrew.py	3684	מימוש
+Scripts/check-icon-literals.py	2923	מימוש
 Scripts/check-torah-inspector-kit-pins.py	6173	מימוש
 Scripts/copy-sefaria-bundle-resources.sh	2381	מימוש
 Scripts/make-mini-test10-release-json.py	1899	מימוש
@@ -739,14 +742,14 @@ Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift	854	מודל
 Source/ChavrusaText/Annotations/BackendAnnotationBridge.swift	5535	שירותים וליבה
 Source/ChavrusaText/Annotations/Backfill/AnnotationBackfill.xcstrings	19009	משאבים ונכסים
 Source/ChavrusaText/Annotations/Backfill/AnnotationBackfillPlanner.swift	13239	מימוש
-Source/ChavrusaText/Annotations/Backfill/AnnotationBackfillView.swift	7228	מסכים וממשק
+Source/ChavrusaText/Annotations/Backfill/AnnotationBackfillView.swift	7209	מסכים וממשק
 Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillCatalog.swift	13677	מימוש
 Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillModel.swift	19463	מודלים וחוזים
-Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillSection.swift	8194	מימוש
+Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillSection.swift	8175	מימוש
 Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift	17421	מודלים וחוזים
 Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift	110019	מימוש
 Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift	10075	מימוש
-Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift	14350	מסכים וממשק
+Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift	14304	מסכים וממשק
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift	16615	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift	26893	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift	70817	שירותים וליבה
@@ -758,12 +761,12 @@ Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift	2
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift	3107	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorImport.swift	28361	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycle.swift	35988	מימוש
-Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift	27911	מימוש
+Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift	27801	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift	27768	מימוש
-Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift	61848	מימוש
+Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift	61593	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorQualification.swift	13433	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorQualificationUI.swift	28504	מימוש
-Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift	45456	מימוש
+Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift	45299	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift	19721	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift	2154	מימוש
 Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift	9615	מימוש
@@ -780,19 +783,19 @@ Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorNavigation.s
 Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift	9054	מימוש
 Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedMigrationAuthority.swift	6612	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift	2484	מימוש
-Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift	28230	מימוש
+Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift	28191	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift	11827	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorEntryShared.swift	10130	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift	5424	מימוש
-Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift	25476	מימוש
+Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift	25452	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift	4944	מימוש
-Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationExpandedNoteEntry.swift	12781	מימוש
+Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationExpandedNoteEntry.swift	12749	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift	12785	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift	7724	מימוש
-Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift	32607	מימוש
+Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift	40206	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift	7878	מימוש
 Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift	28947	מימוש
-Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings	21089	משאבים ונכסים
+Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings	21903	משאבים ונכסים
 Source/ChavrusaText/BookUpdates/MaktabahBookUpdateSafety.swift	17018	מימוש
 Source/ChavrusaText/Bookmarks/OriginalSavedResultsLoadLifetime.swift	3127	מימוש
 Source/ChavrusaText/Dependencies/CommandPalette/LICENSE	1068	משאבים ונכסים
@@ -814,10 +817,10 @@ Source/ChavrusaText/Dependencies/CommandPalette/Tests/CommandPaletteTests/Recent
 Source/ChavrusaText/Dependencies/CommandPalette/Tests/CommandPaletteTests/SelectionTests.swift	5763	בדיקות
 Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings	6702	משאבים ונכסים
 Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinAppearance.swift	4034	מימוש
-Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinLauncherHost.swift	10407	מימוש
+Source/ChavrusaText/HanlinHostAdapter/MaayanotHanlinLauncherHost.swift	10394	מימוש
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift	53756	מימוש
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift	110354	מימוש
-Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift	52336	מסכים וממשק
+Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift	52197	מסכים וממשק
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift	18833	שירותים וליבה
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift	19289	שירותים וליבה
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift	60676	מימוש
@@ -827,25 +830,26 @@ Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift	5632	מימוש
 Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift	16631	מימוש
 Source/ChavrusaText/Library/LibraryPlacePath.swift	13591	מימוש
-Source/ChavrusaText/Library/LibraryPlaceRow.swift	14572	מימוש
-Source/ChavrusaText/Library/MaayanotBookCover.swift	9348	מימוש
+Source/ChavrusaText/Library/LibraryPlaceRow.swift	14523	מימוש
+Source/ChavrusaText/Library/MaayanotBookCover.swift	11231	מימוש
 Source/ChavrusaText/Library/MaayanotCoverPalette.swift	5202	מימוש
-Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	23607	מסכים וממשק
+Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	34734	מסכים וממשק
 Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift	5433	מימוש
 Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift	2831	מימוש
-Source/ChavrusaText/MiniApps/MaayanotAddOnsSheet.swift	12610	מסכים וממשק
+Source/ChavrusaText/MiniApps/MaayanotAddOnsSheet.swift	12547	מסכים וממשק
 Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift	4735	מימוש
 Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift	1697	מסכים וממשק
-Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift	47754	מימוש
+Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift	47737	מימוש
 Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift	4388	מימוש
 Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift	16144	מימוש
 Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift	2410	מימוש
+Source/ChavrusaText/Naming/MaayanotIcon.swift	17074	מימוש
 Source/ChavrusaText/Naming/MaayanotName.swift	5329	מימוש
 Source/ChavrusaText/Naming/Names.xcstrings	25098	משאבים ונכסים
 Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift	19150	מימוש
 Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift	7566	מימוש
 Source/ChavrusaText/Navigation/MaayanotRootTabBarVisibility.swift	8459	מימוש
-Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift	3469	מימוש
+Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift	3622	מימוש
 Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift	4616	מימוש
 Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift	12268	מימוש
 Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift	6894	מימוש
@@ -855,30 +859,30 @@ Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift	2896	שיר
 Source/ChavrusaText/Navigation/SerializedSessionWriter.swift	8506	מימוש
 Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift	7397	מימוש
 Source/ChavrusaText/Navigation/TargetBackendBookResolver.swift	14321	מימוש
-Source/ChavrusaText/Reader/NativeStudySheetPresenter.swift	22867	מסכים וממשק
-Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift	22348	מימוש
+Source/ChavrusaText/Reader/NativeStudySheetPresenter.swift	22850	מסכים וממשק
+Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift	22335	מימוש
 Source/ChavrusaText/ReaderHost/ChavrusaReaderWorkspaceLayout.swift	1890	מימוש
 Source/ChavrusaText/ReaderHost/CompactStudyWorkspaceHostModifier.swift	5401	מימוש
 Source/ChavrusaText/ReaderHost/ReaderNavigationChromeState.swift	2937	מימוש
 Source/ChavrusaText/ReaderHost/ReaderOverviewPresentation.swift	11684	מסכים וממשק
 Source/ChavrusaText/ReaderHost/ReaderOverviewPresentationState.swift	1920	מסכים וממשק
-Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift	14932	מימוש
-Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift	25261	מימוש
+Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift	15193	מימוש
+Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift	25256	מימוש
 Source/ChavrusaText/ReaderHost/iOSTabBarVisibilityHost.swift	1230	מימוש
 Source/ChavrusaText/ReaderRendering/ReaderPullNavigationStateMachine.swift	4898	מימוש
 Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift	8193	מימוש
 Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift	4642	מימוש
 Source/ChavrusaText/Search/UI/GlobalSearchAdvancedOptionsContent.swift	9642	מסכים וממשק
-Source/ChavrusaText/Search/UI/GlobalSearchContent.swift	11873	מסכים וממשק
-Source/ChavrusaText/Search/UI/GlobalSearchHeader.swift	5911	מסכים וממשק
-Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift	3752	מסכים וממשק
+Source/ChavrusaText/Search/UI/GlobalSearchContent.swift	11748	מסכים וממשק
+Source/ChavrusaText/Search/UI/GlobalSearchHeader.swift	5817	מסכים וממשק
+Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift	3901	מסכים וממשק
 Source/ChavrusaText/Search/UI/GlobalSearchMotion.swift	8064	מסכים וממשק
 Source/ChavrusaText/Search/UI/GlobalSearchPresentationCoordinator.swift	674	מסכים וממשק
 Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift	4789	מסכים וממשק
 Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift	7388	מסכים וממשק
-Source/ChavrusaText/Search/UI/GlobalSearchToolbar.swift	1906	מסכים וממשק
-Source/ChavrusaText/Search/UI/NativeGlobalSearchField.swift	21980	מסכים וממשק
-Source/ChavrusaText/Search/UI/SearchFieldLens.swift	9036	מסכים וממשק
+Source/ChavrusaText/Search/UI/GlobalSearchToolbar.swift	1805	מסכים וממשק
+Source/ChavrusaText/Search/UI/NativeGlobalSearchField.swift	21964	מסכים וממשק
+Source/ChavrusaText/Search/UI/SearchFieldLens.swift	9020	מסכים וממשק
 Source/ChavrusaText/SearchContinuation/OriginalSearchContinuationClaim.swift	3723	מימוש
 Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift	9858	מימוש
 Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift	324	מימוש
@@ -902,23 +906,23 @@ Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/ReaderBookTabsModel.swi
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/ReaderTabFadeOutLabel.swift	2599	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabFlareBackgroundController.swift	12638	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabFlaredBackgroundView.swift	5212	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabSwitcherPagePort.swift	35125	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift	20508	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabSwitcherPagePort.swift	35109	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift	20487	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarLayout.swift	2400	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarView.swift	12905	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift	36126	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift	36078	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/OriginalTabsBarLayoutTests.swift	25353	בדיקות
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/OriginalTabsBarViewControllerSizingTests.swift	27464	בדיקות
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/TabSwitcherPageTests.swift	3631	בדיקות
 Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/TabsLifecycleTests.swift	9399	בדיקות
 Source/ChavrusaText/StudyWorkspace/UI/ScrollableGroupsHost.swift	2336	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/AdaptiveTabContent.swift	6437	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/AdaptiveTabContent.swift	6424	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/ScrollableTabBar.swift	9535	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/ScrollableTabBarDelegate.swift	673	מסכים וממשק
 Source/ChavrusaText/StudyWorkspace/UI/ScrollableTabBarPort/ScrollableTabBarLogger.swift	119	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/StudyGroupsOverview.swift	13689	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/StudyProfileManagementView.swift	22586	מסכים וממשק
-Source/ChavrusaText/StudyWorkspace/UI/StudyProfileMenu.swift	3062	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/StudyGroupsOverview.swift	13564	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/StudyProfileManagementView.swift	22519	מסכים וממשק
+Source/ChavrusaText/StudyWorkspace/UI/StudyProfileMenu.swift	3039	מסכים וממשק
 Source/ChavrusaText/Support/Credits.xcstrings	2107	משאבים ונכסים
 Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift	9689	מימוש
 Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift	2483	מימוש
@@ -949,7 +953,7 @@ Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift	982
 Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift	468	מימוש
 Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift	2752	מימוש
 Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift	607	מימוש
-Source/ChavrusaText/SystemIntegration/Common/MaktabahUserDataPreparationView.swift	1235	מסכים וממשק
+Source/ChavrusaText/SystemIntegration/Common/MaktabahUserDataPreparationView.swift	1218	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings	147313	משאבים ונכסים
 Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift	6160	מימוש
 Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift	5022	מימוש
@@ -963,15 +967,15 @@ Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransport
 Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift	3633	מימוש
 Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift	2733	מודלים וחוזים
 Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift	4037	מודלים וחוזים
-Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift	6944	מסכים וממשק
-Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift	2797	מימוש
+Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift	6908	מסכים וממשק
+Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift	2782	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift	16510	מימוש
-Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift	26147	מימוש
+Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift	26103	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift	1215	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift	5350	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift	9885	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift	657	מימוש
-Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift	9888	מימוש
+Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift	9841	מימוש
 Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings	27376	משאבים ונכסים
 Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift	2409	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist	1473	בנייה וכלים
@@ -984,13 +988,13 @@ Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings
 Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings	752	משאבים ונכסים
 Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js	507	מימוש
 Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift	16859	מסכים וממשק
-Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift	12193	מסכים וממשק
-Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift	3148	מסכים וממשק
+Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift	12018	מסכים וממשק
+Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift	3131	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift	3590	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift	1573	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift	2887	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift	6712	מימוש
-Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift	3788	מימוש
+Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift	3764	מימוש
 Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift	2735	מימוש
 Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift	6410	מימוש
 Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift	3101	מימוש
@@ -1004,7 +1008,7 @@ Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift	39
 Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift	8314	מימוש
 Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift	4047	מודלים וחוזים
 Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift	636	מימוש
-Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift	2754	מסכים וממשק
+Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift	2692	מסכים וממשק
 Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift	9030	שירותים וליבה
 Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist	679	בנייה וכלים
 Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift	81	מימוש
@@ -1038,8 +1042,8 @@ Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt	1802	תיעוד
 Source/ChavrusaText/ThirdPartyNotices/OriginalAnytype-LICENSE.md	2576	תיעוד
 Source/ChavrusaText/ThirdPartyNotices/ScrollableTabBar.txt	1073	תיעוד
 Source/ChavrusaText/ThirdPartyNotices/iTorahDiagnosticsKit-MPL-2.0.txt	16725	תיעוד
-Source/ChavrusaText/ToolbarSearch/LibraryCommandPaletteAdapter.swift	49414	מימוש
-Source/ChavrusaText/ToolbarSearch/ReaderToolbarActionAdapter.swift	5165	מימוש
+Source/ChavrusaText/ToolbarSearch/LibraryCommandPaletteAdapter.swift	49359	מימוש
+Source/ChavrusaText/ToolbarSearch/ReaderToolbarActionAdapter.swift	5159	מימוש
 Source/ChavrusaText/ToolbarSearch/SafariToolbarSourcePort.swift	5993	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings	11014	משאבים ונכסים
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeAnnotationEditorControls.swift	32248	מימוש
@@ -1066,7 +1070,7 @@ Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderTabBinding.swift	18354	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift	6844	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift	312833	מימוש
-Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift	29525	מימוש
+Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift	29503	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsBinding.swift	40396	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsSource.swift	8996	מימוש
 Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsViews.swift	11443	מסכים וממשק
@@ -1282,7 +1286,7 @@ Source/Features/Annotations/Protocols/AnnotationDelegate.swift	398	מימוש
 Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift	8527	מסכים וממשק
 Source/Features/Annotations/ViewModel/AnnotationViewModel.swift	17166	מסכים וממשק
 Source/Features/Annotations/iOS/AnnotationContentView.swift	11082	מסכים וממשק
-Source/Features/Annotations/iOS/AnnotationListView.swift	17361	מסכים וממשק
+Source/Features/Annotations/iOS/AnnotationListView.swift	17670	מסכים וממשק
 Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift	6548	מסכים וממשק
 Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift	7830	מימוש
 Source/Features/Annotations/iOS/iOSAnnotationViewController.swift	38897	מסכים וממשק
@@ -1389,7 +1393,7 @@ Source/Features/Library/ViewModel/LibraryViewModel.swift	13746	מסכים וממ
 Source/Features/Library/iOS/AuthorModeView.swift	3056	מסכים וממשק
 Source/Features/Library/iOS/LibraryViewControllerWrapper.swift	6253	מסכים וממשק
 Source/Features/Library/iOS/iOSLibraryView.swift	22056	מסכים וממשק
-Source/Features/Library/iOS/iOSLibraryViewController.swift	9911	מסכים וממשק
+Source/Features/Library/iOS/iOSLibraryViewController.swift	10132	מסכים וממשק
 Source/Features/Library/macOS/BulkDownloadVC.swift	18282	מימוש
 Source/Features/Library/macOS/LibraryVC.swift	8692	מימוש
 Source/Features/Library/macOS/LibraryView+Diffing.swift	23795	מסכים וממשק
@@ -1441,7 +1445,7 @@ Source/Features/Reader/ViewModel/Extensions/Reader+Observers.swift	3929	מסכי
 Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift	4404	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift	12175	מסכים וממשק
 Source/Features/Reader/ViewModel/ReaderViewModel.swift	24271	מסכים וממשק
-Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	5300	מסכים וממשק
+Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	5716	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift	4552	מימוש
 Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift	8088	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift	8751	מסכים וממשק
@@ -1451,11 +1455,11 @@ Source/Features/Reader/iOS/Toolbar/iOSReaderTabsPopoverView.swift	4698	מסכי�
 Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift	20314	מסכים וממשק
 Source/Features/Reader/iOS/ViewOptionsView.swift	8898	מסכים וממשק
 Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift	42842	מסכים וממשק
-Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift	10411	מימוש
+Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift	10404	מימוש
 Source/Features/Reader/iOS/iOSBookInfoView.swift	8778	מסכים וממשק
 Source/Features/Reader/iOS/iOSReaderTabView.swift	2613	מסכים וממשק
-Source/Features/Reader/iOS/iOSReaderView.swift	26507	מסכים וממשק
-Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift	52715	מסכים וממשק
+Source/Features/Reader/iOS/iOSReaderView.swift	27444	מסכים וממשק
+Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift	52351	מסכים וממשק
 Source/Features/Reader/macOS/BookInfo.swift	1552	מימוש
 Source/Features/Reader/macOS/IbarotTextVC.swift	31207	מימוש
 Source/Features/Reader/macOS/Navigation.swift	3431	מימוש
@@ -1480,11 +1484,11 @@ Source/Features/Search/ViewModel/Extensions/Search+macOS.swift	906	מסכים ו
 Source/Features/Search/ViewModel/SearchHitResolver.swift	7852	מסכים וממשק
 Source/Features/Search/ViewModel/SearchViewModel.swift	6050	מסכים וממשק
 Source/Features/Search/iOS/SearchComponents.swift	38635	מסכים וממשק
-Source/Features/Search/iOS/SearchModeView.swift	15282	מסכים וממשק
-Source/Features/Search/iOS/SearchResultCard.swift	39119	מימוש
+Source/Features/Search/iOS/SearchModeView.swift	15426	מסכים וממשק
+Source/Features/Search/iOS/SearchResultCard.swift	40030	מימוש
 Source/Features/Search/iOS/SearchResultPlaceholder.swift	10668	מימוש
 Source/Features/Search/iOS/SearchResultsCollectionView.swift	18155	מסכים וממשק
-Source/Features/Search/iOS/SearchResultsListView.swift	33000	מסכים וממשק
+Source/Features/Search/iOS/SearchResultsListView.swift	34137	מסכים וממשק
 Source/Features/Search/iOS/iOSSearchFilterViewController.swift	16343	מסכים וממשק
 Source/Features/Search/macOS/OptionSearchPopover.swift	2499	מימוש
 Source/Features/Search/macOS/OptionSearchVC.swift	40006	מימוש
@@ -1531,26 +1535,26 @@ Source/LibraryBackend/LibraryPresentationPolicy+Display.swift	2067	מימוש
 Source/LibraryBackend/LibraryTextSectionWindow.swift	1593	מימוש
 Source/LibraryBackend/MaktabahBackendAdapter.swift	18043	מימוש
 Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift	7445	מימוש
-Source/LibraryBackend/OfflineLibraryManagementView.swift	7151	מסכים וממשק
+Source/LibraryBackend/OfflineLibraryManagementView.swift	7132	מסכים וממשק
 Source/LibraryBackend/QualifiedLocatorStore.swift	14769	שירותים וליבה
 Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift	31553	מודלים וחוזים
-Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift	14258	מימוש
+Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift	14190	מימוש
 Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift	17141	מימוש
 Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift	5935	מימוש
 Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift	6621	מימוש
 Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift	7427	מימוש
-Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift	9954	מימוש
-Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift	12965	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift	9873	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift	12957	מימוש
 Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift	14736	מימוש
-Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift	12375	מימוש
-Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift	12671	מימוש
-Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift	20487	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift	12556	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift	12421	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift	20354	מימוש
 Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift	12901	מודלים וחוזים
-Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift	29782	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift	29731	מימוש
 Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift	1513	שירותים וליבה
 Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift	12746	שירותים וליבה
-Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift	14440	מימוש
-Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift	23882	מימוש
+Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift	14319	מימוש
+Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift	23834	מימוש
 Source/Localizable.xcstrings	472979	משאבים ונכסים
 Source/Maktabah.entitlements	1008	בנייה וכלים
 Source/MaktabahDirect.entitlements	1160	בנייה וכלים
@@ -1629,10 +1633,10 @@ Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectio
 Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift	21162	בדיקות
 Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift	14564	בדיקות
 Source/Otzaria/App/OtzariaAppContainer.swift	52665	מימוש
-Source/Otzaria/App/OtzariaIntegratedLibraryView.swift	4029	מסכים וממשק
+Source/Otzaria/App/OtzariaIntegratedLibraryView.swift	3982	מסכים וממשק
 Source/Otzaria/App/OtzariaIntegratedNavigationState.swift	1082	מימוש
 Source/Otzaria/App/OtzariaIntegratedReaderDetailView.swift	1860	מסכים וממשק
-Source/Otzaria/App/OtzariaRootSplitView.swift	4407	מסכים וממשק
+Source/Otzaria/App/OtzariaRootSplitView.swift	4378	מסכים וממשק
 Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift	13077	מימוש
 Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift	12883	מימוש
 Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift	11927	שירותים וליבה
@@ -1662,7 +1666,7 @@ Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift	6205	שירותים
 Source/Otzaria/Core/String+OtzariaText.swift	7960	מימוש
 Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift	10452	מודלים וחוזים
 Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift	3627	שירותים וליבה
-Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift	5628	שירותים וליבה
+Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift	5598	שירותים וליבה
 Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift	5025	שירותים וליבה
 Source/Otzaria/Data/OtzariaSchema.swift	8815	מודלים וחוזים
 Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift	1897	מימוש
@@ -1672,18 +1676,18 @@ Source/Otzaria/DataProfiles/miniTest10.profile.json	1321	משאבים ונכסי
 Source/Otzaria/Debug/OtzariaFileLogger.swift	4476	מימוש
 Source/Otzaria/Debug/OtzariaPerformanceTelemetry.swift	2786	מימוש
 Source/Otzaria/Domain/OtzariaCorpusIdentity.swift	2697	מודלים וחוזים
-Source/Otzaria/Domain/OtzariaModels.swift	5719	מודלים וחוזים
+Source/Otzaria/Domain/OtzariaModels.swift	5695	מודלים וחוזים
 Source/Otzaria/Domain/OtzariaRepositories.swift	510	מימוש
-Source/Otzaria/Features/Authors/OtzariaAuthorsModeView.swift	5737	מסכים וממשק
+Source/Otzaria/Features/Authors/OtzariaAuthorsModeView.swift	5697	מסכים וממשק
 Source/Otzaria/Features/Authors/OtzariaAuthorsViewModel.swift	1645	מסכים וממשק
-Source/Otzaria/Features/Library/OtzariaLibraryView.swift	3370	מסכים וממשק
+Source/Otzaria/Features/Library/OtzariaLibraryView.swift	3312	מסכים וממשק
 Source/Otzaria/Features/Library/OtzariaLibraryViewModel.swift	1542	מסכים וממשק
-Source/Otzaria/Features/Reader/OtzariaReaderView.swift	4157	מסכים וממשק
+Source/Otzaria/Features/Reader/OtzariaReaderView.swift	4125	מסכים וממשק
 Source/Otzaria/Features/Reader/OtzariaReaderViewModel.swift	1790	מסכים וממשק
-Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift	15355	מסכים וממשק
+Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift	15315	מסכים וממשק
 Source/Otzaria/Features/Settings/OtzariaReaderSettingsView.swift	1530	מסכים וממשק
 Source/Otzaria/Features/Settings/TorahCorpusUpdate.xcstrings	1857	משאבים ונכסים
-Source/Otzaria/Features/Sources/OtzariaSourcesView.swift	2512	מסכים וממשק
+Source/Otzaria/Features/Sources/OtzariaSourcesView.swift	2478	מסכים וממשק
 Source/Otzaria/Features/Sources/OtzariaSourcesViewModel.swift	1712	מסכים וממשק
 Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift	2116	מימוש
 Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift	75332	מימוש
@@ -1691,9 +1695,9 @@ Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift	44362	שירותים �
 Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift	1031	מימוש
 Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift	19178	שירותים וליבה
 Source/Otzaria/Reading/OtzariaLineAnchor.swift	199	מימוש
-Source/Otzaria/Reading/OtzariaLineSourcesInspectorView.swift	9244	מסכים וממשק
+Source/Otzaria/Reading/OtzariaLineSourcesInspectorView.swift	9139	מסכים וממשק
 Source/Otzaria/Reading/OtzariaLineSourcesService.swift	42318	שירותים וליבה
-Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift	14486	מימוש
+Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift	14499	מימוש
 Source/Otzaria/Reading/OtzariaLinkedSourcePreview.swift	269	מסכים וממשק
 Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift	24638	שירותים וליבה
 Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift	7228	שירותים וליבה
@@ -1732,12 +1736,12 @@ Source/Otzaria/Search/OtzariaSearchMode.swift	671	מימוש
 Source/Otzaria/Search/OtzariaSearchModels.swift	18733	מודלים וחוזים
 Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift	1174	מימוש
 Source/Otzaria/Search/OtzariaTantivySearchRepository.swift	39197	שירותים וליבה
-Source/Otzaria/Search/OtzariaTextSearchView.swift	12129	מסכים וממשק
+Source/Otzaria/Search/OtzariaTextSearchView.swift	12021	מסכים וממשק
 Source/Otzaria/Search/OtzariaTextSearchViewModel.swift	39248	מסכים וממשק
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift	5900	מימוש
 Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift	7156	שירותים וליבה
 Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift	12507	מימוש
-Source/Otzaria/SharedUI/OtzariaStateViews.swift	1201	מסכים וממשק
+Source/Otzaria/SharedUI/OtzariaStateViews.swift	1165	מסכים וממשק
 Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift	12469	שירותים וליבה
 Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift	422	מימוש
 Source/Otzaria/Storage/ITorahSharedContainer.swift	115004	מימוש
@@ -1818,21 +1822,21 @@ Source/UI/iOS/LaunchScreen.storyboard	1860	מסכים וממשק
 Source/UI/iOS/MaktabahApp.swift	22148	מסכים וממשק
 Source/UI/iOS/Managers/BootstrapManager.swift	21672	מסכים וממשק
 Source/UI/iOS/Managers/UserFontManager.swift	10500	מסכים וממשק
-Source/UI/iOS/Managers/iOSNavigationManager.swift	63617	מסכים וממשק
+Source/UI/iOS/Managers/iOSNavigationManager.swift	63828	מסכים וממשק
 Source/UI/iOS/Managers/iOSReaderSessionManager.swift	7453	מסכים וממשק
-Source/UI/iOS/Theme/ThemeComponents.swift	7354	מסכים וממשק
+Source/UI/iOS/Theme/ThemeComponents.swift	7457	מסכים וממשק
 Source/UI/iOS/Views/Bootstrap/BootstrapView.swift	10530	מסכים וממשק
 Source/UI/iOS/Views/Bootstrap/iOSCoreUpdateProgressOverlayView.swift	1867	מסכים וממשק
 Source/UI/iOS/Views/Common/ActiveIntegrationStatesView.swift	1497	מסכים וממשק
-Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift	8657	מסכים וממשק
+Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift	8990	מסכים וממשק
 Source/UI/iOS/Views/Common/ListContentView.swift	9816	מסכים וממשק
 Source/UI/iOS/Views/Common/ListLayoutMetrics.swift	1921	מסכים וממשק
 Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift	23066	מסכים וממשק
 Source/UI/iOS/Views/Common/iOSTabBarVisibilityPolicy.swift	564	מסכים וממשק
 Source/UI/iOS/Views/LaunchScreen.storyboard	1967	מסכים וממשק
 Source/UI/iOS/Views/iOSMainView.swift	14468	מסכים וממשק
-Source/UI/iOS/Views/iPadLayout.swift	33487	מסכים וממשק
-Source/UI/iOS/Views/iPhoneLayout.swift	9761	מסכים וממשק
+Source/UI/iOS/Views/iPadLayout.swift	35378	מסכים וממשק
+Source/UI/iOS/Views/iPhoneLayout.swift	10615	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListViewController.swift	2649	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListWrapper.swift	627	מסכים וממשק
 Source/UI/iOS/Wrappers/iOSIbarotTextView.swift	99399	מסכים וממשק
@@ -1898,7 +1902,7 @@ Source/UI/macOS/XIB/mul.lproj/ViewOptions.xcstrings	2782	מסכים וממשק
 Source/ZayitSearch/UnifiedSearchPresentationPolicy.swift	1076	מימוש
 Source/ZayitSearch/UnifiedSearchScope.swift	636	מימוש
 Source/ZayitSearch/UnifiedSearchSessionController.swift	50205	מימוש
-Source/ZayitSearch/UnifiedSearchWorkspaceView.swift	44585	מסכים וממשק
+Source/ZayitSearch/UnifiedSearchWorkspaceView.swift	44343	מסכים וממשק
 Source/ZayitSearch/ZayitInstallCapacityPolicy.swift	868	מימוש
 Source/ZayitSearch/ZayitSearchDistribution.swift	52941	מימוש
 Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift	153	שירותים וליבה
@@ -4055,7 +4059,7 @@ Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResol
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift	13282	בדיקות
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift	12528	בדיקות
 ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
-docs/FORK_DECISIONS.md	57436	תיעוד
+docs/FORK_DECISIONS.md	60967	תיעוד
 docs/Optimasi Disk.md	5758	תיעוד
 docs/Struktur Kitab.md	12444	תיעוד
 docs/ai-team/ASANA_POLICY.md	6207	תיעוד

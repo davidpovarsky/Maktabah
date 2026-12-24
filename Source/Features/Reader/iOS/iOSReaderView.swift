@@ -32,6 +32,7 @@ struct iOSReaderView: View {
     @Environment(\.readerPresentsStudyProfiles) private var presentStudyProfiles
     @Environment(\.exact9401Workspace) private var studyWorkspace
     @Environment(\.readerBottomBarInset) private var bottomBarInset
+    @Environment(\.maayanotReaderShowsBarButtons) private var showsBarButtons
     @Environment(\.readerHasRoomForStudyButtons) private var showsStudyButtons
     @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
@@ -360,14 +361,23 @@ struct iOSReaderView: View {
                 .readerSourceGlassBackground()
             }
 
-            ToolbarItemGroup(placement: .bottomBar) {
-                iOSReaderBottomToolbarView(
-                    viewModel: viewModel,
-                    onShowTableOfContents: toggleTableOfContents,
-                    tableOfContentsIsPresented: tableOfContentsIsPresented,
-                    readerWidth: readerWidth,
-                    showingAnnotationsList: $showingBookAnnotations
-                )
+            if showsBarButtons {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    iOSReaderBottomToolbarView(
+                        viewModel: viewModel,
+                        onShowTableOfContents: toggleTableOfContents,
+                        tableOfContentsIsPresented: tableOfContentsIsPresented,
+                        readerWidth: readerWidth,
+                        showingAnnotationsList: $showingBookAnnotations
+                    )
+                }
+            } else {
+                // UIKit draws this bar outside the moving page, so its buttons would stand over the screen the
+                // book comes from. The empty item keeps the bar's height, and so the text in its place.
+                ToolbarItem(placement: .bottomBar) {
+                    Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+                }
+                .readerSourceGlassBackground()
             }
         }
         .onChange(of: showingOptions) { _, newValue in

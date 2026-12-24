@@ -59,6 +59,12 @@ struct ReaderTabsView: View {
                 guard let newActiveId else { return }
                 scrollToTab(newActiveId, proxy: proxy)
             }
+            // Opening the sidebar narrows the strip, and a scroll view keeps its offset. Only a new
+            // width moves it: the reader's own scrolling of the strip stays as it is.
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { _ in
+                guard let activeId = bManager.activeTabId else { return }
+                proxy.scrollTo(activeId, anchor: .center)
+            }
         }
     }
 

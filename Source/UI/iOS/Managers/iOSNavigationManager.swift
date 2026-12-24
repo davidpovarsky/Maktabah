@@ -146,6 +146,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
     /// to `.viewer`, as every route and menu command expects; only the stack
     /// that draws it, and the screen it returns to, can be the search tab.
     var readerHost: AppMode = .viewer
+    /// The screen in front when a book was asked for. Opening moves to `.viewer` at once.
+    @ObservationIgnored private(set) var readerOpenedOver: AppMode = .viewer
     /// The result row the book was opened from, for the system zoom.
     var readerSourceRow: String?
     /// The reader tab that row opened. Another tab has no row to close onto.
@@ -316,6 +318,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
         // A book opened from inside the reader stays where the reader is.
         if !isReaderOnScreen {
             readerHost = options.presentingMode
+            readerOpenedOver = currentMode
             if options.presentingMode != .search { readerSourceRow = nil }
         }
         readerOpenRequestToken &+= 1
