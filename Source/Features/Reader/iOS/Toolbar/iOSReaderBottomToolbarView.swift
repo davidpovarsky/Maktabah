@@ -11,7 +11,7 @@ struct iOSReaderBottomToolbarView: View {
     @Bindable var viewModel: ReaderViewModel
     var onShowTableOfContents: (() -> Void)? = nil
     var tableOfContentsIsPresented = false
-    /// The reader's width, for the place label's share of the iPhone's bar.
+    /// The reader's width, for the place label's share of the bar.
     var readerWidth: CGFloat = 0
     @Binding var showingAnnotationsList: Bool
     var textViewState = TextViewState.shared
@@ -103,31 +103,31 @@ struct iOSReaderBottomToolbarView: View {
         }
     }
 
-    /// On the iPhone the label gives way to the buttons. A name such as "ברכות דף קכ״ב" at its full width
-    /// folded the notes and contents buttons into a "…" that opens nothing. The header shows the full place.
-    @ViewBuilder
+    /// The label gives way to the buttons. A name such as "ברכות דף קכ״ב" at its full width folded the iPhone's
+    /// notes and contents buttons into a "…" that opens nothing; beside the iPad's open contents, a longer place
+    /// pushed the contents button off the screen. The header shows the full place.
     private var placeLabel: some View {
         let status = viewModel.statusSubtitle
-        if UIDevice.current.userInterfaceIdiom == .phone {
-            ViewThatFits(in: .horizontal) {
-                ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status)
-                    .lineLimit(1)
-                ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status, showsWorkTitle: false)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                    .truncationMode(.middle)
-            }
-            .frame(maxWidth: max(Self.narrowestLabel, readerWidth - buttonsWidth))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(status)
-        } else {
+        let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        return ViewThatFits(in: .horizontal) {
             ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status)
+                .lineLimit(1)
+            ReaderNavigationDisplayLabel(viewModel: viewModel, fallback: status, showsWorkTitle: false)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .truncationMode(.middle)
         }
+        .frame(maxWidth: Self.labelWidth(reader: readerWidth, isPhone: isPhone,
+                                         largeText: dynamicTypeSize > .large))
+        .accessibilityElement(children: isPhone ? .ignore : .combine)
+        .accessibilityLabel(status, isEnabled: isPhone)
     }
 
-    /// The four buttons with their groups, gaps and the bar's own margins, measured on an iPhone with iOS 27.2.
-    /// An iPad's margins are narrower: 290 fits there and folds the bar here.
-    private var buttonsWidth: CGFloat { dynamicTypeSize > .large ? 320 : 300 }
+    /// What the buttons with their groups, gaps and the bar's own margins leave. The iPhone's four were measured
+    /// with iOS 27.2: 290 folds the bar there. The iPad's five take 410 of a 514 pt reader (picture of app 14).
+    static func labelWidth(reader: CGFloat, isPhone: Bool, largeText: Bool) -> CGFloat {
+        max(narrowestLabel, reader - (isPhone ? 300 : 410) - (largeText ? 20 : 0))
+    }
     /// What is left of a 375 pt screen, the narrowest iPhone iOS 27 runs on.
     private static let narrowestLabel: CGFloat = 55
 
