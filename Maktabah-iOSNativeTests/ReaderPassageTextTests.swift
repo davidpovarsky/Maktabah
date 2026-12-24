@@ -48,6 +48,27 @@ final class ReaderPassageTextTests: XCTestCase {
         XCTAssertEqual(ReaderPassageText.quotation("ברא", source: ""), "ברא")
         XCTAssertEqual(ReaderPassageText.sourceName(citation: "— בראשית, א"), "בראשית, א")
     }
+
+    /// Copying from verse 2 used to name verse 1, where the page had opened.
+    func testWordsNameTheVerseTheyWereChosenFrom() throws {
+        func model(_ names: [String?]) -> LibraryReaderRenderModel {
+            let first = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1))
+            let segments = names.enumerated().map { index, name in
+                LibraryTextSegment(locator: .init(backend: .otzaria, workKey: "book:1", position: .legacyLine(index + 1)),
+                                   heRef: name, primaryText: "מילים \(index)", translation: nil)
+            }
+            return LibraryReaderRenderModel(section: .init(locator: first, displayRef: "בראשית, א, א", heRef: "בראשית, א, א",
+                segments: segments, previous: nil, next: nil, versions: [], links: [], origin: .offline), preferredMode: .source)
+        }
+        let page = model([nil, "בראשית, א, א", "בראשית, א, ב", "בראשית, ב, א"])
+        let lines = page.renderedSegments.map(\.range)
+        XCTAssertEqual(lines.count, 4)
+        XCTAssertEqual(page.sourceName(of: NSRange(location: lines[2].location + 1, length: 2), hebrew: true), "בראשית, א, ב")
+        XCTAssertEqual(page.sourceName(of: NSUnionRange(lines[1], lines[2]), hebrew: true), "בראשית, א, א–ב")
+        XCTAssertEqual(page.sourceName(of: NSUnionRange(lines[2], lines[3]), hebrew: true), "בראשית, א, ב – בראשית, ב, א")
+        // A heading has no reference of its own; the caller falls back to the section's.
+        XCTAssertNil(page.sourceName(of: lines[0], hebrew: true))
+    }
 }
 
 /// The number inside Otzaria's text is the only place its verse menu opens from.

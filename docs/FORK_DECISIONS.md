@@ -791,5 +791,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why the number in the text:** Otzaria's text already carries its numbers; a second one beside it would repeat them.
 - **Why the search text is cleaned:** vowels, cantillation, verse numbers and punctuation make an exact search miss
   its own source. More than 12 words is a passage, so search is not offered.
+- **Why the source follows the selection:** the reader's citation names the place the page opened at, so words
+  copied from verse 2 were credited to verse 1. The chosen lines' own references are used instead.
 - **If undone:** the actions disappear, or a search from vocalized text finds nothing.
 - **Test:** `ReaderPassageTextTests`, `StudyVerseNumberMenuTests`.

@@ -1770,7 +1770,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 .trimmingCharacters(in: .whitespacesAndNewlines), !selected.isEmpty else { return [] }
             let reader = original.viewModel
             let words = StudyWorkspaceText(locale: .current)
-            let referenced = reader.getShareReference(for: selected)
+            let referenced = reader.getCopyReference(for: selected, at: sourceRange)
             // A menu left open over a book that was since replaced does nothing.
             func action(_ title: String, _ icon: MaayanotIcon, _ identifier: String,
                         attributes: UIMenuElement.Attributes = [], _ perform: @escaping () -> Void) -> UIAction {
@@ -1792,7 +1792,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 })
             }
             if let owner = original.hanlinOwner {
-                let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation()))
+                let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation(at: sourceRange)))
                 result.append(action(MaayanotHanlinNames.ask(words), .studyChat, "reader-ask-assistant",
                                      attributes: draft.utf8.count <= 32_768 ? [] : .disabled) {
                     owner.openQuotation(draft)
