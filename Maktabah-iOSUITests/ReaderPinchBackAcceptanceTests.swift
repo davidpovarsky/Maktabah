@@ -5,7 +5,8 @@ import XCTest
 /// reader tab stays open; a small pinch returns to the full page; a book from the library or from History stays.
 /// The runner gives READER_PINCH_QUERY, a query with results in the library it installed.
 final class ReaderPinchBackAcceptanceTests: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+    // Lazy: XCTest creates the test case off the main actor, where the app object may not be made.
+    @MainActor private lazy var app = XCUIApplication(bundleIdentifier: "com.davidpovarsky.chavrusatext")
 
     @MainActor private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
