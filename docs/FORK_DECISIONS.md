@@ -862,6 +862,59 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotSidebarListFade` in `MaayanotSidebarAdaptableTabs.swift`.
 - **Test:** `LibraryListBarTests.testTheSidebarsListFadesOutAboveSettings`. Not yet seen on screen.
 
+### The last row of a search card is one pixel high when folded (2026-12-24, adds to "Search cards open in rows")
+- **What:** The row below the last place of each card is not without height while folded, but 0.01 pt, which the List
+  draws as one pixel. Its background is clear until it opens, so the rounded corners above it stay as they were.
+- **Why:** UIKit does not measure a row without height again when it is the last of its section, unless that is the
+  list's last section. The lines after the found one, the buttons and the edition came only after a scroll (build 14).
+  Measured in a stand-alone Mac Catalyst list with the same rows: from 0 pt the row stayed at 0 after the toggle,
+  from 0.01 pt it grew over the whole spring.
+- **If undone:** a book with one found place, and the last place of every other book, open only down to the found line.
+- **Where:** `placeRows` in `SearchResultsListView.swift`, `SearchCardGrowth.lastRowHeight`.
+- **Test:** `SearchCardGrowthTests.testTheLastPlaceOfACardOpensWholeWithoutAScroll`. Not yet seen on screen.
+
+### One choice of the found place for the folded card, the open card and the reader (2026-12-24)
+- **What:** `SearchFoundSpot` chooses the marks that hold the most of the searched words closest together. A result
+  carries the words around its find (`foundPassage`); the open card and the reader look for them in the book's text and,
+  when the wording differs, take the best find of the whole paragraph. The reader first lands on the paragraph as
+  before and, in the same pass, moves to the found words only when they are not in view.
+- **Why:** each of the three took the first mark of its own text. In a paragraph of many screens ("מצוות תפילין" in Or
+  Sameach, Talmud Torah 1:2) the open card showed a passage with one of the words, and the book opened with none in view.
+- **Rejected:** always starting the folded card at the best find: a short result would lose its first words although
+  all of it fits. It moves there only when the best find would not be shown.
+- **Not covered:** the study layouts scroll by whole verses (`LibraryStudySourcePane`) and still land on the paragraph's
+  start. A restored tab keeps its own scroll place.
+- **If undone:** the card and the book lead to different places in long paragraphs.
+- **Where:** `MaktabahSearchSnippetFormatter.swift`; `SearchPreviewSegment.around`; `iOSIbarotTextView.foundWords`.
+- **Test:** `SearchFoundLineSplitTests` (long paragraph, equal finds). The reader's scroll itself has no test and is
+  not yet seen on screen.
+
+### The iPhone's lists end under the search field with the system's hard edge (2026-12-24)
+- **What:** Library, notes and history on the iPhone use the hard top scroll edge. The iPad keeps the automatic one.
+- **Why:** The automatic edge is hard on the iPad and soft on the iPhone. The soft one only blurs, so rows stayed
+  readable behind the title and the search field.
+- **Rejected:** painting a cover in the app's paper; a cover above the iPad's Settings showed as a block (see above).
+- **If undone:** rows show through the title and the field again.
+- **Where:** `iOSLibraryViewController`, `iOSAnnotationViewController`, `iOSHistoryView`.
+- **Test:** `LibraryListBarTests.testTheListsEndUnderTheIPhonesSearchField`. Not yet seen on screen.
+
+### UIKit hides the tab bar for the first frame of a restored book (2026-12-24)
+- **What:** A marker in the iPhone's library tab hides the bar as the tab enters the window. SwiftUI decides after that.
+- **Why:** SwiftUI applies `toolbarVisibility` only after the TabView's first frame, and that frame stays while the
+  reader loads. Measured in a Mac Catalyst model of the same structure.
+- **Rejected:** asking SwiftUI earlier or from every tab (24fae412, 44d88f7e): right from the second frame on only.
+- **If undone:** the tab bar flashes at every launch with a book open.
+- **Where:** `FirstFrameTabBarHider` in `iPhoneLayout.swift`.
+- **Test:** `ReaderStageTests.testTheFirstFrameOfALaunchHasTheRightBar`. Not yet seen on screen.
+
+### A Sefaria "Section" inside a chapter is a "סעיף" (2026-12-24)
+- **What:** Under a level named Chapter, Perek or Siman, "Section" is "סעיף". Elsewhere it stays "חלק". A Hebrew name
+  from the source (`heSectionNames`) still wins.
+- **Why:** In Hebrew books "חלק" is a part or a volume. Owner request, on Peninei Halakhah.
+- **If undone:** the passages of a chapter read "חלק א׳", "חלק ב׳".
+- **Where:** `SefariaNavigationParser.hebrewSectionNames(of:)`.
+- **Test:** `ContentsLanguageTests`.
+
 ### Navon's window has no close button, and closing it from inside works
 - **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
   either: it closes by pulling it down. The chat in the study panel keeps its button, because it cannot be pulled.

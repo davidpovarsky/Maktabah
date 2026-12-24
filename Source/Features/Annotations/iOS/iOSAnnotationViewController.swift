@@ -418,6 +418,8 @@ class iOSAnnotationViewController: UIViewController {
         collectionView.contentInsetAdjustmentBehavior = .automatic
         collectionView.semanticContentAttribute = .unspecified
         collectionView.delegate = self
+        // As in the library: the iPhone's soft edge leaves rows readable behind the search field.
+        if UIDevice.current.userInterfaceIdiom == .phone { collectionView.topEdgeEffect.style = .hard }
 
         let refreshControl = UIRefreshControl()
         refreshControl.addTarget(self, action: #selector(handleRefresh), for: .valueChanged)

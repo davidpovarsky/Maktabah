@@ -171,6 +171,45 @@ final class ReaderStageTests: XCTestCase {
         XCTAssertEqual(iOSTab(rawValue: UserDefaults.standard.integer(forKey: "lastSelectedTab")), .viewer)
     }
 
+    /// Draws with every frame of its window, and so sees also the first one, which the test above can miss.
+    private final class FrameWitness: UIView {
+        var barHidden: [Bool] = []
+        override func draw(_ rect: CGRect) {
+            func tabs(_ controller: UIViewController) -> UITabBarController? {
+                (controller as? UITabBarController) ?? controller.children.lazy.compactMap(tabs).first
+            }
+            if let bar = window?.rootViewController.flatMap(tabs) { barHidden.append(bar.isTabBarHidden) }
+            if barHidden.count < 20 { DispatchQueue.main.async { [weak self] in self?.setNeedsDisplay() } }
+        }
+    }
+
+    /// SwiftUI hides the bar only after the first frame, which stayed for 0.2 s while the reader loaded (app 14).
+    func testTheFirstFrameOfALaunchHasTheRightBar() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        for hasBook in [true, false] {
+            if hasBook { saveSession(on: .viewer) } else { iOSReaderSessionManager.shared.clearSession() }
+            let manager = makeManager()
+            _ = manager.prepareReaderRestore()
+            manager.switchToMode(.viewer)
+            let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: Phone(
+                manager: manager, session: nil, restoresSavedSession: true, tab: .viewer))
+            window.makeKeyAndVisible()
+            defer { window.isHidden = true }
+            let witness = FrameWitness(frame: CGRect(x: 0, y: 0, width: 4, height: 4))
+            window.addSubview(witness)
+            try await wait("the frames") { witness.barHidden.count >= 20 }
+            XCTAssertEqual(Set(witness.barHidden), [hasBook], "a book came back: \(hasBook), bar hidden: \(witness.barHidden)")
+            guard hasBook else { continue }
+            manager.selectedBook = nil
+            let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+            try await wait("the tab bar after the book closed") { !tabs.isTabBarHidden }
+        }
+    }
+
     func testTheFirstBookOpenedFromTheNotesTabHidesTheTabBar() async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
         let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")

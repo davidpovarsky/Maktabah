@@ -15,14 +15,24 @@ final class ScrollState {
 
 // MARK: - Card size
 
-/// A book's card is one line high, as in the original. In large text a name gets a second line, because
-/// one line held only its first word or two.
+/// A book's card is one line high, as in the original. In large text a name wraps, and the card has room for all
+/// of it: at the largest size two lines held only two words of "פניני הלכה, תפילה".
 enum HistoryBookCardSize {
     static func nameLines(_ size: DynamicTypeSize) -> Int { size >= .xxxLarge ? 2 : 1 }
 
-    /// `line` is the height of one line of the name in the current text size.
-    static func height(_ size: DynamicTypeSize, line: CGFloat) -> CGFloat {
-        nameLines(size) == 1 ? 50 : max(50, line * 2 + 20)
+    /// `line` is the height of one line of the name in the current text size; `names` are the books that share it.
+    static func height(_ size: DynamicTypeSize, line: CGFloat, names: [String]) -> CGFloat {
+        guard nameLines(size) > 1 else { return 50 }
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        let font = UIFont.preferredFont(forTextStyle: .headline, compatibleWith: traits)
+        // The card without its margins, the star and the gap before it.
+        let width = maxWidth(size) - 24 - 8 - line
+        let lines = names.map { name in
+            let box = (name as NSString).boundingRect(with: CGSize(width: width, height: .greatestFiniteMagnitude),
+                                                      options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil)
+            return Int((box.height / font.lineHeight).rounded(.up))
+        }
+        return max(50, line * CGFloat(max(nameLines(size), lines.max() ?? 0)) + 20)
     }
 
     static func maxWidth(_ size: DynamicTypeSize) -> CGFloat { nameLines(size) == 1 ? 250 : 300 }
@@ -38,7 +48,9 @@ struct HistoryHorizontalGrid: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .headline) private var nameLine: CGFloat = 23
-    private var cardHeight: CGFloat { HistoryBookCardSize.height(typeSize, line: nameLine) }
+    private func cardHeight(_ books: [BooksData]) -> CGFloat {
+        HistoryBookCardSize.height(typeSize, line: nameLine, names: books.map(\.book))
+    }
     private let cardSpacing: CGFloat = 10
 
     @State private var scrollState = ScrollState()
@@ -54,7 +66,7 @@ struct HistoryHorizontalGrid: View {
 
     private var contentHeight: CGFloat {
         guard actualRowCount > 0 else { return 0 }
-        return CGFloat(actualRowCount) * cardHeight + CGFloat(actualRowCount - 1) * cardSpacing
+        return rows.reduce(0) { $0 + cardHeight($1) } + CGFloat(actualRowCount - 1) * cardSpacing
     }
 
     /// Bagi books ke dalam row secara interleaved
@@ -80,7 +92,7 @@ struct HistoryHorizontalGrid: View {
                     rowBooks: rowBooks,
                     viewModel: viewModel,
                     scrollState: scrollState,
-                    cardHeight: cardHeight,
+                    cardHeight: cardHeight(rowBooks),
                     cardSpacing: cardSpacing,
                     navigationManager: navigationManager,
                     isRTL: isRTL
@@ -280,7 +292,7 @@ struct BookCard: View {
                 Text(book.book)
                     .font(book.book.containsArabicCharacters ? ReaderViewModel.kfgqpcList : .headline)
                     .foregroundColor(.primary)
-                    .lineLimit(HistoryBookCardSize.nameLines(typeSize))
+                    .lineLimit(HistoryBookCardSize.nameLines(typeSize) == 1 ? 1 : nil)
                     .multilineTextAlignment(.leading)
 
                 if !historySection {

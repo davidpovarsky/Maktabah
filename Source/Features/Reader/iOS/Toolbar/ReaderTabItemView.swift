@@ -11,6 +11,7 @@ struct ReaderTabsView: View {
     @Environment(iOSNavigationManager.self) var bManager
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.chavrusaReaderNavigationChromeVisible) private var chromeVisible
+    @State private var stripWidth: CGFloat = 0
 
     private var isCompactHeight: Bool {
         verticalSizeClass == .compact
@@ -25,6 +26,7 @@ struct ReaderTabsView: View {
                             tab: tab,
                             isActive: bManager.activeTabId == tab.id,
                             isCompactHeight: isCompactHeight,
+                            nameWidth: ReaderTabItemView.nameWidth(strip: stripWidth),
                             onSelect: {
                                 bManager.selectTab(id: tab.id)
                                 scrollToTab(tab.id, proxy: proxy)
@@ -61,7 +63,8 @@ struct ReaderTabsView: View {
             }
             // Opening the sidebar narrows the strip, and a scroll view keeps its offset. Only a new
             // width moves it: the reader's own scrolling of the strip stays as it is.
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { _ in
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                stripWidth = width
                 guard let activeId = bManager.activeTabId else { return }
                 proxy.scrollTo(activeId, anchor: .center)
             }
@@ -79,8 +82,15 @@ struct ReaderTabItemView: View {
     let tab: iOSNavigationManager.ReaderTab
     let isActive: Bool
     var isCompactHeight: Bool = false
+    var nameWidth: CGFloat = 250
     let onSelect: () -> Void
     let onClose: () -> Void
+
+    /// Beside the study panel the strip is narrower than a long name: the tab was cut at both ends, with its
+    /// close button and without a "…". 60 pt are the close button, the gaps and the margins.
+    static func nameWidth(strip: CGFloat) -> CGFloat {
+        strip > 0 ? min(250, max(60, strip - 60)) : 250
+    }
 
     var body: some View {
         HStack(alignment: .center, spacing: 6) {
@@ -104,7 +114,7 @@ struct ReaderTabItemView: View {
                     .fontWeight(isActive ? .medium : .regular)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .frame(maxWidth: 250)
+                    .frame(maxWidth: nameWidth)
                     .foregroundColor(
                         isActive
                             ? Color.accentColor

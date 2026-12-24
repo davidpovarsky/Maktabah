@@ -690,7 +690,7 @@ enum SefariaNavigationParser {
         "mitzvah": "מצוה", "volume": "כרך", "topic": "נושא"
     ]
 
-    /// "פרק ט״ו" and, inside it, "חלק ו׳". A level the source does not name has the letters alone; at the top it is
+    /// "פרק ט״ו" and, inside it, "סעיף ו׳". A level the source does not name has the letters alone; at the top it is
     /// a chapter, as it always was here.
     private static func hebrewSectionTitle(_ number: Int, depth: Int, names: [String?]) -> String {
         let numeral = hebrewNumeral(from: number)
@@ -703,7 +703,12 @@ enum SefariaNavigationParser {
         let english = strings(object["sectionNames"]) ?? []
         return (0..<max(hebrew.count, english.count)).map { index in
             if let name = hebrew[safe: index], !name.isEmpty { return name }
-            return english[safe: index].flatMap { hebrewSectionNames[$0.lowercased()] }
+            guard let name = english[safe: index]?.lowercased() else { return nil }
+            // In Hebrew books "חלק" is a part or a volume; a numbered passage inside a chapter is a "סעיף".
+            if name == "section", english.prefix(index).contains(where: { ["chapter", "perek", "siman"].contains($0.lowercased()) }) {
+                return "סעיף"
+            }
+            return hebrewSectionNames[name]
         }
     }
 

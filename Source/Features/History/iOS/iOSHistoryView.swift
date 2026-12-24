@@ -9,6 +9,7 @@ struct iOSHistoryView: View {
     var viewModel = HistoryViewModel.shared
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
     var donationManager = DonationManager.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let filteredFavorites = viewModel.filteredFavorites
@@ -49,12 +50,27 @@ struct iOSHistoryView: View {
             }
             #endif
         }
+        // As in the library and the notes, which stand under the same title and search field.
+        .scrollEdgeEffectStyle(MaktabahApp.isIpad ? .automatic : .hard, for: .top)
         .refreshable {
             CloudKitSyncManager.shared.fetchChanges()
             try? await Task.sleep(nanoseconds: 1_000_000_000)
         }
         .withActiveIntegrationStates()
         .navigationTitle(Text(.Library.historyAndFavorites))
+        .toolbar {
+            // The system's large title neither wraps nor shrinks: at the largest text sizes it was cut.
+            if !MaktabahApp.isIpad, typeSize.isAccessibilitySize {
+                ToolbarItem(placement: .largeTitle) {
+                    Text(.Library.historyAndFavorites)
+                        .font(.largeTitle.bold())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityAddTraits(.isHeader)
+                }
+            }
+        }
         .modifier(MaktabahNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
         }
     }

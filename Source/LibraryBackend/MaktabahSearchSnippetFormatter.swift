@@ -136,6 +136,68 @@ enum SearchFoundLineText {
     }
 }
 
+/// Which of the found words a result leads to. The folded card, the open card and the reader all ask here: each used to
+/// take the first mark of its own text, and in a long paragraph that was another passage than the one the card showed.
+enum SearchFoundSpot {
+    /// Words further apart than about the three lines of a card are not one find.
+    private static let closeness = 240
+
+    /// The marks that hold the most of the `searched` words closest together; the first such place.
+    static func best(of marks: [Range<Int>], in line: [Character], searched: [String]) -> Range<Int>? {
+        // Neighbouring words can be one mark.
+        let words = marks.flatMap { mark in
+            line[mark].split(whereSeparator: \.isWhitespace).map { $0.startIndex..<$0.endIndex }
+        }.sorted { $0.lowerBound < $1.lowerBound }
+        let kinds = SearchMarkColorOrder.indexes(of: words.map { String(line[$0]) }, searched: searched)
+        var best: (count: Int, range: Range<Int>)?
+        for start in words.indices {
+            var seen: Set<Int> = []
+            for end in start..<words.count {
+                let range = words[start].lowerBound..<max(words[start].upperBound, words[end].upperBound)
+                guard end == start || range.count <= closeness else { break }
+                guard seen.insert(kinds[end]).inserted else { continue }
+                if best.map({ seen.count > $0.count || (seen.count == $0.count && range.count < $0.range.count) }) ?? true {
+                    best = (seen.count, range)
+                }
+            }
+        }
+        // One word alone: its first find, not its shortest form.
+        return best.flatMap { $0.count == 1 ? words.first : $0.range }
+    }
+
+    /// The words around the best find of a result, by which it is recognized in the book's own text.
+    static func passage(of line: [Character], marks: [Range<Int>], searched: [String]) -> String {
+        guard let found = best(of: marks, in: line, searched: searched) else { return "" }
+        return String(line[SearchFoundLineText.shown(of: line, mark: found, charactersBefore: 40, count: found.count + 80)])
+    }
+
+    /// Where the found words of a result stand in the book's text: inside its `passage`, or, when the wording differs, the
+    /// best find of the whole text.
+    static func find(in text: String, marks: [NSRange], passage: String?, searched: [String]) -> NSRange? {
+        let line = Array(text)
+        var offsets = [0]
+        for character in line { offsets.append(offsets[offsets.count - 1] + character.utf16.count) }
+        // Marks cover whole letters with their vowel points; a bound inside a character moves out to it.
+        func index(_ offset: Int) -> Int {
+            var low = 0, high = offsets.count - 1
+            while low < high { let middle = (low + high) / 2; if offsets[middle] < offset { low = middle + 1 } else { high = middle } }
+            return low
+        }
+        let marks = marks.compactMap { mark -> Range<Int>? in
+            guard mark.length > 0, mark.location >= 0, NSMaxRange(mark) <= offsets[offsets.count - 1] else { return nil }
+            let end = index(NSMaxRange(mark)), start = index(mark.location)
+            return min(offsets[start] > mark.location ? start - 1 : start, end - 1)..<end
+        }
+        var candidates = marks
+        if let passage, let place = SearchFoundLineText.place(of: Array(passage), in: line, marks: marks) {
+            let inside = marks.filter { $0.overlaps(place) }
+            if !inside.isEmpty { candidates = inside }
+        }
+        guard let found = best(of: candidates, in: line, searched: searched) else { return nil }
+        return NSRange(location: offsets[found.lowerBound], length: offsets[found.upperBound] - offsets[found.lowerBound])
+    }
+}
+
 public enum MaktabahSearchSnippetFormatter {
     public static func formatSnippet(_ html: String) -> (attributedString: NSAttributedString, highlightTerms: [String]) {
         var highlightTerms: [String] = []

@@ -18,12 +18,14 @@ final class SmallTextFaultsTests: XCTestCase {
     }
 
     /// In large text one line held only the first word or two of a book's name.
-    func testAHistoryCardGivesALargeNameTwoLinesAndRoomForThem() {
+    func testAHistoryCardHasRoomForAWholeNameInLargeText() {
         XCTAssertEqual(HistoryBookCardSize.nameLines(.large), 1)
-        XCTAssertEqual(HistoryBookCardSize.height(.large, line: 22), 50)
+        XCTAssertEqual(HistoryBookCardSize.height(.large, line: 22, names: ["פניני הלכה, תפילה"]), 50)
         for size in [DynamicTypeSize.xxxLarge, .accessibility1, .accessibility5] {
             XCTAssertEqual(HistoryBookCardSize.nameLines(size), 2)
-            XCTAssertGreaterThan(HistoryBookCardSize.height(size, line: 60), 120)
+            XCTAssertGreaterThan(HistoryBookCardSize.height(size, line: 60, names: ["שמות"]), 120)
         }
+        let long = "אור שמח על משנה תורה, הלכות תלמוד תורה"
+        XCTAssertGreaterThan(HistoryBookCardSize.height(.accessibility5, line: 72, names: ["שמות", long]), 72 * 4)
     }
 }

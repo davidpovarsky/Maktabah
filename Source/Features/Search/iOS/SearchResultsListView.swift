@@ -128,7 +128,8 @@ struct SearchResultsListView: View {
     @State private var selectedVersionIndex: [String: Int] = [:]
     @State private var unfoldedBookIDs: Set<String> = []
     @State private var cache = SearchResultSectionCache()
-    @State private var actions = SearchResultCardActions()
+    /// Not private, so that a test can open a place.
+    @State var actions = SearchResultCardActions()
     @State private var rowFrames = SearchRowFrames()
     /// Rows on screen when the last page was requested without a tap.
     @State private var automaticPageRowCount: Int?
@@ -278,6 +279,9 @@ struct SearchResultsListView: View {
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
                 .equatable()
+                // UIKit does not measure a section's last row again while it has no height, so it never opened
+                // before a scroll. Any height above none, which is drawn as one pixel, is enough.
+                .frame(minHeight: part == .below && endsCard ? SearchCardGrowth.lastRowHeight : nil, alignment: .top)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                     rowFrames.parts[group.id, default: [:]][part] = $0
                     if part == .below {
@@ -310,6 +314,8 @@ struct SearchResultsListView: View {
                 .listRowBackground(Group {
                     if part == .found {
                         SearchCardFoundBackground(endsCard: endsCard, state: state)
+                    } else if part == .below {
+                        SearchCardBelowBackground(state: state)
                     } else {
                         Color.appCellBackground
                     }
@@ -690,8 +696,9 @@ struct SearchPreviewSegment: Identifiable {
     let isMatch: Bool
 
     /// The found line with two lines on each side. A page kept as one long
-    /// line is cut around the first marked word.
-    static func around(_ locator: TextLocator, in segments: [LibraryTextSegment], terms: [String]) -> [Self] {
+    /// line is cut around the place that the folded card shows (SearchFoundSpot).
+    static func around(_ locator: TextLocator, in segments: [LibraryTextSegment], terms: [String],
+                       passage: String? = nil, searched: [String] = []) -> [Self] {
         let lines = segments.map { segment in
             (id: segment.locator.persistenceKey, locator: segment.locator, primary: segment.primaryText.readerPlainText,
              translation: segment.translation?.readerPlainText ?? "")
@@ -704,7 +711,8 @@ struct SearchPreviewSegment: Identifiable {
             let isMatch = index == found
             @MainActor func line(_ text: String) -> Line? {
                 guard !text.isEmpty else { return nil }
-                return Line(text: excerpt(text, marking: isMatch ? terms : [], endsAtMatch: index < center),
+                return Line(text: excerpt(text, marking: isMatch ? terms : [], endsAtMatch: index < center,
+                                          passage: passage, searched: searched),
                             isRTL: text.isParagraphRTL, hasMarks: isMatch && !ranges(of: terms, in: text).isEmpty)
             }
             return Self(id: lines[index].id, primary: line(lines[index].primary),
@@ -724,15 +732,17 @@ struct SearchPreviewSegment: Identifiable {
             searchText: "", mode: nil, baseColor: .highlightText, highlightTerms: terms)
     }
 
-    private static func excerpt(_ text: String, marking terms: [String], endsAtMatch: Bool) -> AttributedString {
+    private static func excerpt(_ text: String, marking terms: [String], endsAtMatch: Bool,
+                                passage: String?, searched: [String]) -> AttributedString {
         let limit = terms.isEmpty ? 260 : 900
         let source = text as NSString
         var window = NSRange(location: 0, length: source.length)
         let marks = ranges(of: terms, in: text).sorted { $0.location < $1.location }
         if source.length > limit {
+            let found = terms.isEmpty ? nil : SearchFoundSpot.find(in: text, marks: marks, passage: passage, searched: searched)
             let start = terms.isEmpty
                 ? (endsAtMatch ? source.length - limit : 0)
-                : min(max(0, (marks.first?.location ?? 0) - limit / 3), source.length - limit)
+                : min(max(0, (found?.location ?? 0) - limit / 3), source.length - limit)
             window = source.rangeOfComposedCharacterSequences(for: NSRange(location: start, length: limit))
         }
         var result = AttributedString()

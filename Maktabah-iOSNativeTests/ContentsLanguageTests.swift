@@ -26,7 +26,7 @@ final class ContentsLanguageTests: XCTestCase {
         XCTAssertEqual(result.map(\.title), ["פרקים", "נושאים"])
         XCTAssertEqual(result[0].nodes.map(\.title), ["פרק א׳", "פרק ב׳"])
         XCTAssertEqual(result[0].nodes[0].children.map(\.title),
-                       ["חלק א׳", "חלק ב׳", "חלק ג׳", "חלק ד׳", "חלק ה׳", "חלק ו׳"])
+                       ["סעיף א׳", "סעיף ב׳", "סעיף ג׳", "סעיף ד׳", "סעיף ה׳", "סעיף ו׳"])
         XCTAssertEqual(result[1].nodes.map(\.title), ["ו – הנוסח הקבוע"])
         // Only the words change; the place a row opens does not.
         XCTAssertEqual(result[0].nodes[0].children[5].locator.position, .canonicalRef("Peninei Halakhah, Prayer 1:6"))
@@ -51,6 +51,8 @@ final class ContentsLanguageTests: XCTestCase {
         // The Hebrew names of the source come first, and a level nobody named has the letters alone.
         XCTAssertEqual(try first(#""sectionNames":["Chapter","Section"],"heSectionNames":["שער","הלכה"]"#),
                        ["פרקים", "שער א׳", "הלכה א׳"])
+        // A Section that holds the chapters is a part of the book, not a passage.
+        XCTAssertEqual(Array(try first(#""sectionNames":["Section","Chapter"]"#).dropFirst()), ["חלק א׳", "פרק א׳"])
         XCTAssertEqual(try first(#""sectionNames":["Chapter","Unknown"]"#), ["פרקים", "פרק א׳", "א׳"])
         XCTAssertEqual(try first(#""sectionNames":["Daf","Line"]"#, #"["Talmud","Integer"]"#)[1], "ב׳ ע״א")
     }
@@ -61,6 +63,17 @@ final class ContentsLanguageTests: XCTestCase {
             schema: JSONDecoder().decode(SefariaJSONValue.self, from: Data(schema.utf8)),
             indexTitle: "Work", prefersHebrew: true)
         XCTAssertEqual(result[0].nodes.map(\.title), ["פרק א׳"])
-        XCTAssertEqual(result[0].nodes[0].children.map(\.title), ["חלק א׳", "חלק ב׳"])
+        XCTAssertEqual(result[0].nodes[0].children.map(\.title), ["סעיף א׳", "סעיף ב׳"])
+    }
+
+    /// The slider spans the whole book, and its ends read "חלק א׳" and "חלק ג׳" of two different chapters.
+    @MainActor func testAPlaceOnTheSliderNamesItsChapter() throws {
+        for (hebrew, places) in [(true, ["פרק א׳, סעיף א׳", "פרק ב׳, סעיף ג׳"]), (false, ["1:1", "2:3"])] {
+            let model = BookTOCViewModel(connFactory: { BookConnection() })
+            model.navigationStructures = try structures(peninei, title: "Peninei Halakhah, Prayer",
+                                                        chapters: "[[4,4],[5,1,2]]", alternates: topic, hebrew: hebrew)
+            let items = model.flatNavigationItems(for: try XCTUnwrap(model.navigationStructures.first).id)
+            XCTAssertEqual([items.first, items.last].compactMap { $0 }.map(model.placeTitle), places)
+        }
     }
 }
