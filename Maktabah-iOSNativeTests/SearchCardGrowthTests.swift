@@ -90,19 +90,21 @@ final class SearchCardGrowthTests: XCTestCase {
         let card = list.convert(try XCTUnwrap(frames.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }), to: window)
 
         let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
+        format.scale = 3
         format.preferredRange = .standard
         let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
-        // Columns from the card's left edge until its own colour begins, one point inside the edge.
-        func cut(at y: CGFloat) throws -> Int {
-            let inside = try XCTUnwrap(Self.pixel(image, x: Int(card.midX), y: Int(y)))
-            return try XCTUnwrap((0..<60).first { Self.pixel(image, x: Int(card.minX) + $0, y: Int(y)) == inside })
+        // Points from the card's left edge until its own colour begins, four points inside the edge. Nearer the
+        // edge the curve is so flat that a card ending on part of a point gave 19 below and 26 above.
+        func cut(at y: CGFloat) throws -> Double {
+            let row = Int((y * 3).rounded(.down)), left = Int((card.minX * 3).rounded())
+            let inside = try XCTUnwrap(Self.pixel(image, x: Int(card.midX * 3), y: row))
+            return Double(try XCTUnwrap((0..<180).first { Self.pixel(image, x: left + $0, y: row) == inside })) / 3
         }
-        let top = try cut(at: card.minY + 1), bottom = try cut(at: card.maxY - 2)
+        let top = try cut(at: card.minY + 4), bottom = try cut(at: card.maxY - 4)
         XCTAssertGreaterThan(top, 5)
-        XCTAssertEqual(Double(bottom), Double(top), accuracy: 4)
+        XCTAssertEqual(bottom, top, accuracy: 2, "card \(card)")
     }
 
     /// Places of one book ran into each other: the next place's first row hid the
