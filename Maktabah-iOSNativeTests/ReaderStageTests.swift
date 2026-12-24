@@ -102,6 +102,29 @@ final class ReaderStageTests: XCTestCase {
         XCTAssertTrue(tabs.isTabBarHidden, "the tab bar lies over the reader's bar")
     }
 
+    /// The tabs' own request for the reader must not undo the search screen's, which frees the room for the keyboard.
+    func testTheSearchTabHidesTheTabBarWhileTheKeyboardIsUp() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad keeps its tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        UserDefaults.standard.set(iOSTab.search.rawValue, forKey: "lastSelectedTab")
+        let manager = iOSNavigationManager()
+        manager.switchToMode(iOSTab.search.appMode)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Phone(manager: manager, session: nil, tab: .search))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await wait("the tabs") { self.controllers(UITabBarController.self, in: window).count == 1 }
+        try await Task.sleep(for: .seconds(1))
+        let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+        XCTAssertFalse(tabs.isTabBarHidden, "no keyboard yet")
+        NotificationCenter.default.post(name: UIResponder.keyboardWillShowNotification, object: nil)
+        try await wait("the tab bar to leave for the keyboard") { tabs.isTabBarHidden }
+        NotificationCenter.default.post(name: UIResponder.keyboardWillHideNotification, object: nil)
+        try await wait("the tab bar after the keyboard") { !tabs.isTabBarHidden }
+    }
+
     private func openAndClose(from host: AppMode) async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone's reader is not a split view")
         let manager = iOSNavigationManager()
