@@ -12,7 +12,7 @@ final class MaktabahSpotlightLifecycle {
     private var tasks: [BackendID: Task<Void, Never>] = [:]
     private var generations: [BackendID: UUID] = [:]
     private var active = false
-    private let logger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "LibrarySpotlight")
+    private let logger = Logger(subsystem: "com.itorah.maayanot", category: "LibrarySpotlight")
 
     func start() {
         guard observations.isEmpty else { return }

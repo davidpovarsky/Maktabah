@@ -461,7 +461,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(pending.request.appID, "nativeapp.textstudio")
         XCTAssertEqual(pending.request.operation, "insert")
         XCTAssertEqual(pending.request.inputs.compactMap(\.text).joined(separator: "\n"), "")
-        XCTAssertEqual(pending.request.source.appID, "com.davidpovarsky.chavrusatext")
+        XCTAssertEqual(pending.request.source.appID, "com.itorah.maayanot")
         XCTAssertEqual(pending.request.source.documentText, "")
         XCTAssertFalse(pending.acknowledged)
         let documentData = Data(try XCTUnwrap(pending.request.source.metadata["otzaria.annotation.v1"]).utf8)
@@ -632,8 +632,8 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         let metadata = try XCTUnwrap(try PropertyListSerialization.propertyList(
             from: Data(contentsOf: container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")),
             options: [], format: nil) as? [String: Any])
-        XCTAssertEqual(metadata["MCMMetadataIdentifier"] as? String, "com.davidpovarsky.chavrusatext")
-        guard metadata["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext" else {
+        XCTAssertEqual(metadata["MCMMetadataIdentifier"] as? String, "com.itorah.maayanot")
+        guard metadata["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot" else {
             throw error("The recovery fixture requires the actual source app's data container")
         }
         let documents = container.appendingPathComponent("Documents", isDirectory: true)
@@ -1559,7 +1559,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertEqual(additions.count, 1)
         let record = try XCTUnwrap(additions.first)
         XCTAssertEqual(record.request.appID, "org.itorah.miniapps.fileworkshop")
-        XCTAssertEqual(record.request.source.appID, "com.davidpovarsky.chavrusatext")
+        XCTAssertEqual(record.request.source.appID, "com.itorah.maayanot")
         XCTAssertEqual(record.request.source.kind, nativeEditor ? "native-annotation" : "annotation")
         XCTAssertNil(record.result); XCTAssertFalse(record.acknowledged)
         return record
@@ -2120,7 +2120,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
         guard FileManager.default.fileExists(atPath: directory.path) else { return [] }
         return try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }.map { try JSONDecoder().decode(Record.self, from: Data(contentsOf: $0)) }
-            .filter { $0.request.source.appID == "com.davidpovarsky.chavrusatext" }
+            .filter { $0.request.source.appID == "com.itorah.maayanot" }
     }
 
     private func persistedReceipt(requestID: UUID, databasePath: String) throws -> Receipt {
@@ -2185,7 +2185,7 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
     @MainActor
     private func retainScreenshot(_ application: XCUIApplication, named name: String) {
         retainImageOriginProcess(application,
-            bundle: application === app ? "com.davidpovarsky.chavrusatext" : "com.itorah.hanlinminiapps",
+            bundle: application === app ? "com.itorah.maayanot" : "com.itorah.hanlinminiapps",
             phase: name)
         let attachment = XCTAttachment(screenshot: application.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)

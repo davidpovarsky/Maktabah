@@ -22,7 +22,7 @@ CRASH_DIR="$ROOT/build/logs/crashes"
 
 mkdir -p "$SCREENSHOT_DIR" "$LOG_DIR" "$REPORT_DIR" "$CRASH_DIR"
 
-BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.davidpovarsky.chavrusatext")"
+BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.itorah.maayanot")"
 echo "Target app: $APP (bundle: $BUNDLE_ID)"
 
 # 1. Admit the actual app only to the selected SDK-matched iOS 27 runtime.

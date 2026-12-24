@@ -13,8 +13,8 @@ import time
 import unittest
 
 
-APP_GROUP_IDENTIFIER = "group.com.davidpovarsky.itorah"
-CHAVRUSA_TEXT_APP_GROUP_IDENTIFIER = "group.com.davidpovarsky.chavrusatext"
+APP_GROUP_IDENTIFIER = "group.com.itorah.shared"
+CHAVRUSA_TEXT_APP_GROUP_IDENTIFIER = "group.com.itorah.maayanot"
 OTZARIA_NAMESPACE = "Otzaria"
 PRODUCTION_PROFILE = "production"
 MINI_TEST10_PROFILE = "miniTest10"

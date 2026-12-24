@@ -95,7 +95,7 @@ def main():
                 calls.append(command)
                 assert command == [
                     "xcrun", "simctl", "get_app_container", "FIXTURE-UDID",
-                    "com.davidpovarsky.chavrusatext", "data"
+                    "com.itorah.maayanot", "data"
                 ], "Only the existing container lookup is doubled"
                 assert kwargs == {"text": True, "timeout": 45}
                 if container_error:
@@ -124,7 +124,7 @@ def main():
             assert report["status"] == expected, report
             assert device["nativeRoutingLog"] == report
             assert report["udid"] == "FIXTURE-UDID"
-            assert report["bundleID"] == "com.davidpovarsky.chavrusatext"
+            assert report["bundleID"] == "com.itorah.maayanot"
             retained_log = retained_dir / "otzaria-reader.log"
             if expected == "RETAINED":
                 assert report["actualContainer"] == str(actual_container)

@@ -714,7 +714,7 @@ def observe_generated_expo_providers(report, *, generate=False):
     manifest = json.loads(manifest_raw)
     require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
             "Unexpected original system Expo target manifest")
-    system_plan = policy["make_plan"](ROOT, "com.davidpovarsky.chavrusatext")
+    system_plan = policy["make_plan"](ROOT, "com.itorah.maayanot")
     definitions = {row["name"]: row for row in system_plan["targets"]}
     for name, definition in definitions.items():
         require(name not in permitted, "System Expo target replaces an original host")

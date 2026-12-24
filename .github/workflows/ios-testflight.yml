@@ -52,7 +52,7 @@ env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
-  APP_BUNDLE_ID: com.davidpovarsky.chavrusatext
+  APP_BUNDLE_ID: com.itorah.maayanot
   APP_STORE_CONNECT_APP_ID: '6809559414'
   TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
   DATA_PROFILE: ${{ inputs.data_profile }}
@@ -834,7 +834,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p "$BUILD_DIR/logs"
-          container_id="iCloud.com.davidpovarsky.chavrusatext"
+          container_id="iCloud.com.itorah.maayanot"
           manual_profile_args=()
           if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
             "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/system-extension-signing.py prepare \
@@ -1157,7 +1157,7 @@ jobs:
             --app-entitlements "$BUILD_DIR/logs/archive-app-entitlements.plist" \
             --team-id "$TEAM_ID" \
             --bundle-id "$APP_BUNDLE_ID" \
-            --container-id "iCloud.com.davidpovarsky.chavrusatext"
+            --container-id "iCloud.com.itorah.maayanot"
           if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
             python3 Scripts/CI/system-extension-signing.py verify-app \
               --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
@@ -1298,7 +1298,7 @@ jobs:
             --app-entitlements "$BUILD_DIR/logs/app-entitlements.plist" \
             --team-id "$TEAM_ID" \
             --bundle-id "$APP_BUNDLE_ID" \
-            --container-id "iCloud.com.davidpovarsky.chavrusatext"
+            --container-id "iCloud.com.itorah.maayanot"
           test "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.team-identifier' "$BUILD_DIR/logs/app-entitlements.plist")" = "$TEAM_ID"
 
           case "$(/usr/libexec/PlistBuddy -c 'Print :application-identifier' "$BUILD_DIR/logs/app-entitlements.plist")" in
@@ -1308,23 +1308,23 @@ jobs:
 
           echo "Validating signed application App Groups..."
           signed_groups=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups' "$BUILD_DIR/logs/app-entitlements.plist" 2>/dev/null || true)
-          if ! grep -Fq "group.com.davidpovarsky.chavrusatext" <<< "$signed_groups"; then
-            echo "::error::Signed app is missing required App Group 'group.com.davidpovarsky.chavrusatext'"
+          if ! grep -Fq "group.com.itorah.maayanot" <<< "$signed_groups"; then
+            echo "::error::Signed app is missing required App Group 'group.com.itorah.maayanot'"
             exit 1
           fi
-          if ! grep -Fq "group.com.davidpovarsky.itorah" <<< "$signed_groups"; then
-            echo "::error::Signed app is missing required App Group 'group.com.davidpovarsky.itorah'"
+          if ! grep -Fq "group.com.itorah.shared" <<< "$signed_groups"; then
+            echo "::error::Signed app is missing required App Group 'group.com.itorah.shared'"
             exit 1
           fi
 
           echo "Validating signed application iCloud and push entitlements..."
           signed_containers=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.icloud-container-identifiers' "$BUILD_DIR/logs/app-entitlements.plist" 2>/dev/null || true)
-          grep -Fq "iCloud.com.davidpovarsky.chavrusatext" <<< "$signed_containers" || { echo "::error::Signed app is missing iCloud.com.davidpovarsky.chavrusatext"; exit 1; }
+          grep -Fq "iCloud.com.itorah.maayanot" <<< "$signed_containers" || { echo "::error::Signed app is missing iCloud.com.itorah.maayanot"; exit 1; }
           signed_services=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.icloud-services' "$BUILD_DIR/logs/app-entitlements.plist" 2>/dev/null || true)
           grep -Fq "CloudKit" <<< "$signed_services" || { echo "::error::Signed app is missing CloudKit"; exit 1; }
           grep -Fq "CloudDocuments" <<< "$signed_services" || { echo "::error::Signed app is missing iCloud Documents"; exit 1; }
           signed_ubiquity=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.ubiquity-container-identifiers' "$BUILD_DIR/logs/app-entitlements.plist" 2>/dev/null || true)
-          grep -Fq "iCloud.com.davidpovarsky.chavrusatext" <<< "$signed_ubiquity" || { echo "::error::Signed app is missing the ubiquity container"; exit 1; }
+          grep -Fq "iCloud.com.itorah.maayanot" <<< "$signed_ubiquity" || { echo "::error::Signed app is missing the ubiquity container"; exit 1; }
           test "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.ubiquity-kvstore-identifier' "$BUILD_DIR/logs/app-entitlements.plist")" = "$TEAM_ID.$APP_BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :aps-environment' "$BUILD_DIR/logs/app-entitlements.plist")" = "production"
 

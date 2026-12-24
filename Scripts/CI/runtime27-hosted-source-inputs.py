@@ -49,7 +49,7 @@ CORE_BRIDGE_CASES = (
 )
 CORE_BRIDGE_SOURCE = "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
 CORE_BRIDGE_SOURCE_SHA256 = "cdd5d41a41b8f6016685f5af2d6529cff2afe4b65b3eb8a9ebf7ca87ab8d45e3"
-CORE_GROUP = "group.com.davidpovarsky.itorah"
+CORE_GROUP = "group.com.itorah.shared"
 
 
 def core_bridge_selection(root):

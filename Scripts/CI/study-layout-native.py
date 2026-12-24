@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "build/artifacts/study-layout"
 CORE = BASE / "evidence"
 RAW = BASE / "raw"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 OBSERVER_BUILD = "build/hq-stage2/study-observer-build.json"
 
 

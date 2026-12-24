@@ -36,7 +36,7 @@ struct SystemIntegrationOriginalStore {
         let dictionary = try XCTUnwrap(try PropertyListSerialization.propertyList(
             from: Data(contentsOf: metadata), options: [], format: nil) as? [String: Any])
         XCTAssertEqual(dictionary["MCMMetadataIdentifier"] as? String,
-                       "group.com.davidpovarsky.chavrusatext")
+                       "group.com.itorah.maayanot")
         let location = try JSONDecoder().decode(Publication.self,
             from: Data(contentsOf: root.appendingPathComponent("location-v1.json")))
         XCTAssertEqual(location.version, 1); XCTAssertEqual(location.phase, "ready")

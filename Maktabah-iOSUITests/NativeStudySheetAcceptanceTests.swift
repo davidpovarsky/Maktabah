@@ -266,7 +266,7 @@ class NativeStudySheetUIBase: R27NativeUIBase {
         let application = app!, window = application.windows.firstMatch
         if abs(window.frame.width - size.width) < 2, abs(window.frame.height - size.height) < 2 { return }
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let controls = system.buttons["window-controls:com.davidpovarsky.chavrusatext"]
+        let controls = system.buttons["window-controls:com.itorah.maayanot"]
         XCTAssertTrue(controls.waitForExistence(timeout: 10)); XCTAssertTrue(controls.isHittable); controls.tap()
         let labels = ["Full Screen", "Enter Full Screen", "Zoom", "מסך מלא", "הצג במסך מלא"]
         let predicate = NSPredicate(format: "label IN %@", labels)

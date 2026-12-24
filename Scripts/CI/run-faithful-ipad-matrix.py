@@ -365,7 +365,7 @@ def main(live_provider=None):
                     phase("VERIFYING_ORACLE_LAUNCH")
                     subprocess.run(["xcrun", "simctl", "launch", udid, "com.example.safaritoolbarsearch"], check=True, timeout=90)
                     subprocess.run(["xcrun", "simctl", "terminate", udid, "com.example.safaritoolbarsearch"], check=True, timeout=60)
-                install_owned_app(app, "com.davidpovarsky.chavrusatext", 600)
+                install_owned_app(app, "com.itorah.maayanot", 600)
                 (root / "sim_udid.txt").write_text(udid)
                 phase("PROVISIONING_NATIVE_FIXTURES")
                 for fixture_attempt in range(2):
@@ -440,7 +440,7 @@ def main(live_provider=None):
                 environment = os.environ.copy()
                 if release_manifest:
                     environment["TEST_RUNNER_RUNTIME27_RECORD_CONFIGURATION"] = "1"
-                container = str(resolve_native_container(udid, "com.davidpovarsky.chavrusatext", "data", timeout=45))
+                container = str(resolve_native_container(udid, "com.itorah.maayanot", "data", timeout=45))
                 environment["TEST_RUNNER_FAITHFUL_VIEWPORT_DIRECTORY"] = str(Path(container) / "Documents")
                 if any(case.startswith("GlobalSearchNativeAcceptanceTests/testZayit") for case in selection):
                     environment["TEST_RUNNER_GLOBAL_SEARCH_ZAYIT_CANONICAL_FIXTURE"] = (
@@ -553,11 +553,11 @@ def main(live_provider=None):
                 if requires_native_log_collection(selection):
                     native_dir = artifacts / f"native-routing-logs-{label}"
                     native_dir.mkdir(parents=True, exist_ok=True)
-                    native_log_report = {"udid": udid, "label": label, "bundleID": "com.davidpovarsky.chavrusatext",
+                    native_log_report = {"udid": udid, "label": label, "bundleID": "com.itorah.maayanot",
                                          "collectedAt": datetime.now(timezone.utc).isoformat(), "status": "MISSING"}
                     try:
                         actual_container = Path(subprocess.check_output(
-                            ["xcrun", "simctl", "get_app_container", udid, "com.davidpovarsky.chavrusatext", "data"],
+                            ["xcrun", "simctl", "get_app_container", udid, "com.itorah.maayanot", "data"],
                             text=True, timeout=45).strip())
                         actual_log = actual_container / "Documents/OtzariaLogs/otzaria-reader.log"
                         native_log_report["actualContainer"] = str(actual_container)

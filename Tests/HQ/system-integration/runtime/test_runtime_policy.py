@@ -11,6 +11,7 @@ import shutil
 import tempfile
 import threading
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 import uuid
@@ -191,6 +192,10 @@ class PhasePolicyControls(unittest.TestCase):
             legacy = json.loads(raw)
             self.assertEqual(legacy["source"], "45622786c57526d9707d80385bcb8a325f70c369")
             manifest = legacy["manifest"]
+            # The retained source predates the com.itorah identifiers.
+            observed = mock.patch.object(policy, "BUNDLE", "com.davidpovarsky.chavrusatext")
+            observed.start()
+            self.addCleanup(observed.stop)
         if manifest.get("engineSources"):
             inputs.add(manifest["engineSources"])
         inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())

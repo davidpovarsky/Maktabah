@@ -63,7 +63,7 @@ The runner creates and removes only its own temporary binaries and SQLite module
 
 ## Native acceptance still required
 
-The source at this checkpoint has not been Apple typechecked, built or exercised in Simulator/device. Scheme `Maktabah-iOS`, project `Maktabah.xcodeproj`, runner `xcode-27`, iOS 27, bundle `com.davidpovarsky.chavrusatext`, development team `NA6HPWARQ2`. Both existing Debug and Release URL schemes remain intact. Root integration owns the final HanlinSDK gitlink and provisioning for the newly appended shared group.
+The source at this checkpoint has not been Apple typechecked, built or exercised in Simulator/device. Scheme `Maktabah-iOS`, project `Maktabah.xcodeproj`, runner `xcode-27`, iOS 27, bundle `com.itorah.maayanot`, development team `NA6HPWARQ2`. Both existing Debug and Release URL schemes remain intact. Root integration owns the final HanlinSDK gitlink and provisioning for the newly appended shared group.
 
 The new native lane should reuse `Scripts/CI/hq-stage2-focused-apple.py --build-for-testing` for the real Pods/React/native graph, then run only the new reader/editor/callback cases. Existing native workflows are `otzaria-original-editor-stageb-native.yml` (Original editor saved annotation native acceptance), `otzaria-completion-focused-native.yml` (Original fresh-read no-send native diagnostic), and `otzaria-hanlin-live-native.yml` (Original Hanlin live consumer native acceptance). They are references for original build mechanics, not evidence that the new MiniApps hooks passed. Previously accepted unrelated journeys are not rerun by this change.
 

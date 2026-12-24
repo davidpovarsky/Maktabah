@@ -10,7 +10,7 @@ APP="$1"
 LEXICAL_DB="${2:-${OTZARIA_LEXICAL_DATABASE_PATH:-}}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPORT_DIR="${OTZARIA_MINI_PROFILE_REPORT_DIR:-$ROOT/build/logs}"
-BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.davidpovarsky.chavrusatext")"
+BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.itorah.maayanot")"
 mkdir -p "$REPORT_DIR"
 
 # Select intended stable iOS 18 iPhone simulator
@@ -132,7 +132,7 @@ print_diagnostics() {
   fi
 
   echo "--- Recent Simulator logs for Maktabah (last 3m) ---" >&2
-  xcrun simctl spawn "$UDID" log show     --predicate 'processImagePath contains "Maktabah" || senderImagePath contains "Maktabah" || subsystem contains "com.davidpovarsky"'     --last 3m --style compact 2>/dev/null | tail -n 150 >&2 || echo "Failed to fetch simctl logs" >&2
+  xcrun simctl spawn "$UDID" log show     --predicate 'processImagePath contains "Maktabah" || senderImagePath contains "Maktabah" || subsystem contains "com.itorah"'     --last 3m --style compact 2>/dev/null | tail -n 150 >&2 || echo "Failed to fetch simctl logs" >&2
 
   echo "=== [END DIAGNOSTICS] ===" >&2
 }

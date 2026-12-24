@@ -89,9 +89,9 @@ require(miniDatabase.path.contains("/Profiles/miniTest10/"), "mini profile root 
 
 // MARK: - ITorahSharedContainer Tests
 
-require(ITorahSharedContainer.appGroupIdentifier == "group.com.davidpovarsky.itorah",
+require(ITorahSharedContainer.appGroupIdentifier == "group.com.itorah.shared",
         "canonical iTorah App Group identifier is incorrect")
-require(ITorahSharedContainer.chavrusaTextAppGroupIdentifier == "group.com.davidpovarsky.chavrusatext",
+require(ITorahSharedContainer.chavrusaTextAppGroupIdentifier == "group.com.itorah.maayanot",
         "canonical ChavrusaText App Group identifier is incorrect")
 
 let testContainerDir = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)

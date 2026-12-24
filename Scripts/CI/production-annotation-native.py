@@ -23,7 +23,7 @@ ORIGINAL_SELECTORS = [SELECTOR, BACKFILL_SELECTOR]
 FULLSCREEN_SELECTOR = "ProductionAnnotationEditorAcceptanceTests/testOriginalNotebookFullScreenHidesResumesAndRejectsChangedOwner"
 SELECTORS = ORIGINAL_SELECTORS + [FULLSCREEN_SELECTOR]
 GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": SELECTORS}]
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 PREFIX = "NORMAL_ANNOTATION_STORAGE "
 STAGES_BY_SELECTOR = {
     SELECTOR: ["saved-plain-row", "native-clear-kept-same-uuid", "native-body-saved-same-uuid",

@@ -143,7 +143,7 @@ enum OtzariaMiniAppsNativeFileBudget {
 @MainActor
 final class OtzariaMiniAppsCoordinator {
     static let shared = OtzariaMiniAppsCoordinator()
-    static let sourceAppID = "com.davidpovarsky.chavrusatext"
+    static let sourceAppID = "com.itorah.maayanot"
 
     private struct SceneOwner {
         weak var manager: iOSNavigationManager?

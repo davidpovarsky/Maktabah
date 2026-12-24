@@ -726,7 +726,7 @@ first compiled and run in the second integration build. Until then they are unpr
 ## Build
 
 ### TorahInspectorKit is pinned in five places that move together
-- **What:** The same revision (now ad49bf1) is named in five places:
+- **What:** The same revision (now d86b269) is named in five places:
   1. `Package.swift` (`inspectorDependency`)
   2. `Maktabah.xcodeproj/project.pbxproj`
   3. `Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
@@ -760,6 +760,26 @@ first compiled and run in the second integration build. Until then they are unpr
   `Source/Otzaria/SharedCorpus/OtzariaCorpusLibrary.swift`, `TextVersionMetadata.languageFamily`.
 - **Test:** `OtzariaCorpusLibraryTests` for the shared library. The app adapter has no test and was not built on
   a Mac when this was written.
+
+### Identifiers are com.itorah, without a personal name (2026-12-24)
+- **What:** The app is `com.itorah.maayanot`, and its extensions follow it (`.SystemIntents`, `.Action`,
+  `.SpotlightPreview`, `.Share`). iCloud is `iCloud.com.itorah.maayanot`. The app's own group is
+  `group.com.itorah.maayanot`. The library (Otzaria, Zayit, Sefaria) is in `group.com.itorah.shared`, which
+  Navon and its MiniApps already hold.
+- **Why:** The owner asked for identifiers without a personal name, and allowed new ones because the app is still
+  in development. In the shared group Navon opens the same library with no new entitlement.
+- **No move of old data, on purpose:** A new app ID installs as a separate app. The old app keeps its books, notes
+  and iCloud data untouched; the new app starts empty and downloads the library again.
+- **If undone in one place only:** The app, the Kit (`TorahCorpusPaths.appGroupIdentifier`) and Navon's
+  TorahLibraryKit look for the library in different containers.
+- **Before the first signed build:** The app ID, the four extension IDs, the group, the iCloud container with its
+  CloudKit schema, and the App Store Connect app must be created in the Apple account. Universal links also need
+  the new app ID in the association file on davidpovarsky.github.io; that address itself was not changed.
+- **Where:** `ITorahAppGroupIdentifiers`, `CloudKitCoreManager.containerIdentifier`, the entitlements files,
+  `project.pbxproj`, `Targets/targets.json`, `.github/workflows/ios-testflight.yml` and `cloudkit-schema.yml`.
+  Captured evidence and fixtures keep the old names.
+- **Test:** `Vendor/OtzariaDataProfileTests/main.swift` (the two groups) and
+  `Scripts/CI/verify-ios-signing-entitlements.py`. Not built on a Mac when this was written.
 
 ### DEBUG_INFORMATION_FORMAT=dwarf in local builds
 - **What:** Local builds on the build Mac pass `DEBUG_INFORMATION_FORMAT=dwarf` on the xcodebuild command line.

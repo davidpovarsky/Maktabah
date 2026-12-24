@@ -43,7 +43,7 @@ enum OtzariaMiniAppsDocumentChecks {
             && quoted.matchesSourceContext(originalNiqqud)
             && !quoted.matchesSourceContext(reorderedNiqqud),
             "source_quote_bytes_remain_bound_to_captured_offsets")
-        let source = MiniAppSourceContext(appID: "com.davidpovarsky.chavrusatext", displayName: "Otzaria",
+        let source = MiniAppSourceContext(appID: "com.itorah.maayanot", displayName: "Otzaria",
             metadata: try note.metadata)
         try check(try OtzariaMiniAppsDocument.restore(from: source) == note, "cold_capture_roundtrip_hebrew_anchor_profile")
         let replace = MiniAppResult(requestID: UUID(), operation: .replaceSelection,

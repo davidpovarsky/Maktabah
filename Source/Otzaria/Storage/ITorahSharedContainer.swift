@@ -24,7 +24,7 @@ enum ITorahSharedContainerError: LocalizedError, Sendable {
 /// Canonical shared storage container abstraction for the iTorah ecosystem.
 ///
 /// Multi-application and multi-process architecture:
-/// - The shared App Group container (`group.com.davidpovarsky.itorah`) is the canonical storage root
+/// - The shared App Group container (`group.com.itorah.shared`) is the canonical storage root
 ///   for Otzaria and Zayit Torah corpora, search indexes, manifests, and search resources.
 /// - Database files (`seforim.db`) and search indexes are immutable distributions opened by readers
 ///   in read-only mode (`SQLITE_OPEN_READONLY`). Concurrent readers operate simultaneously without conflict.
@@ -46,7 +46,7 @@ enum ITorahSharedContainer: Sendable {
     /// Resolves the canonical shared root URL for the iTorah container.
     ///
     /// On a real physical iOS device:
-    /// If `containerURL(forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.itorah")` cannot
+    /// If `containerURL(forSecurityApplicationGroupIdentifier: "group.com.itorah.shared")` cannot
     /// be resolved, this method throws `ITorahSharedContainerError.appGroupUnavailable`.
     /// SILENT PRIVATE-STORAGE FALLBACK IS EXPLICITLY FORBIDDEN on physical devices.
     ///

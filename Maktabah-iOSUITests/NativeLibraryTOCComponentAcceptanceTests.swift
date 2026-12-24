@@ -182,7 +182,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertTrue(sidecar.pathComponents.starts(with: parent.pathComponents))
         let containerID = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
         let preferences = parent.appendingPathComponent(containerID)
-            .appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+            .appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         func readOriginalMapping() throws -> [(OriginalTOCSourceOracle.Node, Int)] {
             let data = try Data(contentsOf: preferences)
             guard let plist = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],

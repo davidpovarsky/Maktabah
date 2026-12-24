@@ -69,7 +69,7 @@ class ReleaseProducerTests(unittest.TestCase):
             self.save(prefix + ".summary.json", summary)
             self.save(prefix + ".tests.json", tree)
             log = "\n".join("Test Case '-[" + value.replace("/", " ") + "]' passed (1 second)" for value in identities)
-            observation = {"test": "fixture-" + label, "bundle_id": "com.davidpovarsky.chavrusatext", "locale": "he_IL",
+            observation = {"test": "fixture-" + label, "bundle_id": "com.itorah.maayanot", "locale": "he_IL",
                            "locale_source": "XCUIApplication.launchArguments/-AppleLocale",
                            "orientation": 1 if required["device_size"] == "phone" else 3,
                            "orientation_source": "XCUIDevice.shared.orientation", "foreground": True}

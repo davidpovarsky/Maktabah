@@ -22,7 +22,7 @@ ENABLED = "OTZARIA_MINIAPPS_NATIVE_CONTAINER_RECOVERY"
 OWNED = "OTZARIA_MINIAPPS_NATIVE_OWNED_SIMULATOR"
 AUDIT = ROOT / "build/artifacts/miniapps-native/container-resolution.jsonl"
 METADATA = ".com.apple.mobile_container_manager.metadata.plist"
-CONSUMER = "com.davidpovarsky.chavrusatext"
+CONSUMER = "com.itorah.maayanot"
 PRODUCER = "com.itorah.hanlinminiapps"
 
 

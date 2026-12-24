@@ -29,7 +29,7 @@ jobs:
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       CLOUDKIT_MANAGEMENT_TOKEN: ${{ secrets.CLOUDKIT_MANAGEMENT_TOKEN }}
-      CLOUDKIT_CONTAINER_ID: iCloud.com.davidpovarsky.chavrusatext
+      CLOUDKIT_CONTAINER_ID: iCloud.com.itorah.maayanot
 
     steps:
       - name: Live Activity · refresh
@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           xcrun cktool export-schema \
             --team-id "$APPLE_TEAM_ID" \
-            --container-id "iCloud.com.davidpovarsky.chavrusatext" \
+            --container-id "iCloud.com.itorah.maayanot" \
             --environment production \
             --output-file production.ckdb
           test -s production.ckdb
@@ -115,7 +115,7 @@ jobs:
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       CLOUDKIT_MANAGEMENT_TOKEN: ${{ secrets.CLOUDKIT_MANAGEMENT_TOKEN }}
-      CLOUDKIT_CONTAINER_ID: iCloud.com.davidpovarsky.chavrusatext
+      CLOUDKIT_CONTAINER_ID: iCloud.com.itorah.maayanot
       CLOUDKIT_SCHEMA: CloudKit/ChavrusaText.ckdb
 
     steps:

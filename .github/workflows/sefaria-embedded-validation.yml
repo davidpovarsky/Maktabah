@@ -1074,8 +1074,8 @@ jobs:
           echo "Installing ${BUILT_APP} into simulator..."
           xcrun simctl install "${SIM_UDID}" "${BUILT_APP}"
           
-          echo "Launching com.davidpovarsky.chavrusatext on simulator with sefariaEmbedded backend..."
-          xcrun simctl launch "${SIM_UDID}" com.davidpovarsky.chavrusatext -smokeBackend sefariaEmbedded -smokeScenario catalog
+          echo "Launching com.itorah.maayanot on simulator with sefariaEmbedded backend..."
+          xcrun simctl launch "${SIM_UDID}" com.itorah.maayanot -smokeBackend sefariaEmbedded -smokeScenario catalog
           
           sleep 8
           echo "Verifying process is running..."
@@ -1089,7 +1089,7 @@ jobs:
           xcrun simctl spawn "${SIM_UDID}" log show --predicate 'process == "Maktabah"' --style compact --last 2m > build/artifacts/simulator-app.log || true
 
           echo "Terminating standalone launch before running test runner..."
-          xcrun simctl terminate "${SIM_UDID}" com.davidpovarsky.chavrusatext || true
+          xcrun simctl terminate "${SIM_UDID}" com.itorah.maayanot || true
           python3 Scripts/CI/shutdown-faithful-simulator.py "${SIM_UDID}"
 
       - name: Build the supplied original prototype as an isolated visual oracle

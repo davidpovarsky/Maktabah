@@ -1240,7 +1240,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
             return (url, bytes, value["MCMMetadataIdentifier"] as? String)
         }
         let appOwner = try metadata(container)
-        try requireSearchDataFixture(appOwner.2 == "com.davidpovarsky.chavrusatext", "The sidecar must belong to the original app")
+        try requireSearchDataFixture(appOwner.2 == "com.itorah.maayanot", "The sidecar must belong to the original app")
         let groups = simulatorData.appendingPathComponent("Containers/Shared/AppGroup", isDirectory: true)
         let children = (try? FileManager.default.contentsOfDirectory(
             at: groups, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])) ?? []
@@ -1250,7 +1250,7 @@ final class SearchDataNativeAcceptanceTests: R27NativeUIBase {
             let values = try child.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
             guard values.isDirectory == true, values.isSymbolicLink == false,
                   UUID(uuidString: child.lastPathComponent) != nil,
-                  let value = try? metadata(child), value.2 == "group.com.davidpovarsky.itorah" else { continue }
+                  let value = try? metadata(child), value.2 == "group.com.itorah.shared" else { continue }
             owners.append((child, value.0, value.1))
         }
         try requireSearchDataFixture(owners.count <= 1, "Ambiguous original App Group ownership is a failure")
@@ -1683,11 +1683,11 @@ final class PublishedProductionSearchDataTests: MaktabahUITestBase {
                 return (child, metadata, data)
             }
         }
-        let apps = try owners(parent, identifier: "com.davidpovarsky.chavrusatext")
+        let apps = try owners(parent, identifier: "com.itorah.maayanot")
         try requireSearchDataFixture(apps.count == 1, "Require exactly one original app installation")
         let appOwner = try XCTUnwrap(apps.first)
         let groups = try owners(simulatorData.appendingPathComponent("Containers/Shared/AppGroup"),
-                                identifier: "group.com.davidpovarsky.itorah")
+                                identifier: "group.com.itorah.shared")
         try requireSearchDataFixture(groups.count <= 1, "Ambiguous App Group ownership is a failure")
         let owner = groups.first ?? (appOwner.0.appendingPathComponent("Library/Application Support/Maktabah-Debug"),
                                      appOwner.1, appOwner.2)
@@ -2856,7 +2856,7 @@ private struct ProductionSearchPostUpdateReceipt: Decodable {
 final class PublishedProductionSearchAfterBooksUpdateTests: MaktabahUITestBase {
     private typealias Receipt = ProductionSearchPostUpdateReceipt
     private let v40Digest = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
-    private let bundleID = "com.davidpovarsky.chavrusatext"
+    private let bundleID = "com.itorah.maayanot"
     private let otzariaArtifact = "f8fea8efcac5fc06b272a061b44f0e0ee66d16ae12f1e864f9510e437e929139"
     private let zayitArtifact = "17cabb80e86ac8c2d1a3ce16a4e1457d4351709798f2b91a84120d4dd0c6c480"
     @MainActor private var ui: OriginalSearchContextUI { .init(app: app, test: self) }
@@ -3010,7 +3010,7 @@ final class PublishedProductionSearchAfterBooksUpdateTests: MaktabahUITestBase {
         try requireSearchDataFixture(appContainer.path == receipt.dataContainerAfter, "The controller must bind any actual container relocation before this gate")
         let groupParent = simulatorData.appendingPathComponent("Containers/Shared/AppGroup")
         let groups = FileManager.default.fileExists(atPath: groupParent.path)
-            ? try owners(groupParent, identifier: "group.com.davidpovarsky.itorah") : []
+            ? try owners(groupParent, identifier: "group.com.itorah.shared") : []
         try requireSearchDataFixture(groups.count <= 1, "Ambiguous App Group ownership cannot pass")
         let root = (groups.first ?? appContainer.appendingPathComponent("Library/Application Support/Maktabah-Debug")).standardizedFileURL
         try requireSearchDataFixture(root.pathComponents.starts(with: simulatorData.pathComponents)
@@ -3600,7 +3600,7 @@ extension SefariaFullSearchContextAcceptanceTests {
             let metadata = child.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
             guard let data = try? nativeReaderFile(metadata, maximum: 65_536),
                   let record = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-                  record["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext" else { continue }
+                  record["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot" else { continue }
             owners.append((child, data))
         }
         try requireSearchDataFixture(owners.count == 1, "Require one actual original application installation")

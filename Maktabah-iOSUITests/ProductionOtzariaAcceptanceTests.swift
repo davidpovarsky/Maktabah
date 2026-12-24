@@ -140,7 +140,7 @@ final class ProductionOtzariaAcceptanceTests: MaktabahUITestBase {
             dbURL = URL(fileURLWithPath: envPath)
         }
         if dbURL == nil, let groupURL = fileManager.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.itorah"
+            forSecurityApplicationGroupIdentifier: "group.com.itorah.shared"
         ) {
             let candidate = groupURL.appendingPathComponent("Otzaria/seforim.db")
             if fileManager.fileExists(atPath: candidate.path) {
@@ -148,7 +148,7 @@ final class ProductionOtzariaAcceptanceTests: MaktabahUITestBase {
             }
         }
         if dbURL == nil, let chavrusaURL = fileManager.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.chavrusatext"
+            forSecurityApplicationGroupIdentifier: "group.com.itorah.maayanot"
         ) {
             let candidate = chavrusaURL.appendingPathComponent("Otzaria/seforim.db")
             if fileManager.fileExists(atPath: candidate.path) {

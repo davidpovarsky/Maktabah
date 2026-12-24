@@ -29,7 +29,7 @@ if arguments.release_id is not None:
         parser.error("--release-id requires the production profile and a positive Int64 release ID")
 artifact_suffix = "-" + arguments.artifact_label if arguments.artifact_label else ""
 udid = Path("sim_udid.txt").read_text().strip()
-bundle = "com.davidpovarsky.chavrusatext"
+bundle = "com.itorah.maayanot"
 resolve_native_container = runpy.run_path(str(Path(__file__).resolve().parent / "miniapps-simulator-containers.py"))["resolve_container"]
 container = resolve_native_container(udid, bundle, "data", timeout=45)
 report = container / "Documents" / ("faithful-fixture-" + str(uuid.uuid4()) + ".json")

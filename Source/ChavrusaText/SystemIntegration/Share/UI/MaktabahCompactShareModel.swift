@@ -57,7 +57,7 @@ final class MaktabahCompactShareModel {
 
     init(service: MaktabahBackgroundLibraryService = .shared) {
         self.service = service
-        let shared = UserDefaults(suiteName: "group.com.davidpovarsky.chavrusatext")
+        let shared = UserDefaults(suiteName: "group.com.itorah.maayanot")
         backend = shared?.string(forKey: BackendCoordinator.selectionDefaultsKey)
             .flatMap(BackendID.init(rawValue:)) ?? .otzaria
     }

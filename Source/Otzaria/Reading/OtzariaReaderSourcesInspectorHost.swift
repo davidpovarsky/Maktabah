@@ -677,7 +677,7 @@ private struct FullV32InspectorCacheObservation: UIViewRepresentable {
             // collector's resource-epoch ACK, posts this unique Darwin event.
             // Apple's notify_register_dispatch delivers on the specified queue.
             var token: Int32 = 0
-            let notification = "com.davidpovarsky.chavrusatext." + name
+            let notification = "com.itorah.maayanot." + name
             let status = notify_register_dispatch(notification, &token, DispatchQueue.main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.observeIfRequested() }
             }

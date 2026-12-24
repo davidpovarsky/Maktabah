@@ -22,8 +22,8 @@ import subprocess
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
-BUNDLE = "com.davidpovarsky.chavrusatext"
-GROUP = "group.com.davidpovarsky.itorah"
+BUNDLE = "com.itorah.maayanot"
+GROUP = "group.com.itorah.shared"
 REPOSITORY = "Otzaria/SeforimLibrary"
 TARGET = "Maktabah-iOSUITests"
 SETTINGS_CASE = TARGET + "/ManagedLibraryUpdateAcceptanceTests/testOrdinarySettingsUpdatePreservesProductionLibraryAndUserState"

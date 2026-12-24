@@ -464,8 +464,8 @@ class SefariaTOCNativeBase: R27NativeUIBase {
         let metadataURL = root.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
         let metadata = try SefariaTOCFaultFiles.read(metadataURL, limit: 65_536)
         let plist = try XCTUnwrap(try PropertyListSerialization.propertyList(from: metadata, format: nil) as? [String: Any])
-        XCTAssertEqual(plist["MCMMetadataIdentifier"] as? String, "com.davidpovarsky.chavrusatext")
-        guard plist["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+        XCTAssertEqual(plist["MCMMetadataIdentifier"] as? String, "com.itorah.maayanot")
+        guard plist["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot",
               UUID(uuidString: workspaceNamespace) != nil else {
             throw NSError(domain: "SefariaTOCAcceptanceOwner", code: 5)
         }

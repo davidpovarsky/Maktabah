@@ -40,7 +40,7 @@ def capture_context(path, root, objects):
     require(data.get("kind") == "ORIGINAL_HOSTED_EMBEDDED_SOURCE_OBSERVATION"
             and data.get("provider_objects") == objects
             and data.get("test_case") == "StudyLayoutEmbeddedOracleTests/testOriginalEmbeddedTextAndRelationshipsOracle"
-            and data.get("bundle_id") == "com.davidpovarsky.chavrusatext"
+            and data.get("bundle_id") == "com.itorah.maayanot"
             and re.fullmatch(r"[0-9a-f]{40}", data.get("source_sha", ""))
             and re.fullmatch(r"[0-9a-f]{64}", data.get("main_jsbundle_sha256", ""))
             and data.get("native_ui_acceptance") is False,

@@ -124,7 +124,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertTrue(originalLocator.hasPrefix("sefariaEmbedded|"))
         let originalWorkspace = try sefariaUnderlyingWorkspace()
         XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "chavrusa-original-sefaria-surface").firstMatch.exists)
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         for warm in [false, true] {
             let entities = try await system.entities["NativeDestinationEntity"].entities(matching: "Sefaria")
             XCTAssertEqual(entities.count, 1, "One actual eligible original RN root in this scene")
@@ -149,7 +149,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
         XCTAssertTrue(app.staticTexts["reader-current-locator"].waitForExistence(timeout: 60))
         let before = try sefariaNativeReceiptLines(), original = try sefariaUnderlyingWorkspace()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entities = try await system.entities["NativeDestinationEntity"].entities(matching: "Sefaria")
         XCTAssertTrue(entities.isEmpty, "A different backend must not advertise an unavailable RN selection")
         XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "chavrusa-original-sefaria-surface").firstMatch.exists)

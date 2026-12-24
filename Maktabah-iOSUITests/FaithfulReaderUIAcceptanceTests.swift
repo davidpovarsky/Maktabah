@@ -495,7 +495,7 @@ private func observeNativeGlobalHistory(
     in parent: URL, namespace: String, query: String,
     expectedContainer: URL? = nil, expectedMetadata: Data? = nil
 ) -> NativeGlobalHistoryObservation {
-    let bundleID = "com.davidpovarsky.chavrusatext"
+    let bundleID = "com.itorah.maayanot"
     func boundedRegularFile(_ url: URL, maximum: Int) -> Data? {
         observeNativeGlobalHistoryFile(url, maximum: maximum).data
     }
@@ -1359,7 +1359,7 @@ class FaithfulReaderUIBase: MaktabahUITestBase {
                 // The retained Release failure exposes this exact public
                 // SpringBoard control in screen coordinates. An application
                 // frame can retain a zero origin after its native window moves.
-                let controls = springboard.buttons["window-controls:com.davidpovarsky.chavrusatext"]
+                let controls = springboard.buttons["window-controls:com.itorah.maayanot"]
                 let openedControls = controls.waitForExistence(timeout: 10) && controls.isHittable
                 if openedControls { controls.tap() }
                 let labels = ["Full Screen", "Enter Full Screen", "Zoom", "מסך מלא", "הצג במסך מלא"]
@@ -3853,7 +3853,7 @@ final class StudyGroupStressNativeAcceptanceTests: R27NativeUIBase {
         XCTAssertNotNil(UUID(uuidString: container.lastPathComponent))
         let metadata = try Data(contentsOf: container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist"))
         let record = try XCTUnwrap(PropertyListSerialization.propertyList(from: metadata, format: nil) as? [String: Any])
-        XCTAssertEqual(record["MCMMetadataIdentifier"] as? String, "com.davidpovarsky.chavrusatext")
+        XCTAssertEqual(record["MCMMetadataIdentifier"] as? String, "com.itorah.maayanot")
         let resource = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
         XCTAssertEqual(resource.isRegularFile, true)
         XCTAssertEqual(resource.isSymbolicLink, false)
@@ -4374,7 +4374,7 @@ extension StudyGroupStressNativeAcceptanceTests {
             "Do not borrow a corpus or workspace from another Simulator")
         let metadata = try groupV40Bytes(container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist"), cap: 65536)
         let owner = try XCTUnwrap(PropertyListSerialization.propertyList(from: metadata, format: nil) as? [String: Any])
-        try groupV40Require(owner["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+        try groupV40Require(owner["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot",
                            "The namespace must be owned by the original app bundle")
         let originalDatabase = URL(fileURLWithPath: try XCTUnwrap(database["path"] as? String)).standardizedFileURL
         let pieces = originalDatabase.pathComponents
@@ -5327,7 +5327,7 @@ extension FaithfulProductionReleaseTests {
         let armed = try fullV32Host("arm_inspector", context: context, fields: fields)
         let requestID = try XCTUnwrap(armed["requestID"] as? String)
         let notification = try XCTUnwrap(armed["notificationName"] as? String)
-        try fullV32Require(notification == "com.davidpovarsky.chavrusatext." + context.inspectorBasename
+        try fullV32Require(notification == "com.itorah.maayanot." + context.inspectorBasename
             && armed["armedAfterResourceEpoch"] as? Bool == true,
             "Only the collector's actual post-resource owned notification is eligible")
         let responseFile = try XCTUnwrap(armed["responseFile"] as? String)
@@ -5878,7 +5878,7 @@ extension FaithfulProductionReleaseTests {
                                            stage: String) throws -> [String: Any] {
         // This reads the original writer after the real menu action. No launch
         // argument, defaults write, fake menu state or private app API is used.
-        let path = context.container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        let path = context.container.appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         try perf01Wait("The actual original reading-unit preference must persist as " + mode, timeout: 30) {
             guard let data = try? self.fullV32BoundedData(path, limit: 8 * 1024 * 1024),
                   let values = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]

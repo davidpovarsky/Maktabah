@@ -22,11 +22,11 @@ adapter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(adapter)
 
 TEAM = "NA6HPWARQ2"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 CERTIFICATE_FIXTURE = b"synthetic public certificate bytes; not a CMS or usable identity"
 CERTIFICATE_SHA1 = hashlib.sha1(CERTIFICATE_FIXTURE).hexdigest().upper()
 NOW = datetime(2026, 11, 30, tzinfo=timezone.utc)
-GROUPS = ["group.com.davidpovarsky.chavrusatext", "group.com.davidpovarsky.itorah", "group.com.itorah.shared"]
+GROUPS = ["group.com.itorah.maayanot", "group.com.itorah.shared"]
 ROLES = [("MaktabahSystemIntents", "SystemIntents", "INTENTS", "extensionkit-extension"),
          ("MaktabahAction", "Action", "ACTION", "app-extension"),
          ("MaktabahSpotlightPreview", "SpotlightPreview", "SPOTLIGHT_PREVIEW", "app-extension"),
@@ -97,7 +97,7 @@ class SigningPolicyTests(unittest.TestCase):
 
     def test_plan_rejects_mutated_source_entitlements(self):
         path = self.root / self.target["entitlements"]
-        path.write_bytes(plistlib.dumps({"com.apple.security.application-groups": GROUPS[:2]}))
+        path.write_bytes(plistlib.dumps({"com.apple.security.application-groups": GROUPS[:1]}))
         with self.assertRaisesRegex(policy.SigningError, "changed"):
             policy.validate_plan(self.plan)
 
@@ -154,7 +154,7 @@ class SigningPolicyTests(unittest.TestCase):
                 self.assertRejected(candidate, "App Store distribution|expired")
 
     def test_enabled_capability_is_not_group_association(self):
-        for groups in ([], GROUPS[:2]):
+        for groups in ([], GROUPS[:1]):
             with self.subTest(groups=groups):
                 candidate = copy.deepcopy(self.profile)
                 candidate["Entitlements"]["com.apple.security.application-groups"] = groups

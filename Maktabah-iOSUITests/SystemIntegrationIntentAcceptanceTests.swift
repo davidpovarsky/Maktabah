@@ -106,7 +106,7 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
 
 extension SystemIntegrationRuntimeBase {
     var definitions: IntentDefinitions {
-        IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
     }
 
     @MainActor

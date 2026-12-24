@@ -11,7 +11,7 @@ spec.loader.exec_module(driver)
 class ContainerWitnessTests(unittest.TestCase):
     udid = "44A35130-BCBE-421F-9467-03D18E8511B3"
     app = "01234567-89AB-CDEF-0123-456789ABCDEF"
-    bundle = "com.davidpovarsky.chavrusatext"
+    bundle = "com.itorah.maayanot"
     nonce = "a4" * 32
 
     def witness(self):

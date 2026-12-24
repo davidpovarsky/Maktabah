@@ -194,7 +194,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try require(coordinator.activeBackendID == backend && coordinator.generation == generation
                         && !coordinator.isTransitioning, "Original source changed while exporting inputs")
             let group = try XCTUnwrap(FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.chavrusatext"))
+                forSecurityApplicationGroupIdentifier: "group.com.itorah.maayanot"))
             result["sharedUserDataRoot"] = group.appendingPathComponent("SystemUserData/v1").path
             try requireOriginalSource()
             result["status"] = "ORIGINAL_OWNER_INPUT_EXPORTED"

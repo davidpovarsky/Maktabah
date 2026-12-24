@@ -34,7 +34,7 @@ class MaktabahUITestBase: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        app = XCUIApplication(bundleIdentifier: "com.itorah.maayanot")
 
         addUIInterruptionMonitor(withDescription: "Dismiss Alerts") { alert in
             let button = alert.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'אישור' OR label CONTAINS[c] 'OK' OR label CONTAINS[c] 'Allow'")).firstMatch
@@ -63,7 +63,7 @@ class MaktabahUITestBase: XCTestCase {
         let observation: [String: Any] = [
             "test": name,
             "stage": stage,
-            "bundle_id": "com.davidpovarsky.chavrusatext",
+            "bundle_id": "com.itorah.maayanot",
             "locale": arguments[position + 1],
             "locale_source": "XCUIApplication.launchArguments/-AppleLocale",
             "orientation": XCUIDevice.shared.orientation.rawValue,
@@ -85,7 +85,7 @@ class MaktabahUITestBase: XCTestCase {
         locale: String = "he_IL",
         extraEnvironment: [String: String] = [:]
     ) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let app = XCUIApplication(bundleIdentifier: "com.itorah.maayanot")
         var args: [String] = []
         var env: [String: String] = [:]
 

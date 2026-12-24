@@ -42,7 +42,7 @@ def write(repo, relative, data):
 def phase_manifest(phase):
     count = int(phase[1:]) - 1
     return {"schemaVersion": 1, "targets": [
-        {"name": name, "bundleIdentifier": "com.davidpovarsky.chavrusatext." + suffix}
+        {"name": name, "bundleIdentifier": "com.itorah.maayanot." + suffix}
         for name, suffix in zip(TARGETS[:count], SUFFIXES[:count])
     ]}
 

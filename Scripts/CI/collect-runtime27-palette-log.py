@@ -23,7 +23,7 @@ class PaletteLogStream:
         self.errors = self.out / "palette-input-11-window-stream-stderr.log"
         self.command = ["xcrun", "simctl", "spawn", self.udid, "log", "stream", "--style", "json",
                         "--level", "debug", "--predicate",
-                        'subsystem == "com.davidpovarsky.chavrusatext" AND category == "R27PaletteInput"']
+                        'subsystem == "com.itorah.maayanot" AND category == "R27PaletteInput"']
 
     def start(self):
         self.output = self.path.open("wb")
@@ -70,7 +70,7 @@ def main():
         raise ValueError("Only the owned R27 window diagnostic is supported")
     out = Path("build/artifacts/runtime27")
     out.mkdir(parents=True, exist_ok=True)
-    predicate = 'subsystem == "com.davidpovarsky.chavrusatext" AND category == "R27PaletteInput"'
+    predicate = 'subsystem == "com.itorah.maayanot" AND category == "R27PaletteInput"'
     command = ["xcrun", "simctl", "spawn", udid, "log", "show", "--style", "json",
                "--last", "15m", "--info", "--debug", "--predicate", predicate]
     report = {"status": "FAILED", "device_udid": udid, "command": command,
@@ -93,7 +93,7 @@ def main():
     try:
         entries = json.loads(data)
         report["matching_events"] = sum(row.get("category") == "R27PaletteInput" and
-            row.get("subsystem") == "com.davidpovarsky.chavrusatext" for row in entries)
+            row.get("subsystem") == "com.itorah.maayanot" for row in entries)
     except (ValueError, TypeError, AttributeError):
         report["matching_events"] = "UNPARSED; inspect retained raw diagnostics"
     (out / f"palette-input-{label}.json").write_text(json.dumps(report, indent=2) + "\n")

@@ -7,8 +7,8 @@ import HanlinScriptExtensions
 /// Location/admission only. The original SDK owns both configuration encoding
 /// and immutable credential generations; there is no additional config store.
 enum MaktabahHanlinConnections {
-    static let appGroup = "group.com.davidpovarsky.chavrusatext"
-    private static let service = "com.davidpovarsky.chavrusatext.hanlin.background"
+    static let appGroup = "group.com.itorah.maayanot"
+    private static let service = "com.itorah.maayanot.hanlin.background"
     private static var credentials: HanlinKeychainCredentialStore {
         .init(service: service, accessGroup: appGroup, synchronizable: false, accessibility: .whenUnlocked)
     }

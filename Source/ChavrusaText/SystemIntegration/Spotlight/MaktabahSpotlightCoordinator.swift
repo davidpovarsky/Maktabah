@@ -13,7 +13,7 @@ final class MaktabahSpotlightCoordinator: NSObject, CSSearchableIndexDelegate {
     private var writer: SpotlightCatalogIndexer?
     private var refreshes: [BackendID: Task<SpotlightIndexReceipt, Error>] = [:]
     private var revisions: [BackendID: UUID] = [:]
-    private let logger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "LibrarySpotlight")
+    private let logger = Logger(subsystem: "com.itorah.maayanot", category: "LibrarySpotlight")
 
     /// Call after successful catalog publication, installation/removal, and on
     /// launch. An unavailable source throws, leaving its previous index intact.

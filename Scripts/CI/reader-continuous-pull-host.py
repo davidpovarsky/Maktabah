@@ -31,7 +31,7 @@ import time
 import uuid
 import zipfile
 
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 WHEEL = "fb_idb-1.7.8-py3-none-any.whl"
 ARCHIVE = "idb-companion.macos-arm64.tar.gz"
 PINS = {WHEEL: "ed8557a4c54ffee53006c1fe63f070cda567949312ab24be56faf987c5a3d04b",

@@ -58,10 +58,10 @@ xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
 xcrun simctl bootstatus "$UDID" -b
 APP="${OTZARIA_CORPUS_ACCEPTANCE_APP_PATH:-$ROOT/build/OtzariaCorpusAcceptance/Build/Products/Debug-iphonesimulator/Maktabah.app}"
 test -d "$APP"
-BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.davidpovarsky.chavrusatext")"
+BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null || echo "com.itorah.maayanot")"
 xcrun simctl install "$UDID" "$APP"
 CONTAINER="$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data)"
-SHARED_CONTAINER="$(xcrun simctl get_app_container "$UDID" "group.com.davidpovarsky.itorah" groups 2>/dev/null || true)"
+SHARED_CONTAINER="$(xcrun simctl get_app_container "$UDID" "group.com.itorah.shared" groups 2>/dev/null || true)"
 EMBEDDED_PROFILE_ID="$(/usr/libexec/PlistBuddy -c 'Print :OtzariaDefaultDataProfile' "$APP/Info.plist" 2>/dev/null || true)"
 case "$EMBEDDED_PROFILE_ID" in
   ""|production|'$('*)

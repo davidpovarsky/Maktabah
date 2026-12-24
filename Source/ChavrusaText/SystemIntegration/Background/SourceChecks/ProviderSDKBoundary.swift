@@ -28,7 +28,7 @@ final class OtzariaMaktabahBridge: Sendable {
  func restoreDatabaseIfPossible() throws -> Bool { fatalError() }
 }
 enum ITorahSharedContainer {
- static let chavrusaTextAppGroupIdentifier = "group.com.davidpovarsky.chavrusatext"
+ static let chavrusaTextAppGroupIdentifier = "group.com.itorah.maayanot"
  static var sharedRootOverride: URL? { nil }
  static var sharedRootURL: URL { URL(fileURLWithPath: "/sdk-check-only") }
  static func resolveSharedRootURL() throws -> URL { fatalError() }

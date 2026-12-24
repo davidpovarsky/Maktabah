@@ -216,7 +216,7 @@ enum SefariaTOCTransportAcceptance {
         #if targetEnvironment(simulator)
         let environment = ProcessInfo.processInfo.environment
         guard environment["OTZARIA_DATA_PROFILE"] == "miniTest10",
-              Bundle.main.bundleIdentifier == "com.davidpovarsky.chavrusatext",
+              Bundle.main.bundleIdentifier == "com.itorah.maayanot",
               ProcessInfo.processInfo.arguments.contains("-SefariaTOCTransportAcceptance"),
               UserDefaults.standard.bool(forKey: "SefariaTOCTransportAcceptance"),
               UserDefaults.standard.string(forKey: "preferredBackend") == "sefaria",

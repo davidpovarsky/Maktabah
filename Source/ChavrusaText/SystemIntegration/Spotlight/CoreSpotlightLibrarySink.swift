@@ -9,7 +9,7 @@ import OtzariaActionCore
 
 actor CoreSpotlightLibrarySink: SpotlightIndexSink {
     static let indexName = "MaktabahLibraryV1"
-    static let contentTypeIdentifier = "com.davidpovarsky.chavrusatext.library-item"
+    static let contentTypeIdentifier = "com.itorah.maayanot.library-item"
     private let index: CSSearchableIndex
 
     init(delegate: any CSSearchableIndexDelegate & Sendable) {

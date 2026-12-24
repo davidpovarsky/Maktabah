@@ -247,7 +247,7 @@ final class OriginalAnnotationBatchNativeAcceptanceTests: XCTestCase {
         let run = try NativeBatchRun(evidence: evidence)
         var failure: Error?
         do {
-            try require(Bundle.main.bundleIdentifier == "com.davidpovarsky.chavrusatext",
+            try require(Bundle.main.bundleIdentifier == "com.itorah.maayanot",
                         "test-is-not-hosted-by-the-real-ios-application")
             try require(Bundle.main.bundleURL.pathExtension == "app",
                         "host-is-not-an-application-bundle")
@@ -353,7 +353,7 @@ private final class NativeBatchRow {
 
 @MainActor
 private final class NativeBatchRun {
-    static let appGroup = "group.com.davidpovarsky.chavrusatext"
+    static let appGroup = "group.com.itorah.maayanot"
     let evidence: BatchEvidence
     let profileGeneration = AnnotationLocalEditorLifetime()
     let runGeneration = AnnotationLocalEditorLifetime()

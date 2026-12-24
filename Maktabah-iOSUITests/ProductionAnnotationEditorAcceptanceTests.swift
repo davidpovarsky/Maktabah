@@ -1701,7 +1701,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
             databaseURL = container.appendingPathComponent("Library/Application Support/Maktabah-Debug/Annotations.sqlite")
             XCTAssertEqual(initialDatabase.lastPathComponent, databaseURL.lastPathComponent)
         }
-        let preferences = container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        let preferences = container.appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         if FileManager.default.fileExists(atPath: preferences.path) {
             let values = try XCTUnwrap(PropertyListSerialization.propertyList(
                 from: Data(contentsOf: preferences), format: nil) as? [String: Any])
@@ -2173,7 +2173,7 @@ private struct OrdinaryPairedProductionReceipt: Decodable {
 
 private enum OrdinaryPairedProductionPolicy {
     enum Rejected: Error { case invalid(String) }
-    static let bundleID = "com.davidpovarsky.chavrusatext"
+    static let bundleID = "com.itorah.maayanot"
     static let databaseBytes: Int64 = 4_355_063_808
     static let databaseSHA256 = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
     // Exact unmodified MaktabahUITestBase.launchWithTier(.production, scenario:nil).
@@ -2342,7 +2342,7 @@ extension ProductionAnnotationEditorAcceptanceTests {
         let simulatorData = (0..<4).reduce(container) { value, _ in value.deletingLastPathComponent() }
         let groupParent = simulatorData.appendingPathComponent("Containers/Shared/AppGroup", isDirectory: true)
         let groups = FileManager.default.fileExists(atPath: groupParent.path)
-            ? try pairedMCMOwners(in: groupParent, identifier: "group.com.davidpovarsky.itorah") : []
+            ? try pairedMCMOwners(in: groupParent, identifier: "group.com.itorah.shared") : []
         try nativeRequire(groups.count <= 1, "The original production App Group owner cannot be ambiguous")
         let corpusOwner = groups.first ?? container
         try nativeRequire(URL(fileURLWithPath: receipt.corpus_owner_container, isDirectory: true) == corpusOwner,

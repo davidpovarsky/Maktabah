@@ -244,7 +244,7 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
         let dialogOrDirectDelivery = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             MainActor.assumeIsolated {
                 let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-                let targetApp = XCUIApplication(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+                let targetApp = XCUIApplication(bundleIdentifier: "com.itorah.maayanot")
                 return sb.alerts.count > 0
                     || targetApp.alerts["Unable to open link"].exists
                     || (!hadHistoryBefore && targetApp.navigationBars["History & Favorites"].exists)
@@ -1245,7 +1245,7 @@ extension NativeRoutingAcceptanceTests {
     func testSystemAppIntentSettingsShowsOriginalSheetAndReceipt() async throws {
         configure("otzaria"); app.launch()
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 40))
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let matches = try await system.entities["NativeDestinationEntity"].entities(matching: "Settings")
         XCTAssertEqual(matches.count, 1, "Real entity query must resolve one eligible exact current scene")
         let destination = try XCTUnwrap(matches.first), before = try actualNativeReceiptLines()
@@ -1260,7 +1260,7 @@ extension NativeRoutingAcceptanceTests {
     func testSystemAppIntentSearchReturnsFromBackgroundToOriginalScreen() async throws {
         configure("otzaria"); app.launch()
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 40))
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let matches = try await system.entities["NativeDestinationEntity"].entities(matching: "Search")
         XCTAssertEqual(matches.count, 1)
         let destination = try XCTUnwrap(matches.first), before = try actualNativeReceiptLines()
@@ -1278,7 +1278,7 @@ extension NativeRoutingAcceptanceTests {
     func testSystemAppIntentRejectsUnknownEntityWithoutNativeAcknowledgement() async throws {
         configure("otzaria"); app.launch()
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 40))
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let invalid = system.entities["NativeDestinationEntity"].makeReference(identifier: "not-a-registered-native-entity")
         let before = try actualNativeReceiptLines()
         var rejected = false
@@ -1561,7 +1561,7 @@ extension NativeRoutingAcceptanceTests {
         _ = try launchCurrentCanonicalReader(expectedPad: expectedPad)
         let originalLocator = app.staticTexts["reader-current-locator"].label
         let original = try actualReaderWorkspace().current()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let books = try await system.entities["NativeBookEntity"].entities(matching: try XCTUnwrap(metadata.books[String(row.bookId)]))
         XCTAssertEqual(books.count, 1, "Book must resolve through original Core and the installed actual catalog")
         let windows = try await system.entities["NativeDestinationEntity"].entities(matching: "Library")
@@ -1626,7 +1626,7 @@ extension NativeRoutingAcceptanceTests {
         _ = try launchCurrentCanonicalReader()
         let originalLocator = app.staticTexts["reader-current-locator"].label
         let original = try actualReaderWorkspace().current(), before = try actualNativeReceiptLines()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let id = try systemEntityIdentifier(["backend": "otzaria", "workKey": "book:\(stale ? row.bookId : 1)"], kind: "work")
         let book = system.entities["NativeBookEntity"].makeReference(identifier: id)
         let sourceID = try systemEntityIdentifier(["backend": "otzaria", "workKey": "book:\(row.bookId)",
@@ -1755,7 +1755,7 @@ extension NativeRoutingAcceptanceTests {
         let field = app.descendants(matching: .any).matching(identifier: "global-search-query").firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entities = try await system.entities["NativeDestinationEntity"].entities(matching: "Search field")
         XCTAssertEqual(entities.count, 1, "Only the live field in this exact original scene may be discovered")
         let entity = try XCTUnwrap(entities.first), before = try actualNativeReceiptLines()
@@ -1888,7 +1888,7 @@ extension NativeRoutingAcceptanceTests {
         _ = try launchCurrentCanonicalReader(expectedPad: expectedPad)
         let original = try actualReaderWorkspace().current()
         let locator = app.staticTexts["reader-current-locator"].label
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entities = try await system.entities["NativeDestinationEntity"].entities(matching: "Study Tools")
         XCTAssertEqual(entities.count, 1, "Only the actual visible original Reader in this window may advertise its panel")
         let entity = try XCTUnwrap(entities.first), before = try actualNativeReceiptLines()
@@ -2832,7 +2832,7 @@ extension NativeRoutingAcceptanceTests {
             XCTAssertTrue(history.waitForExistence(timeout: 15))
             try requireRootReceipt(historyRequest, destination: "native.history")
         }
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entities = try await system.entities["NativeDestinationEntity"].entities(matching: title)
         XCTAssertEqual(entities.count, 1, "Resolve one exact original component in this window")
         let entity = try XCTUnwrap(entities.first), before = try actualNativeReceiptLines()
@@ -3145,7 +3145,7 @@ extension NativeRoutingAcceptanceTests {
             XCTAssertFalse(url.absoluteString.contains(privateQuery))
             try openInExistingProcess(url)
         } else {
-            let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+            let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
             let entities = try await system.entities["NativeDestinationEntity"].entities(matching: "Open query input")
             XCTAssertEqual(entities.count, 1, "Resolve the distinct additive target in the exact original scene")
             let entity = try XCTUnwrap(entities.first)
@@ -3325,7 +3325,7 @@ extension NativeRoutingAcceptanceTests {
         let kind = favorite ? "favorite" : "history"
         let source = try requireOriginalQualifiedHistoryRecord(kind: kind, work: work,
             line: initial.lineIndex, title: title, favorite: favorite ? true : nil)
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let type = favorite ? "NativeFavoriteRecordEntity" : "NativeHistoryRecordEntity"
         let entities = try await system.entities[type].entities(matching: title)
         XCTAssertEqual(entities.count, 1, "The original qualified source title must resolve one live record")
@@ -3466,7 +3466,7 @@ extension NativeRoutingAcceptanceTests {
         let kind = favorite ? "favorite" : "history"
         let source = try requireOriginalQualifiedHistoryRecord(kind: kind, work: work,
             line: initial.lineIndex, title: title, favorite: favorite ? true : nil)
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         // Cache a real original window before filtering. Execution must resolve
         // it afresh through the record-specific query; no window is fabricated.
         let windows = try await system.entities["NativeDestinationEntity"].entities(matching: "History")
@@ -3620,7 +3620,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertEqual(try XCTUnwrap(original.0.tabs.first).session.id, original.1)
         XCTAssertEqual(try XCTUnwrap(original.0.tabs.first).session.bookId, initial.bookId)
         let pid = try targetProcessIdentifier()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
 
         // Retain the actual query result while exactly this original tab exists.
         // No generated identifier, makeReference(), direct perform(), or product
@@ -3966,7 +3966,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertEqual(start.2.tabs.first?.session.bookId, initial.bookId)
         let pid = try targetProcessIdentifier()
         let setupReceipts = try actualNativeReceiptLines()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let targetProfile: UUID
         let targetGroup: UUID
         let entityTitle: String
@@ -4197,7 +4197,7 @@ extension NativeRoutingAcceptanceTests {
         XCTAssertEqual(original.0.tabs.first?.backend, "otzaria")
         let documents = try actualSiriReaderDocuments(groupID: original.0.id)
         let pid = try targetProcessIdentifier()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let matches = try await system.entities["NativeReaderTabEntity"].entities(matching: title)
         XCTAssertEqual(matches.count, 1)
         let cachedTab = try XCTUnwrap(matches.count == 1 ? matches.first : nil,
@@ -5026,7 +5026,7 @@ extension NativeRoutingAcceptanceTests {
         let firstItems = try continuationValidatePages(initialTrace.1, namespace: traceNamespace, process: process, expectedPages: 1)
         let firstID = try XCTUnwrap(firstItems.first?["id"] as? String)
         try ui.assertOriginalSearchResize(rtl: language == "he", query: "אמר", firstStableID: firstID)
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let (entity, expectedItem) = try await actualPublicSearchTarget(system, firstItems: firstItems, ui: ui, page: page, language: language)
         let entityID = entity.identifier.instanceIdentifier
         let opaqueReference = try publicSearchReference(entityID, page: page)
@@ -5329,7 +5329,7 @@ extension NativeRoutingAcceptanceTests {
     }
 
     private func originalSavedBookmark(in container: URL) throws -> Data? {
-        let preferences = container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        let preferences = container.appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         guard FileManager.default.fileExists(atPath: preferences.path) else { return nil }
         let dictionary = try XCTUnwrap(PropertyListSerialization.propertyList(
             from: Data(contentsOf: preferences), format: nil) as? [String: Any])
@@ -5351,7 +5351,7 @@ extension NativeRoutingAcceptanceTests {
                                          "Require the actual MCM container identity")
         let metadata = try Data(contentsOf: container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist"))
         let identity = try XCTUnwrap(PropertyListSerialization.propertyList(from: metadata, format: nil) as? [String: Any])
-        try requireOriginalSavedCondition(identity["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+        try requireOriginalSavedCondition(identity["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot",
                                          "The Saved Results oracle must use the actual target app owner")
         try requireOriginalSavedCondition(!app.launchArguments.contains("-annotations_FolderPath"),
                                          "No launch-domain Saved Results storage override is allowed")
@@ -5615,7 +5615,7 @@ extension NativeRoutingAcceptanceTests {
             catch { XCTFail("Original test-owned Saved Results cleanup failed: \(error)") }
         }
         let pid = try targetProcessIdentifier(), workspace = try actualReaderWorkspace().current()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entityType = journey.isFolder ? "NativeSavedResultFolderEntity" : "NativeSavedResultEntity"
         let title = journey.isFolder ? fixture.child : fixture.result
         let matches = try await system.entities[entityType].entities(matching: title)
@@ -5887,7 +5887,7 @@ extension NativeRoutingAcceptanceTests {
             "Require the actual same-device MCM app container")
         let metadata = try Data(contentsOf: container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist"))
         let owner = try XCTUnwrap(PropertyListSerialization.propertyList(from: metadata, format: nil) as? [String: Any])
-        try requireOriginalAnnotationCondition(owner["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+        try requireOriginalAnnotationCondition(owner["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot",
                                               "Annotation oracle must belong to the target app")
         try requireOriginalAnnotationCondition(!app.launchArguments.contains("-annotations_FolderPath")
             && app.launchEnvironment["OTZARIA_ANNOTATION_ACCEPTANCE_DATABASE"] == nil,
@@ -6084,7 +6084,7 @@ extension NativeRoutingAcceptanceTests {
             do { try cleanupOriginalAnnotationSelectionFixture(fixture) }
             catch { XCTFail("Original unique-note cleanup failed: \(error)") }
         }
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         var matches = try await system.entities["NativeAnnotationRecordEntity"].entities(matching: fixture.note)
         let discoveryEnd = ProcessInfo.processInfo.systemUptime + 15
         while matches.count != 1 && ProcessInfo.processInfo.systemUptime < discoveryEnd {
@@ -6230,7 +6230,7 @@ extension NativeRoutingAcceptanceTests {
         let documents = try originalWorkspaceSelectionDocuments()
         let originalReader = try actualReaderWorkspace().current()
         let process = try targetProcessIdentifier()
-        let system = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+        let system = IntentDefinitions(bundleIdentifier: "com.itorah.maayanot")
         let entityName = kind == .profile ? "NativeStudyProfileEntity" : "NativeStudyTabGroupEntity"
         let intentName = kind == .profile ? "OpenStudyProfileIntent" : "OpenStudyTabGroupIntent"
         let title = kind == .profile ? original.1.name : original.2.name

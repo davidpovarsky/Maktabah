@@ -25,7 +25,7 @@ struct SpotlightLibraryItem: Codable, Hashable, Sendable, Identifiable {
     let sourceName: String?
 
     var id: String { identity.searchableIdentifier }
-    var domain: String { "com.davidpovarsky.chavrusatext.library.\(identity.backend.rawValue)" }
+    var domain: String { "com.itorah.maayanot.library.\(identity.backend.rawValue)" }
     var sourceDisplayName: String {
         sourceName ?? (LibraryPresentationPolicy.prefersHebrew()
             ? identity.backend.displayName : identity.backend.englishDisplayName)

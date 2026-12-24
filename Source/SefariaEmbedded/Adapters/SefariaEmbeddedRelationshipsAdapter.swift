@@ -110,7 +110,7 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
         }
     }
 
-    private static let logger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "SefariaLinks")
+    private static let logger = Logger(subsystem: "com.itorah.maayanot", category: "SefariaLinks")
     /// The first verses of Genesis have more than eleven thousand links.
     private static let maximumLinks = 10_000
 

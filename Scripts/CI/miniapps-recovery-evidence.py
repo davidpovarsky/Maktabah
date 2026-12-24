@@ -11,7 +11,7 @@ import subprocess
 import time
 import uuid
 
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 PRODUCER = "com.itorah.hanlinminiapps"
 SELECTOR = "MiniAppsAnnotationAcceptanceTests/testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns"
 LABEL = "11-reader"

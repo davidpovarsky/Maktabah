@@ -704,9 +704,9 @@ class StudyLayoutNativeBase: R27NativeUIBase {
                    "Observe only the existing UUID-bound installed application container")
         let metadata = try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf:
             container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")), format: nil) as? [String: Any])
-        try demand(metadata["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+        try demand(metadata["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot",
                    "The annotation observer must use the actual native application")
-        let preferences = container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        let preferences = container.appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         if FileManager.default.fileExists(atPath: preferences.path) {
             let values = try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf: preferences), format: nil) as? [String: Any])
             try demand(values["annotations_FolderPath"] == nil && !(values["use_icloud_for_annotations"] as? Bool ?? false),

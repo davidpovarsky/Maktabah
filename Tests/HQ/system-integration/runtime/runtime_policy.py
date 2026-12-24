@@ -13,7 +13,7 @@ import runpy
 
 MANIFEST = "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
 SELECTION = "Tests/HQ/system-integration/runtime/selected-methods.json"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 BACKENDS = ("otzaria", "sefaria", "sefariaEmbedded")
 READ_ACTION_SELECTORS = (
     "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated",

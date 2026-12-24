@@ -194,7 +194,7 @@ class NativeStageFixture(unittest.TestCase):
                        "failedTests": 0, "skippedTests": 0, "expectedFailures": 0, "testFailures": []}
             self.write(f"build/artifacts/runtime27/verified-{label}.summary.json", summary)
             self.write(f"build/artifacts/runtime27/verified-{label}.tests.json", tree)
-            log = ["R27_RUNTIME_CONFIGURATION " + json.dumps({"bundle_id": "com.davidpovarsky.chavrusatext",
+            log = ["R27_RUNTIME_CONFIGURATION " + json.dumps({"bundle_id": "com.itorah.maayanot",
                 "locale_source": "XCUIApplication.launchArguments/-AppleLocale", "orientation_source": "XCUIDevice.shared.orientation",
                 "test": cases[0], "foreground": True, "locale": "he_IL", "orientation": 1})]
             log.extend("Test Case '-[" + case.replace("/", " ") + "]' passed (1 second)" for case in cases)

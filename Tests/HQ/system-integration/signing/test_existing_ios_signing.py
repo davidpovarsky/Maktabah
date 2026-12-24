@@ -20,9 +20,9 @@ sys.path.insert(0, str(ROOT / "Scripts/CI"))
 import existing_ios_signing as signing
 
 TEAM = "NA6HPWARQ2"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 CONTAINER = "iCloud." + BUNDLE
-GROUPS = ["group." + BUNDLE, "group.com.davidpovarsky.itorah", "group.com.itorah.shared"]
+GROUPS = ["group." + BUNDLE, "group.com.itorah.shared"]
 CERT = b"synthetic-public-certificate-for-policy-controls-only"
 IDENTITY = {"sha1": hashlib.sha1(CERT).hexdigest().upper()}
 DECLARED = {"com.apple.security.application-groups": GROUPS}
@@ -69,7 +69,7 @@ class ExistingSigningTests(unittest.TestCase):
                        lambda p: p.update(ExpirationDate=datetime(2000, 1, 1)),
                        lambda p: p.update(ProvisionedDevices=["a-device"]),
                        lambda p: p["Entitlements"].update({"get-task-allow": True}),
-                       lambda p: p["Entitlements"].update({"com.apple.security.application-groups": GROUPS[:2]})]:
+                       lambda p: p["Entitlements"].update({"com.apple.security.application-groups": GROUPS[:1]})]:
             p = profile(); mutate(p); variants.append(p)
         for p in variants:
             with self.subTest(profile=p):
@@ -126,7 +126,10 @@ class MainProfileAssociatedDomainTests(unittest.TestCase):
 
     def setUp(self):
         path = Path(__file__).with_name("main-profile-associated-domains-20261202.json")
-        self.fixture = json.loads(path.read_text())
+        # The capture predates the com.itorah identifiers and stays unchanged on disk.
+        self.fixture = json.loads(path.read_text()
+                                  .replace("group.com.davidpovarsky.itorah", "group.com.itorah.shared")
+                                  .replace("com.davidpovarsky.chavrusatext", BUNDLE))
         self.declared = copy.deepcopy(self.fixture["declaredEntitlements"])
         self.observed_at = datetime.fromisoformat(self.fixture["observedAt"])
         self.complete = self.fixture["expectedCompleteSelection"]

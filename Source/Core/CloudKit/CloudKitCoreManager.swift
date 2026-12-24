@@ -44,7 +44,7 @@ final class CloudKitCoreManager: Sendable {
     /// Singleton instance thread-safe yang valid dalam Swift 6 tanpa perlu `nonisolated(unsafe)`.
     static let shared = CloudKitCoreManager()
 
-    static let containerIdentifier = "iCloud.com.davidpovarsky.chavrusatext"
+    static let containerIdentifier = "iCloud.com.itorah.maayanot"
 
     let container: CKContainer?
     let privateDatabase: CKDatabase?

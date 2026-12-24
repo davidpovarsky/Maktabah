@@ -23,8 +23,8 @@ class SimulatorEntitlementAdmissionTests(unittest.TestCase):
         self.fixture = fixtures.NativeContainerAdmissionTests()
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
-        groups = ["group.com.davidpovarsky.chavrusatext",
-                  "group.com.davidpovarsky.itorah", "group.com.itorah.shared"]
+        groups = ["group.com.itorah.maayanot",
+                  "group.com.itorah.shared"]
         self.entitlements = {"application-identifier": "NA6HPWARQ2." + resolver.CONSUMER,
                              "com.apple.security.application-groups": groups}
         payload = plistlib.dumps(self.entitlements)

@@ -672,7 +672,7 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
             let metadata = child.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
             guard let data = try? bounded(metadata, maximum: 65_536),
                   let record = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-                  record["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext" else { continue }
+                  record["MCMMetadataIdentifier"] as? String == "com.itorah.maayanot" else { continue }
             owners.append((child, data))
         }
         try demand(owners.count == 1, "Require the sole observed original app installation")

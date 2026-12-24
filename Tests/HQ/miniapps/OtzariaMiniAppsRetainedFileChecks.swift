@@ -61,7 +61,7 @@ enum OtzariaMiniAppsRetainedFileChecks {
             }
         }
         let request = MiniAppInvocation(appID: "file-workshop",
-            source: .init(appID: "com.davidpovarsky.chavrusatext", displayName: "Otzaria"),
+            source: .init(appID: "com.itorah.maayanot", displayName: "Otzaria"),
             operation: .insert)
         _ = try bridge.enqueue(request)
         let duplicateNames = MiniAppResult(requestID: request.id, operation: .insert, items: [attachment, alias])

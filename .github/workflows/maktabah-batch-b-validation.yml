@@ -583,13 +583,13 @@ jobs:
           cp build/production-corpus/seforim.db "$SHARED_ROOT/Otzaria/seforim.db"
 
           # Launch and terminate app once to initialize simulator containers
-          xcrun simctl launch "$IPAD_UDID" "com.davidpovarsky.chavrusatext" || true
+          xcrun simctl launch "$IPAD_UDID" "com.itorah.maayanot" || true
           sleep 2
-          xcrun simctl terminate "$IPAD_UDID" "com.davidpovarsky.chavrusatext" || true
+          xcrun simctl terminate "$IPAD_UDID" "com.itorah.maayanot" || true
 
-          APP_DATA_DIR=$(xcrun simctl get_app_container "$IPAD_UDID" "com.davidpovarsky.chavrusatext" data 2>/dev/null || true)
-          ITORAH_GROUP=$(xcrun simctl get_app_container "$IPAD_UDID" "com.davidpovarsky.chavrusatext" "group.com.davidpovarsky.itorah" 2>/dev/null || true)
-          CHAVRUSA_GROUP=$(xcrun simctl get_app_container "$IPAD_UDID" "com.davidpovarsky.chavrusatext" "group.com.davidpovarsky.chavrusatext" 2>/dev/null || true)
+          APP_DATA_DIR=$(xcrun simctl get_app_container "$IPAD_UDID" "com.itorah.maayanot" data 2>/dev/null || true)
+          ITORAH_GROUP=$(xcrun simctl get_app_container "$IPAD_UDID" "com.itorah.maayanot" "group.com.itorah.shared" 2>/dev/null || true)
+          CHAVRUSA_GROUP=$(xcrun simctl get_app_container "$IPAD_UDID" "com.itorah.maayanot" "group.com.itorah.maayanot" 2>/dev/null || true)
 
           echo "APP_DATA_DIR: $APP_DATA_DIR"
           echo "ITORAH_GROUP: $ITORAH_GROUP"

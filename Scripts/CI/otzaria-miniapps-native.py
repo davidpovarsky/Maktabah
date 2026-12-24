@@ -34,7 +34,7 @@ GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_id
           {"label": "phone", "size": "phone", "hid_comparison": False, "case_ids": [PICKER_SELECTOR]}]
 RECOVERY_SELECTOR = "MiniAppsAnnotationAcceptanceTests/testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns"
 RECOVERY_GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": [RECOVERY_SELECTOR]}]
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 PRODUCER = "com.itorah.hanlinminiapps"
 GROUP = "group.com.itorah.shared"
 MANIFEST = OUT / "selection.json"
@@ -1025,7 +1025,7 @@ class ActualMiniAppsProducer:
         require(Path(consumer_group).resolve() == Path(producer_group).resolve(),
                 "The two installed original apps do not resolve the same App Group")
         self.group = Path(consumer_group).resolve()
-        self.corpus_group = resolve_native_container(udid, BUNDLE, "group.com.davidpovarsky.itorah").resolve()
+        self.corpus_group = resolve_native_container(udid, BUNDLE, "group.com.itorah.shared").resolve()
         workshop = stage_file_workshop(udid) if label == "11-reader" and not self.recovery else None
         self.before_request_ids = {path.name for path in (self.group / "MiniAppsBridge/v1/requests").glob("*.json")}
         corpus_profile = json.loads((ROOT / "Source/Otzaria/DataProfiles/miniTest10.profile.json").read_text())

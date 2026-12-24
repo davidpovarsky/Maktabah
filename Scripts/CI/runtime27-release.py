@@ -99,7 +99,7 @@ def runtime_configuration_observations(log):
             value, _ = json.JSONDecoder().raw_decode(line.split("R27_RUNTIME_CONFIGURATION ", 1)[1].strip())
         except ValueError:
             raise ValueError("Malformed native runtime configuration observation") from None
-        require(value.get("bundle_id") == "com.davidpovarsky.chavrusatext"
+        require(value.get("bundle_id") == "com.itorah.maayanot"
                 and value.get("locale_source") == "XCUIApplication.launchArguments/-AppleLocale"
                 and value.get("orientation_source") == "XCUIDevice.shared.orientation"
                 and value.get("test"), "Unexpected runtime configuration provenance")

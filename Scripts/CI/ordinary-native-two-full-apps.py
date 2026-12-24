@@ -24,7 +24,7 @@ import uuid
 
 
 SELECTOR = "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests/testOrdinaryOriginalNativeTwoAppExchangePhase"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
 
 
@@ -66,7 +66,7 @@ PRODUCTION_SCHEMA = "otzaria.original.two-full-apps.production.v1"
 RELEASE_ID = 455390662
 CORPUS_BYTES = 4_355_063_808
 CORPUS_SHA256 = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
-GROUP = "group.com.davidpovarsky.itorah"
+GROUP = "group.com.itorah.shared"
 INSTALL_TIMEOUT = 3_900  # Original production installer: 3600 + launch90 + terminate60.
 SOURCE_KEYS = ("checkout_sha", "application_source_sha", "application_trees")
 

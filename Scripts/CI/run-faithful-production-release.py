@@ -182,7 +182,7 @@ try:
             "sha256": hashlib.sha256(system_result.read_bytes()).hexdigest()
         }
     run(["xcrun", "simctl", "install", udid, str(release_app)], timeout=600)
-    container = subprocess.check_output(["xcrun", "simctl", "get_app_container", udid, "com.davidpovarsky.chavrusatext", "data"], text=True).strip()
+    container = subprocess.check_output(["xcrun", "simctl", "get_app_container", udid, "com.itorah.maayanot", "data"], text=True).strip()
     environment = os.environ.copy()
     if release_manifest:
         environment["TEST_RUNNER_RUNTIME27_RECORD_CONFIGURATION"] = "1"

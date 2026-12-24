@@ -318,7 +318,7 @@ class ExchangeEvidence:
             require(digest(destination) == digest(original), "Original configuration transfer changed bytes")
             app_path = Path(subprocess.check_output([
                 "xcrun", "simctl", "get_app_container", udid,
-                "com.davidpovarsky.chavrusatext", "app"], text=True).strip())
+                "com.itorah.maayanot", "app"], text=True).strip())
             info = plistlib.loads((app_path / "Info.plist").read_bytes())
             environment["TEST_RUNNER_OTZARIA_ANYTYPE_PAIRED_APP_NAME"] = info.get("CFBundleDisplayName", info["CFBundleName"])
             environment["TEST_RUNNER_OTZARIA_ANYTYPE_NETWORK_CONFIGURATION_FILENAME"] = destination.name

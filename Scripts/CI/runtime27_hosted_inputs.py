@@ -10,7 +10,7 @@ import uuid
 
 from original_editor_device_signature import macho_identity
 
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 TARGET = "Maktabah-iOSNativeTests"
 MENU_COMMENTARY_CASE = "SystemMenuNativeAcceptanceTests/testOriginalCommentaryMenuRetiresAfterSameTabPassageABA"
 MENU_COMMENTARY_ENV = "OTZARIA_MENU_COMMENTARY_LOCATOR_JSON"

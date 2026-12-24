@@ -458,7 +458,7 @@ final class R27NativePadTests: R27NativeUIBase {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         // This public accessibility identifier is present in the actual failed
         // restore's SpringBoard hierarchy. App-local (42,32) was not this control.
-        let controls = springboard.buttons["window-controls:com.davidpovarsky.chavrusatext"]
+        let controls = springboard.buttons["window-controls:com.itorah.maayanot"]
         XCTAssertTrue(controls.waitForExistence(timeout: 10))
         XCTAssertTrue(controls.isHittable)
         controls.tap()

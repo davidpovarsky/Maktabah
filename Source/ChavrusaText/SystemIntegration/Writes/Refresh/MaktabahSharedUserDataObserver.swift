@@ -7,7 +7,7 @@ import OSLog
 final class MaktabahSharedUserDataObserver {
     static let shared = MaktabahSharedUserDataObserver()
 
-    private let logger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "UserDataRefresh")
+    private let logger = Logger(subsystem: "com.itorah.maayanot", category: "UserDataRefresh")
     private var observation: SharedUserDataChangeSignal.Observation?
 
     private init() {}

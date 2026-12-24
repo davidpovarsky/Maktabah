@@ -450,11 +450,11 @@ final class FullV40ReaderModeAcceptanceTests: MaktabahUITestBase {
                 return (child, metadata, bytes)
             }
         }
-        let apps = try owners(parent, identifier: "com.davidpovarsky.chavrusatext")
+        let apps = try owners(parent, identifier: "com.itorah.maayanot")
         try demand(apps.count == 1, "Exactly one actual app data container is required")
         let appOwner = try XCTUnwrap(apps.first)
         let groups = try owners(simulator.appendingPathComponent("Containers/Shared/AppGroup"),
-                                identifier: "group.com.davidpovarsky.itorah")
+                                identifier: "group.com.itorah.shared")
         try demand(groups.count <= 1, "Actual storage ownership cannot be ambiguous")
         let owner = groups.first ?? (appOwner.0.appendingPathComponent("Library/Application Support/Maktabah-Debug"),
                                      appOwner.1, appOwner.2)
@@ -749,7 +749,7 @@ extension FullV40ReaderModeAcceptanceTests {
     }
 
     private func actualPreferences(_ value: Installation) throws -> [String: Any] {
-        let path = value.container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        let path = value.container.appendingPathComponent("Library/Preferences/com.itorah.maayanot.plist")
         return try XCTUnwrap(PropertyListSerialization.propertyList(from: bounded(path, maximum: 8 * 1024 * 1024),
                                                                   format: nil) as? [String: Any])
     }

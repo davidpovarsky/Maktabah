@@ -24,7 +24,7 @@ import uuid
 
 SCHEMA = "otzaria.full-v40.sqlite-fetch-wait/1"
 NATIVE_STATUS = "PASSIVE_FETCH_LOCK_OBSERVATION_NOT_PERFORMANCE_ACCEPTANCE"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 DB_BYTES = 4_355_063_808
 DB_SHA = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
 SOURCE_PATHS = (

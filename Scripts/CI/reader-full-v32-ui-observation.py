@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 INPUTS = Path(__file__).with_suffix(".inputs.json")
 HERE = ROOT / "docs/hq-integration/reader-full-v32-ui-observation-20261123"
 OUT = ROOT / "build/artifacts/reader-full-v32-ui-observation"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 # The v40 wrapper selects an independent profile before calling main().
 # Without it, the original v32 install/identity/lifetime contract is unchanged.
 CORPUS_NAME = "full-v32"
@@ -299,7 +299,7 @@ class AppleTraceCapture:
         ):
             function = getattr(library, name)
             function.argtypes, function.restype = args, ctypes.c_uint32
-        name = ("com.davidpovarsky.chavrusatext.full-v32-trace-" + uuid.uuid4().hex).encode("ascii")
+        name = ("com.itorah.maayanot.full-v32-trace-" + uuid.uuid4().hex).encode("ascii")
         token, changed = ctypes.c_int32(), ctypes.c_int()
         require(library.notify_register_check(name, ctypes.byref(token)) == 0, "Apple trace-ready observer registration failed")
         try:

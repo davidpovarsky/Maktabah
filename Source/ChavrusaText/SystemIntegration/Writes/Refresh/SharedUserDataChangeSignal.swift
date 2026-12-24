@@ -5,7 +5,7 @@ import Foundation
 /// A content-free invalidation hint. The original stores remain authoritative;
 /// this notification never carries a note, locator, path, profile or revision.
 struct SharedUserDataChangeSignal: Sendable {
-    static let userData = Self(name: "group.com.davidpovarsky.chavrusatext.user-data-changed.v1")
+    static let userData = Self(name: "group.com.itorah.maayanot.user-data-changed.v1")
 
     let name: String
 

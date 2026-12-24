@@ -1,2 +1,2 @@
 import OSLog
-let scrollableTabBarLogger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "StudyGroups")
+let scrollableTabBarLogger = Logger(subsystem: "com.itorah.maayanot", category: "StudyGroups")

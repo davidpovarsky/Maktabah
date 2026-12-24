@@ -13,7 +13,7 @@ import subprocess
 import urllib.request
 import uuid
 
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 TAG = "v40-20261123094345"
 SHA = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
 LATEST = "https://api.github.com/repos/Otzaria/SeforimLibrary/releases/latest"

@@ -29,7 +29,7 @@ import uuid
 
 SCHEMA = "otzaria.original-editor.production-admission/1"
 TARGET = "Maktabah-iOS"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 
 
 def require(value, message):

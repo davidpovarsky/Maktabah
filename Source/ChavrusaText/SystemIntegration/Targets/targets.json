@@ -123,7 +123,7 @@
       "name": "MaktabahSystemIntents",
       "swiftObjCInteropMode": "objc",
       "kind": "extensionkit-extension",
-      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+      "bundleIdentifier": "com.itorah.maayanot.SystemIntents",
       "profileKey": "INTENTS",
       "info": "Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist",
       "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
@@ -197,7 +197,7 @@
     {
       "name": "MaktabahAction",
       "kind": "app-extension",
-      "bundleIdentifier": "com.davidpovarsky.chavrusatext.Action",
+      "bundleIdentifier": "com.itorah.maayanot.Action",
       "profileKey": "ACTION",
       "info": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist",
       "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
@@ -276,7 +276,7 @@
     {
       "name": "MaktabahSpotlightPreview",
       "kind": "app-extension",
-      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "bundleIdentifier": "com.itorah.maayanot.SpotlightPreview",
       "profileKey": "SPOTLIGHT_PREVIEW",
       "info": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
       "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
@@ -329,7 +329,7 @@
     {
       "name": "MaktabahShare",
       "kind": "app-extension",
-      "bundleIdentifier": "com.davidpovarsky.chavrusatext.Share",
+      "bundleIdentifier": "com.itorah.maayanot.Share",
       "profileKey": "SHARE",
       "info": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
       "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",

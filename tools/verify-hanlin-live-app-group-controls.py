@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(prefix="hanlin-shared-fixture-") as temporary:
 
     def resolve(arguments, *, text, timeout):
         assert arguments == ["xcrun", "simctl", "get_app_container", UDID,
-                             "com.davidpovarsky.chavrusatext", "group.com.davidpovarsky.itorah"]
+                             "com.itorah.maayanot", "group.com.itorah.shared"]
         assert text is True and timeout == 45
         calls.append(arguments)
         return resolver_output

@@ -107,7 +107,7 @@ struct Controls {
                                           "sha256": String(repeating: "a", count: 64)]
             let canonical: [String: Any] = [
                 "schema": "otzaria.original.two-full-apps.production.v1",
-                "udid": udid, "bundle_id": "com.davidpovarsky.chavrusatext",
+                "udid": udid, "bundle_id": "com.itorah.maayanot",
                 "profile": "production", "release_id": 455390662,
                 "data_container": "/source-control-boundary/app",
                 "documents_directory": "/source-control-boundary/app/Documents",

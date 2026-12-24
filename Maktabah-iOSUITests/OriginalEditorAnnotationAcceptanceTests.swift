@@ -85,7 +85,7 @@ final class OriginalEditorAnnotationAcceptanceTests: FaithfulReaderUIBase {
 
         let opened = try await waitForStage("editing", timeout: 120)
         XCTAssertEqual(try string(opened, "qualification"), qualificationMarker)
-        XCTAssertEqual(try string(opened, "bundle_id"), "com.davidpovarsky.chavrusatext")
+        XCTAssertEqual(try string(opened, "bundle_id"), "com.itorah.maayanot")
         XCTAssertNotNil(UUID(uuidString: try string(opened, "annotation_uuid")))
         XCTAssertEqual(opened["initial_note_blank"] as? Bool, true)
         XCTAssertEqual(opened["initial_rich_body_absent"] as? Bool, true)

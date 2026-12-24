@@ -19,7 +19,7 @@ import tempfile
 from original_editor_device_signature import verify_simulator_host_launcher
 
 TARGET = "Maktabah-iOS"
-BUNDLE = "com.davidpovarsky.chavrusatext"
+BUNDLE = "com.itorah.maayanot"
 QUALIFIED = "ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS"
 LOCAL_ANNOTATION_CONTRACT_SHA256 = "33594f50c825c490edf5502add640fd478d3249909352e02b0e53ee23b9ee634"
 MINIAPPS_PUBLIC_CONTRACT_SHA256 = "de3d98d7c4db45a184bc40ac7d2d9ca2cb1aa534a6e917d945ca67f3cb583b0c"
