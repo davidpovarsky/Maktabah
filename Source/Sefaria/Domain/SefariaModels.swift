@@ -339,7 +339,8 @@ extension SefariaVersion {
             sourceURL: versionSource.flatMap(URL.init(string:)),
             license: license,
             notes: versionNotes,
-            isPrimary: isPrimary == true || isSource == true
+            isPrimary: isPrimary == true || isSource == true,
+            languageFamily: languageFamilyName
         )
     }
 }

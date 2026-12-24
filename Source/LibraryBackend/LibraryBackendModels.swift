@@ -334,6 +334,9 @@ struct TextVersionMetadata: Codable, Hashable, Sendable {
     let license: String?
     let notes: String?
     let isPrimary: Bool
+    /// The source's own language family name ("french"). `language` is only
+    /// "he"/"en", so this is needed to ask for exactly this edition.
+    var languageFamily: String? = nil
 }
 
 struct LibraryTextSegment: Codable, Hashable, Identifiable, Sendable {

@@ -726,7 +726,7 @@ first compiled and run in the second integration build. Until then they are unpr
 ## Build
 
 ### TorahInspectorKit is pinned in five places that move together
-- **What:** The same revision (now e856a2c) is named in five places:
+- **What:** The same revision (now ad49bf1) is named in five places:
   1. `Package.swift` (`inspectorDependency`)
   2. `Maktabah.xcodeproj/project.pbxproj`
   3. `Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
@@ -743,6 +743,23 @@ first compiled and run in the second integration build. Until then they are unpr
   No workflow runs it. Proposal, left to the owner: a step `python3 Scripts/check-torah-inspector-kit-pins.py
   --fetch` in the fork-owned `sqc-source-hygiene-guard.yml`. It needs the runner to have read access to the
   HanlinSDK and NotebookEditorSDK repositories, which is the owner's decision.
+
+### The Kit offers the whole library, through the app's own coordinator
+- **What:** `MaktabahTorahProviderAdapter` registers catalog, work details, contents, authors, typed citations,
+  editions, related references, offline status and search options with the kit. `OtzariaCorpusLibrary` offers
+  catalog, work details and contents from the shared Otzaria library.
+- **Why:** The kit could only read, link and search, so Navon and its agents could not find a book or see its
+  contents. The owner asked for the kit to cover everything Maayanot can do.
+- **Limits, on purpose:** Downloading and removing books stay in the app's screens; the kit only reports status.
+  An option that an engine ignores is refused, not dropped: without a search index Otzaria refuses match and
+  order, and with an index it refuses "contains". Typed citations are offered only by Sefaria, because Otzaria
+  accepts only its own numbers and the Embedded adapter returns what was typed. The app's own agent still gets
+  only read and cite (`OtzariaHanlinHostAdapter.torahAccess`).
+- **If undone:** Navon loses the find, contents and work-details tools. No screen in this app uses them yet.
+- **Where:** `Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift`,
+  `Source/Otzaria/SharedCorpus/OtzariaCorpusLibrary.swift`, `TextVersionMetadata.languageFamily`.
+- **Test:** `OtzariaCorpusLibraryTests` for the shared library. The app adapter has no test and was not built on
+  a Mac when this was written.
 
 ### DEBUG_INFORMATION_FORMAT=dwarf in local builds
 - **What:** Local builds on the build Mac pass `DEBUG_INFORMATION_FORMAT=dwarf` on the xcodebuild command line.

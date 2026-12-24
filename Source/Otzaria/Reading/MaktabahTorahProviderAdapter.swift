@@ -65,6 +65,8 @@ final class MaktabahTorahProviderAdapter {
         // The legacy Sefaria adapter has a real topics endpoint. BackendCapabilities
         // does not certify topics for Otzaria or the Embedded adapter.
         if backend == .sefaria, supported.contains(.links) { capabilities.insert(.topics) }
+        let library = libraryAdapters(supported)
+        capabilities.formUnion(libraryCapabilities(supported))
 
         let descriptor = TorahProviderDescriptor(
             id: backend.rawValue, displayName: backend.maayanotName.hebrew,
@@ -92,6 +94,7 @@ final class MaktabahTorahProviderAdapter {
 
         let registry = registry
         let useZayit = backend == .otzaria
+        let searchOptions = supportedSearchOptions
         let task = Task { @MainActor [weak self] in
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             try self.validateHost()
@@ -99,7 +102,9 @@ final class MaktabahTorahProviderAdapter {
                 descriptor: descriptor, read: read,
                 links: capabilities.contains(.links) ? links : nil,
                 topics: capabilities.contains(.topics) ? topics : nil,
-                search: capabilities.contains(.search) ? search : nil
+                search: capabilities.contains(.search) ? search : nil,
+                searchOptions: capabilities.contains(.search) ? searchOptions : [],
+                library: library
             ))
             try self.validateHost()
             if useZayit {
@@ -503,7 +508,7 @@ final class MaktabahTorahProviderAdapter {
             // Stateless original-engine paging does not replace its retained
             // foreground Boolean search session or visible results.
             let page = try await SefariaBackend.shared.remote.exactSearch(
-                .init(query: request.query, offset: offset, limit: request.limit))
+                try originalSearchRequest(request, offset: offset))
             guard try witness() == operation.witness else { throw TorahProviderError.staleSource }
             let hits = try page.hits.map { hit in
                 try Task.checkCancellation()
@@ -517,7 +522,7 @@ final class MaktabahTorahProviderAdapter {
         }
         // The original coordinator owns its registered search implementation.
         // No selection, navigation, search UI query or search results are mutated.
-        let page = try await coordinator.search(.init(query: request.query, offset: offset, limit: request.limit))
+        let page = try await coordinator.search(originalSearchRequest(request, offset: offset))
         guard try witness() == operation.witness else { throw TorahProviderError.staleSource }
         var hits: [TorahSearchHit] = []
         for hit in page.hits {
@@ -624,14 +629,14 @@ final class MaktabahTorahProviderAdapter {
         pageSearch: @escaping @Sendable (String, OtzariaSearchRequest) async throws -> OtzariaSearchPage,
         closePreparedPage: @escaping @Sendable () -> Void
     ) async throws -> TorahProviderSearchPage {
+        let original = try originalSearchRequest(request, offset: offset, engine: observation.source.kind)
         let result = try await withPreparedRead(operation,
             retirePreparedResources: closePreparedPage) { admitted in
             // Retirement is already installed at the first actual Core
             // callback entry, including failures before this query body.
             // The repository's outer cleanup covers pre-callback rejection.
             try self.validateGlobalSearchObservation(observation, operation: admitted)
-            let page = try await self.coordinator.searchPreparedOtzaria(
-                .init(query: request.query, offset: offset, limit: request.limit), pageSearch: pageSearch)
+            let page = try await self.coordinator.searchPreparedOtzaria(original, pageSearch: pageSearch)
             try self.validateGlobalSearchObservation(observation, operation: admitted)
             var hits: [TorahSearchHit] = []
             for hit in page.hits {
@@ -745,7 +750,7 @@ final class MaktabahTorahProviderAdapter {
         guard let data = Data(base64Encoded: encoded), data.count <= 1_536,
               let value = try? JSONDecoder().decode(Continuation.self, from: data),
               value.owner == id, exact(value.providerID, providerID),
-              exact(value.queryDigest, digest(request.query)), value.limit == request.limit,
+              exact(value.queryDigest, try digest(request)), value.limit == request.limit,
               value.generationID == operation.snapshot?.generation.id,
               value.rpcEpoch == operation.witness.rpcEpoch, value.searchSource == searchSource,
               value.offset >= 0, value.offset <= Int.max - request.limit else {
@@ -762,7 +767,7 @@ final class MaktabahTorahProviderAdapter {
             throw TorahProviderError.invalidResponse("The original search did not advance its continuation.")
         }
         let data = try JSONEncoder().encode(Continuation(owner: id, providerID: providerID,
-            queryDigest: digest(request.query), limit: request.limit, offset: next,
+            queryDigest: try digest(request), limit: request.limit, offset: next,
             generationID: operation.snapshot?.generation.id, rpcEpoch: operation.witness.rpcEpoch,
             searchSource: searchSource))
         let value = data.base64EncodedString()
@@ -770,11 +775,258 @@ final class MaktabahTorahProviderAdapter {
         return value
     }
 
-    private func digest(_ value: String) -> String {
-        SHA256.hash(data: Data(value.utf8)).map { String(format: "%02x", $0) }.joined()
+    /// A continuation belongs to the query and to every option it was searched with.
+    private func digest(_ request: TorahProviderSearchRequest) throws -> String {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        var hash = SHA256()
+        hash.update(data: try encoder.encode(request.options))
+        hash.update(data: Data(request.query.utf8))
+        return hash.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
     private func exact(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
+}
+
+// MARK: - Library services
+
+/// The same coordinator the app's own screens use. Nothing here opens a second
+/// catalog, table of contents or downloader; offline status is read-only.
+extension MaktabahTorahProviderAdapter {
+    private func libraryCapabilities(_ supported: BackendCapabilities) -> TorahProviderCapabilities {
+        var result: TorahProviderCapabilities = []
+        if supported.contains(.catalog) { result.insert(.catalog) }
+        if supported.contains(.workMetadata) { result.insert(.workMetadata) }
+        if supported.contains(.navigation) { result.insert(.navigation) }
+        if supported.contains(.authors) { result.insert(.authors) }
+        // Only Sefaria's name service recognizes a typed citation. Otzaria accepts
+        // its own numeric address, and the Embedded adapter echoes what was typed.
+        if backend == .sefaria, supported.contains(.navigation) { result.insert(.referenceResolution) }
+        if supported.contains(.versions) { result.formUnion([.editions, .relatedReferences]) }
+        if supported.contains(.offlineLibrary) { result.insert(.offlineLibrary) }
+        return result
+    }
+
+    private func libraryAdapters(_ supported: BackendCapabilities) -> TorahLibraryAdapters {
+        let capabilities = libraryCapabilities(supported)
+        let providerID = backend.rawValue
+        var library = TorahLibraryAdapters()
+        if capabilities.contains(.catalog) {
+            library.catalog = { [weak self] forceRefresh in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try await self.catalogNodes(forceRefresh: forceRefresh) }
+            }
+        }
+        if capabilities.contains(.workMetadata) {
+            library.workMetadata = { [weak self] work in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try await self.metadata(for: work) }
+            }
+        }
+        if capabilities.contains(.authors) {
+            library.authors = { [weak self] in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library {
+                    try await self.coordinator.authors().map { .init(id: $0.id, name: $0.name, biography: $0.biography) }
+                }
+            }
+        }
+        if capabilities.contains(.referenceResolution) {
+            library.resolveReference = { [weak self] text in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try self.resolvedReference(try await self.coordinator.normalize(text)) }
+            }
+        }
+        if capabilities.contains(.navigation) {
+            library.navigation = { [weak self] work in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try await self.navigationStructures(for: work) }
+            }
+        }
+        if capabilities.contains(.editions) {
+            library.editions = { [weak self] work in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try await self.editions(of: work) }
+            }
+        }
+        if capabilities.contains(.relatedReferences) {
+            library.relatedReferences = { [weak self] source in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library {
+                    try await self.coordinator.related(to: .init(backend: self.backend, workKey: source.stableBookID,
+                        position: .canonicalRef(source.canonicalRef))).map { try self.resolvedReference($0) }
+                }
+            }
+        }
+        if capabilities.contains(.offlineLibrary) {
+            library.offlineStatus = { [weak self] in
+                guard let self else { throw TorahProviderError.unavailable(providerID) }
+                return try await self.library { try await self.offlineLibraryStatus() }
+            }
+        }
+        return library
+    }
+
+    /// Every library service is admitted like a text read, so an Otzaria answer
+    /// always comes from the installed generation that was validated.
+    private func library<Value: Sendable>(
+        _ body: @escaping @MainActor @Sendable () async throws -> Value
+    ) async throws -> Value {
+        try await run {
+            let operation = try await self.begin()
+            return try await self.withPreparedRead(operation) { _ in try await body() }.value
+        }
+    }
+
+    private func catalogNodes(forceRefresh: Bool) async throws -> [TorahCatalogNode] {
+        func node(_ original: LibraryCatalogNode) throws -> TorahCatalogNode {
+            guard original.work.map({ $0.locator.backend == backend }) ?? true else {
+                throw TorahProviderError.staleSource
+            }
+            return .init(id: original.id, title: original.title, hebrewTitle: original.heTitle,
+                work: original.work.map { .init(providerID: backend.rawValue, workID: $0.locator.workKey) },
+                children: try original.children.map { try node($0) })
+        }
+        return try await coordinator.catalog(forceRefresh: forceRefresh).map { try node($0) }
+    }
+
+    private func metadata(for work: TorahWorkReference) async throws -> TorahWorkMetadata? {
+        guard let original = try await coordinator.workMetadata(for: work.workID) else { return nil }
+        // The caller's key stays the identity: the source may answer with its row id.
+        return .init(work: work, title: original.title, hebrewTitle: original.heTitle, authors: original.authors,
+            summary: original.description, categories: original.categories,
+            fields: original.factualFields.map { .init(key: $0.key, label: $0.label, value: $0.value) })
+    }
+
+    private func navigationStructures(for work: TorahWorkReference) async throws -> [TorahNavigationStructure] {
+        let bookID = backend == .otzaria ? try await otzariaBookID(for: work.workID) : nil
+        let original = LibraryWork(
+            locator: .init(backend: backend, workKey: work.workID,
+                           position: backend == .otzaria ? .legacyLine(0) : .canonicalRef(work.workID)),
+            title: work.workID, heTitle: nil, categories: [], description: nil)
+        func node(_ value: LibraryTOCNode) throws -> TorahTableNode {
+            let reference: String
+            switch value.locator.position {
+            case .canonicalRef(let ref): reference = ref
+            case .legacyLine(let line):
+                guard let bookID, line >= 0 else {
+                    throw TorahProviderError.invalidResponse("The table of contents has no exact source address.")
+                }
+                // A heading opens its whole chapter, not the heading's single line.
+                reference = "otzaria:unit-request:v1:\(bookID):\(line):\(OtzariaUnitMode.chapter.storageValue)"
+            }
+            return .init(reference: reference, title: value.title, children: try value.children.map { try node($0) })
+        }
+        return try await coordinator.navigationStructures(for: original).map {
+            .init(id: $0.id, title: $0.title, nodes: try $0.nodes.map { try node($0) })
+        }
+    }
+
+    private func otzariaBookID(for workKey: String) async throws -> Int {
+        let bridge = bridge
+        let task = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            guard let book = try bridge.resolveBook(stableKey: workKey, expectedBookId: 0), book.id > 0 else {
+                throw TorahProviderError.invalidRequest("The work is not in the installed library.")
+            }
+            return book.id
+        }
+        return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+    }
+
+    private func editions(of work: TorahWorkReference) async throws -> [TorahEditionMetadata] {
+        try await coordinator.versions(for: work.workID).map { version in
+            var editionID: String?
+            // Only Sefaria reads a named edition, and only when all three parts are known.
+            if backend == .sefaria, let family = version.languageFamily {
+                editionID = try? canonicalEdition(.init(language: version.language, title: version.title, family: family))
+            }
+            return .init(title: version.title, language: version.language, actualLanguage: version.actualLanguage,
+                license: version.license, sourceURL: version.sourceURL, notes: version.notes,
+                isPrimary: version.isPrimary, editionID: editionID)
+        }
+    }
+
+    private func resolvedReference(_ locator: TextLocator) throws -> TorahResolvedReference {
+        guard locator.backend == backend, case .canonicalRef(let reference) = locator.position else {
+            throw TorahProviderError.staleSource
+        }
+        return .init(work: .init(providerID: backend.rawValue, workID: locator.workKey), reference: reference)
+    }
+
+    private func offlineLibraryStatus() async throws -> TorahOfflineStatus {
+        let works = await coordinator.offlineWorkProvider()?.installedWorkKeys() ?? []
+        var packages: [TorahOfflinePackage] = []
+        if let provider = coordinator.offlineProvider() {
+            let installed = await provider.installedPackageIDs()
+            do {
+                packages = try await provider.packages(forceRefresh: false).map {
+                    .init(id: $0.id, title: $0.title, hebrewTitle: $0.heTitle, parentID: $0.parentID,
+                          compressedSize: $0.compressedSize, isInstalled: installed.contains($0.id))
+                }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch where !works.isEmpty {
+                // The package list may need the network. The installed works do
+                // not, and they are what a person without a connection asks about.
+            }
+        }
+        return .init(packages: packages, installedWorks: works.sorted().map {
+            .init(providerID: backend.rawValue, workID: $0)
+        })
+    }
+
+    // MARK: Search options
+
+    /// Declared only where the original engine changes its results.
+    private var supportedSearchOptions: TorahSearchOptionSupport {
+        switch backend {
+        case .otzaria:
+            [.phrase, .contains, .anyWord, .near, .exactMatch, .lemmatizedMatch,
+             .relevanceOrder, .canonicalOrder, .works]
+        case .sefaria:
+            [.phrase, .near, .exactMatch, .lemmatizedMatch, .relevanceOrder, .canonicalOrder, .chronologicalOrder]
+        case .sefariaEmbedded: []
+        }
+    }
+
+    private func originalSearchRequest(_ request: TorahProviderSearchRequest, offset: Int,
+                                       engine: GlobalSearchSource.Kind? = nil) throws -> LibrarySearchRequest {
+        let options = request.options
+        // Otzaria has two engines and each ignores some choices. Refuse those
+        // instead of returning results that did not follow the request.
+        if engine == .sqlite, options.match != nil || options.order != nil {
+            throw TorahProviderError.capabilityUnavailable(backend.rawValue)
+        }
+        if engine == .tantivy, options.mode == .contains {
+            throw TorahProviderError.capabilityUnavailable(backend.rawValue)
+        }
+        var original = LibrarySearchOptions()
+        switch options.mode {
+        case .phrase:
+            original.searchMode = .phrase
+            // Sefaria reads the distance also for a phrase; its default allows gaps.
+            original.wordDistance = 0
+        case .contains: original.searchMode = .contains
+        case .anyWord: original.searchMode = .or
+        case .near: original.searchMode = .near
+        case nil: break
+        }
+        switch options.match {
+        case .exact: original.matchMode = .exact
+        case .lemmatized: original.matchMode = .hebrewLemmatized
+        case nil: break
+        }
+        switch options.order {
+        case .relevance: original.sortOrder = .relevance
+        case .canonical: original.sortOrder = .canonical
+        case .chronological: original.sortOrder = .chronological
+        case nil: break
+        }
+        if let distance = options.wordDistance { original.wordDistance = distance }
+        return .init(query: request.query, offset: offset, limit: request.limit,
+                     filters: options.works.map(\.workID), options: original)
+    }
 }
 
 /// One verification cache for the actual installed paths, shared across retained
