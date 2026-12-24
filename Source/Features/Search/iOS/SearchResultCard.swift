@@ -886,7 +886,7 @@ extension SearchMatchStyle {
         return result
     }
 
-    private static func isMark(_ attributes: [NSAttributedString.Key: Any]) -> Bool {
+    static func isMark(_ attributes: [NSAttributedString.Key: Any]) -> Bool {
         if attributes[marker] != nil || attributes[.backgroundColor] != nil { return true }
         guard let color = attributes[.foregroundColor] as? UIColor else { return false }
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0

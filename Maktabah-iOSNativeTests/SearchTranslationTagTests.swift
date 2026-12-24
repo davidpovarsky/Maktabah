@@ -37,4 +37,13 @@ final class SearchTranslationTagTests: XCTestCase {
         let token = try XCTUnwrap(SavedSearchPassage(hit, order: 0)?.token)
         XCTAssertEqual(SavedSearchPassage(token: token)?.isTranslation, true)
     }
+
+    /// Saved results looked for a text colour while found words are marked with a background.
+    func testASavedResultKeepsItsFoundWords() async throws {
+        let hit = try await item(version: "Torat Emet 357", lang: "he", isPrimary: "true")
+        let token = try XCTUnwrap(SavedSearchPassage(hit, order: 0)?.token)
+        let saved = try XCTUnwrap(SavedSearchPassage(token: token))
+        let words = saved.marks.map { (saved.snippet as NSString).substring(with: NSRange(location: $0[0], length: $0[1])) }
+        XCTAssertEqual(words, ["תורה"])
+    }
 }

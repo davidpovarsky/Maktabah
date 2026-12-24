@@ -61,9 +61,15 @@ struct SavedSearchPassage: Codable, Sendable {
         guard let locator = item.backendLocator else { return nil }
         let text = item.attributedText
         var marks: [[Int]] = []
-        text.enumerateAttribute(.foregroundColor, in: NSRange(location: 0, length: text.length)) { value, range, _ in
-            // Every engine colours its matches and nothing else.
-            if value != nil { marks.append([range.location, range.length]) }
+        text.enumerateAttributes(in: NSRange(location: 0, length: text.length)) { attributes, range, _ in
+            // The card's own rule: on iOS found words have a background, not a text colour, and looking only
+            // for a text colour lost them in saved results.
+            #if canImport(UIKit)
+            let isFound = SearchMatchStyle.isMark(attributes)
+            #else
+            let isFound = attributes[.foregroundColor] != nil
+            #endif
+            if isFound { marks.append([range.location, range.length]) }
         }
         self.order = order
         self.locator = locator
