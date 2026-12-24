@@ -214,7 +214,7 @@ struct MaktabahCompactShareView: View {
                         model.sourcePanel = .related
                     }
                 } label: {
-                    Label(MaktabahShareCopy.sourceActions, icon: .moreCircled)
+                    Label(MaktabahShareCopy.sourceActions, icon: .more)
                 }
                 .disabled(model.section == nil || model.isReading)
                 .accessibilityIdentifier("system-share-source-actions")

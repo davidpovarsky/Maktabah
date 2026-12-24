@@ -19,19 +19,23 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     // Library and books
     case library, libraryFilled, book, bookFilled, bookLinked, openBook, continueReading, folder
     // Reading and study
-    case contents, contentsPanel, contentsPanelOpen, studyPanel, studyPanelOpen
+    case contents, studyPanel, studyPanelOpen
     case sidebarOnLeft, sidebarOnRight
-    case commentators, passage, passagePlace, relatedSources, addLink, noLinks, morePassageSources
+    case commentators, passage, relatedSources, addLink, noLinks, morePassageSources
     case foldPassage, unfoldPassage, translation, textSize, textIntegrity, board
     // Kinds of linked sources
     case kindCommentary, kindCommentaryGroup, kindTranslation, kindReference, kindSource, kindOther, kindOtherGroup
     // Study layouts
     case studyLayout, layoutBook, layoutMikraotGedolot, layoutPage, layoutParallel
     // Search
-    case search, searchInText, searchOptions, filter, filterCircled, sort, stopSearch, searchFailed
+    case search, searchInText, searchOptions, filter, sort, stopSearch, searchFailed
     case searchData, searchDataMissing, rebuildIndex
     // Notes and marks
     case addNote, noteDraft, notesUnavailable, highlight, underline, markColor
+    // The note editor and its copies elsewhere
+    case noteEditor, openLarge, hideNoteEditor, noteOwnerUnavailable, noteWindowClosed
+    case iCloudInOrder, iCloudConflict, differentVersions, synchronize, synchronizeLinked, waitingForSync
+    case receive, manageSharedCopy
     // Shelves
     case history, conversationHistory, bookmark, addFavorite, removeFavorite
     // Tabs and groups
@@ -42,8 +46,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     // Settings and profiles
     case settings, manageProfiles
     // Actions
-    case add, edit, delete, hide, close, cancel, copy, copyWithSource, copyWithSourceInPanel, share, save
-    case download, downloads, retry, help, more, moreCircled, chooseDatabase, chooseFile
+    case add, edit, delete, hide, close, cancel, copy, copyWithSource, share, save
+    case download, downloads, retry, help, more, chooseDatabase, chooseFile
     // Moving about
     case back, backInHebrew, forward, returnToText, expand, collapse, collapsedInHebrew
     // State
@@ -64,15 +68,12 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
 
         // MARK: קריאה ולימוד
         case .contents: (.system("list.bullet"), "תוכן עניינים")
-        case .contentsPanel: (.system("list.bullet.rectangle"), "חלונית התוכן, סגורה")
-        case .contentsPanelOpen: (.system("list.bullet.rectangle.fill"), "חלונית התוכן, פתוחה")
-        case .studyPanel: (.system("rectangle.split.2x1"), "חלונית הלימוד, סגורה")
-        case .studyPanelOpen: (.system("rectangle.split.2x1.fill"), "חלונית הלימוד, פתוחה")
+        case .studyPanel: (.system("sidebar.trailing"), "חלונית הלימוד, סגורה")
+        case .studyPanelOpen: (.system("rectangle.trailingthird.inset.filled"), "חלונית הלימוד, פתוחה")
         case .sidebarOnLeft: (.system("sidebar.left"), "סרגל צד משמאל")
         case .sidebarOnRight: (.system("sidebar.right"), "סרגל צד מימין")
         case .commentators: (.system("text.book.closed"), "מפרשים")
-        case .passage: (.system("text.book.closed"), "קטע בספר")
-        case .passagePlace: (.system("text.quote"), "מקום שנמצא בספר")
+        case .passage: (.system("text.quote"), "קטע בספר")
         case .relatedSources: (.system("link"), "מקורות קשורים")
         case .addLink: (.system("link.badge.plus"), "אין קישורים")
         case .noLinks: (.system("link"), "אין מקורות לשורה")
@@ -85,8 +86,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .board: (.system("rectangle.and.pencil.and.ellipsis"), "לוח")
 
         // MARK: סוגי מקורות
-        case .kindCommentary: (.system("text.quote"), "פירוש")
-        case .kindCommentaryGroup: (.system("book"), "קבוצת מפרשים")
+        case .kindCommentary: (.system("text.book.closed"), "פירוש")
+        case .kindCommentaryGroup: (.system("text.book.closed"), "קבוצת מפרשים")
         case .kindTranslation: (.system("character.book.closed"), "תרגום, כסוג מקור")
         case .kindReference: (.system("link"), "מראה מקום")
         case .kindSource: (.system("doc.text"), "מקור")
@@ -94,7 +95,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .kindOtherGroup: (.system("books.vertical"), "קבוצת מקורות אחרים")
 
         // MARK: פריסות לימוד
-        case .studyLayout: (.system("book.pages"), "פריסת הלימוד")
+        case .studyLayout: (.system("rectangle.3.group"), "פריסת הלימוד")
         case .layoutBook: (.system("book"), "פריסה: ספר")
         case .layoutMikraotGedolot: (.system("text.alignright"), "פריסה: מקראות גדולות")
         case .layoutPage: (.system("rectangle.split.3x1"), "פריסה: דף")
@@ -105,7 +106,6 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .searchInText: (.system("text.magnifyingglass"), "חיפוש בטקסט")
         case .searchOptions: (.system("slider.horizontal.3"), "אפשרויות וניהול")
         case .filter: (.system("line.3.horizontal.decrease"), "סינון")
-        case .filterCircled: (.system("line.3.horizontal.decrease.circle"), "סינון, בעיגול")
         case .sort: (.system("arrow.up.arrow.down"), "מיון")
         case .stopSearch: (.system("stop.circle"), "החיפוש נעצר")
         case .searchFailed: (.system("exclamationmark.magnifyingglass"), "החיפוש נכשל")
@@ -120,6 +120,21 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .highlight: (.system("highlighter"), "הדגשה")
         case .underline: (.system("underline"), "קו תחתון")
         case .markColor: (.system("circle.fill"), "צבע הסימון")
+
+        // MARK: עורך ההערות והעותקים שלהן
+        case .noteEditor: (.system("pencil.and.outline"), "עורך ההערות")
+        case .openLarge: (.system("arrow.up.left.and.arrow.down.right"), "פתיחת ההערה בגדול")
+        case .hideNoteEditor: (.system("rectangle.compress.vertical"), "הסתרת העורך")
+        case .noteOwnerUnavailable: (.system("lock.doc"), "ההערה אינה זמינה לעריכה")
+        case .noteWindowClosed: (.system("doc"), "חלון ההערה נסגר")
+        case .iCloudInOrder: (.system("checkmark.icloud"), "אין התנגשויות ב-iCloud")
+        case .iCloudConflict: (.system("exclamationmark.icloud"), "התנגשויות ב-iCloud")
+        case .differentVersions: (.system("arrow.triangle.branch"), "יש שתי גרסאות להערה")
+        case .synchronize: (.system("arrow.triangle.2.circlepath"), "עדכון העותק")
+        case .synchronizeLinked: (.system("arrow.triangle.2.circlepath.circle"), "סנכרון הערה מקושרת")
+        case .waitingForSync: (.system("clock"), "הסנכרון ממתין")
+        case .receive: (.system("square.and.arrow.down"), "קבלת שינויים")
+        case .manageSharedCopy: (.system("archivebox"), "ניהול העותק המשותף")
 
         // MARK: מדפים
         case .history: (.system("clock"), "היסטוריה")
@@ -162,8 +177,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .close: (.system("xmark"), "סגירה")
         case .cancel: (.system("xmark.circle"), "ביטול וניקוי")
         case .copy: (.system("doc.on.doc"), "העתקה")
-        case .copyWithSource: (.system("text.quote"), "העתקה עם מקור")
-        case .copyWithSourceInPanel: (.system("doc.on.doc"), "העתקה עם מקור, בחלונית")
+        // As the original Maktabah's "Copy with reference"; a quotation mark is a passage.
+        case .copyWithSource: (.system("doc.on.clipboard"), "העתקה עם מקור")
         case .share: (.system("square.and.arrow.up"), "שיתוף")
         case .save: (.system("square.and.arrow.down"), "שמירה")
         case .download: (.system("icloud.and.arrow.down"), "הורדה")
@@ -171,7 +186,6 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .retry: (.system("arrow.clockwise"), "ניסיון חוזר")
         case .help: (.system("questionmark.circle"), "עזרה")
         case .more: (.system("ellipsis"), "עוד")
-        case .moreCircled: (.system("ellipsis.circle"), "עוד, בעיגול")
         case .chooseDatabase: (.system("externaldrive"), "בחירת מסד נתונים")
         case .chooseFile: (.system("folder"), "בחירת קובץ")
 

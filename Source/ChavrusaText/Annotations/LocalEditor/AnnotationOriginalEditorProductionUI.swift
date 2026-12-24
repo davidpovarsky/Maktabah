@@ -117,7 +117,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                         Label {
                             Text("Open expanded editor", tableName: "OriginalAnnotationEditor")
                         } icon: {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            Image(icon: .openLarge)
                         }
                     }
                     .accessibilityIdentifier("annotation-expanded-editor-open")
@@ -140,7 +140,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     } label: {
                         Label {
                             Text("Review iCloud note conflicts", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "exclamationmark.icloud") }
+                        } icon: { Image(icon: .iCloudConflict) }
                     }
                     .accessibilityIdentifier("annotation-cloud-conflict-review-open")
                     .disabled(cloudReviewError != nil || childPresented)
@@ -161,7 +161,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     } label: {
                         Label {
                             Text("Share saved note with Anytype", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "square.and.arrow.up") }
+                        } icon: { Image(icon: .share) }
                     }
                     .accessibilityIdentifier("annotation-anytype-share-open")
                     .disabled(entryError != nil)
@@ -180,7 +180,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     } label: {
                         Label {
                             Text("Update saved note in Anytype", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
+                        } icon: { Image(icon: .synchronize) }
                     }
                     .accessibilityIdentifier("annotation-anytype-update-open")
                     .disabled(entryError != nil)
@@ -199,7 +199,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     } label: {
                         Label {
                             Text("Receive saved changes from Anytype", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "square.and.arrow.down") }
+                        } icon: { Image(icon: .receive) }
                     }
                     .accessibilityIdentifier("annotation-anytype-receive-open")
                     .disabled(entryError != nil)
@@ -208,7 +208,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                         Button { openLinkedSync() } label: {
                             Label {
                                 Text("Synchronize linked note", tableName: "OriginalAnnotationEditor")
-                            } icon: { Image(systemName: "arrow.triangle.2.circlepath.circle") }
+                            } icon: { Image(icon: .synchronizeLinked) }
                         }
                         .accessibilityIdentifier("annotation-anytype-linked-sync-open")
                         .disabled(entryError != nil || childPresented)
@@ -228,7 +228,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     } label: {
                         Label {
                             Text("Manage the Anytype copy", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "archivebox") }
+                        } icon: { Image(icon: .manageSharedCopy) }
                     }
                     .accessibilityIdentifier("annotation-anytype-manage-open")
                     .disabled(entryError != nil)
@@ -808,7 +808,7 @@ struct AnnotationOriginalEditorProductionView: View {
                     ContentUnavailableView {
                         Label {
                             Text("Note saved", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "checkmark.circle") }
+                        } icon: { Image(icon: .done) }
                     } description: {
                         Text("The full note has been saved. You can close the editor.",
                              tableName: "OriginalAnnotationEditor")
@@ -817,7 +817,7 @@ struct AnnotationOriginalEditorProductionView: View {
                     ContentUnavailableView {
                         Label {
                             Text("The editor could not finish", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "exclamationmark.triangle") }
+                        } icon: { Image(icon: .warning) }
                     } description: {
                         if model.canRetrySave {
                             Text("The save could not be confirmed. Your captured changes remain available while this editor stays open.",
@@ -856,7 +856,7 @@ struct AnnotationOriginalEditorProductionView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 } label: {
-                    Label(model.annotation.resolvedBookTitle, systemImage: "book.closed")
+                    Label(model.annotation.resolvedBookTitle, icon: .book)
                         .font(.subheadline)
                 }
                 .padding(.horizontal)
@@ -872,7 +872,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 #endif
                 ToolbarItem(placement: .bottomBar) {
                     Button { model.requestMiniApps() } label: {
-                        Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
+                        Label(MaayanotName.addOns.text, icon: .addOns)
                     }
                     .disabled(!model.canSave)
                     .accessibilityIdentifier("annotation-expanded-editor-miniapps")
@@ -1218,7 +1218,7 @@ private struct AnnotationOriginalEditorShareView: View {
                     ContentUnavailableView {
                         Label {
                             Text("Copy verified in Anytype", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "checkmark.circle") }
+                        } icon: { Image(icon: .done) }
                     } description: {
                         Text("Anytype read back the complete note and its object mapping. Delivery to another device has not yet been verified.",
                              tableName: "OriginalAnnotationEditor")
@@ -1228,7 +1228,7 @@ private struct AnnotationOriginalEditorShareView: View {
                     ContentUnavailableView {
                         Label {
                             Text("Sharing could not finish", tableName: "OriginalAnnotationEditor")
-                        } icon: { Image(systemName: "exclamationmark.triangle") }
+                        } icon: { Image(icon: .warning) }
                     } description: {
                         Text("Close this screen and check Anytype before trying again. A started transfer may already have created a copy; it will not be sent twice automatically.",
                              tableName: "OriginalAnnotationEditor")

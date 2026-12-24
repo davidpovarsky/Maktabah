@@ -362,7 +362,7 @@ struct AnnotationOriginalEditorLifecycleView: View {
                 case .applied:
                     ContentUnavailableView {
                         Label { Text("Change verified in Anytype", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "checkmark.circle") }
+                            icon: { Image(icon: .done) }
                     } description: {
                         Text("The copy was read back with the requested change. Its source links and object ID were preserved. Visibility on another device is checked separately.", tableName: "OriginalAnnotationEditor")
                     }
@@ -370,7 +370,7 @@ struct AnnotationOriginalEditorLifecycleView: View {
                 case .conflict:
                     ContentUnavailableView {
                         Label { Text("The Anytype copy changed", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "arrow.triangle.branch") }
+                            icon: { Image(icon: .differentVersions) }
                     } description: {
                         Text("The current content, archive status or type changed before this action. Nothing from this action was applied. Close and review the current copy again.", tableName: "OriginalAnnotationEditor")
                     }
@@ -378,7 +378,7 @@ struct AnnotationOriginalEditorLifecycleView: View {
                 case .unverified:
                     ContentUnavailableView {
                         Label { Text("Check the Anytype version", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "exclamationmark.triangle") }
+                            icon: { Image(icon: .warning) }
                     } description: {
                         Text("The operation has no verified readback. A change may already be present. Its history is retained and it will not retry automatically.", tableName: "OriginalAnnotationEditor")
                     }
@@ -386,21 +386,21 @@ struct AnnotationOriginalEditorLifecycleView: View {
                 case .noMapping:
                     ContentUnavailableView {
                         Label { Text("No shared copy in this space", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "square.and.arrow.up") }
+                            icon: { Image(icon: .share) }
                     } description: {
                         Text("Share this saved note with Anytype first, then select that account and space to manage the copy.", tableName: "OriginalAnnotationEditor")
                     }
                 case .changed:
                     ContentUnavailableView {
                         Label { Text("The local note changed", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "arrow.triangle.branch") }
+                            icon: { Image(icon: .differentVersions) }
                     } description: {
                         Text("Close and reopen the saved note before choosing this action again. The versions already read are retained.", tableName: "OriginalAnnotationEditor")
                     }
                 case .failed:
                     ContentUnavailableView {
                         Label { Text("The Anytype copy could not be checked", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "exclamationmark.triangle") }
+                            icon: { Image(icon: .warning) }
                     } description: {
                         Text("Close and check the selected account, space and current type of the copy before opening it again.", tableName: "OriginalAnnotationEditor")
                     } actions: {

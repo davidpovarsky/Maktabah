@@ -244,7 +244,7 @@ struct AnnotationEditorChoiceRow: View {
                 ForEach(AnnotationEditorKind.allCases) { editor in
                     Button { choose(editor, rememberForNote: true) } label: {
                         if preferred == editor {
-                            Label(editor.localizedTitle, systemImage: "checkmark")
+                            Label(editor.localizedTitle, icon: .selected)
                         } else {
                             Text(editor.localizedTitle)
                         }
@@ -272,7 +272,7 @@ struct AnnotationEditorChoiceRow: View {
                     Label {
                         Text("Note editor", tableName: "UnifiedAnnotationEditors")
                     } icon: {
-                        Image(systemName: "pencil.and.outline")
+                        Image(icon: .noteEditor)
                     }
                 }
             }
@@ -573,7 +573,7 @@ struct AnnotationEditorNextOpeningMenu: View {
         } label: {
             Label {
                 Text("Editor for next opening", tableName: "UnifiedAnnotationEditors")
-            } icon: { Image(systemName: "pencil.and.outline") }
+            } icon: { Image(icon: .noteEditor) }
         }
         .disabled(!isEnabled || !preferences.storageIsSupported)
         .accessibilityIdentifier("annotation-editor-next-opening")

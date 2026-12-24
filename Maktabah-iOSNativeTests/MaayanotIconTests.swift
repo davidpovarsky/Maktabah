@@ -13,6 +13,14 @@ final class MaayanotIconTests: XCTestCase {
         }
     }
 
+    /// These shared a symbol, sometimes in one menu, so the icon did not tell them apart.
+    func testMeaningsThatStandSideBySideHaveTheirOwnSymbol() {
+        for icons: [MaayanotIcon] in [[.copy, .copyWithSource, .passage, .commentators], [.continueReading, .studyLayout],
+                                      [.studyPanel, .studyPanelOpen, .layoutParallel]] {
+            XCTAssertEqual(Set(icons.map(\.systemName)).count, icons.count, "\(icons)")
+        }
+    }
+
     func testEveryIconHasAHebrewMeaningOfItsOwn() {
         let meanings = MaayanotIcon.allCases.map(\.meaning)
         XCTAssertFalse(meanings.contains(where: \.isEmpty))

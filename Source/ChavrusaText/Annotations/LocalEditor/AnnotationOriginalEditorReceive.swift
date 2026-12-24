@@ -554,7 +554,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                         if model.localChangedSinceShare {
                             Section {
                                 Label { Text("Both versions need review", tableName: "OriginalAnnotationEditor") }
-                                    icon: { Image(systemName: "arrow.triangle.branch") }
+                                    icon: { Image(icon: .differentVersions) }
                                 Text("Both full saved versions are retained. Choose explicitly which version to keep here.", tableName: "OriginalAnnotationEditor")
                             }
                         }
@@ -606,13 +606,13 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .synchronized:
                     ContentUnavailableView {
                         Label { Text("Linked note is up to date", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "checkmark.circle") }
+                            icon: { Image(icon: .done) }
                     }
                     .accessibilityIdentifier("annotation-anytype-linked-current")
                 case .waiting:
                     ContentUnavailableView {
                         Label { Text("Linked sync is waiting", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "clock") }
+                            icon: { Image(icon: .waitingForSync) }
                     } description: {
                         Text("The saved queue is retained. Close and resume sync after the current retry delay.", tableName: "OriginalAnnotationEditor")
                     }
@@ -620,7 +620,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .updated:
                     ContentUnavailableView {
                         Label { Text("Update verified in Anytype", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "checkmark.circle") }
+                            icon: { Image(icon: .done) }
                     } description: {
                         Text("The original engine read back the saved rich note under the same object ID. Visibility on another device is verified separately.", tableName: "OriginalAnnotationEditor")
                     }
@@ -628,7 +628,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .conflict:
                     ContentUnavailableView {
                         Label { Text("The Anytype note changed", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "arrow.triangle.branch") }
+                            icon: { Image(icon: .differentVersions) }
                     } description: {
                         Text("Anytype refused this update before writing because its saved version changed. Both reviewed versions are retained. Close and review the current versions again.", tableName: "OriginalAnnotationEditor")
                     }
@@ -636,7 +636,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .unverified:
                     ContentUnavailableView {
                         Label { Text("Check the Anytype version", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "exclamationmark.triangle") }
+                            icon: { Image(icon: .warning) }
                     } description: {
                         Text("The operation has no verified readback. A change may already be present. Its history is retained and it will not retry automatically.", tableName: "OriginalAnnotationEditor")
                     }
@@ -644,7 +644,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .saved:
                     ContentUnavailableView {
                         Label { Text("Anytype version saved locally", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "checkmark.circle") }
+                            icon: { Image(icon: .done) }
                     } description: {
                         Text("The same note ID and complete original body were saved. Reopen the expanded editor to continue privately.", tableName: "OriginalAnnotationEditor")
                     }
@@ -652,7 +652,7 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .noMapping:
                     ContentUnavailableView {
                         Label { Text("No shared copy in this space", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "square.and.arrow.down") }
+                            icon: { Image(icon: .receive) }
                     } description: {
                         Text("No shared copy of this note was found in the selected account and space. Check the selection or share the note from its original device.", tableName: "OriginalAnnotationEditor")
                     } actions: {
@@ -664,14 +664,14 @@ struct AnnotationOriginalEditorReceiveView: View {
                 case .changed:
                     ContentUnavailableView {
                         Label { Text("The local note changed", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "arrow.triangle.branch") }
+                            icon: { Image(icon: .differentVersions) }
                     } description: {
                         Text("No older version was applied. The full received version is retained. Close and reopen the note to review again.", tableName: "OriginalAnnotationEditor")
                     }
                 case .failed:
                     ContentUnavailableView {
                         Label { Text("The original read could not finish", tableName: "OriginalAnnotationEditor") }
-                            icon: { Image(systemName: "exclamationmark.triangle") }
+                            icon: { Image(icon: .warning) }
                     } actions: {
                         if model.localStopNeedsRetry {
                             Button { model.retryLocalStop() } label: {

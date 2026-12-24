@@ -263,7 +263,7 @@ private struct LibrarySearchRow: View {
     var body: some View {
         HStack(spacing: 14) {
             if isPassage {
-                Image(icon: .passagePlace).font(.title3.weight(.semibold)).foregroundStyle(.white)
+                Image(icon: .passage).font(.title3.weight(.semibold)).foregroundStyle(.white)
                     .frame(width: 46, height: 46)
                     .background(Color.accentColor.gradient, in: .rect(cornerRadius: 13))
             } else {
@@ -313,7 +313,7 @@ private struct LibrarySearchStart: View {
                     HStack(spacing: 8) {
                         ForEach(examples, id: \.self) { example in
                             Button { choose(example) } label: {
-                                Label(example, icon: .passagePlace).font(.subheadline.weight(.medium))
+                                Label(example, icon: .passage).font(.subheadline.weight(.medium))
                                     .padding(.horizontal, 14).frame(minHeight: 40)
                                     .background(Color.accentColor.opacity(0.14), in: .capsule)
                             }

@@ -115,7 +115,7 @@ struct StudyGroupsOverview: View {
                             originalBinding($renamesCurrent).wrappedValue = true; originalBinding($name).wrappedValue = workspace.group?.name ?? ""; originalBinding($showsNamePrompt).wrappedValue = true
                         }
                         Button(localized("Delete group", "מחיקת קבוצה"), icon: .delete, role: .destructive) { originalBinding($confirmsDelete).wrappedValue = true }
-                    } label: { Label(localized(.tabGroups), icon: .moreCircled) }
+                    } label: { Label(localized(.tabGroups), icon: .more) }
                     .accessibilityLabel(localized("Tab group actions", "פעולות בקבוצת הכרטיסיות"))
                     .accessibilityIdentifier("study-group-actions-menu")
                     .maktabahWorkspaceOverviewComponent(.actions, workspace: workspace, manager: manager)

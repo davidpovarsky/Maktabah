@@ -52,7 +52,7 @@ struct OtzariaIntegratedLibraryView: View {
                         }
                         .disabled(app.repositories == nil && app.databaseURL == nil)
                     } label: {
-                        Image(icon: .moreCircled)
+                        Image(icon: .more)
                     }
                     .accessibilityLabel("אפשרויות \(MaayanotName.otzaria.hebrew)")
                 }

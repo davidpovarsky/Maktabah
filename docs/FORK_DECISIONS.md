@@ -769,6 +769,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** symbols are again chosen screen by screen.
 - **Check:** `MaayanotIconTests` (every line is a real symbol) and `Scripts/check-icon-literals.py` (no new names).
 
+### Icons stay Apple's symbols; three drawn styles were rejected
+- **Tried:** three icon styles of our own (line, tone, scribe), on branch `codex/icon-styles-20261223`.
+- **Decision:** today's family of Apple symbols stays. In the review by the owner's household it was the preferred
+  one, and it is also clearer at small size. Do not merge that branch.
+- **Doubles joined:** contents, filter, more, passage and copy with source have one line each in `MaayanotIcon`.
+  Where the original Maktabah shows the same meaning on iOS its symbol is used. "Copy with source" is
+  `doc.on.clipboard`, as the original's "Copy with reference", so it differs from a passage (`text.quote`).
+- **Test:** `MaayanotIconTests`.
+
 ### The note sheet's editor has no code tool
 - **What:** `.code` is left out of the commands given to the Notebook editor when it belongs to the note sheet.
 - **Why:** The owner asked for as few technical things as possible in notes.

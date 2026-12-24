@@ -303,7 +303,7 @@ struct LibraryStudyLinkedTexts: View {
                 }
                 Divider()
                 Button { withWholeText(of: speaker) { UIPasteboard.general.string = $0 } } label: {
-                    Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSourceInPanel)
+                    Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSource)
                 }
                 Button { withWholeText(of: speaker) { shared = .init(text: $0) } } label: {
                     Label(text("Share with Source", "שיתוף עם המקור"), icon: .share)

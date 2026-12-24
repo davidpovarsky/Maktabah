@@ -9,17 +9,9 @@ struct ContentsToggleIcon: View {
     let isOpen: Bool
 
     var body: some View {
-        ZStack {
-            if isOpen {
-                Image(icon: .contentsPanelOpen)
-                    .transition(.move(edge: .top).combined(with: .opacity))
-            } else {
-                Image(icon: .contentsPanel)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-        }
-        .frame(width: 22, height: 22)
-        .animation(.snappy(duration: 0.31, extraBounce: 0), value: isOpen)
+        // One symbol open or closed, as the original's contents button.
+        Image(icon: .contents)
+            .frame(width: 22, height: 22)
     }
 }
 

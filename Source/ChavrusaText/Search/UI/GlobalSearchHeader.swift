@@ -73,7 +73,7 @@ struct GlobalSearchHeader: View {
             Label(
                 session.selectedBookIds.isEmpty ? text(.allBooks) : session.selectedBookIds.count == 1 ? text("One book", "ספר אחד")
                     : text("\(session.selectedBookIds.count) books", "\(session.selectedBookIds.count) ספרים"),
-                icon: .filterCircled
+                icon: .filter
             )
         }
         .buttonStyle(.bordered)

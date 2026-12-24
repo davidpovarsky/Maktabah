@@ -178,7 +178,7 @@ struct LibraryStudySourcePane: View {
                 Label(text("Related Sources", "מקורות קשורים"), icon: .relatedSources)
             }
             Button { UIPasteboard.general.string = quotation } label: {
-                Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSourceInPanel)
+                Label(text("Copy with Source", "העתקה עם המקור"), icon: .copyWithSource)
             }
             Button { shared = .init(text: quotation) } label: {
                 Label(text("Share with Source", "שיתוף עם המקור"), icon: .share)

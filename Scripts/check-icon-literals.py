@@ -30,9 +30,6 @@ ALLOWED = {
         "App Shortcuts accept only a literal, read when the app is built",
     "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift": "the person's own profile icon, saved by name",
     "Source/ChavrusaText/StudyWorkspace/UI/StudyProfileMenu.swift": "the person's own profile icon, saved by name",
-    # Still to move: these were being edited elsewhere on 2026-12-23.
-    "Source/ChavrusaText/Annotations/LocalEditor/": "to move",
-    "Source/ChavrusaText/Annotations/UnifiedEditors/": "to move",
 }
 # `systemImage: "x"`, `systemName: open ? "x" : "y"`, `symbol: "x"`; the value may be on the next line.
 LITERAL = re.compile(r'\b(?:systemImage|systemName|systemImageName|systemSymbolName|symbol):[^"\n,)]*\n?[^"\n,)]*"[a-z0-9.]+"')

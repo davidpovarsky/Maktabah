@@ -222,7 +222,7 @@ struct UnifiedSearchWorkspaceView: View {
                     viewModel.selectedBookIds.isEmpty
                         ? "\(MaayanotName.filterByBooks.hebrew)"
                         : "ספרים שנבחרו: \(viewModel.selectedBookIds.count)",
-                    icon: .filterCircled
+                    icon: .filter
                 )
             }
         }

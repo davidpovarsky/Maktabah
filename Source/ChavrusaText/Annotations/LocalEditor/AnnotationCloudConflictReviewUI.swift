@@ -107,7 +107,7 @@ struct AnnotationCloudConflictReviewView<Snapshot: Sendable>: View {
                         Label {
                             Text("No iCloud conflicts to review", tableName: "OriginalAnnotationEditor")
                         } icon: {
-                            Image(systemName: "checkmark.icloud")
+                            Image(icon: .iCloudInOrder)
                         }
                     } description: {
                         Text("Any new conflict will remain saved until you review it.", tableName: "OriginalAnnotationEditor")
@@ -130,7 +130,7 @@ struct AnnotationCloudConflictReviewView<Snapshot: Sendable>: View {
                         Label {
                             Text("Reload saved versions", tableName: "OriginalAnnotationEditor")
                         } icon: {
-                            Image(systemName: "arrow.clockwise")
+                            Image(icon: .retry)
                         }
                     }
                     .disabled(busy)
@@ -192,7 +192,7 @@ struct AnnotationCloudConflictReviewView<Snapshot: Sendable>: View {
                     Text(LocalizedStringKey(savedOutcome.message),
                          tableName: "OriginalAnnotationEditor")
                 } icon: {
-                    Image(systemName: "checkmark.circle")
+                    Image(icon: .done)
                 }
                 .accessibilityIdentifier("annotation-icloud-conflict-saved")
             }

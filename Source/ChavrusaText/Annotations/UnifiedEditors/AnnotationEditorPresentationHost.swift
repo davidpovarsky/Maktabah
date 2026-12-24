@@ -366,7 +366,7 @@ private struct AnnotationRetainedEditorContent: View {
                 ContentUnavailableView {
                     Label {
                         Text("The note owner is unavailable.", tableName: "UnifiedAnnotationEditors")
-                    } icon: { Image(systemName: "lock.doc") }
+                    } icon: { Image(icon: .noteOwnerUnavailable) }
                 } description: {
                     Text("This editor cannot continue in the current account or scene. Its draft has not been discarded.",
                          tableName: "UnifiedAnnotationEditors")
@@ -386,7 +386,7 @@ private struct AnnotationRetainedEditorContent: View {
                 Button(action: hide) {
                     Label {
                         Text("Hide editor", tableName: "UnifiedAnnotationEditors")
-                    } icon: { Image(systemName: "rectangle.compress.vertical") }
+                    } icon: { Image(icon: .hideNoteEditor) }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
                 }
@@ -476,7 +476,7 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
                         } label: {
                             Label {
                                 Text("Return to the open note", tableName: "UnifiedAnnotationEditors")
-                            } icon: { Image(systemName: "pencil.and.outline") }
+                            } icon: { Image(icon: .noteEditor) }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)
                         }
@@ -528,7 +528,7 @@ struct AnnotationEditorDetachedWindow: View {
             ContentUnavailableView {
                 Label {
                     Text("This note window is no longer available.", tableName: "UnifiedAnnotationEditors")
-                } icon: { Image(systemName: "doc") }
+                } icon: { Image(icon: .noteWindowClosed) }
             } description: {
                 Text("Open the saved note again from its original reader.", tableName: "UnifiedAnnotationEditors")
             }

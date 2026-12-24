@@ -246,7 +246,7 @@ struct AnnotationExpandNoteButton: View {
                 } label: {
                     Group {
                         if model.isOpening { ProgressView() }
-                        else { Image(systemName: "arrow.up.left.and.arrow.down.right") }
+                        else { Image(icon: .openLarge) }
                     }
                     .frame(minWidth: 44, minHeight: 44)
                 }

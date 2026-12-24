@@ -230,7 +230,7 @@ private struct StudyGroupManagementView: View {
                                         }
                                     }
                                 }
-                            } label: { Image(icon: .moreCircled).frame(width: 44, height: 44) }
+                            } label: { Image(icon: .more).frame(width: 44, height: 44) }
                             .accessibilityLabel(localized("Actions for group \(group.name)", "פעולות בקבוצה \(group.name)"))
                         }
                     }
