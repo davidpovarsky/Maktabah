@@ -1,6 +1,6 @@
 # Maktabah · מפת תיקיות מימוש חיה (codex/maayanot-integration-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `01ada66e37` · סונכרן `2026-12-25`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `070fc476cc` · סונכרן `2026-12-25`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
