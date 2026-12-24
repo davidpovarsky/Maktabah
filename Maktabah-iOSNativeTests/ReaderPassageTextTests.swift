@@ -42,6 +42,18 @@ final class ReaderPassageTextTests: XCTestCase {
         }
     }
 
+    /// The page gives every line with these marks; without them here, the number
+    /// was found in the tests and never in the app.
+    func testTheReadersDirectionMarksHideNothingAndAreNotCopied() throws {
+        let line = "\u{202B}\(verse)\u{202C}"
+        let range = try XCTUnwrap(ReaderPassageText.openingNumber(in: line))
+        XCTAssertEqual((line as NSString).substring(with: range), "(א)")
+        XCTAssertEqual(ReaderPassageText.quotation(ReaderPassageText.withoutOpeningNumber("\u{202B}(א) ברא\u{202C}"), source: "בראשית א, א"),
+                       "ברא\n(בראשית א, א)")
+        XCTAssertEqual(ReaderPassageText.composerText("\u{202B}ברא\u{202C}", source: ""), "> ברא")
+        XCTAssertEqual(ReaderPassageText.searchQuery(from: line), ReaderPassageText.searchQuery(from: verse))
+    }
+
     func testACopiedVerseNamesItsSourceOnce() {
         let text = ReaderPassageText.withoutOpeningNumber("(א) בראשית ברא ")
         XCTAssertEqual(ReaderPassageText.quotation(text, source: "בראשית א, א"), "בראשית ברא\n(בראשית א, א)")
@@ -75,7 +87,7 @@ final class ReaderPassageTextTests: XCTestCase {
 @MainActor
 final class StudyVerseNumberMenuTests: XCTestCase {
     func testOnlyTheNumberIsAnItemThatOpensTheMenu() throws {
-        let text = "(א) בראשית ברא"
+        let text = "\u{202B}(א) בראשית ברא\u{202C}"
         let number = try XCTUnwrap(ReaderPassageText.openingNumber(in: text))
         let locator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1))
         let block = LibraryStudyTextBlock(text: text, locator: locator, numberRange: number,

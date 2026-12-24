@@ -114,12 +114,18 @@ enum LibraryStudyTextRanges {
 enum ReaderPassageText {
     /// A longer selection is a passage, not something to look up as a phrase.
     static let maximumSearchWords = 12
+    // The reader wraps every line in invisible direction marks, so they come first.
     private static let openingNumberPattern = try! NSRegularExpression(
-        pattern: #"\A\s*(\([א-ת]{1,3}(?:["״][א-ת])?['׳]?\))"#)
+        pattern: #"\A[\s\x{200E}\x{200F}\x{202A}-\x{202E}]*(\([א-ת]{1,3}(?:["״][א-ת])?['׳]?\))"#)
 
     /// The "(א)" that opens a verse in Otzaria's own text.
     static func openingNumber(in text: String) -> NSRange? {
         openingNumberPattern.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length))?.range(at: 1)
+    }
+
+    /// The direction marks the reader adds for display are not part of the text.
+    static func withoutDirectionMarks(_ text: String) -> String {
+        text.replacingOccurrences(of: #"[\x{202A}-\x{202E}]"#, with: "", options: .regularExpression)
     }
 
     static func withoutOpeningNumber(_ text: String) -> String {
@@ -155,12 +161,12 @@ enum ReaderPassageText {
     }
 
     static func quotation(_ text: String, source: String) -> String {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = withoutDirectionMarks(text).trimmingCharacters(in: .whitespacesAndNewlines)
         return source.isEmpty ? text : "\(text)\n(\(source))"
     }
 
     static func composerText(_ text: String, source: String) -> String {
-        let quoted = text.components(separatedBy: .newlines).map { "> " + $0 }.joined(separator: "\n")
+        let quoted = withoutDirectionMarks(text).components(separatedBy: .newlines).map { "> " + $0 }.joined(separator: "\n")
         return source.isEmpty ? quoted : "\(source)\n\n\(quoted)"
     }
 }

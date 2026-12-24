@@ -1770,7 +1770,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 .trimmingCharacters(in: .whitespacesAndNewlines), !selected.isEmpty else { return [] }
             let reader = original.viewModel
             let words = StudyWorkspaceText(locale: .current)
-            let referenced = reader.getCopyReference(for: selected, at: sourceRange)
+            let referenced = reader.getCopyReference(for: ReaderPassageText.withoutDirectionMarks(selected), at: sourceRange)
             // A menu left open over a book that was since replaced does nothing.
             func action(_ title: String, _ icon: MaayanotIcon, _ identifier: String,
                         attributes: UIMenuElement.Attributes = [], _ perform: @escaping () -> Void) -> UIAction {
