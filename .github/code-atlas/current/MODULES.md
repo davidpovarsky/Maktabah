@@ -1,6 +1,6 @@
 # Maktabah · מפת תיקיות מימוש חיה (codex/maayanot-integration-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `7c01cfa2b5` · סונכרן `2026-12-24`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `67d894b7cb` · סונכרן `2026-12-24`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -11,7 +11,7 @@
 | `Source/ChavrusaText/UIRoutingHost/Integration` | 52 | מימוש · מסכים וממשק | `Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeAnnotationEditorControls.swift` |
 | `Maktabah-iOSUITests` | 50 | בדיקות | `Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift` |
 | `Tests/HQ/study-layout` | 44 | בדיקות | `Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py` |
-| `Maktabah-iOSNativeTests` | 42 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
+| `Maktabah-iOSNativeTests` | 43 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/Annotation.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/Annotation.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/Annotation.swift` |

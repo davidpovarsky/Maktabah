@@ -91,10 +91,10 @@ Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift	19964	בדיק�
 Maktabah-iOSNativeTests/AnnotationTextVersionTests.swift	4001	בדיקות
 Maktabah-iOSNativeTests/AssistantNameGuardTests.swift	5030	בדיקות
 Maktabah-iOSNativeTests/BookTextDigitsTests.swift	1638	בדיקות
-Maktabah-iOSNativeTests/ContentsLanguageTests.swift	4979	בדיקות
+Maktabah-iOSNativeTests/ContentsLanguageTests.swift	6043	בדיקות
 Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift	18344	בדיקות
 Maktabah-iOSNativeTests/LibraryCardTextContrastTests.swift	3863	בדיקות
-Maktabah-iOSNativeTests/LibraryListBarTests.swift	3703	בדיקות
+Maktabah-iOSNativeTests/LibraryListBarTests.swift	6471	בדיקות
 Maktabah-iOSNativeTests/LibraryOpenRequestTests.swift	3937	בדיקות
 Maktabah-iOSNativeTests/LibraryPassageLookupRowTests.swift	6950	בדיקות
 Maktabah-iOSNativeTests/LibraryPlacePathTests.swift	12780	בדיקות
@@ -109,16 +109,17 @@ Maktabah-iOSNativeTests/OtzariaHanlinBookAccessTests.swift	5363	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinSetupRecoveryTests.swift	1520	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift	7990	בדיקות
 Maktabah-iOSNativeTests/PlaceLookupRaceTests.swift	8280	בדיקות
-Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	6433	בדיקות
+Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	8052	בדיקות
 Maktabah-iOSNativeTests/ReaderLoadingStateTests.swift	876	בדיקות
-Maktabah-iOSNativeTests/ReaderStageTests.swift	24011	בדיקות
-Maktabah-iOSNativeTests/SearchCardGrowthTests.swift	9324	בדיקות
-Maktabah-iOSNativeTests/SearchFoundLineSplitTests.swift	7856	בדיקות
+Maktabah-iOSNativeTests/ReaderPlaceTests.swift	5172	בדיקות
+Maktabah-iOSNativeTests/ReaderStageTests.swift	26431	בדיקות
+Maktabah-iOSNativeTests/SearchCardGrowthTests.swift	13900	בדיקות
+Maktabah-iOSNativeTests/SearchFoundLineSplitTests.swift	11850	בדיקות
 Maktabah-iOSNativeTests/SearchLoadingTimingTests.swift	11399	בדיקות
 Maktabah-iOSNativeTests/SearchMarkColorTests.swift	2123	בדיקות
 Maktabah-iOSNativeTests/SearchServerErrorMessageTests.swift	711	בדיקות
 Maktabah-iOSNativeTests/SearchTranslationTagTests.swift	2956	בדיקות
-Maktabah-iOSNativeTests/SmallTextFaultsTests.swift	1680	בדיקות
+Maktabah-iOSNativeTests/SmallTextFaultsTests.swift	1948	בדיקות
 Maktabah-iOSNativeTests/StructurePickerTraceTests.swift	4408	בדיקות
 Maktabah-iOSNativeTests/StudyLayoutColumnDirectionTests.swift	8893	בדיקות
 Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift	15771	בדיקות
@@ -855,7 +856,7 @@ Source/ChavrusaText/Naming/Names.xcstrings	25098	משאבים ונכסים
 Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift	19150	מימוש
 Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift	7566	מימוש
 Source/ChavrusaText/Navigation/MaayanotRootTabBarVisibility.swift	8459	מימוש
-Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift	4722	מימוש
+Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift	7941	מימוש
 Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift	4616	מימוש
 Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift	12268	מימוש
 Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift	6894	מימוש
@@ -873,7 +874,7 @@ Source/ChavrusaText/ReaderHost/ReaderNavigationChromeState.swift	2937	מימוש
 Source/ChavrusaText/ReaderHost/ReaderOverviewPresentation.swift	11684	מסכים וממשק
 Source/ChavrusaText/ReaderHost/ReaderOverviewPresentationState.swift	1920	מסכים וממשק
 Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift	15193	מימוש
-Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift	25256	מימוש
+Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift	25539	מימוש
 Source/ChavrusaText/ReaderHost/iOSTabBarVisibilityHost.swift	1230	מימוש
 Source/ChavrusaText/ReaderRendering/ReaderPullNavigationStateMachine.swift	4898	מימוש
 Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift	8193	מימוש
@@ -1281,7 +1282,7 @@ Source/Features/Annotations/Database/AnnotationRepository.swift	53745	שירות
 Source/Features/Annotations/Database/AnnotationStore.swift	19294	שירותים וליבה
 Source/Features/Annotations/Database/AnnotationTreeBuilder.swift	48233	מימוש
 Source/Features/Annotations/Models/Annotation.swift	1902	מודלים וחוזים
-Source/Features/Annotations/Models/Annotation.xcstrings	31285	מודלים וחוזים
+Source/Features/Annotations/Models/Annotation.xcstrings	31265	מודלים וחוזים
 Source/Features/Annotations/Models/AnnotationChangeTypes.swift	3242	מודלים וחוזים
 Source/Features/Annotations/Models/AnnotationEvent.swift	414	מודלים וחוזים
 Source/Features/Annotations/Models/AnnotationJsonDocument.swift	844	מודלים וחוזים
@@ -1295,7 +1296,7 @@ Source/Features/Annotations/iOS/AnnotationContentView.swift	11082	מסכים ו�
 Source/Features/Annotations/iOS/AnnotationListView.swift	17670	מסכים וממשק
 Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift	6548	מסכים וממשק
 Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift	7830	מימוש
-Source/Features/Annotations/iOS/iOSAnnotationViewController.swift	38897	מסכים וממשק
+Source/Features/Annotations/iOS/iOSAnnotationViewController.swift	39100	מסכים וממשק
 Source/Features/Annotations/iOS/iOSTagFilterHeaderView.swift	10750	מסכים וממשק
 Source/Features/Annotations/macOS/AnVC+LineMenu.swift	3490	מימוש
 Source/Features/Annotations/macOS/AnVC+Panel.swift	1667	מימוש
@@ -1356,9 +1357,9 @@ Source/Features/History/ViewModel/Extensions/History+Core.swift	7493	מסכים 
 Source/Features/History/ViewModel/Extensions/History+Database.swift	4490	מסכים וממשק
 Source/Features/History/ViewModel/Extensions/History+Migration.swift	3653	מסכים וממשק
 Source/Features/History/ViewModel/HistoryViewModel.swift	10819	מסכים וממשק
-Source/Features/History/iOS/HistoryComponents.swift	15940	מסכים וממשק
-Source/Features/History/iOS/HistoryFavoriteSections.swift	5715	מימוש
-Source/Features/History/iOS/iOSHistoryView.swift	4492	מסכים וממשק
+Source/Features/History/iOS/HistoryComponents.swift	16898	מסכים וממשק
+Source/Features/History/iOS/HistoryFavoriteSections.swift	5735	מימוש
+Source/Features/History/iOS/iOSHistoryView.swift	5338	מסכים וממשק
 Source/Features/Library/Database/ArchiveConnectionPool.swift	2640	מימוש
 Source/Features/Library/Database/ArchiveWriteCoordinator.swift	5950	מימוש
 Source/Features/Library/Database/BookDownloadManager.swift	11312	שירותים וליבה
@@ -1399,7 +1400,7 @@ Source/Features/Library/ViewModel/LibraryViewModel.swift	13746	מסכים וממ
 Source/Features/Library/iOS/AuthorModeView.swift	3056	מסכים וממשק
 Source/Features/Library/iOS/LibraryViewControllerWrapper.swift	6253	מסכים וממשק
 Source/Features/Library/iOS/iOSLibraryView.swift	22065	מסכים וממשק
-Source/Features/Library/iOS/iOSLibraryViewController.swift	10132	מסכים וממשק
+Source/Features/Library/iOS/iOSLibraryViewController.swift	10395	מסכים וממשק
 Source/Features/Library/macOS/BulkDownloadVC.swift	18282	מימוש
 Source/Features/Library/macOS/LibraryVC.swift	8692	מימוש
 Source/Features/Library/macOS/LibraryView+Diffing.swift	23795	מסכים וממשק
@@ -1432,7 +1433,7 @@ Source/Features/Reader/Models/BackgroundOptions.swift	5297	מודלים וחוז
 Source/Features/Reader/Models/BookContent.swift	719	מודלים וחוזים
 Source/Features/Reader/Models/CleanedTextKey.swift	456	מודלים וחוזים
 Source/Features/Reader/Models/IbarotTextOptions.swift	430	מודלים וחוזים
-Source/Features/Reader/Models/OpenBookOptions.swift	1641	מודלים וחוזים
+Source/Features/Reader/Models/OpenBookOptions.swift	1846	מודלים וחוזים
 Source/Features/Reader/Models/ProcessedArabicContent.swift	1266	מודלים וחוזים
 Source/Features/Reader/Models/ReaderAnnotationEvent.swift	321	מודלים וחוזים
 Source/Features/Reader/Models/ReaderHighlightEvent.swift	662	מודלים וחוזים
@@ -1442,7 +1443,7 @@ Source/Features/Reader/Models/TOCNode.swift	1112	מודלים וחוזים
 Source/Features/Reader/Protocols/SidebarDelegate.swift	350	מימוש
 Source/Features/Reader/Protocols/TextViewRenderable.swift	713	מסכים וממשק
 Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift	6228	מסכים וממשק
-Source/Features/Reader/ViewModel/BookTOCViewModel.swift	17759	מסכים וממשק
+Source/Features/Reader/ViewModel/BookTOCViewModel.swift	18672	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift	11918	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift	3772	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift	33314	מסכים וממשק
@@ -1450,13 +1451,13 @@ Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift	10779	מסכ
 Source/Features/Reader/ViewModel/Extensions/Reader+Observers.swift	3929	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift	4938	מסכים וממשק
 Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift	12175	מסכים וממשק
-Source/Features/Reader/ViewModel/ReaderViewModel.swift	24271	מסכים וממשק
-Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	5716	מסכים וממשק
+Source/Features/Reader/ViewModel/ReaderViewModel.swift	24417	מסכים וממשק
+Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	6252	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift	4552	מימוש
 Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift	8088	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift	8751	מסכים וממשק
-Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift	5735	מסכים וממשק
-Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift	10807	מסכים וממשק
+Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift	5922	מסכים וממשק
+Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift	10905	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/iOSReaderTabsPopoverView.swift	4698	מסכים וממשק
 Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift	20314	מסכים וממשק
 Source/Features/Reader/iOS/ViewOptionsView.swift	8898	מסכים וממשק
@@ -1464,7 +1465,7 @@ Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift	42842	מסכים ומ�
 Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift	10404	מימוש
 Source/Features/Reader/iOS/iOSBookInfoView.swift	8778	מסכים וממשק
 Source/Features/Reader/iOS/iOSReaderTabView.swift	2613	מסכים וממשק
-Source/Features/Reader/iOS/iOSReaderView.swift	27643	מסכים וממשק
+Source/Features/Reader/iOS/iOSReaderView.swift	27727	מסכים וממשק
 Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift	52717	מסכים וממשק
 Source/Features/Reader/macOS/BookInfo.swift	1552	מימוש
 Source/Features/Reader/macOS/IbarotTextVC.swift	31207	מימוש
@@ -1491,10 +1492,10 @@ Source/Features/Search/ViewModel/SearchHitResolver.swift	7868	מסכים וממ�
 Source/Features/Search/ViewModel/SearchViewModel.swift	6050	מסכים וממשק
 Source/Features/Search/iOS/SearchComponents.swift	38635	מסכים וממשק
 Source/Features/Search/iOS/SearchModeView.swift	15426	מסכים וממשק
-Source/Features/Search/iOS/SearchResultCard.swift	42389	מימוש
-Source/Features/Search/iOS/SearchResultPlaceholder.swift	10668	מימוש
+Source/Features/Search/iOS/SearchResultCard.swift	44828	מימוש
+Source/Features/Search/iOS/SearchResultPlaceholder.swift	10749	מימוש
 Source/Features/Search/iOS/SearchResultsCollectionView.swift	18155	מסכים וממשק
-Source/Features/Search/iOS/SearchResultsListView.swift	34137	מסכים וממשק
+Source/Features/Search/iOS/SearchResultsListView.swift	35544	מסכים וממשק
 Source/Features/Search/iOS/iOSSearchFilterViewController.swift	16343	מסכים וממשק
 Source/Features/Search/macOS/OptionSearchPopover.swift	2499	מימוש
 Source/Features/Search/macOS/OptionSearchVC.swift	40006	מימוש
@@ -1540,7 +1541,7 @@ Source/LibraryBackend/LibraryOfflineAvailabilityController.swift	4065	מימוש
 Source/LibraryBackend/LibraryPresentationPolicy+Display.swift	2067	מימוש
 Source/LibraryBackend/LibraryTextSectionWindow.swift	1593	מימוש
 Source/LibraryBackend/MaktabahBackendAdapter.swift	18089	מימוש
-Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift	13376	מימוש
+Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift	17169	מימוש
 Source/LibraryBackend/OfflineLibraryManagementView.swift	7132	מסכים וממשק
 Source/LibraryBackend/QualifiedLocatorStore.swift	14769	שירותים וליבה
 Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift	31553	מודלים וחוזים
@@ -1790,7 +1791,7 @@ Source/PrivacyInfo.xcprivacy	1117	משאבים ונכסים
 Source/Sefaria/App/SefariaBackend.swift	2823	מימוש
 Source/Sefaria/Cache/SefariaDiskCache.swift	2149	מימוש
 Source/Sefaria/Domain/SefariaModels.swift	20974	מודלים וחוזים
-Source/Sefaria/Domain/SefariaNavigationParser.swift	38774	מימוש
+Source/Sefaria/Domain/SefariaNavigationParser.swift	39115	מימוש
 Source/Sefaria/Downloads/SefariaBundleDownloadService.swift	4087	שירותים וליבה
 Source/Sefaria/Downloads/SefariaPackageManager.swift	19309	שירותים וליבה
 Source/Sefaria/Downloads/SefariaPackagePolicy.swift	1203	מימוש
@@ -1828,7 +1829,7 @@ Source/UI/iOS/LaunchScreen.storyboard	1860	מסכים וממשק
 Source/UI/iOS/MaktabahApp.swift	22148	מסכים וממשק
 Source/UI/iOS/Managers/BootstrapManager.swift	21672	מסכים וממשק
 Source/UI/iOS/Managers/UserFontManager.swift	10500	מסכים וממשק
-Source/UI/iOS/Managers/iOSNavigationManager.swift	65053	מסכים וממשק
+Source/UI/iOS/Managers/iOSNavigationManager.swift	65360	מסכים וממשק
 Source/UI/iOS/Managers/iOSReaderSessionManager.swift	7453	מסכים וממשק
 Source/UI/iOS/Theme/ThemeComponents.swift	7457	מסכים וממשק
 Source/UI/iOS/Views/Bootstrap/BootstrapView.swift	10530	מסכים וממשק
@@ -1842,10 +1843,10 @@ Source/UI/iOS/Views/Common/iOSTabBarVisibilityPolicy.swift	564	מסכים וממ
 Source/UI/iOS/Views/LaunchScreen.storyboard	1967	מסכים וממשק
 Source/UI/iOS/Views/iOSMainView.swift	14750	מסכים וממשק
 Source/UI/iOS/Views/iPadLayout.swift	35412	מסכים וממשק
-Source/UI/iOS/Views/iPhoneLayout.swift	10703	מסכים וממשק
+Source/UI/iOS/Views/iPhoneLayout.swift	12390	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListViewController.swift	2649	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListWrapper.swift	627	מסכים וממשק
-Source/UI/iOS/Wrappers/iOSIbarotTextView.swift	99451	מסכים וממשק
+Source/UI/iOS/Wrappers/iOSIbarotTextView.swift	103586	מסכים וממשק
 Source/UI/macOS/Add-On View/BundledArabicButton.swift	353	מסכים וממשק
 Source/UI/macOS/Add-On View/BundledArabicTextField.swift	313	מסכים וממשק
 Source/UI/macOS/Add-On View/InitProgress.swift	638	מסכים וממשק
@@ -1907,12 +1908,12 @@ Source/UI/macOS/XIB/mul.lproj/SidebarVC.xcstrings	737	מסכים וממשק
 Source/UI/macOS/XIB/mul.lproj/ViewOptions.xcstrings	2782	מסכים וממשק
 Source/ZayitSearch/UnifiedSearchPresentationPolicy.swift	1076	מימוש
 Source/ZayitSearch/UnifiedSearchScope.swift	636	מימוש
-Source/ZayitSearch/UnifiedSearchSessionController.swift	50205	מימוש
+Source/ZayitSearch/UnifiedSearchSessionController.swift	50443	מימוש
 Source/ZayitSearch/UnifiedSearchWorkspaceView.swift	44343	מסכים וממשק
 Source/ZayitSearch/ZayitInstallCapacityPolicy.swift	868	מימוש
 Source/ZayitSearch/ZayitSearchDistribution.swift	52941	מימוש
 Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift	153	שירותים וליבה
-Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift	1967	מימוש
+Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift	2039	מימוש
 Source/ZayitSearch/ZayitSearchSessionController.swift	32211	מימוש
 Source/ar.lproj/InfoPlist.strings	143	משאבים ונכסים
 Source/en.lproj/InfoPlist.strings	135	משאבים ונכסים
@@ -4065,7 +4066,7 @@ Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResol
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift	13282	בדיקות
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift	12528	בדיקות
 ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
-docs/FORK_DECISIONS.md	64202	תיעוד
+docs/FORK_DECISIONS.md	69712	תיעוד
 docs/Optimasi Disk.md	5758	תיעוד
 docs/Struktur Kitab.md	12444	תיעוד
 docs/ai-team/ASANA_POLICY.md	6207	תיעוד
