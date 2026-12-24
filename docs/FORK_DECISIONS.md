@@ -821,7 +821,11 @@ first compiled and run in the second integration build. Until then they are unpr
 - **What:** The first row of "More Reader Actions", only while search marks are shown. The iPad keeps the button.
 - **Why:** The book's name must always show on the iPhone. As a fifth button in the top bar it left the name no
   room, and the system dropped the name and the place. The original Maktabah has no such action in its reader.
-- **Where:** `iOSReaderView.moreActionsMenu`, `clearSearchHighlightButton`.
+- **Also:** With four buttons the system still dropped a name, or a place under it, that was wider than what is left
+  (57 pt on a 402 pt iPhone). The title is now limited to that room (`phoneTitleRoom`), so it is shortened instead.
+- **Rejected:** a flexible frame, a smaller font: the bar asks for the title's own width and ignores both. A fixed
+  small width also shortened the name in landscape, where there is room.
+- **Where:** `iOSReaderView.moreActionsMenu`, `clearSearchHighlightButton`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`.
 
 ### One colour for each searched word in the reader (2026-12-24)
