@@ -28,6 +28,9 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.delegate = self
+        // The iPhone's automatic edge is the soft one: rows stayed readable behind the title and the search
+        // field. The iPad's is already this one.
+        if UIDevice.current.userInterfaceIdiom == .phone { collectionView.topEdgeEffect.style = .hard }
     }
 
     override func viewDidAppear(_ animated: Bool) {

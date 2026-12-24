@@ -72,6 +72,16 @@ final class LibraryListBarTests: XCTestCase {
 
     /// The Settings row lies on the sidebar's own surface: the list is masked above it and the system's block is off,
     /// also while the list scrolls. Without the sidebar the list is as it was.
+    /// With the iPhone's automatic, soft edge the rows stayed readable behind the title and the search field.
+    func testTheListsEndUnderTheIPhonesSearchField() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's own edge is already the hard one")
+        for controller in [iOSLibraryViewController(), iOSAnnotationViewController()] as [UIViewController] {
+            controller.loadViewIfNeeded()
+            let list = try XCTUnwrap(controller.view.subviews.lazy.compactMap { $0 as? UICollectionView }.first)
+            XCTAssertEqual(list.topEdgeEffect.style, .hard, "\(type(of: controller))")
+        }
+    }
+
     func testTheSidebarsListFadesOutAboveSettings() throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)

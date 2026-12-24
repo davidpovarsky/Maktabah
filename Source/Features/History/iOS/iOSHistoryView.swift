@@ -49,6 +49,8 @@ struct iOSHistoryView: View {
             }
             #endif
         }
+        // As in the library and the notes, which stand under the same title and search field.
+        .scrollEdgeEffectStyle(MaktabahApp.isIpad ? .automatic : .hard, for: .top)
         .refreshable {
             CloudKitSyncManager.shared.fetchChanges()
             try? await Task.sleep(nanoseconds: 1_000_000_000)
