@@ -68,6 +68,18 @@ final class MissingBookSwitchTests: XCTestCase {
         XCTAssertEqual(written.map(\.locator), saved.map(\.locator))
     }
 
+    /// The selected tab loads first, picked by its place in the row: a missing book must keep its place there too.
+    func testTabsBehindAMissingBookLoadTheirOwnBooks() async throws {
+        let saved = ["Test Book Gone", "Test Book A", "Test Book C"].enumerated().map { tab($1, number: $0 + 1) }
+        try await enter(saved, active: saved[2].id, listed: [saved[1], saved[2]], whole: true)
+
+        let readers = manager.openTabs.map(\.viewModel)
+        XCTAssertEqual(readers.map(\.savedBookIsMissing), [true, false, false])
+        XCTAssertEqual(readers.map { $0.currentBook?.title }, saved.map(\.bookTitle))
+        XCTAssertEqual(readers.map { $0.currentDestination?.sectionLocator.workKey }, [nil, "Test Book A", "Test Book C"])
+        XCTAssertEqual(manager.selectedBook?.title, "Test Book C")
+    }
+
     func testAnIncompleteIndexNeverCallsABookMissing() async throws {
         let saved = [tab("Test Book A", number: 1), tab("Test Book Online", number: 2)]
         try await enter(saved, active: saved[1].id, listed: [saved[0]], whole: false)
