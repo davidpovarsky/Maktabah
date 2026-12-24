@@ -25,6 +25,11 @@ final class AnnotationBookResolver {
         return title
     }
 
+    /// Without the title, another device would put the note by the number, maybe in another book.
+    func canBeSent(_ annotation: Annotation) -> Bool {
+        !Self.isInLibraryFile(annotation) || title(of: annotation) != nil
+    }
+
     /// The same note in the place it has in this library, or nil when the place is not certain.
     func resolve(_ annotation: Annotation, bookTitle: String?) -> Annotation? {
         guard let bookTitle, !bookTitle.isEmpty, Self.isInLibraryFile(annotation) else { return annotation }

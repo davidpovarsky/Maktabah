@@ -71,9 +71,10 @@ struct NotesSyncEngine {
     /// Called after each step that is complete, so a sync that is cut short goes on from there.
     let save: (NotesSyncState) -> Void
 
-    func run(_ start: NotesSyncState, library: String) async throws {
+    /// Without a library file (only Sefaria, or before the library opens) notes of its books wait, here and on the server.
+    func run(_ start: NotesSyncState, library: String?) async throws {
         var state = start
-        if state.library != library {
+        if let library, state.library != library {
             state.library = library
             // Notes that had no place may have one in the new library.
             if !state.missing.isEmpty { state.cursor = "" }
@@ -96,6 +97,8 @@ struct NotesSyncEngine {
                 continue
             }
             try take(page.records, &state)
+            // Nothing was looked for in the library that is remembered, so its next opening counts as a new one.
+            if library == nil, !state.missing.isEmpty { state.library = "" }
             state.cursor = page.cursor
             save(state)
             if !page.hasMore { break }
@@ -111,7 +114,8 @@ struct NotesSyncEngine {
         let found = Set(annotations.compactMap(\.ckRecordId))
         try store.removeFromQueue(queued.filter { !found.contains($0) }, .upload)
         let uploads = annotations.compactMap { annotation -> NotesSyncRecord? in
-            guard let id = annotation.ckRecordId, (annotation.note?.utf16.count ?? 0) <= Self.maxNoteLetters else { return nil }
+            guard let id = annotation.ckRecordId, (annotation.note?.utf16.count ?? 0) <= Self.maxNoteLetters,
+                  resolver.canBeSent(annotation) else { return nil }
             return NotesSyncRecord(id: id, modified: Self.milliseconds(annotation.lastModified),
                                    content: .written(annotation, bookTitle: resolver.title(of: annotation)))
         }

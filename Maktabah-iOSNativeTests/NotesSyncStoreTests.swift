@@ -30,7 +30,7 @@ final class NotesSyncStoreTests: XCTestCase {
         }
 
         func sync(_ server: Server) async throws {
-            let library = AnnotationBookResolver.Library(title: { _ in nil }, books: { _ in [] }, line: { _, _ in nil }, lines: { _ in [] })
+            let library = AnnotationBookResolver.Library(title: { _ in "ברכות" }, books: { _ in [] }, line: { _, _ in nil }, lines: { _ in [] })
             try await NotesSyncEngine(server: server, store: NotesSyncAppStore(store: store),
                                       resolver: AnnotationBookResolver(library: library)) { self.state = $0 }.run(state, library: "one")
         }

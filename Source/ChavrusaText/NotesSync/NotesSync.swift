@@ -71,7 +71,13 @@ final class NotesSync {
 
     func start() {
         guard isAvailable, changes == nil else { return }
-        changes = AnnotationStore.shared.events
+        let changed = AnnotationStore.shared.events.map { _ in }
+        // Notes that wait for a library are tried again when one opens or is replaced.
+        let library = Publishers.Merge(NotificationCenter.default.publisher(for: .libraryCatalogDidLoad),
+                                       NotificationCenter.default.publisher(for: .otzariaManagedLibraryDidUpdate)).map { _ in }
+        // What was written on the computer, while the app stays open here.
+        let fromTimeToTime = Timer.publish(every: 300, on: .main, in: .common).autoconnect().map { _ in }
+        changes = Publishers.Merge3(changed, library, fromTimeToTime)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in MainActor.assumeIsolated { self?.syncSoon() } }
         sync()
@@ -116,13 +122,12 @@ final class NotesSync {
 
     private nonisolated static func run(_ client: NotesSyncClient) async -> Status? {
         let connection = NotesSyncSavedState.connection
-        guard let library = NotesSyncLibrary.key() else { return .idle }
         let engine = NotesSyncEngine(server: client, store: NotesSyncAppStore(),
                                      resolver: AnnotationBookResolver(library: .current)) { state in
             if NotesSyncSavedState.connection == connection { NotesSyncSavedState.state = state }
         }
         do {
-            try await engine.run(NotesSyncSavedState.state, library: library)
+            try await engine.run(NotesSyncSavedState.state, library: NotesSyncLibrary.key())
             return NotesSyncSavedState.connection == connection ? .synced(.now) : nil
         } catch {
             guard NotesSyncSavedState.connection == connection else { return nil }
@@ -297,7 +302,7 @@ struct NotesSyncKeychain: NotesSyncSecretStore {
 // MARK: - The library file
 
 enum NotesSyncLibrary {
-    /// Tells one build of the library from another.
+    /// Tells one build of the library from another. Nil when none is open.
     static func key() -> String? {
         try? OtzariaMaktabahBridge.shared.withDatabase { db in
             try db.fetch(query: "SELECT (SELECT COUNT(*) FROM book), (SELECT MAX(id) FROM line)") {

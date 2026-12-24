@@ -69,7 +69,7 @@ private final class Device {
     let store = MemoryStore()
     var state = NotesSyncState()
     var library: AnnotationBookResolver.Library
-    var libraryKey = "one"
+    var libraryKey: String? = "one"
 
     init(_ library: AnnotationBookResolver.Library) { self.library = library }
 
@@ -194,6 +194,27 @@ final class NotesSyncTests: XCTestCase {
         try await two.sync(server)
         XCTAssertEqual(two.store.notes[recordName]?.bkId, 70)
         XCTAssertTrue(two.state.missing.isEmpty)
+    }
+
+    func testWithoutALibraryNotesWaitUntilItOpens() async throws {
+        let one = Device(first), two = Device(makeLibrary([:]))
+        one.store.write(makeNote(), at: 100)
+        try await one.sync(server)
+        // It was open once, and now it isn't. The same one opens later.
+        two.state.library = "two"
+        two.libraryKey = nil
+        two.store.write(makeNote("b", line: 2, words: "אביי"), at: 100)
+        try await two.sync(server)
+        XCTAssertEqual(two.state.missing, [recordName])
+        // Without the name of its book it isn't sent, and isn't lost.
+        XCTAssertEqual(server.records.count, 1)
+        XCTAssertEqual(Array(two.store.queue(.upload).keys), ["study.segment.v1.b"])
+        two.library = first
+        two.libraryKey = "two"
+        try await two.sync(server)
+        XCTAssertEqual(two.store.notes.count, 2)
+        XCTAssertTrue(two.state.missing.isEmpty)
+        XCTAssertEqual(server.records.count, 2)
     }
 
     func testAServerThatWasReplacedGetsEverythingAgain() async throws {
