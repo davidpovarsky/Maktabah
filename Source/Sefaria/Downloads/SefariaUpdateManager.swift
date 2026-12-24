@@ -40,6 +40,19 @@ actor SefariaUpdateManager {
         return manifest.titles.filter { titles.contains($0.key) }
     }
 
+    /// The dates only tell a later update check what changed. Books that were
+    /// already downloaded are installed without them when the service does not
+    /// answer; the next check then offers those books again.
+    func snapshotIfAvailable(for titles: Set<String>) async throws -> [String: String] {
+        do { return try await snapshot(for: titles) }
+        catch LibraryBackendError.unsupportedSchema(let found, let supported) {
+            throw LibraryBackendError.unsupportedSchema(found: found, supported: supported)
+        } catch {
+            try Task.checkCancellation()
+            return [:]
+        }
+    }
+
     func update(progress: @escaping @Sendable (OfflineInstallProgress) -> Void) async throws {
         cancelled = false
         let pending = try await pendingUpdate()

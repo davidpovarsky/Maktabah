@@ -1093,23 +1093,6 @@ class iOSNavigationManager: BackendSwitchParticipant {
         return transition
     }
 
-    func prepareTransitionAsync(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) async throws -> PreparedBackendTransition? {
-        if targetBackend == .sefaria {
-            do {
-                _ = try await MaktabahBackendAdapter.loadLibraryIfNeeded()
-            } catch {
-                Logger.app.error("Failed to preload Sefaria library: \(error.localizedDescription)")
-            }
-        } else if targetBackend == .sefariaEmbedded {
-            do {
-                _ = try await MaktabahBackendAdapter.loadLibraryIfNeeded()
-            } catch {
-                Logger.app.error("Failed to preload Sefaria Embedded library: \(error.localizedDescription)")
-            }
-        }
-        return try prepareTransition(from: currentBackend, to: targetBackend, token: token)
-    }
-
     func publishTransition(to targetBackend: BackendID, transition: PreparedBackendTransition?) {
         let activeTransition = transition ?? self.stagedTransition
         let restoredMode = activeTransition?.targetModeRaw.map { raw in
@@ -1281,6 +1264,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     func restoreSessionFromData(_ session: iOSReaderSession) {
         var restoredTabs: [ReaderTab] = []
+        var loads: [() -> Void] = []
         let ldm = LibraryCatalogStore.shared
 
         for tabSession in session.tabs {
@@ -1340,9 +1324,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
             viewModel.readerState.currentPage = tabSession.page
             viewModel.readerState.currentPart = tabSession.part
             viewModel.readerState.otzariaSourceAnchor = tabSession.otzariaSourceAnchor
-            viewModel.restoreSavedContent(locator: tabSession.locator, initialContentId: tabSession.contentId,
-                savedBook: .init(bookID: tabSession.bookId, title: tabSession.bookTitle, backendLocator: tabSession.backendLocator))
-            viewModel.loadTOC(book: validBook)
+            loads.append {
+                viewModel.restoreSavedContent(locator: tabSession.locator, initialContentId: tabSession.contentId,
+                    savedBook: .init(bookID: tabSession.bookId, title: tabSession.bookTitle, backendLocator: tabSession.backendLocator))
+                viewModel.loadTOC(book: validBook)
+            }
 
             let tab = ReaderTab(
                 id: tabSession.id,
@@ -1355,6 +1341,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
         guard !restoredTabs.isEmpty else { return }
 
+        for index in ReaderSessionRestoreCoordinator.loadOrder(of: restoredTabs.map(\.id), active: session.activeTabId) {
+            loads[index]()
+        }
         self.openTabs = restoredTabs
         let resolution = ReaderSessionRestoreCoordinator().resolveActiveTab(
             savedActiveId: session.activeTabId,

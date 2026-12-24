@@ -94,6 +94,42 @@ final class SefariaTextBeforeContentsTests: XCTestCase {
         XCTAssertEqual(locator.workKey, "Kuzari")
         XCTAssertEqual(service.count("/api/index"), 0)
     }
+
+    /// A silent service was waited for in full three times: a minute and a half
+    /// of spinner before "try again". A refusal is quick and keeps its retries.
+    func testSilentServiceIsAskedOnlyOnceMore() async throws {
+        service.failSilently("/api/v3/texts/")
+        let chapter = TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1"))
+        do {
+            _ = try await service.makeStore().section(at: chapter)
+            XCTFail("there was no answer to show")
+        } catch {}
+        XCTAssertEqual(service.count("/api/v3/texts/"), 2)
+        service.fail("/api/v3/texts/", status: 503)
+        do {
+            _ = try await service.makeStore().section(at: chapter)
+            XCTFail("there was no answer to show")
+        } catch {}
+        XCTAssertEqual(service.count("/api/v3/texts/"), 2 + 3)
+    }
+
+    /// The reader went on to another book while the first one's contents were
+    /// held; when they arrive they change nothing of what is shown.
+    func testLateContentsDoNotReplaceTheNextBook() async throws {
+        service.hold("/api/shape/Genesis")
+        let store = service.makeStore()
+        let late = Task { try await store.navigationStructures(for: self.work("Genesis")) }
+        _ = try await store.section(at: work("Genesis").locator)
+        let next = try await store.section(at: work("Berakhot").locator)
+        let nextContents = try await store.navigationStructures(for: work("Berakhot"))
+        service.release("/api/shape/Genesis")
+        _ = try await late.value
+        XCTAssertEqual(next.displayRef, "Berakhot 2a")
+        let again = try await store.navigationStructures(for: work("Berakhot"))
+        XCTAssertEqual(again, nextContents)
+        let shown = try await store.section(at: work("Berakhot").locator)
+        XCTAssertEqual(shown.segments, next.segments)
+    }
 }
 
 /// A Sefaria of a few books, each path of which can be held or made to fail.
@@ -101,6 +137,7 @@ private final class HeldSefaria: @unchecked Sendable {
     private let lock = NSLock()
     private var held: Set<String> = []
     private var failing: [String: Int] = [:]
+    private var silent: String?
     private var waiting: [(path: String, answer: () -> Void)] = []
     private var started: [String] = []
     private var answered: [String] = []
@@ -123,7 +160,9 @@ private final class HeldSefaria: @unchecked Sendable {
     }
 
     func hold(_ prefix: String) { lock.withLock { _ = held.insert(prefix) } }
-    func fail(_ prefix: String, status: Int) { lock.withLock { failing[prefix] = status } }
+    func fail(_ prefix: String, status: Int) { lock.withLock { failing[prefix] = status; silent = nil } }
+    /// Ends as a request whose time ran out, without waiting that time.
+    func failSilently(_ prefix: String) { lock.withLock { silent = prefix } }
     func count(_ prefix: String) -> Int { lock.withLock { started.filter { $0.hasPrefix(prefix) }.count } }
     func finished(_ prefix: String) -> Bool { lock.withLock { answered.contains { $0.hasPrefix(prefix) } } }
 
@@ -152,6 +191,11 @@ private final class HeldSefaria: @unchecked Sendable {
                 return Self.answer(path)
             }
             request.reply(status: status, body: body)
+        }
+        if lock.withLock({ silent.map(path.hasPrefix) ?? false }) {
+            lock.withLock { started.append(path) }
+            request.client?.urlProtocol(request, didFailWithError: URLError(.timedOut))
+            return
         }
         let isHeld = lock.withLock { () -> Bool in
             started.append(path)

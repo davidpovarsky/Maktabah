@@ -18,9 +18,10 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
         work = Task {
             guard let provider = BackendCoordinator.shared.offlineProvider() else { return }
             do {
-                packages = try await provider.packages(forceRefresh: force)
+                // What is on the device does not depend on the online list.
                 installed = await provider.installedPackageIDs()
                 selected = installed
+                packages = try await provider.packages(forceRefresh: force)
                 await LibraryOfflineAvailabilityController.shared.refresh()
             } catch { errorMessage = error.localizedDescription }
         }

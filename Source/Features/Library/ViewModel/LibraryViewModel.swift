@@ -279,7 +279,14 @@ final class LibraryViewModel: ViewModelBase {
             if dataManager.didLoadFail { showLoadFailure() }
             return
         }
-        await LibraryOfflineAvailabilityController.shared.refresh()
+        // The shelves are ready. Checking every downloaded archive (or waiting
+        // for the embedded engine) only marks books, unless the list is limited
+        // to the downloaded ones.
+        if showOnlyDownloaded {
+            await LibraryOfflineAvailabilityController.shared.refresh()
+        } else {
+            LibraryOfflineAvailabilityController.shared.scheduleRefresh()
+        }
         guard !Task.isCancelled,
               requestGeneration == libraryLoadGeneration,
               BackendCoordinator.shared.activeBackendID == backendID,

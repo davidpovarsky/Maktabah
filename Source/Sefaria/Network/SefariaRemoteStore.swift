@@ -132,7 +132,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             // it marks the words a commentary opens with.
             URLQueryItem(name: "return_format", value: "strip_only_footnotes")
         ])
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url)
+        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
         try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
@@ -197,7 +197,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     func normalizedLocator(for input: String) async throws -> TextLocator {
         let normalized = SefariaRef.canonicalInput(input)
         let url = try configuration.apiURL(pathPrefix: "/api/name/", pathComponent: normalized)
-        let response = try await client.get(SefariaNameDTO.self, url: url)
+        // Someone is waiting on a typed place; a downloaded book can still answer it.
+        let response = try await client.get(SefariaNameDTO.self, url: url, timeoutInterval: 8, maxAttempts: 2)
         guard response.isRef == true, let ref = response.ref else { throw LibraryBackendError.invalidLocator }
         // The answer names its book. Only without that is the whole catalogue
         // (4 MB) worth waiting for.

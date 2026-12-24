@@ -909,3 +909,19 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** `phoneTitleRoom` must go back to `- 345`, or the system drops a long name altogether.
 - **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
+
+### What is ready is shown before what is slow (2026-12-24)
+- **What:** A Sefaria book opens on the first section its own index record names; the contents (`/api/shape`, up to
+  12.9 s measured) load beside it, are tried once for 20 s, and the last good copy is kept and shown first. A silent
+  service is asked twice, not three times. The tab on screen loads before the hidden ones. The shelves no longer wait
+  for the check of the downloaded books, a source switch no longer reloads the library it leaves, and one library that
+  fails keeps the others' snippets. Downloaded books are installed without update dates when those cannot be read.
+- **Why:** The text was ready within a second and stood behind the contents list, or behind a spinner of 91 s.
+- **Rejected:** asking for the whole book instead of its first section: up to 2.7 MB, 400 for complex books, 504 for some.
+- **Cost:** contents fetched without their shape are shown but not kept; books installed without dates are offered again
+  at the next update check.
+- **If undone:** opening a book, launching with several tabs and switching sources wait for the slowest answer again.
+- **Where:** `SefariaRemoteStore.firstReadingUnit`/`workContents`, `SefariaHTTPClient.send`,
+  `ReaderSessionRestoreCoordinator.loadOrder`, `LibraryViewModel.load`, `MaktabahTorahInspectorSession.answers`,
+  `SefariaUpdateManager.snapshotIfAvailable`.
+- **Test:** `SefariaTextBeforeContentsTests` (`Tests/HQ/sefaria-exact`), `LoadingWaitsTests`. Not yet seen on screen.
