@@ -8,6 +8,33 @@ import XCTest
 /// real layout. See docs/FORK_DECISIONS.md, "The iPad reader is never pushed".
 @MainActor
 final class ReaderStageTests: XCTestCase {
+    private var managers: [iOSNavigationManager] = []
+    private var savedSession: iOSReaderSession?
+
+    override func setUp() async throws {
+        savedSession = iOSReaderSessionManager.shared.loadSession(allowMigration: false)
+    }
+
+    /// A manager may outlive its test and still take part in a library switch. The next test that switched wrote
+    /// its open tabs, with books that do not exist, as that library's saved session; no later test could switch back.
+    override func tearDown() async throws {
+        for manager in managers {
+            manager.temporaryLibrarySession = true // closing the tabs must not be saved
+            manager.clearAllTabs(persistActiveState: false)
+            BackendCoordinator.shared.removeSwitchParticipant(manager)
+        }
+        managers = []
+        // Both calls also cancel a save that still waits.
+        if let savedSession { iOSReaderSessionManager.shared.saveSessionImmediately(savedSession) }
+        else { iOSReaderSessionManager.shared.clearSession() }
+    }
+
+    private func makeManager() -> iOSNavigationManager {
+        let manager = iOSNavigationManager()
+        managers.append(manager)
+        return manager
+    }
+
     private struct Layout: View {
         let manager: iOSNavigationManager
         @State var tab: iOSTab
@@ -55,7 +82,7 @@ final class ReaderStageTests: XCTestCase {
         defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
         for last in [iOSTab.viewer, .annotations, .history] {
             UserDefaults.standard.set(last.rawValue, forKey: "lastSelectedTab")
-            let manager = iOSNavigationManager()
+            let manager = makeManager()
             manager.switchToMode(last.appMode)
             let place = TextLocator(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus 1"))
             let id = UUID()
@@ -83,7 +110,7 @@ final class ReaderStageTests: XCTestCase {
         let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
         defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
         UserDefaults.standard.set(iOSTab.annotations.rawValue, forKey: "lastSelectedTab")
-        let manager = iOSNavigationManager()
+        let manager = makeManager()
         manager.switchToMode(.annotations)
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
@@ -104,7 +131,7 @@ final class ReaderStageTests: XCTestCase {
 
     private func openAndClose(from host: AppMode) async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone's reader is not a split view")
-        let manager = iOSNavigationManager()
+        let manager = makeManager()
         manager.temporaryLibrarySession = true
         manager.switchToMode(host)
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -135,7 +162,7 @@ final class ReaderStageTests: XCTestCase {
 
     func testOnlyABookFromAResultLeavesByAPinch() async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone's reader is not on this stage")
-        let manager = iOSNavigationManager()
+        let manager = makeManager()
         manager.temporaryLibrarySession = true
         manager.switchToMode(.search)
         let window = try show(manager, tab: .search)
@@ -164,7 +191,7 @@ final class ReaderStageTests: XCTestCase {
     func testABookFromTheLibraryOrHistoryDoesNotLeaveByAPinch() async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone's reader is not on this stage")
         for screen in [AppMode.viewer, .history] {
-            let manager = iOSNavigationManager()
+            let manager = makeManager()
             manager.temporaryLibrarySession = true
             manager.switchToMode(screen)
             let window = try show(manager, tab: iOSTab(appMode: screen))

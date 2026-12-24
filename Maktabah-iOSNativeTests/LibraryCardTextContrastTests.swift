@@ -40,7 +40,7 @@ final class MaayanotCoverTitleTests: XCTestCase {
             let font = MaayanotCoverTitle.font(for: size)
             for title in ["Mishnah Berakhot", "Deuteronomy", "Shulchan Arukh, Orach Chayim"] {
                 let scale = MaayanotCoverTitle.scale(title, width: face, font: font)
-                XCTAssertGreaterThan(scale, 0.5, "\(title) \(size)")
+                XCTAssertGreaterThan(font.pointSize * scale, 10, "still readable: \(title) \(size)")
                 let scaled = font.withSize(font.pointSize * scale)
                 for word in title.split(separator: " ") {
                     let width = (String(word) as NSString).size(withAttributes: [.font: scaled]).width

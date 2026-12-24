@@ -105,10 +105,22 @@ struct MaayanotBookCover: View {
 enum MaayanotCoverTitle {
     static func scale(_ title: String, width: CGFloat, font: UIFont) -> CGFloat {
         guard width > 0, !title.unicodeScalars.contains(where: { (0x0590...0x08FF).contains($0.value) }) else { return 1 }
-        let widest = title.split(whereSeparator: \.isWhitespace)
-            .map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
-        // One point to spare for rounding. Below half size a break is easier to read.
-        return widest + 1 > width ? max(0.5, width / (widest + 1)) : 1
+        let words = title.split(whereSeparator: \.isWhitespace).map { String($0) as NSString }
+        func widest(_ font: UIFont) -> CGFloat {
+            words.map { $0.size(withAttributes: [.font: font]).width }.max() ?? 0
+        }
+        // One point to spare for rounding.
+        let full = widest(font)
+        guard full + 1 > width else { return 1 }
+        var scale = width / (full + 1)
+        // The serif font is relatively wider when small, so the width is measured again at the size it gets.
+        // There is no smallest size: a small whole word was preferred to a broken one.
+        for _ in 0..<4 {
+            let actual = widest(font.withSize(font.pointSize * scale))
+            guard actual > width else { break }
+            scale *= max(1, width - 1) / actual
+        }
+        return scale
     }
 
     /// The cover's own headline, serif and bold, for measuring.
