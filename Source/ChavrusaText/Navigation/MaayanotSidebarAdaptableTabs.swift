@@ -46,6 +46,11 @@ struct MaayanotRecentAnnotation: Identifiable, Sendable {
 struct MaayanotSidebarBottomBar: View {
     @Binding var showSettings: Bool
     @Binding var sidebarPresented: Bool
+    /// The strip at the window's bottom edge (home indicator), which the bar covers too.
+    let windowBottomInset: CGFloat
+
+    /// The same space above the row and below it, down to the window's edge.
+    private var rowMargin: CGFloat { max(20, windowBottomInset) }
 
     var body: some View {
         Button {
@@ -57,8 +62,23 @@ struct MaayanotSidebarBottomBar: View {
         .buttonStyle(.borderless)
         // Unlike the list, the bottom bar has no margins: in line with the rows, clear of the window's corner handle.
         .padding(.leading, 36)
-        .padding(.top, 8)
-        .padding(.bottom, 20)
+        .padding(.top, rowMargin)
+        .padding(.bottom, rowMargin - windowBottomInset)
+        // The system lays its own lighter, see-through block with a line on top behind this bar, and has no switch
+        // for it. The app's paper covers it: opaque, so no row shows through, and fading where the list goes under.
+        .background {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Color.appBackground.opacity(0), Color.appBackground],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: 16)
+                Color.appBackground
+            }
+            .padding(.top, -16)
+            // Past the window's edge too, whether or not the system counts that strip as part of the content.
+            .padding(.bottom, -60)
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+        }
         .accessibilityIdentifier("main-settings-button")
         .accessibilityLabel(MaayanotName.settings.text)
         .background {

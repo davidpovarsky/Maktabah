@@ -9,10 +9,15 @@ import SwiftUI
 /// stay readable on the card.
 struct SearchCardTint: ShapeStyle {
     func resolve(in environment: EnvironmentValues) -> Color.Resolved {
-        let tint = Color.accentColor
-        return environment.colorScheme == .dark
-            ? tint.resolve(in: environment)
-            : tint.mix(with: .black, by: 0.3).resolve(in: environment)
+        let tint = Color.accentColor.resolve(in: environment)
+        return environment.colorScheme == .dark ? tint : Self.deepened(tint)
+    }
+
+    /// A power darkens the weak channels more than the strong one, so the text
+    /// stays brown. Mixing with black left it looking grey beside the tint.
+    static func deepened(_ tint: Color.Resolved) -> Color.Resolved {
+        Color.Resolved(colorSpace: .sRGB, red: pow(tint.red, 1.4), green: pow(tint.green, 1.4),
+                       blue: pow(tint.blue, 1.4), opacity: tint.opacity)
     }
 }
 

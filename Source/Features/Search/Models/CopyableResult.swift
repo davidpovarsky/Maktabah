@@ -31,10 +31,9 @@ extension CopyableResult {
         let title = chapterTitle.map { "\(bookTitle) — \($0)" } ?? bookTitle
         let isArabic = bookTitle.range(of: "\\p{Arabic}", options: .regularExpression) != nil
         if isArabic {
-            let pageArab = String(page).convertToArabicDigits()
-            let partArab = String(part).convertToArabicDigits()
+            let location = "ج: \(part) • ص: \(page)".convertToArabicDigits()
             if page != -1, part != -1 {
-                return "\(title) — ج: \(partArab) • ص: \(pageArab)\n\(attributedText.string)\n\n"
+                return "\(title) — \(location)\n\(attributedText.string)\n\n"
             }
             return "\(title)\n\(attributedText.string)\n\n"
         }

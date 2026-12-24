@@ -29,6 +29,7 @@ struct iPadLayout: View {
     @State private var screenBelowOpening: iOSTab?
     @State private var sidebarPresented = false
     @State private var windowWidth: CGFloat = 0
+    @State private var windowBottomInset: CGFloat = 0
     @State private var readerColumnWidth: CGFloat = 0
     @State private var librarySearch = ReaderSidebarPageCoordinator()
     @State private var recentAnnotations: [MaayanotRecentAnnotation] = []
@@ -336,10 +337,12 @@ struct iPadLayout: View {
         }
         .tabViewStyle(.sidebarAdaptable)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { windowBottomInset = $0 }
         .tabViewCustomization($tabCustomization)
         // The footer scrolls at the end of the list, out of sight; the bottom bar stands still below it.
         .tabViewSidebarBottomBar {
-            MaayanotSidebarBottomBar(showSettings: $showSettings, sidebarPresented: $sidebarPresented)
+            MaayanotSidebarBottomBar(showSettings: $showSettings, sidebarPresented: $sidebarPresented,
+                                     windowBottomInset: windowBottomInset)
         }
         .overlay(alignment: .topLeading) {
             MaayanotRootTabSidebarGate(visibility: rootTabBar)

@@ -18,7 +18,8 @@ extension NSMutableAttributedString {
         mode: SearchMode?,
         baseColor: PlatformColor,
         nearDistance: Int = 10,
-        highlightTerms: [String]? = nil
+        highlightTerms: [String]? = nil,
+        colorsFollow query: String? = nil
     ) -> [NSRange] {
         let searchMode = mode ?? (searchText.uppercased().contains("NEAR") ? .near : .contains)
 
@@ -36,6 +37,10 @@ extension NSMutableAttributedString {
 
         guard !searchTerms.isEmpty else { return [] }
         let matchedTerms = (highlightTerms ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+        // The engine's own terms are in the order they were found, and in several forms; the typed words are not.
+        let typed = FtsQueryParser.extractKeywords(query: query ?? "", mode: .contains)
+        let searchedWords = typed.isEmpty ? searchTerms : typed
 
         let colors: [PlatformColor] = [
             .highlightText,
@@ -61,8 +66,12 @@ extension NSMutableAttributedString {
 
         guard !ranges.isEmpty else { return [] }
 
+        let colorIndexes = SearchMarkColorOrder.indexes(
+            of: ranges.map { NSMaxRange($0) <= length ? (string as NSString).substring(with: $0) : "" },
+            searched: searchedWords)
+
         beginEditing()
-        for (index, range) in ranges.enumerated() {
+        for (index, range) in zip(colorIndexes, ranges) {
             let color = colors[index % colors.count]
             if range.location + range.length <= length {
                 var hasBackground = false

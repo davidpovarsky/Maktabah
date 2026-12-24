@@ -77,6 +77,17 @@ public struct ChavrusaTextLocalizationResolver: Sendable {
             case "Verse": return "פסוק"
             case "Teshuvot": return "תשובות"
             case "Teshuvah": return "תשובה"
+            // The other divisions found in Sefaria's books; English names showed in the Hebrew contents.
+            case "Topic", "Topics": return "נושאים"
+            case "Daf": return "דפים"
+            case "Pages": return "עמודים"
+            case "Book", "Books": return "ספרים"
+            case "Essay", "Essays": return "מאמרים"
+            case "Letter": return "אותיות"
+            case "Contents": return "תוכן"
+            case "30 Day Cycle": return "לפי ימי החודש"
+            case "Venice": return "דפוס ונציה"
+            case "Vilna": return "דפוס וילנא"
             default: return key
             }
         } else {
@@ -97,6 +108,7 @@ public struct ChavrusaTextLocalizationResolver: Sendable {
             case "סימן": return "Siman"
             case "פסוקים": return "Verses"
             case "פסוק": return "Verse"
+            case "Topic": return "Topics"
             default: return key
             }
         }

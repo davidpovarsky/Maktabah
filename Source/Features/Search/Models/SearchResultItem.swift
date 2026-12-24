@@ -276,11 +276,10 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
             }
             return "\(bookTitle)\n\(attributedText.string)\n\n"
         }
-        let pageArab = String(page).convertToArabicDigits()
-        let partArab = String(part).convertToArabicDigits()
+        let location = "ج: \(part) • ص: \(page)".convertToArabicDigits()
         let title = chapterTitle.map { "\(bookTitle) — \($0)" } ?? bookTitle
         if page != -1, part != -1 {
-            return "\(title) — ج: \(partArab) • ص: \(pageArab)\n\(attributedText.string)\n\n"
+            return "\(title) — \(location)\n\(attributedText.string)\n\n"
         }
         return "\(title)\n\(attributedText.string)\n\n"
     }

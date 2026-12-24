@@ -50,6 +50,7 @@ struct LibraryStudyAnnotatedText: View {
                 annotations: annotations,
                 selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
                 highlightTerms: highlightTerms,
+                highlightQuery: highlightTerms.isEmpty ? "" : reader.searchText,
                 accessibilityIdentifier: "reader-study-text-\(context.locator.persistenceKey)|fragment:\(context.fragmentRange.location):\(context.fragmentRange.length)",
                 onAddAnnotation: { locator, range, mode, source, color in
                     perform {

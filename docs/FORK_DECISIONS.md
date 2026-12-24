@@ -823,3 +823,13 @@ first compiled and run in the second integration build. Until then they are unpr
   room, and the system dropped the name and the place. The original Maktabah has no such action in its reader.
 - **Where:** `iOSReaderView.moreActionsMenu`, `clearSearchHighlightButton`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`.
+
+### One colour for each searched word in the reader (2026-12-24)
+- **What:** Every find of a word has the same mark: the first typed word yellow, as on the search cards, the second
+  pink, and so on. Another form of the word ("תפיליו" for "תפילין") has the colour of the word it is closest to.
+- **Differs from the original:** upstream `highlightSearchText` gives each find the next of five colours, so one word
+  comes out in five. Its reason is not recorded.
+- **Why:** Owner request: the colours should tell which word was found.
+- **If undone:** the colours carry no meaning again.
+- **Where:** `SearchMarkColorOrder` (`String+OtzariaText.swift`), used by `highlightSearchText` (`TextStorage.swift`).
+- **Test:** `SearchMarkColorTests`.

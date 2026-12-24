@@ -117,7 +117,7 @@ extension SearchViewModel {
         let mode = SearchMode(rawValue: item.searchMode) ?? .phrase
 
         let keywords = FtsQueryParser.extractKeywords(query: item.query, mode: mode)
-            .map { $0.convertToArabicDigits(isMultilingual: isMultilingual) }
+            .map { $0.convertToArabicDigits(asIn: bookContent.nash, isMultilingual: isMultilingual) }
 
         let (_, attributed) = makeSnippetAndAttributedText(
             normalized: normalized,

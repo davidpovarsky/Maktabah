@@ -13,6 +13,21 @@ final class ScrollState {
     var lastScrollingRow: Int?
 }
 
+// MARK: - Card size
+
+/// A book's card is one line high, as in the original. In large text a name gets a second line, because
+/// one line held only its first word or two.
+enum HistoryBookCardSize {
+    static func nameLines(_ size: DynamicTypeSize) -> Int { size >= .xxxLarge ? 2 : 1 }
+
+    /// `line` is the height of one line of the name in the current text size.
+    static func height(_ size: DynamicTypeSize, line: CGFloat) -> CGFloat {
+        nameLines(size) == 1 ? 50 : max(50, line * 2 + 20)
+    }
+
+    static func maxWidth(_ size: DynamicTypeSize) -> CGFloat { nameLines(size) == 1 ? 250 : 300 }
+}
+
 // MARK: - Main Grid View
 
 struct HistoryHorizontalGrid: View {
@@ -21,7 +36,9 @@ struct HistoryHorizontalGrid: View {
     @Environment(\.layoutDirection) var layoutDirection
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
 
-    private let cardHeight: CGFloat = 50
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .headline) private var nameLine: CGFloat = 23
+    private var cardHeight: CGFloat { HistoryBookCardSize.height(typeSize, line: nameLine) }
     private let cardSpacing: CGFloat = 10
 
     @State private var scrollState = ScrollState()
@@ -86,6 +103,7 @@ struct SyncedScrollRow: View {
     let cardSpacing: CGFloat
     let navigationManager: iOSNavigationManager
     var isRTL: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.nativeHistoryRecordScope) private var nativeRecordScope
     @State private var nativeRecordScroll = MaktabahNativeHistoryScrollOwner()
 
@@ -108,7 +126,7 @@ struct SyncedScrollRow: View {
                         let lastId = viewModel.entriesByBookId[book.id]?.lastContentId
                         navigationManager.openBook(book, options: OpenBookOptions(contentId: lastId))
                     }
-                    .frame(maxWidth: 250)
+                    .frame(maxWidth: HistoryBookCardSize.maxWidth(typeSize))
                     .fixedSize(horizontal: true, vertical: false)
                 }
             }
@@ -244,6 +262,7 @@ struct BookCard: View {
     let action: () -> Void
 
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showPopover = false
     @State private var isDeleted = false
     @Environment(\.nativeHistoryRecordScope) private var nativeRecordScope
@@ -261,7 +280,8 @@ struct BookCard: View {
                 Text(book.book)
                     .font(book.book.containsArabicCharacters ? ReaderViewModel.kfgqpcList : .headline)
                     .foregroundColor(.primary)
-                    .lineLimit(1)
+                    .lineLimit(HistoryBookCardSize.nameLines(typeSize))
+                    .multilineTextAlignment(.leading)
 
                 if !historySection {
                     Spacer()
