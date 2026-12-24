@@ -69,11 +69,23 @@ final class SearchCardGrowthTests: XCTestCase {
     /// far in as the top ones, which the system rounds.
     @MainActor
     func testAFoldedCardIsRoundedBelowAsAbove() async throws {
+        try await checkCorners(showsBookTitle: true)
+    }
+
+    /// The search inside one book: its first place is the card's top edge.
+    @MainActor
+    func testACardWithoutATitleIsRoundedBelowAsAbove() async throws {
+        try await checkCorners(showsBookTitle: false)
+    }
+
+    @MainActor
+    private func checkCorners(showsBookTitle: Bool) async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         let item = SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: 1, part: 1,
                                     attributedText: NSAttributedString(string: "מצוות תפילין"))
-        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: [item], onSelect: { _ in })
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(
+            results: [item], showsBookTitle: showsBookTitle, onSelect: { _ in })
             // At the largest sizes the title row is high enough by itself: the test iPhone was left at one, and passed.
             .dynamicTypeSize(.large))
         window.makeKeyAndVisible()

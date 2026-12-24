@@ -87,6 +87,8 @@ struct SearchResultPlace: Equatable {
     let canSearchInBook: Bool
     /// About as many characters as fill the folded found line.
     let charactersShown: Int
+    /// The place's first row is the card's top edge: the first place of a card without a title.
+    let startsCard: Bool
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.group.id == rhs.group.id && lhs.item == rhs.item && lhs.versionIndex == rhs.versionIndex
@@ -94,7 +96,7 @@ struct SearchResultPlace: Equatable {
             && lhs.isExpanded == rhs.isExpanded && lhs.bookTitle == rhs.bookTitle
             && lhs.keywords == rhs.keywords && lhs.mode == rhs.mode && lhs.nearDistance == rhs.nearDistance
             && lhs.canDelete == rhs.canDelete && lhs.canSearchInBook == rhs.canSearchInBook
-            && lhs.charactersShown == rhs.charactersShown
+            && lhs.charactersShown == rhs.charactersShown && lhs.startsCard == rhs.startsCard
     }
 }
 
@@ -273,6 +275,8 @@ struct SearchResultPlaceRow: View, Equatable {
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, -6)
+        // Without a title above it this row forms the card's corners, which the system limits to half its height.
+        .frame(minHeight: place.startsCard ? SearchCardFoundBackground.minimumEndRowHeight : nil)
         .overlay { openArea(content) }
         .overlay(alignment: .trailing) { arrow }
     }

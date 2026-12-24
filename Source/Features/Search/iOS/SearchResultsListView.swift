@@ -151,6 +151,7 @@ struct SearchResultsListView: View {
                         let shown = section.visibleGroups(unfoldedBookIDs)
                         ForEach(shown) { group in
                             placeRows(group, bookTitle: section.title, keywords: keywords,
+                                      startsCard: !showsBookTitle && group.id == shown.first?.id,
                                       endsCard: group.id == shown.last?.id && !section.isFolded(unfoldedBookIDs))
                         }
                         if section.isFolded(unfoldedBookIDs) { unfoldRow(section) }
@@ -264,14 +265,15 @@ struct SearchResultsListView: View {
     /// The rows of one place (`SearchResultPlacePart`), in one card.
     @ViewBuilder
     private func placeRows(_ group: SearchResultGroup, bookTitle: String, keywords: [String],
-                           endsCard: Bool) -> some View {
+                           startsCard: Bool, endsCard: Bool) -> some View {
         let activeIdx = selectedVersionIndex[group.id] ?? 0
         let item = group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem
         let isExpanded = expandedResultIDs.contains(group.id)
         let place = SearchResultPlace(
             group: group, item: item, versionIndex: activeIdx, isExpanded: isExpanded,
             bookTitle: showsBookTitle ? bookTitle : "", keywords: keywords, mode: mode, nearDistance: nearDistance,
-            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, charactersShown: charactersShown)
+            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, charactersShown: charactersShown,
+            startsCard: startsCard)
         let state = cache.states.state(for: group.id)
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
