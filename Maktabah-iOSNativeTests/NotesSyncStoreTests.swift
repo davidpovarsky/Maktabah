@@ -17,7 +17,8 @@ final class NotesSyncStoreTests: XCTestCase {
         }
     }
 
-    private final class Device {
+    /// Used by one test at a time.
+    private final class Device: @unchecked Sendable {
         // A folder of the test, so not under the guard of the folder of the learner.
         let repository = AnnotationRepository(connectionLifetime: { _ in nil })
         let store: AnnotationStore
