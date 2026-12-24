@@ -786,6 +786,13 @@ final class BackendCoordinator {
         return try await perform { try await provider.navigationItems(for: work) }
     }
 
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
+        guard let provider = registrations[activeBackendID]?.navigation else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        return try await perform { try await provider.firstReadingUnit(for: work) }
+    }
+
     func workMetadata(for workKey: String) async throws -> LibraryWorkMetadata? {
         guard let provider = registrations[activeBackendID]?.workMetadata else {
             return nil

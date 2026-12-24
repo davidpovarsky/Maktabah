@@ -309,6 +309,30 @@ enum SefariaNavigationParser {
         remaining -= 1
     }
 
+    /// The first section of a book by its schema alone, without how many
+    /// chapters it has: "Genesis 1", "Berakhot 2a", "Rashi on Genesis 1:1".
+    static func firstSectionReference(schema: SefariaJSONValue, indexTitle: String) -> String? {
+        var ref = indexTitle
+        var value = schema
+        for _ in 0..<32 {
+            guard case .object(let object) = value else { return nil }
+            if case .array(let children)? = object["nodes"] {
+                guard let first = children.first, case .object(let child) = first else { return nil }
+                ref = nodeReference(child, baseRef: ref, key: string(child["key"]) ?? schemaTitle(child, language: "en") ?? "default")
+                value = first
+                continue
+            }
+            guard string(object["nodeType"]) == "JaggedArrayNode",
+                  let depth = number(object["depth"]), depth >= 1, depth <= 32 else { return nil }
+            let types = strings(object["addressTypes"]) ?? []
+            for level in 0..<max(1, Int(depth) - 1) {
+                ref = append(address: address(offset: 0, type: types[safe: level]), to: ref, depth: level)
+            }
+            return ref
+        }
+        return nil
+    }
+
     static func nodes(
         schema: SefariaJSONValue,
         alternateStructures: [String: SefariaJSONValue]? = nil,
