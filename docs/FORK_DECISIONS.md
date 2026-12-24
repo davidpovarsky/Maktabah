@@ -816,3 +816,10 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Rejected:** Showing the buttons at the spring's "logically complete": the strip was then still in sight.
 - **Where:** `MaayanotReaderStage` (`move`, `paper`) in `MaayanotLibraryHomeView.swift`.
 - **Test:** `ReaderStageTests.testThePageCountsAsLandedOnlyWhileItStandsStill`, `testThePagesPaperReachesTheWindowsEdges`.
+
+### On the iPhone "Clear Search Highlights" is in the reader's "…" menu (2026-12-24)
+- **What:** The first row of "More Reader Actions", only while search marks are shown. The iPad keeps the button.
+- **Why:** The book's name must always show on the iPhone. As a fifth button in the top bar it left the name no
+  room, and the system dropped the name and the place. The original Maktabah has no such action in its reader.
+- **Where:** `iOSReaderView.moreActionsMenu`, `clearSearchHighlightButton`.
+- **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`.
