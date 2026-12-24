@@ -129,8 +129,8 @@ final class SearchResultPlaceStates {
 ///
 /// 1. `head`: the place and the arrow. It never moves.
 /// 2. `above`: the lines before the found one, shown when open.
-/// 3. `found`: the found line. The same text folded and open, so it is never
-///    resized.
+/// 3. `found`: the found line. The same words folded and open, so it keeps its
+///    height (SearchResultCardContent).
 /// 4. `below`: the rest of the found line, the lines after it, the buttons
 ///    and the edition, shown when open.
 ///
@@ -168,9 +168,11 @@ struct SearchResultPlaceRow: View, Equatable {
         let hit = item.hasResolvedSnippet ? nil : (state.resolvedHit ?? SearchResultSnippetProvider.original
             .cached(item, place.keywords, place.mode, place.nearDistance))
         let snippet = item.hasResolvedSnippet ? item.attributedText : hit?.snippet
+        // Only the row's opening is animated; the text that replaces the snippet comes after it, at once.
+        let awaitsText = item.backendLocator != nil && state.segmentsKey != previewKey && state.failure == nil
         let content = SearchResultCardContent(
             segments: state.segmentsKey == previewKey ? state.segments : [],
-            readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded,
+            readerMode: readerMode, item: item, snippet: snippet, isExpanded: isExpanded, awaitsText: awaitsText,
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
             charactersShown: place.charactersShown)
         // The growing rows are laid out for the open state even while folded,
@@ -178,7 +180,7 @@ struct SearchResultPlaceRow: View, Equatable {
         // of an opening already grows toward the right height.
         let open = isExpanded ? content : SearchResultCardContent(
             segments: state.segmentsKey == previewKey ? state.segments : [],
-            readerMode: readerMode, item: item, snippet: snippet, isExpanded: true,
+            readerMode: readerMode, item: item, snippet: snippet, isExpanded: true, awaitsText: awaitsText,
             charactersBeforeMatch: typeSize.isAccessibilitySize ? 24 : 60,
             charactersShown: place.charactersShown)
 
@@ -191,7 +193,8 @@ struct SearchResultPlaceRow: View, Equatable {
                     ForEach(open.before) { contextLine($0) }
                 }
                 .padding(.top, 2)
-                .padding(.bottom, 8)
+                // The found row, which goes on with the last line, has its own space above.
+                .padding(.bottom, open.before.last?.isPartOfFound == true ? 0 : 8)
             }
         case .found:
             foundRow(content.found, badge: isExpanded ? 0 : hit?.remainingCount ?? 0, content: content)
@@ -319,7 +322,7 @@ struct SearchResultPlaceRow: View, Equatable {
 
     // MARK: Found line
 
-    /// The same text and frame folded and open. A tap on the folded line opens
+    /// The same words and frame folded and open. A tap on the folded line opens
     /// the book; the open line can be selected.
     @ViewBuilder
     private func foundRow(_ line: SearchResultCardContent.Line?, badge: Int, content: SearchResultCardContent) -> some View {
@@ -368,7 +371,7 @@ struct SearchResultPlaceRow: View, Equatable {
             .font(font(for: line))
             .lineSpacing(3)
             .multilineTextAlignment(.leading)
-            .foregroundStyle(Color.primary.opacity(0.7))
+            .foregroundStyle(Color.primary.opacity(line.isPartOfFound ? 1 : 0.7))
             .textSelection(.enabled)
             .fixedSize(horizontal: false, vertical: true)
             .modifier(SearchCardTextFrame(isRTL: line.isRTL))
@@ -684,12 +687,12 @@ struct SearchCardFoundBackground: View {
 
 /// The lines of one place: the found one, and in an open place those around it.
 ///
-/// The found line is the same text folded and open, so its row never changes
-/// height when the place opens. It starts shortly before the first found word
-/// and holds about as many characters as fill the folded line; an open place
-/// shows what comes before that in the row above, ending in "…", and the rest
-/// in the row below, starting with "…". VoiceOver reads the whole line once,
-/// on the found row.
+/// Folded, the found line is the result's own text: it starts shortly before
+/// the first found word and holds about three lines. Open, once the book's text
+/// has loaded (`awaitsText`), it is the same words in the book's line, so its
+/// row keeps its height but for a reference the index leaves out; the row above
+/// shows what comes before them and the row below the rest, and the three read
+/// on as one text. VoiceOver reads the whole line once, on the found row.
 @MainActor
 struct SearchResultCardContent {
     struct Line: Identifiable {
@@ -710,7 +713,7 @@ struct SearchResultCardContent {
     var lacksTranslation = false
 
     init(segments: [SearchPreviewSegment], readerMode: LibraryReaderTextMode, item: SearchResultItem,
-         snippet: NSAttributedString?, isExpanded: Bool, charactersBeforeMatch: Int, charactersShown: Int) {
+         snippet: NSAttributedString?, isExpanded: Bool, awaitsText: Bool = false, charactersBeforeMatch: Int, charactersShown: Int) {
         let snippetLine = snippet.map { value in
             Line(id: "search-result-text-\(item.stableID)",
                  text: SearchMatchStyle.display(value, charactersBeforeMatch: nil),
@@ -748,26 +751,38 @@ struct SearchResultCardContent {
         // The page does not say which line was found: keep the result's own text.
         if !passedMatch { after = before + after; before = [] }
 
-        if var whole = found {
-            // Both folded and open: an open line that kept its breaks would be taller than the folded one,
-            // and its row must not change height.
-            whole.text = SearchMatchStyle.singleSpaced(whole.text)
-            let parts = SearchMatchStyle.split(whole.text, charactersBeforeMatch: charactersBeforeMatch,
+        // Folded, always the result's own text: the book's line, loaded when the place opens, has
+        // references and points that the search index leaves out, and the card came back changed.
+        let foldedLine = (snippetLine ?? found).map { line in
+            var line = line
+            line.text = SearchMatchStyle.singleSpaced(line.text)
+            return line
+        }
+        if let foldedLine {
+            let parts = SearchMatchStyle.split(foldedLine.text, charactersBeforeMatch: charactersBeforeMatch,
                                                charactersShown: charactersShown)
-            let shown = (parts.start.characters.isEmpty ? AttributedString() : AttributedString("… "))
-                + parts.shown
-                + (parts.rest.characters.isEmpty ? AttributedString() : AttributedString(" …"))
-            // Folded, the line keeps the result's own identifier; open, the
-            // book's line (the same view either way).
-            found = Line(id: isExpanded ? whole.id : snippetLine?.id ?? whole.id, text: shown,
-                         isRTL: whole.isRTL, spoken: String(whole.text.characters))
-            if !parts.start.characters.isEmpty {
-                before.append(Line(id: "search-found-start-\(item.stableID)",
-                                   text: parts.start + AttributedString(" …"), isRTL: whole.isRTL, isPartOfFound: true))
-            }
-            if !parts.rest.characters.isEmpty {
-                foundRest = Line(id: "search-found-rest-\(item.stableID)",
-                                 text: AttributedString("… ") + parts.rest, isRTL: whole.isRTL, isPartOfFound: true)
+            let folded = Line(id: foldedLine.id, text: (parts.start.characters.isEmpty ? AttributedString() : AttributedString("… "))
+                    + parts.shown
+                    + (parts.rest.characters.isEmpty ? AttributedString() : AttributedString(" …")),
+                              isRTL: foldedLine.isRTL, spoken: String(foldedLine.text.characters))
+            if isExpanded, !awaitsText, var whole = found {
+                // One line, as folded: with its breaks it would be taller, and its row should keep its height.
+                whole.text = SearchMatchStyle.singleSpaced(whole.text)
+                // The pieces of the open line follow each other, so nothing stands between them.
+                let pieces = SearchMatchStyle.split(whole.text, around: parts.shown)
+                    ?? SearchMatchStyle.split(whole.text, charactersBeforeMatch: charactersBeforeMatch,
+                                              charactersShown: charactersShown)
+                found = Line(id: whole.id, text: pieces.shown, isRTL: whole.isRTL, spoken: String(whole.text.characters))
+                if !pieces.start.characters.isEmpty {
+                    before.append(Line(id: "search-found-start-\(item.stableID)", text: pieces.start,
+                                       isRTL: whole.isRTL, isPartOfFound: true))
+                }
+                if !pieces.rest.characters.isEmpty {
+                    foundRest = Line(id: "search-found-rest-\(item.stableID)", text: pieces.rest,
+                                     isRTL: whole.isRTL, isPartOfFound: true)
+                }
+            } else {
+                found = folded
             }
         }
         if !isExpanded {
@@ -816,40 +831,36 @@ extension SearchMatchStyle {
         return result
     }
 
-    /// The found line in three: what comes before its start, shortly before the
-    /// first found word; about `charactersShown` characters from there, ending
-    /// on a word; and the rest.
+    /// The found line in three: what comes before the part a folded card shows, that part, and the rest
+    /// (SearchFoundLineText.shown).
     static func split(_ text: AttributedString, charactersBeforeMatch: Int, charactersShown: Int)
         -> (start: AttributedString, shown: AttributedString, rest: AttributedString) {
-        let characters = text.characters
-        let firstMark = text.runs.first(where: { $0.swiftUI.backgroundColor != nil })
-        var from = characters.startIndex
-        if let mark = firstMark?.range.lowerBound {
-            let prefix = characters[characters.startIndex..<mark]
-            if prefix.count > charactersBeforeMatch {
-                let cut = prefix.index(prefix.endIndex, offsetBy: -charactersBeforeMatch)
-                from = prefix[cut...].firstIndex(where: \.isWhitespace).map { prefix.index(after: $0) } ?? cut
-            }
-        }
-        let tail = characters[from...]
-        var to = tail.endIndex
-        if tail.count > charactersShown {
-            let limit = tail.index(tail.startIndex, offsetBy: charactersShown)
-            // Never before the end of the first found words.
-            let floor = max(firstMark?.range.upperBound ?? from, from)
-            if let space = tail[floor..<max(floor, limit)].lastIndex(where: \.isWhitespace) {
-                to = space
-            } else if limit > floor {
-                to = limit
-            } else if let space = tail[floor...].firstIndex(where: \.isWhitespace) {
-                to = space
-            }
-        }
+        split(text, at: SearchFoundLineText.shown(of: Array(text.characters), mark: marks(in: text).first,
+                                                  charactersBefore: charactersBeforeMatch, count: charactersShown))
+    }
+
+    /// The book's whole line in three, cut at the words the folded card shows.
+    static func split(_ text: AttributedString, around folded: AttributedString)
+        -> (start: AttributedString, shown: AttributedString, rest: AttributedString)? {
+        SearchFoundLineText.place(of: Array(folded.characters), in: Array(text.characters), marks: marks(in: text))
+            .map { split(text, at: $0) }
+    }
+
+    private static func split(_ text: AttributedString, at place: Range<Int>)
+        -> (start: AttributedString, shown: AttributedString, rest: AttributedString) {
+        let from = text.characters.index(text.startIndex, offsetBy: place.lowerBound)
+        let to = text.characters.index(from, offsetBy: place.count)
         var rest = AttributedString(text[to...])
-        while let first = rest.characters.first, first.isWhitespace {
-            rest.characters.removeFirst()
+        while let first = rest.characters.first, first.isWhitespace { rest.characters.removeFirst() }
+        return (AttributedString(text[..<from]), AttributedString(text[from..<to]), rest)
+    }
+
+    /// The found words, counted in characters.
+    private static func marks(in text: AttributedString) -> [Range<Int>] {
+        text.runs.filter { $0.swiftUI.backgroundColor != nil }.map {
+            let start = text.characters.distance(from: text.startIndex, to: $0.range.lowerBound)
+            return start..<start + text.characters.distance(from: $0.range.lowerBound, to: $0.range.upperBound)
         }
-        return (AttributedString(text[text.startIndex..<from]), AttributedString(text[from..<to]), rest)
     }
 
     /// The same marked text on one line (SearchFoundLineText).

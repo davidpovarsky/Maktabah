@@ -43,6 +43,97 @@ enum SearchFoundLineText {
         if endsInSpace, let last = result.lastIndex(where: { !$0.isEmpty }) { result[last].removeLast() }
         return result
     }
+
+    /// The part a folded card shows: from shortly before the first found word (`mark`), about `count`
+    /// characters, cut between words and never inside a short parenthesis such as "(דברים ל, יב)".
+    static func shown(of line: [Character], mark: Range<Int>?, charactersBefore: Int, count: Int) -> Range<Int> {
+        let references = references(in: line)
+        var from = 0
+        if let mark {
+            if mark.lowerBound > charactersBefore {
+                let cut = mark.lowerBound - charactersBefore
+                from = line[cut..<mark.lowerBound].firstIndex(where: \.isWhitespace).map { $0 + 1 } ?? cut
+            }
+            // A fragment the search engine cut inside a reference starts with the reference's end.
+            if let split = references.first(where: { $0.lowerBound < from && from < $0.upperBound }) {
+                if split.upperBound <= mark.lowerBound {
+                    from = line[split.upperBound..<mark.lowerBound].firstIndex(where: \.isWhitespace).map { $0 + 1 }
+                        ?? split.upperBound
+                } else {
+                    from = max(0, split.lowerBound)
+                }
+            }
+        }
+        guard line.count - from > count else { return from..<line.count }
+        let limit = from + count
+        // Never before the end of the first found words.
+        let floor = max(mark?.upperBound ?? from, from)
+        var to = line[floor..<max(floor, limit)].lastIndex(where: \.isWhitespace)
+            ?? (limit > floor ? limit : line[floor...].firstIndex(where: \.isWhitespace) ?? line.count)
+        if let split = references.first(where: { $0.lowerBound < to && to < $0.upperBound }) {
+            to = split.lowerBound > floor ? split.lowerBound
+                : line[split.upperBound...].firstIndex(where: \.isWhitespace) ?? line.count
+            while to > floor, line[to - 1].isWhitespace { to -= 1 }
+        }
+        return from..<to
+    }
+
+    /// Where the words of a folded card stand in the book's own line, which also has the references that the
+    /// search index leaves out. nil when the wording differs, as between two editions.
+    static func place(of folded: [Character], in line: [Character], marks: [Range<Int>]) -> Range<Int>? {
+        let wanted = words(of: folded).map(\.key), words = words(of: line)
+        guard !wanted.isEmpty, words.count >= wanted.count else { return nil }
+        let places = (0...(words.count - wanted.count)).lazy
+            .filter { start in wanted.indices.allSatisfy { words[start + $0].key == wanted[$0] } }
+            .map { words[$0].range.lowerBound..<words[$0 + wanted.count - 1].range.upperBound }
+        // Short words may come twice in a line; the card shows the ones around the found word.
+        guard var place = places.first(where: { place in marks.contains { $0.overlaps(place) } }) ?? places.first
+        else { return nil }
+        // Punctuation alone is not a piece of its own.
+        func hasWord(_ range: Range<Int>) -> Bool { line[range].contains { $0.isLetter || $0.isNumber } }
+        if !hasWord(0..<place.lowerBound) { place = 0..<place.upperBound }
+        if !hasWord(place.upperBound..<line.count) { place = place.lowerBound..<line.count }
+        return place
+    }
+
+    /// Short parentheses. One whose beginning is missing from the text starts before 0.
+    private static func references(in line: [Character]) -> [Range<Int>] {
+        let longest = 60
+        var found: [Range<Int>] = []
+        var open: Int?
+        for (index, character) in line.enumerated() {
+            if character == "(" || character == "[" {
+                open = index
+            } else if character == ")" || character == "]" {
+                if let start = open {
+                    if index - start <= longest { found.append(start..<index + 1) }
+                } else if found.isEmpty, index <= longest {
+                    found.append(-1..<index + 1)
+                }
+                open = nil
+            }
+        }
+        return found
+    }
+
+    /// The words outside short parentheses, compared without vowel points and punctuation.
+    private static func words(of line: [Character]) -> [(key: String, range: Range<Int>)] {
+        let references = references(in: line)
+        var result: [(key: String, range: Range<Int>)] = []
+        var start = 0
+        while start < line.count {
+            guard !line[start].isWhitespace else { start += 1; continue }
+            let end = line[start...].firstIndex(where: \.isWhitespace) ?? line.count
+            let range = start..<end
+            let key = String(String.UnicodeScalarView(line[range].flatMap(\.unicodeScalars).filter {
+                $0.properties.generalCategory != .nonspacingMark
+                    && ($0.properties.isAlphabetic || $0.properties.numericType != nil)
+            })).lowercased()
+            if !key.isEmpty, !references.contains(where: { $0.overlaps(range) }) { result.append((key, range)) }
+            start = end
+        }
+        return result
+    }
 }
 
 public enum MaktabahSearchSnippetFormatter {

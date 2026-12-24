@@ -377,6 +377,13 @@ first compiled and run in the second integration build. Until then they are unpr
   the places above where they were). The opening itself was checked in a
   stand-alone sample on the simulator (title on top, no gap, found line never cut); not yet in an app build.
 
+- **The folded text is always the result's own (2026-12-24, replaces "the found line is the same text"):** after a
+  place was opened, its folded text was the book's line and no longer the result's, with references the search
+  index leaves out. Now the open line is the book's, cut at the words the folded card shows, never inside a
+  short reference, with no "…" between its pieces. The found row can change height by a line where a reference
+  stands in it. Rejected: the whole found line in one row, which would grow and be cut while it opens (above).
+  Test: `SearchFoundLineSplitTests`.
+
 ### No zoom on iPhone
 - **What:** On iPad a result zooms into the book. On iPhone a result opens with the standard push.
 - **Why:** On iPhone, closing the book crashed. UIKit asserts that a zoom's source is in a window, and the search
