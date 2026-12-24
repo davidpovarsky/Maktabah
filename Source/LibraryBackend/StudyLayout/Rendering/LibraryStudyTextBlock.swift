@@ -19,6 +19,8 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
     var annotations: [Annotation] = []
     var selectedSourceRange: NSRange? = nil
     var highlightTerms: [String] = []
+    /// What was typed: each of its words has one colour.
+    var highlightQuery = ""
     var direction: LibraryTextDirection = .natural
     var accessibilityIdentifier: String? = nil
     var onSelection: ((TextLocator, NSRange, String) -> Void)? = nil
@@ -44,6 +46,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         annotations: [Annotation] = [],
         selectedSourceRange: NSRange? = nil,
         highlightTerms: [String] = [],
+        highlightQuery: String = "",
         direction: LibraryTextDirection = .natural,
         accessibilityIdentifier: String? = nil,
         onSelection: ((TextLocator, NSRange, String) -> Void)? = nil,
@@ -63,6 +66,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         self.annotations = annotations
         self.selectedSourceRange = selectedSourceRange
         self.highlightTerms = highlightTerms
+        self.highlightQuery = highlightQuery
         self.direction = direction
         self.accessibilityIdentifier = accessibilityIdentifier
         self.onSelection = onSelection
@@ -122,7 +126,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             clickableAnnotations: state.clickableAnnotation,
             enhancedUnderline: state.enhancedUnderline,
             annotations: annotations, selectedRange: selectedSourceRange,
-            highlightTerms: highlightTerms, direction: direction,
+            highlightTerms: highlightTerms, highlightQuery: highlightQuery, direction: direction,
             sizeCategory: String(describing: sizeCategory)
         )
         // Canonically equal text may have different UTF-16 offsets. Keep
@@ -170,7 +174,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         }
         if !highlightTerms.isEmpty {
             _ = attributed.highlightSearchText(searchText: "", mode: nil,
-                baseColor: .highlightText, nearDistance: 10, highlightTerms: highlightTerms)
+                baseColor: .highlightText, nearDistance: 10, highlightTerms: highlightTerms, colorsFollow: highlightQuery)
         }
         if let selectedSourceRange, Self.valid(selectedSourceRange, length: (text as NSString).length) {
             let displayed = result.displayedRange(forSourceRange: selectedSourceRange)
@@ -296,6 +300,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let annotations: [Annotation]
         let selectedRange: NSRange?
         let highlightTerms: [String]
+        let highlightQuery: String
         let direction: LibraryTextDirection
         let sizeCategory: String
     }
