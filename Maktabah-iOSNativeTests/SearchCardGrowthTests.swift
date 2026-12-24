@@ -55,6 +55,42 @@ final class SearchCardGrowthTests: XCTestCase {
         XCTAssertEqual(folded.frame.height, 0, accuracy: 1)
     }
 
+    /// The last row of a card had no height while folded, and UIKit then did not measure it again when it opened: a book
+    /// with one found place, or the last of several, showed no following lines and no buttons until the list was scrolled.
+    @MainActor
+    func testTheLastPlaceOfACardOpensWholeWithoutAScroll() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        // The last section of the list always opened, so the card under test has another one after it.
+        let items = [1, 2].map {
+            SearchResultItem(archive: "", tableName: "book\($0)", bookId: $0, bookTitle: "ספר \($0)", page: 1, part: 1,
+                             attributedText: NSAttributedString(string: "מצוות תפילין"))
+        }
+        let actions = SearchResultCardActions()
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(
+            results: items, onSelect: { _ in }, actions: actions)
+            .dynamicTypeSize(.large))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        var rows: UICollectionView?
+        for _ in 0..<50 where rows?.numberOfSections != 2 {
+            try await Task.sleep(for: .milliseconds(100))
+            rows = window.rootViewController.flatMap { Self.collectionView(in: $0.view) }
+        }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(rows)
+        XCTAssertEqual(list.numberOfSections, 2)
+        let below = IndexPath(item: list.numberOfItems(inSection: 0) - 1, section: 0)
+        XCTAssertLessThanOrEqual(try XCTUnwrap(list.layoutAttributesForItem(at: below)).frame.height, 1)
+
+        // What the arrow of the first card does.
+        actions.toggle(try XCTUnwrap(SearchResultSectionCache().update(items, showsBookTitle: true).first?.groups.first))
+        try await Task.sleep(for: .seconds(1))
+        // The buttons alone are 44 points high.
+        XCTAssertGreaterThan(try XCTUnwrap(list.layoutAttributesForItem(at: below)).frame.height, 44)
+    }
+
     @MainActor
     func testTheFoundLineRoundsTheCardOnlyWhileNothingIsBelowIt() {
         typealias Background = SearchCardFoundBackground

@@ -128,7 +128,8 @@ struct SearchResultsListView: View {
     @State private var selectedVersionIndex: [String: Int] = [:]
     @State private var unfoldedBookIDs: Set<String> = []
     @State private var cache = SearchResultSectionCache()
-    @State private var actions = SearchResultCardActions()
+    /// Not private, so that a test can open a place.
+    @State var actions = SearchResultCardActions()
     @State private var rowFrames = SearchRowFrames()
     /// Rows on screen when the last page was requested without a tap.
     @State private var automaticPageRowCount: Int?
@@ -278,6 +279,9 @@ struct SearchResultsListView: View {
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
                 .equatable()
+                // UIKit does not measure a section's last row again while it has no height, so it never opened
+                // before a scroll. Any height above none, which is drawn as one pixel, is enough.
+                .frame(minHeight: part == .below && endsCard ? SearchCardGrowth.lastRowHeight : nil, alignment: .top)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                     rowFrames.parts[group.id, default: [:]][part] = $0
                     if part == .below {
@@ -310,6 +314,8 @@ struct SearchResultsListView: View {
                 .listRowBackground(Group {
                     if part == .found {
                         SearchCardFoundBackground(endsCard: endsCard, state: state)
+                    } else if part == .below {
+                        SearchCardBelowBackground(state: state)
                     } else {
                         Color.appCellBackground
                     }

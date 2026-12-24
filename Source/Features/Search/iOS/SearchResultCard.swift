@@ -665,6 +665,11 @@ struct SearchCardGrowingHeight: ViewModifier, Animatable {
 
 /// Pure, so it is tested (SearchCardGrowthTests).
 enum SearchCardGrowth {
+    /// The folded height of the last row of a card; the List rounds it up to one pixel.
+    static let lastRowHeight: CGFloat = 0.01
+    /// The highest that one pixel can be, on a screen without scaling.
+    static let foldedPixel: CGFloat = 1
+
     static func height(progress: Double, fullHeight: CGFloat) -> CGFloat {
         max(0, fullHeight * CGFloat(min(max(progress, 0), 1)))
     }
@@ -689,6 +694,16 @@ struct SearchCardFoundBackground: View {
         let radius = Self.radius(endsCard: endsCard, heightBelow: state.heightBelow)
         UnevenRoundedRectangle(bottomLeadingRadius: radius, bottomTrailingRadius: radius, style: .continuous)
             .fill(Color.appCellBackground)
+    }
+}
+
+/// The background of the row below the found line. Folded at the end of a card, that row is one pixel, which would
+/// square off the corners the found line rounds above it, so it is clear until it grows.
+struct SearchCardBelowBackground: View {
+    let state: SearchResultPlaceState
+
+    var body: some View {
+        Color.appCellBackground.opacity(state.heightBelow > SearchCardGrowth.foldedPixel ? 1 : 0)
     }
 }
 

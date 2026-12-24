@@ -847,3 +847,14 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** the lighter block, its line and the blurred rows behind Settings return.
 - **Where:** `MaayanotSidebarListFade` in `MaayanotSidebarAdaptableTabs.swift`.
 - **Test:** `LibraryListBarTests.testTheSidebarsListFadesOutAboveSettings`. Not yet seen on screen.
+
+### The last row of a search card is one pixel high when folded (2026-12-24, adds to "Search cards open in rows")
+- **What:** The row below the last place of each card is not without height while folded, but 0.01 pt, which the List
+  draws as one pixel. Its background is clear until it opens, so the rounded corners above it stay as they were.
+- **Why:** UIKit does not measure a row without height again when it is the last of its section, unless that is the
+  list's last section. The lines after the found one, the buttons and the edition came only after a scroll (build 14).
+  Measured in a stand-alone Mac Catalyst list with the same rows: from 0 pt the row stayed at 0 after the toggle,
+  from 0.01 pt it grew over the whole spring.
+- **If undone:** a book with one found place, and the last place of every other book, open only down to the found line.
+- **Where:** `placeRows` in `SearchResultsListView.swift`, `SearchCardGrowth.lastRowHeight`.
+- **Test:** `SearchCardGrowthTests.testTheLastPlaceOfACardOpensWholeWithoutAScroll`. Not yet seen on screen.
