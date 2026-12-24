@@ -809,5 +809,7 @@ first compiled and run in the second integration build. Until then they are unpr
   its own source. More than 12 words is a passage, so search is not offered.
 - **Why the source follows the selection:** the reader's citation names the place the page opened at, so words
   copied from verse 2 were credited to verse 1. The chosen lines' own references are used instead.
+- **Why the quotation waits for the chat window:** the chat refuses edits until it is on screen, so a quotation
+  written while it opened was dropped and only an empty chat appeared (`draftAfterMount`).
 - **If undone:** the actions disappear, or a search from vocalized text finds nothing.
 - **Test:** `ReaderPassageTextTests`, `StudyVerseNumberMenuTests`.
