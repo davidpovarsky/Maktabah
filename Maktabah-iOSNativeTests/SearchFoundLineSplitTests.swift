@@ -41,6 +41,19 @@ final class SearchFoundLineSplitTests: XCTestCase {
         XCTAssertEqual(String(parts.shown.characters), String(whole.characters))
     }
 
+    /// Pirkei Avot 2:16 in the Kaufmann edition is printed in short lines (seen in build 13).
+    func testAVerseInShortLinesBecomesOneLineAndKeepsItsMark() {
+        let whole = SearchMatchStyle.singleSpaced(line("הוא היה אומר: \nלא עליך מלאכה לגמר, \nאם למדת ", "תורה", " הרבה, \nנאמן.\n"))
+        XCTAssertEqual(String(whole.characters), "הוא היה אומר: לא עליך מלאכה לגמר, אם למדת תורה הרבה, נאמן.")
+        let marks = whole.runs.filter { $0.swiftUI.backgroundColor != nil }.map { String(whole.characters[$0.range]) }
+        XCTAssertEqual(marks, ["תורה"])
+    }
+
+    func testSpacesBetweenPiecesStayOutsideTheMark() {
+        XCTAssertEqual(SearchFoundLineText.singleSpaced(["\n א  ", "ב", "\n", " ג", " \n"]), ["א ", "ב", " ", "ג", ""])
+        XCTAssertEqual(SearchFoundLineText.singleSpaced([" ", "\n"]), ["", ""])
+    }
+
     func testAFoundWordBeyondTheBudgetIsStillShown() {
         let whole = line("", String(repeating: "א", count: 200), " סוף")
         let parts = SearchMatchStyle.split(whole, charactersBeforeMatch: 60, charactersShown: 120)

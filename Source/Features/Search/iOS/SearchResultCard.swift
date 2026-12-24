@@ -694,7 +694,7 @@ struct SearchCardFoundBackground: View {
 struct SearchResultCardContent {
     struct Line: Identifiable {
         let id: String
-        let text: AttributedString
+        var text: AttributedString
         let isRTL: Bool
         /// What VoiceOver reads, when it is more than `text`.
         var spoken: String?
@@ -748,7 +748,10 @@ struct SearchResultCardContent {
         // The page does not say which line was found: keep the result's own text.
         if !passedMatch { after = before + after; before = [] }
 
-        if let whole = found {
+        if var whole = found {
+            // Both folded and open: an open line that kept its breaks would be taller than the folded one,
+            // and its row must not change height.
+            whole.text = SearchMatchStyle.singleSpaced(whole.text)
             let parts = SearchMatchStyle.split(whole.text, charactersBeforeMatch: charactersBeforeMatch,
                                                charactersShown: charactersShown)
             let shown = (parts.start.characters.isEmpty ? AttributedString() : AttributedString("… "))
@@ -847,6 +850,14 @@ extension SearchMatchStyle {
             rest.characters.removeFirst()
         }
         return (AttributedString(text[text.startIndex..<from]), AttributedString(text[from..<to]), rest)
+    }
+
+    /// The same marked text on one line (SearchFoundLineText).
+    static func singleSpaced(_ text: AttributedString) -> AttributedString {
+        let runs = text.runs.map { (attributes: $0.attributes, text: String(text.characters[$0.range])) }
+        return zip(runs, SearchFoundLineText.singleSpaced(runs.map(\.text))).reduce(into: AttributedString()) {
+            $0 += AttributedString($1.1, attributes: $1.0.attributes)
+        }
     }
 
     /// Starts a line shortly before its first found word.

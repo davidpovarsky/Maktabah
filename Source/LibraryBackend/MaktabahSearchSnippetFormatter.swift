@@ -26,6 +26,25 @@ public enum SearchMatchStyle {
     #endif
 }
 
+/// The text of a search result's found line, as plain characters, so that it can be tested by itself.
+enum SearchFoundLineText {
+    /// `pieces` of one line with every run of spaces and line breaks made one space, also where two pieces
+    /// meet, and none at either end. A verse printed in short lines otherwise breaks the card's three lines.
+    static func singleSpaced(_ pieces: [String]) -> [String] {
+        var endsInSpace = true
+        var result = pieces.map { piece in
+            var text = ""
+            for character in piece where !(character.isWhitespace && endsInSpace) {
+                endsInSpace = character.isWhitespace
+                text.append(endsInSpace ? " " : character)
+            }
+            return text
+        }
+        if endsInSpace, let last = result.lastIndex(where: { !$0.isEmpty }) { result[last].removeLast() }
+        return result
+    }
+}
+
 public enum MaktabahSearchSnippetFormatter {
     public static func formatSnippet(_ html: String) -> (attributedString: NSAttributedString, highlightTerms: [String]) {
         var highlightTerms: [String] = []
