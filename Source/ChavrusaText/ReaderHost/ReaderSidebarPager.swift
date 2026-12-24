@@ -100,8 +100,12 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
         }
     }
 
+    /// The page dots lie over the pages. Without this room the last row ended behind them, and its tap was theirs.
+    private static var pageDotsRoom: CGFloat { 44 }
+
     private var libraryPage: some View {
         library(coordinator.page == .library)
+            .safeAreaPadding(.bottom, Self.pageDotsRoom)
             .environment(\.layoutDirection, layoutDirection)
             .accessibilityHidden(coordinator.page != .library)
             .tag(ReaderSidebarPageCoordinator.Page.library)
@@ -110,6 +114,7 @@ struct ReaderSidebarPager<Library: View, Contents: View>: View {
     private var contentsPage: some View {
         contents(coordinator.page == .contents)
             .id(activeContentsReaderID)
+            .safeAreaPadding(.bottom, Self.pageDotsRoom)
             .environment(\.layoutDirection, layoutDirection)
             .accessibilityHidden(coordinator.page != .contents)
             .tag(ReaderSidebarPageCoordinator.Page.contents)

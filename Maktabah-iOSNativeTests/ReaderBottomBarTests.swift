@@ -66,6 +66,28 @@ final class ReaderBottomBarTests: XCTestCase {
         }
     }
 
+    /// iPad in portrait with the contents open: a longer place pushed the contents button off the left edge (app 14).
+    func testALongPlaceLeavesTheIPadsButtonsOnTheScreen() async throws {
+        XCTAssertLessThanOrEqual(iOSReaderBottomToolbarView.labelWidth(reader: 514, isPhone: false, largeText: false), 104)
+        XCTAssertEqual(iOSReaderBottomToolbarView.labelWidth(reader: 402, isPhone: true, largeText: false), 102)
+        XCTAssertEqual(iOSReaderBottomToolbarView.labelWidth(reader: 0, isPhone: false, largeText: true), 55)
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone has its own test")
+        for place in ["פניני הלכה, תפילה ט״ו:י״א", "Mishneh Torah, Foundations of the Torah 3"] {
+            let window = try bar(place, width: 514, size: (.large, .large), rightToLeft: true)
+            defer { window.isHidden = true }
+            func items(_ view: UIView) -> [UIView] {
+                view.isHidden ? [] : (String(describing: type(of: view)).contains("BarItemHost") ? [view] : view.subviews.flatMap(items))
+            }
+            for _ in 0..<20 where items(window).isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+            try await Task.sleep(for: .milliseconds(200))
+            XCTAssertEqual(items(window).count, 6, "place, back, forward, notes, assistant, contents: \(place)")
+            for item in items(window) {
+                let frame = item.convert(item.bounds, to: window)
+                XCTAssertTrue(window.bounds.contains(frame), "off the screen at \(frame): \(place)")
+            }
+        }
+    }
+
     /// A book opened from a search result had a fifth button in the top bar, and the system dropped the name.
     func testTheBooksNameStaysBesideTheSearchMarks() async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's bar has room for the button")

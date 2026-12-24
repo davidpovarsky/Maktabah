@@ -874,3 +874,29 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaktabahSearchSnippetFormatter.swift`; `SearchPreviewSegment.around`; `iOSIbarotTextView.foundWords`.
 - **Test:** `SearchFoundLineSplitTests` (long paragraph, equal finds). The reader's scroll itself has no test and is
   not yet seen on screen.
+
+### The iPhone's lists end under the search field with the system's hard edge (2026-12-24)
+- **What:** Library, notes and history on the iPhone use the hard top scroll edge. The iPad keeps the automatic one.
+- **Why:** The automatic edge is hard on the iPad and soft on the iPhone. The soft one only blurs, so rows stayed
+  readable behind the title and the search field.
+- **Rejected:** painting a cover in the app's paper; a cover above the iPad's Settings showed as a block (see above).
+- **If undone:** rows show through the title and the field again.
+- **Where:** `iOSLibraryViewController`, `iOSAnnotationViewController`, `iOSHistoryView`.
+- **Test:** `LibraryListBarTests.testTheListsEndUnderTheIPhonesSearchField`. Not yet seen on screen.
+
+### UIKit hides the tab bar for the first frame of a restored book (2026-12-24)
+- **What:** A marker in the iPhone's library tab hides the bar as the tab enters the window. SwiftUI decides after that.
+- **Why:** SwiftUI applies `toolbarVisibility` only after the TabView's first frame, and that frame stays while the
+  reader loads. Measured in a Mac Catalyst model of the same structure.
+- **Rejected:** asking SwiftUI earlier or from every tab (24fae412, 44d88f7e): right from the second frame on only.
+- **If undone:** the tab bar flashes at every launch with a book open.
+- **Where:** `FirstFrameTabBarHider` in `iPhoneLayout.swift`.
+- **Test:** `ReaderStageTests.testTheFirstFrameOfALaunchHasTheRightBar`. Not yet seen on screen.
+
+### A Sefaria "Section" inside a chapter is a "סעיף" (2026-12-24)
+- **What:** Under a level named Chapter, Perek or Siman, "Section" is "סעיף". Elsewhere it stays "חלק". A Hebrew name
+  from the source (`heSectionNames`) still wins.
+- **Why:** In Hebrew books "חלק" is a part or a volume. Owner request, on Peninei Halakhah.
+- **If undone:** the passages of a chapter read "חלק א׳", "חלק ב׳".
+- **Where:** `SefariaNavigationParser.hebrewSectionNames(of:)`.
+- **Test:** `ContentsLanguageTests`.

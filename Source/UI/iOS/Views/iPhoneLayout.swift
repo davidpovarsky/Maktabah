@@ -52,6 +52,10 @@ struct iPhoneLayout: View {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
                     .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .overlay {
+                        FirstFrameTabBarHider(hides: tabBarUnderReader == .hidden)
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    }
                     .toolbarVisibility(tabBarUnderReader, for: .tabBar)
             }
 
@@ -238,6 +242,42 @@ struct iPhoneLayout: View {
             prompt: String(localized: "Search History & Favorites")
         )
     }
+}
+
+// MARK: - First frame
+
+/// SwiftUI hides the tab bar only after the TabView's first frame has been drawn. At a launch that brings a book
+/// back, that frame stays for as long as the reader takes to load. So the bar is hidden as soon as the tab enters
+/// the window; from then on `toolbarVisibility` alone decides.
+struct FirstFrameTabBarHider: UIViewRepresentable {
+    let hides: Bool
+
+    final class Marker: UIView {
+        var hides = false
+        private var isDone = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil, !isDone else { return }
+            isDone = true
+            var responder: UIResponder? = self
+            while let next = responder, !(next is UIViewController) { responder = next.next }
+            guard hides, let tabs = (responder as? UIViewController)?.tabBarController else { return }
+            tabs.setTabBarHidden(true, animated: false)
+            DispatchQueue.main.async { [weak self, weak tabs] in
+                // No book came back after all. SwiftUI may never have seen the bar hidden, and would leave it so.
+                if let self, !self.hides { tabs?.setTabBarHidden(false, animated: false) }
+            }
+        }
+    }
+
+    func makeUIView(context: Context) -> Marker {
+        let marker = Marker()
+        marker.hides = hides
+        return marker
+    }
+
+    func updateUIView(_ marker: Marker, context: Context) { marker.hides = hides }
 }
 
 // MARK: - Shared Home Toolbar Items

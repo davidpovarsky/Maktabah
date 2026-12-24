@@ -295,6 +295,23 @@ class BookTOCViewModel {
         onStructureChanged?(items)
     }
 
+    /// The whole place of an item, such as "פרק י״ב, סעיף ט׳". Its own title counts inside its chapter only, so the
+    /// slider's ends read "חלק א׳" and "חלק ג׳", of two different chapters.
+    func placeTitle(for item: LibraryNavigationItem) -> String {
+        func path(in nodes: [LibraryTOCNode]) -> [String]? {
+            for node in nodes {
+                if node.children.isEmpty {
+                    if node.locator == item.locator, node.title == item.title { return [node.title] }
+                } else if let rest = path(in: node.children) {
+                    return [node.title] + rest
+                }
+            }
+            return nil
+        }
+        guard let titles = navigationStructures.lazy.compactMap({ path(in: $0.nodes) }).first else { return item.title }
+        return titles.joined(separator: titles.allSatisfy { Int($0) != nil } ? ":" : ", ")
+    }
+
     func flatNavigationItems(for structureID: String) -> [LibraryNavigationItem] {
         guard let structure = navigationStructures.first(where: { $0.id == structureID }) else { return [] }
         var items: [LibraryNavigationItem] = []

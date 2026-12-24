@@ -65,7 +65,7 @@ struct iOSReaderNavigationPopoverView: View {
                     let safeIdx = min(max(0, Int(localNav)), viewModel.navigationItems.count - 1)
                     VStack(spacing: 8) {
                         if isSlidingNav {
-                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems[safeIdx].locator, fallback: viewModel.navigationItems[safeIdx].title)
+                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems[safeIdx].locator, fallback: viewModel.tocViewModel.placeTitle(for: viewModel.navigationItems[safeIdx]))
                                 .font(.headline)
                                 .foregroundColor(.accentColor)
                                 .lineLimit(1)
@@ -84,12 +84,12 @@ struct iOSReaderNavigationPopoverView: View {
                         }
 
                         HStack {
-                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.first?.locator, fallback: viewModel.navigationItems.first?.title ?? "", showsWorkTitle: false)
+                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.first?.locator, fallback: viewModel.navigationItems.first.map(viewModel.tocViewModel.placeTitle) ?? "", showsWorkTitle: false)
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                             Spacer()
-                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.last?.locator, fallback: viewModel.navigationItems.last?.title ?? "", showsWorkTitle: false)
+                            ReaderNavigationDisplayLabel(viewModel: viewModel, locator: viewModel.navigationItems.last?.locator, fallback: viewModel.navigationItems.last.map(viewModel.tocViewModel.placeTitle) ?? "", showsWorkTitle: false)
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
