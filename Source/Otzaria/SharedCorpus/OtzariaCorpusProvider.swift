@@ -13,7 +13,7 @@ public extension OtzariaCorpusReader {
                 id: OtzariaCorpusIdentity.providerID,
                 displayName: displayName,
                 connectivity: .local,
-                capabilities: [.text, .links, .commentaries],
+                capabilities: Self.libraryCapabilities.union([.text, .links, .commentaries]),
                 attribution: attribution,
                 corpusID: OtzariaCorpusIdentity.corpusID
             ),
@@ -24,7 +24,8 @@ public extension OtzariaCorpusReader {
             links: { [weak self] source in
                 guard let self else { throw TorahProviderError.unavailable(OtzariaCorpusIdentity.providerID) }
                 return try await self.providerLinks(source)
-            }
+            },
+            library: libraryAdapters
         )
     }
 

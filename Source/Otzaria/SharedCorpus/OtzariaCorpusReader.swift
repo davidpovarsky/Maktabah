@@ -204,6 +204,30 @@ public actor OtzariaCorpusReader {
         }
     }
 
+    /// The indexes that really exist: a book may skip numbers, and a range must
+    /// start and end on an actual line.
+    func lineIndexes(_ book: OtzariaCorpusBook) async throws -> [Int] {
+        try validateReader(book)
+        let id = readerID
+        return try await perform { snapshot in
+            try Self.validate(book, snapshot: snapshot, readerID: id)
+            let database = try Self.open(snapshot)
+            defer { database.close() }
+            return try await database.read { db in
+                let statement = try OtzariaSQLiteStatement(database: db, sql: """
+                    SELECT lineIndex FROM line WHERE bookId = ? AND lineIndex >= 0 ORDER BY lineIndex
+                """)
+                try statement.bind(book.id, at: 1)
+                var indexes: [Int] = []
+                while try statement.step() {
+                    let index = statement.columnInt(0)
+                    if indexes.last != index { indexes.append(index) }
+                }
+                return indexes
+            }
+        }
+    }
+
     public func links(_ book: OtzariaCorpusBook, lineIndex: Int) async throws -> OtzariaCorpusLinks {
         guard lineIndex >= 0 else { throw OtzariaCorpusReaderError.invalidRequest }
         try validateReader(book)

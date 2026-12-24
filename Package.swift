@@ -148,6 +148,8 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
 
     // Compile the original reader implementation in place. No SQL or decoder copy.
     let readerSources = [
+        // The library models name their icons since the icons have one catalogue.
+        "ChavrusaText/Naming/MaayanotIcon.swift",
         "Core/Database/ZstdShim.swift",
         "Otzaria/Core/OtzariaSQLiteConnection.swift",
         "Otzaria/Core/OtzariaSQLiteError.swift",
@@ -165,6 +167,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "Otzaria/Reading/OtzariaRelationshipClassifier.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+        "Otzaria/SharedCorpus/OtzariaCorpusLibrary.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
         "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]

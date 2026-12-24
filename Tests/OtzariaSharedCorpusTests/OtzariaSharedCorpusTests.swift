@@ -192,7 +192,7 @@ struct OtzariaSharedCorpusTests {
     }
 }
 
-private struct ReaderFixture: Sendable {
+struct ReaderFixture: Sendable {
     static let stableBook = "תּוֹרָה.txt"
     static let markup = "<b>בְּרֵאשִׁית</b> &amp; אמת"
     let root: URL
@@ -260,11 +260,11 @@ private struct ReaderFixture: Sendable {
             "artifactIdentity": "reader-fixture-index-1", "component": "zayitIndex",
             "requiredDatabase": ["releaseTag": "reader-fixture", "compressedAssetSHA256": compressedSHA,
                                  "canonicalSHA256": databaseSHA, "bytes": databaseBytes],
-            "engine": ["indexSchemaVersion": 2], "counts": ["documents": 3],
+            "engine": ["indexSchemaVersion": 3], "counts": ["documents": 3],
             "stableBookIdentity": ["field": "stable_book_key", "fallback": "book_id"],
             "sharedLexicalDatabase": ["sha256": lexicalSHA, "bytes": lexicalBytes]
         ], to: paths.zayitManifestURL)
-        try writeJSON(["schema_version": 2, "database_sha256": databaseSHA, "index_documents": 3],
+        try writeJSON(["schema_version": 3, "database_sha256": databaseSHA, "index_documents": 3],
                       to: paths.zayitMetadataURL)
         // Synthetic metadata only: this suite exercises the exported original
         // SQLite reader. It provides no evidence that a Zayit index was opened.
@@ -317,7 +317,7 @@ private struct ReaderFixture: Sendable {
     private enum FixtureError: Error { case sqlite, compression }
 }
 
-private final class ReaderLeaseRecorder: TorahCorpusLeaseProviding, @unchecked Sendable {
+final class ReaderLeaseRecorder: TorahCorpusLeaseProviding, @unchecked Sendable {
     private let mutex = NSLock()
     private var count = 0
     var active: Int { mutex.lock(); defer { mutex.unlock() }; return count }
@@ -334,7 +334,7 @@ private final class ReaderLeaseRecorder: TorahCorpusLeaseProviding, @unchecked S
     }
 }
 
-private actor ReaderValidatorGate {
+actor ReaderValidatorGate {
     private var entered = false
     private var waiters: [CheckedContinuation<Void, Never>] = []
 
