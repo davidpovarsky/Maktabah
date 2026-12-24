@@ -131,7 +131,7 @@ final class LoadingWaitsTests: XCTestCase {
 
     /// The library being left used to be loaded again before the switch.
     func testASourceSwitchDoesNotWaitForTheLibraryItLeaves() async throws {
-        let leaving = StandInSource(), next = StandInSource()
+        let leaving = StandInSource(), next = StandInSource(.sefariaEmbedded)
         try await standIn([.sefaria: leaving, .sefariaEmbedded: next]) { coordinator in
             try coordinator.commitChecked(.sefaria)
             let model = LibraryViewModel()
@@ -142,8 +142,15 @@ final class LoadingWaitsTests: XCTestCase {
             let manager = iOSNavigationManager()
             coordinator.addSwitchParticipant(manager)
             defer { coordinator.removeSwitchParticipant(manager) }
-            Task { try await coordinator.commitCheckedAsync(.sefariaEmbedded) }
-            await self.shown { coordinator.activeBackendID == .sefariaEmbedded }
+            let left = self.expectation(description: "the switch ended without the library it leaves")
+            var refusal: Error?
+            Task {
+                do { try await coordinator.commitCheckedAsync(.sefariaEmbedded) } catch { refusal = error }
+                left.fulfill()
+            }
+            await self.fulfillment(of: [left], timeout: 30)
+            XCTAssertNil(refusal)
+            XCTAssertEqual(coordinator.activeBackendID, .sefariaEmbedded)
             XCTAssertEqual(leaving.count(.catalog), asked)
             await self.shown { LibraryCatalogStore.shared.loadedBackendID == .sefariaEmbedded }
         }
@@ -338,6 +345,8 @@ final class LoadingWaitsTests: XCTestCase {
             var waiting: [(Part, CheckedContinuation<Void, Never>)] = []
         }
         private let state = OSAllocatedUnfairLock(uncheckedState: State())
+        private let id: BackendID
+        init(_ id: BackendID = .sefaria) { self.id = id }
         var removed: Set<String> { state.withLockUnchecked { $0.removed } }
         func count(_ part: Part) -> Int { state.withLockUnchecked { $0.counts[part] ?? 0 } }
         func hold(_ part: Part) { state.withLockUnchecked { _ = $0.held.insert(part) } }
@@ -364,9 +373,8 @@ final class LoadingWaitsTests: XCTestCase {
         }
 
         func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
-            let backend = await BackendCoordinator.shared.activeBackendID
             try await answer(.catalog)
-            let work = LibraryWork(locator: TextLocator(backend: backend, workKey: "Stand In Book", position: .canonicalRef("Stand In Book")),
+            let work = LibraryWork(locator: TextLocator(backend: id, workKey: "Stand In Book", position: .canonicalRef("Stand In Book")),
                                    title: "Stand In Book", heTitle: nil, categories: ["Shelf"], description: nil)
             return [LibraryCatalogNode(id: "shelf", kind: .category, title: "Shelf", heTitle: nil, work: nil, children: [
                 LibraryCatalogNode(id: "book", kind: .work, title: work.title, heTitle: nil, work: work, children: [])])]
