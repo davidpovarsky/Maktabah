@@ -9,6 +9,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     private let cache: SefariaDiskCache
     private var knownTitles: Set<String> = []
     private var catalogTask: Task<[SefariaTOCEntryDTO], Error>?
+    private var indexTasks: [String: Task<SefariaWorkContents, Error>] = [:]
+    private var contentsTasks: [String: Task<SefariaWorkContents, Error>] = [:]
+    private var contentsByWork: [String: SefariaWorkContents] = [:]
+    private var contentsRefreshes: Set<String> = []
     private var sectionRefByReference: [String: String] = [:]
     private var relatedRowsBySection: [String: SefariaRelatedResponseDTO] = [:]
     private var relatedTasksBySection: [String: Task<SefariaRelatedResponseDTO, Error>] = [:]
@@ -87,7 +91,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 throw error
             }
         }
-        try await cache.encode(dto, as: "catalog.json")
+        // The answer is here: a full disk must not turn it into a failure.
+        try? await cache.encode(dto, as: "catalog.json")
         rememberTitles(dto)
         return dto.map { Self.mapCatalog($0, parentPath: []) }
     }
@@ -108,8 +113,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         if redirectDepth == 0, LibraryReadingUnitPolicy.isWorkRoot(locator) {
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil,
                 categories: [], description: nil)
-            let items = try await navigationItems(for: work)
-            return try await section(at: LibraryReadingUnitPolicy.resolve(locator, navigationItems: items), redirectDepth: redirectDepth)
+            return try await section(at: firstReadingUnit(for: work), redirectDepth: redirectDepth)
         }
         // "b": saved with the source's bold; copies without it are fetched again.
         let cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
@@ -128,8 +132,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             // it marks the words a commentary opens with.
             URLQueryItem(name: "return_format", value: "strip_only_footnotes")
         ])
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url)
-        try await cache.encode(dto, as: cacheName)
+        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
+        try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
@@ -158,9 +162,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         if redirectDepth == 0, LibraryReadingUnitPolicy.isWorkRoot(locator) {
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil,
                 categories: [], description: nil)
-            let items = try await navigationItems(for: work)
-            return try await section(at: LibraryReadingUnitPolicy.resolve(locator, navigationItems: items),
-                version: version, redirectDepth: redirectDepth)
+            return try await section(at: firstReadingUnit(for: work), version: version, redirectDepth: redirectDepth)
         }
         let cacheName = try SefariaSelectedVersionRequest.cacheName(ref: ref, version: version)
         if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
@@ -183,7 +185,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         // A missing edition can be a successful HTTP response containing a warning.
         // Validate the response before caching or displaying a body under its title.
         try SefariaSelectedVersionRequest.validate(dto, locator: locator, version: version)
-        try await cache.encode(dto, as: cacheName)
+        try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
@@ -195,8 +197,14 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     func normalizedLocator(for input: String) async throws -> TextLocator {
         let normalized = SefariaRef.canonicalInput(input)
         let url = try configuration.apiURL(pathPrefix: "/api/name/", pathComponent: normalized)
-        let response = try await client.get(SefariaNameDTO.self, url: url)
+        // Someone is waiting on a typed place; a downloaded book can still answer it.
+        let response = try await client.get(SefariaNameDTO.self, url: url, timeoutInterval: 8, maxAttempts: 2)
         guard response.isRef == true, let ref = response.ref else { throw LibraryBackendError.invalidLocator }
+        // The answer names its book. Only without that is the whole catalogue
+        // (4 MB) worth waiting for.
+        if let book = response.index, ref == book || ref.hasPrefix(book + " ") || ref.hasPrefix(book + ", ") {
+            return TextLocator(backend: .sefaria, workKey: book, position: .canonicalRef(ref))
+        }
         if knownTitles.isEmpty { _ = try? await catalog(forceRefresh: false) }
         guard let work = SefariaRef.workKey(from: ref, knownTitles: Array(knownTitles)) else {
             throw LibraryBackendError.invalidLocator
@@ -212,24 +220,98 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure] {
-        let indexURL = try configuration.apiURL(
-            pathPrefix: "/api/v2/raw/index/",
-            pathComponent: work.locator.workKey
-        )
-        let shapeURL = try configuration.apiURL(
-            pathPrefix: "/api/shape/",
-            pathComponent: work.locator.workKey
-        )
-        async let indexRequest = client.get(SefariaIndexDTO.self, url: indexURL)
-        async let shapeRequest = client.get([SefariaShapeDTO].self, url: shapeURL)
-        let index = try await indexRequest
-        let shapes = try? await shapeRequest
+        let contents = try await workContents(for: work.locator.workKey)
         return SefariaNavigationParser.structures(
-            shapes: shapes,
-            schema: index.schema,
-            alternateStructures: index.alternateStructures,
-            indexTitle: index.title
+            shapes: contents.shapes,
+            schema: contents.schema,
+            alternateStructures: contents.alternateStructures,
+            indexTitle: contents.title
         )
+    }
+
+    /// The first section of a book from its short index record alone. The full
+    /// contents also need /api/shape, which took up to 13 seconds while the
+    /// text itself took 0.3; opening a book must not wait for it.
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
+        guard LibraryReadingUnitPolicy.isWorkRoot(work.locator) else { return work.locator }
+        let workKey = work.locator.workKey
+        let index: SefariaWorkContents
+        if let kept = await keptContents(for: workKey) { index = kept }
+        else { index = try await workIndex(for: workKey) }
+        if let ref = SefariaNavigationParser.firstSectionReference(schema: index.schema, indexTitle: index.title) {
+            let unit = TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(ref))
+            // Some books begin later than their schema does, so the section is
+            // read here; the reader then finds it in the cache.
+            do {
+                if try await section(at: unit).hasReadableText { return unit }
+            } catch is CancellationError { throw CancellationError() }
+            catch LibraryBackendError.unavailableOffline { throw LibraryBackendError.unavailableOffline }
+            catch { try Task.checkCancellation() }
+        }
+        return try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: await navigationItems(for: work))
+    }
+
+    /// The kept contents are shown at once and renewed behind them, as the
+    /// catalogue is.
+    private func workContents(for workKey: String) async throws -> SefariaWorkContents {
+        guard let kept = await keptContents(for: workKey) else { return try await fetchContents(for: workKey) }
+        if contentsRefreshes.insert(workKey).inserted {
+            Task { _ = try? await self.fetchContents(for: workKey) }
+        }
+        return kept
+    }
+
+    private func keptContents(for workKey: String) async -> SefariaWorkContents? {
+        #if DEBUG && (targetEnvironment(simulator) || SEFARIA_TOC_TRANSPORT_ACCEPTANCE_TESTS)
+        // That check needs its request to reach the network.
+        if SefariaTOCTransportAcceptance.context != nil { return nil }
+        #endif
+        if let known = contentsByWork[workKey] { return known }
+        let kept: SefariaWorkContents? = await cache.decode(Self.contentsCacheName(workKey))
+        if let kept, contentsByWork[workKey] == nil { contentsByWork[workKey] = kept }
+        return contentsByWork[workKey]
+    }
+
+    /// The contents list and the bottom bar ask for the same book together.
+    private func fetchContents(for workKey: String) async throws -> SefariaWorkContents {
+        if let task = contentsTasks[workKey] { return try await task.value }
+        let task = Task { try await self.loadContents(for: workKey) }
+        contentsTasks[workKey] = task
+        defer { contentsTasks[workKey] = nil }
+        return try await task.value
+    }
+
+    private func loadContents(for workKey: String) async throws -> SefariaWorkContents {
+        let shapeURL = try configuration.apiURL(pathPrefix: "/api/shape/", pathComponent: workKey)
+        // It only completes the chapter list, so it gets one bounded attempt.
+        async let shapeRequest = client.get([SefariaShapeDTO].self, url: shapeURL, timeoutInterval: 20, maxAttempts: 1)
+        var contents = try await workIndex(for: workKey)
+        contents.shapes = try? await shapeRequest
+        try Task.checkCancellation()
+        // Without the shape the list may be partial: shown now, not kept.
+        guard contents.shapes != nil else { return contents }
+        contentsRefreshes.insert(workKey)
+        contentsByWork[workKey] = contents
+        try? await cache.encode(contents, as: Self.contentsCacheName(workKey))
+        return contents
+    }
+
+    /// The reader and the contents list ask for the same record together.
+    private func workIndex(for workKey: String) async throws -> SefariaWorkContents {
+        if let task = indexTasks[workKey] { return try await task.value }
+        let url = try configuration.apiURL(pathPrefix: "/api/v2/raw/index/", pathComponent: workKey)
+        let task = Task { [client] in
+            let index = try await client.get(SefariaIndexDTO.self, url: url)
+            return SefariaWorkContents(title: index.title, schema: index.schema,
+                alternateStructures: index.alternateStructures, shapes: nil)
+        }
+        indexTasks[workKey] = task
+        defer { indexTasks[workKey] = nil }
+        return try await task.value
+    }
+
+    private static func contentsCacheName(_ workKey: String) -> String {
+        "contents-\(Data(workKey.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
     }
 
     func tableOfContents(for work: LibraryWork) async throws -> [LibraryTOCNode] {
@@ -466,6 +548,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         }
     }
 
+    /// A page that is not full yet is shown after this time with what was found;
+    /// the next page goes on from there.
+    private static let longestWaitForMore: Duration = .seconds(6)
+
     private func searchOr(terms: [String], request: LibrarySearchRequest) async throws -> LibrarySearchPage {
         hydrateCatalogInBackgroundIfNeeded()
         try Task.checkCancellation()
@@ -486,6 +572,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
         typealias BatchResult = (termIndex: Int, rawHits: [SefariaSearchResponseDTO.Hit], total: Int)
         var iterations = 0
+        let started = ContinuousClock.now
 
         while session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
@@ -494,7 +581,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
             iterations += 1
 
-            let batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
+            let batchResults: [BatchResult]
+            do { batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
                 for idx in activeIndices {
                     let term = session.streams[idx].term
                     let start = session.streams[idx].nextRemoteStart
@@ -514,7 +602,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                                 size: batchSize,
                                 filters: filters,
                                 options: termOptions
-                            )
+                            ),
+                            maxAttempts: 2
                         )
                         return (termIndex: idx, rawHits: response.hits.hits, total: response.hits.total.value)
                     }
@@ -524,6 +613,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                     results.append(item)
                 }
                 return results
+            } } catch {
+                try Task.checkCancellation()
+                // A later part that fails does not take away what was found.
+                guard session.uniqueHitsMap.count > request.offset else { throw error }
+                break
             }
 
             for result in batchResults {
@@ -560,7 +654,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             if allStreamsExhausted || hasReachedTarget {
                 break
             }
-            if iterations >= maxBatchesPerCall && hasAtLeastOneForOffset {
+            if hasAtLeastOneForOffset,
+               iterations >= maxBatchesPerCall || ContinuousClock.now - started > Self.longestWaitForMore {
                 break
             }
         }
@@ -608,6 +703,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         typealias BatchResult = (termIndex: Int, rawHits: [SefariaSearchResponseDTO.Hit], total: Int)
         var candidateKeys: [String] = []
         var iterations = 0
+        let started = ContinuousClock.now
 
         while session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
@@ -616,7 +712,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
             iterations += 1
 
-            let batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
+            let batchResults: [BatchResult]
+            do { batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
                 for idx in activeIndices {
                     let term = session.streams[idx].term
                     let start = session.streams[idx].nextRemoteStart
@@ -636,7 +733,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                                 size: batchSize,
                                 filters: filters,
                                 options: termOptions
-                            )
+                            ),
+                            maxAttempts: 2
                         )
                         return (termIndex: idx, rawHits: response.hits.hits, total: response.hits.total.value)
                     }
@@ -646,6 +744,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                     results.append(item)
                 }
                 return results
+            } } catch {
+                try Task.checkCancellation()
+                // A later part that fails does not take away what was found.
+                guard candidateKeys.count > request.offset else { throw error }
+                break
             }
 
             for result in batchResults {
@@ -680,7 +783,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             if allStreamsExhausted || hasReachedTarget {
                 break
             }
-            if iterations >= maxBatchesPerCall && hasAtLeastOneForOffset {
+            if hasAtLeastOneForOffset,
+               iterations >= maxBatchesPerCall || ContinuousClock.now - started > Self.longestWaitForMore {
                 break
             }
         }
@@ -838,6 +942,12 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         relatedTasksBySection.removeAll()
         catalogTask?.cancel()
         catalogTask = nil
+        indexTasks.values.forEach { $0.cancel() }
+        indexTasks.removeAll()
+        contentsTasks.values.forEach { $0.cancel() }
+        contentsTasks.removeAll()
+        contentsByWork.removeAll()
+        contentsRefreshes.removeAll()
         invalidateSearchSession()
     }
 
@@ -1401,5 +1511,15 @@ enum SefariaSnippetMarks {
 
     private static func withoutPoints(_ word: String) -> String {
         String(String.UnicodeScalarView(word.unicodeScalars.filter { !(0x0591...0x05C7).contains(Int($0.value)) }))
+    }
+}
+
+private extension LibraryTextSection {
+    var hasReadableText: Bool {
+        segments.contains { segment in
+            [segment.primaryText, segment.translation ?? ""].contains {
+                !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            }
+        }
     }
 }

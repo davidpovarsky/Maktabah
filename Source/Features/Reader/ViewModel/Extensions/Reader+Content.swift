@@ -176,15 +176,10 @@ extension ReaderViewModel {
                     description: nil
                 )
                 do {
-                    let navGen = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
-                    let items = try await BackendCoordinator.shared.navigationItems(for: work)
+                    // Only where the book begins. Its complete contents load on
+                    // their own and must not hold the text back.
+                    target = try await BackendCoordinator.shared.firstReadingUnit(for: work)
                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
-                    if self.contentLoadCoordinator.isNavigationItemsRequestActive(generation: navGen, workKey: locator.workKey),
-                       !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
-                        self.navigationItems = items
-                        guard self.contentRequestIsCurrent(request, book: book) else { return }
-                    }
-                    target = try LibraryReadingUnitPolicy.resolve(target, navigationItems: items)
                 } catch is CancellationError {
                     request.invalidate()
                     return

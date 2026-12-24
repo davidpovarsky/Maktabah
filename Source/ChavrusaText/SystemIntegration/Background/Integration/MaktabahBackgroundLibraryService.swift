@@ -413,9 +413,7 @@ enum MaktabahOriginalReadingUnit {
             resolved = try await otzariaSection(at: work.locator, coordinator: coordinator,
                 invocation: invocation, validateSource: validateSource).locator
         } else {
-            let items = try await coordinator.navigationItems(for: work)
-            try await validateSource()
-            resolved = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: items)
+            resolved = try await coordinator.firstReadingUnit(for: work)
         }
         try await validateSource()
         guard resolved.backend == work.locator.backend,

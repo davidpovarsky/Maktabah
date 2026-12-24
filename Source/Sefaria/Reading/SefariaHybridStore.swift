@@ -24,8 +24,7 @@ actor SefariaHybridStore: LibraryVersionedTextProviding {
         if LibraryReadingUnitPolicy.isWorkRoot(locator) {
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil,
                 categories: [], description: nil)
-            let items = try await navigation.navigationItems(for: work)
-            return try await section(at: LibraryReadingUnitPolicy.resolve(locator, navigationItems: items))
+            return try await section(at: navigation.firstReadingUnit(for: work))
         }
         if let cached = memoryCache[locator.persistenceKey] { return cached }
         do {

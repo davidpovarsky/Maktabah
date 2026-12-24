@@ -18,8 +18,13 @@ actor SefariaBundleDownloadService {
     private let configuration: SefariaNetworkConfiguration
     private let client: SefariaHTTPClient
     private let paths: SefariaOfflinePaths
+    private let pollInterval: Duration
+    private let longestPreparation: Duration
 
-    init(configuration: SefariaNetworkConfiguration, client: SefariaHTTPClient, paths: SefariaOfflinePaths) {
+    init(configuration: SefariaNetworkConfiguration, client: SefariaHTTPClient, paths: SefariaOfflinePaths,
+         pollInterval: Duration = .seconds(3), longestPreparation: Duration = .seconds(600)) {
+        self.pollInterval = pollInterval
+        self.longestPreparation = longestPreparation
         self.configuration = configuration
         self.client = client
         self.paths = paths
@@ -70,11 +75,15 @@ actor SefariaBundleDownloadService {
     }
 
     private func requestBundle(url: URL, books: [String]) async throws -> BundleResponse {
+        let deadline = ContinuousClock.now + longestPreparation
         while true {
             try Task.checkCancellation()
             let (data, response) = try await client.postData(url: url, body: BundleRequest(books: books))
             if response.statusCode == 202 {
-                try await Task.sleep(for: .seconds(3))
+                // "Still preparing" without end would leave the download
+                // turning forever and refuse every other one.
+                guard ContinuousClock.now < deadline else { throw LibraryBackendError.httpStatus(503) }
+                try await Task.sleep(for: pollInterval)
                 continue
             }
             do { return try JSONDecoder().decode(BundleResponse.self, from: data) }

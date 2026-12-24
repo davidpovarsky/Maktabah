@@ -225,9 +225,8 @@ enum MaktabahSystemMenuActions {
         let coordinator = BackendCoordinator.shared
         guard work.locator.backend == request.source.backend else { throw ActionPortError.staleState }
         if work.locator.backend != .otzaria {
-            let items = try await coordinator.navigationItems(for: work)
+            let locator = try await coordinator.firstReadingUnit(for: work)
             try request.validate()
-            let locator = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: items)
             guard locator.backend == work.locator.backend,
                   locator.workKey.utf8.elementsEqual(work.locator.workKey.utf8) else { throw ActionPortError.staleState }
             return locator
