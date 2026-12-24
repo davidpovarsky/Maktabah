@@ -548,6 +548,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         }
     }
 
+    /// A page that is not full yet is shown after this time with what was found;
+    /// the next page goes on from there.
+    private static let longestWaitForMore: Duration = .seconds(6)
+
     private func searchOr(terms: [String], request: LibrarySearchRequest) async throws -> LibrarySearchPage {
         hydrateCatalogInBackgroundIfNeeded()
         try Task.checkCancellation()
@@ -568,6 +572,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
         typealias BatchResult = (termIndex: Int, rawHits: [SefariaSearchResponseDTO.Hit], total: Int)
         var iterations = 0
+        let started = ContinuousClock.now
 
         while session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
@@ -576,7 +581,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
             iterations += 1
 
-            let batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
+            let batchResults: [BatchResult]
+            do { batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
                 for idx in activeIndices {
                     let term = session.streams[idx].term
                     let start = session.streams[idx].nextRemoteStart
@@ -596,7 +602,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                                 size: batchSize,
                                 filters: filters,
                                 options: termOptions
-                            )
+                            ),
+                            maxAttempts: 2
                         )
                         return (termIndex: idx, rawHits: response.hits.hits, total: response.hits.total.value)
                     }
@@ -606,6 +613,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                     results.append(item)
                 }
                 return results
+            } } catch {
+                try Task.checkCancellation()
+                // A later part that fails does not take away what was found.
+                guard session.uniqueHitsMap.count > request.offset else { throw error }
+                break
             }
 
             for result in batchResults {
@@ -642,7 +654,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             if allStreamsExhausted || hasReachedTarget {
                 break
             }
-            if iterations >= maxBatchesPerCall && hasAtLeastOneForOffset {
+            if hasAtLeastOneForOffset,
+               iterations >= maxBatchesPerCall || ContinuousClock.now - started > Self.longestWaitForMore {
                 break
             }
         }
@@ -690,6 +703,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         typealias BatchResult = (termIndex: Int, rawHits: [SefariaSearchResponseDTO.Hit], total: Int)
         var candidateKeys: [String] = []
         var iterations = 0
+        let started = ContinuousClock.now
 
         while session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
@@ -698,7 +712,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
             iterations += 1
 
-            let batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
+            let batchResults: [BatchResult]
+            do { batchResults = try await withThrowingTaskGroup(of: BatchResult.self) { group in
                 for idx in activeIndices {
                     let term = session.streams[idx].term
                     let start = session.streams[idx].nextRemoteStart
@@ -718,7 +733,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                                 size: batchSize,
                                 filters: filters,
                                 options: termOptions
-                            )
+                            ),
+                            maxAttempts: 2
                         )
                         return (termIndex: idx, rawHits: response.hits.hits, total: response.hits.total.value)
                     }
@@ -728,6 +744,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                     results.append(item)
                 }
                 return results
+            } } catch {
+                try Task.checkCancellation()
+                // A later part that fails does not take away what was found.
+                guard candidateKeys.count > request.offset else { throw error }
+                break
             }
 
             for result in batchResults {
@@ -762,7 +783,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             if allStreamsExhausted || hasReachedTarget {
                 break
             }
-            if iterations >= maxBatchesPerCall && hasAtLeastOneForOffset {
+            if hasAtLeastOneForOffset,
+               iterations >= maxBatchesPerCall || ContinuousClock.now - started > Self.longestWaitForMore {
                 break
             }
         }

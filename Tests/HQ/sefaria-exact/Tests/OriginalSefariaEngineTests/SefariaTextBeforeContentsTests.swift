@@ -130,6 +130,18 @@ final class SefariaTextBeforeContentsTests: XCTestCase {
         let shown = try await store.section(at: work("Berakhot").locator)
         XCTAssertEqual(shown.segments, next.segments)
     }
+
+    /// "All the words" and "any word" ask for each word in parts. What the first
+    /// part found used to be thrown away when a later one failed.
+    func testFoundResultsStayWhenALaterPartFails() async throws {
+        for mode in [LibrarySearchMode.contains, .or] {
+            let store = service.makeStore()
+            let page = try await store.search(LibrarySearchRequest(query: "alpha beta", offset: 0, limit: 25,
+                filters: [], scopeWorkKeys: [], options: .init(searchMode: mode)))
+            XCTAssertEqual(page.hits.map(\.displayRef), ["Genesis 1:1"], "\(mode)")
+            XCTAssertEqual(page.nextOffset, 1, "the rest can still be asked for")
+        }
+    }
 }
 
 /// A Sefaria of a few books, each path of which can be held or made to fail.
@@ -188,6 +200,7 @@ private final class HeldSefaria: @unchecked Sendable {
             let (status, body) = lock.withLock { () -> (Int, Any) in
                 answered.append(path)
                 if let failure = failing.first(where: { path.hasPrefix($0.key) }) { return (failure.value, [:]) }
+                if path == "/api/search-wrapper" { return Self.searchAnswer(request.request) }
                 return Self.answer(path)
             }
             request.reply(status: status, body: body)
@@ -208,6 +221,20 @@ private final class HeldSefaria: @unchecked Sendable {
 
     private static func jagged(_ depth: Int, _ types: [String]) -> [String: Any] {
         ["nodeType": "JaggedArrayNode", "depth": depth, "addressTypes": types, "key": "x"]
+    }
+
+    /// One result in the first part of a hundred; every later part fails.
+    private static func searchAnswer(_ request: URLRequest) -> (Int, Any) {
+        var body = request.httpBody ?? Data()
+        if let stream = request.httpBodyStream {
+            stream.open(); defer { stream.close() }
+            var bytes = [UInt8](repeating: 0, count: 4096)
+            while case let read = stream.read(&bytes, maxLength: bytes.count), read > 0 { body.append(contentsOf: bytes[..<read]) }
+        }
+        let sent = try? JSONSerialization.jsonObject(with: body) as? [String: Any]
+        guard sent?["start"] as? Int == 0 else { return (503, [:]) }
+        return (200, ["hits": ["total": 100, "hits": [["_score": 1, "_source":
+            ["ref": "Genesis 1:1", "index_title": "Genesis", "content": "alpha beta"]]]]])
     }
 
     private static func answer(_ path: String) -> (Int, Any) {
