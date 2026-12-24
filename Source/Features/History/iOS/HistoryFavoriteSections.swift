@@ -35,13 +35,15 @@ struct FavoritesSection: View {
     let books: [BooksData]
     var viewModel: HistoryViewModel
     let onOpen: (BooksData) -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .headline) private var nameLine: CGFloat = 23
 
     var body: some View {
         Section(header: Text(.Library.favorites)) {
             ForEach(books, id: \.id) { book in
                 BookCard(
                     book: book,
-                    cardHeight: 50,
+                    cardHeight: HistoryBookCardSize.height(typeSize, line: nameLine),
                     isFavorite: viewModel.isFavorite(book),
                     viewModel: viewModel, historySection: false
                 ) {

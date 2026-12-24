@@ -5,7 +5,6 @@ struct GlobalSearchHeader: View {
     let motion: GlobalSearchMotion
     @Environment(\.globalSearchBookChooser) private var showBookSidebar
     let onSubmit: () -> Void
-    @Environment(\.dynamicTypeSize) private var typeSize
     private var text: StudyWorkspaceText { .appLanguage }
 
     var body: some View {
@@ -42,19 +41,31 @@ struct GlobalSearchHeader: View {
 
             // Single compact native control row below the search field:
             // Book filter, Sort menu, and Search Mode menu.
-            if typeSize.isAccessibilitySize {
-                // At accessibility sizes each control keeps its label on one
-                // line, and the row scrolls sideways instead of breaking them.
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) { controls(showsSpacer: false) }
-                        .lineLimit(1)
-                        .fixedSize()
+            // In large text a control that does not fit goes to the next line. In a row
+            // that scrolled sideways the search mode was cut off at the screen's edge.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    bookFilter
+                    sortMenu
+                    Spacer(minLength: 8)
+                    modeMenu
                 }
-                .foregroundStyle(.primary)
-            } else {
-                HStack(spacing: 10) { controls(showsSpacer: true) }
-                    .foregroundStyle(.primary)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        bookFilter
+                        sortMenu
+                    }
+                    modeMenu
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    bookFilter
+                    sortMenu
+                    modeMenu
+                }
             }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(.primary)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
@@ -64,8 +75,7 @@ struct GlobalSearchHeader: View {
         .accessibilityIdentifier("global-search-header")
     }
 
-    @ViewBuilder
-    private func controls(showsSpacer: Bool) -> some View {
+    private var bookFilter: some View {
         Button {
             if let showBookSidebar { showBookSidebar() }
             else { session.showsBookFilterSheet = true }
@@ -79,7 +89,10 @@ struct GlobalSearchHeader: View {
         .buttonStyle(.bordered)
         .controlSize(.small)
         .accessibilityIdentifier("global-search-books")
+    }
 
+    @ViewBuilder
+    private var sortMenu: some View {
         if session.supportsResultSorting {
             Menu {
                 if session.isSefaria {
@@ -105,9 +118,9 @@ struct GlobalSearchHeader: View {
             .accessibilityLabel(text("Sort results", "מיון תוצאות"))
             .accessibilityIdentifier("global-search-header-sort")
         }
+    }
 
-        if showsSpacer { Spacer(minLength: 8) }
-
+    private var modeMenu: some View {
         Menu {
             ForEach(session.availableScopes) { scope in
                 Button {
