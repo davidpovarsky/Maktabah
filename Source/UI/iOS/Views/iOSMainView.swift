@@ -285,21 +285,44 @@ struct iOSMainView: View {
 extension View {
     func adaptiveReaderPush(item: Binding<BooksData?>, manager: iOSNavigationManager) -> some View {
         navigationDestination(item: item) { book in
-            let tab = manager.openTabs.first(where: { $0.book.id == book.id && $0.id == manager.activeTabId })
-                ?? manager.openTabs.first(where: { $0.book.id == book.id })
-            iOSReaderWorkspaceView(
+            PushedReader(
                 book: book,
-                viewModel: tab?.viewModel ?? ReaderViewModel(book: book),
-                initialContentId: manager.selectedContentId
+                opened: manager.openTabs.first(where: { $0.book.id == book.id && $0.id == manager.activeTabId })
+                    ?? manager.openTabs.first(where: { $0.book.id == book.id }),
+                openedContentId: manager.selectedContentId,
+                manager: manager
             )
-            .id(tab?.id)
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
         }
     }
 
     /// `offersSettings` is false in a window that has no settings sheet.
     func toolbarGeneral(showSettings: Binding<Bool>, offersSettings: Bool = true) -> some View {
         modifier(GeneralToolbar(showSettings: showSettings, offersSettings: offersSettings))
+    }
+}
+
+/// The pushed book. A second tab of the same book is an equal navigation item,
+/// so nothing is pushed: this view follows the active tab itself.
+private struct PushedReader: View {
+    let book: BooksData
+    let opened: iOSNavigationManager.ReaderTab?
+    let openedContentId: Int?
+    let manager: iOSNavigationManager
+    /// Kept on the page while it leaves, once its tab is closed or another book is active.
+    @State private var shown: iOSNavigationManager.ReaderTab?
+
+    var body: some View {
+        let tab = manager.openTabs.first(where: { $0.book.id == book.id && $0.id == manager.activeTabId })
+            ?? shown ?? opened
+        iOSReaderWorkspaceView(
+            book: book,
+            viewModel: tab?.viewModel ?? ReaderViewModel(book: book),
+            // Not the manager's selection, which may already belong to another book.
+            initialContentId: tab?.id == opened?.id ? openedContentId : tab?.initialContentId
+        )
+        .id(tab?.id)
+        .modifier(MaktabahNativeRoutingSurface(kind: .reader))
+        .onChange(of: tab?.id, initial: true) { shown = tab }
     }
 }
 

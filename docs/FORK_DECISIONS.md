@@ -958,10 +958,9 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** both errors return.
 - **Test:** none yet; checked in the simulator.
 
-### A second tab of the open book is recognised when it appears (2026-12-25)
-- **What:** While a reader link waits to be seen, a witness whose state differs from the reader's is read again
-  (`MaktabahNativeSceneSession.renewReaderWitness`).
-- **Why:** The new tab showed the right verse, then "Unable to open link" appeared. Without a push the witness of
-  the first tab stays in place, and the ownership of a new tab is not observed, so its state could stay old.
-- **Kept:** every visibility proof and the deadline.
+### On the iPhone the page follows the active tab of the same book (2026-12-25)
+- **What:** The pushed reader is a view of its own (`PushedReader` in `iOSMainView.swift`) that reads the active tab.
+- **Why:** A link that opened a second tab of the book on screen left the first tab's page there, and "Unable to
+  open link" appeared. Books are equal by number, so nothing was pushed and the tab was not looked up again.
+- **Differs from the original:** upstream looks the tab up inside `navigationDestination(item:)`.
 - **Test:** none yet; to be checked in the simulator.
