@@ -6,17 +6,17 @@ extension AnnotationLocalEditorCloudClient {
     /// Annotation CKRecord mapping and the additive complete-envelope fields.
     /// It grants no Anytype Space, exchange target or substitute account.
     static func original() -> Self? {
-        guard AppConfig.useICloud else { return nil }
+        guard AppConfig.syncsNotesWithICloud else { return nil }
         let core = CloudKitCoreManager.shared
         guard core.isAvailable, let container = core.container, core.privateDatabase != nil else { return nil }
         let observation = AnnotationLocalEditorCloudAccountObservation(center: .default, changedNotification: .CKAccountChanged)
         let lifetime = observation.lifetime
-        return .init(account: observation, isPermitted: { AppConfig.useICloud }, resolveAccount: {
-            guard lifetime.isCurrent, AppConfig.useICloud else { return nil }
+        return .init(account: observation, isPermitted: { AppConfig.syncsNotesWithICloud }, resolveAccount: {
+            guard lifetime.isCurrent, AppConfig.syncsNotesWithICloud else { return nil }
             guard try await container.accountStatus() == .available,
-                  lifetime.isCurrent, AppConfig.useICloud else { return nil }
+                  lifetime.isCurrent, AppConfig.syncsNotesWithICloud else { return nil }
             let identity = try await container.userRecordID()
-            guard lifetime.isCurrent, AppConfig.useICloud else { return nil }
+            guard lifetime.isCurrent, AppConfig.syncsNotesWithICloud else { return nil }
             return try .init(recordName: identity.recordName, zoneName: identity.zoneID.zoneName,
                              ownerName: identity.zoneID.ownerName)
         }, debounce: { annotation in

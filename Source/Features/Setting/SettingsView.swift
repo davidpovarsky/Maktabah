@@ -485,6 +485,10 @@ extension SettingsView {
             .accessibilityIdentifier("settings-component-cloud")
             .maktabahSettingsComponent(.cloud)
 
+            #if os(iOS)
+            if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
+            #endif
+
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(.Setting.hideMissingBookAnnotations)

@@ -1,0 +1,110 @@
+@testable import Maktabah
+import XCTest
+
+/// The sync over the real table of the notes and its queue. The rules of the sync itself, without the app, are in
+/// Tests/HQ/notes-sync.
+final class NotesSyncStoreTests: XCTestCase {
+    private final class Server: NotesSyncServer, @unchecked Sendable {
+        var records: [NotesSyncRecord] = []
+
+        func changes(after cursor: String) async throws -> NotesSyncPage {
+            NotesSyncPage(records: Array(records.dropFirst(Int(cursor) ?? 0)), cursor: String(records.count), hasMore: false)
+        }
+
+        func push(_ group: [NotesSyncRecord]) async throws -> [NotesSyncRecord?] {
+            records += group
+            return group.map { _ in nil }
+        }
+    }
+
+    private final class Device {
+        // A folder of the test, so not under the guard of the folder of the learner.
+        let repository = AnnotationRepository(connectionLifetime: { _ in nil })
+        let store: AnnotationStore
+        var state = NotesSyncState()
+
+        init(_ folder: URL) throws {
+            store = AnnotationStore(repository: repository)
+            _ = try repository.setupAnnotationsDatabase(at: folder)
+        }
+
+        func sync(_ server: Server) async throws {
+            let library = AnnotationBookResolver.Library(title: { _ in nil }, books: { _ in [] }, line: { _, _ in nil }, lines: { _ in [] })
+            try await NotesSyncEngine(server: server, store: NotesSyncAppStore(store: store),
+                                      resolver: AnnotationBookResolver(library: library)) { self.state = $0 }.run(state, library: "one")
+        }
+    }
+
+    private var folders: [URL] = []
+    private var wasOn = false
+
+    override func setUp() {
+        // The changes of the test must not go to iCloud.
+        wasOn = AppConfig.syncsNotesWithITorah
+        AppConfig.syncsNotesWithITorah = true
+    }
+
+    override func tearDown() {
+        AppConfig.syncsNotesWithITorah = wasOn
+        folders.forEach { try? FileManager.default.removeItem(at: $0) }
+    }
+
+    private func makeDevice() throws -> Device {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        folders.append(folder)
+        return try Device(folder)
+    }
+
+    private func makeNote() -> Annotation {
+        Annotation(id: nil, bkId: 7, contentId: 3, range: NSRange(location: 1, length: 4), rangeDiacritics: NSRange(location: 1, length: 6),
+                   colorHex: "#FFFF00", type: .underline, note: "שאלה", createdAt: 100, context: "אמר רבא", page: 3, part: 1,
+                   tags: ["עיון"], ckRecordId: nil, lastModified: nil,
+                   backendLocator: TextLocator(backend: .otzaria, workKey: "book:7", position: .legacyLine(3)))
+    }
+
+    func testNotesAndDeletionsPassBetweenTwoDatabases() async throws {
+        let server = Server(), one = try makeDevice(), two = try makeDevice()
+        let id = try one.store.addAnnotation(makeNote())
+        try await one.sync(server)
+        XCTAssertTrue(one.repository.fetchPendingSync(operation: "upload").isEmpty)
+
+        try await two.sync(server)
+        let copy = try XCTUnwrap(two.repository.loadAllAnnotations().first)
+        XCTAssertEqual([copy.note, copy.context, copy.colorHex], ["שאלה", "אמר רבא", "#FFFF00"])
+        XCTAssertEqual(copy.tags, ["עיון"])
+        XCTAssertEqual(copy.type, .underline)
+        XCTAssertEqual(copy.rangeDiacritics, NSRange(location: 1, length: 6))
+        // What came isn't a change of this device.
+        XCTAssertTrue(two.repository.fetchPendingSync(operation: "upload").isEmpty)
+
+        try one.store.deleteAnnotation(id: id)
+        try await one.sync(server)
+        try await two.sync(server)
+        XCTAssertTrue(try two.repository.loadAllAnnotations().isEmpty)
+        XCTAssertEqual(two.state.deleted.count, 1)
+    }
+
+    /// Closed notes look empty, and that must not be taken for notes that are gone.
+    func testClosedNotesAreNotEmptyNotes() async throws {
+        let server = Server(), one = try makeDevice()
+        try one.store.addAnnotation(makeNote())
+        one.repository.disconnect()
+        do {
+            try await one.sync(server)
+            XCTFail("the notes are closed")
+        } catch { XCTAssertEqual(error as? NotesSyncError, .notesUnavailable) }
+        XCTAssertTrue(server.records.isEmpty)
+    }
+
+    func testOneChannelAtATime() {
+        XCTAssertFalse(AppConfig.syncsNotesWithICloud)
+        AppConfig.syncsNotesWithITorah = false
+        XCTAssertEqual(AppConfig.syncsNotesWithICloud, AppConfig.useICloud)
+    }
+
+    @MainActor func testNothingIsShownUntilThereIsAService() {
+        XCTAssertNil(NotesSync.serverURL)
+        XCTAssertFalse(NotesSync.shared.isAvailable)
+    }
+}
