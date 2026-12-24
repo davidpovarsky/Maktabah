@@ -14,6 +14,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
 
     // MARK: - A1, A2, A3: Search Highlight & Clear 'X' Button Lifecycle
 
+    @MainActor
     func testA1_A2_SearchResultHighlightAndClearButton() throws {
         // Launch into searchOpen scenario which opens the result in reader with search context
         launchWithScenario("searchOpen", backend: "sefaria")
@@ -79,6 +80,7 @@ final class Build8401SevenDefectsAcceptanceTests: MaktabahUITestBase {
         }
     }
 
+    @MainActor
     func testA1_RealSearchFlowHighlightAndClear() throws {
         // Launch search results list scenario
         launchWithScenario("searchResults", backend: "sefaria")
