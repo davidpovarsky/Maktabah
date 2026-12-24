@@ -1,5 +1,17 @@
 import XCTest
 
+extension XCUIApplication {
+    var chatWindow: XCUIElement { otherElements["hanlin-native-sheet"] }
+
+    /// The chat window has no close button; it closes the way a reader closes it.
+    @MainActor
+    func pullDownChatWindow() {
+        let top = chatWindow.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 8))
+        let bottom = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.99))
+        top.press(forDuration: 0.05, thenDragTo: bottom, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+}
+
 /// The original SwiftUI Form exposes both a labelled row and its native switch.
 /// Act on the single contained switch; the row's centre is a label hit target.
 @MainActor
@@ -63,15 +75,15 @@ final class HanlinConsumerAcceptanceTests: FaithfulReaderUIBase {
     private func openOriginalChat() {
         let launch = app.buttons["otzaria-hanlin-global-launch"]
         tapOwned(launch, timeout: 90)
-        XCTAssertTrue(app.buttons["hanlin-presentation-close"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.chatWindow.waitForExistence(timeout: 20))
     }
 
     @MainActor
     private func closeOriginalChat() {
-        tapOwned(app.buttons["hanlin-presentation-close"])
+        app.pullDownChatWindow()
         let dismissed = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"),
-            object: app.buttons["hanlin-presentation-close"])
+            object: app.chatWindow)
         XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 20), .completed)
         XCTAssertTrue(app.buttons["otzaria-hanlin-global-launch"].isHittable)
     }
@@ -207,9 +219,9 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         XCTAssertTrue(launch.waitForExistence(timeout: 20))
         XCTAssertTrue(launch.isHittable)
         launch.tap()
-        let close = app.buttons["hanlin-presentation-close"]
+        let close = app.chatWindow
         XCTAssertTrue(close.waitForExistence(timeout: 20))
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1,
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1,
                        "The native reader must present one original scene-owned chat")
         XCTAssertTrue(app.textFields["otzaria-hanlin-model"].waitForExistence(timeout: 20),
                       "The real reader entry must expose the explicit original model configuration")
@@ -279,8 +291,8 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         XCTAssertEqual(disabled, .completed, "A second actual tap must turn the offer OFF")
         XCTAssertFalse(app.buttons["otzaria-hanlin-end-book-access"].exists,
                        "An unconnected offer must not create a source access session")
-        let close = app.buttons["hanlin-presentation-close"]
-        tapNative(close)
+        let close = app.chatWindow
+        app.pullDownChatWindow()
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"), object: close
         )], timeout: 20), .completed)
@@ -375,15 +387,15 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         let accessAppeared = revoke.waitForExistence(timeout: 30)
         capture("hanlin-fresh-read-no-send-after-original-dismiss-reopen")
         XCTAssertTrue(accessAppeared, "The original native dismissal must issue the source-qualified read session")
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1)
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1)
         XCTAssertTrue(app.textViews["otzaria-hanlin-composer"].waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["otzaria-hanlin-send"].isEnabled,
                        "The untouched fresh conversation has no message to send")
         XCTAssertFalse(app.buttons["otzaria-hanlin-stop"].exists)
-        tapNative(app.buttons["hanlin-presentation-close"])
+        app.pullDownChatWindow()
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"),
-            object: app.buttons["hanlin-presentation-close"]
+            object: app.chatWindow
         )], timeout: 30), .completed)
         XCTAssertEqual(try assertTarget(backend: "otzaria"), originalLocator)
         XCTAssertTrue(try XCTUnwrap(app.textViews["reader-text"].value as? String).utf8.elementsEqual(originalText.utf8))
@@ -446,8 +458,8 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         }
 
         func closeChat() {
-            let close = app.buttons["hanlin-presentation-close"]
-            tap(close)
+            let close = app.chatWindow
+            app.pullDownChatWindow()
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "exists == false"), object: close)], timeout: 30), .completed)
         }
@@ -504,7 +516,7 @@ final class HanlinReaderConsumerAcceptanceTests: R27NativeUIBase {
         XCTAssertTrue(revoke.waitForExistence(timeout: 30),
                       "A grant must be issued only through the actual old sheet dismissal and new source-qualified session")
         requireDraft(editor, draft)
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1)
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1)
         let send = app.buttons["otzaria-hanlin-send"]
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "enabled == true"), object: send)], timeout: 30), .completed,
@@ -721,7 +733,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         press(connect)
         let revoke = app.buttons["otzaria-hanlin-end-book-access"]
         XCTAssertTrue(revoke.waitForExistence(timeout: 30), "The original native dismissal must issue the source-qualified read session")
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1)
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1)
 
         let work: [String: Any] = ["backend": "otzaria", "workKey": workKey]
         let searchArguments: [String: Any] = ["backend": "otzaria", "text": query,
@@ -840,7 +852,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
                        "The saved source must remain reachable after native consent revocation")
         press(openSource)
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"),
-            object: app.buttons["hanlin-presentation-close"])], timeout: 30), .completed)
+            object: app.chatWindow)], timeout: 30), .completed)
         let acknowledged = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let actual = try? Self.readerReceiptLines(readerLog) else { return false }
             return beforeNavigation.isSubset(of: actual) && actual.subtracting(beforeNavigation).count == 1
@@ -962,7 +974,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         XCTAssertTrue(editor.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["otzaria-hanlin-end-book-access"].exists,
             "This metadata-only conversation does not acquire current-book reading permission")
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1)
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1)
 
         let work: [String: Any] = ["backend": "otzaria", "workKey": workKey]
         let referenceArguments: [String: Any] = ["backend": "otzaria", "workRef": work, "section": section]
@@ -1150,7 +1162,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         XCTAssertTrue(removeChip.exists)
         XCTAssertEqual(app.buttons.matching(identifier: editChipIdentifier).count, 1)
         XCTAssertFalse(app.buttons["otzaria-hanlin-reconnect"].exists)
-        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-presentation-close").count, 1)
+        XCTAssertEqual(app.otherElements.matching(identifier: "hanlin-native-sheet").count, 1)
 
         let finalRecord = try savedConversation(prompt: submittedPrompt)
         XCTAssertEqual(finalRecord.url, originalRecord.url)

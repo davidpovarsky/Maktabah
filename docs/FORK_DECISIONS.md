@@ -862,13 +862,13 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotSidebarListFade` in `MaayanotSidebarAdaptableTabs.swift`.
 - **Test:** `LibraryListBarTests.testTheSidebarsListFadesOutAboveSettings`. Not yet seen on screen.
 
-### Navon's window has one close button, and closing it from inside works
-- **What:** In the SDK's window the chat has no "Close" of its own; the X in the window's header closes it. The chat
-  in the study panel keeps its button, because no header is above it there.
+### Navon's window has no close button, and closing it from inside works
+- **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
+  either: it closes by pulling it down. The chat in the study panel keeps its button, because it cannot be pulled.
 - **Why:** Owner request (2026-12-24): too many buttons. "Close" also did nothing: the window waited for the session
   to be released, and the session is released only once the window is gone. The same wait held every step that
   closes the chat first: another conversation, a source in the book, connecting with book access.
 - **Side:** The window opens on the side of its button. That is fixed in HanlinSDK (its own `FORK_DECISIONS.md`).
-- **If undone:** two close buttons, one of them dead, and those steps stay stuck on a chat that no longer works.
+- **If undone:** a dead close button, and those steps stay stuck on a chat that no longer works.
 - **Where:** `MaayanotHanlinPresentationOverlay`, `OtzariaHanlinChatView.showsClose`.
-- **Test:** `HanlinConsumerAcceptanceTests` closes and reopens through the X.
+- **Test:** `HanlinConsumerAcceptanceTests` closes by pulling the window down and reopens.
