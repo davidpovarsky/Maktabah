@@ -379,16 +379,9 @@ struct iPadLayout: View {
         }
         .onAppear {
             guard !libraryOnly else { return }
-            if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
-                selectedTab = .search
-                savedSelectedTab = .search
-            } else {
-                selectedTab = savedSelectedTab.canonical
-            }
-            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
-                selectedTab = .viewer
-                savedSelectedTab = .viewer
-            }
+            // iOSMainView has chosen the tab, with the restored book in mind. Choosing the last tab
+            // again here switched tabs in sight.
+            savedSelectedTab = selectedTab.canonical
             if bManager.unifiedSearchSession.selectedBookIds != bManager.searchViewModel.selectedBookIds {
                 bManager.unifiedSearchSession.selectedBookIds = bManager.searchViewModel.selectedBookIds
             }

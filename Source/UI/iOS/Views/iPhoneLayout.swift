@@ -42,8 +42,9 @@ struct iPhoneLayout: View {
 
     /// Asked by every tab: when the first book opens together with a change of tab, SwiftUI
     /// ignores the reader's own request and goes on showing the bar of the tab it leaves.
+    /// Also before the saved book is back, or the bar is drawn first and then leaves.
     private var tabBarUnderReader: Visibility {
-        readerTab != nil && readerTab == shownTab.wrappedValue ? .hidden : .automatic
+        bManager.isReaderRestorePending || readerTab != nil && readerTab == shownTab.wrappedValue ? .hidden : .automatic
     }
 
     var body: some View {
@@ -89,16 +90,9 @@ struct iPhoneLayout: View {
         }
         .onAppear {
             guard !libraryOnly else { return }
-            if savedSelectedTab == .textSearch || savedSelectedTab == .zayitSearch {
-                selectedTab = .search
-                savedSelectedTab = .search
-            } else {
-                selectedTab = savedSelectedTab.canonical
-            }
-            if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {
-                selectedTab = .viewer
-                savedSelectedTab = .viewer
-            }
+            // iOSMainView has chosen the tab, with the restored book in mind. Choosing the last tab
+            // again here switched tabs in sight.
+            savedSelectedTab = selectedTab.canonical
         }
         .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in
             if !selectedTab.isAvailable(for: backendCoordinator.activeCapabilities) {

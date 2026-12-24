@@ -62,6 +62,7 @@ final class ReaderStageTests: XCTestCase {
     private struct Phone: View {
         let manager: iOSNavigationManager
         let session: iOSReaderSession?
+        var restoresSavedSession = false
         @State var tab: iOSTab
         @State private var settings = false
         @State private var publications = MaktabahNativeRootPublicationSource()
@@ -71,7 +72,10 @@ final class ReaderStageTests: XCTestCase {
                          selectedTab: .init($tab, source: publications, recorded: \.recordsSelection),
                          showSettings: .init($settings, source: publications, recorded: \.recordsSettings))
                 .environment(manager)
-                .onAppear { if let session { manager.restoreSessionFromData(session) } }
+                .onAppear {
+                    if let session { manager.restoreSessionFromData(session) }
+                    if restoresSavedSession { manager.restoreSessionIfNeeded() }
+                }
         }
     }
 
@@ -103,6 +107,68 @@ final class ReaderStageTests: XCTestCase {
             manager.selectedBook = nil
             try await wait("the tab bar in the library after \(last)") { !tabs.isTabBarHidden }
         }
+    }
+
+    private func saveSession(on mode: AppMode) {
+        let id = UUID(), backend = BackendCoordinator.shared.activeBackendID
+        let place = TextLocator(backend: backend, workKey: "Exodus", position: .canonicalRef("Exodus 1"))
+        iOSReaderSessionManager.shared.saveSessionImmediately(iOSReaderSession(
+            activeTabId: id, selectedTabModeRaw: mode.rawValue,
+            tabs: [iOSReaderTabSession(id: id, bookId: -21, bookTitle: "Exodus", backendLocator: place, locator: place)],
+            backend: backend.rawValue))
+    }
+
+    /// A change of tab is saved at once as the last tab, and in the session only later. Launched on the
+    /// last tab, the app moved to the book's tab in sight.
+    func testTheLaunchKnowsTheRestoredScreenBeforeItIsDrawn() {
+        saveSession(on: .viewer)
+        let reader = makeManager()
+        XCTAssertEqual(reader.prepareReaderRestore(), .viewer)
+        XCTAssertTrue(reader.isReaderRestorePending)
+        XCTAssertTrue(reader.openTabs.isEmpty, "only looked up, not restored yet")
+        reader.restoreSessionIfNeeded()
+        XCTAssertEqual(reader.openTabs.count, 1)
+        XCTAssertFalse(reader.isReaderRestorePending)
+
+        saveSession(on: .annotations)
+        let notes = makeManager()
+        XCTAssertEqual(notes.prepareReaderRestore(), .annotations)
+        XCTAssertFalse(notes.isReaderRestorePending, "the notes keep their tab bar")
+
+        iOSReaderSessionManager.shared.clearSession()
+        let empty = makeManager()
+        XCTAssertNotEqual(empty.prepareReaderRestore(), .annotations)
+        empty.restoreSessionIfNeeded()
+        XCTAssertFalse(empty.isReaderRestorePending, "with no book the bar must come back")
+    }
+
+    /// The bar lay over the restored book for 0.23 s after the launch.
+    func testTheTabBarIsNeverSeenOverARestoredBook() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        UserDefaults.standard.set(iOSTab.search.rawValue, forKey: "lastSelectedTab")
+        saveSession(on: .viewer)
+        let manager = makeManager()
+        let mode = try XCTUnwrap(manager.prepareReaderRestore())
+        manager.switchToMode(mode)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Phone(
+            manager: manager, session: nil, restoresSavedSession: true, tab: iOSTab(appMode: mode)))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await wait("the tabs") { self.controllers(UITabBarController.self, in: window).count == 1 }
+        let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+        let first = tabs.selectedIndex
+        for _ in 0..<60 {
+            XCTAssertTrue(tabs.isTabBarHidden, "the tab bar lies over the restored book")
+            XCTAssertEqual(tabs.selectedIndex, first, "the tabs changed after the launch")
+            if !tabs.isTabBarHidden || tabs.selectedIndex != first { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertEqual(manager.openTabs.count, 1)
+        XCTAssertEqual(iOSTab(rawValue: UserDefaults.standard.integer(forKey: "lastSelectedTab")), .viewer)
     }
 
     func testTheFirstBookOpenedFromTheNotesTabHidesTheTabBar() async throws {

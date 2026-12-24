@@ -99,7 +99,10 @@ struct iOSMainView: View {
         let manager = iOSNavigationManager()
         manager.temporaryLibrarySession = libraryOnly
         let savedTab = iOSTab(rawValue: UserDefaults.standard.integer(forKey: "lastSelectedTab")) ?? .viewer
-        let canonicalTab: iOSTab = libraryOnly ? .viewer : savedTab.canonical
+        // An open book comes back with its own screen, which need not be the last tab: a change of tab is saved
+        // at once there, and in the session only with its next save.
+        let restoredTab = manager.prepareReaderRestore().map(iOSTab.init(appMode:))
+        let canonicalTab: iOSTab = libraryOnly ? .viewer : restoredTab ?? savedTab.canonical
         let initialTab = canonicalTab.isAvailable(for: BackendCoordinator.shared.activeCapabilities)
             ? canonicalTab : .viewer
         manager.switchToMode(initialTab.appMode)
