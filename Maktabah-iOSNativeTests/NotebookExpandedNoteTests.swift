@@ -114,6 +114,32 @@ final class NotebookExpandedNoteTests: XCTestCase {
         })
     }
 
+    /// The code tool is hidden in the note sheet's editor; notes that already have code are not touched by that.
+    func testANoteWithCodeOpensAndSavesUnchangedWithoutACodeTool() async throws {
+        let source = "לפני `קוד` אחרי\n\n```swift\nlet a = 1\n```\n\nסוף"
+        let fixture = try Fixture(note: "שלום")
+        try fixture.commit(source)
+        let model = try fixture.presentation { _ in }
+        await model.begin()
+        XCTAssertEqual(model.stage, .editing)
+        XCTAssertEqual(model.session.source, source)
+        XCTAssertFalse(model.session.hasUnsavedChanges)
+
+        let commands = model.session.configuration.supportedCommands
+        XCTAssertFalse(commands.contains(.code))
+        XCTAssertTrue(commands.isSuperset(of: [.title, .bold, .italic, .strikethrough, .highlight, .bulletedList, .table]))
+        try model.session.select(NSRange(location: 0, length: 4))
+        model.session.perform(.code)
+        XCTAssertEqual(model.session.source, source)
+
+        try model.type(source + " ועוד")
+        model.save()
+        await model.waitUntilFinished()
+        let reopened = try fixture.presentation { _ in }
+        await reopened.begin()
+        XCTAssertEqual(reopened.session.source, source + " ועוד")
+    }
+
     func testTextWithoutFormattingGoesBackToTheSheetAndNothingIsWritten() async throws {
         let fixture = try Fixture(note: "שלום")
         let before = try fixture.stored()

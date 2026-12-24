@@ -768,3 +768,9 @@ first compiled and run in the second integration build. Until then they are unpr
   accept only a literal.
 - **If undone:** symbols are again chosen screen by screen.
 - **Check:** `MaayanotIconTests` (every line is a real symbol) and `Scripts/check-icon-literals.py` (no new names).
+
+### The note sheet's editor has no code tool
+- **What:** `.code` is left out of the commands given to the Notebook editor when it belongs to the note sheet.
+- **Why:** The owner asked for as few technical things as possible in notes.
+- **Kept:** a note that already contains code opens, shows and saves unchanged.
+- **Test:** `NotebookExpandedNoteTests.testANoteWithCodeOpensAndSavesUnchangedWithoutACodeTool`.

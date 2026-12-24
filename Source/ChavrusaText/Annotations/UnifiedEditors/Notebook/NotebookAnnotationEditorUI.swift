@@ -313,11 +313,12 @@ final class NotebookAnnotationEditorPresentation {
         // This adapter does not grant asset-directory access. Formatting and
         // existing source markers remain original Notebook behavior.
         // The sheet's editor has the original bar above the keyboard, limited to
-        // editing. Links are left out: this host does not open them.
+        // editing. Links are left out: this host does not open them. Code is left
+        // out as too technical for study notes; existing code still shows and saves.
         if returnToNote != nil { Self.useThemeAccent() }
         session = NotebookEditorSession(storage: storage, configuration: returnToNote == nil
             ? .init(showsWritingBar: false)
-            : .init(supportedCommands: Set(FormatCommand.allCases).subtracting([.link]),
+            : .init(supportedCommands: Set(FormatCommand.allCases).subtracting([.link, .code]),
                     limitsWritingBarToEditing: true,
                     // The strip above already shows the place.
                     showsTitle: false))
@@ -541,7 +542,7 @@ struct NotebookAnnotationEditorView: View {
                             } else {
                                 Text("Notebook could not open this note.", tableName: "UnifiedAnnotationEditors")
                             }
-                        } icon: { Image(systemName: "exclamationmark.triangle") }
+                        } icon: { Image(icon: .warning) }
                     }
                 }
             }
@@ -563,7 +564,7 @@ struct NotebookAnnotationEditorView: View {
                                 .font(.callout).lineLimit(4).textSelection(.enabled)
                                 .accessibilityIdentifier("annotation-notebook-editor-source-context")
                         } label: {
-                            Label(model.annotation.resolvedBookTitle, systemImage: "book.closed")
+                            Label(model.annotation.resolvedBookTitle, icon: .book)
                                 .font(.subheadline)
                         }
                         .accessibilityIdentifier("annotation-notebook-editor-source")
