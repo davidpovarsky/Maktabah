@@ -995,7 +995,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     // MARK: - BackendSwitchParticipant (Two-Phase Fail-Closed Boundary)
 
     func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition? {
-        let resolver = DefaultTargetBackendBookResolver.shared
+        let resolver = ChavrusaTextTargetBackendBookResolver.shared
         var incomingSession: iOSReaderSession?
         let transition = try BackendNavigationAdapter.shared.prepareTransition(
             outgoingBackend: currentBackend,
@@ -1049,12 +1049,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         }
                     }
 
-                    let resolvedBook = try resolver.resolveBook(
-                        id: tabSession.bookId,
-                        backendLocator: tabSession.backendLocator?.workKey,
-                        title: tabSession.bookTitle,
-                        in: targetBackend
-                    )
+                    // One book that is not there takes its own tab only, never the whole switch.
+                    let resolved = try resolver.resolveSavedBook(
+                        tabSession, workKey: tabSession.backendLocator?.workKey, in: targetBackend)
 
                     staged.append(PreparedBackendTransition.StagedTabSession(
                         id: tabSession.id,
@@ -1077,7 +1074,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         studyLayout: tabSession.studyLayout,
                         selectedTextVersion: tabSession.selectedTextVersion,
                         selectedTOCStructure: tabSession.selectedTOCStructure,
-                        retainedBook: resolvedBook
+                        retainedBook: resolved.book,
+                        bookStanding: resolved.standing
                     ))
                 }
                 incomingSession = sanitized
@@ -1159,9 +1157,16 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 let savedBook = savedTabs.count == 1 ? savedTabs.first.map {
                     OtzariaReaderRestorationIdentity(bookID: $0.bookId, title: $0.bookTitle, backendLocator: $0.backendLocator)
                 } : nil
-                viewModel.restoreSavedContent(locator: staged.locator, initialContentId: staged.contentId,
-                    savedBook: savedBook ?? .init(bookID: staged.bookId, title: staged.bookTitle, backendLocator: book.backendLocator))
-                viewModel.loadTOC(book: book)
+                if staged.bookStanding == .missing, let saved = savedTabs.first {
+                    viewModel.showMissingSavedBook(saved)
+                } else {
+                    if staged.bookStanding == .unconfirmed {
+                        viewModel.unopenedTab = savedTabs.first.map { .init(session: $0, bookIsMissing: false) }
+                    }
+                    viewModel.restoreSavedContent(locator: staged.locator, initialContentId: staged.contentId,
+                        savedBook: savedBook ?? .init(bookID: staged.bookId, title: staged.bookTitle, backendLocator: book.backendLocator))
+                    viewModel.loadTOC(book: book)
+                }
 
                 restoredTabs.append(ReaderTab(
                     id: staged.id,
@@ -1251,6 +1256,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     private func createTabSessions(from tabs: [ReaderTab]) -> [iOSReaderTabSession] {
         tabs.map { tab in
             let vm = tab.viewModel
+            if let unopened = vm.unopenedTab { return unopened.session }
             let state = vm.readerState
             let pending = state.otzariaRestorationPosition
             return iOSReaderTabSession(
@@ -1340,6 +1346,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             viewModel.readerState.currentPage = tabSession.page
             viewModel.readerState.currentPart = tabSession.part
             viewModel.readerState.otzariaSourceAnchor = tabSession.otzariaSourceAnchor
+            if book == nil { viewModel.unopenedTab = .init(session: tabSession, bookIsMissing: false) }
             viewModel.restoreSavedContent(locator: tabSession.locator, initialContentId: tabSession.contentId,
                 savedBook: .init(bookID: tabSession.bookId, title: tabSession.bookTitle, backendLocator: tabSession.backendLocator))
             viewModel.loadTOC(book: validBook)
@@ -1395,36 +1402,5 @@ class iOSNavigationManager: BackendSwitchParticipant {
         } else {
             iOSReaderSessionManager.shared.scheduleSaveSession(session)
         }
-    }
-}
-
-// MARK: - Target Backend Book Resolution
-
-@MainActor
-protocol TargetBackendBookResolver: Sendable {
-    func resolveBook(
-        id: Int,
-        backendLocator: String?,
-        title: String?,
-        in backend: BackendID
-    ) throws -> BooksData
-}
-
-@MainActor
-final class DefaultTargetBackendBookResolver: TargetBackendBookResolver {
-    static let shared = DefaultTargetBackendBookResolver()
-
-    func resolveBook(
-        id: Int,
-        backendLocator: String?,
-        title: String?,
-        in backend: BackendID
-    ) throws -> BooksData {
-        try ChavrusaTextTargetBackendBookResolver.shared.resolveBook(
-            id: id,
-            backendLocator: backendLocator,
-            title: title,
-            in: backend
-        )
     }
 }

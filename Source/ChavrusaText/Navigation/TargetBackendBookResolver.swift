@@ -87,6 +87,13 @@ enum SefariaBookIdentityValidator: Sendable {
     }
 }
 
+/// A saved tab whose book did not open. It is saved again word for word until its text is on screen, so a
+/// failed load or an empty page never replaces the learner's place.
+struct UnopenedSavedTab: Equatable, Sendable {
+    let session: iOSReaderTabSession
+    var bookIsMissing: Bool
+}
+
 #if canImport(UIKit)
 @MainActor
 protocol TargetBackendBookResolverProtocol: Sendable {
@@ -102,6 +109,7 @@ protocol TargetBackendBookResolverProtocol: Sendable {
 final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProtocol {
     static let shared = ChavrusaTextTargetBackendBookResolver()
     private var preparedWorks: [BackendID: [LibraryWork]] = [:]
+    private var preparedIndexes: [BackendID: SavedBookStanding.Index] = [:]
     func hasPreparedCatalog(for backend: BackendID) -> Bool { preparedWorks[backend] != nil }
 
     /// Reads the target provider without publishing it as the active library.
@@ -109,19 +117,89 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
     func withTargetCatalog<T>(in backend: BackendID, operation: () async throws -> T) async throws -> T {
         guard preparedWorks[backend] == nil else { throw BackendTransitionError.transitionSuperseded }
         if backend == .otzaria { return try await operation() }
-        let nodes = try await BackendCoordinator.shared.catalog(for: backend)
-        func works(_ node: LibraryCatalogNode) -> [LibraryWork] {
-            (node.work.map { [$0] } ?? []) + node.children.flatMap(works)
-        }
-        let catalog = nodes.flatMap(works)
+        let snapshot = try await BackendCoordinator.shared.catalogSnapshot(for: backend)
+        return try await withPreparedCatalog(snapshot, in: backend, operation: operation)
+    }
+
+    func withPreparedCatalog<T>(_ snapshot: LibraryCatalogSnapshot, in backend: BackendID,
+                                operation: () async throws -> T) async throws -> T {
+        let catalog = Self.works(in: snapshot)
         guard catalog.allSatisfy({ $0.locator.backend == backend }) else {
             throw StudyWorkspaceError.backendMismatch
         }
         // Another window may have completed preflight during the await.
         guard preparedWorks[backend] == nil else { throw BackendTransitionError.transitionSuperseded }
         preparedWorks[backend] = catalog
-        defer { preparedWorks.removeValue(forKey: backend) }
+        preparedIndexes[backend] = Self.index(of: snapshot)
+        defer {
+            preparedWorks.removeValue(forKey: backend)
+            preparedIndexes.removeValue(forKey: backend)
+        }
         return try await operation()
+    }
+
+    private static func works(in snapshot: LibraryCatalogSnapshot) -> [LibraryWork] {
+        func works(_ node: LibraryCatalogNode) -> [LibraryWork] {
+            (node.work.map { [$0] } ?? []) + node.children.flatMap(works)
+        }
+        return snapshot.nodes.flatMap(works)
+    }
+
+    private static func index(of snapshot: LibraryCatalogSnapshot) -> SavedBookStanding.Index {
+        .init(workKeys: Set(works(in: snapshot).map(\.locator.workKey)), isComplete: snapshot.isComplete)
+    }
+
+    /// The book of a saved tab, or a stand-in made of the tab's own saved details. One book that is not there
+    /// used to refuse the whole library, at every try.
+    func resolveSavedBook(_ saved: iOSReaderTabSession, workKey: String?,
+                          in backend: BackendID) throws -> (book: BooksData, standing: SavedBookStanding) {
+        do {
+            return (try resolveBook(id: saved.bookId, backendLocator: workKey, title: saved.bookTitle, in: backend), .found)
+        } catch let error as BackendTransitionError {
+            guard case .unresolvableBook = error else { throw error }
+        } catch {
+            // The library's database did not answer, which says nothing about the book.
+        }
+        let locator = saved.backendLocator ?? saved.locator.map {
+            TextLocator(backend: $0.backend, workKey: $0.workKey,
+                        position: $0.backend == .otzaria ? .legacyLine(0) : .canonicalRef($0.workKey))
+        }
+        let standIn = BooksData(id: saved.bookId, title: saved.bookTitle ?? locator?.workKey ?? "", backendLocator: locator)
+        return (standIn, standing(of: saved, in: backend, index: preparedIndexes[backend]))
+    }
+
+    /// The same question after a saved tab failed to load, as at launch, when no catalogue was prepared.
+    func isMissing(_ saved: iOSReaderTabSession, in backend: BackendID) async -> Bool {
+        guard backend != .otzaria else { return standing(of: saved, in: backend, index: nil) == .missing }
+        guard let snapshot = try? await BackendCoordinator.shared.catalogSnapshot(for: backend) else { return false }
+        return standing(of: saved, in: backend, index: Self.index(of: snapshot)) == .missing
+    }
+
+    private func standing(of saved: iOSReaderTabSession, in backend: BackendID,
+                          index: SavedBookStanding.Index?) -> SavedBookStanding {
+        let workKey = saved.backendLocator?.workKey ?? saved.locator?.workKey
+        guard backend == .otzaria, index == nil else {
+            // A downloaded book can outlive its place in the online catalogue.
+            let isOnDevice = backend == .sefaria && workKey.map { key in
+                let paths = SefariaOfflinePaths()
+                return [paths.standaloneArchive(for: key),
+                        paths.expandedBooks.appendingPathComponent(SefariaOfflinePaths.safeComponent(key))]
+                    .contains { FileManager.default.fileExists(atPath: $0.path) }
+            } == true
+            return .ofUnresolved(workKey: workKey, index: index, isOnDevice: isOnDevice)
+        }
+        // Both reads throw when the database is closed or being replaced; `try?` alone would read as "no book".
+        do {
+            let sameNumber = try OtzariaMaktabahBridge.shared.fetchBook(byId: saved.bookId)
+            let books = try OtzariaMaktabahBridge.shared.fetchAllBooks()
+            func plain(_ key: String) -> String { key.hasPrefix("/") ? String(key.dropFirst()) : key }
+            let keys = Set(books.flatMap { ["book:\($0.id)", plain($0.backendLocator?.workKey ?? "")] })
+            return .ofUnresolved(workKey: plain(workKey ?? "book:\(saved.bookId)"),
+                                 index: .init(workKeys: keys, isComplete: true),
+                                 isOnDevice: sameNumber != nil && sameNumber?.title == saved.bookTitle)
+        } catch {
+            return .unconfirmed
+        }
     }
 
     func resolveBook(
@@ -300,5 +378,27 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
         return valid
     }
 
+}
+#endif
+
+#if os(iOS)
+extension ReaderViewModel {
+    var savedBookIsMissing: Bool { unopenedTab?.bookIsMissing == true }
+
+    /// The page of a book this library does not have. Nothing is loaded, so the saved place stays untouched.
+    func showMissingSavedBook(_ session: iOSReaderTabSession) {
+        unopenedTab = .init(session: session, bookIsMissing: true)
+        state = .error("")
+    }
+
+    /// A saved tab failed to load: is the network at fault, or is the book gone?
+    func checkWhetherSavedBookIsMissing() async {
+        guard let saved = unopenedTab, !saved.bookIsMissing else { return }
+        let backend = BackendCoordinator.shared.activeBackendID
+        guard await ChavrusaTextTargetBackendBookResolver.shared.isMissing(saved.session, in: backend),
+              BackendCoordinator.shared.activeBackendID == backend,
+              unopenedTab == saved, case .error = state else { return }
+        unopenedTab?.bookIsMissing = true
+    }
 }
 #endif
