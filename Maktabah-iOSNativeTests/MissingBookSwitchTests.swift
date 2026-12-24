@@ -106,41 +106,38 @@ final class MissingBookSwitchTests: XCTestCase {
     // MARK: A study group
 
     func testAStudyGroupOpensWithOneMissingBookAndKeepsIt() async throws {
-        let backend = BackendID.otzaria
-        try XCTSkipUnless(BackendCoordinator.shared.activeBackendID == backend, "A group follows the open library")
-        let saved = ["test/a.txt", "test/gone.txt", "test/c.txt"].enumerated().map { tab($1, number: $0 + 1, in: backend) }
-        let store = StudyWorkspaceStore(persistence: .init(url: folder.appendingPathComponent("workspace.json")),
-                                        canonicalSessionURL: folder.appendingPathComponent("session.json"))
-        try store.attach(scene: "test", legacyTabs: saved.map { .init(backend: backend, session: $0) }, activeID: saved[2].id)
-        let group = try XCTUnwrap(store.snapshot?.groups.first)
-        let other = try store.addGroup(profileID: group.profileID, name: "other")
-        let adapter = StudyWorkspaceNavigationAdapter(sceneID: "test", store: store)
+        let saved = ["Test Book A", "Test Book Gone", "Test Book C"].enumerated().map { tab($1, number: $0 + 1) }
+        try await withOpenLibrary(catalogue([saved[0], saved[2]], whole: true)) {
+            let store = StudyWorkspaceStore(persistence: .init(url: folder.appendingPathComponent("workspace.json")),
+                                            canonicalSessionURL: folder.appendingPathComponent("session.json"))
+            try store.attach(scene: "test", legacyTabs: saved.map { .init(backend: Self.target, session: $0) }, activeID: saved[2].id)
+            let group = try XCTUnwrap(store.snapshot?.groups.first)
+            let other = try store.addGroup(profileID: group.profileID, name: "other")
+            let adapter = StudyWorkspaceNavigationAdapter(sceneID: "test", store: store)
 
-        try await ChavrusaTextTargetBackendBookResolver.shared.withPreparedCatalog(
-            catalogue([saved[0], saved[2]], whole: true, in: backend), in: backend) {
             try await adapter.switchGroup(to: group.id, manager: manager)
             XCTAssertEqual(manager.openTabs.map(\.id), saved.map(\.id))
             XCTAssertEqual(manager.activeTabId, saved[2].id)
             XCTAssertEqual(manager.openTabs.map(\.viewModel.savedBookIsMissing), [false, true, false])
             try await adapter.switchGroup(to: other, manager: manager)
+
+            let kept = try XCTUnwrap(store.snapshot?.groups.first { $0.id == group.id })
+            XCTAssertEqual(kept.tabs.map(\.id), saved.map(\.id))
+            XCTAssertEqual(kept.tabs[1].session, saved[1])
+            XCTAssertEqual(kept.tabs.map(\.session.scrollPosition), saved.map(\.scrollPosition))
         }
-        let kept = try XCTUnwrap(store.snapshot?.groups.first { $0.id == group.id })
-        XCTAssertEqual(kept.tabs.map(\.id), saved.map(\.id))
-        XCTAssertEqual(kept.tabs[1].session, saved[1])
-        XCTAssertEqual(kept.tabs.map(\.session.scrollPosition), saved.map(\.scrollPosition))
     }
 
     // MARK: Helpers
 
-    private func tab(_ key: String, number: Int, in backend: BackendID = target) -> iOSReaderTabSession {
-        func place(_ value: String, _ line: Int) -> TextPosition { backend == .otzaria ? .legacyLine(line) : .canonicalRef(value) }
-        return .init(bookId: -9000 - number, bookTitle: key,
-                     backendLocator: .init(backend: backend, workKey: key, position: place(key, 0)),
-                     locator: .init(backend: backend, workKey: key, position: place("\(key) \(number)", number)),
-                     scrollPosition: CGPoint(x: 0, y: 100 * number))
+    private func tab(_ key: String, number: Int) -> iOSReaderTabSession {
+        .init(bookId: -9000 - number, bookTitle: key,
+              backendLocator: .init(backend: Self.target, workKey: key, position: .canonicalRef(key)),
+              locator: .init(backend: Self.target, workKey: key, position: .canonicalRef("\(key) \(number)")),
+              scrollPosition: CGPoint(x: 0, y: 100 * number))
     }
 
-    private func catalogue(_ tabs: [iOSReaderTabSession], whole: Bool, in backend: BackendID = target) -> LibraryCatalogSnapshot {
+    private func catalogue(_ tabs: [iOSReaderTabSession], whole: Bool) -> LibraryCatalogSnapshot {
         let nodes = tabs.compactMap { tab -> LibraryCatalogNode? in
             guard let locator = tab.backendLocator else { return nil }
             let work = LibraryWork(locator: locator, title: locator.workKey, heTitle: nil, categories: [], description: nil)
@@ -148,6 +145,28 @@ final class MissingBookSwitchTests: XCTestCase {
             return .init(id: locator.workKey, kind: .work, title: locator.workKey, heTitle: nil, work: work, children: [])
         }
         return .init(nodes: nodes, origin: whole ? .sourceCatalog : .installedSubset)
+    }
+
+    private struct InventedLibrary: LibraryCatalogSnapshotProviding {
+        let snapshot: LibraryCatalogSnapshot
+        func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] { snapshot.nodes }
+        func catalogSnapshot(forceRefresh: Bool) async throws -> LibraryCatalogSnapshot { snapshot }
+    }
+
+    /// A group follows the open library and reads its catalogue itself; one prepared around it is refused, as
+    /// another window's would be. So the invented library is the open one, and the app's own is put back.
+    private func withOpenLibrary(_ snapshot: LibraryCatalogSnapshot, _ body: () async throws -> Void) async throws {
+        let coordinator = BackendCoordinator.shared, before = coordinator.activeBackendID
+        coordinator.register(.init(id: Self.target, sourceDescription: "invented", capabilities: [.catalog],
+            catalog: InventedLibrary(snapshot: snapshot), usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+        var failure: Error?
+        do {
+            try coordinator.commitChecked(Self.target)
+            try await body()
+        } catch { failure = error }
+        BackendComposition.registerAll(with: coordinator)
+        coordinator.commit(before)
+        if let failure { throw failure }
     }
 
     /// The two steps of the real switch, without changing the test host's own library.
