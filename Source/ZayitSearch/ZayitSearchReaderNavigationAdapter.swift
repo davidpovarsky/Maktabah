@@ -6,6 +6,7 @@ enum ZayitSearchReaderNavigationAdapter {
     static func open(
         _ hit: ZayitSearchHit,
         query: String,
+        passage: String? = nil,
         using navigationManager: iOSNavigationManager,
         presentingMode: AppMode = .viewer
     ) -> Bool {
@@ -42,6 +43,7 @@ enum ZayitSearchReaderNavigationAdapter {
                 // shorter forms would be looked for inside every word.
                 searchText: query,
                 highlightTerms: hit.matchedTerms,
+                searchPassage: passage,
                 presentingMode: presentingMode
             )
         )

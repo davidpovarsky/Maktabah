@@ -696,8 +696,9 @@ struct SearchPreviewSegment: Identifiable {
     let isMatch: Bool
 
     /// The found line with two lines on each side. A page kept as one long
-    /// line is cut around the first marked word.
-    static func around(_ locator: TextLocator, in segments: [LibraryTextSegment], terms: [String]) -> [Self] {
+    /// line is cut around the place that the folded card shows (SearchFoundSpot).
+    static func around(_ locator: TextLocator, in segments: [LibraryTextSegment], terms: [String],
+                       passage: String? = nil, searched: [String] = []) -> [Self] {
         let lines = segments.map { segment in
             (id: segment.locator.persistenceKey, locator: segment.locator, primary: segment.primaryText.readerPlainText,
              translation: segment.translation?.readerPlainText ?? "")
@@ -710,7 +711,8 @@ struct SearchPreviewSegment: Identifiable {
             let isMatch = index == found
             @MainActor func line(_ text: String) -> Line? {
                 guard !text.isEmpty else { return nil }
-                return Line(text: excerpt(text, marking: isMatch ? terms : [], endsAtMatch: index < center),
+                return Line(text: excerpt(text, marking: isMatch ? terms : [], endsAtMatch: index < center,
+                                          passage: passage, searched: searched),
                             isRTL: text.isParagraphRTL, hasMarks: isMatch && !ranges(of: terms, in: text).isEmpty)
             }
             return Self(id: lines[index].id, primary: line(lines[index].primary),
@@ -730,15 +732,17 @@ struct SearchPreviewSegment: Identifiable {
             searchText: "", mode: nil, baseColor: .highlightText, highlightTerms: terms)
     }
 
-    private static func excerpt(_ text: String, marking terms: [String], endsAtMatch: Bool) -> AttributedString {
+    private static func excerpt(_ text: String, marking terms: [String], endsAtMatch: Bool,
+                                passage: String?, searched: [String]) -> AttributedString {
         let limit = terms.isEmpty ? 260 : 900
         let source = text as NSString
         var window = NSRange(location: 0, length: source.length)
         let marks = ranges(of: terms, in: text).sorted { $0.location < $1.location }
         if source.length > limit {
+            let found = terms.isEmpty ? nil : SearchFoundSpot.find(in: text, marks: marks, passage: passage, searched: searched)
             let start = terms.isEmpty
                 ? (endsAtMatch ? source.length - limit : 0)
-                : min(max(0, (marks.first?.location ?? 0) - limit / 3), source.length - limit)
+                : min(max(0, (found?.location ?? 0) - limit / 3), source.length - limit)
             window = source.rangeOfComposedCharacterSequences(for: NSRange(location: start, length: limit))
         }
         var result = AttributedString()

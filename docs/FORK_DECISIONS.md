@@ -858,3 +858,19 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** a book with one found place, and the last place of every other book, open only down to the found line.
 - **Where:** `placeRows` in `SearchResultsListView.swift`, `SearchCardGrowth.lastRowHeight`.
 - **Test:** `SearchCardGrowthTests.testTheLastPlaceOfACardOpensWholeWithoutAScroll`. Not yet seen on screen.
+
+### One choice of the found place for the folded card, the open card and the reader (2026-12-24)
+- **What:** `SearchFoundSpot` chooses the marks that hold the most of the searched words closest together. A result
+  carries the words around its find (`foundPassage`); the open card and the reader look for them in the book's text and,
+  when the wording differs, take the best find of the whole paragraph. The reader first lands on the paragraph as
+  before and, in the same pass, moves to the found words only when they are not in view.
+- **Why:** each of the three took the first mark of its own text. In a paragraph of many screens ("מצוות תפילין" in Or
+  Sameach, Talmud Torah 1:2) the open card showed a passage with one of the words, and the book opened with none in view.
+- **Rejected:** always starting the folded card at the best find: a short result would lose its first words although
+  all of it fits. It moves there only when the best find would not be shown.
+- **Not covered:** the study layouts scroll by whole verses (`LibraryStudySourcePane`) and still land on the paragraph's
+  start. A restored tab keeps its own scroll place.
+- **If undone:** the card and the book lead to different places in long paragraphs.
+- **Where:** `MaktabahSearchSnippetFormatter.swift`; `SearchPreviewSegment.around`; `iOSIbarotTextView.foundWords`.
+- **Test:** `SearchFoundLineSplitTests` (long paragraph, equal finds). The reader's scroll itself has no test and is
+  not yet seen on screen.

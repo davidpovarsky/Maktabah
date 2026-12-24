@@ -1336,7 +1336,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 guard !Task.isCancelled, isCurrentRender(), let coordinator,
                       coordinator.parent.viewModel.searchEvent?.id == event.id else { return }
                 coordinator.lastHandledSearchEventId = event.id
-                if let firstRange = searchRanges.first {
+                if let firstRange = textView.flatMap({ self.foundWords(in: $0, searchRanges: searchRanges) }) ?? searchRanges.first {
                     textView?.textLayoutManager?.ensureLayout(for: firstRange)
                     textView?.scrollReaderRangeToVisible(firstRange)
                     await textView?.popupText(for: searchRanges, validating: isCurrentRender)
@@ -1358,9 +1358,28 @@ struct iOSIbarotTextView: UIViewRepresentable {
                           coordinator.segmentFocusScroll.consume(ticket) else { return }
                     textView.textLayoutManager?.ensureLayout(for: displayedSelected)
                     textView.scrollReaderRangeToVisible(displayedSelected)
+                    // A long paragraph can hold the found words far below its start. In the same pass, so that its start is
+                    // not shown first; found words already in view move nothing.
+                    if let found = foundWords(in: textView, searchRanges: searchRanges, within: displayedSelected) {
+                        textView.scrollReaderRangeToVisible(found)
+                    }
                 }
             }
         }
+    }
+
+    /// The found words that the opened search card shows. Once for each opened result: later moves in the book, and a
+    /// restored one, keep their own place.
+    private func foundWords(in textView: iOSCustomIbarotTextView, searchRanges: [NSRange], within part: NSRange? = nil) -> NSRange? {
+        guard let passage = viewModel.searchPassage else { return nil }
+        viewModel.searchPassage = nil
+        let part = part ?? NSRange(location: 0, length: textView.textStorage.length)
+        let marks = searchRanges.filter { $0.location >= part.location && NSMaxRange($0) <= NSMaxRange(part) }
+            .map { NSRange(location: $0.location - part.location, length: $0.length) }
+        guard !marks.isEmpty else { return nil }
+        return SearchFoundSpot.find(in: (textView.textStorage.string as NSString).substring(with: part), marks: marks, passage: passage,
+                                    searched: FtsQueryParser.extractKeywords(query: viewModel.searchText, mode: .contains))
+            .map { NSRange(location: $0.location + part.location, length: $0.length) }
     }
 
     private func scrollTextViewToTop(_ textView: UITextView) {

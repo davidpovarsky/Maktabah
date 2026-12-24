@@ -17,6 +17,8 @@ struct OpenBookOptions {
     var nearDistance: Int = 10
     var targetAnnotation: Annotation?
     var highlightTerms: [String]?
+    /// The found words of a search result with those around them; the reader lands on them.
+    var searchPassage: String?
     var textVersionIntent: LibraryTextVersionIntent
     /// The tab whose navigation stack shows the book. A book opened from a
     /// search result opens over the results and returns to them.
@@ -32,6 +34,7 @@ struct OpenBookOptions {
         nearDistance: Int = 10,
         targetAnnotation: Annotation? = nil,
         highlightTerms: [String]? = nil,
+        searchPassage: String? = nil,
         textVersionIntent: LibraryTextVersionIntent = .preserve,
         presentingMode: AppMode = .viewer
     ) {
@@ -44,6 +47,7 @@ struct OpenBookOptions {
         self.nearDistance = nearDistance
         self.targetAnnotation = targetAnnotation
         self.highlightTerms = highlightTerms
+        self.searchPassage = searchPassage
         self.textVersionIntent = textVersionIntent
         self.presentingMode = presentingMode
     }

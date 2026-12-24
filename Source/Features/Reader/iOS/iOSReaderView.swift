@@ -407,6 +407,7 @@ struct iOSReaderView: View {
                 iOSBookSearchView(
                     book: book,
                     onSelect: { result, query in
+                        viewModel.searchPassage = result.foundPassage(query: query)
                         viewModel.didSelectSearch(result: result, query: query)
                         showingSearch = false
                     },

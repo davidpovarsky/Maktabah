@@ -748,7 +748,8 @@ final class UnifiedSearchSessionController {
                 errorMessage = "תוצאת \(MaayanotName.zayit.hebrew) אינה שייכת לחיפוש הנוכחי. יש לחפש שוב."
                 return
             }
-            ZayitSearchReaderNavigationAdapter.open(hit, query: query, using: manager, presentingMode: .search)
+            ZayitSearchReaderNavigationAdapter.open(hit, query: query, passage: item.foundPassage(query: query),
+                                                    using: manager, presentingMode: .search)
             return
         }
 
@@ -776,6 +777,7 @@ final class UnifiedSearchSessionController {
                 nearDistance: dist,
                 recordHistory: shouldRecord,
                 highlightTerms: item.highlightTerms,
+                searchPassage: item.foundPassage(query: query),
                 textVersionIntent: textVersionIntent,
                 presentingMode: .search
             )
@@ -822,6 +824,7 @@ final class UnifiedSearchSessionController {
                         nearDistance: selectedDistance,
                         recordHistory: shouldRecord,
                         highlightTerms: item.highlightTerms,
+                        searchPassage: item.foundPassage(query: selectedQuery),
                         textVersionIntent: textVersionIntent,
                         presentingMode: .search
                     )

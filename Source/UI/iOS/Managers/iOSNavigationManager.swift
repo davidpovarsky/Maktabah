@@ -337,6 +337,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
         targetAnnotation: Annotation? = nil,
         recordHistory: Bool = true,
         highlightTerms: [String]? = nil,
+        searchPassage: String? = nil,
         textVersionIntent: LibraryTextVersionIntent = .preserve,
         presentingMode: AppMode = .viewer
     ) {
@@ -357,6 +358,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             nearDistance: nearDistance,
             targetAnnotation: targetAnnotation,
             highlightTerms: highlightTerms,
+            searchPassage: searchPassage,
             textVersionIntent: textVersionIntent,
             presentingMode: presentingMode
         )
@@ -861,6 +863,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             let editionChanged = updatedTab.viewModel.applyTextVersion(options.textVersionIntent)
             updatedTab.viewModel.recordHistory = updatedTab.viewModel.recordHistory || options.recordHistory
             updatedTab.viewModel.needsScrollRestore = true
+            // Also when there is none: only a search result has a place of its own to land on.
+            updatedTab.viewModel.searchPassage = options.searchPassage
             if let terms = options.highlightTerms {
                 updatedTab.viewModel.highlightTerms = terms
             }
@@ -916,6 +920,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             viewModel.nearDistance = options.nearDistance
             viewModel.targetAnnotation = options.targetAnnotation
             viewModel.highlightTerms = options.highlightTerms
+            viewModel.searchPassage = options.searchPassage
             viewModel.loadInitialContent(initialContentId: options.contentId)
             let newTab = ReaderTab(id: UUID(), book: book, initialContentId: options.contentId, viewModel: viewModel)
             openTabs.append(newTab)

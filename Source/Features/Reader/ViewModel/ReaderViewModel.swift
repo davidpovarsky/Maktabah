@@ -226,6 +226,8 @@ class ReaderViewModel: ViewModelBase {
     }
 
     var highlightTerms: [String]? = nil
+    /// The words of the opened search result to land on, once (iOSIbarotTextView.foundWords).
+    @ObservationIgnored var searchPassage: String?
     var searchHighlightFocusLocator: TextLocator?
     var pendingReaderScrollTarget: PendingReaderScrollTarget?
     var pendingReaderScrollTargetLocator: TextLocator?

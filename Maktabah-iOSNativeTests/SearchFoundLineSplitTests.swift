@@ -106,6 +106,58 @@ final class SearchFoundLineSplitTests: XCTestCase {
         XCTAssertEqual(parts.map { String($0.shown.characters) }, "אָמַר: תּוֹרָה,")
     }
 
+    // Or Sameach on Talmud Torah 1:2 (seen in build 14): one very long paragraph. "מצוות" stands alone near its start,
+    // the two searched words stand together far below. The words between are made up.
+    private let longParagraph = String(repeating: "דבר השווה לכלל ישראל ", count: 30)
+        + "ונמצא מצוות תלמוד תורה אשר בוודאי " + String(repeating: "לפי ערכו ומהותו של אדם ", count: 120)
+        + "וזה פרט (מנחות לו, א) אשר מי שלא קיים מצוות תפילין ביום אחד לא יוכל להשלים "
+        + String(repeating: "וכן בכל ימי חייו ", count: 60)
+    private let longSnippet = "וזה פרט אשר מי שלא קיים <b>מצוות</b> <b>תפילין</b> ביום אחד לא יוכל להשלים וכן בכל"
+    private let query = ["מצוות", "תפילין"]
+
+    private func longItem() -> SearchResultItem {
+        let snippet = MaktabahSearchSnippetFormatter.formatSnippet(longSnippet)
+        return SearchResultItem(archive: "Sefaria", tableName: "t", bookId: 1, bookTitle: "אור שמח", page: 0, part: 0,
+                                attributedText: snippet.attributedString, highlightTerms: snippet.highlightTerms)
+    }
+
+    func testTheOpenCardShowsTheFoundPlaceOfTheFoldedOneInALongParagraph() throws {
+        let item = longItem()
+        let locator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1))
+        let segments = SearchPreviewSegment.around(
+            locator, in: [LibraryTextSegment(locator: locator, heRef: nil, primaryText: longParagraph, translation: nil)],
+            terms: try XCTUnwrap(item.highlightTerms), passage: item.foundPassage(searched: query), searched: query)
+        for isExpanded in [false, true] {
+            let content = SearchResultCardContent(segments: segments, readerMode: .source, item: item, snippet: item.attributedText,
+                                                  isExpanded: isExpanded, charactersBeforeMatch: 60, charactersShown: 100, searched: query)
+            XCTAssertTrue(string(content.found).contains("קיים מצוות תפילין ביום"), string(content.found))
+        }
+    }
+
+    func testTheReaderFindsTheSamePlaceInALongParagraph() throws {
+        let item = longItem()
+        let marks = longParagraph.findHebrewMatchingRanges(keywords: [], matchedTerms: try XCTUnwrap(item.highlightTerms))
+        let together = (longParagraph as NSString).range(of: "מצוות תפילין")
+        XCTAssertLessThan(try XCTUnwrap(marks.first).location, together.location)
+        for passage in [item.foundPassage(searched: query), "נוסח אחר לגמרי", nil] {
+            XCTAssertEqual(SearchFoundSpot.find(in: longParagraph, marks: marks, passage: passage, searched: query), together)
+        }
+    }
+
+    /// The same words can come together twice; the result is one of the two.
+    func testThePassageOfTheResultDecidesBetweenEqualFinds() throws {
+        let text = "אמר מצוות תפילין בראש " + String(repeating: "עוד דברים אחרים ", count: 80) + "וטעם מצוות תפילין של יד"
+        let marks = text.findHebrewMatchingRanges(keywords: [], matchedTerms: query)
+        let found = SearchFoundSpot.find(in: text, marks: marks, passage: "וטעם מצוות תפילין של יד", searched: query)
+        XCTAssertEqual(found, (text as NSString).range(of: "מצוות תפילין", options: .backwards))
+    }
+
+    func testAFoldedCardShowsTheWordsTogetherWhenItsFirstMarkIsFarFromThem() {
+        let whole = line("אמר ", "מצוות", " " + String(repeating: "מילה ", count: 60)) + line("קיים ", "מצוות תפילין", " ביום אחד")
+        let parts = SearchMatchStyle.split(whole, charactersBeforeMatch: 60, charactersShown: 120, searched: query)
+        XCTAssertTrue(String(parts.shown.characters).contains("מצוות תפילין"))
+    }
+
     func testAFoundWordBeyondTheBudgetIsStillShown() {
         let whole = line("", String(repeating: "א", count: 200), " סוף")
         let parts = SearchMatchStyle.split(whole, charactersBeforeMatch: 60, charactersShown: 120)
