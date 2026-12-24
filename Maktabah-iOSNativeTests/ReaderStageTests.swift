@@ -29,6 +29,79 @@ final class ReaderStageTests: XCTestCase {
     func testABookFromTheLibraryIsNotInsideAStack() async throws { try await openAndClose(from: .viewer) }
     func testABookFromTheSearchResultsIsNotInsideAStack() async throws { try await openAndClose(from: .search) }
 
+    // MARK: The iPhone's two bottom bars
+
+    /// The app as launched: the saved tab is on screen first, and the session then brings the book and its own tab.
+    private struct Phone: View {
+        let manager: iOSNavigationManager
+        let session: iOSReaderSession?
+        @State var tab: iOSTab
+        @State private var settings = false
+        @State private var publications = MaktabahNativeRootPublicationSource()
+
+        var body: some View {
+            iPhoneLayout(bManager: manager,
+                         selectedTab: .init($tab, source: publications, recorded: \.recordsSelection),
+                         showSettings: .init($settings, source: publications, recorded: \.recordsSettings))
+                .environment(manager)
+                .onAppear { if let session { manager.restoreSessionFromData(session) } }
+        }
+    }
+
+    /// The tab bar lay over the reader's own bar, so the contents could not be reached.
+    func testARestoredBookHidesTheTabBarWhicheverTabWasLast() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        for last in [iOSTab.viewer, .annotations, .history] {
+            UserDefaults.standard.set(last.rawValue, forKey: "lastSelectedTab")
+            let manager = iOSNavigationManager()
+            manager.switchToMode(last.appMode)
+            let place = TextLocator(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus 1"))
+            let id = UUID()
+            let session = iOSReaderSession(activeTabId: id, selectedTabModeRaw: AppMode.viewer.rawValue, tabs: [
+                iOSReaderTabSession(id: id, bookId: -21, bookTitle: "Exodus", backendLocator: place, locator: place),
+            ])
+            let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: Phone(manager: manager, session: session, tab: last))
+            window.makeKeyAndVisible()
+            defer { window.isHidden = true }
+            try await wait("the reader after \(last)") {
+                self.controllers(UINavigationController.self, in: window).contains { $0.viewControllers.count == 2 }
+            }
+            try await Task.sleep(for: .seconds(2))
+            let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+            XCTAssertTrue(tabs.isTabBarHidden, "the tab bar lies over the reader's bar after \(last)")
+            manager.selectedBook = nil
+            try await wait("the tab bar in the library after \(last)") { !tabs.isTabBarHidden }
+        }
+    }
+
+    func testTheFirstBookOpenedFromTheNotesTabHidesTheTabBar() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's reader covers the tabs")
+        let saved = UserDefaults.standard.object(forKey: "lastSelectedTab")
+        defer { UserDefaults.standard.set(saved, forKey: "lastSelectedTab") }
+        UserDefaults.standard.set(iOSTab.annotations.rawValue, forKey: "lastSelectedTab")
+        let manager = iOSNavigationManager()
+        manager.switchToMode(.annotations)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Phone(manager: manager, session: nil, tab: .annotations))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await wait("the tabs") { self.controllers(UITabBarController.self, in: window).count == 1 }
+        try await Task.sleep(for: .seconds(1))
+        let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
+        XCTAssertFalse(tabs.isTabBarHidden, "no book yet")
+        open("Exodus", id: -21, from: .viewer, with: manager)
+        try await wait("the reader") {
+            self.controllers(UINavigationController.self, in: window).contains { $0.viewControllers.count == 2 }
+        }
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertTrue(tabs.isTabBarHidden, "the tab bar lies over the reader's bar")
+    }
+
     private func openAndClose(from host: AppMode) async throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the iPhone's reader is not a split view")
         let manager = iOSNavigationManager()

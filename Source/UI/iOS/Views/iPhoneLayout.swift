@@ -40,16 +40,24 @@ struct iPhoneLayout: View {
         )
     }
 
+    /// Asked by every tab: when the first book opens together with a change of tab, SwiftUI
+    /// ignores the reader's own request and goes on showing the bar of the tab it leaves.
+    private var tabBarUnderReader: Visibility {
+        readerTab != nil && readerTab == shownTab.wrappedValue ? .hidden : .automatic
+    }
+
     var body: some View {
         TabView(selection: shownTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
                     .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .toolbarVisibility(tabBarUnderReader, for: .tabBar)
             }
 
             if iOSTab.search.isAvailable(for: backendCoordinator.activeCapabilities) {
                 Tab(iOSTab.search.title, systemImage: iOSTab.search.icon, value: .search) {
                     searchTabContent
+                        .toolbarVisibility(tabBarUnderReader, for: .tabBar)
                 }
             }
 
@@ -57,15 +65,18 @@ struct iPhoneLayout: View {
                 if iOSTab.author.isAvailable(for: backendCoordinator.activeCapabilities) {
                     Tab(iOSTab.author.title, systemImage: iOSTab.author.icon, value: .author) {
                         authorTabContent
+                            .toolbarVisibility(tabBarUnderReader, for: .tabBar)
                     }
                 }
 
                 Tab(iOSTab.annotations.title, systemImage: iOSTab.annotations.icon, value: .annotations) {
                     annotationsTabContent
+                        .toolbarVisibility(tabBarUnderReader, for: .tabBar)
                 }
 
                 Tab(iOSTab.history.title, systemImage: iOSTab.history.icon, value: .history) {
                     historyTabContent
+                        .toolbarVisibility(tabBarUnderReader, for: .tabBar)
                 }
             }
         }
