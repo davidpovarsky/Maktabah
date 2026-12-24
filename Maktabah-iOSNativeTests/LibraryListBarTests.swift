@@ -16,6 +16,7 @@ final class LibraryListBarTests: XCTestCase {
                 let layout = UICollectionViewCompositionalLayout.list(using: .init(appearance: .insetGrouped))
                 let list = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
                 list.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                list.backgroundColor = .appBackground
                 view.addSubview(list)
                 let cell = UICollectionView.CellRegistration<UICollectionViewListCell, Int> { cell, _, row in
                     var content = cell.defaultContentConfiguration()
@@ -70,18 +71,66 @@ final class LibraryListBarTests: XCTestCase {
         XCTAssertLessThan(bar.frame.height, atRest - 20, "the large title stayed over the rows")
     }
 
-    /// The Settings row lies on the sidebar's own surface: the list is masked above it and the system's block is off,
-    /// also while the list scrolls. Without the sidebar the list is as it was.
-    /// With the iPhone's automatic, soft edge the rows stayed readable behind the title and the search field.
-    func testTheListsEndUnderTheIPhonesSearchField() throws {
-        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPad's own edge is already the hard one")
-        for controller in [iOSLibraryViewController(), iOSAnnotationViewController()] as [UIViewController] {
-            controller.loadViewIfNeeded()
-            let list = try XCTUnwrap(controller.view.subviews.lazy.compactMap { $0 as? UICollectionView }.first)
-            XCTAssertEqual(list.topEdgeEffect.style, .hard, "\(type(of: controller))")
+    /// The system's hard edge gave the bar a lighter band with a line, also at rest (build 15); the soft one left
+    /// rows readable behind the search field.
+    func testTheIPhonesBarIsOneSurfaceWithThePage() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        let page = NavigationStack {
+            Rows().ignoresSafeArea()
+                .navigationTitle("Library")
+                .pageColouredBar()
+        }
+        .searchable(text: .constant(""), placement: .navigationBarDrawer(displayMode: .always))
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        window.rootViewController = UIHostingController(rootView: page)
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(views(UICollectionView.self, in: window).first)
+        let bar = try XCTUnwrap(views(UINavigationBar.self, in: window).first)
+
+        func colours() throws -> (CGFloat, CGFloat) -> [Int] {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
+            let picture = try XCTUnwrap(image.cgImage)
+            let width = picture.width, height = picture.height
+            var bytes = [UInt8](repeating: 0, count: width * height * 4)
+            let context = try XCTUnwrap(CGContext(
+                data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.draw(picture, in: CGRect(x: 0, y: 0, width: width, height: height))
+            context.flush()
+            let pixels = bytes
+            return { x, y in (0..<3).map { Int(pixels[(Int(y) * width + Int(x)) * 4 + $0]) } }
+        }
+        func assertSame(_ one: [Int], _ other: [Int], _ message: String) {
+            XCTAssertLessThanOrEqual(zip(one, other).map { abs($0 - $1) }.max() ?? 255, 3, "\(message): \(one), \(other)")
+        }
+
+        for scrolled in [false, true] {
+            list.setContentOffset(CGPoint(x: 0, y: -list.adjustedContentInset.top + (scrolled ? 420 : 0)), animated: false)
+            try await Task.sleep(for: .milliseconds(600))
+            let colour = try colours()
+            let edge = bar.convert(bar.bounds, to: window).maxY
+            // The margin beside the rows, from above the bar's lower edge to below it.
+            for y in stride(from: edge - 30, through: edge + 30, by: 1) {
+                assertSame(colour(3, y), colour(3, edge + 60), "scrolled \(scrolled), y \(y)")
+            }
+            // Just under the search field, where the rows pass.
+            for x in stride(from: CGFloat(30), to: 360, by: 5) {
+                assertSame(colour(x, edge - 2), colour(3, edge + 60), "scrolled \(scrolled), x \(x)")
+            }
         }
     }
 
+    /// The Settings row lies on the sidebar's own surface: the list is masked above it and the system's block is off,
+    /// also while the list scrolls. Without the sidebar the list is as it was.
     func testTheSidebarsListFadesOutAboveSettings() throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)

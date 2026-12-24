@@ -909,3 +909,15 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** `phoneTitleRoom` must go back to `- 345`, or the system drops a long name altogether.
 - **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
+
+### The iPhone's list bars have the page's own colour (2026-12-24, replaces "the system's hard edge")
+- **What:** Library, notes and history give the navigation bar the page's colour through `toolbarBackground`, as the
+  contents always did. The pinned headings of history have the same colour behind them on the iPhone.
+- **Why:** The system offers two edges and neither fits. The hard one is a lighter band with a line, also at rest
+  (build 15: 249,225,183 on 237,217,184), and still lets blurred rows through. The soft one leaves rows readable.
+- **Differs from the original:** upstream uses the system's automatic edge.
+- **Not a cover:** it is the bar's own background, on a page that has one plain colour. The iPad's sidebar has a surface
+  of its own, so it keeps its mask.
+- **If undone:** the band and its line return, and card names show through the heading "היסטוריה".
+- **Where:** `pageColouredBar` in `iPhoneLayout.swift`; `PinnedHeadingBackground` in `HistoryFavoriteSections.swift`.
+- **Test:** `LibraryListBarTests.testTheIPhonesBarIsOneSurfaceWithThePage`. Not yet compiled or seen on screen.
