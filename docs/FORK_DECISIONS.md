@@ -925,3 +925,16 @@ first compiled and run in the second integration build. Until then they are unpr
   `ReaderSessionRestoreCoordinator.loadOrder`, `LibraryViewModel.load`, `MaktabahTorahInspectorSession.answers`,
   `SefariaUpdateManager.snapshotIfAvailable`.
 - **Test:** `SefariaTextBeforeContentsTests` (`Tests/HQ/sefaria-exact`), `LoadingWaitsTests`. Not yet seen on screen.
+
+### Offline packages, downloads, word search and the share window do not wait for one slow part (2026-12-24)
+- **What:** Only a package that the online list names can be removed, and "Apply" waits for that list. "Still preparing"
+  ends after 10 minutes. Single books are checked for updates without the package list. A search by several words keeps
+  what it found when a later part fails, and stops collecting after 6 s once something was found. An attachment gets 5 s
+  in the share window. On a source switch the tab on screen loads first.
+- **Why:** What is downloaded is known before the list, so comparing it with an empty list removed every package. The
+  others were waits without an end, or one failure that hid what was ready.
+- **Cost:** a page of a word search may be shorter; the next page goes on from there.
+- **If undone:** "Apply" before the list arrives deletes all downloaded packages.
+- **Where:** `OfflineLibraryManagementViewModel.removals`, `SefariaBundleDownloadService`, `SefariaUpdateManager`,
+  `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
+- **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
