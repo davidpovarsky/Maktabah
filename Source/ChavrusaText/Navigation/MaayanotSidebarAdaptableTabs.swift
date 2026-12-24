@@ -64,25 +64,104 @@ struct MaayanotSidebarBottomBar: View {
         .padding(.leading, 36)
         .padding(.top, rowMargin)
         .padding(.bottom, rowMargin - windowBottomInset)
-        // The system lays its own lighter, see-through block with a line on top behind this bar, and has no switch
-        // for it. The app's paper covers it: opaque, so no row shows through, and fading where the list goes under.
-        .background {
-            VStack(spacing: 0) {
-                LinearGradient(colors: [Color.appBackground.opacity(0), Color.appBackground],
-                               startPoint: .top, endPoint: .bottom)
-                    .frame(height: 16)
-                Color.appBackground
-            }
-            .padding(.top, -16)
-            // Past the window's edge too, whether or not the system counts that strip as part of the content.
-            .padding(.bottom, -60)
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-        }
+        // Nothing is painted here, so the row stands on the sidebar's own surface in every theme.
+        .background { MaayanotSidebarListFade(rowTop: rowMargin) }
         .accessibilityIdentifier("main-settings-button")
         .accessibilityLabel(MaayanotName.settings.text)
         .background {
             MaayanotSidebarPlacementReader(presented: $sidebarPresented)
+        }
+    }
+}
+
+/// Fades the sidebar's list out above the bottom bar by masking the list itself.
+/// The lighter block with a line that the system draws behind that bar is the list's scroll edge effect, so it is
+/// switched off there. A cover painted over it always shows: its colour is not the sidebar's.
+struct MaayanotSidebarListFade: UIViewRepresentable {
+    /// From the bar's top edge to its row, where nothing of the list may be left.
+    let rowTop: CGFloat
+
+    func makeUIView(context: Context) -> Probe { Probe() }
+
+    func updateUIView(_ probe: Probe, context: Context) {
+        probe.rowTop = rowTop
+        probe.setNeedsLayout()
+    }
+
+    /// Lies behind the whole bar, and so knows where the bar is.
+    final class Probe: UIView {
+        /// How far above the bar the fade starts: the empty lower part of a row that has scrolled clear of the bar.
+        static let reach: CGFloat = 12
+
+        var rowTop: CGFloat = 0
+        private let fade = Fade()
+        private weak var list: UICollectionView?
+        private var observations: [NSKeyValueObservation] = []
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window == nil { follow(nil) } else { setNeedsLayout() }
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            guard window != nil else { return }
+            follow(sidebarList())
+            placeFade()
+        }
+
+        /// The list beside the bar. Never looks beyond the sidebar's width, where a page's own list could be found.
+        private func sidebarList() -> UICollectionView? {
+            var ancestor = superview
+            while let view = ancestor, view.bounds.width <= bounds.width + 40 {
+                if let list = view.subviews.lazy.compactMap({ $0 as? UICollectionView }).first { return list }
+                ancestor = view.superview
+            }
+            return nil
+        }
+
+        private func follow(_ next: UICollectionView?) {
+            guard next !== list else { return }
+            observations = []
+            if let list, list.mask === fade {
+                list.mask = nil
+                list.bottomEdgeEffect.isHidden = false
+            }
+            list = next
+            guard let next else { return }
+            next.bottomEdgeEffect.isHidden = true
+            next.mask = fade
+            // A mask scrolls with the content, so it is put back in place at every step and change of size.
+            observations = [
+                next.observe(\.contentOffset) { [weak self] _, _ in MainActor.assumeIsolated { self?.placeFade() } },
+                next.observe(\.bounds) { [weak self] _, _ in MainActor.assumeIsolated { self?.placeFade() } },
+            ]
+        }
+
+        private func placeFade() {
+            guard let list, list.bounds.height > 0 else { return }
+            fade.frame = list.bounds
+            let bar = convert(bounds, to: list).minY - list.bounds.minY
+            fade.show(from: (bar - Self.reach) / list.bounds.height, to: (bar + rowTop) / list.bounds.height)
+        }
+    }
+
+    /// Opaque down to where the fade starts, and nothing from its end on.
+    final class Fade: UIView {
+        override class var layerClass: AnyClass { CAGradientLayer.self }
+
+        func show(from start: CGFloat, to end: CGFloat) {
+            guard let gradient = layer as? CAGradientLayer else { return }
+            gradient.colors = [UIColor.black.cgColor, UIColor.clear.cgColor]
+            gradient.locations = [start, end].map { NSNumber(value: Double(min(max($0, 0), 1))) }
         }
     }
 }

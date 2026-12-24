@@ -837,3 +837,13 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** the colours carry no meaning again.
 - **Where:** `SearchMarkColorOrder` (`String+OtzariaText.swift`), used by `highlightSearchText` (`TextStorage.swift`).
 - **Test:** `SearchMarkColorTests`.
+
+### The iPad sidebar's list fades out above Settings, and nothing is painted there (2026-12-24)
+- **What:** The sidebar's list is masked above the pinned Settings row, and its bottom scroll edge effect is off.
+- **Why:** The lighter block with a line that the system draws behind `tabViewSidebarBottomBar` is that effect
+  (UIKit ties the bar to the list with a scroll edge container). `UIScrollView.bottomEdgeEffect` is its public switch.
+- **Rejected:** a cover in the app's paper over the block (3795021b). The sidebar has a surface of its own, so the
+  cover was seen as a darker block (build 14: 237,217,184 on 239,222,192). A matched colour would fit one theme only.
+- **If undone:** the lighter block, its line and the blurred rows behind Settings return.
+- **Where:** `MaayanotSidebarListFade` in `MaayanotSidebarAdaptableTabs.swift`.
+- **Test:** `LibraryListBarTests.testTheSidebarsListFadesOutAboveSettings`. Not yet seen on screen.
