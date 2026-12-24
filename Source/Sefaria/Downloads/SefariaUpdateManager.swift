@@ -31,8 +31,8 @@ actor SefariaUpdateManager {
         return .init(changedWorkCount: update.titles.count, affectedPackageIDs: update.packages)
     }
 
-    func snapshot(for titles: Set<String>) async throws -> [String: String] {
-        let manifest = try await fetchLastUpdated()
+    func snapshot(for titles: Set<String>, timeoutInterval: TimeInterval = 30) async throws -> [String: String] {
+        let manifest = try await fetchLastUpdated(timeoutInterval: timeoutInterval)
         guard SefariaExportContract.supportedSchemas.contains(manifest.schemaVersion) else {
             throw LibraryBackendError.unsupportedSchema(found: manifest.schemaVersion,
                 supported: SefariaExportContract.supportedSchemas.sorted())
@@ -44,7 +44,7 @@ actor SefariaUpdateManager {
     /// already downloaded are installed without them when the service does not
     /// answer; the next check then offers those books again.
     func snapshotIfAvailable(for titles: Set<String>) async throws -> [String: String] {
-        do { return try await snapshot(for: titles) }
+        do { return try await snapshot(for: titles, timeoutInterval: 15) }
         catch LibraryBackendError.unsupportedSchema(let found, let supported) {
             throw LibraryBackendError.unsupportedSchema(found: found, supported: supported)
         } catch {
@@ -80,7 +80,9 @@ actor SefariaUpdateManager {
                 supported: SefariaExportContract.supportedSchemas.sorted())
         }
         let state = loadState()
-        let packageManifest = try await fetchPackages()
+        // The package list only says which books belong to a downloaded package.
+        // Books downloaded one by one are checked without it.
+        let packageManifest = state.packages.isEmpty ? [] : try await fetchPackages()
         var changed = Set<String>()
         var affected = Set<String>()
         var destinations: [String: Set<Destination>] = [:]
@@ -112,16 +114,24 @@ actor SefariaUpdateManager {
             destinations: destinations)
     }
 
-    private func fetchLastUpdated() async throws -> SefariaLastUpdatedManifest {
+    private func fetchLastUpdated(timeoutInterval: TimeInterval = 30) async throws -> SefariaLastUpdatedManifest {
         let path = "\(SefariaExportContract.rootPath(schema: SefariaExportContract.currentSchema))/last_updated.json"
         return try await client.get(SefariaLastUpdatedManifest.self,
-            url: configuration.readonlyURL(path: path))
+            url: configuration.readonlyURL(path: path), timeoutInterval: timeoutInterval)
     }
 
     private func fetchPackages() async throws -> [SefariaPackageManifestEntry] {
         let path = "\(SefariaExportContract.rootPath(schema: SefariaExportContract.currentSchema))/packages.json"
-        return try await client.get([SefariaPackageManifestEntry].self,
-            url: configuration.readonlyURL(path: path))
+        do {
+            return try await client.get([SefariaPackageManifestEntry].self,
+                url: configuration.readonlyURL(path: path))
+        } catch {
+            try Task.checkCancellation()
+            // The list changes rarely; the kept copy still names the books.
+            guard let data = try? Data(contentsOf: paths.manifestCache),
+                  let kept = try? JSONDecoder().decode([SefariaPackageManifestEntry].self, from: data) else { throw error }
+            return kept
+        }
     }
 
     private func replaceInstalledBooks(
