@@ -173,13 +173,13 @@ final class ReaderStageTests: XCTestCase {
 
     /// Draws with every frame of its window, and so sees also the first one, which the test above can miss.
     private final class FrameWitness: UIView {
-        var hidden: [Bool] = []
+        var barHidden: [Bool] = []
         override func draw(_ rect: CGRect) {
             func tabs(_ controller: UIViewController) -> UITabBarController? {
                 (controller as? UITabBarController) ?? controller.children.lazy.compactMap(tabs).first
             }
-            if let bar = window?.rootViewController.flatMap(tabs) { hidden.append(bar.isTabBarHidden) }
-            if hidden.count < 20 { DispatchQueue.main.async { [weak self] in self?.setNeedsDisplay() } }
+            if let bar = window?.rootViewController.flatMap(tabs) { barHidden.append(bar.isTabBarHidden) }
+            if barHidden.count < 20 { DispatchQueue.main.async { [weak self] in self?.setNeedsDisplay() } }
         }
     }
 
@@ -201,8 +201,8 @@ final class ReaderStageTests: XCTestCase {
             defer { window.isHidden = true }
             let witness = FrameWitness(frame: CGRect(x: 0, y: 0, width: 4, height: 4))
             window.addSubview(witness)
-            try await wait("the frames") { witness.hidden.count >= 20 }
-            XCTAssertEqual(Set(witness.hidden), [hasBook], "a book came back: \(hasBook), bar hidden: \(witness.hidden)")
+            try await wait("the frames") { witness.barHidden.count >= 20 }
+            XCTAssertEqual(Set(witness.barHidden), [hasBook], "a book came back: \(hasBook), bar hidden: \(witness.barHidden)")
             guard hasBook else { continue }
             manager.selectedBook = nil
             let tabs = try XCTUnwrap(controllers(UITabBarController.self, in: window).first)
