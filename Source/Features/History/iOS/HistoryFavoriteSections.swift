@@ -43,7 +43,7 @@ struct FavoritesSection: View {
             ForEach(books, id: \.id) { book in
                 BookCard(
                     book: book,
-                    cardHeight: HistoryBookCardSize.height(typeSize, line: nameLine),
+                    cardHeight: HistoryBookCardSize.height(typeSize, line: nameLine, names: [book.book]),
                     isFavorite: viewModel.isFavorite(book),
                     viewModel: viewModel, historySection: false
                 ) {
