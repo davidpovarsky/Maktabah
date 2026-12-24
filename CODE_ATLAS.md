@@ -3,7 +3,7 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`codex/maayanot-integration-20261222`)
 
-- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/maayanot-integration-20261222` · **בסיס מסונכרן:** `67d894b7cb96` · **תאריך סנכרון:** `2026-12-24`
+- **מאגר:** `davidpovarsky/Maktabah` · **ענף:** `codex/maayanot-integration-20261222` · **בסיס מסונכרן:** `8854c4c314e3` · **תאריך סנכרון:** `2026-12-24`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,782` · **תיקיות קוד:** `836`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)

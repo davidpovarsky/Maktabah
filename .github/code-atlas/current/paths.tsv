@@ -109,7 +109,7 @@ Maktabah-iOSNativeTests/OtzariaHanlinBookAccessTests.swift	5363	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinSetupRecoveryTests.swift	1520	בדיקות
 Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift	7990	בדיקות
 Maktabah-iOSNativeTests/PlaceLookupRaceTests.swift	8280	בדיקות
-Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	8052	בדיקות
+Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	8338	בדיקות
 Maktabah-iOSNativeTests/ReaderLoadingStateTests.swift	876	בדיקות
 Maktabah-iOSNativeTests/ReaderPlaceTests.swift	5172	בדיקות
 Maktabah-iOSNativeTests/ReaderStageTests.swift	26431	בדיקות
@@ -1465,8 +1465,8 @@ Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift	42842	מסכים ומ�
 Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift	10404	מימוש
 Source/Features/Reader/iOS/iOSBookInfoView.swift	8778	מסכים וממשק
 Source/Features/Reader/iOS/iOSReaderTabView.swift	2613	מסכים וממשק
-Source/Features/Reader/iOS/iOSReaderView.swift	27727	מסכים וממשק
-Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift	52717	מסכים וממשק
+Source/Features/Reader/iOS/iOSReaderView.swift	28290	מסכים וממשק
+Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift	52797	מסכים וממשק
 Source/Features/Reader/macOS/BookInfo.swift	1552	מימוש
 Source/Features/Reader/macOS/IbarotTextVC.swift	31207	מימוש
 Source/Features/Reader/macOS/Navigation.swift	3431	מימוש
@@ -4066,7 +4066,7 @@ Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResol
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift	13282	בדיקות
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift	12528	בדיקות
 ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
-docs/FORK_DECISIONS.md	69712	תיעוד
+docs/FORK_DECISIONS.md	70450	תיעוד
 docs/Optimasi Disk.md	5758	תיעוד
 docs/Struktur Kitab.md	12444	תיעוד
 docs/ai-team/ASANA_POLICY.md	6207	תיעוד
