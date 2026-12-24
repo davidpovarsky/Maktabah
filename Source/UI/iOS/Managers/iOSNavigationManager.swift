@@ -1103,6 +1103,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             // Priority B1 & B2: Atomically prepare all tabs from pre-resolved retained books
             // NO second throwing book resolver call and NO `continue` dropping failed tabs.
             var restoredTabs: [ReaderTab] = []
+            var loads: [() -> Void] = []
             var allSucceeded = true
             // Use the exact snapshot retained by prepare, never a later global file.
             let incomingSession = activeTransition.incomingSnapshotData.flatMap {
@@ -1142,9 +1143,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 let savedBook = savedTabs.count == 1 ? savedTabs.first.map {
                     OtzariaReaderRestorationIdentity(bookID: $0.bookId, title: $0.bookTitle, backendLocator: $0.backendLocator)
                 } : nil
-                viewModel.restoreSavedContent(locator: staged.locator, initialContentId: staged.contentId,
-                    savedBook: savedBook ?? .init(bookID: staged.bookId, title: staged.bookTitle, backendLocator: book.backendLocator))
-                viewModel.loadTOC(book: book)
+                loads.append {
+                    viewModel.restoreSavedContent(locator: staged.locator, initialContentId: staged.contentId,
+                        savedBook: savedBook ?? .init(bookID: staged.bookId, title: staged.bookTitle, backendLocator: book.backendLocator))
+                    viewModel.loadTOC(book: book)
+                }
 
                 restoredTabs.append(ReaderTab(
                     id: staged.id,
@@ -1160,6 +1163,10 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 self.stagedTransition = nil
                 self.isSwitchingBackend = false
                 return
+            }
+
+            for index in ReaderSessionRestoreCoordinator.loadOrder(of: restoredTabs.map(\.id), active: activeTransition.targetActiveTabId) {
+                loads[index]()
             }
 
             // Only AFTER all tabs are safely constructed and verified do we perform irreversible UI modifications
