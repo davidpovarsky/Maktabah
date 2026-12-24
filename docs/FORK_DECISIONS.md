@@ -783,3 +783,19 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why:** The owner asked for as few technical things as possible in notes.
 - **Kept:** a note that already contains code opens, shows and saves unchanged.
 - **Test:** `NotebookExpandedNoteTests.testANoteWithCodeOpensAndSavesUnchangedWithoutACodeTool`.
+
+### A pinch leaves only a book opened from a search result (2026-12-23)
+- **What:** On iPad, pinching in shrinks the open book back onto its result and leaves the reader, exactly as the
+  Back button does: the reader tab stays open. It follows the fingers, and spreading them again returns the page.
+  A book from the library, History, a link or another reading tab does not answer a pinch. This replaces "no pinch
+  to close the book" under "The iPad reader is never pushed".
+- **Why:** The owner's decision: the reader is for study and must not close by accident.
+- **Rejected:** A gesture set on the stage in SwiftUI (`UIGestureRecognizerRepresentable`): its recognizer never
+  reached the window, and the pinch did nothing. The recognizer therefore stands on the window.
+- **iPhone:** unchanged, and without a pinch: "No zoom on iPhone" still holds, so there is no system zoom there.
+  UIKit offers one switch for all of a zoom's closing gestures (`interactiveDismissShouldBegin`), told where and how
+  fast but not which gesture it is, and SwiftUI's `.zoom` offers none (iOS 27.2 SDK).
+- **Where:** `MaayanotReaderPinch`, `MaayanotReaderPinchGesture`, `MaayanotReaderStage` in
+  `MaayanotLibraryHomeView.swift`; `iPadLayout.pinchBack`.
+- **Test:** `ReaderStageTests`, and `ReaderPinchBackAcceptanceTests` with two real fingers (iPad simulator, needs
+  `READER_PINCH_QUERY`).

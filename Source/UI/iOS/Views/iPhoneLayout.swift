@@ -226,7 +226,8 @@ struct iPhoneLayout: View {
                 get: { HistoryViewModel.shared.searchText },
                 set: { HistoryViewModel.shared.searchText = $0 }
             ),
-            placement: .toolbar,
+            // Launched on this tab, the system folded its automatic field to no height, as in AnnotationListView.
+            placement: .navigationBarDrawer(displayMode: .always),
             prompt: String(localized: "Search History & Favorites")
         )
     }

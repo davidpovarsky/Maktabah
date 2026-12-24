@@ -160,8 +160,7 @@ struct SearchResultsListView: View {
             }
             .searchCardList()
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
-            .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { rowFrames.listOrigin = $0 }
-            .coordinateSpace(name: SearchResultZoom.space)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowFrames.list = $0 }
             .background {
                 if let nativeContinuation {
                     MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
@@ -273,7 +272,7 @@ struct SearchResultsListView: View {
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
                 .equatable()
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(SearchResultZoom.space)) } action: {
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                     rowFrames.parts[group.id, default: [:]][part] = $0
                     if part == .below {
                         let height = min($0.height, SearchCardFoundBackground.cornerRadius)
@@ -370,8 +369,7 @@ struct SearchResultsListView: View {
     private func updateActions(keywords: [String]) {
         actions.open = { item, group in
             guard let onOpenRow else { return onSelect(item) }
-            let origin = rowFrames.listOrigin
-            zoom?.place(SearchResultZoom.source(group.id), at: rowFrames.frame(of: group.id)?.offsetBy(dx: origin.x, dy: origin.y))
+            zoom?.place(SearchResultZoom.source(group.id)) { [rowFrames] in rowFrames.windowFrame(of: group.id) }
             onOpenRow(item, SearchResultZoom.source(group.id))
         }
         actions.toggle = { group in
@@ -420,21 +418,28 @@ struct SearchResultsListView: View {
 /// Where the rows of each place are, kept without redrawing the list.
 @MainActor
 final class SearchRowFrames {
-    /// The list's corner in the window; the rows are measured from it.
-    var listOrigin: CGPoint = .zero
+    /// The list in the window, as are its rows. Measured from the list's corner they came out lower by the
+    /// height of what stands above it, and the book opened from, and closed onto, a card further down.
+    var list: CGRect = .zero
     var parts: [String: [SearchResultPlacePart: CGRect]] = [:]
 
     /// The whole place: its rows together.
     func frame(of id: String) -> CGRect? {
         parts[id]?.values.reduce(nil as CGRect?) { $0?.union($1) ?? $1 }
     }
+
+    /// The same in the window, or nil when the place is not on screen.
+    func windowFrame(of id: String) -> CGRect? {
+        // A recycled row keeps the frame it had, and after a rotation that no longer fits the list, whose rows
+        // stand in its middle.
+        guard let row = frame(of: id), abs(row.midX - list.midX) < 2, row.maxY > list.minY, row.minY < list.maxY else { return nil }
+        return row
+    }
 }
 
 /// Names the place a book zooms out of and closes back onto. Its frame is taken
 /// at the tap: the list's recycled cells may be gone when the book closes.
 enum SearchResultZoom {
-    static let space = "search-result-cards"
-
     /// Prefixed, so a row never shares an identifier with a library shelf.
     static func source(_ id: String) -> String { "search-\(id)" }
 }
