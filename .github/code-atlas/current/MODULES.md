@@ -1,6 +1,6 @@
 # Maktabah · מפת תיקיות מימוש חיה (codex/maayanot-integration-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `adfb21767c` · סונכרן `2026-12-23`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/maayanot-integration-20261222` · גרסה `ed6db85d21` · סונכרן `2026-12-24`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -9,7 +9,7 @@
 | `Tests/HQ/search` | 94 | בדיקות | `Tests/HQ/search/ArtifactCleanupControls.swift` |
 | `Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost` | 54 | מודלים וחוזים · מימוש · מסכים וממשק | `Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntentService.swift` |
 | `Source/ChavrusaText/UIRoutingHost/Integration` | 52 | מימוש · מסכים וממשק | `Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeAnnotationEditorControls.swift` |
-| `Maktabah-iOSUITests` | 49 | בדיקות | `Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift` |
+| `Maktabah-iOSUITests` | 50 | בדיקות | `Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift` |
 | `Tests/HQ/study-layout` | 44 | בדיקות | `Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/Annotation.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/Annotation.swift` |
@@ -18,15 +18,15 @@
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources` | 41 | מודלים וחוזים · מימוש · מסכים וממשק | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/Annotation.swift` |
 | `Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207/Sources` | 37 | בדיקות | `Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207/Sources/BackendTransitionAcceptanceTests.swift` |
 | `Tests/HQ/reader` | 37 | בדיקות | `Tests/HQ/reader/BridgeSupport.swift` |
-| `Maktabah-iOSNativeTests` | 35 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
+| `Maktabah-iOSNativeTests` | 36 | בדיקות | `Maktabah-iOSNativeTests/ActionCatalogProjectionCacheTests.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt1/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt1/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt2/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt3/candidate/BackendSessionIntegrityRepair.swift` |
 | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate` | 35 | מודלים וחוזים · מימוש · שירותים וליבה | `docs/hq-integration/otz-pro02-editions-20261201/candidate-inputs-attempt4/candidate/BackendSessionIntegrityRepair.swift` |
+| `Scripts` | 27 | מודלים וחוזים · מימוש · מסכים וממשק | `Scripts/build-otzaria-data-profile.py` |
 | `MaktabahTests` | 26 | בדיקות | `MaktabahTests/AnnotationTagsEqualTests.swift` |
-| `Scripts` | 26 | מודלים וחוזים · מימוש · מסכים וממשק | `Scripts/build-otzaria-data-profile.py` |
 | `Source/Otzaria/Reading` | 26 | מימוש · מסכים וממשק · שירותים וליבה | `Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate` | 26 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate/BookContent.swift` |
 | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate` | 26 | מודלים וחוזים · מימוש | `docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate/BookContent.swift` |
@@ -373,6 +373,7 @@
 | `Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave` | 2 | מימוש | `Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift` |
 | `Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model` | 2 | מודלים וחוזים | `Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift` |
 | `Source/ChavrusaText/Localization` | 2 | מימוש | `Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift` |
+| `Source/ChavrusaText/Naming` | 2 | מימוש | `Source/ChavrusaText/Naming/MaayanotIcon.swift` |
 | `Source/ChavrusaText/ReaderRendering` | 2 | מימוש | `Source/ChavrusaText/ReaderRendering/ReaderPullNavigationStateMachine.swift` |
 | `Source/ChavrusaText/SearchContinuation` | 2 | מימוש | `Source/ChavrusaText/SearchContinuation/OriginalSearchContinuationClaim.swift` |
 | `Source/ChavrusaText/SharedOriginal/TextProcessing` | 2 | מודלים וחוזים · מימוש | `Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift` |
@@ -403,6 +404,5 @@
 | `Source/Otzaria/Storage` | 2 | מימוש | `Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift` |
 | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Contracts` | 2 | מודלים וחוזים | `Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Contracts/PublicNavigationV2.swift` |
 | `Source/Sefaria/Domain` | 2 | מודלים וחוזים · מימוש | `Source/Sefaria/Domain/SefariaModels.swift` |
-| `Source/UI/iOS/Views/Bootstrap` | 2 | מסכים וממשק | `Source/UI/iOS/Views/Bootstrap/BootstrapView.swift` |
 
 _ועוד 436 תיקיות קוד נוספות (ראו `paths.tsv`)._
