@@ -621,6 +621,26 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
         renderedSegments.first { $0.contains(characterIndex: characterIndex) }
     }
 
+    /// "בראשית, א, ב" for words chosen inside a page, or "בראשית, א, ב–ד" across
+    /// verses. The section's own reference names only the place the page opened at.
+    func sourceName(of range: NSRange, hebrew: Bool) -> String? {
+        let names = renderedSegments.compactMap { rendered -> String? in
+            guard NSIntersectionRange(rendered.range, range).length > 0 else { return nil }
+            var name = rendered.segment.heRef
+            if !hebrew, case .canonicalRef(let reference) = rendered.locator.position { name = reference }
+            return name.flatMap { $0.isEmpty ? nil : $0 }
+        }
+        guard let first = names.first, let last = names.last else { return nil }
+        guard first != last else { return first }
+        // Verses of one chapter differ only after the last separator.
+        let divides: (Character) -> Bool = { " :,".contains($0) }
+        if let one = first.lastIndex(where: divides), let two = last.lastIndex(where: divides),
+           first[...one] == last[...two] {
+            return "\(first)–\(last[last.index(after: two)...])"
+        }
+        return "\(first) – \(last)"
+    }
+
     func renderedSegment(for locator: TextLocator?) -> LibraryRenderedSegment? {
         guard let locator else { return nil }
         if let exact = renderedSegments.first(where: { $0.locator == locator }) { return exact }

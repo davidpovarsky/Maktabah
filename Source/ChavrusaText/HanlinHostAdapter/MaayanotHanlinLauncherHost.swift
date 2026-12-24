@@ -10,6 +10,11 @@ enum MaayanotHanlinLauncherDefaults {
 
 /// Gives the SDK the names its own screens insert. Without it they say "Hanlin".
 enum MaayanotHanlinNames {
+    /// "Ask Navon", for the launcher and the reader's selection menus alike.
+    static func ask(_ text: StudyWorkspaceText) -> String {
+        text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)")
+    }
+
     static func giveToSDK() {
         HanlinHostNames.current = .init(
             assistant: MaayanotName.hanlin.text,
@@ -32,7 +37,7 @@ extension HanlinLauncherLabels {
     static func maayanot(_ text: StudyWorkspaceText) -> Self {
         .init(
             title: text(.hanlin),
-            ask: text("Ask \(MaayanotName.hanlin.english)", "שאל את \(MaayanotName.hanlin.hebrew)"),
+            ask: MaayanotHanlinNames.ask(text),
             placeholder: text("Ask about this passage…", "שאל על הסוגיה…"),
             send: text("Send", "שליחה"),
             close: text("Close", "סגירה"),
@@ -159,7 +164,7 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
             }
             .hanlinChatPresentation(controller: controller, labels: labels) { _ in
                 if let owner, let session = owner.presentation {
-                    OtzariaHanlinChatView(session: session, owner: owner)
+                    OtzariaHanlinChatView(session: session, owner: owner, showsClose: false)
                         .onAppear {
                             applyPendingQuickPrompt(to: session)
                         }
@@ -191,7 +196,9 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
                     if !controller.isPresented {
                         controller.present()
                     }
-                } else if controller.isPresented, owner?.presentation == nil {
+                } else if controller.isPresented {
+                    // The owner lets go of its session only once this window is gone. Waiting
+                    // for that here left the window open with a chat that no longer worked.
                     controller.dismiss()
                 }
             }

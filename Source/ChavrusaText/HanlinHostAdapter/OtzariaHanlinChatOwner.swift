@@ -63,6 +63,9 @@ final class OtzariaHanlinChatOwner {
     /// Shown after dismissal; an alert set while the sheet closes can be lost.
     @ObservationIgnored private var showsUnfinishedSetupNotice = false
     @ObservationIgnored private var connectionAfterMount: (sessionID: UUID, request: OtzariaHanlinConnectionRequest)?
+    /// The chat refuses every edit until its window is up, so a quotation written
+    /// while it opens is dropped without a word. It waits here for the mount.
+    @ObservationIgnored private var draftAfterMount: (sessionID: UUID, text: String)?
     @ObservationIgnored private let conversations = OtzariaHanlinConversationStore.shared
     @ObservationIgnored private var navigationTask: Task<Void, Never>?
     @ObservationIgnored private var retired = false
@@ -239,14 +242,24 @@ final class OtzariaHanlinChatOwner {
             return
         }
         openConversation(conversationID: conversationID, expectedNamespace: expectedNamespace, readReopen: nil)
-        if let initialDraft { presentation?.updateDraftFromEditor(initialDraft) }
+        holdDraftUntilMounted(initialDraft)
+    }
+
+    private func holdDraftUntilMounted(_ draft: String?) {
+        guard let draft, let presentation else { return }
+        draftAfterMount = (presentation.id, draft)
     }
 
     /// Explicit quotation goes into the original composer for user review.
     /// This neither sends a message nor changes the current-work read consent.
     func openStudySelection(_ selection: LibraryStudySelectionDraft) {
-        guard presentation == nil, selection.composerText.utf8.count <= 32_768 else { return }
-        open(initialDraft: selection.composerText)
+        openQuotation(selection.composerText)
+    }
+
+    /// The book page has no study draft; its quotation follows the same rules.
+    func openQuotation(_ composerText: String) {
+        guard presentation == nil, composerText.utf8.count <= 32_768 else { return }
+        open(initialDraft: composerText)
     }
 
     /// Real deployment injection is observed at the original native root. Nil
@@ -473,7 +486,7 @@ final class OtzariaHanlinChatOwner {
                 }
                 self.openConversation(conversationID: conversation, expectedNamespace: expectedNamespace,
                     readReopen: nil, sourcePreparation: source)
-                if let initialDraft { self.presentation?.updateDraftFromEditor(initialDraft) }
+                self.holdDraftUntilMounted(initialDraft)
             } catch { if !self.retired { self.reportExternalHandoffFailure() } }
         }
     }
@@ -605,6 +618,10 @@ final class OtzariaHanlinChatOwner {
         do { try inspectorEmbedding?.validateMounted() }
         catch { closeReportingUnfinishedSetup(); return }
         presentedSceneID = sceneID
+        if let pending = draftAfterMount, pending.sessionID == sessionID {
+            draftAfterMount = nil
+            presentation?.updateDraftFromEditor(pending.text)
+        }
         if let pending = connectionAfterMount, pending.sessionID == sessionID {
             connectionAfterMount = nil
             presentation?.configure(pending.request)
@@ -805,6 +822,7 @@ final class OtzariaHanlinChatOwner {
         inspectorEmbedding = nil
         closedInspector?.release()
         connectionAfterMount = nil
+        draftAfterMount = nil
         if showsUnfinishedSetupNotice {
             showsUnfinishedSetupNotice = false
             if !retired { reportUnfinishedSetup() }
