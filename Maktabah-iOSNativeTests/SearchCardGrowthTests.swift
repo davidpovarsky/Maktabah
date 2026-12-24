@@ -73,7 +73,9 @@ final class SearchCardGrowthTests: XCTestCase {
         let window = UIWindow(windowScene: scene)
         let item = SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: 1, part: 1,
                                     attributedText: NSAttributedString(string: "מצוות תפילין"))
-        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: [item], onSelect: { _ in }))
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: [item], onSelect: { _ in })
+            // At the largest sizes the title row is high enough by itself: the test iPhone was left at one, and passed.
+            .dynamicTypeSize(.large))
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
@@ -105,6 +107,37 @@ final class SearchCardGrowthTests: XCTestCase {
         let top = try cut(at: card.minY + 4), bottom = try cut(at: card.maxY - 4)
         XCTAssertGreaterThan(top, 5)
         XCTAssertEqual(bottom, top, accuracy: 2, "card \(card)")
+    }
+
+    /// The system limits a cell's corners to half its height. The one-line title and "more places" rows were lower
+    /// than twice the card's radius, so their corners were smaller than those at the card's other end.
+    @MainActor
+    func testTheCardsFirstAndLastRowsHaveRoomForItsCorners() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let items = (1...SearchResultBookSection.foldingThreshold + 1).map {
+            SearchResultItem(archive: "", tableName: "t", bookId: 1, bookTitle: "ספר", page: $0, part: 1,
+                             attributedText: NSAttributedString(string: "מצוות תפילין"))
+        }
+        window.rootViewController = UIHostingController(rootView: SearchResultsListView(results: items, onSelect: { _ in })
+            .dynamicTypeSize(.large))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        var rows: UICollectionView?
+        for _ in 0..<50 where rows?.numberOfSections != 1 {
+            try await Task.sleep(for: .milliseconds(100))
+            rows = window.rootViewController.flatMap { Self.collectionView(in: $0.view) }
+        }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(rows)
+        // The title, the rows of the places shown, then "more places".
+        let last = 1 + SearchResultBookSection.foldedCount * SearchResultPlacePart.allCases.count
+        XCTAssertEqual(list.numberOfItems(inSection: 0), last + 1)
+        for item in [0, last] {
+            let row = try XCTUnwrap(list.layoutAttributesForItem(at: IndexPath(item: item, section: 0)))
+            XCTAssertGreaterThanOrEqual(row.frame.height, 2 * SearchCardFoundBackground.cornerRadius - 0.5, "row \(item)")
+        }
     }
 
     /// Places of one book ran into each other: the next place's first row hid the

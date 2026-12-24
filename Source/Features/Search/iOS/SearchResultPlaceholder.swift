@@ -194,6 +194,7 @@ struct SearchPlaceholderCard: View {
             SearchPlaceholderBar(width: title, font: .headline)
                 .padding(.top, 14)
                 .padding(.bottom, 2)
+                .frame(minHeight: SearchCardFoundBackground.minimumEndRowHeight)
             SearchPlaceholderBar(width: 0.18, font: .subheadline)
                 .frame(minHeight: 44)
                 .padding(.top, 2)

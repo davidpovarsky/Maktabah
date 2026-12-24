@@ -203,6 +203,9 @@ struct SearchResultsListView: View {
         .padding(.top, 14)
         .padding(.horizontal, 16)
         .padding(.bottom, 2)
+        // A lower row gets smaller corners than the card's bottom. The room this adds to a one-line title is
+        // shared above and below it; a taller title keeps its height.
+        .frame(minHeight: SearchCardFoundBackground.minimumEndRowHeight)
         .contentShape(Rectangle())
         .contextMenu {
             if canDelete {
@@ -230,7 +233,8 @@ struct SearchResultsListView: View {
                 .font(.subheadline)
                 .foregroundStyle(SearchCardTint())
                 .padding(.horizontal, 16)
-                .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                // The card's last row: a lower one gets smaller corners than the card's top.
+                .frame(maxWidth: .infinity, minHeight: SearchCardFoundBackground.minimumEndRowHeight, alignment: .leading)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

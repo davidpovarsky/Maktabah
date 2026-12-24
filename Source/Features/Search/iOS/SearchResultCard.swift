@@ -672,6 +672,8 @@ enum SearchCardGrowth {
 struct SearchCardFoundBackground: View {
     /// The radius the system gives the other corners of the card.
     static let cornerRadius: CGFloat = 26
+    /// The system limits a cell's corners to half its height, so a card's first and last rows are at least this high.
+    static let minimumEndRowHeight = 2 * cornerRadius
     let endsCard: Bool
     let state: SearchResultPlaceState
 
