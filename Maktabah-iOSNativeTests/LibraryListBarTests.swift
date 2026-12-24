@@ -13,7 +13,10 @@ final class LibraryListBarTests: XCTestCase {
             private var source: UICollectionViewDiffableDataSource<Int, Int>?
             override func viewDidLoad() {
                 super.viewDidLoad()
-                let layout = UICollectionViewCompositionalLayout.list(using: .init(appearance: .insetGrouped))
+                // As the library and the notes do: a list paints its own background over the view's.
+                var style = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+                style.backgroundColor = .appBackground
+                let layout = UICollectionViewCompositionalLayout.list(using: style)
                 let list = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
                 list.autoresizingMask = [.flexibleWidth, .flexibleHeight]
                 list.backgroundColor = .appBackground
