@@ -124,7 +124,7 @@ struct LibraryStudySourcePane: View {
                 highlightTerms: highlightTerms,
                 sourceIsCurrent: { sourceIsCurrent() && model.isCurrent(reader) }, onTap: { index in
                     tap(block, at: index)
-                })
+                }, numberRange: writtenNumber(block), numberMenu: { writtenNumberMenu(block) })
             if integrated, !model.displayedLinks(for: block.locator, groups: selectedGroups).isEmpty { foldButton(block) }
         }
         .padding(.top, integrated ? 20 : 0)
@@ -169,6 +169,32 @@ struct LibraryStudySourcePane: View {
         .buttonStyle(.plain)
         .accessibilityLabel(foldTitle(block))
         .accessibilityIdentifier("study-source-collapse-\(block.id)")
+    }
+
+    /// Otzaria's text already shows "(א)", so that number itself opens the menu
+    /// that Sefaria's verses have beside them. A second number would repeat it.
+    private func writtenNumber(_ block: LibraryStudySourceBlock) -> NSRange? {
+        integrated && block.locator.backend == .otzaria ? ReaderPassageText.openingNumber(in: block.text) : nil
+    }
+
+    private func writtenNumberMenu(_ block: LibraryStudySourceBlock) -> UIMenu {
+        let title = block.title == block.locator.position.description ? ReaderPassageText.sourceName(citation: reader.getCopyCitation())
+            : block.displayTitle
+        let quotation = ReaderPassageText.quotation(ReaderPassageText.withoutOpeningNumber(block.text), source: title)
+        func action(_ title: String, _ icon: MaayanotIcon, _ perform: @escaping () -> Void) -> UIAction {
+            UIAction(title: title, image: UIImage(icon: icon)) { _ in
+                guard sourceIsCurrent(), model.isCurrent(reader) else { return }
+                perform()
+            }
+        }
+        return UIMenu(children: [
+            action(text("Related Sources", "מקורות קשורים"), .relatedSources) { tap(block, at: 0) },
+            action(text("Copy with Source", "העתקה עם המקור"), .copyWithSource) { UIPasteboard.general.string = quotation },
+            action(text("Share with Source", "שיתוף עם המקור"), .share) { shared = .init(text: quotation) },
+            UIMenu(options: .displayInline, children: [
+                action(foldTitle(block), isFolded(block) ? .unfoldPassage : .foldPassage) { toggleFold(block) },
+            ]),
+        ])
     }
 
     private func verseMenu(_ block: LibraryStudySourceBlock, number: String) -> some View {

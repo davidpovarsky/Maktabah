@@ -32,6 +32,10 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
         try await localFirst(work: work) { provider in try await provider.navigationItems(for: work) }
     }
 
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
+        try await localFirst(work: work) { provider in try await provider.firstReadingUnit(for: work) }
+    }
+
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure] {
         try await localFirst(work: work) { provider in try await provider.navigationStructures(for: work) }
     }

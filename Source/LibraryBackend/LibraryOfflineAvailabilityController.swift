@@ -79,6 +79,14 @@ final class LibraryOfflineAvailabilityController {
     }
 
     func scheduleRefresh() {
+        let active = BackendCoordinator.shared.activeBackendID
+        if backendID != active {
+            // Whether books can be downloaded at all is known without the scan.
+            backendID = active
+            installedWorkKeys = []
+            snapshot.update(backendID: active, installedWorkKeys: [],
+                supportsWorkOfflineManagement: BackendCoordinator.shared.offlineWorkProvider() != nil)
+        }
         refreshGeneration &+= 1
         let generation = refreshGeneration
         refreshTask?.cancel()

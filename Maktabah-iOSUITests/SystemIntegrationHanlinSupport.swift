@@ -122,7 +122,7 @@ extension SystemIntegrationRuntimeBase {
         try waitUntil("The original connection form completed", timeout: 40) {
             !self.app.otherElements["otzaria-hanlin-connection-form"].exists
         }
-        try element("otzaria-hanlin-close", in: app).tap()
+        app.pullDownChatWindow()
         app.terminate(); XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         let entity = definitions.entities["MaktabahHanlinConnectionEntity"]
         let matches = try await runWithTerminatedApp(named: "actual saved connection query") {
@@ -147,7 +147,7 @@ extension SystemIntegrationRuntimeBase {
         try openOriginalHanlinConnectionForm()
         try element("system-hanlin-disable-background", in: app).tap()
         XCTAssertFalse(app.buttons["system-hanlin-disable-background"].exists)
-        try element("otzaria-hanlin-close", in: app).tap()
+        app.pullDownChatWindow()
         app.terminate(); XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
     }
 

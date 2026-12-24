@@ -1,4 +1,5 @@
 import XCTest
+import HanlinHostContracts
 @testable import Maktabah
 
 /// After connecting with book access fails, the chat offers a retry and a way
@@ -32,5 +33,27 @@ final class OtzariaHanlinSetupRecoveryTests: XCTestCase {
             return XCTFail("Continuing must not request the book")
         }
         XCTAssertTrue(request === recovery.request)
+    }
+
+    /// Like the real host: it refuses a chat with book access until the connection is recorded.
+    func testTheHostIsAskedOnlyAfterTheConnectionIsRecorded() async throws {
+        var recorded = false
+        var asked = false
+        try await OtzariaHanlinConnectionActivation.run(checkOwner: { XCTAssertFalse(recorded) },
+            recordConnection: { recorded = true },
+            checkHost: {
+                guard recorded else { throw HanlinHostError.denied }
+                asked = true
+            })
+        XCTAssertTrue(asked)
+    }
+
+    func testAClosedChatRecordsNothing() async {
+        var recorded = false
+        do {
+            try await OtzariaHanlinConnectionActivation.run(checkOwner: { throw HanlinHostError.staleContext },
+                recordConnection: { recorded = true }, checkHost: {})
+            XCTFail("A closed chat must not connect")
+        } catch { XCTAssertFalse(recorded) }
     }
 }

@@ -103,7 +103,10 @@ actor SefariaHTTPClient {
                 catch { throw LibraryBackendError.invalidResponse(String(describing: error)) }
             } catch {
                 try Task.checkCancellation()
-                guard attempt < maxAttempts, Self.isTransient(error) else {
+                // A silent service was already waited for in full; one more try
+                // is enough before the reader offers its own "try again".
+                let silentTwice = (error as? URLError)?.code == .timedOut && attempt >= 2
+                guard attempt < maxAttempts, !silentTwice, Self.isTransient(error) else {
                     throw Self.userFacing(error)
                 }
                 try await Task.sleep(nanoseconds: UInt64(attempt) * 500_000_000)

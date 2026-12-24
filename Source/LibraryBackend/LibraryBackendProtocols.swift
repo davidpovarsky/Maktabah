@@ -83,9 +83,15 @@ protocol LibraryNavigationProviding: Sendable {
     /// chapters, folios, reading-units).  Used by the bottom-bar navigator.
     func navigationItems(for work: LibraryWork) async throws -> [LibraryNavigationItem]
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure]
+    /// Where a book that was opened as a whole begins. A provider that can tell
+    /// it without the complete contents does, so that the text comes first.
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator
 }
 
 extension LibraryNavigationProviding {
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
+        try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: await navigationItems(for: work))
+    }
     func navigationItems(for work: LibraryWork) async throws -> [LibraryNavigationItem] { [] }
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure] {
         let nodes = try await tableOfContents(for: work)

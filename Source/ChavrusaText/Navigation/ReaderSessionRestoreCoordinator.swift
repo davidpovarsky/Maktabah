@@ -25,6 +25,13 @@ public final class ReaderSessionRestoreCoordinator {
 
     public init() {}
 
+    /// The tab on screen asks for its text first; the reading engine serves the
+    /// requests in order, so the hidden tabs must not stand before it.
+    public static func loadOrder<ID: Equatable>(of ids: [ID], active: ID?) -> [Int] {
+        guard let first = ids.firstIndex(where: { $0 == active }) else { return Array(ids.indices) }
+        return [first] + ids.indices.filter { $0 != first }
+    }
+
     /// Resolves restored active tab defensively against the list of restored tabs.
     /// Never force-unwraps and requires only `Identifiable` conformance from Tab.
     public func resolveActiveTab<Tab: Identifiable>(

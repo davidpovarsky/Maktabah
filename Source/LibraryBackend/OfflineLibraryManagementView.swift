@@ -10,19 +10,31 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
     @Published var updateSummary: OfflineUpdateSummary?
     @Published var errorMessage: String?
     @Published var isWorking = false
+    @Published private(set) var isLoadingList = false
 
     private var work: Task<Void, Never>?
+    /// Apart from `work`: a check for updates must not end the loading of the list.
+    private var listLoad: Task<Void, Never>?
+
+    /// Only a package the user could see and clear is removed. Before the online
+    /// list arrives, or when it no longer names a package, the books stay.
+    static func removals(installed: Set<String>, selected: Set<String>, packages: [OfflinePackage]) -> Set<String> {
+        installed.intersection(packages.map(\.id)).subtracting(selected)
+    }
 
     func load(force: Bool = false) {
-        work?.cancel()
-        work = Task {
+        listLoad?.cancel()
+        isLoadingList = true
+        listLoad = Task {
+            defer { if !Task.isCancelled { isLoadingList = false } }
             guard let provider = BackendCoordinator.shared.offlineProvider() else { return }
             do {
-                packages = try await provider.packages(forceRefresh: force)
+                // What is on the device does not depend on the online list.
                 installed = await provider.installedPackageIDs()
                 selected = installed
+                packages = try await provider.packages(forceRefresh: force)
                 await LibraryOfflineAvailabilityController.shared.refresh()
-            } catch { errorMessage = error.localizedDescription }
+            } catch { if !Task.isCancelled { errorMessage = error.localizedDescription } }
         }
     }
 
@@ -31,13 +43,14 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
     }
 
     func apply() {
+        guard !packages.isEmpty else { return }
         work?.cancel()
         isWorking = true
         work = Task {
             guard let provider = BackendCoordinator.shared.offlineProvider() else { isWorking = false; return }
             do {
                 selected = Set(OfflinePackageSelection.resolve(selected, from: packages).map(\.id))
-                let removals = installed.subtracting(selected)
+                let removals = Self.removals(installed: installed, selected: selected, packages: packages)
                 if !removals.isEmpty { try await provider.remove(packageIDs: removals) }
                 let additions = selected.subtracting(installed)
                 if !additions.isEmpty {
@@ -59,7 +72,7 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
         work = Task {
             guard let provider = BackendCoordinator.shared.offlineProvider() else { return }
             do { updateSummary = try await provider.availableUpdates() }
-            catch { errorMessage = error.localizedDescription }
+            catch { if !Task.isCancelled { errorMessage = error.localizedDescription } }
         }
     }
 
@@ -72,8 +85,10 @@ final class OfflineLibraryManagementViewModel: ObservableObject {
                 try await provider.update { [weak self] update in
                     Task { @MainActor in self?.progress = update }
                 }
-                updateSummary = try await provider.availableUpdates()
+                // The update is done; a failed new check must not report it as failed.
+                updateSummary = nil
                 await LibraryOfflineAvailabilityController.shared.refresh()
+                updateSummary = try? await provider.availableUpdates()
             } catch is CancellationError {
                 errorMessage = nil
             } catch { errorMessage = error.localizedDescription }
@@ -98,7 +113,7 @@ struct OfflineLibraryManagementView: View {
         .modifier(OfflineLibraryPageStyle())
         .navigationTitle("Offline Library")
         .toolbar {
-            ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking) }
+            ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking || model.packages.isEmpty) }
             ToolbarItem(placement: .secondaryAction) {
                 Button("Check for Updates") { model.checkForUpdates() }
             }
@@ -130,6 +145,7 @@ struct OfflineLibraryManagementView: View {
             }
         }
         Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {
+            if model.isLoadingList, model.packages.isEmpty { ProgressView().frame(maxWidth: .infinity) }
             ForEach(model.packages) { package in
                 Button { model.toggle(package.id) } label: {
                     HStack {

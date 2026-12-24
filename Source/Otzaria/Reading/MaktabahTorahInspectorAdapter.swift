@@ -554,13 +554,24 @@ final class MaktabahTorahInspectorSession {
                 pending[backend, default: []].append(source)
             }
         }
-        for (backend, values) in pending {
-            let snippets = try await withOriginalSource(providerID: backend.rawValue, generation: generation) { original in
+        let answered = try await Self.answers(from: pending) { backend, values in
+            try await self.withOriginalSource(providerID: backend.rawValue, generation: generation) { original in
                 try await original.fetchSnippets(for: values, generation: original.resourceGeneration)
             }
-            result.merge(snippets) { _, current in current }
         }
+        result.merge(answered) { _, current in current }
         try requireCurrentGeneration(generation)
+        return result
+    }
+
+    /// One library that cannot answer leaves the others their opening words.
+    static func answers<Source, Key: Hashable>(from pending: [BackendID: [Source]],
+        read: @MainActor (BackendID, [Source]) async throws -> [Key: String]) async throws -> [Key: String] {
+        var result: [Key: String] = [:]
+        for (backend, values) in pending {
+            do { result.merge(try await read(backend, values)) { _, current in current } }
+            catch { try Task.checkCancellation() }
+        }
         return result
     }
 
