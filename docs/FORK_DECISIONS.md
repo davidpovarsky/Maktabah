@@ -946,3 +946,14 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** `phoneTitleRoom` must go back to `- 345`, or the system drops a long name altogether.
 - **Where:** `iOSReaderView.moreActionsMenu`; `iOSReaderWorkspaceView.phoneTitleRoom`.
 - **Test:** `ReaderBottomBarTests.testTheBooksNameStaysBesideTheSearchMarks`. Not yet seen on screen.
+
+### A link to a line opens it without a false error (2026-12-25)
+- **What:** An Otzaria link names a line, and the reader loads the unit that holds it. That unit is now named
+  before the command is granted (`MaktabahNativeReaderBinding.loadedUnitContent`), for links, history and
+  Spotlight alike. A link that asks for the current tab while another book is open there opens a new tab
+  (`linkIntent`).
+- **Why:** The verse opened, and five seconds later "Unable to open link" appeared: the visible-text proof waits
+  for the section that was asked for, and a different one had loaded. The current-tab link was refused at once.
+- **Kept:** the visible-text proof itself and its deadline.
+- **If undone:** both errors return.
+- **Test:** none yet; checked in the simulator.

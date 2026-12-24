@@ -317,6 +317,46 @@ struct MaktabahNativeSceneBindings {
         }
         installed = true
     }
+    /// An Otzaria citation names a line, but the reader loads the whole unit that
+    /// holds it. Name that unit before Core grants the command, so the section
+    /// that appears is the section that was asked for. The line stays the focus.
+    static func loadedUnitContent(_ content: ActionReaderDestination) -> ActionReaderDestination {
+        let section = content.sectionLocator
+        guard section.backend == .otzaria, content.focusLocator != nil,
+              case .legacyLine(let position) = section.position, let line = Int(exactly: position), line >= 0 else {
+            return content
+        }
+        let bridge = OtzariaMaktabahBridge.shared
+        let bookID: Int
+        if section.workKey.hasPrefix("book:"), let id = Int(section.workKey.dropFirst("book:".count)) {
+            bookID = id
+        } else if let book = try? bridge.resolveBook(stableKey: section.workKey, expectedBookId: 0) {
+            bookID = book.id
+        } else { return content }
+        let mode = bridge.currentReadingUnitMode
+        // The library provider also answers line 0 with the book's first unit.
+        let unit = line == 0
+            ? bridge.getFirstReadingUnitDescriptor(bookId: bookID, mode: mode)
+            : bridge.getReadingUnitDescriptor(bookId: bookID, containingLineIndex: line, mode: mode)
+        guard let start = unit?.startLineIndex, start != line else { return content }
+        return .init(sectionLocator: .init(backend: section.backend, workKey: section.workKey,
+                                           position: .legacyLine(Int64(start)), catalogRevision: section.catalogRevision,
+                                           dataRevision: section.dataRevision),
+                     focusLocator: content.focusLocator, presentationMode: content.presentationMode)
+    }
+    /// The current tab can move only within its own book. A link to another book
+    /// opens a tab of its own, so it neither fails nor replaces what is being read.
+    static func linkIntent(_ intent: PublicNavigationSpecV2, manager: iOSNavigationManager) -> PublicNavigationSpecV2 {
+        guard intent.destination.rawValue == "native.reader", intent.presentation == .currentTab,
+              let content = intent.content else { return intent }
+        let current = manager.openTabs.first { $0.id == manager.activeTabId }?.book.backendLocator
+        guard current?.backend.rawValue != content.sectionLocator.backend.rawValue
+                || current?.workKey != content.sectionLocator.workKey else { return intent }
+        return .init(version: intent.version, destination: intent.destination, backend: intent.backend,
+                     content: .init(sectionLocator: content.sectionLocator, focusLocator: content.focusLocator,
+                                    presentationMode: .newTab),
+                     presentation: .newTab, component: intent.component, searchReference: intent.searchReference)
+    }
     static func appDestination(_ content: ActionReaderDestination) throws -> LibraryReaderDestination {
         guard content.presentationMode == .sameTab || content.presentationMode == .newTab else { throw ActionPortError.notSupported }
         let section = try ActionAppIdentityBridge.appLocator(content.sectionLocator)

@@ -1088,7 +1088,7 @@ extension MaktabahNativeRoutingComposition {
               receipt.requestId == destination.requestID, receipt.sceneID == sceneID,
               receipt.backendSnapshot == observed.backend,
               receipt.route.destination == pending.intent.destination,
-              receipt.route.content == pending.intent.content else {
+              receipt.route.content == pending.intent.content.map({ MaktabahNativeReaderBinding.loadedUnitContent($0) }) else {
             throw HanlinHostError.resultMismatch
         }
         guard let current = scenes[sceneID], current.session === entry.session,
@@ -2209,7 +2209,8 @@ extension MaktabahNativeRoutingComposition {
         let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
             try await waitForMount(managerID: ObjectIdentifier(manager))
         }
-        return try await open(public: intent, sceneID: sceneID, managerID: ObjectIdentifier(manager),
+        return try await open(public: MaktabahNativeReaderBinding.linkIntent(intent, manager: manager),
+                              sceneID: sceneID, managerID: ObjectIdentifier(manager),
                               expectedSnapshot: nil, origin: origin, until: end)
     }
 
@@ -2388,13 +2389,19 @@ extension MaktabahNativeRoutingComposition {
         return evidence
     }
 
-    private func open(public intent: PublicNavigationSpecV2, sceneID: UIStableID, managerID: ObjectIdentifier,
+    private func open(public requested: PublicNavigationSpecV2, sceneID: UIStableID, managerID: ObjectIdentifier,
                       expectedSnapshot: ActionBackendSnapshot?, origin: ActionOrigin,
                       until end: UInt64, requestID: UUID = UUID(),
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
                       publicInvocation: MaktabahNativePublicInvocation? = nil,
                       didObserveReader: (@MainActor (ActionResult?, UISceneReceipt?) -> Void)? = nil) async throws -> UISceneAcknowledgement {
         try publicInvocation?.validate()
+        let intent = PublicNavigationSpecV2(version: requested.version, destination: requested.destination,
+            backend: requested.backend,
+            content: requested.destination.rawValue == "native.reader"
+                ? requested.content.map { MaktabahNativeReaderBinding.loadedUnitContent($0) } : requested.content,
+            presentation: requested.presentation, component: requested.component,
+            searchReference: requested.searchReference)
         guard let entry = scenes[sceneID], entry.managerID == managerID,
               entry.session.foreground, let binding = entry.publicBinding else { return .requiresForeground }
         let snapshot = try backend.currentBackendSnapshot()
