@@ -891,7 +891,7 @@ final class StudyWorkspaceNavigationAdapter {
                 workKey: document.session.backendLocator?.workKey ?? document.session.locator?.workKey,
                 in: document.backend)
             // A tab whose book had not opened is built anew: the book may be back by now.
-            func isReusable(_ existing: iOSNavigationManager.ReaderTab) -> Bool {
+            @MainActor func isReusable(_ existing: iOSNavigationManager.ReaderTab) -> Bool {
                 matches(existing, document) && resolved.standing != .missing && existing.viewModel.unopenedTab == nil
                     && existing.book.backendLocator?.workKey == resolved.book.backendLocator?.workKey
             }
