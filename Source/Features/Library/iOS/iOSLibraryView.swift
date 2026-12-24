@@ -122,7 +122,7 @@ struct iOSLibraryView: View {
         .themeTint()
         .ignoresSafeArea()
         .accessibilityIdentifier("library-contents-list")
-        .background { MaktabahNativeLibraryComponentMarker(anchor: .contents, model: viewModel) }
+        .markerInFrontOfList { MaktabahNativeLibraryComponentMarker(anchor: .contents, model: viewModel) }
         .overlay {
             if viewModel.state == .loading {
                 ProgressView {

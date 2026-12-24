@@ -165,7 +165,9 @@ struct iPhoneLayout: View {
         }
         .searchable(
             text: Bindable(bManager.libraryViewModel).searchQuery,
-            placement: .toolbar,
+            // The bar follows the list, and with an automatic field that starts with the field hidden.
+            // Always shown, as in the notes and history tabs.
+            placement: .navigationBarDrawer(displayMode: .always),
             prompt: String(localized: .Library.searchLibrary)
         )
     }
