@@ -36,7 +36,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     /// A bounded, read-only observation of the actual existing search endpoint.
     /// It does not reset UI search sessions, write a disk cache, use user query
     /// text, or infer availability from generic connectivity/downloaded books.
-    func observeSearchService() async throws -> Bool {
+    func observeSearchService(timeout: TimeInterval = 2) async throws -> Bool {
         try Task.checkCancellation()
         let now = DispatchTime.now().uptimeNanoseconds
         if let observation = searchServiceObservation, now < observation.until { return observation.available }
@@ -54,7 +54,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             start: 0, size: 1, options: options)
         let probe = Task { [client] in
             let response = try await client.post(SefariaSearchResponseDTO.self, url: url, body: body,
-                timeoutInterval: 2, maxAttempts: 1)
+                timeoutInterval: timeout, maxAttempts: 1)
             return response.hits.hits.count <= 1
         }
         searchServiceProbe = probe

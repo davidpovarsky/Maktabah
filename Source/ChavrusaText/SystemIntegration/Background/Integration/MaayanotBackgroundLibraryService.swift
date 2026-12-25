@@ -18,7 +18,8 @@ final class MaayanotBackgroundLibraryService {
         init(backend: BackendID) throws {
             let coordinator = BackendCoordinator(initialBackend: backend)
             BackendComposition.registerAll(with: coordinator)
-            let facade = ActionLiveBackendBridge.make(coordinator: coordinator)
+            let facade = ActionLiveBackendBridge.make(coordinator: coordinator,
+                legacyNetwork: { await MaayanotBackgroundLibraryService.searchServiceEvidence() })
             self.coordinator = coordinator
             self.facade = facade
             let executor = try ActionExecutor(state: facade,
@@ -27,6 +28,14 @@ final class MaayanotBackgroundLibraryService {
             actions = BackgroundActionSession(backend: ActionAppIdentityBridge.actionBackend(backend),
                                                executor: executor)
         }
+    }
+
+    /// A share window asks for the first time from a new process, and Sefaria's first answer often takes longer than
+    /// the two seconds the app's own check allows: the search said "library not available" without being tried.
+    /// Without a connection the check still ends at once. The rest of the action's 15 seconds is for the search.
+    static func searchServiceEvidence(store: SefariaRemoteStore? = nil) async -> ActionReadinessEvidence {
+        let store = store ?? SefariaBackend.shared.remote
+        return (try? await store.observeSearchService(timeout: 8)) == true ? .ready : .unavailable
     }
 
     /// Internal trusted composition seam for separately authorized typed
