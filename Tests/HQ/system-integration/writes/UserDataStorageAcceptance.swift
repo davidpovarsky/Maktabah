@@ -215,6 +215,28 @@ struct UserDataStorageAcceptance {
             record("Relocated group resumes interrupted SQLite migration and rebinds ready receipt")
         }
 
+        // iOS reports the group container as /private/var/…, and Foundation drops "/private" only from
+        // a path that exists. The shared folder does not exist yet on a first launch.
+        if temporary.path.hasPrefix("/var/") {
+            let source = try folder("private-source"), group = try folder("private-group")
+            let spelled = URL(fileURLWithPath: "/private" + group.path, isDirectory: true)
+                .appendingPathComponent("SystemUserData/v1", isDirectory: true)
+            try Data("original".utf8).write(to: source.appendingPathComponent("Annotations.sqlite"))
+            let owner = MaktabahUserDataStorage(root: spelled)
+            let result = try owner.prepare(legacyFolder: source) { folder in
+                _ = try owner.connectionLease(for: folder.appendingPathComponent("Annotations.sqlite"), extensionProcess: false)
+            }
+            try require(Data(contentsOf: result.appendingPathComponent("Annotations.sqlite")) == Data("original".utf8), "Notes lost")
+            // A receipt that kept the long spelling still names the same folder.
+            var receipt = try owner.publishedLocation()!
+            receipt.folderPath = "/private" + receipt.folderPath
+            try MaktabahUserDataAtomicFile.write(receipt, to: owner.locationURL)
+            let relaunched = MaktabahUserDataStorage(root: spelled)
+            try require(relaunched.publishedFolder()?.path == result.path, "Long spelling refused")
+            try require(relaunched.prepare(legacyFolder: source) { _ in }.path == result.path, "Long spelling not prepared")
+            record("First launch and receipts accept both spellings of the group container")
+        }
+
         do {
             let source = try folder("identity-source"), target = try folder("identity-shared").appendingPathComponent("identities.sqlite")
             let domain = "MaktabahIdentityAcceptance.\(UUID().uuidString)"

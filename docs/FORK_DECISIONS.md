@@ -1039,3 +1039,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** in landscape a long paragraph shows its first lines instead of the found words.
 - **Where:** `iOSCustomIbarotTextView.bounds` and `keepPlace`.
 - **Test:** `ReaderPlaceTests.testAFoundWordOutlivesTheLateRealHeight`, `testTheLineBeingReadOutlivesTheLateRealHeight`.
+
+### The shared notes folder has one spelling (2026-12-25)
+- **What:** `MaktabahUserDataStorage` compares folders by one path, without "/private", whether or not they exist yet.
+  A note or an add-on that finds no open notes database says so and asks to reopen the app.
+- **Why:** iOS reports the group container under `/private/var`, and Foundation drops "/private" only from a folder that
+  exists. On the first launch after an install the folder is created during preparation, so the same folder got two
+  spellings and preparation stopped ("Notes unavailable"), also on "Try Again". Until the next launch no note could be
+  saved (`AnnotationLocalEditorError` 0) and add-ons said "The original note could not be found".
+- **Rejected:** creating the folder before its path is read: an extension would then create it too.
+- **If undone:** every fresh install starts without notes until the app is closed and opened again.
+- **Where:** `MaktabahUserDataStorage.canonical`, `AnnotationLocalEditorError.errorDescription`.
+- **Test:** `UserDataStorageAcceptance.swift`, "First launch and receipts accept both spellings". It needs a temporary
+  folder under `/var`, as on a Mac.
