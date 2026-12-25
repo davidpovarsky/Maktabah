@@ -10,7 +10,7 @@ import ChavrusaUIRoutingHost
 @MainActor
 final class MaktabahNativeSearchContinuationCatalog {
     typealias Service = NativeSearchContinuationIntentService
-    typealias Metadata = MaktabahNativeSearchContinuationBinding.Metadata
+    typealias Metadata = MaayanotNativeSearchContinuationBinding.Metadata
     typealias Capture = @MainActor () throws -> Captured
 
     struct Captured {
@@ -251,7 +251,7 @@ final class MaktabahNativeSearchContinuationCatalog {
     /// the ordinary execution owner still requires foreground+UIKit readiness.
     static func captureOriginal(sceneID: UIStableID,
         readBindings: @escaping @MainActor () throws -> MaktabahNativeSceneBindings,
-        workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+        workspaceSource: MaayanotNativeWorkspaceProjectionSource,
         window: MaktabahNativeWindowObservation,
         windowTitle: String,
         readForeign: @MainActor () -> Void,
@@ -260,7 +260,7 @@ final class MaktabahNativeSearchContinuationCatalog {
         try validateScene()
         let bindings = try readBindings(), manager = bindings.manager
         let session = manager.unifiedSearchSession, model = manager.searchViewModel
-        let parent = try MaktabahNativeSearchEntryParentTransition(bindings: bindings)
+        let parent = try MaayanotNativeSearchEntryParentTransition(bindings: bindings)
         guard parent.tab == .search, parent.mode == .search,
               workspaceSource.isAuthoritative, let workspace = try workspaceSource.read(),
               workspace.attached, !workspace.isSwitching, workspace.sceneID == sceneID.rawValue,
@@ -272,7 +272,7 @@ final class MaktabahNativeSearchContinuationCatalog {
               !bindings.showSettings.wrappedValue, manager.alertMessage == nil else { throw ActionPortError.unavailable }
         _ = try window.validate()
         let reader = manager.activeTabId.flatMap { id in manager.openTabs.first { $0.id == id }?.viewModel }
-        let foreign = MaktabahNativeComponentSourceObservation {
+        let foreign = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.mappingOwnershipSource.event
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedContentId
@@ -284,7 +284,7 @@ final class MaktabahNativeSearchContinuationCatalog {
             _ = reader?.isPopoverPresented; _ = reader?.readerInspectorVisible
             readForeign()
         }
-        let validateParent: MaktabahNativeSearchContinuationBinding.Check = {
+        let validateParent: MaayanotNativeSearchContinuationBinding.Check = {
             [weak manager, weak session, weak model, weak workspace] in
             try foreign.validate(); _ = try window.validate(); try validateScene()
             let current = try readBindings()
@@ -304,7 +304,7 @@ final class MaktabahNativeSearchContinuationCatalog {
             try parent.validateBefore(current)
             try foreign.validate(); _ = try window.validate(); try validateScene()
         }
-        let metadata = try MaktabahNativeSearchContinuationBinding.captureMetadata(sceneID: sceneID.rawValue,
+        let metadata = try MaayanotNativeSearchContinuationBinding.captureMetadata(sceneID: sceneID.rawValue,
             session: session, currentSnapshot: currentSnapshot, originalWindow: { try window.validate() },
             validateParent: validateParent)
         return Captured(metadata: metadata, windowTitle: windowTitle)

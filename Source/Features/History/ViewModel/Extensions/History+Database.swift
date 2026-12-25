@@ -60,7 +60,7 @@ extension HistoryViewModel {
 
         // Books kept by number, from before readings carried their source. They
         // belong to the local library only and join the newer records below.
-        let isLocal = BackendCoordinator.shared.usesNativeMaktabahDataPath
+        let isLocal = BackendCoordinator.shared.usesNativeMaayanotDataPath
         let olderHistory = isLocal ? hIds.compactMap { id in
             booksDict[id].map { (book: $0, date: entriesByBookId[id]?.lastOpenedAt ?? .distantPast) }
         } : []

@@ -279,7 +279,7 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
     /// Only a consumed exact permit from the original controller's canonical
     /// reveal can enter this branch; ordinary taps keep the original toggle.
     func nativeRoutingExpandCategory(_ item: LibraryItem,
-                                     permit: MaktabahNativeLibraryExpansionPermit) throws {
+                                     permit: MaayanotNativeLibraryExpansionPermit) throws {
         guard case let .category(identifier, _) = item, !expandedCategories.contains(identifier) else {
             throw UIRouteError(.staleState, "native_library_category_changed")
         }

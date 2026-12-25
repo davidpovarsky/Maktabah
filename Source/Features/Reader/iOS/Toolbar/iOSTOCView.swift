@@ -18,10 +18,10 @@ struct iOSTOCView: View {
     let onSelect: (Int, String) -> Void
 
     @State private var searchText = ""
-    @State private var nativeQueryField = MaktabahNativeTOCQueryOriginalField()
+    @State private var nativeQueryField = MaayanotNativeTOCQueryOriginalField()
     @State private var expandedPaths: Set<ObjectIdentifier> = []
     @State private var selectionScroll = ContentsSelectionScroll()
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.dismiss) private var dismiss
     @Environment(\.layoutDirection) private var appLayoutDirection
     @Environment(\.readerSidebarOwnsToggle) private var sidebarOwnsToggle
@@ -179,12 +179,12 @@ struct iOSTOCView: View {
                             if identifiableNodes.isEmpty { ContentUnavailableView.search(text: searchText) }
                         }
                         .modifier(ContentsSelectionScrollObserver(scroll: selectionScroll))
-                        .modifier(MaktabahNativeTOCComponentContainer(
+                        .modifier(MaayanotNativeTOCComponentContainer(
                             model: tocViewModel, selectedId: selectedId, searchText: $searchText,
                             expandedPaths: $expandedPaths, proxy: proxy,
                             cancelPendingSelectionScroll: cancelPendingSelectionScroll))
                         .accessibilityIdentifier("toc-content-list")
-                        .background { MaktabahNativeTOCComponentMarker(anchor: .contents, model: tocViewModel) }
+                        .background { MaayanotNativeTOCComponentMarker(anchor: .contents, model: tocViewModel) }
                         .background {
                             if let binding = nativeRoutingSession?.tocQueryFocusBinding {
                                 MaktabahNativeTOCQueryField(original: nativeQueryField,
@@ -195,7 +195,7 @@ struct iOSTOCView: View {
                         }
                         .modifier(ReaderSidebarContentsSearch(text: userSearchText,
                             nativeQuery: nativeRoutingSession?.tocQueryFocusBinding.map {
-                                MaktabahNativeTOCQueryCopy(context: nativeQueryField,
+                                MaayanotNativeTOCQueryCopy(context: nativeQueryField,
                                     binding: $0, model: tocViewModel)
                             }))
                         .modifier(ReaderContentsTitleMode(isShared: sidebarUsesSharedSearch))
@@ -410,7 +410,7 @@ struct TOCStructurePicker: View {
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("toc-structure-picker")
-            .background { MaktabahNativeTOCComponentMarker(anchor: .structure, model: model) }
+            .background { MaayanotNativeTOCComponentMarker(anchor: .structure, model: model) }
             .padding(.horizontal)
             .padding(.vertical, 8)
             .background(Color.appBackground)

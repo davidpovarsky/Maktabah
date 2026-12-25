@@ -3,24 +3,24 @@ import SwiftUI
 
 /// Bounded source metadata from the original TOC and relationship providers.
 /// Selecting a row loads the same original compact reader, within this host.
-struct MaktabahCompactSourceLinksView: View {
+struct MaayanotCompactSourceLinksView: View {
     @Bindable var model: MaktabahCompactShareModel
     let panel: MaktabahCompactShareModel.SourcePanel
 
     var body: some View {
         Group {
             if model.isLoadingSourceEntries && model.sourceEntries.isEmpty {
-                ProgressView(MaktabahShareCopy.loading)
+                ProgressView(MaayanotShareCopy.loading)
             } else if let error = model.sourceEntriesError {
                 ContentUnavailableView {
-                    Label(MaktabahShareCopy.failure, icon: .book)
+                    Label(MaayanotShareCopy.failure, icon: .book)
                 } description: {
                     Text(error)
                 } actions: {
-                    Button(MaktabahShareCopy.retry) { model.loadSourceEntries() }
+                    Button(MaayanotShareCopy.retry) { model.loadSourceEntries() }
                 }
             } else if model.sourceEntries.isEmpty {
-                ContentUnavailableView(panel == .contents ? MaktabahShareCopy.noContents : MaktabahShareCopy.noRelated,
+                ContentUnavailableView(panel == .contents ? MaayanotShareCopy.noContents : MaayanotShareCopy.noRelated,
                                        icon: panel == .contents ? .contents : .relatedSources)
             } else {
                 List {
@@ -40,21 +40,21 @@ struct MaktabahCompactSourceLinksView: View {
                     }
                     if model.sourceEntriesTruncated {
                         if model.sourceEntryLimit < 100 {
-                            Button(MaktabahShareCopy.more) { model.loadSourceEntries(loadMore: true) }
+                            Button(MaayanotShareCopy.more) { model.loadSourceEntries(loadMore: true) }
                                 .disabled(model.isLoadingSourceEntries)
                         } else {
-                            Text(MaktabahShareCopy.boundedSources)
+                            Text(MaayanotShareCopy.boundedSources)
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
-                    if model.isLoadingSourceEntries { ProgressView(MaktabahShareCopy.loading) }
+                    if model.isLoadingSourceEntries { ProgressView(MaayanotShareCopy.loading) }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
             }
         }
         .themeBackground()
-        .navigationTitle(panel == .contents ? MaktabahShareCopy.contents : MaktabahShareCopy.related)
+        .navigationTitle(panel == .contents ? MaayanotShareCopy.contents : MaayanotShareCopy.related)
         .navigationBarTitleDisplayMode(.inline)
         .task { model.loadSourceEntries() }
         .onDisappear { model.cancelSourceEntries() }

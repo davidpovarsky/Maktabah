@@ -22,7 +22,7 @@ enum MaktabahSystemMenuContent {
         [UIAction(title: MaktabahSystemMenuText.string(title), attributes: .disabled) { _ in }]
     }
 
-    static func library(source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
+    static func library(source: MaayanotSystemMenuSource) async -> [UIMenuElement] {
         guard source.owner() != nil, BackendCoordinator.shared.activeCapabilities.contains(.catalog) else {
             return unavailable("Library unavailable")
         }
@@ -39,7 +39,7 @@ enum MaktabahSystemMenuContent {
     }
 
     private static func catalog(_ nodes: [LibraryCatalogNode], bounds: Range<Int>, path: [Int],
-                                source: MaktabahSystemMenuSource) -> [UIMenuElement] {
+                                source: MaayanotSystemMenuSource) -> [UIMenuElement] {
         guard source.owner() != nil else { return unavailable() }
         guard path.count < MaktabahSystemMenuPage.maximumTreeDepth else {
             return unavailable("Open the Library to continue browsing")
@@ -85,7 +85,7 @@ enum MaktabahSystemMenuContent {
         }
     }
 
-    static func tableOfContents(source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
+    static func tableOfContents(source: MaayanotSystemMenuSource) async -> [UIMenuElement] {
         guard let lease = MaktabahSystemMenuReader(source: source), let reader = lease.reader(),
               let book = reader.currentBook else { return unavailable("Select a book to read") }
         let model = reader.tocViewModel
@@ -182,9 +182,9 @@ enum MaktabahSystemMenuContent {
     }
 
 
-    static func savedLocations(_ kind: MaktabahSystemMenuSavedLocations.Kind,
-                               source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
-        guard let snapshot = await MaktabahSystemMenuSavedLocations.capture(kind, source: source) else {
+    static func savedLocations(_ kind: MaayanotSystemMenuSavedLocations.Kind,
+                               source: MaayanotSystemMenuSource) async -> [UIMenuElement] {
+        guard let snapshot = await MaayanotSystemMenuSavedLocations.capture(kind, source: source) else {
             return unavailable("Saved locations unavailable")
         }
         guard !snapshot.items.isEmpty else {
@@ -193,7 +193,7 @@ enum MaktabahSystemMenuContent {
         return savedLocations(snapshot, bounds: snapshot.items.indices)
     }
 
-    private static func savedLocations(_ snapshot: MaktabahSystemMenuSavedLocations,
+    private static func savedLocations(_ snapshot: MaayanotSystemMenuSavedLocations,
                                        bounds: Range<Int>) -> [UIMenuElement] {
         guard snapshot.isCurrent() else { return unavailable() }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
@@ -225,8 +225,8 @@ enum MaktabahSystemMenuContent {
         }
     }
 
-    static func commentaries(source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
-        guard let passage = MaktabahSystemMenuPassage(source: source) else {
+    static func commentaries(source: MaayanotSystemMenuSource) async -> [UIMenuElement] {
+        guard let passage = MaayanotSystemMenuPassage(source: source) else {
             return unavailable("Select a book to read")
         }
         guard BackendCoordinator.shared.activeCapabilities.contains(.links) else {
@@ -256,7 +256,7 @@ enum MaktabahSystemMenuContent {
     }
 
     private static func commentaryGroups(_ groups: [[LibraryRelatedSource]], bounds: Range<Int>,
-                                         passage: MaktabahSystemMenuPassage) -> [UIMenuElement] {
+                                         passage: MaayanotSystemMenuPassage) -> [UIMenuElement] {
         guard passage.isCurrent() else { return unavailable() }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
             return MaktabahSystemMenuPage.groups(in: bounds).map { range in
@@ -281,7 +281,7 @@ enum MaktabahSystemMenuContent {
     }
 
     private static func commentaryLinks(_ links: [LibraryRelatedSource], bounds: Range<Int>,
-                                        group: Int, passage: MaktabahSystemMenuPassage) -> [UIMenuElement] {
+                                        group: Int, passage: MaayanotSystemMenuPassage) -> [UIMenuElement] {
         guard passage.isCurrent() else { return unavailable() }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
             return MaktabahSystemMenuPage.groups(in: bounds).map { range in
@@ -305,14 +305,14 @@ enum MaktabahSystemMenuContent {
         }
     }
 
-    static func tabs(source: MaktabahSystemMenuSource) -> [UIMenuElement] {
+    static func tabs(source: MaayanotSystemMenuSource) -> [UIMenuElement] {
         guard let manager = source.owner(), source.isAvailable(destination: "native.library") else { return unavailable() }
         guard !manager.openTabs.isEmpty else { return unavailable("No open tabs") }
         return tabs(manager.openTabs, bounds: manager.openTabs.indices, source: source)
     }
 
     private static func tabs(_ tabs: [iOSNavigationManager.ReaderTab], bounds: Range<Int>,
-                             source: MaktabahSystemMenuSource) -> [UIMenuElement] {
+                             source: MaayanotSystemMenuSource) -> [UIMenuElement] {
         guard let manager = source.owner() else { return unavailable() }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
             return MaktabahSystemMenuPage.groups(in: bounds).map { range in
@@ -348,7 +348,7 @@ enum MaktabahSystemMenuContent {
 /// A read-only publication of the original saved-position stores. Menus do not
 /// copy persistence, change a favorite, or filter history through a screen's query.
 @MainActor
-final class MaktabahSystemMenuSavedLocations {
+final class MaayanotSystemMenuSavedLocations {
     enum Kind: String { case history, bookmarks }
     struct Item {
         let locator: TextLocator
@@ -363,25 +363,25 @@ final class MaktabahSystemMenuSavedLocations {
         let entry: ReadingEntry
         let registeredLocator: TextLocator?
     }
-    let source: MaktabahSystemMenuSource
+    let source: MaayanotSystemMenuSource
     let kind: Kind
     let items: [Item]
     private let qualified: QualifiedLocatorStore.PublicationSource.Observation
-    private let native: MaktabahNativeComponentSourceObservation?
+    private let native: MaayanotNativeComponentSourceObservation?
     private let nativeDataPath: Bool
     private let databaseGeneration: UInt64
     private let legacy: [Legacy]
 
-    private init(source: MaktabahSystemMenuSource, kind: Kind, items: [Item],
+    private init(source: MaayanotSystemMenuSource, kind: Kind, items: [Item],
                  qualified: QualifiedLocatorStore.PublicationSource.Observation,
-                 native: MaktabahNativeComponentSourceObservation?, nativeDataPath: Bool,
+                 native: MaayanotNativeComponentSourceObservation?, nativeDataPath: Bool,
                  databaseGeneration: UInt64, legacy: [Legacy]) {
         self.source = source; self.kind = kind; self.items = items
         self.qualified = qualified; self.native = native; self.nativeDataPath = nativeDataPath
         self.databaseGeneration = databaseGeneration; self.legacy = legacy
     }
 
-    static func capture(_ kind: Kind, source: MaktabahSystemMenuSource) async -> MaktabahSystemMenuSavedLocations? {
+    static func capture(_ kind: Kind, source: MaayanotSystemMenuSource) async -> MaayanotSystemMenuSavedLocations? {
         guard source.owner() != nil, source.isAvailable(destination: "native.library") else { return nil }
         let publication = await QualifiedLocatorStore.shared.entriesWithObservation()
         guard source.owner() != nil, !Task.isCancelled,
@@ -393,13 +393,13 @@ final class MaktabahSystemMenuSavedLocations {
         var items = records.map { Item(locator: $0.locator, title: $0.title, date: $0.lastOpened) }
         var identities = Set(items.map { $0.locator.persistenceKey })
         let model = HistoryViewModel.shared
-        let nativeDataPath = BackendCoordinator.shared.usesNativeMaktabahDataPath
+        let nativeDataPath = BackendCoordinator.shared.usesNativeMaayanotDataPath
         let databaseGeneration = OtzariaMaktabahBridge.shared.generationSnapshot()
         var legacy: [Legacy] = []
-        var native: MaktabahNativeComponentSourceObservation?
+        var native: MaayanotNativeComponentSourceObservation?
         if nativeDataPath {
             guard source.backend == .otzaria, OtzariaBackendActivation.isActive else { return nil }
-            native = MaktabahNativeComponentSourceObservation {
+            native = MaayanotNativeComponentSourceObservation {
                 _ = model.entriesByBookId; _ = model.historyOrder
                 _ = model.historyBooks; _ = model.favoriteBooks
                 for book in model.historyBooks + model.favoriteBooks {
@@ -442,7 +442,7 @@ final class MaktabahSystemMenuSavedLocations {
             if $0.date != $1.date { return $0.date > $1.date }
             return $0.locator.persistenceKey < $1.locator.persistenceKey
         }
-        let result = MaktabahSystemMenuSavedLocations(source: source, kind: kind, items: items,
+        let result = MaayanotSystemMenuSavedLocations(source: source, kind: kind, items: items,
             qualified: qualified, native: native, nativeDataPath: nativeDataPath,
             databaseGeneration: databaseGeneration, legacy: legacy)
         return result.isCurrent() ? result : nil
@@ -450,7 +450,7 @@ final class MaktabahSystemMenuSavedLocations {
 
     func isCurrent() -> Bool {
         guard source.owner() != nil, qualified.isCurrent,
-              BackendCoordinator.shared.usesNativeMaktabahDataPath == nativeDataPath else { return false }
+              BackendCoordinator.shared.usesNativeMaayanotDataPath == nativeDataPath else { return false }
         if source.backend == .otzaria,
            OtzariaMaktabahBridge.shared.generationSnapshot() != databaseGeneration { return false }
         do { try native?.validate() } catch { return false }

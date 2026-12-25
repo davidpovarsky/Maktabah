@@ -11,12 +11,12 @@ import SwiftUI
 
 struct iPhoneLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
-    @MaktabahNativeRecordedBinding var showSettings: Bool
+    @MaayanotNativeRecordedBinding var selectedTab: iOSTab
+    @MaayanotNativeRecordedBinding var showSettings: Bool
     @State private var showingAddFavorites = false
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var backendCoordinator = BackendCoordinator.shared
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
 
     var libraryOnly = false
 
@@ -51,7 +51,7 @@ struct iPhoneLayout: View {
         TabView(selection: shownTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
-                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .modifier(MaayanotNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
                     .overlay {
                         FirstFrameTabBarHider(hides: tabBarUnderReader == .hidden)
                             .allowsHitTesting(false).accessibilityHidden(true)
@@ -110,7 +110,7 @@ struct iPhoneLayout: View {
             if selectedTab != canonical {
                 selectedTab = canonical
             }
-            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
+            MaayanotNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
                 manager: bManager, mode: canonical.appMode) {
                 bManager.switchToMode(canonical.appMode)
             }

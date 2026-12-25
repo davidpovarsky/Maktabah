@@ -250,7 +250,7 @@ enum MaktabahBookUpdateSafety {
 
     #if !HQ_UPDATES_FIXTURE
     /// Exhaustive on purpose: adding a backend must not opt it into a foreign
-    /// catalog based on a saved raw string or usesNativeMaktabahDataPath.
+    /// catalog based on a saved raw string or usesNativeMaayanotDataPath.
     static func supportsLegacyUpdates(_ backend: BackendID) -> Bool {
         switch backend {
         case .otzaria, .sefaria, .sefariaEmbedded: false
@@ -258,7 +258,7 @@ enum MaktabahBookUpdateSafety {
     }
 
     @MainActor
-    static var isMaktabahActive: Bool {
+    static var isMaayanotActive: Bool {
         // Otzaria also uses the legacy data path. That flag is not update ownership.
         // Current downstream-only BackendID cases intentionally all fail this gate.
         supportsLegacyUpdates(BackendCoordinator.shared.activeBackendID) && !BackendCoordinator.shared.isTransitioning
@@ -266,7 +266,7 @@ enum MaktabahBookUpdateSafety {
 
     static func preflight() async throws -> Context {
         let context = try await MainActor.run {
-            guard isMaktabahActive else { throw Failure.unsupportedBackend }
+            guard isMaayanotActive else { throw Failure.unsupportedBackend }
             guard let main = AppConfig.mainDatabasePath, let special = AppConfig.specialDatabasePath,
                   let archives = AppConfig.archiveFilesPath else { throw Failure.missingFile }
             return Context(generation: BackendCoordinator.shared.generation,

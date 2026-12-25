@@ -92,7 +92,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
     func showLibrary() { library += 1 }
     func showContents() { contents += 1 }
 }
-@MainActor private enum MaktabahNativeReaderBinding {
+@MainActor private enum MaayanotNativeReaderBinding {
     static func appDestination(_ content: ActionReaderDestination) throws -> ActionReaderDestination { content }
 }
 @MainActor private final class MaktabahNativeTOCQueryParentPublication {
@@ -106,7 +106,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
     func didCall(_ step: Step) throws { events.append("did") }
     func finishOriginalCall() throws { events.append("finish") }
 }
-@MainActor private final class MaktabahNativeSearchEntryParentTransition {
+@MainActor private final class MaayanotNativeSearchEntryParentTransition {
     var popsBook = true, changesTab = true
     var before: (() throws -> Void)?
     func validateBefore(_ bindings: MaktabahNativeSceneBindings) throws { try before?() }
@@ -119,7 +119,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
     let columnVisibility = NativeBindingFixture<NavigationSplitViewVisibility>(.detailOnly)
     var sidebar: ReaderSidebarPageCoordinator? = ReaderSidebarPageCoordinator()
     var isPresentationReady = true
-    func isRootAvailable(_ root: MaktabahNativeRootDestination) -> Bool { true }
+    func isRootAvailable(_ root: MaayanotNativeRootDestination) -> Bool { true }
 @@PHONE_LITERAL_DEFAULT@@
 @@PHONE_LITERAL_BOUNDARY@@
 @@SEARCH_LITERAL_DEFAULT@@
@@ -212,7 +212,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
         let (f, command) = try await command()
         defer { f.authority.release(f.admitted) }
         var current = true
-        let source = MaktabahNativePublicInvocation(invocation: f.invocation, sceneID: f.sceneID,
+        let source = MaayanotNativePublicInvocation(invocation: f.invocation, sceneID: f.sceneID,
             snapshot: { try f.backend.currentBackendSnapshot() }, identity: { _, _ in },
             source: { if !current { throw ActionPortError.staleState } })
         try source.didActivate(sceneID: f.sceneID); try source.bindAdmission(f.admitted)
@@ -268,7 +268,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
         }
     }
     func testOriginalSearchParentValidatorCannotPublishPastFinalFence() throws {
-        let bindings = MaktabahNativeSceneBindings(), parent = MaktabahNativeSearchEntryParentTransition()
+        let bindings = MaktabahNativeSceneBindings(), parent = MaayanotNativeSearchEntryParentTransition()
         var current = true
         parent.before = { current = false }
         XCTAssertThrowsError(try bindings.presentOriginalSearchEntry(parent, beforeOriginalEffect: {

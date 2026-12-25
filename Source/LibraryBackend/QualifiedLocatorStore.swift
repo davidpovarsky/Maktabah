@@ -149,7 +149,7 @@ actor QualifiedLocatorStore {
             try authorizing()
             let key = requestID.uuidString.lowercased()
             if let existing = state.nativeFavoriteRequests?[key] {
-                guard existing == requestPayload else { throw MaktabahUserDataStorageError.conflict }
+                guard existing == requestPayload else { throw MaayanotUserDataStorageError.conflict }
                 return true
             }
             Self.applyFavorite(favorite, locator: locator, title: title, state: &state)
@@ -226,7 +226,7 @@ actor QualifiedLocatorStore {
             lock.lock(); defer { lock.unlock() }
             if shared {
                 guard fileURL.standardizedFileURL == destination.standardizedFileURL else {
-                    throw MaktabahUserDataStorageError.wrongLocation
+                    throw MaayanotUserDataStorageError.wrongLocation
                 }
                 return
             }
@@ -234,17 +234,17 @@ actor QualifiedLocatorStore {
             defer { withExtendedLifetime(lease) {} }
             let manager = FileManager.default
             if !manager.fileExists(atPath: destination.path) {
-                guard mayMigrate else { throw MaktabahUserDataStorageError.notPrepared }
+                guard mayMigrate else { throw MaayanotUserDataStorageError.notPrepared }
                 if manager.fileExists(atPath: fileURL.path) {
                     _ = try JSONDecoder().decode(State.self, from: Data(contentsOf: fileURL))
-                    try MaktabahUserDataAtomicFile.rename(fileURL, to: destination)
+                    try MaayanotUserDataAtomicFile.rename(fileURL, to: destination)
                 } else {
-                    try MaktabahUserDataAtomicFile.write(state, to: destination)
+                    try MaayanotUserDataAtomicFile.write(state, to: destination)
                 }
             }
             let data = try Data(contentsOf: destination)
             let decoded = try JSONDecoder().decode(State.self, from: data)
-            guard decoded.schemaVersion == 1 else { throw MaktabahUserDataStorageError.invalidState }
+            guard decoded.schemaVersion == 1 else { throw MaayanotUserDataStorageError.invalidState }
             fileURL = destination; shared = true; state = decoded; lastData = data
             publicationSource.willChange(); publicationSource.publish(fileURL: destination)
         }
@@ -291,13 +291,13 @@ actor QualifiedLocatorStore {
 
         private func reload() throws {
             guard FileManager.default.fileExists(atPath: fileURL.path) else {
-                if shared { throw MaktabahUserDataStorageError.notPrepared }
+                if shared { throw MaayanotUserDataStorageError.notPrepared }
                 return
             }
             let data = try Data(contentsOf: fileURL)
             guard data != lastData else { return }
             let decoded = try JSONDecoder().decode(State.self, from: data)
-            guard decoded.schemaVersion == 1 else { throw MaktabahUserDataStorageError.invalidState }
+            guard decoded.schemaVersion == 1 else { throw MaayanotUserDataStorageError.invalidState }
             publicationSource.willChange()
             state = decoded; lastData = data
             publicationSource.publish(fileURL: fileURL)

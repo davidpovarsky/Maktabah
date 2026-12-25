@@ -37,7 +37,7 @@ import ChavrusaUIRoutingHost
         private let roots: [ObjectIdentifier]
         private let rows: [(identity: LibraryTreeItemIdentifier, category: CategoryData)]
         private let childRevisions: [(NativeLibraryCategoryRevision, UInt64)]
-        private let observation: MaktabahNativeComponentSourceObservation
+        private let observation: MaayanotNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
         private let dataEvents: [LifecycleSubscription]
         private var entries: [Entry] = []
@@ -53,7 +53,7 @@ import ChavrusaUIRoutingHost
             let data = NativeComponentSourceObservation(read: {})
             dataPublication = data
             dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in data.invalidate() }]
-            observation = MaktabahNativeComponentSourceObservation {
+            observation = MaayanotNativeComponentSourceObservation {
                 _ = model.state; _ = model.hasLoadedLibrary
                 _ = model.loadedBackendID; _ = model.loadedBackendGeneration; _ = model.rootCategories
                 _ = model.viewMode; _ = model.filterMode; _ = model.isFlatMode
@@ -214,7 +214,7 @@ import ChavrusaUIRoutingHost
     }
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let commonReady: @MainActor () -> Bool
     private let originalLibrarySurfaceReady: @MainActor () -> Bool
@@ -237,7 +237,7 @@ import ChavrusaUIRoutingHost
     private var invalidated: (@MainActor () -> Void)?
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          workspacePresentation: MaktabahNativeWorkspacePresentationBinding,
          commonReady: @escaping @MainActor () -> Bool, windowReady: @escaping @MainActor () -> Bool,
          originalLibrarySurfaceReady: @escaping @MainActor () -> Bool,
@@ -269,7 +269,7 @@ import ChavrusaUIRoutingHost
               bindings.selectedTab.wrappedValue.canonical == .viewer, bindings.manager.currentMode == .viewer,
               !bindings.showSettings.wrappedValue, bindings.isPresentationReady,
               bindings.manager.alertMessage == nil, !BackendCoordinator.shared.isTransitioning,
-              MaktabahNativeRootDestination.library.isAvailable, originalLibrarySurfaceReady() else { return false }
+              MaayanotNativeRootDestination.library.isAvailable, originalLibrarySurfaceReady() else { return false }
         return true
     }
 
@@ -380,7 +380,7 @@ import ChavrusaUIRoutingHost
         let manager = bindings.manager
         let book = manager.selectedBook, bookMode = manager.selectedBookPresentationMode
         let reader = manager.activeReaderViewModel
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? self.workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.errorMessage; _ = workspace.store.loadError
             _ = mapping.source.event; _ = stored.source.event
@@ -593,7 +593,7 @@ import ChavrusaUIRoutingHost
               let original = controller.viewIfLoaded, original.window === window,
               !controller.isBeingDismissed, !controller.isMovingFromParent,
               window.windowScene?.session.persistentIdentifier == sceneID.rawValue else { throw stale() }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(original)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(original)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.visible.width > 1, actual.visible.height > 1 else {
             throw UIRouteError(.unavailable, "native_library_query_list_not_visible")
@@ -610,7 +610,7 @@ import ChavrusaUIRoutingHost
               model.searchQuery.utf8.elementsEqual(source.query.utf8) else {
             throw UIRouteError(.unavailable, "native_library_query_results_not_published")
         }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(list)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(list)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.visible.width > 1, actual.visible.height > 1,
               actual.frame.width.isFinite, actual.frame.height.isFinite else {

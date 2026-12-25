@@ -9,9 +9,9 @@ import UIKit
 
 struct iPadLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
-    @MaktabahNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
-    @MaktabahNativeRecordedBinding var showSettings: Bool
+    @MaayanotNativeRecordedBinding var selectedTab: iOSTab
+    @MaayanotNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
+    @MaayanotNativeRecordedBinding var showSettings: Bool
     @Bindable var sidebar: ReaderSidebarPageCoordinator
 
     @State private var showingAddFavorites = false
@@ -41,7 +41,7 @@ struct iPadLayout: View {
     @StateObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.exact9401Workspace) private var workspace
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
     @Environment(\.locale) private var locale
 
     private var localized: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
@@ -284,7 +284,7 @@ struct iPadLayout: View {
         TabView(selection: selectedRoute) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
                 viewerTabContent
-                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .modifier(MaayanotNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
                     .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
             }
             .customizationID("root.viewer")
@@ -377,7 +377,7 @@ struct iPadLayout: View {
         .sheet(isPresented: $showingProfilesSheet) {
             if let workspace {
                 StudyProfileManagementView(workspace: workspace, manager: bManager)
-                    .environment(\.maktabahNativeRoutingSession, routingSession)
+                    .environment(\.maayanotNativeRoutingSession, routingSession)
             }
         }
         .onAppear {
@@ -425,7 +425,7 @@ struct iPadLayout: View {
             if canonical != .viewer {
                 isReadingBook = false
             }
-            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
+            MaayanotNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
                 manager: bManager, mode: canonical.appMode) {
                 bManager.switchToMode(canonical.appMode)
             }
@@ -600,7 +600,7 @@ struct iPadLayout: View {
                     },
                     onClose: { sidebar.overview.requestClose(id) }
                 )
-                .environment(\.maktabahNativeRoutingSession, routingSession)
+                .environment(\.maayanotNativeRoutingSession, routingSession)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .ignoresSafeArea()

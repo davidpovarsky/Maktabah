@@ -25,13 +25,13 @@ import OtzariaUIRouting
     }
 
     static let destination = UIDestinationID(rawValue: "native.reader.toc")!
-    static var descriptors: [MaktabahNativeComponentDescriptor] {
+    static var descriptors: [MaayanotNativeComponentDescriptor] {
         Anchor.allCases.map { .init(anchor: $0.id, title: $0.title) }
     }
 
     static func makeOwner(manager: iOSNavigationManager,
-                          phonePresentation: MaktabahNativePhoneTOCPresentationBinding? = nil) -> MaktabahNativeComponentOwner {
-        MaktabahNativeComponentOwner(
+                          phonePresentation: MaayanotNativePhoneTOCPresentationBinding? = nil) -> MaayanotNativeComponentOwner {
+        MaayanotNativeComponentOwner(
             destination: destination, presentation: .currentTab, descriptors: descriptors,
             available: { [weak manager] id in
                 guard let manager, let anchor = Anchor(rawValue: id.rawValue) else { return false }
@@ -157,7 +157,7 @@ import OtzariaUIRouting
         let model = reader.tocViewModel
         // One-shot original Observation detects a change even if values return
         // to their captured state before Core resumes. It never refreshes source.
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = manager.activeTabId
             _ = manager.openTabs
             _ = reader.backendSection
@@ -214,7 +214,7 @@ import OtzariaUIRouting
 
 /// The original list owns expansion and scrolling. These callbacks expose its
 /// rendering only; the shared owner retains the one original command/admission.
-struct MaktabahNativeTOCComponentContainer: ViewModifier {
+struct MaayanotNativeTOCComponentContainer: ViewModifier {
     let model: BookTOCViewModel
     let selectedId: Int?
     @Binding var searchText: String
@@ -222,8 +222,8 @@ struct MaktabahNativeTOCComponentContainer: ViewModifier {
     let proxy: ScrollViewProxy
     let cancelPendingSelectionScroll: @MainActor () -> Void
     @Environment(iOSNavigationManager.self) private var manager
-    @Environment(\.maktabahNativeRoutingSession) private var session
-    @State private var presentation = MaktabahNativeTOCLayoutPresentation()
+    @Environment(\.maayanotNativeRoutingSession) private var session
+    @State private var presentation = MaayanotNativeTOCLayoutPresentation()
 
     private var selectedNode: TOCNode? {
         guard MaktabahNativeTOCComponents.owns(model, manager: manager),
@@ -235,23 +235,23 @@ struct MaktabahNativeTOCComponentContainer: ViewModifier {
     func body(content: Content) -> some View {
         let owner = session?.componentOwner(for: MaktabahNativeTOCComponents.destination)
         let node = selectedNode
-        let key = MaktabahNativeTOCLayoutKey(
+        let key = MaayanotNativeTOCLayoutKey(
             model: ObjectIdentifier(model), selectedID: selectedId,
             selectedNode: node.map(ObjectIdentifier.init),
             structure: model.selectedStructureID, expanded: expandedPaths, search: searchText)
         let rowContext = owner.flatMap { owner in
-            node.map { MaktabahNativeTOCRowContext(owner: owner, node: $0, viewID: presentation.viewID) }
+            node.map { MaayanotNativeTOCRowContext(owner: owner, node: $0, viewID: presentation.viewID) }
         }
         content
-            .environment(\.maktabahNativeTOCRowContext, searchText.isEmpty ? rowContext : nil)
+            .environment(\.maayanotNativeTOCRowContext, searchText.isEmpty ? rowContext : nil)
             .background {
                 if let owner {
-                    MaktabahNativeTOCLayoutPublisher(owner: owner, presentation: presentation, key: key)
+                    MaayanotNativeTOCLayoutPublisher(owner: owner, presentation: presentation, key: key)
                 }
             }
-            .modifier(MaktabahNativeTOCScrollLayoutObserver(
+            .modifier(MaayanotNativeTOCScrollLayoutObserver(
                 owner: owner, presentation: presentation, key: key))
-            .modifier(MaktabahNativeComponentContainer(
+            .modifier(MaayanotNativeComponentContainer(
                 owner: owner, blocked: { !MaktabahNativeTOCComponents.owns(model, manager: manager) },
                 viewID: presentation.viewID, layoutRevision: presentation.layoutRevision,
                 componentAvailable: { anchor in
@@ -279,7 +279,7 @@ struct MaktabahNativeTOCComponentContainer: ViewModifier {
                     }
                     // Exact private source identity, distinct from possibly
                     // duplicate legacy integer IDs. This never selects a node.
-                    proxy.scrollTo(MaktabahNativeTOCRowIdentity(
+                    proxy.scrollTo(MaayanotNativeTOCRowIdentity(
                         viewID: presentation.viewID, node: ObjectIdentifier(node)), anchor: .center)
                     return .rendered
                 }
@@ -287,57 +287,57 @@ struct MaktabahNativeTOCComponentContainer: ViewModifier {
     }
 }
 
-struct MaktabahNativeTOCComponentMarker: View {
+struct MaayanotNativeTOCComponentMarker: View {
     let anchor: MaktabahNativeTOCComponents.Anchor
     let model: BookTOCViewModel
     @Environment(iOSNavigationManager.self) private var manager
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
 
     var body: some View {
         if MaktabahNativeTOCComponents.owns(model, manager: manager),
            let owner = session?.componentOwner(for: MaktabahNativeTOCComponents.destination) {
-            MaktabahNativeComponentWitness(anchor: anchor.id, owner: owner)
+            MaayanotNativeComponentWitness(anchor: anchor.id, owner: owner)
         }
     }
 }
 /// Private identity is attached in the background of the exact ORIGINAL row.
 /// Its existing label, action, selected trait and toc-row-<id> remain untouched.
-private struct MaktabahNativeTOCRowIdentity: Hashable {
+private struct MaayanotNativeTOCRowIdentity: Hashable {
     let viewID: UUID
     let node: ObjectIdentifier
 }
 
-private struct MaktabahNativeTOCRowContext {
-    let owner: MaktabahNativeComponentOwner
+private struct MaayanotNativeTOCRowContext {
+    let owner: MaayanotNativeComponentOwner
     let node: TOCNode
     let viewID: UUID
 }
-private struct MaktabahNativeTOCRowContextKey: EnvironmentKey {
-    static var defaultValue: MaktabahNativeTOCRowContext? { nil }
+private struct MaayanotNativeTOCRowContextKey: EnvironmentKey {
+    static var defaultValue: MaayanotNativeTOCRowContext? { nil }
 }
 private extension EnvironmentValues {
-    var maktabahNativeTOCRowContext: MaktabahNativeTOCRowContext? {
-        get { self[MaktabahNativeTOCRowContextKey.self] }
-        set { self[MaktabahNativeTOCRowContextKey.self] = newValue }
+    var maayanotNativeTOCRowContext: MaayanotNativeTOCRowContext? {
+        get { self[MaayanotNativeTOCRowContextKey.self] }
+        set { self[MaayanotNativeTOCRowContextKey.self] = newValue }
     }
 }
 
-struct MaktabahNativeTOCSelectedRowMarker: View {
+struct MaayanotNativeTOCSelectedRowMarker: View {
     let item: TOCNode
-    @Environment(\.maktabahNativeTOCRowContext) private var context
+    @Environment(\.maayanotNativeTOCRowContext) private var context
 
     var body: some View {
         if let context, context.node === item {
-            MaktabahNativeComponentWitness(
+            MaayanotNativeComponentWitness(
                 anchor: MaktabahNativeTOCComponents.Anchor.currentSelection.id, owner: context.owner)
-                .id(MaktabahNativeTOCRowIdentity(viewID: context.viewID, node: ObjectIdentifier(item)))
+                .id(MaayanotNativeTOCRowIdentity(viewID: context.viewID, node: ObjectIdentifier(item)))
         }
     }
 }
 
 /// Values come from original view state; changing this key is never itself a
 /// layout publication. Only the native callbacks below advance the revision.
-private struct MaktabahNativeTOCLayoutKey: Equatable {
+private struct MaayanotNativeTOCLayoutKey: Equatable {
     let model: ObjectIdentifier
     let selectedID: Int?
     let selectedNode: ObjectIdentifier?
@@ -345,25 +345,25 @@ private struct MaktabahNativeTOCLayoutKey: Equatable {
     let expanded: Set<ObjectIdentifier>
     let search: String
 }
-private struct MaktabahNativeTOCScrollGeometry: Equatable {
+private struct MaayanotNativeTOCScrollGeometry: Equatable {
     let contentSize: CGSize
     let containerSize: CGSize
     let visibleRect: CGRect
 }
 
 @MainActor @Observable
-private final class MaktabahNativeTOCLayoutPresentation {
+private final class MaayanotNativeTOCLayoutPresentation {
     let viewID = UUID()
     private(set) var layoutRevision: UInt64 = 0
     private(set) var publisherToken: UUID?
     @ObservationIgnored private var activeToken: UUID?
-    @ObservationIgnored private weak var owner: MaktabahNativeComponentOwner?
-    @ObservationIgnored private var currentKey: MaktabahNativeTOCLayoutKey?
-    @ObservationIgnored private var publishedKey: MaktabahNativeTOCLayoutKey?
+    @ObservationIgnored private weak var owner: MaayanotNativeComponentOwner?
+    @ObservationIgnored private var currentKey: MaayanotNativeTOCLayoutKey?
+    @ObservationIgnored private var publishedKey: MaayanotNativeTOCLayoutKey?
     @ObservationIgnored private var previousFrame: CGRect?
-    @ObservationIgnored private var previousGeometry: MaktabahNativeTOCScrollGeometry?
+    @ObservationIgnored private var previousGeometry: MaayanotNativeTOCScrollGeometry?
 
-    func activate(token: UUID, owner: MaktabahNativeComponentOwner, key: MaktabahNativeTOCLayoutKey) {
+    func activate(token: UUID, owner: MaayanotNativeComponentOwner, key: MaayanotNativeTOCLayoutKey) {
         guard owner.owns(viewID: viewID) else { return }
         if activeToken != token || self.owner !== owner {
             publishedKey = nil; previousFrame = nil; previousGeometry = nil
@@ -372,7 +372,7 @@ private final class MaktabahNativeTOCLayoutPresentation {
         publisherToken = token
     }
 
-    func update(token: UUID, key: MaktabahNativeTOCLayoutKey) {
+    func update(token: UUID, key: MaayanotNativeTOCLayoutKey) {
         guard activeToken == token else { return }
         currentKey = key
     }
@@ -389,12 +389,12 @@ private final class MaktabahNativeTOCLayoutPresentation {
         }
     }
 
-    private func accepts(token: UUID, owner: MaktabahNativeComponentOwner, key: MaktabahNativeTOCLayoutKey) -> Bool {
+    private func accepts(token: UUID, owner: MaayanotNativeComponentOwner, key: MaayanotNativeTOCLayoutKey) -> Bool {
         activeToken == token && self.owner === owner && currentKey == key && owner.owns(viewID: viewID)
     }
 
-    func publishLayout(token: UUID, owner: MaktabahNativeComponentOwner,
-                       key: MaktabahNativeTOCLayoutKey, frame: CGRect) {
+    func publishLayout(token: UUID, owner: MaayanotNativeComponentOwner,
+                       key: MaayanotNativeTOCLayoutKey, frame: CGRect) {
         guard accepts(token: token, owner: owner, key: key),
               frame.width.isFinite, frame.height.isFinite, frame.width > 0, frame.height > 0,
               publishedKey != key || previousFrame != frame else { return }
@@ -402,8 +402,8 @@ private final class MaktabahNativeTOCLayoutPresentation {
         layoutRevision &+= 1
     }
 
-    func publishScroll(token: UUID, owner: MaktabahNativeComponentOwner,
-                       key: MaktabahNativeTOCLayoutKey, geometry: MaktabahNativeTOCScrollGeometry) {
+    func publishScroll(token: UUID, owner: MaayanotNativeComponentOwner,
+                       key: MaayanotNativeTOCLayoutKey, geometry: MaayanotNativeTOCScrollGeometry) {
         guard accepts(token: token, owner: owner, key: key),
               geometry.contentSize.width.isFinite, geometry.contentSize.height.isFinite,
               geometry.containerSize.width.isFinite, geometry.containerSize.height.isFinite,
@@ -416,7 +416,7 @@ private final class MaktabahNativeTOCLayoutPresentation {
         layoutRevision &+= 1
     }
 
-    func hasPublication(for key: MaktabahNativeTOCLayoutKey) -> Bool {
+    func hasPublication(for key: MaayanotNativeTOCLayoutKey) -> Bool {
         guard let activeToken, let owner else { return false }
         return accepts(token: activeToken, owner: owner, key: key) && publishedKey == key
     }
@@ -424,17 +424,17 @@ private final class MaktabahNativeTOCLayoutPresentation {
 
 /// The actual original List's native geometry supplies offscreen expansion
 /// publication. Route/expansion values are deliberately absent from transform.
-private struct MaktabahNativeTOCScrollLayoutObserver: ViewModifier {
-    let owner: MaktabahNativeComponentOwner?
-    let presentation: MaktabahNativeTOCLayoutPresentation
-    let key: MaktabahNativeTOCLayoutKey
+private struct MaayanotNativeTOCScrollLayoutObserver: ViewModifier {
+    let owner: MaayanotNativeComponentOwner?
+    let presentation: MaayanotNativeTOCLayoutPresentation
+    let key: MaayanotNativeTOCLayoutKey
 
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
             let token = presentation.publisherToken
-            content.onScrollGeometryChange(for: MaktabahNativeTOCScrollGeometry.self) { geometry in
-                MaktabahNativeTOCScrollGeometry(contentSize: geometry.contentSize,
+            content.onScrollGeometryChange(for: MaayanotNativeTOCScrollGeometry.self) { geometry in
+                MaayanotNativeTOCScrollGeometry(contentSize: geometry.contentSize,
                     containerSize: geometry.containerSize, visibleRect: geometry.visibleRect)
             } action: { _, geometry in
                 guard let owner, let token else { return }
@@ -450,10 +450,10 @@ private struct MaktabahNativeTOCScrollLayoutObserver: ViewModifier {
 /// A passive background of the ORIGINAL ThemeList, with its own mount token.
 /// It does not force layout, search UIKit trees, create a scroll view, receive
 /// touches, appear in accessibility, synthesize a receipt or schedule a timer.
-private struct MaktabahNativeTOCLayoutPublisher: UIViewRepresentable {
-    let owner: MaktabahNativeComponentOwner
-    let presentation: MaktabahNativeTOCLayoutPresentation
-    let key: MaktabahNativeTOCLayoutKey
+private struct MaayanotNativeTOCLayoutPublisher: UIViewRepresentable {
+    let owner: MaayanotNativeComponentOwner
+    let presentation: MaayanotNativeTOCLayoutPresentation
+    let key: MaayanotNativeTOCLayoutKey
 
     func makeUIView(context: Context) -> Marker {
         Marker(owner: owner, presentation: presentation, key: key)
@@ -465,20 +465,20 @@ private struct MaktabahNativeTOCLayoutPublisher: UIViewRepresentable {
 
     final class Marker: UIView {
         private(set) var token = UUID()
-        private weak var owner: MaktabahNativeComponentOwner?
-        private weak var presentation: MaktabahNativeTOCLayoutPresentation?
-        private var key: MaktabahNativeTOCLayoutKey
+        private weak var owner: MaayanotNativeComponentOwner?
+        private weak var presentation: MaayanotNativeTOCLayoutPresentation?
+        private var key: MaayanotNativeTOCLayoutKey
         private var retired = false
-        private var lastLayout: (MaktabahNativeTOCLayoutKey, CGRect)?
+        private var lastLayout: (MaayanotNativeTOCLayoutKey, CGRect)?
 
-        init(owner: MaktabahNativeComponentOwner, presentation: MaktabahNativeTOCLayoutPresentation,
-             key: MaktabahNativeTOCLayoutKey) {
+        init(owner: MaayanotNativeComponentOwner, presentation: MaayanotNativeTOCLayoutPresentation,
+             key: MaayanotNativeTOCLayoutKey) {
             self.owner = owner; self.presentation = presentation; self.key = key
             super.init(frame: .zero)
             isUserInteractionEnabled = false; isAccessibilityElement = false; backgroundColor = .clear
         }
         required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
-        func update(owner: MaktabahNativeComponentOwner, key: MaktabahNativeTOCLayoutKey) {
+        func update(owner: MaayanotNativeComponentOwner, key: MaayanotNativeTOCLayoutKey) {
             if self.owner !== owner {
                 presentation?.invalidate(token: token)
                 token = UUID(); lastLayout = nil

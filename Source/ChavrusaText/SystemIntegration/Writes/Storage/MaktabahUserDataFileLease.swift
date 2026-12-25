@@ -5,7 +5,7 @@ import Darwin
 import Glibc
 #endif
 
-enum MaktabahUserDataStorageError: LocalizedError {
+enum MaayanotUserDataStorageError: LocalizedError {
     case notPrepared, busy, conflict, invalidState, wrongLocation
 
     var errorDescription: String? {
@@ -40,7 +40,7 @@ final class MaktabahUserDataFileLease: @unchecked Sendable {
         let operation = (exclusive ? LOCK_EX : LOCK_SH) | (wait ? 0 : LOCK_NB)
         if flock(fd, operation) != 0 {
             let error = errno; close(fd)
-            if error == EWOULDBLOCK || error == EAGAIN { throw MaktabahUserDataStorageError.busy }
+            if error == EWOULDBLOCK || error == EAGAIN { throw MaayanotUserDataStorageError.busy }
             throw NSError(domain: NSPOSIXErrorDomain, code: Int(error))
         }
         descriptor = fd
@@ -65,7 +65,7 @@ final class MaktabahUserDataFileLease: @unchecked Sendable {
     }
 }
 
-enum MaktabahUserDataAtomicFile {
+enum MaayanotUserDataAtomicFile {
     static func write<Value: Encodable>(_ value: Value, to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
@@ -76,7 +76,7 @@ enum MaktabahUserDataAtomicFile {
     /// either rename the exact files or stop with both locations recoverable.
     static func rename(_ source: URL, to destination: URL) throws {
         guard !FileManager.default.fileExists(atPath: destination.path) else {
-            throw MaktabahUserDataStorageError.conflict
+            throw MaayanotUserDataStorageError.conflict
         }
         let result = source.path.withCString { from in
             destination.path.withCString { to in

@@ -94,7 +94,7 @@ try:
     menu_slices=[declaration(menu,m) for m in menu_markers]
     for m,s in zip(menu_markers,menu_slices):report['method_slices'][m]=sha(s.encode())
     menu_hook='''
-    static func callerControlNavigate(_ intent: PublicNavigationSpecV2, source: MaktabahSystemMenuSource,
+    static func callerControlNavigate(_ intent: PublicNavigationSpecV2, source: MaayanotSystemMenuSource,
                                      isCurrent: @escaping @MainActor () -> Bool) async throws {
         let request = try ReaderRequest(source: source, isCurrent: isCurrent)
         CallerFixture.expectedInvocation = request.invocation
@@ -120,7 +120,7 @@ try:
        {'path':router_path,'change':'Exact storage, cancel, requireCurrent, navigate and error declaration extracted; CoreSpotlight activity/Combine scheduling/error UI excluded. Same-file hook selects current request and invokes original navigate.'}]
     service_path='Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift'
     service=(receipt.parent/'inputs'/service_path).read_text()
-    helpers=declaration(service,'@MainActor\nenum MaktabahOriginalReadingUnit')+'\n'+declaration(service,'enum MaktabahBackgroundLibraryError')
+    helpers=declaration(service,'@MainActor\nenum MaayanotOriginalReadingUnit')+'\n'+declaration(service,'enum MaayanotBackgroundLibraryError')
     extra.append(write('OriginalReadingHelper.swift','import Foundation\nimport OtzariaActionCore\n'+helpers+'\n'))
     report['source_transformations'].append({'path':service_path,'input_sha256':sha(service.encode()),'change':'Two unchanged helper/error declarations only. Not exercised as new reading controls.'})
     originals=['Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift',

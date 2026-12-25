@@ -143,7 +143,7 @@ final class MaktabahShareWriteSession {
     }
 
     private func message(_ error: Error) -> String {
-        (error as? LocalizedError)?.errorDescription ?? MaktabahShareCopy.failure
+        (error as? LocalizedError)?.errorDescription ?? MaayanotShareCopy.failure
     }
 }
 #endif

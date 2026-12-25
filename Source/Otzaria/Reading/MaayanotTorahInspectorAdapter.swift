@@ -4,7 +4,7 @@ import Foundation
 import TorahInspectorCore
 
 @MainActor
-final class MaktabahTorahInspectorSession {
+final class MaayanotTorahInspectorSession {
     private let coordinator: BackendCoordinator
     private let otzaria: OtzariaMaktabahBridge
     private var resourceGeneration: UInt64
@@ -12,7 +12,7 @@ final class MaktabahTorahInspectorSession {
     private var noteChanges: AnyCancellable?
     private var cachedSourceRegistry: TorahProviderRegistry?
     private var cachedProviderAdapters: [BackendID: MaktabahTorahProviderAdapter] = [:]
-    private var fixedProviderSessions: [BackendID: MaktabahTorahInspectorSession] = [:]
+    private var fixedProviderSessions: [BackendID: MaayanotTorahInspectorSession] = [:]
     private weak var providerZayit: ZayitSearchSessionController?
     private var providerPreparation: Task<Void, Error>?
     private var providerPreparationID: UUID?
@@ -97,10 +97,10 @@ final class MaktabahTorahInspectorSession {
     func replacementForTextMode(
         _ mode: LibraryReaderTextMode,
         viewModel: ReaderViewModel
-    ) -> MaktabahTorahInspectorSession? {
+    ) -> MaayanotTorahInspectorSession? {
         guard preferredMode != mode else { return nil }
         retireProviderSources()
-        return MaktabahTorahInspectorSession(
+        return MaayanotTorahInspectorSession(
             coordinator: coordinator,
             otzaria: otzaria,
             preferredMode: mode,
@@ -223,7 +223,7 @@ final class MaktabahTorahInspectorSession {
             }
             var adapters: [MaktabahTorahProviderAdapter] = []
             for backend in [BackendID.otzaria, .sefaria] {
-                let sourceSession: MaktabahTorahInspectorSession
+                let sourceSession: MaayanotTorahInspectorSession
                 let sourceCoordinator: BackendCoordinator
                 if coordinator.activeBackendID == backend {
                     sourceSession = self
@@ -234,7 +234,7 @@ final class MaktabahTorahInspectorSession {
                     // original singleton engines without selecting/persisting UI.
                     sourceCoordinator = BackendCoordinator(initialBackend: backend)
                     BackendComposition.registerAll(with: sourceCoordinator)
-                    sourceSession = MaktabahTorahInspectorSession(coordinator: sourceCoordinator,
+                    sourceSession = MaayanotTorahInspectorSession(coordinator: sourceCoordinator,
                         otzaria: otzaria, preferredMode: preferredMode, sourceRegistry: registry)
                     fixedProviderSessions[backend] = sourceSession
                 }
@@ -382,7 +382,7 @@ final class MaktabahTorahInspectorSession {
 
         // Check if incoming locator contains an Otzaria line (e.g. from renderedSegment(at:))
         if let locator = sefariaLocator, locator.backend == .otzaria,
-           let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
+           let bookID = MaayanotTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
            case .legacyLine(let lineIndex) = locator.position {
             let mode = otzaria.currentReadingUnitMode
             if let unit = otzaria.cachedReadingUnit(
@@ -515,7 +515,7 @@ final class MaktabahTorahInspectorSession {
         }
     }
 
-    private func originalSourceSession(providerID: String?, generation: UInt64) throws -> MaktabahTorahInspectorSession {
+    private func originalSourceSession(providerID: String?, generation: UInt64) throws -> MaayanotTorahInspectorSession {
         try requireCurrentGeneration(generation)
         let backend: BackendID
         if let providerID {
@@ -530,7 +530,7 @@ final class MaktabahTorahInspectorSession {
     }
 
     private func withOriginalSource<Value: Sendable>(providerID: String?, generation: UInt64,
-        operation: @MainActor (MaktabahTorahInspectorSession) async throws -> Value) async throws -> Value {
+        operation: @MainActor (MaayanotTorahInspectorSession) async throws -> Value) async throws -> Value {
         let original = try originalSourceSession(providerID: providerID, generation: generation)
         let value = try await operation(original)
         guard try originalSourceSession(providerID: providerID, generation: generation) === original else {
@@ -692,7 +692,7 @@ final class MaktabahTorahInspectorSession {
         } else if reference.hasPrefix("otzaria:unit:") {
             if let cached = otzariaUnitsByReference[key] {
                 resolvedUnit = cached
-            } else if let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
+            } else if let bookID = MaayanotTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
                       case .legacyLine(let lineIndex) = locator.position {
                 resolvedUnit = bridge.cachedReadingUnit(bookId: bookID, contentId: lineIndex, mode: currentMode)
                 resolvedBookID = bookID
@@ -708,7 +708,7 @@ final class MaktabahTorahInspectorSession {
                 }
                 resolvedUnit = bridge.cachedReadingUnit(bookId: bookID, contentId: lineIndex, mode: requestMode)
             }
-        } else if let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
+        } else if let bookID = MaayanotTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
                   case .legacyLine(let lineIndex) = locator.position {
             resolvedBookID = bookID
             resolvedLineIndices = [lineIndex]
@@ -750,7 +750,7 @@ final class MaktabahTorahInspectorSession {
             let librarySources = OtzariaInspectorRelationshipsProvider.panelSources(rawSources)
             let bookIds = Array(Set(librarySources.compactMap { source -> Int? in
                 guard source.locator.backend == .otzaria else { return nil }
-                return MaktabahTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
+                return MaayanotTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
             }))
             let authorNamesByBookId = bridge.authorNames(forBookIds: bookIds)
 
@@ -758,11 +758,11 @@ final class MaktabahTorahInspectorSession {
 
             var locatorsToRemember: [(String, TextLocator)] = []
             let mapped = librarySources.map { source -> TorahLinkedSource in
-                let sourceReference = MaktabahTorahInspectorFormatting.reference(for: source.locator)
+                let sourceReference = MaayanotTorahInspectorFormatting.reference(for: source.locator)
                 locatorsToRemember.append((sourceReference, source.locator))
 
                 let usesHebrewReference = preferredMode != .translation
-                let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
+                let bookID = MaayanotTorahInspectorFormatting.otzariaBookID(from: source.locator.workKey)
                 let heRef: String? = if let bookID, case .legacyLine(let line) = source.locator.position {
                     bridge.readableReference(source.heRef, title: source.displayRef, bookID: bookID, lineIndex: line)
                 } else { source.heRef }
@@ -793,8 +793,8 @@ final class MaktabahTorahInspectorSession {
                     license: source.license,
                     canonicalBookID: "\(source.locator.backend.rawValue):\(source.locator.workKey)",
                     anchorRefs: source.anchorRefs,
-                    relationshipKind: MaktabahTorahInspectorFormatting.relationshipKind(category: source.category, type: source.type),
-                    semanticCategory: MaktabahTorahInspectorFormatting.semanticCategory(category: source.category, type: source.type),
+                    relationshipKind: MaayanotTorahInspectorFormatting.relationshipKind(category: source.category, type: source.type),
+                    semanticCategory: MaayanotTorahInspectorFormatting.semanticCategory(category: source.category, type: source.type),
                     rawProviderPayload: source.locator.persistenceKey
                 )
             }
@@ -1133,7 +1133,7 @@ final class MaktabahTorahInspectorSession {
         locator: TextLocator,
         requestedReference: String
     ) async throws -> TorahTextDocument {
-        guard let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
+        guard let bookID = MaayanotTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
               case .legacyLine(let lineIndex) = locator.position else {
             throw TorahError.invalidReference
         }
@@ -1266,7 +1266,7 @@ final class MaktabahTorahInspectorSession {
                     mode: preferredMode
                 )
                 guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-                let reference = MaktabahTorahInspectorFormatting.reference(for: segment.locator)
+                let reference = MaayanotTorahInspectorFormatting.reference(for: segment.locator)
                 locatorsToRemember.append((reference, segment.locator))
                 let heRef = preferredMode == .translation ? nil : (segment.heRef?.isEmpty == false ? segment.heRef : "שורה \(index + 1)")
                 return TorahTextSegment(
@@ -1279,10 +1279,10 @@ final class MaktabahTorahInspectorSession {
             guard !mappedSegments.isEmpty else { throw TorahError.noText }
 
             if let previous = section.previous {
-                locatorsToRemember.append((MaktabahTorahInspectorFormatting.reference(for: previous), previous))
+                locatorsToRemember.append((MaayanotTorahInspectorFormatting.reference(for: previous), previous))
             }
             if let next = section.next {
-                locatorsToRemember.append((MaktabahTorahInspectorFormatting.reference(for: next), next))
+                locatorsToRemember.append((MaayanotTorahInspectorFormatting.reference(for: next), next))
             }
 
             let version = preferredMode == .translation
@@ -1290,7 +1290,7 @@ final class MaktabahTorahInspectorSession {
                     LibraryTextDirection.inferred(from: $0.actualLanguage ?? $0.language) == .leftToRight
                 }) ?? section.versions.first(where: \.isPrimary) ?? section.versions.first
                 : section.versions.first(where: \.isPrimary) ?? section.versions.first
-            let sectionReference = MaktabahTorahInspectorFormatting.reference(for: section.locator)
+            let sectionReference = MaayanotTorahInspectorFormatting.reference(for: section.locator)
             locatorsToRemember.append((sectionReference, section.locator))
 
             let doc = TorahTextDocument(
@@ -1301,8 +1301,8 @@ final class MaktabahTorahInspectorSession {
                 sectionRef: sectionReference,
                 hebrewSectionRef: preferredMode == .translation ? nil : (unit.title ?? unit.heRef ?? section.heRef),
                 segments: mappedSegments,
-                previousSectionRef: section.previous.map { MaktabahTorahInspectorFormatting.reference(for: $0) },
-                nextSectionRef: section.next.map { MaktabahTorahInspectorFormatting.reference(for: $0) },
+                previousSectionRef: section.previous.map { MaayanotTorahInspectorFormatting.reference(for: $0) },
+                nextSectionRef: section.next.map { MaayanotTorahInspectorFormatting.reference(for: $0) },
                 version: TorahTextVersionMetadata(
                     language: version?.language ?? "he",
                     actualLanguage: version?.actualLanguage,
@@ -1430,33 +1430,33 @@ final class MaktabahTorahInspectorSession {
     }
 
     nonisolated static func reference(for locator: TextLocator) -> String {
-        MaktabahTorahInspectorFormatting.reference(for: locator)
+        MaayanotTorahInspectorFormatting.reference(for: locator)
     }
 
     nonisolated static func unitReference(for unit: OtzariaReadingUnit) -> String {
-        MaktabahTorahInspectorFormatting.unitReference(for: unit)
+        MaayanotTorahInspectorFormatting.unitReference(for: unit)
     }
 
     nonisolated static func otzariaBookID(from workKey: String) -> Int? {
-        MaktabahTorahInspectorFormatting.otzariaBookID(from: workKey)
+        MaayanotTorahInspectorFormatting.otzariaBookID(from: workKey)
     }
 
     nonisolated static func relationshipKind(
         category: String,
         type: String
     ) -> TorahRelationshipKind {
-        MaktabahTorahInspectorFormatting.relationshipKind(category: category, type: type)
+        MaayanotTorahInspectorFormatting.relationshipKind(category: category, type: type)
     }
 
     nonisolated static func semanticCategory(
         category: String,
         type: String
     ) -> TorahSourceCategory {
-        MaktabahTorahInspectorFormatting.semanticCategory(category: category, type: type)
+        MaayanotTorahInspectorFormatting.semanticCategory(category: category, type: type)
     }
 }
 
-enum MaktabahTorahInspectorFormatting {
+enum MaayanotTorahInspectorFormatting {
     static func reference(for locator: TextLocator) -> String {
         switch (locator.backend, locator.position) {
         case (.sefaria, .canonicalRef(let reference)), (.sefariaEmbedded, .canonicalRef(let reference)):

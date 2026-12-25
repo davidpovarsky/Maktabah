@@ -56,8 +56,8 @@ enum QueryOutcome {
                      providerCalls: service.calls.count, providerReplies: service.replies)
     }
     static func main() async throws {
-        let book = MaktabahBackgroundBookQuery()
-        let location = MaktabahBackgroundLocationQuery()
+        let book = MaayanotBackgroundBookQuery()
+        let location = MaayanotBackgroundLocationQuery()
         let workRef = ActionWorkRef(backend: .otzaria, workKey: "fixture-book")
         let textRef = ActionTextRef(backend: .otzaria, workKey: "fixture-book", position: .legacyLine(7))
         let workID = try BackgroundEntityIdentity.work(workRef)

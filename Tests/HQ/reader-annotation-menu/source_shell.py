@@ -181,8 +181,8 @@ def make_owners(annotation, binding_source, coordinator_source, output, manifest
     a = annotation.decode(); b = binding_source.decode(); c = coordinator_source.decode()
     declarations = [
         ("Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift", declaration(a, "@MainActor\nfinal class ReaderAnnotationMenuSource")),
-        ("Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
-         declaration(b, "@MainActor final class MaktabahNativeComponentSourceObservation")),
+        ("Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeComponentBinding.swift",
+         declaration(b, "@MainActor final class MaayanotNativeComponentSourceObservation")),
         ("Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
          declaration(c, "enum AnnotationCreationError:")),
     ]

@@ -12,7 +12,7 @@ import TorahInspectorCore
 
         do {
             let coordinator = BackendCoordinator()
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
             let first = session.repository
             _ = try await first.document(for: "Fixture 1", providerID: "sefaria")
             _ = try await session.repository.document(for: "Fixture 1", providerID: "sefaria")
@@ -26,7 +26,7 @@ import TorahInspectorCore
         }
         for kind in ["links", "topics"] {
             let coordinator = BackendCoordinator()
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
             if kind == "links" { _ = try await session.repository.links(for: "Fixture 1", providerID: "sefaria") }
             else { _ = try await session.repository.topics(for: "Fixture 1", providerID: "sefaria") }
             coordinator.payload = "generation-B"; coordinator.generation += 1
@@ -41,7 +41,7 @@ import TorahInspectorCore
             reader.currentBook = .init(id: 1, book: "Fixture", backendLocator: locator)
             reader.backendSection = makeSection(locator, text: "source")
             reader.currentAnnotations = [.init(id: 1, bkId: 1, backendLocator: locator, note: "generation-A")]
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, preferredMode: .source, viewModel: reader)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, preferredMode: .source, viewModel: reader)
             _ = try await session.repository.notes(for: selection)
             reader.currentAnnotations[0].note = "generation-B"; coordinator.generation += 1
             let notes = try await session.repository.notes(for: selection)
@@ -51,7 +51,7 @@ import TorahInspectorCore
             let coordinator = BackendCoordinator(); coordinator.activeBackendID = .otzaria
             let bridge = OtzariaMaktabahBridge()
             let reader = ReaderViewModel(); reader.currentBook = .init(id: 1, book: "Fixture", backendLocator: nil)
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, otzaria: bridge, preferredMode: .source, viewModel: reader)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, otzaria: bridge, preferredMode: .source, viewModel: reader)
             let oldSelection = session.selection(sefariaLocator: nil, otzariaLine: nil)!
             let first = try await session.repository.links(for: oldSelection.relationshipRef, providerID: "otzaria")
             bridge.payload = "generation-B"; coordinator.generation += 1
@@ -73,7 +73,7 @@ import TorahInspectorCore
         }
         do {
             let coordinator = BackendCoordinator()
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
             let retired = session.repository
             coordinator.generation += 1
             var cancelled = false
@@ -85,7 +85,7 @@ import TorahInspectorCore
         for kind in ["document", "links", "topics"] {
             let coordinator = BackendCoordinator()
             let gate = ProviderGate(); coordinator.gate = gate; coordinator.gateKind = kind
-            let session = MaktabahTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
+            let session = MaayanotTorahInspectorSession(coordinator: coordinator, preferredMode: .source)
             let retired = session.repository
             let work = Task { @MainActor () -> Bool in
                 do {

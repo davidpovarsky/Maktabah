@@ -64,7 +64,7 @@
         workspace = StudyWorkspaceNavigationAdapter(sceneID: sceneID.rawValue, manager: manager)
         try owner.replace(with: workspace)
         binding = MaktabahNativeSefariaSurfaceBinding(sceneID: sceneID, manager: manager,
-            workspaceSource: MaktabahNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil))
+            workspaceSource: MaayanotNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil))
     }
     func ready() async throws {
         let bridge = SefariaJSRPCBridge.shared

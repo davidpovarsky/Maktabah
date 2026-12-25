@@ -7,7 +7,7 @@ struct StudyProfileManagementView: View {
     let manager: iOSNavigationManager
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
     private var localized: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     @State private var editing: StudyProfile?
     @State private var createsProfile = false
@@ -20,7 +20,7 @@ struct StudyProfileManagementView: View {
     @State private var originalVisiblePage: String?
 
     private enum ManagementPage: Hashable { case groups }
-    private var componentOwner: MaktabahNativeComponentOwner? {
+    private var componentOwner: MaayanotNativeComponentOwner? {
         routingSession?.componentOwner(for: MaktabahNativeWorkspacePresentationBinding.Parent.profiles.destination)
     }
     private var blocksComponentNavigation: Bool {
@@ -30,7 +30,7 @@ struct StudyProfileManagementView: View {
 
     private func originalBinding<Value: Equatable>(_ value: Binding<Value>,
         change: MaktabahNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
-        maktabahWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
+        maayanotWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
             host: .profiles, stateOwnerID: componentViewID, change: change)
     }
 
@@ -82,15 +82,15 @@ struct StudyProfileManagementView: View {
                     }
                     Button(localized("New \(MaayanotName.studyProfile.english)", "\(MaayanotName.studyProfile.hebrew) חדש"), icon: .add) { originalBinding($createsProfile).wrappedValue = true }
                         .accessibilityIdentifier("study-profile-create")
-                        .maktabahWorkspaceProfilesComponent(.newProfile, workspace: workspace, manager: manager)
+                        .maayanotWorkspaceProfilesComponent(.newProfile, workspace: workspace, manager: manager)
                     NavigationLink(value: ManagementPage.groups) {
                         Text(localized("Manage \(MaayanotName.tabGroups.english)", "ניהול \(MaayanotName.tabGroups.hebrew)"))
                     }
                     .accessibilityIdentifier("study-profile-manage-groups")
                 }
-                .maktabahWorkspaceProfilesComponent(.list, workspace: workspace, manager: manager)
+                .maayanotWorkspaceProfilesComponent(.list, workspace: workspace, manager: manager)
                 .background {
-                    MaktabahNativeWorkspacePageLayoutWitness(page: "profiles", ownerToken: componentViewID,
+                    MaayanotNativeWorkspacePageLayoutWitness(page: "profiles", ownerToken: componentViewID,
                         sceneID: workspace.sceneID, publish: originalPageDidLayout)
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
@@ -132,16 +132,16 @@ struct StudyProfileManagementView: View {
                     }
                 }
             }
-            .modifier(MaktabahNativeComponentContainer(
+            .modifier(MaayanotNativeComponentContainer(
                 owner: componentOwner,
                 blocked: { blocksComponentNavigation },
                 viewID: componentViewID, layoutRevision: originalLayoutRevision,
                 revealPhase: { anchor, _ in revealOriginalComponent(anchor, proxy: proxy) }))
         }
-        .modifier(MaktabahNativeWorkspaceOriginalHost(
+        .modifier(MaayanotNativeWorkspaceOriginalHost(
             binding: routingSession?.workspacePresentation, kind: .profiles, stateOwnerID: componentViewID,
             workspace: workspace, manager: manager, blocked: { blocksComponentNavigation }))
-        .background { MaktabahNativeRoutingWitness(kind: .workspaceProfiles) }
+        .background { MaayanotNativeRoutingWitness(kind: .workspaceProfiles) }
         .accessibilityIdentifier("study-profile-management")
         .alert(localized("Unable to change the study workspace", "לא ניתן לשנות את סביבת הלימוד"), isPresented: Binding(
             get: { workspace.errorMessage != nil }, set: { if !$0 { workspace.errorMessage = nil } })) {
@@ -244,9 +244,9 @@ private struct StudyGroupManagementView: View {
             }
         }
         .accessibilityIdentifier("study-group-management")
-        .maktabahWorkspaceProfilesComponent(.groups, workspace: workspace, manager: manager)
+        .maayanotWorkspaceProfilesComponent(.groups, workspace: workspace, manager: manager)
         .background {
-            MaktabahNativeWorkspacePageLayoutWitness(page: "groups", ownerToken: componentViewID,
+            MaayanotNativeWorkspacePageLayoutWitness(page: "groups", ownerToken: componentViewID,
                 sceneID: workspace.sceneID, publish: onOriginalLayout)
                 .allowsHitTesting(false).accessibilityHidden(true)
         }

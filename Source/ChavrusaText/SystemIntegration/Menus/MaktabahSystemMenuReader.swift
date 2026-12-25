@@ -6,7 +6,7 @@ import UIKit
 /// intentionally not used to select a menu owner.
 @MainActor
 final class MaktabahSystemMenuReader {
-    let source: MaktabahSystemMenuSource
+    let source: MaayanotSystemMenuSource
     let tabID: UUID
     private weak var originalReader: ReaderViewModel?
     private weak var originalBook: BooksData?
@@ -14,7 +14,7 @@ final class MaktabahSystemMenuReader {
     private let modeRevision: UInt64
     private let bookRevision: UInt64
 
-    init?(source: MaktabahSystemMenuSource) {
+    init?(source: MaayanotSystemMenuSource) {
         guard let manager = source.owner(), manager.currentMode == .viewer,
               source.isAvailable(destination: "native.library"),
               let id = manager.activeTabId,
@@ -63,14 +63,14 @@ final class MaktabahSystemMenuReader {
 /// A commentary belongs to the exact passage that supplied it, not merely to
 /// the same tab. The original one-way observation also rejects A–B–A changes.
 @MainActor
-final class MaktabahSystemMenuPassage {
+final class MaayanotSystemMenuPassage {
     let reader: MaktabahSystemMenuReader
     let locator: TextLocator
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let observation: MaayanotNativeComponentSourceObservation
     private let request: ReaderContentRequestToken?
     private let originalResource: @MainActor () -> Bool
 
-    init?(source: MaktabahSystemMenuSource) {
+    init?(source: MaayanotSystemMenuSource) {
         guard let lease = MaktabahSystemMenuReader(source: source), let model = lease.reader(),
               let page = model.currentLocator, page.backend == source.backend else { return nil }
         if case .loading = model.state { return nil }
@@ -80,7 +80,7 @@ final class MaktabahSystemMenuPassage {
         if let selected, selected.backend != page.backend || selected.workKey != page.workKey { return nil }
         reader = lease; locator = selected ?? page
         request = model.contentLoadCoordinator.currentRequestToken()
-        observation = MaktabahNativeComponentSourceObservation {
+        observation = MaayanotNativeComponentSourceObservation {
             _ = model.currentLocator; _ = model.currentContentId; _ = model.currentDestination
             _ = model.state; _ = model.contentText; _ = model.selectedSegmentLocator
             _ = model.searchHighlightFocusLocator; _ = model.studyLayoutPreferences

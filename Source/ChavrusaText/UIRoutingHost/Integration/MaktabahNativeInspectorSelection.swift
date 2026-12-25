@@ -10,7 +10,7 @@ import ChavrusaUIRoutingHost
 
 /// Metadata belongs to the ORIGINAL Reader workspace. Every value stays in its
 /// existing SwiftUI State/Binding; these counters execute no observer callback.
-@MainActor final class MaktabahNativeInspectorWorkspace {
+@MainActor final class MaayanotNativeInspectorWorkspace {
     enum Field { case tool, session, detent, foreign }
     struct Revision: Equatable {
         let mount: UInt64?
@@ -24,7 +24,7 @@ import ChavrusaUIRoutingHost
         let reader: ReaderViewModel
         let book: BooksData
         let manager: iOSNavigationManager
-        let session: @MainActor () -> MaktabahTorahInspectorSession
+        let session: @MainActor () -> MaayanotTorahInspectorSession
         let tool: @MainActor () -> TorahStudyTool
         let contentID: @MainActor () -> UUID
         let isPeek: @MainActor () -> Bool
@@ -32,8 +32,8 @@ import ChavrusaUIRoutingHost
     }
     struct State {
         let access: Access
-        let session: MaktabahTorahInspectorSession
-        let identity: MaktabahTorahInspectorSession.NativeNavigationSource
+        let session: MaayanotTorahInspectorSession
+        let identity: MaayanotTorahInspectorSession.NativeNavigationSource
         let tool: TorahStudyTool
         let contentID: UUID
         let isPeek: Bool
@@ -51,8 +51,8 @@ import ChavrusaUIRoutingHost
                                    detent: detentRevision, foreign: foreignRevision) }
     private var markers: [UUID: WeakMarker] = [:]
     private final class WeakMarker {
-        weak var value: MaktabahNativeInspectorMarker?
-        init(_ value: MaktabahNativeInspectorMarker) { self.value = value }
+        weak var value: MaayanotNativeInspectorMarker?
+        init(_ value: MaayanotNativeInspectorMarker) { self.value = value }
     }
 
     func originalBinding<Value>(_ original: Binding<Value>, field: Field) -> Binding<Value> {
@@ -114,16 +114,16 @@ import ChavrusaUIRoutingHost
         access = nil; self.view = nil; binding = nil
         old?.detachWorkspace(self)
     }
-    fileprivate func remember(_ marker: MaktabahNativeInspectorMarker) { markers[marker.token] = WeakMarker(marker) }
-    fileprivate func forget(_ marker: MaktabahNativeInspectorMarker) { markers.removeValue(forKey: marker.token) }
+    fileprivate func remember(_ marker: MaayanotNativeInspectorMarker) { markers[marker.token] = WeakMarker(marker) }
+    fileprivate func forget(_ marker: MaayanotNativeInspectorMarker) { markers.removeValue(forKey: marker.token) }
     func hooks(context: MaktabahNativeInspectorSelection.HostContext) -> TorahInspectorNavigationHooks {
         .init(panel: { [weak self] panel in
             guard let self else { return AnyView(EmptyView()) }
-            let marker = MaktabahNativeInspectorMarkerView(workspace: self, context: context, role: .panel(panel))
+            let marker = MaayanotNativeInspectorMarkerView(workspace: self, context: context, role: .panel(panel))
             return AnyView(marker.id(marker.identity))
         }, witness: { [weak self] ownerID, anchor in
             guard let self else { return AnyView(EmptyView()) }
-            let marker = MaktabahNativeInspectorMarkerView(workspace: self, context: context,
+            let marker = MaayanotNativeInspectorMarkerView(workspace: self, context: context,
                 role: .target(ownerID, anchor))
             return AnyView(marker.id(marker.identity))
         })
@@ -133,19 +133,19 @@ import ChavrusaUIRoutingHost
 
 /// Read-only original Reader/mapping identity. The original coordinator's
 /// pre-token load proof is captured before any selection read and never reset.
-@MainActor private final class MaktabahNativeInspectorReaderSource {
+@MainActor private final class MaayanotNativeInspectorReaderSource {
     let reader: ReaderViewModel
-    let inspector: MaktabahNativeInspectorBinding
-    let workspaceOwner: MaktabahNativeInspectorWorkspace
-    let originalSession: MaktabahTorahInspectorSession
+    let inspector: MaayanotNativeInspectorBinding
+    let workspaceOwner: MaayanotNativeInspectorWorkspace
+    let originalSession: MaayanotTorahInspectorSession
     let contentID: UUID
     private let manager: iOSNavigationManager
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private let workspace: StudyWorkspaceNavigationAdapter
     private let mapping: StudyWorkspaceMappingObservation
     private let stored: StudyWorkspaceMappingObservation
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private let rootRevision: UInt64
     private let settingsRevision: UInt64
     private let modeRevision: UInt64
@@ -155,16 +155,16 @@ import ChavrusaUIRoutingHost
     private let originalMount: UInt64
     private let originalSessionRevision: UInt64
     private let initialContent: ReaderInitialContentSourceObservation
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let observation: MaayanotNativeComponentSourceObservation
     private let text: [UInt8]
     private var valid = true
     private var checking = false
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
-         original: MaktabahNativeInspectorWorkspace) throws {
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
+         original: MaayanotNativeInspectorWorkspace) throws {
         let manager = bindings.manager
-        guard let reader = MaktabahNativeInspectorBinding.currentReader(in: manager),
+        guard let reader = MaayanotNativeInspectorBinding.currentReader(in: manager),
               let initial = reader.contentLoadCoordinator.initialContentSourceObservation(),
               initial.pendingRequestID == nil, initial.isCurrent,
               let root = bindings.rootPublications,
@@ -172,10 +172,10 @@ import ChavrusaUIRoutingHost
               let modeRevision = manager.nativeModePresentationRevision,
               let bookRevision = manager.selectedBookPresentationRevision else { throw Self.stale() }
         let publication = try workspaceSource.originalPublication()
-        var actual: (MaktabahNativeInspectorWorkspace.State, StudyWorkspaceNavigationAdapter,
+        var actual: (MaayanotNativeInspectorWorkspace.State, StudyWorkspaceNavigationAdapter,
                      StudyWorkspaceMappingObservation, StudyWorkspaceMappingObservation)?
         var readError: (any Error)?
-        let observation = MaktabahNativeComponentSourceObservation(publications: [publication,
+        let observation = MaayanotNativeComponentSourceObservation(publications: [publication,
                 root.nativePublication, manager.nativeModePresentationPublication]) {
             do {
                 let source = try original.read()
@@ -212,7 +212,7 @@ import ChavrusaUIRoutingHost
         workspaceOwner = original; originalSession = source.session; contentID = source.contentID
         originalMount = mount; originalSessionRevision = sessionRevision
         initialContent = initial; self.observation = observation; text = Array(reader.contentText.utf8)
-        inspector = try MaktabahNativeInspectorBinding(manager: manager)
+        inspector = try MaayanotNativeInspectorBinding(manager: manager)
         try validate()
     }
     func retire() { valid = false; observation.invalidate() }
@@ -260,7 +260,7 @@ import ChavrusaUIRoutingHost
     static let destination = Service.destination
 
     struct HostContext {
-        let session: MaktabahTorahInspectorSession
+        let session: MaayanotTorahInspectorSession
         let repository: TorahInspectorRepository
         let selection: TorahInspectorSelection
         let contentID: UUID
@@ -274,8 +274,8 @@ import ChavrusaUIRoutingHost
         let token: UUID
         let registration: UUID
         let context: HostContext
-        weak var view: MaktabahNativeInspectorMarker?
-        init(token: UUID, registration: UUID, context: HostContext, view: MaktabahNativeInspectorMarker) {
+        weak var view: MaayanotNativeInspectorMarker?
+        init(token: UUID, registration: UUID, context: HostContext, view: MaayanotNativeInspectorMarker) {
             self.token = token; self.registration = registration; self.context = context; self.view = view
         }
     }
@@ -284,9 +284,9 @@ import ChavrusaUIRoutingHost
         let registration: UUID
         let host: Host
         var original: TorahInspectorOriginalPanel
-        weak var view: MaktabahNativeInspectorMarker?
+        weak var view: MaayanotNativeInspectorMarker?
         var layoutRevision: UInt64? = 0
-        init(token: UUID, registration: UUID, host: Host, original: TorahInspectorOriginalPanel, view: MaktabahNativeInspectorMarker) {
+        init(token: UUID, registration: UUID, host: Host, original: TorahInspectorOriginalPanel, view: MaayanotNativeInspectorMarker) {
             self.token = token; self.registration = registration; self.host = host; self.original = original; self.view = view
         }
     }
@@ -296,19 +296,19 @@ import ChavrusaUIRoutingHost
         let ownerID: UUID
         let anchor: TorahInspectorNavigationAnchor
         let host: Host
-        weak var view: MaktabahNativeInspectorMarker?
-        init(token: UUID, registration: UUID, ownerID: UUID, anchor: TorahInspectorNavigationAnchor, host: Host, view: MaktabahNativeInspectorMarker) {
+        weak var view: MaayanotNativeInspectorMarker?
+        init(token: UUID, registration: UUID, ownerID: UUID, anchor: TorahInspectorNavigationAnchor, host: Host, view: MaayanotNativeInspectorMarker) {
             self.token = token; self.registration = registration; self.ownerID = ownerID; self.anchor = anchor; self.host = host; self.view = view
         }
     }
     @MainActor private final class Catalog {
         struct Entry { let record: Record; let target: TorahInspectorNavigationTarget? }
-        let reader: MaktabahNativeInspectorReaderSource
+        let reader: MaayanotNativeInspectorReaderSource
         let tools: [Entry]
         var rows: [Entry] = []
         var panel: Panel?
         var originalRows: TorahInspectorNavigationCatalog?
-        init(reader: MaktabahNativeInspectorReaderSource, sceneID: UIStableID) throws {
+        init(reader: MaayanotNativeInspectorReaderSource, sceneID: UIStableID) throws {
             self.reader = reader
             let backend = ActionAppIdentityBridge.actionBackend(BackendCoordinator.shared.activeBackendID)
             tools = try [TorahStudyTool.commentaries, .links, .notes].map { tool in
@@ -359,7 +359,7 @@ import ChavrusaUIRoutingHost
         let requestID: UUID
         let catalog: Catalog
         let entry: Catalog.Entry
-        let workspaceRevision: MaktabahNativeInspectorWorkspace.Revision
+        let workspaceRevision: MaayanotNativeInspectorWorkspace.Revision
         let initialTool: TorahStudyTool
         let initialPeek: Bool
         let visibilityRevision: UInt64
@@ -375,8 +375,8 @@ import ChavrusaUIRoutingHost
         var expandedPeek = false
         var rendering = false
         init(requestID: UUID, catalog: Catalog, entry: Catalog.Entry,
-             workspaceRevision: MaktabahNativeInspectorWorkspace.Revision,
-             state: MaktabahNativeInspectorWorkspace.State, visibilityRevision: UInt64, visible: Bool,
+             workspaceRevision: MaayanotNativeInspectorWorkspace.Revision,
+             state: MaayanotNativeInspectorWorkspace.State, visibilityRevision: UInt64, visible: Bool,
              host: Host?, panel: Panel?, window: MaktabahNativeWindowObservation,
              foreign: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.catalog = catalog; self.entry = entry
@@ -397,12 +397,12 @@ import ChavrusaUIRoutingHost
 
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
     private let retainWindow: @MainActor () throws -> MaktabahNativeWindowObservation
     private let retainForeign: @MainActor () throws -> (@MainActor () throws -> Void)
-    private var workspace: MaktabahNativeInspectorWorkspace?
+    private var workspace: MaayanotNativeInspectorWorkspace?
     private var host: Host?
     private var panel: Panel?
     private var witnesses: [UUID: Witness] = [:]
@@ -421,7 +421,7 @@ import ChavrusaUIRoutingHost
     private var invalidated: (@MainActor () -> Void)?
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          commonReady: @escaping @MainActor () -> Bool, windowReady: @escaping @MainActor () -> Bool,
          retainWindow: @escaping @MainActor () throws -> MaktabahNativeWindowObservation,
          retainForeign: @escaping @MainActor () throws -> (@MainActor () throws -> Void)) {
@@ -435,7 +435,7 @@ import ChavrusaUIRoutingHost
     var isAvailable: Bool {
         guard mounted, !retiring, revision != nil, let workspace,
               let source = try? workspace.read(), source.access.manager === bindings.manager,
-              MaktabahNativeInspectorBinding.currentReader(in: bindings.manager) === source.access.reader,
+              MaayanotNativeInspectorBinding.currentReader(in: bindings.manager) === source.access.reader,
               bindings.selectedTab.wrappedValue == .viewer, !bindings.showSettings.wrappedValue,
               commonReady(), bindings.isPresentationReady,
               source.access.reader.nativeInspectorPresentationRevision != nil,
@@ -464,7 +464,7 @@ import ChavrusaUIRoutingHost
             existing.reader.retire(); existing.discardRows(); catalogSource = nil
         }
         if catalogSource == nil {
-            let reader = try MaktabahNativeInspectorReaderSource(sceneID: sceneID, bindings: bindings,
+            let reader = try MaayanotNativeInspectorReaderSource(sceneID: sceneID, bindings: bindings,
                 workspaceSource: workspaceSource, original: workspace)
             let next = try Catalog(reader: reader, sceneID: sceneID)
             guard mounted, revision == captureRevision, self.workspace === workspace,
@@ -656,17 +656,17 @@ import ChavrusaUIRoutingHost
     }
     func clearCompletedProof() { completed?.retire(); completed = nil }
 
-    func attachWorkspace(_ original: MaktabahNativeInspectorWorkspace) {
+    func attachWorkspace(_ original: MaayanotNativeInspectorWorkspace) {
         guard mounted, !retiring, original.binding === self else { return }
         if workspace === original { return }
         retire(); workspace = original; changed?()
     }
-    func detachWorkspace(_ original: MaktabahNativeInspectorWorkspace) {
+    func detachWorkspace(_ original: MaayanotNativeInspectorWorkspace) {
         guard workspace === original else { return }
         workspace = nil; host = nil; panel = nil; witnesses.removeAll(); retire(); changed?()
     }
-    fileprivate func attachHost(token: UUID, registration: UUID, context: HostContext, view: MaktabahNativeInspectorMarker,
-                                workspace original: MaktabahNativeInspectorWorkspace) {
+    fileprivate func attachHost(token: UUID, registration: UUID, context: HostContext, view: MaayanotNativeInspectorMarker,
+                                workspace original: MaayanotNativeInspectorWorkspace) {
         guard mounted, !retiring, workspace === original, original.binding === self,
               view.ownsRegistration(binding: self, workspace: original, attachment: registration, role: .host),
               let window = view.window,
@@ -701,7 +701,7 @@ import ChavrusaUIRoutingHost
         self.host = nil; panel = nil; witnesses.removeAll(); retire(); changed?()
     }
     fileprivate func attachPanel(token: UUID, registration: UUID, original: TorahInspectorOriginalPanel,
-                                 context: HostContext, view: MaktabahNativeInspectorMarker) {
+                                 context: HostContext, view: MaayanotNativeInspectorMarker) {
         guard mounted, !retiring, let workspace, workspace.binding === self,
               view.ownsRegistration(binding: self, workspace: workspace, attachment: registration, role: .panel(original)),
               let window = view.window, let host, host.context.matches(context),
@@ -734,7 +734,7 @@ import ChavrusaUIRoutingHost
         self.panel = nil; witnesses.removeAll(); retire(); changed?()
     }
     fileprivate func attachWitness(token: UUID, registration: UUID, ownerID: UUID, anchor: TorahInspectorNavigationAnchor,
-                                  context: HostContext, view: MaktabahNativeInspectorMarker) {
+                                  context: HostContext, view: MaayanotNativeInspectorMarker) {
         guard mounted, !retiring, let workspace, workspace.binding === self,
               view.ownsRegistration(binding: self, workspace: workspace, attachment: registration, role: .target(ownerID, anchor)),
               let window = view.window, let host, host.context.matches(context) else { return }
@@ -887,7 +887,7 @@ import ChavrusaUIRoutingHost
         guard let host = source.host, self.host === host, let view = host.view,
               let window = try? source.window.validate(),
               source.catalog.reader.workspaceOwner.view?.window === window else { return false }
-        let visible = MaktabahNativeInspectorGeometry.visible(view, window: window, sceneID: sceneID)
+        let visible = MaayanotNativeInspectorGeometry.visible(view, window: window, sceneID: sceneID)
         try validate(source)
         guard source.host === host, self.host === host, host.view === view, view.window === window else { throw stale() }
         return visible
@@ -913,8 +913,8 @@ import ChavrusaUIRoutingHost
               view.ownsRegistration(binding: self, workspace: source.catalog.reader.workspaceOwner,
                                     attachment: witness.registration, role: .target(witness.ownerID, witness.anchor)),
               let hostView = host.view, let window = try? source.window.validate(),
-              MaktabahNativeInspectorGeometry.within(view, host: hostView, window: window),
-              MaktabahNativeInspectorGeometry.visible(view, window: window, sceneID: sceneID) else {
+              MaayanotNativeInspectorGeometry.within(view, host: hostView, window: window),
+              MaayanotNativeInspectorGeometry.visible(view, window: window, sceneID: sceneID) else {
             throw UIRouteError(.unavailable, "native_inspector_original_target_not_visible")
         }
         // This captures actual evidence once, never an execution permission.
@@ -932,10 +932,10 @@ import ChavrusaUIRoutingHost
     private func stale() -> UIRouteError { .init(.staleState, "native_inspector_selection_source_changed") }
 }
 
-struct MaktabahNativeInspectorWorkspaceWitness: UIViewRepresentable {
-    let workspace: MaktabahNativeInspectorWorkspace
+struct MaayanotNativeInspectorWorkspaceWitness: UIViewRepresentable {
+    let workspace: MaayanotNativeInspectorWorkspace
     let binding: MaktabahNativeInspectorSelection?
-    let access: MaktabahNativeInspectorWorkspace.Access
+    let access: MaayanotNativeInspectorWorkspace.Access
     func makeUIView(context: Context) -> Marker { Marker(workspace: workspace) }
     func updateUIView(_ view: Marker, context: Context) {
         guard view.workspace === workspace else { view.detach(); return }
@@ -943,11 +943,11 @@ struct MaktabahNativeInspectorWorkspaceWitness: UIViewRepresentable {
     }
     static func dismantleUIView(_ view: Marker, coordinator: ()) { view.detach() }
     final class Marker: UIView {
-        weak var workspace: MaktabahNativeInspectorWorkspace?
+        weak var workspace: MaayanotNativeInspectorWorkspace?
         weak var binding: MaktabahNativeInspectorSelection?
-        var access: MaktabahNativeInspectorWorkspace.Access?
+        var access: MaayanotNativeInspectorWorkspace.Access?
         private var active = true
-        init(workspace: MaktabahNativeInspectorWorkspace) {
+        init(workspace: MaayanotNativeInspectorWorkspace) {
             self.workspace = workspace; super.init(frame: .zero)
             backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
         }
@@ -968,32 +968,32 @@ struct MaktabahNativeInspectorWorkspaceWitness: UIViewRepresentable {
     }
 }
 
-struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
+struct MaayanotNativeInspectorMarkerView: UIViewRepresentable {
     struct Identity: Hashable {
         let workspace: UUID
         let session: ObjectIdentifier
         let repository: ObjectIdentifier
         let selection: TorahInspectorSelection
         let contentID: UUID
-        let role: MaktabahNativeInspectorMarker.Role.Identity
+        let role: MaayanotNativeInspectorMarker.Role.Identity
     }
-    let workspace: MaktabahNativeInspectorWorkspace
+    let workspace: MaayanotNativeInspectorWorkspace
     let context: MaktabahNativeInspectorSelection.HostContext
-    let role: MaktabahNativeInspectorMarker.Role
+    let role: MaayanotNativeInspectorMarker.Role
     var identity: Identity { .init(workspace: workspace.id, session: ObjectIdentifier(context.session),
         repository: ObjectIdentifier(context.repository), selection: context.selection,
         contentID: context.contentID, role: role.identity) }
-    func makeUIView(context: Context) -> MaktabahNativeInspectorMarker {
-        MaktabahNativeInspectorMarker(workspace: workspace, context: self.context, role: role)
+    func makeUIView(context: Context) -> MaayanotNativeInspectorMarker {
+        MaayanotNativeInspectorMarker(workspace: workspace, context: self.context, role: role)
     }
-    func updateUIView(_ view: MaktabahNativeInspectorMarker, context: Context) {
+    func updateUIView(_ view: MaayanotNativeInspectorMarker, context: Context) {
         guard view.matches(workspace: workspace, context: self.context, role: role) else { view.detach(); return }
         view.markerRole = role; view.register()
     }
-    static func dismantleUIView(_ view: MaktabahNativeInspectorMarker, coordinator: ()) { view.detach() }
+    static func dismantleUIView(_ view: MaayanotNativeInspectorMarker, coordinator: ()) { view.detach() }
 }
 
-@MainActor final class MaktabahNativeInspectorMarker: UIView {
+@MainActor final class MaayanotNativeInspectorMarker: UIView {
     enum Role {
         case host
         case panel(TorahInspectorOriginalPanel)
@@ -1014,28 +1014,28 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     }
     let token = UUID()
     let context: MaktabahNativeInspectorSelection.HostContext
-    weak var workspace: MaktabahNativeInspectorWorkspace?
+    weak var workspace: MaayanotNativeInspectorWorkspace?
     var markerRole: Role
     private weak var registered: MaktabahNativeInspectorSelection?
     private var active = true
     private var attachment = UUID()
     private var waitingCoordinator: ObjectIdentifier?
-    private var previous: MaktabahNativeSavedResultsGeometry.Evidence?
-    init(workspace: MaktabahNativeInspectorWorkspace,
+    private var previous: MaayanotNativeSavedResultsGeometry.Evidence?
+    init(workspace: MaayanotNativeInspectorWorkspace,
          context: MaktabahNativeInspectorSelection.HostContext, role: Role) {
         self.workspace = workspace; self.context = context; self.markerRole = role
         super.init(frame: .zero)
         backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
-    func matches(workspace: MaktabahNativeInspectorWorkspace,
+    func matches(workspace: MaayanotNativeInspectorWorkspace,
                  context: MaktabahNativeInspectorSelection.HostContext, role: Role) -> Bool {
         active && self.workspace === workspace && self.context.matches(context) && markerRole.identity == role.identity
     }
     /// Fixed local lifecycle metadata only; never source validation or routing
     /// permission. A detached marker cannot be revived by its still-live view.
     fileprivate func ownsRegistration(binding: MaktabahNativeInspectorSelection,
-                                       workspace: MaktabahNativeInspectorWorkspace,
+                                       workspace: MaayanotNativeInspectorWorkspace,
                                        attachment: UUID, role: Role) -> Bool {
         active && registered === binding && self.workspace === workspace
             && self.attachment == attachment && markerRole.identity == role.identity && window != nil
@@ -1088,7 +1088,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     override func layoutSubviews() { super.layoutSubviews(); register(); publishGeometry(originalLayout: true) }
     private func publishGeometry(originalLayout: Bool) {
         guard active, let binding = registered, workspace?.binding === binding else { return }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(self)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(self)
         let panelLayout: Bool
         if case .panel = markerRole { panelLayout = originalLayout } else { panelLayout = false }
         if actual != previous || panelLayout {
@@ -1096,7 +1096,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
             binding.originalLayout(token: token, view: self, panelLayout: panelLayout)
         }
         guard active, registered === binding, workspace?.binding === binding else { return }
-        guard let coordinator = MaktabahNativeSavedResultsGeometry.transitionCoordinator(self) else {
+        guard let coordinator = MaayanotNativeSavedResultsGeometry.transitionCoordinator(self) else {
             waitingCoordinator = nil; return
         }
         let identity = ObjectIdentifier(coordinator as AnyObject)
@@ -1114,11 +1114,11 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     }
 }
 
-@MainActor private enum MaktabahNativeInspectorGeometry {
+@MainActor private enum MaayanotNativeInspectorGeometry {
     static func visible(_ view: UIView, window: UIWindow, sceneID: UIStableID) -> Bool {
         guard view.window === window, window.windowScene?.session.persistentIdentifier == sceneID.rawValue,
               let root = window.rootViewController, root.viewIfLoaded?.window === window else { return false }
-        let value = MaktabahNativeSavedResultsGeometry.evidence(view)
+        let value = MaayanotNativeSavedResultsGeometry.evidence(view)
         guard value.foreground, !value.hidden, !value.transitioning, value.alpha >= 0.95,
               value.frame.origin.x.isFinite, value.frame.origin.y.isFinite,
               value.frame.width.isFinite, value.frame.height.isFinite,

@@ -81,7 +81,7 @@ struct iOSMainView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var navigationManager: iOSNavigationManager
     @State private var selectedTab: iOSTab
-    @State private var nativeRootPublications = MaktabahNativeRootPublicationSource()
+    @State private var nativeRootPublications = MaayanotNativeRootPublicationSource()
     @State private var spotlightRouter = MaktabahSpotlightRouter()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var showSettings = false
@@ -223,7 +223,7 @@ struct iOSMainView: View {
                 .allowsHitTesting(false)
         }
         .background(
-            MaktabahSystemMenuSceneRegistration(manager: navigationManager)
+            MaayanotSystemMenuSceneRegistration(manager: navigationManager)
                 .frame(width: 0, height: 0)
         )
         .modifier(MaktabahNativeRoutingHost(manager: navigationManager,

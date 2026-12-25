@@ -7,25 +7,25 @@ import ChavrusaUIRoutingHost
 /// One existing Library book -> the ORIGINAL MainView .sheet(item:) setter.
 /// Catalog metadata, setter ownership and actual UIKit appearance are separate
 /// proofs. This owner creates no view, loads no metadata and issues no grant.
-@MainActor final class MaktabahNativeBookInfoPresentation: MaktabahNativeOriginalBookInformationCoverageOwner {
+@MainActor final class MaktabahNativeBookInfoPresentation: MaayanotNativeOriginalBookInformationCoverageOwner {
     typealias Record = NativeLibrarySelectionIntentService.Record
     typealias OriginalBook = MaktabahNativeLibrarySelectionBinding.OriginalBookInformationSource
     typealias Setter = MaktabahNativeBookInfoSetterPublication.Retained
     static let destination = NativeBookInfoIntentService.destination
 
     @MainActor private final class Sheet {
-        weak var marker: MaktabahNativeBookInfoSheetMarker?
+        weak var marker: MaayanotNativeBookInfoSheetMarker?
         weak var window: UIWindow?
         let token: UUID
         let attachment: UUID
         let viewID: UUID
         let book: BooksData
         var registered = false
-        init(marker: MaktabahNativeBookInfoSheetMarker, attachment: UUID, window: UIWindow) {
+        init(marker: MaayanotNativeBookInfoSheetMarker, attachment: UUID, window: UIWindow) {
             self.marker = marker; self.attachment = attachment; self.window = window
             token = marker.token; viewID = marker.viewID; book = marker.book
         }
-        func matches(_ marker: MaktabahNativeBookInfoSheetMarker, attachment: UUID) -> Bool {
+        func matches(_ marker: MaayanotNativeBookInfoSheetMarker, attachment: UUID) -> Bool {
             self.marker === marker && self.attachment == attachment
                 && token == marker.token && viewID == marker.viewID && book === marker.book
         }
@@ -243,7 +243,7 @@ import ChavrusaUIRoutingHost
     /// The first actual child may attach during the fixed original setter.
     /// Retain its identity immediately, before any getter can detach it; it is
     /// only tentative until apply returns. No surface/report is exposed early.
-    func attachOriginalSheet(marker: MaktabahNativeBookInfoSheetMarker, attachment: UUID) {
+    func attachOriginalSheet(marker: MaayanotNativeBookInfoSheetMarker, attachment: UUID) {
         guard mounted, !retiring, !attaching,
               marker.isCurrentAttachment(attachment, owner: self), let actualWindow = marker.window else { return }
         attaching = true; defer { attaching = false }
@@ -297,7 +297,7 @@ import ChavrusaUIRoutingHost
             }
         } catch { child.registered = false; retire() }
     }
-    func detachOriginalSheet(marker: MaktabahNativeBookInfoSheetMarker, attachment: UUID) {
+    func detachOriginalSheet(marker: MaayanotNativeBookInfoSheetMarker, attachment: UUID) {
         let matchesSheet = sheet?.matches(marker, attachment: attachment) == true
         let matchesSource = (pending?.source ?? completed)?.child?.matches(marker, attachment: attachment) == true
         guard matchesSheet || matchesSource else { return }
@@ -305,7 +305,7 @@ import ChavrusaUIRoutingHost
         retire() // exact detach/ABA is terminal, including first-registration callbacks
         changed()
     }
-    func originalSheetLayoutDidChange(marker: MaktabahNativeBookInfoSheetMarker, attachment: UUID) {
+    func originalSheetLayoutDidChange(marker: MaayanotNativeBookInfoSheetMarker, attachment: UUID) {
         guard mounted, !retiring, let sheet, sheet.registered, sheet.matches(marker, attachment: attachment),
               marker.isCurrentAttachment(attachment, owner: self) else { return }
         let revision = lifetime
@@ -429,7 +429,7 @@ import ChavrusaUIRoutingHost
               let controller = source.original.originalController, let original = controller.viewIfLoaded,
               original.window === window, !controller.isBeingDismissed, !controller.isMovingFromParent,
               window.windowScene?.session.persistentIdentifier == sceneID.rawValue else { throw Self.unavailable() }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(original)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(original)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.visible.width > 1, actual.visible.height > 1 else { throw Self.unavailable() }
         try validate(source)

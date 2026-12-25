@@ -11,7 +11,7 @@ import OtzariaUIRouting
 /// Explicit local acceptance trigger only. Production actions still run through
 /// the original Composition -> Core -> Registry -> native owner and witnesses.
 /// Each test provides a unique UUID and its own file in this app's Documents.
-@MainActor struct MaktabahNativeActionAcceptanceProbe {
+@MainActor struct MaayanotNativeActionAcceptanceProbe {
     let kind: String
     let token: UUID
     private let documents: URL
@@ -71,12 +71,12 @@ import OtzariaUIRouting
 extension MaktabahNativeRoutingComposition {
     func runNoteDraftAcceptanceProbe(manager: iOSNavigationManager, reader: ReaderViewModel,
                                     currentDraft: @escaping @MainActor () -> Annotation?) async {
-        guard let probe = MaktabahNativeActionAcceptanceProbe(kind: "notes") else { return }
+        guard let probe = MaayanotNativeActionAcceptanceProbe(kind: "notes") else { return }
         do {
             for _ in 0..<900 {
                 try Task.checkCancellation()
                 if probe.hasResult { return }
-                if MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                if MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                    let session = actionAcceptanceSession(manager: manager), session.canPrepareNoteDraft(),
                    AnnotationRepository.shared.db != nil, let locator = reader.selectedSegmentLocator,
                    try probe.consumeTrigger() {
@@ -125,12 +125,12 @@ extension MaktabahNativeRoutingComposition {
 
     func runSearchResultsAcceptanceProbe(manager: iOSNavigationManager) async {
         for kind in ["search-continuation-hit", "search-continuation-page"] {
-            if let probe = MaktabahNativeActionAcceptanceProbe(kind: kind) {
+            if let probe = MaayanotNativeActionAcceptanceProbe(kind: kind) {
                 await runSearchContinuationAcceptanceProbe(probe, manager: manager)
                 return
             }
         }
-        guard let probe = MaktabahNativeActionAcceptanceProbe(kind: "search") else { return }
+        guard let probe = MaayanotNativeActionAcceptanceProbe(kind: "search") else { return }
         do {
             guard let text = probe.argument("-nativeActionAcceptanceQuery"), !text.isEmpty else {
                 try probe.write(payload: ["probeError": "missing_independent_query"]); return
@@ -182,7 +182,7 @@ extension MaktabahNativeRoutingComposition {
     /// the actual current Reader work, then uses the public Core contract.
     /// The registry, managed coverage policy, cached-engine lease and original
     /// Rust analyzer remain production code; this probe cannot open an index.
-    private func runOccurrenceCountAcceptanceProbe(_ probe: MaktabahNativeActionAcceptanceProbe,
+    private func runOccurrenceCountAcceptanceProbe(_ probe: MaayanotNativeActionAcceptanceProbe,
                                                     manager: iOSNavigationManager,
                                                     reader: ReaderViewModel) async {
         do {
@@ -191,7 +191,7 @@ extension MaktabahNativeRoutingComposition {
                 if probe.hasResult { return }
                 let search = manager.unifiedSearchSession
                 if manager.currentMode == .viewer,
-                   MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                   MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                    let scene = actionAcceptanceSession(manager: manager), scene.isPresentationReady,
                    search.hasSubmitted, !search.isSearching, !search.resultsAreDirty,
                    search.errorMessage == nil, search.query == "אברהם",
@@ -221,7 +221,7 @@ extension MaktabahNativeRoutingComposition {
                         guard actionAcceptanceContextIsCurrent(context, in: scene),
                               actionAcceptanceOwns(scene),
                               manager.currentMode == .viewer,
-                              MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                              MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                               try actionAcceptanceSource(in: scene) == source,
                               let current = reader.selectedSegmentLocator,
                               try ActionAppIdentityBridge.actionRef(current) == ref,
@@ -293,7 +293,7 @@ extension MaktabahNativeRoutingComposition {
     /// Only the explicitly launched disposable fixture can invoke this caller.
     /// The live one-work read authority is local to this invocation; it neither
     /// alters production discovery nor issues a Hanlin/model content grant.
-    private func runSemanticCountResultsAcceptanceProbe(_ probe: MaktabahNativeActionAcceptanceProbe,
+    private func runSemanticCountResultsAcceptanceProbe(_ probe: MaayanotNativeActionAcceptanceProbe,
                                                         manager: iOSNavigationManager,
                                                         reader: ReaderViewModel) async {
         do {
@@ -302,7 +302,7 @@ extension MaktabahNativeRoutingComposition {
                 if probe.hasResult { return }
                 let search = manager.unifiedSearchSession
                 if manager.currentMode == .viewer,
-                   MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                   MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                    let scene = actionAcceptanceSession(manager: manager), scene.isPresentationReady,
                    search.hasSubmitted, !search.isSearching, !search.resultsAreDirty,
                    search.errorMessage == nil, search.query == "אברהם",
@@ -399,14 +399,14 @@ extension MaktabahNativeRoutingComposition {
         }
     }
 
-    private func runSemanticCommentaryDraftAcceptanceProbe(_ probe: MaktabahNativeActionAcceptanceProbe,
+    private func runSemanticCommentaryDraftAcceptanceProbe(_ probe: MaayanotNativeActionAcceptanceProbe,
                                                            manager: iOSNavigationManager,
                                                            reader: ReaderViewModel) async {
         do {
             for _ in 0..<900 {
                 try Task.checkCancellation()
                 if probe.hasResult { return }
-                if MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                if MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                    let scene = actionAcceptanceSession(manager: manager), scene.isPresentationReady,
                    AnnotationRepository.shared.db != nil,
                    let base = reader.selectedSegmentLocator, try probe.consumeTrigger() {
@@ -459,7 +459,7 @@ extension MaktabahNativeRoutingComposition {
                                       intentReceipts.last == final else { throw ActionPortError.invalidResponse }
                                 journey = observed
                             }
-                            let currentReader = MaktabahNativeInspectorBinding.currentReader(in: manager)
+                            let currentReader = MaayanotNativeInspectorBinding.currentReader(in: manager)
                             let editor = currentReader.flatMap { scene.noteDraftAcceptanceState(reader: $0) }
                             let draft = editor?.draft
                             var payload: [String: Any] = [
@@ -520,21 +520,21 @@ extension MaktabahNativeRoutingComposition {
     }
 
     func runCommentaryAcceptanceProbe(manager: iOSNavigationManager, reader: ReaderViewModel) async {
-        if let probe = MaktabahNativeActionAcceptanceProbe(kind: "journey-count-results") {
+        if let probe = MaayanotNativeActionAcceptanceProbe(kind: "journey-count-results") {
             await runSemanticCountResultsAcceptanceProbe(probe, manager: manager, reader: reader)
             return
         }
         for kind in ["journey-commentary-draft", "journey-catalog-stop"] {
-            if let probe = MaktabahNativeActionAcceptanceProbe(kind: kind) {
+            if let probe = MaayanotNativeActionAcceptanceProbe(kind: kind) {
                 await runSemanticCommentaryDraftAcceptanceProbe(probe, manager: manager, reader: reader)
                 return
             }
         }
-        if let probe = MaktabahNativeActionAcceptanceProbe(kind: "count") {
+        if let probe = MaayanotNativeActionAcceptanceProbe(kind: "count") {
             await runOccurrenceCountAcceptanceProbe(probe, manager: manager, reader: reader)
             return
         }
-        guard let probe = MaktabahNativeActionAcceptanceProbe(kind: "commentary") else { return }
+        guard let probe = MaayanotNativeActionAcceptanceProbe(kind: "commentary") else { return }
         do {
             guard let workKey = probe.argument("-nativeActionAcceptanceTargetWorkKey") else {
                 try probe.write(payload: ["probeError": "missing_source_commentary_work"]); return
@@ -542,7 +542,7 @@ extension MaktabahNativeRoutingComposition {
             for _ in 0..<900 {
                 try Task.checkCancellation()
                 if probe.hasResult { return }
-                if MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+                if MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
                    let scene = actionAcceptanceSession(manager: manager), scene.isPresentationReady,
                    let base = reader.selectedSegmentLocator, try probe.consumeTrigger() {
                     let ref = try ActionAppIdentityBridge.actionRef(base)
@@ -580,8 +580,8 @@ extension MaktabahNativeRoutingComposition {
 // Retention precedes every fallible serialization/write and lasts for the
 // process, including when the diagnostic cannot persist its checkpoint.
 @MainActor
-private final class MaktabahNativeSearchContinuationProbeReturn {
-    private static var retained: MaktabahNativeSearchContinuationProbeReturn?
+private final class MaayanotNativeSearchContinuationProbeReturn {
+    private static var retained: MaayanotNativeSearchContinuationProbeReturn?
     private enum RetentionError: Error { case alreadyInvoked, alreadyReturned, invalidKind }
     let kind: String
     let token: UUID
@@ -590,12 +590,12 @@ private final class MaktabahNativeSearchContinuationProbeReturn {
 
     private init(kind: String, token: UUID) { self.kind = kind; self.token = token }
 
-    static func reserve(kind: String, token: UUID) throws -> MaktabahNativeSearchContinuationProbeReturn {
+    static func reserve(kind: String, token: UUID) throws -> MaayanotNativeSearchContinuationProbeReturn {
         guard ["search-continuation-hit", "search-continuation-page"].contains(kind) else {
             throw RetentionError.invalidKind
         }
         guard retained == nil else { throw RetentionError.alreadyInvoked }
-        let entry = MaktabahNativeSearchContinuationProbeReturn(kind: kind, token: token)
+        let entry = MaayanotNativeSearchContinuationProbeReturn(kind: kind, token: token)
         retained = entry
         return entry
     }
@@ -617,8 +617,8 @@ private final class MaktabahNativeSearchContinuationProbeReturn {
 // return from the REAL public caller. It has no chooser, grant, source owner,
 // trigger or executable fallback. Capture precedes all fallible projection.
 @MainActor
-private final class MaktabahNativePublicSearchProbeReturn {
-    private static var retained: MaktabahNativePublicSearchProbeReturn?
+private final class MaayanotNativePublicSearchProbeReturn {
+    private static var retained: MaayanotNativePublicSearchProbeReturn?
     private enum RetentionError: Error { case invalidKind, alreadyCaptured, alreadyPublished }
     static var hasCaptured: Bool { retained != nil }
     let kind: String
@@ -634,11 +634,11 @@ private final class MaktabahNativePublicSearchProbeReturn {
     }
 
     static func capture(kind: String, token: UUID, request: NativeSearchContinuationIntentService.OpenRequest,
-                        execution: NativeSearchContinuationIntentService.Execution) throws -> MaktabahNativePublicSearchProbeReturn {
+                        execution: NativeSearchContinuationIntentService.Execution) throws -> MaayanotNativePublicSearchProbeReturn {
         let expected = request.target.reference.kind == .result ? "search-public-hit" : "search-public-page"
         guard kind == expected else { throw RetentionError.invalidKind }
         guard retained == nil else { throw RetentionError.alreadyCaptured }
-        let value = MaktabahNativePublicSearchProbeReturn(kind: kind, token: token, request: request, execution: execution)
+        let value = MaayanotNativePublicSearchProbeReturn(kind: kind, token: token, request: request, execution: execution)
         retained = value
         return value
     }
@@ -663,14 +663,14 @@ extension MaktabahNativeRoutingComposition {
         execution: NativeSearchContinuationIntentService.Execution
     ) {
         let kind = request.target.reference.kind == .result ? "search-public-hit" : "search-public-page"
-        guard let probe = MaktabahNativeActionAcceptanceProbe(kind: kind),
-              !probe.hasResult, !MaktabahNativePublicSearchProbeReturn.hasCaptured else { return }
-        var captured: MaktabahNativePublicSearchProbeReturn?
+        guard let probe = MaayanotNativeActionAcceptanceProbe(kind: kind),
+              !probe.hasResult, !MaayanotNativePublicSearchProbeReturn.hasCaptured else { return }
+        var captured: MaayanotNativePublicSearchProbeReturn?
         do {
-            let retained = try MaktabahNativePublicSearchProbeReturn.capture(kind: kind, token: probe.token,
+            let retained = try MaayanotNativePublicSearchProbeReturn.capture(kind: kind, token: probe.token,
                 request: request, execution: execution)
             captured = retained
-            let evidence = MaktabahNativeSearchContinuationProbeEvidence(probe)
+            let evidence = MaayanotNativeSearchContinuationProbeEvidence(probe)
             try retained.publish(checkpoint: { request, actualExecution in
                 try probe.writeSearchContinuationCheckpoint([
                     "schemaVersion": 1, "diagnosticToken": probe.token.uuidString, "probeKind": probe.kind,
@@ -700,13 +700,13 @@ extension MaktabahNativeRoutingComposition {
 // DEBUG acceptance projection only. It serializes the actual returned value;
 // it cannot issue a grant, alter an original search or construct a UI witness.
 @MainActor
-private final class MaktabahNativeSearchContinuationProbeEvidence {
-    private let probe: MaktabahNativeActionAcceptanceProbe
+private final class MaayanotNativeSearchContinuationProbeEvidence {
+    private let probe: MaayanotNativeActionAcceptanceProbe
     private var blobs: Set<String> = []
     private var totalBytes = 0
     private enum EvidenceError: Error { case invalidKind, budget }
 
-    init(_ probe: MaktabahNativeActionAcceptanceProbe) { self.probe = probe }
+    init(_ probe: MaayanotNativeActionAcceptanceProbe) { self.probe = probe }
 
     private func optional<T>(_ value: T?) -> Any { value.map { $0 as Any } ?? NSNull() }
 
@@ -846,7 +846,7 @@ private final class MaktabahNativeSearchContinuationProbeEvidence {
     }
 }
 
-extension MaktabahNativeActionAcceptanceProbe {
+extension MaayanotNativeActionAcceptanceProbe {
     fileprivate func writeSearchContinuationCheckpoint(_ payload: [String: Any]) throws -> [String: Any] {
         guard ["search-continuation-hit", "search-continuation-page", "search-public-hit", "search-public-page"].contains(kind) else {
             throw CocoaError(.coderInvalidValue)
@@ -884,12 +884,12 @@ extension MaktabahNativeActionAcceptanceProbe {
 extension MaktabahNativeRoutingComposition {
     // The original SearchModeView task calls this through the existing DEBUG
     // dispatcher. Original UI submission happens before the nonce is consumed.
-    private func runSearchContinuationAcceptanceProbe(_ probe: MaktabahNativeActionAcceptanceProbe,
+    private func runSearchContinuationAcceptanceProbe(_ probe: MaayanotNativeActionAcceptanceProbe,
                                                        manager: iOSNavigationManager) async {
         var consumed = false
         var selectedObservation: ActionSearchContinuationObservation?
         var selectedOperation: ActionSearchContinuationOperation?
-        var retainedReturn: MaktabahNativeSearchContinuationProbeReturn?
+        var retainedReturn: MaayanotNativeSearchContinuationProbeReturn?
         do {
             for _ in 0..<900 {
                 try Task.checkCancellation()
@@ -902,7 +902,7 @@ extension MaktabahNativeRoutingComposition {
                    search.errorMessage == nil, !search.results.isEmpty,
                    try probe.consumeTrigger() {
                     consumed = true
-                    let retention = try MaktabahNativeSearchContinuationProbeReturn.reserve(kind: probe.kind,
+                    let retention = try MaayanotNativeSearchContinuationProbeReturn.reserve(kind: probe.kind,
                                                                                            token: probe.token)
                     retainedReturn = retention
                     let beforeIDs = search.results.map(\.stableID)
@@ -926,7 +926,7 @@ extension MaktabahNativeRoutingComposition {
                         selectedOperation = operation
                         return operation
                     }
-                    let evidence = MaktabahNativeSearchContinuationProbeEvidence(probe)
+                    let evidence = MaayanotNativeSearchContinuationProbeEvidence(probe)
                     try retention.publish(result, checkpoint: { actualReturn in
                         try probe.writeSearchContinuationCheckpoint([
                             "schemaVersion": 1, "triggerToken": probe.token.uuidString, "probeKind": probe.kind,

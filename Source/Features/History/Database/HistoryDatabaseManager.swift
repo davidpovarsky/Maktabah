@@ -80,7 +80,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     /// its caller; the normal app entry above retains its existing logging.
     func setupDatabaseThrowing(at folder: URL? = nil) throws {
         guard let folderURL = folder ?? configProvider.current.userDataFolderURL else {
-            throw MaktabahUserDataStorageError.notPrepared
+            throw MaayanotUserDataStorageError.notPrepared
         }
         let fm = FileManager.default
         if !fm.fileExists(atPath: folderURL.path) {

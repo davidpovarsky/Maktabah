@@ -36,7 +36,7 @@ def main():
         'contract': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift',
         'semantic': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift',
         'observation': shared / 'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift',
-        'rootPublication': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift',
+        'rootPublication': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSearchEntry.swift',
         'windowSource': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift',
         'windowObservation': args.shared_baseline / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift',
         'originalManager': shared / 'Source/UI/iOS/Managers/iOSNavigationManager.swift',
@@ -57,9 +57,9 @@ def main():
     observation = replace_once(texts['observation'], 'import OtzariaUIRouting\n', '')
     semantic = replace_once(texts['semantic'], 'import ChavrusaUIRoutingHost\n', '')
     root_publication = texts['rootPublication']
-    root_publication = root_publication[root_publication.index('@MainActor\nfinal class MaktabahNativeRootPublicationSource'):root_publication.index('/// Expected publications')]
+    root_publication = root_publication[root_publication.index('@MainActor\nfinal class MaayanotNativeRootPublicationSource'):root_publication.index('/// Expected publications')]
     window_source = texts['windowSource']
-    window_source = window_source[window_source.index('@MainActor final class MaktabahNativeWindowSource'):window_source.index('/// The RN sheet may cover')]
+    window_source = window_source[window_source.index('@MainActor final class MaayanotNativeWindowSource'):window_source.index('/// The RN sheet may cover')]
     window_observation = texts['windowObservation']
     window_observation = window_observation[window_observation.index('@MainActor\nfinal class MaktabahNativeWindowObservation'):window_observation.index('\n#endif')]
     mode_source = texts['originalManager']
@@ -67,7 +67,7 @@ def main():
     mode_source = '@MainActor @Observable final class SemanticOriginalMode {\n' + mode_source + '\n}\n'
     session_source = texts['windowSource']
     attachment = session_source[session_source.index('    func attachWindowSource('):session_source.index('    func retainOriginalWindowObservation(')]
-    attachment = '@MainActor final class SemanticWindowSession {\n    var mounted = true\n    var windowSource: MaktabahNativeWindowSource?\n    var windowSourceRevision: UInt64? = 0\n    var sefariaRootSources: [UUID: NativeComponentSourceObservation] = [:]\n    var completedSefariaRootSource: NativeComponentSourceObservation?\n' + attachment + '\n}\n'
+    attachment = '@MainActor final class SemanticWindowSession {\n    var mounted = true\n    var windowSource: MaayanotNativeWindowSource?\n    var windowSourceRevision: UInt64? = 0\n    var sefariaRootSources: [UUID: NativeComponentSourceObservation] = [:]\n    var completedSefariaRootSource: NativeComponentSourceObservation?\n' + attachment + '\n}\n'
     # SwiftUI Binding storage/Transaction and iOSTab are explicit platform/domain
     # boundaries. Both original wrapper bodies and the exact original counter
     # function above are compiled verbatim, including original transaction use.
@@ -84,12 +84,12 @@ struct Transaction {}
     func transaction(_ transaction: Transaction) -> Self { self }
 }
 @MainActor private final class SemanticOriginalTab { var value = iOSTab.library }
-extension MaktabahNativeRootPublicationSource {
+extension MaayanotNativeRootPublicationSource {
     // Test-only reachability of UInt64.max before capture; production initializer
     // and the two original wrapper/counter bodies are not changed.
     fileprivate func seedMaximumRevisionForControl() { selectionRevision = .max }
 }
-extension MaktabahNativeWindowSource {
+extension MaayanotNativeWindowSource {
     fileprivate var controlOriginalRevision: UInt64? { observationRevision }
 }
 extension NativeComponentSourcePublication {
@@ -147,8 +147,8 @@ private struct UIRouteError: Error {
         'candidate': actual,
         'omit-source-claim-latch': replace_once(actual, 'guard !retired else { return false }', '// Counterfactual: omitted only retained source latch guard.'),
         'omit-runtime-claim-guard': replace_once(actual, 'guard state == expected, state.canPresent else { return false }', '// Counterfactual: omitted only retained runtime guard.'),
-        'rejected-observable-root-counter': replace_once(actual, '@MainActor\nfinal class MaktabahNativeRootPublicationSource', '@MainActor @Observable\nfinal class MaktabahNativeRootPublicationSource'),
-        'rejected-observable-window-counter': replace_once(actual, '@MainActor final class MaktabahNativeWindowSource', '@MainActor @Observable final class MaktabahNativeWindowSource'),
+        'rejected-observable-root-counter': replace_once(actual, '@MainActor\nfinal class MaayanotNativeRootPublicationSource', '@MainActor @Observable\nfinal class MaayanotNativeRootPublicationSource'),
+        'rejected-observable-window-counter': replace_once(actual, '@MainActor final class MaayanotNativeWindowSource', '@MainActor @Observable final class MaayanotNativeWindowSource'),
         'rejected-observable-mode-counter': replace_once(actual, '    @ObservationIgnored private(set) var nativeModePresentationRevision: UInt64? = 0', '    private(set) var nativeModePresentationRevision: UInt64? = 0'),
         'omit-original-closed-publication': replace_once(actual, 'for item in original { item.value?.invalidate() }', 'for _ in original {} // Counterfactual: retain original setters but omit their closed latch publication.'),
     }

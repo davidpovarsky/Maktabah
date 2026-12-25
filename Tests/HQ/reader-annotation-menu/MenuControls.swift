@@ -162,14 +162,14 @@ struct MenuCaseResult: Codable {
     func run(_ name: String, phase: String, _ work: () throws -> Void) {
         let before = assertions
         do {
-            MaktabahNativeSavedResultsGeometry.onNextRead = nil
+            MaayanotNativeSavedResultsGeometry.onNextRead = nil
             try work()
             try verify(OtzariaMiniAppsCoordinator.shared.calls == 0, "unrelated MiniApps action executed")
             rows.append(.init(name: name, phase: phase, status: "PASS", assertions: assertions - before, failure: nil))
         } catch {
             rows.append(.init(name: name, phase: phase, status: "FAIL", assertions: assertions - before, failure: String(describing: error)))
         }
-        MaktabahNativeSavedResultsGeometry.onNextRead = nil
+        MaayanotNativeSavedResultsGeometry.onNextRead = nil
         AnnotationStore.shared.disconnect()
     }
     func reject(_ rig: MenuRig, action: UIAction) throws {
@@ -318,7 +318,7 @@ struct MenuCaseResult: Codable {
         run("reentrant_geometry_cannot_dispatch_same_action", phase: phase) {
             let rig = try MenuRig(root: root, name: "reentrant_geometry_cannot_dispatch_same_action", phase: phase)
             let action = try rig.action("add")
-            MaktabahNativeSavedResultsGeometry.onNextRead = { action.invoke() }
+            MaayanotNativeSavedResultsGeometry.onNextRead = { action.invoke() }
             try reject(rig, action: action)
         }
         run("profile_retirement_inside_original_sqlite_lock", phase: phase) {
@@ -326,8 +326,8 @@ struct MenuCaseResult: Codable {
             let action = try rig.action("add")
             var newProfileImage: Data?
             var boundaryError: String?
-            MaktabahNativeSavedResultsGeometry.onNextRead = {
-                MaktabahNativeSavedResultsGeometry.onNextRead = {
+            MaayanotNativeSavedResultsGeometry.onNextRead = {
+                MaayanotNativeSavedResultsGeometry.onNextRead = {
                     do { try rig.replaceProfile(); newProfileImage = try rig.fixture.databaseImage() }
                     catch { boundaryError = String(describing: error) }
                 }
@@ -347,11 +347,11 @@ extension MenuSuite {
         let before = assertions
         defer {
             OtzariaMiniAppsCoordinator.shared.calls = 0
-            MaktabahNativeSavedResultsGeometry.onNextRead = nil
+            MaayanotNativeSavedResultsGeometry.onNextRead = nil
             AnnotationStore.shared.disconnect()
         }
         do {
-            MaktabahNativeSavedResultsGeometry.onNextRead = nil
+            MaayanotNativeSavedResultsGeometry.onNextRead = nil
             try verify(OtzariaMiniAppsCoordinator.shared.calls == 0, "MiniApps control inherited another invocation")
             try work()
             rows.append(.init(name: name, phase: phase, status: "PASS", assertions: assertions - before, failure: nil))

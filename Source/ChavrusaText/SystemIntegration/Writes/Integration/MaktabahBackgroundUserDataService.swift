@@ -30,14 +30,14 @@ final class MaktabahBackgroundUserDataService {
             || requested.position == .canonicalRef(requested.workKey) else {
             throw MaktabahUserDataWriteError.changedSource
         }
-        return try MaktabahBackgroundNoteDraftFactory.make(segment: segment, work: work, requestID: requestID,
+        return try MaayanotBackgroundNoteDraftFactory.make(segment: segment, work: work, requestID: requestID,
             note: note, selectedText: selectedText, selectedRange: selectedRange, textMode: textMode)
     }
 
     @discardableResult
     func saveNote(_ annotation: Annotation, draft: MaktabahBackgroundNoteDraft) async throws
         -> ActionUserDataMutationReceipt {
-        try MaktabahBackgroundNoteDraftFactory.validateEditableFields(annotation)
+        try MaayanotBackgroundNoteDraftFactory.validateEditableFields(annotation)
         let request = ActionUserDataMutationRequest(requestID: draft.id, locator: draft.reference,
             note: annotation.note ?? "")
         return try await execute(request, editor: .init(draft: draft, annotation: annotation))
@@ -60,7 +60,7 @@ final class MaktabahBackgroundUserDataService {
         try await execute(.init(requestID: requestID, locator: reference, favorite: favorite), editor: nil)
     }
 
-    private func execute(_ request: ActionUserDataMutationRequest, editor: MaktabahNativeMutationPort.Editor?) async throws
+    private func execute(_ request: ActionUserDataMutationRequest, editor: MaayanotNativeMutationPort.Editor?) async throws
         -> ActionUserDataMutationReceipt {
         let backend = ActionAppIdentityBridge.appBackend(request.locator.backend)
         let executor = try await MaktabahBackgroundLibraryService.shared.preparedExecutor(for: backend)
@@ -73,7 +73,7 @@ final class MaktabahBackgroundUserDataService {
             allowedWorkKeys: [request.locator.backend: [request.locator.workKey]], maxActions: 1)
         do {
             let receipt = try await executor.executeUserDataMutation(request, context: context,
-                port: MaktabahNativeMutationPort(editor: editor))
+                port: MaayanotNativeMutationPort(editor: editor))
             await executor.finishNativeInvocation(context)
             return receipt
         } catch {
@@ -84,7 +84,7 @@ final class MaktabahBackgroundUserDataService {
 }
 
 @MainActor
-private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
+private final class MaayanotNativeMutationPort: ActionUserDataMutationPort {
     struct Editor: Sendable {
         let draft: MaktabahBackgroundNoteDraft
         let annotation: Annotation
@@ -101,7 +101,7 @@ private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
         }
         try MaktabahUserDataEnvironment.activateOriginalSharedState(mayMigrate: false)
         let storage = try MaktabahUserDataEnvironment.requiredStorage()
-        guard let publication = try storage.publishedLocation() else { throw MaktabahUserDataStorageError.notPrepared }
+        guard let publication = try storage.publishedLocation() else { throw MaayanotUserDataStorageError.notPrepared }
         let databaseURL = URL(fileURLWithPath: publication.folderPath, isDirectory: true)
             .appendingPathComponent("Annotations.sqlite")
         // Even a favorite keeps the canonical publication leased through its
@@ -117,35 +117,35 @@ private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
             guard selection.requested == locator, segment.locator == locator else {
                 throw MaktabahUserDataWriteError.changedSource
             }
-            let fresh = try MaktabahBackgroundNoteDraftFactory.make(segment: segment, work: work,
+            let fresh = try MaayanotBackgroundNoteDraftFactory.make(segment: segment, work: work,
                 requestID: request.requestID, note: request.note, selectedText: request.selectedText,
                 selectedRange: editor?.draft.annotation.rangeDiacritics, textMode: editor?.draft.textMode ?? .source)
             let annotation: Annotation
             if let editor {
                 guard editor.draft.reference == request.locator, editor.draft.id == request.requestID,
                       editor.annotation.note == request.note else { throw MaktabahUserDataWriteError.changedSource }
-                annotation = try MaktabahBackgroundNoteDraftFactory.edited(editor.annotation, from: editor.draft, fresh: fresh)
+                annotation = try MaayanotBackgroundNoteDraftFactory.edited(editor.annotation, from: editor.draft, fresh: fresh)
             } else {
                 annotation = fresh.annotation
-                try MaktabahBackgroundNoteDraftFactory.validateEditableFields(annotation)
+                try MaayanotBackgroundNoteDraftFactory.validateEditableFields(annotation)
             }
             let repository = AnnotationRepository.shared
             let connection: AnnotationLocalEditorConnection
             if let current = try? repository.captureLocalEditorConnection() {
                 guard current.databaseURL.standardizedFileURL == databaseURL.standardizedFileURL else {
-                    throw MaktabahUserDataStorageError.wrongLocation
+                    throw MaayanotUserDataStorageError.wrongLocation
                 }
                 connection = current
             } else {
                 guard FileManager.default.fileExists(atPath: databaseURL.path) else {
-                    throw MaktabahUserDataStorageError.notPrepared
+                    throw MaayanotUserDataStorageError.notPrepared
                 }
                 _ = try repository.setupAnnotationsDatabase(at: databaseURL.deletingLastPathComponent())
                 connection = try repository.captureLocalEditorConnection()
             }
             try Task.checkCancellation()
             try storage.requireCurrent(publication)
-            return MaktabahPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
+            return MaayanotPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
                 value: .note(annotation, repository, connection, try MaktabahOriginalNoteCommit.digest(request: request, annotation: annotation)))
         case .setFavorite:
             guard editor == nil, request.favorite != nil else { throw MaktabahUserDataWriteError.changedSource }
@@ -159,14 +159,14 @@ private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
             try Task.checkCancellation()
             try storage.requireCurrent(publication)
             let title = LibraryPresentationPolicy.prefersHebrew() ? work.heTitle ?? work.title : work.title
-            return MaktabahPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
+            return MaayanotPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
                 value: .favorite(locator, title, try MaktabahOriginalNoteCommit.digest(request: request, annotation: nil)))
         }
     }
 }
 
 @MainActor
-private final class MaktabahPreparedNativeMutation: ActionUserDataPreparedCommit {
+private final class MaayanotPreparedNativeMutation: ActionUserDataPreparedCommit {
     enum Value {
         case note(Annotation, AnnotationRepository, AnnotationLocalEditorConnection, String)
         case favorite(TextLocator, String, String)

@@ -191,7 +191,7 @@ struct UnifiedSearchWorkspaceView: View {
         }
     }
 
-    private var isSefaria: Bool { !backendCoordinator.usesNativeMaktabahDataPath }
+    private var isSefaria: Bool { !backendCoordinator.usesNativeMaayanotDataPath }
 
     private var availableScopes: [UnifiedSearchScope] {
         isSefaria ? [.exact, .advanced] : UnifiedSearchScope.allCases

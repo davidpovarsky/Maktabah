@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import ChavrusaUIRoutingHost
 
-@MainActor protocol MaktabahNativeWorkspaceOwnerObserver: AnyObject {
+@MainActor protocol MaayanotNativeWorkspaceOwnerObserver: AnyObject {
     func workspaceOwnerWillChange()
 }
 
@@ -13,7 +13,7 @@ import ChavrusaUIRoutingHost
     @ObservationIgnored let nativePublication = NativeComponentSourcePublication()
     private var workspace: StudyWorkspaceNavigationAdapter?
     @ObservationIgnored private var changing = false
-    @ObservationIgnored private weak var observer: (any MaktabahNativeWorkspaceOwnerObserver)?
+    @ObservationIgnored private weak var observer: (any MaayanotNativeWorkspaceOwnerObserver)?
     @ObservationIgnored private var token: UUID?
     var current: StudyWorkspaceNavigationAdapter? { changing ? nil : workspace }
     var isPublishing: Bool { changing }
@@ -48,7 +48,7 @@ import ChavrusaUIRoutingHost
         workspace = next
         changing = false
     }
-    func observe(_ observer: any MaktabahNativeWorkspaceOwnerObserver) throws -> UUID {
+    func observe(_ observer: any MaayanotNativeWorkspaceOwnerObserver) throws -> UUID {
         guard self.observer == nil else { throw WorkspaceOwnerError.observerAlreadyInstalled }
         let token = UUID(); self.token = token; self.observer = observer
         return token
@@ -67,7 +67,7 @@ import ChavrusaUIRoutingHost
 /// Actual mount and refresh both use this fixed weak source. Neither closure
 /// captures an old adapter strongly. Legacy v1 may read a weak legacy reference;
 /// that path is explicitly ineligible for future public binding.
-@MainActor final class MaktabahNativeWorkspaceProjectionSource {
+@MainActor final class MaayanotNativeWorkspaceProjectionSource {
     private weak var owner: MaktabahNativeWorkspaceOwner?
     private weak var legacy: StudyWorkspaceNavigationAdapter?
     private let authoritative: Bool

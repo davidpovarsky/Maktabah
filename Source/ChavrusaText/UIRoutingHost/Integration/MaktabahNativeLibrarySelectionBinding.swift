@@ -9,7 +9,7 @@ import ChavrusaUIRoutingHost
 /// A fixed app-owned validator of the SAME Book Info request and applied
 /// original setter. This protocol does not authorize presentation or create a
 /// replacement Library source; the root owner retains those separate proofs.
-@MainActor protocol MaktabahNativeOriginalBookInformationCoverageOwner: AnyObject {
+@MainActor protocol MaayanotNativeOriginalBookInformationCoverageOwner: AnyObject {
     func validateOriginalLibraryCoverage(
         source: MaktabahNativeLibrarySelectionBinding.OriginalBookInformationSource
     ) throws
@@ -40,7 +40,7 @@ import ChavrusaUIRoutingHost
         private var entries: [Entry] = []
         private let modelPublication: MaktabahNativeLibraryListPublication.Witness
         private let collectionPublication: MaktabahNativeLibraryListPublication.Witness
-        private let observation: MaktabahNativeComponentSourceObservation
+        private let observation: MaayanotNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
         private let dataEvents: [LifecycleSubscription]
         private var valid = true
@@ -56,7 +56,7 @@ import ChavrusaUIRoutingHost
             let dataPublication = NativeComponentSourceObservation(read: {})
             self.dataPublication = dataPublication
             dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in dataPublication.invalidate() }]
-            observation = MaktabahNativeComponentSourceObservation {
+            observation = MaayanotNativeComponentSourceObservation {
                 _ = model.state; _ = model.hasLoadedLibrary
                 _ = model.loadedBackendID; _ = model.loadedBackendGeneration
                 _ = model.updateTrigger; _ = model.displayedCategories
@@ -157,14 +157,14 @@ import ChavrusaUIRoutingHost
         private let backendGeneration: UInt64
         private let modelPublication: MaktabahNativeLibraryListPublication.Witness
         fileprivate let collectionPublication: MaktabahNativeLibraryListPublication.BookWitness
-        private let observation: MaktabahNativeComponentSourceObservation
+        private let observation: MaayanotNativeComponentSourceObservation
         private let dataPublication: NativeComponentSourceObservation
         private var dataEvents: [LifecycleSubscription]
         private let originalHostIsCurrent: @MainActor () -> Bool
         fileprivate var valid = true
         private var checking = false
         private var coverageIssued = false
-        fileprivate var coverage: MaktabahNativeOriginalBookInformationCoverage?
+        fileprivate var coverage: MaayanotNativeOriginalBookInformationCoverage?
         private(set) var hasObservedOwnCoverage = false
 
         fileprivate init(requestID: UUID, record: Record, book: BooksData, row: OriginalRow,
@@ -172,7 +172,7 @@ import ChavrusaUIRoutingHost
                          backend: BackendID, backendGeneration: UInt64,
                          modelPublication: MaktabahNativeLibraryListPublication.Witness,
                          collectionPublication: MaktabahNativeLibraryListPublication.BookWitness,
-                         observation: MaktabahNativeComponentSourceObservation,
+                         observation: MaayanotNativeComponentSourceObservation,
                          dataPublication: NativeComponentSourceObservation, dataEvents: [LifecycleSubscription],
                          originalHostIsCurrent: @escaping @MainActor () -> Bool) {
             self.requestID = requestID; self.record = record; self.book = book; self.row = row
@@ -214,13 +214,13 @@ import ChavrusaUIRoutingHost
         /// original setter. Arming has no UI effect. Coverage is accepted only
         /// later by the exact original controller and the root owner's SAME
         /// fully applied setter proof; zero coverage events are also legitimate.
-        func armOwnSheetCoverage(owner: any MaktabahNativeOriginalBookInformationCoverageOwner) throws {
+        func armOwnSheetCoverage(owner: any MaayanotNativeOriginalBookInformationCoverageOwner) throws {
             guard valid, !coverageIssued else { retire(); throw stale() }
             coverageIssued = true
             do {
                 try validate()
                 guard let controller = originalController else { throw stale() }
-                let permit = MaktabahNativeOriginalBookInformationCoverage(source: self, owner: owner)
+                let permit = MaayanotNativeOriginalBookInformationCoverage(source: self, owner: owner)
                 coverage = permit
                 guard controller.nativeRoutingArmOriginalBookInformationCoverage(
                     permit, owner: originalAttachmentToken) else { throw stale() }
@@ -241,7 +241,7 @@ import ChavrusaUIRoutingHost
             dataEvents.removeAll()
         }
 
-        fileprivate func didObserveOwnCoverage(_ permit: MaktabahNativeOriginalBookInformationCoverage) throws {
+        fileprivate func didObserveOwnCoverage(_ permit: MaayanotNativeOriginalBookInformationCoverage) throws {
             guard valid, coverage === permit, !hasObservedOwnCoverage else { throw stale() }
             hasObservedOwnCoverage = true
         }
@@ -285,7 +285,7 @@ import ChavrusaUIRoutingHost
 
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let commonReady: @MainActor () -> Bool
     private let originalLibrarySurfaceReady: @MainActor () -> Bool
@@ -308,7 +308,7 @@ import ChavrusaUIRoutingHost
     private var invalidated: (@MainActor () -> Void)?
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          workspacePresentation: MaktabahNativeWorkspacePresentationBinding,
          commonReady: @escaping @MainActor () -> Bool, windowReady: @escaping @MainActor () -> Bool,
          originalLibrarySurfaceReady: @escaping @MainActor () -> Bool,
@@ -333,7 +333,7 @@ import ChavrusaUIRoutingHost
               bindings.selectedTab.wrappedValue.canonical == .viewer, bindings.manager.currentMode == .viewer,
               !bindings.showSettings.wrappedValue, bindings.isPresentationReady,
               bindings.manager.alertMessage == nil, !BackendCoordinator.shared.isTransitioning,
-              MaktabahNativeRootDestination.library.isAvailable, originalLibrarySurfaceReady() else { return false }
+              MaayanotNativeRootDestination.library.isAvailable, originalLibrarySurfaceReady() else { return false }
         return true
     }
 
@@ -379,7 +379,7 @@ import ChavrusaUIRoutingHost
         let dataPublication = NativeComponentSourceObservation(read: {})
         let dataEvents = [BookLifecycleBus.shared.subscribe(phase: .domainState) { _ in dataPublication.invalidate() }]
         let manager = bindings.manager
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = manager.libraryViewModel
             _ = BackendCoordinator.shared.activeBackendID; _ = BackendCoordinator.shared.generation
             _ = BackendCoordinator.shared.isTransitioning
@@ -445,7 +445,7 @@ import ChavrusaUIRoutingHost
         let manager = bindings.manager, model = manager.libraryViewModel
         let book = manager.selectedBook, bookMode = manager.selectedBookPresentationMode
         let reader = manager.activeReaderViewModel
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? self.workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.errorMessage; _ = workspace.store.loadError
             _ = mapping.source.event; _ = stored.source.event
@@ -632,7 +632,7 @@ import ChavrusaUIRoutingHost
               let original = controller.viewIfLoaded, original.window === window,
               !controller.isBeingDismissed, !controller.isMovingFromParent,
               window.windowScene?.session.persistentIdentifier == sceneID.rawValue else { throw stale() }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(original)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(original)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.visible.width > 1, actual.visible.height > 1 else {
             throw UIRouteError(.unavailable, "native_library_original_list_not_visible")
@@ -646,7 +646,7 @@ import ChavrusaUIRoutingHost
               cell.window === (try source.window.validate()) else {
             throw UIRouteError(.unavailable, "native_library_selected_cell_not_visible")
         }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(cell)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(cell)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.frame.origin.x.isFinite, actual.frame.origin.y.isFinite,
               actual.frame.width.isFinite, actual.frame.height.isFinite,
@@ -673,14 +673,14 @@ import ChavrusaUIRoutingHost
 /// Only the original Library controller can supply the disappearance event.
 /// An already-retained permit is consumed before any owner/source callback;
 /// callback-time detach, replacement, equal publication or retirement wins.
-@MainActor final class MaktabahNativeOriginalBookInformationCoverage {
+@MainActor final class MaayanotNativeOriginalBookInformationCoverage {
     private enum Phase { case armed, consuming, consumed, retired }
     private weak var source: MaktabahNativeLibrarySelectionBinding.OriginalBookInformationSource?
-    private weak var owner: (any MaktabahNativeOriginalBookInformationCoverageOwner)?
+    private weak var owner: (any MaayanotNativeOriginalBookInformationCoverageOwner)?
     private var phase = Phase.armed
 
     fileprivate init(source: MaktabahNativeLibrarySelectionBinding.OriginalBookInformationSource,
-                     owner: any MaktabahNativeOriginalBookInformationCoverageOwner) {
+                     owner: any MaayanotNativeOriginalBookInformationCoverageOwner) {
         self.source = source; self.owner = owner
     }
 

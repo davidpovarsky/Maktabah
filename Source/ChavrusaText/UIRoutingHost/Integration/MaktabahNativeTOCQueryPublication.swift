@@ -188,7 +188,7 @@ final class MaktabahNativeTOCQueryPublication {
 /// invocations, preparation reentry, or any failed callback permanently poison
 /// the lease even when the caller catches that error.
 @MainActor
-final class MaktabahNativeTOCQueryParentReadLease {
+final class MaayanotNativeTOCQueryParentReadLease {
     private enum Phase: Equatable { case fresh, preparing, prepared, invoking, consumed, retired }
     private var phase = Phase.fresh
     private var reading = false

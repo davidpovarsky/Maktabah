@@ -6,32 +6,32 @@ import OtzariaUIRouting
 import OtzariaActionCore
 import ChavrusaUIRoutingHost
 
-private struct MaktabahNativeRoutingSessionKey: EnvironmentKey {
+private struct MaayanotNativeRoutingSessionKey: EnvironmentKey {
     static let defaultValue: MaktabahNativeSceneSession? = nil
 }
-private struct MaktabahNativeWorkspaceOwnerKey: EnvironmentKey {
+private struct MaayanotNativeWorkspaceOwnerKey: EnvironmentKey {
     static let defaultValue: MaktabahNativeWorkspaceOwner? = nil
 }
 extension EnvironmentValues {
-    var maktabahNativeWorkspaceOwner: MaktabahNativeWorkspaceOwner? {
-        get { self[MaktabahNativeWorkspaceOwnerKey.self] }
-        set { self[MaktabahNativeWorkspaceOwnerKey.self] = newValue }
+    var maayanotNativeWorkspaceOwner: MaktabahNativeWorkspaceOwner? {
+        get { self[MaayanotNativeWorkspaceOwnerKey.self] }
+        set { self[MaayanotNativeWorkspaceOwnerKey.self] = newValue }
     }
-    var maktabahNativeRoutingSession: MaktabahNativeSceneSession? {
-        get { self[MaktabahNativeRoutingSessionKey.self] }
-        set { self[MaktabahNativeRoutingSessionKey.self] = newValue }
+    var maayanotNativeRoutingSession: MaktabahNativeSceneSession? {
+        get { self[MaayanotNativeRoutingSessionKey.self] }
+        set { self[MaayanotNativeRoutingSessionKey.self] = newValue }
     }
 }
 
 /// The window retains its replacement barrier even when SwiftUI discards a
 /// routing modifier. The keys are the actual observed UIKit windows, never a
 /// connected-scenes lookup or a shared application-wide execution lock.
-@MainActor private enum MaktabahNativeRoutingWindows {
-    static let owners = NativeRoutingRootRetirements<MaktabahNativeRoutingMount>()
+@MainActor private enum MaayanotNativeRoutingWindows {
+    static let owners = NativeRoutingRootRetirements<MaayanotNativeRoutingMount>()
 }
 
 @MainActor @Observable
-private final class MaktabahNativeRoutingMount {
+private final class MaayanotNativeRoutingMount {
     let session: MaktabahNativeSceneSession
     let chat: OtzariaHanlinChatOwner
     private(set) var guidedTour: UIGuideRun?
@@ -76,18 +76,18 @@ private final class MaktabahNativeRoutingMount {
 /// Existing UIKit supplies identity; no global connected-scene lookup is used.
 struct MaktabahNativeRoutingHost: ViewModifier {
     let manager: iOSNavigationManager
-    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
-    @MaktabahNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
-    @MaktabahNativeRecordedBinding var showSettings: Bool
+    @MaayanotNativeRecordedBinding var selectedTab: iOSTab
+    @MaayanotNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
+    @MaayanotNativeRecordedBinding var showSettings: Bool
     let sidebar: ReaderSidebarPageCoordinator?
-    let rootPublications: MaktabahNativeRootPublicationSource
+    let rootPublications: MaayanotNativeRootPublicationSource
     @Environment(\.scenePhase) private var phase
     @Environment(\.exact9401Workspace) private var workspace
-    @Environment(\.maktabahNativeWorkspaceOwner) private var workspaceOwner
+    @Environment(\.maayanotNativeWorkspaceOwner) private var workspaceOwner
     @State private var sceneID = ""
-    @State private var windowSource = MaktabahNativeWindowSource()
-    @State private var rootOwner: NativeRoutingRootRetirement<MaktabahNativeRoutingMount>?
-    @State private var rootRequest: NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Request?
+    @State private var windowSource = MaayanotNativeWindowSource()
+    @State private var rootOwner: NativeRoutingRootRetirement<MaayanotNativeRoutingMount>?
+    @State private var rootRequest: NativeRoutingRootRetirement<MaayanotNativeRoutingMount>.Request?
     @State private var requestedKey: RootKey?
     @State private var windowID: ObjectIdentifier?
     @State private var visible = false
@@ -100,7 +100,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
         let managerID: ObjectIdentifier
         let workspaceOwnerID: ObjectIdentifier?
     }
-    private var mountedRoot: MaktabahNativeRoutingMount? {
+    private var mountedRoot: MaayanotNativeRoutingMount? {
         guard let rootOwner, let rootRequest, rootOwner.isCurrent(rootRequest) else { return nil }
         return rootOwner.owner
     }
@@ -123,7 +123,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
     }
     func body(content: Content) -> some View {
         content
-            .environment(\.maktabahNativeRoutingSession, session)
+            .environment(\.maayanotNativeRoutingSession, session)
             .modifier(MaktabahNativeSefariaSurfacePresentation(binding: session?.sefariaSurfaceBinding, session: session))
             .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat,
                 openSettings: { showSettings = true }))
@@ -142,7 +142,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                         session?.nativeWindowDidChange(windowSource)
                         retireRoot()
                         windowID = window.map(ObjectIdentifier.init)
-                        if let window { rootOwner = MaktabahNativeRoutingWindows.owners.owner(for: window) }
+                        if let window { rootOwner = MaayanotNativeRoutingWindows.owners.owner(for: window) }
                         mountIfReady()
                     }
                 }) { sceneID = $0 }
@@ -203,7 +203,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
         guard let session else { mountIfReady(); return }
         let bindings = bindings
         let source = session.workspaceProjectionSource.flatMap { $0.isAuthoritative ? $0 : nil }
-            ?? MaktabahNativeWorkspaceProjectionSource(owner: nil, legacyWorkspace: workspace)
+            ?? MaayanotNativeWorkspaceProjectionSource(owner: nil, legacyWorkspace: workspace)
         session.updateProjection(source.projection { workspace in
             .init(manager: bindings.manager, selectedTab: bindings.selectedTab.wrappedValue,
                   columnVisibility: bindings.columnVisibility.wrappedValue, settingsPresented: bindings.showSettings.wrappedValue,
@@ -248,7 +248,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                 throw error
             }
             let bindings = bindings
-            let source = MaktabahNativeWorkspaceProjectionSource(owner: workspaceOwner, legacyWorkspace: workspace)
+            let source = MaayanotNativeWorkspaceProjectionSource(owner: workspaceOwner, legacyWorkspace: workspace)
             mounting = Task { @MainActor in
                 defer { if rootRequest == request { mounting = nil } }
                 do {
@@ -256,7 +256,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                         try rootOwner.validate(request)
                         let window = try originalWindow.validate()
                         guard ready, requestedKey == key, ObjectIdentifier(window) == key.windowID else {
-                            throw NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Failure.superseded
+                            throw NativeRoutingRootRetirement<MaayanotNativeRoutingMount>.Failure.superseded
                         }
                         let composition = MaktabahNativeRoutingComposition.shared
                         let value = try composition.mount(sceneID: id, manager: manager, bindings: bindings,
@@ -278,13 +278,13 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                             _ = try originalWindow.validate()
                             try rootOwner.validate(request)
                             guard ready, requestedKey == key else {
-                                throw NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Failure.superseded
+                                throw NativeRoutingRootRetirement<MaayanotNativeRoutingMount>.Failure.superseded
                             }
                             let chat = OtzariaHanlinChatOwner(manager: manager, session: value, composition: composition)
                             let tour = (try? OtzariaGuidedTourPanel.appTour()).map {
                                 composition.makeGuide($0, session: value, manager: manager)
                             }
-                            return MaktabahNativeRoutingMount(session: value, chat: chat,
+                            return MaayanotNativeRoutingMount(session: value, chat: chat,
                                 guidedTour: tour, composition: composition)
                         } catch {
                             composition.unmount(value)
@@ -457,7 +457,7 @@ private struct OtzariaGuidedTourPanel: View {
             .init(destination: .init(destination: UIDestinationID(rawValue: "native.library")!),
                   english: "Start with a topic or collection in the library.", hebrew: "מתחילים בנושא או באוסף מתוך הספרייה."),
             .init(destination: .init(destination: UIDestinationID(rawValue: "native.search")!,
-                                     component: MaktabahNativeSearchEntryBinding.anchor),
+                                     component: MaayanotNativeSearchEntryBinding.anchor),
                   english: "The search field is focused. Enter a title or phrase; Explore lets you try it.",
                   hebrew: "שדה החיפוש ממוקד. אפשר להזין כותר או ביטוי; שיטוט חופשי מאפשר לנסות."),
             .init(destination: .init(destination: UIDestinationID(rawValue: "native.history")!),
@@ -520,17 +520,17 @@ struct MaktabahNativeRoutingSurface: ViewModifier {
                 OtzariaGuidedTourPanel(run: guidedTour)
             }
         }.background {
-            if !listIsUIKit { MaktabahNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
+            if !listIsUIKit { MaayanotNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
         }.markerInFrontOfList {
-            if listIsUIKit { MaktabahNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
+            if listIsUIKit { MaayanotNativeRoutingWitness(kind: kind, inspectorReader: inspectorReader) }
         }
     }
 }
 
-struct MaktabahNativeRoutingWitness: View {
+struct MaayanotNativeRoutingWitness: View {
     let kind: MaktabahNativeSceneProjection.Surface
     var inspectorReader: ReaderViewModel? = nil
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
     @Environment(\.maayanotReaderHasLanded) private var readerHasLanded
 
     var body: some View {

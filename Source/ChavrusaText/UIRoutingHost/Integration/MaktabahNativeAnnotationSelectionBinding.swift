@@ -30,7 +30,7 @@ import ChavrusaUIRoutingHost
         let entries: [Entry]
         private let modelPublication: MaktabahNativeAnnotationListPublication.Witness
         private let collectionPublication: MaktabahNativeAnnotationListPublication.Witness
-        private let observation: MaktabahNativeComponentSourceObservation
+        private let observation: MaayanotNativeComponentSourceObservation
         private let storePublication: NativeComponentSourceObservation
         private let storeEvents: AnyCancellable
         private var valid = true
@@ -47,7 +47,7 @@ import ChavrusaUIRoutingHost
             let storePublication = NativeComponentSourceObservation(read: {})
             self.storePublication = storePublication
             storeEvents = AnnotationStore.shared.events.sink { @Sendable _ in storePublication.invalidate() }
-            observation = MaktabahNativeComponentSourceObservation {
+            observation = MaayanotNativeComponentSourceObservation {
                 _ = model.state; _ = model.searchText; _ = model.searchScope
                 _ = model.groupingMode; _ = model.sortField; _ = model.sortAscending
                 _ = model.selectedTags; _ = model.tagFilterMode
@@ -119,7 +119,7 @@ import ChavrusaUIRoutingHost
 
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
@@ -142,7 +142,7 @@ import ChavrusaUIRoutingHost
     private var invalidated: (@MainActor () -> Void)?
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          workspacePresentation: MaktabahNativeWorkspacePresentationBinding,
          commonReady: @escaping @MainActor () -> Bool, windowReady: @escaping @MainActor () -> Bool,
          retainWindow: @escaping @MainActor () throws -> MaktabahNativeWindowObservation,
@@ -244,7 +244,7 @@ import ChavrusaUIRoutingHost
         let collectionPublication = try controller.nativeRoutingPublication.capture()
         let storePublication = NativeComponentSourceObservation(read: {})
         let storeEvents = AnnotationStore.shared.events.sink { @Sendable _ in storePublication.invalidate() }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = model.state; _ = model.searchText; _ = model.searchScope
             _ = model.groupingMode; _ = model.sortField; _ = model.sortAscending
             _ = model.selectedTags; _ = model.tagFilterMode
@@ -271,7 +271,7 @@ import ChavrusaUIRoutingHost
                       controller.presentedViewController == nil else {
                     throw UIRouteError(.unavailable, "native_annotation_original_list_not_visible")
                 }
-                let actual = MaktabahNativeSavedResultsGeometry.evidence(view)
+                let actual = MaayanotNativeSavedResultsGeometry.evidence(view)
                 guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
                       actual.visible.width > 1, actual.visible.height > 1 else {
                     throw UIRouteError(.unavailable, "native_annotation_original_list_not_visible")
@@ -316,7 +316,7 @@ import ChavrusaUIRoutingHost
         let manager = bindings.manager, model = manager.annotationViewModel
         let book = manager.selectedBook, bookMode = manager.selectedBookPresentationMode
         let reader = manager.activeReaderViewModel
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? self.workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.errorMessage; _ = workspace.store.loadError
             _ = mapping.source.event; _ = stored.source.event
@@ -517,7 +517,7 @@ import ChavrusaUIRoutingHost
               let original = controller.viewIfLoaded, original.window === window,
               !controller.isBeingDismissed, !controller.isMovingFromParent,
               window.windowScene?.session.persistentIdentifier == sceneID.rawValue else { throw stale() }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(original)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(original)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.visible.width > 1, actual.visible.height > 1 else {
             throw UIRouteError(.unavailable, "native_annotation_original_list_not_visible")
@@ -531,7 +531,7 @@ import ChavrusaUIRoutingHost
               cell.window === (try source.window.validate()) else {
             throw UIRouteError(.unavailable, "native_annotation_selected_cell_not_visible")
         }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(cell)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(cell)
         guard actual.foreground, !actual.hidden, !actual.transitioning, actual.alpha >= 0.95,
               actual.frame.origin.x.isFinite, actual.frame.origin.y.isFinite,
               actual.frame.width.isFinite, actual.frame.height.isFinite,

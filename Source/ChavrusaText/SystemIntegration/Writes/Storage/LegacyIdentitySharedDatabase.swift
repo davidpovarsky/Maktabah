@@ -11,7 +11,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
          titles: [String: String]) throws {
         let manager = FileManager.default
         guard mayMigrate || manager.fileExists(atPath: url.path) else {
-            throw MaktabahUserDataStorageError.notPrepared
+            throw MaayanotUserDataStorageError.notPrepared
         }
         try manager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX | (mayMigrate ? SQLITE_OPEN_CREATE : 0)
@@ -29,7 +29,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
                 );
                 """)
                 let versions = try database.fetch(query: "SELECT version FROM registry_meta;", mapping: { $0.int(at: 0) })
-                guard versions.isEmpty || versions == [1] else { throw MaktabahUserDataStorageError.invalidState }
+                guard versions.isEmpty || versions == [1] else { throw MaayanotUserDataStorageError.invalidState }
                 if versions.isEmpty {
                     try importOriginal(map: map, reverse: reverse, titles: titles)
                     try database.execute(query: "INSERT INTO registry_meta(version) VALUES (1);")
@@ -37,7 +37,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
             }
         } else {
             let versions = try database.fetch(query: "SELECT version FROM registry_meta;", mapping: { $0.int(at: 0) })
-            guard versions == [1] else { throw MaktabahUserDataStorageError.notPrepared }
+            guard versions == [1] else { throw MaayanotUserDataStorageError.notPrepared }
         }
     }
 
@@ -63,7 +63,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
             }
             let lowest = try database.fetch(query: "SELECT MIN(surrogate) FROM qualified_identities;",
                 mapping: { $0.isNull(at: 0) ? 0 : $0.int64(at: 0) }).first ?? 0
-            guard lowest > Int64.min else { throw MaktabahUserDataStorageError.invalidState }
+            guard lowest > Int64.min else { throw MaayanotUserDataStorageError.invalidState }
             let next = lowest - 1
             try database.execute(query: """
                 INSERT INTO qualified_identities(identity_key, surrogate, locator, title) VALUES (?, ?, ?, ?)
@@ -113,10 +113,10 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
 
     private func importOriginal(map: [String: Int], reverse: [Int: TextLocator], titles: [String: String]) throws {
         guard map.values.allSatisfy({ $0 < 0 }), Set(map.values).count == map.count else {
-            throw MaktabahUserDataStorageError.conflict
+            throw MaayanotUserDataStorageError.conflict
         }
         for (id, locator) in reverse {
-            guard map[locator.persistenceKey] == id else { throw MaktabahUserDataStorageError.conflict }
+            guard map[locator.persistenceKey] == id else { throw MaayanotUserDataStorageError.conflict }
         }
         for (key, id) in map {
             let locatorData = try reverse[id].map { try encode($0) }

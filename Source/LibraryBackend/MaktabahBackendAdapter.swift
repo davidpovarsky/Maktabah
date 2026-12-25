@@ -11,7 +11,7 @@ enum MaktabahBackendAdapter {
         guard !bookIDs.isEmpty else { return ([], []) }
         let coordinator = BackendCoordinator.shared
         let backend = coordinator.activeBackendID
-        guard !coordinator.usesNativeMaktabahDataPath,
+        guard !coordinator.usesNativeMaayanotDataPath,
               manager.isDataLoaded, manager.loadedBackendID == backend,
               manager.loadedBackendGeneration == coordinator.generation else {
             throw LibraryBackendError.staleRequest
@@ -43,19 +43,19 @@ enum MaktabahBackendAdapter {
     nonisolated static var usesGenericModels: Bool {
         if Thread.isMainThread {
             return MainActor.assumeIsolated {
-                !BackendCoordinator.shared.usesNativeMaktabahDataPath
+                !BackendCoordinator.shared.usesNativeMaayanotDataPath
             }
         } else {
             return DispatchQueue.main.sync {
                 MainActor.assumeIsolated {
-                    !BackendCoordinator.shared.usesNativeMaktabahDataPath
+                    !BackendCoordinator.shared.usesNativeMaayanotDataPath
                 }
             }
         }
     }
 
     static func loadLibraryIfNeeded() async throws -> (roots: [CategoryData], books: [Int: BooksData])? {
-        guard !BackendCoordinator.shared.usesNativeMaktabahDataPath else { return nil }
+        guard !BackendCoordinator.shared.usesNativeMaayanotDataPath else { return nil }
         let otzariaBooks: [BooksData]
         if (try? OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible()) == true {
             otzariaBooks = (try? OtzariaMaktabahBridge.shared.fetchAllBooks()) ?? []

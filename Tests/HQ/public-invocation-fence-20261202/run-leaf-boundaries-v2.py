@@ -74,8 +74,8 @@ def main():
     template = (own / "LeafBoundaryControlsV2.swift.in").read_bytes()
     generated = template.decode()
     groups = {
-        "PHONE": "MaktabahNativePhoneTOCPresentation.swift",
-        "SEARCH": "MaktabahNativeSearchEntry.swift",
+        "PHONE": "MaayanotNativePhoneTOCPresentation.swift",
+        "SEARCH": "MaayanotNativeSearchEntry.swift",
         "SAVED": "MaktabahNativeSavedResultsBinding.swift",
         "ANNOTATION": "MaktabahNativeAnnotationEditorControls.swift",
         "QUERY": "MaktabahNativeTOCQueryFocusBinding.swift",
@@ -104,10 +104,10 @@ def main():
     # Preserve literal call-site evidence separately from executed method tests.
     # Presence alone is not semantic proof of callback/effect ordering.
     placements = {
-        "MaktabahNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
+        "MaayanotNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
         "MaktabahNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
         "MaktabahNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
-        "MaktabahNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
+        "MaayanotNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
     }
     manifest["literal_presence_checks"] = []
     for name, needles in placements.items():

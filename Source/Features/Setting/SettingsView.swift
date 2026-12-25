@@ -13,13 +13,13 @@ struct SettingsView: View {
     var ftsManager = FtsMigrationManager.shared
     #if os(iOS)
     @State private var showFtsMigrationOverlay = false
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
 
     /// Bundle mode, library folder, full download and version checks manage the
     /// original Maktabah library. Otzaria shares its data path, not its files.
-    private var hasMaktabahLibrary: Bool {
+    private var hasMaayanotLibrary: Bool {
         MaktabahBookUpdateSafety.supportsLegacyUpdates(backendCoordinator.activeBackendID)
     }
 
@@ -32,7 +32,7 @@ struct SettingsView: View {
             #endif
         }
         .onAppear {
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 ftsManager.checkNeedsMigration()
             }
         }
@@ -78,14 +78,14 @@ extension SettingsView {
     private var macOSForm: some View {
         Form {
             librarySourceSection
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 databaseModeSection
                 searchIndexSection
                 libraryStorageSection
             }
             annotationsSection
             searchSection
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 downloadsSection
                 if shouldShowUpdatesSection { updatesSection }
             }
@@ -111,7 +111,7 @@ extension SettingsView {
         Form {
             librarySourceSection
                 .listRowBackground(Color.appCellBackground)
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 databaseModeSection
                     .listRowBackground(Color.appCellBackground)
                 searchIndexSection
@@ -136,7 +136,7 @@ extension SettingsView {
             assistantSection
                 .listRowBackground(Color.appCellBackground)
 
-            if hasMaktabahLibrary,
+            if hasMaayanotLibrary,
                AppConfig.isUsingBundleMode,
                viewModel.hasPendingVacuum || viewModel.isVacuuming
             {
@@ -144,12 +144,12 @@ extension SettingsView {
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if hasMaktabahLibrary, shouldShowUpdatesSection {
+            if hasMaayanotLibrary, shouldShowUpdatesSection {
                 updatesSection
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 downloadsSection
                     .listRowBackground(Color.appCellBackground)
             }
@@ -186,7 +186,7 @@ extension SettingsView {
             }
         }
         .animation(.easeInOut, value: showFtsMigrationOverlay)
-        .modifier(MaktabahNativeComponentContainer(
+        .modifier(MaayanotNativeComponentContainer(
             owner: nativeRoutingSession?.componentOwner(for: MaktabahNativeSettingsComponents.destination),
             blocked: { showFtsMigrationOverlay || viewModel.showCollisionAlert },
             reveal: { anchor in proxy.scrollTo(anchor.rawValue, anchor: .center) }

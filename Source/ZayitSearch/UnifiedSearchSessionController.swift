@@ -302,7 +302,7 @@ final class UnifiedSearchSessionController {
     // MARK: - Backend Awareness
 
     var isSefaria: Bool {
-        !BackendCoordinator.shared.usesNativeMaktabahDataPath
+        !BackendCoordinator.shared.usesNativeMaayanotDataPath
     }
 
     var availableScopes: [UnifiedSearchScope] {
@@ -984,7 +984,7 @@ final class UnifiedSearchSessionController {
     }
 
     #if os(iOS)
-    let nativeSearchContinuation = MaktabahNativeSearchContinuationSource()
+    let nativeSearchContinuation = MaayanotNativeSearchContinuationSource()
     var nativeContinuationGeneration: Int { searchGeneration }
     var nativeContinuationAcceptsUpdates: Bool { acceptsEngineUpdates }
     var nativeContinuationIsBusy: Bool { originalBackendIsBusy }

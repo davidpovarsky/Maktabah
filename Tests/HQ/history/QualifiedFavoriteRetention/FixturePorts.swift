@@ -8,7 +8,7 @@ import Foundation
     var activeBackendID: BackendID = .sefaria
     var generation: UInt64 = 1
     var activeTransitionToken: UInt64 = 1
-    var usesNativeMaktabahDataPath = false
+    var usesNativeMaayanotDataPath = false
     var isTransitioning = false
 }
 @MainActor final class LibraryDataManager {

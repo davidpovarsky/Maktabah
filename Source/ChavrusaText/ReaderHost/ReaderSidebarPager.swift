@@ -281,7 +281,7 @@ struct ReaderSidebarSearchSurface: ViewModifier {
 /// fixed for this view's lifetime; changing pages does not replace its content.
 struct ReaderSidebarContentsSearch: ViewModifier {
     @Binding var text: String
-    var nativeQuery: MaktabahNativeTOCQueryCopy? = nil
+    var nativeQuery: MaayanotNativeTOCQueryCopy? = nil
     @Environment(\.readerSidebarContentsQuery) private var sidebarQuery
 
     /// On the iPhone the contents take the reader's place on the same screen. There the system folded its

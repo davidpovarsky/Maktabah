@@ -8,7 +8,7 @@ struct MaktabahBackgroundNoteDraft {
     let segment: LibraryTextSegment
     let work: LibraryWork
 }
-@MainActor enum MaktabahBackgroundNoteDraftFactory {
+@MainActor enum MaayanotBackgroundNoteDraftFactory {
     static var calls = 0
     static func make(segment: LibraryTextSegment, work: LibraryWork, requestID: UUID,
                      note: String?, selectedText: String?, selectedRange: NSRange?,

@@ -8,42 +8,42 @@ import OtzariaUIRouting
 /// the owners of their UI; this modifier creates no replacement presentation.
 struct MaktabahNativeBookInfoSheet: ViewModifier {
     let book: BooksData
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
     @State private var viewID = UUID()
     func body(content: Content) -> some View {
         content.background {
             if let owner = session?.bookInfoPresentation {
-                MaktabahNativeBookInfoSheetWitness(owner: owner, book: book, viewID: viewID)
+                MaayanotNativeBookInfoSheetWitness(owner: owner, book: book, viewID: viewID)
                 // Independent actual UIKit surface evidence, in addition to
                 // the immutable book/item/attachment proof above. Neither
                 // marker is a metadata-loaded or selected-segment assertion.
                 if owner.isShowingOriginalBook(book) {
-                    MaktabahNativeRoutingWitness(kind: .bookInformation)
+                    MaayanotNativeRoutingWitness(kind: .bookInformation)
                 }
             }
         }
     }
 }
 
-private struct MaktabahNativeBookInfoSheetWitness: UIViewRepresentable {
+private struct MaayanotNativeBookInfoSheetWitness: UIViewRepresentable {
     let owner: MaktabahNativeBookInfoPresentation
     let book: BooksData
     let viewID: UUID
-    func makeUIView(context: Context) -> MaktabahNativeBookInfoSheetMarker {
+    func makeUIView(context: Context) -> MaayanotNativeBookInfoSheetMarker {
         .init(owner: owner, book: book, viewID: viewID)
     }
-    func updateUIView(_ view: MaktabahNativeBookInfoSheetMarker, context: Context) {
+    func updateUIView(_ view: MaayanotNativeBookInfoSheetMarker, context: Context) {
         guard view.matches(owner: owner, book: book, viewID: viewID) else { view.detach(); return }
         view.register()
     }
-    static func dismantleUIView(_ view: MaktabahNativeBookInfoSheetMarker, coordinator: ()) {
+    static func dismantleUIView(_ view: MaayanotNativeBookInfoSheetMarker, coordinator: ()) {
         view.detach()
     }
 }
 
 /// One immutable book/view identity and one current UIKit attachment. All
 /// registration, layout and transition callbacks rejoin that same attachment.
-@MainActor final class MaktabahNativeBookInfoSheetMarker: UIView {
+@MainActor final class MaayanotNativeBookInfoSheetMarker: UIView {
     let token = UUID()
     let book: BooksData
     let viewID: UUID
@@ -52,7 +52,7 @@ private struct MaktabahNativeBookInfoSheetWitness: UIViewRepresentable {
     private var attachment = UUID()
     private var registering = false
     private var publishing = false
-    private var previous: MaktabahNativeSavedResultsGeometry.Evidence?
+    private var previous: MaayanotNativeSavedResultsGeometry.Evidence?
     private var waitingCoordinator: ObjectIdentifier?
 
     init(owner: MaktabahNativeBookInfoPresentation, book: BooksData, viewID: UUID) {
@@ -71,7 +71,7 @@ private struct MaktabahNativeBookInfoSheetWitness: UIViewRepresentable {
         active && self.owner === owner && attachment == identity && window != nil
     }
     func isVisible(in window: UIWindow, sceneID: UIStableID) -> Bool {
-        MaktabahNativeSavedResultsGeometry.isVisible(self, in: self, window: window, sceneID: sceneID)
+        MaayanotNativeSavedResultsGeometry.isVisible(self, in: self, window: window, sceneID: sceneID)
     }
 
     func register() {
@@ -112,14 +112,14 @@ private struct MaktabahNativeBookInfoSheetWitness: UIViewRepresentable {
         publishing = true
         defer { publishing = false }
         let originalAttachment = attachment
-        let evidence = MaktabahNativeSavedResultsGeometry.evidence(self)
+        let evidence = MaayanotNativeSavedResultsGeometry.evidence(self)
         guard isCurrentAttachment(originalAttachment, owner: owner), self.window === window else { return }
         if previous != evidence {
             previous = evidence
             owner.originalSheetLayoutDidChange(marker: self, attachment: originalAttachment)
         }
         guard isCurrentAttachment(originalAttachment, owner: owner), self.window === window else { return }
-        guard let coordinator = MaktabahNativeSavedResultsGeometry.transitionCoordinator(self) else {
+        guard let coordinator = MaayanotNativeSavedResultsGeometry.transitionCoordinator(self) else {
             waitingCoordinator = nil; return
         }
         let identity = ObjectIdentifier(coordinator as AnyObject)

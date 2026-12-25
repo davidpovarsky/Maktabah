@@ -28,7 +28,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let managerID: ObjectIdentifier
         weak var manager: iOSNavigationManager?
         let session: MaktabahNativeSceneSession
-        let driver: MaktabahNativePublicInvocationDriver
+        let driver: MaayanotNativePublicInvocationDriver
         let lease: NativeNavigationAuthority.Lease
         let windowNumber: Int
         var publicBinding: MaktabahNativePublicBindingAdapter? = nil
@@ -122,7 +122,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
     }
     private var mountWaiters: [ObjectIdentifier: MountWaiter] = [:]
     private var intentsInstalled = false
-    private var historyReaderCatalog: MaktabahNativeHistoryReaderCatalog?
+    private var historyReaderCatalog: MaayanotNativeHistoryReaderCatalog?
     private lazy var searchContinuationIntentService: NativeSearchContinuationIntentService = {
         #if DEBUG
         let scheme = "maktabah-debug"
@@ -188,7 +188,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let readerToolSource: MaktabahNativeReaderToolSource?
         let hanlinPreparation: HanlinNoteDraftPreparation?
         var observedReceipt: UISceneReceipt?
-        var binding: MaktabahNativeNoteDraftBinding?
+        var binding: MaayanotNativeNoteDraftBinding?
         var command: UISceneCommand?
         var admitted: ActionNavigationState?
         var receipt: UISceneReceipt?
@@ -209,7 +209,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let query: ActionSearchResultsQuery
         var command: UISceneCommand?
         var admission: ActionNavigationState?
-        var binding: MaktabahNativeSearchResultsBinding?
+        var binding: MaayanotNativeSearchResultsBinding?
         var receipt: UISceneReceipt?
         var cleanup: (@MainActor () -> Void)?
         init(sceneID: UIStableID, context: ActionExecutionContext, observation: HanlinSourceObservation,
@@ -244,7 +244,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         self.backend = backend
         authority = try NativeNavigationAuthority()
         directory = try NativeSceneDirectory(authority: backend)
-        let readerSink = MaktabahNativeReaderCommandSink()
+        let readerSink = MaayanotNativeReaderCommandSink()
         core = try ActionExecutor(state: backend, resolver: CatalogActionResolver(data: backend, state: backend), search: backend,
                                   ui: readerSink, navigationAuthority: authority)
         orchestrator = try NativeSceneNavigationOrchestrator(core: core, backend: backend, authority: authority, directory: directory)
@@ -266,10 +266,10 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
                   publicNavigationV2: .init(rules: [.init(presentation: .currentTab)])),
             .init(id: id("native.search"), title: MaayanotName.search.text, implementation: .implemented,
                   supportedBackends: ActionBackendID.allCases, presentations: [.currentTab],
-                  anchors: [id("native.search.query")] + MaktabahNativeSearchEntryBinding.descriptors.map(\.anchor),
+                  anchors: [id("native.search.query")] + MaayanotNativeSearchEntryBinding.descriptors.map(\.anchor),
                   requiredCoreActions: [], allowsPublicRoute: true,
                   publicNavigationV2: .init(rules: [.init(presentation: .currentTab,
-                      components: [id("native.search.query")] + MaktabahNativeSearchEntryBinding.descriptors.map(\.anchor))])),
+                      components: [id("native.search.query")] + MaayanotNativeSearchEntryBinding.descriptors.map(\.anchor))])),
             .init(id: MaktabahNativeSavedResultsBinding.destination, title: MaayanotName.savedResults.text,
                   implementation: .implemented, supportedBackends: [.otzaria], presentations: [.sheet],
                   requiredCoreActions: [], allowsPublicRoute: true,
@@ -426,7 +426,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
     }
 
     func mount(sceneID: UIStableID, manager: iOSNavigationManager, bindings: MaktabahNativeSceneBindings, foreground: Bool,
-               workspaceSource: MaktabahNativeWorkspaceProjectionSource? = nil,
+               workspaceSource: MaayanotNativeWorkspaceProjectionSource? = nil,
                project: @escaping @MainActor () throws -> MaktabahNativeSceneProjection) throws -> MaktabahNativeSceneSession {
         guard scenes[sceneID] == nil else { throw UIRouteError(.unavailable, "native_scene_already_registered") }
         guard let windowNumber = (1...16).first(where: { number in !scenes.values.contains(where: { $0.windowNumber == number }) }) else {
@@ -469,7 +469,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
                 guard let self, let session, session.mounted, contexts[sceneID] == context, context.foregroundSceneID == sceneID.rawValue,
                       context.subjectID == "maktabah.scene:" + sceneID.rawValue else { throw UIRouteError(.staleState, "native_scene_context_changed") }
             }
-            let driver = MaktabahNativePublicInvocationDriver(original: session)
+            let driver = MaayanotNativePublicInvocationDriver(original: session)
             try orchestrator.register(driver)
             scenes[sceneID] = .init(managerID: ObjectIdentifier(manager), manager: manager, session: session,
                 driver: driver, lease: lease, windowNumber: windowNumber)
@@ -2222,8 +2222,8 @@ extension MaktabahNativeRoutingComposition {
               validateSource: @escaping @MainActor () throws -> Void) async throws -> UISceneAcknowledgement {
         // Capture weak lifetime bindings in one synchronous turn. The temporary
         // Registration copy dies before activation; no wrapper retains a scene.
-        let captured: (sceneID: UIStableID, driver: MaktabahNativePublicInvocationDriver,
-                       source: MaktabahNativePublicInvocation) = try {
+        let captured: (sceneID: UIStableID, driver: MaayanotNativePublicInvocationDriver,
+                       source: MaayanotNativePublicInvocation) = try {
             try Task.checkCancellation()
             let managerID = ObjectIdentifier(manager)
             let matches = scenes.filter { $0.value.managerID == managerID && $0.value.manager === manager }
@@ -2233,7 +2233,7 @@ extension MaktabahNativeRoutingComposition {
                 throw UIRouteError(.staleState, "public_invocation_window_unavailable")
             }
             let lease = entry.lease
-            let source = MaktabahNativePublicInvocation(invocation: invocation, sceneID: sceneID,
+            let source = MaayanotNativePublicInvocation(invocation: invocation, sceneID: sceneID,
                 snapshot: { [weak self] in
                     guard let self else { throw ActionPortError.unavailable }
                     return try backend.currentBackendSnapshot()
@@ -2322,7 +2322,7 @@ extension MaktabahNativeRoutingComposition {
               current.session.mounted, current.session.foreground,
               try backend.currentBackendSnapshot() == snapshot,
               SefariaJSRPCBridge.shared.currentSessionEpoch == epoch,
-              let reader = MaktabahNativeInspectorBinding.currentReader(in: manager),
+              let reader = MaayanotNativeInspectorBinding.currentReader(in: manager),
               reader.currentDestination == original.destination,
               let section = reader.backendSection, section.locator == original.sectionLocator,
               !section.segments.isEmpty,
@@ -2392,7 +2392,7 @@ extension MaktabahNativeRoutingComposition {
                       expectedSnapshot: ActionBackendSnapshot?, origin: ActionOrigin,
                       until end: UInt64, requestID: UUID = UUID(),
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
-                      publicInvocation: MaktabahNativePublicInvocation? = nil,
+                      publicInvocation: MaayanotNativePublicInvocation? = nil,
                       didObserveReader: (@MainActor (ActionResult?, UISceneReceipt?) -> Void)? = nil) async throws -> UISceneAcknowledgement {
         try publicInvocation?.validate()
         guard let entry = scenes[sceneID], entry.managerID == managerID,
@@ -2439,9 +2439,9 @@ extension MaktabahNativeRoutingComposition {
         }
         // Retain exact original component source BEFORE the first await. This
         // reads identity only; canonical Core still authorizes all navigation.
-        let retainedComponent: MaktabahNativeComponentOwner?
+        let retainedComponent: MaayanotNativeComponentOwner?
         if let anchor = intent.component,
-           intent.destination.rawValue != "native.search" || anchor == MaktabahNativeSearchEntryBinding.anchor {
+           intent.destination.rawValue != "native.search" || anchor == MaayanotNativeSearchEntryBinding.anchor {
             retainedComponent = try entry.session.retainComponentSource(destination: intent.destination,
                 anchor: anchor, requestID: requestID)
         } else { retainedComponent = nil }
@@ -3709,9 +3709,9 @@ extension MaktabahNativeRoutingComposition {
 // MARK: - History and reader tools
 
 extension MaktabahNativeRoutingComposition {
-    private func originalHistoryReaderCatalog() -> MaktabahNativeHistoryReaderCatalog {
+    private func originalHistoryReaderCatalog() -> MaayanotNativeHistoryReaderCatalog {
         if let historyReaderCatalog { return historyReaderCatalog }
-        let value = MaktabahNativeHistoryReaderCatalog(snapshot: { [weak self] in
+        let value = MaayanotNativeHistoryReaderCatalog(snapshot: { [weak self] in
             guard let self else { throw ActionPortError.unavailable }
             return try backend.currentBackendSnapshot()
         })
@@ -4499,7 +4499,7 @@ extension MaktabahNativeRoutingComposition {
 // BEGIN ORIGINAL PUBLIC INVOCATION FENCE
 /// Additive downstream observation port implemented by the SAME original Session.
 /// It carries only the captured caller predicate; Core remains the grant owner.
-@MainActor private protocol MaktabahNativeOriginalEffectSceneDriver: NativeParentSelectionSceneDriver {
+@MainActor private protocol MaayanotNativeOriginalEffectSceneDriver: NativeParentSelectionSceneDriver {
     func retainOriginalPublicEffect(_ command: UISceneCommand,
         validateBeforeEffect: @escaping @MainActor () throws -> Void,
         beforeEffect: @escaping @MainActor () throws -> Void) throws
@@ -4508,7 +4508,7 @@ extension MaktabahNativeRoutingComposition {
 
 /// Transient caller authority for one existing native public-route request.
 /// It grants nothing and never refreshes the caller's snapshot or deadline.
-@MainActor private final class MaktabahNativePublicInvocation {
+@MainActor private final class MaayanotNativePublicInvocation {
     private enum Phase {
         case ready, checking, applying, awaitingEffect, applyingParent, parentApplied, applyingSelection, applied, retired
     }
@@ -4761,10 +4761,10 @@ extension MaktabahNativeRoutingComposition {
 /// original session and its optional request are weak: registration still owns
 /// the session, and only the bounded public call owns its transient predicate.
 /// All default protocol operations delegate to the original native owner.
-@MainActor private final class MaktabahNativePublicInvocationDriver: NativeParentSelectionSceneDriver {
+@MainActor private final class MaayanotNativePublicInvocationDriver: NativeParentSelectionSceneDriver {
     let sceneID: UIStableID
     private weak var original: (any NativeParentSelectionSceneDriver)?
-    private weak var retained: MaktabahNativePublicInvocation?
+    private weak var retained: MaayanotNativePublicInvocation?
     private var retainedRequestID: UUID?
     private var retired = false
 
@@ -4772,7 +4772,7 @@ extension MaktabahNativeRoutingComposition {
         self.original = original; sceneID = original.sceneID
     }
 
-    func retain(_ value: MaktabahNativePublicInvocation) throws {
+    func retain(_ value: MaayanotNativePublicInvocation) throws {
         guard !retired, original != nil, retainedRequestID == nil, retained == nil,
               value.sceneID == sceneID else {
             throw UIRouteError(.unavailable, "public_invocation_owner_busy")
@@ -4781,9 +4781,9 @@ extension MaktabahNativeRoutingComposition {
         retained = value
     }
 
-    func release(_ value: MaktabahNativePublicInvocation) {
+    func release(_ value: MaayanotNativePublicInvocation) {
         guard retained === value, retainedRequestID == value.invocation.requestId else { return }
-        (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+        (original as? any MaayanotNativeOriginalEffectSceneDriver)?
             .releaseOriginalPublicEffect(requestID: value.invocation.requestId)
         value.retire(); retained = nil; retainedRequestID = nil
     }
@@ -4791,7 +4791,7 @@ extension MaktabahNativeRoutingComposition {
     func retire() {
         retired = true
         if let retainedRequestID {
-            (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+            (original as? any MaayanotNativeOriginalEffectSceneDriver)?
                 .releaseOriginalPublicEffect(requestID: retainedRequestID)
         }
         retained?.retire(); retained = nil; retainedRequestID = nil
@@ -4831,7 +4831,7 @@ extension MaktabahNativeRoutingComposition {
 
     func beginObservation(_ command: UISceneCommand) throws {
         let original = try owner(for: command)
-        let effects = original as? any MaktabahNativeOriginalEffectSceneDriver
+        let effects = original as? any MaayanotNativeOriginalEffectSceneDriver
         var began = false
         do {
             if let retained, let effects {
@@ -4873,7 +4873,7 @@ extension MaktabahNativeRoutingComposition {
     func endObservation(requestID: UUID) {
         // Cleanup must still reach the original owner after cancellation,
         // revocation or unmount; it never needs a fresh source authorization.
-        (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+        (original as? any MaayanotNativeOriginalEffectSceneDriver)?
             .releaseOriginalPublicEffect(requestID: requestID)
         original?.endObservation(requestID: requestID)
     }
@@ -4918,11 +4918,11 @@ extension MaktabahNativeRoutingComposition {
 }
 // END ORIGINAL PUBLIC INVOCATION FENCE
 
-extension MaktabahNativeSceneSession: MaktabahNativeOriginalEffectSceneDriver {}
+extension MaktabahNativeSceneSession: MaayanotNativeOriginalEffectSceneDriver {}
 
 /// Only forwards Core's original, opaque, one-use reader command to its
 /// retained native owner. It cannot create grants, resolve or mint receipts.
-@MainActor private final class MaktabahNativeReaderCommandSink: ActionCommentaryUICommandSink, ActionNoteDraftUICommandSink, ActionSearchResultsUICommandSink {
+@MainActor private final class MaayanotNativeReaderCommandSink: ActionCommentaryUICommandSink, ActionNoteDraftUICommandSink, ActionSearchResultsUICommandSink {
 
     var searchResultsAvailable: (@MainActor @Sendable (String) -> Bool)?
     func canOpenSearchResults(in sceneID: String) -> Bool { searchResultsAvailable?(sceneID) == true }

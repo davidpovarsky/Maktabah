@@ -75,7 +75,7 @@ final class MaktabahNativeTOCQueryParentPublication {
     let path: Path
     private let invocation: ActionPortInvocation
     private let bindings: MaktabahNativeSceneBindings
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private weak var manager: iOSNavigationManager?
     private weak var query: MaktabahNativeTOCQueryFocusBinding?
     private var image: Image?
@@ -84,7 +84,7 @@ final class MaktabahNativeTOCQueryParentPublication {
     private var admission: (@MainActor () throws -> Void)?
     private var admissionIdentity: (@MainActor () throws -> Void)?
     private var sourceAccess: MaktabahNativeTOCQueryFocusBinding.OriginalParentPublicationAccess?
-    private var phoneRead: MaktabahNativePhoneTOCPresentationBinding.OriginalParentPublicationRead?
+    private var phoneRead: MaayanotNativePhoneTOCPresentationBinding.OriginalParentPublicationRead?
     private var callsite: Callsite?
     private var callStarted = false
     private var stepIndex = 0
@@ -221,7 +221,7 @@ final class MaktabahNativeTOCQueryParentPublication {
 
     func bind(_ value: UISceneCommand,
               sourceAccess: MaktabahNativeTOCQueryFocusBinding.OriginalParentPublicationAccess,
-              phoneRead: MaktabahNativePhoneTOCPresentationBinding.OriginalParentPublicationRead?) throws {
+              phoneRead: MaayanotNativePhoneTOCPresentationBinding.OriginalParentPublicationRead?) throws {
         guard phase == .retained, command == nil, admission != nil,
               value.invocation == invocation, value.route.route.requestId == requestID,
               value.scene.sceneID == query?.sceneID,
@@ -388,22 +388,22 @@ final class MaktabahNativeTOCQueryParentPublication {
         value.after = revision; receipt = value; stepPhase = .published
     }
 
-    func originalSelectionWillChange(root: MaktabahNativeRootPublicationSource, to value: iOSTab) {
+    func originalSelectionWillChange(root: MaayanotNativeRootPublicationSource, to value: iOSTab) {
         willPublish(.selection, matches: self.root === root && value == .viewer, revision: root.selectionRevision)
     }
-    func originalSelectionDidChange(root: MaktabahNativeRootPublicationSource, actual: iOSTab) {
+    func originalSelectionDidChange(root: MaayanotNativeRootPublicationSource, actual: iOSTab) {
         didPublish(.selection, matches: self.root === root && actual == .viewer, revision: root.selectionRevision)
     }
-    func originalSettingsWillChange(root: MaktabahNativeRootPublicationSource, to value: Bool) {
+    func originalSettingsWillChange(root: MaayanotNativeRootPublicationSource, to value: Bool) {
         willPublish(.settings, matches: self.root === root && value == false, revision: root.settingsRevision)
     }
-    func originalSettingsDidChange(root: MaktabahNativeRootPublicationSource, actual: Bool) {
+    func originalSettingsDidChange(root: MaayanotNativeRootPublicationSource, actual: Bool) {
         didPublish(.settings, matches: self.root === root && actual == false, revision: root.settingsRevision)
     }
-    func originalColumnWillChange(root: MaktabahNativeRootPublicationSource, to value: NavigationSplitViewVisibility) {
+    func originalColumnWillChange(root: MaayanotNativeRootPublicationSource, to value: NavigationSplitViewVisibility) {
         willPublish(.column, matches: self.root === root && value == .all, revision: root.nativeTOCColumnRevision)
     }
-    func originalColumnDidChange(root: MaktabahNativeRootPublicationSource, actual: NavigationSplitViewVisibility) {
+    func originalColumnDidChange(root: MaayanotNativeRootPublicationSource, actual: NavigationSplitViewVisibility) {
         didPublish(.column, matches: self.root === root && actual == .all, revision: root.nativeTOCColumnRevision)
     }
     func originalModeWillChange(manager: iOSNavigationManager, to value: AppMode) {

@@ -11,12 +11,12 @@ import ChavrusaUIRoutingHost
     let start: NativeReaderToolIntentService.Start
     let sceneID: UIStableID
     private let readSource: @MainActor () throws -> Void
-    private let selection: MaktabahNativeReaderToolSelection?
+    private let selection: MaayanotNativeReaderToolSelection?
     private enum Phase: Equatable { case retained, checking, claiming, handedOff, checkingSelection, released }
     private var phase = Phase.retained
 
     init(start: NativeReaderToolIntentService.Start, sceneID: UIStableID,
-         selection: MaktabahNativeReaderToolSelection?, validate: @escaping @MainActor () throws -> Void) throws {
+         selection: MaayanotNativeReaderToolSelection?, validate: @escaping @MainActor () throws -> Void) throws {
         self.start = start; self.sceneID = sceneID; self.selection = selection; readSource = validate
         try self.validate()
     }
@@ -70,34 +70,34 @@ import ChavrusaUIRoutingHost
 /// Source identity is obtained only from the original renderer-owned selection.
 /// The one-way original Observation guard prevents A→B→A from renewing it.
 /// No Annotation is constructed until the existing Core preparation callback.
-@MainActor final class MaktabahNativeReaderToolSelection {
+@MainActor final class MaayanotNativeReaderToolSelection {
     private let manager: iOSNavigationManager
-    private let owner: MaktabahNativeNoteEditorOwner
+    private let owner: MaayanotNativeNoteEditorOwner
     private let reader: ReaderViewModel
-    private let inspector: MaktabahNativeInspectorBinding
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let inspector: MaayanotNativeInspectorBinding
+    private let observation: MaayanotNativeComponentSourceObservation
     private let initialContent: ReaderInitialContentSourceObservation
     private let range: NSRange
     private let source: String
 
-    init(manager: iOSNavigationManager, owner: MaktabahNativeNoteEditorOwner, locator: ActionTextRef) throws {
+    init(manager: iOSNavigationManager, owner: MaayanotNativeNoteEditorOwner, locator: ActionTextRef) throws {
         // Retain the ORIGINAL coordinator before reading renderer selection.
         // A new initial request can exist before any loaded field changes.
-        guard let originalReader = MaktabahNativeInspectorBinding.currentReader(in: manager),
+        guard let originalReader = MaayanotNativeInspectorBinding.currentReader(in: manager),
               let initialContent = originalReader.contentLoadCoordinator.initialContentSourceObservation(),
               initialContent.pendingRequestID == nil, initialContent.isCurrent else {
             throw UIRouteError(.unavailable, "reader_tool_original_content_pending")
         }
-        let (reader, selected, range, text) = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: manager, owner: owner)
+        let (reader, selected, range, text) = try MaayanotNativeNoteDraftBinding.sourceSelection(manager: manager, owner: owner)
         guard reader === originalReader, initialContent.isCurrent,
               try ActionAppIdentityBridge.actionRef(selected) == locator else {
             throw UIRouteError(.staleState, "reader_tool_original_selection_changed")
         }
         self.manager = manager; self.owner = owner; self.reader = reader
         self.initialContent = initialContent
-        inspector = try MaktabahNativeInspectorBinding(manager: manager)
+        inspector = try MaayanotNativeInspectorBinding(manager: manager)
         self.range = range; source = text
-        observation = MaktabahNativeComponentSourceObservation {
+        observation = MaayanotNativeComponentSourceObservation {
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.currentMode
             _ = manager.selectedBook; _ = manager.selectedContentId
             _ = reader.state; _ = reader.currentDestination; _ = reader.currentContentId
@@ -115,7 +115,7 @@ import ChavrusaUIRoutingHost
         try observation.validate()
         try inspector.validate()
         guard owner.reader === reader,
-              MaktabahNativeInspectorBinding.currentReader(in: manager) === reader,
+              MaayanotNativeInspectorBinding.currentReader(in: manager) === reader,
               reader.selectedSegmentRange == range,
               reader.contentText.utf8.elementsEqual(source.utf8) else {
             throw UIRouteError(.staleState, "reader_tool_original_selection_changed")

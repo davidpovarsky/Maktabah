@@ -3,13 +3,13 @@ import Foundation
 import HanlinChatCore
 import OtzariaActionCore
 
-struct MaktabahHanlinAnswer: Sendable {
+struct MaayanotHanlinAnswer: Sendable {
     let question: String
     let text: String
     let source: MaktabahHanlinPassageSelection.Prepared
 }
 
-enum MaktabahHanlinProgress: Sendable {
+enum MaayanotHanlinProgress: Sendable {
     case preparing, passageReady, responding, received(bytes: Int), finished
 }
 
@@ -22,11 +22,11 @@ final class MaktabahHanlinResponder {
 
     func answer(question: String, selection: MaktabahHanlinPassageSelection,
                 connectionID: String, control: MaktabahHanlinRequestControl,
-                progress: @escaping @MainActor @Sendable (MaktabahHanlinProgress) -> Void) async throws -> MaktabahHanlinAnswer {
+                progress: @escaping @MainActor @Sendable (MaayanotHanlinProgress) -> Void) async throws -> MaayanotHanlinAnswer {
         guard active == nil else { throw MaktabahHanlinFailure.busy }
         try control.check()
         let id = UUID()
-        let completion = MaktabahHanlinRequestResult<MaktabahHanlinAnswer>()
+        let completion = MaktabahHanlinRequestResult<MaayanotHanlinAnswer>()
         let transport = MaktabahHanlinTransportAdmission(exceededLimit: { control.cancel(.outputLimit) }) { [weak self] in
             Task { @MainActor [weak self] in
                 if self?.active?.id == id { self?.active = nil }
@@ -76,7 +76,7 @@ final class MaktabahHanlinResponder {
     private static func perform(question: String, selection: MaktabahHanlinPassageSelection,
         connectionID: String, control: MaktabahHanlinRequestControl,
         transport admission: MaktabahHanlinTransportAdmission,
-        progress: @escaping @MainActor @Sendable (MaktabahHanlinProgress) -> Void) async throws -> MaktabahHanlinAnswer {
+        progress: @escaping @MainActor @Sendable (MaayanotHanlinProgress) -> Void) async throws -> MaayanotHanlinAnswer {
         try control.check()
         guard !question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               question.utf8.count <= MaktabahHanlinRequestPolicy.maximumQuestionBytes else { throw MaktabahHanlinFailure.questionLimit }

@@ -4,7 +4,7 @@ import UIKit
 
 /// One native containment/layout owner shared by the compact extension hosts.
 @MainActor
-enum MaktabahExtensionViewHost {
+enum MaayanotExtensionViewHost {
     static func install<Content: View>(_ root: Content, in controller: UIViewController) {
         let host = UIHostingController(rootView: root)
         controller.addChild(host)

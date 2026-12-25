@@ -6,30 +6,30 @@ import OtzariaUIRouting
 /// Attach inside the ORIGINAL routing host's environment. This background view
 /// observes its window and supplies a default responder when UIKit has no active responder.
 @MainActor
-struct MaktabahSystemMenuSceneRegistration: UIViewRepresentable {
-    @Environment(\.maktabahNativeRoutingSession) private var session
+struct MaayanotSystemMenuSceneRegistration: UIViewRepresentable {
+    @Environment(\.maayanotNativeRoutingSession) private var session
     let manager: iOSNavigationManager
 
-    func makeUIView(context: Context) -> MaktabahSystemMenuRegistrationView {
-        let view = MaktabahSystemMenuRegistrationView()
+    func makeUIView(context: Context) -> MaayanotSystemMenuRegistrationView {
+        let view = MaayanotSystemMenuRegistrationView()
         view.isUserInteractionEnabled = false
         view.isAccessibilityElement = false
         view.update(manager: manager, session: session)
         return view
     }
 
-    func updateUIView(_ view: MaktabahSystemMenuRegistrationView, context: Context) {
+    func updateUIView(_ view: MaayanotSystemMenuRegistrationView, context: Context) {
         view.update(manager: manager, session: session)
     }
 
-    static func dismantleUIView(_ view: MaktabahSystemMenuRegistrationView, coordinator: ()) {
+    static func dismantleUIView(_ view: MaayanotSystemMenuRegistrationView, coordinator: ()) {
         view.menuContext.detach()
     }
 }
 
 @MainActor
-final class MaktabahSystemMenuRegistrationView: UIView {
-    let menuContext = MaktabahSystemMenuContext()
+final class MaayanotSystemMenuRegistrationView: UIView {
+    let menuContext = MaayanotSystemMenuContext()
     private var defaultFocusPending = false
 
     override var canBecomeFirstResponder: Bool { true }
@@ -73,15 +73,15 @@ final class MaktabahSystemMenuRegistrationView: UIView {
             defer { defaultFocusPending = false }
             guard let window, window.isKeyWindow,
                   window.windowScene?.activationState == .foregroundActive,
-                  MaktabahSystemMenuRegistry.context(in: window) === menuContext,
-                  MaktabahSystemMenuRegistry.responderWindow() == nil else { return }
+                  MaayanotSystemMenuRegistry.context(in: window) === menuContext,
+                  MaayanotSystemMenuRegistry.responderWindow() == nil else { return }
             _ = becomeFirstResponder()
         }
     }
 }
 
 @MainActor
-final class MaktabahSystemMenuContext {
+final class MaayanotSystemMenuContext {
     private(set) var lifetime = UUID()
     private(set) weak var view: UIView?
     private(set) weak var window: UIWindow?
@@ -101,7 +101,7 @@ final class MaktabahSystemMenuContext {
         guard self.view === view, self.window !== view.window else { return }
         retire()
         window = view.window
-        if window != nil { MaktabahSystemMenuRegistry.register(self) }
+        if window != nil { MaayanotSystemMenuRegistry.register(self) }
     }
 
     func detach() {
@@ -114,16 +114,16 @@ final class MaktabahSystemMenuContext {
         lifetime = UUID()
     }
 
-    func source() -> MaktabahSystemMenuSource? {
+    func source() -> MaayanotSystemMenuSource? {
         guard let window, let session, let manager,
               view?.window === window,
-              MaktabahSystemMenuRegistry.context(in: window) === self,
+              MaayanotSystemMenuRegistry.context(in: window) === self,
               session.mounted, session.foreground,
               session.sceneID.rawValue == window.windowScene?.session.persistentIdentifier,
               let observation = try? session.retainOriginalWindowObservation(),
               (try? observation.validate()) === window,
               !BackendCoordinator.shared.isTransitioning else { return nil }
-        return MaktabahSystemMenuSource(context: self, manager: manager,
+        return MaayanotSystemMenuSource(context: self, manager: manager,
             session: session, window: window, observation: observation)
     }
 
@@ -140,19 +140,19 @@ final class MaktabahSystemMenuContext {
 }
 
 @MainActor
-enum MaktabahSystemMenuRegistry {
+enum MaayanotSystemMenuRegistry {
     private final class Entry {
-        weak var context: MaktabahSystemMenuContext?
-        init(_ context: MaktabahSystemMenuContext) { self.context = context }
+        weak var context: MaayanotSystemMenuContext?
+        init(_ context: MaayanotSystemMenuContext) { self.context = context }
     }
     private static var entries: [ObjectIdentifier: Entry] = [:]
 
-    static func register(_ context: MaktabahSystemMenuContext) {
+    static func register(_ context: MaayanotSystemMenuContext) {
         entries = entries.filter { $0.value.context?.window != nil }
         entries[ObjectIdentifier(context)] = Entry(context)
     }
 
-    static func context(in window: UIWindow) -> MaktabahSystemMenuContext? {
+    static func context(in window: UIWindow) -> MaayanotSystemMenuContext? {
         let candidates = entries.values.compactMap(\.context).filter {
             $0.window === window && $0.view?.window === window && $0.manager != nil && $0.session != nil
         }
@@ -161,33 +161,33 @@ enum MaktabahSystemMenuRegistry {
         return candidates[0]
     }
 
-    static func focused() -> MaktabahSystemMenuContext? {
+    static func focused() -> MaayanotSystemMenuContext? {
         responderWindow().flatMap { context(in: $0) }
     }
 
     static func responderWindow() -> UIWindow? {
-        let probe = MaktabahSystemMenuFocusProbe()
-        guard UIApplication.shared.sendAction(#selector(UIWindow.maktabahResolveSystemMenuWindow(_:)),
+        let probe = MaayanotSystemMenuFocusProbe()
+        guard UIApplication.shared.sendAction(#selector(UIWindow.maayanotResolveSystemMenuWindow(_:)),
                                               to: nil, from: probe, for: nil) else { return nil }
         return probe.window
     }
 }
 
 @MainActor
-final class MaktabahSystemMenuFocusProbe: NSObject {
+final class MaayanotSystemMenuFocusProbe: NSObject {
     weak var window: UIWindow?
 }
 
 extension UIWindow {
     /// Only a window handles this probe as UIKit walks the active responder chain.
-    @objc func maktabahResolveSystemMenuWindow(_ probe: MaktabahSystemMenuFocusProbe) {
+    @objc func maayanotResolveSystemMenuWindow(_ probe: MaayanotSystemMenuFocusProbe) {
         probe.window = self
     }
 }
 
 @MainActor
-final class MaktabahSystemMenuSource {
-    private weak var context: MaktabahSystemMenuContext?
+final class MaayanotSystemMenuSource {
+    private weak var context: MaayanotSystemMenuContext?
     private weak var originalManager: iOSNavigationManager?
     private weak var originalSession: MaktabahNativeSceneSession?
     private weak var originalWindow: UIWindow?
@@ -196,7 +196,7 @@ final class MaktabahSystemMenuSource {
     let backend: BackendID
     let generation: UInt64
 
-    init(context: MaktabahSystemMenuContext, manager: iOSNavigationManager,
+    init(context: MaayanotSystemMenuContext, manager: iOSNavigationManager,
          session: MaktabahNativeSceneSession, window: UIWindow,
          observation: MaktabahNativeWindowObservation) {
         self.context = context; originalManager = manager; originalSession = session
@@ -211,13 +211,13 @@ final class MaktabahSystemMenuSource {
               let window = originalWindow,
               context.lifetime == lifetime, context.manager === manager,
               context.session === session, context.window === window, context.view?.window === window,
-              MaktabahSystemMenuRegistry.context(in: window) === context,
+              MaayanotSystemMenuRegistry.context(in: window) === context,
               session.mounted, session.foreground,
               window.windowScene?.activationState == .foregroundActive, !window.isHidden,
               (try? observation.validate()) === window,
               coordinator.activeBackendID == backend, coordinator.generation == generation,
               !coordinator.isTransitioning,
-              !requireFocus || MaktabahSystemMenuRegistry.focused() === context else { return nil }
+              !requireFocus || MaayanotSystemMenuRegistry.focused() === context else { return nil }
         return manager
     }
 
@@ -228,7 +228,7 @@ final class MaktabahSystemMenuSource {
             && session.isPresentationReady(for: id)
     }
 
-    func perform(_ operation: @escaping @MainActor (MaktabahSystemMenuSource) async -> Void) {
+    func perform(_ operation: @escaping @MainActor (MaayanotSystemMenuSource) async -> Void) {
         guard owner(requireFocus: true) != nil, let context else { return }
         context.perform { [self] in
             guard self.owner(requireFocus: true) != nil else { return }

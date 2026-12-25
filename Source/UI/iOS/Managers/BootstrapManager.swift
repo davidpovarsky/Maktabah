@@ -404,7 +404,7 @@ final class iOSBootstrapManager {
         if isInitialDownload {
             WelcomeScreenManager.suppressForFreshInstall()
         }
-        if backendCoordinator.usesNativeMaktabahDataPath {
+        if backendCoordinator.usesNativeMaayanotDataPath {
             BookMutationEngine.shared.switchLibraryFolder()
         } else {
             LibraryCatalogStore.shared.resetState()
@@ -415,7 +415,7 @@ final class iOSBootstrapManager {
         isReady = true
 
         // Check for core database updates (non-blocking, throttled 6 months)
-        if backendCoordinator.usesNativeMaktabahDataPath,
+        if backendCoordinator.usesNativeMaayanotDataPath,
            OtzariaBootstrapAdapter.shouldCheckCoreDatabaseUpdate {
             checkCoreDatabaseUpdate()
         }

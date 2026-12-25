@@ -8,7 +8,7 @@ import ChavrusaUIRoutingHost
 
 /// The original root identity view owns this observation. Both UIKit references
 /// are weak, and a detached older view cannot erase a newer registration.
-@MainActor final class MaktabahNativeWindowSource {
+@MainActor final class MaayanotNativeWindowSource {
     let nativePublication = NativeComponentSourcePublication()
     private weak var source: UIView?
     private weak var window: UIWindow?
@@ -83,12 +83,12 @@ import ChavrusaUIRoutingHost
 /// book or dismisses Settings. Retain those ORIGINAL publication histories at
 /// +0, separately from the feature's runtime/React/host proof. Values stay in
 /// their original owners; equal writes and A→B→A cannot renew this observation.
-@MainActor final class MaktabahNativeSefariaRootSource {
+@MainActor final class MaayanotNativeSefariaRootSource {
     private let observation: NativeComponentSourceObservation
     private let originalWindow: MaktabahNativeWindowObservation?
     private let annotationValidation: @MainActor () throws -> Void
     private let managerID: ObjectIdentifier
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let workspaceRevision: UInt64
     private let selectionRevision: UInt64

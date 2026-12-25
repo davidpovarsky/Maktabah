@@ -74,8 +74,8 @@ def main():
     template = (own / "LeafBoundaryControlsV5.swift.in").read_bytes()
     generated = template.decode()
     groups = {
-        "PHONE": "MaktabahNativePhoneTOCPresentation.swift",
-        "SEARCH": "MaktabahNativeSearchEntry.swift",
+        "PHONE": "MaayanotNativePhoneTOCPresentation.swift",
+        "SEARCH": "MaayanotNativeSearchEntry.swift",
         "SAVED": "MaktabahNativeSavedResultsBinding.swift",
         "ANNOTATION": "MaktabahNativeAnnotationEditorControls.swift",
         "QUERY": "MaktabahNativeTOCQueryFocusBinding.swift",
@@ -108,8 +108,8 @@ def main():
     normalized = new_capture.replace("captureOriginalSourceWithClaimObservation", "captureOriginalSource").replace("-> (validate: @MainActor () throws -> Void, claimObservation: NativeComponentSourceObservation)", "-> @MainActor () throws -> Void").replace("let validate: @MainActor () throws -> Void = { [weak manager, weak reader, weak model] in", "return { [weak manager, weak reader, weak model] in").replace("        return (validate, observation.retainedClaimObservation)\n", "")
     assert normalized == old_capture
     for name, literal in [
-        ("MaktabahNativePhoneTOCPresentation.swift", "finalEffectObservations: [observation.retainedClaimObservation, readerSourceCapture.claimObservation]"),
-        ("MaktabahNativeSearchEntry.swift", "finalEffectObservations: [observation.retainedClaimObservation, zayitInput]"),
+        ("MaayanotNativePhoneTOCPresentation.swift", "finalEffectObservations: [observation.retainedClaimObservation, readerSourceCapture.claimObservation]"),
+        ("MaayanotNativeSearchEntry.swift", "finalEffectObservations: [observation.retainedClaimObservation, zayitInput]"),
         ("MaktabahNativeSavedResultsBinding.swift", "finalEffectObservations: [observation.retainedClaimObservation]"),
     ]:
         assert (root / (INTEGRATION + name)).read_text().count(literal) == 1
@@ -118,10 +118,10 @@ def main():
     # Preserve literal call-site evidence separately from executed method tests.
     # Presence alone is not semantic proof of callback/effect ordering.
     placements = {
-        "MaktabahNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
+        "MaayanotNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
         "MaktabahNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
         "MaktabahNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
-        "MaktabahNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
+        "MaayanotNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
     }
     manifest["literal_presence_checks"] = []
     for name, needles in placements.items():

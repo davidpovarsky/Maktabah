@@ -84,7 +84,7 @@ final class MaktabahBackgroundLibraryService {
         let matches = try await session.actions.resolveWorks(reference: reference)
         try await validateSource()
         guard matches.count == 1, matches[0].reference == reference else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         let canonical = try await session.facade.sourceLocator(for: reference, invocation: invocation)
         try await validateSource()
@@ -93,11 +93,11 @@ final class MaktabahBackgroundLibraryService {
         guard let work = sourceWorks.first(where: {
             $0.locator.backend == canonical.backend
                 && $0.locator.workKey.utf8.elementsEqual(canonical.workKey.utf8)
-        }) else { throw MaktabahBackgroundLibraryError.itemUnavailable }
+        }) else { throw MaayanotBackgroundLibraryError.itemUnavailable }
         let publicWorks = try await session.facade.publicCatalogWorks([work], invocation: invocation)
         try await validateSource()
         guard publicWorks.count == 1, publicWorks[0].locator.workKey == reference.workKey else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         return publicWorks[0]
     }
@@ -167,7 +167,7 @@ final class MaktabahBackgroundLibraryService {
         try await textPreview(at: locator, maximumSegments: maximumSegments).section
     }
 
-    func textPreview(at requested: TextLocator, maximumSegments: Int = 32) async throws -> MaktabahBackgroundTextPreview {
+    func textPreview(at requested: TextLocator, maximumSegments: Int = 32) async throws -> MaayanotBackgroundTextPreview {
         guard (1...100).contains(maximumSegments) else { throw BackgroundActionFailure.invalidArgument("maximumSegments") }
         let session = try await preparedSession(for: requested.backend)
         let invocation = try await invocation(for: session)
@@ -187,9 +187,9 @@ final class MaktabahBackgroundLibraryService {
                 try await validateSource()
                 guard works.contains(where: {
                     $0.locator.workKey.utf8.elementsEqual(locator.workKey.utf8)
-                }) else { throw MaktabahBackgroundLibraryError.itemUnavailable }
+                }) else { throw MaayanotBackgroundLibraryError.itemUnavailable }
             }
-            section = try await MaktabahOriginalReadingUnit.otzariaSection(at: locator,
+            section = try await MaayanotOriginalReadingUnit.otzariaSection(at: locator,
                 coordinator: session.coordinator, invocation: invocation) {
                     try await validateSource()
                 }
@@ -203,12 +203,12 @@ final class MaktabahBackgroundLibraryService {
               section.locator.workKey == resolved.workKey,
               section.locator == resolved || section.segments.contains(where: { $0.locator == resolved }),
               section.segments.allSatisfy({ $0.locator.backend == resolved.backend && $0.locator.workKey == resolved.workKey }) else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         let window = try LibraryTextSectionWindow.make(section: section, focus: resolved, maximumSegments: maximumSegments)
         let segments = window.segments
         guard segments.reduce(0, { $0 + $1.primaryText.utf8.count + ($1.translation?.utf8.count ?? 0) }) <= 65_536 else {
-            throw MaktabahBackgroundLibraryError.resultTooLarge
+            throw MaayanotBackgroundLibraryError.resultTooLarge
         }
         let bounded = LibraryTextSection(locator: section.locator, displayRef: section.displayRef, heRef: section.heRef,
             segments: segments, previous: section.previous, next: section.next,
@@ -218,7 +218,7 @@ final class MaktabahBackgroundLibraryService {
 
     /// Projects the original bounded source through the same public identity
     /// facade used by typed system actions. Native previews keep provider keys.
-    func publicSelection(at requested: TextLocator) async throws -> MaktabahBackgroundSourceSelection {
+    func publicSelection(at requested: TextLocator) async throws -> MaayanotBackgroundSourceSelection {
         let session = try await preparedSession(for: requested.backend)
         let invocation = try await invocation(for: session)
         let validateSource = try sourceValidation(invocation, session: session)
@@ -231,14 +231,14 @@ final class MaktabahBackgroundLibraryService {
         let preview = try await textPreview(at: requested, maximumSegments: 1)
         try await validateSource()
         guard preview.section.segments.count == 1, let original = preview.section.segments.first else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         @MainActor func project(_ locator: TextLocator) async throws -> TextLocator {
             let proven = try await session.facade.publicReference(for: locator, invocation: invocation)
             try await validateSource()
             let value = try ActionAppIdentityBridge.appLocator(proven)
             guard value.backend == publicRequest.backend, value.workKey == publicRequest.workKey else {
-                throw MaktabahBackgroundLibraryError.itemUnavailable
+                throw MaayanotBackgroundLibraryError.itemUnavailable
             }
             return value
         }
@@ -256,9 +256,9 @@ final class MaktabahBackgroundLibraryService {
         guard let work = try await sourceWorks(for: locator.backend).first(where: {
             $0.locator.workKey.utf8.elementsEqual(locator.workKey.utf8)
         }) else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
-        return try await MaktabahOriginalReadingUnit.firstLocator(for: work, coordinator: session.coordinator,
+        return try await MaayanotOriginalReadingUnit.firstLocator(for: work, coordinator: session.coordinator,
             invocation: invocation) {
                 try await self.check(invocation, session: session)
             }
@@ -290,7 +290,7 @@ final class MaktabahBackgroundLibraryService {
         }
         try await check(invocation, session: session)
         if let providerSnapshot, !providerSnapshot.isComplete {
-            throw MaktabahBackgroundLibraryError.sourceUnavailable
+            throw MaayanotBackgroundLibraryError.sourceUnavailable
         }
         let task = Task.detached(priority: .utility) {
             try ActionLibraryProjection.works(nodes, invocation: invocation)
@@ -302,7 +302,7 @@ final class MaktabahBackgroundLibraryService {
         // reach indexing so the last removed book is deleted and categories stay.
         // Other providers do not attest a complete empty catalog.
         guard backend == .otzaria || !works.isEmpty else {
-            throw MaktabahBackgroundLibraryError.sourceUnavailable
+            throw MaayanotBackgroundLibraryError.sourceUnavailable
         }
         return .init(nodes: nodes, works: works)
     }
@@ -319,27 +319,27 @@ final class MaktabahBackgroundLibraryService {
                 // empty library. Restoration belongs to the existing owner.
                 _ = try ITorahSharedContainer.resolveSharedRootURL()
                 guard try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible() else {
-                    throw MaktabahBackgroundLibraryError.sourceUnavailable
+                    throw MaayanotBackgroundLibraryError.sourceUnavailable
                 }
             }
             try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
         case .sefaria:
             _ = try ITorahSharedContainer.resolveSharedRootURL()
             guard SefariaBackend.shared.sharedStorageIsReady else {
-                throw MaktabahBackgroundLibraryError.storagePreparationRequired
+                throw MaayanotBackgroundLibraryError.storagePreparationRequired
             }
         case .sefariaEmbedded:
             do { try SefariaExpoLifecycleAdapter.shared.ensureHeadlessHostStarted() }
-            catch is BackgroundSharedStorageError { throw MaktabahBackgroundLibraryError.storagePreparationRequired }
+            catch is BackgroundSharedStorageError { throw MaayanotBackgroundLibraryError.storagePreparationRequired }
             catch let error as SefariaRPCError where error.code == "HEADLESS_RUNTIME_UNAVAILABLE" {
-                throw MaktabahBackgroundLibraryError.unsupportedRuntime
+                throw MaayanotBackgroundLibraryError.unsupportedRuntime
             }
             if search { try await SefariaRuntimeManager.shared.ensureSearchReady(timeoutSeconds: 20) }
             else { try await SefariaRuntimeManager.shared.ensureCatalogReady(timeoutSeconds: 20) }
             do { try await SefariaEmbeddedSharedStorage.verifyRuntimePaths() }
             catch let error as CancellationError { throw error }
-            catch is BackgroundSharedStorageError { throw MaktabahBackgroundLibraryError.storagePreparationRequired }
-            catch { throw MaktabahBackgroundLibraryError.unsupportedRuntime }
+            catch is BackgroundSharedStorageError { throw MaayanotBackgroundLibraryError.storagePreparationRequired }
+            catch { throw MaayanotBackgroundLibraryError.unsupportedRuntime }
         }
         try Task.checkCancellation()
         if let session = sessions[backend] { return session }
@@ -354,7 +354,7 @@ final class MaktabahBackgroundLibraryService {
         -> @MainActor () async throws -> Void {
         let original: @Sendable () throws -> Void
         if invocation.snapshot.backend == .otzaria {
-            original = try MaktabahOriginalReadingUnit.sourceValidation(for: invocation)
+            original = try MaayanotOriginalReadingUnit.sourceValidation(for: invocation)
         } else {
             original = { try ActionBackendInvocationGuard.check(invocation,
                 current: invocation.snapshot, target: invocation.snapshot.backend) }
@@ -381,7 +381,7 @@ final class MaktabahBackgroundLibraryService {
 /// Consumes the original reading provider without changing its catalog identity
 /// or its actual line positions. The active caller owns source/window admission.
 @MainActor
-enum MaktabahOriginalReadingUnit {
+enum MaayanotOriginalReadingUnit {
     static func sourceValidation(for invocation: ActionPortInvocation) throws -> @Sendable () throws -> Void {
         try ActionBackendInvocationGuard.check(invocation, current: invocation.snapshot, target: .otzaria)
         let bridge = OtzariaMaktabahBridge.shared
@@ -390,7 +390,7 @@ enum MaktabahOriginalReadingUnit {
         let profile = OtzariaDataProfileRegistry.activeProfileID
         let generation = bridge.generationSnapshot()
         guard let path = selection.url?.path, path == bridge.databasePath else {
-            throw MaktabahBackgroundLibraryError.sourceUnavailable
+            throw MaayanotBackgroundLibraryError.sourceUnavailable
         }
         return {
             try ActionBackendInvocationGuard.check(invocation, current: invocation.snapshot, target: .otzaria)
@@ -418,7 +418,7 @@ enum MaktabahOriginalReadingUnit {
         try await validateSource()
         guard resolved.backend == work.locator.backend,
               resolved.workKey.utf8.elementsEqual(work.locator.workKey.utf8) else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         return resolved
     }
@@ -429,7 +429,7 @@ enum MaktabahOriginalReadingUnit {
         try await validateSource()
         guard locator.backend == .otzaria, case .legacyLine(let line) = locator.position,
               line >= 0, !locator.workKey.isEmpty, locator.workKey.count <= 512 else {
-            throw MaktabahBackgroundLibraryError.itemUnavailable
+            throw MaayanotBackgroundLibraryError.itemUnavailable
         }
         let bridge = OtzariaMaktabahBridge.shared
         let validateIdentity = try sourceValidation(for: invocation)
@@ -448,12 +448,12 @@ enum MaktabahOriginalReadingUnit {
             try validateIdentity()
             let identityTask = Task.detached(priority: .utility) {
                 guard let book = try resolveBook(locator.workKey) else {
-                    throw MaktabahBackgroundLibraryError.itemUnavailable
+                    throw MaayanotBackgroundLibraryError.itemUnavailable
                 }
                 let canonical = try OtzariaSearchHitIdentity.locator(bookID: book.id, lineIndex: line,
                     rawLocator: locator, resolveBook: resolveBook)
                 guard canonical.workKey.utf8.elementsEqual(locator.workKey.utf8) else {
-                    throw MaktabahBackgroundLibraryError.itemUnavailable
+                    throw MaayanotBackgroundLibraryError.itemUnavailable
                 }
                 return book.id
             }
@@ -485,7 +485,7 @@ enum MaktabahOriginalReadingUnit {
     private nonisolated static func canonicalSection(_ source: LibraryTextSection, requested: TextLocator,
         bookID: Int, resolveBook: (String) throws -> BooksData?,
         validateSource: () throws -> Void) throws -> LibraryTextSection {
-        guard !source.segments.isEmpty else { throw MaktabahBackgroundLibraryError.itemUnavailable }
+        guard !source.segments.isEmpty else { throw MaayanotBackgroundLibraryError.itemUnavailable }
         // Resolve each distinct byte-exact source key once, not once per line.
         // The original identity helper proves the book and canonical round-trip.
         var provenKeys = Set<Data>()
@@ -493,14 +493,14 @@ enum MaktabahOriginalReadingUnit {
             try validateSource()
             guard raw.backend == .otzaria, case .legacyLine(let line) = raw.position,
                   line >= 0, !raw.workKey.isEmpty, raw.workKey.count <= 512 else {
-                throw MaktabahBackgroundLibraryError.itemUnavailable
+                throw MaayanotBackgroundLibraryError.itemUnavailable
             }
             let key = Data(raw.workKey.utf8)
             if !provenKeys.contains(key) {
                 let proven = try OtzariaSearchHitIdentity.locator(bookID: bookID, lineIndex: line,
                     rawLocator: raw, resolveBook: resolveBook)
                 guard proven.workKey.utf8.elementsEqual(requested.workKey.utf8) else {
-                    throw MaktabahBackgroundLibraryError.itemUnavailable
+                    throw MaayanotBackgroundLibraryError.itemUnavailable
                 }
                 provenKeys.insert(key)
             }
@@ -517,13 +517,13 @@ enum MaktabahOriginalReadingUnit {
     }
 }
 
-struct MaktabahBackgroundTextPreview: Sendable {
+struct MaayanotBackgroundTextPreview: Sendable {
     let section: LibraryTextSection
     let isTruncated: Bool
     let totalSegments: Int
 }
 
-enum MaktabahBackgroundLibraryError: Error, LocalizedError {
+enum MaayanotBackgroundLibraryError: Error, LocalizedError {
     case sourceUnavailable, itemUnavailable, resultTooLarge, unsupportedRuntime, storagePreparationRequired
 
     var errorDescription: String? {
@@ -537,7 +537,7 @@ enum MaktabahBackgroundLibraryError: Error, LocalizedError {
     }
 }
 
-struct MaktabahBackgroundSourceSelection: Sendable {
+struct MaayanotBackgroundSourceSelection: Sendable {
     let requested: TextLocator
     let work: LibraryWork
     let sectionLocator: TextLocator

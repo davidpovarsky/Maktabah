@@ -2,7 +2,7 @@ import SwiftUI
 
 struct AnnotationListView: View {
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @State private var nativeRoutingOwner = UUID()
     @State private var showMissingBookAlert = false
     @State private var missingBookId: Int = 0
@@ -111,8 +111,8 @@ struct AnnotationListView: View {
             nativeParentAvailable: {
                 !isExporting && !isImporting && !showOverwriteDialog && !showImportAlert && !showMissingBookAlert
             }, nativeSurface: nativeRoutingSession.map { session in
-                { AnyView(MaktabahNativeRoutingWitness(kind: .annotationEditor)
-                    .environment(\.maktabahNativeRoutingSession, session)) }
+                { AnyView(MaayanotNativeRoutingWitness(kind: .annotationEditor)
+                    .environment(\.maayanotNativeRoutingSession, session)) }
             }
         )
     }

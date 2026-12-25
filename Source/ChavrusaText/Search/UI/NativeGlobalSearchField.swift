@@ -6,7 +6,7 @@ struct NativeGlobalSearchField: UIViewRepresentable {
     @Binding var text: String
     /// While true the magnifier travels its small circle.
     var isSearching = false
-    @Environment(\.maktabahNativeRoutingSession) private var nativeSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeSession
     let onSubmit: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }

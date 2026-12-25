@@ -31,7 +31,7 @@ def main():
         'host': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedNativeSurfaceHost.swift',
         'binding': root / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSefariaSurfaceBinding.swift',
         'observation': shared / 'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift',
-        'component': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift',
+        'component': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeComponentBinding.swift',
         'owner': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift',
         'boundary': root / 'tools/sefaria_binding_control_boundaries.swift',
         'controls': root / 'tools/test_sefaria_semantic_binding.swift',
@@ -42,7 +42,7 @@ def main():
     captured = out / 'source-inputs'; captured.mkdir()
     for name, path in paths.items():
         (captured / (name + path.suffix)).write_bytes(path.read_bytes())
-    component = method(texts['component'], '@MainActor final class MaktabahNativeComponentSourceObservation')
+    component = method(texts['component'], '@MainActor final class MaayanotNativeComponentSourceObservation')
     owner = texts['owner'].replace('import ChavrusaUIRoutingHost\n', '')
     observation = texts['observation'].replace('import OtzariaUIRouting\n', '')
     semantic = texts['semantic'].replace('import ChavrusaUIRoutingHost\n', '')

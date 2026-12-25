@@ -71,7 +71,7 @@ final class MaktabahNativeAnnotationEditorControls {
         let revision: UInt64
         let snapshot: Snapshot
         let window: MaktabahNativeWindowObservation
-        let observation: MaktabahNativeComponentSourceObservation
+        let observation: MaayanotNativeComponentSourceObservation
         let validateParent: @MainActor () throws -> Void
         var valid = true
         var applied = false
@@ -82,7 +82,7 @@ final class MaktabahNativeAnnotationEditorControls {
         var scrolled = false
         var focused = false
         init(requestID: UUID, host: Host, revision: UInt64, snapshot: Snapshot,
-             window: MaktabahNativeWindowObservation, observation: MaktabahNativeComponentSourceObservation,
+             window: MaktabahNativeWindowObservation, observation: MaayanotNativeComponentSourceObservation,
              validateParent: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.host = host; self.revision = revision; self.snapshot = snapshot
             self.window = window; self.observation = observation; self.validateParent = validateParent
@@ -124,7 +124,7 @@ final class MaktabahNativeAnnotationEditorControls {
     @ObservationIgnored private var changed: @MainActor () -> Void = {}
     @ObservationIgnored private var invalidated: @MainActor () -> Void = {}
 
-    @ObservationIgnored private(set) lazy var componentOwner = MaktabahNativeComponentOwner(
+    @ObservationIgnored private(set) lazy var componentOwner = MaayanotNativeComponentOwner(
         destination: Self.destination, presentation: .sheet,
         descriptors: [
             .init(anchor: Anchor.body.id, title: String(localized: "Annotation note body")),
@@ -149,11 +149,11 @@ final class MaktabahNativeAnnotationEditorControls {
     func isAvailable(anchor: Anchor? = nil) -> Bool {
         guard mounted, let host, let revision, let view = host.view, let window = view.window,
               host.access.attachment.controls === self,
-              MaktabahNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID) else { return false }
+              MaayanotNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID) else { return false }
         let current = host.access.attachment.parentCurrent()
         let snapshot = host.access.snapshot()
         return self.host === host && self.revision == revision && view.window === window
-            && MaktabahNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID)
+            && MaayanotNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID)
             && current && snapshot.initialized && !snapshot.blocked
             && (anchor == nil || snapshot.allowsPlainEditing)
     }
@@ -211,7 +211,7 @@ final class MaktabahNativeAnnotationEditorControls {
               ObjectIdentifier(host) == identity.host, host.token == identity.token,
               host.access.viewID == identity.viewID, identity.listOwner == listOwner else { throw Self.stale() }
         readingOriginalPresentation = true; defer { readingOriginalPresentation = false }
-        let observation = MaktabahNativeComponentSourceObservation(publications: [originalRecordStatePublication]) {
+        let observation = MaayanotNativeComponentSourceObservation(publications: [originalRecordStatePublication]) {
             _ = host.access.attachment.parentCurrent(); _ = host.access.snapshot()
         }
         @MainActor func requireIdentity() throws {
@@ -228,8 +228,8 @@ final class MaktabahNativeAnnotationEditorControls {
             // Initialization and actual original layout are allowed to finish;
             // no geometry or source evidence is synthesized while they do so.
             guard snapshot.initialized, let view = host.view, view.window === window,
-                  MaktabahNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID),
-                  MaktabahNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: sceneID) else {
+                  MaayanotNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: sceneID),
+                  MaayanotNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: sceneID) else {
                 observation.invalidate(); return nil
             }
             try requireIdentity()
@@ -240,8 +240,8 @@ final class MaktabahNativeAnnotationEditorControls {
                 try requireIdentity()
                 guard current, actual.annotation == annotation, actual.initialized, !actual.blocked,
                       host.view === view, view.window === window,
-                      MaktabahNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: self.sceneID),
-                      MaktabahNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: self.sceneID) else { throw Self.unavailable() }
+                      MaayanotNativeAnnotationEditorGeometry.ownsTopSheet(view, sceneID: self.sceneID),
+                      MaayanotNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: self.sceneID) else { throw Self.unavailable() }
                 try requireIdentity()
             }, invalidate: { observation.invalidate() })
             try proof.validateVisible()
@@ -257,7 +257,7 @@ final class MaktabahNativeAnnotationEditorControls {
         componentOwner.retirePresentation()
         capturing = requestID
         defer { if capturing == requestID { capturing = nil } }
-        let observation = MaktabahNativeComponentSourceObservation(publications: [originalStatePublication]) {
+        let observation = MaayanotNativeComponentSourceObservation(publications: [originalStatePublication]) {
             _ = host.access.attachment.parentCurrent(); _ = host.access.snapshot()
         }
         do {
@@ -386,7 +386,7 @@ final class MaktabahNativeAnnotationEditorControls {
         guard let source = source(for: requestID), source.applied else { throw Self.stale() }
         try validate(source)
         guard let view = source.host.view,
-              MaktabahNativeSavedResultsGeometry.isVisible(view, in: view,
+              MaayanotNativeSavedResultsGeometry.isVisible(view, in: view,
                   window: try source.window.validate(), sceneID: sceneID),
               try (source.anchor == nil || visibleControl(source, requireFocus: true)) else { throw Self.unavailable() }
         try validate(source)
@@ -564,8 +564,8 @@ final class MaktabahNativeAnnotationEditorControls {
               source.fieldJoined, let form = source.host.view, let marker = control.marker,
               control.field === field, source.snapshot.allowsPlainEditing else { return false }
         let window = try source.window.validate()
-        guard MaktabahNativeSavedResultsGeometry.isVisible(marker, in: form, window: window, sceneID: sceneID),
-              MaktabahNativeSavedResultsGeometry.isVisible(field, in: form, window: window, sceneID: sceneID) else { return false }
+        guard MaayanotNativeSavedResultsGeometry.isVisible(marker, in: form, window: window, sceneID: sceneID),
+              MaayanotNativeSavedResultsGeometry.isVisible(field, in: form, window: window, sceneID: sceneID) else { return false }
         let result: Bool
         switch anchor {
         case .body:

@@ -59,23 +59,23 @@ enum MaktabahUserDataEnvironment {
     }
 
     static func connectionLifetime(for databaseURL: URL) throws -> (any Sendable)? {
-        guard !isSuspended else { throw MaktabahUserDataStorageError.notPrepared }
+        guard !isSuspended else { throw MaayanotUserDataStorageError.notPrepared }
         guard let storage else {
-            if isExtension { throw MaktabahUserDataStorageError.notPrepared }
+            if isExtension { throw MaayanotUserDataStorageError.notPrepared }
             return nil
         }
         return try storage.connectionLease(for: databaseURL, extensionProcess: isExtension)
     }
 
     static func requiredStorage() throws -> MaktabahUserDataStorage {
-        guard !isSuspended, let storage else { throw MaktabahUserDataStorageError.notPrepared }
+        guard !isSuspended, let storage else { throw MaayanotUserDataStorageError.notPrepared }
         return storage
     }
 
     static func activateOriginalSharedState(mayMigrate: Bool) throws {
         let storage = try requiredStorage()
         if !mayMigrate, try storage.publishedLocation() == nil {
-            throw MaktabahUserDataStorageError.notPrepared
+            throw MaayanotUserDataStorageError.notPrepared
         }
         let state = storage.root.appendingPathComponent("State", isDirectory: true)
         try LegacyIdentityRegistry.shared.activateSharedStorage(

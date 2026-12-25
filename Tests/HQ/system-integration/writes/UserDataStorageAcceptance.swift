@@ -8,7 +8,7 @@ private func require(_ value: @autoclosure () throws -> Bool, _ message: String)
 
 private func expectStorageError(_ body: () throws -> Void, _ message: String) throws {
     do { try body(); throw Failure.check(message) }
-    catch is MaktabahUserDataStorageError {}
+    catch is MaayanotUserDataStorageError {}
 }
 
 @main
@@ -42,7 +42,7 @@ struct UserDataStorageAcceptance {
             var activated = false
             for _ in 0..<100 {
                 do { try owner.activateSharedStorage(at: url, mayMigrate: false); activated = true; break }
-                catch MaktabahUserDataStorageError.busy { try await Task.sleep(for: .milliseconds(2)) }
+                catch MaayanotUserDataStorageError.busy { try await Task.sleep(for: .milliseconds(2)) }
             }
             try require(activated, "Concurrent original-owner activation retry exhausted")
             for index in start..<(start + 30) {
@@ -51,7 +51,7 @@ struct UserDataStorageAcceptance {
                     do {
                         try await owner.setFavorite(true, locator: locator(index), title: "Book \(index)")
                         saved = true; break
-                    } catch MaktabahUserDataStorageError.busy {
+                    } catch MaayanotUserDataStorageError.busy {
                         try await Task.sleep(for: .milliseconds(2))
                     }
                 }
@@ -156,7 +156,7 @@ struct UserDataStorageAcceptance {
             }
             let location = MaktabahUserDataStorage.Location(revision: UUID(), phase: .preparing,
                 folderPath: owner.defaultFolder.path, migration: .init(sourcePath: source.path, stagingPath: staging.path, filenames: names))
-            try MaktabahUserDataAtomicFile.write(location, to: owner.locationURL)
+            try MaayanotUserDataAtomicFile.write(location, to: owner.locationURL)
             let result = try owner.prepare(legacyFolder: source) { _ in }
             for name in names { try require(Data(contentsOf: result.appendingPathComponent(name)) == Data(name.utf8), "Resume lost a file") }
             record("Interrupted staged SQLite-family migration resumes without copies")
@@ -199,7 +199,7 @@ struct UserDataStorageAcceptance {
             let receipt = MaktabahUserDataStorage.Location(revision: UUID(), phase: .preparing,
                 folderPath: old.appendingPathComponent("Databases").path, migration: .init(
                     sourcePath: source.path, stagingPath: old.appendingPathComponent(stage).path, filenames: names))
-            try MaktabahUserDataAtomicFile.write(receipt, to: owner.locationURL)
+            try MaayanotUserDataAtomicFile.write(receipt, to: owner.locationURL)
             let result = try owner.prepare(legacyFolder: source) { _ in }
             try require(result.path == owner.defaultFolder.path, "Did not use current group")
             try require(Data(contentsOf: result.appendingPathComponent(names[0])) == Data("original".utf8), "Notes lost")
@@ -207,7 +207,7 @@ struct UserDataStorageAcceptance {
             var ready = receipt
             ready.phase = .ready
             ready.migration = nil
-            try MaktabahUserDataAtomicFile.write(ready, to: owner.locationURL)
+            try MaayanotUserDataAtomicFile.write(ready, to: owner.locationURL)
             _ = try owner.prepare(legacyFolder: source) { url in
                 try require(url.path == result.path, "Stale absolute ready location")
             }
@@ -230,7 +230,7 @@ struct UserDataStorageAcceptance {
             // A receipt that kept the long spelling still names the same folder.
             var receipt = try owner.publishedLocation()!
             receipt.folderPath = "/private" + receipt.folderPath
-            try MaktabahUserDataAtomicFile.write(receipt, to: owner.locationURL)
+            try MaayanotUserDataAtomicFile.write(receipt, to: owner.locationURL)
             let relaunched = MaktabahUserDataStorage(root: spelled)
             try require(relaunched.publishedFolder()?.path == result.path, "Long spelling refused")
             try require(relaunched.prepare(legacyFolder: source) { _ in }.path == result.path, "Long spelling not prepared")

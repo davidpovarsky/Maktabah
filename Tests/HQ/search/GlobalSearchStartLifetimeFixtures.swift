@@ -108,7 +108,7 @@ actor RecordingProvider: LibrarySearchProviding {
     var activeBackendID: BackendID = .sefaria
     var generation: UInt64 = 10
     var activeCapabilities: BackendCapabilities = [.search]
-    var usesNativeMaktabahDataPath: Bool { activeBackendID == .otzaria }
+    var usesNativeMaayanotDataPath: Bool { activeBackendID == .otzaria }
     private var registrations: [BackendID: LibraryBackendRegistration] = [:]
     private var inFlightCancellations: [UUID: @Sendable () -> Void] = [:]
     func reset(_ backend: BackendID) -> [BackendID: RecordingProvider] {
@@ -122,7 +122,7 @@ actor RecordingProvider: LibrarySearchProviding {
         registrations = providers.mapValues {
             LibraryBackendRegistration(id: $0.backend, sourceDescription: "Explicit native test boundary",
                                        capabilities: [.search], search: $0,
-                                       usesNativeMaktabahDataPath: false,
+                                       usesNativeMaayanotDataPath: false,
                                        invalidateTransientState: {})
         }
         return providers

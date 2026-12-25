@@ -7,7 +7,7 @@ import ChavrusaUIRoutingHost
 
 @MainActor
 enum MaktabahSystemMenuActions {
-    static func open(_ work: LibraryWork, source: MaktabahSystemMenuSource) {
+    static func open(_ work: LibraryWork, source: MaayanotSystemMenuSource) {
         guard work.locator.backend == source.backend else { return }
         source.perform { source in
             do {
@@ -28,7 +28,7 @@ enum MaktabahSystemMenuActions {
     /// identity. Keep that publication through preparation and the original
     /// receiver's pre-mutation boundary; successful navigation can retire it.
     /// A menu selection must never substitute another book's recent location.
-    static func open(_ locator: TextLocator, title: String, source: MaktabahSystemMenuSource, hasExplicitLocator: Bool = true,
+    static func open(_ locator: TextLocator, title: String, source: MaayanotSystemMenuSource, hasExplicitLocator: Bool = true,
                      isCurrent: @escaping @MainActor () -> Bool) {
         guard locator.backend == source.backend, isCurrent() else { return }
         source.perform { source in
@@ -49,7 +49,7 @@ enum MaktabahSystemMenuActions {
         }
     }
 
-    static func openRoot(_ destination: String, source: MaktabahSystemMenuSource) {
+    static func openRoot(_ destination: String, source: MaayanotSystemMenuSource) {
         guard source.isAvailable(destination: destination) else { return }
         source.perform { source in
             do { try await navigate(root(destination, source: source), source: source) }
@@ -57,7 +57,7 @@ enum MaktabahSystemMenuActions {
         }
     }
 
-    static func selectTab(_ tab: iOSNavigationManager.ReaderTab, source: MaktabahSystemMenuSource) {
+    static func selectTab(_ tab: iOSNavigationManager.ReaderTab, source: MaayanotSystemMenuSource) {
         source.perform { source in
             do {
                 guard let manager = source.owner(requireFocus: true), contains(tab, in: manager) else { return }
@@ -88,7 +88,7 @@ enum MaktabahSystemMenuActions {
         UIMenuSystem.main.setNeedsRevalidate()
     }
 
-    static func perform(_ command: MaktabahSystemMenuCommand, source: MaktabahSystemMenuSource) {
+    static func perform(_ command: MaayanotSystemMenuCommand, source: MaayanotSystemMenuSource) {
         guard let manager = source.owner(requireFocus: true) else { return }
         if let destination = command.destination { openRoot(destination, source: source); return }
         switch command {
@@ -149,12 +149,12 @@ enum MaktabahSystemMenuActions {
     /// Every identity conversion and the final route retain the original menu
     /// publication, focused manager, backend snapshot and one bounded deadline.
     @MainActor private struct ReaderRequest {
-        let source: MaktabahSystemMenuSource
+        let source: MaayanotSystemMenuSource
         let manager: iOSNavigationManager
         let invocation: ActionPortInvocation
         let isCurrent: @MainActor () -> Bool
 
-        init(source: MaktabahSystemMenuSource, isCurrent: @escaping @MainActor () -> Bool = { true }) throws {
+        init(source: MaayanotSystemMenuSource, isCurrent: @escaping @MainActor () -> Bool = { true }) throws {
             guard let manager = source.owner(requireFocus: true), isCurrent() else { throw CancellationError() }
             let snapshot = try MaktabahNativeRoutingComposition.shared.systemNavigationSnapshot()
             let (end, overflow) = SystemActionClock().now().addingReportingOverflow(5_000_000_000)
@@ -276,18 +276,18 @@ enum MaktabahSystemMenuActions {
         }
     }
 
-    private static func root(_ destination: String, source: MaktabahSystemMenuSource) -> PublicNavigationSpecV2 {
+    private static func root(_ destination: String, source: MaayanotSystemMenuSource) -> PublicNavigationSpecV2 {
         PublicNavigationSpecV2(destination: UIDestinationID(rawValue: destination)!,
             backend: ActionAppIdentityBridge.actionBackend(source.backend),
             presentation: destination == "native.settings" ? .sheet : .currentTab)
     }
 
-    private static func navigate(_ intent: PublicNavigationSpecV2, source: MaktabahSystemMenuSource) async throws {
+    private static func navigate(_ intent: PublicNavigationSpecV2, source: MaayanotSystemMenuSource) async throws {
         let request = try ReaderRequest(source: source)
         try await request.navigate(intent)
     }
 
-    private static func report(_ error: any Error, source: MaktabahSystemMenuSource) {
+    private static func report(_ error: any Error, source: MaayanotSystemMenuSource) {
         guard !(error is CancellationError), !Task.isCancelled,
               let manager = source.owner(requireFocus: true) else { return }
         // Neither a private reference nor arbitrary provider error text enters

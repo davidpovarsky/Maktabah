@@ -7,7 +7,7 @@ import ChavrusaUIRoutingHost
 
 /// Finite existing top-level tabs. Availability delegates to the original UI
 /// capability rules; this contains no resolver, search engine or write action.
-@MainActor enum MaktabahNativeRootDestination: String, CaseIterable {
+@MainActor enum MaayanotNativeRootDestination: String, CaseIterable {
     case library = "native.library"
     case tableOfContents = "native.reader.toc"
     case history = "native.history"
@@ -37,16 +37,16 @@ struct MaktabahNativeSceneBindings {
     let columnVisibility: Binding<NavigationSplitViewVisibility>
     let showSettings: Binding<Bool>
     let sidebar: ReaderSidebarPageCoordinator?
-    let rootPublications: MaktabahNativeRootPublicationSource?
+    let rootPublications: MaayanotNativeRootPublicationSource?
 
     init(manager: iOSNavigationManager, selectedTab: Binding<iOSTab>,
          columnVisibility: Binding<NavigationSplitViewVisibility>, showSettings: Binding<Bool>,
-         sidebar: ReaderSidebarPageCoordinator?, rootPublications: MaktabahNativeRootPublicationSource? = nil) {
+         sidebar: ReaderSidebarPageCoordinator?, rootPublications: MaayanotNativeRootPublicationSource? = nil) {
         self.manager = manager; self.selectedTab = selectedTab; self.columnVisibility = columnVisibility
         self.showSettings = showSettings; self.sidebar = sidebar; self.rootPublications = rootPublications
     }
 
-    func isRootAvailable(_ root: MaktabahNativeRootDestination) -> Bool {
+    func isRootAvailable(_ root: MaayanotNativeRootDestination) -> Bool {
         root.isAvailable && (root != .tableOfContents
             || (sidebar != nil && Self.hasOriginalTableOfContents(manager)))
     }
@@ -99,7 +99,7 @@ struct MaktabahNativeSceneBindings {
         beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         let matches = manager.openTabs.filter { $0.id == tab.id }
         guard !MaktabahApp.isIpad, !showSettings.wrappedValue, isPresentationReady,
-              MaktabahNativeRootDestination.library.isAvailable,
+              MaayanotNativeRootDestination.library.isAvailable,
               manager.activeTabId == tab.id, matches.count == 1, let original = matches.first,
               original.book === tab.book, original.viewModel === tab.viewModel,
               manager.selectedBook == nil || manager.selectedBook === tab.book,
@@ -143,14 +143,14 @@ struct MaktabahNativeSceneBindings {
     /// Additive Search entry opens the original parent without dismissing
     /// Settings, submitting a query or selecting a substitute Reader. TabView
     /// remains the sole mode publisher, including its asynchronous callback.
-    func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition) throws {
+    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition) throws {
         try presentOriginalSearchEntry(expected, beforeOriginalEffect: nil)
     }
 
-    func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition,
+    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition,
                                     beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         guard !showSettings.wrappedValue, isPresentationReady,
-              MaktabahNativeRootDestination.search.isAvailable else {
+              MaayanotNativeRootDestination.search.isAvailable else {
             throw UIRouteError(.unavailable, "native_search_entry_presentation_blocked")
         }
         try expected.validateBefore(self)
@@ -173,7 +173,7 @@ struct MaktabahNativeSceneBindings {
         switch command.route.route.destination.rawValue {
         case "native.settings": try beforeOriginalEffect?(); showSettings.wrappedValue = true
         case "native.library", "native.reader.toc", "native.history", "native.search", "native.annotations":
-            guard let root = MaktabahNativeRootDestination(rawValue: command.route.route.destination.rawValue),
+            guard let root = MaayanotNativeRootDestination(rawValue: command.route.route.destination.rawValue),
                   isRootAvailable(root) else { throw UIRouteError(.notSupported, "native_root_unavailable") }
             if let tocQueryParent {
                 guard root == .tableOfContents, MaktabahApp.isIpad else {
@@ -222,7 +222,7 @@ struct MaktabahNativeSceneBindings {
                       command.route.route.presentation.tabID?.rawValue == reservedTab.id.uuidString else {
                     throw UIRouteError(.staleState, "reserved_reader_target_changed")
                 }
-                let destination = try MaktabahNativeReaderBinding.appDestination(content)
+                let destination = try MaayanotNativeReaderBinding.appDestination(content)
                 try beforeOriginalEffect?(); showSettings.wrappedValue = false
                 try beforeOriginalEffect?(); selectedTab.wrappedValue = .viewer
                 try beforeOriginalEffect?()
@@ -243,7 +243,7 @@ struct MaktabahNativeSceneBindings {
                   tab.book.backendLocator?.workKey == content.sectionLocator.workKey else {
                 throw UIRouteError(.staleState, "current_reader_target_changed")
             }
-            let destination = try MaktabahNativeReaderBinding.appDestination(content)
+            let destination = try MaayanotNativeReaderBinding.appDestination(content)
             if tab.viewModel.currentDestination != destination { try beforeOriginalEffect?(); tab.viewModel.loadBackendContent(destination) }
         default: throw UIRouteError(.notSupported, "native_surface_not_installed")
         }
@@ -252,7 +252,7 @@ struct MaktabahNativeSceneBindings {
 
 /// One original Reader owner retained for the whole Core result. A new-tab
 /// reservation belongs to R's actual scene owner, never to this permission port.
-@MainActor final class MaktabahNativeReaderBinding {
+@MainActor final class MaayanotNativeReaderBinding {
     private let manager: iOSNavigationManager
     private let reader: ReaderViewModel
     private let tabID: UUID
@@ -392,7 +392,7 @@ struct MaktabahNativeSceneBindings {
 /// A retained original Reader, not a resolver or a second inspector. Opening the
 /// existing panel may change only its visibility; source and private selection
 /// must survive every Core/native await.
-@MainActor final class MaktabahNativeInspectorBinding {
+@MainActor final class MaayanotNativeInspectorBinding {
     private let manager: iOSNavigationManager
     private let reader: ReaderViewModel
     private let tabID: UUID
@@ -475,7 +475,7 @@ struct MaktabahNativeSceneBindings {
 // BEGIN ORIGINAL NOTE EDITOR OWNER
 /// The existing SwiftUI Annotation binding and its original UITextView belong
 /// to the mounted Reader. This is neither a note store nor another editor.
-@MainActor final class MaktabahNativeNoteEditorOwner {
+@MainActor final class MaayanotNativeNoteEditorOwner {
     let id: UUID
     weak var reader: ReaderViewModel?
     private let annotation: Binding<Annotation?>
@@ -522,12 +522,12 @@ struct MaktabahNativeSceneBindings {
 
 /// Retain a proven original paragraph/line selection and an unsaved original
 /// Annotation value. Preparation never calls any annotation persistence API.
-@MainActor final class MaktabahNativeNoteDraftBinding {
-    let owner: MaktabahNativeNoteEditorOwner
+@MainActor final class MaayanotNativeNoteDraftBinding {
+    let owner: MaayanotNativeNoteEditorOwner
     let request: ActionNoteDraftRequest
     let draft: Annotation
     private let reader: ReaderViewModel
-    private let sourceGuard: MaktabahNativeInspectorBinding
+    private let sourceGuard: MaayanotNativeInspectorBinding
     private let sourceText: String
     private let sceneID: UIStableID
     private let sourceFence: (@MainActor () throws -> Void)?
@@ -536,9 +536,9 @@ struct MaktabahNativeSceneBindings {
     /// Original source selection, also retained before a system action activates
     /// this exact existing window. The original visible-selection gate remains
     /// mandatory in selection(), immediately before draft construction.
-    static func sourceSelection(manager: iOSNavigationManager, owner: MaktabahNativeNoteEditorOwner)
+    static func sourceSelection(manager: iOSNavigationManager, owner: MaayanotNativeNoteEditorOwner)
         throws -> (ReaderViewModel, TextLocator, NSRange, String) {
-        guard let reader = MaktabahNativeInspectorBinding.currentReader(in: manager), owner.reader === reader,
+        guard let reader = MaayanotNativeInspectorBinding.currentReader(in: manager), owner.reader === reader,
               owner.current == nil, let locator = reader.selectedSegmentLocator,
               let range = reader.selectedSegmentRange else {
             throw UIRouteError(.unavailable, "exact_note_selection_unavailable")
@@ -557,7 +557,7 @@ struct MaktabahNativeSceneBindings {
         return (reader, locator, range, reader.contentText)
     }
 
-    static func selection(manager: iOSNavigationManager, owner: MaktabahNativeNoteEditorOwner,
+    static func selection(manager: iOSNavigationManager, owner: MaayanotNativeNoteEditorOwner,
                           sceneID: UIStableID) throws -> (ReaderViewModel, TextLocator, NSRange, String) {
         let selected = try sourceSelection(manager: manager, owner: owner)
         guard selected.0.isNativeReaderTextVisible?(sceneID.rawValue, selected.2) == true else {
@@ -566,13 +566,13 @@ struct MaktabahNativeSceneBindings {
         return selected
     }
 
-    init(manager: iOSNavigationManager, owner: MaktabahNativeNoteEditorOwner,
+    init(manager: iOSNavigationManager, owner: MaayanotNativeNoteEditorOwner,
          request: ActionNoteDraftRequest, sceneID: UIStableID,
          sourceFence: (@MainActor () throws -> Void)? = nil) throws {
         let (reader, locator, range, source) = try Self.selection(manager: manager, owner: owner, sceneID: sceneID)
         let actual = try ActionAppIdentityBridge.actionRef(locator)
         let snippet = try ActionNoteDraftSelection.validate(request, observedLocator: actual, sourceText: source, originalRange: range)
-        let sourceGuard = try MaktabahNativeInspectorBinding(manager: manager)
+        let sourceGuard = try MaayanotNativeInspectorBinding(manager: manager)
         var draft = try reader.makeAnnotationDraft(in: range, mode: .highlight, sourceText: source,
             color: UIColor(named: "HighlightText") ?? .systemYellow)
         guard draft.id == nil, draft.context.utf8.elementsEqual(snippet.utf8) else { throw ActionPortError.invalidResponse }
@@ -667,7 +667,7 @@ struct MaktabahNativeSceneBindings {
 /// Exact ownership of the original global search model for one semantic open.
 /// This never runs a second provider or synthesizes hits; runSearch remains the
 /// original UI submission path, including its own history and paging behavior.
-@MainActor final class MaktabahNativeSearchResultsBinding {
+@MainActor final class MaayanotNativeSearchResultsBinding {
     let requestID: UUID
     let query: ActionSearchResultsQuery
     private let manager: iOSNavigationManager

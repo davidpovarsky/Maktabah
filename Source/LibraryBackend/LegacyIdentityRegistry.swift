@@ -42,7 +42,7 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         if let sharedDatabase { return try sharedDatabase.id(for: locator, title: title) }
         #if MAKTABAH_EXTENSION
-        throw MaktabahUserDataStorageError.notPrepared
+        throw MaayanotUserDataStorageError.notPrepared
         #else
         if let title = title, titles[locator.persistenceKey] != title {
             titles[locator.persistenceKey] = title

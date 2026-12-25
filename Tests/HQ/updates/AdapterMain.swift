@@ -12,7 +12,7 @@ import Foundation
                 BackendCoordinator.shared.isTransitioning = transitioning
                 for saved in [nil, "otzaria", "sefaria", "sefariaEmbedded", "maktabah", "unknown"] as [String?] {
                     fixturePersistedBackend = saved
-                    precondition(!MaktabahBookUpdateSafety.isMaktabahActive)
+                    precondition(!MaktabahBookUpdateSafety.isMaayanotActive)
                     do {
                         _ = try await MaktabahBookUpdateSafety.preflight()
                         fatalError("Unsupported backend must fail before paths, network or SQL")

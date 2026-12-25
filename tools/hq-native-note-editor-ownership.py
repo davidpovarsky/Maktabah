@@ -45,7 +45,7 @@ def method(text, signature):
 
 raw = {path: read_source(path) for path in (BINDINGS, SESSION, WORKSPACE)}
 source = {path: value.decode("utf-8") for path, value in raw.items()}
-owner_start = source[BINDINGS].index("@MainActor final class MaktabahNativeNoteEditorOwner {")
+owner_start = source[BINDINGS].index("@MainActor final class MaayanotNativeNoteEditorOwner {")
 owner_end = source[BINDINGS].index("\n/// Retain a proven original", owner_start)
 owner = source[BINDINGS][owner_start:owner_end]
 callback = method(source[SESSION], "    func noteEditorTextViewChanged(")

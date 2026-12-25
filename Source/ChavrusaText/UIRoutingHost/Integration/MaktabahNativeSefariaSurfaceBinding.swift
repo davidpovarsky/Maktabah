@@ -29,7 +29,7 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
     private(set) var renderRevision: UInt64 = 0
     @ObservationIgnored private let ownerID = UUID()
     @ObservationIgnored private weak var manager: iOSNavigationManager?
-    @ObservationIgnored private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    @ObservationIgnored private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     @ObservationIgnored private var sources: [UUID: SourceEntry] = [:]
     @ObservationIgnored private var pending: Pending?
     @ObservationIgnored private var lease: SefariaEmbeddedSurfaceLease.Lease?
@@ -48,8 +48,8 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
 
     @MainActor private final class OriginalSourceProof {
         let runtime: SefariaEmbeddedSurfaceRuntimeToken
-        private let observation: MaktabahNativeComponentSourceObservation
-        private let source: MaktabahNativeWorkspaceProjectionSource
+        private let observation: MaayanotNativeComponentSourceObservation
+        private let source: MaayanotNativeWorkspaceProjectionSource
         private weak var workspace: StudyWorkspaceNavigationAdapter?
         private weak var manager: iOSNavigationManager?
         private let sceneID: String
@@ -58,7 +58,7 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
         private var valid = true
 
         static func inspect(sceneID: String, manager: iOSNavigationManager,
-                            source: MaktabahNativeWorkspaceProjectionSource) throws
+                            source: MaayanotNativeWorkspaceProjectionSource) throws
             -> (StudyWorkspaceNavigationAdapter, StudyWorkspaceMappingObservation, StudyWorkspaceMappingObservation) {
             guard source.isAuthoritative, let workspace = try source.read(),
                   workspace.sceneID == sceneID, workspace.attached, !workspace.isSwitching,
@@ -78,13 +78,13 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
             return (workspace, stored, native)
         }
         init(sceneID: String, manager: iOSNavigationManager,
-             source: MaktabahNativeWorkspaceProjectionSource) throws {
+             source: MaayanotNativeWorkspaceProjectionSource) throws {
             let publication = try source.originalPublication()
             var inspected: (StudyWorkspaceNavigationAdapter, StudyWorkspaceMappingObservation, StudyWorkspaceMappingObservation)?
             var inspectionError: (any Error)?
             // Register with the ORIGINAL owner before the first source getter.
             // The latch also precedes its prepublication/deinit callbacks.
-            let captured = MaktabahNativeComponentSourceObservation(publications: [publication]) {
+            let captured = MaayanotNativeComponentSourceObservation(publications: [publication]) {
                 do {
                     let current = try Self.inspect(sceneID: sceneID, manager: manager, source: source)
                     inspected = current
@@ -171,7 +171,7 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
     }
 
     init(sceneID: UIStableID, manager: iOSNavigationManager,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource) {
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource) {
         self.sceneID = sceneID; self.manager = manager; self.workspaceSource = workspaceSource
     }
     func install(changed: @escaping @MainActor () -> Void, invalidated: @escaping @MainActor () -> Void) {

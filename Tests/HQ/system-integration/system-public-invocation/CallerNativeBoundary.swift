@@ -16,7 +16,7 @@ import OtzariaUIRouting
 }
 @MainActor final class UIWindow {}
 
-@MainActor final class MaktabahSystemMenuSource {
+@MainActor final class MaayanotSystemMenuSource {
     let backend: BackendID = .otzaria
     let originalManager: iOSNavigationManager
     let generation: UInt64
@@ -153,7 +153,7 @@ enum SpotlightLibraryStorage {
     static var queryRetiresPublication = false
     static var lastGoodReceipt: UISceneReceipt?
 
-    static func reset(databasePath: String) throws -> (iOSNavigationManager, MaktabahSystemMenuSource) {
+    static func reset(databasePath: String) throws -> (iOSNavigationManager, MaayanotSystemMenuSource) {
         catalogOverride = nil; projectionIdentifiers = []; transitioning = false
         publicationCurrent = true; expectedInvocation = nil; receivedInvocation = nil
         receivedManager = nil; receivedOrigin = nil; expectedRouterRequest = nil; expectedRouterDeadline = nil
@@ -169,7 +169,7 @@ enum SpotlightLibraryStorage {
         _ = try MaktabahNativeRoutingComposition.shared.systemNavigationSnapshot()
         let manager = iOSNavigationManager()
         session = try CallerSceneSession(manager: manager)
-        return (manager, MaktabahSystemMenuSource(manager: manager))
+        return (manager, MaayanotSystemMenuSource(manager: manager))
     }
 
     static func readerIntent() throws -> PublicNavigationSpecV2 {

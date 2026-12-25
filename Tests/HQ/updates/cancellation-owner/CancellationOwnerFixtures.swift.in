@@ -340,7 +340,7 @@ final class OtzariaFileLogger: Sendable {
     enum Phase { case idle, preparing(from: BackendID, to: BackendID, token: UInt64) }
     var activeBackendID: BackendID = .otzaria
     var committedBackendID: BackendID? = .otzaria
-    var usesNativeMaktabahDataPath: Bool { false }
+    var usesNativeMaayanotDataPath: Bool { false }
     var activeTransitionToken: UInt64 = 0
     var transitionPhase: Phase = .idle
     var inFlightCancellations: [UUID: () -> Void] = [:]

@@ -67,9 +67,9 @@ struct MaktabahNativeSceneProjection {
     /// compact-column visibility, unread content or source mismatch stays nil.
     func surface(_ surface: Surface,
                  workspacePresentation: MaktabahNativeWorkspacePresentationBinding? = nil,
-                 phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding? = nil,
+                 phoneTOCPresentation: MaayanotNativePhoneTOCPresentationBinding? = nil,
                  sefariaSurface: MaktabahNativeSefariaSurfaceBinding? = nil,
-                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,
+                 historyRecord: MaayanotNativeHistoryRecordBinding? = nil,
                  bookInformation: MaktabahNativeBookInfoPresentation? = nil,
                  bookInformationRequestID: UUID? = nil,
                  librarySelection: MaktabahNativeLibrarySelectionBinding? = nil,
@@ -162,14 +162,14 @@ struct MaktabahNativeSceneProjection {
             return .init(destination: id("native.history"), presentation: .init(), content: nil, state: state, focus: nil)
         case .searchResults:
             let search = manager.unifiedSearchSession
-            guard !settingsPresented, MaktabahNativeRootDestination.search.isAvailable,
+            guard !settingsPresented, MaayanotNativeRootDestination.search.isAvailable,
                   selectedTab.canonical == .search, manager.currentMode == .search,
                   search.hasSubmitted, !search.isSearching, !search.resultsAreDirty,
                   search.errorMessage == nil else { return nil }
             return .init(destination: id("native.search.results"), presentation: .init(),
                          content: nil, state: state, focus: nil)
         case .search, .annotations:
-            let root: MaktabahNativeRootDestination = surface == .search ? .search : .annotations
+            let root: MaayanotNativeRootDestination = surface == .search ? .search : .annotations
             guard !settingsPresented, root.isAvailable,
                   selectedTab.canonical == root.tab, manager.currentMode == root.tab.appMode else { return nil }
             if surface == .annotations, let original = annotationSelection {
@@ -226,14 +226,14 @@ struct MaktabahNativeSceneProjection {
                          content: nil, state: state, focus: nil)
         case .noteDraft:
             guard !settingsPresented, selectedTab.canonical == .viewer, manager.currentMode == .viewer,
-                  MaktabahNativeInspectorBinding.currentReader(in: manager) != nil else { return nil }
+                  MaayanotNativeInspectorBinding.currentReader(in: manager) != nil else { return nil }
             // The session additionally requires its exact unsaved original
             // editor binding, live UITextView and independent UIKit witness.
             return .init(destination: id("native.reader.noteDraft"), presentation: .init(kind: .sheet),
                 content: nil, state: state, focus: nil)
         case .inspector:
             guard !settingsPresented, selectedTab.canonical == .viewer,
-                  let reader = MaktabahNativeInspectorBinding.currentReader(in: manager),
+                  let reader = MaayanotNativeInspectorBinding.currentReader(in: manager),
                   reader.readerInspectorVisible else { return nil }
             if let original = inspectorSelection {
                 guard let requestID = inspectorRequestID, original.hasVisibleSurface(requestID: requestID),

@@ -6,13 +6,13 @@ import UIKit
 import OtzariaUIRouting
 import ChavrusaUIRoutingHost
 
-typealias MaktabahNativeComponentDescriptor = NativeComponentDescriptor
-typealias MaktabahNativeComponentOwner = NativeComponentRevealOwner
+typealias MaayanotNativeComponentDescriptor = NativeComponentDescriptor
+typealias MaayanotNativeComponentOwner = NativeComponentRevealOwner
 
 /// Application lifetime bridge for the actual backend publisher and original
 /// @Observable feature fields. The portable one-shot latch never changes a
 /// coordinator, feature value, canonical route, grant or source generation.
-@MainActor final class MaktabahNativeComponentSourceObservation {
+@MainActor final class MaayanotNativeComponentSourceObservation {
     nonisolated private let observation: NativeComponentSourceObservation
     private let coordinator: BackendCoordinator
     private let backend: BackendID
@@ -48,10 +48,10 @@ typealias MaktabahNativeComponentOwner = NativeComponentRevealOwner
 /// A passive view inside the real original control. UIKit computes clipping in
 /// EVERY ancestor, key-window ownership, foreground, alpha, and modal coverage.
 /// This marker is neither interactive nor an accessibility element.
-struct MaktabahNativeComponentWitness: UIViewRepresentable {
+struct MaayanotNativeComponentWitness: UIViewRepresentable {
     typealias Evidence = NativeComponentEvidence
     let anchor: UIDestinationID
-    let owner: MaktabahNativeComponentOwner
+    let owner: MaayanotNativeComponentOwner
 
     func makeUIView(context: Context) -> Marker { Marker(anchor: anchor, owner: owner) }
     func updateUIView(_ view: Marker, context: Context) { view.register(); view.setNeedsLayout() }
@@ -62,9 +62,9 @@ struct MaktabahNativeComponentWitness: UIViewRepresentable {
     final class Marker: UIView {
         let anchor: UIDestinationID
         let token = UUID()
-        weak var owner: MaktabahNativeComponentOwner?
+        weak var owner: MaayanotNativeComponentOwner?
         private var previous: Evidence?
-        init(anchor: UIDestinationID, owner: MaktabahNativeComponentOwner) {
+        init(anchor: UIDestinationID, owner: MaayanotNativeComponentOwner) {
             self.anchor = anchor; self.owner = owner
             super.init(frame: .zero)
             isUserInteractionEnabled = false; isAccessibilityElement = false; backgroundColor = .clear
@@ -119,8 +119,8 @@ struct MaktabahNativeComponentWitness: UIViewRepresentable {
 
 /// Downstream features use their original ScrollViewReader and ORIGINAL state
 /// setters here. The destination is a fixed source declaration, not a URL string.
-struct MaktabahNativeComponentContainer: ViewModifier {
-    let owner: MaktabahNativeComponentOwner?
+struct MaayanotNativeComponentContainer: ViewModifier {
+    let owner: MaayanotNativeComponentOwner?
     let blocked: @MainActor () -> Bool
     private let suppliedViewID: UUID?
     private let componentAvailable: @MainActor (UIDestinationID) -> Bool
@@ -129,7 +129,7 @@ struct MaktabahNativeComponentContainer: ViewModifier {
     @State private var localViewID = UUID()
     private var viewID: UUID { suppliedViewID ?? localViewID }
 
-    init(owner: MaktabahNativeComponentOwner?, blocked: @escaping @MainActor () -> Bool,
+    init(owner: MaayanotNativeComponentOwner?, blocked: @escaping @MainActor () -> Bool,
          componentAvailable: @escaping @MainActor (UIDestinationID) -> Bool = { _ in true },
          reveal: @escaping @MainActor (UIDestinationID) -> Void) {
         self.owner = owner; self.blocked = blocked
@@ -140,7 +140,7 @@ struct MaktabahNativeComponentContainer: ViewModifier {
     /// Caller and passive layout publisher share the original view's stable ID.
     /// They must also reject dismantled publisher tokens; a UI body update is
     /// not a layout publication and must not manufacture layoutRevision.
-    init(owner: MaktabahNativeComponentOwner?, blocked: @escaping @MainActor () -> Bool,
+    init(owner: MaayanotNativeComponentOwner?, blocked: @escaping @MainActor () -> Bool,
          viewID: UUID, layoutRevision: UInt64,
          componentAvailable: @escaping @MainActor (UIDestinationID) -> Bool = { _ in true },
          revealPhase: @escaping @MainActor (UIDestinationID, NativeComponentRenderPhase) -> NativeComponentRenderResult) {

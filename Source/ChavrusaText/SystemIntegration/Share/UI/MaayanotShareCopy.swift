@@ -1,6 +1,6 @@
 import Foundation
 
-enum MaktabahShareCopy {
+enum MaayanotShareCopy {
     private static func text(_ key: String, _ fallback: String) -> String {
         NSLocalizedString(key, tableName: "SystemIntegration", bundle: .main, value: fallback, comment: "")
     }

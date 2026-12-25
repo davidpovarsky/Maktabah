@@ -218,7 +218,7 @@ final class LibraryViewModel: ViewModelBase {
 
     /// Matches the check that `BookMutationEngine` makes before an import.
     @MainActor
-    var canImportBooks: Bool { MaktabahBookUpdateSafety.isMaktabahActive }
+    var canImportBooks: Bool { MaktabahBookUpdateSafety.isMaayanotActive }
 
     // MARK: - Data Preparation (Unified)
 

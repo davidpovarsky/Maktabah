@@ -1,5 +1,5 @@
 //
-//  MaktabahWidgetBundle.swift
+//  MaayanotWidgetBundle.swift
 //  Maktabah
 //
 //  Created by Ghoys Mawahib on 28/08/26.
@@ -9,7 +9,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct MaktabahWidgetBundle: WidgetBundle {
+struct MaayanotWidgetBundle: WidgetBundle {
     init() {
         ArabicFont.registerWidgetFonts()
     }

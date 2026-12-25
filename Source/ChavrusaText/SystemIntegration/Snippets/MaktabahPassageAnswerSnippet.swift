@@ -39,11 +39,11 @@ struct MaktabahPassageAnswerSnippet: SnippetIntent {
             throw MaktabahHanlinFailure.outputLimit
         }
         _ = try BackgroundEntityIdentity.decodeLocation(passageID)
-        return .result(view: MaktabahPassageAnswerSnippetView(value: self))
+        return .result(view: MaayanotPassageAnswerSnippetView(value: self))
     }
 }
 
-private struct MaktabahPassageAnswerSnippetView: View {
+private struct MaayanotPassageAnswerSnippetView: View {
     let value: MaktabahPassageAnswerSnippet
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

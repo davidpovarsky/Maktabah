@@ -6,7 +6,7 @@ import UIKit
 /// Native Quick Look principal controller. This class is constructed by the
 /// system in a cold extension process; no registration in the main app is used.
 @MainActor
-final class MaktabahSpotlightPreviewController: UIViewController, QLPreviewingController {
+final class MaayanotSpotlightPreviewController: UIViewController, QLPreviewingController {
     private var preparation: Task<Void, Never>?
     private var hosting: UIHostingController<SpotlightPreviewView>?
 

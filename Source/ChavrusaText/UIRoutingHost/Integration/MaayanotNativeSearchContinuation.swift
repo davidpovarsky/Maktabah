@@ -9,7 +9,7 @@ import ChavrusaUIRoutingHost
 /// Per-original-session publication and mounted-view ownership. It retains
 /// metadata and weak view references only, never another SearchResultItem store.
 @MainActor
-final class MaktabahNativeSearchContinuationSource {
+final class MaayanotNativeSearchContinuationSource {
     let sessionID = UUID()
     let claims = OriginalSearchContinuationClaim()
     private(set) weak var session: UnifiedSearchSessionController?
@@ -19,7 +19,7 @@ final class MaktabahNativeSearchContinuationSource {
     private var ownDispatch: UUID?
     private var ownPresentation: UUID?
     private var prefetchGuard: UUID?
-    private var gestures: [ObjectIdentifier: MaktabahSearchContinuationGestureWitness] = [:]
+    private var gestures: [ObjectIdentifier: MaayanotSearchContinuationGestureWitness] = [:]
     fileprivate var lists: [UUID: WeakList] = [:]
     fileprivate var rows: [UUID: WeakRow] = [:]
 
@@ -72,12 +72,12 @@ final class MaktabahNativeSearchContinuationSource {
         try action()
     }
 
-    fileprivate final class WeakList { weak var value: MaktabahSearchContinuationListView?; init(_ v: MaktabahSearchContinuationListView) { value = v } }
-    fileprivate final class WeakRow { weak var value: MaktabahSearchContinuationRowView?; init(_ v: MaktabahSearchContinuationRowView) { value = v } }
+    fileprivate final class WeakList { weak var value: MaayanotSearchContinuationListView?; init(_ v: MaayanotSearchContinuationListView) { value = v } }
+    fileprivate final class WeakRow { weak var value: MaayanotSearchContinuationRowView?; init(_ v: MaayanotSearchContinuationRowView) { value = v } }
     /// Identity-only metadata for the original attached list. This deliberately
     /// does not attest foreground/visibility or permit any operation. The
     /// unchanged currentList predicate remains mandatory at execution/ACK.
-    fileprivate func metadataList(scene: String) throws -> MaktabahSearchContinuationListView {
+    fileprivate func metadataList(scene: String) throws -> MaayanotSearchContinuationListView {
         let live = lists.values.compactMap(\.value).filter {
             $0.window?.windowScene?.session.persistentIdentifier == scene && $0.window != nil
         }
@@ -86,7 +86,7 @@ final class MaktabahNativeSearchContinuationSource {
         }
         return list
     }
-    fileprivate func currentList(scene: String, requiresCurrentLayout: Bool = true) throws -> MaktabahSearchContinuationListView {
+    fileprivate func currentList(scene: String, requiresCurrentLayout: Bool = true) throws -> MaayanotSearchContinuationListView {
         lists = lists.filter { $0.value.value != nil }
         let live = lists.values.compactMap(\.value).filter {
             $0.window?.windowScene?.session.persistentIdentifier == scene && $0.window != nil
@@ -109,7 +109,7 @@ final class MaktabahNativeSearchContinuationSource {
             parent = current.superview
         }
     }
-    fileprivate func removeList(_ list: MaktabahSearchContinuationListView) {
+    fileprivate func removeList(_ list: MaayanotSearchContinuationListView) {
         lists.removeValue(forKey: list.id)
         originalInputDidChange()
         if lists.values.allSatisfy({ $0.value == nil }) {
@@ -117,7 +117,7 @@ final class MaktabahNativeSearchContinuationSource {
             gestures.removeAll()
         }
     }
-    fileprivate func currentRow(identity: Data, group: String, scene: String) throws -> MaktabahSearchContinuationRowView {
+    fileprivate func currentRow(identity: Data, group: String, scene: String) throws -> MaayanotSearchContinuationRowView {
         rows = rows.filter { $0.value.value != nil }
         let live = rows.values.compactMap(\.value).filter {
             $0.identity == identity && Data($0.group.utf8) == Data(group.utf8)
@@ -162,15 +162,15 @@ final class MaktabahNativeSearchContinuationSource {
 /// It changes no recognizer/delegate/gesture behavior and cannot synthesize a
 /// user action. A manual scroll retires a retained operation even after ABA.
 @MainActor
-private final class MaktabahSearchContinuationGestureWitness: NSObject {
-    weak var source: MaktabahNativeSearchContinuationSource?
+private final class MaayanotSearchContinuationGestureWitness: NSObject {
+    weak var source: MaayanotNativeSearchContinuationSource?
     weak var scroll: UIScrollView?
     private var inGesture = false
     var isInteracting: Bool {
         guard let scroll, scroll.window != nil else { return false }
         return inGesture || scroll.isTracking || scroll.isDragging || scroll.isDecelerating
     }
-    init(source: MaktabahNativeSearchContinuationSource, scroll: UIScrollView) {
+    init(source: MaayanotNativeSearchContinuationSource, scroll: UIScrollView) {
         self.source = source; self.scroll = scroll
         super.init()
         scroll.panGestureRecognizer.addTarget(self, action: #selector(changed(_:)))
@@ -191,7 +191,7 @@ private final class MaktabahSearchContinuationGestureWitness: NSObject {
 /// SearchResultItem == are deliberately not identity authority (both can erase
 /// distinctions, and the latter compares stableID only).
 @MainActor
-enum MaktabahSearchContinuationIdentity {
+enum MaayanotSearchContinuationIdentity {
     private struct Value: Encodable {
         let archive: String; let table: String; let book: Int; let title: String
         let page: Int; let part: Int; let locator: TextLocator?; let displayRef: String?
@@ -221,9 +221,9 @@ enum MaktabahSearchContinuationIdentity {
 }
 
 @MainActor
-final class MaktabahSearchContinuationListView: UIView {
+final class MaayanotSearchContinuationListView: UIView {
     private(set) var id = UUID()
-    weak var source: MaktabahNativeSearchContinuationSource?
+    weak var source: MaayanotNativeSearchContinuationSource?
     var identities: [Data] = []
     var pageRevision: UInt64?
     var apply: ((Data) throws -> String)?
@@ -237,7 +237,7 @@ final class MaktabahSearchContinuationListView: UIView {
     private var valid = true
     var hasSameAttachment: Bool { valid && attached && window === originalWindow }
     var hasCurrentLayout: Bool { hasSameAttachment && laidOutContent == contentRevision && layoutRevision > 0 }
-    func update(source: MaktabahNativeSearchContinuationSource?, identities: [Data], pageRevision: UInt64?,
+    func update(source: MaayanotNativeSearchContinuationSource?, identities: [Data], pageRevision: UInt64?,
                 apply: @escaping (Data) throws -> String, readSelection: @escaping (Data) -> Bool) {
         if self.source !== source {
             self.source?.removeList(self); self.source = source
@@ -272,9 +272,9 @@ final class MaktabahSearchContinuationListView: UIView {
 }
 
 @MainActor
-final class MaktabahSearchContinuationRowView: UIView {
+final class MaayanotSearchContinuationRowView: UIView {
     private(set) var id = UUID()
-    weak var source: MaktabahNativeSearchContinuationSource?
+    weak var source: MaayanotNativeSearchContinuationSource?
     var identity: Data?
     var group = ""
     var expanded = false
@@ -286,7 +286,7 @@ final class MaktabahSearchContinuationRowView: UIView {
     private var hadWindow = false
     private var valid = true
     var hasCurrentLayout: Bool { valid && attached && window === originalWindow && laidOutContent == contentRevision && layoutRevision > 0 }
-    func update(source: MaktabahNativeSearchContinuationSource?, identity: Data?, group: String, expanded: Bool) {
+    func update(source: MaayanotNativeSearchContinuationSource?, identity: Data?, group: String, expanded: Bool) {
         if self.source !== source {
             self.source?.rows.removeValue(forKey: id); self.source = source
             id = UUID(); laidOutContent = nil
@@ -319,36 +319,36 @@ final class MaktabahSearchContinuationRowView: UIView {
     }
 }
 
-struct MaktabahSearchContinuationListHost: UIViewRepresentable {
-    let source: MaktabahNativeSearchContinuationSource?
+struct MaayanotSearchContinuationListHost: UIViewRepresentable {
+    let source: MaayanotNativeSearchContinuationSource?
     let identities: [Data]
     let pageRevision: UInt64?
     let apply: (Data) throws -> String
     let readSelection: (Data) -> Bool
-    func makeUIView(context: Context) -> MaktabahSearchContinuationListView {
-        let view = MaktabahSearchContinuationListView(); view.isUserInteractionEnabled = false
+    func makeUIView(context: Context) -> MaayanotSearchContinuationListView {
+        let view = MaayanotSearchContinuationListView(); view.isUserInteractionEnabled = false
         view.isAccessibilityElement = false; view.backgroundColor = .clear; return view
     }
-    func updateUIView(_ view: MaktabahSearchContinuationListView, context: Context) {
+    func updateUIView(_ view: MaayanotSearchContinuationListView, context: Context) {
         view.update(source: source, identities: identities, pageRevision: pageRevision, apply: apply, readSelection: readSelection)
     }
-    static func dismantleUIView(_ view: MaktabahSearchContinuationListView, coordinator: ()) {
+    static func dismantleUIView(_ view: MaayanotSearchContinuationListView, coordinator: ()) {
         view.source?.removeList(view); view.apply = nil; view.readSelection = nil
     }
 }
-struct MaktabahSearchContinuationRowHost: UIViewRepresentable {
-    let source: MaktabahNativeSearchContinuationSource?
+struct MaayanotSearchContinuationRowHost: UIViewRepresentable {
+    let source: MaayanotNativeSearchContinuationSource?
     let identity: Data?
     let group: String
     let expanded: Bool
-    func makeUIView(context: Context) -> MaktabahSearchContinuationRowView {
-        let view = MaktabahSearchContinuationRowView(); view.isUserInteractionEnabled = false
+    func makeUIView(context: Context) -> MaayanotSearchContinuationRowView {
+        let view = MaayanotSearchContinuationRowView(); view.isUserInteractionEnabled = false
         view.isAccessibilityElement = false; view.backgroundColor = .clear; return view
     }
-    func updateUIView(_ view: MaktabahSearchContinuationRowView, context: Context) {
+    func updateUIView(_ view: MaayanotSearchContinuationRowView, context: Context) {
         view.update(source: source, identity: identity, group: group, expanded: expanded)
     }
-    static func dismantleUIView(_ view: MaktabahSearchContinuationRowView, coordinator: ()) {
+    static func dismantleUIView(_ view: MaayanotSearchContinuationRowView, coordinator: ()) {
         view.source?.rows.removeValue(forKey: view.id)
     }
 }
@@ -356,24 +356,24 @@ struct MaktabahSearchContinuationRowHost: UIViewRepresentable {
 /// Projection is metadata from this exact original List render. State remains
 /// in the original SwiftUI dictionaries; the owner retains no result array.
 @MainActor
-enum MaktabahSearchContinuationListAdapter {
+enum MaayanotSearchContinuationListAdapter {
     private struct Coordinate {
         let identity: Data
         let group: String
         let index: Int
     }
-    static func host(source: MaktabahNativeSearchContinuationSource, results: [SearchResultItem],
+    static func host(source: MaayanotNativeSearchContinuationSource, results: [SearchResultItem],
                      groups: [SearchResultGroup], selected: Binding<[String: Int]>,
                      expanded: Binding<Set<String>>, unfold: @escaping (String) -> Void,
-                     proxy: ScrollViewProxy) -> MaktabahSearchContinuationListHost {
+                     proxy: ScrollViewProxy) -> MaayanotSearchContinuationListHost {
         let coordinates = groups.flatMap { group in
             group.versions.enumerated().compactMap { index, item -> Coordinate? in
-                guard let identity = try? MaktabahSearchContinuationIdentity.bytes(item) else { return nil }
+                guard let identity = try? MaayanotSearchContinuationIdentity.bytes(item) else { return nil }
                 return Coordinate(identity: identity, group: group.id, index: index)
             }
         }
-        let identities = (try? MaktabahSearchContinuationIdentity.identities(results)) ?? []
-        return MaktabahSearchContinuationListHost(source: source, identities: identities,
+        let identities = (try? MaayanotSearchContinuationIdentity.identities(results)) ?? []
+        return MaayanotSearchContinuationListHost(source: source, identities: identities,
             pageRevision: source.session?.nativeContinuationPageSnapshot?.pageRevision,
             apply: { identity in
                 let matches = coordinates.filter { $0.identity == identity }
@@ -401,11 +401,11 @@ enum MaktabahSearchContinuationListAdapter {
 /// Both authority closures are mandatory: retained scene/workspace/parent
 /// ownership at observation, and current invocation authority through awaits.
 @MainActor
-final class MaktabahNativeSearchContinuationBinding {
+final class MaayanotNativeSearchContinuationBinding {
     typealias Check = @MainActor () throws -> Void
     let sceneID: String
     private let session: UnifiedSearchSessionController
-    private let source: MaktabahNativeSearchContinuationSource
+    private let source: MaayanotNativeSearchContinuationSource
     private let currentSnapshot: @MainActor () throws -> ActionBackendSnapshot
     private let originalWindow: @MainActor () throws -> UIWindow
     private var retired = false
@@ -457,7 +457,7 @@ final class MaktabahNativeSearchContinuationBinding {
         try validateParent()
         let originalSource = session.nativeSearchContinuation
         let model = session.searchViewModel
-        let inputs = MaktabahNativeComponentSourceObservation {
+        let inputs = MaayanotNativeComponentSourceObservation {
             _ = session.searchViewModel; _ = session.query; _ = session.scope
             _ = session.requestConfiguration; _ = session.selectedBookIds; _ = session.resultKitabFilter
             _ = session.showsBookFilterSheet; _ = session.showsSearchDataSheet; _ = session.showsAdvancedOptions
@@ -543,10 +543,10 @@ final class MaktabahNativeSearchContinuationBinding {
         let receipt: ActionSearchContinuationReceipt
         let stamp: Stamp
         let authority: Check
-        weak var list: MaktabahSearchContinuationListView?
-        weak var row: MaktabahSearchContinuationRowView?
+        weak var list: MaayanotSearchContinuationListView?
+        weak var row: MaayanotSearchContinuationRowView?
         init(receipt: ActionSearchContinuationReceipt, stamp: Stamp, authority: @escaping Check,
-             list: MaktabahSearchContinuationListView, row: MaktabahSearchContinuationRowView?) {
+             list: MaayanotSearchContinuationListView, row: MaayanotSearchContinuationRowView?) {
             self.receipt = receipt; self.stamp = stamp; self.authority = authority; self.list = list; self.row = row
         }
     }
@@ -762,7 +762,7 @@ final class MaktabahNativeSearchContinuationBinding {
         if let rowID = receipt.visible.rowID {
             guard let row = completed.row, row.id == rowID, row.layoutRevision == receipt.visible.layoutRevision,
                   row.source === source, row.identity == receipt.visible.identity, row.hasCurrentLayout, row.expanded,
-                  MaktabahNativeSearchContinuationSource.visible(row, scene: sceneID),
+                  MaayanotNativeSearchContinuationSource.visible(row, scene: sceneID),
                   receipt.visible.identity.map({ list.readSelection?($0) == true }) == true else { throw ActionPortError.staleState }
         } else {
             guard list.layoutRevision == receipt.visible.layoutRevision, list.hasCurrentLayout else { throw ActionPortError.staleState }
@@ -775,7 +775,7 @@ final class MaktabahNativeSearchContinuationBinding {
         // Original Observation supplies a one-shot invalidation, including
         // value restoration. Read only INPUTS; an owned page may publish results
         // and loading normally without being mistaken for a foreign query.
-        let inputs = MaktabahNativeComponentSourceObservation { [session] in
+        let inputs = MaayanotNativeComponentSourceObservation { [session] in
             _ = session.searchViewModel; _ = session.query; _ = session.scope
             _ = session.requestConfiguration; _ = session.selectedBookIds; _ = session.resultKitabFilter
             _ = session.showsBookFilterSheet; _ = session.showsSearchDataSheet; _ = session.showsAdvancedOptions
@@ -830,10 +830,10 @@ final class MaktabahNativeSearchContinuationBinding {
               let presentation = source.presentationRevision,
               let page = session.nativeContinuationPageSnapshot, page.revision != nil,
               page.pageRevision != nil, page.active == nil, page.lastCommitted != nil else { throw ActionPortError.unavailable }
-        let all = try MaktabahSearchContinuationIdentity.identities(session.results)
-        let original = try MaktabahSearchContinuationIdentity.identities(session.nativeContinuationOriginalResults)
+        let all = try MaayanotSearchContinuationIdentity.identities(session.results)
+        let original = try MaayanotSearchContinuationIdentity.identities(session.nativeContinuationOriginalResults)
         guard all == original else { throw ActionPortError.staleState }
-        let filtered = try MaktabahSearchContinuationIdentity.identities(session.filteredResults)
+        let filtered = try MaayanotSearchContinuationIdentity.identities(session.filteredResults)
         let list = try (metadataOnly ? source.metadataList(scene: sceneID) : source.currentList(scene: sceneID))
         guard list.identities == filtered, list.pageRevision == page.pageRevision, let window = list.window,
               window === (try originalWindow()) else {

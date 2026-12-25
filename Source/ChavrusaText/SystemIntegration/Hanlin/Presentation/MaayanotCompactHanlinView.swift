@@ -7,8 +7,8 @@ import HanlinScriptUI
 
 /// Compact composition of Hanlin's original chat shell, Morph composer, native
 /// input and Markdown view. No alternate editor or Markdown implementation.
-struct MaktabahCompactHanlinView: View {
-    @Bindable var model: MaktabahCompactHanlinModel
+struct MaayanotCompactHanlinView: View {
+    @Bindable var model: MaayanotCompactHanlinModel
     @Environment(\.dismiss) private var dismiss
     @State private var expanded = true
     @State private var activePage: String?

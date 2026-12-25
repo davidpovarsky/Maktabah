@@ -94,8 +94,8 @@ def generate(repo, destination):
     take("ORIGINAL_LIBRARY_ERROR", tree, "private enum LibrarySnapshotBuildError:")
     take("ORIGINAL_LIBRARY_PLAN", tree, "private struct LibrarySnapshotPlan {")
     take("ORIGINAL_CANONICAL_READER", tree, "static func nativeRoutingCanonicalCategories(")
-    take("ORIGINAL_COMPONENT_OBSERVATION", integration + "MaktabahNativeComponentBinding.swift",
-         "@MainActor final class MaktabahNativeComponentSourceObservation {")
+    take("ORIGINAL_COMPONENT_OBSERVATION", integration + "MaayanotNativeComponentBinding.swift",
+         "@MainActor final class MaayanotNativeComponentSourceObservation {")
     take("ORIGINAL_ROOT_PROPERTY", model, "var rootCategories:", ios=True)
     take("ORIGINAL_BASE_PROPERTY", model, "var baseCategories:", ios=True)
     take("ORIGINAL_BASE_SETTER", model, "func setBaseCategories(")

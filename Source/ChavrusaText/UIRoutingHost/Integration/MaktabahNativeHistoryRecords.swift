@@ -10,8 +10,8 @@ import ChavrusaUIRoutingHost
 /// Expected publications by the ORIGINAL root and optional phone stack owners.
 /// The source-owned counters cannot be reset or supplied by a public route.
 @MainActor
-struct MaktabahNativeHistoryRecordParentTransition {
-    let rootPublications: MaktabahNativeRootPublicationSource
+struct MaayanotNativeHistoryRecordParentTransition {
+    let rootPublications: MaayanotNativeRootPublicationSource
     let selectionRevision: UInt64
     let presentedSelectionRevision: UInt64
     let settingsRevision: UInt64
@@ -85,7 +85,7 @@ struct MaktabahNativeHistoryRecordParentTransition {
 }
 
 extension MaktabahNativeSceneBindings {
-    func presentOriginalHistoryRecord(_ expected: MaktabahNativeHistoryRecordParentTransition) throws {
+    func presentOriginalHistoryRecord(_ expected: MaayanotNativeHistoryRecordParentTransition) throws {
         guard !showSettings.wrappedValue, isPresentationReady else {
             throw UIRouteError(.unavailable, "native_history_record_parent_blocked")
         }
@@ -139,12 +139,12 @@ extension MaktabahNativeSceneBindings {
 
 /// One retained record source and one canonical parent/row reveal. The original
 /// List, BookCard and UIScrollView remain the sole UI and scrolling owners.
-@MainActor final class MaktabahNativeHistoryRecordBinding {
+@MainActor final class MaayanotNativeHistoryRecordBinding {
     typealias Kind = NativeHistoryRecordIntentService.Kind
     typealias Record = NativeHistoryRecordIntentService.Record
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
@@ -178,10 +178,10 @@ extension MaktabahNativeSceneBindings {
         let kind: Kind
         weak var book: BooksData?
         weak var view: UIView?
-        weak var scroll: MaktabahNativeHistoryScrollOwner?
+        weak var scroll: MaayanotNativeHistoryScrollOwner?
         var blocked: Bool
         init(token: UUID, root: UUID, kind: Kind, book: BooksData, view: UIView,
-             scroll: MaktabahNativeHistoryScrollOwner?, blocked: Bool) {
+             scroll: MaayanotNativeHistoryScrollOwner?, blocked: Bool) {
             self.token = token; self.root = root; self.kind = kind; self.book = book
             self.view = view; self.scroll = scroll; self.blocked = blocked
         }
@@ -193,7 +193,7 @@ extension MaktabahNativeSceneBindings {
         let card: HistoryQualifiedPublication.Card
         let publication: HistoryQualifiedPublication
         let model: HistoryViewModel
-        let parent: MaktabahNativeHistoryRecordParentTransition
+        let parent: MaayanotNativeHistoryRecordParentTransition
         let validateData: @MainActor () throws -> Void
         var rootToken: UUID?
         var rowToken: UUID?
@@ -202,7 +202,7 @@ extension MaktabahNativeSceneBindings {
         var revealed = false
         init(requestID: UUID, record: Record, card: HistoryQualifiedPublication.Card,
              publication: HistoryQualifiedPublication, model: HistoryViewModel,
-             parent: MaktabahNativeHistoryRecordParentTransition, rootToken: UUID?, rowToken: UUID?,
+             parent: MaayanotNativeHistoryRecordParentTransition, rootToken: UUID?, rowToken: UUID?,
              validateData: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.record = record; self.card = card; self.publication = publication
             self.model = model; self.parent = parent; self.rootToken = rootToken; self.rowToken = rowToken
@@ -222,7 +222,7 @@ extension MaktabahNativeSceneBindings {
     }
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          workspacePresentation: MaktabahNativeWorkspacePresentationBinding,
          commonReady: @escaping @MainActor () -> Bool,
          windowReady: @escaping @MainActor () -> Bool,
@@ -269,9 +269,9 @@ extension MaktabahNativeSceneBindings {
               try MaktabahNativeHistoryRecords.catalog(model: model).contains(record) else {
             throw UIRouteError(.staleState, "native_history_record_no_longer_published")
         }
-        let parent = try MaktabahNativeHistoryRecordParentTransition(bindings: bindings)
+        let parent = try MaayanotNativeHistoryRecordParentTransition(bindings: bindings)
         let reader = manager.activeReaderViewModel
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.mappingOwnershipSource.event
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedContentId
@@ -394,7 +394,7 @@ extension MaktabahNativeSceneBindings {
         retire(); root = nil; rows.removeAll(); changed?()
     }
     func observeRow(token: UUID, root rootToken: UUID, kind: Kind, book: BooksData,
-                    view: UIView, scroll: MaktabahNativeHistoryScrollOwner?, blocked: Bool) {
+                    view: UIView, scroll: MaayanotNativeHistoryScrollOwner?, blocked: Bool) {
         let key = RowKey(book, kind)
         var ownershipChanged = false
         if let old = rows[key], old.token == token, old.root == rootToken, old.view === view {
@@ -473,7 +473,7 @@ extension MaktabahNativeSceneBindings {
         guard windowReady(), let root, root.token == value.rootToken,
               let row = rows[RowKey(value.card.book, value.record.reference.kind)], row.token == value.rowToken,
               row.root == root.token, row.book === value.card.book, !row.blocked,
-              let view = row.view, MaktabahNativeHistoryRecordGeometry.isVisible(view, sceneID: sceneID) else { return nil }
+              let view = row.view, MaayanotNativeHistoryRecordGeometry.isVisible(view, sceneID: sceneID) else { return nil }
         return value.record.itemID
     }
     func withValidatedRecord(requestID: UUID, _ report: @MainActor () throws -> Void) throws {

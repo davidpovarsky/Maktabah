@@ -4,14 +4,14 @@ import HanlinPlatformContracts
 
 /// Capture from the actual original compact reader once, then revalidate the
 /// same source bytes before any inference. This view never auto-sends a prompt.
-struct MaktabahHanlinSharePresentation: View {
+struct MaayanotHanlinSharePresentation: View {
     let reader: MaktabahCompactShareModel
-    @State private var model: MaktabahCompactHanlinModel?
+    @State private var model: MaayanotCompactHanlinModel?
     @State private var error: String?
 
     var body: some View {
         Group {
-            if let model { MaktabahCompactHanlinView(model: model) }
+            if let model { MaayanotCompactHanlinView(model: model) }
             else if let error {
                 ContentUnavailableView(String(localized: "Passage unavailable", table: "SystemIntegration"),
                     icon: .book, description: Text(error))

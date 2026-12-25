@@ -43,8 +43,8 @@ import OtzariaUIRouting
         }
     }
 
-    static func makeOwners(binding: MaktabahNativeWorkspacePresentationBinding) -> [MaktabahNativeComponentOwner] {
-        let profiles = MaktabahNativeComponentOwner(
+    static func makeOwners(binding: MaktabahNativeWorkspacePresentationBinding) -> [MaayanotNativeComponentOwner] {
+        let profiles = MaayanotNativeComponentOwner(
             destination: Parent.profiles.destination, presentation: .sheet,
             descriptors: Profiles.allCases.map { .init(anchor: $0.id, title: $0.title) },
             available: { [weak binding] id in
@@ -55,7 +55,7 @@ import OtzariaUIRouting
                 }
                 return try binding.captureComponentSourceWithObservations(parent: .profiles, anchor: id)
             })
-        let overview = MaktabahNativeComponentOwner(
+        let overview = MaayanotNativeComponentOwner(
             destination: Parent.overview.destination, presentation: .sheet,
             descriptors: Overview.allCases.map { .init(anchor: $0.id, title: $0.title) },
             available: { [weak binding] id in
@@ -90,18 +90,18 @@ import OtzariaUIRouting
     }
 }
 
-struct MaktabahNativeWorkspaceComponentMarker: ViewModifier {
+struct MaayanotNativeWorkspaceComponentMarker: ViewModifier {
     let parent: MaktabahNativeWorkspacePresentationBinding.Parent
     let anchor: UIDestinationID
     let workspace: StudyWorkspaceNavigationAdapter
     let manager: iOSNavigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
 
     func body(content: Content) -> some View {
         content.background {
             if session?.workspacePresentation?.owns(workspace, manager: manager) == true,
                let owner = session?.componentOwner(for: parent.destination) {
-                MaktabahNativeComponentWitness(anchor: anchor, owner: owner)
+                MaayanotNativeComponentWitness(anchor: anchor, owner: owner)
                     .id(anchor.rawValue)
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
@@ -110,23 +110,23 @@ struct MaktabahNativeWorkspaceComponentMarker: ViewModifier {
 }
 
 extension View {
-    func maktabahWorkspaceProfilesComponent(_ anchor: MaktabahNativeWorkspaceComponents.Profiles,
+    func maayanotWorkspaceProfilesComponent(_ anchor: MaktabahNativeWorkspaceComponents.Profiles,
                                             workspace: StudyWorkspaceNavigationAdapter,
                                             manager: iOSNavigationManager) -> some View {
-        id(anchor.id.rawValue).modifier(MaktabahNativeWorkspaceComponentMarker(
+        id(anchor.id.rawValue).modifier(MaayanotNativeWorkspaceComponentMarker(
             parent: .profiles, anchor: anchor.id, workspace: workspace, manager: manager))
     }
-    func maktabahWorkspaceOverviewComponent(_ anchor: MaktabahNativeWorkspaceComponents.Overview,
+    func maayanotWorkspaceOverviewComponent(_ anchor: MaktabahNativeWorkspaceComponents.Overview,
                                             workspace: StudyWorkspaceNavigationAdapter,
                                             manager: iOSNavigationManager) -> some View {
-        modifier(MaktabahNativeWorkspaceComponentMarker(parent: .overview, anchor: anchor.id,
+        modifier(MaayanotNativeWorkspaceComponentMarker(parent: .overview, anchor: anchor.id,
                                                         workspace: workspace, manager: manager))
     }
 }
 
 /// A real original page appearance/geometry publication for bounded reveal.
 /// No requested route increments it, and this witness never forces a layout.
-struct MaktabahNativeWorkspacePageLayoutWitness: UIViewControllerRepresentable {
+struct MaayanotNativeWorkspacePageLayoutWitness: UIViewControllerRepresentable {
     let page: String
     let ownerToken: UUID
     let sceneID: String

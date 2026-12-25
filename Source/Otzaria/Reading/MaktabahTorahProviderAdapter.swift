@@ -10,7 +10,7 @@ import TorahInspectorCore
 final class MaktabahTorahProviderAdapter {
     let registry: TorahProviderRegistry
     let id = UUID()
-    private weak var session: MaktabahTorahInspectorSession?
+    private weak var session: MaayanotTorahInspectorSession?
     private weak var zayit: ZayitSearchSessionController?
     private let repository: TorahInspectorRepository
     private let coordinator: BackendCoordinator
@@ -23,7 +23,7 @@ final class MaktabahTorahProviderAdapter {
     private var registration: Task<Void, Error>?
     private var operations: [UUID: @Sendable () -> Void] = [:]
 
-    init(session: MaktabahTorahInspectorSession, repository: TorahInspectorRepository,
+    init(session: MaayanotTorahInspectorSession, repository: TorahInspectorRepository,
          registry: TorahProviderRegistry,
          coordinator: BackendCoordinator, bridge: OtzariaMaktabahBridge,
          zayit: ZayitSearchSessionController,
@@ -196,7 +196,7 @@ final class MaktabahTorahProviderAdapter {
               paths.databaseURL == databaseURL.resolvingSymlinksInPath().standardizedFileURL else {
             throw TorahProviderError.unavailable("otzaria")
         }
-        let corpus = MaktabahTorahCorpusAccess.access(paths: paths)
+        let corpus = MaayanotTorahCorpusAccess.access(paths: paths)
         let before = try await corpus.withSnapshot { $0 }
         guard try witness() == captured, let zayit else { throw TorahProviderError.staleSource }
         var requiresPreparation = preparedGenerationID.map { !exact($0, before.generation.id) } ?? true
@@ -421,7 +421,7 @@ final class MaktabahTorahProviderAdapter {
         var firstLine: Int?
         var lastLine: Int?
         if backend == .otzaria {
-            guard let bookID = MaktabahTorahInspectorSession.otzariaBookID(from: locator.workKey),
+            guard let bookID = MaayanotTorahInspectorSession.otzariaBookID(from: locator.workKey),
                   case .legacyLine(let line) = locator.position, line >= 0 else {
                 throw TorahProviderError.invalidResponse("The original reader returned no exact Otzaria address.")
             }
@@ -661,7 +661,7 @@ final class MaktabahTorahProviderAdapter {
 
     private func originalReference(for locator: TextLocator) async throws -> String {
         guard locator.backend == backend else { throw TorahProviderError.staleSource }
-        guard backend == .otzaria else { return MaktabahTorahInspectorSession.reference(for: locator) }
+        guard backend == .otzaria else { return MaayanotTorahInspectorSession.reference(for: locator) }
         guard case .legacyLine(let line) = locator.position, line >= 0 else {
             throw TorahProviderError.invalidResponse("Search returned no exact source line.")
         }
@@ -678,7 +678,7 @@ final class MaktabahTorahProviderAdapter {
                 throw TorahProviderError.staleSource
             }
             try Task.checkCancellation()
-            return MaktabahTorahInspectorSession.reference(for: .init(
+            return MaayanotTorahInspectorSession.reference(for: .init(
                 backend: .otzaria, workKey: "book:\(book.id)", position: .legacyLine(line)))
         }
         return try await withTaskCancellationHandler {
@@ -711,7 +711,7 @@ final class MaktabahTorahProviderAdapter {
                                       position: .legacyLine(hit.lineIndex))
             let result = try await withPreparedRead(operation) { admitted in
                 try await self.readOriginalProjection(.init(
-                    reference: MaktabahTorahInspectorSession.reference(for: locator)), operation: admitted)
+                    reference: MaayanotTorahInspectorSession.reference(for: locator)), operation: admitted)
             }
             operation = result.operation
             let resolved = result.value
@@ -780,7 +780,7 @@ final class MaktabahTorahProviderAdapter {
 /// One verification cache for the actual installed paths, shared across retained
 /// readers. It stores metadata only; all source text/engine ownership stays original.
 @MainActor
-enum MaktabahTorahCorpusAccess {
+enum MaayanotTorahCorpusAccess {
     private static var current: (paths: TorahCorpusPaths, access: TorahCorpusAccess)?
 
     static func access(paths: TorahCorpusPaths) -> TorahCorpusAccess {

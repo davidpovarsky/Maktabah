@@ -10,7 +10,7 @@ import ChavrusaUIRoutingHost
 /// remain in those bindings; this object cannot select a tab or cache a mode.
 /// Equal-value writes count, and exhaustion permanently refuses retained proof.
 @MainActor
-final class MaktabahNativeRootPublicationSource {
+final class MaayanotNativeRootPublicationSource {
     let nativePublication = NativeComponentSourcePublication()
     private(set) var selectionRevision: UInt64? = 0
     private(set) var settingsRevision: UInt64? = 0
@@ -96,13 +96,13 @@ final class MaktabahNativeRootPublicationSource {
 /// identity to compare, so storing one made SwiftUI redraw the whole tab view on
 /// every pass, and each redraw caused the next one.
 @MainActor @propertyWrapper
-struct MaktabahNativeRecordedBinding<Value>: DynamicProperty {
+struct MaayanotNativeRecordedBinding<Value>: DynamicProperty {
     @Binding private var original: Value
-    private let source: MaktabahNativeRootPublicationSource
-    private let recorded: KeyPath<MaktabahNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>
+    private let source: MaayanotNativeRootPublicationSource
+    private let recorded: KeyPath<MaayanotNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>
 
-    init(_ original: Binding<Value>, source: MaktabahNativeRootPublicationSource,
-         recorded: KeyPath<MaktabahNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>) {
+    init(_ original: Binding<Value>, source: MaayanotNativeRootPublicationSource,
+         recorded: KeyPath<MaayanotNativeRootPublicationSource, (Binding<Value>) -> Binding<Value>>) {
         _original = original; self.source = source; self.recorded = recorded
     }
 
@@ -113,7 +113,7 @@ struct MaktabahNativeRecordedBinding<Value>: DynamicProperty {
     var projectedValue: Binding<Value> { source[keyPath: recorded]($original) }
 }
 
-extension MaktabahNativeRootPublicationSource {
+extension MaayanotNativeRootPublicationSource {
     var recordsSelection: (Binding<iOSTab>) -> Binding<iOSTab> { { self.selectionBinding($0) } }
     var recordsSettings: (Binding<Bool>) -> Binding<Bool> { { self.settingsBinding($0) } }
     var recordsColumnVisibility: (Binding<NavigationSplitViewVisibility>) -> Binding<NavigationSplitViewVisibility> {
@@ -124,8 +124,8 @@ extension MaktabahNativeRootPublicationSource {
 /// Expected publications by the ORIGINAL root and optional phone stack owners.
 /// The source-owned counters cannot be reset or supplied by a public route.
 @MainActor
-struct MaktabahNativeSearchEntryParentTransition {
-    let rootPublications: MaktabahNativeRootPublicationSource
+struct MaayanotNativeSearchEntryParentTransition {
+    let rootPublications: MaayanotNativeRootPublicationSource
     let selectionRevision: UInt64
     let presentedSelectionRevision: UInt64
     let settingsRevision: UInt64
@@ -203,16 +203,16 @@ struct MaktabahNativeSearchEntryParentTransition {
 /// Core/Registry still own the sole command. This binding retains source and
 /// renders that command through an actual original field, never a fallback UI.
 @MainActor
-final class MaktabahNativeSearchEntryBinding {
+final class MaayanotNativeSearchEntryBinding {
     static let destination = UIDestinationID(rawValue: "native.search")!
     static let anchor = UIDestinationID(rawValue: "native.search.queryEntry")!
-    static var descriptors: [MaktabahNativeComponentDescriptor] {
+    static var descriptors: [MaayanotNativeComponentDescriptor] {
         [.init(anchor: anchor, title: String(localized: "Open query input"))]
     }
 
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
     private let parentVisible: @MainActor () -> Bool
@@ -222,7 +222,7 @@ final class MaktabahNativeSearchEntryBinding {
     private weak var completedSource: Source?
     private var pending: Pending?
 
-    lazy var owner: MaktabahNativeComponentOwner = .init(
+    lazy var owner: MaayanotNativeComponentOwner = .init(
         destination: Self.destination, presentation: .currentTab, descriptors: Self.descriptors,
         available: { [weak self] anchor in anchor == Self.anchor && self?.isAvailable == true },
         captureSource: { [weak self] anchor in
@@ -251,7 +251,7 @@ final class MaktabahNativeSearchEntryBinding {
     private final class Source {
         enum Phase: Equatable { case retained, applying, presented }
         let requestID: UUID
-        let parent: MaktabahNativeSearchEntryParentTransition
+        let parent: MaayanotNativeSearchEntryParentTransition
         let query: [UInt8]
         let validateData: @MainActor () throws -> Void
         let finalEffectObservations: [NativeComponentSourceObservation]
@@ -260,7 +260,7 @@ final class MaktabahNativeSearchEntryBinding {
         var phase: Phase = .retained
         var focused = false
         var valid = true
-        init(requestID: UUID, parent: MaktabahNativeSearchEntryParentTransition,
+        init(requestID: UUID, parent: MaayanotNativeSearchEntryParentTransition,
              query: [UInt8], fieldToken: UUID?, presentationOwner: UUID?,
              finalEffectObservations: [NativeComponentSourceObservation],
              validateData: @escaping @MainActor () throws -> Void) {
@@ -281,7 +281,7 @@ final class MaktabahNativeSearchEntryBinding {
     }
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          commonReady: @escaping @MainActor () -> Bool,
          windowReady: @escaping @MainActor () -> Bool,
          parentVisible: @escaping @MainActor () -> Bool) {
@@ -293,7 +293,7 @@ final class MaktabahNativeSearchEntryBinding {
         let manager = bindings.manager, session = bindings.manager.unifiedSearchSession
         guard commonReady(), !bindings.showSettings.wrappedValue, bindings.isPresentationReady,
               manager.alertMessage == nil,
-              MaktabahNativeRootDestination.search.isAvailable,
+              MaayanotNativeRootDestination.search.isAvailable,
               session.searchViewModel === manager.searchViewModel,
               session.selectedBookIds == manager.searchViewModel.selectedBookIds,
               session.hasSubmitted || session.availableScopes.contains(session.scope),
@@ -329,10 +329,10 @@ final class MaktabahNativeSearchEntryBinding {
         }
         let manager = bindings.manager, session = bindings.manager.unifiedSearchSession, model = bindings.manager.searchViewModel
         let reader = manager.activeTabId.flatMap { id in manager.openTabs.first { $0.id == id }?.viewModel }
-        let parent = try MaktabahNativeSearchEntryParentTransition(bindings: bindings)
+        let parent = try MaayanotNativeSearchEntryParentTransition(bindings: bindings)
         // Original @Observable reads are one-shot: value restoration cannot
         // restore this request. The backend bridge also observes aborted switches.
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.mappingOwnershipSource.event
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedContentId

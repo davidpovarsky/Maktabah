@@ -4,23 +4,23 @@ import UIKit
 import OtzariaUIRouting
 import ChavrusaUIRoutingHost
 
-@MainActor struct MaktabahNativeHistoryRecordScope {
+@MainActor struct MaayanotNativeHistoryRecordScope {
     let token: UUID
-    weak var binding: MaktabahNativeHistoryRecordBinding?
+    weak var binding: MaayanotNativeHistoryRecordBinding?
     weak var model: HistoryViewModel?
 }
 private struct NativeHistoryRecordScopeKey: EnvironmentKey {
-    static let defaultValue: MaktabahNativeHistoryRecordScope? = nil
+    static let defaultValue: MaayanotNativeHistoryRecordScope? = nil
 }
 private struct NativeHistoryScrollOwnerKey: EnvironmentKey {
-    static let defaultValue: MaktabahNativeHistoryScrollOwner? = nil
+    static let defaultValue: MaayanotNativeHistoryScrollOwner? = nil
 }
 extension EnvironmentValues {
-    var nativeHistoryRecordScope: MaktabahNativeHistoryRecordScope? {
+    var nativeHistoryRecordScope: MaayanotNativeHistoryRecordScope? {
         get { self[NativeHistoryRecordScopeKey.self] }
         set { self[NativeHistoryRecordScopeKey.self] = newValue }
     }
-    var nativeHistoryScrollOwner: MaktabahNativeHistoryScrollOwner? {
+    var nativeHistoryScrollOwner: MaayanotNativeHistoryScrollOwner? {
         get { self[NativeHistoryScrollOwnerKey.self] }
         set { self[NativeHistoryScrollOwnerKey.self] = newValue }
     }
@@ -28,7 +28,7 @@ extension EnvironmentValues {
 
 /// Forward only the actual original horizontal UIScrollView and its existing
 /// coordinator's scroll-state setter. No global view lookup or coordinate tap.
-@MainActor final class MaktabahNativeHistoryScrollOwner {
+@MainActor final class MaayanotNativeHistoryScrollOwner {
     private weak var scrollView: UIScrollView?
     private weak var contentView: UIView?
     private var apply: (@MainActor (CGRect) -> Void)?
@@ -67,8 +67,8 @@ extension EnvironmentValues {
 
 /// Preserve each original Binding transaction while retiring a retained route
 /// before a local popover/deletion State write, including equal-value or ABA.
-@MainActor enum MaktabahNativeHistoryRecordState {
-    static func binding<Value>(_ original: Binding<Value>, scope: MaktabahNativeHistoryRecordScope?) -> Binding<Value> {
+@MainActor enum MaayanotNativeHistoryRecordState {
+    static func binding<Value>(_ original: Binding<Value>, scope: MaayanotNativeHistoryRecordScope?) -> Binding<Value> {
         Binding(get: { original.wrappedValue }, set: { value, transaction in
             if let scope { scope.binding?.originalStateWillChange(root: scope.token) }
             original.transaction(transaction).wrappedValue = value
@@ -76,17 +76,17 @@ extension EnvironmentValues {
     }
 }
 
-struct MaktabahNativeHistoryRecordContainer: ViewModifier {
+struct MaayanotNativeHistoryRecordContainer: ViewModifier {
     let model: HistoryViewModel
     let proxy: ScrollViewProxy
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
     @State private var ownerID = UUID()
     func body(content: Content) -> some View {
         let binding = session?.historyRecordBinding
-        let scope = MaktabahNativeHistoryRecordScope(token: ownerID, binding: binding, model: model)
+        let scope = MaayanotNativeHistoryRecordScope(token: ownerID, binding: binding, model: model)
         content
             .environment(\.nativeHistoryRecordScope, scope)
-            .background(MaktabahNativeHistoryRootMarker(scope: scope) { book, kind in
+            .background(MaayanotNativeHistoryRootMarker(scope: scope) { book, kind in
                 if kind == .history {
                     proxy.scrollTo(MaktabahNativeHistoryRecords.originalGridID, anchor: .center)
                 } else {
@@ -98,14 +98,14 @@ struct MaktabahNativeHistoryRecordContainer: ViewModifier {
     }
 }
 
-private struct MaktabahNativeHistoryRootMarker: UIViewRepresentable {
-    let scope: MaktabahNativeHistoryRecordScope
+private struct MaayanotNativeHistoryRootMarker: UIViewRepresentable {
+    let scope: MaayanotNativeHistoryRecordScope
     let reveal: @MainActor (BooksData, NativeHistoryRecordIntentService.Kind) -> Void
     func makeUIView(context: Context) -> Marker { Marker(frame: .zero) }
     func updateUIView(_ view: Marker, context: Context) { view.update(scope: scope, reveal: reveal) }
     static func dismantleUIView(_ view: Marker, coordinator: ()) { view.detach() }
     @MainActor final class Marker: UIView {
-        private var scope: MaktabahNativeHistoryRecordScope?
+        private var scope: MaayanotNativeHistoryRecordScope?
         private var reveal: (@MainActor (BooksData, NativeHistoryRecordIntentService.Kind) -> Void)?
         private weak var attachedWindow: UIWindow?
         private var attached = false
@@ -114,7 +114,7 @@ private struct MaktabahNativeHistoryRootMarker: UIViewRepresentable {
             super.init(frame: frame); isUserInteractionEnabled = false; isAccessibilityElement = false
         }
         required init?(coder: NSCoder) { nil }
-        func update(scope: MaktabahNativeHistoryRecordScope,
+        func update(scope: MaayanotNativeHistoryRecordScope,
                     reveal: @escaping @MainActor (BooksData, NativeHistoryRecordIntentService.Kind) -> Void) {
             if let old = self.scope, old.token != scope.token || old.binding !== scope.binding || old.model !== scope.model {
                 detach()
@@ -145,11 +145,11 @@ private struct MaktabahNativeHistoryRootMarker: UIViewRepresentable {
     }
 }
 
-struct MaktabahNativeHistoryRecordWitness: UIViewRepresentable {
-    let scope: MaktabahNativeHistoryRecordScope?
+struct MaayanotNativeHistoryRecordWitness: UIViewRepresentable {
+    let scope: MaayanotNativeHistoryRecordScope?
     let kind: NativeHistoryRecordIntentService.Kind
     let book: BooksData
-    let scroll: MaktabahNativeHistoryScrollOwner?
+    let scroll: MaayanotNativeHistoryScrollOwner?
     let blocked: Bool
     func makeUIView(context: Context) -> Marker { Marker(frame: .zero) }
     func updateUIView(_ view: Marker, context: Context) {
@@ -157,10 +157,10 @@ struct MaktabahNativeHistoryRecordWitness: UIViewRepresentable {
     }
     static func dismantleUIView(_ view: Marker, coordinator: ()) { view.detach() }
     @MainActor final class Marker: UIView {
-        private var scope: MaktabahNativeHistoryRecordScope?
+        private var scope: MaayanotNativeHistoryRecordScope?
         private var kind: NativeHistoryRecordIntentService.Kind = .history
         private weak var book: BooksData?
-        private weak var scroll: MaktabahNativeHistoryScrollOwner?
+        private weak var scroll: MaayanotNativeHistoryScrollOwner?
         private var blocked = false
         private var token = UUID()
         private var attached = false
@@ -170,8 +170,8 @@ struct MaktabahNativeHistoryRecordWitness: UIViewRepresentable {
             super.init(frame: frame); isUserInteractionEnabled = false; isAccessibilityElement = false
         }
         required init?(coder: NSCoder) { nil }
-        func update(scope: MaktabahNativeHistoryRecordScope?, kind: NativeHistoryRecordIntentService.Kind,
-                    book: BooksData, scroll: MaktabahNativeHistoryScrollOwner?, blocked: Bool) {
+        func update(scope: MaayanotNativeHistoryRecordScope?, kind: NativeHistoryRecordIntentService.Kind,
+                    book: BooksData, scroll: MaayanotNativeHistoryScrollOwner?, blocked: Bool) {
             if self.scope?.token != scope?.token || self.scope?.binding !== scope?.binding
                 || self.book !== book || self.kind != kind { detach() }
             self.scope = scope; self.kind = kind; self.book = book; self.scroll = scroll; self.blocked = blocked
@@ -203,7 +203,7 @@ struct MaktabahNativeHistoryRecordWitness: UIViewRepresentable {
 
 /// Passive evidence on the ORIGINAL BookCard background. A routing request,
 /// scroll request, model object or root-only marker cannot satisfy this check.
-@MainActor enum MaktabahNativeHistoryRecordGeometry {
+@MainActor enum MaayanotNativeHistoryRecordGeometry {
     static func isVisible(_ view: UIView, sceneID: UIStableID) -> Bool {
         guard let window = view.window, window.isKeyWindow, !window.isHidden,
               window.windowScene?.session.persistentIdentifier == sceneID.rawValue,

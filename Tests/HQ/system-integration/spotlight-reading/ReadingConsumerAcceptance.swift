@@ -30,7 +30,7 @@ import OtzariaActionCore
             }
             throw ReadingControlError.assertion("unexpected successful publication")
         }
-        @MainActor func preview(_ book: Int, line: Int? = nil, limit: Int = 32) async throws -> MaktabahBackgroundTextPreview {
+        @MainActor func preview(_ book: Int, line: Int? = nil, limit: Int = 32) async throws -> MaayanotBackgroundTextPreview {
             let root = try ReadingSourceFixture.work(book).locator
             let locator = TextLocator(backend: root.backend, workKey: root.workKey,
                                       position: line.map(TextPosition.legacyLine) ?? root.position)
@@ -77,7 +77,7 @@ import OtzariaActionCore
         #if FIXED_READING_UNIT
         await run("first source line zero reaches original resolver and Action bridge with focus zero") {
             let work = try ReadingSourceFixture.work(32)
-            let first = try await MaktabahOriginalReadingUnit.firstLocator(for: work,
+            let first = try await MaayanotOriginalReadingUnit.firstLocator(for: work,
                 coordinator: BackendCoordinator(initialBackend: .otzaria), invocation: invocation()) {}
             let original = ReaderDestinationResolver.resolve(locator: first)
             let section = try ActionAppIdentityBridge.actionRef(original.sectionLocator)
@@ -152,7 +152,7 @@ import OtzariaActionCore
         await run("caller window guard spans actual provider await") {
             ReadingSourceFixture.afterSection = { ReadingSourceFixture.windowIsCurrent = false }
             try await rejects({ $0 is CancellationError }) {
-                _ = try await MaktabahOriginalReadingUnit.firstLocator(for: ReadingSourceFixture.work(31),
+                _ = try await MaayanotOriginalReadingUnit.firstLocator(for: ReadingSourceFixture.work(31),
                     coordinator: BackendCoordinator(initialBackend: .otzaria), invocation: invocation()) {
                     guard ReadingSourceFixture.windowIsCurrent else { throw CancellationError() }
                 }
@@ -160,7 +160,7 @@ import OtzariaActionCore
         }
         await run("expired original invocation cannot read or publish") {
             try await rejects({ $0 is CancellationError }) {
-                _ = try await MaktabahOriginalReadingUnit.firstLocator(for: ReadingSourceFixture.work(31),
+                _ = try await MaayanotOriginalReadingUnit.firstLocator(for: ReadingSourceFixture.work(31),
                     coordinator: BackendCoordinator(initialBackend: .otzaria), invocation: invocation(deadline: 0)) {}
             }
             try check(ReadingSourceFixture.sectionCalls == 0, "expired provider executed")
@@ -172,7 +172,7 @@ import OtzariaActionCore
         }
         await run("existing result byte bound still applies to original source text") {
             try await rejects({
-                if case MaktabahBackgroundLibraryError.resultTooLarge = $0 { return true }
+                if case MaayanotBackgroundLibraryError.resultTooLarge = $0 { return true }
                 return false
             }) { _ = try await preview(36) }
         }
@@ -301,7 +301,7 @@ import OtzariaActionCore
             let work = LibraryWork(locator: root, title: "Genesis", heTitle: nil, categories: [], description: nil)
             ReadingSourceFixture.otherNavigation = [.init(locator: root, title: "root", index: 0),
                                                     .init(locator: first, title: "first", index: 1)]
-            let result = try await MaktabahOriginalReadingUnit.firstLocator(for: work,
+            let result = try await MaayanotOriginalReadingUnit.firstLocator(for: work,
                 coordinator: BackendCoordinator(initialBackend: .sefaria), invocation: invocation()) {}
             try check(result == first && ReadingSourceFixture.navigationCalls == 1
                       && ReadingSourceFixture.sectionCalls == 0, "other provider policy changed")

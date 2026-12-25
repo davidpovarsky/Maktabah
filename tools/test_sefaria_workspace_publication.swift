@@ -2,20 +2,20 @@
 // VERBATIM original WorkspaceOwner/ProjectionSource. The workspace adapter and
 // observer callback below are explicit domain/lifecycle boundary objects.
 @MainActor final class StudyWorkspaceNavigationAdapter {}
-@MainActor private final class WorkspacePublicationObserver: MaktabahNativeWorkspaceOwnerObserver {
+@MainActor private final class WorkspacePublicationObserver: MaayanotNativeWorkspaceOwnerObserver {
     let action: @MainActor () -> Void
     init(_ action: @escaping @MainActor () -> Void) { self.action = action }
     func workspaceOwnerWillChange() { action() }
 }
 @MainActor private final class WorkspaceClaimFixture {
     let base: SemanticFixture
-    let projection: MaktabahNativeWorkspaceProjectionSource
+    let projection: MaayanotNativeWorkspaceProjectionSource
     let observation: NativeComponentSourceObservation
     let ticket: SefariaEmbeddedSemanticTicket
     let json: String
     init(owner: MaktabahNativeWorkspaceOwner) throws {
         base = try SemanticFixture()
-        projection = MaktabahNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil)
+        projection = MaayanotNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil)
         let projection = self.projection
         // The baseline is the current RN source read; the proposed variant
         // additionally registers the closed original owner publication here.

@@ -143,7 +143,7 @@ final class MaktabahSpotlightRouter {
                 locator = LibraryReadingUnitPolicy.preferringRecent(locator, recentLocator: recent?.locator)
             }
             if LibraryReadingUnitPolicy.isWorkRoot(locator) {
-                locator = try await MaktabahOriginalReadingUnit.firstLocator(for: work,
+                locator = try await MaayanotOriginalReadingUnit.firstLocator(for: work,
                     coordinator: coordinator, invocation: invocation) { try requireSource() }
             }
             guard locator.backend == identity.backend,

@@ -45,7 +45,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
         let elsewhere = FileManager.default.temporaryDirectory
             .appendingPathComponent("not-the-notes-" + UUID().uuidString, isDirectory: true)
         XCTAssertThrowsError(try AnnotationRepository().setupAnnotationsDatabase(at: elsewhere)) {
-            guard case MaktabahUserDataStorageError.wrongLocation = $0 else { return XCTFail("\($0)") }
+            guard case MaayanotUserDataStorageError.wrongLocation = $0 else { return XCTFail("\($0)") }
         }
         let folder = try XCTUnwrap(storage.publishedFolder())
         XCTAssertNoThrow(try storage.connectionLease(for: folder.appendingPathComponent("Annotations.sqlite"),
@@ -185,7 +185,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
     /// The study panel said "no notes" after a note was saved in the expanded
     /// editor: its loaded notes were dropped only by the ordinary form.
     func testTheStudyPanelDropsItsNotesWhenAnyEditorSaves() async throws {
-        let session = MaktabahTorahInspectorSession()
+        let session = MaayanotTorahInspectorSession()
         let repository = session.repository
         let dropped = expectation(forNotification: .torahInspectorNotesDidChange, object: nil)
         dropped.assertForOverFulfill = false

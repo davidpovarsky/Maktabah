@@ -5,7 +5,7 @@ import OtzariaUIRouting
 
 /// Fixed original controls. Revealing these never activates their action or
 /// changes the setting value. Conditional controls keep their original rules.
-enum MaktabahSettingsComponent: String, CaseIterable {
+enum MaayanotSettingsComponent: String, CaseIterable {
     case backend, offline, databaseMode, history, storage, annotations, cloud
     case appearance, searchData, searchCredits, searchIndex, optimization, updates, downloads, miniApps
     var anchorString: String { "native.settings." + rawValue }
@@ -14,11 +14,11 @@ enum MaktabahSettingsComponent: String, CaseIterable {
 #if os(iOS)
 @MainActor enum MaktabahNativeSettingsComponents {
     static let destination = UIDestinationID(rawValue: "native.settings")!
-    static let descriptors = MaktabahSettingsComponent.allCases.map { component in
-        MaktabahNativeComponentDescriptor(anchor: UIDestinationID(rawValue: component.anchorString)!,
+    static let descriptors = MaayanotSettingsComponent.allCases.map { component in
+        MaayanotNativeComponentDescriptor(anchor: UIDestinationID(rawValue: component.anchorString)!,
                                           title: title(component))
     }
-    static func title(_ component: MaktabahSettingsComponent) -> String {
+    static func title(_ component: MaayanotSettingsComponent) -> String {
         switch component {
         case .backend: "Library Source".localized
         case .offline: "Manage Offline Library".localized
@@ -37,34 +37,34 @@ enum MaktabahSettingsComponent: String, CaseIterable {
         case .miniApps: MaayanotName.addOns.text
         }
     }
-    static func makeOwner() -> MaktabahNativeComponentOwner {
+    static func makeOwner() -> MaayanotNativeComponentOwner {
         .init(destination: destination, presentation: .sheet, descriptors: descriptors, available: { anchor in
-            guard let component = MaktabahSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else { return false }
+            guard let component = MaayanotSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else { return false }
             let backend = BackendCoordinator.shared, model = SettingsViewModel.shared
             guard !backend.isTransitioning, !model.showCollisionAlert else { return false }
             // Same condition as the sections in SettingsView.
-            let hasMaktabahLibrary = MaktabahBookUpdateSafety.supportsLegacyUpdates(backend.activeBackendID)
+            let hasMaayanotLibrary = MaktabahBookUpdateSafety.supportsLegacyUpdates(backend.activeBackendID)
             switch component {
             case .offline:
                 return backend.activeCapabilities.contains(.offlineLibrary) && backend.offlineProvider() != nil
             case .databaseMode, .storage, .downloads:
-                return hasMaktabahLibrary
+                return hasMaayanotLibrary
             case .searchIndex:
-                return hasMaktabahLibrary && FtsMigrationManager.shared.needsMigration
+                return hasMaayanotLibrary && FtsMigrationManager.shared.needsMigration
             case .optimization:
-                return hasMaktabahLibrary && AppConfig.isUsingBundleMode
+                return hasMaayanotLibrary && AppConfig.isUsingBundleMode
                     && (model.hasPendingVacuum || model.isVacuuming)
             case .updates:
-                return hasMaktabahLibrary && AppConfig.isUsingBundleMode
+                return hasMaayanotLibrary && AppConfig.isUsingBundleMode
             default: return true
             }
         }, captureSourceWithObservations: { anchor in
-            guard let component = MaktabahSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else {
+            guard let component = MaayanotSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else {
                 throw UIRouteError(.unavailable, "native_settings_component_unavailable")
             }
             let model = SettingsViewModel.shared, migration = FtsMigrationManager.shared
             let bundleMode = AppConfig.isUsingBundleMode
-            let observation = MaktabahNativeComponentSourceObservation {
+            let observation = MaayanotNativeComponentSourceObservation {
                 _ = model.showCollisionAlert
                 _ = model.isBundleMode
                 switch component {
@@ -105,14 +105,14 @@ enum MaktabahSettingsComponent: String, CaseIterable {
     }
 }
 
-private struct MaktabahNativeSettingsComponentMarker: ViewModifier {
-    let component: MaktabahSettingsComponent
-    @Environment(\.maktabahNativeRoutingSession) private var session
+private struct MaayanotNativeSettingsComponentMarker: ViewModifier {
+    let component: MaayanotSettingsComponent
+    @Environment(\.maayanotNativeRoutingSession) private var session
     func body(content: Content) -> some View {
         content.id(component.anchorString).background {
             if let owner = session?.componentOwner(for: MaktabahNativeSettingsComponents.destination),
                let anchor = UIDestinationID(rawValue: component.anchorString) {
-                MaktabahNativeComponentWitness(anchor: anchor, owner: owner)
+                MaayanotNativeComponentWitness(anchor: anchor, owner: owner)
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
@@ -121,9 +121,9 @@ private struct MaktabahNativeSettingsComponentMarker: ViewModifier {
 #endif
 
 extension View {
-    @ViewBuilder func maktabahSettingsComponent(_ component: MaktabahSettingsComponent) -> some View {
+    @ViewBuilder func maktabahSettingsComponent(_ component: MaayanotSettingsComponent) -> some View {
         #if os(iOS)
-        modifier(MaktabahNativeSettingsComponentMarker(component: component))
+        modifier(MaayanotNativeSettingsComponentMarker(component: component))
         #else
         self
         #endif

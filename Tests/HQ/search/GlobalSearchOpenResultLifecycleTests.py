@@ -56,7 +56,7 @@ extension UserDefaults {
     var activeBackendID: BackendID = .otzaria
     var generation: UInt64 = 10
     var activeCapabilities: BackendCapabilities = [.search]
-    var usesNativeMaktabahDataPath: Bool { activeBackendID == .otzaria }
+    var usesNativeMaayanotDataPath: Bool { activeBackendID == .otzaria }
 }
 @MainActor enum OtzariaDataProfileRegistry {
     static var activeProfileID = "original-profile-fixture"

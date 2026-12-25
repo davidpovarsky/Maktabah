@@ -15,7 +15,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
     let sceneID: UIStableID
     private weak var manager: iOSNavigationManager?
     private weak var sidebar: ReaderSidebarPageCoordinator?
-    private weak var phone: MaktabahNativePhoneTOCPresentationBinding?
+    private weak var phone: MaayanotNativePhoneTOCPresentationBinding?
     private let captureCommonSource: @MainActor () throws -> (@MainActor () throws -> Void)
     @MainActor
     struct OriginalParentCommonSource {
@@ -37,12 +37,12 @@ final class MaktabahNativeTOCQueryFocusBinding {
 
     @MainActor
     private final class Host {
-        weak var controller: MaktabahNativeTOCQueryFieldController?
-        weak var context: MaktabahNativeTOCQueryOriginalField?
+        weak var controller: MaayanotNativeTOCQueryFieldController?
+        weak var context: MaayanotNativeTOCQueryOriginalField?
         let attachment: UUID
         var layoutRevision: UInt64 = 0
-        init(controller: MaktabahNativeTOCQueryFieldController,
-             context: MaktabahNativeTOCQueryOriginalField, attachment: UUID) {
+        init(controller: MaayanotNativeTOCQueryFieldController,
+             context: MaayanotNativeTOCQueryOriginalField, attachment: UUID) {
             self.controller = controller; self.context = context; self.attachment = attachment
         }
     }
@@ -59,13 +59,13 @@ final class MaktabahNativeTOCQueryFocusBinding {
         let parentPublicationCommon: OriginalParentCommonSource?
         var parentPublicationAccess: OriginalParentPublicationAccess?
         var pageArmClaimed = false
-        let observation: MaktabahNativeComponentSourceObservation
+        let observation: MaayanotNativeComponentSourceObservation
         let window: MaktabahNativeWindowObservation
         weak var originalWindow: UIWindow?
         let expectedQuery: String
         let pageWitness: MaktabahNativeTOCQueryPublication.Witness?
         let sharedQueryWitness: MaktabahNativeTOCQueryPublication.Witness?
-        var context: MaktabahNativeTOCQueryOriginalField?
+        var context: MaayanotNativeTOCQueryOriginalField?
         var queryWitness: MaktabahNativeTOCQueryPublication.Witness?
         var attachmentWitness: MaktabahNativeTOCQueryPublication.Witness?
         var host: Host?
@@ -80,14 +80,14 @@ final class MaktabahNativeTOCQueryFocusBinding {
         var copyConsumed = false
         var copySettled = false
         var command: UISceneCommand?
-        var parentRead: MaktabahNativeTOCQueryParentReadLease?
+        var parentRead: MaayanotNativeTOCQueryParentReadLease?
         var pagePermit: MaktabahNativeTOCQueryPublication.Permit?
 
         init(requestID: UUID, reader: ReaderViewModel, common: @escaping @MainActor () throws -> Void,
              data: @escaping @MainActor () throws -> Void,
              dataBeforePhone: @escaping @MainActor () throws -> Void,
              parentPublicationCommon: OriginalParentCommonSource?,
-             observation: MaktabahNativeComponentSourceObservation,
+             observation: MaayanotNativeComponentSourceObservation,
              window: MaktabahNativeWindowObservation, originalWindow: UIWindow,
              expectedQuery: String,
              pageWitness: MaktabahNativeTOCQueryPublication.Witness?,
@@ -122,20 +122,20 @@ final class MaktabahNativeTOCQueryFocusBinding {
     @MainActor
     final class OriginalCopy {
         fileprivate weak var binding: MaktabahNativeTOCQueryFocusBinding?
-        fileprivate weak var context: MaktabahNativeTOCQueryOriginalField?
+        fileprivate weak var context: MaayanotNativeTOCQueryOriginalField?
         fileprivate let requestID: UUID
         fileprivate let expected: String
         fileprivate let permit: MaktabahNativeTOCQueryPublication.Permit?
         fileprivate var ended = false
         fileprivate init(binding: MaktabahNativeTOCQueryFocusBinding,
-                         context: MaktabahNativeTOCQueryOriginalField, requestID: UUID,
+                         context: MaayanotNativeTOCQueryOriginalField, requestID: UUID,
                          expected: String, permit: MaktabahNativeTOCQueryPublication.Permit?) {
             self.binding = binding; self.context = context; self.requestID = requestID
             self.expected = expected; self.permit = permit
         }
     }
 
-    lazy var owner: MaktabahNativeComponentOwner = MaktabahNativeComponentOwner(
+    lazy var owner: MaayanotNativeComponentOwner = MaayanotNativeComponentOwner(
         destination: Self.destination, presentation: .currentTab,
         descriptors: [.init(anchor: Self.anchor, title: String(localized: "Search Table of Contents"))],
         available: { [weak self] anchor in
@@ -159,7 +159,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
 
     init(sceneID: UIStableID, manager: iOSNavigationManager,
          sidebar: ReaderSidebarPageCoordinator?,
-         phone: MaktabahNativePhoneTOCPresentationBinding?,
+         phone: MaayanotNativePhoneTOCPresentationBinding?,
          captureCommonSource: @escaping @MainActor () throws -> (@MainActor () throws -> Void),
          captureWindow: @escaping @MainActor () throws -> MaktabahNativeWindowObservation,
          isViewerRoot: @escaping @MainActor () -> Bool,
@@ -210,7 +210,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
             try common(); try captureStillCurrent()
             try common(); try captureStillCurrent()
             // Observe the ORIGINAL tab/mapping BEFORE resolving the reader.
-            let mapping = MaktabahNativeComponentSourceObservation {
+            let mapping = MaayanotNativeComponentSourceObservation {
                 _ = manager.activeTabId; _ = manager.openTabs
             }
             try common(); try captureStillCurrent()
@@ -230,7 +230,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
             }
             try common(); try mapping.validate(); try captureStillCurrent()
             let model = reader.tocViewModel
-            let observation = MaktabahNativeComponentSourceObservation {
+            let observation = MaayanotNativeComponentSourceObservation {
                 _ = manager.activeTabId; _ = manager.openTabs
                 _ = reader.backendSection; _ = reader.currentDestination; _ = reader.currentContentId
                 _ = model.tocNodes; _ = model.tocRanges; _ = model.navigationStructures
@@ -456,7 +456,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
               pending?.source === source, source.parentRead == nil, let phone else {
             active?.retire(); throw stale("native_toc_query_parent_preparation_reentered")
         }
-        let lease = MaktabahNativeTOCQueryParentReadLease { [weak self, weak source] in
+        let lease = MaayanotNativeTOCQueryParentReadLease { [weak self, weak source] in
             guard let self, let source else { return false }
             return !self.retired && self.active === source && self.pending?.source === source
                 && (source.phase == .retained || source.phase == .parentApplying)
@@ -716,7 +716,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
         } catch { source.retire(); throw error }
     }
 
-    private func join(_ context: MaktabahNativeTOCQueryOriginalField, to source: Source,
+    private func join(_ context: MaayanotNativeTOCQueryOriginalField, to source: Source,
                       allowsFirstCopy: Bool) throws {
         guard source.context == nil || source.context === context,
               context.model === source.model, context.binding === self else { throw stale("native_toc_query_context_replaced") }
@@ -738,7 +738,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
         }
     }
 
-    func beginOriginalQueryCopy(context: MaktabahNativeTOCQueryOriginalField, value: String) throws -> OriginalCopy? {
+    func beginOriginalQueryCopy(context: MaayanotNativeTOCQueryOriginalField, value: String) throws -> OriginalCopy? {
         guard let source = active else { return nil }
         guard !source.copyConsumed, source.copy == nil, source.phase == .parentApplying
                     || source.phase == .presented || source.phase == .applied,
@@ -762,7 +762,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
         } catch { source.retire(); throw error }
     }
 
-    func endOriginalQueryCopy(_ copy: OriginalCopy, context: MaktabahNativeTOCQueryOriginalField, actual: String) throws {
+    func endOriginalQueryCopy(_ copy: OriginalCopy, context: MaayanotNativeTOCQueryOriginalField, actual: String) throws {
         guard let source = active, source.copy === copy, source.context === context,
               copy.binding === self, copy.context === context,
               copy.requestID == source.requestID, !copy.ended else {
@@ -781,8 +781,8 @@ final class MaktabahNativeTOCQueryFocusBinding {
         } catch { source.retire(); throw error }
     }
 
-    func attachOriginalField(controller: MaktabahNativeTOCQueryFieldController,
-                             context: MaktabahNativeTOCQueryOriginalField, attachment: UUID) {
+    func attachOriginalField(controller: MaayanotNativeTOCQueryFieldController,
+                             context: MaayanotNativeTOCQueryOriginalField, attachment: UUID) {
         guard !retired, context.binding === self, context.controller === controller,
               controller.attachment == attachment else { return }
         if let host, host.controller === controller, host.context === context,
@@ -825,8 +825,8 @@ final class MaktabahNativeTOCQueryFocusBinding {
         renderCurrentOriginalField()
     }
 
-    func removeOriginalField(controller: MaktabahNativeTOCQueryFieldController,
-                             context: MaktabahNativeTOCQueryOriginalField?, attachment: UUID) {
+    func removeOriginalField(controller: MaayanotNativeTOCQueryFieldController,
+                             context: MaayanotNativeTOCQueryOriginalField?, attachment: UUID) {
         guard let old = host, old.controller === controller, old.context === context,
               old.attachment == attachment else { return }
         host = nil
@@ -835,7 +835,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
         if let context { owner.detach(viewID: context.viewID) }
     }
 
-    func originalFieldRetired(_ context: MaktabahNativeTOCQueryOriginalField?) {
+    func originalFieldRetired(_ context: MaayanotNativeTOCQueryOriginalField?) {
         if let context {
             // A dismantled original view may deliver a late callback. It must
             // not revoke a later view's unrelated retained request.
@@ -847,14 +847,14 @@ final class MaktabahNativeTOCQueryFocusBinding {
         owner.retirePresentation()
     }
 
-    func originalFieldFocusChanged(controller: MaktabahNativeTOCQueryFieldController, attachment: UUID) {
+    func originalFieldFocusChanged(controller: MaayanotNativeTOCQueryFieldController, attachment: UUID) {
         guard let host, host.controller === controller, host.attachment == attachment,
               controller.attachment == attachment else { return }
         // Passive notification only. A focus event cannot resume a layout wait.
         owner.geometryChanged()
     }
 
-    func originalFieldLayout(controller: MaktabahNativeTOCQueryFieldController, attachment: UUID, revision: UInt64) {
+    func originalFieldLayout(controller: MaayanotNativeTOCQueryFieldController, attachment: UUID, revision: UInt64) {
         guard let host, host.controller === controller, host.attachment == attachment,
               controller.attachment == attachment, revision > host.layoutRevision else { return }
         host.layoutRevision = revision

@@ -11,14 +11,14 @@ import OtzariaActionCore
         @MainActor func run(_ name: String, _ body: @MainActor () async throws -> Void) async {
             do {
                 try ReadingSourceFixture.reset(databasePath: database)
-                MaktabahBackgroundNoteDraftFactory.calls = 0
+                MaayanotBackgroundNoteDraftFactory.calls = 0
                 try await body()
                 rows.append(["name": name, "status": "PASS"])
             } catch { rows.append(["name": name, "status": "FAIL", "error": String(describing: error)]) }
         }
         @MainActor func rejects(_ body: @MainActor () async throws -> Void) async throws {
             do { try await body() } catch {
-                try require(MaktabahBackgroundNoteDraftFactory.calls == 0, "Rejected source reached annotation factory")
+                try require(MaayanotBackgroundNoteDraftFactory.calls == 0, "Rejected source reached annotation factory")
                 return
             }
             throw ReadingControlError.assertion("Unproven source was accepted")
@@ -32,7 +32,7 @@ import OtzariaActionCore
                         "Annotation factory did not receive one original public work identity")
             try require(draft.segment.locator.position == .legacyLine(line), "Exact source line changed")
             try require(draft.segment.primaryText == text, "Original source bytes changed")
-            try require(MaktabahBackgroundNoteDraftFactory.calls == 1, "Factory entry must occur once")
+            try require(MaayanotBackgroundNoteDraftFactory.calls == 1, "Factory entry must occur once")
         }
         await run("public book ID with canonical filename prepares exact later line") {
             try checkDraft(try await prepare("book:31", 7), key: "book:31", line: 7, text: "תוכן מקורי 31:7")

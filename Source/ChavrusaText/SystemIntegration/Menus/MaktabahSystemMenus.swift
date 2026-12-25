@@ -1,7 +1,7 @@
 #if os(iOS)
 import UIKit
 
-enum MaktabahSystemMenuCommand: String, CaseIterable {
+enum MaayanotSystemMenuCommand: String, CaseIterable {
     case library, search, history, annotations, settings, tableOfContents, newWindow
     case previousSection, nextSection, previousTab, nextTab, closeTab
 
@@ -128,7 +128,7 @@ enum MaktabahSystemMenus {
             .contains(identifier) else { return nil }
         return UIDeferredMenuElement.Provider { completion in
             Task { @MainActor in
-                guard let source = MaktabahSystemMenuRegistry.focused()?.source() else {
+                guard let source = MaayanotSystemMenuRegistry.focused()?.source() else {
                     completion(MaktabahSystemMenuContent.unavailable()); return
                 }
                 let result: [UIMenuElement]
@@ -144,10 +144,10 @@ enum MaktabahSystemMenus {
     }
 
     static func validate(_ command: UICommand) {
-        guard command.action == #selector(AppDelegate.maktabahPerformSystemMenuCommand(_:)),
+        guard command.action == #selector(AppDelegate.maayanotPerformSystemMenuCommand(_:)),
               let value = command.propertyList as? String,
-              let action = MaktabahSystemMenuCommand(rawValue: value) else { return }
-        let source = MaktabahSystemMenuRegistry.focused()?.source()
+              let action = MaayanotSystemMenuCommand(rawValue: value) else { return }
+        let source = MaayanotSystemMenuRegistry.focused()?.source()
         let available: Bool
         if let source, let manager = source.owner() {
             if action == .newWindow { available = UIApplication.shared.supportsMultipleScenes }
@@ -163,15 +163,15 @@ enum MaktabahSystemMenus {
 
     static func perform(_ command: UICommand) {
         guard let value = command.propertyList as? String,
-              let action = MaktabahSystemMenuCommand(rawValue: value),
-              let source = MaktabahSystemMenuRegistry.focused()?.source() else { return }
+              let action = MaayanotSystemMenuCommand(rawValue: value),
+              let source = MaayanotSystemMenuRegistry.focused()?.source() else { return }
         MaktabahSystemMenuActions.perform(action, source: source)
     }
 
-    static func keyCommand(_ command: MaktabahSystemMenuCommand) -> UIKeyCommand {
+    static func keyCommand(_ command: MaayanotSystemMenuCommand) -> UIKeyCommand {
         let (input, modifiers) = command.shortcut
         return UIKeyCommand(title: command.localizedTitle,
-            action: #selector(AppDelegate.maktabahPerformSystemMenuCommand(_:)),
+            action: #selector(AppDelegate.maayanotPerformSystemMenuCommand(_:)),
             input: input, modifierFlags: modifiers, propertyList: command.rawValue)
     }
 }
@@ -180,7 +180,7 @@ extension AppDelegate {
     /// Commands remain in the menu tree for keyboard discoverability. UIKit
     /// resolves this target through the responder chain and invokes the normal
     /// AppDelegate validation hook before showing their enabled state.
-    @objc func maktabahPerformSystemMenuCommand(_ command: UICommand) {
+    @objc func maayanotPerformSystemMenuCommand(_ command: UICommand) {
         MaktabahSystemMenus.perform(command)
     }
 }

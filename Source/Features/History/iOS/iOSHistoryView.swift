@@ -53,7 +53,7 @@ struct iOSHistoryView: View {
                 }
             }
         }
-        .modifier(MaktabahNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
+        .modifier(MaayanotNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
         }
     }
 }

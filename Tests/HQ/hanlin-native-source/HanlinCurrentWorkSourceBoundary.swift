@@ -96,7 +96,7 @@ enum NavigationSplitViewVisibility { case all, doubleColumn, detailOnly }
     var selection: Selection?
     func hasCommittedNativeReader(tabID: UUID) -> Bool { false }
 }
-@MainActor enum MaktabahNativeRootDestination: String {
+@MainActor enum MaayanotNativeRootDestination: String {
     case search = "native.search", annotations = "native.annotations"
     var isAvailable: Bool { true }
     var tab: iOSTab { self == .search ? .search : .annotations }
@@ -106,7 +106,7 @@ enum NavigationSplitViewVisibility { case all, doubleColumn, detailOnly }
         preconditionFailure("Unexecuted TOC boundary")
     }
 }
-@MainActor enum MaktabahNativeInspectorBinding {
+@MainActor enum MaayanotNativeInspectorBinding {
     static func currentReader(in manager: iOSNavigationManager) -> ReaderViewModel? {
         preconditionFailure("Unexecuted Inspector boundary")
     }

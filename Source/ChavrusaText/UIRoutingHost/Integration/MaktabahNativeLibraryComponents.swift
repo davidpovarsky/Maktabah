@@ -25,12 +25,12 @@ import ChavrusaUIRoutingHost
     }
 
     static let destination = UIDestinationID(rawValue: "native.library")!
-    static var descriptors: [MaktabahNativeComponentDescriptor] {
+    static var descriptors: [MaayanotNativeComponentDescriptor] {
         Anchor.allCases.map { .init(anchor: $0.id, title: $0.title) }
     }
 
-    static func makeOwner(manager: iOSNavigationManager) -> MaktabahNativeComponentOwner {
-        MaktabahNativeComponentOwner(
+    static func makeOwner(manager: iOSNavigationManager) -> MaayanotNativeComponentOwner {
+        MaayanotNativeComponentOwner(
             destination: destination, presentation: .currentTab, descriptors: descriptors,
             available: { [weak manager] id in
                 guard let manager, let anchor = Anchor(rawValue: id.rawValue) else { return false }
@@ -84,7 +84,7 @@ import ChavrusaUIRoutingHost
         let model = manager.libraryViewModel
         // One-shot original Observation detects a change even if values return
         // to their captured state before Core resumes. It never refreshes source.
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = manager.libraryViewModel
             _ = model.state
             _ = model.hasLoadedLibrary
@@ -133,13 +133,13 @@ import ChavrusaUIRoutingHost
     }
 }
 
-struct MaktabahNativeLibraryComponentContainer: ViewModifier {
+struct MaayanotNativeLibraryComponentContainer: ViewModifier {
     let model: LibraryViewModel
     @Environment(iOSNavigationManager.self) private var manager
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
 
     func body(content: Content) -> some View {
-        content.modifier(MaktabahNativeComponentContainer(
+        content.modifier(MaayanotNativeComponentContainer(
             owner: session?.componentOwner(for: MaktabahNativeLibraryComponents.destination),
             blocked: {
                 !MaktabahNativeLibraryComponents.owns(model, manager: manager)
@@ -150,16 +150,16 @@ struct MaktabahNativeLibraryComponentContainer: ViewModifier {
     }
 }
 
-struct MaktabahNativeLibraryComponentMarker: View {
+struct MaayanotNativeLibraryComponentMarker: View {
     let anchor: MaktabahNativeLibraryComponents.Anchor
     let model: LibraryViewModel
     @Environment(iOSNavigationManager.self) private var manager
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
 
     var body: some View {
         if MaktabahNativeLibraryComponents.owns(model, manager: manager),
            let owner = session?.componentOwner(for: MaktabahNativeLibraryComponents.destination) {
-            MaktabahNativeComponentWitness(anchor: anchor.id, owner: owner)
+            MaayanotNativeComponentWitness(anchor: anchor.id, owner: owner)
         }
     }
 }

@@ -14,12 +14,12 @@ final class MaktabahNativeSearchContinuationOwner {
     typealias Check = @MainActor () throws -> Void
     let requestID: UUID
     let sceneID: UIStableID
-    let binding: MaktabahNativeSearchContinuationBinding
+    let binding: MaayanotNativeSearchContinuationBinding
     private let validateOriginal: Check
     private var valid = true
 
     init(requestID: UUID, sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          window: MaktabahNativeWindowObservation,
          readForeign: @MainActor () -> Void,
          validateScene: @escaping Check,
@@ -27,7 +27,7 @@ final class MaktabahNativeSearchContinuationOwner {
         let manager = bindings.manager
         let session = manager.unifiedSearchSession
         let model = manager.searchViewModel
-        let parent = try MaktabahNativeSearchEntryParentTransition(bindings: bindings)
+        let parent = try MaayanotNativeSearchEntryParentTransition(bindings: bindings)
         guard parent.tab == .search, parent.mode == .search,
               workspaceSource.isAuthoritative, let workspace = try workspaceSource.read(),
               workspace.attached, !workspace.isSwitching, workspace.sceneID == sceneID.rawValue,
@@ -42,7 +42,7 @@ final class MaktabahNativeSearchContinuationOwner {
         _ = try window.validate()
         try validateScene()
         let reader = manager.activeTabId.flatMap { id in manager.openTabs.first { $0.id == id }?.viewModel }
-        let foreign = MaktabahNativeComponentSourceObservation {
+        let foreign = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.mappingOwnershipSource.event
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedContentId
@@ -57,7 +57,7 @@ final class MaktabahNativeSearchContinuationOwner {
             readForeign()
         }
         self.requestID = requestID; self.sceneID = sceneID
-        binding = MaktabahNativeSearchContinuationBinding(sceneID: sceneID.rawValue, session: session,
+        binding = MaayanotNativeSearchContinuationBinding(sceneID: sceneID.rawValue, session: session,
             currentSnapshot: currentSnapshot, originalWindow: { try window.validate() })
         validateOriginal = { [weak manager, weak session, weak model, weak workspace] in
             try foreign.validate(); _ = try window.validate(); try validateScene()

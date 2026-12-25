@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 import OtzariaUIRouting
 
-@MainActor enum MaktabahNativeAnnotationEditorGeometry {
+@MainActor enum MaayanotNativeAnnotationEditorGeometry {
     /// Read-only ownership, also usable before foreground activation. Actual
     /// receipt visibility remains the stricter original clipped-geometry check.
     static func ownsTopSheet(_ view: UIView, sceneID: UIStableID) -> Bool {
@@ -23,7 +23,7 @@ import OtzariaUIRouting
 
 /// These modifiers wrap the existing Form/controls only when the original List
 /// forwards its exact scene-owned attachment. Other editor presenters are unchanged.
-struct MaktabahNativeAnnotationEditorForm: ViewModifier {
+struct MaayanotNativeAnnotationEditorForm: ViewModifier {
     let attachment: MaktabahNativeAnnotationEditorControls.Attachment?
     let viewID: UUID
     let snapshot: @MainActor () -> MaktabahNativeAnnotationEditorControls.Snapshot
@@ -36,8 +36,8 @@ struct MaktabahNativeAnnotationEditorForm: ViewModifier {
                 attachment: attachment, snapshot: snapshot, bodyTextView: bodyTextView)
             ScrollViewReader { scroll in
                 content
-                    .background { MaktabahNativeAnnotationEditorFormWitness(access: access) }
-                    .modifier(MaktabahNativeComponentContainer(owner: controls.componentOwner,
+                    .background { MaayanotNativeAnnotationEditorFormWitness(access: access) }
+                    .modifier(MaayanotNativeComponentContainer(owner: controls.componentOwner,
                         blocked: { !attachment.parentCurrent() || snapshot().blocked },
                         viewID: viewID, layoutRevision: controls.layoutRevision,
                         componentAvailable: { _ in snapshot().initialized && snapshot().allowsPlainEditing },
@@ -50,7 +50,7 @@ struct MaktabahNativeAnnotationEditorForm: ViewModifier {
     }
 }
 
-struct MaktabahNativeAnnotationEditorControl: ViewModifier {
+struct MaayanotNativeAnnotationEditorControl: ViewModifier {
     let attachment: MaktabahNativeAnnotationEditorControls.Attachment?
     let viewID: UUID
     let anchor: MaktabahNativeAnnotationEditorControls.Anchor
@@ -59,14 +59,14 @@ struct MaktabahNativeAnnotationEditorControl: ViewModifier {
         if let attachment {
             content.id(anchor.rawValue)
                 .background {
-                    MaktabahNativeAnnotationEditorControlWitness(controls: attachment.controls,
+                    MaayanotNativeAnnotationEditorControlWitness(controls: attachment.controls,
                         viewID: viewID, anchor: anchor, bodyTextView: bodyTextView)
                 }
         } else { content }
     }
 }
 
-struct MaktabahNativeAnnotationEditorTagsFocus: ViewModifier {
+struct MaayanotNativeAnnotationEditorTagsFocus: ViewModifier {
     let enabled: Bool
     let focused: FocusState<Bool>.Binding
     @ViewBuilder func body(content: Content) -> some View {
@@ -74,42 +74,42 @@ struct MaktabahNativeAnnotationEditorTagsFocus: ViewModifier {
     }
 }
 
-private struct MaktabahNativeAnnotationEditorFormWitness: UIViewRepresentable {
+private struct MaayanotNativeAnnotationEditorFormWitness: UIViewRepresentable {
     let access: MaktabahNativeAnnotationEditorControls.Access
-    func makeUIView(context: Context) -> MaktabahNativeAnnotationEditorMarker {
+    func makeUIView(context: Context) -> MaayanotNativeAnnotationEditorMarker {
         .init(controls: access.attachment.controls, viewID: access.viewID, anchor: nil)
     }
-    func updateUIView(_ view: MaktabahNativeAnnotationEditorMarker, context: Context) {
+    func updateUIView(_ view: MaayanotNativeAnnotationEditorMarker, context: Context) {
         guard view.matches(controls: access.attachment.controls, viewID: access.viewID, anchor: nil) else {
             view.detach(); return
         }
         view.access = access; view.register()
     }
-    static func dismantleUIView(_ view: MaktabahNativeAnnotationEditorMarker, coordinator: ()) { view.detach() }
+    static func dismantleUIView(_ view: MaayanotNativeAnnotationEditorMarker, coordinator: ()) { view.detach() }
 }
 
-private struct MaktabahNativeAnnotationEditorControlWitness: UIViewRepresentable {
+private struct MaayanotNativeAnnotationEditorControlWitness: UIViewRepresentable {
     let controls: MaktabahNativeAnnotationEditorControls
     let viewID: UUID
     let anchor: MaktabahNativeAnnotationEditorControls.Anchor
     let bodyTextView: @MainActor () -> UITextView?
-    func makeUIView(context: Context) -> MaktabahNativeAnnotationEditorMarker {
+    func makeUIView(context: Context) -> MaayanotNativeAnnotationEditorMarker {
         .init(controls: controls, viewID: viewID, anchor: anchor)
     }
-    func updateUIView(_ view: MaktabahNativeAnnotationEditorMarker, context: Context) {
+    func updateUIView(_ view: MaayanotNativeAnnotationEditorMarker, context: Context) {
         guard view.matches(controls: controls, viewID: viewID, anchor: anchor) else { view.detach(); return }
         view.bodyTextView = bodyTextView; view.register()
     }
-    static func dismantleUIView(_ view: MaktabahNativeAnnotationEditorMarker, coordinator: ()) { view.detach() }
+    static func dismantleUIView(_ view: MaayanotNativeAnnotationEditorMarker, coordinator: ()) { view.detach() }
 }
 
 /// A passive marker with an immutable original attachment. No global text-field
 /// lookup, synthetic control or delayed callback may substitute another editor.
-@MainActor private final class MaktabahNativeAnnotationEditorMarker: UIView {
+@MainActor private final class MaayanotNativeAnnotationEditorMarker: UIView {
     private struct Evidence: Equatable {
-        let marker: MaktabahNativeSavedResultsGeometry.Evidence
+        let marker: MaayanotNativeSavedResultsGeometry.Evidence
         let field: ObjectIdentifier?
-        let fieldGeometry: MaktabahNativeSavedResultsGeometry.Evidence?
+        let fieldGeometry: MaayanotNativeSavedResultsGeometry.Evidence?
         let firstResponder: Bool
     }
     let token = UUID()
@@ -185,12 +185,12 @@ private struct MaktabahNativeAnnotationEditorControlWitness: UIViewRepresentable
     }
     private func publishLayout() {
         guard active, let controls else { return }
-        let value = Evidence(marker: MaktabahNativeSavedResultsGeometry.evidence(self),
-            field: field.map(ObjectIdentifier.init), fieldGeometry: field.map(MaktabahNativeSavedResultsGeometry.evidence),
+        let value = Evidence(marker: MaayanotNativeSavedResultsGeometry.evidence(self),
+            field: field.map(ObjectIdentifier.init), fieldGeometry: field.map(MaayanotNativeSavedResultsGeometry.evidence),
             firstResponder: field?.isFirstResponder == true)
         if previous != value { previous = value; controls.originalLayoutDidChange(viewID: viewID) }
         guard active, self.controls === controls,
-              let coordinator = MaktabahNativeSavedResultsGeometry.transitionCoordinator(self) else { return }
+              let coordinator = MaayanotNativeSavedResultsGeometry.transitionCoordinator(self) else { return }
         let identity = ObjectIdentifier(coordinator as AnyObject)
         guard waitingCoordinator != identity else { return }
         waitingCoordinator = identity

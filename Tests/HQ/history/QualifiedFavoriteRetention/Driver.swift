@@ -58,7 +58,7 @@ struct Evidence: Codable {
     static func seed(_ value: SavedState) throws {
         let lease = try MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
         defer { withExtendedLifetime(lease) {} }
-        try MaktabahUserDataAtomicFile.write(value, to: fileURL)
+        try MaayanotUserDataAtomicFile.write(value, to: fileURL)
     }
     static func diskState() throws -> SavedState {
         try JSONDecoder().decode(SavedState.self, from: Data(contentsOf: fileURL))

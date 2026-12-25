@@ -147,7 +147,7 @@ import ChavrusaUIRoutingHost
 
     let sceneID: UIStableID
     private let bindings: MaktabahNativeSceneBindings
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
@@ -170,7 +170,7 @@ import ChavrusaUIRoutingHost
     private var invalidated: (@MainActor () -> Void)?
 
     init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          workspacePresentation: MaktabahNativeWorkspacePresentationBinding,
          commonReady: @escaping @MainActor () -> Bool, windowReady: @escaping @MainActor () -> Bool,
          retainWindow: @escaping @MainActor () throws -> MaktabahNativeWindowObservation,
@@ -189,7 +189,7 @@ import ChavrusaUIRoutingHost
         guard isAvailable, search?.requested() == true, let sheet, let view = sheet.view,
               let window = view.window, !sheet.access.loading(), !sheet.access.blocked(),
               sheet.access.model.nativeLoadLifetime.settledRevision != nil else { return false }
-        return MaktabahNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: sceneID)
+        return MaayanotNativeSavedResultsGeometry.isVisible(view, in: view, window: window, sceneID: sceneID)
     }
     var isAvailable: Bool {
         guard mounted, lifetime != nil, let search, search.manager === bindings.manager,
@@ -199,7 +199,7 @@ import ChavrusaUIRoutingHost
               bindings.manager.alertMessage == nil,
               !BackendCoordinator.shared.isTransitioning,
               BackendCoordinator.shared.activeBackendID == .otzaria,
-              BackendCoordinator.shared.usesNativeMaktabahDataPath,
+              BackendCoordinator.shared.usesNativeMaayanotDataPath,
               iOSTab.search.isAvailable(for: BackendCoordinator.shared.activeCapabilities) else { return false }
         return true
     }
@@ -281,7 +281,7 @@ import ChavrusaUIRoutingHost
         let manager = bindings.manager, originalBook = manager.selectedBook
         let originalBookMode = manager.selectedBookPresentationMode
         let session = manager.unifiedSearchSession, model = manager.searchViewModel, reader = manager.activeReaderViewModel
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? self.workspaceSource.read(); _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.errorMessage; _ = workspace.store.loadError
             _ = mapping.source.event; _ = stored.source.event
@@ -569,7 +569,7 @@ import ChavrusaUIRoutingHost
                   Tree.identical(sheet.access.path(), source.targetPath),
                   let page = pages[source.page], page.sheet == sheet.access.token,
                   let pageView = page.view, let sheetView = sheet.view,
-                  MaktabahNativeSavedResultsGeometry.isVisible(pageView, in: sheetView,
+                  MaayanotNativeSavedResultsGeometry.isVisible(pageView, in: sheetView,
                       window: try source.window.validate(), sceneID: sceneID) else { return }
             if let token = source.pageToken { guard token == page.token else { throw stale() } }
             else { source.pageToken = page.token }
@@ -665,7 +665,7 @@ import ChavrusaUIRoutingHost
     private func visibleSheet(_ source: Source) throws {
         guard let sheet = source.sheet, self.sheet === sheet, let view = sheet.view,
               !sheet.access.loading(), !sheet.access.blocked(),
-              MaktabahNativeSavedResultsGeometry.isVisible(view, in: view,
+              MaayanotNativeSavedResultsGeometry.isVisible(view, in: view,
                   window: try source.window.validate(), sceneID: sceneID) else {
             throw UIRouteError(.unavailable, "native_saved_results_sheet_not_visible")
         }
@@ -687,7 +687,7 @@ import ChavrusaUIRoutingHost
               let pageView = page.view, !sheet.access.loading(), !sheet.access.blocked(),
               sheet.access.model.nativeLoadLifetime.settledRevision != nil,
               Tree.identical(sheet.access.path(), source.targetPath),
-              MaktabahNativeSavedResultsGeometry.isVisible(pageView, in: sheetView,
+              MaayanotNativeSavedResultsGeometry.isVisible(pageView, in: sheetView,
                   window: try source.window.validate(), sceneID: sceneID) else {
             throw UIRouteError(.unavailable, "native_saved_results_original_page_not_visible")
         }
@@ -696,7 +696,7 @@ import ChavrusaUIRoutingHost
         if let entry = source.entry, case .result = entry.node {
             guard source.scrolled, let row = rows[RowKey(entry.node)], row.sheet == sheet.access.token,
                   row.page == source.page, let rowView = row.view,
-                  MaktabahNativeSavedResultsGeometry.isVisible(rowView, in: sheetView,
+                  MaayanotNativeSavedResultsGeometry.isVisible(rowView, in: sheetView,
                       window: try source.window.validate(), sceneID: sceneID) else {
                 throw UIRouteError(.unavailable, "native_saved_results_original_row_not_visible")
             }

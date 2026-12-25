@@ -284,7 +284,7 @@ try:
     (sqlite_module / "module.modulemap").write_text('module SQLite3 [system] { header "/usr/include/sqlite3.h" link "sqlite3" export * }\n')
     executable = output / "reading-consumer-controls"
     command = [args.swiftc, "-swift-version", "6", "-parse-as-library", "-D", "MAKTABAH_EXTENSION"]
-    if "enum MaktabahOriginalReadingUnit {" in service: command += ["-D", "FIXED_READING_UNIT"]
+    if "enum MaayanotOriginalReadingUnit {" in service: command += ["-D", "FIXED_READING_UNIT"]
     command += ["-module-cache-path", output / "ModuleCache", "-Xcc", "-fmodules-cache-path=" + str(output / "ModuleCache"),
                 "-I", core_modules, "-I", modules, "-I", sqlite_module, "-import-objc-header", args.zstd_header,
                 "-Xlinker", "-l:libzstd.so.1", "-o", executable] + files + objects

@@ -29,7 +29,7 @@ for variant, raw in (("baseline", baseline), ("candidate", candidate)):
     destination.mkdir()
     (destination / "CompleteOriginal.swift").write_bytes(raw)
     text = raw.decode()
-    start = text.index("struct MaktabahHanlinConnectionQuery: EntityStringQuery {")
+    start = text.index("struct MaayanotHanlinConnectionQuery: EntityStringQuery {")
     end = text.rindex("\n#endif")
     query = text[start:end] + "\n"
     assert query.count("func entities(") == 2 and query.count("func suggestedEntities(") == 1

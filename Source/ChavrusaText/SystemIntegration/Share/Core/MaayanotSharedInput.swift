@@ -1,7 +1,7 @@
 import Foundation
 
 /// Content explicitly supplied by the host app. Never fetches or reads the host's UI.
-struct MaktabahSharedInput: Sendable, Equatable {
+struct MaayanotSharedInput: Sendable, Equatable {
     static let maximumTextBytes = 256 * 1024
     static let maximumAttachments = 8
 
@@ -17,7 +17,7 @@ struct MaktabahSharedInput: Sendable, Equatable {
     static func validated(text: String, title: String? = nil, url: URL? = nil) throws -> Self {
         guard text.utf8.count <= maximumTextBytes,
               (title?.utf8.count ?? 0) <= 4096 else {
-            throw MaktabahShareInputError.tooLarge
+            throw MaayanotShareInputError.tooLarge
         }
         let safeURL = url.flatMap { ["https", "http"].contains($0.scheme?.lowercased() ?? "") ? $0 : nil }
         return Self(text: text, title: title, sourceURL: safeURL)
@@ -34,7 +34,7 @@ struct MaktabahSharedInput: Sendable, Equatable {
     }
 }
 
-enum MaktabahShareInputError: Error {
+enum MaayanotShareInputError: Error {
     case unsupported
     case tooLarge
 }
@@ -42,7 +42,7 @@ enum MaktabahShareInputError: Error {
 /// The system may call an item-provider completion after the extension was
 /// cancelled. This token resumes once, cancels supported provider Progress,
 /// and ignores late callbacks from Safari's legacy property-list interface.
-final class MaktabahItemProviderToken<Value: Sendable>: @unchecked Sendable {
+final class MaayanotItemProviderToken<Value: Sendable>: @unchecked Sendable {
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Value, Error>?
     private var progress: Progress?

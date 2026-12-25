@@ -189,7 +189,7 @@ enum SharedTorahDataDiagnosticRunner {
     ) async {
         do {
             let reference = inspectorReference(for: scenario.sectionLocator)
-            let session = MaktabahTorahInspectorSession()
+            let session = MaayanotTorahInspectorSession()
             let document = try await session.repository.document(
                 for: reference,
                 providerID: backend.rawValue
@@ -303,7 +303,7 @@ enum SharedTorahDataDiagnosticRunner {
             }
             let opened = try await BackendCoordinator.shared.section(at: hit.locator)
             let exact = opened.segments.first { $0.locator == hit.locator }
-            let session = MaktabahTorahInspectorSession()
+            let session = MaayanotTorahInspectorSession()
             let reference = inspectorReference(for: hit.locator)
             let inspected = try await session.repository.document(for: reference, providerID: backend.rawValue)
             let inspectorExact = inspected.segments.contains { $0.canonicalRef == reference }

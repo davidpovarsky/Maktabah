@@ -14,7 +14,7 @@ final class MaktabahNativeReaderTabBinding {
     let requestID: UUID
     let target: NativeReaderTabIntentService.Tab
     private let bindings: MaktabahNativeSceneBindings
-    private let source: MaktabahNativeWorkspaceProjectionSource
+    private let source: MaayanotNativeWorkspaceProjectionSource
     private let workspace: StudyWorkspaceNavigationAdapter
     private let store: StudyWorkspaceStore
     private let originalNative: StudyWorkspaceMappingObservation
@@ -22,14 +22,14 @@ final class MaktabahNativeReaderTabBinding {
     private let tab: iOSNavigationManager.ReaderTab
     private let requestToken: ReaderContentRequestToken
     private let readerDestination: LibraryReaderDestination
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private let selectionRevision: UInt64
     private let settingsRevision: UInt64
     private let modeRevision: UInt64
     private let bookRevision: UInt64
     private let originalBook: BooksData?
     private let originalBookMode: AppMode?
-    private let sourceObservation: MaktabahNativeComponentSourceObservation
+    private let sourceObservation: MaayanotNativeComponentSourceObservation
     private let foreignReady: @MainActor () -> Bool
     private let changesTab: Bool
     private let restoresPhonePresentation: Bool
@@ -40,7 +40,7 @@ final class MaktabahNativeReaderTabBinding {
     private(set) var isApplied = false
 
     static func catalog(sceneID: UIStableID, manager: iOSNavigationManager,
-                        source: MaktabahNativeWorkspaceProjectionSource,
+                        source: MaayanotNativeWorkspaceProjectionSource,
                         windowTitle: String) throws -> [NativeReaderTabIntentService.Tab] {
         guard source.isAuthoritative, let workspace = try source.read(),
               workspace.sceneID == sceneID.rawValue, workspace.attached, !workspace.isSwitching,
@@ -81,8 +81,8 @@ final class MaktabahNativeReaderTabBinding {
     }
 
     init(requestID: UUID, target: NativeReaderTabIntentService.Tab,
-         bindings: MaktabahNativeSceneBindings, source: MaktabahNativeWorkspaceProjectionSource,
-         viewerParentHost: MaktabahNativeViewerParentHost?,
+         bindings: MaktabahNativeSceneBindings, source: MaayanotNativeWorkspaceProjectionSource,
+         viewerParentHost: MaayanotNativeViewerParentHost?,
          foreignReady: @escaping @MainActor () -> Bool,
          readForeignPresentations: @escaping @MainActor () -> Void) throws {
         let manager = bindings.manager
@@ -126,7 +126,7 @@ final class MaktabahNativeReaderTabBinding {
         // reservation below. Do not install a mirror epoch or rearm this latch
         // after an owned selection. All other original source changes revoke it.
         let outgoingReader = manager.openTabs.first(where: { $0.id == manager.activeTabId })?.viewModel
-        sourceObservation = MaktabahNativeComponentSourceObservation {
+        sourceObservation = MaayanotNativeComponentSourceObservation {
             _ = try? source.read()
             _ = workspace.attached; _ = workspace.isSwitching; _ = workspace.errorMessage
             _ = workspace.store.loadError

@@ -75,15 +75,15 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         throw Failure.timeout(message)
     }
 
-    private func contexts() -> [MaktabahSystemMenuContext] {
+    private func contexts() -> [MaayanotSystemMenuContext] {
         // Test discovery enumerates observed windows. Production menu routing
         // uses its exact UIKit responder and never this enumeration.
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            .flatMap(\.windows).compactMap { MaktabahSystemMenuRegistry.context(in: $0) }
+            .flatMap(\.windows).compactMap { MaayanotSystemMenuRegistry.context(in: $0) }
             .filter { $0.source() != nil }
     }
 
-    private func readyContext() async throws -> MaktabahSystemMenuContext {
+    private func readyContext() async throws -> MaayanotSystemMenuContext {
         try requireOwnedSimulator()
         try await wait("The original normal bootstrap must mount exactly one acceptance scene", seconds: 120) {
             contexts().count == 1 && BackendCoordinator.shared.activeBackendID == .otzaria
@@ -92,7 +92,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         return try XCTUnwrap(contexts().only)
     }
 
-    private func focus(_ context: MaktabahSystemMenuContext) async throws {
+    private func focus(_ context: MaayanotSystemMenuContext) async throws {
         let window = try XCTUnwrap(context.window)
         let scene = try XCTUnwrap(window.windowScene)
         if #available(iOS 17.0, *) {
@@ -106,11 +106,11 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         }
         window.makeKey()
         try await wait("UIKit target/action must resolve the exact requested native window", seconds: 15) {
-            MaktabahSystemMenuRegistry.focused() === context && context.source()?.owner(requireFocus: true) != nil
+            MaayanotSystemMenuRegistry.focused() === context && context.source()?.owner(requireFocus: true) != nil
         }
     }
 
-    private func source(_ context: MaktabahSystemMenuContext) throws -> MaktabahSystemMenuSource {
+    private func source(_ context: MaayanotSystemMenuContext) throws -> MaayanotSystemMenuSource {
         try XCTUnwrap(context.source(), "The original scene/window lease is mandatory")
     }
 
@@ -128,7 +128,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         return visit(roots)
     }
 
-    private func open(_ work: LibraryWork, in context: MaktabahSystemMenuContext) async throws {
+    private func open(_ work: LibraryWork, in context: MaayanotSystemMenuContext) async throws {
         try await focus(context)
         let owner = try XCTUnwrap(context.manager)
         let before = Set(owner.openTabs.map(\.id))
@@ -345,7 +345,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         XCTAssertEqual(secondManager.activeTabId, secondActive,
                        "A command focused in the first scene must leave the second reader intact")
         try await focus(second)
-        XCTAssertTrue(MaktabahSystemMenuRegistry.focused() === second)
+        XCTAssertTrue(MaayanotSystemMenuRegistry.focused() === second)
         try receipt("system-menu-two-actual-scenes", [
             "firstScene": firstScene.session.persistentIdentifier,
             "secondScene": secondScene.session.persistentIdentifier,
@@ -394,7 +394,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
             try await QualifiedLocatorStore.shared.setFavorite(true, locator: locator, title: work.title)
         }
         let source = try source(context)
-        let snapshotPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: source)
+        let snapshotPublication = await MaayanotSystemMenuSavedLocations.capture(.bookmarks, source: source)
         let snapshot = try XCTUnwrap(snapshotPublication)
         XCTAssertEqual(Set(snapshot.items.map(\.locator)).intersection(locators), Set(locators),
                        "Two original bookmarks in the same work must retain both exact positions")
@@ -409,7 +409,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try await open(try XCTUnwrap(candidates.first { $0.locator.workKey != work.locator.workKey }), in: context)
         let exactSource = try self.source(context)
         _ = await QualifiedLocatorStore.shared.entries()
-        let exactPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: exactSource)
+        let exactPublication = await MaayanotSystemMenuSavedLocations.capture(.bookmarks, source: exactSource)
         let exact = try XCTUnwrap(exactPublication)
         let before = Set(manager.openTabs.map(\.id))
         MaktabahSystemMenuActions.open(locators[0], title: work.title, source: exactSource) { exact.isCurrent() }
@@ -422,7 +422,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         }
         _ = await QualifiedLocatorStore.shared.entries()
         let deletionSource = try self.source(context)
-        let stalePublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
+        let stalePublication = await MaayanotSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
         let stale = try XCTUnwrap(stalePublication)
         let tabs = manager.openTabs.map(\.id)
         let active = manager.activeTabId
@@ -432,10 +432,10 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         await Task.yield()
         XCTAssertEqual(manager.openTabs.map(\.id), tabs)
         XCTAssertEqual(manager.activeTabId, active, "A deleted cached bookmark cannot navigate another tab")
-        let refreshedPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
+        let refreshedPublication = await MaayanotSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
         let refreshed = try XCTUnwrap(refreshedPublication)
         XCTAssertFalse(refreshed.items.contains { $0.locator == locators[1] })
-        let historyPublication = await MaktabahSystemMenuSavedLocations.capture(.history, source: deletionSource)
+        let historyPublication = await MaayanotSystemMenuSavedLocations.capture(.history, source: deletionSource)
         let history = try XCTUnwrap(historyPublication)
         XCTAssertTrue(history.items.contains { $0.locator == locators[0] },
                       "History must retain the exact original qualified saved position")
@@ -467,7 +467,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
             return reader.selectedSegmentLocator == target
         }
         let source = try self.source(context)
-        let passage = try XCTUnwrap(MaktabahSystemMenuPassage(source: source))
+        let passage = try XCTUnwrap(MaayanotSystemMenuPassage(source: source))
         XCTAssertEqual(passage.locator, target)
         let original = try await BackendCoordinator.shared.links(for: target)
         try require(!original.isEmpty && Set(original.map(\.id)).count == original.count && original.allSatisfy { $0.locator.backend == target.backend },
@@ -527,7 +527,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try await wait("The original manager must publish no active reader") {
             manager.openTabs.isEmpty && manager.activeTabId == nil
         }
-        for action in [MaktabahSystemMenuCommand.closeTab, .previousTab, .nextTab, .previousSection, .nextSection] {
+        for action in [MaayanotSystemMenuCommand.closeTab, .previousTab, .nextTab, .previousSection, .nextSection] {
             let command = MaktabahSystemMenus.keyCommand(action)
             MaktabahSystemMenus.validate(command)
             XCTAssertTrue(command.attributes.contains(.disabled), action.rawValue)

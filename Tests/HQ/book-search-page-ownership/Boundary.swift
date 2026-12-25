@@ -133,7 +133,7 @@ enum FixtureTransitionPhase {
     static let shared = BackendCoordinator()
     var activeBackendID: BackendID = .otzaria
     var generation: UInt64 = 1
-    var usesNativeMaktabahDataPath = false
+    var usesNativeMaayanotDataPath = false
     var activeTransitionToken: UInt64 = 0
     var transitionPhase = FixtureTransitionPhase.idle
     var isTransitioning: Bool { if case .idle = transitionPhase { return false }; return true }

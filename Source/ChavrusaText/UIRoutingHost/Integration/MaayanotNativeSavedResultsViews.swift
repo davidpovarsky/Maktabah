@@ -5,50 +5,50 @@ import OtzariaUIRouting
 
 /// Passive markers inside the ORIGINAL sheet/list/row. A scroll proxy is the
 /// original List's own proxy; no marker creates, replaces or activates a row.
-struct MaktabahNativeSavedResultsSheetWitness: View {
+struct MaayanotNativeSavedResultsSheetWitness: View {
     let binding: MaktabahNativeSavedResultsBinding
     let access: MaktabahNativeSavedResultsBinding.SheetAccess
     var body: some View {
-        let marker = MaktabahNativeSavedResultsWitness(binding: binding, owner: access.token,
+        let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: access.token,
             role: .sheet, model: access.model, access: access, reveal: nil)
         marker.id(marker.identity)
     }
 }
 
-struct MaktabahNativeSavedResultsPageWitness: View {
+struct MaayanotNativeSavedResultsPageWitness: View {
     let binding: MaktabahNativeSavedResultsBinding
     let owner: UUID
     let folder: FolderNode?
     let reveal: @MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void
     var body: some View {
-        let marker = MaktabahNativeSavedResultsWitness(binding: binding, owner: owner,
+        let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: owner,
             role: .page(folder), model: nil, access: nil, reveal: reveal)
         marker.id(marker.identity)
     }
 }
 
-struct MaktabahNativeSavedResultsRowWitness: View {
+struct MaayanotNativeSavedResultsRowWitness: View {
     let binding: MaktabahNativeSavedResultsBinding
     let owner: UUID
     let folder: FolderNode?
     let node: MaktabahNativeSavedResultsSource.Node
     var body: some View {
-        let marker = MaktabahNativeSavedResultsWitness(binding: binding, owner: owner,
+        let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: owner,
             role: .row(folder, node), model: nil, access: nil, reveal: nil)
         marker.id(marker.identity)
     }
 }
 
-private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
+private struct MaayanotNativeSavedResultsWitness: UIViewRepresentable {
     struct Identity: Hashable {
         let binding: ObjectIdentifier
         let owner: UUID
-        let role: MaktabahNativeSavedResultsMarker.Role.Identity
+        let role: MaayanotNativeSavedResultsMarker.Role.Identity
         let model: ObjectIdentifier?
     }
     let binding: MaktabahNativeSavedResultsBinding
     let owner: UUID
-    let role: MaktabahNativeSavedResultsMarker.Role
+    let role: MaayanotNativeSavedResultsMarker.Role
     let model: ResultsViewModel?
     let access: MaktabahNativeSavedResultsBinding.SheetAccess?
     let reveal: (@MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void)?
@@ -56,18 +56,18 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
         .init(binding: ObjectIdentifier(binding), owner: owner, role: role.identity,
             model: model.map(ObjectIdentifier.init))
     }
-    func makeUIView(context: Context) -> MaktabahNativeSavedResultsMarker {
+    func makeUIView(context: Context) -> MaayanotNativeSavedResultsMarker {
         .init(binding: binding, owner: owner, role: role, model: model)
     }
-    func updateUIView(_ view: MaktabahNativeSavedResultsMarker, context: Context) {
+    func updateUIView(_ view: MaayanotNativeSavedResultsMarker, context: Context) {
         guard view.matches(binding: binding, owner: owner, role: role, model: model) else { view.detach(); return }
         view.access = access; view.reveal = reveal
         view.register()
     }
-    static func dismantleUIView(_ view: MaktabahNativeSavedResultsMarker, coordinator: ()) { view.detach() }
+    static func dismantleUIView(_ view: MaayanotNativeSavedResultsMarker, coordinator: ()) { view.detach() }
 }
 
-@MainActor final class MaktabahNativeSavedResultsMarker: UIView {
+@MainActor final class MaayanotNativeSavedResultsMarker: UIView {
     enum Role {
         case sheet
         case page(FolderNode?)
@@ -95,7 +95,7 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     var access: MaktabahNativeSavedResultsBinding.SheetAccess?
     var reveal: (@MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void)?
     private var active = true
-    private var previous: MaktabahNativeSavedResultsGeometry.Evidence?
+    private var previous: MaayanotNativeSavedResultsGeometry.Evidence?
     private var waitingCoordinator: ObjectIdentifier?
     private var attachment = UUID()
 
@@ -151,12 +151,12 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     override func layoutSubviews() { super.layoutSubviews(); register() }
     private func publishLayout() {
         guard active, let binding else { return }
-        let actual = MaktabahNativeSavedResultsGeometry.evidence(self)
+        let actual = MaayanotNativeSavedResultsGeometry.evidence(self)
         if actual != previous { previous = actual; binding.originalLayoutDidChange() }
         // A real UIKit completion can publish newly stable geometry. Bind the
         // callback to the EXACT attachment; no callback may transfer to a new
         // binding after replacement, detach or A -> B -> A.
-        guard let coordinator = MaktabahNativeSavedResultsGeometry.transitionCoordinator(self) else {
+        guard let coordinator = MaayanotNativeSavedResultsGeometry.transitionCoordinator(self) else {
             waitingCoordinator = nil; return
         }
         let identity = ObjectIdentifier(coordinator as AnyObject)
@@ -172,7 +172,7 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     }
 }
 
-@MainActor enum MaktabahNativeSavedResultsGeometry {
+@MainActor enum MaayanotNativeSavedResultsGeometry {
     struct Evidence: Equatable {
         let window: ObjectIdentifier?
         let frame: CGRect

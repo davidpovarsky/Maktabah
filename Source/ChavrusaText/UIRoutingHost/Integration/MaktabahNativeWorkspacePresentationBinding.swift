@@ -63,7 +63,7 @@ final class MaktabahNativeWorkspacePresentationBinding {
     private(set) var originalStateRevision: UInt64? = 0
     @ObservationIgnored private weak var manager: iOSNavigationManager?
     @ObservationIgnored private weak var sidebar: ReaderSidebarPageCoordinator?
-    @ObservationIgnored private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    @ObservationIgnored private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     @ObservationIgnored private let selectViewer: @MainActor () -> Void
     @ObservationIgnored private var hosts: [Host: OriginalHost] = [:]
     @ObservationIgnored private var sources: [UUID: SourceEntry] = [:]
@@ -129,17 +129,17 @@ final class MaktabahNativeWorkspacePresentationBinding {
     @MainActor private final class OriginalSourceProof {
         private weak var workspace: StudyWorkspaceNavigationAdapter?
         private weak var manager: iOSNavigationManager?
-        private let source: MaktabahNativeWorkspaceProjectionSource
+        private let source: MaayanotNativeWorkspaceProjectionSource
         private let sceneID: String
         private let storeObservation: StudyWorkspaceMappingObservation
         private let nativeObservation: StudyWorkspaceMappingObservation
         private let backend: BackendID
         private let generation: UInt64
-        private let observation: MaktabahNativeComponentSourceObservation
+        private let observation: MaayanotNativeComponentSourceObservation
         private var valid = true
 
         static func inspect(sceneID: String, manager: iOSNavigationManager,
-                            source: MaktabahNativeWorkspaceProjectionSource) throws
+                            source: MaayanotNativeWorkspaceProjectionSource) throws
             -> (StudyWorkspaceNavigationAdapter, StudyWorkspaceMappingObservation, StudyWorkspaceMappingObservation) {
             guard source.isAuthoritative, let workspace = try source.read(),
                   workspace.sceneID == sceneID, workspace.attached, !workspace.isSwitching,
@@ -157,13 +157,13 @@ final class MaktabahNativeWorkspacePresentationBinding {
         }
 
         init(sceneID: String, manager: iOSNavigationManager,
-             source: MaktabahNativeWorkspaceProjectionSource) throws {
+             source: MaayanotNativeWorkspaceProjectionSource) throws {
             let (workspace, stored, native) = try Self.inspect(sceneID: sceneID, manager: manager, source: source)
             self.workspace = workspace; self.manager = manager; self.source = source
             self.sceneID = sceneID; storeObservation = stored; nativeObservation = native
             backend = BackendCoordinator.shared.activeBackendID
             generation = BackendCoordinator.shared.generation
-            observation = MaktabahNativeComponentSourceObservation {
+            observation = MaayanotNativeComponentSourceObservation {
                 _ = try? source.read()
                 _ = workspace.attached
                 _ = workspace.isSwitching
@@ -211,7 +211,7 @@ final class MaktabahNativeWorkspacePresentationBinding {
     }
 
     init(sceneID: UIStableID, manager: iOSNavigationManager,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          sidebar: ReaderSidebarPageCoordinator?, selectViewer: @escaping @MainActor () -> Void) {
         self.sceneID = sceneID; self.manager = manager; self.workspaceSource = workspaceSource
         self.sidebar = sidebar; self.selectViewer = selectViewer
@@ -591,7 +591,7 @@ final class MaktabahNativeWorkspacePresentationBinding {
 /// Attached inside the original view, with its original State bindings. UIKit
 /// appearance/layout, not SwiftUI onAppear or a requested route, permits a cold
 /// parent continuation. Dismantling the actual controller retires its lifetime.
-struct MaktabahNativeWorkspaceOriginalHost: ViewModifier {
+struct MaayanotNativeWorkspaceOriginalHost: ViewModifier {
     let binding: MaktabahNativeWorkspacePresentationBinding?
     let kind: MaktabahNativeWorkspacePresentationBinding.Host
     let stateOwnerID: UUID
@@ -730,7 +730,7 @@ struct MaktabahNativeWorkspaceOriginalHost: ViewModifier {
 /// Wraps an existing State Binding; values remain owned by the original view.
 /// Equal writes are no-ops so UIKit's normal presentation reconciliation cannot
 /// consume a route that has already invoked that exact original setter.
-@MainActor func maktabahWorkspaceOriginalBinding<Value: Equatable>(
+@MainActor func maayanotWorkspaceOriginalBinding<Value: Equatable>(
     _ original: Binding<Value>, binding: MaktabahNativeWorkspacePresentationBinding?,
     host: MaktabahNativeWorkspacePresentationBinding.Host, stateOwnerID: UUID,
     change: MaktabahNativeWorkspacePresentationBinding.OriginalChange

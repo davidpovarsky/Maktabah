@@ -28,7 +28,7 @@ enum NativeNavigationAuthority { struct Lease: Equatable { let id = UUID() } }
 enum MaktabahNativeSceneProjection {
     struct HanlinCurrentWorkReadSource: Equatable { let requestToken: UUID; let text: String }
 }
-final class MaktabahNativePublicInvocationDriver {}
+final class MaayanotNativePublicInvocationDriver {}
 @MainActor @Observable final class FixtureReaderState {
     var selectedRange: UIUTF16Range?
 }
@@ -161,7 +161,7 @@ final class FixtureContentLoadCoordinator {
     func fixtureRegister(manager: iOSNavigationManager, native: MaktabahNativeSceneSession,
                          binding: MaktabahNativePublicBindingAdapter, scene: UIStableID) {
         scenes[scene] = Registration(managerID: ObjectIdentifier(manager), manager: manager,
-            session: native, driver: MaktabahNativePublicInvocationDriver(), lease: .init(),
+            session: native, driver: MaayanotNativePublicInvocationDriver(), lease: .init(),
             windowNumber: 1, publicBinding: binding)
     }
     func fixtureChat(_ value: HanlinHostSession?, scene: UIStableID) {

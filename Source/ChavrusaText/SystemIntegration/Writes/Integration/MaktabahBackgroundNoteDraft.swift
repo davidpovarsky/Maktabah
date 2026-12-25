@@ -17,7 +17,7 @@ struct MaktabahBackgroundNoteDraft: Identifiable, Sendable {
 }
 
 @MainActor
-enum MaktabahBackgroundNoteDraftFactory {
+enum MaayanotBackgroundNoteDraftFactory {
     static func make(segment: LibraryTextSegment, work: LibraryWork, requestID: UUID,
                      note: String?, selectedText: String?, selectedRange: NSRange? = nil,
                      textMode: LibraryReaderTextMode = .source) throws

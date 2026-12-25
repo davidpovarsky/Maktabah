@@ -53,7 +53,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: false)
         defer { withExtendedLifetime(lease) {} }
         guard let location = try readLocation() else { return nil }
-        guard location.phase == .ready else { throw MaktabahUserDataStorageError.notPrepared }
+        guard location.phase == .ready else { throw MaayanotUserDataStorageError.notPrepared }
         return location
     }
 
@@ -77,20 +77,20 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         let folder = Self.canonical(databaseURL.deletingLastPathComponent())
         guard Self.databaseNames.contains(databaseURL.lastPathComponent) else {
-            throw MaktabahUserDataStorageError.wrongLocation
+            throw MaayanotUserDataStorageError.wrongLocation
         }
         if let lease = maintenanceLease {
-            guard maintenanceFolders.contains(folder.path) else { throw MaktabahUserDataStorageError.wrongLocation }
+            guard maintenanceFolders.contains(folder.path) else { throw MaayanotUserDataStorageError.wrongLocation }
             return lease
         }
         let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: false)
         if let location = try readLocation() {
-            guard location.phase == .ready else { throw MaktabahUserDataStorageError.notPrepared }
+            guard location.phase == .ready else { throw MaayanotUserDataStorageError.notPrepared }
             let canonical = try resolve(location)
-            guard Self.sameFolder(canonical, folder) else { throw MaktabahUserDataStorageError.wrongLocation }
+            guard Self.sameFolder(canonical, folder) else { throw MaayanotUserDataStorageError.wrongLocation }
             lease.retainSecurityScope(canonical)
         } else if extensionProcess {
-            throw MaktabahUserDataStorageError.notPrepared
+            throw MaayanotUserDataStorageError.notPrepared
         }
         return lease
     }
@@ -99,7 +99,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
     /// or another process causes a recoverable busy error before any move.
     func withMaintenance<Value>(folders: [URL], _ operation: () throws -> Value) throws -> Value {
         lock.lock(); defer { lock.unlock() }
-        guard maintenanceLease == nil else { throw MaktabahUserDataStorageError.busy }
+        guard maintenanceLease == nil else { throw MaayanotUserDataStorageError.busy }
         let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: true)
         maintenanceLease = lease
         maintenanceFolders = Set(folders.map { Self.canonical($0).path })
@@ -129,7 +129,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 maintenanceLease?.retainSecurityScope(folder)
                 try openOriginalStores(folder)
                 if existing != previous {
-                    try MaktabahUserDataAtomicFile.write(existing, to: locationURL)
+                    try MaayanotUserDataAtomicFile.write(existing, to: locationURL)
                 }
                 return folder
             }
@@ -143,7 +143,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 } else {
                     guard try !FileManager.default.fileExists(atPath: folder.path) ||
                             FileManager.default.contentsOfDirectory(atPath: folder.path).isEmpty else {
-                        throw MaktabahUserDataStorageError.conflict
+                        throw MaayanotUserDataStorageError.conflict
                     }
                     let files = Self.databaseFiles.filter {
                         FileManager.default.fileExists(atPath: legacyFolder.appendingPathComponent($0).path)
@@ -154,10 +154,10 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 }
                 location = .init(revision: UUID(), phase: .preparing, folderPath: folder.path,
                     bookmark: bookmark, migration: migration)
-                try MaktabahUserDataAtomicFile.write(location!, to: locationURL)
+                try MaayanotUserDataAtomicFile.write(location!, to: locationURL)
             }
             guard var prepared = location, prepared.phase == .preparing else {
-                throw MaktabahUserDataStorageError.invalidState
+                throw MaayanotUserDataStorageError.invalidState
             }
             let folder = try resolve(prepared)
             maintenanceFolders.insert(Self.canonical(folder).path)
@@ -166,7 +166,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try openOriginalStores(folder)
             prepared.phase = .ready; prepared.migration = nil
-            try MaktabahUserDataAtomicFile.write(prepared, to: locationURL)
+            try MaayanotUserDataAtomicFile.write(prepared, to: locationURL)
             return folder
         }
     }
@@ -188,11 +188,11 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 stagingPath: canonical.path, filenames: files, direct: true)
             let preparing = Location(revision: UUID(), phase: .preparing, folderPath: canonical.path,
                                      bookmark: bookmark, migration: migration)
-            try MaktabahUserDataAtomicFile.write(preparing, to: locationURL)
+            try MaayanotUserDataAtomicFile.write(preparing, to: locationURL)
             maintenanceLease?.retainSecurityScope(canonical)
             try moveAndOpenOriginalStores()
             var ready = preparing; ready.phase = .ready; ready.migration = nil
-            try MaktabahUserDataAtomicFile.write(ready, to: locationURL)
+            try MaayanotUserDataAtomicFile.write(ready, to: locationURL)
         }
     }
 
@@ -200,7 +200,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         guard let current = try readLocation(), current.phase == .ready,
               current.revision == expected.revision, current.folderPath == expected.folderPath else {
-            throw MaktabahUserDataStorageError.wrongLocation
+            throw MaayanotUserDataStorageError.wrongLocation
         }
     }
 
@@ -208,7 +208,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         guard FileManager.default.fileExists(atPath: locationURL.path) else { return nil }
         let location = try JSONDecoder().decode(Location.self, from: Data(contentsOf: locationURL))
         guard location.version == 1, !location.folderPath.isEmpty,
-              location.folderPath.hasPrefix("/") else { throw MaktabahUserDataStorageError.invalidState }
+              location.folderPath.hasPrefix("/") else { throw MaayanotUserDataStorageError.invalidState }
         return location
     }
 
@@ -235,12 +235,12 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         } else {
             guard sameContainerLayout(old, defaultFolder, prefix: ["Containers","Shared","AppGroup"],
                                       suffix: ["SystemUserData","v1","Databases"]),
-                  !manager.fileExists(atPath: old.path) else { throw MaktabahUserDataStorageError.wrongLocation }
+                  !manager.fileExists(atPath: old.path) else { throw MaayanotUserDataStorageError.wrongLocation }
             if saved.phase == .ready {
                 // Never populate a fresh empty folder in place of an absent migrated store.
                 guard Self.databaseNames.contains(where: {
                     manager.fileExists(atPath: defaultFolder.appendingPathComponent($0).path)
-                }) else { throw MaktabahUserDataStorageError.notPrepared }
+                }) else { throw MaayanotUserDataStorageError.notPrepared }
             }
             result.folderPath = defaultFolder.path
             result.revision = UUID()
@@ -249,12 +249,12 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             let staging = URL(fileURLWithPath: plan.stagingPath, isDirectory: true)
             let name = staging.lastPathComponent
             guard Self.sameFolder(staging.deletingLastPathComponent(), old.deletingLastPathComponent()),
-                  name.hasPrefix("Migration-") else { throw MaktabahUserDataStorageError.invalidState }
+                  name.hasPrefix("Migration-") else { throw MaayanotUserDataStorageError.invalidState }
             var source = URL(fileURLWithPath: plan.sourcePath, isDirectory: true)
             if !Self.sameFolder(source, legacyFolder) {
                 guard sameContainerLayout(source, legacyFolder, prefix: ["Containers","Data","Application"],
                     suffix: ["Library","Application Support",legacyFolder.lastPathComponent]),
-                    !manager.fileExists(atPath: source.path) else { throw MaktabahUserDataStorageError.conflict }
+                    !manager.fileExists(atPath: source.path) else { throw MaayanotUserDataStorageError.conflict }
                 source = legacyFolder
             }
             result.migration = Migration(sourcePath: source.path,
@@ -265,7 +265,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
 
     private func resolve(_ location: Location) throws -> URL {
         guard let bookmark = location.bookmark else {
-            guard Self.sameFolder(URL(fileURLWithPath: location.folderPath, isDirectory: true), defaultFolder) else { throw MaktabahUserDataStorageError.wrongLocation }
+            guard Self.sameFolder(URL(fileURLWithPath: location.folderPath, isDirectory: true), defaultFolder) else { throw MaayanotUserDataStorageError.wrongLocation }
             return defaultFolder
         }
         var stale = false
@@ -278,7 +278,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         // A stale bookmark can resolve to a renamed location. Do not silently
         // authorize a different folder during a prepared mutation.
         guard !stale, Self.sameFolder(url, URL(fileURLWithPath: location.folderPath, isDirectory: true)) else {
-            throw MaktabahUserDataStorageError.wrongLocation
+            throw MaayanotUserDataStorageError.wrongLocation
         }
         return url
     }
@@ -297,11 +297,11 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         let source = URL(fileURLWithPath: migration.sourcePath, isDirectory: true)
         let staging = URL(fileURLWithPath: migration.stagingPath, isDirectory: true)
         guard Set(migration.filenames).isSubset(of: Set(Self.databaseFiles)) else {
-            throw MaktabahUserDataStorageError.invalidState
+            throw MaayanotUserDataStorageError.invalidState
         }
         if migration.direct {
             guard Self.sameFolder(staging, destination), !Self.sameFolder(source, destination) else {
-                throw MaktabahUserDataStorageError.invalidState
+                throw MaayanotUserDataStorageError.invalidState
             }
             try manager.createDirectory(at: destination, withIntermediateDirectories: true)
             for name in migration.filenames {
@@ -312,14 +312,14 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                     try manager.removeItem(at: from)
                     continue
                 }
-                guard sourceExists != moved else { throw MaktabahUserDataStorageError.conflict }
-                if sourceExists { try MaktabahUserDataAtomicFile.rename(from, to: to) }
+                guard sourceExists != moved else { throw MaayanotUserDataStorageError.conflict }
+                if sourceExists { try MaayanotUserDataAtomicFile.rename(from, to: to) }
             }
             return
         }
         guard Self.sameFolder(staging.deletingLastPathComponent(), root),
               staging.lastPathComponent.hasPrefix("Migration-") else {
-            throw MaktabahUserDataStorageError.invalidState
+            throw MaayanotUserDataStorageError.invalidState
         }
         let stageExists = manager.fileExists(atPath: staging.path)
         let destinationExists = manager.fileExists(atPath: destination.path)
@@ -329,12 +329,12 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             guard migration.filenames.allSatisfy({ name in
                 !manager.fileExists(atPath: source.appendingPathComponent(name).path)
                     && manager.fileExists(atPath: destination.appendingPathComponent(name).path)
-            }) else { throw MaktabahUserDataStorageError.conflict }
+            }) else { throw MaayanotUserDataStorageError.conflict }
             return
         }
         if destinationExists {
             guard try manager.contentsOfDirectory(atPath: destination.path).isEmpty else {
-                throw MaktabahUserDataStorageError.conflict
+                throw MaayanotUserDataStorageError.conflict
             }
             try manager.removeItem(at: destination)
         }
@@ -342,9 +342,9 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         for filename in migration.filenames {
             let from = source.appendingPathComponent(filename), to = staging.appendingPathComponent(filename)
             let sourceExists = manager.fileExists(atPath: from.path), moved = manager.fileExists(atPath: to.path)
-            guard sourceExists != moved else { throw MaktabahUserDataStorageError.conflict }
-            if sourceExists { try MaktabahUserDataAtomicFile.rename(from, to: to) }
+            guard sourceExists != moved else { throw MaayanotUserDataStorageError.conflict }
+            if sourceExists { try MaayanotUserDataAtomicFile.rename(from, to: to) }
         }
-        try MaktabahUserDataAtomicFile.rename(staging, to: destination)
+        try MaayanotUserDataAtomicFile.rename(staging, to: destination)
     }
 }

@@ -15,7 +15,7 @@ enum ViewModelState { case loading, loaded, error(String) }
     var generation: UInt64 = 0
     var activeBackendID: BackendID = .otzaria
     var activeCapabilities: BackendCapabilities = [.search]
-    var usesNativeMaktabahDataPath: Bool { activeBackendID == .otzaria }
+    var usesNativeMaayanotDataPath: Bool { activeBackendID == .otzaria }
 }
 enum OtzariaDataProfileRegistry { static let activeProfileID = "explicit-test-profile" }
 enum ZayitSearchExistingDatabaseProvider { static let currentURL: URL? = nil }

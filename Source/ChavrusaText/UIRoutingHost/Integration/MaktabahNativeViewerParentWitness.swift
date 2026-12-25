@@ -6,10 +6,10 @@ import OtzariaUIRouting
 /// A passive background on the ORIGINAL Viewer container, outside its library
 /// or Reader child. The common outer routing host cannot prove which UIKit tab
 /// actually became selected. This adds no navigation/presentation UI.
-struct MaktabahNativeViewerParentSurface: ViewModifier {
+struct MaayanotNativeViewerParentSurface: ViewModifier {
     let manager: iOSNavigationManager
     let selectedTab: iOSTab
-    @Environment(\.maktabahNativeRoutingSession) private var session
+    @Environment(\.maayanotNativeRoutingSession) private var session
 
     func body(content: Content) -> some View {
         content.background {
@@ -21,7 +21,7 @@ struct MaktabahNativeViewerParentSurface: ViewModifier {
 }
 
 struct MaktabahNativeViewerParentWitness: UIViewControllerRepresentable {
-    let host: MaktabahNativeViewerParentHost?
+    let host: MaayanotNativeViewerParentHost?
     let manager: iOSNavigationManager
     let selectedTab: iOSTab
     let mode: AppMode
@@ -39,7 +39,7 @@ struct MaktabahNativeViewerParentWitness: UIViewControllerRepresentable {
 
     @MainActor final class Controller: UIViewController {
         let identity = UUID()
-        private weak var host: MaktabahNativeViewerParentHost?
+        private weak var host: MaayanotNativeViewerParentHost?
         private weak var manager: iOSNavigationManager?
         private var attachmentID = UUID()
         private var appeared = false
@@ -61,7 +61,7 @@ struct MaktabahNativeViewerParentWitness: UIViewControllerRepresentable {
                 }
             }
         }
-        func attach(host: MaktabahNativeViewerParentHost?, manager: iOSNavigationManager) {
+        func attach(host: MaayanotNativeViewerParentHost?, manager: iOSNavigationManager) {
             if self.host !== host || self.manager !== manager {
                 // Retire old coordinator callbacks BEFORE detaching the old
                 // host. A return to the same host cannot restore this token.

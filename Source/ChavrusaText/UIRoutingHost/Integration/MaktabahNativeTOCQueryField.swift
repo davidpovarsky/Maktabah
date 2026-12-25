@@ -8,13 +8,13 @@ import OtzariaUIRouting
 /// Lifetime of the ORIGINAL iOSTOCView State, not another query or search UI.
 /// The optional binding is metadata-only; all original setters still run.
 @MainActor
-final class MaktabahNativeTOCQueryOriginalField {
+final class MaayanotNativeTOCQueryOriginalField {
     let viewID = UUID()
     let queryPublication = MaktabahNativeTOCQueryPublication()
     let attachmentPublication = MaktabahNativeTOCQueryPublication()
     private(set) weak var model: BookTOCViewModel?
     private(set) weak var binding: MaktabahNativeTOCQueryFocusBinding?
-    private(set) weak var controller: MaktabahNativeTOCQueryFieldController?
+    private(set) weak var controller: MaayanotNativeTOCQueryFieldController?
     private(set) var usesSharedSearch = false
     private(set) var originalCopyObserved = false
     private var readQuery: (@MainActor () -> String)?
@@ -78,7 +78,7 @@ final class MaktabahNativeTOCQueryOriginalField {
         catch { binding?.originalFieldRetired(self) }
     }
 
-    func attach(_ candidate: MaktabahNativeTOCQueryFieldController) {
+    func attach(_ candidate: MaayanotNativeTOCQueryFieldController) {
         if let controller, controller !== candidate {
             attachmentPublication.invalidate()
             binding?.originalFieldRetired(self)
@@ -86,13 +86,13 @@ final class MaktabahNativeTOCQueryOriginalField {
         controller = candidate
     }
 
-    func originalNativeAttachmentWillChange(_ candidate: MaktabahNativeTOCQueryFieldController) {
+    func originalNativeAttachmentWillChange(_ candidate: MaayanotNativeTOCQueryFieldController) {
         guard controller === candidate else { return }
         attachmentPublication.invalidate()
         binding?.originalFieldRetired(self)
     }
 
-    func detach(_ candidate: MaktabahNativeTOCQueryFieldController) {
+    func detach(_ candidate: MaayanotNativeTOCQueryFieldController) {
         guard controller === candidate else { return }
         // Revoke BEFORE callbacks. A later controller is a new capture lifetime.
         controller = nil
@@ -101,8 +101,8 @@ final class MaktabahNativeTOCQueryOriginalField {
     }
 }
 
-struct MaktabahNativeTOCQueryCopy {
-    let context: MaktabahNativeTOCQueryOriginalField
+struct MaayanotNativeTOCQueryCopy {
+    let context: MaayanotNativeTOCQueryOriginalField
     let binding: MaktabahNativeTOCQueryFocusBinding?
     let model: BookTOCViewModel
 
@@ -122,26 +122,26 @@ struct MaktabahNativeTOCQueryCopy {
 /// marker inside the ORIGINAL list. It does not make a search field/controller,
 /// replace a delegate, or traverse another window.
 struct MaktabahNativeTOCQueryField: UIViewControllerRepresentable {
-    let original: MaktabahNativeTOCQueryOriginalField
+    let original: MaayanotNativeTOCQueryOriginalField
     let binding: MaktabahNativeTOCQueryFocusBinding?
     let model: BookTOCViewModel
     let usesSharedSearch: Bool
     let readQuery: @MainActor () -> String
 
-    func makeUIViewController(context: Context) -> MaktabahNativeTOCQueryFieldController {
-        MaktabahNativeTOCQueryFieldController()
+    func makeUIViewController(context: Context) -> MaayanotNativeTOCQueryFieldController {
+        MaayanotNativeTOCQueryFieldController()
     }
-    func updateUIViewController(_ controller: MaktabahNativeTOCQueryFieldController, context: Context) {
+    func updateUIViewController(_ controller: MaayanotNativeTOCQueryFieldController, context: Context) {
         controller.configure(original: original, binding: binding, model: model,
             usesSharedSearch: usesSharedSearch, readQuery: readQuery)
     }
-    static func dismantleUIViewController(_ controller: MaktabahNativeTOCQueryFieldController, coordinator: ()) {
+    static func dismantleUIViewController(_ controller: MaayanotNativeTOCQueryFieldController, coordinator: ()) {
         controller.detach()
     }
 }
 
 @MainActor
-final class MaktabahNativeTOCQueryFieldController: UIViewController {
+final class MaayanotNativeTOCQueryFieldController: UIViewController {
     struct Snapshot {
         let controller: UISearchController
         let field: UISearchTextField
@@ -153,7 +153,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
     }
 
     private final class Marker: UIView {
-        weak var owner: MaktabahNativeTOCQueryFieldController?
+        weak var owner: MaayanotNativeTOCQueryFieldController?
         override func willMove(toWindow newWindow: UIWindow?) {
             owner?.willMove(to: newWindow)
             super.willMove(toWindow: newWindow)
@@ -163,7 +163,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
     }
 
     private(set) var attachment = UUID()
-    private(set) weak var original: MaktabahNativeTOCQueryOriginalField?
+    private(set) weak var original: MaayanotNativeTOCQueryOriginalField?
     private weak var binding: MaktabahNativeTOCQueryFocusBinding?
     private weak var search: UISearchController?
     private weak var field: UISearchTextField?
@@ -192,7 +192,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
     init() { super.init(nibName: nil, bundle: nil) }
 
-    func configure(original: MaktabahNativeTOCQueryOriginalField,
+    func configure(original: MaayanotNativeTOCQueryOriginalField,
                    binding: MaktabahNativeTOCQueryFocusBinding?,
                    model: BookTOCViewModel, usesSharedSearch: Bool,
                    readQuery: @escaping @MainActor () -> String) {

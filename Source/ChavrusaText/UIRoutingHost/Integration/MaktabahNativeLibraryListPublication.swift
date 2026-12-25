@@ -136,7 +136,7 @@ import ChavrusaUIRoutingHost
     /// The retained BookWitness is kept alive conditionally; it is never closed
     /// and then revived, and a nested ordinary publication still closes it.
     func originalViewWillDisappear(controller: iOSLibraryViewController, owner: UUID?,
-                                   coverage: MaktabahNativeOriginalBookInformationCoverage?) {
+                                   coverage: MaayanotNativeOriginalBookInformationCoverage?) {
         if let owner { controller.nativeRoutingQueryBinding?.originalModalWillChange(owner: owner) }
         publishOriginalRevealWitnesses()
         guard controller.libraryNativePublication === self else {
@@ -251,7 +251,7 @@ import ChavrusaUIRoutingHost
 /// One exact expansion inside the already-admitted, synchronous original row
 /// reveal. The controller creates it only after validating the retained row.
 /// Its callback is the SAME retained validator, not executable public input.
-@MainActor final class MaktabahNativeLibraryExpansionPermit {
+@MainActor final class MaayanotNativeLibraryExpansionPermit {
     private let controller: ObjectIdentifier
     private let item: LibraryTreeItemIdentifier
     private let validateSource: @MainActor () throws -> Void

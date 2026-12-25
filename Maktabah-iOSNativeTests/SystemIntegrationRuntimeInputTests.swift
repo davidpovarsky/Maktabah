@@ -312,7 +312,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             profileID: input.snapshot.paths.profileID, profileVersion: input.snapshot.paths.profileVersion)
         // The same original Core factory and file-lease implementation fail
         // before callback admission. No fake lease or corpus is supplied.
-        let unavailable = MaktabahTorahCorpusAccess.access(paths: paths)
+        let unavailable = MaayanotTorahCorpusAccess.access(paths: paths)
         do {
             _ = try await bridge.withManagedCorpusRead(access: unavailable,
                 expected: input.snapshot, selection: input.selection,
@@ -398,7 +398,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         }
         func currentMountedOwner() throws -> iOSNavigationManager {
             let contexts = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-                .flatMap(\.windows).compactMap { MaktabahSystemMenuRegistry.context(in: $0) }
+                .flatMap(\.windows).compactMap { MaayanotSystemMenuRegistry.context(in: $0) }
                 .filter { $0.source()?.owner() != nil }
             try require(contexts.count == 1, "Require exactly one real mounted original search scene")
             let context = try XCTUnwrap(contexts.first)
@@ -599,7 +599,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         // Reuse the App's original Core factory and verification cache. This
         // snapshot is only an expected description; the tested method acquires
         // another genuine live Core callback for its actual SQLite work.
-        let access = MaktabahTorahCorpusAccess.access(paths: paths)
+        let access = MaayanotTorahCorpusAccess.access(paths: paths)
         let snapshot = try await access.withSnapshot { $0 }
         try require(OtzariaDatabaseAccessController.shared.selectionObservation() == selection,
                     "Selection changed before the admitted bridge test")
@@ -690,7 +690,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
 
     private func originalSceneReady() -> Bool {
         let contexts = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            .flatMap(\.windows).compactMap { MaktabahSystemMenuRegistry.context(in: $0) }
+            .flatMap(\.windows).compactMap { MaayanotSystemMenuRegistry.context(in: $0) }
             .filter { $0.source() != nil }
         return contexts.count == 1 && !BackendCoordinator.shared.isTransitioning
     }
@@ -1148,7 +1148,7 @@ final class RelaunchedReaderStateTests: XCTestCase {
         window.rootViewController = controller
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
-        let holder = MaktabahSystemMenuRegistrationView()
+        let holder = MaayanotSystemMenuRegistrationView()
         let button = UIButton(type: .system)
         button.frame = CGRect(x: 100, y: 200, width: 100, height: 44)
         button.menu = UIMenu(children: ["One", "Two"].map { UIAction(title: $0) { _ in } })

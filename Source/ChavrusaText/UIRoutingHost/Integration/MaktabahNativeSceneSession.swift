@@ -20,12 +20,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     private let directory: NativeSceneDirectory
     private var project: @MainActor () throws -> MaktabahNativeSceneProjection
     private let bindings: MaktabahNativeSceneBindings
-    let workspaceProjectionSource: MaktabahNativeWorkspaceProjectionSource?
+    let workspaceProjectionSource: MaayanotNativeWorkspaceProjectionSource?
     private(set) var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
-    private(set) var phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding?
+    private(set) var phoneTOCPresentation: MaayanotNativePhoneTOCPresentationBinding?
     private(set) var sefariaSurfaceBinding: MaktabahNativeSefariaSurfaceBinding?
-    @ObservationIgnored private var sefariaRootSources: [UUID: MaktabahNativeSefariaRootSource] = [:]
-    @ObservationIgnored private var completedSefariaRootSource: MaktabahNativeSefariaRootSource?
+    @ObservationIgnored private var sefariaRootSources: [UUID: MaayanotNativeSefariaRootSource] = [:]
+    @ObservationIgnored private var completedSefariaRootSource: MaayanotNativeSefariaRootSource?
     @ObservationIgnored private var retainedSefariaSurface = false
     @ObservationIgnored private var retainedPhoneTOC = false
     @ObservationIgnored private weak var forwardingWorkspaceOwner: MaktabahNativeWorkspaceOwner?
@@ -40,25 +40,25 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     private var originalPublicEffect: OriginalPublicEffect?
     @ObservationIgnored private var lastCompletedSurface: (route: RouteSpec, evidence: NativeSurfaceWitness.Evidence)?
-    var readerBinding: MaktabahNativeReaderBinding?
-    var searchResultsBinding: MaktabahNativeSearchResultsBinding?
+    var readerBinding: MaayanotNativeReaderBinding?
+    var searchResultsBinding: MaayanotNativeSearchResultsBinding?
     @ObservationIgnored private var searchContinuationOwner: MaktabahNativeSearchContinuationOwner?
     @ObservationIgnored private var publicSearchContinuationCatalog: MaktabahNativeSearchContinuationCatalog?
     @ObservationIgnored private var readerTabBinding: MaktabahNativeReaderTabBinding?
     @ObservationIgnored private var workspaceSelectionBinding: MaktabahNativeWorkspaceSelectionBinding?
-    private(set) var viewerParentHost: MaktabahNativeViewerParentHost?
+    private(set) var viewerParentHost: MaayanotNativeViewerParentHost?
     @ObservationIgnored private var readerTabParentObservation: NativeOriginalParentObservation?
     @ObservationIgnored private var workspaceSelectionParentObservation: NativeOriginalParentObservation?
     @ObservationIgnored private weak var nativeSearchField: UISearchTextField?
     @ObservationIgnored private var retainedSearchField: UISearchTextField?
-    private(set) var searchEntryBinding: MaktabahNativeSearchEntryBinding?
+    private(set) var searchEntryBinding: MaayanotNativeSearchEntryBinding?
     private(set) var librarySelectionBinding: MaktabahNativeLibrarySelectionBinding?
     @ObservationIgnored private var retainedLibrarySelection = false
     private(set) var libraryQueryBinding: MaktabahNativeLibraryQueryBinding?
     @ObservationIgnored private var retainedLibraryQuery = false
     private(set) var bookInfoPresentation: MaktabahNativeBookInfoPresentation?
     @ObservationIgnored private var retainedBookInformation = false
-    private(set) var historyRecordBinding: MaktabahNativeHistoryRecordBinding?
+    private(set) var historyRecordBinding: MaayanotNativeHistoryRecordBinding?
     @ObservationIgnored private var retainedHistoryRecord = false
     private(set) var annotationEditorOpening: MaktabahNativeAnnotationEditorOpening?
     @ObservationIgnored private var retainedAnnotationEditorOpening = false
@@ -72,12 +72,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     private(set) var savedResultsBinding: MaktabahNativeSavedResultsBinding?
     @ObservationIgnored private var retainedSavedResults = false
     @ObservationIgnored private var searchFieldUpdateScheduled = false
-    @ObservationIgnored private var inspectorBinding: MaktabahNativeInspectorBinding?
-    @ObservationIgnored private var noteEditorOwner: MaktabahNativeNoteEditorOwner?
-    @ObservationIgnored private var noteDraftBinding: MaktabahNativeNoteDraftBinding?
+    @ObservationIgnored private var inspectorBinding: MaayanotNativeInspectorBinding?
+    @ObservationIgnored private var noteEditorOwner: MaayanotNativeNoteEditorOwner?
+    @ObservationIgnored private var noteDraftBinding: MaayanotNativeNoteDraftBinding?
     @ObservationIgnored private var readerToolEditorPublicationRevision: UInt64? = 0
     private var searchFieldRevision: UInt64 = 0
-    @ObservationIgnored private weak var windowSource: MaktabahNativeWindowSource?
+    @ObservationIgnored private weak var windowSource: MaayanotNativeWindowSource?
     @ObservationIgnored private var windowSourceRevision: UInt64? = 0
     @ObservationIgnored let originalAnnotationPresentationPublication = NativeComponentSourcePublication()
     @ObservationIgnored private var annotationPresentationOwner: UUID?
@@ -86,8 +86,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     @ObservationIgnored private var searchPresentationOwner: UUID?
     @ObservationIgnored private var searchPresentationPublicationRevision: UInt64? = 0
     @ObservationIgnored private var searchPresentationBlocked: (@MainActor () -> Bool)?
-    @ObservationIgnored private var componentOwners: [UIDestinationID: MaktabahNativeComponentOwner] = [:]
-    @ObservationIgnored private var retainedComponentOwner: MaktabahNativeComponentOwner?
+    @ObservationIgnored private var componentOwners: [UIDestinationID: MaayanotNativeComponentOwner] = [:]
+    @ObservationIgnored private var retainedComponentOwner: MaayanotNativeComponentOwner?
     @ObservationIgnored private var componentValidation: (@MainActor (UISceneCommand) throws -> (@MainActor () throws -> Void))?
     @ObservationIgnored private var componentUpdateScheduled = false
     private var componentRevision: UInt64 = 0
@@ -129,19 +129,19 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let annotationRevision: UInt64
         let searchOwner: UUID?
         let searchRevision: UInt64
-        weak var notesOwner: MaktabahNativeNoteEditorOwner?
+        weak var notesOwner: MaayanotNativeNoteEditorOwner?
         var hadNotesOwner: Bool
         var notesRevision: UInt64
         let initiallyHadNotesOwner: Bool
-        weak var phone: MaktabahNativePhoneTOCPresentationBinding?
+        weak var phone: MaayanotNativePhoneTOCPresentationBinding?
         weak var reader: ReaderViewModel?
         var phoneWasMounted = false
         var window: MaktabahNativeWindowObservation?
         var search: (@MainActor () throws -> Void)?
         var annotations: (@MainActor () throws -> Void)?
         var phoneSource: (@MainActor () throws -> Void)?
-        var foreignObservation: MaktabahNativeComponentSourceObservation?
-        var readerObservation: MaktabahNativeComponentSourceObservation?
+        var foreignObservation: MaayanotNativeComponentSourceObservation?
+        var readerObservation: MaayanotNativeComponentSourceObservation?
         var phase: Phase = .capturing
         var idleRegistration: IdleRegistration = .unavailable
         var command: UISceneCommand?
@@ -155,7 +155,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
              annotationList: MaktabahNativeAnnotationSelectionBinding?,
              annotationOwner: UUID?, annotationRevision: UInt64,
              searchOwner: UUID?, searchRevision: UInt64,
-             notesOwner: MaktabahNativeNoteEditorOwner?, notesRevision: UInt64) {
+             notesOwner: MaayanotNativeNoteEditorOwner?, notesRevision: UInt64) {
             self.requestID = requestID; self.lease = lease; self.isPhone = isPhone
             self.query = query; self.manager = manager
             self.workspace = workspace; hadWorkspace = workspace != nil
@@ -192,7 +192,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     /// Pure metadata only: no original blockers, query validator, Reader getter,
     /// window getter, observation registration, or user callback.
     private func requireTOCQueryCommonMetadata(_ source: TOCQueryCommonSource,
-        notesOwner: MaktabahNativeNoteEditorOwner?, hadNotesOwner: Bool,
+        notesOwner: MaayanotNativeNoteEditorOwner?, hadNotesOwner: Bool,
         notesRevision: UInt64, attachment: TOCQueryNoteRegistration? = nil) throws {
         guard mounted, !tocQueryCommonUnmounting, source.phase != .retired,
               tocQueryCommonSource === source || completedTOCQueryCommonSource === source,
@@ -292,7 +292,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     /// Brackets every callback-bearing original proof with the same complete
     /// metadata join. The last operation is the pure join, never another blocker.
     private func validateTOCQueryCommonSource(_ source: TOCQueryCommonSource,
-        notesOwner: MaktabahNativeNoteEditorOwner? = nil, notesOverride: Bool = false,
+        notesOwner: MaayanotNativeNoteEditorOwner? = nil, notesOverride: Bool = false,
         notesRevision: UInt64? = nil, attachment: TOCQueryNoteRegistration? = nil,
         originalParent: MaktabahNativeTOCQueryParentPublication.Callsite? = nil) throws {
         guard !source.validating, source.phase != .capturing, source.phase != .retired else {
@@ -436,7 +436,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             let manager = bindings.manager
             // Install non-Reader foreign history BEFORE phone/model/window/
             // blocker callbacks can open and close an unrelated presentation.
-            source.foreignObservation = MaktabahNativeComponentSourceObservation(
+            source.foreignObservation = MaayanotNativeComponentSourceObservation(
                 publications: [manager.nativeBookInfoSetterPublication.publication]
             ) { [weak self, weak manager] in
                 guard let self, let manager else { return }
@@ -477,7 +477,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             }
             // The original Reader is now known. Its own facet is installed
             // before the remaining original source/blocker getters.
-            source.readerObservation = MaktabahNativeComponentSourceObservation { [weak reader] in
+            source.readerObservation = MaayanotNativeComponentSourceObservation { [weak reader] in
                 _ = reader?.isPopoverPresented
                 _ = reader?.readerInspectorVisible
             }
@@ -889,7 +889,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try bindings.presentOriginalPhoneTOCReader(tab, tocQueryParent: parent, beforeOriginalEffect: beforeOriginalEffect)
     }
 
-    private func componentOwner(for destination: UIDestinationID, anchor: UIDestinationID) -> MaktabahNativeComponentOwner? {
+    private func componentOwner(for destination: UIDestinationID, anchor: UIDestinationID) -> MaayanotNativeComponentOwner? {
         if destination == MaktabahNativeTOCQueryFocusBinding.destination,
            anchor == MaktabahNativeTOCQueryFocusBinding.anchor { return tocQueryFocusBinding?.owner }
         return componentOwners[destination]
@@ -905,7 +905,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         return result
     }
 
-    func componentOwner(for destination: UIDestinationID) -> MaktabahNativeComponentOwner? { componentOwners[destination] }
+    func componentOwner(for destination: UIDestinationID) -> MaayanotNativeComponentOwner? { componentOwners[destination] }
 
     func forwardRouting(to owner: MaktabahNativeWorkspaceOwner) throws {
         guard usesWorkspaceOwner(owner) else { throw UIRouteError(.staleState, "native_workspace_owner_changed") }
@@ -939,7 +939,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             let target = MaktabahNativeSefariaSurfaceBinding.semanticTarget(for: destination)
             let originalWindow = try target.map { _ in try retainOriginalWindowObservation() }
             let originalWindowSource = windowSource
-            let root = try MaktabahNativeSefariaRootSource(bindings: bindings, workspace: workspacePresentation,
+            let root = try MaayanotNativeSefariaRootSource(bindings: bindings, workspace: workspacePresentation,
                 originalWindow: originalWindow,
                 windowPublication: target == nil ? nil : originalWindowSource?.nativePublication,
                 annotationPublication: originalAnnotationPresentationPublication,
@@ -1092,7 +1092,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         guard MaktabahNativeWorkspacePresentationBinding.Parent(rawValue: destination.rawValue) != nil else { return }
         workspacePresentation?.releaseSource(requestID: requestID)
     }
-    func retainComponentSource(destination: UIDestinationID, anchor: UIDestinationID, requestID: UUID) throws -> MaktabahNativeComponentOwner {
+    func retainComponentSource(destination: UIDestinationID, anchor: UIDestinationID, requestID: UUID) throws -> MaayanotNativeComponentOwner {
         if destination == MaktabahNativeTOCQueryFocusBinding.destination,
            anchor == MaktabahNativeTOCQueryFocusBinding.anchor {
             guard tocQueryCaptureRequestID == nil, let query = tocQueryFocusBinding,
@@ -1111,8 +1111,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             return query.owner
         }
         guard let owner = componentOwners[destination] else { throw UIRouteError(.notSupported, "native_component_not_installed") }
-        let searchEntry = destination == MaktabahNativeSearchEntryBinding.destination
-            && anchor == MaktabahNativeSearchEntryBinding.anchor
+        let searchEntry = destination == MaayanotNativeSearchEntryBinding.destination
+            && anchor == MaayanotNativeSearchEntryBinding.anchor
         if searchEntry {
             guard let searchEntryBinding, searchEntryBinding.owner === owner else {
                 throw UIRouteError(.unavailable, "native_search_entry_source_missing")
@@ -1126,7 +1126,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         return owner
     }
-    func releaseComponentSource(_ owner: MaktabahNativeComponentOwner, requestID: UUID) {
+    func releaseComponentSource(_ owner: MaayanotNativeComponentOwner, requestID: UUID) {
         if let query = tocQueryFocusBinding, query.owner === owner {
             releaseTOCQueryCommonSource(requestID: requestID)
             query.releaseSource(requestID: requestID)
@@ -1150,7 +1150,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         guard let owner = componentOwners[destination] else { throw UIRouteError(.notSupported, "native_component_not_installed") }
         try owner.validateSource(requestID: requestID, anchor: anchor)
     }
-    func attachComponentOwner(_ owner: MaktabahNativeComponentOwner) {
+    func attachComponentOwner(_ owner: MaayanotNativeComponentOwner) {
         guard componentOwners[owner.destination] == nil else { return }
         componentOwners[owner.destination] = owner
         owner.install(changed: { [weak self, weak owner] in
@@ -1158,7 +1158,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             componentStateDidChange(owner)
         }, invalidated: { [weak self] in self?.presentation.revoke() })
     }
-    func detachComponentOwner(_ owner: MaktabahNativeComponentOwner) {
+    func detachComponentOwner(_ owner: MaayanotNativeComponentOwner) {
         guard componentOwners[owner.destination] === owner else { return }
         owner.retirePresentation(); componentOwners.removeValue(forKey: owner.destination)
         try? nativeStateChanged()
@@ -1166,7 +1166,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     func configureComponentValidation(_ validation: @escaping @MainActor (UISceneCommand) throws -> (@MainActor () throws -> Void)) {
         componentValidation = validation
     }
-    func componentStateDidChange(_ owner: MaktabahNativeComponentOwner) {
+    func componentStateDidChange(_ owner: MaayanotNativeComponentOwner) {
         guard mounted, componentOwners[owner.destination] === owner else { return }
         originalPresentationStateDidChange()
     }
@@ -1183,7 +1183,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
     }
 
-    func attachWindowSource(_ source: MaktabahNativeWindowSource) {
+    func attachWindowSource(_ source: MaayanotNativeWindowSource) {
         guard mounted else { return }
         if windowSource !== source {
             // Retire the old exact owner before publishing its replacement;
@@ -1205,7 +1205,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             return self.mounted && self.windowSource === originalSource && self.windowSourceRevision == revision
         }
     }
-    func nativeWindowDidChange(_ source: MaktabahNativeWindowSource) {
+    func nativeWindowDidChange(_ source: MaayanotNativeWindowSource) {
         guard mounted, windowSource === source else { return }
         readerTabBinding?.invalidate()
         workspaceSelectionBinding?.invalidate()
@@ -1522,7 +1522,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         !hasOriginalAnnotationPresentation && mounted && foreground && !bindings.showSettings.wrappedValue && bindings.isPresentationReady
             && !hasOriginalWorkspacePresentation && studyChatPresentationID == nil
             && noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true
-            && MaktabahNativeSefariaRootSource.isAvailable(bindings, workspace: workspacePresentation)
+            && MaayanotNativeSefariaRootSource.isAvailable(bindings, workspace: workspacePresentation)
     }
     var isPresentationReady: Bool {
         readerTabBinding == nil && workspaceSelectionBinding == nil && bindings.isPresentationReady && !hasOriginalAnnotationPresentation && !hasOriginalWorkspacePresentation && !hasOriginalSefariaSurface
@@ -1701,7 +1701,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
 
     private func boundedRenderValidation(for value: UISceneCommand,
-                                         owner: MaktabahNativeComponentOwner? = nil,
+                                         owner: MaayanotNativeComponentOwner? = nil,
                                          anchor: UIDestinationID? = nil) throws -> @MainActor () throws -> Void {
         if Self.isTOCQuery(value.route.route) {
             guard let query = tocQueryFocusBinding, owner === query.owner,
@@ -1800,7 +1800,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     func noteDraftAcceptanceState(reader: ReaderViewModel) -> NoteDraftAcceptanceState? {
         guard mounted, foreground,
-              MaktabahNativeInspectorBinding.currentReader(in: bindings.manager) === reader,
+              MaayanotNativeInspectorBinding.currentReader(in: bindings.manager) === reader,
               let owner = noteEditorOwner, owner.reader === reader else { return nil }
         return .init(ownerID: owner.id, draft: owner.current,
                      presentationActive: owner.presentationActive)
@@ -2026,12 +2026,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             throw UIRouteError(.unavailable, "reader_tool_original_editor_unavailable")
         }
         let editor = noteEditorOwner, manager = bindings.manager
-        let selection: MaktabahNativeReaderToolSelection?
+        let selection: MaayanotNativeReaderToolSelection?
         switch start.operation {
         case .commentary: selection = nil
         case .noteDraft:
             guard let editor else { throw UIRouteError(.unavailable, "exact_note_selection_unavailable") }
-            selection = try MaktabahNativeReaderToolSelection(manager: manager, owner: editor, locator: start.locator)
+            selection = try MaayanotNativeReaderToolSelection(manager: manager, owner: editor, locator: start.locator)
         }
         return try MaktabahNativeReaderToolSource(start: start, sceneID: sceneID, selection: selection) { [weak self, weak manager] in
             try validateOwner()
@@ -2065,7 +2065,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             throw UIRouteError(.unavailable, "hanlin_note_original_selection_unavailable")
         }
         let manager = bindings.manager
-        let lifetime = MaktabahNativeComponentSourceObservation { [weak self] in
+        let lifetime = MaayanotNativeComponentSourceObservation { [weak self] in
             _ = self?.mounted; _ = self?.foreground
         }
         // Retain the existing root/window/workspace and presentation histories
@@ -2076,9 +2076,9 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             throw UIRouteError(.unavailable, "hanlin_note_original_selection_unavailable")
         }
         let (reader, selected, range, text) =
-            try MaktabahNativeNoteDraftBinding.sourceSelection(manager: manager, owner: owner)
+            try MaayanotNativeNoteDraftBinding.sourceSelection(manager: manager, owner: owner)
         let locator = try ActionAppIdentityBridge.actionRef(selected)
-        let selection = try MaktabahNativeReaderToolSelection(manager: manager, owner: owner, locator: locator)
+        let selection = try MaayanotNativeReaderToolSelection(manager: manager, owner: owner, locator: locator)
         let snippet = try ActionNoteDraftSelection.validate(.init(locator: locator),
             observedLocator: locator, sourceText: text, originalRange: range)
         guard owner.reader === reader, reader.selectedSegmentRange == range,
@@ -2167,17 +2167,17 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         guard mounted, foreground, isPresentationReady, noteDraftBinding == nil,
               let owner = noteEditorOwner, owner.current == nil,
               (try? publicBindingPresentation().witnessedReader) != nil else { return false }
-        return (try? MaktabahNativeNoteDraftBinding.selection(manager: bindings.manager, owner: owner, sceneID: sceneID)) != nil
+        return (try? MaayanotNativeNoteDraftBinding.selection(manager: bindings.manager, owner: owner, sceneID: sceneID)) != nil
     }
     func retainNoteDraft(_ request: ActionNoteDraftRequest,
-                         sourceFence: (@MainActor () throws -> Void)? = nil) throws -> MaktabahNativeNoteDraftBinding {
+                         sourceFence: (@MainActor () throws -> Void)? = nil) throws -> MaayanotNativeNoteDraftBinding {
         guard canPrepareNoteDraft(), let owner = noteEditorOwner else { throw ActionPortError.unavailable }
-        let bound = try MaktabahNativeNoteDraftBinding(manager: bindings.manager, owner: owner,
+        let bound = try MaayanotNativeNoteDraftBinding(manager: bindings.manager, owner: owner,
             request: request, sceneID: sceneID, sourceFence: sourceFence)
         noteDraftBinding = bound
         return bound
     }
-    func releaseNoteDraft(_ bound: MaktabahNativeNoteDraftBinding) {
+    func releaseNoteDraft(_ bound: MaayanotNativeNoteDraftBinding) {
         #if DEBUG
         if noteDraftBinding === bound { diagnoseNoteDraftSurface(stage: "before-binding-release") }
         #endif
@@ -2197,7 +2197,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
             expectedBackendSnapshot: invocation.snapshot)
     }
-    func validateNoteDraftCompletion(_ bound: MaktabahNativeNoteDraftBinding, route: RouteSpec) throws {
+    func validateNoteDraftCompletion(_ bound: MaayanotNativeNoteDraftBinding, route: RouteSpec) throws {
         guard mounted, foreground, noteDraftBinding === bound, noteEditorOwner === bound.owner else { throw ActionPortError.staleState }
         try bound.validateVisible()
         let id = UIDestinationID(rawValue: "native.reader.noteDraft")!
@@ -2246,28 +2246,28 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         if MaktabahNativeSefariaSurfaceBinding.accepts(destination) {
             return sefariaSurfaceBinding?.isAvailable == true
-                && MaktabahNativeSefariaRootSource.isAvailable(bindings, workspace: workspacePresentation)
+                && MaayanotNativeSefariaRootSource.isAvailable(bindings, workspace: workspacePresentation)
         }
         if usesOriginalPhoneTOC(destination) {
-            return MaktabahNativeRootDestination.library.isAvailable
+            return MaayanotNativeRootDestination.library.isAvailable
                 && phoneTOCPresentation?.isAvailable() == true
         }
         if let parent = MaktabahNativeWorkspacePresentationBinding.Parent(rawValue: destination.rawValue) {
             return workspacePresentation?.isAvailable(parent: parent) == true
         }
-        guard let root = MaktabahNativeRootDestination(rawValue: destination.rawValue) else { return false }
+        guard let root = MaayanotNativeRootDestination(rawValue: destination.rawValue) else { return false }
         return bindings.isRootAvailable(root)
     }
 
     init(sceneID: UIStableID, directory: NativeSceneDirectory, bindings: MaktabahNativeSceneBindings,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource? = nil,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource? = nil,
          project: @escaping @MainActor () throws -> MaktabahNativeSceneProjection) {
         self.sceneID = sceneID; self.directory = directory; self.project = project
         self.bindings = bindings
         workspaceProjectionSource = workspaceSource
         presentation = NativePresentationObserver(sceneID: sceneID)
         if let workspaceSource, workspaceSource.isAuthoritative {
-            viewerParentHost = MaktabahNativeViewerParentHost(sceneID: sceneID, manager: bindings.manager,
+            viewerParentHost = MaayanotNativeViewerParentHost(sceneID: sceneID, manager: bindings.manager,
                 isCurrentSession: { [weak self] in self?.mounted == true && self?.foreground == true },
                 captureOriginalWindow: { [weak self] in
                     guard let self else { throw UIRouteError(.staleState, "native_viewer_parent_session_changed") }
@@ -2276,7 +2276,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                     guard let self else { return false }
                     return self.isReaderTabSourceReady && self.windowSource?.isPresentationReady(in: self.sceneID) == true
                 })
-            let searchEntry = MaktabahNativeSearchEntryBinding(sceneID: sceneID, bindings: bindings,
+            let searchEntry = MaayanotNativeSearchEntryBinding(sceneID: sceneID, bindings: bindings,
                 workspaceSource: workspaceSource,
                 commonReady: { [weak self] in
                     guard let self else { return false }
@@ -2299,7 +2299,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 originalPresentationStateDidChange()
             }, invalidated: { [weak self] in self?.presentation.revoke() })
             for owner in MaktabahNativeWorkspaceComponents.makeOwners(binding: original) { attachComponentOwner(owner) }
-            let history = MaktabahNativeHistoryRecordBinding(sceneID: sceneID, bindings: bindings,
+            let history = MaayanotNativeHistoryRecordBinding(sceneID: sceneID, bindings: bindings,
                 workspaceSource: workspaceSource, workspacePresentation: original,
                 commonReady: { [weak self] in
                     guard let self else { return false }
@@ -2539,7 +2539,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 originalPresentationStateDidChange()
             }, invalidated: { [weak self] in self?.presentation.revoke() })
             if !MaktabahApp.isIpad {
-                let phone = MaktabahNativePhoneTOCPresentationBinding(sceneID: sceneID,
+                let phone = MaayanotNativePhoneTOCPresentationBinding(sceneID: sceneID,
                     manager: bindings.manager, workspaceSource: workspaceSource,
                     presentReaderWithBoundary: { [weak self] tab, before in
                     guard let self else { throw UIRouteError(.staleState, "native_phone_toc_session_released") }
@@ -2695,14 +2695,14 @@ extension MaktabahNativeSceneSession {
         guard mounted, lease != nil, value.scene.sceneID == sceneID else { throw UIRouteError(.staleState, "scene_lifetime_changed") }
         let field: UISearchTextField?
         if value.route.route.focus != nil, value.route.route.destination == NativeSearchFieldVisibility.destination,
-           value.route.route.focus?.anchor != MaktabahNativeSearchEntryBinding.anchor {
+           value.route.route.focus?.anchor != MaayanotNativeSearchEntryBinding.anchor {
             guard value.route.route.focus == NativeSearchFieldVisibility.focus,
                   searchFieldAvailable, let original = nativeSearchField else {
                 throw UIRouteError(.unavailable, "native_search_field_not_visible")
             }
             field = original
         } else { field = nil }
-        let component: MaktabahNativeComponentOwner?
+        let component: MaayanotNativeComponentOwner?
         let renderValidation: (@MainActor () throws -> Void)?
         if let focus = value.route.route.focus, field == nil {
             guard focus.kind == .component, focus.locator == nil, focus.range == nil,
@@ -2733,12 +2733,12 @@ extension MaktabahNativeSceneSession {
         if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || librarySelection || libraryQuery || inspectorSelection || bookInformation {
             parentValidation = try renderValidation ?? boundedRenderValidation(for: value)
         } else { parentValidation = nil }
-        let inspector: MaktabahNativeInspectorBinding?
+        let inspector: MaayanotNativeInspectorBinding?
         if value.route.route.destination.rawValue == "native.reader.inspector", !inspectorSelection {
             guard try publicBindingPresentation().inspectorAvailable else {
                 throw UIRouteError(.unavailable, "native_inspector_reader_unavailable")
             }
-            inspector = try MaktabahNativeInspectorBinding(manager: bindings.manager)
+            inspector = try MaayanotNativeInspectorBinding(manager: bindings.manager)
         } else { inspector = nil }
         try presentation.begin(value)
         do {
@@ -2925,20 +2925,20 @@ extension MaktabahNativeSceneSession {
 extension MaktabahNativeSceneSession {
     func retainReader(_ content: ActionReaderDestination, requestID: UUID,
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
-                      revoke: @escaping @MainActor () -> Void) throws -> MaktabahNativeReaderBinding {
+                      revoke: @escaping @MainActor () -> Void) throws -> MaayanotNativeReaderBinding {
         guard readerBinding == nil else { throw UIRouteError(.unavailable, "reader_binding_busy") }
         let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
         let workspace = try workspaceProjectionSource?.read()
         if content.presentationMode == .newTab, workspaceProjectionSource?.isAuthoritative != true {
             throw UIRouteError(.unavailable, "new_reader_workspace_unavailable")
         }
-        let retained = try MaktabahNativeReaderBinding(manager: bindings.manager,
+        let retained = try MaayanotNativeReaderBinding(manager: bindings.manager,
             currentTabID: identity.activeTabID, workspace: workspace, requestID: requestID, content: content,
             historySource: historySource, revoke: revoke)
         readerBinding = retained
         return retained
     }
-    func releaseReader(_ retained: MaktabahNativeReaderBinding) {
+    func releaseReader(_ retained: MaayanotNativeReaderBinding) {
         guard readerBinding === retained else { return }
         retained.release(); readerBinding = nil
     }
@@ -2992,7 +2992,7 @@ extension MaktabahNativeSceneSession {
         guard selected == selected.canonical, manager.currentMode == selected.appMode else {
             throw UIRouteError(.unavailable, "history_reader_window_not_committed")
         }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedBook
             _ = manager.selectedContentId; _ = manager.currentMode
             _ = manager.selectedBookForInfo; _ = manager.showingTabsList; _ = manager.alertMessage
@@ -3069,7 +3069,7 @@ extension MaktabahNativeSceneSession {
               original.originalListOwner == owner else {
             throw UIRouteError(.unavailable, "original_annotation_editor_root_unavailable")
         }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = mounted; _ = studyChatPresentationID
             _ = workspacePresentation?.originalStateRevision
             _ = sefariaSurfaceBinding?.presentationFacets
@@ -3093,7 +3093,7 @@ extension MaktabahNativeSceneSession {
         guard isOriginalAnnotationEditorRootReady, let original = annotationEditorOpening else {
             throw UIRouteError(.unavailable, "original_annotation_opening_root_unavailable")
         }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = mounted; _ = studyChatPresentationID
             _ = workspacePresentation?.originalStateRevision
             _ = sefariaSurfaceBinding?.presentationFacets
@@ -3228,7 +3228,7 @@ extension MaktabahNativeSceneSession {
         guard selected == selected.canonical, manager.currentMode == selected.appMode else {
             throw UIRouteError(.unavailable, "history_reader_window_not_committed")
         }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedBook
             _ = manager.selectedContentId; _ = manager.currentMode
             // Only the SAME typed setter proof replaces this own-property
@@ -3290,7 +3290,7 @@ extension MaktabahNativeSceneSession {
             throw UIRouteError(.unavailable, "native_book_information_root_unavailable")
         }
         let noteOwner = noteEditorOwner
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = mounted; _ = studyChatPresentationID
             _ = workspace.originalStateRevision
             _ = sefariaSurfaceBinding?.presentationFacets
@@ -3514,7 +3514,7 @@ extension MaktabahNativeSceneSession {
             throw UIRouteError(.unavailable, "native_inspector_foreign_owner_unavailable")
         }
         let editor = noteEditorOwner
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = mounted; _ = studyChatPresentationID
             _ = workspacePresentation?.originalStateRevision
             _ = sefariaSurfaceBinding?.presentationFacets
@@ -3663,7 +3663,7 @@ extension MaktabahNativeSceneSession {
     /// Typed record metadata is converted into private route state only by the
     /// exact scene which retained its actual original publication before await.
     func retainHistoryRecord(_ record: NativeHistoryRecordIntentService.Record, requestID: UUID) throws
-        -> MaktabahNativeHistoryRecordBinding {
+        -> MaayanotNativeHistoryRecordBinding {
         guard mounted, let original = historyRecordBinding else {
             throw UIRouteError(.unavailable, "native_history_record_owner_missing")
         }
@@ -3683,7 +3683,7 @@ extension MaktabahNativeSceneSession {
             expectedBackendSnapshot: invocation.snapshot)
     }
     func validateCompletedHistoryRecord(_ receipt: UISceneReceipt,
-                                        original: MaktabahNativeHistoryRecordBinding) throws {
+                                        original: MaayanotNativeHistoryRecordBinding) throws {
         guard historyRecordBinding === original,
               receipt.route.destination == MaktabahNativeHistoryRecords.destination,
               try original.selectedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID,
@@ -3859,7 +3859,7 @@ extension MaktabahNativeSceneSession {
         }
         if let focus = route.focus {
             if route.destination == NativeSearchFieldVisibility.destination,
-               focus.anchor != MaktabahNativeSearchEntryBinding.anchor {
+               focus.anchor != MaayanotNativeSearchEntryBinding.anchor {
                 guard focus == NativeSearchFieldVisibility.focus, searchFieldAvailable,
                       retainedSearchField == nil || retainedSearchField === nativeSearchField else {
                     throw UIRouteError(.unavailable, "native_search_field_not_visible")
@@ -4467,7 +4467,7 @@ extension MaktabahNativeSceneSession {
     func usesWorkspaceOwner(_ owner: MaktabahNativeWorkspaceOwner) -> Bool { workspaceProjectionSource?.uses(owner) == true }
     /// Passive independent evidence only. With the reader marker absent this
     /// stays nil even if a reader model contains the requested destination.
-    func publicBindingPresentation() throws -> MaktabahNativePublicPresentation {
+    func publicBindingPresentation() throws -> MaayanotNativePublicPresentation {
         let readerID = UIDestinationID(rawValue: "native.reader")!
         var reader: NativeSurfaceState?
         if let evidence = visibilityChecks[readerID]?(), evidence.isVisible, evidence.sceneID == sceneID,
@@ -4479,7 +4479,7 @@ extension MaktabahNativeSceneSession {
         if let evidence = visibilityChecks[inspectorID]?(), evidence.isVisible, evidence.sceneID == sceneID,
            let actual = try surface(.inspector), actual == evidence.surface { inspectorWitnessed = true }
         else { inspectorWitnessed = false }
-        let inspectorAvailable = MaktabahNativeInspectorBinding.currentReader(in: bindings.manager) != nil
+        let inspectorAvailable = MaayanotNativeInspectorBinding.currentReader(in: bindings.manager) != nil
             && (reader != nil || inspectorWitnessed)
         return .init(ready: mounted && foreground && isPresentationReady,
             historyRootAvailable: HistoryViewModel.shared.searchText.isEmpty,
@@ -4509,7 +4509,7 @@ extension MaktabahNativeSceneSession {
     /// A freshness facet from the existing scene projection; no selected text or content grant.
     func hanlinSelectionRange() throws -> UIUTF16Range? { try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls).selectedRange }
     func ownsInspectorReader(_ reader: ReaderViewModel) -> Bool {
-        MaktabahNativeInspectorBinding.currentReader(in: bindings.manager) === reader
+        MaayanotNativeInspectorBinding.currentReader(in: bindings.manager) === reader
     }
     func observeVisibility(for destination: UIDestinationID, check: @escaping @MainActor () -> NativeSurfaceWitness.Evidence?) {
         visibilityChecks[destination] = check
@@ -4647,16 +4647,16 @@ extension MaktabahNativeSceneSession {
         return true
     }
 
-    func retainSearchResults(_ query: ActionSearchResultsQuery, requestID: UUID) throws -> MaktabahNativeSearchResultsBinding {
+    func retainSearchResults(_ query: ActionSearchResultsQuery, requestID: UUID) throws -> MaayanotNativeSearchResultsBinding {
         try validateSearchPresentation()
         guard canPrepareSearchResults() else {
             throw UIRouteError(.unavailable, "native_search_owner_unavailable")
         }
-        let retained = try MaktabahNativeSearchResultsBinding(manager: bindings.manager, query: query, requestID: requestID)
+        let retained = try MaayanotNativeSearchResultsBinding(manager: bindings.manager, query: query, requestID: requestID)
         searchResultsBinding = retained
         return retained
     }
-    func releaseSearchResults(_ binding: MaktabahNativeSearchResultsBinding) {
+    func releaseSearchResults(_ binding: MaayanotNativeSearchResultsBinding) {
         if searchResultsBinding === binding { searchResultsBinding = nil }
     }
     func prepareSearchResults(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
@@ -4734,7 +4734,7 @@ extension MaktabahNativeSceneSession {
             throw UIRouteError(.unavailable, "native_phone_toc_parent_binding_required")
         }
         guard destination.rawValue == "native.settings"
-            || (MaktabahNativeRootDestination(rawValue: destination.rawValue) != nil && isRootAvailable(destination)) else {
+            || (MaayanotNativeRootDestination(rawValue: destination.rawValue) != nil && isRootAvailable(destination)) else {
             throw UIRouteError(.notSupported, "native_surface_not_installed")
         }
         let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)

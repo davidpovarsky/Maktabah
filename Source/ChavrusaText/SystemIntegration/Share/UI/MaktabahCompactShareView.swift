@@ -16,7 +16,7 @@ struct MaktabahCompactShareView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 HStack {
-                    Picker(MaktabahShareCopy.backend, selection: $model.backend) {
+                    Picker(MaayanotShareCopy.backend, selection: $model.backend) {
                         ForEach(BackendID.allCases) { backend in
                             Text(LibraryPresentationPolicy.prefersHebrew()
                                 ? backend.displayName : backend.englishDisplayName).tag(backend)
@@ -24,9 +24,9 @@ struct MaktabahCompactShareView: View {
                     }
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("system-share-backend")
-                    Picker(MaktabahShareCopy.title, selection: $model.surface) {
-                        Text(MaktabahShareCopy.search).tag(MaktabahCompactShareModel.Surface.search)
-                        Text(MaktabahShareCopy.library).tag(MaktabahCompactShareModel.Surface.library)
+                    Picker(MaayanotShareCopy.title, selection: $model.surface) {
+                        Text(MaayanotShareCopy.search).tag(MaktabahCompactShareModel.Surface.search)
+                        Text(MaayanotShareCopy.library).tag(MaktabahCompactShareModel.Surface.library)
                     }
                     .pickerStyle(.segmented)
                 }
@@ -34,7 +34,7 @@ struct MaktabahCompactShareView: View {
                 .padding(.bottom, 8)
 
                 if model.isLoadingInput {
-                    ProgressView(MaktabahShareCopy.loading).frame(maxHeight: .infinity)
+                    ProgressView(MaayanotShareCopy.loading).frame(maxHeight: .infinity)
                 } else if model.surface == .search {
                     search
                 } else {
@@ -42,11 +42,11 @@ struct MaktabahCompactShareView: View {
                 }
             }
             .background(Color.appBackground)
-            .navigationTitle(saveNote == nil ? MaktabahShareCopy.title : MaktabahShareCopy.saveTitle)
+            .navigationTitle(saveNote == nil ? MaayanotShareCopy.title : MaayanotShareCopy.saveTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(MaktabahShareCopy.cancel, action: cancel)
+                    Button(MaayanotShareCopy.cancel, action: cancel)
                         .accessibilityIdentifier("system-share-cancel")
                 }
             }
@@ -67,7 +67,7 @@ struct MaktabahCompactShareView: View {
     private var search: some View {
         VStack(spacing: 8) {
             HStack {
-                TextField(MaktabahShareCopy.query, text: $model.query, axis: .vertical)
+                TextField(MaayanotShareCopy.query, text: $model.query, axis: .vertical)
                     .lineLimit(1...3)
                     .textFieldStyle(.roundedBorder)
                     .submitLabel(.search)
@@ -76,14 +76,14 @@ struct MaktabahCompactShareView: View {
                 Button { model.search() } label: {
                     Image(icon: .search)
                 }
-                .accessibilityLabel(MaktabahShareCopy.search)
+                .accessibilityLabel(MaayanotShareCopy.search)
                 .accessibilityIdentifier("system-share-submit")
                 .disabled(model.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(.horizontal)
-            Picker(MaktabahShareCopy.mode, selection: $model.searchMode) {
-                Text(MaktabahShareCopy.phrase).tag(OtzariaActionCore.ActionSearchQuery.Mode.phrase)
-                Text(MaktabahShareCopy.contains).tag(OtzariaActionCore.ActionSearchQuery.Mode.contains)
+            Picker(MaayanotShareCopy.mode, selection: $model.searchMode) {
+                Text(MaayanotShareCopy.phrase).tag(OtzariaActionCore.ActionSearchQuery.Mode.phrase)
+                Text(MaayanotShareCopy.contains).tag(OtzariaActionCore.ActionSearchQuery.Mode.contains)
             }
             .pickerStyle(.segmented)
             .padding(.horizontal)
@@ -95,15 +95,15 @@ struct MaktabahCompactShareView: View {
 
             if model.isSearching {
                 HStack {
-                    ProgressView(MaktabahShareCopy.searching)
-                    Button(MaktabahShareCopy.stop) { model.stopSearch() }
+                    ProgressView(MaayanotShareCopy.searching)
+                    Button(MaayanotShareCopy.stop) { model.stopSearch() }
                 }
                 .padding(8)
             }
 
             if model.hits.isEmpty && !model.isSearching {
                 ContentUnavailableView(
-                    model.hasSearched ? MaktabahShareCopy.noResults : MaktabahShareCopy.enterQuery,
+                    model.hasSearched ? MaayanotShareCopy.noResults : MaayanotShareCopy.enterQuery,
                     icon: .search)
             } else {
                 List {
@@ -112,7 +112,7 @@ struct MaktabahCompactShareView: View {
                             if let item = model.resultItem(hit) {
                                 SearchResultRow(item: item)
                             } else {
-                                Label(MaktabahShareCopy.sourceUnavailable, icon: .book)
+                                Label(MaayanotShareCopy.sourceUnavailable, icon: .book)
                             }
                         }
                         .buttonStyle(.plain)
@@ -120,7 +120,7 @@ struct MaktabahCompactShareView: View {
                         .listRowBackground(Color.appBackground)
                     }
                     if model.nextOffset != nil {
-                        Button(MaktabahShareCopy.more) { model.search(loadMore: true) }
+                        Button(MaayanotShareCopy.more) { model.search(loadMore: true) }
                             .disabled(model.isSearching)
                             .accessibilityIdentifier("system-share-more")
                     }
@@ -133,33 +133,33 @@ struct MaktabahCompactShareView: View {
 
     @ViewBuilder private var catalog: some View {
         if model.isLoadingCatalog {
-            ProgressView(MaktabahShareCopy.loading).frame(maxHeight: .infinity)
+            ProgressView(MaayanotShareCopy.loading).frame(maxHeight: .infinity)
         } else if let error = model.catalogError {
             ContentUnavailableView {
-                Label(MaktabahShareCopy.failure, icon: .library)
+                Label(MaayanotShareCopy.failure, icon: .library)
             } description: {
                 Text(error)
             } actions: {
-                Button(MaktabahShareCopy.retry) { model.loadCatalog() }
+                Button(MaayanotShareCopy.retry) { model.loadCatalog() }
             }
         } else {
-            MaktabahCompactCatalogList(nodes: model.catalog, model: model)
+            MaayanotCompactCatalogList(nodes: model.catalog, model: model)
         }
     }
 
     @ViewBuilder private var reader: some View {
         Group {
             if model.isReading {
-                ProgressView(MaktabahShareCopy.loading)
+                ProgressView(MaayanotShareCopy.loading)
             } else if let section = model.section {
                 VStack(spacing: 0) {
                     if model.selectedText != nil {
                         HStack {
-                            Text(MaktabahShareCopy.selected).font(.caption)
+                            Text(MaayanotShareCopy.selected).font(.caption)
                                 .accessibilityIdentifier("system-share-selection-witness")
                                 .accessibilityValue(model.selectionAccessibilityValue)
                             Spacer()
-                            Button(MaktabahShareCopy.clearSelection) { model.clearSelection() }
+                            Button(MaayanotShareCopy.clearSelection) { model.clearSelection() }
                                 .font(.caption)
                         }
                         .padding(.horizontal)
@@ -167,7 +167,7 @@ struct MaktabahCompactShareView: View {
                     LibraryCompactTextView(section: section, maximumSegments: 32,
                         isTruncated: model.isTruncated, mode: TextViewState.shared.readerTextMode,
                         selectionActions: { locator, range, text, _ in
-                            [UIAction(title: MaktabahShareCopy.useSelection,
+                            [UIAction(title: MaayanotShareCopy.useSelection,
                                 image: UIImage(icon: .textIntegrity)) { _ in
                                 model.select(sourceText: text, range: range, locator: locator)
                             }]
@@ -175,18 +175,18 @@ struct MaktabahCompactShareView: View {
                 }
             } else {
                 ContentUnavailableView {
-                    Label(MaktabahShareCopy.sourceUnavailable, icon: .book)
+                    Label(MaayanotShareCopy.sourceUnavailable, icon: .book)
                 } description: {
                     Text(model.readerError ?? "")
                 } actions: {
-                    Button(MaktabahShareCopy.retry) { model.retryReading() }
+                    Button(MaayanotShareCopy.retry) { model.retryReading() }
                 }
             }
         }
-        .navigationTitle(MaktabahShareCopy.source)
+        .navigationTitle(MaayanotShareCopy.source)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $model.sourcePanel) { panel in
-            MaktabahCompactSourceLinksView(model: model, panel: panel)
+            MaayanotCompactSourceLinksView(model: model, panel: panel)
         }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -197,35 +197,35 @@ struct MaktabahCompactShareView: View {
                     .accessibilityIdentifier("system-share-ask-passage")
                     // Saving retains the original read/copy action in this same host.
                     if saveNote != nil, let finish {
-                        Button(MaktabahShareCopy.copySource) {
+                        Button(MaayanotShareCopy.copySource) {
                             if let text = model.returnedText { finish(text) }
                         }
                         .disabled(model.returnedText == nil)
                         .accessibilityIdentifier("system-share-use-source")
                     }
                     if let addFavorite {
-                        Button(MaktabahShareCopy.addFavorite, icon: .addFavorite, action: addFavorite)
+                        Button(MaayanotShareCopy.addFavorite, icon: .addFavorite, action: addFavorite)
                             .accessibilityIdentifier("system-share-add-favorite")
                     }
-                    Button(MaktabahShareCopy.contents, icon: .contents) {
+                    Button(MaayanotShareCopy.contents, icon: .contents) {
                         model.sourcePanel = .contents
                     }
-                    Button(MaktabahShareCopy.related, icon: .relatedSources) {
+                    Button(MaayanotShareCopy.related, icon: .relatedSources) {
                         model.sourcePanel = .related
                     }
                 } label: {
-                    Label(MaktabahShareCopy.sourceActions, icon: .more)
+                    Label(MaayanotShareCopy.sourceActions, icon: .more)
                 }
                 .disabled(model.section == nil || model.isReading)
                 .accessibilityIdentifier("system-share-source-actions")
             }
             ToolbarItem(placement: .confirmationAction) {
                 if let saveNote {
-                    Button(MaktabahShareCopy.addNote, action: saveNote)
+                    Button(MaayanotShareCopy.addNote, action: saveNote)
                         .disabled(model.preferredPassageLocator == nil || model.isReading)
                         .accessibilityIdentifier("system-share-add-note")
                 } else {
-                    Button(MaktabahShareCopy.copySource) {
+                    Button(MaayanotShareCopy.copySource) {
                         if let text = model.returnedText { finish?(text) }
                     }
                     .disabled(model.returnedText == nil || finish == nil)
@@ -235,12 +235,12 @@ struct MaktabahCompactShareView: View {
         }
         .accessibilityIdentifier("system-share-reader")
         .sheet(isPresented: $showsPassageQuestion) {
-            MaktabahHanlinSharePresentation(reader: model)
+            MaayanotHanlinSharePresentation(reader: model)
         }
     }
 }
 
-private struct MaktabahCompactCatalogList: View {
+private struct MaayanotCompactCatalogList: View {
     let nodes: [LibraryCatalogNode]
     let model: MaktabahCompactShareModel
 
@@ -253,7 +253,7 @@ private struct MaktabahCompactCatalogList: View {
                 .buttonStyle(.plain)
             } else if !node.children.isEmpty {
                 NavigationLink {
-                    MaktabahCompactCatalogList(nodes: node.children, model: model)
+                    MaayanotCompactCatalogList(nodes: node.children, model: model)
                         .navigationTitle(model.title(node))
                 } label: {
                     Label(model.title(node), icon: .folder)

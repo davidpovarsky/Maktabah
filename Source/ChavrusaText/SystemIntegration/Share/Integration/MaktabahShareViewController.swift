@@ -20,12 +20,12 @@ final class MaktabahShareViewController: UIViewController {
         }, finish: { [weak self] text in
             self?.complete(text: text)
         })
-        MaktabahExtensionViewHost.install(root, in: self)
+        MaayanotExtensionViewHost.install(root, in: self)
 
         inputTask = Task { [weak self, weak model] in
             guard let self, let model, let context = extensionContext else { return }
             do {
-                let input = try await MaktabahExtensionInputLoader.load(from: context)
+                let input = try await MaayanotExtensionInputLoader.load(from: context)
                 try Task.checkCancellation()
                 guard !didFinish else { return }
                 model.receive(input)
@@ -60,7 +60,7 @@ final class MaktabahShareViewController: UIViewController {
         // The explicit Copy Source button is a user-initiated clipboard write.
         UIPasteboard.general.string = text
         let item = NSExtensionItem()
-        item.attributedTitle = NSAttributedString(string: MaktabahShareCopy.source)
+        item.attributedTitle = NSAttributedString(string: MaayanotShareCopy.source)
         item.attributedContentText = NSAttributedString(string: text)
         item.attachments = [NSItemProvider(object: text as NSString)]
         extensionContext?.completeRequest(returningItems: [item])

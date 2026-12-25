@@ -15,7 +15,7 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     var nativeRoutingOwner: UUID?
     var nativeRoutingLastLayout: String?
     var nativeRoutingRevealID: UUID?
-    weak var nativeRoutingBookInfoCoverage: MaktabahNativeOriginalBookInformationCoverage?
+    weak var nativeRoutingBookInfoCoverage: MaayanotNativeOriginalBookInformationCoverage?
     var onBookSelected: ((BooksData) -> Void)?
     var onSelectionChanged: (() -> Void)?
     var onDeleteBook: ((BooksData) -> Void)?

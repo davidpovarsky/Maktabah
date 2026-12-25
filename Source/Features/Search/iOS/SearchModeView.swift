@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SearchModeView: View {
     @Environment(iOSNavigationManager.self) var navigationManager: iOSNavigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.isSearching) var isSearching
     @Environment(\.searchResultZoom) private var zoom
     @State private var searchMotion = GlobalSearchMotion()
@@ -63,7 +63,7 @@ struct SearchModeView: View {
         }
         .sheet(isPresented: nativeSavedResultsBinding($showingSavedResults)) {
             iOSSavedResultsView()
-                .environment(\.maktabahNativeRoutingSession, nativeRoutingSession)
+                .environment(\.maayanotNativeRoutingSession, nativeRoutingSession)
         }
         .animation(.easeInOut(duration: 0.5), value: session.results.isEmpty)
         .animation(.interpolatingSpring(stiffness: 300, damping: 20),
@@ -77,7 +77,7 @@ struct SearchModeView: View {
             if session.selectedBookIds != viewModel.selectedBookIds {
                 session.selectedBookIds = viewModel.selectedBookIds
             }
-            if BackendCoordinator.shared.usesNativeMaktabahDataPath {
+            if BackendCoordinator.shared.usesNativeMaayanotDataPath {
                 ftsManager.checkNeedsMigration()
             }
         }
@@ -255,7 +255,7 @@ struct SearchModeView: View {
 
     @ViewBuilder
     private func ftsMigrationBanner() -> some View {
-        if BackendCoordinator.shared.usesNativeMaktabahDataPath && ftsManager.needsMigration && !hideFtsMigrationBanner && !ftsManager.isMigrating {
+        if BackendCoordinator.shared.usesNativeMaayanotDataPath && ftsManager.needsMigration && !hideFtsMigrationBanner && !ftsManager.isMigrating {
             VStack(spacing: 8) {
                 HStack {
                     Image(systemName: "sparkles")

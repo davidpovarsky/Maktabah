@@ -5,7 +5,7 @@ import ChavrusaUIRoutingHost
 
 /// Independently read presentation fields, separate from R's ownership epoch.
 /// A missing current-reader witness is unavailable, not inspector=false.
-struct MaktabahNativePublicPresentation {
+struct MaayanotNativePublicPresentation {
     let ready: Bool
     let historyRootAvailable: Bool
     let tableOfContentsAvailable: Bool
@@ -45,7 +45,7 @@ struct MaktabahNativePublicPresentation {
 
 /// App-target adapter over immutable R44 producer APIs. Not an executor, cache,
 /// permission authority or public registration. Composition opts in separately.
-@MainActor final class MaktabahNativePublicBindingAdapter: UIPublicNavigationBindingPort, MaktabahNativeWorkspaceOwnerObserver {
+@MainActor final class MaktabahNativePublicBindingAdapter: UIPublicNavigationBindingPort, MaayanotNativeWorkspaceOwnerObserver {
     let sceneID: UIStableID
     private weak var manager: iOSNavigationManager?
     private weak var workspace: StudyWorkspaceNavigationAdapter?
@@ -58,7 +58,7 @@ struct MaktabahNativePublicPresentation {
     private let lease: NativeNavigationAuthority.Lease
     private let directory: NativeSceneDirectory
     private let backend: any ActionSynchronousBackendStatePort
-    private let presentation: @MainActor () throws -> MaktabahNativePublicPresentation
+    private let presentation: @MainActor () throws -> MaayanotNativePublicPresentation
     private let validateParentSource: @MainActor (UIDestinationID, UUID) throws -> Void
     private let validateComponentSource: @MainActor (UIDestinationID, UIDestinationID, UUID) throws -> Void
     private let invalidated: @MainActor () -> Void
@@ -69,7 +69,7 @@ struct MaktabahNativePublicPresentation {
          workspaceOwner: MaktabahNativeWorkspaceOwner,
          authority: NativeNavigationAuthority, lease: NativeNavigationAuthority.Lease,
          directory: NativeSceneDirectory, backend: any ActionSynchronousBackendStatePort,
-         presentation: @escaping @MainActor () throws -> MaktabahNativePublicPresentation,
+         presentation: @escaping @MainActor () throws -> MaayanotNativePublicPresentation,
          validateParentSource: @escaping @MainActor (UIDestinationID, UUID) throws -> Void = { destination, _ in
              guard MaktabahNativeWorkspacePresentationBinding.Parent(rawValue: destination.rawValue) == nil,
                    !MaktabahNativeSefariaSurfaceBinding.accepts(destination),
@@ -141,7 +141,7 @@ struct MaktabahNativePublicPresentation {
         }
         if let component {
             let search = destination.rawValue == "native.search" && presentation == .currentTab
-                && (component.rawValue == "native.search.query" || component == MaktabahNativeSearchEntryBinding.anchor)
+                && (component.rawValue == "native.search.query" || component == MaayanotNativeSearchEntryBinding.anchor)
             let settings = destination == MaktabahNativeSettingsComponents.destination && presentation == .sheet
                 && MaktabahNativeSettingsComponents.descriptors.contains { $0.anchor == component }
             let library = destination == MaktabahNativeLibraryComponents.destination && presentation == .currentTab
@@ -164,7 +164,7 @@ struct MaktabahNativePublicPresentation {
         case ("native.reader.toc", .currentTab, false): return .tableOfContents
         case ("native.history", .currentTab, false): return .history
         case ("native.search", .currentTab, false):
-            guard MaktabahNativeRootDestination.search.isAvailable else { throw UIRouteError(.notSupported, "native_search_unavailable") }
+            guard MaayanotNativeRootDestination.search.isAvailable else { throw UIRouteError(.notSupported, "native_search_unavailable") }
             return .search
         case ("native.annotations", .currentTab, false): return .annotations
         case ("native.annotations.editor", .sheet, false): return .annotationEditor
@@ -222,7 +222,7 @@ struct MaktabahNativePublicPresentation {
             tab = .absent; inspector = actualInspectorVisible
         case .reader:
             guard let wanted = intent.content else { throw ActionPortError.notSupported }
-            _ = try MaktabahNativeReaderBinding.appDestination(wanted)
+            _ = try MaayanotNativeReaderBinding.appDestination(wanted)
             if intent.presentation == .newTab {
                 guard wanted.presentationMode == .newTab, let workspace,
                       let reservation = try? workspace.reservedNativeReader(requestID: requestId),
@@ -265,7 +265,7 @@ struct MaktabahNativePublicPresentation {
                       target.workKey == wanted.sectionLocator.workKey else {
                     throw UIRouteError(.unavailable, "current_reader_binding_unavailable")
                 }
-                _ = try MaktabahNativeReaderBinding.appDestination(wanted)
+                _ = try MaayanotNativeReaderBinding.appDestination(wanted)
                 tab = .present(stable); inspector = actualInspector
             }
         }

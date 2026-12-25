@@ -29,52 +29,52 @@ struct HanlinQueryCancellationChecks {
     static func main() async throws {
         var rows: [Row] = []
         rows.append(await check("cancelled_empty_identifiers", cancelled: true, error: "CancellationError") {
-            try await MaktabahHanlinConnectionQuery().entities(for: [])
+            try await MaayanotHanlinConnectionQuery().entities(for: [])
         })
         rows.append(await check("cancelled_identifiers_do_not_load", cancelled: true, error: "CancellationError") {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["a"])
         })
         rows.append(await check("cancelled_suggestions_do_not_list", cancelled: true, error: "CancellationError") {
-            try await MaktabahHanlinConnectionQuery().suggestedEntities()
+            try await MaayanotHanlinConnectionQuery().suggestedEntities()
         })
         rows.append(await check("cancelled_matching_do_not_list", cancelled: true, error: "CancellationError") {
-            try await MaktabahHanlinConnectionQuery().entities(matching: "alpha")
+            try await MaayanotHanlinConnectionQuery().entities(matching: "alpha")
         })
         rows.append(await check("cancelled_empty_matching", cancelled: true, error: "CancellationError") {
-            try await MaktabahHanlinConnectionQuery().entities(matching: "")
+            try await MaayanotHanlinConnectionQuery().entities(matching: "")
         })
         rows.append(await check("cancellation_during_final_load", load: .cancel, error: "CancellationError", loads: 1) {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["a"])
         })
         rows.append(await check("cancellation_during_list", available: .cancel, error: "CancellationError", lists: 1) {
-            try await MaktabahHanlinConnectionQuery().suggestedEntities()
+            try await MaayanotHanlinConnectionQuery().suggestedEntities()
         })
         rows.append(await check("load_cancellation_is_not_unavailable", load: .throwCancellation, error: "CancellationError", loads: 1) {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["a"])
         })
         rows.append(await check("list_cancellation_is_not_unavailable", available: .throwCancellation, error: "CancellationError", lists: 1) {
-            try await MaktabahHanlinConnectionQuery().suggestedEntities()
+            try await MaayanotHanlinConnectionQuery().suggestedEntities()
         })
         rows.append(await check("storage_failure_keeps_redacted_error", load: .unavailable, error: "unavailable", loads: 1) {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["a"])
         })
         rows.append(await check("requested_identity_order", ids: ["b", "a"], loads: 2) {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["b", "a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["b", "a"])
         })
         rows.append(await check("suggestion_identity_order", ids: ["a", "b"], lists: 1) {
-            try await MaktabahHanlinConnectionQuery().suggestedEntities()
+            try await MaayanotHanlinConnectionQuery().suggestedEntities()
         })
         rows.append(await check("model_search_preserved", ids: ["a"], lists: 1) {
-            try await MaktabahHanlinConnectionQuery().entities(matching: "beta")
+            try await MaayanotHanlinConnectionQuery().entities(matching: "beta")
         })
         rows.append(await check("duplicate_identifiers_refused", error: "invalidScope") {
-            try await MaktabahHanlinConnectionQuery().entities(for: ["a", "a"])
+            try await MaayanotHanlinConnectionQuery().entities(for: ["a", "a"])
         })
         rows.append(await check("query_byte_limit_preserved", error: "invalidScope") {
-            try await MaktabahHanlinConnectionQuery().entities(matching: String(repeating: "א", count: 257))
+            try await MaayanotHanlinConnectionQuery().entities(matching: String(repeating: "א", count: 257))
         })
         rows.append(await check("empty_identifiers_remain_empty") {
-            try await MaktabahHanlinConnectionQuery().entities(for: [])
+            try await MaayanotHanlinConnectionQuery().entities(for: [])
         })
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         print(String(decoding: try encoder.encode(rows), as: UTF8.self))

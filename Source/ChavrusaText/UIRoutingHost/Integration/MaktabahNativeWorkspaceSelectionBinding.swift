@@ -14,14 +14,14 @@ final class MaktabahNativeWorkspaceSelectionBinding {
     let requestID: UUID
     let target: NativeWorkspaceSelectionIntentService.Selection
     private let bindings: MaktabahNativeSceneBindings
-    private let source: MaktabahNativeWorkspaceProjectionSource
+    private let source: MaayanotNativeWorkspaceProjectionSource
     private let workspace: StudyWorkspaceNavigationAdapter
     private let store: StudyWorkspaceStore
     private let originalNative: StudyWorkspaceMappingObservation
     private let originalStored: StudyWorkspaceMappingObservation
     private let prepared: StudyWorkspacePreparedGroupSelection
     private let backendObservation: StudyWorkspaceGroupBackendObservation
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private let selectionRevision: UInt64
     private let settingsRevision: UInt64
     private let modeRevision: UInt64
@@ -41,7 +41,7 @@ final class MaktabahNativeWorkspaceSelectionBinding {
     private(set) var isApplied = false
 
     static func catalog(sceneID: UIStableID, manager: iOSNavigationManager,
-                        source: MaktabahNativeWorkspaceProjectionSource,
+                        source: MaayanotNativeWorkspaceProjectionSource,
                         windowTitle: String) throws -> [NativeWorkspaceSelectionIntentService.Selection] {
         guard source.isAuthoritative, let workspace = try source.read(),
               workspace.sceneID == sceneID.rawValue, workspace.attached, !workspace.isSwitching,
@@ -136,8 +136,8 @@ final class MaktabahNativeWorkspaceSelectionBinding {
     }
 
     init(requestID: UUID, target: NativeWorkspaceSelectionIntentService.Selection,
-         bindings: MaktabahNativeSceneBindings, source: MaktabahNativeWorkspaceProjectionSource,
-         viewerParentHost: MaktabahNativeViewerParentHost? = nil,
+         bindings: MaktabahNativeSceneBindings, source: MaayanotNativeWorkspaceProjectionSource,
+         viewerParentHost: MaayanotNativeViewerParentHost? = nil,
          foreignReady: @escaping @MainActor () -> Bool,
          readForeignPresentations: @escaping @MainActor () -> Void) throws {
         let manager = bindings.manager

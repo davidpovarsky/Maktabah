@@ -5,7 +5,7 @@ import Foundation
 struct MaktabahHanlinConnectionEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(
         name: LocalizedStringResource("Saved model connection", table: "SystemIntegration"))
-    static let defaultQuery = MaktabahHanlinConnectionQuery()
+    static let defaultQuery = MaayanotHanlinConnectionQuery()
     let id: String
     @Property(title: LocalizedStringResource("Study profile and group", table: "SystemIntegration")) var name: String
     @Property(title: LocalizedStringResource("Model", table: "SystemIntegration")) var model: String
@@ -18,7 +18,7 @@ struct MaktabahHanlinConnectionEntity: AppEntity {
     }
 }
 
-struct MaktabahHanlinConnectionQuery: EntityStringQuery {
+struct MaayanotHanlinConnectionQuery: EntityStringQuery {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
 
     func entities(for identifiers: [String]) async throws -> [MaktabahHanlinConnectionEntity] {

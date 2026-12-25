@@ -3004,7 +3004,7 @@ extension NativeRoutingAcceptanceTests {
             captureSystemDialogEvidence(evidenceName + "-outcome", springboard: springboard)
         }
 
-        // This is the existing AppShortcut phrase from MaktabahNativeShortcuts,
+        // This is the existing AppShortcut phrase from MaayanotNativeShortcuts,
         // using the actual English root title and iOS CFBundleDisplayName.
         let phrase = "Open History in ChavrusaText"
         let input: [String: Any] = [

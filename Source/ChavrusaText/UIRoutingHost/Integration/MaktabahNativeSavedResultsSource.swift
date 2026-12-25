@@ -44,7 +44,7 @@ import ChavrusaUIRoutingHost
     private let results: [Int64: Result]
     private let folderResults: [Int64?: [ResultNode]]
     private let parents: [Int64: Int64?]
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let observation: MaayanotNativeComponentSourceObservation
     private var retired = false
 
     init(model: ResultsViewModel, sceneID: UIStableID) throws {
@@ -109,7 +109,7 @@ import ChavrusaUIRoutingHost
         self.model = model; self.sceneID = sceneID; self.revision = revision
         roots = model.folderRoots; folderResults = model.folderResults; parents = model.parentById
         self.folders = folders; self.results = results; self.entries = entries
-        observation = MaktabahNativeComponentSourceObservation {
+        observation = MaayanotNativeComponentSourceObservation {
             _ = model.nativeLoadLifetime.settledRevision
             _ = model.folderRoots; _ = model.folderResults; _ = model.folderById
             _ = model.parentById; _ = model.resultById

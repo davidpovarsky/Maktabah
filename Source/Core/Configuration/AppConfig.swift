@@ -379,17 +379,17 @@ enum AppConfig {
                 #endif
             }()
 
-            let maktabahDir = appSupport.appendingPathComponent(folderName, isDirectory: true)
+            let maayanotDir = appSupport.appendingPathComponent(folderName, isDirectory: true)
 
             // Buat folder Maktabah kalau belum ada
-            if !fm.fileExists(atPath: maktabahDir.path) {
+            if !fm.fileExists(atPath: maayanotDir.path) {
                 try fm.createDirectory(
-                    at: maktabahDir,
+                    at: maayanotDir,
                     withIntermediateDirectories: true
                 )
             }
 
-            return maktabahDir
+            return maayanotDir
         } catch {
             Logger.app.error("Failed to create Maktabah folder: \(error.localizedDescription, privacy: .public)")
             return nil

@@ -33,7 +33,7 @@ for variant, raw in [("baseline", original(relative)), ("candidate", (root / rel
     dest = output / variant; dest.mkdir()
     (dest / "CompleteOriginal.swift").write_bytes(raw)
     text = raw.decode()
-    start = text.index("struct MaktabahBackgroundBookQuery: EntityStringQuery {")
+    start = text.index("struct MaayanotBackgroundBookQuery: EntityStringQuery {")
     query = text[start:text.rindex("\n#endif")] + "\n"
     assert query.count("func entities(") == 4 and query.count("func suggestedEntities(") == 2
     (dest / "OriginalQueries.swift").write_text("import Foundation\n\n" + query)

@@ -4,9 +4,9 @@ import SwiftUI
 #if !MAKTABAH_EXTENSION
 #if canImport(Expo)
 internal import Expo
-typealias MaktabahAppDelegateBase = ExpoAppDelegate
+typealias MaayanotAppDelegateBase = ExpoAppDelegate
 #else
-typealias MaktabahAppDelegateBase = NSObject
+typealias MaayanotAppDelegateBase = NSObject
 #endif
 
 @main
@@ -241,7 +241,7 @@ struct MaktabahApp: App {
                     WidgetUpdateCoordinator.shared.flushPendingUpdatesTask(forceCloudKit: true)
                 }
             case .background:
-                MaktabahStoreSuspension.retire()
+                MaayanotStoreSuspension.retire()
                 OtzariaTantivySearchRepository.shared.closeAllEngines()
             @unknown default: break
             }
@@ -264,13 +264,13 @@ struct MaktabahApp: App {
 /// Keep the OS background assertion only while an original in-flight
 /// connection still owns its lease. Never unlock a captured transaction.
 @MainActor
-private final class MaktabahStoreSuspension {
+private final class MaayanotStoreSuspension {
     private var identifier: UIBackgroundTaskIdentifier = .invalid
 
     static func retire() {
         MaktabahSpotlightLifecycle.shared.suspend()
         guard !MaktabahUserDataEnvironment.isSuspended else { return }
-        let drain = MaktabahStoreSuspension()
+        let drain = MaayanotStoreSuspension()
         drain.identifier = UIApplication.shared.beginBackgroundTask(withName: "Close shared stores") {
             Task { @MainActor in drain.finish() }
         }
@@ -321,7 +321,7 @@ enum ExpoKVCSupport {
 
 #if canImport(Expo)
 @MainActor
-class AppDelegate: MaktabahAppDelegateBase {
+class AppDelegate: MaayanotAppDelegateBase {
     override func buildMenu(with builder: any UIMenuBuilder) {
         super.buildMenu(with: builder)
         MaktabahSystemMenus.buildMenu(with: builder)
@@ -431,7 +431,7 @@ class AppDelegate: MaktabahAppDelegateBase {
 
     override func applicationDidEnterBackground(_ application: UIApplication) {
         super.applicationDidEnterBackground(application)
-        MaktabahStoreSuspension.retire()
+        MaayanotStoreSuspension.retire()
         OtzariaTantivySearchRepository.shared.closeAllEngines()
     }
 

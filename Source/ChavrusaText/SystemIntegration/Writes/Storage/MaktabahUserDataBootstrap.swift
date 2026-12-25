@@ -15,13 +15,13 @@ enum MaktabahUserDataBootstrap {
         do {
             guard let storage = MaktabahUserDataEnvironment.storage else {
                 #if os(iOS)
-                throw MaktabahUserDataStorageError.notPrepared
+                throw MaayanotUserDataStorageError.notPrepared
                 #else
                 MaktabahUserDataEnvironment.setSuspended(false)
                 return nil
                 #endif
             }
-            guard let legacy = AppConfig.appSupportDir else { throw MaktabahUserDataStorageError.notPrepared }
+            guard let legacy = AppConfig.appSupportDir else { throw MaayanotUserDataStorageError.notPrepared }
             let custom = AppConfig.resolvedPath(for: AppConfig.annotationsAndResultsFolder)
             disconnectOriginalStores()
             let ready = try storage.prepare(legacyFolder: legacy, customFolder: custom) { folder in
@@ -39,7 +39,7 @@ enum MaktabahUserDataBootstrap {
     static func changeFolder(from source: URL, to destination: URL,
                              validate: () throws -> Void = {},
                              move: () throws -> Void) throws {
-        guard !MaktabahUserDataEnvironment.isSuspended else { throw MaktabahUserDataStorageError.notPrepared }
+        guard !MaktabahUserDataEnvironment.isSuspended else { throw MaayanotUserDataStorageError.notPrepared }
         disconnectOriginalStores()
         do {
             if let storage = MaktabahUserDataEnvironment.storage {

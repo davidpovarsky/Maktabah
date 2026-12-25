@@ -40,7 +40,7 @@ final class ReaderStageTests: XCTestCase {
         @State var tab: iOSTab
         @State private var columns: NavigationSplitViewVisibility = .detailOnly
         @State private var settings = false
-        @State private var publications = MaktabahNativeRootPublicationSource()
+        @State private var publications = MaayanotNativeRootPublicationSource()
         @State private var sidebar = ReaderSidebarPageCoordinator()
 
         var body: some View {
@@ -65,7 +65,7 @@ final class ReaderStageTests: XCTestCase {
         var restoresSavedSession = false
         @State var tab: iOSTab
         @State private var settings = false
-        @State private var publications = MaktabahNativeRootPublicationSource()
+        @State private var publications = MaayanotNativeRootPublicationSource()
 
         var body: some View {
             iPhoneLayout(bManager: manager,

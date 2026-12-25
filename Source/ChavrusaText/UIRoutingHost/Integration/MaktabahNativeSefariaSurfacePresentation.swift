@@ -28,7 +28,7 @@ struct MaktabahNativeSefariaSurfacePresentation: ViewModifier {
                 if next == nil, let original { original.binding.dismiss(identity: original.id) }
             })) { mounted in
                 OriginalSefariaSheet(identity: mounted.identity, binding: mounted.binding)
-                    .environment(\.maktabahNativeRoutingSession, mounted.session)
+                    .environment(\.maayanotNativeRoutingSession, mounted.session)
             }
             .onChange(of: backend.activeBackendID) { _, value in
                 guard value != .sefariaEmbedded, let original = item else { return }

@@ -6,13 +6,13 @@ import HanlinChatUI
 /// Transient extension presentation. The original SDK remains the model and
 /// renderer owner; this object saves no conversation or response history.
 @MainActor @Observable
-final class MaktabahCompactHanlinModel {
+final class MaayanotCompactHanlinModel {
     let selection: MaktabahHanlinPassageSelection
     let passageTitle: String
     private(set) var question = "" { didSet { if !question.utf8.elementsEqual(oldValue.utf8) { draftRevision = UUID() } } }
     var connectionID = ""
     private(set) var connections: [MaktabahHanlinConnections.Saved] = []
-    private(set) var response: MaktabahHanlinAnswer?
+    private(set) var response: MaayanotHanlinAnswer?
     private(set) var errorMessage: String?
     private(set) var isRunning = false
     private(set) var progressText = ""

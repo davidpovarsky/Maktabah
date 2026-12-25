@@ -118,7 +118,7 @@ struct OtzariaAutomaticLinksGroup: View {
 struct OtzariaReaderSourcesInspectorHost: View {
     var viewModel: ReaderViewModel
     var navigationManager: iOSNavigationManager
-    @Binding var inspectorSession: MaktabahTorahInspectorSession
+    @Binding var inspectorSession: MaayanotTorahInspectorSession
     @Binding var selectedTool: TorahStudyTool
     @Binding var selectedToolID: TorahStudyToolID
     let showsCloseButton: Bool
@@ -129,7 +129,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     let onDeleteNote: ((TorahInspectorNote, TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
     var onNoteUnavailable: ((Error) -> Void)? = nil
     var nativeSheet: NativeStudySheetContent? = nil
-    var nativeNavigation: MaktabahNativeInspectorWorkspace? = nil
+    var nativeNavigation: MaayanotNativeInspectorWorkspace? = nil
     @ObservedObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
     var hanlinPresenter: OtzariaHanlinInspectorPresenter? = nil
@@ -176,7 +176,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             // old registration callbacks before replacing the native session.
             inspectorSession.retireProviderSources()
             viewModel.closeReaderInspector()
-            inspectorSession = MaktabahTorahInspectorSession(viewModel: viewModel,
+            inspectorSession = MaayanotTorahInspectorSession(viewModel: viewModel,
                 preferredMode: viewModel.currentReaderTextMode)
         }
     }
@@ -218,7 +218,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 let context = MaktabahNativeInspectorSelection.HostContext(
                     session: inspectorSession, repository: inspectorSession.repository, selection: selection,
                     contentID: contentID, expandOriginalPeek: nativeSheet?.expand)
-                let marker = MaktabahNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)
+                let marker = MaayanotNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)
                 marker.id(marker.identity)
             }
         }
@@ -311,7 +311,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
 
     @MainActor
     private func capturedSourceScope(selection: TorahInspectorSelection,
-                                     session: MaktabahTorahInspectorSession,
+                                     session: MaayanotTorahInspectorSession,
                                      repository: TorahInspectorRepository) -> CapturedSourceScope? {
         guard nativeSheet?.isPeek != true, let registry = repository.sourceRegistry else { return nil }
         let reader = viewModel
@@ -361,7 +361,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
 
     @MainActor
     private func sourceSearchCapability(selection: TorahInspectorSelection,
-                                        session: MaktabahTorahInspectorSession,
+                                        session: MaayanotTorahInspectorSession,
                                         repository: TorahInspectorRepository) -> TorahInspectorSearchCapability? {
         guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return nil }
         let corpus = TorahInspectorCorpusCapability(availability: {
@@ -378,7 +378,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     @MainActor
     private func configureNativeOpenAction(_ actions: inout TorahInspectorHostActions,
                                            selection: TorahInspectorSelection,
-                                           session: MaktabahTorahInspectorSession,
+                                           session: MaayanotTorahInspectorSession,
                                            repository: TorahInspectorRepository) {
         guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return }
         actions.onOpenInNewTab = { requested in
@@ -420,7 +420,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     @MainActor
     private func configureNativeNoteActions(_ actions: inout TorahInspectorHostActions,
                                             selection: TorahInspectorSelection,
-                                            session: MaktabahTorahInspectorSession,
+                                            session: MaayanotTorahInspectorSession,
                                             repository: TorahInspectorRepository) {
         guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return }
         if let onAddNote {
@@ -445,7 +445,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
 
     @MainActor
     private func performNativeNoteAction(selection: TorahInspectorSelection, note: TorahInspectorNote? = nil,
-                                          session: MaktabahTorahInspectorSession, scope: CapturedSourceScope,
+                                          session: MaayanotTorahInspectorSession, scope: CapturedSourceScope,
                                           requiresCurrentSelection: Bool,
                                           action: @escaping @MainActor () -> Void) {
         Task { @MainActor in
@@ -466,7 +466,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
 
     @MainActor
     private func aiCapability(selection: TorahInspectorSelection,
-                              session: MaktabahTorahInspectorSession,
+                              session: MaayanotTorahInspectorSession,
                               repository: TorahInspectorRepository) -> TorahInspectorAICapability? {
         guard let owner = hanlinOwner, let presenter = hanlinPresenter, let scope = hanlinScope,
               nativeSheet?.isPeek != true else { return nil }
@@ -483,7 +483,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
         let originalBookBackend = originalTab?.book.backendLocator?.backend
         let originalWorkKey = originalTab?.book.backendLocator?.workKey
         let originalPath = originalTab?.book.backendSearchPath
-        let originalBookID = originalWorkKey.flatMap(MaktabahTorahInspectorFormatting.otzariaBookID(from:))
+        let originalBookID = originalWorkKey.flatMap(MaayanotTorahInspectorFormatting.otzariaBookID(from:))
         let originalZayit = navigationManager.unifiedSearchSession.zayitSession
         let values: [String?] = [
             String(describing: ObjectIdentifier(reader)), String(describing: ObjectIdentifier(session)),

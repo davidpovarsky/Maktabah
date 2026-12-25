@@ -6,10 +6,10 @@ import ChavrusaUIRoutingHost
 
 /// Bounded metadata over the original History model. Reading this catalog
 /// neither reloads the model nor writes its original database or sidecar.
-@MainActor final class MaktabahNativeHistoryReaderCatalog {
+@MainActor final class MaayanotNativeHistoryReaderCatalog {
     typealias Record = NativeHistoryReaderIntentService.Record
     private let snapshot: @MainActor () throws -> ActionBackendSnapshot
-    private var current: MaktabahNativeHistoryReaderPublication?
+    private var current: MaayanotNativeHistoryReaderPublication?
     private var accessing = false
 
     init(snapshot: @escaping @MainActor () throws -> ActionBackendSnapshot) {
@@ -32,7 +32,7 @@ import ChavrusaUIRoutingHost
             if !valid { self.current = nil }
         }
         if current == nil {
-            let captured = try MaktabahNativeHistoryReaderPublication(
+            let captured = try MaayanotNativeHistoryReaderPublication(
                 model: .shared, snapshot: expected, readSnapshot: snapshot)
             guard current == nil else {
                 throw UIRouteError(.staleState, "history_reader_publication_replaced")
@@ -67,7 +67,7 @@ import ChavrusaUIRoutingHost
     }
 }
 
-@MainActor fileprivate final class MaktabahNativeHistoryReaderPublication {
+@MainActor fileprivate final class MaayanotNativeHistoryReaderPublication {
     typealias Record = NativeHistoryReaderIntentService.Record
     struct Frame {
         let record: Record
@@ -83,7 +83,7 @@ import ChavrusaUIRoutingHost
     private let nativeDataPath: Bool
     private let sourceBooks: [BooksData]
     private let filter: [UInt8]
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let observation: MaayanotNativeComponentSourceObservation
     private let frames: [Frame]
     private var claimed = Set<String>()
 
@@ -93,7 +93,7 @@ import ChavrusaUIRoutingHost
         guard !backend.isTransitioning,
               ActionAppIdentityBridge.actionBackend(backend.activeBackendID) == snapshot.backend,
               try readSnapshot() == snapshot else { throw ActionPortError.staleState }
-        let native = backend.usesNativeMaktabahDataPath
+        let native = backend.usesNativeMaayanotDataPath
         let qualified = native ? nil : model.qualifiedPublication
         if native {
             guard snapshot.backend == .otzaria, OtzariaBackendActivation.isActive else { return nil }
@@ -102,13 +102,13 @@ import ChavrusaUIRoutingHost
         }
         // This one-way willSet witness is never reset after an await. Original
         // qualified-store mutations also retire its separate original token.
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = model.historyBooks; _ = model.favoriteBooks
             _ = model.entriesByBookId; _ = model.historyOrder; _ = model.searchText
             _ = model.qualifiedPublication
             _ = backend.generation; _ = backend.activeTransitionToken
             _ = backend.activeBackendID; _ = backend.isTransitioning
-            _ = backend.usesNativeMaktabahDataPath
+            _ = backend.usesNativeMaayanotDataPath
         }
         let books = model.filteredHistory
         guard books.count <= 500, Set(books.map(\.id)).count == books.count,
@@ -179,7 +179,7 @@ import ChavrusaUIRoutingHost
         let backend = BackendCoordinator.shared, books = model.filteredHistory
         guard !backend.isTransitioning, try readSnapshot() == snapshot,
               ActionAppIdentityBridge.actionBackend(backend.activeBackendID) == snapshot.backend,
-              backend.usesNativeMaktabahDataPath == nativeDataPath,
+              backend.usesNativeMaayanotDataPath == nativeDataPath,
               model.searchText.utf8.elementsEqual(filter), books.count == sourceBooks.count,
               zip(books, sourceBooks).allSatisfy({ $0 === $1 }) else {
             throw UIRouteError(.staleState, "history_reader_source_changed")
@@ -224,16 +224,16 @@ import ChavrusaUIRoutingHost
 /// Additional input provenance for one existing Reader reservation. It never
 /// grants navigation, replaces Core or performs an independent UI operation.
 @MainActor final class MaktabahNativeHistoryReaderSource {
-    fileprivate let publication: MaktabahNativeHistoryReaderPublication
-    private let frame: MaktabahNativeHistoryReaderPublication.Frame
+    fileprivate let publication: MaayanotNativeHistoryReaderPublication
+    private let frame: MaayanotNativeHistoryReaderPublication.Frame
     let request: NativeHistoryReaderIntentService.OpenRequest
     private enum Phase { case retained, claimed, applying, applied, retired }
     private var phase = Phase.retained
     var locator: ActionTextRef { frame.record.locator }
     var didApply: Bool { if case .applied = phase { true } else { false } }
 
-    fileprivate init(publication: MaktabahNativeHistoryReaderPublication,
-                     frame: MaktabahNativeHistoryReaderPublication.Frame,
+    fileprivate init(publication: MaayanotNativeHistoryReaderPublication,
+                     frame: MaayanotNativeHistoryReaderPublication.Frame,
                      request: NativeHistoryReaderIntentService.OpenRequest) {
         self.publication = publication; self.frame = frame; self.request = request
     }

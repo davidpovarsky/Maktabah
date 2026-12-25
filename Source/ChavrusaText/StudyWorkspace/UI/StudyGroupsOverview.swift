@@ -7,7 +7,7 @@ struct StudyGroupsOverview: View {
     let onOpenLibrary: () -> Void
     let onClose: () -> Void
     @Environment(\.locale) private var locale
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
     /// Top-level category of each book, for its cover and caption.
     @State private var categories: [Int: String] = [:]
     @State private var showsNamePrompt = false
@@ -25,7 +25,7 @@ struct StudyGroupsOverview: View {
         ReaderTabSwitcherLayout(rawValue: tabSwitcherLayoutRaw) ?? .grid
     }
 
-    private var componentOwner: MaktabahNativeComponentOwner? {
+    private var componentOwner: MaayanotNativeComponentOwner? {
         routingSession?.componentOwner(for: MaktabahNativeWorkspacePresentationBinding.Parent.overview.destination)
     }
 
@@ -35,7 +35,7 @@ struct StudyGroupsOverview: View {
 
     private func originalBinding<Value: Equatable>(_ value: Binding<Value>,
         change: MaktabahNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
-        maktabahWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
+        maayanotWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
             host: .overview, stateOwnerID: presentationViewID, change: change)
     }
 
@@ -59,7 +59,7 @@ struct StudyGroupsOverview: View {
                 },
                 contextMenu: contextMenu
             )
-            .maktabahWorkspaceOverviewComponent(tabSwitcherLayout == .grid ? .grid : .list,
+            .maayanotWorkspaceOverviewComponent(tabSwitcherLayout == .grid ? .grid : .list,
                                                 workspace: workspace, manager: manager)
             .overlay {
                 if workspace.group?.tabs.isEmpty != false {
@@ -82,13 +82,13 @@ struct StudyGroupsOverview: View {
                 .frame(height: 49)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal)
-                .maktabahWorkspaceOverviewComponent(.groups, workspace: workspace, manager: manager)
+                .maayanotWorkspaceOverviewComponent(.groups, workspace: workspace, manager: manager)
             }
             .toolbar {
                 if !MaktabahApp.isIpad {
                     ToolbarItem(placement: .secondaryAction) {
                         StudyProfileMenu(workspace: workspace, manager: manager, compact: true) { originalBinding($showsProfiles, change: .profiles).wrappedValue = true }
-                            .maktabahWorkspaceOverviewComponent(.profileMenu, workspace: workspace, manager: manager)
+                            .maayanotWorkspaceOverviewComponent(.profileMenu, workspace: workspace, manager: manager)
                     }
                     .readerSourceGlassBackground()
                 }
@@ -105,7 +105,7 @@ struct StudyGroupsOverview: View {
                         )
                     }
                     .accessibilityIdentifier("study-tabs-layout-toggle")
-                    .maktabahWorkspaceOverviewComponent(.layout, workspace: workspace, manager: manager)
+                    .maayanotWorkspaceOverviewComponent(.layout, workspace: workspace, manager: manager)
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
@@ -118,7 +118,7 @@ struct StudyGroupsOverview: View {
                     } label: { Label(localized(.tabGroups), icon: .more) }
                     .accessibilityLabel(localized("Tab group actions", "פעולות בקבוצת הכרטיסיות"))
                     .accessibilityIdentifier("study-group-actions-menu")
-                    .maktabahWorkspaceOverviewComponent(.actions, workspace: workspace, manager: manager)
+                    .maayanotWorkspaceOverviewComponent(.actions, workspace: workspace, manager: manager)
                 }
             }
             .alert(localized("Tab group name", "שם קבוצת הכרטיסיות"), isPresented: originalBinding($showsNamePrompt)) {
@@ -147,15 +147,15 @@ struct StudyGroupsOverview: View {
                 }
             }
         }
-        .modifier(MaktabahNativeComponentContainer(owner: componentOwner,
+        .modifier(MaayanotNativeComponentContainer(owner: componentOwner,
             blocked: { blocksOriginalPresentation || showsProfiles }, reveal: { _ in }))
-        .modifier(MaktabahNativeWorkspaceOriginalHost(
+        .modifier(MaayanotNativeWorkspaceOriginalHost(
             binding: routingSession?.workspacePresentation, kind: .overview, stateOwnerID: presentationViewID,
             workspace: workspace, manager: manager,
             profilesPresented: { showsProfiles },
             presentProfiles: { if !MaktabahApp.isIpad { originalBinding($showsProfiles, change: .profiles).wrappedValue = true } },
             blocked: { blocksOriginalPresentation }))
-        .background { MaktabahNativeRoutingWitness(kind: .workspaceOverview) }
+        .background { MaayanotNativeRoutingWitness(kind: .workspaceOverview) }
         .themeTint()
         .background(Color.appBackground.ignoresSafeArea())
         .onAppear {
@@ -166,7 +166,7 @@ struct StudyGroupsOverview: View {
         }
         .sheet(isPresented: originalBinding($showsProfiles, change: .profiles)) {
             StudyProfileManagementView(workspace: workspace, manager: manager)
-                .environment(\.maktabahNativeRoutingSession, routingSession)
+                .environment(\.maayanotNativeRoutingSession, routingSession)
         }
         .alert(localized("Unable to change the study workspace", "לא ניתן לשנות את סביבת הלימוד"), isPresented: Binding(
             get: { workspace.errorMessage != nil }, set: { if !$0 { workspace.errorMessage = nil } })) {

@@ -37,7 +37,7 @@ import Darwin
         throw CatalogFixtureError.assertion("partial snapshot was accepted as deletion authority")
     }
     static func unavailable(_ error: any Error) -> Bool {
-        if case MaktabahBackgroundLibraryError.sourceUnavailable = error { return true }
+        if case MaayanotBackgroundLibraryError.sourceUnavailable = error { return true }
         return false
     }
     static func work(_ title: String) -> LibraryCatalogNode {

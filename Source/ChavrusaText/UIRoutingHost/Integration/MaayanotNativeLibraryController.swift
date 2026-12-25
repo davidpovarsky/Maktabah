@@ -45,7 +45,7 @@ extension iOSLibraryViewController {
     }
 
     func nativeRoutingArmOriginalBookInformationCoverage(
-        _ coverage: MaktabahNativeOriginalBookInformationCoverage, owner: UUID
+        _ coverage: MaayanotNativeOriginalBookInformationCoverage, owner: UUID
     ) -> Bool {
         guard nativeRoutingOwner == owner, nativeRoutingBinding != nil,
               nativeRoutingBookInfoCoverage == nil,
@@ -55,7 +55,7 @@ extension iOSLibraryViewController {
     }
 
     func nativeRoutingDisarmOriginalBookInformationCoverage(
-        _ coverage: MaktabahNativeOriginalBookInformationCoverage
+        _ coverage: MaayanotNativeOriginalBookInformationCoverage
     ) {
         if nativeRoutingBookInfoCoverage === coverage { nativeRoutingBookInfoCoverage = nil }
     }
@@ -169,7 +169,7 @@ extension iOSLibraryViewController {
             guard case let .category(identity, _) = item else { throw nativeRoutingStale() }
             if !expected.contains(identity) {
                 expanding = identity
-                let permit = MaktabahNativeLibraryExpansionPermit(controller: self, item: identity,
+                let permit = MaayanotNativeLibraryExpansionPermit(controller: self, item: identity,
                     validate: requireCurrent)
                 defer { permit.retire() }
                 try nativeRoutingExpandCategory(item, permit: permit)

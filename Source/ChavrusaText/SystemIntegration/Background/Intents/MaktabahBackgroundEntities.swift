@@ -38,7 +38,7 @@ enum MaktabahBackgroundSearchMode: String, AppEnum {
 
 struct MaktabahBackgroundBookEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("Book", table: "SystemIntegration"))
-    static let defaultQuery = MaktabahBackgroundBookQuery()
+    static let defaultQuery = MaayanotBackgroundBookQuery()
     let id: String
     @Property(title: LocalizedStringResource("Title", table: "SystemIntegration")) var name: String
     @Property(title: LocalizedStringResource("Library", table: "SystemIntegration")) var library: MaktabahLibrarySource
@@ -67,7 +67,7 @@ struct MaktabahBackgroundBookEntity: IndexedEntity {
 
 struct MaktabahBackgroundLocationEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("Passage", table: "SystemIntegration"))
-    static let defaultQuery = MaktabahBackgroundLocationQuery()
+    static let defaultQuery = MaayanotBackgroundLocationQuery()
     let id: String
     @Property(title: LocalizedStringResource("Reference", table: "SystemIntegration")) var name: String
     @Property(title: LocalizedStringResource("Library", table: "SystemIntegration")) var library: MaktabahLibrarySource
@@ -87,7 +87,7 @@ struct MaktabahBackgroundLocationEntity: AppEntity {
 /// Suggestions use only the selected library; explicit action inputs always
 /// carry their own source. No query silently switches the app's backend.
 @MainActor
-private enum MaktabahBackgroundPickerSource {
+private enum MaayanotBackgroundPickerSource {
     static var selected: BackendID {
         let shared = UserDefaults(suiteName: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)
         let raw = shared?.string(forKey: BackendCoordinator.selectionDefaultsKey)
@@ -96,7 +96,7 @@ private enum MaktabahBackgroundPickerSource {
     }
 }
 
-struct MaktabahBackgroundBookQuery: EntityStringQuery {
+struct MaayanotBackgroundBookQuery: EntityStringQuery {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
@@ -115,7 +115,7 @@ struct MaktabahBackgroundBookQuery: EntityStringQuery {
     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
         let works = try await MaktabahBackgroundLibraryService.shared
-            .books(matching: string, backend: MaktabahBackgroundPickerSource.selected)
+            .books(matching: string, backend: MaayanotBackgroundPickerSource.selected)
         try Task.checkCancellation()
         let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
         try Task.checkCancellation()
@@ -124,7 +124,7 @@ struct MaktabahBackgroundBookQuery: EntityStringQuery {
     @MainActor func suggestedEntities() async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
         let works = try await MaktabahBackgroundLibraryService.shared
-            .books(in: MaktabahBackgroundPickerSource.selected, limit: 20)
+            .books(in: MaayanotBackgroundPickerSource.selected, limit: 20)
         try Task.checkCancellation()
         let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
         try Task.checkCancellation()
@@ -132,7 +132,7 @@ struct MaktabahBackgroundBookQuery: EntityStringQuery {
     }
 }
 
-struct MaktabahBackgroundLocationQuery: EntityStringQuery {
+struct MaayanotBackgroundLocationQuery: EntityStringQuery {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundLocationEntity] {
         try Task.checkCancellation()
@@ -152,7 +152,7 @@ struct MaktabahBackgroundLocationQuery: EntityStringQuery {
     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundLocationEntity] {
         try Task.checkCancellation()
         let locations = try await MaktabahBackgroundLibraryService.shared
-            .resolveReference(string, backend: MaktabahBackgroundPickerSource.selected)
+            .resolveReference(string, backend: MaayanotBackgroundPickerSource.selected)
         try Task.checkCancellation()
         let result = try locations.map {
             try MaktabahBackgroundLocationEntity(reference: $0.reference, title: $0.title ?? string)

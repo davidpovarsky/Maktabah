@@ -7,7 +7,7 @@ import ChavrusaUIRoutingHost
 /// Exact expected use of the ORIGINAL selectedBook setter. The revision is
 /// source-owned metadata: it is never reset, supplied by a route, or authority.
 @MainActor
-private struct MaktabahNativePhoneTOCBookTransition {
+private struct MaayanotNativePhoneTOCBookTransition {
     let book: BooksData
     let beforeBook: BooksData?
     let beforeMode: AppMode?
@@ -56,10 +56,10 @@ private struct MaktabahNativePhoneTOCBookTransition {
 /// presentation may join its FIRST original mount after canonical apply; it
 /// never creates a Reader, opens a book, retries a command or renews permission.
 @MainActor @Observable
-final class MaktabahNativePhoneTOCPresentationBinding {
+final class MaayanotNativePhoneTOCPresentationBinding {
     let sceneID: UIStableID
     private let manager: iOSNavigationManager
-    private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
+    private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private let presentReader: @MainActor (iOSNavigationManager.ReaderTab) throws -> Void
     private var presentReaderWithBoundary: (@MainActor (iOSNavigationManager.ReaderTab,
         (@MainActor () throws -> Void)?) throws -> Void)?
@@ -89,7 +89,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         let requestID: UUID
         let tab: iOSNavigationManager.ReaderTab
         let workspace: StudyWorkspaceNavigationAdapter
-        let bookTransition: MaktabahNativePhoneTOCBookTransition
+        let bookTransition: MaayanotNativePhoneTOCBookTransition
         let validateData: @MainActor () throws -> Void
         let finalEffectObservations: [NativeComponentSourceObservation]
         var mount: UUID?
@@ -102,7 +102,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
 
         init(requestID: UUID, tab: iOSNavigationManager.ReaderTab,
              workspace: StudyWorkspaceNavigationAdapter,
-             bookTransition: MaktabahNativePhoneTOCBookTransition,
+             bookTransition: MaayanotNativePhoneTOCBookTransition,
              mount: UUID?, finalEffectObservations: [NativeComponentSourceObservation],
              validateData: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.tab = tab; self.workspace = workspace
@@ -124,14 +124,14 @@ final class MaktabahNativePhoneTOCPresentationBinding {
     }
 
     init(sceneID: UIStableID, manager: iOSNavigationManager,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          presentReader: @escaping @MainActor (iOSNavigationManager.ReaderTab) throws -> Void) {
         self.sceneID = sceneID; self.manager = manager
         self.workspaceSource = workspaceSource; self.presentReader = presentReader
     }
 
     init(sceneID: UIStableID, manager: iOSNavigationManager,
-         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          presentReaderWithBoundary: @escaping @MainActor (iOSNavigationManager.ReaderTab,
              (@MainActor () throws -> Void)?) throws -> Void) {
         self.sceneID = sceneID; self.manager = manager; self.workspaceSource = workspaceSource
@@ -238,11 +238,11 @@ final class MaktabahNativePhoneTOCPresentationBinding {
               let mapping = workspace.mappingOwnershipObservation() else {
             throw UIRouteError(.unavailable, "native_phone_toc_source_unavailable")
         }
-        let bookTransition = try MaktabahNativePhoneTOCBookTransition(manager: manager, book: tab.book)
+        let bookTransition = try MaayanotNativePhoneTOCBookTransition(manager: manager, book: tab.book)
         // This is the ONE original Reader/TOC proof also used by components.
         let readerSourceCapture = try MaktabahNativeTOCComponents.captureOriginalSourceWithClaimObservation(.contents, manager: manager)
         let readerSource = readerSourceCapture.validate
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read()
             _ = workspace.attached
             _ = workspace.isSwitching
@@ -742,17 +742,17 @@ final class MaktabahNativePhoneTOCPresentationBinding {
 /// One caller-owned original SwiftUI workspace lifetime. The parent reference
 /// is weak; an obsolete view cannot operate the next attachment's registration.
 @MainActor
-final class MaktabahNativePhoneTOCViewAttachment {
+final class MaayanotNativePhoneTOCViewAttachment {
     let token = UUID()
-    private weak var owner: MaktabahNativePhoneTOCPresentationBinding?
+    private weak var owner: MaayanotNativePhoneTOCPresentationBinding?
 
-    func use(_ owner: MaktabahNativePhoneTOCPresentationBinding) {
+    func use(_ owner: MaayanotNativePhoneTOCPresentationBinding) {
         guard self.owner !== owner else { return }
         self.owner?.detach(token: token)
         self.owner = owner
     }
 
-    func isBound(to candidate: MaktabahNativePhoneTOCPresentationBinding) -> Bool { owner === candidate }
+    func isBound(to candidate: MaayanotNativePhoneTOCPresentationBinding) -> Bool { owner === candidate }
     func render() { owner?.render(token: token) }
     func originalStateWillChange() { owner?.originalStateWillChange(token: token) }
     func stateDidChange() { owner?.stateDidChange(token: token) }

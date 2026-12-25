@@ -7,7 +7,7 @@ import ChavrusaUIRoutingHost
 
 /// Finite original source identities only. The group consumer retains and
 /// validates its actual prepared stage; this value cannot create that stage.
-fileprivate enum MaktabahNativeViewerParentTarget {
+fileprivate enum MaayanotNativeViewerParentTarget {
     case readerTab(UUID)
     case workspaceSelection(profileID: UUID, groupID: UUID, activeDocumentID: UUID?)
 
@@ -32,7 +32,7 @@ fileprivate enum MaktabahNativeViewerParentTarget {
 /// selects a root nor acknowledges a route. Only its retained request can
 /// admit the first cold host after the canonical parent effect.
 @MainActor
-final class MaktabahNativeViewerParentHost {
+final class MaayanotNativeViewerParentHost {
     let sceneID: UIStableID
     private weak var manager: iOSNavigationManager?
     private let isCurrentSession: @MainActor () -> Bool
@@ -85,7 +85,7 @@ final class MaktabahNativeViewerParentHost {
                                         activeDocumentID: activeDocumentID), bindings: bindings)
     }
 
-    private func retain(requestID: UUID, target: MaktabahNativeViewerParentTarget,
+    private func retain(requestID: UUID, target: MaayanotNativeViewerParentTarget,
                         bindings: MaktabahNativeSceneBindings) throws -> MaktabahNativeViewerParentContinuation {
         guard !retired, !retaining, pending == nil, bindings.manager === manager else {
             throw UIRouteError(.unavailable, "native_viewer_parent_unavailable")
@@ -196,11 +196,11 @@ final class MaktabahNativeViewerParentHost {
 final class MaktabahNativeViewerParentContinuation {
     fileprivate let manager: iOSNavigationManager
     let requestID: UUID
-    private let target: MaktabahNativeViewerParentTarget
-    private let host: MaktabahNativeViewerParentHost
+    private let target: MaayanotNativeViewerParentTarget
+    private let host: MaayanotNativeViewerParentHost
     fileprivate let originalWindow: MaktabahNativeWindowObservation
     private let bindings: MaktabahNativeSceneBindings
-    private let root: MaktabahNativeRootPublicationSource
+    private let root: MaayanotNativeRootPublicationSource
     private let originalTab: iOSTab
     private let originalMode: AppMode
     private let originalBook: BooksData?
@@ -220,7 +220,7 @@ final class MaktabahNativeViewerParentContinuation {
     private var waitStarted = false
     private var waiter: (id: UUID, continuation: CheckedContinuation<NativeOriginalParentObservation, Error>)?
 
-    fileprivate init(requestID: UUID, target: MaktabahNativeViewerParentTarget, host: MaktabahNativeViewerParentHost,
+    fileprivate init(requestID: UUID, target: MaayanotNativeViewerParentTarget, host: MaayanotNativeViewerParentHost,
                      bindings: MaktabahNativeSceneBindings, window: MaktabahNativeWindowObservation) throws {
         let manager = bindings.manager, tab = bindings.selectedTab.wrappedValue
         guard tab == tab.canonical, tab != .viewer, manager.currentMode == tab.appMode,
@@ -446,8 +446,8 @@ final class MaktabahNativeViewerParentContinuation {
 
 /// Preserves the exact original mode call and ordering on every path. The
 /// observer cannot veto an ordinary UI publication or perform a replacement.
-@MainActor enum MaktabahNativeViewerModePublication {
-    static func perform(host: MaktabahNativeViewerParentHost?, manager: iOSNavigationManager,
+@MainActor enum MaayanotNativeViewerModePublication {
+    static func perform(host: MaayanotNativeViewerParentHost?, manager: iOSNavigationManager,
                         mode: AppMode, original: () -> Void) {
         let token = host?.beginOriginalModePublication(manager: manager, mode: mode)
         defer { host?.endOriginalModePublication(token) }

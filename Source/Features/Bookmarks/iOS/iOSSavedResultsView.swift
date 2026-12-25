@@ -20,7 +20,7 @@ enum MoveTarget: Identifiable {
 struct iOSSavedResultsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(iOSNavigationManager.self) var navigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
 
     let viewModel: ResultsViewModel = .shared
 
@@ -55,7 +55,7 @@ struct iOSSavedResultsView: View {
                     )
                     .background {
                         if let binding = nativeRoutingSession?.savedResultsBinding {
-                            MaktabahNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner,
+                            MaayanotNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner,
                                 folder: nil, reveal: { _ in })
                                 .allowsHitTesting(false).accessibilityHidden(true)
                         }
@@ -81,7 +81,7 @@ struct iOSSavedResultsView: View {
         }
         .background {
             if let binding = nativeRoutingSession?.savedResultsBinding {
-                MaktabahNativeSavedResultsSheetWitness(binding: binding, access: nativeSheetAccess)
+                MaayanotNativeSavedResultsSheetWitness(binding: binding, access: nativeSheetAccess)
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
@@ -216,7 +216,7 @@ struct iOSSavedResultsView: View {
                             .id(MaktabahNativeSavedResultsBinding.ScrollKey.result(result))
                             .background {
                                 if let binding = nativeRoutingSession?.savedResultsBinding {
-                                    MaktabahNativeSavedResultsRowWitness(binding: binding, owner: nativeSheetOwner,
+                                    MaayanotNativeSavedResultsRowWitness(binding: binding, owner: nativeSheetOwner,
                                         folder: nil, node: .result(result))
                                         .allowsHitTesting(false).accessibilityHidden(true)
                                 }
@@ -238,7 +238,7 @@ struct iOSSavedResultsView: View {
         }
         .background {
             if let binding = nativeRoutingSession?.savedResultsBinding {
-                MaktabahNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner, folder: nil,
+                MaayanotNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner, folder: nil,
                     reveal: { proxy.scrollTo($0, anchor: .center) })
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
@@ -405,7 +405,7 @@ struct iOSFolderContentList: View {
                     .id(MaktabahNativeSavedResultsBinding.ScrollKey.result(result))
                     .background {
                         if let binding = nativeBinding, let owner = nativeOwner {
-                            MaktabahNativeSavedResultsRowWitness(binding: binding, owner: owner,
+                            MaayanotNativeSavedResultsRowWitness(binding: binding, owner: owner,
                                 folder: folder, node: .result(result))
                                 .allowsHitTesting(false).accessibilityHidden(true)
                         }
@@ -421,7 +421,7 @@ struct iOSFolderContentList: View {
         }
         .background {
             if let binding = nativeBinding, let owner = nativeOwner {
-                MaktabahNativeSavedResultsPageWitness(binding: binding, owner: owner, folder: folder,
+                MaayanotNativeSavedResultsPageWitness(binding: binding, owner: owner, folder: folder,
                     reveal: { proxy.scrollTo($0, anchor: .center) })
                     .allowsHitTesting(false).accessibilityHidden(true)
             }

@@ -35,7 +35,7 @@ import Darwin
         throw CatalogFixtureError.assertion("expected the original service to reject this snapshot")
     }
     static func unavailable(_ error: any Error) -> Bool {
-        if case MaktabahBackgroundLibraryError.sourceUnavailable = error { return true }
+        if case MaayanotBackgroundLibraryError.sourceUnavailable = error { return true }
         return false
     }
     static func category() -> LibraryCatalogNode {
