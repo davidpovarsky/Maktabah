@@ -1,0 +1,14 @@
+name: Temporary search screen check
+on:
+  push:
+    branches: [claude/project-thread-0w5ebh]
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: bash .github/tmp-check/typecheck.sh
