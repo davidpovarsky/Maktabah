@@ -17,10 +17,10 @@ struct LibraryCommandPaletteAdapter: View {
     private static let booksSection = "ספרים"
     private static let passagesSection = "מקורות"
     fileprivate static let placeID = "passage:place"
-    @State private var bookCommands: [Command] = []
-    /// The titles by command id, without quotation marks.
-    @State private var plainTitles: [String: String] = [:]
-    @State private var places: [String: LibrarySearchBookPlace] = [:]
+    /// The library's books; nil until the list has been made.
+    @State private var books: LibrarySearchBooks?
+    /// The books of the typed text, kept while the rest of the window changes.
+    @State private var matches = LibrarySearchMatches()
     @State private var localQuery = ""
     @State private var passages: [LibraryPassageMatch] = []
     /// The first exact place after launch takes a while to resolve.
@@ -38,8 +38,12 @@ struct LibraryCommandPaletteAdapter: View {
     private var query: String { sharesCatalogueQuery ? manager.libraryViewModel.searchQuery : localQuery }
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
 
+    private var places: [String: LibrarySearchBookPlace] { books?.places ?? [:] }
+
     private var commands: [Command] {
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Before anything is typed the start page is shown, not a list.
+        guard !typed.isEmpty else { return [] }
         return placeCommand(typed) + passages.filter { $0.query == typed }.dropFirst().map { passage in
             Command(passage.query, id: "passage:" + passage.locator.persistenceKey,
                     subtitle: [passage.name ?? passage.book.shownTitle, passage.opening].compactMap { $0 }.joined(separator: " · "),
@@ -70,59 +74,38 @@ struct LibraryCommandPaletteAdapter: View {
     /// Books containing the typed words. Scattered-letter matching is only a
     /// fallback for a misspelling, not noise under a good answer.
     private func matchingBooks(_ typed: String) -> [Command] {
-        let words = Self.withoutQuotes(typed).split(whereSeparator: \.isWhitespace)
-        guard !words.isEmpty else { return bookCommands }
-        let exact = bookCommands.filter { command in
-            let title = plainTitles[command.id] ?? command.title
-            return words.allSatisfy { title.localizedStandardContains($0) }
-        }
+        guard let books else { return [] }
+        let exact = matches.containing(typed, in: books, command: bookCommand)
         // Not while a place is looked up: the guesses would vanish under the reader when it is found.
         let isLookingUp = !libraryLoading && LibraryPassageMatch.mayNamePassage(typed) && resolvedQuery != typed
-        return exact.isEmpty && !isLookingUp && !passages.contains { $0.query == typed } ? bookCommands : exact
+        return exact.isEmpty && !isLookingUp && !passages.contains { $0.query == typed }
+            ? matches.all(in: books, command: bookCommand) : exact
     }
 
-    /// Keyboards type ״ or ׳ where a title has " or ', and the reverse.
-    private static func withoutQuotes(_ text: String) -> String {
-        text.filter { !"\"'\u{05F4}\u{05F3}“”„‘’".contains($0) }
+    private func bookCommand(_ entry: LibrarySearchBooks.Entry) -> Command {
+        let manager = manager, book = entry.book
+        return Command(entry.title, id: entry.id, section: Self.booksSection, symbol: MaayanotIcon.book.systemName) {
+            manager.openBook(book)
+        }
     }
 
     /// Right after a first install the catalogue is still loading: nothing can match yet.
     private var libraryLoading: Bool { manager.libraryViewModel.state == .loading }
 
-    private func loadBooks() {
-        // This is the original library's canonical filtered book membership, not another
-        // search model or a second search-history store. IDs include the canonical locator.
-        var books: [BooksData] = []
-        var found: [String: LibrarySearchBookPlace] = [:]
-        func collect(_ category: CategoryData, path: [String], palette: MaayanotCoverPalette) {
-            let path = path + [category.name]
-            for child in category.children {
-                if let book = child as? BooksData {
-                    books.append(book)
-                    found[book.backendLocator?.persistenceKey ?? "book:\(book.id)"] = .init(path: path, palette: palette)
-                } else if let nested = child as? CategoryData {
-                    collect(nested, path: path, palette: palette)
-                }
-            }
-        }
-        for category in manager.libraryViewModel.displayedCategories {
-            collect(category, path: [], palette: .forCategory(category.name))
-        }
-        places = found
-        var seen = Set<String>()
-        bookCommands = books.sorted { $0.book.localizedStandardCompare($1.book) == .orderedAscending }.compactMap { book in
-            let id = book.backendLocator?.persistenceKey ?? "book:\(book.id)"
-            guard seen.insert(id).inserted else { return nil }
-            return Command(book.book, id: id, section: Self.booksSection, symbol: MaayanotIcon.book.systemName) {
-                manager.openBook(book)
-            }
-        }
-        plainTitles = Dictionary(bookCommands.map { ($0.id, Self.withoutQuotes($0.title)) }, uniquingKeysWith: { first, _ in first })
+    /// Made ahead by the library screen, so it is usually here at once. When it is not,
+    /// the window opens without waiting for it.
+    private func loadBooks() async {
+        let roots = manager.libraryViewModel.displayedCategories
+        if let ready = LibrarySearchBookIndex.shared.ready(for: roots) { books = ready; return }
+        books = nil
+        let made = await LibrarySearchBookIndex.shared.books(in: roots)
+        if !Task.isCancelled { books = made }
     }
 
     var body: some View {
         palette
-            .onChange(of: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in loadBooks() }
+            .onAppear { books = LibrarySearchBookIndex.shared.ready(for: manager.libraryViewModel.displayedCategories) }
+            .task(id: manager.libraryViewModel.displayedCategories.map(ObjectIdentifier.init)) { await loadBooks() }
             // Asked again with the same text once the catalogue has loaded (first install).
             .task(id: libraryLoading) { if !libraryLoading { LibraryPlaceBookIndex.shared.prepare() } }
             .task(id: "\(query)|\(libraryLoading)|\(attempt)") {
@@ -191,7 +174,7 @@ struct LibraryCommandPaletteAdapter: View {
             },
             emptyMessage: { text in
                 if text.isEmpty { return "" }
-                if libraryLoading { return StudyWorkspaceText(locale: locale)("The library is loading…", "הספרייה נטענת…") }
+                if libraryLoading || books == nil { return StudyWorkspaceText(locale: locale)("The library is loading…", "הספרייה נטענת…") }
                 if uncheckedQuery == text.trimmingCharacters(in: .whitespacesAndNewlines) {
                     return StudyWorkspaceText(locale: locale)("Couldn't check right now", "לא הצלחנו לבדוק עכשיו")
                 }
@@ -237,9 +220,138 @@ private struct LibraryPaletteAccent: ViewModifier {
     }
 }
 
-struct LibrarySearchBookPlace {
+struct LibrarySearchBookPlace: Sendable {
     let path: [String]
     let palette: MaayanotCoverPalette
+}
+
+/// The search window's list of the library's books, in the order of their titles.
+final class LibrarySearchBooks: Sendable {
+    struct Entry: Sendable {
+        let id: String
+        let title: String
+        /// Without quotation marks.
+        let plainTitle: String
+        let book: BooksData
+    }
+    let entries: [Entry]
+    let places: [String: LibrarySearchBookPlace]
+
+    /// A book as it stands in the tree, before the slow part.
+    struct Source: Sendable {
+        let book: BooksData
+        let title: String
+        let locator: TextLocator?
+        let place: LibrarySearchBookPlace
+    }
+
+    init(_ sources: [Source]) {
+        var places: [String: LibrarySearchBookPlace] = [:]
+        var entries: [Entry] = []
+        for source in sources.sorted(by: { $0.title.localizedStandardCompare($1.title) == .orderedAscending }) {
+            // The canonical locator, as in recent searches.
+            let id = source.locator?.persistenceKey ?? "book:\(source.book.id)"
+            guard places.updateValue(source.place, forKey: id) == nil else { continue }
+            entries.append(.init(id: id, title: source.title, plainTitle: Self.withoutQuotes(source.title), book: source.book))
+        }
+        self.entries = entries
+        self.places = places
+    }
+
+    /// Keyboards type ״ or ׳ where a title has " or ', and the reverse.
+    static func withoutQuotes(_ text: String) -> String {
+        text.filter { !"\"'\u{05F4}\u{05F3}“”„‘’".contains($0) }
+    }
+}
+
+/// Sorting several thousand titles froze the window's opening, every time anew. The list
+/// is made in the background and kept until the library shown is another one.
+@MainActor
+final class LibrarySearchBookIndex {
+    static let shared = LibrarySearchBookIndex()
+
+    /// The categories themselves are kept, so that a new one cannot take an old one's identity.
+    private var made: (roots: [CategoryData], count: Int, books: LibrarySearchBooks)?
+    private var making: (roots: [CategoryData], count: Int, task: Task<LibrarySearchBooks, Never>)?
+
+    /// The list, if it has been made for these categories as they are now.
+    func ready(for roots: [CategoryData]) -> LibrarySearchBooks? {
+        guard let made, Self.same(made.roots, roots), made.count == Self.count(roots) else { return nil }
+        return made.books
+    }
+
+    /// Starts the list early, so that the window finds it ready.
+    func prepare(_ roots: [CategoryData]) {
+        guard !roots.isEmpty else { return }
+        Task { _ = await books(in: roots) }
+    }
+
+    func books(in roots: [CategoryData]) async -> LibrarySearchBooks {
+        if let ready = ready(for: roots) { return ready }
+        let count = Self.count(roots)
+        if let making, Self.same(making.roots, roots), making.count == count { return await making.task.value }
+        // The tree is read here, where it changes. A window that waits raises the priority.
+        let sources = Self.sources(in: roots)
+        let task = Task.detached(priority: .utility) { LibrarySearchBooks(sources) }
+        making = (roots, count, task)
+        let books = await task.value
+        if let making, making.task == task {
+            made = (roots, count, books)
+            self.making = nil
+        }
+        return books
+    }
+
+    private static func same(_ one: [CategoryData], _ other: [CategoryData]) -> Bool {
+        one.count == other.count && zip(one, other).allSatisfy { $0 === $1 }
+    }
+
+    /// Books are also added and removed inside a category that stays the same.
+    private static func count(_ roots: [CategoryData]) -> Int { roots.reduce(0) { $0 + $1.totalBookCount } }
+
+    private static func sources(in roots: [CategoryData]) -> [LibrarySearchBooks.Source] {
+        var sources: [LibrarySearchBooks.Source] = []
+        func collect(_ category: CategoryData, path: [String], palette: MaayanotCoverPalette) {
+            let place = LibrarySearchBookPlace(path: path + [category.name], palette: palette)
+            for child in category.children {
+                if let book = child as? BooksData {
+                    sources.append(.init(book: book, title: book.book, locator: book.backendLocator, place: place))
+                } else if let nested = child as? CategoryData {
+                    collect(nested, path: place.path, palette: palette)
+                }
+            }
+        }
+        for root in roots { collect(root, path: [], palette: .forCategory(root.name)) }
+        return sources
+    }
+}
+
+/// The last answer for the typed text. The window is drawn many times for one text,
+/// and each time went through all the titles again.
+@MainActor
+private final class LibrarySearchMatches {
+    private var exact: (typed: String, books: LibrarySearchBooks, commands: [Command])?
+    private var everything: (books: LibrarySearchBooks, commands: [Command])?
+
+    func containing(_ typed: String, in books: LibrarySearchBooks,
+                    command: @MainActor (LibrarySearchBooks.Entry) -> Command) -> [Command] {
+        if let exact, exact.typed == typed, exact.books === books { return exact.commands }
+        let words = LibrarySearchBooks.withoutQuotes(typed).split(whereSeparator: \.isWhitespace)
+        // Only quotation marks were typed: every book, as before anything is typed.
+        guard !words.isEmpty else { return all(in: books, command: command) }
+        let commands = books.entries.filter { entry in
+            words.allSatisfy { entry.plainTitle.localizedStandardContains($0) }
+        }.map { command($0) }
+        exact = (typed, books, commands)
+        return commands
+    }
+
+    func all(in books: LibrarySearchBooks, command: @MainActor (LibrarySearchBooks.Entry) -> Command) -> [Command] {
+        if let everything, everything.books === books { return everything.commands }
+        let commands = books.entries.map { command($0) }
+        everything = (books, commands)
+        return commands
+    }
 }
 
 private struct LibrarySearchHeader: View {

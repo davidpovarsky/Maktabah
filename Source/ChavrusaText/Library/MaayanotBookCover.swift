@@ -36,8 +36,8 @@ struct MaayanotBookCover: View {
                         .foregroundStyle(palette.ink.opacity(0.9))
                         .offset(x: spineOnRight ? -spine / 2 : spine / 2)
                 } else {
-                    face(titleScale: MaayanotCoverTitle.scale(title, width: width - spine - 2 * (Self.faceInset + Self.titleInset),
-                                                              font: MaayanotCoverTitle.font(for: typeSize)))
+                    face(titleScale: MaayanotCoverTitle.keptScale(title, width: width - spine - 2 * (Self.faceInset + Self.titleInset),
+                                                                  size: typeSize))
                         .padding(Self.faceInset)
                         .padding(spineOnRight ? .trailing : .leading, spine)
                 }
@@ -47,7 +47,12 @@ struct MaayanotBookCover: View {
         }
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.14), lineWidth: 0.7) }
-        .shadow(color: .black.opacity(isThumbnail ? 0.18 : 0.28), radius: isThumbnail ? 2 : 6, x: 0, y: isThumbnail ? 1 : 5)
+        // The shadow of a plain shape. Taken from the finished cover it was blurred
+        // from all its layers again on every frame of a scroll.
+        .background {
+            shape.fill(palette.colors[1].shadow(.drop(color: .black.opacity(isThumbnail ? 0.18 : 0.28),
+                                                      radius: isThumbnail ? 2 : 6, x: 0, y: isThumbnail ? 1 : 5)))
+        }
         .accessibilityHidden(true)
     }
 
@@ -65,7 +70,7 @@ struct MaayanotBookCover: View {
     private func titleFont(scale: CGFloat) -> Font {
         if title.containsArabicCharacters { return ReaderViewModel.kfgqpcList }
         guard scale < 1 else { return .system(.headline, design: .serif).weight(.bold) }
-        return Font(MaayanotCoverTitle.font(for: typeSize)).scaled(by: scale)
+        return Font(MaayanotCoverTitle.keptFont(for: typeSize)).scaled(by: scale)
     }
 
     private func face(titleScale: CGFloat) -> some View {
@@ -121,6 +126,31 @@ enum MaayanotCoverTitle {
             scale *= max(1, width - 1) / actual
         }
         return scale
+    }
+
+    private struct Measured: Hashable {
+        let title: String
+        let width: CGFloat
+        let size: DynamicTypeSize
+    }
+    @MainActor private static var scales: [Measured: CGFloat] = [:]
+    @MainActor private static var fonts: [DynamicTypeSize: UIFont] = [:]
+
+    /// Measured once for each title: covers are made anew whenever they scroll in.
+    @MainActor static func keptScale(_ title: String, width: CGFloat, size: DynamicTypeSize) -> CGFloat {
+        let key = Measured(title: title, width: width, size: size)
+        if let kept = scales[key] { return kept }
+        if scales.count > 20_000 { scales.removeAll() }
+        let scale = scale(title, width: width, font: keptFont(for: size))
+        scales[key] = scale
+        return scale
+    }
+
+    @MainActor static func keptFont(for size: DynamicTypeSize) -> UIFont {
+        if let kept = fonts[size] { return kept }
+        let font = font(for: size)
+        fonts[size] = font
+        return font
     }
 
     /// The cover's own headline, serif and bold, for measuring.

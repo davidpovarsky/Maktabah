@@ -47,7 +47,8 @@ struct iOSReaderView: View {
 
     @State private var showingBookInfo = false
     @State private var showingBookAnnotations = false
-    @State private var showingMeeting = false
+    /// Read only by the window itself, so opening it does not draw the page again.
+    @State private var meetingWindow = ReaderMeetingWindow()
     @State private var showingOptions = false
     @State private var showingAnnotationActionSheet = false
     @State private var showingSearch = false
@@ -201,7 +202,7 @@ struct iOSReaderView: View {
             #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
             Button(action: {
                 DispatchQueue.main.async {
-                    showingMeeting = true
+                    meetingWindow.isPresented = true
                 }
             }) {
                 Label(StudyWorkspaceText(locale: readerLocale)(.chavruta), systemImage: "person.2")
@@ -255,7 +256,7 @@ struct iOSReaderView: View {
     }
 
     var body: some View {
-        LibraryStudyReaderHost(viewModel: viewModel, meetingVisible: $showingMeeting) {
+        LibraryStudyReaderHost(viewModel: viewModel, meetingWindow: meetingWindow) {
             _ReaderTextContentView(
                 book: book,
                 viewModel: viewModel,
