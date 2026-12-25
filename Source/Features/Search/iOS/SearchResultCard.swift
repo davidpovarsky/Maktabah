@@ -291,7 +291,7 @@ struct SearchResultPlaceRow: View, Equatable {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .buttonStyle(SearchCardPressStyle())
-        .contextMenu { menu }
+        .modifier(SearchResultPlaceMenu(place: place, state: state, actions: actions))
         .accessibilityLabel([place.bookTitle, SearchResultRow.locationText(for: item),
                              isTranslationHit ? text("Translation", "תרגום") : "",
                              isExpanded ? "" : content.found?.spoken ?? ""]
@@ -367,7 +367,7 @@ struct SearchResultPlaceRow: View, Equatable {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .buttonStyle(SearchCardPressStyle())
-                .contextMenu { menu }
+                .modifier(SearchResultPlaceMenu(place: place, state: state, actions: actions))
                 .accessibilityHidden(true)
             }
         }
@@ -497,27 +497,6 @@ struct SearchResultPlaceRow: View, Equatable {
         return group.versions.count > 1 ? version.resultLanguage?.uppercased() : nil
     }
 
-    // MARK: Menu
-
-    @ViewBuilder
-    private var menu: some View {
-        Button(String(localized: "Open", defaultValue: "פתח"), icon: .openBook) { actions.open(item, group) }
-        Button(String(localized: "Copy", defaultValue: "העתק"), icon: .copy) { actions.copyText(item) }
-        Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), icon: .copyWithSource) {
-            actions.copy(item)
-        }
-        if place.canSearchInBook {
-            Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), icon: .search) {
-                actions.searchInBook?(item)
-            }
-        }
-        if place.canDelete {
-            Button(String(localized: "Delete", defaultValue: "מחק"), icon: .delete, role: .destructive) {
-                actions.delete?([group])
-            }
-        }
-    }
-
     // MARK: Loading
 
     private var snippetKey: AnyHashable? {
@@ -595,6 +574,76 @@ struct SearchResultPlaceRow: View, Equatable {
         state.failure = problem ?? (loaded.isEmpty ? text("The text is empty.", "הטקסט ריק.") : nil)
         state.segments = loaded
         state.segmentsKey = state.failure == nil ? key : nil
+    }
+}
+
+// MARK: - Long press
+
+/// The long press of a place, the same wherever its card is touched. The card
+/// is several List rows, and without a preview of its own each row lifted
+/// alone: the name, the place or the text.
+struct SearchResultPlaceMenu: ViewModifier {
+    let place: SearchResultPlace
+    let state: SearchResultPlaceState
+    let actions: SearchResultCardActions
+
+    func body(content: Content) -> some View {
+        content.contextMenu { menu } preview: { SearchResultPlacePreview(place: place, state: state) }
+    }
+
+    @ViewBuilder
+    private var menu: some View {
+        let item = place.item
+        Button(String(localized: "Open", defaultValue: "פתח"), icon: .openBook) { actions.open(item, place.group) }
+        Button(String(localized: "Copy", defaultValue: "העתק"), icon: .copy) { actions.copyText(item) }
+        Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), icon: .copyWithSource) {
+            actions.copy(item)
+        }
+        if place.canSearchInBook {
+            Button(String(localized: "Search in this book", defaultValue: "חפש בספר זה"), icon: .search) {
+                actions.searchInBook?(item)
+            }
+        }
+        if place.canDelete {
+            Button(String(localized: "Delete", defaultValue: "מחק"), icon: .delete, role: .destructive) {
+                actions.delete?([place.group])
+            }
+        }
+    }
+}
+
+/// The book's name, the place and the found text together, as on the card.
+private struct SearchResultPlacePreview: View {
+    let place: SearchResultPlace
+    let state: SearchResultPlaceState
+
+    var body: some View {
+        let item = place.item
+        let hit = item.hasResolvedSnippet ? nil : (state.resolvedHit ?? SearchResultSnippetProvider.original
+            .cached(item, place.keywords, place.mode, place.nearDistance))
+        let found = SearchResultCardContent(
+            segments: [], readerMode: TextViewState.shared.readerTextMode, item: item,
+            snippet: item.hasResolvedSnippet ? item.attributedText : hit?.snippet, isExpanded: false, awaitsText: false,
+            charactersBeforeMatch: 60, charactersShown: place.charactersShown, searched: place.keywords).found
+        VStack(alignment: .leading, spacing: 8) {
+            if !place.bookTitle.isEmpty {
+                Text(place.bookTitle).font(.headline)
+            }
+            Text(SearchResultRow.locationText(for: item))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.primary.opacity(0.7))
+            if let found {
+                Text(found.text)
+                    .font(.body)
+                    .lineSpacing(3)
+                    .multilineTextAlignment(.leading)
+                    .modifier(SearchCardTextFrame(isRTL: found.isRTL))
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(16)
+        .frame(idealWidth: 480, maxWidth: 560, alignment: .leading)
+        .background(Color.appCellBackground)
     }
 }
 

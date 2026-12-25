@@ -574,7 +574,8 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
                     // home indicator, and the library showed below it. This padding does not depend on the motion.
                     .background { paper.padding(.top, -insets.top).padding(.bottom, -insets.bottom) }
                     .modifier(MaayanotReaderPinchEffect(pinch: pinch, reduceMotion: reduceMotion))
-                    .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft))
+                    .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft,
+                                                         insets: insets))
                     .zIndex(1)
             }
         }
@@ -811,6 +812,8 @@ private struct MaayanotReaderTransition: Transition {
     let zoom: MaayanotReaderZoom
     let reduceMotion: Bool
     let rightToLeft: Bool
+    /// How far the page's paper reaches above and below it.
+    let insets: EdgeInsets
 
     func body(content: Content, phase: TransitionPhase) -> some View {
         let away = !phase.isIdentity && !reduceMotion
@@ -822,7 +825,19 @@ private struct MaayanotReaderTransition: Transition {
         let fades = !phase.isIdentity && !slides
         // The page is solid while it is large, and gives way to the card near its size.
         let fade: Animation = phase == .didDisappear ? .easeIn(duration: 0.18).delay(shrinks ? 0 : 0.2) : .easeOut(duration: 0.18)
+        // A white page over the brown results stood out until its last moment. On the way it takes the colour
+        // of the result's card, and on opening it grows out of that colour.
+        let blends = card != nil && SearchResultZoom.isResult(zoom.source)
+        let blend: Animation = phase == .didDisappear ? .easeOut(duration: 0.16) : .easeOut(duration: 0.3)
         content
+            .overlay {
+                Color.appCellBackground
+                    .padding(.top, -insets.top)
+                    .padding(.bottom, -insets.bottom)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .animation(blend) { $0.opacity(blends ? 1 : 0) }
+            }
             .visualEffect { [rightToLeft] page, proxy in
                 let full = proxy.frame(in: .global)
                 let landing = card.map { (held ?? .none).landing(on: $0, page: full) }
