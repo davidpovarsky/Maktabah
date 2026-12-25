@@ -155,7 +155,8 @@ struct iPhoneLayout: View {
             iOSLibraryView()
                 .modifier(MaayanotNativeRoutingSurface(kind: .library))
                 .navigationTitle(iOSTab.viewer.title)
-                .opensWithLargeTitle()
+                // Opens large by itself. Only at the largest text, after a book that was open at launch, the system
+                // brings it back small until the next visit; asking for the large one, then or later, did not help.
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .viewer),
