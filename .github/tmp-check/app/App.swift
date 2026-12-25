@@ -21,6 +21,12 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
         if Sheet.live != nil { c.view.backgroundColor = .systemGroupedBackground
             if Sheet.live == "signedIn" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { AppOpening.shared.play() } }
             return }
+        if UserDefaults.standard.bool(forKey: "reduced") {
+            c.view.backgroundColor = .darkGray; let W = w.bounds.width / 3
+            for (k, n) in ["asufot", "pinkha", "notebook", "navon", "miniApps", "pureline", "oneBusAway", "niv", "cherri"].enumerated() {
+                let v = AppOpeningView(Sheet.arts[n]!); v.frame = CGRect(x: CGFloat(k % 3) * W + 1, y: 60 + CGFloat(k / 3) * (W * 1.5 + 3), width: W - 2, height: W * 1.5); v.clipsToBounds = true
+                c.view.addSubview(v); v.layoutIfNeeded(); v.play(at: CACurrentMediaTime() + 0.5, still: true) }
+            return }
         let page = UserDefaults.standard.integer(forKey: "page")
         let names = [["asufot", "pinkha", "notebook", "navon"], ["miniApps", "pureline", "oneBusAway", "niv"], ["cherri", "signedIn"]][page]
         let cols = 9, W = w.bounds.width / CGFloat(cols)
