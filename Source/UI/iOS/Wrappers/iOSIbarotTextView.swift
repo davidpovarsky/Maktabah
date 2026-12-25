@@ -29,7 +29,8 @@ class iOSCustomIbarotTextView: UITextView {
     private var keptPlace: ViewportAnchor?
     /// What the text was laid out in when the place was last put on the screen.
     private var placedLayout: PlacedLayout?
-    private var settlesUntil: CFTimeInterval = 0
+    private var isSettling = false
+    private var settling = 0
     private var placements = 0
     /// UIKit moves the text along with a changing bar, also when the bar ends at the height it had.
     private var barsChangedAt: CFTimeInterval = 0
@@ -57,7 +58,7 @@ class iOSCustomIbarotTextView: UITextView {
                 // Moved in an unchanged layout: someone scrolled, also without a finger (VoiceOver, the status bar).
                 // When UIKit moves the position itself, the heights or the bars have changed first.
                 if keptPlace != nil, !keepsPlaceWhileMoving, abs(newValue.minY - bounds.minY) > 1,
-                   CACurrentMediaTime() >= settlesUntil, CACurrentMediaTime() > barsChangedAt + 0.1,
+                   !isSettling, CACurrentMediaTime() > barsChangedAt + 0.1,
                    placedLayout == currentLayout { releasePlace() }
                 return
             }
@@ -67,13 +68,27 @@ class iOSCustomIbarotTextView: UITextView {
             } else if !holdsPageStart {
                 keptPlace = captureViewportAnchor()
             }
-            settlesUntil = CACurrentMediaTime() + 1
+            startSettling()
             placements = 0
         }
         didSet {
             // About 0.4 s after a turn UIKit replaces the estimated height by the real one and goes to the start of the
             // paragraph on the screen, and no layout pass follows by itself: the place was lost there (measured, app 16).
             if keptPlace != nil, !keepsPlaceWhileMoving, bounds.minY != oldValue.minY { setNeedsLayout() }
+        }
+    }
+
+    /// For a second after a change of size a move is UIKit's own. In two steps on the main queue and not by the clock:
+    /// after a standstill of the app, moves that were already due come before the end.
+    private func startSettling() {
+        settling += 1
+        isSettling = true
+        let current = settling
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                guard let self, self.settling == current else { return }
+                self.isSettling = false
+            }
         }
     }
 
@@ -96,7 +111,7 @@ class iOSCustomIbarotTextView: UITextView {
     private func keepPlace() {
         guard keptPlace != nil else { return }
         guard !isDragging, !isDecelerating else { releasePlace(); return }
-        if CACurrentMediaTime() >= settlesUntil, let placedLayout, placedLayout.hasSameText(as: currentLayout),
+        if !isSettling, let placedLayout, placedLayout.hasSameText(as: currentLayout),
            let line = keptLine() {
             let freeTop = contentOffset.y + adjustedContentInset.top
             if line.maxY > freeTop, line.minY < freeTop + freeHeight {
