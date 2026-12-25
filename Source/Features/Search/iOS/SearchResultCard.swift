@@ -616,6 +616,7 @@ struct SearchResultPlaceMenu: ViewModifier {
 private struct SearchResultPlacePreview: View {
     let place: SearchResultPlace
     let state: SearchResultPlaceState
+    private var width: CGFloat? { MaayanotApp.isIpad ? 320 : nil }
 
     var body: some View {
         let item = place.item
@@ -642,7 +643,9 @@ private struct SearchResultPlacePreview: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(16)
-        .frame(idealWidth: 480, maxWidth: 560, alignment: .leading)
+        // The iPad shows a preview at most 343 points wide beside its menu, but keeps the height it had at its own
+        // width: a wider one lost the book's name and the last lines.
+        .frame(minWidth: width, idealWidth: width ?? 480, maxWidth: width ?? 560, alignment: .leading)
         .background(Color.appCellBackground)
     }
 }
