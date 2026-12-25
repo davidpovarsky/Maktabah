@@ -125,6 +125,18 @@ final class MaayanotNavonChatTests: XCTestCase {
         XCTAssertTrue(try chat.application.hostedConversationSummaries(in: library.chats).isEmpty, "Nothing was sent")
     }
 
+    /// Only a quotation that the SDK's composer already took is given again. The composer
+    /// itself takes it only on screen, so that half is checked by the "Ask" screenshots.
+    func testAScreenThatAppearsTwiceKeepsAQuotationStillWaiting() async throws {
+        chat.open(quotation: "Quotation")
+        try await eventually("opened") { self.chat.conversation != nil }
+        let first = try XCTUnwrap(chat.conversation?.session)
+        chat.screenAppeared(first.id)
+        chat.screenAppeared(first.id)
+        try await Task.sleep(for: .milliseconds(60))
+        XCTAssertEqual(library.issued.count, 1, "The composer has not taken the quotation, so nothing is lost")
+    }
+
     func testClosingEndsPermissionAndReopeningReturnsToTheChat() async throws {
         chat.open()
         try await eventually("opened") { self.chat.conversation != nil }

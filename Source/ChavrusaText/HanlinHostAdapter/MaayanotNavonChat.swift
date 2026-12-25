@@ -71,6 +71,7 @@ final class MaayanotNavonChat {
     @ObservationIgnored private var retired = false
     /// The session whose screen is in the window now.
     @ObservationIgnored private var visibleScreen: UUID?
+    @ObservationIgnored private var isGivenAgain = false
 
     init(application: HanlinApplicationContext, authority: any MaayanotNavonAuthority,
          oldChats: OtzariaHanlinConversationStore? = nil, onSourceUnavailable: @escaping @MainActor () -> Void) {
@@ -173,7 +174,16 @@ final class MaayanotNavonChat {
 
     // MARK: Sessions
 
-    func screenAppeared(_ session: UUID) { visibleScreen = session }
+    /// SwiftUI reports the first screen of a new window twice, with no leaving between.
+    /// The SDK's composer then starts over and drops the quotation it was given, so the
+    /// chat opens once more with it. Once only, so a second repeat cannot become a loop.
+    func screenAppeared(_ session: UUID) {
+        defer { visibleScreen = session }
+        guard visibleScreen == session, let current = conversation, current.session.id == session,
+              current.initialDraftPlacement == .placed, let lastQuotation else { return }
+        isGivenAgain = true
+        mount(current.session.conversationID, quotation: lastQuotation)
+    }
     func screenDisappeared(_ session: UUID) { if visibleScreen == session { visibleScreen = nil } }
 
     /// One change at a time: the SDK refuses a chat that is still closing.
@@ -216,7 +226,10 @@ final class MaayanotNavonChat {
                 })
         } catch { authority.close(session); throw error }
         self.place = place
-        lastQuotation = quotation; quotation = nil
+        // Given again, it may meet its own saved copy in the composer. That is not the
+        // reader's text, so nothing is remembered that would ask about a new chat.
+        lastQuotation = isGivenAgain ? nil : quotation
+        quotation = nil; isGivenAgain = false
     }
 
     private func release() async {
