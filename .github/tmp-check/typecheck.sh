@@ -18,13 +18,14 @@ for m in $(xargs grep -hoE '^ *(@[a-zA-Z]+(\([a-z]+\))? )*(public |internal )?im
   [ -e $M/$m.swiftmodule ] || xcrun swiftc -emit-module $F -module-name $m -emit-module-path $M/$m.swiftmodule /tmp/empty.swift
 done
 CH=$(git diff --name-only $BASE HEAD -- Source | grep -v Dependencies/)
+printf "import SwiftUI\nextension Color { static var iosTint: Color { .blue } }\n" > /tmp/tint.swift
 check() { # name dir
   ( cd $2; P=""; for f in $CH; do [ -e $f ] || continue; P="$P -primary-file $f"; done
     [ $1 = base ] || echo Source/LibraryBackend/StudyLayout/LibraryStudyGedolotBooks.swift >> .github/tmp-check/files.txt
     grep -vxFf <(echo "$CH") .github/tmp-check/files.txt | sed "s/.*/\"&\"/" > /tmp/$1.l
     xcrun swiftc -frontend -typecheck $P @/tmp/$1.l $F -module-name Maktabah -parse-as-library -D DEBUG \
       -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferSendableFromCaptures \
-      -cxx-interoperability-mode=default > /tmp/$1.out 2>&1; echo "$1 exit $?"
+      -cxx-interoperability-mode=default -plugin-path $DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path $DEVELOPER_DIR/Platforms/iPhoneSimulator.platform/Developer/usr/lib/swift/host/plugins /tmp/tint.swift > /tmp/$1.out 2>&1; echo "$1 exit $?"
     grep -E 'error:|warning:' /tmp/$1.out | sed "s#^$2/##" > /tmp/$1.e
     echo "all errors: $(grep -c error: /tmp/$1.e)"
     for f in $CH; do echo "  $f: $(grep "^$f" /tmp/$1.e | grep -c error:)"; done ) }
