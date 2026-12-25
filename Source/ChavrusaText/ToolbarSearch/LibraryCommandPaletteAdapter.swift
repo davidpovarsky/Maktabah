@@ -271,12 +271,12 @@ final class LibrarySearchBookIndex {
     static let shared = LibrarySearchBookIndex()
 
     /// The categories themselves are kept, so that a new one cannot take an old one's identity.
-    private var made: (roots: [CategoryData], count: Int, books: LibrarySearchBooks)?
-    private var making: (roots: [CategoryData], count: Int, task: Task<LibrarySearchBooks, Never>)?
+    private var made: (roots: [CategoryData], content: Int, books: LibrarySearchBooks)?
+    private var making: (roots: [CategoryData], content: Int, task: Task<LibrarySearchBooks, Never>)?
 
     /// The list, if it has been made for these categories as they are now.
     func ready(for roots: [CategoryData]) -> LibrarySearchBooks? {
-        guard let made, Self.same(made.roots, roots), made.count == Self.count(roots) else { return nil }
+        guard let made, Self.same(made.roots, roots), made.content == Self.content(of: roots) else { return nil }
         return made.books
     }
 
@@ -288,15 +288,15 @@ final class LibrarySearchBookIndex {
 
     func books(in roots: [CategoryData]) async -> LibrarySearchBooks {
         if let ready = ready(for: roots) { return ready }
-        let count = Self.count(roots)
-        if let making, Self.same(making.roots, roots), making.count == count { return await making.task.value }
+        let content = Self.content(of: roots)
+        if let making, Self.same(making.roots, roots), making.content == content { return await making.task.value }
         // The tree is read here, where it changes. A window that waits raises the priority.
         let sources = Self.sources(in: roots)
         let task = Task.detached(priority: .utility) { LibrarySearchBooks(sources) }
-        making = (roots, count, task)
+        making = (roots, content, task)
         let books = await task.value
         if let making, making.task == task {
-            made = (roots, count, books)
+            made = (roots, content, books)
             self.making = nil
         }
         return books
@@ -306,8 +306,24 @@ final class LibrarySearchBookIndex {
         one.count == other.count && zip(one, other).allSatisfy { $0 === $1 }
     }
 
-    /// Books are also added and removed inside a category that stays the same.
-    private static func count(_ roots: [CategoryData]) -> Int { roots.reduce(0) { $0 + $1.totalBookCount } }
+    /// Books are also added, removed, renamed and moved while the categories stay the same objects.
+    private static func content(of roots: [CategoryData]) -> Int {
+        var hasher = Hasher()
+        func add(_ category: CategoryData) {
+            hasher.combine(category.name)
+            hasher.combine(category.children.count)
+            for child in category.children {
+                if let book = child as? BooksData {
+                    hasher.combine(ObjectIdentifier(book))
+                    hasher.combine(book.book)
+                } else if let nested = child as? CategoryData {
+                    add(nested)
+                }
+            }
+        }
+        for root in roots { add(root) }
+        return hasher.finalize()
+    }
 
     private static func sources(in roots: [CategoryData]) -> [LibrarySearchBooks.Source] {
         var sources: [LibrarySearchBooks.Source] = []

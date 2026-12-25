@@ -1058,8 +1058,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `LibraryListBarTests.testATabOpensWithItsLargeTitleAndStillFollowsTheList`.
 
 ### The library's search window finds its list of books ready (2026-12-25)
-- **What:** The books are sorted once in the background, when the library is shown, and kept until its categories or
-  their number of books change. The window builds its rows once, and none before something is typed.
+- **What:** The books are sorted once in the background, when the library is shown, and kept until its categories,
+  or the books and names in them, change. The window builds its rows once, and none before something is typed.
 - **Why:** The owner saw the window stall on opening, in the library and in the reader. Each opening sorted about 8,000
   titles on the main thread, and each redraw of the window built all the rows again.
 - **If undone:** the window stalls on every opening.
