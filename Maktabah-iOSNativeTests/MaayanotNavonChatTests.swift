@@ -116,25 +116,48 @@ final class MaayanotNavonChatTests: XCTestCase {
         try await eventually("reopened") { self.library.issued.count == 2 && self.chat.conversation != nil }
     }
 
-    func testAQuotationWaitsUnsentInANewChat() async throws {
-        chat.open(quotation: "A quotation\n(Genesis 1:1)")
-        try await eventually("opened") { self.chat.conversation != nil }
-        let open = try XCTUnwrap(chat.conversation)
-        XCTAssertEqual(open.initialDraftPlacement, .waiting)
-        XCTAssertFalse(open.isActive)
-        XCTAssertTrue(try chat.application.hostedConversationSummaries(in: library.chats).isEmpty, "Nothing was sent")
+    private func quotation(_ text: String) throws -> MaayanotNavonDraft {
+        .init(quotation: try XCTUnwrap(HanlinQuotation(text: text, source: "Genesis 1:1")))
     }
 
-    /// Only a quotation that the SDK's composer already took is given again. The composer
-    /// itself takes it only on screen, so that half is checked by the "Ask" screenshots.
-    func testAScreenThatAppearsTwiceKeepsAQuotationStillWaiting() async throws {
-        chat.open(quotation: "Quotation")
+    func testAQuotationWaitsUnsentInANewChat() async throws {
+        chat.open(draft: try quotation("In the beginning"))
+        try await eventually("opened") { self.chat.conversation != nil }
+        let open = try XCTUnwrap(chat.conversation)
+        XCTAssertEqual(open.initialQuotationPlacement, .placed)
+        XCTAssertEqual(open.initialDraftPlacement, .noDraft, "It is not the text of the question")
+        XCTAssertFalse(open.isActive, "Nothing was sent")
+    }
+
+    /// The SDK keeps the first one, also when the chat follows the reader to another book.
+    func testAnotherQuotationIsOfferedInANewChat() async throws {
+        chat.open(draft: try quotation("First"))
+        try await eventually("opened") { self.chat.conversation != nil }
+        let first = try XCTUnwrap(chat.conversation?.session)
+        library.work = "Exodus"
+        chat.followReader()
+        try await eventually("reopened") { self.chat.conversation.map { $0.session.id != first.id } ?? false }
+        XCTAssertNil(chat.unplacedDraft)
+        let second = try quotation("Second")
+        chat.open(draft: second)
+        try await eventually("offered") { self.chat.unplacedDraft == second }
+        XCTAssertEqual(chat.conversation?.session.conversationID, first.conversationID)
+        chat.startNewChat(draft: second)
+        try await eventually("new chat") { self.chat.conversation.map { $0.session.conversationID != first.conversationID } ?? false }
+        XCTAssertEqual(chat.conversation?.initialQuotationPlacement, .placed)
+        XCTAssertNil(chat.unplacedDraft)
+    }
+
+    /// The screen of a new window may appear twice. The app once opened the chat again for
+    /// that; now the SDK keeps the draft, and a second opening would only blink.
+    func testAScreenThatAppearsTwiceOpensOnce() async throws {
+        chat.open(draft: .init(text: "A question"))
         try await eventually("opened") { self.chat.conversation != nil }
         let first = try XCTUnwrap(chat.conversation?.session)
         chat.screenAppeared(first.id)
         chat.screenAppeared(first.id)
         try await Task.sleep(for: .milliseconds(60))
-        XCTAssertEqual(library.issued.count, 1, "The composer has not taken the quotation, so nothing is lost")
+        XCTAssertEqual(library.issued.count, 1)
     }
 
     func testClosingEndsPermissionAndReopeningReturnsToTheChat() async throws {
@@ -152,7 +175,7 @@ final class MaayanotNavonChatTests: XCTestCase {
     func testClosingAndOpeningAtOnceOpensTheChat() async throws {
         chat.open()
         try await eventually("opened") { self.chat.conversation != nil }
-        chat.close(); chat.open(quotation: "Quotation")
+        chat.close(); chat.open(draft: try quotation("Quotation"))
         try await eventually("opened again") { self.library.issued.count == 2 && self.chat.conversation?.isOpen == true }
         XCTAssertTrue(chat.isPresented)
     }

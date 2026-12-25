@@ -119,7 +119,9 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
     private var showLauncher: Bool = true
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.locale) private var locale
-    @State private var controller = HanlinChatPresentationController()
+    @State private var controller = HanlinChatPresentationController(
+        // The full screen has its own bar with the name; the old chat still needs the window's.
+        configuration: .init(showsHeader: !MaayanotNavonScreen.isOn))
     @State private var quickDraft: String = ""
     @State private var pendingQuickPrompt: String?
     @State private var activeSessionID: UUID?
@@ -182,8 +184,8 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
                 guard let owner else { return }
                 if let navon = owner.navon {
                     if !presented { navon.close() }
-                    // A question typed in the launcher waits in the composer, like a quotation.
-                    else if let prompt = pendingQuickPrompt { pendingQuickPrompt = nil; navon.open(quotation: prompt) }
+                    // A question typed in the launcher waits in the composer, unsent.
+                    else if let prompt = pendingQuickPrompt { pendingQuickPrompt = nil; navon.open(draft: .init(text: prompt)) }
                     else if !navon.isPresented { navon.open() }
                     return
                 }
