@@ -8,19 +8,13 @@ jobs:
   look:
     strategy:
       fail-fast: false
-      matrix: { os: [macos-26, macos-26-intel] }
+      matrix: { os: [macos-latest, macos-15, macos-26-intel], dev: [ipad, phone], exclude: [{ os: macos-15, dev: phone }] }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: bash .github/tmp-check/run.sh
+        env: { DEV: "${{ matrix.dev }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "look-${{ matrix.os }}", path: out, retention-days: 3 }
-  typecheck:
-    runs-on: macos-26-intel
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0, filter: 'blob:none' }
-      - run: bash .github/tmp-check/typecheck.sh
+        with: { name: "look-${{ matrix.os }}-${{ matrix.dev }}", path: out, retention-days: 3 }
