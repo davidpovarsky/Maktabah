@@ -357,12 +357,34 @@ private struct ReaderBoardLayout<Reader: View>: View {
 }
 #endif
 
+/// Whether the study-together window is open. An object of its own: as a state of
+/// the reader it made the reader, and in the study layouts every verse and
+/// commentary on screen, draw again before the window could appear.
+@MainActor @Observable
+final class ReaderMeetingWindow {
+    var isPresented = false
+}
+
+#if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
+private struct ReaderMeetingSheet: ViewModifier {
+    @Bindable var window: ReaderMeetingWindow
+    let meeting: OtzariaReaderMeeting
+    let reader: ReaderViewModel
+
+    func body(content: Content) -> some View {
+        content.sheet(isPresented: $window.isPresented) {
+            OtzariaMeetingReaderPanel(meeting: meeting, reader: reader)
+        }
+    }
+}
+#endif
+
 /// Additive content composition inside the original iOSReaderView. Navigation,
 /// Inspector, toolbars, search and ordinary Book mode keep their existing owner.
 struct LibraryStudyReaderHost<Original: View>: View {
     let viewModel: ReaderViewModel
     /// Owned by the reader so its toolbar can open the original meeting panel.
-    @Binding var meetingVisible: Bool
+    let meetingWindow: ReaderMeetingWindow
     @ViewBuilder let original: () -> Original
     @Environment(iOSNavigationManager.self) private var navigation
     @Environment(\.dynamicTypeSize) private var dynamicType
@@ -437,9 +459,7 @@ struct LibraryStudyReaderHost<Original: View>: View {
             }
         }
         #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
-        .sheet(isPresented:$meetingVisible) {
-            OtzariaMeetingReaderPanel(meeting:navigation.readerMeeting,reader:viewModel)
-        }
+        .modifier(ReaderMeetingSheet(window: meetingWindow, meeting: navigation.readerMeeting, reader: viewModel))
         #endif
         .sheet(isPresented: Binding(get: { viewModel.studyCommentatorsPresented },
                                     set: { viewModel.studyCommentatorsPresented = $0 })) { commentatorPicker }
@@ -503,20 +523,22 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private func sourcePane(integrated: Bool, width: CGFloat, groups: [String]? = nil) -> some View {
         LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,
-            width: width, selectedGroups: groups ?? selected,
+            width: width, selectedGroups: groups ?? selected, sourceKey: loadKey,
             sourceIsCurrent: { [sourceKey = loadKey] in isCurrent(sourceKey: sourceKey) },
             onOpen: { [sourceKey = loadKey] locator in
                 open(locator, sourceKey: sourceKey)
             })
+            .equatable()
     }
 
     private func commentaryPane(side: LibraryStudyCommentaryPane.Side, width: CGFloat) -> some View {
         LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side, width: width,
-            selectedGroups: selected,
+            selectedGroups: selected, sourceKey: loadKey,
             sourceIsCurrent: { [sourceKey = loadKey] in isCurrent(sourceKey: sourceKey) },
             onOpen: { [sourceKey = loadKey] locator in
                 open(locator, sourceKey: sourceKey)
             }, onRetry: reload)
+            .equatable()
     }
 
     private var sideFraction: Binding<Double> {

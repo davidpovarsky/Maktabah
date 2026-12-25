@@ -1056,3 +1056,27 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** Notes and History open with the small title, Library with the large one.
 - **Where:** `opensWithLargeTitle` in `iPhoneLayout.swift`; in front of the list, or the bar stops following it.
 - **Test:** `LibraryListBarTests.testATabOpensWithItsLargeTitleAndStillFollowsTheList`.
+
+### The library's search window finds its list of books ready (2026-12-25)
+- **What:** The books are sorted once in the background, when the library is shown, and kept until its categories,
+  or the books and names in them, change. The window builds its rows once, and none before something is typed.
+- **Why:** The owner saw the window stall on opening, in the library and in the reader. Each opening sorted about 8,000
+  titles on the main thread, and each redraw of the window built all the rows again.
+- **If undone:** the window stalls on every opening.
+- **Where:** `LibrarySearchBookIndex` and `LibrarySearchMatches` in `LibraryCommandPaletteAdapter.swift`;
+  `CommandPaletteView` when it has a `style`.
+
+### Opening the study-together window does not draw the reader again (2026-12-25)
+- **What:** Whether the window is open is kept in `ReaderMeetingWindow`, which only the window reads. The study panes
+  compare their inputs (`Equatable`), so a change around them does not reach every passage.
+- **Why:** As a state of the reader it drew the whole page again, and in the study layouts every verse and commentary
+  on the screen, before the window could appear.
+- **If a new input is added to a study pane,** add it to the comparison too, or the pane will not follow it.
+- **Where:** `LibraryStudyReaderHost.swift`, `LibraryStudySourcePane.swift`, `LibraryStudyCommentaryPane.swift`.
+
+### Covers do nothing while they scroll (2026-12-25)
+- **What:** A cover's shadow is the shadow of a plain shape behind it; a title is measured once; a card tells where it is
+  only when a book opens or closes; the rows of its menu are made when the menu opens.
+- **Why:** The owner saw the library stall when scrolling in books mode. All four were done for each cover that came in,
+  or for each on every frame.
+- **Where:** `MaayanotBookCover.swift`; `MaayanotReaderZoom` and `MaayanotBookMenuRows` in `MaayanotLibraryHomeView.swift`.
