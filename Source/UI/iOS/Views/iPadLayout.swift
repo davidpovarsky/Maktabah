@@ -518,7 +518,7 @@ struct iPadLayout: View {
         .background(Color.appBackground.ignoresSafeArea())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("library-column")
-        .modifier(MaktabahNativeRoutingSurface(kind: .library))
+        .modifier(MaayanotNativeRoutingSurface(kind: .library))
     }
 
     private var fullScreenReaderContent: some View {
@@ -537,7 +537,7 @@ struct iPadLayout: View {
                 activeReaderTableOfContents
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("toc-column")
-                    .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+                    .modifier(MaayanotNativeRoutingSurface(kind: .tableOfContents))
             }
             .environment(\.readerSidebarUsesSharedSearch, true)
             .navigationSplitViewColumnWidth(min: 280, ideal: 320, max: 380)
@@ -557,7 +557,7 @@ struct iPadLayout: View {
             // VoiceOver's two-finger scrub: there is no stack around the book to answer it.
             .accessibilityAction(.escape, leaveReader)
             .accessibilityIdentifier("reader-detail-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
+            .modifier(MaayanotNativeRoutingSurface(kind: .reader))
             .modifier(Exact9401ViewerToolbar(manager: bManager))
             .environment(\.maayanotReturnToLibrary) { leaveReader() }
             .environment(\.maayanotReaderReturnsToSearch, readerHost == .search)
@@ -674,7 +674,7 @@ struct iPadLayout: View {
     private var searchTabContent: some View {
         NavigationStack {
             SearchModeView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .search))
+                .modifier(MaayanotNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
                 .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
                 .background(Color.appBackground.ignoresSafeArea())
@@ -712,7 +712,7 @@ struct iPadLayout: View {
     private var annotationsTabContent: some View {
         NavigationStack {
             AnnotationListView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
+                .modifier(MaayanotNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
                 .toolbarGeneral(showSettings: $showSettings)
                 .background(Color.appBackground.ignoresSafeArea())
@@ -736,7 +736,7 @@ struct iPadLayout: View {
     private var historyTabContent: some View {
         NavigationStack {
             iOSHistoryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .history))
+                .modifier(MaayanotNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {

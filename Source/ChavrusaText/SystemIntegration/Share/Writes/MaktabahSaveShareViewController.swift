@@ -12,7 +12,7 @@ final class MaktabahSaveShareViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        MaktabahSystemAppearance.prepare()
+        MaayanotSystemAppearance.prepare()
         let session = MaktabahShareWriteSession()
         self.session = session
         MaayanotExtensionViewHost.install(

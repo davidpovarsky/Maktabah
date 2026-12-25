@@ -15,7 +15,7 @@ struct UIUTF16Range: Equatable { let location: Int; let length: Int }
 // their synthesized equality are copied verbatim from the original app source.
 typealias BackendID = ActionBackendID
 /* ORIGINAL_MAPPING_TYPES */
-enum MaktabahNativeSceneProjection {
+enum MaayanotNativeSceneProjection {
     struct HanlinCurrentWorkReadSource: Equatable { let revision: UInt64 }
 }
 struct UISceneReceipt {
@@ -146,7 +146,7 @@ enum ControlFailure: Error { case failed(String) }
     }
 }
 
-@MainActor final class MaktabahNativeRoutingComposition {
+@MainActor final class MaayanotNativeRoutingComposition {
     struct Registration {
         let managerID: ObjectIdentifier
         var manager: iOSNavigationManager?
@@ -357,16 +357,16 @@ enum ControlFailure: Error { case failed(String) }
             try controls.require(result.1 == owner.context)
         }
         for (name, mutate) in [
-            ("source_epoch_aba", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(epoch: 3) }),
-            ("workspace_projection_change", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(projection: 2) }),
-            ("source_instance_change", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(source: ObjectIdentifier(f.sourceB)) }),
-            ("selection_change", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(range: .init(location: 1, length: 2)) }),
-            ("locale_change", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(locale: "en") }),
-            ("work_read_source_change", { (f: MaktabahNativeRoutingComposition) in f.sourceObservation = f.observation(readRevision: 2) }),
-            ("scene_detached", { (f: MaktabahNativeRoutingComposition) in f.scenes.removeValue(forKey: f.scene) }),
-            ("manager_replaced", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene] = .init(managerID: ObjectIdentifier(f.otherManager)) }),
-            ("other_invocation_busy", { (f: MaktabahNativeRoutingComposition) in f.contexts[f.scene] = f.nativeContext }),
-            ("source_unavailable", { (f: MaktabahNativeRoutingComposition) in f.sourceUnavailable = true })
+            ("source_epoch_aba", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(epoch: 3) }),
+            ("workspace_projection_change", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(projection: 2) }),
+            ("source_instance_change", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(source: ObjectIdentifier(f.sourceB)) }),
+            ("selection_change", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(range: .init(location: 1, length: 2)) }),
+            ("locale_change", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(locale: "en") }),
+            ("work_read_source_change", { (f: MaayanotNativeRoutingComposition) in f.sourceObservation = f.observation(readRevision: 2) }),
+            ("scene_detached", { (f: MaayanotNativeRoutingComposition) in f.scenes.removeValue(forKey: f.scene) }),
+            ("manager_replaced", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene] = .init(managerID: ObjectIdentifier(f.otherManager)) }),
+            ("other_invocation_busy", { (f: MaayanotNativeRoutingComposition) in f.contexts[f.scene] = f.nativeContext }),
+            ("source_unavailable", { (f: MaayanotNativeRoutingComposition) in f.sourceUnavailable = true })
         ] {
             controls.run(name) {
                 let f = Self(), owner = f.setup(); mutate(f)
@@ -374,11 +374,11 @@ enum ControlFailure: Error { case failed(String) }
             }
         }
         for (name, fallback) in [
-            ("unicode_canonical_equivalence_is_not_byte_identity", { (f: MaktabahNativeRoutingComposition) in f.request(text: "\u{00e9}") }),
-            ("generation_change", { (f: MaktabahNativeRoutingComposition) in f.request(generation: 8) }),
-            ("action_change", { (f: MaktabahNativeRoutingComposition) in f.request(action: "notes.prepareDraft") }),
-            ("backend_change", { (f: MaktabahNativeRoutingComposition) in f.request(backend: .sefaria) }),
-            ("presentation_change", { (f: MaktabahNativeRoutingComposition) in f.request(presentation: .headless) })
+            ("unicode_canonical_equivalence_is_not_byte_identity", { (f: MaayanotNativeRoutingComposition) in f.request(text: "\u{00e9}") }),
+            ("generation_change", { (f: MaayanotNativeRoutingComposition) in f.request(generation: 8) }),
+            ("action_change", { (f: MaayanotNativeRoutingComposition) in f.request(action: "notes.prepareDraft") }),
+            ("backend_change", { (f: MaayanotNativeRoutingComposition) in f.request(backend: .sefaria) }),
+            ("presentation_change", { (f: MaayanotNativeRoutingComposition) in f.request(presentation: .headless) })
         ] {
             controls.run(name) {
                 let f = Self(), owner = f.setup(), original = f.request()
@@ -415,16 +415,16 @@ enum ControlFailure: Error { case failed(String) }
             try f.validateSemanticJourney(owner)
         }
         for (name, mutate) in [
-            ("receipt_wrong_scene", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in r.sceneID = .init(rawValue: "other-scene") }),
-            ("receipt_wrong_backend", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in r.backendSnapshot = .init(backend: .otzaria, generation: 8) }),
-            ("receipt_without_core_ack", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in r.coreReceipt = nil }),
-            ("directory_revision_changed", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.revision += 1 }),
-            ("directory_reader_hidden", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = nil }),
-            ("directory_other_route", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = "native.search" }),
-            ("directory_refuses_current_owner", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.failure = .staleState }),
-            ("backend_changes_at_final_boundary", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
-            ("model_focus_does_not_match_receipt", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.sourceObservation = f.observation(reader: .init(sectionLocator: f.section)) }),
-            ("same_tab_cannot_advance_journey", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in
+            ("receipt_wrong_scene", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in r.sceneID = .init(rawValue: "other-scene") }),
+            ("receipt_wrong_backend", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in r.backendSnapshot = .init(backend: .otzaria, generation: 8) }),
+            ("receipt_without_core_ack", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in r.coreReceipt = nil }),
+            ("directory_revision_changed", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.revision += 1 }),
+            ("directory_reader_hidden", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = nil }),
+            ("directory_other_route", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = "native.search" }),
+            ("directory_refuses_current_owner", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.failure = .staleState }),
+            ("backend_changes_at_final_boundary", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
+            ("model_focus_does_not_match_receipt", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.sourceObservation = f.observation(reader: .init(sectionLocator: f.section)) }),
+            ("same_tab_cannot_advance_journey", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in
                 r.coreReceipt = .init(requestId: UUID(), snapshot: f.backend.current, sceneID: f.scene.rawValue,
                     destination: .init(sectionLocator: f.section, focusLocator: f.focus, presentationMode: .sameTab))
             })
@@ -453,15 +453,15 @@ enum ControlFailure: Error { case failed(String) }
             try controls.require(owner.context.contentRights.isEmpty)
         }
         for (name, mutate) in [
-            ("search_receipt_wrong_scene", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in r.sceneID = .init(rawValue: "other-scene") }),
-            ("search_receipt_wrong_destination", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in r.route = "native.library"; f.directory.visibleRoute = "native.library" }),
-            ("search_receipt_cannot_borrow_reader_ack", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in
+            ("search_receipt_wrong_scene", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in r.sceneID = .init(rawValue: "other-scene") }),
+            ("search_receipt_wrong_destination", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in r.route = "native.library"; f.directory.visibleRoute = "native.library" }),
+            ("search_receipt_cannot_borrow_reader_ack", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in
                 r.coreReceipt = .init(requestId: UUID(), snapshot: f.backend.current, sceneID: f.scene.rawValue, destination: .init(sectionLocator: f.base))
             }),
-            ("search_model_only_without_visible_route", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = nil }),
-            ("search_source_instance_replacement", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.sourceObservation = f.observation(epoch: 2, projection: 2, source: ObjectIdentifier(f.sourceB)) }),
-            ("search_backend_changed_after_ack", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
-            ("search_directory_revision_changed_after_ack", { (f: MaktabahNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.revision += 1 })
+            ("search_model_only_without_visible_route", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.visibleRoute = nil }),
+            ("search_source_instance_replacement", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.sourceObservation = f.observation(epoch: 2, projection: 2, source: ObjectIdentifier(f.sourceB)) }),
+            ("search_backend_changed_after_ack", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
+            ("search_directory_revision_changed_after_ack", { (f: MaayanotNativeRoutingComposition, r: inout UISceneReceipt) in f.directory.revision += 1 })
         ] {
             controls.run(name) {
                 let f = Self(), owner = f.setup(); let original = owner.observation
@@ -471,24 +471,24 @@ enum ControlFailure: Error { case failed(String) }
             }
         }
         for (name, mutate) in [
-            ("search_source_epoch_revision_aba_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(epoch: 3) }),
-            ("search_source_epoch_source_id_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(epochSource: f.otherID) }),
-            ("search_profile_identity_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(profile: f.otherID)) }),
-            ("search_group_identity_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(group: f.otherID)) }),
-            ("search_profile_membership_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(profiles: [f.profileID, f.otherID])) }),
-            ("search_group_membership_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(groups: [f.groupID, f.otherID])) }),
-            ("search_active_tab_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(active: f.otherID, additionalTarget: true)) }),
-            ("search_active_tab_disappearance_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(clearActive: true)) }),
-            ("search_tab_membership_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(additionalTarget: true)) }),
-            ("search_target_book_identity_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 2, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerA)))) }),
-            ("search_target_work_identity_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:2", readerOwner: ObjectIdentifier(f.readerA)))) }),
-            ("search_target_backend_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .sefaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerA)))) }),
-            ("search_target_reader_lifetime_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerB)))) }),
-            ("search_target_reader_disappearance_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: nil))) }),
-            ("search_locale_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(locale: "en") }),
-            ("search_visible_reader_content_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(reader: .init(sectionLocator: f.section)) }),
-            ("search_visible_work_source_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(readRevision: 2) }),
-            ("search_visible_selection_change_refused", { (f: MaktabahNativeRoutingComposition) in f.observation(range: .init(location: 7, length: 2)) })
+            ("search_source_epoch_revision_aba_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(epoch: 3) }),
+            ("search_source_epoch_source_id_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(epochSource: f.otherID) }),
+            ("search_profile_identity_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(profile: f.otherID)) }),
+            ("search_group_identity_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(group: f.otherID)) }),
+            ("search_profile_membership_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(profiles: [f.profileID, f.otherID])) }),
+            ("search_group_membership_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(groups: [f.groupID, f.otherID])) }),
+            ("search_active_tab_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(active: f.otherID, additionalTarget: true)) }),
+            ("search_active_tab_disappearance_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(clearActive: true)) }),
+            ("search_tab_membership_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(additionalTarget: true)) }),
+            ("search_target_book_identity_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 2, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerA)))) }),
+            ("search_target_work_identity_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:2", readerOwner: ObjectIdentifier(f.readerA)))) }),
+            ("search_target_backend_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .sefaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerA)))) }),
+            ("search_target_reader_lifetime_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerB)))) }),
+            ("search_target_reader_disappearance_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(actualProjection: f.mappingProjection(target: .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: nil))) }),
+            ("search_locale_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(locale: "en") }),
+            ("search_visible_reader_content_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(reader: .init(sectionLocator: f.section)) }),
+            ("search_visible_work_source_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(readRevision: 2) }),
+            ("search_visible_selection_change_refused", { (f: MaayanotNativeRoutingComposition) in f.observation(range: .init(location: 7, length: 2)) })
         ] {
             controls.run(name) {
                 let f = Self(), owner = f.setup(), original = owner.observation
@@ -534,30 +534,30 @@ enum ControlFailure: Error { case failed(String) }
             try controls.require(value.owner.observation.projection.targets.count == value.initial.projection.targets.count + 1)
         }
         for (name, mutate) in [
-            ("intent_post_scene_removed", { (f: MaktabahNativeRoutingComposition) in f.scenes.removeValue(forKey: f.scene) }),
-            ("intent_post_session_replaced", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session = BoundarySession() }),
-            ("intent_post_manager_replaced", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.manager = f.otherManager }),
-            ("intent_post_manager_id_replaced", { (f: MaktabahNativeRoutingComposition) in let e = f.scenes[f.scene]!; f.scenes[f.scene] = .init(managerID: ObjectIdentifier(f.otherManager), manager: f.manager, session: e.session, publicBinding: e.publicBinding) }),
-            ("intent_post_window_unmounted", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.mounted = false }),
-            ("intent_post_window_background", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.foreground = false }),
-            ("intent_post_other_invocation_busy", { (f: MaktabahNativeRoutingComposition) in f.contexts[f.scene] = f.nativeContext }),
-            ("intent_post_backend_generation_changed", { (f: MaktabahNativeRoutingComposition) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
-            ("intent_post_projection_source_missing", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource = nil }),
-            ("intent_post_projection_not_authoritative", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.isAuthoritative = false }),
-            ("intent_post_workspace_missing", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace = nil }),
-            ("intent_post_workspace_read_failed", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.failure = .unavailable }),
-            ("intent_post_binding_missing", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding = nil }),
-            ("intent_post_binding_replaced", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding = BoundaryBinding(f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace!) }),
-            ("intent_post_binding_lost_workspace", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding!.owns = false }),
-            ("intent_post_mapping_missing", { (f: MaktabahNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace!.mapping = nil }),
-            ("intent_post_mapping_coverage_incomplete", { (f: MaktabahNativeRoutingComposition) in f.updatePostMapping { $0.coverage = .incomplete } }),
-            ("intent_post_mapping_wrong_scene", { (f: MaktabahNativeRoutingComposition) in f.updatePostMapping { $0.scene = "other-scene" } }),
-            ("intent_post_mapping_wrong_owner", { (f: MaktabahNativeRoutingComposition) in f.updatePostMapping { $0.owner = ObjectIdentifier(f.otherManager) } }),
-            ("intent_post_mapping_source_unavailable", { (f: MaktabahNativeRoutingComposition) in f.sourceA.event.phase = .unavailable }),
-            ("intent_post_mapping_event_epoch_stale", { (f: MaktabahNativeRoutingComposition) in f.sourceA.event.epoch = .init(sourceID: f.epochSourceID, revision: 3) }),
-            ("intent_post_mapping_source_replaced", { (f: MaktabahNativeRoutingComposition) in f.sourceB.event = f.sourceA.event; f.updatePostMapping { $0.source = f.sourceB } }),
-            ("intent_post_mapping_epoch_changed", { (f: MaktabahNativeRoutingComposition) in f.updatePostMapping { $0.epoch = .init(sourceID: f.epochSourceID, revision: 3) }; f.sourceA.event.epoch = f.postMapping().epoch }),
-            ("intent_post_mapping_projection_changed", { (f: MaktabahNativeRoutingComposition) in f.updatePostMapping { $0.projection = f.mappingProjection(version: 7) } })
+            ("intent_post_scene_removed", { (f: MaayanotNativeRoutingComposition) in f.scenes.removeValue(forKey: f.scene) }),
+            ("intent_post_session_replaced", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session = BoundarySession() }),
+            ("intent_post_manager_replaced", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.manager = f.otherManager }),
+            ("intent_post_manager_id_replaced", { (f: MaayanotNativeRoutingComposition) in let e = f.scenes[f.scene]!; f.scenes[f.scene] = .init(managerID: ObjectIdentifier(f.otherManager), manager: f.manager, session: e.session, publicBinding: e.publicBinding) }),
+            ("intent_post_window_unmounted", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.mounted = false }),
+            ("intent_post_window_background", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.foreground = false }),
+            ("intent_post_other_invocation_busy", { (f: MaayanotNativeRoutingComposition) in f.contexts[f.scene] = f.nativeContext }),
+            ("intent_post_backend_generation_changed", { (f: MaayanotNativeRoutingComposition) in f.backend.current = .init(backend: .otzaria, generation: 8) }),
+            ("intent_post_projection_source_missing", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource = nil }),
+            ("intent_post_projection_not_authoritative", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.isAuthoritative = false }),
+            ("intent_post_workspace_missing", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace = nil }),
+            ("intent_post_workspace_read_failed", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.failure = .unavailable }),
+            ("intent_post_binding_missing", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding = nil }),
+            ("intent_post_binding_replaced", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding = BoundaryBinding(f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace!) }),
+            ("intent_post_binding_lost_workspace", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.publicBinding!.owns = false }),
+            ("intent_post_mapping_missing", { (f: MaayanotNativeRoutingComposition) in f.scenes[f.scene]!.session.workspaceProjectionSource!.workspace!.mapping = nil }),
+            ("intent_post_mapping_coverage_incomplete", { (f: MaayanotNativeRoutingComposition) in f.updatePostMapping { $0.coverage = .incomplete } }),
+            ("intent_post_mapping_wrong_scene", { (f: MaayanotNativeRoutingComposition) in f.updatePostMapping { $0.scene = "other-scene" } }),
+            ("intent_post_mapping_wrong_owner", { (f: MaayanotNativeRoutingComposition) in f.updatePostMapping { $0.owner = ObjectIdentifier(f.otherManager) } }),
+            ("intent_post_mapping_source_unavailable", { (f: MaayanotNativeRoutingComposition) in f.sourceA.event.phase = .unavailable }),
+            ("intent_post_mapping_event_epoch_stale", { (f: MaayanotNativeRoutingComposition) in f.sourceA.event.epoch = .init(sourceID: f.epochSourceID, revision: 3) }),
+            ("intent_post_mapping_source_replaced", { (f: MaayanotNativeRoutingComposition) in f.sourceB.event = f.sourceA.event; f.updatePostMapping { $0.source = f.sourceB } }),
+            ("intent_post_mapping_epoch_changed", { (f: MaayanotNativeRoutingComposition) in f.updatePostMapping { $0.epoch = .init(sourceID: f.epochSourceID, revision: 3) }; f.sourceA.event.epoch = f.postMapping().epoch }),
+            ("intent_post_mapping_projection_changed", { (f: MaayanotNativeRoutingComposition) in f.updatePostMapping { $0.projection = f.mappingProjection(version: 7) } })
         ] {
             controls.run(name) {
                 let f = Self(), value = f.postAwaitSetup()
@@ -566,12 +566,12 @@ enum ControlFailure: Error { case failed(String) }
             }
         }
         for (name, mutate) in [
-            ("intent_post_coherently_adopted_profile_change_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: f.otherID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
-            ("intent_post_coherently_adopted_group_change_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: f.otherID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
-            ("intent_post_coherently_adopted_profile_membership_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: [f.profileID, f.otherID], groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
-            ("intent_post_coherently_adopted_group_membership_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: [f.groupID, f.otherID], activeTabID: p.activeTabID, targets: p.targets) }),
-            ("intent_post_original_base_target_replaced_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in var targets = p.targets; targets[f.tabID] = .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerB)); p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: targets) }),
-            ("intent_post_original_base_target_removed_refused", { (f: MaktabahNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in var targets = p.targets; targets.removeValue(forKey: f.tabID); p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: targets) })
+            ("intent_post_coherently_adopted_profile_change_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: f.otherID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
+            ("intent_post_coherently_adopted_group_change_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: f.otherID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
+            ("intent_post_coherently_adopted_profile_membership_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: [f.profileID, f.otherID], groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: p.targets) }),
+            ("intent_post_coherently_adopted_group_membership_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: [f.groupID, f.otherID], activeTabID: p.activeTabID, targets: p.targets) }),
+            ("intent_post_original_base_target_replaced_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in var targets = p.targets; targets[f.tabID] = .init(backend: .otzaria, bookID: 1, workKey: "book:1", readerOwner: ObjectIdentifier(f.readerB)); p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: targets) }),
+            ("intent_post_original_base_target_removed_refused", { (f: MaayanotNativeRoutingComposition, p: inout StudyWorkspaceMappingProjection) in var targets = p.targets; targets.removeValue(forKey: f.tabID); p = .init(profileID: p.profileID, groupID: p.groupID, profileIDs: p.profileIDs, groupIDs: p.groupIDs, activeTabID: p.activeTabID, targets: targets) })
         ] {
             controls.run(name) {
                 let f = Self(), value = f.postAwaitSetup()
@@ -678,6 +678,6 @@ enum ControlFailure: Error { case failed(String) }
 
 @main struct NativeJourneyBoundaryMain {
     @MainActor static func main() async {
-        if !(await MaktabahNativeRoutingComposition.runControls()) { exit(1) }
+        if !(await MaayanotNativeRoutingComposition.runControls()) { exit(1) }
     }
 }

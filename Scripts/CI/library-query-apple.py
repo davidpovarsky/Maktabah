@@ -204,7 +204,7 @@ def verify_pbx(path):
     document = json.loads(path.read_text())
     objects = document["objects"]
     main = objects[document["rootObject"]]["mainGroup"]
-    wanted = HOST + "/Integration/MaktabahNativeLibraryQueryBinding.swift"
+    wanted = HOST + "/Integration/MaayanotNativeLibraryQueryBinding.swift"
     refs = []
 
     def walk(key, parent, ancestors):

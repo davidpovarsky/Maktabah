@@ -20,7 +20,7 @@ struct UserDataStorageAcceptance {
     static func child(_ arguments: [String]) async throws -> Bool {
         guard let command = arguments.first else { return false }
         if command == "lease-child" {
-            let lease = try MaktabahUserDataFileLease(url: URL(fileURLWithPath: arguments[1]), exclusive: false)
+            let lease = try MaayanotUserDataFileLease(url: URL(fileURLWithPath: arguments[1]), exclusive: false)
             FileHandle.standardOutput.write(Data("ready\n".utf8))
             _ = readLine()
             withExtendedLifetime(lease) {}
@@ -88,20 +88,20 @@ struct UserDataStorageAcceptance {
         func record(_ name: String) { passed.append(name); FileHandle.standardOutput.write(Data("PASS \(name)\n".utf8)) }
 
         do {
-            let owner = MaktabahUserDataStorage(root: try folder("not-ready"))
+            let owner = MaayanotUserDataStorage(root: try folder("not-ready"))
             try expectStorageError({ _ = try owner.connectionLease(for: owner.defaultFolder.appendingPathComponent("Annotations.sqlite"), extensionProcess: true) }, "Unprepared extension admitted")
             try require(!manager.fileExists(atPath: owner.defaultFolder.path), "Extension invented a private database")
             record("Unprepared extension fails before database creation")
         }
 
         do {
-            let source = try folder("legacy-families"), owner = MaktabahUserDataStorage(root: try folder("shared-families"))
-            for name in MaktabahUserDataStorage.databaseFiles {
+            let source = try folder("legacy-families"), owner = MaayanotUserDataStorage(root: try folder("shared-families"))
+            for name in MaayanotUserDataStorage.databaseFiles {
                 try Data("original-\(name)".utf8).write(to: source.appendingPathComponent(name))
             }
             try Data("keep".utf8).write(to: source.appendingPathComponent("other-app-data.json"))
             let result = try owner.prepare(legacyFolder: source) { _ in }
-            for name in MaktabahUserDataStorage.databaseFiles {
+            for name in MaayanotUserDataStorage.databaseFiles {
                 try require(Data(contentsOf: result.appendingPathComponent(name)) == Data("original-\(name)".utf8), "Lost SQLite family bytes")
                 try require(!manager.fileExists(atPath: source.appendingPathComponent(name).path), "Left a shadow original database")
             }
@@ -111,7 +111,7 @@ struct UserDataStorageAcceptance {
         }
 
         do {
-            let source = try folder("real-sqlite"), owner = MaktabahUserDataStorage(root: try folder("real-shared"))
+            let source = try folder("real-sqlite"), owner = MaayanotUserDataStorage(root: try folder("real-shared"))
             let url = source.appendingPathComponent("Annotations.sqlite")
             var database: SQLiteDatabase? = try SQLiteDatabase(path: url.path,
                 fileLifetime: owner.connectionLease(for: url, extensionProcess: false))
@@ -120,11 +120,11 @@ struct UserDataStorageAcceptance {
             var captured = database
             database = nil
             try withExtendedLifetime(captured) {
-                try require(MaktabahUserDataFileLease.hasOpenDescriptors, "Early drain while SQLite captured the file lease")
+                try require(MaayanotUserDataFileLease.hasOpenDescriptors, "Early drain while SQLite captured the file lease")
                 try expectStorageError({ _ = try owner.prepare(legacyFolder: source) { _ in } }, "Moved a captured SQLite connection")
             }
             captured = nil
-            try require(!MaktabahUserDataFileLease.hasOpenDescriptors, "Lease survived the last SQLite handle")
+            try require(!MaayanotUserDataFileLease.hasOpenDescriptors, "Lease survived the last SQLite handle")
             let target = try owner.prepare(legacyFolder: source) { _ in }
             let reopened = try SQLiteDatabase(path: target.appendingPathComponent("Annotations.sqlite").path,
                 fileLifetime: owner.connectionLease(for: target.appendingPathComponent("Annotations.sqlite"), extensionProcess: true))
@@ -134,7 +134,7 @@ struct UserDataStorageAcceptance {
         }
 
         do {
-            let source = try folder("process-legacy"), owner = MaktabahUserDataStorage(root: try folder("process-shared"))
+            let source = try folder("process-legacy"), owner = MaayanotUserDataStorage(root: try folder("process-shared"))
             let input = Pipe(), output = Pipe()
             let process = try launch(["lease-child", owner.leaseURL.path], input: input, output: output)
             defer { if process.isRunning { process.terminate() } }
@@ -147,14 +147,14 @@ struct UserDataStorageAcceptance {
         }
 
         do {
-            let source = try folder("interrupted-source"), owner = MaktabahUserDataStorage(root: try folder("interrupted-shared"))
-            let names = MaktabahUserDataStorage.databaseFiles
+            let source = try folder("interrupted-source"), owner = MaayanotUserDataStorage(root: try folder("interrupted-shared"))
+            let names = MaayanotUserDataStorage.databaseFiles
             let staging = owner.root.appendingPathComponent("Migration-resume", isDirectory: true)
             try manager.createDirectory(at: staging, withIntermediateDirectories: true)
             for (index, name) in names.enumerated() {
                 try Data(name.utf8).write(to: (index < 4 ? staging : source).appendingPathComponent(name))
             }
-            let location = MaktabahUserDataStorage.Location(revision: UUID(), phase: .preparing,
+            let location = MaayanotUserDataStorage.Location(revision: UUID(), phase: .preparing,
                 folderPath: owner.defaultFolder.path, migration: .init(sourcePath: source.path, stagingPath: staging.path, filenames: names))
             try MaayanotUserDataAtomicFile.write(location, to: owner.locationURL)
             let result = try owner.prepare(legacyFolder: source) { _ in }
@@ -163,7 +163,7 @@ struct UserDataStorageAcceptance {
         }
 
         do {
-            let source = try folder("schema-source"), owner = MaktabahUserDataStorage(root: try folder("schema-shared"))
+            let source = try folder("schema-source"), owner = MaayanotUserDataStorage(root: try folder("schema-shared"))
             try Data("preserved".utf8).write(to: source.appendingPathComponent("Annotations.sqlite"))
             do { _ = try owner.prepare(legacyFolder: source) { _ in throw Failure.injected }; throw Failure.check("Injected open failure ignored") }
             catch Failure.injected {}
@@ -174,7 +174,7 @@ struct UserDataStorageAcceptance {
         }
 
         do {
-            let source = try folder("conflict-source"), owner = MaktabahUserDataStorage(root: try folder("conflict-shared"))
+            let source = try folder("conflict-source"), owner = MaayanotUserDataStorage(root: try folder("conflict-shared"))
             try manager.createDirectory(at: owner.defaultFolder, withIntermediateDirectories: true)
             try Data("legacy".utf8).write(to: source.appendingPathComponent("Annotations.sqlite"))
             try Data("existing".utf8).write(to: owner.defaultFolder.appendingPathComponent("Annotations.sqlite"))
@@ -188,7 +188,7 @@ struct UserDataStorageAcceptance {
             let group = "Containers/Shared/AppGroup/"
             let old = try folder(group + UUID().uuidString + "/SystemUserData/v1")
             let current = try folder(group + UUID().uuidString + "/SystemUserData/v1")
-            let owner = MaktabahUserDataStorage(root: current)
+            let owner = MaayanotUserDataStorage(root: current)
             let source = try folder("legacy-relocated")
             let stage = "Migration-" + UUID().uuidString
             let active = current.appendingPathComponent(stage, isDirectory: true)
@@ -196,7 +196,7 @@ struct UserDataStorageAcceptance {
             let names = ["Annotations.sqlite", "Annotations.sqlite-wal"]
             try Data("original".utf8).write(to: active.appendingPathComponent(names[0]))
             try Data("wal".utf8).write(to: source.appendingPathComponent(names[1]))
-            let receipt = MaktabahUserDataStorage.Location(revision: UUID(), phase: .preparing,
+            let receipt = MaayanotUserDataStorage.Location(revision: UUID(), phase: .preparing,
                 folderPath: old.appendingPathComponent("Databases").path, migration: .init(
                     sourcePath: source.path, stagingPath: old.appendingPathComponent(stage).path, filenames: names))
             try MaayanotUserDataAtomicFile.write(receipt, to: owner.locationURL)
@@ -222,7 +222,7 @@ struct UserDataStorageAcceptance {
             let spelled = URL(fileURLWithPath: "/private" + group.path, isDirectory: true)
                 .appendingPathComponent("SystemUserData/v1", isDirectory: true)
             try Data("original".utf8).write(to: source.appendingPathComponent("Annotations.sqlite"))
-            let owner = MaktabahUserDataStorage(root: spelled)
+            let owner = MaayanotUserDataStorage(root: spelled)
             let result = try owner.prepare(legacyFolder: source) { folder in
                 _ = try owner.connectionLease(for: folder.appendingPathComponent("Annotations.sqlite"), extensionProcess: false)
             }
@@ -231,7 +231,7 @@ struct UserDataStorageAcceptance {
             var receipt = try owner.publishedLocation()!
             receipt.folderPath = "/private" + receipt.folderPath
             try MaayanotUserDataAtomicFile.write(receipt, to: owner.locationURL)
-            let relaunched = MaktabahUserDataStorage(root: spelled)
+            let relaunched = MaayanotUserDataStorage(root: spelled)
             try require(relaunched.publishedFolder()?.path == result.path, "Long spelling refused")
             try require(relaunched.prepare(legacyFolder: source) { _ in }.path == result.path, "Long spelling not prepared")
             record("First launch and receipts accept both spellings of the group container")

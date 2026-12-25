@@ -590,7 +590,7 @@ struct SearchDataView: View {
                             installFailed = false
                             do {
                                 var ready: Set<SearchDataComponent> = []
-                                if OtzariaMaktabahBridge.shared.databaseURL != nil { ready.insert(.database) }
+                                if OtzariaMaayanotBridge.shared.databaseURL != nil { ready.insert(.database) }
                                 if OtzariaMagicDictionaryManager.shared.validatedDatabaseURL != nil { ready.insert(.lexicalDatabase) }
                                 if otzaria.isReady { ready.insert(.otzariaIndex) }
                                 if zayit.state.isReady { ready.insert(.zayitIndex) }
@@ -709,7 +709,7 @@ struct SearchDataView: View {
         }
     }
 
-    private var hasBooks: Bool { OtzariaMaktabahBridge.shared.databaseURL != nil }
+    private var hasBooks: Bool { OtzariaMaayanotBridge.shared.databaseURL != nil }
     private var hasDictionary: Bool { OtzariaMagicDictionaryManager.shared.validatedDatabaseURL != nil }
     private var isComplete: Bool { hasBooks && hasDictionary && otzaria.isReady && zayit.state.isReady }
 
@@ -852,7 +852,7 @@ struct SearchDiagnosticsView: View {
                 ("otzaria.schema", String(build.indexSchemaVersion)),
                 ("semantic.compiled", String(build.semanticEnabled)),
             ]
-            let path = OtzariaMaktabahBridge.shared.databasePath
+            let path = OtzariaMaayanotBridge.shared.databasePath
             let semanticInstalled = path.map {
                 FileManager.default.fileExists(atPath: OtzariaSearchIndexManager.shared.semanticArtifactURL(for: $0).path)
             } ?? false

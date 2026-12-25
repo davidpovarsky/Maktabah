@@ -80,7 +80,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             return index
         }
         let task = Task.detached(priority: .userInitiated) {
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             let generation = bridge.generationSnapshot()
             let rows = try bridge.getAnchoredLinksMetadataForLineIndices(bookID: bookID, sourceLineIndices: indexes)
             try Task.checkCancellation()
@@ -108,7 +108,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             return index
         }
         let task = Task.detached(priority: .userInitiated) {
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             let generation = bridge.generationSnapshot()
             let result = try bridge.fetchStudyText(bookID: bookID, lineIndices: indexes).map { row in
                 OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
@@ -141,7 +141,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             }
         }
         let task = Task.detached(priority: .userInitiated) { [linesByBook] in
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             let generation = bridge.generationSnapshot()
             var segments: [TextLocator: LibraryTextSegment] = [:]
             for (bookID, lines) in linesByBook {
@@ -208,16 +208,16 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             guard locator.backend == .otzaria,
                   let bookID = Self.bookID(from: locator.workKey),
                   case .legacyLine(let lineIndex) = locator.position,
-                  let unit = OtzariaMaktabahBridge.shared.getReadingUnit(
+                  let unit = OtzariaMaayanotBridge.shared.getReadingUnit(
                     bookId: bookID,
                     containingLineIndex: lineIndex,
-                    mode: OtzariaMaktabahBridge.shared.currentReadingUnitMode
+                    mode: OtzariaMaayanotBridge.shared.currentReadingUnitMode
                   ),
                   let anchor = unit.lineAnchors.first(where: { $0.lineIndex == lineIndex }) else {
                 throw LibraryBackendError.invalidLocator
             }
             try Task.checkCancellation()
-            let sources = try OtzariaMaktabahBridge.shared.fetchLinksForLine(anchor).map(Self.map)
+            let sources = try OtzariaMaayanotBridge.shared.fetchLinksForLine(anchor).map(Self.map)
             var seen = Set<String>()
             var deduplicated: [LibraryRelatedSource] = []
             for source in sources {

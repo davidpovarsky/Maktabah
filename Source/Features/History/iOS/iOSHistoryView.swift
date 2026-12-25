@@ -18,7 +18,7 @@ struct iOSHistoryView: View {
         ThemeList {
             if !filteredHistory.isEmpty {
                 HistorySection(books: filteredHistory, viewModel: viewModel)
-                    .id(MaktabahNativeHistoryRecords.originalGridID)
+                    .id(MaayanotNativeHistoryRecords.originalGridID)
             }
 
             if !filteredFavorites.isEmpty {
@@ -42,7 +42,7 @@ struct iOSHistoryView: View {
         .navigationTitle(Text(.Library.historyAndFavorites))
         .toolbar {
             // The system's large title neither wraps nor shrinks: at the largest text sizes it was cut.
-            if !MaktabahApp.isIpad, typeSize.isAccessibilitySize {
+            if !MaayanotApp.isIpad, typeSize.isAccessibilitySize {
                 ToolbarItem(placement: .largeTitle) {
                     Text(.Library.historyAndFavorites)
                         .font(.largeTitle.bold())

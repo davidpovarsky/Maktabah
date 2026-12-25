@@ -7,11 +7,11 @@ import HanlinChatUI
 /// renderer owner; this object saves no conversation or response history.
 @MainActor @Observable
 final class MaayanotCompactHanlinModel {
-    let selection: MaktabahHanlinPassageSelection
+    let selection: MaayanotHanlinPassageSelection
     let passageTitle: String
     private(set) var question = "" { didSet { if !question.utf8.elementsEqual(oldValue.utf8) { draftRevision = UUID() } } }
     var connectionID = ""
-    private(set) var connections: [MaktabahHanlinConnections.Saved] = []
+    private(set) var connections: [MaayanotHanlinConnections.Saved] = []
     private(set) var response: MaayanotHanlinAnswer?
     private(set) var errorMessage: String?
     private(set) var isRunning = false
@@ -19,9 +19,9 @@ final class MaayanotCompactHanlinModel {
     @ObservationIgnored private let draftOwner = UUID()
     @ObservationIgnored private var draftRevision = UUID()
     @ObservationIgnored private var task: Task<Void, Never>?
-    @ObservationIgnored private var control: MaktabahHanlinRequestControl?
+    @ObservationIgnored private var control: MaayanotHanlinRequestControl?
 
-    init(selection: MaktabahHanlinPassageSelection, title: String) {
+    init(selection: MaayanotHanlinPassageSelection, title: String) {
         self.selection = selection
         passageTitle = title
     }
@@ -43,13 +43,13 @@ final class MaayanotCompactHanlinModel {
     func loadConnections() {
         guard !isRunning else { return }
         do {
-            connections = try MaktabahHanlinConnections.available(for: selection.locator.backend)
+            connections = try MaayanotHanlinConnections.available(for: selection.locator.backend)
             if !connections.contains(where: { $0.id == connectionID }) { connectionID = "" }
-            errorMessage = connections.isEmpty ? MaktabahHanlinFailure.unavailable.errorDescription : nil
+            errorMessage = connections.isEmpty ? MaayanotHanlinFailure.unavailable.errorDescription : nil
         } catch {
             connections = []
             connectionID = ""
-            errorMessage = MaktabahHanlinFailure.unavailable.errorDescription
+            errorMessage = MaayanotHanlinFailure.unavailable.errorDescription
         }
     }
 
@@ -57,7 +57,7 @@ final class MaayanotCompactHanlinModel {
         guard canSend, task == nil else { return }
         let question = question
         let connectionID = connectionID
-        let control = MaktabahHanlinRequestControl()
+        let control = MaayanotHanlinRequestControl()
         self.control = control
         isRunning = true
         response = nil
@@ -67,7 +67,7 @@ final class MaayanotCompactHanlinModel {
             guard let self else { return }
             defer { self.task = nil; self.control = nil; self.isRunning = false }
             do {
-                response = try await MaktabahHanlinResponder.shared.answer(question: question,
+                response = try await MaayanotHanlinResponder.shared.answer(question: question,
                     selection: selection, connectionID: connectionID, control: control) { [weak self] event in
                         guard let self else { return }
                         switch event {
@@ -79,7 +79,7 @@ final class MaayanotCompactHanlinModel {
                             progressText = String(localized: "Response complete", table: "SystemIntegration")
                         }
                     }
-            } catch { errorMessage = MaktabahHanlinFailure.message(error) }
+            } catch { errorMessage = MaayanotHanlinFailure.message(error) }
         }
     }
 

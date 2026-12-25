@@ -30,8 +30,8 @@ __ORIGINAL_PUBLISH_SELECTION__
     }
 }
 
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let accessController = OtzariaDatabaseAccessController.shared
 __ORIGINAL_BRIDGE_GETTERS__
 }

@@ -179,7 +179,7 @@ struct AnnotationListView: View {
         nativeRoutingSession?.originalAnnotationPresentationWillChange(owner: nativeRoutingOwner)
     }
 
-    private var nativeEditorOpeningState: MaktabahNativeAnnotationEditorOpening.ListState {
+    private var nativeEditorOpeningState: MaayanotNativeAnnotationEditorOpening.ListState {
         .init(editingAnnotation: editingAnnotation,
             blockedByOtherPresentation: isExporting || isImporting || showOverwriteDialog
                 || showImportAlert || showMissingBookAlert)
@@ -188,7 +188,7 @@ struct AnnotationListView: View {
     /// The original List Edit owner. The default-nil ordinary UI call keeps its
     /// original publication and State assignment, in that same order.
     private func presentOriginalAnnotationEditor(_ annotation: Annotation,
-        permit: MaktabahNativeAnnotationEditorOpening.EditPermit? = nil) throws {
+        permit: MaayanotNativeAnnotationEditorOpening.EditPermit? = nil) throws {
         try permit?.willSet(owner: nativeRoutingOwner, annotation: annotation)
         nativeModalWillChange()
         try permit?.didPublish(owner: nativeRoutingOwner)
@@ -399,7 +399,7 @@ private extension View {
     func annotationEditorSheet(
         editingAnnotation: Binding<Annotation?>,
         viewModel: AnnotationViewModel,
-        nativeControls: MaktabahNativeAnnotationEditorControls? = nil,
+        nativeControls: MaayanotNativeAnnotationEditorControls? = nil,
         nativeListOwner: UUID? = nil,
         nativeParentAvailable: @escaping @MainActor () -> Bool = { true },
         nativeSurface: (@MainActor () -> AnyView)? = nil

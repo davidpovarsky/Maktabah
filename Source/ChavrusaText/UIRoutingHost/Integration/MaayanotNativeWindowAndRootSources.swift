@@ -40,7 +40,7 @@ import ChavrusaUIRoutingHost
     /// Retain identity before foreground/layout awaits. Actual presentation
     /// readiness remains the independent unchanged original predicate below.
     func retainOriginalWindow(in sceneID: UIStableID,
-                              isCurrentSource: @escaping @MainActor () -> Bool) throws -> MaktabahNativeWindowObservation {
+                              isCurrentSource: @escaping @MainActor () -> Bool) throws -> MaayanotNativeWindowObservation {
         guard let originalSource = source, let originalWindow = window,
               let revision = observationRevision,
               originalSource.window === originalWindow,
@@ -49,7 +49,7 @@ import ChavrusaUIRoutingHost
               observationRevision == revision else {
             throw UIRouteError(.staleState, "native_original_window_source_unavailable")
         }
-        return MaktabahNativeWindowObservation(window: originalWindow) { [weak self, weak originalSource] actual in
+        return MaayanotNativeWindowObservation(window: originalWindow) { [weak self, weak originalSource] actual in
             guard let self, let originalSource,
                   self.source === originalSource, self.window === actual,
                   originalSource.window === actual, self.observationRevision == revision,
@@ -85,11 +85,11 @@ import ChavrusaUIRoutingHost
 /// their original owners; equal writes and A→B→A cannot renew this observation.
 @MainActor final class MaayanotNativeSefariaRootSource {
     private let observation: NativeComponentSourceObservation
-    private let originalWindow: MaktabahNativeWindowObservation?
+    private let originalWindow: MaayanotNativeWindowObservation?
     private let annotationValidation: @MainActor () throws -> Void
     private let managerID: ObjectIdentifier
     private let root: MaayanotNativeRootPublicationSource
-    private weak var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?
+    private weak var workspacePresentation: MaayanotNativeWorkspacePresentationBinding?
     private let workspaceRevision: UInt64
     private let selectionRevision: UInt64
     private let settingsRevision: UInt64
@@ -100,8 +100,8 @@ import ChavrusaUIRoutingHost
     private let bookID: ObjectIdentifier?
     private let bookMode: AppMode?
 
-    static func isAvailable(_ bindings: MaktabahNativeSceneBindings,
-                            workspace: MaktabahNativeWorkspacePresentationBinding?) -> Bool {
+    static func isAvailable(_ bindings: MaayanotNativeSceneBindings,
+                            workspace: MaayanotNativeWorkspacePresentationBinding?) -> Bool {
         bindings.rootPublications?.selectionRevision != nil
             && bindings.rootPublications?.settingsRevision != nil
             && bindings.manager.nativeModePresentationRevision != nil
@@ -112,9 +112,9 @@ import ChavrusaUIRoutingHost
             && !bindings.showSettings.wrappedValue && bindings.isPresentationReady
     }
 
-    init(bindings: MaktabahNativeSceneBindings,
-         workspace: MaktabahNativeWorkspacePresentationBinding,
-         originalWindow: MaktabahNativeWindowObservation? = nil,
+    init(bindings: MaayanotNativeSceneBindings,
+         workspace: MaayanotNativeWorkspacePresentationBinding,
+         originalWindow: MaayanotNativeWindowObservation? = nil,
          windowPublication: NativeComponentSourcePublication? = nil,
          annotationPublication: NativeComponentSourcePublication,
          retainAnnotationObservation: @MainActor () throws -> (@MainActor () throws -> Void),
@@ -165,8 +165,8 @@ import ChavrusaUIRoutingHost
         try validate(bindings, workspace: workspace)
     }
 
-    func validate(_ bindings: MaktabahNativeSceneBindings,
-                  workspace: MaktabahNativeWorkspacePresentationBinding?) throws {
+    func validate(_ bindings: MaayanotNativeSceneBindings,
+                  workspace: MaayanotNativeWorkspacePresentationBinding?) throws {
         try observation.validate()
         _ = try originalWindow?.validate()
         try annotationValidation()

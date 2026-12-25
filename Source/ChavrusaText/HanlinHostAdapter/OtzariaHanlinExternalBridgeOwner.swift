@@ -58,10 +58,10 @@ final class OtzariaHanlinExternalDeployment {
 final class OtzariaHanlinExternalAuthority {
     let conversationID: UUID
     let deployment: OtzariaHanlinExternalDeployment
-    private let composition: MaktabahNativeRoutingComposition
+    private let composition: MaayanotNativeRoutingComposition
     private weak var manager: iOSNavigationManager?
-    private let sourceAnchor: MaktabahNativeRoutingComposition.HanlinSourcePreparation
-    private var issuedSource: MaktabahNativeRoutingComposition.HanlinSourcePreparation?
+    private let sourceAnchor: MaayanotNativeRoutingComposition.HanlinSourcePreparation
+    private var issuedSource: MaayanotNativeRoutingComposition.HanlinSourcePreparation?
     private let validateOwner: @MainActor @Sendable () throws -> Void
     private(set) var currentSession: HanlinHostSession?
     private(set) var host: OtzariaHanlinHostAdapter?
@@ -75,8 +75,8 @@ final class OtzariaHanlinExternalAuthority {
     private var retirement: Task<Void, any Error>?
 
     init(conversationID: UUID, deployment: OtzariaHanlinExternalDeployment,
-         composition: MaktabahNativeRoutingComposition, manager: iOSNavigationManager,
-         source: MaktabahNativeRoutingComposition.HanlinSourcePreparation,
+         composition: MaayanotNativeRoutingComposition, manager: iOSNavigationManager,
+         source: MaayanotNativeRoutingComposition.HanlinSourcePreparation,
          validateOwner: @escaping @MainActor @Sendable () throws -> Void) {
         self.conversationID = conversationID
         self.deployment = deployment
@@ -258,7 +258,7 @@ final class OtzariaHanlinExternalAuthority {
         drains[original.id] = Task { try await host.drainRetiredSession(original) }
     }
 
-    private func issueOriginalSession(source: MaktabahNativeRoutingComposition.HanlinSourcePreparation) throws {
+    private func issueOriginalSession(source: MaayanotNativeRoutingComposition.HanlinSourcePreparation) throws {
         try validateSource()
         try source.validate()
         guard currentSession == nil, let manager else { throw HanlinHostError.staleContext }

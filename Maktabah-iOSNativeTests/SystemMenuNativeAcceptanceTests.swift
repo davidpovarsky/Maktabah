@@ -1,4 +1,4 @@
-// Uses the DEBUG-only acceptance hooks of MaktabahSystemMenuContent.
+// Uses the DEBUG-only acceptance hooks of MaayanotSystemMenuContent.
 #if DEBUG
 import XCTest
 import UIKit
@@ -14,11 +14,11 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
 
     @MainActor
     private final class Expansions {
-        var values: [ObjectIdentifier: MaktabahSystemMenuContent.NativeDeferredExpansion] = [:]
+        var values: [ObjectIdentifier: MaayanotSystemMenuContent.NativeDeferredExpansion] = [:]
         var count = 0
 
         func attach() {
-            MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = { [weak self] element, expansion in
+            MaayanotSystemMenuContent.nativeAcceptanceDeferredObserver = { [weak self] element, expansion in
                 self?.values[ObjectIdentifier(element)] = expansion
             }
         }
@@ -132,10 +132,10 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try await focus(context)
         let owner = try XCTUnwrap(context.manager)
         let before = Set(owner.openTabs.map(\.id))
-        MaktabahSystemMenuActions.open(work, source: try source(context))
+        MaayanotSystemMenuActions.open(work, source: try source(context))
         try await wait("The original menu action must open the exact real catalog work in a new reader tab") {
             guard let current = context.source(),
-                  let reader = MaktabahSystemMenuReader(source: current)?.reader(),
+                  let reader = MaayanotSystemMenuReader(source: current)?.reader(),
                   let active = owner.activeTabId else { return false }
             return !before.contains(active) && reader.currentLocator?.backend == work.locator.backend
                 && reader.currentLocator?.workKey == work.locator.workKey
@@ -149,7 +149,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
     }
 
     private func assertCompleteOriginalTOC(_ elements: [UIMenuElement],
-                                          lease: MaktabahSystemMenuReader) throws -> Int {
+                                          lease: MaayanotSystemMenuReader) throws -> Int {
         let reader = try XCTUnwrap(lease.reader(), "Compare the exact current original reader owner")
         let model = reader.tocViewModel
         try require(!model.isLoading && model.loadFailure == nil && !model.tocNodes.isEmpty,
@@ -159,11 +159,11 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         func visit(_ nodes: [TOCNode], _ path: [Int]) {
             for (index, node) in nodes.enumerated() {
                 let location = path + [index], suffix = location.map(String.init).joined(separator: ".")
-                let label = node.bab.isEmpty ? MaktabahSystemMenuText.string("Untitled") : node.bab
+                let label = node.bab.isEmpty ? MaayanotSystemMenuText.string("Untitled") : node.bab
                 nodeCount += 1
                 if !node.children.isEmpty { expected["org.otzaria.system.toc.node." + suffix] = label }
                 expected["org.otzaria.system.toc.open." + suffix] = node.children.isEmpty
-                    ? label : MaktabahSystemMenuText.string("Open section")
+                    ? label : MaayanotSystemMenuText.string("Open section")
                 visit(node.children, location)
             }
         }
@@ -195,20 +195,20 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         let roots = try await BackendCoordinator.shared.catalog()
         try require(!roots.isEmpty, "The actual installed original catalog must be nonempty")
         let observer = Expansions(); observer.attach()
-        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
-        let rendered = try observer.drain(await MaktabahSystemMenuContent.library(source: source))
+        defer { MaayanotSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let rendered = try observer.drain(await MaayanotSystemMenuContent.library(source: source))
         var expected: [String: String] = [:]
         var originalWorks = 0
         func visit(_ nodes: [LibraryCatalogNode], _ path: [Int]) throws {
             for (index, node) in nodes.enumerated() {
                 let location = path + [index], suffix = location.map(String.init).joined(separator: ".")
                 let title = LibraryPresentationPolicy.categoryTitle(title: node.title, heTitle: node.heTitle)
-                let label = title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title
+                let label = title.isEmpty ? MaayanotSystemMenuText.string("Untitled") : title
                 if !node.children.isEmpty { expected["org.otzaria.system.catalog.node." + suffix] = label }
                 if let work = node.work, work.locator.backend == source.backend {
                     originalWorks += 1
                     expected["org.otzaria.system.catalog.open." + suffix] = node.children.isEmpty
-                        ? label : MaktabahSystemMenuText.string("Open book in new tab")
+                        ? label : MaayanotSystemMenuText.string("Open book in new tab")
                 } else if node.children.isEmpty {
                     expected["org.otzaria.system.catalog.empty." + suffix] = label
                 }
@@ -252,11 +252,11 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try require(candidates.count > 1, "The real fixture must contain two distinct works")
         try await open(candidates[0], in: context)
         let source = try source(context)
-        let lease = try XCTUnwrap(MaktabahSystemMenuReader(source: source))
+        let lease = try XCTUnwrap(MaayanotSystemMenuReader(source: source))
         let reader = try XCTUnwrap(lease.reader())
         let observer = Expansions(); observer.attach()
-        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
-        let first = await MaktabahSystemMenuContent.tableOfContents(source: source)
+        defer { MaayanotSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let first = await MaayanotSystemMenuContent.tableOfContents(source: source)
         try require(!reader.tocViewModel.isLoading && reader.tocViewModel.loadFailure == nil
                     && !reader.tocViewModel.tocNodes.isEmpty, "Original reader TOC must really load")
         let oldDeferred = observer.values.values.first
@@ -272,9 +272,9 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
                           "An already opened submenu must refuse its retired reader")
         }
         let currentSource = try self.source(context)
-        let current = try XCTUnwrap(MaktabahSystemMenuReader(source: currentSource))
+        let current = try XCTUnwrap(MaayanotSystemMenuReader(source: currentSource))
         XCTAssertNotEqual(current.tabID, originalTab)
-        let next = await MaktabahSystemMenuContent.tableOfContents(source: currentSource)
+        let next = await MaayanotSystemMenuContent.tableOfContents(source: currentSource)
         let nextElements = try observer.drain(next)
         let secondNodeCount = try assertCompleteOriginalTOC(nextElements, lease: current)
         try receipt("system-menu-original-reader-toc", [
@@ -328,13 +328,13 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         let firstTabs = firstManager.openTabs.map(\.id)
         let firstActive = firstManager.activeTabId
         XCTAssertNil(firstSource.owner(requireFocus: true))
-        MaktabahSystemMenuActions.perform(.closeTab, source: firstSource)
+        MaayanotSystemMenuActions.perform(.closeTab, source: firstSource)
         XCTAssertEqual(firstManager.openTabs.map(\.id), firstTabs,
                        "A source from another window cannot execute while the second window has focus")
         XCTAssertEqual(firstManager.activeTabId, firstActive)
         try await focus(first)
-        let command = MaktabahSystemMenus.keyCommand(.closeTab)
-        MaktabahSystemMenus.validate(command)
+        let command = MaayanotSystemMenus.keyCommand(.closeTab)
+        MaayanotSystemMenus.validate(command)
         XCTAssertFalse(command.attributes.contains(.disabled))
         XCTAssertTrue(UIApplication.shared.sendAction(try XCTUnwrap(command.action), to: nil, from: command, for: nil),
                       "The real application responder chain must receive the original menu selector")
@@ -369,7 +369,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         } ?? candidates[0]
         try await open(work, in: context)
         let manager = try XCTUnwrap(context.manager)
-        let reader = try XCTUnwrap(MaktabahSystemMenuReader(source: try source(context))?.reader())
+        let reader = try XCTUnwrap(MaayanotSystemMenuReader(source: try source(context))?.reader())
         try await wait("The original reader must finish its real content request") {
             if case .loading = reader.state { return false }
             return reader.currentLocator != nil
@@ -399,8 +399,8 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         XCTAssertEqual(Set(snapshot.items.map(\.locator)).intersection(locators), Set(locators),
                        "Two original bookmarks in the same work must retain both exact positions")
         let observer = Expansions(); observer.attach()
-        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
-        let elements = try observer.drain(await MaktabahSystemMenuContent.savedLocations(.bookmarks, source: source))
+        defer { MaayanotSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let elements = try observer.drain(await MaayanotSystemMenuContent.savedLocations(.bookmarks, source: source))
         let actions = elements.compactMap { $0 as? UIAction }.filter {
             $0.identifier.rawValue.hasPrefix("org.otzaria.system.bookmarks.open.")
         }
@@ -412,10 +412,10 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         let exactPublication = await MaayanotSystemMenuSavedLocations.capture(.bookmarks, source: exactSource)
         let exact = try XCTUnwrap(exactPublication)
         let before = Set(manager.openTabs.map(\.id))
-        MaktabahSystemMenuActions.open(locators[0], title: work.title, source: exactSource) { exact.isCurrent() }
+        MaayanotSystemMenuActions.open(locators[0], title: work.title, source: exactSource) { exact.isCurrent() }
         try await wait("The original router must open the bookmark's exact passage in the focused window") {
             guard let currentSource = context.source(),
-                  let lease = MaktabahSystemMenuReader(source: currentSource),
+                  let lease = MaayanotSystemMenuReader(source: currentSource),
                   let current = lease.reader(), !before.contains(lease.tabID) else { return false }
             return current.currentDestination?.focusLocator == locators[0]
                 && current.selectedSegmentLocator == locators[0]
@@ -428,7 +428,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         let active = manager.activeTabId
         try await QualifiedLocatorStore.shared.setFavorite(false, locator: locators[1], title: work.title)
         XCTAssertFalse(stale.isCurrent(), "The original store's publication must retire immediately after deletion")
-        MaktabahSystemMenuActions.open(locators[1], title: work.title, source: deletionSource) { stale.isCurrent() }
+        MaayanotSystemMenuActions.open(locators[1], title: work.title, source: deletionSource) { stale.isCurrent() }
         await Task.yield()
         XCTAssertEqual(manager.openTabs.map(\.id), tabs)
         XCTAssertEqual(manager.activeTabId, active, "A deleted cached bookmark cannot navigate another tab")
@@ -457,12 +457,12 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try require(target.backend == .otzaria && !LibraryReadingUnitPolicy.isWorkRoot(target),
                     "The original fixture must supply an exact bounded Otzaria passage")
         let openingSource = try source(context)
-        MaktabahSystemMenuActions.open(target, title: target.workKey, source: openingSource) {
+        MaayanotSystemMenuActions.open(target, title: target.workKey, source: openingSource) {
             openingSource.owner() != nil
         }
         try await wait("The exact original fixture passage must be visible") {
             guard let source = context.source(),
-                  let reader = MaktabahSystemMenuReader(source: source)?.reader() else { return false }
+                  let reader = MaayanotSystemMenuReader(source: source)?.reader() else { return false }
             if case .loading = reader.state { return false }
             return reader.selectedSegmentLocator == target
         }
@@ -473,8 +473,8 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         try require(!original.isEmpty && Set(original.map(\.id)).count == original.count && original.allSatisfy { $0.locator.backend == target.backend },
                     "The real installed database must contain genuine relationships for this passage")
         let observer = Expansions(); observer.attach()
-        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
-        let menu = await MaktabahSystemMenuContent.commentaries(source: source)
+        defer { MaayanotSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let menu = await MaayanotSystemMenuContent.commentaries(source: source)
         let oldExpansion = try XCTUnwrap(observer.values.values.first)
         let elements = try observer.drain(menu)
         let actions = elements.compactMap { $0 as? UIAction }.filter {
@@ -484,7 +484,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
                        "Actual deferred groups must retain every original provider relationship")
         XCTAssertEqual(actions.map(\.title).sorted(), original.map {
             let title = LibraryPresentationPolicy.workTitle(title: $0.displayRef, heTitle: $0.heRef)
-            return title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title
+            return title.isEmpty ? MaayanotSystemMenuText.string("Untitled") : title
         }.sorted())
         let reader = try XCTUnwrap(passage.reader.reader())
         let originalPage = try XCTUnwrap(reader.currentLocator)
@@ -507,7 +507,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         XCTAssertTrue((retired.first as? UIAction)?.attributes.contains(.disabled) == true)
         let manager = try XCTUnwrap(context.manager), tabs = manager.openTabs.map(\.id)
         let link = try XCTUnwrap(original.first)
-        MaktabahSystemMenuActions.open(link.locator, title: link.displayRef, source: source) { passage.isCurrent() }
+        MaayanotSystemMenuActions.open(link.locator, title: link.displayRef, source: source) { passage.isCurrent() }
         await Task.yield()
         XCTAssertEqual(manager.openTabs.map(\.id), tabs)
         XCTAssertEqual(manager.activeTabId, originalTab)
@@ -528,19 +528,19 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
             manager.openTabs.isEmpty && manager.activeTabId == nil
         }
         for action in [MaayanotSystemMenuCommand.closeTab, .previousTab, .nextTab, .previousSection, .nextSection] {
-            let command = MaktabahSystemMenus.keyCommand(action)
-            MaktabahSystemMenus.validate(command)
+            let command = MaayanotSystemMenus.keyCommand(action)
+            MaayanotSystemMenus.validate(command)
             XCTAssertTrue(command.attributes.contains(.disabled), action.rawValue)
         }
         let source = try source(context)
-        let toc = await MaktabahSystemMenuContent.tableOfContents(source: source)
+        let toc = await MaayanotSystemMenuContent.tableOfContents(source: source)
         XCTAssertEqual(toc.count, 1)
         XCTAssertTrue((toc.first as? UIAction)?.attributes.contains(.disabled) == true)
         let catalog = try await BackendCoordinator.shared.catalog()
         let candidate = try XCTUnwrap(works(catalog).first)
         try await open(candidate, in: context)
-        let close = MaktabahSystemMenus.keyCommand(.closeTab)
-        MaktabahSystemMenus.validate(close)
+        let close = MaayanotSystemMenus.keyCommand(.closeTab)
+        MaayanotSystemMenus.validate(close)
         XCTAssertFalse(close.attributes.contains(.disabled),
                        "Validation must re-enable the original close action after a real reader appears")
         try receipt("system-menu-original-disabled-state", [

@@ -27,7 +27,7 @@ struct MaayanotHanlinSharePresentation: View {
                 guard let locator = reader.preferredPassageLocator,
                       let section = reader.section,
                       let segment = section.segments.first(where: { $0.locator == locator }) else {
-                    throw MaktabahHanlinFailure.changedPassage
+                    throw MaayanotHanlinFailure.changedPassage
                 }
                 let mode = TextViewState.shared.readerTextMode
                 let text = LibraryPresentationPolicy.text(source: segment.sourceText,
@@ -36,15 +36,15 @@ struct MaayanotHanlinSharePresentation: View {
                     guard reader.selectedLocator == locator, reader.selectedTextMode == mode,
                           let expected = reader.selectedText,
                           let actual = LibraryStudyTextRanges.substring(text, range: range),
-                          LibraryStudyTextRanges.sameBytes(actual, expected) else { throw MaktabahHanlinFailure.changedPassage }
-                } else if reader.selectedText != nil { throw MaktabahHanlinFailure.changedPassage }
-                let selection = MaktabahHanlinPassageSelection(locator: locator, mode: mode,
-                    expectedDigest: MaktabahHanlinPassageSelection.digest(text),
+                          LibraryStudyTextRanges.sameBytes(actual, expected) else { throw MaayanotHanlinFailure.changedPassage }
+                } else if reader.selectedText != nil { throw MaayanotHanlinFailure.changedPassage }
+                let selection = MaayanotHanlinPassageSelection(locator: locator, mode: mode,
+                    expectedDigest: MaayanotHanlinPassageSelection.digest(text),
                     range: reader.selectedSourceRange, selectedText: reader.selectedText)
                 let title = LibraryPresentationPolicy.prefersHebrew()
                     ? segment.heRef ?? section.heRef ?? section.displayRef : section.displayRef
                 model = .init(selection: selection, title: title)
-            } catch { self.error = MaktabahHanlinFailure.message(error) }
+            } catch { self.error = MaayanotHanlinFailure.message(error) }
         }
         .onDisappear { model?.cancel() }
     }

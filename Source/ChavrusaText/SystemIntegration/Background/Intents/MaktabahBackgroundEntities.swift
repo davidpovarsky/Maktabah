@@ -105,7 +105,7 @@ struct MaayanotBackgroundBookQuery: EntityStringQuery {
         for id in identifiers {
             try Task.checkCancellation()
             let ref = try BackgroundEntityIdentity.decodeWork(id)
-            let work = try await MaktabahBackgroundLibraryService.shared.work(for: ref)
+            let work = try await MaayanotBackgroundLibraryService.shared.work(for: ref)
             try Task.checkCancellation()
             result.append(try .init(work: work))
         }
@@ -114,7 +114,7 @@ struct MaayanotBackgroundBookQuery: EntityStringQuery {
     }
     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
-        let works = try await MaktabahBackgroundLibraryService.shared
+        let works = try await MaayanotBackgroundLibraryService.shared
             .books(matching: string, backend: MaayanotBackgroundPickerSource.selected)
         try Task.checkCancellation()
         let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
@@ -123,7 +123,7 @@ struct MaayanotBackgroundBookQuery: EntityStringQuery {
     }
     @MainActor func suggestedEntities() async throws -> [MaktabahBackgroundBookEntity] {
         try Task.checkCancellation()
-        let works = try await MaktabahBackgroundLibraryService.shared
+        let works = try await MaayanotBackgroundLibraryService.shared
             .books(in: MaayanotBackgroundPickerSource.selected, limit: 20)
         try Task.checkCancellation()
         let result = try works.map { try MaktabahBackgroundBookEntity(work: $0) }
@@ -141,7 +141,7 @@ struct MaayanotBackgroundLocationQuery: EntityStringQuery {
         for id in identifiers {
             try Task.checkCancellation()
             let ref = try BackgroundEntityIdentity.decodeLocation(id)
-            let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: ref, maximumSegments: 32)
+            let section = try await MaayanotBackgroundLibraryService.shared.sourceText(at: ref, maximumSegments: 32)
             try Task.checkCancellation()
             let segment = section.segments.first(where: { $0.locator == ref }) ?? section.segments.first
             result.append(try .init(reference: ref, title: section.displayRef, excerpt: segment?.sourceText ?? ""))
@@ -151,7 +151,7 @@ struct MaayanotBackgroundLocationQuery: EntityStringQuery {
     }
     @MainActor func entities(matching string: String) async throws -> [MaktabahBackgroundLocationEntity] {
         try Task.checkCancellation()
-        let locations = try await MaktabahBackgroundLibraryService.shared
+        let locations = try await MaayanotBackgroundLibraryService.shared
             .resolveReference(string, backend: MaayanotBackgroundPickerSource.selected)
         try Task.checkCancellation()
         let result = try locations.map {

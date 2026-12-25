@@ -36,7 +36,7 @@ final class FixtureDocumentState: @unchecked Sendable {
     func record(_ name: String, _ mode: OtzariaUnitMode) { lock.withLock { calls.append((name, mode)) } }
     var modes: [(String, OtzariaUnitMode)] { lock.withLock { calls } }
 }
-extension OtzariaMaktabahBridge {
+extension OtzariaMaayanotBridge {
     func bookMetadata(for bookID: Int) -> FixtureBookMetadata? { FixtureBookMetadata(title: "fixture") }
     func getReadingUnit(bookId: Int, containingLineIndex line: Int, mode: OtzariaUnitMode) -> OtzariaReadingUnit? {
         documentState.record("unit", mode)

@@ -119,7 +119,7 @@ def main(args):
     if 'Button("תקן אינדקס אוצריא") { Task { _ = await otzaria.installManagedArtifactAndWait() } }' not in caller:
         raise RuntimeError("Original actual repair callback differs")
     bridge = source(BRIDGE).decode()
-    if "final class OtzariaMaktabahBridge: @unchecked Sendable {" not in bridge:
+    if "final class OtzariaMaayanotBridge: @unchecked Sendable {" not in bridge:
         raise RuntimeError("Actual App bridge, not verification fixture, is required")
     inputs["originalBridgeSource"] = BRIDGE
     inputs["excludedBridgeFixture"] = "Source/ChavrusaText/SystemIntegration/Background/SourceChecks/ProviderSDKBoundary.swift"

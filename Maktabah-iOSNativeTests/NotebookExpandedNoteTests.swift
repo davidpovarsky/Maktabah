@@ -39,7 +39,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
 
     /// The app's own repository keeps to the user's folder: the fixture's guard is not the app's.
     func testTheAppsGuardStillRefusesAnotherFolder() throws {
-        guard let storage = MaktabahUserDataEnvironment.storage, try storage.publishedLocation() != nil else {
+        guard let storage = MaayanotUserDataEnvironment.storage, try storage.publishedLocation() != nil else {
             throw XCTSkip("The app has not set up its notes folder on this device.")
         }
         let elsewhere = FileManager.default.temporaryDirectory
@@ -350,7 +350,7 @@ final class NotebookExpandedNoteTests: XCTestCase {
         init(note: String) throws {
             // Once the app has set up its own notes folder, its guard rightly refuses any other
             // ("wrongLocation"), so the test's folder has the same guard over a root of its own.
-            let storage = MaktabahUserDataStorage(root: FileManager.default.temporaryDirectory
+            let storage = MaayanotUserDataStorage(root: FileManager.default.temporaryDirectory
                 .appendingPathComponent("expanded-note-" + UUID().uuidString, isDirectory: true))
             repository = AnnotationRepository(connectionLifetime: {
                 try storage.connectionLease(for: $0, extensionProcess: false)

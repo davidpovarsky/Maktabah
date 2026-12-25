@@ -11,7 +11,7 @@ struct MaktabahHanlinConnectionEntity: AppEntity {
     @Property(title: LocalizedStringResource("Model", table: "SystemIntegration")) var model: String
     var displayRepresentation: DisplayRepresentation { .init(title: "\(name)", subtitle: "\(model)") }
 
-    init(_ saved: MaktabahHanlinConnections.Saved) {
+    init(_ saved: MaayanotHanlinConnections.Saved) {
         id = saved.id
         name = saved.title
         model = saved.configuration.modelID
@@ -24,32 +24,32 @@ struct MaayanotHanlinConnectionQuery: EntityStringQuery {
     func entities(for identifiers: [String]) async throws -> [MaktabahHanlinConnectionEntity] {
         try Task.checkCancellation()
         guard identifiers.count <= 64, Set(identifiers).count == identifiers.count else {
-            throw MaktabahHanlinFailure.invalidScope
+            throw MaayanotHanlinFailure.invalidScope
         }
         do {
             let values: [MaktabahHanlinConnectionEntity] = try identifiers.map {
                 try Task.checkCancellation()
-                return .init(try MaktabahHanlinConnections.load(.decode($0)))
+                return .init(try MaayanotHanlinConnections.load(.decode($0)))
             }
             try Task.checkCancellation()
             return values
         } catch is CancellationError { throw CancellationError() }
-        catch { throw MaktabahHanlinFailure.unavailable }
+        catch { throw MaayanotHanlinFailure.unavailable }
     }
 
     func suggestedEntities() async throws -> [MaktabahHanlinConnectionEntity] {
         do {
             try Task.checkCancellation()
-            let values = try MaktabahHanlinConnections.available().map(MaktabahHanlinConnectionEntity.init)
+            let values = try MaayanotHanlinConnections.available().map(MaktabahHanlinConnectionEntity.init)
             try Task.checkCancellation()
             return values
         } catch is CancellationError { throw CancellationError() }
-        catch { throw MaktabahHanlinFailure.unavailable }
+        catch { throw MaayanotHanlinFailure.unavailable }
     }
 
     func entities(matching string: String) async throws -> [MaktabahHanlinConnectionEntity] {
         try Task.checkCancellation()
-        guard string.utf8.count <= 512 else { throw MaktabahHanlinFailure.invalidScope }
+        guard string.utf8.count <= 512 else { throw MaayanotHanlinFailure.invalidScope }
         let values = try await suggestedEntities()
         try Task.checkCancellation()
         guard !string.isEmpty else { return values }

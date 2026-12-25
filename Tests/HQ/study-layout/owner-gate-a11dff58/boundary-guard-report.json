@@ -1198,7 +1198,7 @@
     },
     {
       "type": "APPROVED_UPSTREAM_EXCEPTION",
-      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "path": "Source/UI/iOS/MaayanotApp.swift",
       "approval_ref": "OWNER_PATCH_041",
       "attestation": {
         "repo": "davidpovarsky/Maktabah",
@@ -1212,7 +1212,7 @@
         "expires_at": "2027-11-29T22:05:02Z"
       },
       "patch_format": "full-index-v1",
-      "message": "Cryptographically verified upstream exception: Source/UI/iOS/MaktabahApp.swift (approval=OWNER_PATCH_041, signer=2e12388ab1ac...)"
+      "message": "Cryptographically verified upstream exception: Source/UI/iOS/MaayanotApp.swift (approval=OWNER_PATCH_041, signer=2e12388ab1ac...)"
     },
     {
       "type": "APPROVED_UPSTREAM_EXCEPTION",

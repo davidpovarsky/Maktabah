@@ -66,7 +66,7 @@ try:
     for p,h in pins.items(): checked(p,h)
     report['reused_compiled_inputs']={str(k):v for k,v in pins.items()}
     report['uirouting_build_result_sha256']=sha(checked(root/'uirouting-dependency-01/RESULT.json','925be54f405b8eeab771f2d5f497e784c4c034d67538737511525ebb27a5ee86'))
-    excluded={'ReadingConsumerAcceptance.swift','ReadingActionPublicationBoundary.swift','MaktabahBackgroundLibraryService.swift'}
+    excluded={'ReadingConsumerAcceptance.swift','ReadingActionPublicationBoundary.swift','MaayanotBackgroundLibraryService.swift'}
     copied={}
     for path,expected in retained['compiled_source_sha256'].items():
         p=pathlib.Path(path); data=checked(p,expected)
@@ -85,8 +85,8 @@ try:
                  'change':'Existing explicit BackendCoordinator boundary only: resource witness read counter; synthetic category catalog override.'})
         copied[path]=write(pathlib.Path('reading-dependency')/relative,data)
     extra=[]
-    menu_path='Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift'
-    router_path='Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift'
+    menu_path='Source/ChavrusaText/SystemIntegration/Menus/MaayanotSystemMenuActions.swift'
+    router_path='Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaayanotSpotlightRouter.swift'
     menu=checked(root/'source-projection'/menu_path,'c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b').decode()
     router=checked(root/'source-projection'/router_path,'cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320').decode()
     report['caller_full_sources']={menu_path:sha(menu.encode()),router_path:sha(router.encode())}
@@ -101,7 +101,7 @@ try:
         try await request.navigate(intent)
     }
 '''
-    extra.append(write('ActualMenuCaller.swift','import Foundation\nimport OtzariaActionCore\nimport OtzariaUIRouting\n@MainActor enum MaktabahSystemMenuActions {\n'+'\n'.join(menu_slices)+menu_hook+'\n}\n'))
+    extra.append(write('ActualMenuCaller.swift','import Foundation\nimport OtzariaActionCore\nimport OtzariaUIRouting\n@MainActor enum MaayanotSystemMenuActions {\n'+'\n'.join(menu_slices)+menu_hook+'\n}\n'))
     router_markers=['    func cancel()', '    private func requireCurrent(', '    private func navigate(']
     router_slices=[declaration(router,m) for m in router_markers]
     for m,s in zip(router_markers,router_slices):report['method_slices'][m]=sha(s.encode())
@@ -114,11 +114,11 @@ try:
 '''
     router_storage=router[router.index('    private var current = UUID()'):router.index('    func receive(')]
     error=declaration(router,'private enum SpotlightNavigationError')
-    extra.append(write('ActualSpotlightCaller.swift','import Foundation\nimport OtzariaActionCore\nimport OtzariaUIRouting\n@MainActor final class MaktabahSpotlightRouter {\n'+router_storage+'\n'.join(router_slices)+router_hook+'\n}\n'+error+'\n'))
+    extra.append(write('ActualSpotlightCaller.swift','import Foundation\nimport OtzariaActionCore\nimport OtzariaUIRouting\n@MainActor final class MaayanotSpotlightRouter {\n'+router_storage+'\n'.join(router_slices)+router_hook+'\n}\n'+error+'\n'))
     report['source_transformations'] += [
        {'path':menu_path,'change':'Exact ReaderRequest declaration extracted; iOS-only entry/display methods excluded. Same-file test hook constructs original ReaderRequest, records invocation, invokes its unchanged navigate.'},
        {'path':router_path,'change':'Exact storage, cancel, requireCurrent, navigate and error declaration extracted; CoreSpotlight activity/Combine scheduling/error UI excluded. Same-file hook selects current request and invokes original navigate.'}]
-    service_path='Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift'
+    service_path='Source/ChavrusaText/SystemIntegration/Background/Integration/MaayanotBackgroundLibraryService.swift'
     service=(receipt.parent/'inputs'/service_path).read_text()
     helpers=declaration(service,'@MainActor\nenum MaayanotOriginalReadingUnit')+'\n'+declaration(service,'enum MaayanotBackgroundLibraryError')
     extra.append(write('OriginalReadingHelper.swift','import Foundation\nimport OtzariaActionCore\n'+helpers+'\n'))
@@ -128,7 +128,7 @@ try:
                'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentOutcome.swift',
                'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift']
     for path in originals:extra.append(write(pathlib.Path('original')/path,git(path)))
-    window_path='Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift'
+    window_path='Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWindowObservation.swift'
     window=git(window_path)
     window=window.replace('#if os(iOS)\n','').replace('import UIKit\n','').replace('#endif\n','')
     extra.append(write('OriginalWindowObservation.swift',window))

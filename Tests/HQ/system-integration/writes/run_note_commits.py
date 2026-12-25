@@ -40,9 +40,9 @@ paths = [
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
     *["Source/ChavrusaText/SystemIntegration/Writes/Storage/" + name for name in (
-        "MaktabahUserDataFileLease.swift", "MaktabahUserDataStorage.swift",
+        "MaayanotUserDataFileLease.swift", "MaayanotUserDataStorage.swift",
         "LegacyIdentitySharedDatabase.swift")],
-    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotUserDataWriteError.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
     "Tests/HQ/system-integration/writes/StorageBoundary.swift",
     "Tests/HQ/system-integration/writes/NativeNoteCommitBoundary.swift",

@@ -7,12 +7,12 @@ extension String {
     init(localized value: String) { self = value }
     init(title: String, message: String) { self = title + ": " + message }
 }
-typealias MaktabahNativeSceneSession = SceneBoundary
+typealias MaayanotNativeSceneSession = SceneBoundary
 typealias StudyWorkspaceMappingEpoch = Int
 typealias StudyWorkspaceMappingProjection = String
 typealias ActionReaderDestination = String
 typealias UIUTF16Range = NSRange
-struct MaktabahNativeSceneProjection { typealias HanlinCurrentWorkReadSource = String }
+struct MaayanotNativeSceneProjection { typealias HanlinCurrentWorkReadSource = String }
 enum HanlinHostError: Error { case denied, staleContext, invalidArguments, duplicateInvocation, resultMismatch }
 struct HanlinHostSession: Equatable { let id: UUID; let context: UUID }
 enum ActionOrigin { case inApp }
@@ -52,7 +52,7 @@ struct UISceneCommand { init(route: Int, invocation: ActionPortInvocation, scene
         return 1
     }
 }
-@MainActor final class MaktabahNativeReaderToolSource {
+@MainActor final class MaayanotNativeReaderToolSource {
     var handoffs = 0
     var validations = 0
     func handOff(_ invocation: ActionPortInvocation) throws { handoffs += 1 }

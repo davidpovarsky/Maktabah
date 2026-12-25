@@ -53,7 +53,7 @@ import Darwin
     }
 
     static func main() async throws {
-        let service = MaktabahBackgroundLibraryService.shared
+        let service = MaayanotBackgroundLibraryService.shared
         await check("authoritative Otzaria empty catalog is complete") {
             let nodes = try await service.catalog(for: .otzaria)
             try require(nodes.isEmpty, "empty source gained entries")

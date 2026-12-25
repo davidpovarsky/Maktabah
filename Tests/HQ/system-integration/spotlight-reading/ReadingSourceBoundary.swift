@@ -23,13 +23,13 @@ import OtzariaActionCore
         ReadingRestoreAdmissionFixture.shared.reset()
         lastCatalogCount = -1
         CatalogProviderFixture.reset()
-        try OtzariaMaktabahBridge.shared.admit(databasePath)
+        try OtzariaMaayanotBridge.shared.admit(databasePath)
         OtzariaDatabaseAccessController.shared.select(URL(fileURLWithPath: databasePath))
         ReadingProfileFixture.shared.reset()
     }
 
     static func work(_ id: Int) throws -> LibraryWork {
-        guard let book = try OtzariaMaktabahBridge.shared.fetchBook(byId: id),
+        guard let book = try OtzariaMaayanotBridge.shared.fetchBook(byId: id),
               let locator = book.backendLocator else { throw ReadingControlError.assertion("missing original book") }
         return LibraryWork(locator: locator, title: book.title, heTitle: book.title,
                            categories: ["source fixture"], description: nil)
@@ -60,7 +60,7 @@ import OtzariaActionCore
     func catalog(for backend: BackendID) async throws -> [LibraryCatalogNode] {
         precondition(self.backend == backend)
         if backend != .otzaria { return CatalogProviderFixture.nodes }
-        let result = try OtzariaMaktabahBridge.shared.fetchAllBooks().map { book in
+        let result = try OtzariaMaayanotBridge.shared.fetchAllBooks().map { book in
             guard let locator = book.backendLocator else { throw ReadingControlError.assertion("missing canonical identity") }
             let work = LibraryWork(locator: locator, title: book.title, heTitle: book.title,
                                    categories: ["source fixture"], description: nil)
@@ -129,8 +129,8 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         lock.withLock { value = SelectionObservation(url: url, revision: value.revision + 1) }
     }
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let lock = NSRecursiveLock()
     private var database: SQLiteDatabase?
     private var path: String?

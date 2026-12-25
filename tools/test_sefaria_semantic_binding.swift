@@ -54,16 +54,16 @@
 }
 @MainActor private final class BindingFixture {
     let sceneID = UIStableID(rawValue: "original-scene")!
-    let manager = iOSNavigationManager(), owner = MaktabahNativeWorkspaceOwner()
+    let manager = iOSNavigationManager(), owner = MaayanotNativeWorkspaceOwner()
     let workspace: StudyWorkspaceNavigationAdapter
-    let binding: MaktabahNativeSefariaSurfaceBinding
+    let binding: MaayanotNativeSefariaSurfaceBinding
     var host: SefariaEmbeddedNativeSurfaceController?
     let transport = BindingControlTransport()
     var parent = NativeComponentSourceObservation {}
     init() throws {
         workspace = StudyWorkspaceNavigationAdapter(sceneID: sceneID.rawValue, manager: manager)
         try owner.replace(with: workspace)
-        binding = MaktabahNativeSefariaSurfaceBinding(sceneID: sceneID, manager: manager,
+        binding = MaayanotNativeSefariaSurfaceBinding(sceneID: sceneID, manager: manager,
             workspaceSource: MaayanotNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil))
     }
     func ready() async throws {
@@ -87,7 +87,7 @@
         return (request, Task { try await self.binding.awaitOriginalSurface(requestID: request) })
     }
     func receipt(_ request: UUID, target: SefariaEmbeddedSemanticTarget? = .library) -> UISceneReceipt {
-        let destination = target.map { UIDestinationID(rawValue: $0.destinationID)! } ?? MaktabahNativeSefariaSurfaceBinding.destination
+        let destination = target.map { UIDestinationID(rawValue: $0.destinationID)! } ?? MaayanotNativeSefariaSurfaceBinding.destination
         return .init(requestId: request, sceneID: sceneID, route: .init(requestId: request, destination: destination,
             presentation: .init(kind: .sheet), content: nil, focus: nil))
     }

@@ -26,7 +26,7 @@ struct StudyGroupsOverview: View {
     }
 
     private var componentOwner: MaayanotNativeComponentOwner? {
-        routingSession?.componentOwner(for: MaktabahNativeWorkspacePresentationBinding.Parent.overview.destination)
+        routingSession?.componentOwner(for: MaayanotNativeWorkspacePresentationBinding.Parent.overview.destination)
     }
 
     private var blocksOriginalPresentation: Bool {
@@ -34,7 +34,7 @@ struct StudyGroupsOverview: View {
     }
 
     private func originalBinding<Value: Equatable>(_ value: Binding<Value>,
-        change: MaktabahNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
+        change: MaayanotNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
         maayanotWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
             host: .overview, stateOwnerID: presentationViewID, change: change)
     }
@@ -85,7 +85,7 @@ struct StudyGroupsOverview: View {
                 .maayanotWorkspaceOverviewComponent(.groups, workspace: workspace, manager: manager)
             }
             .toolbar {
-                if !MaktabahApp.isIpad {
+                if !MaayanotApp.isIpad {
                     ToolbarItem(placement: .secondaryAction) {
                         StudyProfileMenu(workspace: workspace, manager: manager, compact: true) { originalBinding($showsProfiles, change: .profiles).wrappedValue = true }
                             .maayanotWorkspaceOverviewComponent(.profileMenu, workspace: workspace, manager: manager)
@@ -153,7 +153,7 @@ struct StudyGroupsOverview: View {
             binding: routingSession?.workspacePresentation, kind: .overview, stateOwnerID: presentationViewID,
             workspace: workspace, manager: manager,
             profilesPresented: { showsProfiles },
-            presentProfiles: { if !MaktabahApp.isIpad { originalBinding($showsProfiles, change: .profiles).wrappedValue = true } },
+            presentProfiles: { if !MaayanotApp.isIpad { originalBinding($showsProfiles, change: .profiles).wrappedValue = true } },
             blocked: { blocksOriginalPresentation }))
         .background { MaayanotNativeRoutingWitness(kind: .workspaceOverview) }
         .themeTint()

@@ -23,11 +23,11 @@ import OtzariaActionCore
             }
             throw ReadingControlError.assertion("Unproven source was accepted")
         }
-        @MainActor func prepare(_ key: String, _ line: Int) async throws -> MaktabahBackgroundNoteDraft {
-            try await MaktabahBackgroundUserDataService.shared.prepareNote(
+        @MainActor func prepare(_ key: String, _ line: Int) async throws -> MaayanotBackgroundNoteDraft {
+            try await MaayanotBackgroundUserDataService.shared.prepareNote(
                 at: .init(backend: .otzaria, workKey: key, position: .legacyLine(line)), note: "הערה")
         }
-        @MainActor func checkDraft(_ draft: MaktabahBackgroundNoteDraft, key: String, line: Int, text: String) throws {
+        @MainActor func checkDraft(_ draft: MaayanotBackgroundNoteDraft, key: String, line: Int, text: String) throws {
             try require(draft.segment.locator.workKey == key && draft.work.locator.workKey == key,
                         "Annotation factory did not receive one original public work identity")
             try require(draft.segment.locator.position == .legacyLine(line), "Exact source line changed")
@@ -66,7 +66,7 @@ import OtzariaActionCore
             try await rejects { _ = try await prepare("book:31", 999) }
         }
         await run("source generation replacement rejects a prepared selection") {
-            ReadingSourceFixture.afterSection = { OtzariaMaktabahBridge.shared.bumpGeneration() }
+            ReadingSourceFixture.afterSection = { OtzariaMaayanotBridge.shared.bumpGeneration() }
             try await rejects { _ = try await prepare("book:31", 7) }
         }
         await run("source profile replacement rejects a prepared selection") {
@@ -74,7 +74,7 @@ import OtzariaActionCore
             try await rejects { _ = try await prepare("book:31", 7) }
         }
         await run("native compact preview retains canonical filename and original text") {
-            let value = try await MaktabahBackgroundLibraryService.shared.textPreview(
+            let value = try await MaayanotBackgroundLibraryService.shared.textPreview(
                 at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)), maximumSegments: 1)
             try require(value.section.segments.count == 1, "Preview window changed")
             let segment = value.section.segments[0]

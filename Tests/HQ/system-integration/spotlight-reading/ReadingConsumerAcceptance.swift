@@ -34,7 +34,7 @@ import OtzariaActionCore
             let root = try ReadingSourceFixture.work(book).locator
             let locator = TextLocator(backend: root.backend, workKey: root.workKey,
                                       position: line.map(TextPosition.legacyLine) ?? root.position)
-            return try await MaktabahBackgroundLibraryService.shared.textPreview(at: locator, maximumSegments: limit)
+            return try await MaayanotBackgroundLibraryService.shared.textPreview(at: locator, maximumSegments: limit)
         }
         @MainActor func invocation(deadline: UInt64? = nil) -> ActionPortInvocation {
             .init(requestId: UUID(), snapshot: .init(backend: .otzaria, generation: CatalogProviderFixture.generation),
@@ -104,7 +104,7 @@ import OtzariaActionCore
         await run("unproven key never receives positive numeric fallback") {
             let locator = TextLocator(backend: .otzaria, workKey: "forged/file.txt", position: .legacyLine(3))
             try await rejects {
-                _ = try await MaktabahBackgroundLibraryService.shared.textPreview(at: locator)
+                _ = try await MaayanotBackgroundLibraryService.shared.textPreview(at: locator)
             }
             try check(ReadingSourceFixture.sectionCalls == 0, "unproven request reached provider")
         }
@@ -142,11 +142,11 @@ import OtzariaActionCore
             try await rejects({ ($0 as? ActionPortError) == .staleState }) { _ = try await preview(31) }
         }
         await run("same-path database generation change retires provider result") {
-            ReadingSourceFixture.afterSection = { OtzariaMaktabahBridge.shared.bumpGeneration() }
+            ReadingSourceFixture.afterSection = { OtzariaMaayanotBridge.shared.bumpGeneration() }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) { _ = try await preview(31) }
         }
         await run("source path change retires provider result") {
-            ReadingSourceFixture.afterSection = { OtzariaMaktabahBridge.shared.changePath() }
+            ReadingSourceFixture.afterSection = { OtzariaMaayanotBridge.shared.changePath() }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) { _ = try await preview(31) }
         }
         await run("caller window guard spans actual provider await") {
@@ -201,8 +201,8 @@ import OtzariaActionCore
                       && result.previous?.workKey == "תנ״ך/בלי-תוכן.txt", "previous real zero altered")
         }
         await run("public catalog entities retain source order and numeric original identity") {
-            let values = try await MaktabahBackgroundLibraryService.shared.books(in: .otzaria, limit: 100)
-            let original = try OtzariaMaktabahBridge.shared.fetchAllBooks()
+            let values = try await MaayanotBackgroundLibraryService.shared.books(in: .otzaria, limit: 100)
+            let original = try OtzariaMaayanotBridge.shared.fetchAllBooks()
             let source = try await BackendCoordinator(initialBackend: .otzaria).catalog(for: .otzaria)
             let sourceWorks = try ActionLibraryProjection.works(source, invocation: invocation())
             let ownerIDs = Dictionary(uniqueKeysWithValues: original.map { ($0.backendLocator!.workKey, $0.id) })
@@ -212,30 +212,30 @@ import OtzariaActionCore
             }
             try check(values.map(\.locator.workKey) == expected, "public catalog identity/original projection order changed")
             try check(values.map(\.title) == sourceWorks.map(\.title), "original catalog titles changed")
-            let paged = try await MaktabahBackgroundLibraryService.shared.books(in: .otzaria, offset: 1, limit: 2)
+            let paged = try await MaayanotBackgroundLibraryService.shared.books(in: .otzaria, offset: 1, limit: 2)
             try check(paged.map(\.locator) == Array(values.dropFirst().prefix(2)).map(\.locator), "public paging changed")
         }
         await run("public work search and selected numeric book rejoin actual private source") {
-            let values = try await MaktabahBackgroundLibraryService.shared.books(matching: "ספר 31", backend: .otzaria)
+            let values = try await MaayanotBackgroundLibraryService.shared.books(matching: "ספר 31", backend: .otzaria)
             try check(values.count == 1 && values[0].locator.workKey == "book:31", "public search failed actual canonical book")
-            let value = try await MaktabahBackgroundLibraryService.shared.work(for: .init(backend: .otzaria, workKey: "book:31"))
+            let value = try await MaayanotBackgroundLibraryService.shared.work(for: .init(backend: .otzaria, workKey: "book:31"))
             try check(value.locator.workKey == "book:31" && value.title == "ספר 31", "selected public book did not rejoin source")
         }
         await run("public numeric sourceText retains exact later focus and actual source text") {
-            let result = try await MaktabahBackgroundLibraryService.shared.sourceText(
+            let result = try await MaayanotBackgroundLibraryService.shared.sourceText(
                 at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)), maximumSegments: 1)
             try check(result.segments.count == 1 && result.segments[0].locator.workKey == "book:31"
                       && result.segments[0].locator.position == .legacyLine(7), "public exact focus changed")
             try check(result.segments[0].sourceText == "תוכן מקורי 31:7", "public source text changed")
         }
         await run("public numeric no-TOC sourceText uses actual canonical first zero") {
-            let result = try await MaktabahBackgroundLibraryService.shared.sourceText(
+            let result = try await MaayanotBackgroundLibraryService.shared.sourceText(
                 at: .init(backend: .otzaria, workKey: "book:33", position: .legacyLine(0)))
             try check(result.sectionLocator.workKey == "book:33" && result.sectionLocator.position == .legacyLine(0)
                       && result.segments.first?.sourceText == "תוכן מקורי 33:0", "public first zero lost")
         }
         await run("public numeric compact preview rejoins actual canonical filepath") {
-            let value = try await MaktabahBackgroundLibraryService.shared.textPreview(
+            let value = try await MaayanotBackgroundLibraryService.shared.textPreview(
                 at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)), maximumSegments: 1)
             try check(value.section.locator.workKey == "תנ״ך/ספר.txt"
                       && value.section.segments[0].locator.position == .legacyLine(7), "compact public ingress lost private proof/focus")
@@ -244,7 +244,7 @@ import OtzariaActionCore
             let empty = URL(fileURLWithPath: path).deletingLastPathComponent()
                 .appendingPathComponent("empty-reading-source.sqlite").path
             ReadingRestoreAdmissionFixture.shared.install(atCall: 2) {
-                try OtzariaMaktabahBridge.shared.admit(empty)
+                try OtzariaMaayanotBridge.shared.admit(empty)
                 OtzariaDatabaseAccessController.shared.select(URL(fileURLWithPath: empty))
             }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) { _ = try await preview(32) }
@@ -252,7 +252,7 @@ import OtzariaActionCore
                       "fresh inner catalog did not complete with actual empty source before outer rejection")
         }
         await run("public sourceText default bound accepts actual shorter focused suffix") {
-            let result = try await MaktabahBackgroundLibraryService.shared.sourceText(
+            let result = try await MaayanotBackgroundLibraryService.shared.sourceText(
                 at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)))
             try check(result.truncated && result.sectionLocator.position == .legacyLine(3)
                       && result.segments.map(\.locator.position) == [.legacyLine(7), .legacyLine(11)]
@@ -263,10 +263,10 @@ import OtzariaActionCore
             var completedOriginalInnerAction = false
             ReadingSourceFixture.afterActionSection = {
                 completedOriginalInnerAction = true
-                OtzariaMaktabahBridge.shared.bumpGeneration()
+                OtzariaMaayanotBridge.shared.bumpGeneration()
             }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) {
-                _ = try await MaktabahBackgroundLibraryService.shared.sourceText(
+                _ = try await MaayanotBackgroundLibraryService.shared.sourceText(
                     at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)), maximumSegments: 1)
             }
             try check(completedOriginalInnerAction, "original inner section did not complete before injected change")
@@ -278,7 +278,7 @@ import OtzariaActionCore
                 ReadingProfileFixture.shared.reset()
             }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) {
-                _ = try await MaktabahBackgroundLibraryService.shared.books(matching: "ספר 31", backend: .otzaria)
+                _ = try await MaayanotBackgroundLibraryService.shared.books(matching: "ספר 31", backend: .otzaria)
             }
             try check(completedOriginalInnerAction, "original resolve did not complete before injected change")
         }
@@ -291,7 +291,7 @@ import OtzariaActionCore
                 access.select(URL(fileURLWithPath: path + ".other")); access.select(original)
             }
             try await rejects({ ($0 as? ActionPortError) == .staleState }) {
-                _ = try await MaktabahBackgroundLibraryService.shared.work(for: .init(backend: .otzaria, workKey: "book:31"))
+                _ = try await MaayanotBackgroundLibraryService.shared.work(for: .init(backend: .otzaria, workKey: "book:31"))
             }
             try check(completedOriginalInnerAction, "original selected resolve did not complete before injected ABA")
         }

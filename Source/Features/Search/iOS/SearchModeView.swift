@@ -133,10 +133,10 @@ struct SearchModeView: View {
         .background { Color.appBackground.ignoresSafeArea() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("global-search-screen")
-        .modifier(MaktabahNativeRoutingSurface(kind: .searchResults))
+        .modifier(MaayanotNativeRoutingSurface(kind: .searchResults))
         #if DEBUG
         .task {
-            await MaktabahNativeRoutingComposition.shared.runSearchResultsAcceptanceProbe(manager: navigationManager)
+            await MaayanotNativeRoutingComposition.shared.runSearchResultsAcceptanceProbe(manager: navigationManager)
         }
         #endif
     }

@@ -187,7 +187,7 @@ struct iOSTOCView: View {
                         .background { MaayanotNativeTOCComponentMarker(anchor: .contents, model: tocViewModel) }
                         .background {
                             if let binding = nativeRoutingSession?.tocQueryFocusBinding {
-                                MaktabahNativeTOCQueryField(original: nativeQueryField,
+                                MaayanotNativeTOCQueryField(original: nativeQueryField,
                                     binding: binding, model: tocViewModel,
                                     usesSharedSearch: sidebarUsesSharedSearch,
                                     readQuery: { searchText })
@@ -282,7 +282,7 @@ struct iOSTOCView: View {
 
     private func userTOCStateWillChange() {
         cancelPendingSelectionScroll()
-        nativeRoutingSession?.componentOwner(for: MaktabahNativeTOCComponents.destination)?.retirePresentation()
+        nativeRoutingSession?.componentOwner(for: MaayanotNativeTOCComponents.destination)?.retirePresentation()
     }
 
     private func cancelPendingSelectionScroll() {

@@ -179,7 +179,7 @@ final class MaayanotNativePhoneTOCPresentationBinding {
     }
 
     func isAvailable() -> Bool {
-        guard !MaktabahApp.isIpad, !blocksRouting,
+        guard !MaayanotApp.isIpad, !blocksRouting,
               let tab = originalTab(), workspaceSource.isAuthoritative,
               let workspace = try? workspaceSource.read(), workspace.attached, !workspace.isSwitching,
               workspace.sceneID == sceneID.rawValue,
@@ -197,7 +197,7 @@ final class MaayanotNativePhoneTOCPresentationBinding {
         guard let id = manager.activeTabId else { return nil }
         let matches = manager.openTabs.filter { $0.id == id }
         guard matches.count == 1, let tab = matches.first,
-              let reader = MaktabahNativeTOCComponents.currentReader(manager),
+              let reader = MaayanotNativeTOCComponents.currentReader(manager),
               reader === tab.viewModel, reader.currentBook?.id == tab.book.id,
               reader.currentBook?.backendLocator == tab.book.backendLocator else { return nil }
         return tab
@@ -240,7 +240,7 @@ final class MaayanotNativePhoneTOCPresentationBinding {
         }
         let bookTransition = try MaayanotNativePhoneTOCBookTransition(manager: manager, book: tab.book)
         // This is the ONE original Reader/TOC proof also used by components.
-        let readerSourceCapture = try MaktabahNativeTOCComponents.captureOriginalSourceWithClaimObservation(.contents, manager: manager)
+        let readerSourceCapture = try MaayanotNativeTOCComponents.captureOriginalSourceWithClaimObservation(.contents, manager: manager)
         let readerSource = readerSourceCapture.validate
         let observation = MaayanotNativeComponentSourceObservation {
             _ = try? workspaceSource.read()
@@ -618,7 +618,7 @@ final class MaayanotNativePhoneTOCPresentationBinding {
                 requested: @escaping @MainActor () -> Bool,
                 blocked: @escaping @MainActor () -> Bool,
                 present: @escaping @MainActor () throws -> Void) {
-        guard !MaktabahApp.isIpad else { return }
+        guard !MaayanotApp.isIpad else { return }
         let next = Registration(token: token, tabID: tabID, book: book, reader: reader,
             workspace: workspace, requested: requested, blocked: blocked, present: present)
         guard registrationIsCurrent(next), manager.selectedBook === book,

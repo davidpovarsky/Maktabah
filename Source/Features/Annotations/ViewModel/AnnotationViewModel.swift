@@ -82,7 +82,7 @@ struct SwiftUIAnnotationNode: Identifiable {
 @Observable
 class AnnotationViewModel: ViewModelBase {
     #if os(iOS)
-    @ObservationIgnored let nativeRoutingPublication = MaktabahNativeAnnotationListPublication()
+    @ObservationIgnored let nativeRoutingPublication = MaayanotNativeAnnotationListPublication()
     #endif
     var state: ViewModelState = .loading {
         willSet { nativeRoutingInputWillChange() }

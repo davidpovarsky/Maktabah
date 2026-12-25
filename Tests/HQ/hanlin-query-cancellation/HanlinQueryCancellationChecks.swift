@@ -17,7 +17,7 @@ struct HanlinQueryCancellationChecks {
             if cancelled { withUnsafeCurrentTask { $0?.cancel() } }
             do { return Observation(error: nil, ids: try await action().map(\.id)) }
             catch is CancellationError { return Observation(error: "CancellationError", ids: []) }
-            catch let failure as MaktabahHanlinFailure { return Observation(error: failure.rawValue, ids: []) }
+            catch let failure as MaayanotHanlinFailure { return Observation(error: failure.rawValue, ids: []) }
             catch { return Observation(error: "other", ids: []) }
         }
         let actual = await task.value

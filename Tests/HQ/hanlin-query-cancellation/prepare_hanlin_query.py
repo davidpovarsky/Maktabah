@@ -17,7 +17,7 @@ root, output = args.source_root.resolve(), args.output.resolve()
 assert not output.exists()
 output.mkdir(parents=True)
 relative = "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift"
-policy = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift"
+policy = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaayanotHanlinRequestPolicy.swift"
 fixture = root / "Tests/HQ/hanlin-query-cancellation"
 baseline = subprocess.check_output(["git", "-C", str(root), "show", args.baseline + ":" + relative])
 candidate = (root / relative).read_bytes()

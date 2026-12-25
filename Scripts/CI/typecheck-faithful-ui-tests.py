@@ -221,7 +221,7 @@ if all(path.is_file() for path in toolbar_sources):
     print(toolbar_result.stdout)
 # Exact self-contained passive reader TextKit witness, with no app/model stubs.
 reader_visibility_code = 0
-reader_visibility_path = Path("Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift")
+reader_visibility_path = Path("Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneProjection.swift")
 reader_visibility_marker = "// BEGIN SELF-CONTAINED NATIVE READER TEXT VISIBILITY"
 if reader_visibility_path.is_file() and reader_visibility_marker in reader_visibility_path.read_text():
     reader_visibility_source = "import UIKit\n" + reader_visibility_path.read_text().split(reader_visibility_marker, 1)[1].split("// END SELF-CONTAINED NATIVE READER TEXT VISIBILITY", 1)[0]

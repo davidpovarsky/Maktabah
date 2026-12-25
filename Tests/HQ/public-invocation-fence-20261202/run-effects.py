@@ -17,7 +17,7 @@ import sys
 import time
 
 BASE = "4e7262920401d3cc8766b116f854404f45bf0f63"
-PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 BEFORE_SHA = "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
 ORIGINAL_FIXTURES = {
     "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeSceneNavigationOrchestratorTests.swift": "2f2d862102fd432ccae10dd02e8e9b443b3657d41711c90764b790a54b9bfe20",
@@ -150,7 +150,7 @@ def main():
     assert "publicInvocation: MaayanotNativePublicInvocation? = nil" in text
     assert "expectedSnapshot: invocation.snapshot" in text
     assert "until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId" in text
-    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
     session = (root / original_session).read_bytes()
     assert sha(session) == "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac"
     apply = segment(session.decode(), "    func apply(_ command: UISceneCommand) throws {", "    func waitUntilVisible(_ command: UISceneCommand)")

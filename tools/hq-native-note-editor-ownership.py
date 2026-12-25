@@ -15,8 +15,8 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift"
-SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneBindings.swift"
+SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
 WORKSPACE = "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
 FIXTURE = "Tests/HQ/navigation/NativeNoteEditorOwnerFixtures.swift"
 parser = argparse.ArgumentParser()

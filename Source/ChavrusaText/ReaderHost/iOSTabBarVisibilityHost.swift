@@ -8,7 +8,7 @@ struct TabBarVisibilityHostModifier: ViewModifier {
     let isIpad: Bool
     let isReading: Bool
 
-    init(isIpad: Bool = MaktabahApp.isIpad, isReading: Bool = false) {
+    init(isIpad: Bool = MaayanotApp.isIpad, isReading: Bool = false) {
         self.isIpad = isIpad
         self.isReading = isReading
     }

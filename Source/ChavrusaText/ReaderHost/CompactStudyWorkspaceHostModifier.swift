@@ -5,9 +5,9 @@ import SwiftUI
 /// the reader's later checkpoints.
 struct CompactStudyWorkspaceHostModifier: ViewModifier {
     let manager: iOSNavigationManager
-    @State private var workspaceOwner = MaktabahNativeWorkspaceOwner()
+    @State private var workspaceOwner = MaayanotNativeWorkspaceOwner()
     private var workspace: StudyWorkspaceNavigationAdapter? { workspaceOwner.current }
-    private var routingSession: MaktabahNativeSceneSession? { workspaceOwner.nativeRoutingSession }
+    private var routingSession: MaayanotNativeSceneSession? { workspaceOwner.nativeRoutingSession }
     @State private var sceneID = ""
     @State private var showsOverview = false
     @State private var presentationViewID = UUID()
@@ -19,7 +19,7 @@ struct CompactStudyWorkspaceHostModifier: ViewModifier {
     }
 
     private static var isEnabled: Bool {
-        !MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled
+        !MaayanotApp.isIpad && ChavrusaTextReaderUI.isEnabled
     }
 
     /// Each enabled layout owns its existing study overview presentation.

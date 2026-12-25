@@ -153,7 +153,7 @@ struct iPhoneLayout: View {
     private var viewerTabContent: some View {
         NavigationStack {
             iOSLibraryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .library))
+                .modifier(MaayanotNativeRoutingSurface(kind: .library))
                 .navigationTitle(iOSTab.viewer.title)
                 .pageColouredBar()
                 .adaptiveReaderPush(
@@ -174,7 +174,7 @@ struct iPhoneLayout: View {
     private var searchTabContent: some View {
         NavigationStack {
             SearchModeView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .search))
+                .modifier(MaayanotNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
                 // No zoom on iPhone: when the book closes, UIKit asserts that the
                 // zoom's source is in a window, and here the search screen that
@@ -207,7 +207,7 @@ struct iPhoneLayout: View {
     private var annotationsTabContent: some View {
         NavigationStack {
             AnnotationListView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
+                .modifier(MaayanotNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
                 .opensWithLargeTitle()
                 .pageColouredBar()
@@ -222,7 +222,7 @@ struct iPhoneLayout: View {
     private var historyTabContent: some View {
         NavigationStack {
             iOSHistoryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .history))
+                .modifier(MaayanotNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
                 .opensWithLargeTitle()
                 .pageColouredBar()

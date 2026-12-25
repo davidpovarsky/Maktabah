@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import ChavrusaUIRoutingHost
 
-/// These exercise the SAME owner used by MaktabahNativeRoutingHost. The carrier
+/// These exercise the SAME owner used by MaayanotNativeRoutingHost. The carrier
 /// below provides a retained completion task, not a chat, dispatcher or engine.
 /// UIKit scene construction and the genuine Hanlin drain remain separate gates.
 @MainActor final class NativeRoutingRootRetirementTests: XCTestCase, @unchecked Sendable {

@@ -25,7 +25,7 @@ struct ActionReaderDestination: Equatable {
 }
 enum ActionAppIdentityBridge { static func actionBackend(_ value: String) -> String { value } }
 enum NativeNavigationAuthority { struct Lease: Equatable { let id = UUID() } }
-enum MaktabahNativeSceneProjection {
+enum MaayanotNativeSceneProjection {
     struct HanlinCurrentWorkReadSource: Equatable { let requestToken: UUID; let text: String }
 }
 final class MaayanotNativePublicInvocationDriver {}
@@ -100,7 +100,7 @@ final class FixtureContentLoadCoordinator {
         return workspace
     }
 }
-@MainActor final class MaktabahNativePublicBindingAdapter {
+@MainActor final class MaayanotNativePublicBindingAdapter {
     let workspace: FixtureWorkspace
     var beforeOwns: (() -> Void)?
     init(_ workspace: FixtureWorkspace) { self.workspace = workspace }
@@ -120,7 +120,7 @@ final class FixtureContentLoadCoordinator {
         return value
     }
 }
-@MainActor @Observable final class MaktabahNativeSceneSession {
+@MainActor @Observable final class MaayanotNativeSceneSession {
     enum SurfaceKind { case reader }
     struct Content { let sectionLocator: String; let focusLocator: String? }
     struct Surface { let content: Content? }
@@ -139,7 +139,7 @@ final class FixtureContentLoadCoordinator {
     func surface(_ kind: SurfaceKind) -> Surface? {
         .init(content: .init(sectionLocator: reader.currentLocator, focusLocator: nil))
     }
-    func hanlinCurrentWorkReadSource() throws -> MaktabahNativeSceneProjection.HanlinCurrentWorkReadSource? {
+    func hanlinCurrentWorkReadSource() throws -> MaayanotNativeSceneProjection.HanlinCurrentWorkReadSource? {
         .init(requestToken: reader.contentLoadCoordinator.currentRequestToken(), text: reader.contentText)
     }
     func hanlinSelectionRange() throws -> UIUTF16Range? { reader.readerState.selectedRange }
@@ -147,7 +147,7 @@ final class FixtureContentLoadCoordinator {
 
 /* ORIGINAL_OBSERVATION */
 
-@MainActor final class MaktabahNativeRoutingComposition {
+@MainActor final class MaayanotNativeRoutingComposition {
     private let backend: FixtureBackend
     private var scenes: [UIStableID: Registration] = [:]
     private struct HanlinRegistration { let session: HanlinHostSession }
@@ -158,8 +158,8 @@ final class FixtureContentLoadCoordinator {
     /* ORIGINAL_PROJECTOR */
 
     init(backend: FixtureBackend) { self.backend = backend }
-    func fixtureRegister(manager: iOSNavigationManager, native: MaktabahNativeSceneSession,
-                         binding: MaktabahNativePublicBindingAdapter, scene: UIStableID) {
+    func fixtureRegister(manager: iOSNavigationManager, native: MaayanotNativeSceneSession,
+                         binding: MaayanotNativePublicBindingAdapter, scene: UIStableID) {
         scenes[scene] = Registration(managerID: ObjectIdentifier(manager), manager: manager,
             session: native, driver: MaayanotNativePublicInvocationDriver(), lease: .init(),
             windowNumber: 1, publicBinding: binding)
@@ -168,7 +168,7 @@ final class FixtureContentLoadCoordinator {
         scenes[scene]?.hanlin = value.map { HanlinRegistration(session: $0) }
     }
     func fixtureHasChat(_ scene: UIStableID) -> Bool { scenes[scene]?.hanlin != nil }
-    func fixtureReplaceBinding(_ binding: MaktabahNativePublicBindingAdapter, scene: UIStableID) {
+    func fixtureReplaceBinding(_ binding: MaayanotNativePublicBindingAdapter, scene: UIStableID) {
         scenes[scene]?.publicBinding = binding
     }
 }
@@ -179,19 +179,19 @@ final class FixtureContentLoadCoordinator {
     let backend = FixtureBackend()
     let workspace: FixtureWorkspace
     let projection: FixtureProjectionSource
-    let binding: MaktabahNativePublicBindingAdapter
-    let native: MaktabahNativeSceneSession
-    let composition: MaktabahNativeRoutingComposition
+    let binding: MaayanotNativePublicBindingAdapter
+    let native: MaayanotNativeSceneSession
+    let composition: MaayanotNativeRoutingComposition
     var reader: FixtureReader { manager.activeReaderViewModel! }
     init() {
         workspace = FixtureWorkspace(source: mapping, owner: ObjectIdentifier(manager), scene: scene.rawValue)
         projection = FixtureProjectionSource(workspace)
-        binding = MaktabahNativePublicBindingAdapter(workspace)
-        native = MaktabahNativeSceneSession(manager.activeReaderViewModel!, projection)
-        composition = MaktabahNativeRoutingComposition(backend: backend)
+        binding = MaayanotNativePublicBindingAdapter(workspace)
+        native = MaayanotNativeSceneSession(manager.activeReaderViewModel!, projection)
+        composition = MaayanotNativeRoutingComposition(backend: backend)
         composition.fixtureRegister(manager: manager, native: native, binding: binding, scene: scene)
     }
-    func prepare(_ allowing: HanlinHostSession? = nil) throws -> MaktabahNativeRoutingComposition.HanlinSourcePreparation {
+    func prepare(_ allowing: HanlinHostSession? = nil) throws -> MaayanotNativeRoutingComposition.HanlinSourcePreparation {
         try composition.prepareHanlinSource(manager: manager, allowing: allowing)
     }
     func registerChat(_ value: HanlinHostSession?) {
@@ -313,11 +313,11 @@ struct ControlFailure: Error, CustomStringConvertible {
         }
         check("exact_native_and_public_binding_replacement_reject", failures: &failures) {
             let f = Fixture(); let p = try f.prepare()
-            let other = MaktabahNativePublicBindingAdapter(f.workspace)
+            let other = MaayanotNativePublicBindingAdapter(f.workspace)
             f.composition.fixtureReplaceBinding(other, scene: f.scene)
             try rejects("same workspace but different original binding") { try p.validate() }
             let g = Fixture(); let q = try g.prepare()
-            let replacement = MaktabahNativeSceneSession(g.reader, g.projection)
+            let replacement = MaayanotNativeSceneSession(g.reader, g.projection)
             g.composition.fixtureRegister(manager: g.manager, native: replacement, binding: g.binding, scene: g.scene)
             try rejects("same scene with different native owner") { try q.validate() }
         }

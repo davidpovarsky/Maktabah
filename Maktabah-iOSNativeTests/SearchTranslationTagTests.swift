@@ -16,7 +16,7 @@ final class SearchTranslationTagTests: XCTestCase {
         let response = try JSONDecoder().decode(SefariaSearchResponseDTO.self, from: Data(json.utf8))
         let page = try await SefariaBackend.shared.remote.projectSearchResponse(
             response, request: LibrarySearchRequest(query: "תורה", offset: 0, limit: 10))
-        return try MaktabahBackendAdapter.searchItem(from: try XCTUnwrap(page.hits.first))
+        return try MaayanotBackendAdapter.searchItem(from: try XCTUnwrap(page.hits.first))
     }
 
     func testTheSourceSaysWhatIsATranslation() async throws {

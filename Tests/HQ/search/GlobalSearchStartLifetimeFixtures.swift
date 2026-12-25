@@ -176,7 +176,7 @@ struct LibrarySearchCallbacks: Sendable {}
 struct CompletionSignal {
     func send() {}
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
 __ORIGINAL_GENERIC_MODEL_PREDICATE__
     // Explicit presentation conversion boundary, not a result/locator acceptance.
     static func searchItem(from hit: LibrarySearchHit) throws -> SearchResultItem {

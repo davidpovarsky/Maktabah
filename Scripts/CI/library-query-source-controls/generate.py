@@ -73,7 +73,7 @@ def generate(repo, destination):
     integration = "Source/ChavrusaText/UIRoutingHost/Integration/"
     tree = "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift"
     model = "Source/Features/Library/ViewModel/LibraryViewModel.swift"
-    binding = integration + "MaktabahNativeLibraryQueryBinding.swift"
+    binding = integration + "MaayanotNativeLibraryQueryBinding.swift"
     chunks, manifest = {}, []
 
     def take(token, path, marker, ios=False):
@@ -103,9 +103,9 @@ def generate(repo, destination):
     take("ORIGINAL_SCOPE_CATALOG", binding, "@MainActor private final class ScopeCatalog {")
     take("ORIGINAL_SCOPE_LOOKUP", binding, "func scopeCatalog(")
     take("ORIGINAL_QUERY_STALE", binding, "private func stale() -> UIRouteError {")
-    path = integration + "MaktabahNativeLibraryListPublication.swift"
+    path = integration + "MaayanotNativeLibraryListPublication.swift"
     original = (repo / path).read_text()
-    start = original.index("@MainActor final class MaktabahNativeLibraryListPublication {")
+    start = original.index("@MainActor final class MaayanotNativeLibraryListPublication {")
     end = original.index("    @MainActor final class Witness", start)
     prefix = original[start:end]
     chunks["ORIGINAL_QUERY_BASE_PUBLICATION"] = prefix + "}\n"

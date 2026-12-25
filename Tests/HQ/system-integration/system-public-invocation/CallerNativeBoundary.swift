@@ -108,9 +108,9 @@ enum SpotlightLibraryStorage {
             reference: .init(backend: .otzaria, token: UUID()), title: "Fixture category", sceneID: sceneID)
         libraryQueryBinding = CallerLibraryBinding(record: record)
     }
-    func retainOriginalWindowObservation() throws -> MaktabahNativeWindowObservation {
+    func retainOriginalWindowObservation() throws -> MaayanotNativeWindowObservation {
         let original = window
-        return MaktabahNativeWindowObservation(window: original) { [weak self] candidate in
+        return MaayanotNativeWindowObservation(window: original) { [weak self] candidate in
             guard let self else { return false }
             return self.originalWindowCurrent && candidate === original && self.window === original
         }
@@ -166,7 +166,7 @@ enum SpotlightLibraryStorage {
         lastGoodReceipt = nil
         try ReadingSourceFixture.reset(databasePath: databasePath)
         QualifiedLocatorStore.shared.values = []; QualifiedLocatorStore.shared.afterRead = nil
-        _ = try MaktabahNativeRoutingComposition.shared.systemNavigationSnapshot()
+        _ = try MaayanotNativeRoutingComposition.shared.systemNavigationSnapshot()
         let manager = iOSNavigationManager()
         session = try CallerSceneSession(manager: manager)
         return (manager, MaayanotSystemMenuSource(manager: manager))
@@ -227,8 +227,8 @@ enum SpotlightLibraryStorage {
     }
 }
 
-@MainActor final class MaktabahNativeRoutingComposition {
-    static let shared = MaktabahNativeRoutingComposition()
+@MainActor final class MaayanotNativeRoutingComposition {
+    static let shared = MaayanotNativeRoutingComposition()
     func systemNavigationSnapshot() throws -> ActionBackendSnapshot {
         CallerFixture.snapshotReads += 1
         return try ActionLiveBackendBridge.shared.currentBackendSnapshot()

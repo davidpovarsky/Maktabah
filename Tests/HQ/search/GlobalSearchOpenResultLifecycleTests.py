@@ -74,7 +74,7 @@ final class LibraryDataManager: @unchecked Sendable {
         return answer
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     static func resolveBook(for locator: TextLocator, in library: LibraryDataManager) -> BooksData? {
         library.getBook([701]).first
     }

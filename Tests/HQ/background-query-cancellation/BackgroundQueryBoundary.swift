@@ -75,8 +75,8 @@ struct MaktabahBackgroundLocationEntity: Sendable {
     }
 }
 
-@MainActor final class MaktabahBackgroundLibraryService {
-    static let shared = MaktabahBackgroundLibraryService()
+@MainActor final class MaayanotBackgroundLibraryService {
+    static let shared = MaayanotBackgroundLibraryService()
     enum Mode { case live, suspended, providerError, providerCancellation }
     var mode = Mode.live
     var gate = QueryFixtureGate()

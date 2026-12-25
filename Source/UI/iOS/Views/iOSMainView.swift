@@ -82,7 +82,7 @@ struct iOSMainView: View {
     @State private var navigationManager: iOSNavigationManager
     @State private var selectedTab: iOSTab
     @State private var nativeRootPublications = MaayanotNativeRootPublicationSource()
-    @State private var spotlightRouter = MaktabahSpotlightRouter()
+    @State private var spotlightRouter = MaayanotSpotlightRouter()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var showSettings = false
     @State private var sidebar = ReaderSidebarPageCoordinator()
@@ -129,7 +129,7 @@ struct iOSMainView: View {
     private var layout: some View {
         let bManager = navigationManager
         return Group {
-            if horizontalSizeClass == .regular || (MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled) {
+            if horizontalSizeClass == .regular || (MaayanotApp.isIpad && ChavrusaTextReaderUI.isEnabled) {
                 iPadLayout(
                     bManager: bManager,
                     selectedTab: .init($selectedTab, source: nativeRootPublications, recorded: \.recordsSelection),
@@ -167,7 +167,7 @@ struct iOSMainView: View {
         .sheet(isPresented: originalSettingsPresentation) {
             NavigationStack {
                 SettingsView()
-                    .modifier(MaktabahNativeRoutingSurface(kind: .settings))
+                    .modifier(MaayanotNativeRoutingSurface(kind: .settings))
                     .listRowBackground(Color.appCellBackground)
                     .background(Color.appBackground)
                     .navigationTitle(MaayanotName.settings.text)
@@ -184,7 +184,7 @@ struct iOSMainView: View {
         }
         .sheet(item: $bManager.selectedBookForInfo) { book in
             iOSBookInfoView(book: book)
-                .modifier(MaktabahNativeBookInfoSheet(book: book))
+                .modifier(MaayanotNativeBookInfoSheet(book: book))
         }
         .sheet(isPresented: CompactStudyWorkspaceHostModifier.legacyTabsPresentation($bManager.showingTabsList)) {
             iOSReaderTabsPopoverView(bManager: bManager, isPresented: $bManager.showingTabsList)
@@ -226,11 +226,11 @@ struct iOSMainView: View {
             MaayanotSystemMenuSceneRegistration(manager: navigationManager)
                 .frame(width: 0, height: 0)
         )
-        .modifier(MaktabahNativeRoutingHost(manager: navigationManager,
+        .modifier(MaayanotNativeRoutingHost(manager: navigationManager,
             selectedTab: .init($selectedTab, source: nativeRootPublications, recorded: \.recordsSelection),
             columnVisibility: .init($columnVisibility, source: nativeRootPublications, recorded: \.recordsColumnVisibility),
             showSettings: .init($showSettings, source: nativeRootPublications, recorded: \.recordsSettings),
-            sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,
+            sidebar: MaayanotApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,
             rootPublications: nativeRootPublications))
         .modifier(CompactStudyWorkspaceHostModifier(manager: navigationManager))
         #if DEBUG
@@ -248,7 +248,7 @@ struct iOSMainView: View {
 
     private func handleOpenURL(_ url: URL, bManager: iOSNavigationManager) {
         if OtzariaMiniAppsCoordinator.shared.receive(url, manager: bManager) { return }
-        if MaktabahNativeURLHandler.handle(url, manager: bManager) { return }
+        if MaayanotNativeURLHandler.handle(url, manager: bManager) { return }
         guard let deepLink = WidgetDeepLink.parse(from: url) else { return }
 
         Task {
@@ -284,7 +284,7 @@ extension View {
                 initialContentId: manager.selectedContentId
             )
             .id(tab?.id)
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
+            .modifier(MaayanotNativeRoutingSurface(kind: .reader))
         }
     }
 
@@ -303,7 +303,7 @@ private struct GeneralToolbar: ViewModifier {
         content.toolbar {
             // A wide iPad window opens Settings from the sidebar's footer; a
             // narrow one has a plain tab bar without that footer.
-            if offersSettings, !MaktabahApp.isIpad || horizontalSizeClass == .compact {
+            if offersSettings, !MaayanotApp.isIpad || horizontalSizeClass == .compact {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showSettings = true } label: {
                         Image(systemName: "gear")

@@ -233,7 +233,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why:** Owner decision, 2026-12-22: the colours are inherited everywhere. Build 4 failed because the extensions
   lacked the mapping, so 04802e0cd6 left them with the SDK's colours, white inside a beige share sheet.
 - **Which theme:** The one chosen in the app. `useDefaultTheme` was already published to the existing App Group by
-  `MaktabahSystemDefaults` and is copied when the extension opens. No group or entitlement was added. With no
+  `MaayanotSystemDefaults` and is copied when the extension opens. No group or entitlement was added. With no
   choice, or before the app has ever run, it is the app's default palette in the system's light or dark.
 - **Shared files:** The mapping, `MaayanotCoverPalette` (moved unchanged out of `MaayanotBookCover.swift`, so the
   cover view stays out) and, for Action, `ThemeComponents.swift`, which Share already had. No settings owner.
@@ -242,7 +242,7 @@ first compiled and run in the second integration build. Until then they are unpr
   changes unrelated entries, because the project had already drifted from it.
 - **If undone:** White assistant screen in the beige share sheet. If only the membership is undone, both
   extensions fail to compile.
-- **Where:** `MaktabahHanlinSharePresentation`, `MaktabahCompactHanlinView`, `MaayanotCoverPalette.swift`.
+- **Where:** `MaayanotHanlinSharePresentation`, `MaayanotCompactHanlinView`, `MaayanotCoverPalette.swift`.
 - **Commit:** on `codex/hanlin-extension-appearance-20261222`.
 - **Test:** `testTheExtensionsReceiveTheChosenTheme`. Written without a build; not yet run.
 
@@ -496,7 +496,7 @@ first compiled and run in the second integration build. Until then they are unpr
   - Removing the library while a book is open, as before 867098da: it loses its scroll place and open pages.
 - **Differs from the system zoom:** no pinch to close the book, and no rounded corners while it moves.
 - **Where:** `MaayanotReaderStage`, `MaayanotReaderZoom`, `MaayanotReaderTransition` in
-  `MaayanotLibraryHomeView.swift`; `iPadLayout.body`; `MaktabahNativeRoutingWitness` measures again on landing.
+  `MaayanotLibraryHomeView.swift`; `iPadLayout.body`; `MaayanotNativeRoutingWitness` measures again on landing.
 - **Commit:** this entry's commit, on `codex/ipad-stall-fix-20261223`.
 - **Test:** `ReaderStageTests` (iPad simulator only): the reader of the real layout is in no stack and no tab.
 
@@ -735,7 +735,7 @@ first compiled and run in the second integration build. Until then they are unpr
   Documents, which the Files app shows.
 - **If undone:** Reading history is exposed in Files and grows without limit.
 - **Where:**
-  - `OtzariaFileLogger.log`, `OtzariaLogFile`, `OtzariaLegacyLogCleanup` (called from `MaktabahApp`, which is
+  - `OtzariaFileLogger.log`, `OtzariaLogFile`, `OtzariaLegacyLogCleanup` (called from `MaayanotApp`, which is
     upstream-owned).
   - `OtzariaPerformanceTelemetry`, `OtzariaIndexFileLogger`, `SefariaJSRPCBridge`.
 - **Commits:** 86fb089f66 (the change is complete only with 405fbb2ad1).
@@ -753,11 +753,11 @@ first compiled and run in the second integration build. Until then they are unpr
   older Sefaria books showed "Exodus" in Hebrew or "שמות" in English.
 - **If undone:** Mixed-language names. Rewriting stored titles instead would change user data.
 - **Where:** `LibraryCatalogStore.currentTitle(forWorkKey:backend:)`, `Annotation+LibraryResolution`,
-  `MaktabahBackendAdapter`.
+  `MaayanotBackendAdapter`.
 - **Commits:** 97fe5575c7 (also 879e0877bb).
 - **Test:** `CatalogueTitleGuardTests` in `Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift`, on `LibraryCatalogStore.currentTitleIndex`, which was
   moved out of `currentTitle` (same behaviour). It guards the name index, not the order of lookups in
-  `Annotation.resolvedBookTitle` and `MaktabahBackendAdapter`, which use shared singletons.
+  `Annotation.resolvedBookTitle` and `MaayanotBackendAdapter`, which use shared singletons.
 - **Known gap:** Old Sefaria notes whose book is not in the catalogue can still show the stored English title.
 
 ### Rashi first among the commentators
@@ -775,7 +775,7 @@ first compiled and run in the second integration build. Until then they are unpr
   donation page. App Intent and Shortcuts texts say Maayanot / מעיינות. Exported notes are `maayanot_annotations.json`.
   Links are `maayanot://`, the icon file is `IconMaayanot`, requests to servers name Maayanot, and the original
   developer's catalogue, update and converter addresses are compiled only for macOS. Internal types, functions and files
-  are being renamed `Maktabah…` to `Maayanot…`; the first pass took every name that no open branch was editing.
+  are named `Maayanot…` instead of `Maktabah…`.
 - **Why:** Owner request before the App Store release: the app must not look like a copy of the original, which is on the
   App Store itself. The donation sheet asked our users to "Support Maktabah" after 100, 300, 600 and 1,000 openings.
 - **Old links:** `maktabah://` is no longer registered with iOS, because the original app registers it too. Links saved in
@@ -783,7 +783,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Kept on purpose:** the licence and source credit in `ThirdPartyNotices` and file headers. App Intent and entity type
   names, saved identifiers (`maktabah.work.v1.` and the like), `originatingApp` and the storage folders: changing those
   disconnects saved shortcuts, notes and downloads and needs a migration.
-- **Next pass:** the names other branches were editing, the app and extension product names, and the module name.
+- **Next pass:** product names of the app and its extensions, the module name, `MaktabahBackgroundCore`, and the eight Share
+  extension types listed in `runtime_policy.py`. The signing and release scripts name them, so they move together.
 - **If undone:** another product's donation sheet and link scheme return, and Shortcuts shows the original's name.
 - **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL`, the iOS target's
   sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`, `AppConfig`, `APP_URL_SCHEME`. An upstream merge
@@ -953,7 +954,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Not covered:** the study layouts scroll by whole verses (`LibraryStudySourcePane`) and still land on the paragraph's
   start. A restored tab keeps its own scroll place.
 - **If undone:** the card and the book lead to different places in long paragraphs.
-- **Where:** `MaktabahSearchSnippetFormatter.swift`; `SearchPreviewSegment.around`; `iOSIbarotTextView.foundWords`.
+- **Where:** `MaayanotSearchSnippetFormatter.swift`; `SearchPreviewSegment.around`; `iOSIbarotTextView.foundWords`.
 - **Test:** `SearchFoundLineSplitTests` (long paragraph, equal finds). The reader's scroll itself has no test and is
   not yet seen on screen.
 
@@ -1043,7 +1044,7 @@ first compiled and run in the second integration build. Until then they are unpr
   at the next update check.
 - **If undone:** opening a book, launching with several tabs and switching sources wait for the slowest answer again.
 - **Where:** `SefariaRemoteStore.firstReadingUnit`/`workContents`, `SefariaHTTPClient.send`,
-  `ReaderSessionRestoreCoordinator.loadOrder`, `LibraryViewModel.load`, `MaktabahTorahInspectorSession.answers`,
+  `ReaderSessionRestoreCoordinator.loadOrder`, `LibraryViewModel.load`, `MaayanotTorahInspectorSession.answers`,
   `SefariaUpdateManager.snapshotIfAvailable`.
 - **Test:** `SefariaTextBeforeContentsTests` (`Tests/HQ/sefaria-exact`), `LoadingWaitsTests`. Not yet seen on screen.
 
@@ -1057,7 +1058,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Cost:** a page of a word search may be shorter; the next page goes on from there.
 - **If undone:** "Apply" before the list arrives deletes all downloaded packages.
 - **Where:** `OfflineLibraryManagementViewModel.removals`, `SefariaBundleDownloadService`, `SefariaUpdateManager`,
-  `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
+  `SefariaRemoteStore.searchOr`/`searchContains`, `MaayanotExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
 - **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
 
 ### Notes can pass to Maayanot on Linux through the iTorah account, and a book is found by its title (2026-12-24)
@@ -1112,7 +1113,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `ReaderPlaceTests.testAFoundWordOutlivesTheLateRealHeight`, `testTheLineBeingReadOutlivesTheLateRealHeight`.
 
 ### The shared notes folder has one spelling (2026-12-25)
-- **What:** `MaktabahUserDataStorage` compares folders by one path, without "/private", whether or not they exist yet.
+- **What:** `MaayanotUserDataStorage` compares folders by one path, without "/private", whether or not they exist yet.
   A note or an add-on that finds no open notes database says so and asks to reopen the app.
 - **Why:** iOS reports the group container under `/private/var`, and Foundation drops "/private" only from a folder that
   exists. On the first launch after an install the folder is created during preparation, so the same folder got two
@@ -1120,7 +1121,7 @@ first compiled and run in the second integration build. Until then they are unpr
   saved (`AnnotationLocalEditorError` 0) and add-ons said "The original note could not be found".
 - **Rejected:** creating the folder before its path is read: an extension would then create it too.
 - **If undone:** every fresh install starts without notes until the app is closed and opened again.
-- **Where:** `MaktabahUserDataStorage.canonical`, `AnnotationLocalEditorError.errorDescription`.
+- **Where:** `MaayanotUserDataStorage.canonical`, `AnnotationLocalEditorError.errorDescription`.
 - **Test:** `UserDataStorageAcceptance.swift`, "First launch and receipts accept both spellings". It needs a temporary
   folder under `/var`, as on a Mac.
 

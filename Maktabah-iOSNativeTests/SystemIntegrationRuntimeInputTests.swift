@@ -72,7 +72,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try require(coordinator.activeBackendID == backend && !coordinator.isTransitioning,
                         "Original backend transition did not finish")
             let generation = coordinator.generation
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
             let databaseGeneration = bridge.generationSnapshot()
             let profile = OtzariaDataProfileRegistry.activeIdentity
@@ -97,7 +97,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try requireOriginalSource()
             let works = Self.uniqueWorks(roots)
             let originalBook: BooksData?
-            if backend == .otzaria { originalBook = try OtzariaMaktabahBridge.shared.fetchBook(byId: 1) }
+            if backend == .otzaria { originalBook = try OtzariaMaayanotBridge.shared.fetchBook(byId: 1) }
             else { originalBook = nil }
             let workKey = backend == .otzaria
                 ? try XCTUnwrap(originalBook?.backendLocator?.workKey, "Require the original book's actual stable path identity")
@@ -125,9 +125,9 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                 if let originalBook {
                     // The original search may expose its numeric alias. Resolve
                     // both through the actual owner; retain both raw locators.
-                    let fromSource = try OtzariaMaktabahBridge.shared.resolveBook(
+                    let fromSource = try OtzariaMaayanotBridge.shared.resolveBook(
                         stableKey: segment.locator.workKey, expectedBookId: 0)
-                    let fromSearch = try OtzariaMaktabahBridge.shared.resolveBook(
+                    let fromSearch = try OtzariaMaayanotBridge.shared.resolveBook(
                         stableKey: hit.locator.workKey, expectedBookId: 0)
                     return fromSource?.id == originalBook.id && fromSearch?.id == originalBook.id
                 }
@@ -211,7 +211,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     /// installer, alternate reader or index, and never change source files.
     func testCoreAdmittedOriginalBridgeReadAndPublicationFence() async throws {
         let input = try await managedBridgeInput()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let legacy = ManagedBridgeBorrow()
         try bridge.withDatabase { legacy.observed = $0 }
         let generation = bridge.generationSnapshot()
@@ -260,7 +260,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
 
     func testCoreAdmittedOriginalBridgeDrainsEarlierLegacyBorrow() async throws {
         let input = try await managedBridgeInput()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let borrow = ManagedBridgeBorrow()
         borrow.retained = try bridge.withDatabase { $0 }
         borrow.observed = borrow.retained
@@ -304,7 +304,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
 
     func testCoreAdmittedOriginalBridgeCoreFailureReleasesReservation() async throws {
         let input = try await managedBridgeInput()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let missingRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent("otzaria-core-missing-\(UUID().uuidString)", isDirectory: true)
         XCTAssertFalse(FileManager.default.fileExists(atPath: missingRoot.path))
@@ -332,7 +332,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
 
     func testCoreAdmittedOriginalEarlyRejectionRetiresBeforeLeaseRelease() async throws {
         let input = try await managedBridgeInput()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let borrow = ManagedBridgeBorrow()
         borrow.retained = try bridge.withDatabase { $0 }
         borrow.observed = borrow.retained
@@ -505,7 +505,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         }
         try require(originalSceneReady() && coordinator.activeBackendID == .otzaria
                     && !coordinator.isTransitioning, "Require the normal original Otzaria scene")
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let repository = OtzariaTantivySearchRepository.shared
         let path = input.snapshot.paths.databaseURL.path
         let observation = repository.resourceObservation(databasePath: path)
@@ -588,7 +588,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         try require(revision.count == 40, "Require the exact built application revision")
         let profile = OtzariaDataProfileRegistry.activeIdentity
         try require(profile.id == "production", "Require the original selected production pair")
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         try await bridge.waitForManagedCorpusRead()
         try require(try bridge.restoreDatabaseIfPossible(), "Original managed source is not available")
         let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
@@ -609,7 +609,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     private func waitForBridgeRetirement(of generation: UInt64) async throws {
         let deadline = ContinuousClock.now.advanced(by: .seconds(30))
         while ContinuousClock.now < deadline {
-            if let current = OtzariaMaktabahBridge.shared.tryGenerationSnapshot(), current != generation { return }
+            if let current = OtzariaMaayanotBridge.shared.tryGenerationSnapshot(), current != generation { return }
             try await Task.sleep(for: .milliseconds(1))
         }
         throw Failure.unavailable("The original bridge did not reserve and retire its legacy connection")
@@ -617,7 +617,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
 
     private func checkManagedBridgeBorrowDrain(cancel: Bool, resetDuringDrain: Bool = false) async throws {
         let input = try await managedBridgeInput()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let generation = bridge.generationSnapshot()
         let borrow = ManagedBridgeBorrow()
         let retirement = ManagedBridgeRetirementProbe()
@@ -696,10 +696,10 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     }
 
     private func prepareOriginalOtzariaIndex() async throws -> [String: Any] {
-        try require(try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible(), "Original managed database did not restore")
+        try require(try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible(), "Original managed database did not restore")
         try require(OtzariaDatabaseAccessController.shared.source == .managedInternal,
                     "Only the original production managed installation is admitted")
-        let database = try XCTUnwrap(OtzariaMaktabahBridge.shared.databasePath)
+        let database = try XCTUnwrap(OtzariaMaayanotBridge.shared.databasePath)
         let changed = try await OtzariaMagicDictionaryManager.shared.refreshIfNeeded(force: false)
         let lexical = try XCTUnwrap(OtzariaMagicDictionaryManager.shared.validatedDatabaseURL)
         if changed { OtzariaTantivySearchRepository.shared.invalidate(databasePath: database) }
@@ -749,7 +749,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                                   backend: BackendID, coordinator: BackendCoordinator,
                                   generation: UInt64, catalogSHA256: String,
                                   requireOriginalSource: () throws -> Void) async throws -> [String: Any] {
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         var identityProofs: [[String: Any]] = []
         var publicRootsBySuppliedKey: [String: TextLocator] = [:]
         var canonicalRootsByPublicKey: [String: TextLocator] = [:]

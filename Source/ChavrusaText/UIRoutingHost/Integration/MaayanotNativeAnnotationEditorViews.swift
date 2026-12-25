@@ -24,15 +24,15 @@ import OtzariaUIRouting
 /// These modifiers wrap the existing Form/controls only when the original List
 /// forwards its exact scene-owned attachment. Other editor presenters are unchanged.
 struct MaayanotNativeAnnotationEditorForm: ViewModifier {
-    let attachment: MaktabahNativeAnnotationEditorControls.Attachment?
+    let attachment: MaayanotNativeAnnotationEditorControls.Attachment?
     let viewID: UUID
-    let snapshot: @MainActor () -> MaktabahNativeAnnotationEditorControls.Snapshot
+    let snapshot: @MainActor () -> MaayanotNativeAnnotationEditorControls.Snapshot
     let bodyTextView: @MainActor () -> UITextView?
     let focusTags: @MainActor () -> Void
     @ViewBuilder func body(content: Content) -> some View {
         if let attachment {
             let controls = attachment.controls
-            let access = MaktabahNativeAnnotationEditorControls.Access(viewID: viewID,
+            let access = MaayanotNativeAnnotationEditorControls.Access(viewID: viewID,
                 attachment: attachment, snapshot: snapshot, bodyTextView: bodyTextView)
             ScrollViewReader { scroll in
                 content
@@ -51,9 +51,9 @@ struct MaayanotNativeAnnotationEditorForm: ViewModifier {
 }
 
 struct MaayanotNativeAnnotationEditorControl: ViewModifier {
-    let attachment: MaktabahNativeAnnotationEditorControls.Attachment?
+    let attachment: MaayanotNativeAnnotationEditorControls.Attachment?
     let viewID: UUID
-    let anchor: MaktabahNativeAnnotationEditorControls.Anchor
+    let anchor: MaayanotNativeAnnotationEditorControls.Anchor
     var bodyTextView: @MainActor () -> UITextView? = { nil }
     @ViewBuilder func body(content: Content) -> some View {
         if let attachment {
@@ -75,7 +75,7 @@ struct MaayanotNativeAnnotationEditorTagsFocus: ViewModifier {
 }
 
 private struct MaayanotNativeAnnotationEditorFormWitness: UIViewRepresentable {
-    let access: MaktabahNativeAnnotationEditorControls.Access
+    let access: MaayanotNativeAnnotationEditorControls.Access
     func makeUIView(context: Context) -> MaayanotNativeAnnotationEditorMarker {
         .init(controls: access.attachment.controls, viewID: access.viewID, anchor: nil)
     }
@@ -89,9 +89,9 @@ private struct MaayanotNativeAnnotationEditorFormWitness: UIViewRepresentable {
 }
 
 private struct MaayanotNativeAnnotationEditorControlWitness: UIViewRepresentable {
-    let controls: MaktabahNativeAnnotationEditorControls
+    let controls: MaayanotNativeAnnotationEditorControls
     let viewID: UUID
-    let anchor: MaktabahNativeAnnotationEditorControls.Anchor
+    let anchor: MaayanotNativeAnnotationEditorControls.Anchor
     let bodyTextView: @MainActor () -> UITextView?
     func makeUIView(context: Context) -> MaayanotNativeAnnotationEditorMarker {
         .init(controls: controls, viewID: viewID, anchor: anchor)
@@ -114,9 +114,9 @@ private struct MaayanotNativeAnnotationEditorControlWitness: UIViewRepresentable
     }
     let token = UUID()
     let viewID: UUID
-    let anchor: MaktabahNativeAnnotationEditorControls.Anchor?
-    weak var controls: MaktabahNativeAnnotationEditorControls?
-    var access: MaktabahNativeAnnotationEditorControls.Access?
+    let anchor: MaayanotNativeAnnotationEditorControls.Anchor?
+    weak var controls: MaayanotNativeAnnotationEditorControls?
+    var access: MaayanotNativeAnnotationEditorControls.Access?
     var bodyTextView: @MainActor () -> UITextView? = { nil }
     private var active = true
     private var attachment = UUID()
@@ -124,15 +124,15 @@ private struct MaayanotNativeAnnotationEditorControlWitness: UIViewRepresentable
     private weak var field: UIView?
     private var waitingCoordinator: ObjectIdentifier?
 
-    init(controls: MaktabahNativeAnnotationEditorControls, viewID: UUID,
-         anchor: MaktabahNativeAnnotationEditorControls.Anchor?) {
+    init(controls: MaayanotNativeAnnotationEditorControls, viewID: UUID,
+         anchor: MaayanotNativeAnnotationEditorControls.Anchor?) {
         self.controls = controls; self.viewID = viewID; self.anchor = anchor
         super.init(frame: .zero)
         backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
-    func matches(controls: MaktabahNativeAnnotationEditorControls, viewID: UUID,
-                 anchor: MaktabahNativeAnnotationEditorControls.Anchor?) -> Bool {
+    func matches(controls: MaayanotNativeAnnotationEditorControls, viewID: UUID,
+                 anchor: MaayanotNativeAnnotationEditorControls.Anchor?) -> Bool {
         active && self.controls === controls && self.viewID == viewID && self.anchor == anchor
     }
     func register() {

@@ -39,7 +39,7 @@ final class MaayanotSystemMenuRegistrationView: UIView {
     private let noKeyboard = UIView()
     override var inputView: UIView? { noKeyboard }
 
-    func update(manager: iOSNavigationManager, session: MaktabahNativeSceneSession?) {
+    func update(manager: iOSNavigationManager, session: MaayanotNativeSceneSession?) {
         menuContext.update(view: self, manager: manager, session: session)
         scheduleDefaultFocus()
     }
@@ -86,10 +86,10 @@ final class MaayanotSystemMenuContext {
     private(set) weak var view: UIView?
     private(set) weak var window: UIWindow?
     private(set) weak var manager: iOSNavigationManager?
-    private(set) weak var session: MaktabahNativeSceneSession?
+    private(set) weak var session: MaayanotNativeSceneSession?
     private var actions: [UUID: Task<Void, Never>] = [:]
 
-    func update(view: UIView, manager: iOSNavigationManager, session: MaktabahNativeSceneSession?) {
+    func update(view: UIView, manager: iOSNavigationManager, session: MaayanotNativeSceneSession?) {
         if self.view !== view || self.manager !== manager || self.session !== session {
             retire()
             self.view = view; self.manager = manager; self.session = session
@@ -189,16 +189,16 @@ extension UIWindow {
 final class MaayanotSystemMenuSource {
     private weak var context: MaayanotSystemMenuContext?
     private weak var originalManager: iOSNavigationManager?
-    private weak var originalSession: MaktabahNativeSceneSession?
+    private weak var originalSession: MaayanotNativeSceneSession?
     private weak var originalWindow: UIWindow?
     private let lifetime: UUID
-    private let observation: MaktabahNativeWindowObservation
+    private let observation: MaayanotNativeWindowObservation
     let backend: BackendID
     let generation: UInt64
 
     init(context: MaayanotSystemMenuContext, manager: iOSNavigationManager,
-         session: MaktabahNativeSceneSession, window: UIWindow,
-         observation: MaktabahNativeWindowObservation) {
+         session: MaayanotNativeSceneSession, window: UIWindow,
+         observation: MaayanotNativeWindowObservation) {
         self.context = context; originalManager = manager; originalSession = session
         originalWindow = window; lifetime = context.lifetime; self.observation = observation
         backend = BackendCoordinator.shared.activeBackendID

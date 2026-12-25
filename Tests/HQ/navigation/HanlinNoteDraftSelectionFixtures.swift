@@ -59,7 +59,7 @@ enum iOSTab { case viewer, library
 }
 // The real root publisher has an optional TOC parent. It remains nil in every
 // control; these signatures permit compilation, not TOC behavior or authority.
-@MainActor final class MaktabahNativeTOCQueryParentPublication {
+@MainActor final class MaayanotNativeTOCQueryParentPublication {
     func retire() {}
     func originalColumnWillChange(root: MaayanotNativeRootPublicationSource, to: NavigationSplitViewVisibility) {}
     func originalColumnDidChange(root: MaayanotNativeRootPublicationSource, actual: NavigationSplitViewVisibility) {}
@@ -331,7 +331,7 @@ struct CommandBoundary {
     let nativeWindow = UIWindow()
     let nativeSourceView = UIView()
     let nativeWindowSource = MaayanotNativeWindowSource()
-    let nativeWorkspaceOwner = MaktabahNativeWorkspaceOwner()
+    let nativeWorkspaceOwner = MaayanotNativeWorkspaceOwner()
     let nativeWorkspace: StudyWorkspaceNavigationAdapter
     init() throws {
         let text = "ראש — שָׁלוֹם 😀 סוף"

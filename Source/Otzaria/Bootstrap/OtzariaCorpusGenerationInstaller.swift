@@ -132,7 +132,7 @@ enum OtzariaCorpusGenerationInstaller: Sendable {
             sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
             databaseSHA256: index.databaseSHA256
         )
-        return try OtzariaMaktabahBridge.shared.withManagedCorpusTransition(expected: selection) { transition in
+        return try OtzariaMaayanotBridge.shared.withManagedCorpusTransition(expected: selection) { transition in
             try ITorahSharedContainer.withCorpusGenerationMutation(profileID: storage.profileID) {
                 try previous.validate()
                 guard try OtzariaCorpusFileIdentity(database.stagingURL) == index.databaseFile,
@@ -161,7 +161,7 @@ enum OtzariaCorpusGenerationInstaller: Sendable {
     static func recover(storage: OtzariaDatabaseStorage) throws {
         let marker = ITorahSharedContainer.corpusGenerationRecordURL(profileID: storage.profileID)
         guard FileManager.default.fileExists(atPath: marker.path) else { return }
-        try OtzariaMaktabahBridge.shared.withClosedCorpusRecovery {
+        try OtzariaMaayanotBridge.shared.withClosedCorpusRecovery {
             try ITorahSharedContainer.withCorpusGenerationMutation(profileID: storage.profileID) {
                 try ITorahSharedContainer.recoverCorpusGenerationUnderLock(
                     profileID: storage.profileID,

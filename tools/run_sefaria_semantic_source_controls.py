@@ -37,8 +37,8 @@ def main():
         'semantic': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift',
         'observation': shared / 'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift',
         'rootPublication': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSearchEntry.swift',
-        'windowSource': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift',
-        'windowObservation': args.shared_baseline / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift',
+        'windowSource': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift',
+        'windowObservation': args.shared_baseline / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWindowObservation.swift',
         'originalManager': shared / 'Source/UI/iOS/Managers/iOSNavigationManager.swift',
         'controls': root / 'tools/test_sefaria_semantic_handoff.swift',
         'runner': Path(__file__).resolve(),
@@ -61,7 +61,7 @@ def main():
     window_source = texts['windowSource']
     window_source = window_source[window_source.index('@MainActor final class MaayanotNativeWindowSource'):window_source.index('/// The RN sheet may cover')]
     window_observation = texts['windowObservation']
-    window_observation = window_observation[window_observation.index('@MainActor\nfinal class MaktabahNativeWindowObservation'):window_observation.index('\n#endif')]
+    window_observation = window_observation[window_observation.index('@MainActor\nfinal class MaayanotNativeWindowObservation'):window_observation.index('\n#endif')]
     mode_source = texts['originalManager']
     mode_source = mode_source[mode_source.index('    @ObservationIgnored let nativeModePresentationPublication'):mode_source.index('    var selectedBook:')]
     mode_source = '@MainActor @Observable final class SemanticOriginalMode {\n' + mode_source + '\n}\n'

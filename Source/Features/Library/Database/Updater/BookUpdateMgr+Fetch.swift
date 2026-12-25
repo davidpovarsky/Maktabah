@@ -16,14 +16,14 @@ extension BookUpdateManager {
     func fetchAvailableUpdates(
         from indexURL: URL
     ) async throws -> [BookUpdateItem] {
-        let safetyContext = try await MaktabahBookUpdateSafety.preflight()
+        let safetyContext = try await MaayanotBookUpdateSafety.preflight()
         Logger.library.debug("📋 [Fetch Updates] Loading available updates from CSV...")
 
         let entries = try await fetchIndexEntries(from: indexURL)
 
         Logger.library.debug("📋 [Fetch Updates] Found \(entries.count) entries in CSV")
 
-        try await MaktabahBookUpdateSafety.revalidate(safetyContext)
+        try await MaayanotBookUpdateSafety.revalidate(safetyContext)
         // A read failure must surface instead of marking every installed book as new.
         let versions = try CatalogSQLiteWriter.shared.fetchAllBookVersions()
         let booksById = LibraryCatalogStore.shared.booksById
@@ -90,7 +90,7 @@ extension BookUpdateManager {
     // MARK: - Fetch data yang diperlukan dari internet.
 
     private func fetchCSVString(from url: URL) async throws -> String {
-        try MaktabahBookUpdateSafety.requireCurrent()
+        try MaayanotBookUpdateSafety.requireCurrent()
         let (data, _) = try await URLSession.shared.data(from: url)
         guard let csv = String(data: data, encoding: .utf8) else {
             throw NSError(
@@ -122,14 +122,14 @@ extension BookUpdateManager {
     // MARK: - PARSE CSV
 
     func parseIndexCSV(_ csv: String) throws -> [BookIndexEntry] {
-        let rows = try MaktabahBookUpdateSafety.catalogRows(csv)
+        let rows = try MaayanotBookUpdateSafety.catalogRows(csv)
         guard !rows.isEmpty else { return [] }
 
         let dataRows = trimHeaderIfNeeded(rows, headerKey: "bkid")
-        try MaktabahBookUpdateSafety.validateCatalogIDs(dataRows)
+        try MaayanotBookUpdateSafety.validateCatalogIDs(dataRows)
 
         return try dataRows.filter { !$0.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }.compactMap { columns in
-            try MaktabahBookUpdateSafety.validateCatalogRow(columns)
+            try MaayanotBookUpdateSafety.validateCatalogRow(columns)
             guard columns.count >= 6 else { return nil }
             guard let bkid = Int(columns[0]) else { return nil }
             guard let cat = Int(columns[1]) else { return nil }
@@ -151,14 +151,14 @@ extension BookUpdateManager {
     }
 
     func parseAuthIndexCSV(_ csv: String) throws -> [AuthIndexEntry] {
-        let rows = try MaktabahBookUpdateSafety.catalogRows(csv)
+        let rows = try MaayanotBookUpdateSafety.catalogRows(csv)
         guard !rows.isEmpty else { return [] }
 
         let dataRows = trimHeaderIfNeeded(rows, headerKey: "authid")
-        try MaktabahBookUpdateSafety.validateCatalogIDs(dataRows)
+        try MaayanotBookUpdateSafety.validateCatalogIDs(dataRows)
 
         return try dataRows.filter { !$0.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }.compactMap { columns in
-            try MaktabahBookUpdateSafety.validateAuthorCatalogRow(columns)
+            try MaayanotBookUpdateSafety.validateAuthorCatalogRow(columns)
             guard columns.count >= 3 else { return nil }
             guard let authId = Int(columns[0]) else { return nil }
             guard let versionName = Int64(columns[1]) else { return nil }

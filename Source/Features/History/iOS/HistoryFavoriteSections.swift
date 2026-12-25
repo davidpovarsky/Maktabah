@@ -31,7 +31,7 @@ struct HistorySection: View {
 /// a card's name showed through it. The page's colour from edge to edge continues the bar (`pageColouredBar`).
 private struct PinnedHeadingBackground: ViewModifier {
     func body(content: Content) -> some View {
-        if MaktabahApp.isIpad {
+        if MaayanotApp.isIpad {
             content
         } else {
             content

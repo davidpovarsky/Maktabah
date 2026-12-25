@@ -37,52 +37,52 @@ let special = try create("special.sqlite", "CREATE TABLE Auth(authid INTEGER PRI
 let beforeMain = try Data(contentsOf: URL(fileURLWithPath: main))
 let beforeSpecial = try Data(contentsOf: URL(fileURLWithPath: special))
 try check("compatible Maktabah core schema") {
-    try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: main, special: special)
+    try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: main, special: special)
 }
 for backend in [nil, "otzaria", "sefaria", "sefariaEmbedded", "unknown"] as [String?] {
     check("unsupported backend \(backend ?? "nil") rejected before path access") {
-        rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: backend, main: path("absent.sqlite"), special: special) }
+        rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: backend, main: path("absent.sqlite"), special: special) }
         precondition(!FileManager.default.fileExists(atPath: path("absent.sqlite")))
     }
 }
 check("missing existing target never created") {
-    rejected { _ = try MaktabahBookUpdateSafety.openReadOnly(path: path("absent.sqlite")) }
+    rejected { _ = try MaayanotBookUpdateSafety.openReadOnly(path: path("absent.sqlite")) }
     precondition(!FileManager.default.fileExists(atPath: path("absent.sqlite")))
 }
 let wrong = try create("wrong.sqlite", "CREATE TABLE book(id INTEGER PRIMARY KEY,title TEXT); CREATE TABLE line(book_id INTEGER,content TEXT);")
 check("Otzaria-like schema rejected with Maktabah backend claim") {
-    rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: wrong, special: special) }
+    rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: wrong, special: special) }
 }
 let empty = try create("empty.sqlite", "PRAGMA user_version=0;")
 check("empty schema rejected") {
-    rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: empty, special: special) }
+    rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: empty, special: special) }
 }
 check("same main/special identity rejected") {
-    rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: main, special: main) }
+    rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: main, special: main) }
 }
 let missingColumn = try create("missing-column.sqlite", "CREATE TABLE '0bok'(bkid INTEGER,bVer INTEGER);")
 check("partial metadata schema rejected") {
-    rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: missingColumn, special: special) }
+    rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: missingColumn, special: special) }
 }
 let archive = try create("1.sqlite", "CREATE TABLE b1(nass BLOB,part INTEGER,id INTEGER,page INTEGER); CREATE TABLE t1(tit TEXT,lvl INTEGER,sub INTEGER,id INTEGER);")
 let fts = try create("1_fts.sqlite", "CREATE TABLE archive_index(rowid INTEGER PRIMARY KEY,book_id INTEGER,page INTEGER,id INTEGER,part INTEGER); CREATE VIRTUAL TABLE archive_fts USING fts5(nass_clean);")
-try check("compatible archive and unified FTS") { try MaktabahBookUpdateSafety.validateArchive(path: archive, ftsPath: fts) }
-check("empty archive rejected before attach") { rejected { try MaktabahBookUpdateSafety.validateArchive(path: empty, ftsPath: fts) } }
+try check("compatible archive and unified FTS") { try MaayanotBookUpdateSafety.validateArchive(path: archive, ftsPath: fts) }
+check("empty archive rejected before attach") { rejected { try MaayanotBookUpdateSafety.validateArchive(path: empty, ftsPath: fts) } }
 check("missing FTS rejected without creation") {
-    rejected { try MaktabahBookUpdateSafety.validateArchive(path: archive, ftsPath: path("absent-fts.sqlite")) }
+    rejected { try MaayanotBookUpdateSafety.validateArchive(path: archive, ftsPath: path("absent-fts.sqlite")) }
     precondition(!FileManager.default.fileExists(atPath: path("absent-fts.sqlite")))
 }
 let badArchive = try create("bad-archive.sqlite", "CREATE TABLE b1(nonsense TEXT); CREATE TABLE t1(nonsense TEXT);")
-check("archive names alone do not authorize mutation") { rejected { try MaktabahBookUpdateSafety.validateArchive(path: badArchive, ftsPath: fts) } }
+check("archive names alone do not authorize mutation") { rejected { try MaayanotBookUpdateSafety.validateArchive(path: badArchive, ftsPath: fts) } }
 let legacy = try create("legacy-fts.sqlite", "CREATE VIRTUAL TABLE b1_fts USING fts5(nass_clean);")
-try check("compatible legacy FTS") { try MaktabahBookUpdateSafety.validateArchive(path: archive, ftsPath: legacy) }
+try check("compatible legacy FTS") { try MaayanotBookUpdateSafety.validateArchive(path: archive, ftsPath: legacy) }
 let badFTS = try create("bad-fts.sqlite", "CREATE TABLE archive_index(id INTEGER); CREATE TABLE archive_fts(text TEXT);")
-check("FTS names with wrong columns rejected") { rejected { try MaktabahBookUpdateSafety.validateArchive(path: archive, ftsPath: badFTS) } }
+check("FTS names with wrong columns rejected") { rejected { try MaayanotBookUpdateSafety.validateArchive(path: archive, ftsPath: badFTS) } }
 let corrupt = path("corrupt.sqlite")
 try Data("not a sqlite file".utf8).write(to: URL(fileURLWithPath: corrupt))
-check("corrupt input rejected without repair") { rejected { try MaktabahBookUpdateSafety.validateLibrary(backend: "maktabah", main: corrupt, special: special) } }
+check("corrupt input rejected without repair") { rejected { try MaayanotBookUpdateSafety.validateLibrary(backend: "maktabah", main: corrupt, special: special) } }
 let view = try create("view.sqlite", "CREATE TABLE real(bkid INTEGER,bVer INTEGER); CREATE VIEW '0bok' AS SELECT * FROM real;")
-check("views cannot impersonate writable metadata tables") { rejected { try MaktabahBookUpdateSafety.requireColumns(path: view, table: "0bok", columns: ["bkid", "bver"]) } }
+check("views cannot impersonate writable metadata tables") { rejected { try MaayanotBookUpdateSafety.requireColumns(path: view, table: "0bok", columns: ["bkid", "bver"]) } }
 try check("read-only preflight preserves core bytes and creates no sidecars") {
     let afterMain = try Data(contentsOf: URL(fileURLWithPath: main))
     let afterSpecial = try Data(contentsOf: URL(fileURLWithPath: special))
@@ -114,17 +114,17 @@ try check("actual catalog parser permits empty lines") {
 }
 print("EXECUTED_PASS \(checks) total safety/catalog checks")
 try check("staging capacity includes copies and overhead") {
-    try MaktabahBookUpdateSafety.validateStagingCapacity(requiredBytes: 10, availableBytes: 64 * 1024 * 1024 + 30)
+    try MaayanotBookUpdateSafety.validateStagingCapacity(requiredBytes: 10, availableBytes: 64 * 1024 * 1024 + 30)
 }
-check("staging capacity rejects shortage before download") { rejected { try MaktabahBookUpdateSafety.validateStagingCapacity(requiredBytes: 10, availableBytes: 29) } }
-check("staging capacity rejects arithmetic overflow") { rejected { try MaktabahBookUpdateSafety.validateStagingCapacity(requiredBytes: Int64.max, availableBytes: Int64.max) } }
-check("staging capacity rejects negative catalog size") { rejected { try MaktabahBookUpdateSafety.validateStagingCapacity(requiredBytes: -1, availableBytes: Int64.max) } }
+check("staging capacity rejects shortage before download") { rejected { try MaayanotBookUpdateSafety.validateStagingCapacity(requiredBytes: 10, availableBytes: 29) } }
+check("staging capacity rejects arithmetic overflow") { rejected { try MaayanotBookUpdateSafety.validateStagingCapacity(requiredBytes: Int64.max, availableBytes: Int64.max) } }
+check("staging capacity rejects negative catalog size") { rejected { try MaayanotBookUpdateSafety.validateStagingCapacity(requiredBytes: -1, availableBytes: Int64.max) } }
 print("EXECUTED_PASS \(checks) total checks including disk budget")
-try check("book identity matches catalog") { try MaktabahBookUpdateSafety.validateBookIdentity(expected: 1, actual: 1, archive: 1) }
-check("book identity mismatch blocked") { rejected { try MaktabahBookUpdateSafety.validateBookIdentity(expected: 1, actual: 2, archive: 1) } }
-check("invalid archive identity blocked") { rejected { try MaktabahBookUpdateSafety.validateBookIdentity(expected: 1, actual: 1, archive: 0) } }
+try check("book identity matches catalog") { try MaayanotBookUpdateSafety.validateBookIdentity(expected: 1, actual: 1, archive: 1) }
+check("book identity mismatch blocked") { rejected { try MaayanotBookUpdateSafety.validateBookIdentity(expected: 1, actual: 2, archive: 1) } }
+check("invalid archive identity blocked") { rejected { try MaayanotBookUpdateSafety.validateBookIdentity(expected: 1, actual: 1, archive: 0) } }
 let fakeFTS = try create("fake-fts.sqlite", "CREATE TABLE archive_index(rowid INTEGER PRIMARY KEY,book_id INTEGER,page INTEGER,id INTEGER,part INTEGER); CREATE TABLE archive_fts(nass_clean TEXT);")
-check("ordinary table cannot impersonate an FTS5 index") { rejected { try MaktabahBookUpdateSafety.validateArchive(path: archive, ftsPath: fakeFTS) } }
+check("ordinary table cannot impersonate an FTS5 index") { rejected { try MaayanotBookUpdateSafety.validateArchive(path: archive, ftsPath: fakeFTS) } }
 print("EXECUTED_PASS \(checks) total schema/catalog/capacity/identity checks")
 var attachHost: OpaquePointer?
 precondition(sqlite3_open_v2(archive, &attachHost, SQLITE_OPEN_READWRITE | SQLITE_OPEN_URI, nil) == SQLITE_OK)
@@ -139,16 +139,16 @@ defer { sqlite3_close_v2(attachHost) }
 }
 check("URI attachment refuses a missing writable target without creating it") {
     let absent = path("absent-attach.sqlite")
-    precondition(attach(MaktabahBookUpdateSafety.existingDatabaseURI(path: absent)) != SQLITE_DONE)
+    precondition(attach(MaayanotBookUpdateSafety.existingDatabaseURI(path: absent)) != SQLITE_DONE)
     precondition(!FileManager.default.fileExists(atPath: absent))
 }
 check("readonly attachment resolves escaped Unicode and punctuation paths") {
     let named = path("ספר # % name.sqlite")
     try! FileManager.default.copyItem(atPath: special, toPath: named)
-    precondition(attach(MaktabahBookUpdateSafety.existingDatabaseURI(path: named, readOnly: true)) == SQLITE_DONE)
+    precondition(attach(MaayanotBookUpdateSafety.existingDatabaseURI(path: named, readOnly: true)) == SQLITE_DONE)
     precondition(sqlite3_exec(attachHost, "CREATE TABLE probe.denied(x)", nil, nil, nil) != SQLITE_OK)
     precondition(sqlite3_exec(attachHost, "DETACH DATABASE probe", nil, nil, nil) == SQLITE_OK)
-    precondition(MaktabahBookUpdateSafety.existingDatabaseURI(path: path("virtual?name.sqlite")).contains("%3F"))
+    precondition(MaayanotBookUpdateSafety.existingDatabaseURI(path: path("virtual?name.sqlite")).contains("%3F"))
 }
 print("EXECUTED_PASS \(checks) total portable checks including existing-only ATTACH")
 
@@ -187,10 +187,10 @@ for (name, csv) in [
     check("author catalog rejects \(name)") { rejected { _ = try parser.parseAuthIndexCSV(csv) } }
 }
 check("bounded catalog rejects oversized payload") {
-    rejected { _ = try MaktabahBookUpdateSafety.catalogRows(String(repeating: "a", count: 8 * 1024 * 1024 + 1)) }
+    rejected { _ = try MaayanotBookUpdateSafety.catalogRows(String(repeating: "a", count: 8 * 1024 * 1024 + 1)) }
 }
 check("bounded catalog rejects excessive row count") {
-    rejected { _ = try MaktabahBookUpdateSafety.catalogRows(String(repeating: "\n", count: 100_001)) }
+    rejected { _ = try MaayanotBookUpdateSafety.catalogRows(String(repeating: "\n", count: 100_001)) }
 }
 print("EXECUTED_PASS \(checks) total portable service/production-parser checks")
 
@@ -218,13 +218,13 @@ try check("busy WAL checkpoint reports failure and preserves committed data") {
     let writer = openWriter(target)
     // Establish an actual committed WAL before opening a read-only snapshot.
     sql(writer, "PRAGMA journal_mode=WAL; PRAGMA wal_autocheckpoint=0; INSERT INTO sentinel VALUES(1);")
-    let reader = try MaktabahBookUpdateSafety.openReadOnly(path: target)
+    let reader = try MaayanotBookUpdateSafety.openReadOnly(path: target)
     defer { sqlite3_close_v2(reader) }
     sql(reader, "BEGIN;")
     precondition(scalar(reader, "SELECT COUNT(*) AS initial_snapshot FROM sentinel") == 1)
     sql(writer, "INSERT INTO sentinel VALUES(2);")
     do {
-        try MaktabahBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
+        try MaayanotBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
         fatalError("Busy checkpoint must not publish success")
     } catch let error as NSError {
         precondition(error.domain == "MaktabahBookUpdateRecovery" && error.code == Int(SQLITE_BUSY))
@@ -232,7 +232,7 @@ try check("busy WAL checkpoint reports failure and preserves committed data") {
     }
     let recoveryData = try Data(contentsOf: URL(fileURLWithPath: target + "-wal"))
     precondition(recoveryData.count > 0)
-    let reopened = try MaktabahBookUpdateSafety.openReadOnly(path: target)
+    let reopened = try MaayanotBookUpdateSafety.openReadOnly(path: target)
     defer { sqlite3_close_v2(reopened) }
     precondition(scalar(reopened, "SELECT COUNT(*) AS recovered_count FROM sentinel") == 2)
     precondition(scalar(reader, "SELECT COUNT(*) AS retained_snapshot FROM sentinel") == 1)
@@ -242,8 +242,8 @@ try check("successful checkpoint closes safely and reopens committed content") {
     let target = try create("checkpoint-success.sqlite", "CREATE TABLE sentinel(value INTEGER);")
     let writer = openWriter(target)
     sql(writer, "PRAGMA journal_mode=WAL; INSERT INTO sentinel VALUES(9);")
-    try MaktabahBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
-    let reopened = try MaktabahBookUpdateSafety.openReadOnly(path: target)
+    try MaayanotBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
+    let reopened = try MaayanotBookUpdateSafety.openReadOnly(path: target)
     defer { sqlite3_close_v2(reopened) }
     precondition(scalar(reopened, "SELECT value FROM sentinel") == 9)
 }
@@ -252,12 +252,12 @@ try check("closing after a checkpoint failure rolls back an uncommitted write") 
     let writer = openWriter(target)
     sql(writer, "PRAGMA journal_mode=WAL; BEGIN IMMEDIATE; UPDATE sentinel SET value=99;")
     do {
-        try MaktabahBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
+        try MaayanotBookUpdateSafety.checkpointAndClose(writer, schemas: ["main"])
         fatalError("Checkpoint during a write transaction must fail")
     } catch let error as NSError {
         precondition(error.domain == "MaktabahBookUpdateRecovery" && error.code == Int(SQLITE_LOCKED))
     }
-    let reopened = try MaktabahBookUpdateSafety.openReadOnly(path: target)
+    let reopened = try MaayanotBookUpdateSafety.openReadOnly(path: target)
     defer { sqlite3_close_v2(reopened) }
     precondition(scalar(reopened, "SELECT value FROM sentinel") == 1)
 }
@@ -266,7 +266,7 @@ try check("attached FTS checkpoint failure preserves archive and FTS recovery in
     let search = try create("attached-recovery-fts.sqlite", "CREATE VIRTUAL TABLE archive_fts USING fts5(nass_clean);")
     let ftsWriter = openWriter(search)
     sql(ftsWriter, "PRAGMA journal_mode=WAL; PRAGMA wal_autocheckpoint=0; INSERT INTO archive_fts VALUES('old');")
-    let ftsReader = try MaktabahBookUpdateSafety.openReadOnly(path: search)
+    let ftsReader = try MaayanotBookUpdateSafety.openReadOnly(path: search)
     defer { sqlite3_close_v2(ftsReader) }
     sql(ftsReader, "BEGIN;")
     precondition(scalar(ftsReader, "SELECT COUNT(*) FROM archive_fts WHERE archive_fts MATCH 'old'") == 1)
@@ -274,10 +274,10 @@ try check("attached FTS checkpoint failure preserves archive and FTS recovery in
     sqlite3_close_v2(ftsWriter)
     let writer = openWriter(target)
     sql(writer, "PRAGMA journal_mode=WAL; INSERT INTO sentinel VALUES(2);")
-    let uri = MaktabahBookUpdateSafety.existingDatabaseURI(path: search).replacingOccurrences(of: "'", with: "''")
+    let uri = MaayanotBookUpdateSafety.existingDatabaseURI(path: search).replacingOccurrences(of: "'", with: "''")
     sql(writer, "ATTACH DATABASE '\(uri)' AS fts_db;")
     do {
-        try MaktabahBookUpdateSafety.checkpointAndClose(writer)
+        try MaayanotBookUpdateSafety.checkpointAndClose(writer)
         fatalError("Busy FTS checkpoint must fail even if archive checkpoint succeeds")
     } catch let error as NSError {
         precondition(error.domain == "MaktabahBookUpdateRecovery" && error.code == Int(SQLITE_BUSY))
@@ -285,10 +285,10 @@ try check("attached FTS checkpoint failure preserves archive and FTS recovery in
     }
     let recoveryData = try Data(contentsOf: URL(fileURLWithPath: search + "-wal"))
     precondition(recoveryData.count > 0)
-    let archiveReopened = try MaktabahBookUpdateSafety.openReadOnly(path: target)
+    let archiveReopened = try MaayanotBookUpdateSafety.openReadOnly(path: target)
     defer { sqlite3_close_v2(archiveReopened) }
     precondition(scalar(archiveReopened, "SELECT COUNT(*) FROM sentinel") == 2)
-    let ftsReopened = try MaktabahBookUpdateSafety.openReadOnly(path: search)
+    let ftsReopened = try MaayanotBookUpdateSafety.openReadOnly(path: search)
     defer { sqlite3_close_v2(ftsReopened) }
     precondition(scalar(ftsReopened, "SELECT COUNT(*) FROM archive_fts WHERE archive_fts MATCH 'fresh'") == 1)
     sql(ftsReader, "COMMIT;")

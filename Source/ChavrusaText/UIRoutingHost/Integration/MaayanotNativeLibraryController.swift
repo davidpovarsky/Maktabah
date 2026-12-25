@@ -15,8 +15,8 @@ extension iOSLibraryViewController {
         let title: String
     }
 
-    func nativeRoutingAttach(binding: MaktabahNativeLibrarySelectionBinding?,
-                             queryBinding: MaktabahNativeLibraryQueryBinding? = nil, owner: UUID,
+    func nativeRoutingAttach(binding: MaayanotNativeLibrarySelectionBinding?,
+                             queryBinding: MaayanotNativeLibraryQueryBinding? = nil, owner: UUID,
                              blocked: @escaping @MainActor () -> Bool) {
         guard let binding, let model = viewModel else { nativeRoutingDetach(); return }
         if nativeRoutingBinding !== binding || nativeRoutingQueryBinding !== queryBinding || nativeRoutingOwner != owner {

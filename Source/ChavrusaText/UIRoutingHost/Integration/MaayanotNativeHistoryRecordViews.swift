@@ -88,7 +88,7 @@ struct MaayanotNativeHistoryRecordContainer: ViewModifier {
             .environment(\.nativeHistoryRecordScope, scope)
             .background(MaayanotNativeHistoryRootMarker(scope: scope) { book, kind in
                 if kind == .history {
-                    proxy.scrollTo(MaktabahNativeHistoryRecords.originalGridID, anchor: .center)
+                    proxy.scrollTo(MaayanotNativeHistoryRecords.originalGridID, anchor: .center)
                 } else {
                     // FavoritesSection's ORIGINAL ForEach owns this numeric
                     // row ID; publication provenance refuses collisions.

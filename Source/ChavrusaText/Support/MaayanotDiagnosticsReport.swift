@@ -51,7 +51,7 @@ final class MaayanotDiagnosticsReport: HostDiagnosticsAdapter {
     /// are the shared search data, whichever library is active.
     static func current() async -> MaayanotDiagnosticsReport {
         let active = library(BackendCoordinator.shared.activeBackendID)
-        let databasePath = OtzariaMaktabahBridge.shared.databasePath
+        let databasePath = OtzariaMaayanotBridge.shared.databasePath
         let zayitDatabase = ZayitSearchExistingDatabaseProvider.currentURL
         let manifestURL = OtzariaDatabaseAccessController.shared.source == .managedInternal
             ? (try? OtzariaDatabaseStorage())?.installationManifestURL : nil

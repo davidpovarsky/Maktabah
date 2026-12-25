@@ -195,8 +195,8 @@ struct OtzariaDatabaseInstaller: Sendable {
     func rollbackPromotion(storage: OtzariaDatabaseStorage) throws { CancellationProbe.shared.record("database.rollback") }
 }
 
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     var isEnabled = true
     var databaseURL: URL? { CancellationProbe.shared.root.appendingPathComponent("seforim.db") }
     var databasePath: String? { databaseURL?.path }

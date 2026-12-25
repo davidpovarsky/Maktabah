@@ -617,7 +617,7 @@ struct LibraryPassageMatch: Sendable {
         }
         let places = locators.filter { !LibraryReadingUnitPolicy.isWorkRoot($0) }
         let matches: [LibraryPassageMatch] = places.prefix(8).compactMap { locator in
-            guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
+            guard let book = MaayanotBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
             return LibraryPassageMatch(query: text, locator: locator, book: book)
         }
         // Counts only: where a found place can be lost on its way to the list.
@@ -658,13 +658,13 @@ struct LibraryPassageMatch: Sendable {
     private static func findInOtzaria(_ text: String) async -> [LibraryPassageMatch] {
         let generation = BackendCoordinator.shared.generation
         let work = Task.detached(priority: .userInitiated) {
-            try OtzariaMaktabahBridge.shared.passages(named: text)
+            try OtzariaMaayanotBridge.shared.passages(named: text)
         }
         let places = try? await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
         guard !Task.isCancelled, BackendCoordinator.shared.generation == generation else { return [] }
         return (places ?? []).compactMap { place in
             let locator = TextLocator(backend: .otzaria, workKey: "book:\(place.bookID)", position: .legacyLine(place.lineIndex))
-            guard let book = MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
+            guard let book = MaayanotBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared) else { return nil }
             return LibraryPassageMatch(query: text, locator: locator, book: book,
                                        name: place.heRef.isEmpty ? nil : place.heRef,
                                        opening: place.opening.isEmpty ? nil : place.opening)
@@ -673,7 +673,7 @@ struct LibraryPassageMatch: Sendable {
 
     private static func resolve(_ text: String, backend: BackendID) async -> (locators: [TextLocator], failed: Bool) {
         let found: [BackgroundResolvedLocation]
-        do { found = try await MaktabahBackgroundLibraryService.shared.resolveReference(text, backend: backend) }
+        do { found = try await MaayanotBackgroundLibraryService.shared.resolveReference(text, backend: backend) }
         catch is CancellationError {
             Logger.app.notice("Passage lookup cancelled (\(backend.rawValue, privacy: .public))")
             return ([], false)
@@ -689,7 +689,7 @@ struct LibraryPassageMatch: Sendable {
     func loadDetail() async -> (name: String?, opening: String?)? {
         // Already part of the match.
         guard locator.backend != .otzaria else { return nil }
-        guard let section = try? await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
+        guard let section = try? await MaayanotBackgroundLibraryService.shared.text(at: locator, maximumSegments: 1) else { return nil }
         let opening = section.segments.first?.primaryText
             .replacingOccurrences(of: "<[^>]+>|&[a-z]+;", with: " ", options: .regularExpression)
             .split(whereSeparator: \.isWhitespace).prefix(10).joined(separator: " ")

@@ -6,12 +6,12 @@ import TorahInspectorCore
 @MainActor
 final class MaayanotTorahInspectorSession {
     private let coordinator: BackendCoordinator
-    private let otzaria: OtzariaMaktabahBridge
+    private let otzaria: OtzariaMaayanotBridge
     private var resourceGeneration: UInt64
     private var cachedRepository: TorahInspectorRepository?
     private var noteChanges: AnyCancellable?
     private var cachedSourceRegistry: TorahProviderRegistry?
-    private var cachedProviderAdapters: [BackendID: MaktabahTorahProviderAdapter] = [:]
+    private var cachedProviderAdapters: [BackendID: MaayanotTorahProviderAdapter] = [:]
     private var fixedProviderSessions: [BackendID: MaayanotTorahInspectorSession] = [:]
     private weak var providerZayit: ZayitSearchSessionController?
     private var providerPreparation: Task<Void, Error>?
@@ -65,7 +65,7 @@ final class MaayanotTorahInspectorSession {
 
     init(
         coordinator: BackendCoordinator,
-        otzaria: OtzariaMaktabahBridge = .shared,
+        otzaria: OtzariaMaayanotBridge = .shared,
         preferredMode: LibraryReaderTextMode = UserDefaults.standard.libraryReaderTextMode,
         viewModel: ReaderViewModel? = nil,
         sourceRegistry: TorahProviderRegistry? = nil
@@ -221,7 +221,7 @@ final class MaayanotTorahInspectorSession {
                 }
                 try self.validateProviderSource(repository: originalRepository, generation: generation)
             }
-            var adapters: [MaktabahTorahProviderAdapter] = []
+            var adapters: [MaayanotTorahProviderAdapter] = []
             for backend in [BackendID.otzaria, .sefaria] {
                 let sourceSession: MaayanotTorahInspectorSession
                 let sourceCoordinator: BackendCoordinator
@@ -230,7 +230,7 @@ final class MaayanotTorahInspectorSession {
                     sourceCoordinator = coordinator
                 } else {
                     // The SAME original fixed-backend construction is used by
-                    // MaktabahBackgroundLibraryService. Registration reuses the
+                    // MaayanotBackgroundLibraryService. Registration reuses the
                     // original singleton engines without selecting/persisting UI.
                     sourceCoordinator = BackendCoordinator(initialBackend: backend)
                     BackendComposition.registerAll(with: sourceCoordinator)
@@ -238,7 +238,7 @@ final class MaayanotTorahInspectorSession {
                         otzaria: otzaria, preferredMode: preferredMode, sourceRegistry: registry)
                     fixedProviderSessions[backend] = sourceSession
                 }
-                let adapter = MaktabahTorahProviderAdapter(session: sourceSession,
+                let adapter = MaayanotTorahProviderAdapter(session: sourceSession,
                     repository: sourceSession.repository, registry: registry, coordinator: sourceCoordinator,
                     bridge: otzaria, zayit: zayit, validateOwner: ownerValidator)
                 cachedProviderAdapters[backend] = adapter

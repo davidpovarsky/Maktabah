@@ -3,11 +3,11 @@ func expect(_ condition: @autoclosure () -> Bool, _ message: String) throws {
 }
 
 @main struct InspectorFixtures {
-    static func bridge() -> OtzariaMaktabahBridge {
+    static func bridge() -> OtzariaMaayanotBridge {
         OtzariaLineSourcesService.clearCategoryCache()
         OtzariaLineContentDecoder.decoded = 0
         OtzariaLineContentDecoder.fail = false
-        return OtzariaMaktabahBridge(database: SQLiteDatabase(path: CommandLine.arguments[3]))
+        return OtzariaMaayanotBridge(database: SQLiteDatabase(path: CommandLine.arguments[3]))
     }
 
     static func main() async {
@@ -170,14 +170,14 @@ func expect(_ condition: @autoclosure () -> Bool, _ message: String) throws {
         let own = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(2))
         let viewModel = ReaderViewModel()
         let anchor = OtzariaLineAnchor(id: 1, bookId: 1, lineIndex: 0, heRef: nil, text: "base", range: .init(location: 0, length: 4))
-        OtzariaMaktabahBridge.shared.cachedAnchor = anchor
+        OtzariaMaayanotBridge.shared.cachedAnchor = anchor
         let stale = Task<Void, Never> { try? await Task.sleep(nanoseconds: 10_000_000_000) }
         viewModel.otzariaSourcesLoadTask = stale
         viewModel.didTapReaderText(at: 0)
         try expect(stale.isCancelled, "cached tap cancels stale anchor work")
         try expect(viewModel.readerInspectorVisible && viewModel.otzariaSelectedLineAnchor == anchor, "tap opens shell with exact selection")
         try expect(viewModel.otzariaSourcesLoadTask == nil && !viewModel.otzariaSourcesIsLoading, "tap does not schedule duplicate eager fetch")
-        try expect(OtzariaMaktabahBridge.shared.database.queryCount == 0, "no SQL/payload decode from tap")
+        try expect(OtzariaMaayanotBridge.shared.database.queryCount == 0, "no SQL/payload decode from tap")
         viewModel.didTapReaderText(at: 0)
         try expect(!viewModel.readerInspectorVisible, "same selected line toggles inspector closed")
         let mappedTask = Task<Void, Never> { try? await Task.sleep(nanoseconds: 10_000_000_000) }

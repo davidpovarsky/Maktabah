@@ -143,7 +143,7 @@ enum FixtureTransitionPhase {
     // ORIGINAL_COORDINATOR_METHODS
 }
 
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     // ORIGINAL_SCOPE_AND_MODEL_SWITCH
     static func searchItem(_ hit: LibrarySearchHit) throws -> SearchResultItem {
         let book = hit.locator.workKey == "controlled-book-B" ? 2 : 1

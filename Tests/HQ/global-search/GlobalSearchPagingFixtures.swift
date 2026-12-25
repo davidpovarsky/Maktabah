@@ -50,7 +50,7 @@ struct LibrarySearchParams {
     let tableToScan: Set<String>; let searchEngine: FixtureSearchEngine
     let query: String; let mode: SearchMode; let nearDistance: Int
 }
-enum MaktabahBackendAdapter {
+enum MaayanotBackendAdapter {
     static let usesGenericModels = true
     static func searchItem(_ item: SearchResultItem) -> SearchResultItem { item }
 }

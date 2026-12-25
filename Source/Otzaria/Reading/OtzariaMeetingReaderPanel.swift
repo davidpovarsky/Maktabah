@@ -178,7 +178,7 @@ final class OtzariaReaderMeeting: ObservableObject {
 
             // Never retarget an existing private tab or manufacture a book from wire metadata.
             try validateReturn()
-            guard let book = try OtzariaMaktabahBridge.shared.fetchBook(byId: hint.book),
+            guard let book = try OtzariaMaayanotBridge.shared.fetchBook(byId: hint.book),
                   book.id == hint.book, let root = book.backendLocator, root.backend == .otzaria else {
                 throw StudySharingFailure.invalidShare
             }

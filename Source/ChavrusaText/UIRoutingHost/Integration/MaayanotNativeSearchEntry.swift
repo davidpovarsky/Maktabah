@@ -20,16 +20,16 @@ final class MaayanotNativeRootPublicationSource {
     let nativeTOCColumnPublication = NativeComponentSourcePublication()
     private(set) var nativeTOCColumnRevision: UInt64? = 0
     private(set) var nativeTOCRootWriteDepth: UInt64? = 0
-    private(set) weak var nativeTOCQueryParent: MaktabahNativeTOCQueryParentPublication?
+    private(set) weak var nativeTOCQueryParent: MaayanotNativeTOCQueryParentPublication?
 
-    func attachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) throws {
+    func attachNativeTOCQueryParent(_ original: MaayanotNativeTOCQueryParentPublication) throws {
         guard nativeTOCRootWriteDepth == 0, nativeTOCQueryParent == nil else {
             nativeTOCQueryParent?.retire(); original.retire()
             throw UIRouteError(.staleState, "native_toc_root_publication_busy")
         }
         nativeTOCQueryParent = original
     }
-    func detachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) {
+    func detachNativeTOCQueryParent(_ original: MaayanotNativeTOCQueryParentPublication) {
         guard nativeTOCQueryParent === original else { return }
         nativeTOCQueryParent = nil
     }
@@ -140,7 +140,7 @@ struct MaayanotNativeSearchEntryParentTransition {
     let changesTab: Bool
     let popsBook: Bool
 
-    init(bindings: MaktabahNativeSceneBindings) throws {
+    init(bindings: MaayanotNativeSceneBindings) throws {
         let manager = bindings.manager
         tab = bindings.selectedTab.wrappedValue
         mode = manager.currentMode
@@ -157,7 +157,7 @@ struct MaayanotNativeSearchEntryParentTransition {
         self.selectionRevision = selectionRevision; self.settingsRevision = settingsRevision
         book = manager.selectedBook; bookMode = manager.selectedBookPresentationMode
         changesTab = tab != .search
-        popsBook = !MaktabahApp.isIpad && book != nil
+        popsBook = !MaayanotApp.isIpad && book != nil
         guard (!changesTab || (selectionRevision < .max && modeRevision < .max)),
               (!popsBook || bookRevision < .max) else {
             throw UIRouteError(.staleState, "native_search_entry_parent_exhausted")
@@ -167,7 +167,7 @@ struct MaayanotNativeSearchEntryParentTransition {
         presentedBookRevision = popsBook ? bookRevision + 1 : bookRevision
     }
 
-    func validateBefore(_ bindings: MaktabahNativeSceneBindings) throws {
+    func validateBefore(_ bindings: MaayanotNativeSceneBindings) throws {
         let manager = bindings.manager
         guard bindings.rootPublications === rootPublications,
               rootPublications.selectionRevision == selectionRevision,
@@ -180,7 +180,7 @@ struct MaayanotNativeSearchEntryParentTransition {
         }
     }
 
-    func validateAfter(_ bindings: MaktabahNativeSceneBindings, requiresPublishedMode: Bool) throws {
+    func validateAfter(_ bindings: MaayanotNativeSceneBindings, requiresPublishedMode: Bool) throws {
         let manager = bindings.manager
         let published = manager.currentMode == .search
             && manager.nativeModePresentationRevision == presentedModeRevision
@@ -211,7 +211,7 @@ final class MaayanotNativeSearchEntryBinding {
     }
 
     let sceneID: UIStableID
-    private let bindings: MaktabahNativeSceneBindings
+    private let bindings: MaayanotNativeSceneBindings
     private let workspaceSource: MaayanotNativeWorkspaceProjectionSource
     private let commonReady: @MainActor () -> Bool
     private let windowReady: @MainActor () -> Bool
@@ -280,7 +280,7 @@ final class MaayanotNativeSearchEntryBinding {
         }
     }
 
-    init(sceneID: UIStableID, bindings: MaktabahNativeSceneBindings,
+    init(sceneID: UIStableID, bindings: MaayanotNativeSceneBindings,
          workspaceSource: MaayanotNativeWorkspaceProjectionSource,
          commonReady: @escaping @MainActor () -> Bool,
          windowReady: @escaping @MainActor () -> Bool,
@@ -308,7 +308,7 @@ final class MaayanotNativeSearchEntryBinding {
               bindings.rootPublications?.selectionRevision != nil,
               bindings.rootPublications?.settingsRevision != nil else { return false }
         guard case .liveNativeSetters = mapping.coverage else { return false }
-        if !MaktabahApp.isIpad, let selected = manager.selectedBook {
+        if !MaayanotApp.isIpad, let selected = manager.selectedBook {
             let matches = manager.openTabs.filter { $0.id == manager.activeTabId && $0.book === selected }
             guard matches.count == 1, manager.selectedBookPresentationMode == manager.currentMode else { return false }
         }

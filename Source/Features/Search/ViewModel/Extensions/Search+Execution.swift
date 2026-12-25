@@ -25,7 +25,7 @@ extension SearchViewModel {
     /// generic request owner before a different query/scope can reuse the cursor.
     /// Keep already displayed rows and their source counts until a new submission.
     func backendSearchInputDidChange() {
-        guard MaktabahBackendAdapter.usesGenericModels else { return }
+        guard MaayanotBackendAdapter.usesGenericModels else { return }
         stopSearch()
         paginationState = BackendPaginationState(
             nextOffset: nil, totalResults: paginationState.totalResults,
@@ -47,7 +47,7 @@ extension SearchViewModel {
         let requestQuery = query
         let resolvedScope: (workKeys: [String], filters: [String])
         do {
-            resolvedScope = try MaktabahBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
+            resolvedScope = try MaayanotBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
         } catch {
             isLoadingMoreBackendResults = false
             backendPaginationErrorMessage = error.localizedDescription
@@ -85,7 +85,7 @@ extension SearchViewModel {
                 try Task.checkCancellation()
                 guard self.backendSearchGeneration == generation else { return }
 
-                let newResults = try page.hits.map(MaktabahBackendAdapter.searchItem)
+                let newResults = try page.hits.map(MaayanotBackendAdapter.searchItem)
                 self.results.append(contentsOf: newResults)
                 #if os(macOS)
                 self.searchDidReceiveResult.send()
@@ -196,7 +196,7 @@ extension SearchViewModel {
         cancelCompletionDismiss()
         resetAndUpdateQuery()
 
-        if MaktabahBackendAdapter.usesGenericModels {
+        if MaayanotBackendAdapter.usesGenericModels {
             #if os(macOS)
             // Generic pages replace `results` directly; the table projects them on reload.
             searchNeedsReload.send(())
@@ -204,7 +204,7 @@ extension SearchViewModel {
             let requestQuery = query
             let resolvedScope: (workKeys: [String], filters: [String])
             do {
-                resolvedScope = try MaktabahBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
+                resolvedScope = try MaayanotBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
             } catch {
                 // Retire any original page/search owner before publishing the refusal.
                 stopSearch()
@@ -239,7 +239,7 @@ extension SearchViewModel {
                     try Task.checkCancellation()
                     guard self.backendSearchGeneration == generation else { return }
 
-                    results = try page.hits.map(MaktabahBackendAdapter.searchItem)
+                    results = try page.hits.map(MaayanotBackendAdapter.searchItem)
                     paginationState.applyInitialPage(pageTotal: page.total, nextOffset: page.nextOffset, count: results.count)
                     totalTables = max(paginationState.totalResults, 1)
                     completedTables = results.count

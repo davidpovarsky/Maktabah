@@ -55,10 +55,10 @@ struct iOSLibraryView: View {
                 }
             }
             .sheet(isPresented: $viewModel.showingUpdateSheet) {
-                if MaktabahBookUpdateSafety.isMaayanotActive { UpdateView() }
+                if MaayanotBookUpdateSafety.isMaayanotActive { UpdateView() }
             }
             .task {
-                if MaktabahBookUpdateSafety.isMaayanotActive { viewModel.checkBookUpdatesPeriodically() }
+                if MaayanotBookUpdateSafety.isMaayanotActive { viewModel.checkBookUpdatesPeriodically() }
             }
             .alert(.Library.importSuccess, isPresented: $viewModel.showImportSuccessAlert) {
                 Button("OK", role: .cancel) {}
@@ -260,7 +260,7 @@ private struct LibraryOptionsMenuItems: View {
             }
         }
 
-        if MaktabahBookUpdateSafety.isMaayanotActive {
+        if MaayanotBookUpdateSafety.isMaayanotActive {
             Button {
                 showList()
                 viewModel.showingUpdateSheet = true

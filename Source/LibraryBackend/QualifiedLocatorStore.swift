@@ -58,9 +58,9 @@ actor QualifiedLocatorStore {
         private func withCurrent<Result>(_ expected: UInt64,
                                          _ operation: () throws -> Result) rethrows -> Result? {
             lock.lock(); defer { lock.unlock() }
-            let lease: MaktabahUserDataFileLease?
+            let lease: MaayanotUserDataFileLease?
             if let fileURL {
-                guard let acquired = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else { return nil }
+                guard let acquired = try? MaayanotUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else { return nil }
                 lease = acquired
             } else { lease = nil }
             defer { withExtendedLifetime(lease) {} }
@@ -230,7 +230,7 @@ actor QualifiedLocatorStore {
                 }
                 return
             }
-            let lease = try MaktabahUserDataFileLease(url: destination.appendingPathExtension("lock"), exclusive: mayMigrate)
+            let lease = try MaayanotUserDataFileLease(url: destination.appendingPathExtension("lock"), exclusive: mayMigrate)
             defer { withExtendedLifetime(lease) {} }
             let manager = FileManager.default
             if !manager.fileExists(atPath: destination.path) {
@@ -251,7 +251,7 @@ actor QualifiedLocatorStore {
 
         func read<Value>(_ body: (State) -> Value) -> Value {
             lock.lock(); defer { lock.unlock() }
-            if let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) {
+            if let lease = try? MaayanotUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) {
                 defer { withExtendedLifetime(lease) {} }
                 try? reload()
                 return body(state)
@@ -261,7 +261,7 @@ actor QualifiedLocatorStore {
 
         func readPublishedEntries() -> PublishedEntries {
             lock.lock(); defer { lock.unlock() }
-            guard let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else {
+            guard let lease = try? MaayanotUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else {
                 return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: nil)
             }
             defer { withExtendedLifetime(lease) {} }
@@ -273,7 +273,7 @@ actor QualifiedLocatorStore {
 
         func mutate<Value>(_ body: (inout State) throws -> Value) throws -> Value {
             lock.lock(); defer { lock.unlock() }
-            let lease = try MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
+            let lease = try MaayanotUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
             defer { withExtendedLifetime(lease) {} }
             try reload()
             var next = state

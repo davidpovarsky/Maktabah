@@ -25,7 +25,7 @@ private final class LibraryStudyResourceClock {
         var witness = "\(backend.rawValue)|\(coordinator.generation)"
         #if os(iOS)
         if backend == .otzaria {
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             witness += "|\(bridge.generationSnapshot())|\(bridge.currentReadingUnitMode.storageValue)"
         } else if backend == .sefariaEmbedded {
             let bridge = SefariaJSRPCBridge.shared

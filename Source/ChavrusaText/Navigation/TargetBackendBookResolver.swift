@@ -190,8 +190,8 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
         }
         // Both reads throw when the database is closed or being replaced; `try?` alone would read as "no book".
         do {
-            let sameNumber = try OtzariaMaktabahBridge.shared.fetchBook(byId: saved.bookId)
-            let books = try OtzariaMaktabahBridge.shared.fetchAllBooks()
+            let sameNumber = try OtzariaMaayanotBridge.shared.fetchBook(byId: saved.bookId)
+            let books = try OtzariaMaayanotBridge.shared.fetchAllBooks()
             func plain(_ key: String) -> String { key.hasPrefix("/") ? String(key.dropFirst()) : key }
             let keys = Set(books.flatMap { ["book:\($0.id)", plain($0.backendLocator?.workKey ?? "")] })
             return .ofUnresolved(workKey: plain(workKey ?? "book:\(saved.bookId)"),
@@ -221,7 +221,7 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
                 candidateWorkKey: book.backendLocator?.workKey)
         }
         if backend == .otzaria, requestedWorkKey == nil,
-           let book = try OtzariaMaktabahBridge.shared.fetchBook(byId: id),
+           let book = try OtzariaMaayanotBridge.shared.fetchBook(byId: id),
            book.id == id, book.backendLocator?.backend == .otzaria {
             // Legacy native sessions may lack a locator. Only the actual
             // target database can supply it; the active catalog is not proof.
@@ -258,10 +258,10 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
                 matchedBook = book
             } else if let book = ldm.getBook([id]).first, matches(book) {
                 matchedBook = book
-            } else if let book = try? OtzariaMaktabahBridge.shared.fetchBook(byId: id), matches(book) {
+            } else if let book = try? OtzariaMaayanotBridge.shared.fetchBook(byId: id), matches(book) {
                 matchedBook = book
             } else if let locator = backendLocator,
-                      let resolved = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: locator, expectedBookId: id), matches(resolved) {
+                      let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(stableKey: locator, expectedBookId: id), matches(resolved) {
                 matchedBook = resolved
             }
 
@@ -322,7 +322,7 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
                     )
                 }
 
-                matchedBook = MaktabahBackendAdapter.resolveBook(for: textLocator, in: ldm)
+                matchedBook = MaayanotBackendAdapter.resolveBook(for: textLocator, in: ldm)
             }
 
         case .sefariaEmbedded:
@@ -364,7 +364,7 @@ final class ChavrusaTextTargetBackendBookResolver: TargetBackendBookResolverProt
 
                 let canonical = SefariaRef.canonicalInput(workKey)
                 let textLocator = TextLocator(backend: .sefariaEmbedded, workKey: workKey, position: .canonicalRef(canonical))
-                matchedBook = MaktabahBackendAdapter.resolveBook(for: textLocator, in: ldm)
+                matchedBook = MaayanotBackendAdapter.resolveBook(for: textLocator, in: ldm)
             }
         }
 

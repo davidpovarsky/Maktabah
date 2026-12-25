@@ -351,7 +351,7 @@ extension ReaderViewModel {
                 } else { sourceObservation = nil }
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
-                let sourceUnitMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+                let sourceUnitMode = OtzariaMaayanotBridge.shared.currentReadingUnitMode
                 #endif
                 let section = try await ReaderDestinationResolver.loadSection(for: destination) { target in
                     if let version {
@@ -362,11 +362,11 @@ extension ReaderViewModel {
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
-                let renderModel = try await MaktabahBackendAdapter.preparedRenderModel(from: section)
+                let renderModel = try await MaayanotBackendAdapter.preparedRenderModel(from: section)
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
-                let content = try MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
+                let content = try MaayanotBackendAdapter.content(from: section, renderModel: renderModel)
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 #if os(iOS)
                 let sourceAnchor: OtzariaReaderSourceAnchor?

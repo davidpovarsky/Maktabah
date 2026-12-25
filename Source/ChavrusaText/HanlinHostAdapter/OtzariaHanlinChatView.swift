@@ -722,7 +722,7 @@ private struct OtzariaHanlinConnectionView: View {
                 }
             }
             if (!usesSavedModel && !usesSharedAccount) || hasBackgroundConnection || backgroundConnectionError != nil
-                || MaktabahHanlinConnectionLifecycle.shared.errorMessage != nil {
+                || MaayanotHanlinConnectionLifecycle.shared.errorMessage != nil {
                 Section(header: Text(String(localized: "Shortcuts and extensions", table: "SystemIntegration")).hanlinHostSecondaryText()) {
                     if !usesSavedModel && !usesSharedAccount {
                         Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
@@ -739,7 +739,7 @@ private struct OtzariaHanlinConnectionView: View {
                                 hasBackgroundConnection = false
                                 allowBackgroundUse = false
                                 backgroundConnectionError = nil
-                            } catch { backgroundConnectionError = MaktabahHanlinFailure.message(error) }
+                            } catch { backgroundConnectionError = MaayanotHanlinFailure.message(error) }
                         }
                         .disabled(session.isConnecting)
                         .accessibilityIdentifier("system-hanlin-disable-background")
@@ -747,10 +747,10 @@ private struct OtzariaHanlinConnectionView: View {
                             .font(.footnote)
                     }
                     if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
-                    if let error = MaktabahHanlinConnectionLifecycle.shared.errorMessage {
+                    if let error = MaayanotHanlinConnectionLifecycle.shared.errorMessage {
                         Text(error).font(.footnote).foregroundStyle(.red)
                         Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
-                            MaktabahHanlinConnectionLifecycle.shared.retry()
+                            MaayanotHanlinConnectionLifecycle.shared.retry()
                         }
                         .accessibilityIdentifier("system-hanlin-retry-connections")
                     }

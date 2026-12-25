@@ -365,10 +365,10 @@ struct BookCard: View {
             )
         }
         .padding(
-            .horizontal, MaktabahApp.isIpad ? 0 : historySection ? 0 : 2
+            .horizontal, MaayanotApp.isIpad ? 0 : historySection ? 0 : 2
         )
         .buttonStyle(.plain)
-        .accessibilityIdentifier(MaktabahNativeHistoryRecords.accessibilityID(
+        .accessibilityIdentifier(MaayanotNativeHistoryRecords.accessibilityID(
             book: book, kind: historySection ? .history : .favorite, model: viewModel))
         .background(MaayanotNativeHistoryRecordWitness(scope: nativeRecordScope,
             kind: historySection ? .history : .favorite, book: book,

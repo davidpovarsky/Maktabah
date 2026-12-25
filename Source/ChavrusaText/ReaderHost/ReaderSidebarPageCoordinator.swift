@@ -12,8 +12,8 @@ enum ChavrusaTextReaderUI {
 @MainActor @Observable
 final class ReaderSidebarPageCoordinator {
     enum Page: Int, CaseIterable, Identifiable { case library, contents; var id: Int { rawValue } }
-    @ObservationIgnored let nativeTOCPagePublication = MaktabahNativeTOCQueryPublication()
-    @ObservationIgnored let nativeTOCQueryPublication = MaktabahNativeTOCQueryPublication()
+    @ObservationIgnored let nativeTOCPagePublication = MaayanotNativeTOCQueryPublication()
+    @ObservationIgnored let nativeTOCQueryPublication = MaayanotNativeTOCQueryPublication()
     var page: Page = .library {
         willSet { nativeTOCPagePublication.willPublish(.page(newValue.rawValue)) }
         didSet { nativeTOCPagePublication.didPublish(.page(page.rawValue)) }
@@ -269,16 +269,16 @@ struct Exact9401ViewerToolbar: ViewModifier {
 /// same owner to routing; it never creates a second adapter/store for routing.
 struct Exact9401WorkspaceLifecycle: ViewModifier {
     let manager: iOSNavigationManager
-    var compactWorkspaceOwner: MaktabahNativeWorkspaceOwner? = nil
-    @State private var workspaceOwner = MaktabahNativeWorkspaceOwner()
+    var compactWorkspaceOwner: MaayanotNativeWorkspaceOwner? = nil
+    @State private var workspaceOwner = MaayanotNativeWorkspaceOwner()
     private var workspace: StudyWorkspaceNavigationAdapter? {
         // A disabled process must not create, expose or checkpoint workspace
         // state, including an owner retained from an earlier view evaluation.
         ChavrusaTextReaderUI.isEnabled ? workspaceOwner.current : nil
     }
-    private var routingWorkspaceOwner: MaktabahNativeWorkspaceOwner? {
+    private var routingWorkspaceOwner: MaayanotNativeWorkspaceOwner? {
         guard ChavrusaTextReaderUI.isEnabled else { return nil }
-        return MaktabahApp.isIpad ? workspaceOwner : compactWorkspaceOwner
+        return MaayanotApp.isIpad ? workspaceOwner : compactWorkspaceOwner
     }
     @State private var sceneID = ""
     @Environment(\.scenePhase) private var scenePhase
@@ -288,7 +288,7 @@ struct Exact9401WorkspaceLifecycle: ViewModifier {
             .environment(\.exact9401Workspace, routingWorkspaceOwner?.current)
             .environment(\.maayanotNativeWorkspaceOwner, routingWorkspaceOwner)
             .background {
-                if ChavrusaTextReaderUI.isEnabled && MaktabahApp.isIpad {
+                if ChavrusaTextReaderUI.isEnabled && MaayanotApp.isIpad {
                     ReaderSceneIdentityReader { sceneID = $0 }
                         .frame(width: 0, height: 0)
                         .accessibilityHidden(true)
@@ -304,7 +304,7 @@ struct Exact9401WorkspaceLifecycle: ViewModifier {
                 }
             }
             .task(id: sceneID) {
-                guard ChavrusaTextReaderUI.isEnabled, MaktabahApp.isIpad, workspace == nil, !sceneID.isEmpty else { return }
+                guard ChavrusaTextReaderUI.isEnabled, MaayanotApp.isIpad, workspace == nil, !sceneID.isEmpty else { return }
                 manager.restoreSessionIfNeeded()
                 let adapter = StudyWorkspaceNavigationAdapter(sceneID: sceneID, store: .forCurrentProcess())
                 do { try workspaceOwner.replace(with: adapter) } catch { return }

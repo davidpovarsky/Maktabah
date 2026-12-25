@@ -126,14 +126,14 @@ final class CatalogAdmissionFixture: @unchecked Sendable {
         .init(coordinator: coordinator)
     }
 }
-final class OtzariaMaktabahBridge: Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: Sendable {
+    static let shared = OtzariaMaayanotBridge()
     func restoreDatabaseIfPossible() throws -> Bool { CatalogAdmissionFixture.shared.restored() }
 }
 enum ITorahSharedContainer {
     static func resolveSharedRootURL() throws -> URL { try CatalogAdmissionFixture.shared.root() }
 }
-@MainActor enum MaktabahUserDataEnvironment {
+@MainActor enum MaayanotUserDataEnvironment {
     static func activateOriginalSharedState(mayMigrate: Bool) throws {}
 }
 @MainActor final class SefariaBackend {

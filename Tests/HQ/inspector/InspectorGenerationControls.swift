@@ -49,7 +49,7 @@ import TorahInspectorCore
         }
         do {
             let coordinator = BackendCoordinator(); coordinator.activeBackendID = .otzaria
-            let bridge = OtzariaMaktabahBridge()
+            let bridge = OtzariaMaayanotBridge()
             let reader = ReaderViewModel(); reader.currentBook = .init(id: 1, book: "Fixture", backendLocator: nil)
             let session = MaayanotTorahInspectorSession(coordinator: coordinator, otzaria: bridge, preferredMode: .source, viewModel: reader)
             let oldSelection = session.selection(sefariaLocator: nil, otzariaLine: nil)!

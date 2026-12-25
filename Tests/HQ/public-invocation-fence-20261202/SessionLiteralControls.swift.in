@@ -3,7 +3,7 @@
 // These are source boundary controls, not an App, UIKit or simulator run.
 
 @@SEMANTIC_TARGET_ENUM@@
-@MainActor private enum MaktabahNativeSefariaSurfaceBinding {
+@MainActor private enum MaayanotNativeSefariaSurfaceBinding {
 @@SEMANTIC_TARGET_METHOD@@
 }
 
@@ -26,7 +26,7 @@
     }
 }
 
-@MainActor private enum MaktabahApp { static var isIpad = true }
+@MainActor private enum MaayanotApp { static var isIpad = true }
 enum AppMode { case viewer, history, search, annotations }
 enum iOSTab {
     case viewer, history, search, annotations
@@ -95,7 +95,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
 @MainActor private enum MaayanotNativeReaderBinding {
     static func appDestination(_ content: ActionReaderDestination) throws -> ActionReaderDestination { content }
 }
-@MainActor private final class MaktabahNativeTOCQueryParentPublication {
+@MainActor private final class MaayanotNativeTOCQueryParentPublication {
     enum Step { case phoneSelection, phoneMode, phoneBook, padSettings, padContents, padColumn, padSelection }
     var events: [String] = []
     func beginOriginalCall(_ command: UISceneCommand? = nil) throws { events.append("begin") }
@@ -109,10 +109,10 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
 @MainActor private final class MaayanotNativeSearchEntryParentTransition {
     var popsBook = true, changesTab = true
     var before: (() throws -> Void)?
-    func validateBefore(_ bindings: MaktabahNativeSceneBindings) throws { try before?() }
-    func validateAfter(_ bindings: MaktabahNativeSceneBindings, requiresPublishedMode: Bool) throws {}
+    func validateBefore(_ bindings: MaayanotNativeSceneBindings) throws { try before?() }
+    func validateAfter(_ bindings: MaayanotNativeSceneBindings, requiresPublishedMode: Bool) throws {}
 }
-@MainActor private final class MaktabahNativeSceneBindings {
+@MainActor private final class MaayanotNativeSceneBindings {
     let manager = iOSNavigationManager()
     let selectedTab = NativeBindingFixture<iOSTab>(.viewer)
     let showSettings = NativeBindingFixture(false)
@@ -227,7 +227,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
         for destination in ["native.settings", "native.library", "native.reader.toc", "native.history", "native.search", "native.annotations"] {
             let (f, command) = try await command(destination, kind: destination == "native.settings" ? .sheet : .currentTab)
             defer { f.authority.release(f.admitted) }
-            let bindings = MaktabahNativeSceneBindings()
+            let bindings = MaayanotNativeSceneBindings()
             XCTAssertThrowsError(try bindings.apply(command, beforeOriginalEffect: { throw ActionPortError.staleState }))
             XCTAssertEqual(bindings.totalWrites, 0, destination)
         }
@@ -235,7 +235,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
     func testOriginalRootContinuationRechecksBeforeEachFollowingLiteral() async throws {
         let (f, command) = try await command("native.library", kind: .currentTab)
         defer { f.authority.release(f.admitted) }
-        let bindings = MaktabahNativeSceneBindings()
+        let bindings = MaayanotNativeSceneBindings()
         var current = true
         bindings.showSettings.afterWrite = { current = false }
         XCTAssertThrowsError(try bindings.apply(command, beforeOriginalEffect: {
@@ -246,10 +246,10 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
         XCTAssertEqual(bindings.sidebar?.library, 0)
     }
     func testOriginalPhoneLiteralContinuationAndLegacyPathKeepExactBook() throws {
-        MaktabahApp.isIpad = false
-        defer { MaktabahApp.isIpad = true }
+        MaayanotApp.isIpad = false
+        defer { MaayanotApp.isIpad = true }
         for stale in [false, true] {
-            let bindings = MaktabahNativeSceneBindings()
+            let bindings = MaayanotNativeSceneBindings()
             let tab = iOSNavigationManager.ReaderTab(id: UUID(), book: BooksData(), viewModel: ReaderViewModel())
             bindings.manager.openTabs = [tab]; bindings.manager.activeTabId = tab.id
             if stale {
@@ -268,7 +268,7 @@ private enum NavigationSplitViewVisibility { case all, detailOnly }
         }
     }
     func testOriginalSearchParentValidatorCannotPublishPastFinalFence() throws {
-        let bindings = MaktabahNativeSceneBindings(), parent = MaayanotNativeSearchEntryParentTransition()
+        let bindings = MaayanotNativeSceneBindings(), parent = MaayanotNativeSearchEntryParentTransition()
         var current = true
         parent.before = { current = false }
         XCTAssertThrowsError(try bindings.presentOriginalSearchEntry(parent, beforeOriginalEffect: {

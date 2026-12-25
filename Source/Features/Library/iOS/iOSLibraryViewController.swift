@@ -8,10 +8,10 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     var viewModel: LibraryViewModel? {
         willSet { if viewModel !== newValue { libraryNativePublication.retireSnapshot() } }
     }
-    let libraryNativePublication = MaktabahNativeLibraryListPublication()
-    override var nativeRoutingPublication: MaktabahNativeLibraryListPublication? { libraryNativePublication }
-    weak var nativeRoutingBinding: MaktabahNativeLibrarySelectionBinding?
-    weak var nativeRoutingQueryBinding: MaktabahNativeLibraryQueryBinding?
+    let libraryNativePublication = MaayanotNativeLibraryListPublication()
+    override var nativeRoutingPublication: MaayanotNativeLibraryListPublication? { libraryNativePublication }
+    weak var nativeRoutingBinding: MaayanotNativeLibrarySelectionBinding?
+    weak var nativeRoutingQueryBinding: MaayanotNativeLibraryQueryBinding?
     var nativeRoutingOwner: UUID?
     var nativeRoutingLastLayout: String?
     var nativeRoutingRevealID: UUID?

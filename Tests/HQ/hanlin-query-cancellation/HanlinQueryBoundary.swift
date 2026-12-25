@@ -36,7 +36,7 @@ final class QueryStorageFixture: @unchecked Sendable {
 
 enum QueryStorageError: Error { case unavailable }
 
-enum MaktabahHanlinConnections {
+enum MaayanotHanlinConnections {
     struct Configuration: Sendable { let modelID: String }
     struct Saved: Sendable { let id: String; let title: String; let configuration: Configuration }
     struct Scope {
@@ -69,7 +69,7 @@ struct MaktabahHanlinConnectionEntity: Sendable {
     let id: String
     let name: String
     let model: String
-    init(_ saved: MaktabahHanlinConnections.Saved) {
+    init(_ saved: MaayanotHanlinConnections.Saved) {
         id = saved.id; name = saved.title; model = saved.configuration.modelID
     }
 }

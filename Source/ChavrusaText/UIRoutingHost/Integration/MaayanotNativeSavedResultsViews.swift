@@ -6,8 +6,8 @@ import OtzariaUIRouting
 /// Passive markers inside the ORIGINAL sheet/list/row. A scroll proxy is the
 /// original List's own proxy; no marker creates, replaces or activates a row.
 struct MaayanotNativeSavedResultsSheetWitness: View {
-    let binding: MaktabahNativeSavedResultsBinding
-    let access: MaktabahNativeSavedResultsBinding.SheetAccess
+    let binding: MaayanotNativeSavedResultsBinding
+    let access: MaayanotNativeSavedResultsBinding.SheetAccess
     var body: some View {
         let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: access.token,
             role: .sheet, model: access.model, access: access, reveal: nil)
@@ -16,10 +16,10 @@ struct MaayanotNativeSavedResultsSheetWitness: View {
 }
 
 struct MaayanotNativeSavedResultsPageWitness: View {
-    let binding: MaktabahNativeSavedResultsBinding
+    let binding: MaayanotNativeSavedResultsBinding
     let owner: UUID
     let folder: FolderNode?
-    let reveal: @MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void
+    let reveal: @MainActor (MaayanotNativeSavedResultsBinding.ScrollKey) -> Void
     var body: some View {
         let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: owner,
             role: .page(folder), model: nil, access: nil, reveal: reveal)
@@ -28,10 +28,10 @@ struct MaayanotNativeSavedResultsPageWitness: View {
 }
 
 struct MaayanotNativeSavedResultsRowWitness: View {
-    let binding: MaktabahNativeSavedResultsBinding
+    let binding: MaayanotNativeSavedResultsBinding
     let owner: UUID
     let folder: FolderNode?
-    let node: MaktabahNativeSavedResultsSource.Node
+    let node: MaayanotNativeSavedResultsSource.Node
     var body: some View {
         let marker = MaayanotNativeSavedResultsWitness(binding: binding, owner: owner,
             role: .row(folder, node), model: nil, access: nil, reveal: nil)
@@ -46,12 +46,12 @@ private struct MaayanotNativeSavedResultsWitness: UIViewRepresentable {
         let role: MaayanotNativeSavedResultsMarker.Role.Identity
         let model: ObjectIdentifier?
     }
-    let binding: MaktabahNativeSavedResultsBinding
+    let binding: MaayanotNativeSavedResultsBinding
     let owner: UUID
     let role: MaayanotNativeSavedResultsMarker.Role
     let model: ResultsViewModel?
-    let access: MaktabahNativeSavedResultsBinding.SheetAccess?
-    let reveal: (@MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void)?
+    let access: MaayanotNativeSavedResultsBinding.SheetAccess?
+    let reveal: (@MainActor (MaayanotNativeSavedResultsBinding.ScrollKey) -> Void)?
     var identity: Identity {
         .init(binding: ObjectIdentifier(binding), owner: owner, role: role.identity,
             model: model.map(ObjectIdentifier.init))
@@ -71,11 +71,11 @@ private struct MaayanotNativeSavedResultsWitness: UIViewRepresentable {
     enum Role {
         case sheet
         case page(FolderNode?)
-        case row(FolderNode?, MaktabahNativeSavedResultsSource.Node)
+        case row(FolderNode?, MaayanotNativeSavedResultsSource.Node)
         struct Identity: Hashable {
             let kind: Int
             let page: ObjectIdentifier?
-            let row: MaktabahNativeSavedResultsBinding.RowKey?
+            let row: MaayanotNativeSavedResultsBinding.RowKey?
         }
         var identity: Identity {
             switch self {
@@ -83,29 +83,29 @@ private struct MaayanotNativeSavedResultsWitness: UIViewRepresentable {
             case .page(let folder): return Identity(kind: 1, page: folder.map(ObjectIdentifier.init), row: nil)
             case .row(let folder, let node):
                 return Identity(kind: 2, page: folder.map(ObjectIdentifier.init),
-                    row: MaktabahNativeSavedResultsBinding.RowKey(node))
+                    row: MaayanotNativeSavedResultsBinding.RowKey(node))
             }
         }
     }
     let token = UUID()
     let owner: UUID
     private let markerRole: Role
-    weak var binding: MaktabahNativeSavedResultsBinding?
+    weak var binding: MaayanotNativeSavedResultsBinding?
     weak var model: ResultsViewModel?
-    var access: MaktabahNativeSavedResultsBinding.SheetAccess?
-    var reveal: (@MainActor (MaktabahNativeSavedResultsBinding.ScrollKey) -> Void)?
+    var access: MaayanotNativeSavedResultsBinding.SheetAccess?
+    var reveal: (@MainActor (MaayanotNativeSavedResultsBinding.ScrollKey) -> Void)?
     private var active = true
     private var previous: MaayanotNativeSavedResultsGeometry.Evidence?
     private var waitingCoordinator: ObjectIdentifier?
     private var attachment = UUID()
 
-    init(binding: MaktabahNativeSavedResultsBinding, owner: UUID, role: Role, model: ResultsViewModel? = nil) {
+    init(binding: MaayanotNativeSavedResultsBinding, owner: UUID, role: Role, model: ResultsViewModel? = nil) {
         self.binding = binding; self.owner = owner; self.markerRole = role; self.model = model
         super.init(frame: .zero)
         backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
-    func matches(binding: MaktabahNativeSavedResultsBinding, owner: UUID, role: Role,
+    func matches(binding: MaayanotNativeSavedResultsBinding, owner: UUID, role: Role,
                  model: ResultsViewModel? = nil) -> Bool {
         active && self.binding === binding && self.owner == owner
             && markerRole.identity == role.identity && self.model === model

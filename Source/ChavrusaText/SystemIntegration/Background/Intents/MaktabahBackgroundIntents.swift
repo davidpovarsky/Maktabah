@@ -14,7 +14,7 @@ struct FindMaktabahBooksIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Find \(\.$query) in \(\.$library)", table: "SystemIntegration") }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
-        let works = try await MaktabahBackgroundLibraryService.shared.books(matching: query, backend: library.backend)
+        let works = try await MaayanotBackgroundLibraryService.shared.books(matching: query, backend: library.backend)
         return .result(value: try works.map { try MaktabahBackgroundBookEntity(work: $0) })
     }
 }
@@ -32,7 +32,7 @@ struct ListMaktabahBooksIntent: AppIntent {
     }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
-        let works = try await MaktabahBackgroundLibraryService.shared.books(in: library.backend, offset: offset, limit: limit)
+        let works = try await MaayanotBackgroundLibraryService.shared.books(in: library.backend, offset: offset, limit: limit)
         return .result(value: try works.map { try MaktabahBackgroundBookEntity(work: $0) })
     }
 }
@@ -47,7 +47,7 @@ struct ResolveMaktabahReferenceIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Find \(\.$reference) in \(\.$library)", table: "SystemIntegration") }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> {
-        let values = try await MaktabahBackgroundLibraryService.shared.resolveReference(reference, backend: library.backend)
+        let values = try await MaayanotBackgroundLibraryService.shared.resolveReference(reference, backend: library.backend)
         return .result(value: try values.map { try MaktabahBackgroundLocationEntity(reference: $0.reference, title: $0.title ?? reference) })
     }
 }
@@ -62,7 +62,7 @@ struct GetMaktabahPassageTextIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Get text of \(\.$passage)", table: "SystemIntegration") { \.$maximumSegments } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: passage.reference, maximumSegments: maximumSegments)
+        let section = try await MaayanotBackgroundLibraryService.shared.sourceText(at: passage.reference, maximumSegments: maximumSegments)
         let text = section.segments.map { $0.sourceText.readerPlainText }.joined(separator: "\n\n")
         let dialog: IntentDialog = section.truncated
             ? IntentDialog(LocalizedStringResource("Returned the requested excerpt. More text is available in this section.", table: "SystemIntegration"))
@@ -81,7 +81,7 @@ struct GetMaktabahContentsIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Get contents of \(\.$book)", table: "SystemIntegration") { \.$limit } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
-        let page = try await MaktabahBackgroundLibraryService.shared.tableOfContents(for: book.reference, limit: limit)
+        let page = try await MaayanotBackgroundLibraryService.shared.tableOfContents(for: book.reference, limit: limit)
         let values = try page.values.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title) }
         let dialog: IntentDialog = page.truncated ? IntentDialog(LocalizedStringResource("Returned the first entries. More contents are available.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the book contents.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
@@ -107,7 +107,7 @@ struct SearchMaktabahLibraryIntent: AppIntent {
         let scope = try book.map { [try $0.reference] } ?? []
         let query = ActionSearchQuery(backend: library.actionBackend, text: text, scopeWorkRefs: scope,
                                       searchMode: mode.source, wordDistance: wordDistance, limit: limit)
-        let page = try await MaktabahBackgroundLibraryService.shared.search(query)
+        let page = try await MaayanotBackgroundLibraryService.shared.search(query)
         let values = try page.hits.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title, excerpt: $0.snippet) }
         let dialog: IntentDialog = page.nextOffset == nil ? IntentDialog(LocalizedStringResource("Returned the search results.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the first results. More matches are available.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
@@ -124,7 +124,7 @@ struct GetMaktabahRelatedSourcesIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Get sources related to \(\.$passage)", table: "SystemIntegration") { \.$limit } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
-        let page = try await MaktabahBackgroundLibraryService.shared.related(to: passage.reference, limit: limit)
+        let page = try await MaayanotBackgroundLibraryService.shared.related(to: passage.reference, limit: limit)
         let values = try page.values.map {
             try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.displayRef,
                                                    excerpt: $0.category + " · " + $0.relationshipType)

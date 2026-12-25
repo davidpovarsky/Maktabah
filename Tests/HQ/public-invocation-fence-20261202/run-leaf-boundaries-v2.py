@@ -76,22 +76,22 @@ def main():
     groups = {
         "PHONE": "MaayanotNativePhoneTOCPresentation.swift",
         "SEARCH": "MaayanotNativeSearchEntry.swift",
-        "SAVED": "MaktabahNativeSavedResultsBinding.swift",
-        "ANNOTATION": "MaktabahNativeAnnotationEditorControls.swift",
-        "QUERY": "MaktabahNativeTOCQueryFocusBinding.swift",
-        "WORKSPACE": "MaktabahNativeWorkspacePresentationBinding.swift",
-        "SEFARIA": "MaktabahNativeSefariaSurfaceBinding.swift",
+        "SAVED": "MaayanotNativeSavedResultsBinding.swift",
+        "ANNOTATION": "MaayanotNativeAnnotationEditorControls.swift",
+        "QUERY": "MaayanotNativeTOCQueryFocusBinding.swift",
+        "WORKSPACE": "MaayanotNativeWorkspacePresentationBinding.swift",
+        "SEFARIA": "MaayanotNativeSefariaSurfaceBinding.swift",
     }
     selections = {}
     for label, name in groups.items():
         selections[label + "_BIND"] = (name, "    func bindOriginalEffect(requestID: UUID,")
         selections[label + "_BEFORE"] = (name, "    private func beforeOriginalEffect(_ value: Pending) throws {")
     selections.update({
-        "FIELD_REVEAL_DEFAULT": ("MaktabahNativeTOCQueryField.swift", "    func reveal(requestID: UUID, validate: @MainActor () throws -> Void) throws"),
-        "FIELD_REVEAL_BOUNDARY": ("MaktabahNativeTOCQueryField.swift", "    func reveal(requestID: UUID, beforeOriginalEffect: (@MainActor () throws -> Void)?,"),
-        "FIELD_RELEASE": ("MaktabahNativeTOCQueryField.swift", "    func releaseFocus(requestID: UUID) {"),
-        "PARENT_DEFAULT": ("MaktabahNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step) throws {"),
-        "PARENT_BOUNDARY": ("MaktabahNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
+        "FIELD_REVEAL_DEFAULT": ("MaayanotNativeTOCQueryField.swift", "    func reveal(requestID: UUID, validate: @MainActor () throws -> Void) throws"),
+        "FIELD_REVEAL_BOUNDARY": ("MaayanotNativeTOCQueryField.swift", "    func reveal(requestID: UUID, beforeOriginalEffect: (@MainActor () throws -> Void)?,"),
+        "FIELD_RELEASE": ("MaayanotNativeTOCQueryField.swift", "    func releaseFocus(requestID: UUID) {"),
+        "PARENT_DEFAULT": ("MaayanotNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step) throws {"),
+        "PARENT_BOUNDARY": ("MaayanotNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
     })
     for label, (name, marker) in selections.items():
         path = INTEGRATION + name
@@ -105,8 +105,8 @@ def main():
     # Presence alone is not semantic proof of callback/effect ordering.
     placements = {
         "MaayanotNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
-        "MaktabahNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
-        "MaktabahNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
+        "MaayanotNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
+        "MaayanotNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
         "MaayanotNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
     }
     manifest["literal_presence_checks"] = []

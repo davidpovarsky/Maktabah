@@ -91,7 +91,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
         // while it reopens this manager.
         // An injected configuration is not the shared folder and takes no lease.
         let lifetime = try configProvider is LiveConfigurationProvider
-            ? MaktabahUserDataEnvironment.connectionLifetime(for: url)
+            ? MaayanotUserDataEnvironment.connectionLifetime(for: url)
             : nil
         let db = try SQLiteDatabase(path: url.path, fileLifetime: lifetime)
         db.enableWALMode()

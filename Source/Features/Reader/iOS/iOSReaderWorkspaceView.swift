@@ -283,9 +283,9 @@ struct iOSReaderWorkspaceView: View {
             }
         }
         .task {
-            await MaktabahNativeRoutingComposition.shared.runNoteDraftAcceptanceProbe(
+            await MaayanotNativeRoutingComposition.shared.runNoteDraftAcceptanceProbe(
                 manager: navigationManager, reader: viewModel, currentDraft: { editingAnnotation })
-            await MaktabahNativeRoutingComposition.shared.runCommentaryAcceptanceProbe(
+            await MaayanotNativeRoutingComposition.shared.runCommentaryAcceptanceProbe(
                 manager: navigationManager, reader: viewModel)
         }
         #endif
@@ -386,7 +386,7 @@ struct iOSReaderWorkspaceView: View {
             onSelect: selectTOCNode
         )
         .toolbar(removing: .sidebarToggle)
-        .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+        .modifier(MaayanotNativeRoutingSurface(kind: .tableOfContents))
     }
 
     @ViewBuilder
@@ -441,7 +441,7 @@ struct iOSReaderWorkspaceView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reader-surface")
         .toolbar {
-            if !MaktabahApp.isIpad {
+            if !MaayanotApp.isIpad {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 1) {
                         Text(readerHeaderTitle)
@@ -904,7 +904,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func attachNativePhoneTOC() {
-        guard !MaktabahApp.isIpad, let session = nativeRoutingSession,
+        guard !MaayanotApp.isIpad, let session = nativeRoutingSession,
               let owner = session.phoneTOCPresentation,
               let source = session.workspaceProjectionSource, source.isAuthoritative,
               let workspace = try? source.read(),

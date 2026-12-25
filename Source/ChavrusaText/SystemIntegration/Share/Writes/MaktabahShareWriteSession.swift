@@ -9,7 +9,7 @@ import OtzariaActionCore
 @MainActor @Observable
 final class MaktabahShareWriteSession {
     let reader = MaktabahCompactShareModel()
-    var draft: MaktabahBackgroundNoteDraft?
+    var draft: MaayanotBackgroundNoteDraft?
     var errorMessage: String?
     private(set) var isPreparing = false
     private(set) var isAddingFavorite = false
@@ -31,13 +31,13 @@ final class MaktabahShareWriteSession {
             preparation = Task { [weak self] in
                 guard let self else { return }
                 do {
-                    let value = try await MaktabahBackgroundUserDataService.shared.prepareNote(
+                    let value = try await MaayanotBackgroundUserDataService.shared.prepareNote(
                         at: selection.locator, note: note, selectedText: selection.text,
                         selectedRange: selection.range, textMode: selection.mode)
                     try Task.checkCancellation()
                     guard preparationGeneration == generation else { return }
                     guard value.sourceDigest == selection.sourceDigest else {
-                        throw MaktabahUserDataWriteError.changedSource
+                        throw MaayanotUserDataWriteError.changedSource
                     }
                     draft = value
                     isPreparing = false
@@ -59,7 +59,7 @@ final class MaktabahShareWriteSession {
             favoriteTask = Task { [weak self] in
                 guard let self else { return }
                 do {
-                    let receipt = try await MaktabahBackgroundUserDataService.shared.setFavorite(true, at: reference)
+                    let receipt = try await MaayanotBackgroundUserDataService.shared.setFavorite(true, at: reference)
                     // A durable COMMIT remains success even when the system
                     // dismisses the sheet while the original owner is returning.
                     isAddingFavorite = false
@@ -112,7 +112,7 @@ final class MaktabahShareWriteSession {
     private func noteSelection() throws -> NoteSelection {
         guard let locator = reader.preferredPassageLocator,
               let segment = reader.section?.segments.first(where: { $0.locator == locator }) else {
-            throw MaktabahUserDataWriteError.missingSource
+            throw MaayanotUserDataWriteError.missingSource
         }
         let mode = TextViewState.shared.readerTextMode
         let source = LibraryPresentationPolicy.text(source: segment.sourceText,
@@ -123,21 +123,21 @@ final class MaktabahShareWriteSession {
             return .init(locator: locator, mode: mode, text: nil, range: nil, sourceDigest: digest)
         }
         guard reader.selectedLocator == locator, reader.selectedTextMode == mode else {
-            throw MaktabahUserDataWriteError.changedSource
+            throw MaayanotUserDataWriteError.changedSource
         }
         guard let selected = LibraryStudyTextRanges.substring(source, range: rawRange),
               let expected = reader.selectedText,
               LibraryStudyTextRanges.sameBytes(selected, expected),
               let prefix = LibraryStudyTextRanges.substring(source,
                 range: NSRange(location: 0, length: rawRange.location)) else {
-            throw MaktabahUserDataWriteError.changedSource
+            throw MaayanotUserDataWriteError.changedSource
         }
         // The original text view returns RAW source coordinates. The original
         // annotation document removes only bidi controls. Project the prefix
         // and the exact selected slice, never search for a repeated occurrence.
         let projected = LibraryStudyTextRanges.DirectionalProjection(selected).text
         let offset = LibraryStudyTextRanges.DirectionalProjection(prefix).text.utf16.count
-        guard !projected.isEmpty else { throw MaktabahUserDataWriteError.missingSource }
+        guard !projected.isEmpty else { throw MaayanotUserDataWriteError.missingSource }
         return .init(locator: locator, mode: mode, text: projected,
             range: NSRange(location: offset, length: projected.utf16.count), sourceDigest: digest)
     }

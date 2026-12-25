@@ -187,9 +187,9 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
     let lease: NativeNavigationAuthority.Lease
     let directory: NativeSceneDirectory
     let workspace: StudyWorkspaceNavigationAdapter
-    let owner = MaktabahNativeWorkspaceOwner()
+    let owner = MaayanotNativeWorkspaceOwner()
     let session: FixtureSceneSession
-    let host: MaktabahNativePublicBindingAdapter
+    let host: MaayanotNativePublicBindingAdapter
     let core: ActionExecutor
     let context: ActionExecutionContext
     let invocation: ActionPortInvocation

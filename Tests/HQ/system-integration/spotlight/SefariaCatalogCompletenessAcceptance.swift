@@ -64,7 +64,7 @@ import Darwin
     }
 
     static func main() async throws {
-        let service = MaktabahBackgroundLibraryService.shared
+        let service = MaayanotBackgroundLibraryService.shared
         await check("full source catalog remains reconciliation authority") {
             CatalogProviderFixture.nodes = fullCatalog()
             let nodes = try await service.catalog(for: .sefaria)

@@ -550,7 +550,7 @@ enum AppConfig {
 
     static func folder(for key: String) -> URL? {
         if key == annotationsAndResultsFolder {
-            return MaktabahUserDataEnvironment.folderForOriginalOwner(legacy: { resolvedPath(for: key) ?? appSupportDir })
+            return MaayanotUserDataEnvironment.folderForOriginalOwner(legacy: { resolvedPath(for: key) ?? appSupportDir })
         }
         if let custom = resolvedPath(for: key) {
             return custom
@@ -709,13 +709,13 @@ enum AppConfig {
         // Migrasi dari iCloud Drive ke folder aktif jika aktif
         if useICloud, let iCloud = iCloudFolderURL, let dest = activeFolder,
            iCloud.standardized != dest.standardized,
-           MaktabahUserDataStorage.databaseNames.contains(where: {
+           MaayanotUserDataStorage.databaseNames.contains(where: {
                fm.fileExists(atPath: iCloud.appendingPathComponent($0).path)
                    && !fm.fileExists(atPath: dest.appendingPathComponent($0).path)
            })
         {
             do {
-                try MaktabahUserDataBootstrap.changeFolder(from: iCloud, to: dest) {
+                try MaayanotUserDataBootstrap.changeFolder(from: iCloud, to: dest) {
                     try migrateFiles(from: iCloud, to: dest)
                 }
             } catch {
@@ -815,9 +815,9 @@ enum AppConfig {
             do {
                 // 1. Disconnect every store, move the files and reopen at the default location. On
                 //    failure the bootstrap reconnects the previous folder and iCloud stays off.
-                if let source = oldFolder, let destination = MaktabahUserDataBootstrap.defaultFolder,
+                if let source = oldFolder, let destination = MaayanotUserDataBootstrap.defaultFolder,
                    source.standardizedFileURL != destination.standardizedFileURL {
-                    try MaktabahUserDataBootstrap.changeFolder(from: source, to: destination) {
+                    try MaayanotUserDataBootstrap.changeFolder(from: source, to: destination) {
                         try migrateFiles(from: source, to: destination)
                         UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
                     }

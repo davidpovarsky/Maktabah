@@ -12,7 +12,7 @@ struct AnnotationViewControllerWrapper: UIViewControllerRepresentable {
     @Bindable var viewModel: AnnotationViewModel
     var onEditAnnotation: ((Annotation) -> Void)?
     var onShowBookInfo: ((BooksData) -> Void)?
-    var nativeRoutingBinding: MaktabahNativeAnnotationSelectionBinding? = nil
+    var nativeRoutingBinding: MaayanotNativeAnnotationSelectionBinding? = nil
     var nativeRoutingOwner: UUID? = nil
     var nativeRoutingBlocked: @MainActor () -> Bool = { true }
 

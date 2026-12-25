@@ -23,7 +23,7 @@ struct OtzariaAutomaticLinksGroup: View {
 
         nonisolated func lineIndices() -> [Int] {
             guard wholeUnit else { return [line] }
-            let bridge = OtzariaMaktabahBridge.shared
+            let bridge = OtzariaMaayanotBridge.shared
             return bridge.getReadingUnit(bookId: bookID, containingLineIndex: line,
                                          mode: bridge.currentReadingUnitMode)?.sourceLineIndices ?? [line]
         }
@@ -64,7 +64,7 @@ struct OtzariaAutomaticLinksGroup: View {
             guard !Task.isCancelled else { return }
             let scope = self.scope
             let work = Task.detached(priority: .utility) {
-                try OtzariaMaktabahBridge.shared.countAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
+                try OtzariaMaayanotBridge.shared.countAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
             }
             let found = try? await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
             if !Task.isCancelled { count = found ?? 0 }
@@ -74,7 +74,7 @@ struct OtzariaAutomaticLinksGroup: View {
             error = nil
             let scope = self.scope
             let work = Task.detached(priority: .userInitiated) {
-                try OtzariaMaktabahBridge.shared.getAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
+                try OtzariaMaayanotBridge.shared.getAutomaticLinks(bookID: scope.bookID, sourceLineIndices: scope.lineIndices())
             }
             do {
                 let found = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
@@ -146,7 +146,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                ) {
                 presentedInspector(selection: selection)
                     .id("\(backendCoordinator.generation):\(viewModel.currentReaderTextMode.rawValue):\(contentID)")
-                    .modifier(MaktabahNativeRoutingSurface(kind: .inspector, inspectorReader: viewModel))
+                    .modifier(MaayanotNativeRoutingSurface(kind: .inspector, inspectorReader: viewModel))
             } else {
                 EmptyView()
             }
@@ -215,7 +215,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
         }
         .background {
             if let nativeNavigation {
-                let context = MaktabahNativeInspectorSelection.HostContext(
+                let context = MaayanotNativeInspectorSelection.HostContext(
                     session: inspectorSession, repository: inspectorSession.repository, selection: selection,
                     contentID: contentID, expandOriginalPeek: nativeSheet?.expand)
                 let marker = MaayanotNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)
@@ -227,7 +227,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     private func originalInspector(selection: TorahInspectorSelection) -> some View {
         let originalSession = inspectorSession
         let repository = originalSession.repository
-        let originalNavigation = MaktabahNativeInspectorSelection.HostContext(
+        let originalNavigation = MaayanotNativeInspectorSelection.HostContext(
             session: inspectorSession, repository: repository, selection: selection,
             contentID: contentID, expandOriginalPeek: nativeSheet?.expand)
         var actions = TorahInspectorHostActions(

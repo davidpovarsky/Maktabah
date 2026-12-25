@@ -21,7 +21,7 @@ final class MaayanotSpotlightPreviewController: UIViewController, QLPreviewingCo
     private func prepare(identifier: String, queryString: String?,
         completionHandler handler: @escaping @Sendable ((any Error)?) -> Void) {
         preparation?.cancel()
-        MaktabahSystemAppearance.prepare()
+        MaayanotSystemAppearance.prepare()
         preparation = Task { [weak self] in
             do {
                 guard let self, SpotlightLibraryIdentity(searchableIdentifier: identifier) != nil else {
@@ -35,7 +35,7 @@ final class MaayanotSpotlightPreviewController: UIViewController, QLPreviewingCo
                 var message: String?
                 if let locator = item.locator {
                     do {
-                        let preview = try await MaktabahBackgroundLibraryService.shared.textPreview(at: locator, maximumSegments: 12)
+                        let preview = try await MaayanotBackgroundLibraryService.shared.textPreview(at: locator, maximumSegments: 12)
                         let loaded = preview.section
                         guard loaded.locator.backend == locator.backend, loaded.locator.workKey == locator.workKey,
                               loaded.segments.allSatisfy({ $0.locator.backend == locator.backend && $0.locator.workKey == locator.workKey }) else {

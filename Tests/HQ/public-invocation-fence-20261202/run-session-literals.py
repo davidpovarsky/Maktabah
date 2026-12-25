@@ -17,7 +17,7 @@ import sys
 import time
 
 BASE = "4e7262920401d3cc8766b116f854404f45bf0f63"
-PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 BEFORE_SHA = "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
 ORIGINAL_FIXTURES = {
     "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeSceneNavigationOrchestratorTests.swift": "2f2d862102fd432ccae10dd02e8e9b443b3657d41711c90764b790a54b9bfe20",
@@ -137,9 +137,9 @@ def main():
         finish = value.index("\n    }\n", begin) + len("\n    }\n")
         return value[begin:finish]
     integration = "Source/ChavrusaText/UIRoutingHost/Integration/"
-    session_text = (root / (integration + "MaktabahNativeSceneSession.swift")).read_text()
-    binding_text = (root / (integration + "MaktabahNativeSceneBindings.swift")).read_text()
-    surface_text = (root / (integration + "MaktabahNativeSefariaSurfaceBinding.swift")).read_text()
+    session_text = (root / (integration + "MaayanotNativeSceneSession.swift")).read_text()
+    binding_text = (root / (integration + "MaayanotNativeSceneBindings.swift")).read_text()
+    surface_text = (root / (integration + "MaayanotNativeSefariaSurfaceBinding.swift")).read_text()
     semantic_path = "Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift"
     semantic_bytes = (root / semantic_path).read_bytes()
     assert semantic_bytes == git("show", f"{BASE}:{semantic_path}")
@@ -153,12 +153,12 @@ def main():
         "SESSION_RETAIN": exact_method(session_text, "    func retainOriginalPublicEffect(_ value: UISceneCommand,"),
         "SESSION_RELEASE": exact_method(session_text, "    func releaseOriginalPublicEffect(requestID: UUID) {"),
         "SESSION_BOUNDARY": exact_method(session_text, "    private func originalPublicEffectBoundary(for value: UISceneCommand,"),
-        "PHONE_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {"),
-        "PHONE_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,\n"),
+        "PHONE_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil) throws {"),
+        "PHONE_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil,\n"),
         "SEARCH_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition) throws {"),
         "SEARCH_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition,\n"),
-        "BINDING_APPLY_DEFAULT": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {"),
-        "BINDING_APPLY_BOUNDARY": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,\n"),
+        "BINDING_APPLY_DEFAULT": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil) throws {"),
+        "BINDING_APPLY_BOUNDARY": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil,\n"),
         "INSPECTOR_DEFAULT": exact_method(inspector, "    func apply() throws {"),
         "INSPECTOR_BOUNDARY": exact_method(inspector, "    func apply(beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
     }
@@ -192,7 +192,7 @@ def main():
     assert "publicInvocation: MaayanotNativePublicInvocation? = nil" in text
     assert "expectedSnapshot: invocation.snapshot" in text
     assert "until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId" in text
-    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
     session = (root / original_session).read_bytes()
     assert sha(session) == expected_source[original_session]["sha256"]
     apply = segment(session.decode(), "    func apply(_ command: UISceneCommand) throws {", "    func waitUntilVisible(_ command: UISceneCommand)")

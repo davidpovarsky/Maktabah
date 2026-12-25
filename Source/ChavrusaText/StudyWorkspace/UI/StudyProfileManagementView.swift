@@ -21,7 +21,7 @@ struct StudyProfileManagementView: View {
 
     private enum ManagementPage: Hashable { case groups }
     private var componentOwner: MaayanotNativeComponentOwner? {
-        routingSession?.componentOwner(for: MaktabahNativeWorkspacePresentationBinding.Parent.profiles.destination)
+        routingSession?.componentOwner(for: MaayanotNativeWorkspacePresentationBinding.Parent.profiles.destination)
     }
     private var blocksComponentNavigation: Bool {
         editing != nil || createsProfile || deleting != nil || renamingGroup != nil
@@ -29,7 +29,7 @@ struct StudyProfileManagementView: View {
     }
 
     private func originalBinding<Value: Equatable>(_ value: Binding<Value>,
-        change: MaktabahNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
+        change: MaayanotNativeWorkspacePresentationBinding.OriginalChange = .draft) -> Binding<Value> {
         maayanotWorkspaceOriginalBinding(value, binding: routingSession?.workspacePresentation,
             host: .profiles, stateOwnerID: componentViewID, change: change)
     }
@@ -159,7 +159,7 @@ struct StudyProfileManagementView: View {
     /// Drafts and confirmations are never dismissed to reveal another component.
     private func revealOriginalComponent(_ id: UIDestinationID, proxy: ScrollViewProxy) -> NativeComponentRenderResult {
         guard !blocksComponentNavigation,
-              let anchor = MaktabahNativeWorkspaceComponents.Profiles(rawValue: id.rawValue) else {
+              let anchor = MaayanotNativeWorkspaceComponents.Profiles(rawValue: id.rawValue) else {
             return .awaitingOriginalLayout
         }
         switch anchor {

@@ -172,10 +172,10 @@ try:
     removing = method(cleaning, "func removingHarakat()")
     report["method_slices"]["func removingHarakat()"] = {"original_slice_sha256": sha(removing.encode())}
     files.append(write("OriginalBookTextDependency.swift", "import Foundation\nextension String {\n" + removing + "}\n"))
-    service_path = "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift"
+    service_path = "Source/ChavrusaText/SystemIntegration/Background/Integration/MaayanotBackgroundLibraryService.swift"
     service = source(service_path, working=True)
     files.append(write(service_path, service))
-    source("Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift", working=True)
+    source("Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaayanotSpotlightRouter.swift", working=True)
     provider = source("Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift")
     provider_methods = selected_ios(provider, "func section(at ")
     provider_methods += selected_ios(provider, "func tableOfContents(for ")
@@ -193,8 +193,8 @@ try:
     mapper = mapper_source[:mapper_source.index("struct OtzariaInspectorRelationshipsProvider:")]
     files.append(write("OriginalInspectorMapper.swift", mapper))
     report["method_slices"]["OtzariaInspectorDocumentMapper"] = {"original_slice_sha256": sha(mapper.encode())}
-    sidecache_source = source("Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift")
-    sidecache = sidecache_source[:sidecache_source.index("extension OtzariaMaktabahBridge {")]
+    sidecache_source = source("Source/Otzaria/Reading/OtzariaMaayanotBridge+LineAnchors.swift")
+    sidecache = sidecache_source[:sidecache_source.index("extension OtzariaMaayanotBridge {")]
     files.append(write("OriginalReadingUnitSideCache.swift", sidecache))
     report["method_slices"]["OtzariaReadingUnitSideCache"] = {"original_slice_sha256": sha(sidecache.encode())}
     bridge = source("Source/Otzaria/App/OtzariaAppContainer.swift")
@@ -218,7 +218,7 @@ try:
     coordinator_start = old_boundary.index("@MainActor final class BackendCoordinator {")
     coordinator_end = old_boundary.index("@MainActor enum BackendComposition", coordinator_start)
     old_boundary = old_boundary[:coordinator_start] + old_boundary[coordinator_end:]
-    bridge_start = old_boundary.index("final class OtzariaMaktabahBridge: Sendable {")
+    bridge_start = old_boundary.index("final class OtzariaMaayanotBridge: Sendable {")
     bridge_end = old_boundary.index("enum ITorahSharedContainer {", bridge_start)
     old_boundary = old_boundary[:bridge_start] + old_boundary[bridge_end:]
     if not args.baseline:

@@ -20,7 +20,7 @@ final class LibraryViewModel: ViewModelBase {
     // MARK: - State Properties
 
     #if os(iOS)
-    @ObservationIgnored let nativeRoutingPublication = MaktabahNativeLibraryListPublication()
+    @ObservationIgnored let nativeRoutingPublication = MaayanotNativeLibraryListPublication()
     #endif
 
     var displayedCategories: [CategoryData] = [] {
@@ -218,7 +218,7 @@ final class LibraryViewModel: ViewModelBase {
 
     /// Matches the check that `BookMutationEngine` makes before an import.
     @MainActor
-    var canImportBooks: Bool { MaktabahBookUpdateSafety.isMaayanotActive }
+    var canImportBooks: Bool { MaayanotBookUpdateSafety.isMaayanotActive }
 
     // MARK: - Data Preparation (Unified)
 

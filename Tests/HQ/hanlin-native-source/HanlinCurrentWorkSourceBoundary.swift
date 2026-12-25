@@ -86,7 +86,7 @@ enum NavigationSplitViewVisibility { case all, doubleColumn, detailOnly }
     static let shared = HistoryViewModel()
     var searchText = ""
 }
-@MainActor enum MaktabahApp { static var isIpad = true }
+@MainActor enum MaayanotApp { static var isIpad = true }
 @MainActor final class ReaderSidebarPageCoordinator {
     enum Page { case library, contents }
     var page: Page = .library
@@ -101,7 +101,7 @@ enum NavigationSplitViewVisibility { case all, doubleColumn, detailOnly }
     var isAvailable: Bool { true }
     var tab: iOSTab { self == .search ? .search : .annotations }
 }
-@MainActor enum MaktabahNativeSceneBindings {
+@MainActor enum MaayanotNativeSceneBindings {
     static func hasOriginalTableOfContents(_ manager: iOSNavigationManager) -> Bool {
         preconditionFailure("Unexecuted TOC boundary")
     }
@@ -111,7 +111,7 @@ enum NavigationSplitViewVisibility { case all, doubleColumn, detailOnly }
         preconditionFailure("Unexecuted Inspector boundary")
     }
 }
-@MainActor struct MaktabahNativeSceneProjection {
+@MainActor struct MaayanotNativeSceneProjection {
     enum Surface { case library, tableOfContents, reader, history, search, searchResults, annotations, settings, inspector, noteDraft }
     let manager: iOSNavigationManager
     var selectedTab: iOSTab = .viewer
@@ -135,6 +135,6 @@ struct ObservedReadSource: Equatable {
     let loaded: LibraryReaderDestination
     let requestToken: ReaderContentRequestToken?
 }
-@MainActor func observe(_ projection: MaktabahNativeSceneProjection) throws -> ObservedReadSource? {
+@MainActor func observe(_ projection: MaayanotNativeSceneProjection) throws -> ObservedReadSource? {
     // ACTUAL_CONSUMER_SELECTION
 }

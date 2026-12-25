@@ -42,7 +42,7 @@ private func awaitSignal(_ stream: AsyncStream<Void>, name: String) async throws
 
     @MainActor private static func run(_ name: String, root: URL) async throws {
         let fixture = OwnershipFixture.shared
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         switch name {
         case "second_scene_cannot_enter_live_recovery":
             fixture.configure(root: root, holdRecovery: true)

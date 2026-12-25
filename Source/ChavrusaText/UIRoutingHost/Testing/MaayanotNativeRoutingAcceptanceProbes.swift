@@ -68,7 +68,7 @@ import OtzariaUIRouting
 // These DEBUG calls are opt-in for the exact disposable miniTest10 fixture.
 // They invoke production entry points and observe original owners; they cannot
 // supply a resolver answer, render text, mutate a receipt or save an Annotation.
-extension MaktabahNativeRoutingComposition {
+extension MaayanotNativeRoutingComposition {
     func runNoteDraftAcceptanceProbe(manager: iOSNavigationManager, reader: ReaderViewModel,
                                     currentDraft: @escaping @MainActor () -> Annotation?) async {
         guard let probe = MaayanotNativeActionAcceptanceProbe(kind: "notes") else { return }
@@ -654,7 +654,7 @@ private final class MaayanotNativePublicSearchProbeReturn {
     }
 }
 
-extension MaktabahNativeRoutingComposition {
+extension MaayanotNativeRoutingComposition {
     // This observer is reached ONLY after the actual public entry has returned
     // its typed execution. The old probe dispatcher never invokes these kinds.
     // A diagnostic failure must neither erase that return nor change it.
@@ -881,7 +881,7 @@ extension MaayanotNativeActionAcceptanceProbe {
     }
 }
 
-extension MaktabahNativeRoutingComposition {
+extension MaayanotNativeRoutingComposition {
     // The original SearchModeView task calls this through the existing DEBUG
     // dispatcher. Original UI submission happens before the nonce is consumed.
     private func runSearchContinuationAcceptanceProbe(_ probe: MaayanotNativeActionAcceptanceProbe,

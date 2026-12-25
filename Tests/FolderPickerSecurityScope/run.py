@@ -11,7 +11,7 @@ MODES = [
     "helper-migration", "helper-migration-failure",
 ]
 PRODUCT = "Source/Core/Configuration/SettingsActions.swift"
-STORAGE = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift"
+STORAGE = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataStorage.swift"
 TEST = "Tests/FolderPickerSecurityScope"
 
 def sha(data): return hashlib.sha256(data).hexdigest()

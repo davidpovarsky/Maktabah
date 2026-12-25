@@ -44,7 +44,7 @@ final class MaktabahCompactShareModel {
     private(set) var selectedTextMode: LibraryReaderTextMode?
     var showReader = false
 
-    @ObservationIgnored private let service: MaktabahBackgroundLibraryService
+    @ObservationIgnored private let service: MaayanotBackgroundLibraryService
     @ObservationIgnored private var searchTask: Task<Void, Never>?
     @ObservationIgnored private var readTask: Task<Void, Never>?
     @ObservationIgnored private var catalogTask: Task<Void, Never>?
@@ -55,7 +55,7 @@ final class MaktabahCompactShareModel {
     @ObservationIgnored private var sourceEntriesTask: Task<Void, Never>?
     @ObservationIgnored private var sourceEntriesGeneration = UUID()
 
-    init(service: MaktabahBackgroundLibraryService = .shared) {
+    init(service: MaayanotBackgroundLibraryService = .shared) {
         self.service = service
         let shared = UserDefaults(suiteName: "group.com.davidpovarsky.chavrusatext")
         backend = shared?.string(forKey: BackendCoordinator.selectionDefaultsKey)

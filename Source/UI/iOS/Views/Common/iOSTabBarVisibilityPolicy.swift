@@ -6,7 +6,7 @@ struct iOSTabBarVisibilityPolicy: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        if MaktabahApp.isIpad {
+        if MaayanotApp.isIpad {
             content.toolbarVisibility(.visible, for: .tabBar)
         } else {
             content.toolbarVisibility(hiddenOnPhone ? .hidden : .visible, for: .tabBar)

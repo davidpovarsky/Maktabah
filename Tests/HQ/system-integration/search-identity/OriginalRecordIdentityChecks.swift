@@ -54,7 +54,7 @@ private struct OriginalRecordIdentityChecks {
                 VALUES(?,?,7,?,300,'',?,'txt')
                 """, parameters: [row.0, row.1, row.0, row.2])
         }
-        let bridge = OtzariaMaktabahBridge(database: database)
+        let bridge = OtzariaMaayanotBridge(database: database)
         let originalBooks = try bridge.fetchAllBooks()
         let works = try originalBooks.map { book -> LibraryWork in
             guard let locator = book.backendLocator else { throw Failure(message: "Original record omitted its catalog locator") }

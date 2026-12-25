@@ -244,7 +244,7 @@ final class iOSBootstrapManager {
 
     /// Installs the library if there is none yet, without the search data.
     func continueWithLibraryOnly() {
-        if OtzariaMaktabahBridge.shared.isEnabled {
+        if OtzariaMaayanotBridge.shared.isEnabled {
             backendCoordinator.commit(.otzaria)
             finishSetup()
         } else {
@@ -269,7 +269,7 @@ final class iOSBootstrapManager {
             log("shared dictionary not installed: \(error.localizedDescription)")
         }
 
-        guard let databasePath = OtzariaMaktabahBridge.shared.databasePath else {
+        guard let databasePath = OtzariaMaayanotBridge.shared.databasePath else {
             log("stopped, the library database is no longer selected")
             return
         }
@@ -510,7 +510,7 @@ final class iOSBootstrapManager {
             backendCoordinator.commit(.sefariaEmbedded)
             return
         }
-        if OtzariaMaktabahBridge.shared.isEnabled {
+        if OtzariaMaayanotBridge.shared.isEnabled {
             backendCoordinator.commit(.otzaria)
             return
         }
@@ -562,7 +562,7 @@ final class iOSBootstrapManager {
         _ = SettingsActions.selectLibraryFolder(showSuccessAlert: false, shouldTerminateOnCancel: false, onCompletion: { [weak self] success in
             if success {
                 Task { @MainActor in
-                    if OtzariaMaktabahBridge.shared.isEnabled {
+                    if OtzariaMaayanotBridge.shared.isEnabled {
                         self?.backendCoordinator.commit(.otzaria)
                     }
                     self?.finishSetup()

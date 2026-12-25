@@ -12,7 +12,7 @@ final class MaktabahShareViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        MaktabahSystemAppearance.prepare()
+        MaayanotSystemAppearance.prepare()
         let model = MaktabahCompactShareModel()
         self.model = model
         let root = MaktabahCompactShareView(model: model, cancel: { [weak self] in

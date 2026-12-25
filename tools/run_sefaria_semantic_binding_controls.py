@@ -29,10 +29,10 @@ def main():
         'contract': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift',
         'semantic': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift',
         'host': root / 'Source/SefariaEmbedded/UI/SefariaEmbeddedNativeSurfaceHost.swift',
-        'binding': root / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSefariaSurfaceBinding.swift',
+        'binding': root / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSefariaSurfaceBinding.swift',
         'observation': shared / 'Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift',
         'component': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeComponentBinding.swift',
-        'owner': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift',
+        'owner': shared / 'Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWorkspaceOwner.swift',
         'boundary': root / 'tools/sefaria_binding_control_boundaries.swift',
         'controls': root / 'tools/test_sefaria_semantic_binding.swift',
         'extractionHelper': root / 'tools/run_sefaria_semantic_geometry_controls.py',
@@ -48,7 +48,7 @@ def main():
     semantic = texts['semantic'].replace('import ChavrusaUIRoutingHost\n', '')
     observer = method(texts['host'], '@MainActor protocol SefariaEmbeddedNativeSurfaceObserver:')
     boundary = texts['boundary'].replace('__ACTUAL_HOST_OBSERVER_PROTOCOL__', observer)
-    binding = method(texts['binding'], '@MainActor @Observable\nfinal class MaktabahNativeSefariaSurfaceBinding:')
+    binding = method(texts['binding'], '@MainActor @Observable\nfinal class MaayanotNativeSefariaSurfaceBinding:')
     actual = '\n'.join(['import Foundation\nimport Observation\nimport Synchronization\n',
                          boundary, texts['models'], observation, component, owner, texts['bridge'],
                          texts['contract'], semantic, binding, texts['controls']])

@@ -18,7 +18,7 @@ struct iOSAnnotationEditorSheet: View {
     var nativeSurface: (@MainActor () -> AnyView)? = nil
     // Optional same-scene original List ownership; other presenters keep nil.
     #if !MAKTABAH_EXTENSION
-    var nativeControls: MaktabahNativeAnnotationEditorControls.Attachment? = nil
+    var nativeControls: MaayanotNativeAnnotationEditorControls.Attachment? = nil
     #endif
     @State private var nativeEditorViewID = UUID()
     @FocusState private var nativeTagsFocused: Bool

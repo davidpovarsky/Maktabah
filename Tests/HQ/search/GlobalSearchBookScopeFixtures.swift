@@ -53,8 +53,8 @@ final class LibraryDataManager: @unchecked Sendable {
         return ids.compactMap { booksById[$0] }
     }
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     func resolveBook(stableKey: String, expectedBookId: Int) throws -> BooksData {
         guard let book = LibraryDataManager.shared.booksById[expectedBookId] else {
             throw LibraryBackendError.invalidLocator
@@ -62,12 +62,12 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         return book
     }
 }
-enum MaktabahSearchSnippetFormatter {
+enum MaayanotSearchSnippetFormatter {
     static func formatSnippet(_ snippet: String) -> (NSAttributedString, [String]) {
         (NSAttributedString(string: snippet), [])
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
 __ORIGINAL_ADAPTER_DECLARATIONS__
 }
 enum ScopeSearchState { case idle, loading }

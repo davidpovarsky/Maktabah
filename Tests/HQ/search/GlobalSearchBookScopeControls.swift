@@ -11,7 +11,7 @@ import Foundation
     static func item(backend: BackendID, work: String = "Genesis") throws -> SearchResultItem {
         let locator = TextLocator(backend: backend, workKey: work,
             position: backend == .otzaria ? .legacyLine(42) : .canonicalRef(work + " 1:2"))
-        return try MaktabahBackendAdapter.searchItem(from: LibrarySearchHit(
+        return try MaayanotBackendAdapter.searchItem(from: LibrarySearchHit(
             locator: locator, displayRef: work + " 1:2", heRef: nil,
             snippet: "owned fixture", score: 1))
     }
