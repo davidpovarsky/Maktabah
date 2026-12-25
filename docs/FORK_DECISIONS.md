@@ -1045,3 +1045,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotNavonChat`, `MaayanotNavonBookHost`, `MaayanotNavonChatView`, the "Navon's full screen" part of
   `MaktabahNativeRoutingComposition`.
 - **Test:** `MaayanotNavonChatTests`, `MaayanotNavonChatImportTests`.
+
+### Navon's window has one bar and shows a passage as a quotation (2026-12-25)
+- **What:** With the full screen on, the SDK's window draws no header. The chat's own bar holds the name (from
+  `MaayanotName.hanlin`), the chat's title once it has a real one, history, new chat, the options and, on iPad, the
+  buttons that move the chat to the side column and back. "Ask" hands the SDK a `HanlinQuotation`, not text.
+- **Why:** Owner decision after the first screenshots: two bars on two backgrounds, and raw "> text" in the composer.
+- **Side column:** its options are in the "…" menu, because the two placement buttons take their room.
+- **Typed text stays:** a passage now stands beside words already typed. Only a second passage asks about a new chat.
+- **Removed:** the workaround that opened the chat again when its screen appeared twice; the SDK keeps the draft.
+- **The older chat** still receives the plain text and keeps the window's header.
+- **If undone:** the double bar returns, or the side column has no button to close it.
+- **Where:** `MaayanotNavonChatView`, `MaayanotHanlinPresentationOverlay`, `OtzariaHanlinChatOwner.openQuotation`.
+- **Test:** the quotation tests in `MaayanotNavonChatTests`; the bar was checked on screenshots.

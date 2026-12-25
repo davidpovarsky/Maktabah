@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import UIKit
+import AI_Hanlin
 import HanlinHostContracts
 import HanlinAgentCore
 import HanlinExternalBridge
@@ -243,7 +244,7 @@ final class OtzariaHanlinChatOwner {
 
     func open(conversationID: UUID? = nil, expectedNamespace: HanlinConversationNamespace? = nil,
               initialDraft: String? = nil) {
-        if let navon { navon.open(quotation: initialDraft); return }
+        if let navon { navon.open(draft: initialDraft.map { .init(text: $0) }); return }
         guard inspectorEmbedding == nil, pendingInspectorReopen == nil, presentationCompletion == nil,
               localHandoff == nil, externalFactoryID == nil, inspectorAdmissionID == nil,
               configurationInFlight == nil else { return }
@@ -264,12 +265,18 @@ final class OtzariaHanlinChatOwner {
     /// Explicit quotation goes into the original composer for user review.
     /// This neither sends a message nor changes the current-work read consent.
     func openStudySelection(_ selection: LibraryStudySelectionDraft) {
-        openQuotation(selection.composerText)
+        openQuotation(selection.selectedText, source: selection.title, composerText: selection.composerText)
     }
 
     /// The book page has no study draft; its quotation follows the same rules.
-    func openQuotation(_ composerText: String) {
+    /// - Parameter composerText: the same passage as plain text, for the older chat.
+    func openQuotation(_ passage: String, source: String, composerText: String) {
         guard presentation == nil, composerText.utf8.count <= 32_768 else { return }
+        if let navon {
+            guard let quotation = HanlinQuotation(text: ReaderPassageText.withoutDirectionMarks(passage), source: source) else { return }
+            navon.open(draft: .init(quotation: quotation))
+            return
+        }
         open(initialDraft: composerText)
     }
 

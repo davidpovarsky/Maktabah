@@ -1,6 +1,7 @@
 #if os(iOS)
 import AI_Hanlin
 import HanlinChatCore
+import HanlinChatPresentation
 import HanlinHostContracts
 import SwiftUI
 
@@ -9,11 +10,13 @@ import SwiftUI
 struct MaayanotNavonChatView: View {
     @Bindable var chat: MaayanotNavonChat
     let coversReader: Bool
+    /// The buttons that move the chat to the side column and back; none on iPhone.
+    @Environment(\.hanlinChatPresentationControls) private var placement
     @State private var showsHistory = false
     @State private var longChat: MaayanotNavonChatImport.LongChat?
 
     private var offersNewChat: Binding<Bool> {
-        Binding(get: { chat.unplacedQuotation != nil }, set: { if !$0 { chat.unplacedQuotation = nil } })
+        Binding(get: { chat.unplacedDraft != nil }, set: { if !$0 { chat.unplacedDraft = nil } })
     }
 
     var body: some View {
@@ -31,6 +34,9 @@ struct MaayanotNavonChatView: View {
                         }
                         .accessibilityIdentifier("navon-new-chat")
                     }
+                    if let placement {
+                        ToolbarItem(placement: .topBarTrailing) { placement }
+                    }
                 }
                 .navigationDestination(isPresented: $showsHistory) {
                     history.navigationDestination(item: $longChat) { old in
@@ -39,12 +45,15 @@ struct MaayanotNavonChatView: View {
                 }
         }
         .alert(String(localized: "There is already text in this chat"), isPresented: offersNewChat,
-               presenting: chat.unplacedQuotation) { quotation in
-            Button(String(localized: "New chat")) { chat.startNewChat(quotation: quotation) }
+               presenting: chat.unplacedDraft) { draft in
+            Button(String(localized: "New chat")) { chat.startNewChat(draft: draft) }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: { _ in
             Text(String(localized: "The quotation can open in a new chat."))
         }
+        // The window's only bar is this one, so it carries the name. The side column has two
+        // more buttons in the same width, so there the options share the "…" menu.
+        .hanlinConversationBar(assistantName: MaayanotName.hanlin.text, combinesOptions: !coversReader)
         .maayanotHanlinColors()
         .accessibilityIdentifier("navon-chat")
     }

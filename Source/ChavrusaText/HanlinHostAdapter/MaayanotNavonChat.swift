@@ -26,6 +26,12 @@ struct MaayanotNavonPlace: Equatable {
     let book: OtzariaHanlinCurrentWorkReadScope?
 }
 
+/// What waits unsent in the composer: a passage to ask about, or a question from the launcher.
+struct MaayanotNavonDraft: Equatable {
+    var quotation: HanlinQuotation?
+    var text: String?
+}
+
 /// The window's authority over its library, implemented by the native routing owner.
 @MainActor
 protocol MaayanotNavonAuthority: AnyObject {
@@ -47,16 +53,16 @@ final class MaayanotNavonChat {
     private(set) var conversation: HanlinHostedConversation?
     /// The chat could not be opened. The window says so instead of loading for ever.
     private(set) var isUnavailable = false
-    /// A quotation that found text already written in the composer, which the SDK kept.
-    var unplacedQuotation: String?
+    /// A draft that found another one in the composer, which the SDK kept.
+    var unplacedDraft: MaayanotNavonDraft?
 
     @ObservationIgnored let application: HanlinApplicationContext
     @ObservationIgnored private let authority: any MaayanotNavonAuthority
     @ObservationIgnored private let onSourceUnavailable: @MainActor () -> Void
     @ObservationIgnored private var place: MaayanotNavonPlace?
-    @ObservationIgnored private var quotation: String?
-    /// The quotation the open chat was given, until the composer has it.
-    @ObservationIgnored private var lastQuotation: String?
+    @ObservationIgnored private var draft: MaayanotNavonDraft?
+    /// The draft the open chat was given, until the composer has it.
+    @ObservationIgnored private var lastDraft: MaayanotNavonDraft?
     /// Kept after the window closes, so pulling it down does not lose the chat.
     @ObservationIgnored private var lastConversationID: UUID?
     /// The study profile, group and library the open chat belongs to. It stays when the
@@ -71,7 +77,6 @@ final class MaayanotNavonChat {
     @ObservationIgnored private var retired = false
     /// The session whose screen is in the window now.
     @ObservationIgnored private var visibleScreen: UUID?
-    @ObservationIgnored private var isGivenAgain = false
 
     init(application: HanlinApplicationContext, authority: any MaayanotNavonAuthority,
          oldChats: OtzariaHanlinConversationStore? = nil, onSourceUnavailable: @escaping @MainActor () -> Void) {
@@ -100,15 +105,15 @@ final class MaayanotNavonChat {
 
     // MARK: Opening and closing
 
-    /// A quotation goes into the chat on screen, or into a new one, as "Ask" always did.
+    /// A draft goes into the chat on screen, or into a new one, as "Ask" always did.
     /// It waits in the composer; nothing is sent.
-    func open(quotation: String? = nil) {
+    func open(draft: MaayanotNavonDraft? = nil) {
         guard !retired else { return }
-        if isPresented, quotation == nil, conversation != nil { return }
-        let isHere = isPresented || (quotation == nil && (try? authority.namespace()) == chatNamespace)
+        if isPresented, draft == nil, conversation != nil { return }
+        let isHere = isPresented || (draft == nil && (try? authority.namespace()) == chatNamespace)
         isPresented = true
-        if isHere, let lastConversationID { mount(lastConversationID, quotation: quotation) }
-        else { startNewChat(quotation: quotation) }
+        if isHere, let lastConversationID { mount(lastConversationID, draft: draft) }
+        else { startNewChat(draft: draft) }
         importOldChats()
         watch()
     }
@@ -116,14 +121,14 @@ final class MaayanotNavonChat {
     func open(conversationID: UUID) {
         guard !retired, isPresented else { return }
         guard conversation?.session.conversationID != conversationID else { return }
-        mount(conversationID, quotation: nil)
+        mount(conversationID, draft: nil)
     }
 
-    func startNewChat(quotation: String? = nil) {
+    func startNewChat(draft: MaayanotNavonDraft? = nil) {
         guard !retired, isPresented else { return }
-        unplacedQuotation = nil
+        unplacedDraft = nil
         chatNamespace = nil
-        mount(UUID(), quotation: quotation)
+        mount(UUID(), draft: draft)
     }
 
     /// The history list has already closed the chat it deleted.
@@ -134,7 +139,7 @@ final class MaayanotNavonChat {
 
     /// Also called when the window is gone after `openSource` asked for that.
     func close() {
-        isPresented = false; unplacedQuotation = nil; watching = UUID()
+        isPresented = false; unplacedDraft = nil; watching = UUID()
         enqueue { [weak self] in
             guard let self, !self.isPresented else { return }
             await self.release()
@@ -174,16 +179,7 @@ final class MaayanotNavonChat {
 
     // MARK: Sessions
 
-    /// SwiftUI reports the first screen of a new window twice, with no leaving between.
-    /// The SDK's composer then starts over and drops the quotation it was given, so the
-    /// chat opens once more with it. Once only, so a second repeat cannot become a loop.
-    func screenAppeared(_ session: UUID) {
-        defer { visibleScreen = session }
-        guard visibleScreen == session, let current = conversation, current.session.id == session,
-              current.initialDraftPlacement == .placed, let lastQuotation else { return }
-        isGivenAgain = true
-        mount(current.session.conversationID, quotation: lastQuotation)
-    }
+    func screenAppeared(_ session: UUID) { visibleScreen = session }
     func screenDisappeared(_ session: UUID) { if visibleScreen == session { visibleScreen = nil } }
 
     /// One change at a time: the SDK refuses a chat that is still closing.
@@ -192,18 +188,18 @@ final class MaayanotNavonChat {
         transition = Task { await previous?.value; await work() }
     }
 
-    private func mount(_ id: UUID, quotation: String?) {
+    private func mount(_ id: UUID, draft: MaayanotNavonDraft?) {
         isUnavailable = false
-        if let quotation { self.quotation = quotation }
+        if let draft { self.draft = draft }
         lastConversationID = id
         enqueue { [weak self] in
             guard let self, self.isPresented, !self.retired, self.lastConversationID == id else { return }
             // Two changes in the reader at once ask twice; the first already opened the right place.
-            if self.quotation == nil, let current = self.conversation, current.isOpen,
+            if self.draft == nil, let current = self.conversation, current.isOpen,
                current.session.conversationID == id, let now = try? self.authority.place(), now == self.place { return }
-            // A quotation still waiting in a composer that never appeared must not be lost with it.
-            if self.quotation == nil, let current = self.conversation, current.session.conversationID == id,
-               current.initialDraftPlacement == .waiting { self.quotation = self.lastQuotation }
+            // A question still waiting in a composer that never appeared must not be lost with it.
+            if self.draft == nil, let current = self.conversation, current.session.conversationID == id,
+               current.initialDraftPlacement == .waiting { self.draft = self.lastDraft }
             await self.release()
             guard self.isPresented, !self.retired, self.lastConversationID == id else { return }
             do { try self.issue(id) }
@@ -217,8 +213,8 @@ final class MaayanotNavonChat {
         let (session, library) = try authority.issue(conversationID: id, namespace: namespace, for: place)
         chatNamespace = namespace
         do {
-            conversation = try application.openHostedConversation(session: session, initialDraft: quotation,
-                validate: { [weak self] in
+            conversation = try application.openHostedConversation(session: session, initialDraft: draft?.text,
+                initialQuotation: draft?.quotation, validate: { [weak self] in
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.authority.validate(session)
                 }, services: { session, original in
@@ -226,10 +222,10 @@ final class MaayanotNavonChat {
                 })
         } catch { authority.close(session); throw error }
         self.place = place
-        // Given again, it may meet its own saved copy in the composer. That is not the
-        // reader's text, so nothing is remembered that would ask about a new chat.
-        lastQuotation = isGivenAgain ? nil : quotation
-        quotation = nil; isGivenAgain = false
+        lastDraft = draft
+        draft = nil
+        // Known at once, unlike the text, which waits for the composer's screen.
+        if conversation?.initialQuotationPlacement == .keptExistingDraft { offerNewChat() }
     }
 
     private func release() async {
@@ -251,16 +247,20 @@ final class MaayanotNavonChat {
         guard isPresented, !retired, let now = try? authority.place() else { return }
         guard let current = conversation else {
             // The window was not ready when the chat was asked for, and now it is.
-            if isUnavailable, let lastConversationID { mount(lastConversationID, quotation: nil) }
+            if isUnavailable, let lastConversationID { mount(lastConversationID, draft: nil) }
             return
         }
         guard current.isOpen else { return }
-        if current.initialDraftPlacement == .keptExistingDraft, let lastQuotation {
-            self.lastQuotation = nil
-            unplacedQuotation = lastQuotation
-        }
+        if current.initialDraftPlacement == .keptExistingDraft { offerNewChat() }
         guard now != place, !current.isActive else { return }
-        mount(current.session.conversationID, quotation: nil)
+        mount(current.session.conversationID, draft: nil)
+    }
+
+    /// Once for each draft, or closing the question would bring it back.
+    private func offerNewChat() {
+        guard let lastDraft else { return }
+        self.lastDraft = nil
+        unplacedDraft = lastDraft
     }
 
     private func watch() {
