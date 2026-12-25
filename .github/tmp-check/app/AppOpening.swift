@@ -39,20 +39,23 @@ final class AppOpening: NSObject {
     private var busy = false
 
     /// Called once, before the first scene connects.
-    func install(_ art: AppOpeningArt, arguments: [String] = ProcessInfo.processInfo.arguments,
-                 environment: [String: String] = ProcessInfo.processInfo.environment) {
+    func install(_ art: AppOpeningArt) {
         self.art = art
-        guard art.plays != .whenAsked, Self.isWanted(arguments: arguments, environment: environment) else { return }
+        guard art.plays != .whenAsked, Self.isWanted() else { return }
         if art.plays == .onceAfterInstall, UserDefaults.standard.bool(forKey: Self.shownKey) { return }
         let center = NotificationCenter.default
-        center.addObserver(self, selector: #selector(sceneWillConnect), name: UIScene.willConnectNotification, object: nil)
+        center.addObserver(self, selector: #selector(sceneWillConnect),
+                           name: UIScene.willConnectNotification, object: nil)
         center.addObserver(self, selector: #selector(sceneWillEnterForeground),
                            name: UIScene.willEnterForegroundNotification, object: nil)
-        center.addObserver(self, selector: #selector(sceneLeft), name: UIScene.didEnterBackgroundNotification, object: nil)
-        center.addObserver(self, selector: #selector(sceneLeft), name: UIScene.didDisconnectNotification, object: nil)
+        center.addObserver(self, selector: #selector(sceneLeft),
+                           name: UIScene.didEnterBackgroundNotification, object: nil)
+        center.addObserver(self, selector: #selector(sceneLeft),
+                           name: UIScene.didDisconnectNotification, object: nil)
     }
 
-    static func isWanted(arguments: [String], environment: [String: String]) -> Bool {
+    static func isWanted(arguments: [String] = ProcessInfo.processInfo.arguments,
+                         environment: [String: String] = ProcessInfo.processInfo.environment) -> Bool {
         #if targetEnvironment(macCatalyst)
         return false
         #else
@@ -63,7 +66,13 @@ final class AppOpening: NSObject {
         #endif
     }
 
-    /// What opened the app, as UIKit tells it before anything is drawn. Whoever asked for one thing gets it at once.
+    /// The app delegate's `configurationForConnecting` is the only place where UIKit tells what opened the app before
+    /// anything is drawn. Whoever asked for one thing gets it at once.
+    func connect(_ session: UISceneSession, _ options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        sceneConnects(options)
+        return UISceneConfiguration(name: session.configuration.name, sessionRole: session.role)
+    }
+
     func sceneConnects(_ options: UIScene.ConnectionOptions) {
         if !options.urlContexts.isEmpty || !options.userActivities.isEmpty
             || options.notificationResponse != nil || options.shortcutItem != nil {
@@ -78,8 +87,10 @@ final class AppOpening: NSObject {
     }
 
     /// Plays now, over the app as it is.
-    func play(in scene: UIWindowScene) {
-        guard let art, window == nil else { return }
+    func play() {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let art, window == nil, Self.isWanted(),
+              let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { return }
         used = true
         started = true
         shownLongEnough = false

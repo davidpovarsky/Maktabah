@@ -1,0 +1,19 @@
+import SwiftUI
+import UIKit
+final class Delegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        AppOpening.shared.connect(session, options)
+    }
+}
+@main struct Check: App {
+    @UIApplicationDelegateAdaptor(Delegate.self) private var delegate
+    @Environment(\.scenePhase) private var phase
+    @State private var ready = false
+    init() { AppOpening.shared.install(UserDefaults.standard.string(forKey: "live") == "miniApps" ? .miniApps : .cherri) }
+    var body: some Scene {
+        WindowGroup { NavigationStack { Group { if ready { Text("ready \(String(describing: phase))") } else {
+            ProgressView("storage").onAppear { AppOpening.shared.appIsBusy(true) }.onDisappear { AppOpening.shared.appIsBusy(false) }
+                .task { Thread.sleep(forTimeInterval: 0.4); try? await Task.sleep(for: .seconds(2.6)); ready = true } } }.navigationTitle("App") } }
+        WindowGroup(id: "second", for: UUID.self) { _ in Text("second") }
+    }
+}

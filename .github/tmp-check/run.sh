@@ -8,13 +8,15 @@ for mode in "-swift-version 5" "-swift-version 6" "-swift-version 6 -default-iso
 $C -swift-version 6 -o $A/Opening $F 2>&1 | grep error: ; ls $A/Opening || exit 1
 cp $T/Info.plist $A/
 swiftc_mac() { SDKROOT=$(xcrun --sdk macosx --show-sdk-path) xcrun swiftc -swift-version 5 -o /tmp/sheet .github/tmp-check/sheet.swift; }; swiftc_mac 2>&1 | grep error; ls /tmp/sheet
-codesign -s - -f $A
+S=/tmp/SwiftUICheck.app; mkdir -p $S; cp $T/SwiftUIApp.swift.txt /tmp/SwiftUIApp.swift
+$C -swift-version 6 -o $S/Opening /tmp/SwiftUIApp.swift $T/AppOpening.swift $T/art/*.swift 2>&1 | grep error:
+sed 's/check.opening/check.swiftui/' $T/Info.plist > $S/Info.plist; codesign -s - -f $A $S
 xcrun simctl list runtimes; RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and "iOS" in r["identifier"]][-1])')
 types=$(xcrun simctl list devicetypes)
 ipad=$(echo "$types" | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1); phone=$(echo "$types" | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPhone-17$|com.apple.CoreSimulator.SimDeviceType.iPhone-17[^-e)]*' | head -1)
 B=check.opening
 case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say "$n $2 $RT"; {
-  U=$(xcrun simctl create $n $2 $RT); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; xcrun simctl install $U $A
+  U=$(xcrun simctl create $n $2 $RT); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; xcrun simctl install $U $A; xcrun simctl install $U $S
   xcrun simctl spawn $U defaults write com.apple.keyboard.preferences x 1; sleep 20
   xcrun simctl launch $U $B >/dev/null; sleep 8; xcrun simctl terminate $U $B; sleep 2
   shot() { name=$n-$1; shift
@@ -28,5 +30,6 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
     shot navon -AppOpening -live navon
   else
     for a in asufot pinkha notebook niv signedIn oneBusAway; do shot $a -AppOpening -live $a; done
+    B=check.swiftui; shot swiftui -AppOpening -live miniApps; shot swiftui-cherri -AppOpening
   fi
 }

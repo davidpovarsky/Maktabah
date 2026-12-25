@@ -10,8 +10,7 @@ import UIKit
         return true
     }
     func application(_ a: UIApplication, configurationForConnecting s: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        AppOpening.shared.sceneConnects(options)
-        let c = UISceneConfiguration(name: nil, sessionRole: s.role); c.delegateClass = Scene.self; return c
+        let c = AppOpening.shared.connect(s, options); c.delegateClass = Scene.self; return c
     }
 }
 final class Scene: UIResponder, UIWindowSceneDelegate {
@@ -20,7 +19,7 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
         let w = UIWindow(windowScene: scene as! UIWindowScene); window = w
         let c = UIViewController(); c.view.backgroundColor = .darkGray; w.rootViewController = c; w.makeKeyAndVisible()
         if Sheet.live != nil { c.view.backgroundColor = .systemGroupedBackground
-            if Sheet.live == "signedIn" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { AppOpening.shared.play(in: scene as! UIWindowScene) } }
+            if Sheet.live == "signedIn" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { AppOpening.shared.play() } }
             return }
         let page = UserDefaults.standard.integer(forKey: "page")
         let names = [["asufot", "pinkha", "notebook", "navon"], ["miniApps", "pureline", "oneBusAway", "niv"], ["cherri", "signedIn"]][page]
