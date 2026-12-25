@@ -71,7 +71,7 @@ final class AnnotationRepository: @unchecked Sendable {
     func normalizedTagName(_ tag: String) -> String { tag.lowercased() }
 }
 enum AnnotationLocalEditorPersistence { static let namespace = "unused-rich-fixture" }
-enum AnnotationLocalEditorError: Error { case wrongOwner, missingAnnotation }
+enum AnnotationLocalEditorError: Error { case noConnection, wrongOwner, missingAnnotation }
 enum AnnotationExchangeError: Error { case corruptRecord }
 enum AnnotationPlainWriteError: Error { case unavailable, requiresExpandedEditor }
 struct AnnotationExchangePlatformDigest {}

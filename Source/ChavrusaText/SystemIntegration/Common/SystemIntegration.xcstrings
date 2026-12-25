@@ -1364,6 +1364,35 @@
         }
       }
     },
+    "Notes are not open. Close the app, open it again and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes are not open. Close the app, open it again and try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערות אינן פתוחות. יש לסגור את האפליקציה, לפתוח אותה שוב ולנסות שוב."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملاحظات غير مفتوحة. أغلق التطبيق وافتحه من جديد ثم حاول مجدداً."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan belum terbuka. Tutup aplikasi, buka lagi, lalu coba kembali."
+          }
+        }
+      }
+    },
     "Existing notes were preserved in both locations. Choose the data folder in the app.": {
       "extractionState": "manual",
       "localizations": {

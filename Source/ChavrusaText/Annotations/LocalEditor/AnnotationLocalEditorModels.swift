@@ -5,10 +5,17 @@ import OtzariaActionCore
 import AnytypeOriginalEditor
 #endif
 
-enum AnnotationLocalEditorError: Error, Sendable, Equatable {
+enum AnnotationLocalEditorError: LocalizedError, Sendable, Equatable {
     case noConnection, retired, busy, wrongOwner, wrongProfile, missingAnnotation
     case unsupportedBody, unsupportedEnvelope, staleBody, pendingDeletion
     case invalidPreview, invalidIntent, corruptRecord
+
+    /// Only the case a person can act on has words; the others keep the system's text.
+    var errorDescription: String? {
+        self == .noConnection
+            ? String(localized: "Notes are not open. Close the app, open it again and try again.", table: "SystemIntegration")
+            : nil
+    }
 }
 
 /// A synchronous, one-way lifetime. Retirement performs no I/O or client
