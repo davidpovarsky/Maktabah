@@ -192,7 +192,7 @@ class ProductScopeControls(unittest.TestCase):
             images[name + '.framework'] = app / 'Frameworks' / (name + '.framework')
         for name, directory in images.items():
             directory.mkdir(parents=True, exist_ok=True)
-            executable = 'Maktabah' if name == app.name else name[:-len('.framework')]
+            executable = 'Maayanot' if name == app.name else name[:-len('.framework')]
             (directory / 'Info.plist').write_bytes(plistlib.dumps({'CFBundleExecutable': executable}))
             (directory / executable).write_bytes(('SYNTHETIC IMAGE ONLY ' + name).encode())
         runtime = RUNTIME.RUNTIME + '.framework'

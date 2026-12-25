@@ -402,7 +402,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Maktabah-iOS-${{ inputs.data_profile }}-unsigned-ipa-not-installable
-          path: Maktabah-${{ inputs.data_profile }}-unsigned.ipa
+          path: Maayanot-${{ inputs.data_profile }}-unsigned.ipa
           compression-level: 0
           if-no-files-found: error
 

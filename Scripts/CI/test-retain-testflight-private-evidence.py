@@ -92,7 +92,7 @@ class TestFlightBoundaries(unittest.TestCase):
         self.sidecar.write_text(hashlib.sha256(self.ipa_bytes).hexdigest() + '  ' + str(self.ipa) + '\n')
         dsym = self.build / 'Maktabah-iOS.xcarchive/dSYMs/Maayanot.app.dSYM/Contents/Resources/DWARF'
         dsym.mkdir(parents=True)
-        (dsym / 'Maktabah').write_bytes(b'SYNTHETIC DSYM')
+        (dsym / 'Maayanot').write_bytes(b'SYNTHETIC DSYM')
         (self.build / 'Maktabah-iOS.xcarchive/Info.plist').write_bytes(b'SYNTHETIC ARCHIVE METADATA')
         original = self.root / 'build/original-editor-testflight'
         original.mkdir()
