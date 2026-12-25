@@ -49,17 +49,24 @@ final class MaayanotNavonSharedAccountsTests: XCTestCase {
         return reference
     }
 
+    /// The SDK keeps one chat context for the life of a process, so a test that needs these
+    /// made-up accounts in it must run alone: select it with `-only-testing`.
     private func open() throws -> HanlinApplicationContext {
-        let context = try HanlinApplicationContext(configuration: .init(appIdentifier: suite, storage: .inMemory,
-            credentials: .init(service: suite), externalCredentials: source, embeddedHost: true))
-        application = context
-        return context
+        do {
+            let context = try HanlinApplicationContext(configuration: .init(appIdentifier: suite, storage: .inMemory,
+                credentials: .init(service: suite), externalCredentials: source,
+                runtime: .applicationSupport(appIdentifier: XCTUnwrap(Bundle.main.bundleIdentifier)), embeddedHost: true))
+            application = context
+            return context
+        } catch HanlinApplicationError.incompatibleRuntimeContainer {
+            throw XCTSkip("This process already has a chat context. Run this test alone.")
+        }
     }
 
     // MARK: Providers
 
     func testEveryIdentifierIsOneOfTheSDKs() throws {
-        let rows = Dictionary(uniqueKeysWithValues: try open().providers().map { ($0.configuration.identifier, $0.configuration) })
+        let rows = Dictionary(uniqueKeysWithValues: try OtzariaHanlinApplicationCatalog.context().providers().map { ($0.configuration.identifier, $0.configuration) })
         let registry = ProviderRegistry(preferences: other.preferences)
         for (shared, sdk) in MaayanotNavonSharedAccounts.builtInProviders {
             let row = try XCTUnwrap(rows[sdk], sdk)
