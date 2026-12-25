@@ -155,6 +155,7 @@ struct iPhoneLayout: View {
             iOSLibraryView()
                 .modifier(MaayanotNativeRoutingSurface(kind: .library))
                 .navigationTitle(iOSTab.viewer.title)
+                .opensWithLargeTitle()
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .viewer),
