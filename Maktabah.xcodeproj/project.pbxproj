@@ -20,6 +20,7 @@
 		F472D8A81A2440738F2B7EED /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		95AC139B33AD4C11A14A5557 /* MaktabahSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaktabahSearchSnippetFormatter.swift */; };
 		DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */; };
+		DA1A20261225000000000002 /* MaayanotOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261225000000000001 /* MaayanotOpening.swift */; };
 		DA1A20261221000000000005 /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A20261221000000000004 /* iTorahDiagnosticsKit */; };
 		F5B7AD9BDB9271AFAEECC004 /* Names.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */; };
 		F5B7AD9BDB9271AFAEECC003 /* MaayanotName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */; };
@@ -5751,6 +5752,7 @@
 /* Begin PBXFileReference section */
 		DA1A20261222000000000001 /* Credits.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Credits.xcstrings; path = Source/ChavrusaText/Support/Credits.xcstrings; sourceTree = SOURCE_ROOT; };
 		DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotDiagnosticsReport.swift; path = Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift; sourceTree = SOURCE_ROOT; };
+		DA1A20261225000000000001 /* MaayanotOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotOpening.swift; path = Source/ChavrusaText/Support/MaayanotOpening.swift; sourceTree = SOURCE_ROOT; };
 		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
 		A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift; sourceTree = SOURCE_ROOT; };
 		E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift"; sourceTree = "<group>"; };
@@ -9360,6 +9362,7 @@
 				4BDAB98B2F69E860007D0945 /* SettingsView.swift */,
 				F32BA47A300EDD14002EA1F6 /* SettingsViewModel.swift */,
 				DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */,
+				DA1A20261225000000000001 /* MaayanotOpening.swift */,
 				DA1A20261222000000000001 /* Credits.xcstrings */,
 				F39B6EE030595DC100CB5E1C /* Setting.xcstrings */,
 			);
@@ -12159,6 +12162,7 @@
 			files = (
 				1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */,
 				DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */,
+				DA1A20261225000000000002 /* MaayanotOpening.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
 				2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */,
 				703D29381F15B4BFF5A04051 /* LibraryStudyAnnotatedText.swift in Sources */,
