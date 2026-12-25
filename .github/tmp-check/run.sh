@@ -11,12 +11,15 @@ swiftc_mac() { SDKROOT=$(xcrun --sdk macosx --show-sdk-path) xcrun swiftc -swift
 S=/tmp/SwiftUICheck.app; mkdir -p $S; cp $T/SwiftUIApp.swift.txt /tmp/SwiftUIApp.swift
 $C -swift-version 6 -o $S/Opening /tmp/SwiftUIApp.swift $T/AppOpening.swift $T/art/*.swift 2>&1 | grep error:
 sed 's/check.opening/check.swiftui/' $T/Info.plist > $S/Info.plist; codesign -s - -f $A $S
+K=/tmp/UIKitCheck.app; mkdir -p $K; cp $T/UIKitApp.swift.txt /tmp/UIKitApp.swift
+$C -module-name Opening -swift-version 6 -o $K/Opening /tmp/UIKitApp.swift $T/AppOpening.swift $T/art/*.swift 2>&1 | grep error:
+sed 's/check.opening/check.uikit/; s#<key>UIApplicationSupportsMultipleScenes</key><true/>#&<key>UISceneConfigurations</key><dict><key>UIWindowSceneSessionRoleApplication</key><array><dict><key>UISceneConfigurationName</key><string>Default</string><key>UISceneDelegateClassName</key><string>Opening.SceneDelegate</string></dict></array></dict>#' $T/Info.plist > $K/Info.plist; plutil -p $K/Info.plist | grep -A8 Scene; codesign -s - -f $K
 xcrun simctl list runtimes; RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and "iOS" in r["identifier"]][-1])')
 types=$(xcrun simctl list devicetypes)
 ipad=$(echo "$types" | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1); phone=$(echo "$types" | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPhone-17$|com.apple.CoreSimulator.SimDeviceType.iPhone-17[^-e)]*' | head -1)
 B=check.opening
 case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say "$n $2 $RT"; {
-  U=$(xcrun simctl create $n $2 $RT); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; xcrun simctl install $U $A; xcrun simctl install $U $S
+  U=$(xcrun simctl create $n $2 $RT); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; xcrun simctl install $U $A; xcrun simctl install $U $S; xcrun simctl install $U $K
   xcrun simctl spawn $U defaults write com.apple.keyboard.preferences x 1; sleep 20
   xcrun simctl launch $U $B >/dev/null; sleep 8; xcrun simctl terminate $U $B; sleep 2
   shot() { name=$n-$1; shift
@@ -24,13 +27,12 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
     ( xcrun simctl launch --console-pty $U $B "$@" > $OUT/$name.log 2>&1 & ) ; sleep 9; kill -INT $R; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $R 2>/dev/null || break; sleep 1; done; kill -9 $R 2>/dev/null; xcrun simctl terminate $U $B; sleep 2; say "== $name"; grep OPENING $OUT/$name.log; /tmp/sheet $OUT/$name.mp4 $name; }
   say booted
   still() { xcrun simctl launch $U $B -page $1 -x $2; sleep 14; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; sips -s format jpeg -s formatOptions 70 -Z 2000 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "B64BEGIN page$1-$2"; base64 -b 76 -i /tmp/s.jpg; echo; echo "B64END"; }
-  if [ $DEV = ipad ]; then
-    still 1 light; still 1 light; B=check.swiftui; shot swiftui -AppOpening -live miniApps
-  else
-    B=check.swiftui; xcrun simctl launch $U $B; sleep 25; xcrun simctl terminate $U $B; sleep 3
-    ( xcrun simctl launch --console-pty $U $B -AppOpening -live miniApps > /tmp/c1.log 2>&1 & ); sleep 30; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; say "NORMAL"; cat /tmp/c1.log
-    sleep 3; ( xcrun simctl launch --console-pty --wait-for-debugger $U $B >/dev/null 2>&1 & ); sleep 1; xcrun simctl terminate $U $B
-    xcrun simctl openurl $U openingcheck://x; sleep 25; xcrun simctl io $U screenshot /tmp/t.png; xcrun simctl spawn $U defaults read $B; xcrun simctl terminate $U $B
-    for f in s t; do sips -s format jpeg -Z 700 /tmp/$f.png --out /tmp/$f.jpg >/dev/null; echo "B64BEGIN shot-$f"; base64 -b 76 -i /tmp/$f.jpg; echo; echo "B64END"; done
-  fi
+  run() { D=$1; shift; say "== $*"; ( xcrun simctl launch --console-pty $U "$@" > /tmp/c.log 2>&1 & ); sleep $D; xcrun simctl io $U screenshot /tmp/s$N.png; xcrun simctl terminate $U $1; cat /tmp/c.log; sips -s format jpeg -Z 700 /tmp/s$N.png --out /tmp/s$N.jpg >/dev/null; echo "B64BEGIN shot-$N"; base64 -b 76 -i /tmp/s$N.jpg; echo; echo "B64END"; N=$((N+1)); sleep 3; }
+  N=1
+  run 22 check.uikit; run 14 check.uikit
+  run 22 check.swiftui -old YES; run 14 check.swiftui -old YES; run 14 check.swiftui -AppOpening; run 14 check.swiftui -AppOpening
+  xcrun simctl launch $U com.apple.mobilesafari; sleep 8; run 14 check.swiftui -AppOpening
+  xcrun simctl spawn $U defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown $U; xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; sleep 10
+  run 12 check.opening
+  for x in notebook navon asufot oneBusAway pinkha; do ( xcrun simctl launch $U check.opening -AppOpening -live $x -slow YES & ); sleep 3; for k in 1 2 3 4; do xcrun simctl io $U screenshot /tmp/r$k.png; done; for k in 1 2 3 4; do sips -s format jpeg -Z 500 /tmp/r$k.png --out /tmp/r.jpg >/dev/null; echo "B64BEGIN reduced-$x-$k"; base64 -b 76 -i /tmp/r.jpg; echo; echo "B64END"; done; sleep 5; xcrun simctl terminate $U check.opening; done
 }

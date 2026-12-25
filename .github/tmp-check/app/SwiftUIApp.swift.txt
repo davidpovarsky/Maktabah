@@ -3,9 +3,13 @@ import UIKit
 final class Delegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         print("CHECK configuration", session.role.rawValue, session.configuration.name ?? "nil", options.urlContexts.count); fflush(stdout)
-        return AppOpening.shared.connect(session, options)
+        let c = AppOpening.shared.connect(session, options)
+        if UserDefaults.standard.bool(forKey: "old") { c.delegateClass = nil }
+        print("CHECK delegate", String(describing: c.delegateClass)); return c
     }
 }
+@MainActor final class Watch: NSObject { static let shared = Watch(); func start() { for n in [UIScene.willConnectNotification, UIScene.willEnterForegroundNotification] { NotificationCenter.default.addObserver(self, selector: #selector(note), name: n, object: nil) } }
+    @objc func note(_ n: Notification) { print("CHECK", n.name.rawValue, String(describing: (n.object as? UIScene)?.delegate), (n.object as? UIScene)?.session.persistentIdentifier ?? ""); fflush(stdout) } }
 @main struct Check: App {
     @UIApplicationDelegateAdaptor(Delegate.self) private var delegate
     @Environment(\.scenePhase) private var phase
@@ -16,7 +20,7 @@ final class Delegate: NSObject, UIApplicationDelegate {
             let now = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.map { scene in "\(scene.activationState.rawValue) " + scene.windows.map { "\(type(of: $0)):\(String(format: "%.1f", $0.layer.presentation()?.opacity ?? -1))\($0.isKeyWindow ? "*" : "")" }.joined(separator: " ") }.joined(separator: " | ")
             if now != UserDefaults.standard.string(forKey: "last") ?? "" { UserDefaults.standard.set(now, forKey: "last"); print("CHECK", String(format: "%.2f", ProcessInfo.processInfo.systemUptime), now); fflush(stdout) }
         } }
-        _ = last; last = ""
+        Watch.shared.start(); _ = last; last = ""
         AppOpening.shared.install(UserDefaults.standard.string(forKey: "live") == "miniApps" ? .miniApps : .cherri) }
     var body: some Scene {
         WindowGroup { NavigationStack { Group { if ready { Text("ready \(String(describing: phase))").onAppear { print("CHECK ready"); fflush(stdout) }.onOpenURL { print("CHECK url", $0); fflush(stdout) } } else {
