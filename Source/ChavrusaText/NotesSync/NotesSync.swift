@@ -313,24 +313,36 @@ enum NotesSyncLibrary {
 }
 
 extension AnnotationBookResolver.Library {
-    /// Straight from the file of the library: the catalogue on screen may be of Sefaria.
-    static let current = Self(
-        title: { id in
-            try? OtzariaMaktabahBridge.shared.withDatabase { db in
-                try db.fetch(query: "SELECT title FROM book WHERE id = ?", parameters: [id]) { $0.string(at: 0) ?? "" }.first
-            }
-        },
-        books: { title in
-            (try? OtzariaMaktabahBridge.shared.withDatabase { db in
-                try db.fetch(query: "SELECT id FROM book WHERE title = ? ORDER BY id", parameters: [title]) { $0.int(at: 0) }
-            }) ?? []
-        },
-        line: { book, line in lines("l.bookId = ? AND l.lineIndex = ?", [book, line]).first?.text },
-        lines: { book in lines("l.bookId = ?", [book]) }
-    )
+    typealias Access = @Sendable ((SQLiteDatabase) throws -> Void) throws -> Void
 
-    private static func lines(_ condition: String, _ parameters: [Any]) -> [(index: Int, text: String)] {
-        (try? OtzariaMaktabahBridge.shared.withDatabase { db in
+    /// Straight from the file of the library: the catalogue on screen may be of Sefaria.
+    static let current = Self { work in try OtzariaMaktabahBridge.shared.withDatabase(work) }
+
+    init(_ access: @escaping Access) {
+        self.init(
+            title: { id in
+                Self.read(access) { db in
+                    try db.fetch(query: "SELECT title FROM book WHERE id = ?", parameters: [id]) { $0.string(at: 0) ?? "" }
+                }.first
+            },
+            books: { title in
+                Self.read(access) { db in
+                    try db.fetch(query: "SELECT id FROM book WHERE title = ? ORDER BY id", parameters: [title]) { $0.int(at: 0) }
+                }
+            },
+            line: { Self.lines(access, "l.bookId = ? AND l.lineIndex = ?", [$0, $1]).first?.text },
+            lines: { Self.lines(access, "l.bookId = ?", [$0]) }
+        )
+    }
+
+    private static func read<Row>(_ access: @escaping Access, _ work: (SQLiteDatabase) throws -> [Row]) -> [Row] {
+        var rows: [Row] = []
+        try? access { rows = try work($0) }
+        return rows
+    }
+
+    private static func lines(_ access: @escaping Access, _ condition: String, _ parameters: [Any]) -> [(index: Int, text: String)] {
+        read(access) { db in
             let capabilities = try OtzariaDatabaseCapabilities(database: db)
             let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)
             let content = OtzariaLineContentCompatibility.projection(capabilities: capabilities)
@@ -340,7 +352,7 @@ extension AnnotationBookResolver.Library {
                 """, parameters: parameters) { row in
                     (index: row.int(at: 1), text: try decoder.decode(row: row, at: 2).otsariaPlainText)
                 }
-        }) ?? []
+        }
     }
 }
 #endif

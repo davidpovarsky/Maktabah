@@ -98,6 +98,37 @@ final class NotesSyncStoreTests: XCTestCase {
         XCTAssertTrue(server.records.isEmpty)
     }
 
+    /// A file of notes from Maayanot on Linux, and the library that they were written in. Both are given to the test, as the
+    /// library is too big to keep here. The numbers are spoiled first, so each place is found by the title and the words.
+    func testNotesFromLinuxFindTheirPlacesInARealLibrary() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let folder = environment["NOTES_SYNC_LIBRARY"].map({ URL(fileURLWithPath: $0) }) else { throw XCTSkip("no library") }
+        let database = try SQLiteDatabase(path: folder.appendingPathComponent("seforim.db").path)
+        let library = AnnotationBookResolver.Library { try $0(database) }
+        let data = try Data(contentsOf: folder.appendingPathComponent("notes.json"))
+        let resolver = AnnotationBookResolver(library: library)
+        let original = try AnnotationJsonSerializer.decode(from: data)
+        XCTAssertGreaterThan(original.count, 30)
+        for note in original {
+            XCTAssertEqual(try XCTUnwrap(library.line(note.bkId, note.contentId) as NSString?).substring(with: note.rangeDiacritics), note.context)
+            XCTAssertNotNil(resolver.title(of: note))
+        }
+        var waiting = 0
+        let found = try AnnotationJsonSerializer.decode(from: data) { note, title in
+            let spoiled = Annotation(id: nil, bkId: 900_000 + note.bkId, contentId: 900_000, range: note.range, rangeDiacritics: note.rangeDiacritics,
+                                     colorHex: note.colorHex, type: note.type, note: note.note, createdAt: note.createdAt, context: note.context,
+                                     page: note.page, part: note.part, tags: note.tags, ckRecordId: note.ckRecordId, lastModified: note.lastModified,
+                                     backendLocator: note.backendLocator)
+            let place = resolver.resolve(spoiled, bookTitle: title)
+            if place == nil { waiting += 1 }
+            return place
+        }
+        let places = Dictionary(uniqueKeysWithValues: original.map { ($0.ckRecordId, [$0.bkId, $0.contentId]) })
+        for note in found { XCTAssertEqual([note.bkId, note.contentId], places[note.ckRecordId]) }
+        XCTAssertEqual(found.count + waiting, original.count)
+        XCTAssertLessThan(waiting, original.count / 10, "only words that open several lines may wait")
+    }
+
     func testOneChannelAtATime() {
         XCTAssertFalse(AppConfig.syncsNotesWithICloud)
         AppConfig.syncsNotesWithITorah = false
