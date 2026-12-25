@@ -99,12 +99,12 @@ struct MaayanotBookCover: View {
     }
 }
 
-/// Keeps the words of a Latin title whole on a cover: a word wider than the
-/// face was hyphenated ("Mish-nah"), because wrapping comes before shrinking.
-/// Hebrew titles are left as they are.
+/// Keeps the words of a title whole on a cover: a word wider than the face was
+/// broken ("Mish-nah", "בראש / ית"), because wrapping comes before shrinking.
+/// Arabic titles have a font of their own and are left as they are.
 enum MaayanotCoverTitle {
     static func scale(_ title: String, width: CGFloat, font: UIFont) -> CGFloat {
-        guard width > 0, !title.unicodeScalars.contains(where: { (0x0590...0x08FF).contains($0.value) }) else { return 1 }
+        guard width > 0, !title.unicodeScalars.contains(where: { (0x0600...0x08FF).contains($0.value) }) else { return 1 }
         let words = title.split(whereSeparator: \.isWhitespace).map { String($0) as NSString }
         func widest(_ font: UIFont) -> CGFloat {
             words.map { $0.size(withAttributes: [.font: font]).width }.max() ?? 0

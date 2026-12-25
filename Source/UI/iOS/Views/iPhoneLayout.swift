@@ -250,9 +250,9 @@ struct iPhoneLayout: View {
 extension View {
     /// The bar with the title and the search field has the page's own colour, as in the contents: no band beside
     /// the page, and no rows behind it. The system's edge effects give one or the other.
+    /// Not forced visible: the large title lies in the list, under the bar's background, and vanished (app 16).
     func pageColouredBar() -> some View {
         toolbarBackground(Color.appBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 

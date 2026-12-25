@@ -1015,3 +1015,28 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** notes from another device can land in the wrong book; with both channels deleted notes return.
 - **Where:** `Source/ChavrusaText/NotesSync`, `AnnotationJsonSerializer`, `AppConfig.syncsNotesWithICloud`.
 - **Test:** `Tests/HQ/notes-sync`, `NotesSyncStoreTests`. Seen on screen in the simulator, with only Sefaria.
+
+### The iPhone's list bars: the system decides when the colour is drawn (2026-12-25, corrects "have the page's own colour")
+- **What:** `pageColouredBar` still gives the bar of library, notes and history the page's colour, but no longer forces
+  it to be visible. At rest the bar is transparent over a page of the same colour; once the title has shrunk, the
+  system draws the colour behind the title and the search field.
+- **Why:** On iOS 27.2 the large title is a view inside the list, below the bar's background. An always visible
+  background covered it, and build 16 showed an empty space instead of the title.
+- **Rejected:** `UINavigationBarAppearance` set on the navigation item from a view behind the list: the bar then no
+  longer followed the list. The system's own edges, without a colour: rows are readable behind the search field.
+- **Known limit:** while the large title is still shrinking, the first row can pass behind the lower part of the search
+  field, as with the system's own bar.
+- **If undone:** with `.visible` the large titles vanish; without the colour the readable rows return.
+- **Where:** `pageColouredBar` in `iPhoneLayout.swift`.
+- **Test:** `LibraryListBarTests.testTheIPhonesBarIsOneSurfaceWithThePage` now also looks for the title.
+
+### A kept reading place answers UIKit's late correction (2026-12-25)
+- **What:** After a found word, a tapped verse or a turn, the reader's text view keeps the place until someone scrolls,
+  and every move that UIKit makes by itself asks for a layout pass that puts the place back.
+- **Why:** Measured in the app: about 0.4 s after a turn UIKit replaces the text's estimated height by the real one and
+  scrolls to the start of the paragraph on the screen, without a layout pass. Placing only in the passes of the turn
+  came too early, however often it was done.
+- **Rejected:** a longer time or more passes after the turn: no pass follows the correction.
+- **If undone:** in landscape a long paragraph shows its first lines instead of the found words.
+- **Where:** `iOSCustomIbarotTextView.bounds` and `keepPlace`.
+- **Test:** `ReaderPlaceTests.testAFoundWordOutlivesTheLateRealHeight`, `testTheLineBeingReadOutlivesTheLateRealHeight`.

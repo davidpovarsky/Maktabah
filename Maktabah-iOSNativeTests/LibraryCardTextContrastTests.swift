@@ -50,10 +50,43 @@ final class MaayanotCoverTitleTests: XCTestCase {
         }
     }
 
-    func testAShortLatinTitleAndEveryHebrewTitleKeepTheirSize() {
+    func testATitleThatFitsKeepsItsSize() {
         let font = MaayanotCoverTitle.font(for: .large)
-        XCTAssertEqual(MaayanotCoverTitle.scale("Job", width: face, font: font), 1)
-        XCTAssertEqual(MaayanotCoverTitle.scale("אנציקלופדיהתלמודיתגדולה", width: face, font: font), 1)
+        for title in ["Job", "שמות", "משנה פאה"] {
+            XCTAssertEqual(MaayanotCoverTitle.scale(title, width: face, font: font), 1, title)
+        }
+    }
+
+    /// At the largest text size build 16 broke "בראש / ית" and "במדב / ר".
+    func testEveryHebrewWordFitsTheCoverAtEveryTextSize() {
+        for size in DynamicTypeSize.allCases {
+            let font = MaayanotCoverTitle.font(for: size)
+            for title in ["בראשית", "במדבר", "יהושע", "משנה שביעית", "אנציקלופדיהתלמודיתגדולה"] {
+                let scaled = font.withSize(font.pointSize * MaayanotCoverTitle.scale(title, width: face, font: font))
+                for word in title.split(separator: " ") {
+                    let width = (String(word) as NSString).size(withAttributes: [.font: scaled]).width
+                    XCTAssertLessThanOrEqual(width, face, "\(word) \(size)")
+                }
+            }
+        }
+    }
+}
+
+/// The recent cards cut their first and last lines at the largest text sizes: they stopped growing at 170 pt.
+final class MaayanotRecentCardSizeTests: XCTestCase {
+    func testOrdinarySizesKeepTheirHeight() {
+        XCTAssertEqual(MaayanotRecentCardSize.height(for: .large, scale: 1), 106)
+        XCTAssertEqual(MaayanotRecentCardSize.height(for: .xxxLarge, scale: 1.35), 106 * 1.35, accuracy: 0.01)
+        XCTAssertEqual(MaayanotRecentCardSize.titleLines(for: .xxxLarge), 2)
+    }
+
+    func testTheCardHoldsItsLinesAtTheLargestSizes() {
+        for size in DynamicTypeSize.allCases where size.isAccessibilitySize {
+            let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+            func line(_ style: UIFont.TextStyle) -> CGFloat { UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).lineHeight }
+            let lines = CGFloat(MaayanotRecentCardSize.titleLines(for: size)) * line(.headline) + line(.subheadline) + line(.footnote)
+            XCTAssertGreaterThanOrEqual(MaayanotRecentCardSize.height(for: size, scale: 1.65), lines + 44, "\(size)")
+        }
     }
 }
 
