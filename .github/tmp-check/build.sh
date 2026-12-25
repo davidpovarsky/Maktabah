@@ -8,7 +8,8 @@ prep() { echo "[$(date +%T)] $*"; "$@" > $RUNNER_TEMP/step.log 2>&1 || { echo "S
 xb() { xcodebuild "$@" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
 command -v xcodegen >/dev/null || brew install -q xcodegen >/dev/null 2>&1
 case $A in
-cherri) prep python3 ios/scripts/build_documentation_index.py --docs $RUNNER_TEMP/docs --fetch
+cherri) prep python3 ios/scripts/build_documentation_index.py --docs $RUNNER_TEMP/docs --fetch; mkdir -p ios/.build; cp $RUNNER_TEMP/step.log ios/.build/documentation-receipt.json
+  export CHERRI_NATIVE_PRESENTATION_PYTHON=$(python3 -I -B -c 'import sys; print(sys.executable)')
   ( cd ios/WebPreview && prep npm install --no-audit --no-fund && prep npm run build )
   prep python3 -I -B ios/scripts/build_native_shortcut_presentation.py prepare; prep bash ios/scripts/build_cherri_core.sh; cd ios; prep xcodegen generate
   prep xcodebuild -project Cherri.xcodeproj -scheme Cherri -resolvePackageDependencies -clonedSourcePackagesDirPath .build/SourcePackages
