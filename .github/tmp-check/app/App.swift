@@ -23,6 +23,7 @@ struct BootView: View {
     @State private var awaitingForeground = true
     init() {
         MaayanotOpening.shared.install()
+        if UserDefaults.standard.bool(forKey: "direct") { MaayanotOpening.shared.sceneConnects(openingDirectly: true) }
         for (n, s) in [(UIScene.willConnectNotification, "willConnect"), (UIScene.willEnterForegroundNotification, "willForeground"), (UIScene.didActivateNotification, "didActivate")] {
             NotificationCenter.default.addObserver(forName: n, object: nil, queue: nil) { _ in stamp(s) }
         }

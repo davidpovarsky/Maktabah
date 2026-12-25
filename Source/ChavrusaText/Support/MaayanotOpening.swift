@@ -7,16 +7,17 @@ import UIKit
 /// The app prepares the library behind it at the same time. The movement is Core Animation, which
 /// keeps running while that work holds the main thread.
 ///
-/// It does not appear when the app returns from the background, when something else than the icon
-/// opened the app (a link, a widget, a notification, a shortcut), or when tests launch the app
-/// with arguments. `-MaayanotOpening` shows it then too.
+/// It does not play when the app returns from the background, or when something else than the icon
+/// opened the app (a link, a widget, a notification, a shortcut): then only the launch screen's
+/// colour stays until the library is ready. Tests launch the app with arguments and see nothing of
+/// it, unless `-MaayanotOpening` is one of them.
 @MainActor
 final class MaayanotOpening {
     static let shared = MaayanotOpening()
 
     enum Timing {
-        /// The launch screen gives way to the first frame.
-        static let lead: CFTimeInterval = 0.1
+        /// From entering the foreground until the launch screen has given way to the first frame.
+        static let lead: CFTimeInterval = 0.3
         /// The books and the name are at rest.
         static let books: CFTimeInterval = 1.0
         static let hold: CFTimeInterval = 0.25
@@ -40,7 +41,7 @@ final class MaayanotOpening {
         guard Self.isWanted(arguments: arguments) else { return }
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(sceneWillConnect), name: UIScene.willConnectNotification, object: nil)
-        center.addObserver(self, selector: #selector(sceneDidActivate), name: UIScene.didActivateNotification, object: nil)
+        center.addObserver(self, selector: #selector(sceneWillEnterForeground), name: UIScene.willEnterForegroundNotification, object: nil)
         center.addObserver(self, selector: #selector(sceneLeft), name: UIScene.didEnterBackgroundNotification, object: nil)
         center.addObserver(self, selector: #selector(sceneLeft), name: UIScene.didDisconnectNotification, object: nil)
     }
@@ -64,7 +65,6 @@ final class MaayanotOpening {
         guard !used, let scene = notification.object as? UIWindowScene,
               scene.session.role == .windowApplication else { return }
         used = true
-        guard !opensDirectly else { return }
         let window = MaayanotOpeningWindow(windowScene: scene)
         window.windowLevel = .normal + 1
         window.rootViewController = MaayanotOpeningController { [weak self] in self?.leave() }
@@ -72,15 +72,21 @@ final class MaayanotOpening {
         self.window = window
     }
 
-    @objc private func sceneDidActivate(_ notification: Notification) {
+    /// Not on activation: the app prepares the library before UIKit announces that, on this thread.
+    @objc private func sceneWillEnterForeground(_ notification: Notification) {
         guard !started, let window, window.windowScene === notification.object as? UIWindowScene else { return }
         started = true
         window.layoutIfNeeded()
-        let reduced = UIAccessibility.isReduceMotionEnabled
-        (window.rootViewController as? MaayanotOpeningController)?.books.play(reducedMotion: reduced)
+        let style: MaayanotOpeningView.Style = opensDirectly ? .colourOnly
+            : UIAccessibility.isReduceMotionEnabled ? .still : .moving
+        (window.rootViewController as? MaayanotOpeningController)?.books.play(style)
         // The movement reaches the render server before the library work takes this thread.
         CATransaction.flush()
-        let shown = Timing.lead + (reduced ? Timing.reducedMotion : Timing.books) + Timing.hold
+        let shown = switch style {
+        case .colourOnly: 0.0
+        case .still: Timing.lead + Timing.reducedMotion + Timing.hold
+        case .moving: Timing.lead + Timing.books + Timing.hold
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + shown) { [weak self] in
             self?.shownLongEnough = true
             self?.leaveIfReady()
@@ -151,6 +157,8 @@ private final class MaayanotOpeningController: UIViewController {
 
 /// The icon's four books, drawn on its own 512-point square, with the app's name below them.
 final class MaayanotOpeningView: UIView {
+    enum Style { case moving, still, colourOnly }
+
     /// Also the launch screen's colour (`LaunchScreen.storyboard`), so the two meet without a flash.
     static let launchColor = UIColor(red: 0x96 / 255, green: 0x23 / 255, blue: 0x42 / 255, alpha: 1)
 
@@ -182,6 +190,10 @@ final class MaayanotOpeningView: UIView {
         shelf.bounds = CGRect(x: 0, y: 0, width: 512, height: 512)
         Self.books.forEach { shelf.addSublayer(Self.layer(for: $0)) }
         layer.addSublayer(shelf)
+        // Nothing of the picture may show before its movement.
+        paper.opacity = 0
+        shelf.opacity = 0
+        name.alpha = 0
         name.text = MaayanotName.appName.text
         message.text = String(localized: .Library.preparingLibrary)
         for label in [name, message] {
@@ -239,16 +251,18 @@ final class MaayanotOpeningView: UIView {
         message.frame = CGRect(x: 20, y: name.frame.maxY, width: bounds.width - 40, height: 32)
     }
 
-    func play(reducedMotion: Bool) {
+    func play(_ style: Style) {
         typealias Timing = MaayanotOpening.Timing
         let start = CACurrentMediaTime() + Timing.lead
-        appear(message.layer, at: start + Timing.message, over: 0.3, staysAfter: true)
-        appear(paper, at: start - Timing.lead, over: 0.25)
-        if reducedMotion {
+        appear(message.layer, at: start + Timing.message, over: 0.3)
+        guard style != .colourOnly else { return }
+        appear(paper, at: start - 0.1, over: 0.25)
+        if style == .still {
             appear(shelf, at: start, over: 0.3)
             appear(name.layer, at: start, over: 0.3)
             return
         }
+        appear(shelf, at: start, over: 0)
         appear(name.layer, at: start + 0.72, over: 0.28)
         // From above the top edge, in the shelf's own units.
         let scale = max(shelf.transform.m11, 0.01)
@@ -276,14 +290,15 @@ final class MaayanotOpeningView: UIView {
         layer.add(spring, forKey: spring.keyPath)
     }
 
-    private func appear(_ layer: CALayer, at time: CFTimeInterval, over duration: CFTimeInterval, staysAfter: Bool = false) {
+    /// Hidden until then, and there to stay.
+    private func appear(_ layer: CALayer, at time: CFTimeInterval, over duration: CFTimeInterval) {
         let animation = CABasicAnimation(keyPath: "opacity")
         animation.fromValue = 0
         animation.toValue = 1
-        animation.duration = duration
+        animation.duration = max(duration, 0.01)
         animation.beginTime = layer.convertTime(time, from: nil)
-        animation.fillMode = staysAfter ? .both : .backwards
-        animation.isRemovedOnCompletion = !staysAfter
+        animation.fillMode = .both
+        animation.isRemovedOnCompletion = false
         layer.add(animation, forKey: "appear")
     }
 }

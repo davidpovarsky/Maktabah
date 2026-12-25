@@ -21,8 +21,8 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
   say booted
   shot fast -MaayanotOpening -block 150 -async 100
   shot blocked -MaayanotOpening -block 900 -async 300
-  shot slow -MaayanotOpening -block 400 -async 3000
-  shot none -block 300 -async 300
+  shot slow -MaayanotOpening -block 400 -async 2500
+  shot direct -MaayanotOpening -direct YES -block 300 -async 300
   xcrun simctl spawn $U launchctl setenv X 1
   xcrun simctl spawn $U defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
   shot reduced -MaayanotOpening -block 300 -async 300

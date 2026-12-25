@@ -8,7 +8,7 @@ jobs:
   look:
     strategy:
       fail-fast: false
-      matrix: { os: [macos-latest, macos-15, macos-26-intel], dev: [ipad, phone], exclude: [{ os: macos-15, dev: phone }] }
+      matrix: { os: [macos-26-intel], dev: [ipad, phone] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
