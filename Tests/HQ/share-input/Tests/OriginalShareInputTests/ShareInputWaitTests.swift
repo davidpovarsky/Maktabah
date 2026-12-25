@@ -70,4 +70,12 @@ final class ShareInputWaitTests: XCTestCase {
         let input = try await MaayanotExtensionInputLoader.load(items: item([shared]))
         XCTAssertEqual(input.text, "In the beginning")
     }
+
+    func testThePlaceUnderAQuotationIsNotSearched() throws {
+        let shared = try MaayanotSharedInput.validated(text: "In the beginning\n\n— Genesis 1:1")
+        XCTAssertEqual(shared.initialQuery, "In the beginning")
+        XCTAssertEqual(shared.text, "In the beginning\n\n— Genesis 1:1")
+        let own = "One line — with a dash\n\n— and\nmore"
+        XCTAssertEqual(try MaayanotSharedInput.validated(text: own).initialQuery, own)
+    }
 }
