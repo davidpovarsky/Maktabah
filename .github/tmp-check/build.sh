@@ -8,7 +8,8 @@ prep() { echo "[$(date +%T)] $*"; "$@" > $RUNNER_TEMP/step.log 2>&1 || { echo "S
 xb() { xcodebuild "$@" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
 command -v xcodegen >/dev/null || brew install -q xcodegen >/dev/null 2>&1
 case $A in
-pureline) prep git submodule update --init --recursive --depth 1; V=1.26.5; prep go install golang.org/dl/go$V@latest; prep $(go env GOPATH)/bin/go$V download; mkdir -p $HOME/toolchains; ln -s $HOME/sdk/go$V $HOME/toolchains/go$V
+pureline) unset GITHUB_REPOSITORY # as in a local build: the release of the pinned repository
+  prep git submodule update --init --recursive --depth 1; V=1.26.5; prep go install golang.org/dl/go$V@latest; prep $(go env GOPATH)/bin/go$V download; mkdir -p $HOME/toolchains; ln -s $HOME/sdk/go$V $HOME/toolchains/go$V
   command -v python3.11 >/dev/null || brew install -q python@3.11 >/dev/null 2>&1; python3.11 -m venv $RUNNER_TEMP/venv; export PATH=$RUNNER_TEMP/venv/bin:$PATH
   prep bash scripts/prepare_image_filter_models.sh; cd iosapp; prep xcodegen generate; ls; xb -project $(ls -d *.xcodeproj | head -1) -scheme HTTrailiOS PURELINE_SVG_SOURCE_PACKAGES_DIR=$RUNNER_TEMP/dd/SourcePackages;;
 cherri) prep python3 ios/scripts/build_documentation_index.py --docs $RUNNER_TEMP/docs --fetch; mkdir -p ios/.build; cp $RUNNER_TEMP/step.log ios/.build/documentation-receipt.json
