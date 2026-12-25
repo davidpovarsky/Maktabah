@@ -1038,3 +1038,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaktabahUserDataStorage.canonical`, `AnnotationLocalEditorError.errorDescription`.
 - **Test:** `UserDataStorageAcceptance.swift`, "First launch and receipts accept both spellings". It needs a temporary
   folder under `/var`, as on a Mac.
+
+### Mikraot Gedolot opens complete, and only on books that have it (2026-12-25)
+- **What:** The layout is offered only for books that have a Mikraot Gedolot page on AlHaTorah. Its page appears once the
+  first verses have their commentaries (at most 5 s), and the rest of the section is read ahead, from the current verse on.
+  The commentaries of a verse appear together.
+- **Why:** Owner request: the commentaries were seen loading one by one. Each comment was a read of its own that began
+  only when its place was on the screen, three at a time.
+- **How the reads are few:** the old Sefaria library reads a commentary's whole chapter at once, Otzaria reads all the
+  lines of a commentary at once, and the embedded Sefaria engine reads the comments of a verse together.
+- **Rejected:** showing the text first and the commentaries later: every arrival moves the verses. A count of
+  commentaries instead of a list of books: the owner decided by the site.
+- **Known limits:** Otzaria has no canonical name for a book, so it is matched by its Hebrew title. On a narrow screen or
+  with very large text the parallel layout still stacks the commentaries under the verse, on any book.
+- **If undone:** the page fills in piece by piece while it is read.
+- **Where:** `LibraryStudyGedolotBooks`, `LibraryStudyTextBatches`, `LibraryStudyLayoutController.prepare`,
+  `LibraryStudyLinkedTexts.versePlaceholder`.
+- **Test:** `StudyGedolotTests`.

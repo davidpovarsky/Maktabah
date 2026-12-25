@@ -31,8 +31,12 @@ extension LibraryStudyLayoutMode {
 extension ReaderViewModel {
     var studyLayoutPreferences: LibraryStudyLayoutPreferences {
         get {
-            LibraryStudyLayoutDefaults.shared.resolve(tab: readerState.studyLayout,
+            var value = LibraryStudyLayoutDefaults.shared.resolve(tab: readerState.studyLayout,
                 work: studyLayoutWorkIdentity, categoryID: currentBook?.catId)
+            // A saved default or the tab's last book may ask for a layout that
+            // this book does not have.
+            if [.integrated, .page].contains(value.mode), !hasMikraotGedolot { value.mode = .book }
+            return value
         }
         set {
             let previous = studyLayoutPreferences
@@ -55,6 +59,15 @@ extension ReaderViewModel {
         return backend.activeCapabilities.contains(.reading) && backend.activeCapabilities.contains(.links)
     }
 
+    private var hasMikraotGedolot: Bool {
+        LibraryStudyGedolotBooks.contains(studyLayoutWorkIdentity, title: currentBook?.book)
+    }
+
+    /// The layouts to offer for the open book.
+    var studyLayoutModes: [LibraryStudyLayoutMode] {
+        LibraryStudyLayoutMode.exposedStudyModes.filter { $0 != .integrated || hasMikraotGedolot }
+    }
+
     var studyLayoutWorkIdentity: TextLocator? {
         if let locator = currentBook?.backendLocator ?? currentLocator ?? backendSection?.locator { return locator }
         // The original Otzaria reading-unit path deliberately keeps native book
@@ -64,7 +77,7 @@ extension ReaderViewModel {
     }
 
     func setStudyLayoutMode(_ mode: LibraryStudyLayoutMode) {
-        guard mode == .book || studyLayoutAvailable else { return }
+        guard mode == .book || studyLayoutAvailable, studyLayoutModes.contains(mode) else { return }
         var preferences = studyLayoutPreferences
         guard preferences.mode != mode else { return }
         preferences.mode = mode
@@ -90,7 +103,7 @@ struct LibraryStudyLayoutMenu: View {
         if viewModel.studyLayoutAvailable || viewModel.studyLayoutPreferences.mode != .book {
             let work = viewModel.studyLayoutWorkIdentity
             Menu {
-                ForEach(LibraryStudyLayoutMode.exposedStudyModes) { mode in
+                ForEach(viewModel.studyLayoutModes) { mode in
                     Button {
                         viewModel.setStudyLayoutMode(mode, for: work)
                     } label: {
@@ -143,7 +156,7 @@ struct LibraryStudyLayoutOptions: View {
                 get: { viewModel.studyLayoutPreferences.mode },
                 set: { viewModel.setStudyLayoutMode($0, for: work) }
             )) {
-                ForEach(LibraryStudyLayoutMode.exposedStudyModes) { mode in
+                ForEach(viewModel.studyLayoutModes) { mode in
                     Label(mode.title(locale: locale), icon: mode.icon).tag(mode)
                 }
             }

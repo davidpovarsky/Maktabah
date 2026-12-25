@@ -128,6 +128,45 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
         #endif
     }
 
+    func studyTexts(for links: [LibraryStudyLink]) async throws -> [String: [LibraryTextSegment]] {
+        #if os(iOS)
+        var linesByBook: [Int: Set<Int>] = [:]
+        for link in links {
+            guard link.source.locator.backend == .otzaria,
+                  let bookID = Self.bookID(from: link.source.locator.workKey) else { throw LibraryBackendError.invalidLocator }
+            for target in link.targetLocators {
+                guard target.backend == .otzaria, target.workKey == link.source.locator.workKey,
+                      case .legacyLine(let index) = target.position else { throw LibraryBackendError.invalidLocator }
+                linesByBook[bookID, default: []].insert(index)
+            }
+        }
+        let task = Task.detached(priority: .userInitiated) { [linesByBook] in
+            let bridge = OtzariaMaktabahBridge.shared
+            let generation = bridge.generationSnapshot()
+            var segments: [TextLocator: LibraryTextSegment] = [:]
+            for (bookID, lines) in linesByBook {
+                for row in try bridge.fetchStudyText(bookID: bookID, lineIndices: Array(lines)) {
+                    segments[TextLocator(backend: .otzaria, workKey: "book:\(bookID)", position: .legacyLine(row.lineIndex))] =
+                        OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
+                            heRef: row.heRef, content: row.content)
+                }
+            }
+            try Task.checkCancellation()
+            guard bridge.generationSnapshot() == generation else { throw LibraryBackendError.staleRequest }
+            // Targets are already in the order of the lines.
+            return Dictionary(links.map { ($0.id, $0.targetLocators.compactMap { segments[$0] }) },
+                              uniquingKeysWith: { first, _ in first })
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await task.value
+            try Task.checkCancellation()
+            return value
+        } onCancel: { task.cancel() }
+        #else
+        throw LibraryBackendError.capabilityUnavailable
+        #endif
+    }
+
     static func studyGraph(section: LibraryTextSection, rows: [OtzariaAnchoredLinkedSource]) -> LibraryStudyGraph {
         let locators = Dictionary(section.segments.map { ($0.locator.position, $0.locator) }, uniquingKeysWith: { first, _ in first })
         var printed = Set<String>()

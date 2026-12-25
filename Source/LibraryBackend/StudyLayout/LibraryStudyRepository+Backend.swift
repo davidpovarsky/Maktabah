@@ -5,7 +5,8 @@ extension LibraryStudyRepository {
         let clock = LibraryStudyResourceClock(coordinator: coordinator)
         self.init(generation: { await clock.current() },
                   graphLoader: { try await coordinator.studyGraph(for: $0) },
-                  textLoader: { try await coordinator.studyText(for: $0, version: $1) })
+                  textLoader: { try await coordinator.studyText(for: $0, version: $1) },
+                  batchLoader: { try await coordinator.studyTexts(for: $0) })
     }
 }
 

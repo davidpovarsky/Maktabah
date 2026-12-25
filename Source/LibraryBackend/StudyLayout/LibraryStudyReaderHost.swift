@@ -405,9 +405,12 @@ struct LibraryStudyReaderHost<Original: View>: View {
                 GeometryReader { geometry in
                     let effective = effectiveMode(width: geometry.size.width)
                     let sourceIsCurrent = model.isCurrent(viewModel)
+                    let isHeld = effective == .integrated && model.isHoldingPage && model.error == nil
                     VStack(spacing: 0) {
-                        if !sourceIsCurrent || (model.isLoading && model.blocks.isEmpty) {
-                            ProgressView(text("Loading text…", "טעינת הטקסט…"))
+                        if !sourceIsCurrent || (model.isLoading && model.blocks.isEmpty) || isHeld {
+                            ProgressView(effective == .integrated
+                                ? text("Loading the text and its commentaries…", "טוען את הטקסט והמפרשים…")
+                                : text("Loading text…", "טעינת הטקסט…"))
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else if let error = model.error {
                             ContentUnavailableView {
@@ -431,6 +434,9 @@ struct LibraryStudyReaderHost<Original: View>: View {
                             layout(effective, width: geometry.size.width)
                         }
                     }
+                    .task(id: Preparation(links: model.linksRevision, groups: preparedGroups(effective))) {
+                        await model.prepare(groups: preparedGroups(effective), reader: viewModel)
+                    }
                 }
                 .background(TextViewState.shared.backgroundColor.color)
                 .accessibilityIdentifier("reader-study-surface-\(preferences.mode.rawValue)")
@@ -452,6 +458,17 @@ struct LibraryStudyReaderHost<Original: View>: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .libraryBackendDataDidReload)) { _ in reload() }
         .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in reload() }
+    }
+
+    private struct Preparation: Hashable {
+        let links: Int
+        let groups: [String]
+    }
+    /// Beside the text only the shown commentator is read ahead.
+    private func preparedGroups(_ mode: LibraryStudyLayoutMode) -> [String] {
+        guard mode == .parallel, !preferences.showsAllInParallel else { return selected }
+        let shown = preferences.leftGroupID.flatMap { selected.contains($0) ? $0 : nil } ?? selected.first
+        return shown.map { [$0] } ?? []
     }
 
     private func effectiveMode(width: CGFloat) -> LibraryStudyLayoutMode {

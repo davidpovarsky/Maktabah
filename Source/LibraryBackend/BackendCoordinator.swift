@@ -939,6 +939,26 @@ final class BackendCoordinator {
         }
     }
 
+    /// Texts of one batch, by link. A link without an entry was not answered by
+    /// this read; an empty entry means that the source has no text for it.
+    func studyTexts(for batch: LibraryStudyTextBatch) async throws -> [String: [LibraryTextSegment]] {
+        guard let first = batch.links.first else { return [:] }
+        guard batch.links.allSatisfy({ $0.source.locator.backend == activeBackendID }),
+              let registration = registrations[activeBackendID],
+              let text = registration.text else { throw LibraryBackendError.capabilityUnavailable }
+        return try await perform {
+            try Task.checkCancellation()
+            if let precise = registration.relationships as? any LibraryStudyTextProviding {
+                return try await precise.studyTexts(for: batch.links)
+            }
+            let section = try await text.section(at: batch.scope ?? first.source.locator)
+            try Task.checkCancellation()
+            let texts = LibraryStudyGraphMapper.texts(in: section, for: batch.links)
+            // Only the whole passage proves that a comment has no text.
+            return section.locator == batch.scope ? texts : texts.filter { !$0.value.isEmpty }
+        }
+    }
+
     func offlineProvider() -> (any OfflineLibraryProviding)? {
         registrations[activeBackendID]?.offline
     }
