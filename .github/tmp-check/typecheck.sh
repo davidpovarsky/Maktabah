@@ -1,7 +1,7 @@
 set -uo pipefail
 . .github/tmp-check/xcode.sh
 BASE=$(git merge-base HEAD origin/codex/build17-followups-20261225)
-T="arm64-apple-ios${MAJOR}.0-simulator"; M=/tmp/mods; mkdir -p $M
+T="$(uname -m)-apple-ios${MAJOR}.0-simulator"; M=/tmp/mods; mkdir -p $M
 F="-sdk $SDK -target $T -swift-version 6 -I $M -module-cache-path /tmp/mc"
 emit() { n=$1; shift; find "$@" -name '*.swift' > /tmp/$n.l; echo 'import Foundation
 extension Bundle { static var module: Bundle { .main } }' > /tmp/$n-b.swift
