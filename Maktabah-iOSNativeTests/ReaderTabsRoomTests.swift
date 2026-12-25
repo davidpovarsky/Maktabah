@@ -41,10 +41,11 @@ final class ReaderTabsRoomTests: XCTestCase {
     }
 
     /// Its own width, as a horizontal scroll view asks for it: offered more room, every name grows to its limit.
+    /// A navigation bar draws symbols at the large scale, here the open tab's "x".
     private func itemWidth(_ tab: iOSNavigationManager.ReaderTab, isActive: Bool, room: CGFloat) -> CGFloat {
         UIHostingController(rootView: ReaderTabItemView(
             tab: tab, isActive: isActive, nameWidth: ReaderTabItemView.nameWidth(room: room), onSelect: {}, onClose: {}
-        ).fixedSize()).sizeThatFits(in: CGSize(width: 10_000, height: 100)).width
+        ).fixedSize().imageScale(.large)).sizeThatFits(in: CGSize(width: 10_000, height: 100)).width
     }
 
     /// The strip in a real navigation bar, first with nothing open and then in the narrower room.
