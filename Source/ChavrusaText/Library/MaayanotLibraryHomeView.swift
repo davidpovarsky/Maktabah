@@ -315,6 +315,22 @@ private struct MaayanotBookCard: View {
     }
 }
 
+enum MaayanotRecentCardSize {
+    /// Two lines of the largest names leave no room for the place and the button.
+    static func titleLines(for size: DynamicTypeSize) -> Int { size >= .accessibility2 ? 1 : 2 }
+
+    /// The row is lazy and takes one height for all its cards, so the height is worked out from the lines.
+    static func height(for size: DynamicTypeSize, scale: CGFloat) -> CGFloat {
+        let ordinary = min(max(106, 106 * scale), 170)
+        guard size.isAccessibilitySize else { return ordinary }
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        func line(_ style: UIFont.TextStyle) -> CGFloat { UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).lineHeight }
+        let lines = CGFloat(titleLines(for: size)) * line(.headline) + line(.subheadline) + line(.footnote)
+        // 44 are the paddings and the gaps; the button's icon is a little taller than its line.
+        return max(ordinary, (lines + 44 + 0.2 * line(.footnote)).rounded(.up))
+    }
+}
+
 /// A recently opened book with its place, ready to continue.
 private struct MaayanotRecentCard: View {
     let book: BooksData
@@ -323,6 +339,7 @@ private struct MaayanotRecentCard: View {
     let zoom: MaayanotReaderZoom
     let open: (BooksData, String) -> Void
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .headline) private var typeScale: CGFloat = 1
 
     private var source: String { "recent-\(book.id)" }
@@ -333,20 +350,21 @@ private struct MaayanotRecentCard: View {
             HStack(spacing: 14) {
                 MaayanotBookCover(title: book.shownTitle, palette: palette, isThumbnail: true).frame(width: 58, height: 82)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(book.shownTitle).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
+                    Text(book.shownTitle).font(.headline).lineLimit(MaayanotRecentCardSize.titleLines(for: typeSize)).minimumScaleFactor(0.8)
                     if let detail = [category, MaayanotReadingPlace.label(for: book.backendLocator)].compactMap({ $0 }).nonEmpty {
                         Text(detail.joined(separator: " · ")).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 0)
                     Label(text("Continue", "המשך קריאה"), icon: .continueReading)
                         .font(.footnote.weight(.semibold)).foregroundStyle(palette.text)
+                        .lineLimit(1).minimumScaleFactor(0.6)
                 }
                 .padding(.vertical, 4)
                 Spacer(minLength: 0)
             }
             .padding(12)
             // Grows with the text size, or large text cuts the title; the width still fits a narrow iPhone.
-            .frame(width: min(max(250, 250 * typeScale), 340), height: min(max(106, 106 * typeScale), 170))
+            .frame(width: min(max(250, 250 * typeScale), 340), height: MaayanotRecentCardSize.height(for: typeSize, scale: typeScale))
             .background {
                 RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.appCellBackground)
                     .overlay(LinearGradient(colors: [palette.colors[0].opacity(0.20), .clear], startPoint: .leading, endPoint: .trailing)
