@@ -1,4 +1,5 @@
 @testable import Maayanot
+import Combine
 import XCTest
 
 /// The sync over the real table of the notes and its queue. The rules of the sync itself, without the app, are in
