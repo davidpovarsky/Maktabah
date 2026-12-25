@@ -94,7 +94,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         func matchesSource() -> Bool {
             selection == OtzariaDatabaseAccessController.shared.selectionObservation()
                 && profileID == OtzariaDataProfileRegistry.activeProfileID
-                && databasePath == OtzariaMaktabahBridge.shared.databasePath
+                && databasePath == OtzariaMaayanotBridge.shared.databasePath
         }
     }
 
@@ -153,7 +153,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         statusGeneration += 1
         let generation = statusGeneration
         let profile = OtzariaDataProfileRegistry.activeProfileID
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else {
+        guard let path = OtzariaMaayanotBridge.shared.databasePath else {
             status = .unavailable
             indexStatusDetail = nil
             return
@@ -193,7 +193,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     }
                     await MainActor.run {
                         guard self.statusGeneration == generation,
-                              path == OtzariaMaktabahBridge.shared.databasePath,
+                              path == OtzariaMaayanotBridge.shared.databasePath,
                               profile == OtzariaDataProfileRegistry.activeProfileID,
                               !self.isIndexing, !self.isInstallingArtifact else { return }
                         switch recovery {
@@ -225,7 +225,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
             }
             await MainActor.run {
                 guard self.statusGeneration == generation,
-                      path == OtzariaMaktabahBridge.shared.databasePath,
+                      path == OtzariaMaayanotBridge.shared.databasePath,
                       profile == OtzariaDataProfileRegistry.activeProfileID,
                       !self.isIndexing, !self.isInstallingArtifact else { return }
                 self.applyIndexValidation(validation, path: path, profile: profile, generation: generation)
@@ -280,7 +280,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     let availability = try await artifactService.checkAvailability(databasePath: path)
                     await MainActor.run {
                         guard self.statusGeneration == generation,
-                              path == OtzariaMaktabahBridge.shared.databasePath,
+                              path == OtzariaMaayanotBridge.shared.databasePath,
                               profile == OtzariaDataProfileRegistry.activeProfileID,
                               !self.isIndexing, !self.isInstallingArtifact else { return }
                         self.errorMessage = nil
@@ -309,7 +309,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                 } catch {
                     await MainActor.run {
                         guard self.statusGeneration == generation,
-                              path == OtzariaMaktabahBridge.shared.databasePath,
+                              path == OtzariaMaayanotBridge.shared.databasePath,
                               profile == OtzariaDataProfileRegistry.activeProfileID,
                               !self.isIndexing, !self.isInstallingArtifact else { return }
                         if self.isStorageLockAcquisitionFailure(error) {
@@ -346,7 +346,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         OtzariaIndexFileLogger.clearLog()
         currentTask?.cancel()
         indexTask?.cancel()
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else {
+        guard let path = OtzariaMaayanotBridge.shared.databasePath else {
             status = .unavailable
             return
         }
@@ -405,7 +405,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         statusGeneration += 1
         currentTask?.cancel()
         indexTask?.cancel()
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else {
+        guard let path = OtzariaMaayanotBridge.shared.databasePath else {
             status = .unavailable
             return
         }
@@ -457,7 +457,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         statusGeneration += 1
         guard !isReady else { return true }
         let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
-        guard let path = OtzariaMaktabahBridge.shared.databasePath,
+        guard let path = OtzariaMaayanotBridge.shared.databasePath,
               path == selection.url?.path else {
             status = .unavailable
             return false
@@ -516,12 +516,12 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         statusGeneration += 1
         let generation = statusGeneration
         let profile = OtzariaDataProfileRegistry.activeProfileID
-        guard let path = OtzariaMaktabahBridge.shared.databasePath,
+        guard let path = OtzariaMaayanotBridge.shared.databasePath,
               path == selection.url?.path else { return }
         let matchesSource: @Sendable () -> Bool = {
             selection == OtzariaDatabaseAccessController.shared.selectionObservation()
                 && profile == OtzariaDataProfileRegistry.activeProfileID
-                && path == OtzariaMaktabahBridge.shared.databasePath
+                && path == OtzariaMaayanotBridge.shared.databasePath
         }
         do {
             try await artifactService.removeManagedIndex(databasePath: path) {
@@ -590,7 +590,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
 
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { clear(); return }
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else {
+        guard let path = OtzariaMaayanotBridge.shared.databasePath else {
             errorMessage = OtzariaSearchError.databaseNotSelected.localizedDescription
             status = .unavailable
             return
@@ -629,7 +629,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                 try await MainActor.run {
                     guard self.searchGeneration == generation else { return }
                     let currentSource = repository.resourceObservation(databasePath: path)
-                    guard path == OtzariaMaktabahBridge.shared.databasePath,
+                    guard path == OtzariaMaayanotBridge.shared.databasePath,
                           profile == OtzariaDataProfileRegistry.activeProfileID,
                           backendGeneration == BackendCoordinator.shared.generation,
                           let fingerprint = source.fingerprint,
@@ -680,7 +680,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         guard hasMore, !isLoadingMore else { return }
         guard var request = executedRequest, let path = executedDatabasePath,
               let source = executedSource,
-              path == OtzariaMaktabahBridge.shared.databasePath,
+              path == OtzariaMaayanotBridge.shared.databasePath,
               executedProfileID == OtzariaDataProfileRegistry.activeProfileID,
               executedBackendGeneration == BackendCoordinator.shared.generation else { return }
 
@@ -716,7 +716,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                 try await MainActor.run {
                     guard self.searchGeneration == generation else { return }
                     let currentSource = repository.resourceObservation(databasePath: path)
-                    guard path == OtzariaMaktabahBridge.shared.databasePath,
+                    guard path == OtzariaMaayanotBridge.shared.databasePath,
                           profile == OtzariaDataProfileRegistry.activeProfileID,
                           backendGeneration == BackendCoordinator.shared.generation,
                           source.revision == currentSource.revision,
@@ -788,7 +788,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     }
 
     func indexLogCopyText() -> String {
-        let databasePath = OtzariaMaktabahBridge.shared.databasePath
+        let databasePath = OtzariaMaayanotBridge.shared.databasePath
         let manager = OtzariaSearchIndexManager.shared
         let finalURL = databasePath.map { manager.indexURL(for: $0) }
         let buildingURL = databasePath.map { manager.buildingIndexURL(for: $0) }

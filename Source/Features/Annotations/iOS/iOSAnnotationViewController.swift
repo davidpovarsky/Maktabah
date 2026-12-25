@@ -15,8 +15,8 @@ class iOSAnnotationViewController: UIViewController {
             if viewModel !== newValue { nativeRoutingPublication.willPublish() }
         }
     }
-    let nativeRoutingPublication = MaktabahNativeAnnotationListPublication()
-    private weak var nativeRoutingBinding: MaktabahNativeAnnotationSelectionBinding?
+    let nativeRoutingPublication = MaayanotNativeAnnotationListPublication()
+    private weak var nativeRoutingBinding: MaayanotNativeAnnotationSelectionBinding?
     private var nativeRoutingOwner: UUID?
     private var nativeRoutingLastLayout: String?
     var onAnnotationSelected: ((SwiftUIAnnotationNode) -> Void)?
@@ -821,7 +821,7 @@ extension iOSAnnotationViewController {
         var itemIdentity: String { item.node.id }
     }
 
-    func nativeRoutingAttach(binding: MaktabahNativeAnnotationSelectionBinding?, owner: UUID?,
+    func nativeRoutingAttach(binding: MaayanotNativeAnnotationSelectionBinding?, owner: UUID?,
                              blocked: @escaping @MainActor () -> Bool) {
         guard let binding, let owner, let model = viewModel else { nativeRoutingDetach(); return }
         if nativeRoutingBinding !== binding || nativeRoutingOwner != owner {

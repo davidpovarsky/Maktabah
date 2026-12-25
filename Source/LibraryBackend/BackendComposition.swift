@@ -29,7 +29,7 @@ enum BackendComposition {
             relationships: otzariaRelationships,
             offline: nil,
             offlineWorks: nil,
-            usesNativeMaktabahDataPath: true,
+            usesNativeMaayanotDataPath: true,
             invalidateTransientState: {}
         ))
         SefariaBackend.shared.register(with: coordinator)

@@ -4,7 +4,7 @@ import argparse, hashlib, json, pathlib, re, subprocess, sys, time
 P=pathlib.Path
 CONTROLLER="Source/ZayitSearch/UnifiedSearchSessionController.swift"
 EXECUTION="Source/Features/Search/ViewModel/Extensions/Search+Execution.swift"
-ADAPTER="Source/LibraryBackend/MaktabahBackendAdapter.swift"
+ADAPTER="Source/LibraryBackend/MaayanotBackendAdapter.swift"
 PRESENTATION="Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift"
 COORDINATOR="Source/LibraryBackend/BackendCoordinator.swift"
 VIEWMODEL="Source/Features/Search/ViewModel/SearchViewModel.swift"
@@ -60,9 +60,9 @@ def main(args):
  parts.append(c)
  fixtures=(repo/"Tests/HQ/search/GlobalSearchColdCatalogFixtures.swift").read_text()
  parts.append(fixtures)
- parts.append(life[life.index("struct LibrarySearchParams"):life.index("@MainActor enum MaktabahBackendAdapter")])
+ parts.append(life[life.index("struct LibrarySearchParams"):life.index("@MainActor enum MaayanotBackendAdapter")])
  adapter=decls(ADAPTER,["nonisolated static var usesGenericModels: Bool","static func genericSearchScope(bookIDs: Set<Int>, in manager: LibraryDataManager)","static func searchItem(from hit: LibrarySearchHit)","static func resolveBook(for locator: TextLocator, in manager: LibraryDataManager)"])
- parts.append("@MainActor enum MaktabahBackendAdapter {\n"+adapter+"\n}\n")
+ parts.append("@MainActor enum MaayanotBackendAdapter {\n"+adapter+"\n}\n")
  model=life[life.index("enum ViewModelState"):life.index("struct MatchBoundary")]
  model=model[:model.index("    func deliverOriginalBackendNotification")]+ "}\n"
  model=model.replace("__ORIGINAL_VIEWMODEL_METHODS__",decls(EXECUTION,["func effectiveBackendSearchOptions()","private func recordOriginalBackendPage(","func setSelectedBooks(_ bookIds: Set<Int>)","func startSearch() async","func stopSearch()","func clearResults()","func resolveTablesToScan()","func loadNextBackendPage()"])+"\n\n"+decls(VIEWMODEL,["nonisolated func cancelCompletionDismiss()","nonisolated func clearSearchWork()"]))

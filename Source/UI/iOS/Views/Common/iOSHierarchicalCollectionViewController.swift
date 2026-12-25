@@ -75,8 +75,8 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
     private(set) var expandedCategories: Set<LibraryTreeItemIdentifier> = []
     private var previousExpandedCategories: Set<LibraryTreeItemIdentifier> = []
     private var pendingCategories: [CategoryData]?
-    private var pendingNativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp?
-    var nativeRoutingPublication: MaktabahNativeLibraryListPublication? { nil }
+    private var pendingNativeSource: MaayanotNativeLibraryListPublication.CategoriesStamp?
+    var nativeRoutingPublication: MaayanotNativeLibraryListPublication? { nil }
     private(set) var lastSnapshotError: Error?
     private(set) var lastAppliedItemCount = 0
     var onSnapshotError: ((Error) -> Void)?
@@ -181,7 +181,7 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
     // MARK: - Data Loading
 
     func applyCategories(_ categories: [CategoryData],
-                         nativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp? = nil) {
+                         nativeSource: MaayanotNativeLibraryListPublication.CategoriesStamp? = nil) {
         let nativePublication = nativeRoutingPublication
         let nativeApplication = nativePublication?.beginSnapshot(nativeSource)
         guard isViewLoaded else {
@@ -279,7 +279,7 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
     /// Only a consumed exact permit from the original controller's canonical
     /// reveal can enter this branch; ordinary taps keep the original toggle.
     func nativeRoutingExpandCategory(_ item: LibraryItem,
-                                     permit: MaktabahNativeLibraryExpansionPermit) throws {
+                                     permit: MaayanotNativeLibraryExpansionPermit) throws {
         guard case let .category(identifier, _) = item, !expandedCategories.contains(identifier) else {
             throw UIRouteError(.staleState, "native_library_category_changed")
         }

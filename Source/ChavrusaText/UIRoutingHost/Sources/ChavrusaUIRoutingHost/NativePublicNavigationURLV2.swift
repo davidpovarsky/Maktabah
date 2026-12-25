@@ -13,7 +13,7 @@ public enum NativePublicNavigationURLV2 {
     /// Maps only the published HTTPS namespace to the existing v2 envelope.
     /// The original decoder still verifies canonical tokens and registry rules.
     public static func customURL(forUniversalLink url: URL, scheme: String) -> URL? {
-        guard scheme == "maktabah" || scheme == "maktabah-debug",
+        guard NativeRouteURL.schemes.contains(scheme),
               url.absoluteString.utf8.count <= NativeRouteURL.maximumURLBytes,
               url.absoluteString.hasPrefix(associatedOrigin + associatedPath + "/v2/"),
               let source = URLComponents(url: url, resolvingAgainstBaseURL: false),
@@ -27,11 +27,11 @@ public enum NativePublicNavigationURLV2 {
         return target.url
     }
 
-    public static func decode(_ url: URL, scheme: String = "maktabah", registry: UIDestinationRegistry) throws -> PublicNavigationSpecV2 {
-        guard ["maktabah", "maktabah-debug"].contains(scheme),
+    public static func decode(_ url: URL, scheme: String = "maayanot", registry: UIDestinationRegistry) throws -> PublicNavigationSpecV2 {
+        guard NativeRouteURL.schemes.contains(scheme),
               url.absoluteString.utf8.count <= NativeRouteURL.maximumURLBytes,
               let c = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              c.scheme == scheme, c.host == "action", c.user == nil, c.password == nil,
+              NativeRouteURL.currentScheme(for: c.scheme) == scheme, c.host == "action", c.user == nil, c.password == nil,
               c.port == nil, c.fragment == nil else { throw UIRouteError(.failed, "invalid_route_url") }
         let path = c.percentEncodedPath.split(separator: "/", omittingEmptySubsequences: false)
         guard path.count == 3, path[0].isEmpty, path[1] == "v2" else { throw UIRouteError(.notSupported, "url_version_unsupported") }
@@ -48,8 +48,8 @@ public enum NativePublicNavigationURLV2 {
         return intent
     }
 
-    public static func encode(_ intent: PublicNavigationSpecV2, scheme: String = "maktabah", registry: UIDestinationRegistry) throws -> URL {
-        guard ["maktabah", "maktabah-debug"].contains(scheme) else { throw UIRouteError(.notSupported, "native_url_scheme_required") }
+    public static func encode(_ intent: PublicNavigationSpecV2, scheme: String = "maayanot", registry: UIDestinationRegistry) throws -> URL {
+        guard NativeRouteURL.schemes.contains(scheme) else { throw UIRouteError(.notSupported, "native_url_scheme_required") }
         let data = try UIRouteCodec.encodePublicV2(intent, registry: registry)
         var c = URLComponents()
         c.scheme = scheme; c.host = "action"; c.path = "/v2/" + intent.destination.rawValue

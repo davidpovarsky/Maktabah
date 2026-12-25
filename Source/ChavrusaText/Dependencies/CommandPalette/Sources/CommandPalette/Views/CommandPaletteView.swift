@@ -47,6 +47,7 @@ public struct CommandPaletteView: View {
     private let displaySectionTitle: (String) -> String
     private let emptyMessage: ((String) -> String)?
     private let style: CommandPaletteStyle?
+    private let initialSelection: Command.ID?
     private let onDismiss: () -> Void
 
     @ObservedObject private var recents: RecentCommandsStore
@@ -103,9 +104,12 @@ public struct CommandPaletteView: View {
         self._recents = ObservedObject(wrappedValue: store)
         self._query = State(initialValue: queryBinding?.wrappedValue ?? initialQuery)
 
-        let rows = CommandPaletteResults.rows(for: CommandPaletteResults.sections(
+        // A host with its own style may list thousands of commands and make this view again on
+        // every frame of its opening. Its rows are made once, when the view appears.
+        let rows = style != nil ? [] : CommandPaletteResults.rows(for: CommandPaletteResults.sections(
             for: queryBinding?.wrappedValue ?? initialQuery, in: commands, recentIDs: store.ids
         ))
+        self.initialSelection = initialSelection
         var selection = CommandPaletteSelection(rows: rows)
         if let initialSelection {
             selection.select(commandID: initialSelection)
@@ -135,6 +139,11 @@ public struct CommandPaletteView: View {
             await Task.yield()
             guard !Task.isCancelled else { return }
             isSearchFieldFocused = true
+        }
+        .onAppear {
+            guard style != nil, selection.rows.isEmpty else { return }
+            selection.update(rows: makeRows())
+            if let initialSelection { selection.select(commandID: initialSelection) }
         }
         .onChange(of: queryBinding?.wrappedValue) { _, value in
             if let value, value != query { query = value }
@@ -324,7 +333,9 @@ public struct CommandPaletteView: View {
     // MARK: - Actions
 
     private func makeRows() -> [CommandPaletteRow] {
-        CommandPaletteResults.rows(for: CommandPaletteResults.sections(
+        // The start page stands in place of the list.
+        if style != nil, query.allSatisfy(\.isWhitespace) { return [] }
+        return CommandPaletteResults.rows(for: CommandPaletteResults.sections(
             for: query, in: commands, recentIDs: recents.ids
         ))
     }

@@ -13,7 +13,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
 WITNESS = "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSurfaceWitness.swift"
 BOUNDARY = "Tests/HQ/navigation/NativeSurfacePollingBoundary.swift"
 FIXTURE = "Tests/HQ/navigation/NativeSurfacePollingAcceptance.swift"

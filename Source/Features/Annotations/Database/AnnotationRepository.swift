@@ -95,7 +95,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
     init(onOpenError: (@Sendable (Error) -> Void)? = nil,
          connectionLifetime: @escaping @Sendable (URL) throws -> (any Sendable)?
-            = { try MaktabahUserDataEnvironment.connectionLifetime(for: $0) }) {
+            = { try MaayanotUserDataEnvironment.connectionLifetime(for: $0) }) {
         self.onOpenError = onOpenError
         self.connectionLifetime = connectionLifetime
     }

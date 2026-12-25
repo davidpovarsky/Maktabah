@@ -120,7 +120,7 @@ final class LibraryStudyLayoutController {
         let bookID = reader.currentBook?.id
         let originalText = reader.contentText
         let renderModel = reader.backendRenderModel
-        let nativeMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+        let nativeMode = OtzariaMaayanotBridge.shared.currentReadingUnitMode
         do {
             let section: LibraryTextSection
             if let existing = reader.backendSection, reader.hasCurrentBackendContent {
@@ -139,7 +139,7 @@ final class LibraryStudyLayoutController {
             var nativeUnit: OtzariaReadingUnit?
             if renderModel == nil, section.locator.backend == .otzaria, let bookID {
                 nativeUnit = await Task.detached(priority: .userInitiated) {
-                    let bridge = OtzariaMaktabahBridge.shared
+                    let bridge = OtzariaMaayanotBridge.shared
                     return contentID == 0
                         ? bridge.getFirstReadingUnit(bookId: bookID, mode: nativeMode)
                         : bridge.getReadingUnit(bookId: bookID, containingLineIndex: contentID, mode: nativeMode)

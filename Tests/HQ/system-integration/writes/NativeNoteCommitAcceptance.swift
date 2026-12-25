@@ -105,7 +105,7 @@ struct NativeNoteCommitAcceptance {
             "replay preserves later user edit")
         var changed = value; changed.note = "different request payload"
         do { _ = try save(changed, repository: repository, connection: connection); throw Failure(description: "conflict accepted") }
-        catch MaktabahUserDataWriteError.conflictingRequest {}
+        catch MaayanotUserDataWriteError.conflictingRequest {}
         try require(try counts(connection.database) == before, "conflict leaves all original rows unchanged")
         try connection.database.execute(query: "DELETE FROM annotations;")
         let deletedReplay = try save(value, repository: repository, connection: connection)
@@ -117,9 +117,9 @@ struct NativeNoteCommitAcceptance {
         let (repository, connection) = try open(directory)
         let before = try counts(connection.database)
         do {
-            _ = try save(annotation(), repository: repository, connection: connection) { throw MaktabahUserDataWriteError.changedSource }
+            _ = try save(annotation(), repository: repository, connection: connection) { throw MaayanotUserDataWriteError.changedSource }
             throw Failure(description: "first source guard accepted")
-        } catch MaktabahUserDataWriteError.changedSource {}
+        } catch MaayanotUserDataWriteError.changedSource {}
         try require(try counts(connection.database) == before, "initial guard has no effects")
         var calls = 0
         do {

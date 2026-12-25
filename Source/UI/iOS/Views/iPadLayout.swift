@@ -9,9 +9,9 @@ import UIKit
 
 struct iPadLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
-    @MaktabahNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
-    @MaktabahNativeRecordedBinding var showSettings: Bool
+    @MaayanotNativeRecordedBinding var selectedTab: iOSTab
+    @MaayanotNativeRecordedBinding var columnVisibility: NavigationSplitViewVisibility
+    @MaayanotNativeRecordedBinding var showSettings: Bool
     @Bindable var sidebar: ReaderSidebarPageCoordinator
 
     @State private var showingAddFavorites = false
@@ -41,7 +41,7 @@ struct iPadLayout: View {
     @StateObject private var backendCoordinator = BackendCoordinator.shared
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.exact9401Workspace) private var workspace
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
     @Environment(\.locale) private var locale
 
     private var localized: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
@@ -284,7 +284,7 @@ struct iPadLayout: View {
         TabView(selection: selectedRoute) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: MaayanotSidebarRoute.primary(.viewer)) {
                 viewerTabContent
-                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .modifier(MaayanotNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
                     .background { MaayanotRootTabBarHider(visibility: rootTabBar) }
             }
             .customizationID("root.viewer")
@@ -377,7 +377,7 @@ struct iPadLayout: View {
         .sheet(isPresented: $showingProfilesSheet) {
             if let workspace {
                 StudyProfileManagementView(workspace: workspace, manager: bManager)
-                    .environment(\.maktabahNativeRoutingSession, routingSession)
+                    .environment(\.maayanotNativeRoutingSession, routingSession)
             }
         }
         .onAppear {
@@ -425,7 +425,7 @@ struct iPadLayout: View {
             if canonical != .viewer {
                 isReadingBook = false
             }
-            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
+            MaayanotNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
                 manager: bManager, mode: canonical.appMode) {
                 bManager.switchToMode(canonical.appMode)
             }
@@ -518,7 +518,7 @@ struct iPadLayout: View {
         .background(Color.appBackground.ignoresSafeArea())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("library-column")
-        .modifier(MaktabahNativeRoutingSurface(kind: .library))
+        .modifier(MaayanotNativeRoutingSurface(kind: .library))
     }
 
     private var fullScreenReaderContent: some View {
@@ -537,7 +537,7 @@ struct iPadLayout: View {
                 activeReaderTableOfContents
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("toc-column")
-                    .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+                    .modifier(MaayanotNativeRoutingSurface(kind: .tableOfContents))
             }
             .environment(\.readerSidebarUsesSharedSearch, true)
             .navigationSplitViewColumnWidth(min: 280, ideal: 320, max: 380)
@@ -557,7 +557,7 @@ struct iPadLayout: View {
             // VoiceOver's two-finger scrub: there is no stack around the book to answer it.
             .accessibilityAction(.escape, leaveReader)
             .accessibilityIdentifier("reader-detail-column")
-            .modifier(MaktabahNativeRoutingSurface(kind: .reader))
+            .modifier(MaayanotNativeRoutingSurface(kind: .reader))
             .modifier(Exact9401ViewerToolbar(manager: bManager))
             .environment(\.maayanotReturnToLibrary) { leaveReader() }
             .environment(\.maayanotReaderReturnsToSearch, readerHost == .search)
@@ -600,7 +600,7 @@ struct iPadLayout: View {
                     },
                     onClose: { sidebar.overview.requestClose(id) }
                 )
-                .environment(\.maktabahNativeRoutingSession, routingSession)
+                .environment(\.maayanotNativeRoutingSession, routingSession)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .ignoresSafeArea()
@@ -674,7 +674,7 @@ struct iPadLayout: View {
     private var searchTabContent: some View {
         NavigationStack {
             SearchModeView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .search))
+                .modifier(MaayanotNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
                 .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
                 .background(Color.appBackground.ignoresSafeArea())
@@ -712,7 +712,7 @@ struct iPadLayout: View {
     private var annotationsTabContent: some View {
         NavigationStack {
             AnnotationListView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
+                .modifier(MaayanotNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
                 .toolbarGeneral(showSettings: $showSettings)
                 .background(Color.appBackground.ignoresSafeArea())
@@ -736,7 +736,7 @@ struct iPadLayout: View {
     private var historyTabContent: some View {
         NavigationStack {
             iOSHistoryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .history))
+                .modifier(MaayanotNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {

@@ -3,7 +3,7 @@ import Foundation
 // Compile-only ports for the untouched shared SQLite authority. Every entry
 // traps if accidentally used, so this harness cannot claim shared-store
 // acceptance from a fake implementation.
-enum MaktabahUserDataStorageError: Error { case notPrepared }
+enum MaayanotUserDataStorageError: Error { case notPrepared }
 
 final class LegacyIdentitySharedDatabase {
     init(url: URL, mayMigrate: Bool, map: [String: Int], reverse: [Int: TextLocator], titles: [String: String]) throws {

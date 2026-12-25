@@ -58,7 +58,7 @@ final class CloudKitCoreManager: Sendable {
     /// Antrean operasi CloudKit untuk membatasi konkurensi agar terhindar dari rate limit.
     private let operationQueue: OperationQueue = {
         let queue = OperationQueue()
-        queue.name = "com.maktabah.cloudkitcore.operation"
+        queue.name = "com.maayanot.cloudkitcore.operation"
         queue.maxConcurrentOperationCount = 2
         return queue
     }()

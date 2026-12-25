@@ -68,7 +68,7 @@ public struct NativeHistoryRecordWindowQuery: EntityStringQuery {
 
 public struct RevealHistoryEntryIntent: AppIntent {
     public static let title: LocalizedStringResource = "Show a history entry"
-    public static let description = IntentDescription("Reveal an existing reading-history card in the selected Maktabah window.")
+    public static let description = IntentDescription("Reveal an existing reading-history card in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "History entry", query: NativeHistoryRecordEntityQuery())
     public var entry: NativeHistoryRecordEntity
@@ -88,7 +88,7 @@ public struct RevealHistoryEntryIntent: AppIntent {
 
 public struct RevealFavoriteRecordIntent: AppIntent {
     public static let title: LocalizedStringResource = "Show a favorite"
-    public static let description = IntentDescription("Reveal an existing favorite card in the selected Maktabah window.")
+    public static let description = IntentDescription("Reveal an existing favorite card in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Favorite", query: NativeFavoriteRecordEntityQuery())
     public var favorite: NativeFavoriteRecordEntity

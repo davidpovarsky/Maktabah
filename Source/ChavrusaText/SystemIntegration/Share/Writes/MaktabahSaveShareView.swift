@@ -15,7 +15,7 @@ struct MaktabahSaveShareView: View {
         .disabled(session.isBusy)
         .overlay {
             if session.isBusy {
-                ProgressView(session.isPreparing ? MaktabahShareCopy.preparingNote : MaktabahShareCopy.saving)
+                ProgressView(session.isPreparing ? MaayanotShareCopy.preparingNote : MaayanotShareCopy.saving)
                     .padding(20)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                     .accessibilityIdentifier("system-share-write-progress")
@@ -25,10 +25,10 @@ struct MaktabahSaveShareView: View {
             MaktabahCompactNoteEditor(draft: draft, onSaved: saved,
                                      onCancel: { session.cancelDraft() })
         }
-        .alert(MaktabahShareCopy.failure,
+        .alert(MaayanotShareCopy.failure,
             isPresented: Binding(get: { session.errorMessage != nil },
                                  set: { if !$0 { session.errorMessage = nil } })) {
-            Button(MaktabahShareCopy.close, role: .cancel) { session.errorMessage = nil }
+            Button(MaayanotShareCopy.close, role: .cancel) { session.errorMessage = nil }
         } message: { Text(session.errorMessage ?? "") }
         .accessibilityIdentifier("system-share-save-root")
     }

@@ -87,7 +87,7 @@ final class OtzariaReaderStudyCapture {
         try requireCurrent(during: .capturing)
         guard Identity.sameSection(section, frame.section) else { throw CaptureError.stalePublication }
 
-        let model = try await MaktabahBackendAdapter.preparedRenderModel(from: section)
+        let model = try await MaayanotBackendAdapter.preparedRenderModel(from: section)
         try requireCurrent(during: .capturing)
         guard model == frame.model, Identity.sameBytes(model.text, frame.text),
               Identity.sameBytes(model.text, frame.model.text) else { throw CaptureError.stalePublication }
@@ -179,7 +179,7 @@ final class OtzariaReaderStudyCapture {
             self.initialContent = initialContent; self.section = section; self.model = model
             destination = reader.currentDestination; version = reader.loadedBackendTextVersion
             text = reader.contentText; contentID = reader.currentContentId
-            unitMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+            unitMode = OtzariaMaayanotBridge.shared.currentReadingUnitMode
             preferredRenderMode = TextViewState.shared.readerTextMode
             backendGeneration = BackendCoordinator.shared.generation
             backendTransition = BackendCoordinator.shared.activeTransitionToken
@@ -212,7 +212,7 @@ final class OtzariaReaderStudyCapture {
                   Identity.sameDestination(reader.currentDestination, destination),
                   Identity.sameWork(section.locator, bookLocator),
                   TextViewState.shared.readerTextMode == preferredRenderMode,
-                  OtzariaMaktabahBridge.shared.currentReadingUnitMode == unitMode else {
+                  OtzariaMaayanotBridge.shared.currentReadingUnitMode == unitMode else {
                 throw CaptureError.stalePublication
             }
             if let destination {

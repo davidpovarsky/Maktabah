@@ -105,7 +105,7 @@ struct SearchResultsListView: View {
     var isLoadingMore: Bool = false
     var hasMore: Bool = false
     var automaticallyLoadsMore: Bool = true
-    var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
+    var nativeContinuation: MaayanotNativeSearchContinuationSource? = nil
     /// Registers each row as the place a book zooms out of.
     var zoom: MaayanotReaderZoom? = nil
     var onLoadMore: (() -> Void)? = nil
@@ -148,7 +148,7 @@ struct SearchResultsListView: View {
             List {
                 ForEach(sections) { section in
                     Section {
-                        if showsBookTitle { bookTitle(section) }
+                        if showsBookTitle { bookTitle(section, keywords: keywords) }
                         let shown = section.visibleGroups(unfoldedBookIDs)
                         ForEach(shown) { group in
                             placeRows(group, bookTitle: section.title, keywords: keywords,
@@ -165,7 +165,7 @@ struct SearchResultsListView: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowFrames.list = $0 }
             .background {
                 if let nativeContinuation {
-                    MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
+                    MaayanotSearchContinuationListAdapter.host(source: nativeContinuation,
                         results: results, groups: cache.groups,
                         selected: $selectedVersionIndex, expanded: $expandedResultIDs,
                         unfold: { unfoldBook(containing: $0, in: sections) }, proxy: proxy)
@@ -179,7 +179,7 @@ struct SearchResultsListView: View {
 
     // MARK: Book
 
-    private func bookTitle(_ section: SearchResultBookSection) -> some View {
+    private func bookTitle(_ section: SearchResultBookSection, keywords: [String]) -> some View {
         let name = Text(section.title)
             .font(section.usesLegacyStore
                 ? Font.custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18) : .headline)
@@ -190,7 +190,7 @@ struct SearchResultsListView: View {
                 .font(.subheadline)
                 .foregroundStyle(Color.primary.opacity(0.7))
             : nil
-        return Group {
+        let title = Group {
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 2) { name; count }
             } else {
@@ -209,11 +209,20 @@ struct SearchResultsListView: View {
         // shared above and below it; a taller title keeps its height.
         .frame(minHeight: SearchCardFoundBackground.minimumEndRowHeight)
         .contentShape(Rectangle())
-        .contextMenu {
-            if canDelete {
-                Button(String(localized: "Delete Book Results", defaultValue: "מחק את תוצאות הספר"),
-                       systemImage: "trash", role: .destructive) {
-                    delete(section.groups)
+        return Group {
+            if section.groups.count == 1, let only = section.groups.first {
+                // One place: its name belongs to it, with the same menu and preview.
+                title.modifier(SearchResultPlaceMenu(
+                    place: place(only, bookTitle: section.title, keywords: keywords, startsCard: false),
+                    state: cache.states.state(for: only.id), actions: actions))
+            } else {
+                title.contextMenu {
+                    if canDelete {
+                        Button(String(localized: "Delete Book Results", defaultValue: "מחק את תוצאות הספר"),
+                               systemImage: "trash", role: .destructive) {
+                            delete(section.groups)
+                        }
+                    }
                 }
             }
         }
@@ -263,18 +272,24 @@ struct SearchResultsListView: View {
         return perLine * (typeSize.isAccessibilitySize ? 5 : 3)
     }
 
+    private func place(_ group: SearchResultGroup, bookTitle: String, keywords: [String],
+                       startsCard: Bool) -> SearchResultPlace {
+        let activeIdx = selectedVersionIndex[group.id] ?? 0
+        return SearchResultPlace(
+            group: group, item: group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem,
+            versionIndex: activeIdx, isExpanded: expandedResultIDs.contains(group.id),
+            bookTitle: showsBookTitle ? bookTitle : "", keywords: keywords, mode: mode, nearDistance: nearDistance,
+            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, charactersShown: charactersShown,
+            startsCard: startsCard)
+    }
+
     /// The rows of one place (`SearchResultPlacePart`), in one card.
     @ViewBuilder
     private func placeRows(_ group: SearchResultGroup, bookTitle: String, keywords: [String],
                            startsCard: Bool, endsCard: Bool) -> some View {
-        let activeIdx = selectedVersionIndex[group.id] ?? 0
-        let item = group.versions.indices.contains(activeIdx) ? group.versions[activeIdx] : group.primaryItem
-        let isExpanded = expandedResultIDs.contains(group.id)
-        let place = SearchResultPlace(
-            group: group, item: item, versionIndex: activeIdx, isExpanded: isExpanded,
-            bookTitle: showsBookTitle ? bookTitle : "", keywords: keywords, mode: mode, nearDistance: nearDistance,
-            canDelete: canDelete, canSearchInBook: onSearchInBook != nil, charactersShown: charactersShown,
-            startsCard: startsCard)
+        let place = self.place(group, bookTitle: bookTitle, keywords: keywords, startsCard: startsCard)
+        let item = place.item
+        let isExpanded = place.isExpanded
         let state = cache.states.state(for: group.id)
         ForEach(SearchResultPlacePart.allCases, id: \.self) { part in
             SearchResultPlaceRow(place: place, part: part, state: state, actions: actions)
@@ -291,8 +306,8 @@ struct SearchResultsListView: View {
                 }
                 .background {
                     if part == .found, let nativeContinuation {
-                        MaktabahSearchContinuationRowHost(source: nativeContinuation,
-                            identity: try? MaktabahSearchContinuationIdentity.bytes(item),
+                        MaayanotSearchContinuationRowHost(source: nativeContinuation,
+                            identity: try? MaayanotSearchContinuationIdentity.bytes(item),
                             group: group.id, expanded: isExpanded)
                     }
                 }
@@ -454,6 +469,7 @@ final class SearchRowFrames {
 enum SearchResultZoom {
     /// Prefixed, so a row never shares an identifier with a library shelf.
     static func source(_ id: String) -> String { "search-\(id)" }
+    static func isResult(_ source: String?) -> Bool { source?.hasPrefix("search-") == true }
 }
 
 /// The system separator, inset by the text margin on both sides.

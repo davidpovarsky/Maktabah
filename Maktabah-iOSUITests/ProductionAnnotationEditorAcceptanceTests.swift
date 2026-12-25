@@ -2103,7 +2103,7 @@ extension ProductionAnnotationEditorAcceptanceTests {
         let alternate = app.buttons["Save"]
         if save.waitForExistence(timeout: 5), save.isHittable { tap(save) }
         else { try nativeRequire(alternate.exists && alternate.isHittable, "Require Files Export or Save"); tap(alternate) }
-        let exported = try peerDocuments().appendingPathComponent("maktabah_annotations.json")
+        let exported = try peerDocuments().appendingPathComponent("maayanot_annotations.json")
         let present = await XCTWaiter.fulfillment(of: [XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             FileManager.default.fileExists(atPath: exported.path)
         }, object: nil)], timeout: 30)
@@ -2117,7 +2117,7 @@ extension ProductionAnnotationEditorAcceptanceTests {
 
     @MainActor
     private func peerImportOriginalExport(filename: String) async throws {
-        try nativeRequire(filename == "maktabah_annotations.json", "Only the unchanged original exporter file is admitted")
+        try nativeRequire(filename == "maayanot_annotations.json", "Only the unchanged original exporter file is admitted")
         let exported = try peerDocuments().appendingPathComponent(filename)
         let attributes = try exported.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
         try nativeRequire(attributes.isRegularFile == true && attributes.isSymbolicLink != true
@@ -2126,7 +2126,7 @@ extension ProductionAnnotationEditorAcceptanceTests {
         tap(app.buttons["original-annotations-file-menu"])
         tap(app.buttons["original-annotations-import-json"])
         try peerChooseDocumentsInFilePicker()
-        let document = app.cells.matching(NSPredicate(format: "label CONTAINS %@", "maktabah_annotations"))
+        let document = app.cells.matching(NSPredicate(format: "label CONTAINS %@", "maayanot_annotations"))
         XCTAssertTrue(document.firstMatch.waitForExistence(timeout: 15))
         try nativeRequire(document.count == 1, "Require the one actual exported JSON file in Files")
         tap(document.firstMatch)

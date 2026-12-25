@@ -42,7 +42,7 @@ struct OtzariaLibraryReleaseClient: Sendable {
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
-        request.setValue("Maktabah-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
 
         do {
             let (data, response) = try await session.data(for: request)
@@ -60,7 +60,7 @@ struct OtzariaLibraryReleaseClient: Sendable {
                 manifestRequest.cachePolicy = .reloadIgnoringLocalCacheData
                 manifestRequest.setValue("application/octet-stream", forHTTPHeaderField: "Accept")
                 manifestRequest.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-                manifestRequest.setValue("Maktabah-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
+                manifestRequest.setValue("Maayanot-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
                 let (stream, manifestResponse) = try await session.bytes(for: manifestRequest)
                 defer { stream.task.cancel() }
                 guard let manifestHTTP = manifestResponse as? HTTPURLResponse,

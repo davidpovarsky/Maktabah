@@ -229,8 +229,8 @@ typealias ReaderViewModel = MappingFixtureReader
         paths = [
             "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceTabSelectionReservation.swift",
             "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
-            "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderTabBinding.swift",
-            "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+            "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeReaderTabBinding.swift",
+            "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift",
             "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntentService.swift",
             "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntents.swift",
         ]

@@ -7,7 +7,7 @@ import Foundation
 import OSLog
 
 public extension Logger {
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.maktabah.app"
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.maayanot.app"
 
     /// Database & SQLite operations
     static let db = Logger(subsystem: subsystem, category: "Database")

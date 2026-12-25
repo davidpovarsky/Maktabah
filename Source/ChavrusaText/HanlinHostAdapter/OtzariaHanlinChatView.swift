@@ -246,7 +246,7 @@ struct OtzariaHanlinChatView: View {
                 .frame(width: 0, height: 0).accessibilityHidden(true)
         }
         .environment(\.openURL, OpenURLAction { url in
-            if url.scheme?.lowercased() == "maktabah" {
+            if ["maayanot", "maktabah"].contains(url.scheme?.lowercased() ?? "") {
                 // Native destinations require the exact source row below.
                 return .discarded
             }
@@ -346,7 +346,7 @@ struct OtzariaHanlinChatView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             transcriptContent(message)
                                 .environment(\.openURL, OpenURLAction { url in
-                                    if url.scheme?.lowercased() == "maktabah" {
+                                    if ["maayanot", "maktabah"].contains(url.scheme?.lowercased() ?? "") {
                                         return session.requestNavigation(url, messageID: message.id) ? .handled : .discarded
                                     }
                                     return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
@@ -722,7 +722,7 @@ private struct OtzariaHanlinConnectionView: View {
                 }
             }
             if (!usesSavedModel && !usesSharedAccount) || hasBackgroundConnection || backgroundConnectionError != nil
-                || MaktabahHanlinConnectionLifecycle.shared.errorMessage != nil {
+                || MaayanotHanlinConnectionLifecycle.shared.errorMessage != nil {
                 Section(header: Text(String(localized: "Shortcuts and extensions", table: "SystemIntegration")).hanlinHostSecondaryText()) {
                     if !usesSavedModel && !usesSharedAccount {
                         Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
@@ -739,7 +739,7 @@ private struct OtzariaHanlinConnectionView: View {
                                 hasBackgroundConnection = false
                                 allowBackgroundUse = false
                                 backgroundConnectionError = nil
-                            } catch { backgroundConnectionError = MaktabahHanlinFailure.message(error) }
+                            } catch { backgroundConnectionError = MaayanotHanlinFailure.message(error) }
                         }
                         .disabled(session.isConnecting)
                         .accessibilityIdentifier("system-hanlin-disable-background")
@@ -747,10 +747,10 @@ private struct OtzariaHanlinConnectionView: View {
                             .font(.footnote)
                     }
                     if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
-                    if let error = MaktabahHanlinConnectionLifecycle.shared.errorMessage {
+                    if let error = MaayanotHanlinConnectionLifecycle.shared.errorMessage {
                         Text(error).font(.footnote).foregroundStyle(.red)
                         Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
-                            MaktabahHanlinConnectionLifecycle.shared.retry()
+                            MaayanotHanlinConnectionLifecycle.shared.retry()
                         }
                         .accessibilityIdentifier("system-hanlin-retry-connections")
                     }

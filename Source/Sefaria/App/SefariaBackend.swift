@@ -55,7 +55,7 @@ final class SefariaBackend {
             relationships: relationships,
             offline: packages,
             offlineWorks: packages,
-            usesNativeMaktabahDataPath: false,
+            usesNativeMaayanotDataPath: false,
             invalidateTransientState: { [remote = self.remote, offline = self.offline,
                 hybrid = self.hybrid, packages = self.packages] in
                 await packages.cancelInstall()

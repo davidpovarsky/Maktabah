@@ -12,13 +12,13 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTER = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
-SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
-BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift"
+ADAPTER = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativePublicBindingAdapter.swift"
+SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
+BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneBindings.swift"
 BOUNDARY = "Tests/HQ/navigation/NativeInspectorBindingBoundary.swift"
 FIXTURE = "Tests/HQ/navigation/NativeInspectorBindingAcceptance.swift"
 COPIED = [ADAPTER,
-    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWorkspaceOwner.swift",
     "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
     "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
     "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",

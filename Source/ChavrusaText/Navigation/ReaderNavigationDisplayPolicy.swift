@@ -104,7 +104,7 @@ struct ReaderNavigationDisplayLabel: View {
             let key = requestKey
             let index = lineIndex
             let title = await Task.detached(priority: .userInitiated) {
-                let bridge = OtzariaMaktabahBridge.shared
+                let bridge = OtzariaMaayanotBridge.shared
                 let descriptor = bridge.getReadingUnitDescriptor(bookId: book.id, containingLineIndex: index, mode: .paragraph)
                 let entries = bridge.getTOCEntries(for: book).map {
                     ReaderNavigationDisplayPolicy.Entry(id: $0.entryId, parentID: $0.parentId, title: $0.bab)

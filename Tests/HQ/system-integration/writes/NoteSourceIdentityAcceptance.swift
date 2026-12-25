@@ -11,28 +11,28 @@ import OtzariaActionCore
         @MainActor func run(_ name: String, _ body: @MainActor () async throws -> Void) async {
             do {
                 try ReadingSourceFixture.reset(databasePath: database)
-                MaktabahBackgroundNoteDraftFactory.calls = 0
+                MaayanotBackgroundNoteDraftFactory.calls = 0
                 try await body()
                 rows.append(["name": name, "status": "PASS"])
             } catch { rows.append(["name": name, "status": "FAIL", "error": String(describing: error)]) }
         }
         @MainActor func rejects(_ body: @MainActor () async throws -> Void) async throws {
             do { try await body() } catch {
-                try require(MaktabahBackgroundNoteDraftFactory.calls == 0, "Rejected source reached annotation factory")
+                try require(MaayanotBackgroundNoteDraftFactory.calls == 0, "Rejected source reached annotation factory")
                 return
             }
             throw ReadingControlError.assertion("Unproven source was accepted")
         }
-        @MainActor func prepare(_ key: String, _ line: Int) async throws -> MaktabahBackgroundNoteDraft {
-            try await MaktabahBackgroundUserDataService.shared.prepareNote(
+        @MainActor func prepare(_ key: String, _ line: Int) async throws -> MaayanotBackgroundNoteDraft {
+            try await MaayanotBackgroundUserDataService.shared.prepareNote(
                 at: .init(backend: .otzaria, workKey: key, position: .legacyLine(line)), note: "הערה")
         }
-        @MainActor func checkDraft(_ draft: MaktabahBackgroundNoteDraft, key: String, line: Int, text: String) throws {
+        @MainActor func checkDraft(_ draft: MaayanotBackgroundNoteDraft, key: String, line: Int, text: String) throws {
             try require(draft.segment.locator.workKey == key && draft.work.locator.workKey == key,
                         "Annotation factory did not receive one original public work identity")
             try require(draft.segment.locator.position == .legacyLine(line), "Exact source line changed")
             try require(draft.segment.primaryText == text, "Original source bytes changed")
-            try require(MaktabahBackgroundNoteDraftFactory.calls == 1, "Factory entry must occur once")
+            try require(MaayanotBackgroundNoteDraftFactory.calls == 1, "Factory entry must occur once")
         }
         await run("public book ID with canonical filename prepares exact later line") {
             try checkDraft(try await prepare("book:31", 7), key: "book:31", line: 7, text: "תוכן מקורי 31:7")
@@ -66,7 +66,7 @@ import OtzariaActionCore
             try await rejects { _ = try await prepare("book:31", 999) }
         }
         await run("source generation replacement rejects a prepared selection") {
-            ReadingSourceFixture.afterSection = { OtzariaMaktabahBridge.shared.bumpGeneration() }
+            ReadingSourceFixture.afterSection = { OtzariaMaayanotBridge.shared.bumpGeneration() }
             try await rejects { _ = try await prepare("book:31", 7) }
         }
         await run("source profile replacement rejects a prepared selection") {
@@ -74,7 +74,7 @@ import OtzariaActionCore
             try await rejects { _ = try await prepare("book:31", 7) }
         }
         await run("native compact preview retains canonical filename and original text") {
-            let value = try await MaktabahBackgroundLibraryService.shared.textPreview(
+            let value = try await MaayanotBackgroundLibraryService.shared.textPreview(
                 at: .init(backend: .otzaria, workKey: "book:31", position: .legacyLine(7)), maximumSegments: 1)
             try require(value.section.segments.count == 1, "Preview window changed")
             let segment = value.section.segments[0]

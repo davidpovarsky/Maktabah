@@ -14,7 +14,7 @@ final class LoadingWaitsTests: XCTestCase {
         defaults.removePersistentDomain(forName: "LoadingWaitsTests")
         let coordinator = BackendCoordinator(defaults: defaults, initialBackend: .sefaria)
         coordinator.register(LibraryBackendRegistration(id: .sefaria, sourceDescription: "held", capabilities: [],
-            navigation: navigation, usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+            navigation: navigation, usesNativeMaayanotDataPath: false, invalidateTransientState: {}))
         return coordinator
     }
 
@@ -39,7 +39,7 @@ final class LoadingWaitsTests: XCTestCase {
     }
 
     func testOneFailingLibraryKeepsTheOthersOpeningWords() async throws {
-        let answers: [String: String] = try await MaktabahTorahInspectorSession.answers(
+        let answers: [String: String] = try await MaayanotTorahInspectorSession.answers(
             from: [.sefaria: ["Genesis"], .otzaria: ["Rashi"]]) { backend, values in
             if backend == .sefaria { throw URLError(.timedOut) }
             return Dictionary(uniqueKeysWithValues: values.map { ($0, "words") })
@@ -247,7 +247,7 @@ final class LoadingWaitsTests: XCTestCase {
         for (id, source) in sources {
             coordinator.register(.init(id: id, sourceDescription: "stand-in", capabilities: [.catalog, .offlineLibrary],
                 catalog: source, offline: source, offlineWorks: source,
-                usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+                usesNativeMaayanotDataPath: false, invalidateTransientState: {}))
         }
         var failure: Error?
         do { try await body(coordinator) } catch { failure = error }

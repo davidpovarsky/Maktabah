@@ -2,7 +2,7 @@ import Foundation
 
 // FLAG_SOURCE
 
-@MainActor enum MaktabahApp { static var isIpad = true }
+@MainActor enum MaayanotApp { static var isIpad = true }
 @MainActor enum Effects {
     static var sidecar: URL!
     static var stores = 0, restores = 0, attaches = 0, synchronizes = 0
@@ -25,19 +25,19 @@ import Foundation
         try! Data("unexpected checkpoint write".utf8).write(to: Effects.sidecar)
     }
 }
-@MainActor final class MaktabahNativeWorkspaceOwner {
+@MainActor final class MaayanotNativeWorkspaceOwner {
     var current: StudyWorkspaceNavigationAdapter?
     func replace(with value: StudyWorkspaceNavigationAdapter) throws { current = value }
 }
 @MainActor final class OriginalLifecycle {
     let manager = iOSNavigationManager()
-    let workspaceOwner = MaktabahNativeWorkspaceOwner()
-    var compactWorkspaceOwner: MaktabahNativeWorkspaceOwner?
+    let workspaceOwner = MaayanotNativeWorkspaceOwner()
+    var compactWorkspaceOwner: MaayanotNativeWorkspaceOwner?
     var sceneID = "actual-scene-owned-fixture"
     var workspace: StudyWorkspaceNavigationAdapter? {
         // WORKSPACE_SOURCE
     }
-    var routingOwner: MaktabahNativeWorkspaceOwner? {
+    var routingOwner: MaayanotNativeWorkspaceOwner? {
         // OWNER_SOURCE
     }
     func observesIPadScene() -> Bool {
@@ -71,7 +71,7 @@ import Foundation
         var results: [[String: Any]] = []
         func require(_ name: String, _ pass: Bool) { results.append(["name": name, "passed": pass]) }
         @MainActor func fresh(enabled: Bool?, ipad: Bool = true, existing: Data? = nil) throws -> OriginalLifecycle {
-            flag(enabled); MaktabahApp.isIpad = ipad; Effects.reset()
+            flag(enabled); MaayanotApp.isIpad = ipad; Effects.reset()
             if FileManager.default.fileExists(atPath: Effects.sidecar.path) { try FileManager.default.removeItem(at: Effects.sidecar) }
             if let existing { try existing.write(to: Effects.sidecar) }
             return OriginalLifecycle()
@@ -105,7 +105,7 @@ import Foundation
         require("Missing scene identity cannot create or attach a store", Effects.stores == 0 && Effects.attaches == 0)
 
         let phone = try fresh(enabled: true, ipad: false)
-        phone.compactWorkspaceOwner = MaktabahNativeWorkspaceOwner()
+        phone.compactWorkspaceOwner = MaayanotNativeWorkspaceOwner()
         await phone.task()
         require("iPhone never creates a second iPad store", Effects.stores == 0 && Effects.attaches == 0)
         require("iPhone exposes only its existing compact owner", phone.routingOwner === phone.compactWorkspaceOwner)

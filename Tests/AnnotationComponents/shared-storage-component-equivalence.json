@@ -50,9 +50,9 @@
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift": "dfcaa981b7990a646ac4905b9d35869b527a93bddba83eae45beba7ab79789f8",
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift": "d2105545bd83f66c22a3a1094948d46a3b1045440a3d4b647bdcb2930ce7e3fa",
       "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift": "3f4f731bb67a86c24f78fea4dbe5b911b33721a95e0116bde2e79a1d80d086b8",
-      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
-      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
-      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataEnvironment.swift": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataStorage.swift": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
       "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
       "Source/LibraryBackend/LegacyIdentityRegistry.swift": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
       "Source/LibraryBackend/QualifiedLocatorStore.swift": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82",
@@ -131,7 +131,7 @@
         "currentSHA256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7",
         "reconstructedExactly": true
       },
-      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataEnvironment.swift": {
         "originalSHA256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70",
         "currentSHA256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
         "reconstructedExactly": true

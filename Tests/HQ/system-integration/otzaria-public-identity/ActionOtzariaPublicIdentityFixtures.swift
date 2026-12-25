@@ -37,8 +37,8 @@ struct BooksData: Sendable {
     let id: Int
     let backendLocator: TextLocator?
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let lock = NSLock()
     private var rows: [BooksData] = []
     private var responses: [String: BooksData] = [:]
@@ -238,7 +238,7 @@ enum Fixtures {
               primaryText: nil, translation: nil, versionTitle: nil, heVersionTitle: nil, license: nil)
     }
     @MainActor static func reset() -> BackendCoordinator {
-        FixtureSource.shared.reset(); OtzariaMaktabahBridge.shared.reset()
+        FixtureSource.shared.reset(); OtzariaMaayanotBridge.shared.reset()
         return BackendCoordinator()
     }
     @MainActor static func invocation(_ facade: ActionBackendCoordinatorFacade, expired: Bool = false) async throws -> ActionPortInvocation {
@@ -290,7 +290,7 @@ struct ControlOutcome: Codable {
             let resolved = try await resolver.resolveReference(.init(backend: .otzaria, text: "1|1182"), invocation: invocation)
             try demand(resolved == .unique(Fixtures.ref()), "Core reference is not numeric")
             try demand(!c.sectionInputs.isEmpty && c.sectionInputs.allSatisfy { $0.workKey == Fixtures.key(1) }, "Original provider did not receive canonical key")
-            let calls = OtzariaMaktabahBridge.shared.calls
+            let calls = OtzariaMaayanotBridge.shared.calls
             try demand(calls.contains { $0.0 == "book:1" } && calls.contains { $0.0 == Fixtures.key(1) }, "Original identity calls not executed")
             try demand(calls.allSatisfy { $0.1 == 0 }, "Caller-supplied positive ID fallback used")
         }
@@ -309,12 +309,12 @@ struct ControlOutcome: Codable {
             let result = try await CatalogActionResolver(data: f, state: f).resolveReference(
                 .init(backend: .otzaria, text: "999|1182"), invocation: invocation)
             try demand(result == .notFound, "Missing source is not the original notFound value")
-            try demand(OtzariaMaktabahBridge.shared.calls.contains { $0.0 == "book:999" }, "Missing original lookup was not exercised")
+            try demand(OtzariaMaayanotBridge.shared.calls.contains { $0.0 == "book:999" }, "Missing original lookup was not exercised")
         }
         add("bulk_catalog_257_rows_has_constant_DB_call_cost_and_preserves_metadata") {
             let c = Fixtures.reset()
             c.sourceWorks = Fixtures.works(257)
-            OtzariaMaktabahBridge.shared.reset(rows: Fixtures.books(257))
+            OtzariaMaayanotBridge.shared.reset(rows: Fixtures.books(257))
             let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
             let projected = try await f.publicCatalogWorks(Array(c.sourceWorks.reversed()), invocation: invocation)
             try demand(projected.count == 257 && projected.first?.locator.workKey == "book:257" &&
@@ -325,20 +325,20 @@ struct ControlOutcome: Codable {
                            value.searchPath == original.searchPath && value.locator.position == original.locator.position,
                            "Catalog metadata changed")
             }
-            try demand(OtzariaMaktabahBridge.shared.bulkCalls == 1 && OtzariaMaktabahBridge.shared.calls.isEmpty, "Catalog performs N+1 resolution")
+            try demand(OtzariaMaayanotBridge.shared.bulkCalls == 1 && OtzariaMaayanotBridge.shared.calls.isEmpty, "Catalog performs N+1 resolution")
             try demand(c.catalogCalls == 1, "Unexpected repeated source catalog")
         }
         add("empty_and_past_end_source_pages_require_no_catalog_or_identity_read") {
             let c = Fixtures.reset()
             c.sourceWorks = []
             c.catalogHook = { throw FixtureFailure("Empty page read catalog") }
-            OtzariaMaktabahBridge.shared.onBulk { throw FixtureFailure("Empty page read DB") }
+            OtzariaMaayanotBridge.shared.onBulk { throw FixtureFailure("Empty page read DB") }
             let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
             for _ in 0..<2 {
                 let result = try await f.publicCatalogWorks([], invocation: invocation)
                 try demand(result.isEmpty, "Empty page changed")
             }
-            try demand(c.catalogCalls == 0 && OtzariaMaktabahBridge.shared.bulkCalls == 0, "Empty path touched source")
+            try demand(c.catalogCalls == 0 && OtzariaMaayanotBridge.shared.bulkCalls == 0, "Empty path touched source")
         }
         add("selected_private_and_numeric_inputs_roundtrip_without_changing_lines") {
             let c = Fixtures.reset(), f = makeFixtureFacade(c)
@@ -449,12 +449,12 @@ struct ControlOutcome: Codable {
             let c = Fixtures.reset(); c.activeBackendID = .sefaria
             c.sourceWorks = [.init(locator: .init(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis")),
                                    title: "Genesis", heTitle: "בראשית", categories: [], description: nil)]
-            OtzariaMaktabahBridge.shared.onBulk { throw FixtureFailure("Non-Otzaria touched DB") }
+            OtzariaMaayanotBridge.shared.onBulk { throw FixtureFailure("Non-Otzaria touched DB") }
             let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
             let native = TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1:1"))
             let value = try await f.publicReference(for: native, invocation: invocation)
             let restored = try await f.sourceLocator(for: value, invocation: invocation)
-            try demand(restored == native && OtzariaMaktabahBridge.shared.bulkCalls == 0 && OtzariaMaktabahBridge.shared.calls.isEmpty,
+            try demand(restored == native && OtzariaMaayanotBridge.shared.bulkCalls == 0 && OtzariaMaayanotBridge.shared.calls.isEmpty,
                        "Non-Otzaria identity path changed")
             try await Fixtures.rejects {
                 _ = try await f.publicReference(for: .init(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Exodus 1")), invocation: invocation)
@@ -463,17 +463,17 @@ struct ControlOutcome: Codable {
         for missing in ["canonical", "numeric"] {
             add("selected_\(missing)_roundtrip_absence_rejects") {
                 let c = Fixtures.reset()
-                OtzariaMaktabahBridge.shared.replaceResponse(missing == "canonical" ? Fixtures.key(1) : "book:1", row: nil)
+                OtzariaMaayanotBridge.shared.replaceResponse(missing == "canonical" ? Fixtures.key(1) : "book:1", row: nil)
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 try await Fixtures.rejects {
                     _ = try await f.publicReference(for: Fixtures.locator(key: Fixtures.key(1)), invocation: invocation)
                 }
-                try demand(OtzariaMaktabahBridge.shared.calls.allSatisfy { $0.1 == 0 }, "Positive ID fallback")
+                try demand(OtzariaMaayanotBridge.shared.calls.allSatisfy { $0.1 == 0 }, "Positive ID fallback")
             }
         }
         add("selected_numeric_input_must_match_actual_resolved_book_ID") {
             let c = Fixtures.reset()
-            OtzariaMaktabahBridge.shared.replaceResponse("book:1", row: Fixtures.books()[1])
+            OtzariaMaayanotBridge.shared.replaceResponse("book:1", row: Fixtures.books()[1])
             let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
             try await Fixtures.rejects { _ = try await f.sourceLocator(for: Fixtures.ref(), invocation: invocation) }
         }
@@ -491,10 +491,10 @@ struct ControlOutcome: Codable {
                 case "crossPublicPath": rows[0] = .init(id: 1, backendLocator: .init(backend: .otzaria, workKey: "/book:2", position: .legacyLine(0)))
                 default: throw FixtureFailure("Unknown inverse")
                 }
-                OtzariaMaktabahBridge.shared.replaceBulk(rows)
+                OtzariaMaayanotBridge.shared.replaceBulk(rows)
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 try await Fixtures.rejects { _ = try await f.catalog(for: .otzaria, invocation: invocation) }
-                try demand(OtzariaMaktabahBridge.shared.calls.isEmpty, "Bulk validation performed per-row resolves")
+                try demand(OtzariaMaayanotBridge.shared.calls.isEmpty, "Bulk validation performed per-row resolves")
             }
         }
         for key in ["2", "book:002", " +2 ", "book:-1", "0"] {
@@ -502,7 +502,7 @@ struct ControlOutcome: Codable {
                 let c = Fixtures.reset()
                 let root = Fixtures.locator(line: 0, key: key)
                 c.sourceWorks = [.init(locator: root, title: "source", heTitle: nil, categories: [], description: nil)]
-                OtzariaMaktabahBridge.shared.reset(rows: [.init(id: 1, backendLocator: root)])
+                OtzariaMaayanotBridge.shared.reset(rows: [.init(id: 1, backendLocator: root)])
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 try await Fixtures.rejects { _ = try await f.catalog(for: .otzaria, invocation: invocation) }
             }
@@ -513,13 +513,13 @@ struct ControlOutcome: Codable {
             let f = makeFixtureFacade(c, catalogLookup: { _ in [.init(bookID: 1, canonicalRoot: root)] })
             let invocation = try await Fixtures.invocation(f)
             try await Fixtures.rejects { _ = try await f.catalog(for: .otzaria, invocation: invocation) }
-            try demand(OtzariaMaktabahBridge.shared.bulkCalls == 0, "Injected boundary control called live callback")
+            try demand(OtzariaMaayanotBridge.shared.bulkCalls == 0, "Injected boundary control called live callback")
         }
         for key in ["/2", "92233720368547758080", "book:92233720368547758080", "book:001"] {
             add("bulk_preserves_original_private_or_same_ID_alias_\(key)") {
                 let c = Fixtures.reset(), root = Fixtures.locator(line: 0, key: key)
                 c.sourceWorks = [.init(locator: root, title: "source", heTitle: nil, categories: [], description: nil)]
-                OtzariaMaktabahBridge.shared.reset(rows: [.init(id: 1, backendLocator: root)])
+                OtzariaMaayanotBridge.shared.reset(rows: [.init(id: 1, backendLocator: root)])
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 let result = try await f.publicCatalogWorks(c.sourceWorks, invocation: invocation)
                 try demand(result.count == 1 && result[0].locator.workKey == "book:1", "Original numeric parse was broadened")
@@ -555,14 +555,14 @@ struct ControlOutcome: Codable {
         for kind in ["generation", "selection", "profile", "path"] {
             add("bulk_source_\(kind)_change_rejects") {
                 let c = Fixtures.reset()
-                OtzariaMaktabahBridge.shared.onBulk { FixtureSource.shared.mutate(kind) }
+                OtzariaMaayanotBridge.shared.onBulk { FixtureSource.shared.mutate(kind) }
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 try await Fixtures.rejects({ _ = try await f.catalog(for: .otzaria, invocation: invocation) }, error: .staleState)
             }
             add("selected_source_\(kind)_change_overrides_missing_lookup") {
                 let c = Fixtures.reset()
-                OtzariaMaktabahBridge.shared.replaceResponse("book:999", row: nil)
-                OtzariaMaktabahBridge.shared.onLookup { _ in FixtureSource.shared.mutate(kind) }
+                OtzariaMaayanotBridge.shared.replaceResponse("book:999", row: nil)
+                OtzariaMaayanotBridge.shared.onLookup { _ in FixtureSource.shared.mutate(kind) }
                 let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
                 try await Fixtures.rejects({
                     _ = try await f.referenceCandidates(.init(backend: .otzaria, text: "999|1182"), invocation: invocation)
@@ -571,7 +571,7 @@ struct ControlOutcome: Codable {
         }
         add("bulk_source_change_overrides_callback_error") {
             let c = Fixtures.reset()
-            OtzariaMaktabahBridge.shared.onBulk {
+            OtzariaMaayanotBridge.shared.onBulk {
                 FixtureSource.shared.mutate("selection")
                 throw ActionPortError.notFound
             }
@@ -613,7 +613,7 @@ struct ControlOutcome: Codable {
             let task = Task { @MainActor in try await f.publicCatalogWorks([], invocation: invocation) }
             task.cancel()
             try await Fixtures.rejects { _ = try await task.value }
-            try demand(c.catalogCalls == 0 && OtzariaMaktabahBridge.shared.bulkCalls == 0, "Rejected empty page read source")
+            try demand(c.catalogCalls == 0 && OtzariaMaayanotBridge.shared.bulkCalls == 0, "Rejected empty page read source")
         }
         let arguments = Array(CommandLine.arguments.dropFirst())
         var selected = cases

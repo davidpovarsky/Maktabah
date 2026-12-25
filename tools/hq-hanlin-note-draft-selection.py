@@ -17,10 +17,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "Tests/HQ/navigation/HanlinNoteDraftSelectionFixtures.swift"
-SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
-BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift"
-COMPONENT = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift"
-SELECTION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift"
+SESSION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
+BINDINGS = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneBindings.swift"
+COMPONENT = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeComponentBinding.swift"
+SELECTION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeReaderToolSource.swift"
 OBSERVATION = "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift"
 WORKSPACE = "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
 MODELS = "Source/LibraryBackend/LibraryBackendModels.swift"
@@ -34,9 +34,9 @@ JSON = ACTION + "Contracts/ActionJSON.swift"
 REQUEST = ACTION + "Contracts/ActionRequest.swift"
 PORTS = ACTION + "Ports/ActionPorts.swift"
 IDENTITY = "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift"
-WINDOW = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift"
-ROOT_PUBLICATION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift"
-WORKSPACE_OWNER = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift"
+WINDOW = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWindowObservation.swift"
+ROOT_PUBLICATION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSearchEntry.swift"
+WORKSPACE_OWNER = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWorkspaceOwner.swift"
 
 
 def digest(raw):
@@ -136,17 +136,17 @@ def main():
                          (IDENTITY, "enum ActionAppIdentityBridge"),
                          (OBSERVATION, "@MainActor\npublic final class NativeComponentSourcePublication"),
                          (OBSERVATION, "public final class NativeComponentSourceObservation"),
-                         (COMPONENT, "@MainActor final class MaktabahNativeComponentSourceObservation"),
-                         (BINDINGS, "@MainActor final class MaktabahNativeInspectorBinding"),
-                         (BINDINGS, "@MainActor final class MaktabahNativeNoteEditorOwner"),
-                         (BINDINGS, "@MainActor final class MaktabahNativeNoteDraftBinding"),
-                         (SELECTION, "@MainActor final class MaktabahNativeReaderToolSelection"),
-                         (SESSION, "@MainActor final class MaktabahNativeWindowSource"),
-                         (WINDOW, "@MainActor\nfinal class MaktabahNativeWindowObservation"),
-                         (ROOT_PUBLICATION, "@MainActor\nfinal class MaktabahNativeRootPublicationSource"),
-                         (WORKSPACE_OWNER, "@MainActor protocol MaktabahNativeWorkspaceOwnerObserver:"),
-                         (WORKSPACE_OWNER, "@MainActor @Observable final class MaktabahNativeWorkspaceOwner"),
-                         (WORKSPACE_OWNER, "@MainActor final class MaktabahNativeWorkspaceProjectionSource")):
+                         (COMPONENT, "@MainActor final class MaayanotNativeComponentSourceObservation"),
+                         (BINDINGS, "@MainActor final class MaayanotNativeInspectorBinding"),
+                         (BINDINGS, "@MainActor final class MaayanotNativeNoteEditorOwner"),
+                         (BINDINGS, "@MainActor final class MaayanotNativeNoteDraftBinding"),
+                         (SELECTION, "@MainActor final class MaayanotNativeReaderToolSelection"),
+                         (SESSION, "@MainActor final class MaayanotNativeWindowSource"),
+                         (WINDOW, "@MainActor\nfinal class MaayanotNativeWindowObservation"),
+                         (ROOT_PUBLICATION, "@MainActor\nfinal class MaayanotNativeRootPublicationSource"),
+                         (WORKSPACE_OWNER, "@MainActor protocol MaayanotNativeWorkspaceOwnerObserver:"),
+                         (WORKSPACE_OWNER, "@MainActor @Observable final class MaayanotNativeWorkspaceOwner"),
+                         (WORKSPACE_OWNER, "@MainActor final class MaayanotNativeWorkspaceProjectionSource")):
         units.append(extract(path, marker))
     scene_markers = (
         "    func captureHanlinNoteDraftSelection(", "    func beginStudyChatPresentation(",

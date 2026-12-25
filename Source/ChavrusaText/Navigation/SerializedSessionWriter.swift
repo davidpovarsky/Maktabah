@@ -19,7 +19,7 @@ public final class SerializedSessionWriter: @unchecked Sendable {
     public var onDelayedWriteError: (@Sendable (UInt64, Error) -> Void)?
     public private(set) var lastDelayedWriteError: (revision: UInt64, errorMessage: String)?
 
-    public init(queueLabel: String = "org.maktabah.session.writer") {
+    public init(queueLabel: String = "org.maayanot.session.writer") {
         self.ioQueue = DispatchQueue(label: queueLabel, qos: .utility)
         self.ioQueue.setSpecific(key: queueKey, value: ())
     }

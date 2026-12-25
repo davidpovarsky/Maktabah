@@ -13,7 +13,7 @@ import time
 CONTROLLER = "Source/ZayitSearch/UnifiedSearchSessionController.swift"
 PRESENTATION = "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift"
 EXECUTION = "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift"
-ADAPTER = "Source/LibraryBackend/MaktabahBackendAdapter.swift"
+ADAPTER = "Source/LibraryBackend/MaayanotBackendAdapter.swift"
 REGISTRY = "Source/LibraryBackend/LegacyIdentityRegistry.swift"
 REFS = "Source/Sefaria/Domain/SefariaModels.swift"
 SOURCES = [

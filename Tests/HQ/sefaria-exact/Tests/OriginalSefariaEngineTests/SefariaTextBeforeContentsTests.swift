@@ -142,6 +142,28 @@ final class SefariaTextBeforeContentsTests: XCTestCase {
             XCTAssertEqual(page.nextOffset, 1, "the rest can still be asked for")
         }
     }
+
+    /// "All the words" is one question for the whole passage, not every result
+    /// of each word. A quoted phrase still has to be asked for by itself.
+    func testAllTheWordsAreOneQuestion() async throws {
+        let options = LibrarySearchOptions(searchMode: .contains)
+        _ = try await service.makeStore().search(LibrarySearchRequest(query: "alpha beta", offset: 0, limit: 25,
+            filters: [], scopeWorkKeys: [], options: options))
+        XCTAssertEqual(service.count("/api/search-wrapper"), 1)
+        XCTAssertEqual(service.lastSearch?["query"] as? String, "alpha beta")
+        XCTAssertEqual(service.lastSearch?["slop"] as? Int, SefariaRemoteStore.wholePassage)
+        _ = try await service.makeStore().search(LibrarySearchRequest(query: "\"alpha beta\" gamma", offset: 0, limit: 25,
+            filters: [], scopeWorkKeys: [], options: options))
+        XCTAssertGreaterThan(service.count("/api/search-wrapper"), 2)
+    }
+
+    func testTheWorkOfAResultIsItsLongestTitle() {
+        let titles = ["Rashi", "Rashi on Genesis", "Genesis", "Shulchan Arukh, Yoreh De'ah"]
+        for ref in ["Rashi on Genesis 1:1:1", "Genesis 1:1", "Genesis", "Genesis Rabbah 1", "Shulchan Arukh, Yoreh De'ah 96:5", "Exodus 1", ""] {
+            XCTAssertEqual(SefariaRef.workKey(from: ref, among: Set(titles)),
+                           SefariaRef.workKey(from: ref, knownTitles: titles), ref)
+        }
+    }
 }
 
 /// A Sefaria of a few books, each path of which can be held or made to fail.
@@ -153,6 +175,7 @@ private final class HeldSefaria: @unchecked Sendable {
     private var waiting: [(path: String, answer: () -> Void)] = []
     private var started: [String] = []
     private var answered: [String] = []
+    private var searched: Data?
     private let host = UUID().uuidString.lowercased() + ".invalid"
     private let directory: URL
     private let session: URLSession
@@ -176,6 +199,9 @@ private final class HeldSefaria: @unchecked Sendable {
     /// Ends as a request whose time ran out, without waiting that time.
     func failSilently(_ prefix: String) { lock.withLock { silent = prefix } }
     func count(_ prefix: String) -> Int { lock.withLock { started.filter { $0.hasPrefix(prefix) }.count } }
+    var lastSearch: [String: Any]? {
+        lock.withLock { searched }.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+    }
     func finished(_ prefix: String) -> Bool { lock.withLock { answered.contains { $0.hasPrefix(prefix) } } }
 
     func release(_ prefix: String) {
@@ -200,7 +226,11 @@ private final class HeldSefaria: @unchecked Sendable {
             let (status, body) = lock.withLock { () -> (Int, Any) in
                 answered.append(path)
                 if let failure = failing.first(where: { path.hasPrefix($0.key) }) { return (failure.value, [:]) }
-                if path == "/api/search-wrapper" { return Self.searchAnswer(request.request) }
+                if path == "/api/search-wrapper" {
+                    let body = Self.body(of: request.request)
+                    searched = body
+                    return Self.searchAnswer(body)
+                }
                 return Self.answer(path)
             }
             request.reply(status: status, body: body)
@@ -223,14 +253,18 @@ private final class HeldSefaria: @unchecked Sendable {
         ["nodeType": "JaggedArrayNode", "depth": depth, "addressTypes": types, "key": "x"]
     }
 
-    /// One result in the first part of a hundred; every later part fails.
-    private static func searchAnswer(_ request: URLRequest) -> (Int, Any) {
+    private static func body(of request: URLRequest) -> Data {
         var body = request.httpBody ?? Data()
         if let stream = request.httpBodyStream {
             stream.open(); defer { stream.close() }
             var bytes = [UInt8](repeating: 0, count: 4096)
             while case let read = stream.read(&bytes, maxLength: bytes.count), read > 0 { body.append(contentsOf: bytes[..<read]) }
         }
+        return body
+    }
+
+    /// One result in the first part of a hundred; every later part fails.
+    private static func searchAnswer(_ body: Data) -> (Int, Any) {
         let sent = try? JSONSerialization.jsonObject(with: body) as? [String: Any]
         guard sent?["start"] as? Int == 0 else { return (503, [:]) }
         return (200, ["hits": ["total": 100, "hits": [["_score": 1, "_source":

@@ -30,7 +30,7 @@ struct Outcome: Codable {
     }
     static func makeModel(mode: SearchMode = .phrase) -> SearchViewModel {
         provider.reset()
-        coordinator.usesNativeMaktabahDataPath = false
+        coordinator.usesNativeMaayanotDataPath = false
         let library = LibraryDataManager.shared
         library.isDataLoaded = true
         library.loadedBackendID = coordinator.activeBackendID
@@ -165,13 +165,13 @@ struct Outcome: Codable {
         }
         await run("original native scanner input behavior remains untouched") {
             let model = makeModel(); try await initial(model)
-            coordinator.usesNativeMaktabahDataPath = true
+            coordinator.usesNativeMaayanotDataPath = true
             let generation = model.backendSearchGeneration; let page = model.paginationState
             model.query = "native edit"; model.searchMode = .near; model.nearDistance += 1
             model.setSelectedBooks([2]); model.backendSearchOptions.reverseSort.toggle()
             check(model.backendSearchGeneration == generation && model.paginationState == page,
                   "generic backend fix does not change original native scanner input lifecycle")
-            coordinator.usesNativeMaktabahDataPath = false
+            coordinator.usesNativeMaayanotDataPath = false
             model.stopSearch()
         }
         await run("same backend resource cancellation releases current page owner") {

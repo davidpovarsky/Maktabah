@@ -43,7 +43,7 @@ with log_path.open("w", encoding="utf-8") as log:
             report[command] = run([command, "--version"]) if shutil.which(command) else "NOT_INSTALLED"
 
         run([sys.executable, "-B", "tools/hq-updates-extract-fixtures.py", str(build / "ProductionCatalog.swift")])
-        service = repo / "Source/ChavrusaText/BookUpdates/MaktabahBookUpdateSafety.swift"
+        service = repo / "Source/ChavrusaText/BookUpdates/MaayanotBookUpdateSafety.swift"
         core = [service, build / "ProductionCatalog.swift", fixtures / "main.swift"]
         adapter = [service, build / "ProductionCatalog.swift", build / "ProductionBackendID.swift",
                    build / "ProductionEntryPoints.swift", fixtures / "ProductionShims.swift", fixtures / "AdapterMain.swift"]

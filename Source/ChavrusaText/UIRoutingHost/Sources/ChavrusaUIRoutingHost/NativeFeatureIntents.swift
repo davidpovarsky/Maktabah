@@ -58,7 +58,7 @@ public struct NativeReadingHistoryEntityQuery: EntityStringQuery {
 public struct OpenSettingsSectionIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open a Settings section"
     public static let description = IntentDescription(
-        "Open a Settings section or control in the selected Maktabah window.")
+        "Open a Settings section or control in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Settings section", query: NativeSettingsSectionEntityQuery())
     public var section: NativeDestinationEntity
@@ -77,7 +77,7 @@ public struct OpenSettingsSectionIntent: AppIntent {
 public struct OpenReaderContentsIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open the table of contents"
     public static let description = IntentDescription(
-        "Show the book's table of contents or selected entry in the selected Maktabah window.")
+        "Show the book's table of contents or selected entry in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Table of contents", query: NativeReaderContentsEntityQuery())
     public var contents: NativeDestinationEntity
@@ -96,7 +96,7 @@ public struct OpenReaderContentsIntent: AppIntent {
 public struct OpenReadingHistoryIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open reading history"
     public static let description = IntentDescription(
-        "Open reading history in the selected Maktabah window.")
+        "Open reading history in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "History window", query: NativeReadingHistoryEntityQuery())
     public var window: NativeDestinationEntity

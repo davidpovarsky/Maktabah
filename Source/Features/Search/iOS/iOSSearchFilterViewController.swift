@@ -63,7 +63,7 @@ class iOSSearchFilterViewController: iOSHierarchicalCollectionViewController {
     /// Reset cache saat categories berubah
     override func applyCategories(
         _ categories: [CategoryData],
-        nativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp? = nil
+        nativeSource: MaayanotNativeLibraryListPublication.CategoriesStamp? = nil
     ) {
         bookCache.removeAll()
         super.applyCategories(categories, nativeSource: nativeSource)

@@ -1866,7 +1866,7 @@ extension FullV40ReaderModeAcceptanceTests {
         let nonce = UUID().uuidString
         let prefix = value.container.appendingPathComponent("Documents/r27-url-\(token)-\(nonce)")
         let request = URL(fileURLWithPath: prefix.path + ".request.json"), ack = URL(fileURLWithPath: prefix.path + ".ack.json")
-        let payload = ["token": token, "nonce": nonce, "udid": udid, "url": "maktabah-debug://action/v2/native.reader?route=" + encoded]
+        let payload = ["token": token, "nonce": nonce, "udid": udid, "url": "maayanot-debug://action/v2/native.reader?route=" + encoded]
         try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]).write(to: request, options: .withoutOverwriting)
         let delivered = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in FileManager.default.fileExists(atPath: ack.path) }, object: nil)
         try demand(XCTWaiter.wait(for: [delivered], timeout: 20) == .completed, "Original system open-URL transport did not acknowledge")

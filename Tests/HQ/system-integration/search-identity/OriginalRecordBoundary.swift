@@ -4,7 +4,7 @@ import Foundation
 // inserts the verbatim original bridge read methods below. The actual original
 // SQLite connection, SQL, schema projection, BooksData and identity types run.
 // No search engine, installed corpus, App Group or native UI is replaced here.
-final class OtzariaMaktabahBridge: @unchecked Sendable {
+final class OtzariaMaayanotBridge: @unchecked Sendable {
     let lock = NSRecursiveLock()
     var dbGeneration: UInt64 = 0
     let database: SQLiteDatabase

@@ -2,20 +2,20 @@
 // VERBATIM original WorkspaceOwner/ProjectionSource. The workspace adapter and
 // observer callback below are explicit domain/lifecycle boundary objects.
 @MainActor final class StudyWorkspaceNavigationAdapter {}
-@MainActor private final class WorkspacePublicationObserver: MaktabahNativeWorkspaceOwnerObserver {
+@MainActor private final class WorkspacePublicationObserver: MaayanotNativeWorkspaceOwnerObserver {
     let action: @MainActor () -> Void
     init(_ action: @escaping @MainActor () -> Void) { self.action = action }
     func workspaceOwnerWillChange() { action() }
 }
 @MainActor private final class WorkspaceClaimFixture {
     let base: SemanticFixture
-    let projection: MaktabahNativeWorkspaceProjectionSource
+    let projection: MaayanotNativeWorkspaceProjectionSource
     let observation: NativeComponentSourceObservation
     let ticket: SefariaEmbeddedSemanticTicket
     let json: String
-    init(owner: MaktabahNativeWorkspaceOwner) throws {
+    init(owner: MaayanotNativeWorkspaceOwner) throws {
         base = try SemanticFixture()
-        projection = MaktabahNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil)
+        projection = MaayanotNativeWorkspaceProjectionSource(owner: owner, legacyWorkspace: nil)
         let projection = self.projection
         // The baseline is the current RN source read; the proposed variant
         // additionally registers the closed original owner publication here.
@@ -41,14 +41,14 @@
             }
         }
         check("unchanged actual original workspace permits one claim") {
-            let owner = MaktabahNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
+            let owner = MaayanotNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
             try owner.replace(with: workspace)
             let fixture = try WorkspaceClaimFixture(owner: owner)
             let first = fixture.claim(), second = fixture.claim()
             return ["passed": first && !second, "firstClaim": first, "secondClaim": second]
         }
         check("actual original prepublication observer cannot claim old workspace") {
-            let owner = MaktabahNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
+            let owner = MaayanotNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
             try owner.replace(with: workspace)
             let fixture = try WorkspaceClaimFixture(owner: owner)
             var claim: Bool?, sourceBlocked = false
@@ -63,7 +63,7 @@
                     "claimDuringOriginalCallback": claim as Any, "wasClaimed": fixture.ticket.wasClaimed]
         }
         check("completed original workspace A B A remains retired") {
-            let owner = MaktabahNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
+            let owner = MaayanotNativeWorkspaceOwner(), workspace = StudyWorkspaceNavigationAdapter()
             try owner.replace(with: workspace)
             let fixture = try WorkspaceClaimFixture(owner: owner)
             try owner.replace(with: StudyWorkspaceNavigationAdapter()); try owner.replace(with: workspace)
@@ -71,7 +71,7 @@
             return ["passed": !claim && owner.current === workspace, "claimAfterABA": claim]
         }
         check("actual owner deinit callback cannot claim released source") {
-            var owner: MaktabahNativeWorkspaceOwner? = MaktabahNativeWorkspaceOwner()
+            var owner: MaayanotNativeWorkspaceOwner? = MaayanotNativeWorkspaceOwner()
             try owner!.replace(with: StudyWorkspaceNavigationAdapter())
             let fixture = try WorkspaceClaimFixture(owner: owner!)
             var callbackClaim: Bool?

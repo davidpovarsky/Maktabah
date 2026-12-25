@@ -8,7 +8,6 @@ import SwiftUI
 struct iOSHistoryView: View {
     var viewModel = HistoryViewModel.shared
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
-    var donationManager = DonationManager.shared
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -19,11 +18,7 @@ struct iOSHistoryView: View {
         ThemeList {
             if !filteredHistory.isEmpty {
                 HistorySection(books: filteredHistory, viewModel: viewModel)
-                    .id(MaktabahNativeHistoryRecords.originalGridID)
-            }
-
-            if donationManager.shouldShowDonation {
-                donationCard(topPad: 26, btmPad: 4)
+                    .id(MaayanotNativeHistoryRecords.originalGridID)
             }
 
             if !filteredFavorites.isEmpty {
@@ -38,17 +33,6 @@ struct iOSHistoryView: View {
             } else if filteredHistory.isEmpty {
                 HistoryEmptyState(searchText: viewModel.searchText)
             }
-
-            #if DEBUG
-            donationCard(topPad: 12, btmPad: 24)
-            #else
-            if filteredHistory.count > 10,
-               filteredFavorites.count > 5,
-               !donationManager.shouldShowDonation
-            {
-                donationCard(topPad: 12, btmPad: 24)
-            }
-            #endif
         }
         .refreshable {
             CloudKitSyncManager.shared.fetchChanges()
@@ -58,7 +42,7 @@ struct iOSHistoryView: View {
         .navigationTitle(Text(.Library.historyAndFavorites))
         .toolbar {
             // The system's large title neither wraps nor shrinks: at the largest text sizes it was cut.
-            if !MaktabahApp.isIpad, typeSize.isAccessibilitySize {
+            if !MaayanotApp.isIpad, typeSize.isAccessibilitySize {
                 ToolbarItem(placement: .largeTitle) {
                     Text(.Library.historyAndFavorites)
                         .font(.largeTitle.bold())
@@ -69,24 +53,8 @@ struct iOSHistoryView: View {
                 }
             }
         }
-        .modifier(MaktabahNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
+        .modifier(MaayanotNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
         }
-    }
-
-    private func donationCard(
-        topPad: CGFloat,
-        btmPad: CGFloat
-    ) -> some View {
-        Section {
-            DonationHistoryButton {
-                donationManager.showDonationSheet = true
-            }
-        }
-        .listRowInsets(.init(
-            top: topPad, leading: 16, bottom: btmPad, trailing: 16
-        ))
-        .listRowSeparator(.hidden)
-        .listRowBackground(Color.clear)
     }
 }
 

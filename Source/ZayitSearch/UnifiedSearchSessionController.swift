@@ -123,6 +123,9 @@ final class UnifiedSearchSessionController {
     private var isPreparingZayitSearch = false
     private var searchBookResolutionTask: Task<Void, Never>?
     private var searchBookResolutionID: UUID?
+    private var settingsSearchTask: Task<Void, Never>?
+    /// A changed setting stopped the search before its answer: there is no outcome to show.
+    private(set) var stoppedUnanswered = false
 
     init() {
         #if os(iOS)
@@ -302,7 +305,7 @@ final class UnifiedSearchSessionController {
     // MARK: - Backend Awareness
 
     var isSefaria: Bool {
-        !BackendCoordinator.shared.usesNativeMaktabahDataPath
+        !BackendCoordinator.shared.usesNativeMaayanotDataPath
     }
 
     var availableScopes: [UnifiedSearchScope] {
@@ -392,6 +395,7 @@ final class UnifiedSearchSessionController {
         removedResultIDs.removeAll()
         submittedConfiguration = requestConfiguration
         configurationInvalidated = false
+        stoppedUnanswered = false
         hasSubmitted = true
         wasCancelled = false
         errorMessage = nil
@@ -836,7 +840,7 @@ final class UnifiedSearchSessionController {
     func resolveBook(from item: SearchResultItem) -> BooksData? {
         if let locator = item.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
-            return MaktabahBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryCatalogStore.shared)
+            return MaayanotBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryCatalogStore.shared)
         }
         return OtzariaSearchResultResolver.resolveBook(
             from: item,
@@ -888,6 +892,7 @@ final class UnifiedSearchSessionController {
         hasSubmitted = false
         submittedConfiguration = nil
         configurationInvalidated = false
+        stoppedUnanswered = false
         wasCancelled = false
         resultKitabFilter = ""
         allowsAutomaticPaging = true
@@ -895,6 +900,8 @@ final class UnifiedSearchSessionController {
     }
 
     private func stopEngineWork() {
+        settingsSearchTask?.cancel()
+        settingsSearchTask = nil
         nativeContinuationInputChanged()
         acceptsEngineUpdates = false
         searchGeneration += 1
@@ -944,7 +951,30 @@ final class UnifiedSearchSessionController {
     func configurationDidChange() {
         guard resultsAreDirty else { return }
         configurationInvalidated = true
+        // A choice that was put back in time still has its search to finish.
+        let searchesAgain = !wordsChanged && (!onlyWordsChanged || settingsSearchTask != nil)
+        // The running search already shows its own waiting screen, which goes on.
+        if searchesAgain, isSearching, !isChoosingSettings { return runSearch() }
+        if isSearching { stoppedUnanswered = true }
         if isSearching || isLoadingMore || originalBackendIsBusy { stopEngineWork() }
+        if searchesAgain { searchAgainForSettings() }
+    }
+
+    /// Other books, engine or options search again by themselves, a moment
+    /// after the last choice and not while their sheet is still open. Edited
+    /// words wait for the learner to submit them, and a stopped search stays
+    /// stopped.
+    func searchAgainForSettings() {
+        settingsSearchTask?.cancel()
+        settingsSearchTask = nil
+        guard resultsAreDirty, !wordsChanged, !wasCancelled, !isChoosingSettings else { return }
+        settingsSearchTask = Task { [weak self] in
+            try? await Task.sleep(for: SearchPlaceholderTiming.settingsPause)
+            guard !Task.isCancelled, let self else { return }
+            self.settingsSearchTask = nil
+            guard self.resultsAreDirty, !self.wordsChanged, !self.wasCancelled, !self.isChoosingSettings else { return }
+            self.runSearch()
+        }
     }
 
     func clearFilter() {
@@ -984,7 +1014,7 @@ final class UnifiedSearchSessionController {
     }
 
     #if os(iOS)
-    let nativeSearchContinuation = MaktabahNativeSearchContinuationSource()
+    let nativeSearchContinuation = MaayanotNativeSearchContinuationSource()
     var nativeContinuationGeneration: Int { searchGeneration }
     var nativeContinuationAcceptsUpdates: Bool { acceptsEngineUpdates }
     var nativeContinuationIsBusy: Bool { originalBackendIsBusy }
@@ -1047,7 +1077,7 @@ final class UnifiedSearchSessionController {
                 part: 1,
                 attributedText: attr,
                 backendLocator: locator,
-                locationDisplayText: OtzariaMaktabahBridge.shared.readableReference(hit.reference,
+                locationDisplayText: OtzariaMaayanotBridge.shared.readableReference(hit.reference,
                     title: hit.bookTitle, bookID: Int(hit.bookId), lineIndex: hit.lineIndex),
                 highlightTerms: hit.matchedTerms,
                 backendHitID: zayitHitID(hit)

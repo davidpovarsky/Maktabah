@@ -127,9 +127,13 @@ final class BookImportViewModel {
     var hasLoadedData: Bool = false
     var showAnnotationsPopover: Bool = false
 
+    #if os(macOS)
     let converterURL = URL(
         string: "https://maktabah-web-converter-dfbmqvd2wyzupyxlb38p5y.streamlit.app"
     )
+    #else
+    let converterURL: URL? = nil
+    #endif
 
     init(dependencies: BookImportDependencies = .live) {
         self.dependencies = dependencies

@@ -13,10 +13,23 @@ public enum NativeRouteURL {
 
     public static let maximumURLBytes = 6_144
 
-    public static func decode(_ url: URL, scheme: String = "maktabah", registry: UIDestinationRegistry) throws -> Input {
-        guard ["maktabah", "maktabah-debug"].contains(scheme), url.absoluteString.utf8.count <= maximumURLBytes,
+    /// The schemes this app publishes: release and debug.
+    public static let schemes = ["maayanot", "maayanot-debug"]
+
+    /// Links written before the app had its own name are still readable.
+    /// They are never published again.
+    public static func currentScheme(for scheme: String?) -> String? {
+        switch scheme {
+        case "maktabah": "maayanot"
+        case "maktabah-debug": "maayanot-debug"
+        default: scheme
+        }
+    }
+
+    public static func decode(_ url: URL, scheme: String = "maayanot", registry: UIDestinationRegistry) throws -> Input {
+        guard schemes.contains(scheme), url.absoluteString.utf8.count <= maximumURLBytes,
               let c = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              c.scheme == scheme, c.user == nil, c.password == nil,
+              currentScheme(for: c.scheme) == scheme, c.user == nil, c.password == nil,
               c.port == nil, c.fragment == nil else { throw UIRouteError(.failed, "invalid_route_url") }
         // Preserve the original numeric widget-link implementation and scheme.
         // The caller delegates; this module neither reparses nor handles it.
@@ -46,8 +59,8 @@ public enum NativeRouteURL {
 
     /// Caller must have approved shareability/content rights before publication.
     /// Explicit public input prevents accidental projection of private state.
-    public static func encode(_ route: PublicRouteSpec, scheme: String = "maktabah", registry: UIDestinationRegistry) throws -> URL {
-        guard ["maktabah", "maktabah-debug"].contains(scheme) else { throw UIRouteError(.notSupported, "native_url_scheme_required") }
+    public static func encode(_ route: PublicRouteSpec, scheme: String = "maayanot", registry: UIDestinationRegistry) throws -> URL {
+        guard schemes.contains(scheme) else { throw UIRouteError(.notSupported, "native_url_scheme_required") }
         let data = try UIRouteCodec.encodePublic(route, registry: registry)
         var c = URLComponents()
         c.scheme = scheme; c.host = "action"; c.path = "/v1/" + route.destination.rawValue

@@ -86,13 +86,13 @@ final class MaayanotHanlinAppearanceTests: XCTestCase {
         defer {
             // tearDown restores the app's own value; the shared copy must follow it.
             defaults.set(savedTheme, forKey: "useDefaultTheme")
-            MaktabahSystemDefaults.publish()
+            MaayanotSystemDefaults.publish()
         }
         for (choice, expected) in [(true, true), (false, false), (nil, false)] as [(Bool?, Bool)] {
             defaults.set(choice, forKey: "useDefaultTheme")
-            MaktabahSystemDefaults.publish()
+            MaayanotSystemDefaults.publish()
             defaults.set(!expected, forKey: "useDefaultTheme")
-            XCTAssertTrue(MaktabahSystemDefaults.applyPresentationToExtensionDefaults())
+            XCTAssertTrue(MaayanotSystemDefaults.applyPresentationToExtensionDefaults())
             let systemTheme = defaults.bool(forKey: "useDefaultTheme")
             XCTAssertEqual(systemTheme, expected, "choice: \(String(describing: choice))")
             // With no choice the app's own palette is the default, as in the app.

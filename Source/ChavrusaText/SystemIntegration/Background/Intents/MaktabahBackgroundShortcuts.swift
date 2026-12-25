@@ -3,7 +3,7 @@ import AppIntents
 
 /// Preconfigured shortcuts expose background work; existing navigation intents
 /// and public deep links keep their original identities and availability.
-struct MaktabahNativeShortcuts: AppShortcutsProvider {
+struct MaayanotNativeShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: FindMaktabahBooksIntent(),
             phrases: ["Find books in \(.applicationName)"],

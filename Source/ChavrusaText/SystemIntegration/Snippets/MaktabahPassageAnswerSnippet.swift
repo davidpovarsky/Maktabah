@@ -32,18 +32,18 @@ struct MaktabahPassageAnswerSnippet: SnippetIntent {
     }
 
     @MainActor func perform() async throws -> some IntentResult & ShowsSnippetView {
-        guard !answer.isEmpty, answer.utf8.count <= MaktabahHanlinRequestPolicy.maximumAnswerBytes,
-              !sourceText.isEmpty, sourceText.utf8.count <= MaktabahHanlinRequestPolicy.maximumPassageBytes,
+        guard !answer.isEmpty, answer.utf8.count <= MaayanotHanlinRequestPolicy.maximumAnswerBytes,
+              !sourceText.isEmpty, sourceText.utf8.count <= MaayanotHanlinRequestPolicy.maximumPassageBytes,
               !passageTitle.isEmpty,
-              passageTitle.utf8.count <= MaktabahHanlinRequestPolicy.maximumReferenceBytes else {
-            throw MaktabahHanlinFailure.outputLimit
+              passageTitle.utf8.count <= MaayanotHanlinRequestPolicy.maximumReferenceBytes else {
+            throw MaayanotHanlinFailure.outputLimit
         }
         _ = try BackgroundEntityIdentity.decodeLocation(passageID)
-        return .result(view: MaktabahPassageAnswerSnippetView(value: self))
+        return .result(view: MaayanotPassageAnswerSnippetView(value: self))
     }
 }
 
-private struct MaktabahPassageAnswerSnippetView: View {
+private struct MaayanotPassageAnswerSnippetView: View {
     let value: MaktabahPassageAnswerSnippet
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

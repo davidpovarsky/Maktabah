@@ -8,6 +8,8 @@ struct LibraryStudyCommentaryPane: View {
     let side: Side
     let width: CGFloat
     let selectedGroups: [String]
+    /// The source its actions belong to; they are the same for the same key.
+    let sourceKey: String
     let sourceIsCurrent: () -> Bool
     let onOpen: (TextLocator) -> Void
     let onRetry: () -> Void
@@ -204,6 +206,15 @@ struct LibraryStudyCommentaryPane: View {
         guard sourceIsCurrent(), followsSource, preferences.syncEnabled else { return }
         let target = model.paneTarget(for: preferences.activeSourceLocator, groups: groupIDs)
         if target != visibleSourceID { visibleSourceID = target }
+    }
+}
+
+/// The reader around it draws again for every window, menu and bar change. The
+/// pane follows its own text and choices, so those must not reach each passage.
+extension LibraryStudyCommentaryPane: @MainActor Equatable {
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.model === rhs.model && lhs.reader === rhs.reader && lhs.side == rhs.side
+            && lhs.width == rhs.width && lhs.selectedGroups == rhs.selectedGroups && lhs.sourceKey == rhs.sourceKey
     }
 }
 #endif

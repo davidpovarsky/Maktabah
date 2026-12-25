@@ -7,7 +7,7 @@ actor NetworkMonitor {
     static let shared = NetworkMonitor()
 
     private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "maktabah.network.monitor")
+    private let queue = DispatchQueue(label: "maayanot.network.monitor")
     private var _isConnected = true
     private var _hasReceivedInitialUpdate = false
     private var pendingContinuations: [CheckedContinuation<Bool, Never>] = []

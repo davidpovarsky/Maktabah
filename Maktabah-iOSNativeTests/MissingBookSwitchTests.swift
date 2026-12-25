@@ -158,7 +158,7 @@ final class MissingBookSwitchTests: XCTestCase {
     private func withOpenLibrary(_ snapshot: LibraryCatalogSnapshot, _ body: () async throws -> Void) async throws {
         let coordinator = BackendCoordinator.shared, before = coordinator.activeBackendID
         coordinator.register(.init(id: Self.target, sourceDescription: "invented", capabilities: [.catalog],
-            catalog: InventedLibrary(snapshot: snapshot), usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+            catalog: InventedLibrary(snapshot: snapshot), usesNativeMaayanotDataPath: false, invalidateTransientState: {}))
         var failure: Error?
         do {
             try coordinator.commitChecked(Self.target)

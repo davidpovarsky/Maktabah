@@ -91,12 +91,12 @@ extension ReaderViewModel {
               let currentBook else {
             return []
         }
-        return OtzariaMaktabahBridge.shared.getAvailableReadingUnitModes(bookId: currentBook.id)
+        return OtzariaMaayanotBridge.shared.getAvailableReadingUnitModes(bookId: currentBook.id)
     }
 
     var otzariaUnitMode: OtzariaUnitMode {
-        get { OtzariaMaktabahBridge.shared.currentReadingUnitMode }
-        set { OtzariaMaktabahBridge.shared.currentReadingUnitMode = newValue }
+        get { OtzariaMaayanotBridge.shared.currentReadingUnitMode }
+        set { OtzariaMaayanotBridge.shared.currentReadingUnitMode = newValue }
     }
 
     func setOtzariaUnitMode(_ mode: OtzariaUnitMode) {

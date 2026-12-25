@@ -42,11 +42,11 @@ SOURCE_PATHS = [
     "Source/Core/Configuration/AppLogger.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift",
 ]
 REFERENCE_PATHS = [
     "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
-    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaayanotSystemMenuActions.swift",
 ]
 
 

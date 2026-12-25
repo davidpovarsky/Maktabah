@@ -40,7 +40,7 @@ production = [
     repo / "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
     repo / "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     repo / "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
-    background / "Integration/MaktabahBackgroundLibraryService.swift",
+    background / "Integration/MaayanotBackgroundLibraryService.swift",
 ]
 fixtures = [test_dir / "BackgroundCatalogProviderBoundary.swift",
             test_dir / ("SefariaCatalogCompletenessAcceptance.swift" if args.suite == "hybrid"

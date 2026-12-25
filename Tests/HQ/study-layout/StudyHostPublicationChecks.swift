@@ -15,8 +15,8 @@ struct RenderedSegment { let locator: TextLocator; let range: NSRange }
 struct RenderModel { let text: String; let renderedSegments: [RenderedSegment] }
 struct OtzariaLineAnchor: Sendable { let lineIndex: Int; let range: NSRange }
 struct OtzariaReadingUnit: Sendable { let plainText: String; let lineAnchors: [OtzariaLineAnchor] }
-final class OtzariaMaktabahBridge: Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: Sendable {
+    static let shared = OtzariaMaayanotBridge()
     let currentReadingUnitMode = 0
     func getFirstReadingUnit(bookId: Int, mode: Int) -> OtzariaReadingUnit? {
         fatalError("Native Otzaria bridge is outside this host-state fixture")

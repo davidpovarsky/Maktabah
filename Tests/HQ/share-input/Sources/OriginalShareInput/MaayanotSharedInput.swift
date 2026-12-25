@@ -1,0 +1,1 @@
+../../../../../Source/ChavrusaText/SystemIntegration/Share/Core/MaayanotSharedInput.swift

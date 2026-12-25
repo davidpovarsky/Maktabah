@@ -72,7 +72,7 @@ extension Notification.Name {
     var filterMode = FilterMode.all
     var isFlatMode = false
     var displayedCategories: [CategoryData] = []
-    let nativeRoutingPublication = MaktabahNativeLibraryListPublication()
+    let nativeRoutingPublication = MaayanotNativeLibraryListPublication()
     private(set) var lookupRebuilds = 0
     /* ORIGINAL_ROOT_PROPERTY */
     /* ORIGINAL_BASE_PROPERTY */
@@ -87,7 +87,7 @@ extension Notification.Name {
     init(_ model: LibraryViewModel) { viewModel = model }
 }
 
-@MainActor final class MaktabahNativeLibraryQueryBinding {
+@MainActor final class MaayanotNativeLibraryQueryBinding {
     /* ORIGINAL_QUERY_HOST */
     /* ORIGINAL_SCOPE_CATALOG */
     let sceneID: UIStableID

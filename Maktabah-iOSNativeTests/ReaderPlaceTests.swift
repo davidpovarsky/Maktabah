@@ -74,6 +74,35 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    /// The first drawing of a page opened for a verse already shows it, whether the page has its size (a relaunch, when
+    /// the text comes late) or not (a search result), and a place of the page's own is left alone.
+    func testAPageOpenedForAVerseIsFirstDrawnThere() throws {
+        for hasSize in [true, false] {
+            let (window, text, _) = try reader()
+            defer { window.isHidden = true }
+            let box = try XCTUnwrap(text.superview)
+            if !hasSize {
+                box.frame.size = .zero
+                box.layoutIfNeeded()
+            }
+            text.pendingRestoreOffset = 0
+            if hasSize { text.applyPendingScrollRestore() }
+            text.openPage(at: range(of: 16))
+            if !hasSize {
+                box.frame.size = CGSize(width: 402, height: 874)
+                box.layoutIfNeeded()
+                text.layoutIfNeeded()
+            }
+            XCTAssertTrue(try isShown(range(of: 16), in: text), "has size \(hasSize)")
+
+            text.pendingRestoreOffset = 700
+            text.applyPendingScrollRestore()
+            let own = text.contentOffset.y
+            text.openPage(at: range(of: 1))
+            XCTAssertEqual(text.contentOffset.y, own, accuracy: 1, "the saved place was lost")
+        }
+    }
+
     /// The found word of a search result can be brought into view between a change of width and its layout.
     func testAPlaceKeptFromBeforeDoesNotOverrideAFoundWord() throws {
         let (window, text, _) = try reader()
@@ -329,6 +358,94 @@ final class ReaderPlaceTests: XCTestCase {
                 try await self.turn(window, landscape: landscape)
                 XCTAssertEqual(try self.firstCharacterInSight(text), read.location, accuracy: 120, "landscape \(landscape)")
             }
+        }
+    }
+
+    // MARK: What is drawn, over many turns
+
+    /// The marked words' pixels between the bars. TextKit's own answer is no proof: when it had the text above only
+    /// estimated it put the found words "in sight" while the page showed other mishnayot (app 17).
+    private func drawnMark(_ text: UITextView, in window: UIWindow) throws -> Int {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let picture = try XCTUnwrap(image.cgImage), side = picture.width
+        var pixels = [UInt8](repeating: 0, count: side * picture.height * 4)
+        try XCTUnwrap(CGContext(data: &pixels, width: side, height: picture.height, bitsPerComponent: 8, bytesPerRow: side * 4,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            .draw(picture, in: CGRect(x: 0, y: 0, width: side, height: picture.height))
+        let free = text.convert(text.bounds.inset(by: text.adjustedContentInset), to: window).intersection(window.bounds)
+        return (Int(free.minY)..<Int(free.maxY)).reduce(0) { sum, y in
+            sum + (Int(free.minX)..<Int(free.maxX)).filter { x in
+                let i = (y * side + x) * 4
+                return pixels[i] > 200 && pixels[i + 1] < 90 && pixels[i + 2] < 90
+            }.count
+        }
+    }
+
+    /// Where the word lies when all the text above it has its real height: measured in a layout of its own, because
+    /// asking the page itself would lay it out and hide the fault.
+    private func realPlace(of range: NSRange, in text: UITextView) throws -> CGFloat {
+        let content = NSTextContentStorage(), manager = NSTextLayoutManager()
+        content.addTextLayoutManager(manager)
+        let container = NSTextContainer(size: CGSize(width: text.textContainer.size.width, height: 0))
+        container.lineFragmentPadding = text.textContainer.lineFragmentPadding
+        manager.textContainer = container
+        content.textStorage?.setAttributedString(text.textStorage)
+        manager.ensureLayout(for: manager.documentRange)
+        let start = try XCTUnwrap(content.location(manager.documentRange.location, offsetBy: range.location))
+        let fragment = try XCTUnwrap(manager.textLayoutFragment(for: start))
+        let inside = content.offset(from: fragment.rangeInElement.location, to: start)
+        let line = try XCTUnwrap(fragment.textLineFragments.first { NSLocationInRange(inside, $0.characterRange) })
+        return text.textContainerInset.top + fragment.layoutFragmentFrame.minY + line.typographicBounds.minY
+    }
+
+    private func place(of range: NSRange, in text: UITextView) throws -> CGFloat {
+        text.caretRect(for: try XCTUnwrap(text.position(from: text.beginningOfDocument, offset: range.location))).minY
+    }
+
+    func testFoundWordsAreDrawnAfterEveryOfSixTurns() async throws {
+        let string = AvotChapter.text
+        let found = (string as NSString).range(of: "לא עליך המלאכה לגמור")
+        try await onTheRealPage(string) { window, text in
+            text.scrollReaderRangeToVisible(found)
+            text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
+            try await Task.sleep(for: .milliseconds(1200))
+            let before = try self.drawnMark(text, in: window)
+            XCTAssertGreaterThan(before, 300, "the mark is not drawn before turning")
+            for turn in 1...6 {
+                for landscape in [true, false] {
+                    try await self.turn(window, landscape: landscape)
+                    let drawn = try self.drawnMark(text, in: window)
+                    XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), landscape \(landscape), \(text.contentOffset.y) of \(text.contentSize.height)")
+                    // On an estimate the words can still land in sight, and are lost a turn later.
+                    XCTAssertEqual(try self.place(of: found, in: text), try self.realPlace(of: found, in: text), accuracy: 30,
+                                   "turn \(turn), landscape \(landscape): an estimated place")
+                }
+            }
+        }
+    }
+
+    /// The same without the device's own turn, for the iPad too.
+    func testFoundWordsAreDrawnAfterManyChangesOfWidth() async throws {
+        let string = AvotChapter.text
+        let found = (string as NSString).range(of: "לא עליך המלאכה לגמור")
+        let (window, text, _) = try reader(string)
+        defer { window.isHidden = true }
+        text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
+        text.scrollReaderRangeToVisible(found)
+        try await Task.sleep(for: .milliseconds(1200))
+        let before = try drawnMark(text, in: window)
+        XCTAssertGreaterThan(before, 300, "the mark is not drawn before turning")
+        for turn in 1...6 {
+            // In landscape a window that did not turn cuts the text's sides, so only the way back is read.
+            try await turnInTheAppsSteps(text, landscape: true)
+            try await turnInTheAppsSteps(text, landscape: false)
+            let drawn = try drawnMark(text, in: window)
+            XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), \(text.contentOffset.y) of \(text.contentSize.height)")
+            XCTAssertEqual(try place(of: found, in: text), try realPlace(of: found, in: text), accuracy: 30, "turn \(turn): an estimated place")
         }
     }
 

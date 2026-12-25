@@ -103,11 +103,11 @@ class ReaderStateManager {
 
     private static let defaultStatesDirectory: URL = {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let maktabahDir = appSupport.appendingPathComponent("Maktabah/States")
-        if !fileManager.fileExists(atPath: maktabahDir.path) {
-            try? fileManager.createDirectory(at: maktabahDir, withIntermediateDirectories: true)
+        let maayanotDir = appSupport.appendingPathComponent("Maktabah/States")
+        if !fileManager.fileExists(atPath: maayanotDir.path) {
+            try? fileManager.createDirectory(at: maayanotDir, withIntermediateDirectories: true)
         }
-        return maktabahDir
+        return maayanotDir
     }()
 
     static var statesDirectory: URL {

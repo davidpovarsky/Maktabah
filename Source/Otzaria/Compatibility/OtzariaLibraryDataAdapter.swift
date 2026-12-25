@@ -45,7 +45,7 @@ enum OtzariaLibraryDataAdapter {
     /// moved only when the catalogue gave it no number of its own.
     static func putBaseTextsFirst(in categories: [CategoryData]) {
         #if os(iOS)
-        guard isEnabled, let pairs = try? OtzariaMaktabahBridge.shared.fetchBaseTextPairs(), !pairs.isEmpty else { return }
+        guard isEnabled, let pairs = try? OtzariaMaayanotBridge.shared.fetchBaseTextPairs(), !pairs.isEmpty else { return }
         enum Child: Hashable { case book(Int), category(Int) }
         struct Folder: Hashable { let shelf: Int; let id: Int }
         let byID = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -143,7 +143,7 @@ enum OtzariaLibraryDataAdapter {
         if let selectedIds, selectedIds.count == 1, let bookID = selectedIds.first {
             // One book needs no search index, and a failure is not "no results".
             do {
-                results = try OtzariaMaktabahBridge.shared.searchLines(
+                results = try OtzariaMaayanotBridge.shared.searchLines(
                     ofBook: bookID, query: query, mode: mode, nearDistance: nearDistance)
             } catch {
                 if !(error is CancellationError) { await onFailure(error.localizedDescription) }
@@ -151,7 +151,7 @@ enum OtzariaLibraryDataAdapter {
                 return true
             }
         } else {
-            results = OtzariaMaktabahBridge.shared.search(
+            results = OtzariaMaayanotBridge.shared.search(
                 query: query,
                 selectedBookIds: selectedIds,
                 limit: nil,

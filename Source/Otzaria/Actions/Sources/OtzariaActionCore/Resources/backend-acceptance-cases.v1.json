@@ -1654,7 +1654,7 @@
         "Retain original Maktabah UI behavior for currently supported actions"
       ],
       "evidenceFiles": [
-        "Source/LibraryBackend/MaktabahBackendAdapter.swift:1",
+        "Source/LibraryBackend/MaayanotBackendAdapter.swift:1",
         "Source/Sefaria/App/SefariaBackend.swift:45"
       ],
       "status": "NOT_RUN",

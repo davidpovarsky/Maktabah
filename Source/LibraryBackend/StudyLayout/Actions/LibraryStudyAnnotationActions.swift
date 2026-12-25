@@ -50,7 +50,7 @@ final class LibraryStudyAnnotationCatalog {
         let coordinator = BackendCoordinator.shared
         let backend = coordinator.activeBackendID
         let resource = backend == .otzaria
-            ? "\(OtzariaMaktabahBridge.shared.generationSnapshot())|\(OtzariaMaktabahBridge.shared.currentReadingUnitMode.storageValue)" : ""
+            ? "\(OtzariaMaayanotBridge.shared.generationSnapshot())|\(OtzariaMaayanotBridge.shared.currentReadingUnitMode.storageValue)" : ""
         let witness = "\(backend.rawValue)|\(coordinator.generation)|\(resource)"
         let owner = ObjectIdentifier(reader)
         let section = reader.backendSection?.locator ?? reader.currentLocator
@@ -296,7 +296,7 @@ enum LibraryStudyAnnotationActions {
             }
         }
         guard BackendCoordinator.shared.activeBackendID == .otzaria, let book = reader.currentBook,
-              let unit = OtzariaMaktabahBridge.shared.cachedReadingUnit(bookId: book.id, contentId: reader.currentContentId),
+              let unit = OtzariaMaayanotBridge.shared.cachedReadingUnit(bookId: book.id, contentId: reader.currentContentId),
               LibraryStudyTextRanges.sameBytes(unit.plainText, reader.contentText) else { return [] }
         let workKey = book.backendLocator?.workKey ?? "book:\(book.id)"
         return unit.lineAnchors.compactMap { anchor in

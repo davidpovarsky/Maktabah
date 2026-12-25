@@ -17,7 +17,7 @@ import sys
 import time
 
 BASE = "4e7262920401d3cc8766b116f854404f45bf0f63"
-PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 BEFORE_SHA = "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
 ORIGINAL_FIXTURES = {
     "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeSceneNavigationOrchestratorTests.swift": "2f2d862102fd432ccae10dd02e8e9b443b3657d41711c90764b790a54b9bfe20",
@@ -128,7 +128,7 @@ def main():
         hook = "// Candidate01 has no original Core-delivered binding."
     generated = "import Foundation\nimport XCTest\nimport OtzariaActionCore\nimport OtzariaUIRouting\nimport ChavrusaUIRoutingHost\n\n"
     generated += "\n\n".join(value for key, value in chunks.items() if key != "actual_receiver_source")
-    generated += "\n@MainActor private func bindOriginalDeliveredReader(_ wrapper: MaktabahNativePublicInvocationDriver, _ reader: ActionOpenReaderCommand) throws {\n    " + hook + "\n}\n"
+    generated += "\n@MainActor private func bindOriginalDeliveredReader(_ wrapper: MaayanotNativePublicInvocationDriver, _ reader: ActionOpenReaderCommand) throws {\n    " + hook + "\n}\n"
     controls = (own / "Controls.swift").read_bytes()
     generated += controls.decode()
     parent_controls = own / "ParentControls.swift"
@@ -156,13 +156,13 @@ def main():
     new_receiver = segment(text, "    private func receiveReader(_ reader: ActionOpenReaderCommand)", "    func open(url: URL")
     assert new_receiver.replace("        try scenes[pending.sceneID]?.driver.bindCoreReader(reader)\n", "") == old_receiver
     assert "private weak var original: (any NativeParentSelectionSceneDriver)?" in chunks["actual_product_fence"]
-    assert "private weak var retained: MaktabahNativePublicInvocation?" in chunks["actual_product_fence"]
+    assert "private weak var retained: MaayanotNativePublicInvocation?" in chunks["actual_product_fence"]
     assert "try orchestrator.register(driver)" in text
     assert "orchestrator.unregister(entry.driver); entry.driver.retire()" in text
-    assert "publicInvocation: MaktabahNativePublicInvocation? = nil" in text
+    assert "publicInvocation: MaayanotNativePublicInvocation? = nil" in text
     assert "expectedSnapshot: invocation.snapshot" in text
     assert "until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId" in text
-    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
     session = (root / original_session).read_bytes()
     assert sha(session) == expected_source[original_session]["sha256"]
     apply = segment(session.decode(), "    func apply(_ command: UISceneCommand) throws {", "    func waitUntilVisible(_ command: UISceneCommand)")

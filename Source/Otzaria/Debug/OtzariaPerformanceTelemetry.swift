@@ -11,7 +11,7 @@ public final class OtzariaPerformanceTelemetry: @unchecked Sendable {
     #if canImport(os)
     @available(iOS 15.0, macOS 12.0, *)
     private struct SignposterHolder {
-        static let subsystem = "org.maktabah.otzaria"
+        static let subsystem = "org.maayanot.otzaria"
         static let readerSignposter = OSSignposter(subsystem: subsystem, category: "ReaderPerformance")
         static let inspectorSignposter = OSSignposter(subsystem: subsystem, category: "InspectorPerformance")
     }

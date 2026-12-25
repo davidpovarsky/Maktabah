@@ -112,7 +112,7 @@ __ORIGINAL_RESOURCE_WITNESS__
 __ORIGINAL_BACKEND_PUBLICATION__
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     // Acquisition only is a controlled boundary. This immediate actor return
     // allows the original caller's executor hops to be scheduled one by one.
     static var plans: [Result<FixtureCatalog, FixtureFailure>] = []

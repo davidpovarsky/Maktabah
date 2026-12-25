@@ -110,8 +110,8 @@ final class AnnotationManager: Sendable {
     func loadAnnotations(bkId: Int) -> [Annotation] { [] }
 }
 struct OtzariaLinkedSource: Sendable { let source: LibraryRelatedSource }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let lock = NSLock()
     private var storedPayload = "generation-A"
     private var storedCalls = 0
@@ -183,7 +183,7 @@ struct OtzariaFileLogger: Sendable { static let shared = Self(); func log(_ text
 @MainActor final class iOSNavigationManager {
     func openTorahInspectorLocationInNewTab(_ locator: TextLocator) {}
 }
-struct MaktabahNativeRoutingSurface: ViewModifier {
+struct MaayanotNativeRoutingSurface: ViewModifier {
     enum Kind { case inspector }
     let kind: Kind; let inspectorReader: ReaderViewModel
     func body(content: Content) -> some View { content }

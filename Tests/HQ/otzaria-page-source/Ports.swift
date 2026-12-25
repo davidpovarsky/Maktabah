@@ -83,8 +83,8 @@ enum OtzariaDataProfileRegistry {
         set { selected.update { $0 = newValue } }
     }
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let selected = FixtureValue<String?>(nil)
     var databasePath: String? {
         get { selected.read() }
@@ -101,7 +101,7 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
     static let shared = OtzariaDatabaseAccessController()
     var source: Source { .external }
     func selectionObservation() -> SelectionObservation {
-        .init(url: OtzariaMaktabahBridge.shared.databasePath.map { URL(fileURLWithPath: $0) })
+        .init(url: OtzariaMaayanotBridge.shared.databasePath.map { URL(fileURLWithPath: $0) })
     }
 }
 struct OtzariaSearchArtifactStorage: Sendable {

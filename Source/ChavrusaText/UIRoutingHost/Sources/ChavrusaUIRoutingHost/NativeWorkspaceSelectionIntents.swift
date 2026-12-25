@@ -27,7 +27,7 @@ public struct NativeStudyProfileEntityQuery: EntityStringQuery {
 public struct OpenStudyProfileIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open a study profile"
     public static let description = IntentDescription(
-        "Select the first tab group of an original study profile in the current library of the selected Maktabah window.")
+        "Select the first tab group of an original study profile in the current library of the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Study profile") public var selection: NativeStudyProfileEntity
     @Dependency private var service: NativeWorkspaceSelectionIntentService
@@ -65,7 +65,7 @@ public struct NativeStudyTabGroupEntityQuery: EntityStringQuery {
 public struct OpenStudyTabGroupIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open a tab group"
     public static let description = IntentDescription(
-        "Select an original tab group in the current study profile and library of the selected Maktabah window.")
+        "Select an original tab group in the current study profile and library of the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Tab group") public var selection: NativeStudyTabGroupEntity
     @Dependency private var service: NativeWorkspaceSelectionIntentService
