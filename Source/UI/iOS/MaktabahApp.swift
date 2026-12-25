@@ -53,6 +53,7 @@ struct MaktabahApp: App {
         MaktabahUserDataEnvironment.setSuspended(true)
         BackendComposition.registerAll()
         MaktabahNativeRoutingComposition.shared.installIntentDependency()
+        MaayanotOpening.shared.install()
     }
 
     private func prepareLibrary() {
