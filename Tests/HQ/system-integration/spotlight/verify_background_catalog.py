@@ -86,13 +86,13 @@ def run(name, command):
     return result.stdout
 try:
     run("original-core-build", [str(swift), "build", "--package-path", str(background),
-        "--scratch-path", str(scratch), "--target", "MaktabahBackgroundCore", "--jobs", "2"])
+        "--scratch-path", str(scratch), "--target", "MaayanotBackgroundCore", "--jobs", "2"])
     products = [p.parent for p in scratch.glob("out/Products/*/OtzariaActionCore.o")
-                if (p.parent / "MaktabahBackgroundCore.o").is_file()]
+                if (p.parent / "MaayanotBackgroundCore.o").is_file()]
     if len(products) == 1:
         # Swift Build products (Swift 6.4+): target modules and merged objects.
         modules = products[0]
-        objects = [modules / "OtzariaActionCore.o", modules / "MaktabahBackgroundCore.o"]
+        objects = [modules / "OtzariaActionCore.o", modules / "MaayanotBackgroundCore.o"]
     else:
         # Existing SwiftPM native build layout.
         found = list(scratch.rglob("Modules/OtzariaActionCore.swiftmodule"))
@@ -101,7 +101,7 @@ try:
         modules = found[0].parent
         build_dir = modules.parent
         objects = sorted((build_dir / "OtzariaActionCore.build").glob("*.o"))
-        objects += sorted((build_dir / "MaktabahBackgroundCore.build").glob("*.o"))
+        objects += sorted((build_dir / "MaayanotBackgroundCore.build").glob("*.o"))
     if not objects:
         raise RuntimeError("Original Core object files missing.")
     report["linked_original_objects_sha256"] = {str(p): digest(p) for p in objects}

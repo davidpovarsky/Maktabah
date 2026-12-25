@@ -30,7 +30,7 @@ permissions:
 env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
   CARGO_TERM_COLOR: always
   HANLIN_SDK_SHA: e00498e33f106cc43be0476ffa2e09329c8ca300
 
@@ -589,7 +589,7 @@ jobs:
             Source/LibraryBackend/LibraryPresentationPolicy+Display.swift \
             Source/LibraryBackend/BackendCoordinator.swift \
             Source/LibraryBackend/LegacyIdentityRegistry.swift \
-            Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift \
+            Source/LibraryBackend/MaayanotSearchSnippetFormatter.swift \
             Source/Sefaria/Domain/SefariaModels.swift \
             Source/Sefaria/Domain/SefariaNavigationParser.swift \
             Source/Sefaria/Network/SefariaDTOs.swift \
@@ -994,7 +994,7 @@ jobs:
         run: |
           mkdir -p build/SimulatorApp build/logs
           tar -C build/SimulatorApp -xf build/artifacts/Maktabah-simulator-app.tar
-          test -d build/SimulatorApp/Maktabah.app
+          test -d build/SimulatorApp/Maayanot.app
           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
           AVAILABLE_KIB="$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')"
           test "$AVAILABLE_KIB" -ge $((22 * 1024 * 1024))
@@ -1010,7 +1010,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR: ${{ github.workspace }}/build/logs
-        run: bash Scripts/run-otzaria-native-bootstrap-acceptance.sh "$GITHUB_WORKSPACE/build/SimulatorApp/Maktabah.app"
+        run: bash Scripts/run-otzaria-native-bootstrap-acceptance.sh "$GITHUB_WORKSPACE/build/SimulatorApp/Maayanot.app"
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -1042,7 +1042,7 @@ jobs:
         if: ${{ inputs.run_corpus_acceptance == true }}
         env:
           OTZARIA_CORPUS_ACCEPTANCE_SKIP_BUILD: "1"
-          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/SimulatorApp/Maktabah.app
+          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/SimulatorApp/Maayanot.app
           OTZARIA_CORPUS_ACCEPTANCE_REPORT_COPY: ${{ github.workspace }}/build/logs/otzaria-corpus-acceptance.json
         run: |
           DATABASE="$(sed -n 's/^database_path=//p' build/logs/otzaria-native-database-path.txt)"

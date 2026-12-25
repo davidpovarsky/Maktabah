@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// With the Parashot structure chosen, the contents open at the parasha of the open chapter. A parasha is a
 /// range of verses, so it is not an ancestor of the chapter's reference and used not to be found at all.

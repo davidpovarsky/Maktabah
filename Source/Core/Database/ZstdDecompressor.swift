@@ -88,10 +88,10 @@ enum ZstdDecompressor {
         return String(unsafeUninitializedCapacity: expectedSizeInt) { outBuffer in
             let dict = Thread.current.threadDictionary
             let dctx: OpaquePointer
-            if let wrapper = dict["Maktabah.ZSTDDCtx"] as? ZSTDContextWrapper {
+            if let wrapper = dict["Maayanot.ZSTDDCtx"] as? ZSTDContextWrapper {
                 dctx = wrapper.dctx
             } else if let wrapper = ZSTDContextWrapper() {
-                dict["Maktabah.ZSTDDCtx"] = wrapper
+                dict["Maayanot.ZSTDDCtx"] = wrapper
                 dctx = wrapper.dctx
             } else {
                 return 0

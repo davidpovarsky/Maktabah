@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The iPad reader's book tabs end where the bar's buttons begin, and the open book's tab is whole. In build 16 the
 /// strip ran on under the buttons in portrait, with the study panel or the contents open, and hid the open tab.

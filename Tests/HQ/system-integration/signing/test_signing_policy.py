@@ -27,10 +27,10 @@ CERTIFICATE_FIXTURE = b"synthetic public certificate bytes; not a CMS or usable 
 CERTIFICATE_SHA1 = hashlib.sha1(CERTIFICATE_FIXTURE).hexdigest().upper()
 NOW = datetime(2026, 11, 30, tzinfo=timezone.utc)
 GROUPS = ["group.com.davidpovarsky.chavrusatext", "group.com.davidpovarsky.itorah", "group.com.itorah.shared"]
-ROLES = [("MaktabahSystemIntents", "SystemIntents", "INTENTS", "extensionkit-extension"),
-         ("MaktabahAction", "Action", "ACTION", "app-extension"),
-         ("MaktabahSpotlightPreview", "SpotlightPreview", "SPOTLIGHT_PREVIEW", "app-extension"),
-         ("MaktabahShare", "Share", "SHARE", "app-extension")]
+ROLES = [("MaayanotSystemIntents", "SystemIntents", "INTENTS", "extensionkit-extension"),
+         ("MaayanotAction", "Action", "ACTION", "app-extension"),
+         ("MaayanotSpotlightPreview", "SpotlightPreview", "SPOTLIGHT_PREVIEW", "app-extension"),
+         ("MaayanotShare", "Share", "SHARE", "app-extension")]
 
 
 def phase(root: Path, count: int) -> dict:

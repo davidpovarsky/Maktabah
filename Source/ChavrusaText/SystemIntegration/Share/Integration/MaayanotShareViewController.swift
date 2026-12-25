@@ -5,17 +5,17 @@ import UniformTypeIdentifiers
 
 /// Principal controller for the read-only native Action extension target.
 @MainActor
-final class MaktabahShareViewController: UIViewController {
-    private var model: MaktabahCompactShareModel?
+final class MaayanotShareViewController: UIViewController {
+    private var model: MaayanotCompactShareModel?
     private var inputTask: Task<Void, Never>?
     private var didFinish = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         MaayanotSystemAppearance.prepare()
-        let model = MaktabahCompactShareModel()
+        let model = MaayanotCompactShareModel()
         self.model = model
-        let root = MaktabahCompactShareView(model: model, cancel: { [weak self] in
+        let root = MaayanotCompactShareView(model: model, cancel: { [weak self] in
             self?.cancel()
         }, finish: { [weak self] text in
             self?.complete(text: text)

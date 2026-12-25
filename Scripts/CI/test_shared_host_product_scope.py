@@ -185,7 +185,7 @@ class ProductScopeControls(unittest.TestCase):
                 self.command_count += 1
                 return f.command(argv, **kwargs)
             return f.app, f.evidence, command
-        app = self.root / 'build/products/Maktabah.app'
+        app = self.root / 'build/products/Maayanot.app'
         app.mkdir(parents=True)
         images = {app.name: app}
         for name in (RUNTIME.RUNTIME, RUNTIME.EDITOR, 'Unrelated'):

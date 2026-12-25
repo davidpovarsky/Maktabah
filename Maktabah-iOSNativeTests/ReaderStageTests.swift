@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The iPad reader is a split view and must never stand inside a screen's NavigationStack: there SwiftUI could lay
 /// it out thousands of times on a busy device. The loop itself comes and goes, so this checks the structure of the

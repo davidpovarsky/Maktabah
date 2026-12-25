@@ -37,13 +37,13 @@ def write(path, value=b"synthetic fixture bytes", mode=0o644):
 
 def products(root):
     base = root / handoff.PRODUCT_ROOTS[0]
-    app = write(base / "Debug-iphonesimulator/Maktabah.app/Maktabah", mode=0o755)
+    app = write(base / "Debug-iphonesimulator/Maayanot.app/Maayanot", mode=0o755)
     write(app.parent / "main.jsbundle", b"synthetic original embedded resource")
     runner = write(base / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/Runner", mode=0o755)
     write(runner.parent / "PlugIns/Maktabah-iOSUITests.xctest/Tests", mode=0o755)
     target = {"TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
               "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-              "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+              "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
               "IsUITestBundle": True, "IsXCTRunnerHostedTestBundle": True,
               "TestTimeoutsEnabled": False, "EnvironmentVariables": {"fixture": "UNCHANGED"}}
     document = {"Maktabah-iOSUITests": target, "__xctestrun_metadata__": {"FormatVersion": 1}}
@@ -140,7 +140,7 @@ class ArchiveTests(ArchiveFixture):
         self.pack()
         def edit(rows):
             for member, data in rows:
-                if member.name.endswith("/Maktabah"):
+                if member.name.endswith("/Maayanot"):
                     data = b"x" * len(data)
                 yield member, data
         self.rewrite_archive(edit)

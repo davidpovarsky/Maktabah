@@ -2,7 +2,7 @@
 #if DEBUG
 import XCTest
 import UIKit
-@testable import Maktabah
+@testable import Maayanot
 
 /// Executes in the original application host with its mounted SwiftUI scenes,
 /// coordinator, reader and routing session. No replacement engine, scene,

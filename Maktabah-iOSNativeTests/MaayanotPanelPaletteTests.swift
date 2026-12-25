@@ -1,6 +1,6 @@
 import XCTest
 import SwiftUI
-@testable import Maktabah
+@testable import Maayanot
 
 /// The study panel on every reader paper (white, sepia, grey, dark brown and
 /// black), under a light and a dark system appearance: its text, secondary

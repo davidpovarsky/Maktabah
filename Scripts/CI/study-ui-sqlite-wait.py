@@ -523,7 +523,7 @@ def bind_admission(core, retained, original_call, config, udid, build):
     build_result = decode(build_bytes)
     require(build_result.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
             and build_result.get("checkout_sha") == context["checkout_sha"], "Actual same-source build is absent")
-    prefix = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/"
+    prefix = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/"
     expected_images = {name[len(prefix):]: record for name, record in build["complete_native_images"].items() if name.startswith(prefix)}
     settings = _settings(core)
     owner_before = _owner(core, udid, settings)
@@ -547,7 +547,7 @@ def bind_admission(core, retained, original_call, config, udid, build):
             "Actual MCM owner/manifest changed during original admission")
     image_after = _image_state(core, udid, expected_images)
     require(image_before == image_after, "Native image identities changed during original image hashing")
-    qualified = installation.get("current_installed_images_before_ui", {}).get("Maktabah.app", {})
+    qualified = installation.get("current_installed_images_before_ui", {}).get("Maayanot.app", {})
     require(qualified.get("installed_app_container") == image_after["appContainer"]
             and qualified.get("images") == expected_images, "Original installed image proof disagrees")
     source_before = witness(Path(core.OUT) / "source-before.json", 8_000_000)

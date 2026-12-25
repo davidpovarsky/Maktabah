@@ -178,7 +178,7 @@ def require_current_export(root, context, build, expected):
     require(isinstance(names, list) and names and len(names) == len(set(names)) < 128
             and all(isinstance(name, str) and name and not Path(name).is_absolute()
                     and '..' not in Path(name).parts and Path(name).as_posix() == name for name in names)
-            and {'Debug-iphonesimulator/Maktabah.app',
+            and {'Debug-iphonesimulator/Maayanot.app',
                  'Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app'}.issubset(names),
             'Missing/unsafe original exported product roots')
     original = runpy.run_path(str(root / 'Scripts/CI/otzaria-miniapps-native.py'))
@@ -216,7 +216,7 @@ def require_existing_build(root, context, *, exported_product_manifest=None):
             and all(build.get('application_trees', {}).get(path) == value
                     for path, value in trees.items()),
             'No actual matching immutable app and UI runner build')
-    info = root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist'
+    info = root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Info.plist'
     require(build.get('simulator_embedded_data_profile') == 'miniTest10'
             and digest(info) == build.get('built_app_info_sha256')
             and plistlib.loads(info.read_bytes()).get('OtzariaDefaultDataProfile') == 'miniTest10',

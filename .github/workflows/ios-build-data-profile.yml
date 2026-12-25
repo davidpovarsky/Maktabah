@@ -23,7 +23,7 @@ permissions:
 env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
   DATA_PROFILE: ${{ inputs.data_profile }}
   MINI_PROFILE_TAG: otzaria-miniTest10-v3
   CARGO_TERM_COLOR: always

@@ -23,8 +23,8 @@ GENERATOR = "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking
 GENERATOR_SHA256 = "569139f2b7f6f6308f2126c1c35f4d7212314dbb40455ab701e1d866af535e19"
 PREFIX = b'  public override func getAppCodeSignEntitlements() -> AppCodeSignEntitlements {\n    return AppCodeSignEntitlements.from(json: #"'
 SUFFIX = b'"#)\n  }\n'
-TARGETS = {"Maktabah-iOS", "Maktabah-iOSNativeTests", "MaktabahAction", "MaktabahShare",
-           "MaktabahSpotlightPreview", "MaktabahSystemIntents"}
+TARGETS = {"Maktabah-iOS", "Maktabah-iOSNativeTests", "MaayanotAction", "MaayanotShare",
+           "MaayanotSpotlightPreview", "MaayanotSystemIntents"}
 
 def require(value, reason):
     if not value:

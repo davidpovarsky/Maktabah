@@ -1399,7 +1399,7 @@ def main():
                     "Source/project changed during the compiler capacity wait")
         logged(command, "simulator-build-for-testing.log" if args.build_for_testing else "unsigned-app-build.log", report)
         if args.simulator_data_profile:
-            built_info = derived_data / "Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist"
+            built_info = derived_data / "Build/Products/Debug-iphonesimulator/Maayanot.app/Info.plist"
             profile = plistlib.loads(built_info.read_bytes()).get("OtzariaDefaultDataProfile")
             require(profile == args.simulator_data_profile, "Built app lost the explicitly selected original profile")
             report["simulator_embedded_data_profile"] = profile
@@ -1408,7 +1408,7 @@ def main():
         if args.build_for_testing:
             verify_zayit_test_metadata(report, derived_data /
                 "Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest")
-        built_bundle = derived_data / "Build/Products/Debug-iphonesimulator/Maktabah.app/main.jsbundle"
+        built_bundle = derived_data / "Build/Products/Debug-iphonesimulator/Maayanot.app/main.jsbundle"
         require(built_bundle.is_file(), "Built app has no Embedded bundle")
         require(digest(built_bundle) == report["resource_inputs"]["jsbundle_sha256"], "Built app copied a nonmatching Embedded bundle")
         report["built_app_embedded_bundle_sha256"] = digest(built_bundle)
@@ -1417,7 +1417,7 @@ def main():
         prepare_original_hanlin(config, report, verify_only=True)
         if original_editor is not None:
             original_editor["verify_built_app"](ROOT, admitted_editor,
-                derived_data / "Build/Products/Debug-iphonesimulator/Maktabah.app", OUT / "original-editor")
+                derived_data / "Build/Products/Debug-iphonesimulator/Maayanot.app", OUT / "original-editor")
         report["status"] = "SIMULATOR_BUILD_FOR_REAL_UI_PASS" if args.build_for_testing else "UNSIGNED_APP_BUILD_PASS"
         return 0
     except Exception as error:

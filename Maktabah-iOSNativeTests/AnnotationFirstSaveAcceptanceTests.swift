@@ -1,7 +1,7 @@
 import XCTest
 import Foundation
 import SQLite3
-@testable import Maktabah
+@testable import Maayanot
 
 /// Exercises the original SQLite wrapper, row mapper, repository insertion,
 /// tags, pending queue and LocalEditor ledger in an isolated temporary database.

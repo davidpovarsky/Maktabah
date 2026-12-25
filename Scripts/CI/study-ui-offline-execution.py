@@ -663,8 +663,8 @@ class OfflineStudyCase:
             require(after['owner'] == self.before['owner'] and after['databaseIdentity'] == self.before['databaseIdentity']
                     and after['installationManifest'] == self.before['installationManifest'], 'Actual MCM/corpus/manifest changed during offline case')
             self.settings.require_retained_indexes(self.before['indexes'], after['indexes'])
-            image_before = Path(self.before['installedImages']['Maktabah.app']['installed_app_container']) / 'Maktabah'
-            image_after = Path(after['installedImages']['Maktabah.app']['installed_app_container']) / 'Maktabah'
+            image_before = Path(self.before['installedImages']['Maayanot.app']['installed_app_container']) / 'Maktabah'
+            image_after = Path(after['installedImages']['Maayanot.app']['installed_app_container']) / 'Maktabah'
             require(image_before == image_after and self.resolve_image() == str(image_before),
                     'Original qualified app image container moved during the offline case')
             page = self.settings.selected_attachment(self.case_directory / 'captures', self.case_id, self.udid,
@@ -777,8 +777,8 @@ def validate_case(record, *, evidence, expected_engine):
     for row in coordination['owners']: evidence.read_witness(row['originalAcknowledgement'], json_value=False)
     transport = evidence.read_witness(value['transport'])
     window_module = load_support(core.ROOT, 'study-ui-offline-window.py')
-    image_before = Path(before['installedImages']['Maktabah.app']['installed_app_container']) / 'Maktabah'
-    image_after = Path(after['installedImages']['Maktabah.app']['installed_app_container']) / 'Maktabah'
+    image_before = Path(before['installedImages']['Maayanot.app']['installed_app_container']) / 'Maktabah'
+    image_after = Path(after['installedImages']['Maayanot.app']['installed_app_container']) / 'Maktabah'
     require(image_before == image_after, 'Original qualified app image container changed')
     joined = validate_transport(transport, engine=expected_engine, lease=lease, page_identity=identity,
                                 window_module=window_module, expected_image_path=str(image_before))

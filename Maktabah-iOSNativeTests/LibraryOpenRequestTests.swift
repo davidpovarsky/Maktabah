@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// A book chosen on the shelf must be the open tab as soon as the tap returns.
 /// When the open went through a Task it waited for a free main actor, which

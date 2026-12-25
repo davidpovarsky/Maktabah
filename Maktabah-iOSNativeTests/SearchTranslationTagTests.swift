@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The "Translation" tag follows what Sefaria says about the edition (`isPrimary`), not the hit's `lang`,
 /// which is "he" for Yiddish and "en" also for books written in English (rows as the service sent them,

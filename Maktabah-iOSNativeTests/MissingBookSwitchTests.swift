@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// A saved tab whose book is gone used to refuse its whole library, or its whole study group, at every try
 /// (FORK_DECISIONS: "A missing book takes its own tab, not the library"). The catalogue here is made up.

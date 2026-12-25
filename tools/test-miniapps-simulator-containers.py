@@ -27,14 +27,14 @@ class NativeContainerAdmissionTests(unittest.TestCase):
         self.udid = str(uuid.uuid4()).upper()
         self.data = self.home / "Library/Developer/CoreSimulator/Devices" / self.udid / "data"
         self.bundle = resolver.CONSUMER
-        self.source = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+        self.source = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
         self.source.mkdir(parents=True)
-        self.info = {"CFBundleIdentifier": self.bundle, "CFBundleExecutable": "Maktabah"}
+        self.info = {"CFBundleIdentifier": self.bundle, "CFBundleExecutable": "Maayanot"}
         (self.source / "Info.plist").write_bytes(plistlib.dumps(self.info))
-        (self.source / "Maktabah").write_bytes(b"unit fixture executable identity")
-        (self.source / "Maktabah.debug.dylib").write_bytes(b"unit fixture dylib identity")
+        (self.source / "Maayanot").write_bytes(b"unit fixture executable identity")
+        (self.source / "Maayanot.debug.dylib").write_bytes(b"unit fixture dylib identity")
         self.app_container = self.container("Containers/Bundle/Application", self.bundle)
-        self.app = self.app_container / "Maktabah.app"
+        self.app = self.app_container / "Maayanot.app"
         self.app.mkdir()
         for source in self.source.iterdir():
             (self.app / source.name).write_bytes(source.read_bytes())
@@ -67,11 +67,11 @@ class NativeContainerAdmissionTests(unittest.TestCase):
     def test_exact_installed_identity_and_metadata_resolve(self):
         app, images = resolver.installed_app(self.data, self.bundle, self.source)
         self.assertEqual(app, self.app)
-        self.assertEqual(set(images), {"Info.plist", "Maktabah", "Maktabah.debug.dylib"})
+        self.assertEqual(set(images), {"Info.plist", "Maayanot", "Maayanot.debug.dylib"})
         self.assertEqual(resolver.metadata_container(self.data, "Containers/Data/Application", self.bundle), self.private)
 
     def test_different_installed_executable_rejected(self):
-        (self.app / "Maktabah").write_bytes(b"different native code image")
+        (self.app / "Maayanot").write_bytes(b"different native code image")
         with self.assertRaisesRegex(RuntimeError, "image differs"):
             resolver.installed_app(self.data, self.bundle, self.source)
 

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The compact Share surface is the app's original editor. It owns its fields,
 /// native text view, Save validation, error alert and presentation lifecycle.
-struct MaktabahCompactNoteEditor: View {
+struct MaayanotCompactNoteEditor: View {
     let draft: MaayanotBackgroundNoteDraft
     let onSaved: @MainActor (ActionUserDataMutationReceipt) -> Void
     var onCancel: @MainActor () -> Void = {}

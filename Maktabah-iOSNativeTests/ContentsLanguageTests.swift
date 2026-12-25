@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The contents of Peninei Halakhah, Prayer read "פרק ט״ז" beside "6", "7", "12", with a "Topic" tab.
 final class ContentsLanguageTests: XCTestCase {

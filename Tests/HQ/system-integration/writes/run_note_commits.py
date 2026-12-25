@@ -43,7 +43,7 @@ paths = [
         "MaayanotUserDataFileLease.swift", "MaayanotUserDataStorage.swift",
         "LegacyIdentitySharedDatabase.swift")],
     "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotUserDataWriteError.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotOriginalNoteCommit.swift",
     "Tests/HQ/system-integration/writes/StorageBoundary.swift",
     "Tests/HQ/system-integration/writes/NativeNoteCommitBoundary.swift",
     "Tests/HQ/system-integration/writes/NativeNoteCommitAcceptance.swift",

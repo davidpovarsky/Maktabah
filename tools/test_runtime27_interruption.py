@@ -21,7 +21,7 @@ SCRIPTS_CI = REPO_ROOT / "Scripts" / "CI"
 
 def _create_sandbox(tmp_dir: Path, scenarios_mode: str = "manifest") -> Path:
     root = tmp_dir / "repo"
-    (root / "build" / "DerivedData" / "Build" / "Products" / "Debug-iphonesimulator" / "Maktabah.app").mkdir(parents=True)
+    (root / "build" / "DerivedData" / "Build" / "Products" / "Debug-iphonesimulator" / "Maayanot.app").mkdir(parents=True)
     (root / "build" / "artifacts" / "runtime27").mkdir(parents=True)
     scripts_dir = root / "Scripts" / "CI"
     scripts_dir.mkdir(parents=True)
@@ -800,7 +800,7 @@ class Runtime27SupervisorInterruptionTests(unittest.TestCase):
 
                     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
                     for b, exe in [
-                        (products / "Maktabah.app", "Maktabah"),
+                        (products / "Maayanot.app", "Maayanot"),
                         (products / "Maktabah-iOSUITests-Runner.app", "Runner"),
                         (products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest", "UITest"),
                     ]:
@@ -927,7 +927,7 @@ class Runtime27SupervisorInterruptionTests(unittest.TestCase):
 
                 products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
                 for b, exe in [
-                    (products / "Maktabah.app", "Maktabah"),
+                    (products / "Maayanot.app", "Maayanot"),
                     (products / "Maktabah-iOSUITests-Runner.app", "Runner"),
                     (products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest", "UITest"),
                 ]:

@@ -95,7 +95,7 @@ class RetainedBuildAdmission(unittest.TestCase):
                       "qualified_sdk_route": {"sdk_source_sha": "qualified SDK", "admission_sha256": "admitted distribution"},
                       "generated_project_sha256": "project", "workspace_sha256": "workspace",
                       "execution_inputs": {RUNNER: {"sha256": "prior"}, "tools/guard.py": {"sha256": "retained"}},
-                      "binaries": {"Maktabah.app/Maktabah.debug.dylib": "unchanged image"}}
+                      "binaries": {"Maayanot.app/Maayanot.debug.dylib": "unchanged image"}}
         (self.root / RUNNER).write_text("reviewed collector")
         self.git("add", ".")
         self.git("commit", "-qm", "bounded collector correction")
@@ -141,7 +141,7 @@ class RetainedBuildAdmission(unittest.TestCase):
     def test_changed_debug_image_or_unrelated_execution_input_refused(self):
         for field in ["binaries", "execution_inputs"]:
             current = copy.deepcopy(self.current)
-            name = "Maktabah.app/Maktabah.debug.dylib" if field == "binaries" else "tools/guard.py"
+            name = "Maayanot.app/Maayanot.debug.dylib" if field == "binaries" else "tools/guard.py"
             current[field][name] = "tampered"
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.call(current)

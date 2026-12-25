@@ -1,7 +1,7 @@
 import UIKit
 import XCTest
 import Observation
-@testable import Maktabah
+@testable import Maayanot
 
 /// Guards for the deliberate fixes in docs/FORK_DECISIONS.md. Each test names the
 /// entry it guards; undoing that fix should make the test fail.

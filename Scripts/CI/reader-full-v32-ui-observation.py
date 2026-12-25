@@ -964,7 +964,7 @@ def build_identity(context):
     original["verify_actual_sources"](build)
     qualified_sdk = verify_qualified_sdk(build)
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
-    bundles = [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app",
+    bundles = [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app",
                products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]
     binary_records = {}
     dwarf_uuids = {}
@@ -985,7 +985,7 @@ def build_identity(context):
 def verify_qualified_sdk(build):
     routes = build.get("original_editor_routes")
     require(isinstance(routes, dict), "Full-v32 observations require the final qualified original SDK routes")
-    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     # The original build already executed symbol/runtime ownership checks.
     # Revalidate their exact code/resources/signatures without recompilation.
     return runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))["verify"](
@@ -1029,7 +1029,7 @@ def execute():
     try:
         command(["xcrun", "simctl", "boot", udid], timeout=90)
         command(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=900)
-        command(["xcrun", "simctl", "install", udid, str(products / "Maktabah.app")], timeout=600)
+        command(["xcrun", "simctl", "install", udid, str(products / "Maayanot.app")], timeout=600)
         if REUSED_INSTALLATION is None:
             (ROOT / "sim_udid.txt").write_text(udid)
             require(not (ROOT / "build/artifacts/production-native-fixture-install.json").exists(),

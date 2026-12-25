@@ -12,7 +12,10 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("expo_generation", HERE / "original_expo_provider_generation.py")
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
-PACKET = json.loads((HERE / "fixtures/original-expo58-provider-generation.json").read_bytes())
+fixture_spec = importlib.util.spec_from_file_location("original_expo_fixture", HERE / "original_expo_fixture.py")
+fixture = importlib.util.module_from_spec(fixture_spec)
+fixture_spec.loader.exec_module(fixture)
+PACKET = fixture.packet()
 
 class OriginalTargetProviderTests(unittest.TestCase):
     def setUp(self):
@@ -183,7 +186,7 @@ class OriginalTargetProviderTests(unittest.TestCase):
     def test_cross_target_writer_rejected(self):
         def bad(command, label, env):
             rc = self.invoke(command, label, env)
-            other = self.root / self.by_name["MaktabahSystemIntents"]["path"]
+            other = self.root / self.by_name["MaayanotSystemIntents"]["path"]
             other.write_bytes(b"foreign output")
             return rc
         self.reject(lambda: self.prepare(bad))
@@ -297,7 +300,7 @@ class OriginalTargetProviderTests(unittest.TestCase):
     def test_cross_assigned_target_name_rejected(self):
         member = self.by_name["Maktabah-iOS"]
         path = (self.root / member["path"]).parent / "expo-configure-project.sh"
-        path.write_text(path.read_text().replace('--target-name "Maktabah-iOS"', '--target-name "MaktabahShare"'))
+        path.write_text(path.read_text().replace('--target-name "Maktabah-iOS"', '--target-name "MaayanotShare"'))
         self.reject(self.prepare)
         self.assertEqual(self.calls, [])
 

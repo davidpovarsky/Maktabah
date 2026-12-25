@@ -1,7 +1,7 @@
 import SwiftUI
 import XCTest
 import OtzariaActionCore
-@testable import Maktabah
+@testable import Maayanot
 
 /// The assistant reads the open book by default, the user can turn that off,
 /// and the default never brings another permission with it.

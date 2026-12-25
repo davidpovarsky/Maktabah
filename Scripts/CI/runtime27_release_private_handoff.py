@@ -682,8 +682,8 @@ def recheck_debug_origin(origin, root):
 def validate_debug_origin_embedding(origin, root, app, embedding):
     state = _debug_origin_state(origin, root)
     snapshot = json.loads(state["snapshot_json"])
-    expected = Path(snapshot["producer_root"]) / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
-    actual = Path(root) / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    expected = Path(snapshot["producer_root"]) / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
+    actual = Path(root) / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     require(Path(app) == actual and Path(embedding.get("target", "")) == expected
             and embedding == original.read_json(Path(root) / "build/hq-stage2/original-editor/app-embedding.json"),
             "Authenticated Debug origin does not bind this original embedding/App")

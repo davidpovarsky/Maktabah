@@ -5,7 +5,7 @@ import OtzariaActionCore
 /// Durable replay metadata lives in the SAME original annotations transaction.
 /// This is not an alternate notes store. The original repository still owns
 /// the annotation row, tags, original identity alias and pending CloudKit queue.
-enum MaktabahOriginalNoteCommit {
+enum MaayanotOriginalNoteCommit {
     struct Result: Sendable {
         let recordID: String
         let replayed: Bool

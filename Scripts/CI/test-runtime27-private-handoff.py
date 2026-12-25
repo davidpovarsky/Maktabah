@@ -101,7 +101,7 @@ class PrivateTransport(unittest.TestCase):
         self.context = FIXTURE["fixture_context"]()
         self.api = API(self.context)
         FIXTURE["products"](self.root)
-        framework = self.root / original.PRODUCT_ROOTS[0] / "Debug-iphonesimulator/Maktabah.app/Frameworks/AnytypeOriginalEditor.framework/AnytypeOriginalEditor"
+        framework = self.root / original.PRODUCT_ROOTS[0] / "Debug-iphonesimulator/Maayanot.app/Frameworks/AnytypeOriginalEditor.framework/AnytypeOriginalEditor"
         FIXTURE["write"](framework, b"SYNTHETIC PRIVATE FRAMEWORK CONTROL", 0o755)
         self.receipt = original.pack(self.root, self.root / "build/runtime27-handoff/build", "build",
             [self.root / name for name in original.PRODUCT_ROOTS], self.context, "RELEASE_BUILD_ONLY_PASS",
@@ -273,7 +273,7 @@ class PrivateTransport(unittest.TestCase):
         self.publish()
         target = self.folder / "consumer"
         target.mkdir()
-        existing = FIXTURE["write"](target / original.PRODUCT_ROOTS[0] / "Debug-iphonesimulator/Maktabah.app/Maktabah", b"retain this other original")
+        existing = FIXTURE["write"](target / original.PRODUCT_ROOTS[0] / "Debug-iphonesimulator/Maayanot.app/Maayanot", b"retain this other original")
         with self.assertRaisesRegex(ValueError, "Refusing to replace"):
             self.fetch(target)
         self.assertEqual(existing.read_bytes(), b"retain this other original")

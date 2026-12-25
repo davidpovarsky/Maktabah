@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import plistlib
+import re
 import runpy
 import shutil
 import tempfile
@@ -129,6 +130,15 @@ def synthetic_read_action_witnesses(backend, source):
             "originalSegment": {"locator": source_locator, "primaryText": text}}
 
 
+# The retained source fixtures predate the rename from Maktabah to Maayanot. Their bytes are
+# checked first, as retained; only then are the renamed types and targets given their present names.
+RENAMED = re.compile(r"\b(Otzaria)?Maktabah(?=[A-Z])(?!Background(?:Entities|Intents|Shortcuts)\b|UserDataIntents\b)")
+
+
+def present_names(text):
+    return RENAMED.sub(lambda match: (match[1] or "") + "Maayanot", text)
+
+
 def original_read_share_metadata():
     path = Path(__file__).parent / "fixtures/r3-read-share-source.json"
     raw = path.read_bytes()
@@ -141,7 +151,8 @@ def original_read_share_metadata():
         data = item["utf8"].encode()
         if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
             raise ValueError("Retained original metadata bytes changed")
-    return value
+    return {**value, "files": {present_names(name): {**item, "utf8": present_names(item["utf8"])}
+                               for name, item in value["files"].items()}}
 
 
 def install_original_read_share_metadata(repo):
@@ -156,7 +167,7 @@ def install_original_read_share_metadata(repo):
 def bind_synthetic_share_image(admission, contract, info):
     """Synthetic compiled-image boundary; never native installation evidence."""
     raw = plistlib.dumps(info, fmt=plistlib.FMT_BINARY, sort_keys=True)
-    image_path = "PlugIns/MaktabahShare.appex/Info.plist"
+    image_path = "PlugIns/MaayanotShare.appex/Info.plist"
     image = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
     admission["shareSurface"] = {"source": copy.deepcopy(contract), "imagePath": image_path,
         "infoBase64": base64.b64encode(raw).decode(), **image}
@@ -167,7 +178,7 @@ def bind_synthetic_share_image(admission, contract, info):
 def synthetic_share_info(repo, contract):
     info = plistlib.loads((Path(repo) / policy.SHARE_INFO).read_bytes())
     info["CFBundleIdentifier"] = contract["bundleIdentifier"]
-    info["NSExtension"]["NSExtensionPrincipalClass"] = "MaktabahShare." + contract["principalClass"]
+    info["NSExtension"]["NSExtensionPrincipalClass"] = "MaayanotShare." + contract["principalClass"]
     return info
 
 
@@ -190,6 +201,7 @@ class PhasePolicyControls(unittest.TestCase):
                 "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d")
             legacy = json.loads(raw)
             self.assertEqual(legacy["source"], "45622786c57526d9707d80385bcb8a325f70c369")
+            legacy = json.loads(present_names(json.dumps(legacy, ensure_ascii=False)))
             manifest = legacy["manifest"]
         if manifest.get("engineSources"):
             inputs.add(manifest["engineSources"])
@@ -267,7 +279,7 @@ class PhasePolicyControls(unittest.TestCase):
                 "source": sources[case["backend"]], "readActions": read_actions[case["backend"]],
                 "language": {"identifier": "he", "labels": copy.deepcopy(language["labels"])}}
             process = {"version": 1, "actualApplicationPath": "/policy/CoreSimulator/Devices/" + DEVICE
-                + "/data/Containers/Bundle/Application/policy/Maktabah.app", "error": None,
+                + "/data/Containers/Bundle/Application/policy/Maayanot.app", "error": None,
                 "samples": [{"monotonicSeconds": 1, "processes": []}]}
             result["cases"].append({"id": case["id"], "status": "EXECUTED_PASS", "xcodebuildExit": 0,
                 "runtimeInput": self.retain(f"case-{index}/input.json", incoming),
@@ -302,7 +314,7 @@ class PhasePolicyControls(unittest.TestCase):
                 if phase == "R4":
                     # Synthetic phase composition, retaining both actual target rows.
                     document["targets"].append(next(row for row in manifest["targets"]
-                                                     if row["name"] == "MaktabahSpotlightPreview"))
+                                                     if row["name"] == "MaayanotSpotlightPreview"))
             else:
                 for name, value in saved_bytes.items(): (self.repo / name).write_bytes(value)
                 document = copy.deepcopy(manifest)
@@ -328,7 +340,7 @@ class PhasePolicyControls(unittest.TestCase):
         # Explicit synthetic composition of the original Read target with the
         # already original Spotlight row; no R4 native result is manufactured.
         read_manifest["targets"].append(next(row for row in save_manifest["targets"]
-                                             if row["name"] == "MaktabahSpotlightPreview"))
+                                             if row["name"] == "MaayanotSpotlightPreview"))
         write(self.repo / policy.MANIFEST, read_manifest)
         preview = policy.plan(self.repo)
         self.assertEqual(set(preview["targets"]), set(save["targets"]))
@@ -337,18 +349,18 @@ class PhasePolicyControls(unittest.TestCase):
     def test_read_source_rejects_mixed_principal_membership_catalog_and_activation(self):
         changes = (
             lambda manifest, info: info["NSExtension"].update(NSExtensionPrincipalClass="$(PRODUCT_MODULE_NAME).OtherController"),
-            lambda manifest, info: info["NSExtension"].update(NSExtensionPrincipalClass="$(PRODUCT_MODULE_NAME).MaktabahSaveShareViewController"),
-            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["sources"].remove(
-                policy.SHARE_ROLES["MaktabahShareViewController"]["sources"][0]),
-            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["sources"].append(
-                policy.SHARE_ROLES["MaktabahSaveShareViewController"]["sources"][2]),
-            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["resources"].append(
+            lambda manifest, info: info["NSExtension"].update(NSExtensionPrincipalClass="$(PRODUCT_MODULE_NAME).MaayanotSaveShareViewController"),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaayanotShare")["sources"].remove(
+                policy.SHARE_ROLES["MaayanotShareViewController"]["sources"][0]),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaayanotShare")["sources"].append(
+                policy.SHARE_ROLES["MaayanotSaveShareViewController"]["sources"][2]),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaayanotShare")["resources"].append(
                 policy.SHARE_RESOURCE_ROOT + "Save/InfoPlist.xcstrings"),
             lambda manifest, info: info["NSExtension"].update(NSExtensionPointIdentifier="com.apple.ui-services"),
             lambda manifest, info: info["NSExtension"]["NSExtensionAttributes"].update(NSExtensionActivationRule="TRUEPREDICATE"),
             lambda manifest, info: info["NSExtension"]["NSExtensionAttributes"]["NSExtensionActivationRule"].update(
                 NSExtensionActivationSupportsWebURLWithMaxCount=True),
-            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare").update(profileKey="ACTION"),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaayanotShare").update(profileKey="ACTION"),
         )
         for change in changes:
             with self.subTest(change=change):
@@ -370,8 +382,8 @@ class PhasePolicyControls(unittest.TestCase):
             changes = (
                 lambda info: info.update(CFBundleIdentifier=policy.BUNDLE + ".Action"),
                 lambda info: info["NSExtension"].update(NSExtensionPrincipalClass="ForeignModule." + contract["principalClass"]),
-                lambda info: info["NSExtension"].update(NSExtensionPrincipalClass="MaktabahShare." +
-                    ("MaktabahShareViewController" if role == "Save" else "MaktabahSaveShareViewController")),
+                lambda info: info["NSExtension"].update(NSExtensionPrincipalClass="MaayanotShare." +
+                    ("MaayanotShareViewController" if role == "Save" else "MaayanotSaveShareViewController")),
                 lambda info: info["NSExtension"].update(NSExtensionPointIdentifier="com.apple.ui-services"),
                 lambda info: info["NSExtension"]["NSExtensionAttributes"].update(NSExtensionJavaScriptPreprocessingFile="Other"),
                 lambda info: info["NSExtension"]["NSExtensionAttributes"]["NSExtensionActivationRule"].update(
@@ -420,7 +432,7 @@ class PhasePolicyControls(unittest.TestCase):
         inputs = set(policy.runtime_sources(self.repo))
         self.assertTrue(set(selected["shareSurface"]["sourceBindings"]) <= inputs)
         self.assertFalse(any("/fixtures/" in name for name in inputs))
-        path = self.repo / policy.SHARE_ROLES["MaktabahSaveShareViewController"]["sources"][0]
+        path = self.repo / policy.SHARE_ROLES["MaayanotSaveShareViewController"]["sources"][0]
         path.write_bytes(path.read_bytes() + b"\n// synthetic stale source control\n")
         with self.assertRaisesRegex(ValueError, "stale source"): self.verify()
 
@@ -688,7 +700,7 @@ class PhasePolicyControls(unittest.TestCase):
         original = json.loads(policy.read_record(self.build, record))
         changes = [("sourceRevision", "2" * 40), ("installedProducts", {}), ("profile", "miniTest10"),
                    ("runtimeSources", {}), ("corpus", {"databaseSHA256": policy.V40_SHA, "bookCount": 10}),
-                   ("extensionTargets", ["MaktabahSystemIntents"])]
+                   ("extensionTargets", ["MaayanotSystemIntents"])]
         for key, value in changes:
             with self.subTest(key=key):
                 self.replace_retained(record, {**original, key: value})

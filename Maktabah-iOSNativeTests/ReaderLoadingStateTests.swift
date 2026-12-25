@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The page's three states while a book loads (FORK_DECISIONS: reader loading state).
 final class ReaderLoadingStateTests: XCTestCase {

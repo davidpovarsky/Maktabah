@@ -184,9 +184,9 @@ class RetainedV40Installation:
     def verify_installed_images(self, udid, build):
         records = {}
         products = self.core.ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
-        for product in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app"):
+        for product in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app"):
             # Before XCTest, only the main app has necessarily been installed.
-            if product != "Maktabah.app" and not getattr(self, "require_test_runner", False):
+            if product != "Maayanot.app" and not getattr(self, "require_test_runner", False):
                 continue
             info = plistlib.loads((products / product / "Info.plist").read_bytes())
             container = Path(self.core.command(["xcrun", "simctl", "get_app_container", udid,

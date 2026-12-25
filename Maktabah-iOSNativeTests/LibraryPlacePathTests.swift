@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// "The path to the place" in the library search (docs/FORK_DECISIONS.md,
 /// "Library place lookup: the path to the place", owner's choice 2026-12-23).

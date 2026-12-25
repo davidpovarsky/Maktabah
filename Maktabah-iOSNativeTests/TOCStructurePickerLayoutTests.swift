@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The contents screen shows its structure picker (Chapters / Parasha) when a work has more than one
 /// structure: visible, with a height, and not under the navigation bar. Both when the structures are there

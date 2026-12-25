@@ -767,7 +767,7 @@ def install_admitted_resource_bundle(root, admitted, source, target, evidence, p
     target = owned_path(root, target.absolute().relative_to(root).as_posix(), build=True)
     require(source.name == target.name and target.name in admitted["resource_bundles"],
             "Original SDK resource is not in the admitted inventory")
-    require(target.parent.name == "Maktabah.app", "Expected the top-level app resource destination")
+    require(target.parent.name == "Maayanot.app", "Expected the top-level app resource destination")
     transitions = evidence / "retained-swiftpm-resource-copies"
     record = transitions / (target.name + ".json")
     existing = inventory(target, metadata=True)
@@ -814,7 +814,7 @@ def install_admitted_resource_bundle(root, admitted, source, target, evidence, p
 
 def app_bundle(root, path):
     path = Path(path)
-    require(path.is_dir() and not path.is_symlink() and path.name == "Maktabah.app"
+    require(path.is_dir() and not path.is_symlink() and path.name == "Maayanot.app"
             and path.resolve().is_relative_to((Path(root) / "build").resolve()), "Unowned Maktabah build product")
     for parent in path.parents:
         require(not parent.is_symlink(), "Aliased app product parent")
@@ -1193,11 +1193,11 @@ def require_hosted_runtime_delta(initial, hosted, app, evidence):
     prefix = "PlugIns/Maktabah-iOSNativeTests.xctest/"
     added = hosted.keys() - initial.keys()
     changed = {name for name, image in initial.items() if hosted.get(name) != image}
-    require(initial.keys() <= hosted.keys() and changed <= {"Maktabah"}
+    require(initial.keys() <= hosted.keys() and changed <= {"Maayanot"}
             and added and all(name.startswith(prefix) for name in added),
             "Hosted build changed the original app image closure or added an unexpected image")
     if changed:
-        verify_simulator_host_launcher(app, evidence, initial["Maktabah"]["sha256"], hosted["Maktabah"]["sha256"])
+        verify_simulator_host_launcher(app, evidence, initial["Maayanot"]["sha256"], hosted["Maayanot"]["sha256"])
 
 
 def record_hosted_runtime_absence(root, admitted, app, evidence, original_launcher):

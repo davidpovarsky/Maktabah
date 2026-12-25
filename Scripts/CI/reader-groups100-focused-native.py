@@ -114,7 +114,7 @@ def qualified_build_context():
     routes = build.get("original_editor_routes")
     if not isinstance(routes, dict):
         raise ValueError("Focused Groups100 requires the final qualified original SDK routes")
-    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     # Reuse the original real-build symbol/runtime proofs, with exact current
     # code, resources and signatures; no native compiler or UI replay.
     verification = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))["verify"](
@@ -133,11 +133,11 @@ def execute():
     driver = runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
     binaries = {}
-    for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app",
+    for bundle in [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app",
                    products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]:
         info = plistlib.loads((bundle / "Info.plist").read_bytes())
         binaries[str(bundle.relative_to(ROOT))] = hashlib.sha256((bundle / info["CFBundleExecutable"]).read_bytes()).hexdigest()
-        if bundle.name == "Maktabah.app":
+        if bundle.name == "Maayanot.app":
             driver["capture_palette_code_images"](bundle, info["CFBundleExecutable"])
     for test_run in products.parent.glob("*.xctestrun"):
         shutil.copyfile(test_run, OUT / test_run.name)

@@ -65,7 +65,7 @@ class HanlinPhaseControls(unittest.TestCase):
         self.assertEqual(set(policy.runtime_sources(self.repo)),
             set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES)
             | set(planned["shareSurface"]["sourceBindings"]))
-        self.assertEqual(planned["shareSurface"]["principalClass"], "MaktabahSaveShareViewController")
+        self.assertEqual(planned["shareSurface"]["principalClass"], "MaayanotSaveShareViewController")
 
     def test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5(self):
         for declared in [None, "R5", "R2", "R7"]:

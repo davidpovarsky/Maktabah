@@ -38,7 +38,7 @@ class SimulatorEntitlementAdmissionTests(unittest.TestCase):
                              0, len(payload), offset, 0, 0, 0, 0, 0, 0, 0)
         image += payload
         for app in (self.fixture.source, self.fixture.app):
-            (app / "Maktabah").write_bytes(image)
+            (app / "Maayanot").write_bytes(image)
 
     def test_original_image_section_and_existing_os_group_are_both_required(self):
         before = {str(path.relative_to(self.fixture.data)) for path in self.fixture.data.rglob("*")}
@@ -56,7 +56,7 @@ class SimulatorEntitlementAdmissionTests(unittest.TestCase):
         self.assertEqual(proof["simulator_entitlements"]["source"], "__TEXT,__entitlements")
         self.assertEqual(proof["simulator_entitlements"]["entitlements"], self.entitlements)
         self.assertEqual(proof["simulator_entitlements"]["executable_sha256"],
-                         resolver.digest(self.fixture.app / "Maktabah"))
+                         resolver.digest(self.fixture.app / "Maayanot"))
         self.assertEqual(proof["physical_signing_status"], "NOT_QUALIFIED_BY_SIMULATOR")
         self.assertEqual(rows[-1]["status"], "ACTUAL_MCM_IDENTITY_RESOLVED")
         self.assertEqual(rows[-1]["native_ui_acceptance"], "STILL_REQUIRED")

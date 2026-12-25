@@ -124,7 +124,7 @@ jobs:
           route = report['original_editor_routes']
           subprocess.run([sys.executable, 'Scripts/CI/original-editor-build-routes.py', 'verify',
                           '--configuration', 'Debug', '--platform', 'iphonesimulator',
-                          '--app', 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app',
+                          '--app', 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app',
                           '--routes', route['path'], '--routes-sha256', route['sha256'], '--after-ui'], check=True)
           PY
       - name: Bind exact final push source (after)

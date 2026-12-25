@@ -25,11 +25,11 @@ READ_SHARE_CASES = (
     ("SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp", 240),
 )
 PHASE_TARGETS = {
-    "R2": ("MaktabahSystemIntents",),
-    "R3": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahShare"),
-    "R4": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
-    "R5": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
-    "R6": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
+    "R2": ("MaayanotSystemIntents",),
+    "R3": ("MaayanotSystemIntents", "MaayanotAction", "MaayanotShare"),
+    "R4": ("MaayanotSystemIntents", "MaayanotAction", "MaayanotSpotlightPreview", "MaayanotShare"),
+    "R5": ("MaayanotSystemIntents", "MaayanotAction", "MaayanotSpotlightPreview", "MaayanotShare"),
+    "R6": ("MaayanotSystemIntents", "MaayanotAction", "MaayanotSpotlightPreview", "MaayanotShare"),
 }
 OUTPUT = "artifacts/system-surfaces"
 NATIVE_CASE = "SystemIntegrationRuntimeInputTests/testExportOriginalBackendInputsForSystemSurfaces"
@@ -90,22 +90,22 @@ def digest(path):
 SHARE_INFO = "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist"
 SHARE_RESOURCE_ROOT = "Source/ChavrusaText/SystemIntegration/Share/Resources/"
 SHARE_ROLES = {
-    "MaktabahShareViewController": {
+    "MaayanotShareViewController": {
         "role": "Read", "label": "readTitle",
         "sources": (
-            "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
-            "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
-            "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Integration/MaayanotShareViewController.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/UI/MaayanotCompactShareModel.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/UI/MaayanotCompactShareView.swift",
         ),
     },
-    "MaktabahSaveShareViewController": {
+    "MaayanotSaveShareViewController": {
         "role": "Save", "label": "saveTitle",
         "sources": (
-            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
-            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
-            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
-            "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
-            "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotSaveShareViewController.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotSaveShareView.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotShareWriteSession.swift",
+            "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotOriginalNoteCommit.swift",
+            "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaayanotCompactNoteEditor.swift",
         ),
     },
 }
@@ -115,7 +115,7 @@ def share_surface_contract(repo, document, additional_sources=()):
     """Read shipping source metadata; no test fixture or selector determines role."""
     if document is None:
         return None
-    targets = [row for row in document.get("targets", []) if row.get("name") == "MaktabahShare"]
+    targets = [row for row in document.get("targets", []) if row.get("name") == "MaayanotShare"]
     require(len(targets) <= 1, "Duplicate shipping Share target")
     if not targets:
         return None
@@ -176,7 +176,7 @@ def share_surface_contract(repo, document, additional_sources=()):
                         for name in [*sources, *additional_sources]),
                 "Read Share cannot ship the Save/write capability under a read principal")
     else:
-        require(SHARE_ROLES["MaktabahShareViewController"]["sources"][0] not in sources,
+        require(SHARE_ROLES["MaayanotShareViewController"]["sources"][0] not in sources,
                 "Save Share cannot also declare the alternative Read principal source")
     catalog = SHARE_RESOURCE_ROOT + role["role"] + "/InfoPlist.xcstrings"
     resources = target.get("resources", [])
@@ -184,7 +184,7 @@ def share_surface_contract(repo, document, additional_sources=()):
             and [name for name in resources if isinstance(name, str) and name.endswith("/InfoPlist.xcstrings")] == [catalog],
             "Share principal and display-name catalog describe different capabilities")
     bindings = {name: digest(source_file(name)) for name in (SHARE_INFO, catalog, *role["sources"])}
-    return {"version": 1, "target": "MaktabahShare", "bundleIdentifier": BUNDLE + ".Share",
+    return {"version": 1, "target": "MaayanotShare", "bundleIdentifier": BUNDLE + ".Share",
             "role": role["role"], "principalClass": principal, "extensionPoint": "com.apple.share-services",
             "attributes": attributes, "catalog": catalog, "label": role["label"],
             "sourceBindings": bindings}
@@ -210,7 +210,7 @@ def verify_share_surface_admission(admission, expected):
             and observed.get("sha256") == hashlib.sha256(raw).hexdigest(),
             "Installed Share Info.plist bytes changed")
     image_path = observed.get("imagePath")
-    require(image_path in {"PlugIns/MaktabahShare.appex/Info.plist", "Extensions/MaktabahShare.appex/Info.plist"},
+    require(image_path in {"PlugIns/MaayanotShare.appex/Info.plist", "Extensions/MaayanotShare.appex/Info.plist"},
             "Share metadata came from a different installed product")
     image = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
     require(admission.get("builtProducts", {}).get(image_path) == image
@@ -222,7 +222,7 @@ def verify_share_surface_admission(admission, expected):
     extension = info["NSExtension"]
     require(info.get("CFBundleIdentifier") == contract["bundleIdentifier"]
             and extension.get("NSExtensionPointIdentifier") == contract["extensionPoint"]
-            and extension.get("NSExtensionPrincipalClass") == "MaktabahShare." + contract["principalClass"]
+            and extension.get("NSExtensionPrincipalClass") == "MaayanotShare." + contract["principalClass"]
             and json.dumps(extension.get("NSExtensionAttributes"), sort_keys=True)
             == json.dumps(contract["attributes"], sort_keys=True),
             "Installed Share principal or activation differs from its actual source")
@@ -264,8 +264,8 @@ def phase_from_manifest(document, additional_sources=(), share_surface=None):
         actual_share = share_surface["role"] if share_surface is not None else None
         if set(names) == set(expected) and actual_share == required_share:
             for row in targets:
-                suffix = {"MaktabahSystemIntents": "SystemIntents", "MaktabahAction": "Action",
-                          "MaktabahSpotlightPreview": "SpotlightPreview", "MaktabahShare": "Share"}[row["name"]]
+                suffix = {"MaayanotSystemIntents": "SystemIntents", "MaayanotAction": "Action",
+                          "MaayanotSpotlightPreview": "SpotlightPreview", "MaayanotShare": "Share"}[row["name"]]
                 require(row.get("bundleIdentifier") == BUNDLE + "." + suffix,
                         "Unexpected shipping system bundle identity")
             return phase

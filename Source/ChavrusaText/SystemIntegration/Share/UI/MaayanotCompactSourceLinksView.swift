@@ -4,8 +4,8 @@ import SwiftUI
 /// Bounded source metadata from the original TOC and relationship providers.
 /// Selecting a row loads the same original compact reader, within this host.
 struct MaayanotCompactSourceLinksView: View {
-    @Bindable var model: MaktabahCompactShareModel
-    let panel: MaktabahCompactShareModel.SourcePanel
+    @Bindable var model: MaayanotCompactShareModel
+    let panel: MaayanotCompactShareModel.SourcePanel
 
     var body: some View {
         Group {

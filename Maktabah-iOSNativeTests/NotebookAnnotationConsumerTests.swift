@@ -4,7 +4,7 @@ import XCTest
 import Foundation
 import NotebookKit
 import OtzariaActionCore
-@testable import Maktabah
+@testable import Maayanot
 
 /// Tests the new consumer against genuine NotebookKit contract types and
 /// original host-domain values. The narrow local-session fixture records the
