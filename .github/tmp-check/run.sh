@@ -2,9 +2,11 @@ set -muo pipefail
 say() { echo "[$(date +%T)] $*"; }
 . .github/tmp-check/xcode.sh
 OUT=$PWD/out; mkdir -p $OUT; A=/tmp/Opening.app; mkdir -p $A; ARCH=$(uname -m)
-xcrun swiftc -sdk $SDK -target $ARCH-apple-ios${MAJOR}.0-simulator -swift-version 6 -parse-as-library -o $A/Opening .github/tmp-check/app/App.swift Source/ChavrusaText/Support/MaayanotOpening.swift 2>&1 | grep -E 'error|warning' ; ls $A/Opening || exit 1
-cp .github/tmp-check/app/Info.plist $A/
-xcrun ibtool --compile $A/LaunchScreen.storyboardc --sdk $SDK --target-device iphone --target-device ipad --minimum-deployment-target ${MAJOR}.0 Source/UI/iOS/Views/LaunchScreen.storyboard
+T=.github/tmp-check/app; F="$T/App.swift $T/AppOpening.swift $T/art/*.swift"
+C="xcrun swiftc -sdk $SDK -target $ARCH-apple-ios17.0-simulator -parse-as-library"
+for mode in "-swift-version 5" "-swift-version 6" "-swift-version 6 -default-isolation MainActor"; do say "MODE $mode"; $C $mode -typecheck $F 2>&1 | grep -E 'error|warning' | sort -u | head -30; done
+$C -swift-version 6 -o $A/Opening $F 2>&1 | grep error: ; ls $A/Opening || exit 1
+cp $T/Info.plist $A/
 swiftc_mac() { SDKROOT=$(xcrun --sdk macosx --show-sdk-path) xcrun swiftc -swift-version 5 -o /tmp/sheet .github/tmp-check/sheet.swift; }; swiftc_mac 2>&1 | grep error; ls /tmp/sheet
 codesign -s - -f $A
 xcrun simctl list runtimes; RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and "iOS" in r["identifier"]][-1])')
@@ -19,11 +21,12 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
     xcrun simctl io $U recordVideo --codec h264 -f $OUT/$name.mp4 & R=$!; sleep 4
     ( xcrun simctl launch --console-pty $U $B "$@" > $OUT/$name.log 2>&1 & ) ; sleep 9; kill -INT $R; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $R 2>/dev/null || break; sleep 1; done; kill -9 $R 2>/dev/null; xcrun simctl terminate $U $B; sleep 2; say "== $name"; grep OPENING $OUT/$name.log; /tmp/sheet $OUT/$name.mp4 $name; }
   say booted
-  shot fast -MaayanotOpening -block 150 -async 100
-  shot blocked -MaayanotOpening -block 900 -async 300
-  shot slow -MaayanotOpening -block 400 -async 2500
-  shot direct -MaayanotOpening -direct YES -block 300 -async 300
-  xcrun simctl spawn $U launchctl setenv X 1
-  xcrun simctl spawn $U defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
-  shot reduced -MaayanotOpening -block 300 -async 300
+  still() { xcrun simctl launch $U $B -page $1 -x $2; sleep 6; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; sips -s format jpeg -s formatOptions 70 -Z 2000 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "B64BEGIN page$1-$2"; base64 -b 76 -i /tmp/s.jpg; echo; echo "B64END"; }
+  if [ $DEV = ipad ]; then
+    for p in 0 1 2; do still $p light; done
+    xcrun simctl ui $U appearance dark; still 0 dark; still 2 dark; xcrun simctl ui $U appearance light
+    shot navon -AppOpening -live navon
+  else
+    for a in asufot pinkha notebook niv signedIn oneBusAway; do shot $a -AppOpening -live $a; done
+  fi
 }
