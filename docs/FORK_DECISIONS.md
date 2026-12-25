@@ -1045,3 +1045,21 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotNavonChat`, `MaayanotNavonBookHost`, `MaayanotNavonChatView`, the "Navon's full screen" part of
   `MaktabahNativeRoutingComposition`.
 - **Test:** `MaayanotNavonChatTests`, `MaayanotNavonChatImportTests`.
+
+### Navon uses the accounts all iTorah apps share (2026-12-25)
+- **What:** `MaayanotNavonSharedAccounts` gives the SDK the accounts, model lists, last model and custom providers of
+  the shared store, and saves there what is added on Navon's screens. It is passed in
+  `OtzariaHanlinApplicationCatalog.context()`, only while Navon's switch is on.
+- **Why:** Owner request: an account is added once, from any app or from the account app.
+- **Keys** are read from the shared Keychain at each request and never copied. A key saved in Maayanot earlier stays;
+  the SDK's provider settings offer to copy it.
+- **Providers the shared store has no name for** (OpenRouter, xAI and others) are kept as shared custom providers called
+  `ai.custom.sdk.` and the SDK's identifier. Every app lists them, and in Navon they return to their own row.
+- **Never another account:** without a chosen default the person chooses, although the kit marks the first one. OAuth
+  logins and old keys without an approved server are not offered.
+- **Addresses:** the SDK needs the full request address and the account app saves a base one, so a base is completed.
+- **Rejected:** moving the SDK's database into the App Group (chats would leave the app); a second list of custom
+  providers (the kit already had one, and only the request format was missing); copying old keys at start.
+- **If undone:** accounts must be entered again in Maayanot, and one that was removed elsewhere keeps working here.
+- **Where:** `MaayanotNavonSharedAccounts`; the kit's `SharedAccountStore+Models` and `ProviderAPI`.
+- **Test:** `MaayanotNavonSharedAccountsTests`. A real App Group between two signed apps is not covered by it.

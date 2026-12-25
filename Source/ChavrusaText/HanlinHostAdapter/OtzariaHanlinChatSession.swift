@@ -66,11 +66,14 @@ enum OtzariaHanlinApplicationCatalog {
             guard retained.configuration.appIdentifier == appID else { throw HanlinHostError.staleContext }
             return retained
         }
-        // The one place that decides where provider accounts come from. The accounts
-        // shared by all iTorah apps will be passed here, as this context's credentials.
+        // The one place that decides where provider accounts come from: those all iTorah
+        // apps share, with Navon's screen only. The old chat has its own form for them, and
+        // with the switch off nothing in it may change. Keys saved in this app stay here.
+        let shared = MaayanotNavonScreen.isOn ? MaayanotNavonSharedAccounts(appID: appID) : nil
         let context = try HanlinApplicationContext(configuration: .init(
             appIdentifier: appID, accountIdentifier: "local-provider-catalog",
             workspaceIdentifier: "application-models", storage: .applicationSupport,
+            externalCredentials: shared,
             runtime: .applicationSupport(appIdentifier: appID),
             // The full screen reports scene changes to the SDK. This app has its own
             // scripts and background jobs, so the SDK must not start a second set.
