@@ -476,8 +476,8 @@ class PreUIProofCustodyControls(unittest.TestCase):
         self.shared = load("original_editor_shared_runtime")
         self.app = self.root / driver.APP
         self.app.mkdir(parents=True)
-        (self.app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Maktabah"}))
-        (self.app / "Maktabah").write_bytes(b"SYNTHETIC PORTABLE FIXTURE; NOT MACH-O; NEVER EXECUTED")
+        (self.app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Maayanot"}))
+        (self.app / "Maayanot").write_bytes(b"SYNTHETIC PORTABLE FIXTURE; NOT MACH-O; NEVER EXECUTED")
         self.admitted = {"schema": 3, "shared_package_policy": {"swift_syntax_requires_actual_runtime_absence": True},
                          "shared_runtime": {"ownership": {"producer": {"unit_fixture_only": True}}},
                          "consumer_runtime_absence": {"old_build_fixture": True}}
@@ -486,7 +486,7 @@ class PreUIProofCustodyControls(unittest.TestCase):
         self.source.mkdir(parents=True)
         self.output.mkdir(parents=True)
         self.owner = {"status": "PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS", "producer": {"unit_fixture_only": True},
-            "image_sha256": {self.app.name: driver.digest(self.app / "Maktabah")}, "unit_fixture_only": True}
+            "image_sha256": {self.app.name: driver.digest(self.app / "Maayanot")}, "unit_fixture_only": True}
         (self.source / "shared-app-ownership.json").write_text(json.dumps(self.owner))
         (self.source / "app-embedding.json").write_text('{"unit_fixture_only": true}')
         (self.output / "app-embedding.json").write_bytes((self.source / "app-embedding.json").read_bytes())
@@ -537,7 +537,7 @@ class PreUIProofCustodyControls(unittest.TestCase):
 
     def test_real_original_guard_still_refuses_changed_actual_image(self):
         self.retain()
-        (self.app / "Maktabah").write_bytes(b"CHANGED SYNTHETIC IMAGE")
+        (self.app / "Maayanot").write_bytes(b"CHANGED SYNTHETIC IMAGE")
         with self.assertRaisesRegex(RuntimeError, "image closure changed"):
             self.original_after_guard()
 
@@ -760,8 +760,8 @@ class HostedBudgetControls(unittest.TestCase):
             products = root / driver.PRODUCTS
             app = root / driver.APP
             app.mkdir(parents=True)
-            (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Maktabah"}))
-            (app / "Maktabah").write_bytes(b"SYNTHETIC; NOT EXECUTED")
+            (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Maayanot"}))
+            (app / "Maayanot").write_bytes(b"SYNTHETIC; NOT EXECUTED")
             (products / "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun").write_bytes(b"SYNTHETIC; NOT RUN")
             project = root / "Maktabah.xcodeproj/project.pbxproj"
             project.parent.mkdir(parents=True)
@@ -949,7 +949,7 @@ class OriginalDebugInputFixture:
                 "only_verified_shared_library_link_inputs_changed": True}})
         self.write("build/hq-stage2/actual-source-inputs.json", {"portable_fixture_not_source_qualification": True})
         self.products = self.root / driver.PRODUCTS
-        for bundle in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app"):
+        for bundle in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app"):
             self.write(driver.PRODUCTS + "/Debug-iphonesimulator/" + bundle + "/Info.plist", plistlib.dumps({"CFBundleExecutable": "Fixture"}))
             self.write(driver.PRODUCTS + "/Debug-iphonesimulator/" + bundle + "/Fixture", b"Not an Apple executable.\n")
         self.write(driver.PRODUCTS + "/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest/Fixture", b"No native test.\n")
@@ -962,7 +962,7 @@ class OriginalDebugInputFixture:
             "IsUITestBundle": True, "IsXCTRunnerHostedTestBundle": True,
             "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
             "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
             "DependentProductPaths": ["__TESTROOT__/Debug-iphonesimulator/Auxiliary.framework",
                                       "__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework"]}}
         self.run_name = driver.PRODUCTS + "/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"

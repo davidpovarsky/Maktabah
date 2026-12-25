@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Guards for "Mikraot Gedolot opens complete, and only on books that have it"
 /// in docs/FORK_DECISIONS.md.

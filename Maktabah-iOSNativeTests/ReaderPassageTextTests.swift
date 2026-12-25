@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The long-press actions on a passage (docs/FORK_DECISIONS.md, "Four long-press actions").
 final class ReaderPassageTextTests: XCTestCase {

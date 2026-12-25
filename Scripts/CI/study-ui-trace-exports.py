@@ -225,7 +225,7 @@ def epoch_identity(value, capture, udid, images):
     pid, executable = value.get("processID"), value.get("executable")
     require(type(pid) is int and pid > 1 and isinstance(executable, str) and Path(executable).is_absolute()
             and "/devices/" + udid.lower() + "/data/" in executable.lower(), "Actual original Simulator process identity is missing")
-    app = images.get("Maktabah.app", {})
+    app = images.get("Maayanot.app", {})
     container = Path(app.get("installed_app_container", "/unqualified"))
     path = Path(executable)
     require(path.is_relative_to(container) and path.relative_to(container).as_posix() in app.get("images", {}),

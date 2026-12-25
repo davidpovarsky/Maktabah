@@ -167,11 +167,11 @@ class Fixture:
 
     def make_build(self):
         products = "build/DerivedData/Build/Products"
-        app = products + "/Debug-iphonesimulator/Maktabah.app"
+        app = products + "/Debug-iphonesimulator/Maayanot.app"
         ui = products + "/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"
         native = products + "/Debug-iphonesimulator/Maktabah-iOSNativeTests.xctest"
         prototype = "build/SafariPrototypeReference/DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app"
-        files = [member(products), member(app), member(app + "/Maktabah", b"TEST_ONLY_APP"), member(ui),
+        files = [member(products), member(app), member(app + "/Maayanot", b"TEST_ONLY_APP"), member(ui),
                  member(ui + "/Maktabah-iOSUITests-Runner", b"TEST_ONLY_UI"), member(native),
                  member(native + "/Maktabah-iOSNativeTests", b"TEST_ONLY_OBSERVER"), member(prototype)]
         self.test_runs = {}
@@ -179,9 +179,9 @@ class Fixture:
             target_data = {"IsUITestBundle": name == "ui"}
             if name == "ui":
                 target_data.update(TestHostPath="__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
-                    TestBundlePath="__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest", UITargetAppPath="__TESTROOT__/Debug-iphonesimulator/Maktabah.app")
+                    TestBundlePath="__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest", UITargetAppPath="__TESTROOT__/Debug-iphonesimulator/Maayanot.app")
             else:
-                target_data.update(TestHostPath="__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+                target_data.update(TestHostPath="__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
                     TestBundlePath="__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSNativeTests.xctest")
             raw = plistlib.dumps({"__xctestrun_metadata__": {"FormatVersion": 1}, target: target_data})
             (self.root / "build").mkdir(exist_ok=True)

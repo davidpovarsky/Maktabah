@@ -2,7 +2,7 @@ import HanlinChatPresentation
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The iPhone reader's bottom bar keeps every original button in sight: place, back, forward, notes, contents.
 /// One button more, or a place label at full width, folded the contents button into the system's "…", which

@@ -32,5 +32,5 @@ def save(command, suffix):
 
 save(["xcrun", "simctl", "list", "devices", "-j"], "devices")
 save(["xcrun", "simctl", "spawn", udid, "log", "show", "--style", "compact", "--last", "3m", "--predicate",
-      "process == 'Maktabah' OR process == 'SpringBoard' OR process == 'installd'"], "services")
+      "process == 'Maayanot' OR process == 'SpringBoard' OR process == 'installd'"], "services")
 save(["xcrun", "simctl", "io", udid, "screenshot", str(destination / f"simulator-failure-{label}.png")], "screenshot")

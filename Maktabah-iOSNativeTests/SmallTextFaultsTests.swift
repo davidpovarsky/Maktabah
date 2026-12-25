@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Text that was cut off or changed its colour on the search and History screens.
 final class SmallTextFaultsTests: XCTestCase {

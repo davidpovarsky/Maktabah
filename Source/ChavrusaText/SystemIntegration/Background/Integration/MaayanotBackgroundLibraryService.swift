@@ -1,7 +1,7 @@
 import Foundation
 import Dispatch
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 /// A process entry point for Shortcuts, Share/Action and content previews.
 /// It never needs a SwiftUI scene, a reader manager, or a foreground selection.

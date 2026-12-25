@@ -51,7 +51,7 @@ env:
   TESTFLIGHT_EVIDENCE_TRANSPORT: private-release-assets
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
   APP_BUNDLE_ID: com.davidpovarsky.chavrusatext
   APP_STORE_CONNECT_APP_ID: '6809559414'
   TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -553,13 +553,13 @@ jobs:
             Source/LibraryBackend/BackendCoordinator.swift \
             Source/LibraryBackend/LegacyIdentityRegistry.swift \
             Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift \
-            Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift \
+            Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift \
             Source/Core/Database/SQLiteDatabase.swift \
             Source/Core/Database/ZstdDecompressor.swift \
             Source/Core/Database/ZSTDContextWrapper.swift \
             Source/Core/Database/ZstdShim.swift \
             Source/Core/Configuration/AppLogger.swift \
-            Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift \
+            Source/LibraryBackend/MaayanotSearchSnippetFormatter.swift \
             Source/Sefaria/Domain/SefariaModels.swift \
             Source/Sefaria/Domain/SefariaNavigationParser.swift \
             Source/Sefaria/Network/SefariaDTOs.swift \
@@ -1184,7 +1184,7 @@ jobs:
         run: >-
           python3 Scripts/CI/original-editor-build-routes.py verify
           --configuration Release --platform iphoneos
-          --app build/signed-ios/Maktabah-iOS.xcarchive/Products/Applications/Maktabah.app
+          --app build/signed-ios/Maktabah-iOS.xcarchive/Products/Applications/Maayanot.app
           --routes "$ORIGINAL_EDITOR_ROUTES_PATH" --routes-sha256 "$ORIGINAL_EDITOR_ROUTES_SHA256"
           --after-archive
 

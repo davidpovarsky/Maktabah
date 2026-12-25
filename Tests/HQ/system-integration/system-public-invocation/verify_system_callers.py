@@ -62,7 +62,7 @@ try:
           core/'OtzariaActionCore.swiftmodule/x86_64-unknown-linux-gnu.swiftmodule':'cb0738e5b096c2e69195d8828536bd5567a0fbc8da3c520716567f94f8404ca0',
           ui/'OtzariaUIRouting.o':'e043814c8040867479c1d02246db230cafd81b04e163490b84ed6ae7436d718c',
           ui/'OtzariaUIRouting.swiftmodule':'7d39857b3b167ab3d1c412f73ce8b4958b5a50fbeb2ea452f3d741f7c86d10c8',
-          b/'OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaktabahBackgroundCore.o':'2169527552a4661103c1f220567c8efb4b80509495029c271651845e5302b465'}
+          b/'OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaayanotBackgroundCore.o':'2169527552a4661103c1f220567c8efb4b80509495029c271651845e5302b465'}
     for p,h in pins.items(): checked(p,h)
     report['reused_compiled_inputs']={str(k):v for k,v in pins.items()}
     report['uirouting_build_result_sha256']=sha(checked(root/'uirouting-dependency-01/RESULT.json','925be54f405b8eeab771f2d5f497e784c4c034d67538737511525ebb27a5ee86'))

@@ -4,8 +4,8 @@ import UIKit
 import OtzariaActionCore
 
 /// Compact layout composed of the original result row and original text renderer.
-struct MaktabahCompactShareView: View {
-    @Bindable var model: MaktabahCompactShareModel
+struct MaayanotCompactShareView: View {
+    @Bindable var model: MaayanotCompactShareModel
     let cancel: () -> Void
     var finish: ((String) -> Void)? = nil
     var saveNote: (() -> Void)? = nil
@@ -25,8 +25,8 @@ struct MaktabahCompactShareView: View {
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("system-share-backend")
                     Picker(MaayanotShareCopy.title, selection: $model.surface) {
-                        Text(MaayanotShareCopy.search).tag(MaktabahCompactShareModel.Surface.search)
-                        Text(MaayanotShareCopy.library).tag(MaktabahCompactShareModel.Surface.library)
+                        Text(MaayanotShareCopy.search).tag(MaayanotCompactShareModel.Surface.search)
+                        Text(MaayanotShareCopy.library).tag(MaayanotCompactShareModel.Surface.library)
                     }
                     .pickerStyle(.segmented)
                 }
@@ -242,7 +242,7 @@ struct MaktabahCompactShareView: View {
 
 private struct MaayanotCompactCatalogList: View {
     let nodes: [LibraryCatalogNode]
-    let model: MaktabahCompactShareModel
+    let model: MaayanotCompactShareModel
 
     var body: some View {
         List(nodes, id: \.id) { node in

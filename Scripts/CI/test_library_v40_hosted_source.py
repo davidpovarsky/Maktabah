@@ -266,7 +266,7 @@ class CurrentV40Route(unittest.TestCase):
         driver = runpy.run_path(str(self.root / DRIVER))
         self.put('build/hq-stage2/result.json', encoded(self.build))
         function = driver['qualified_build_context']
-        app = self.root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app'
+        app = self.root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app'
         calls = []
         def original_source(*args):
             calls.append(('source', args))
@@ -328,7 +328,9 @@ class CurrentV40Route(unittest.TestCase):
 
 class OriginalDriverPreservation(unittest.TestCase):
     def test_entire_native_main_flow_and_untouched_functions_preserve_original_ast(self):
-        original = subprocess.check_output(['git', '-C', str(ROOT), 'show', BASE + ':' + DRIVER])
+        # Only the built product name changed since: Maktabah.app is now Maayanot.app.
+        original = subprocess.check_output(['git', '-C', str(ROOT), 'show', BASE + ':' + DRIVER]).replace(
+            b'/Maktabah.app', b'/Maayanot.app')
         actual = (ROOT / DRIVER).read_bytes()
         before = {n.name: n for n in ast.parse(original).body if isinstance(n, ast.FunctionDef)}
         after = {n.name: n for n in ast.parse(actual).body if isinstance(n, ast.FunctionDef)}

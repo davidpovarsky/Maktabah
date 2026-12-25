@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-  echo "usage: $0 /absolute/path/to/Maktabah.app [lexical.db]" >&2
+  echo "usage: $0 /absolute/path/to/Maayanot.app [lexical.db]" >&2
   exit 64
 fi
 
@@ -132,7 +132,7 @@ print_diagnostics() {
   fi
 
   echo "--- Recent Simulator logs for Maktabah (last 3m) ---" >&2
-  xcrun simctl spawn "$UDID" log show     --predicate 'processImagePath contains "Maktabah" || senderImagePath contains "Maktabah" || subsystem contains "com.davidpovarsky"'     --last 3m --style compact 2>/dev/null | tail -n 150 >&2 || echo "Failed to fetch simctl logs" >&2
+  xcrun simctl spawn "$UDID" log show     --predicate 'processImagePath contains "Maayanot" || senderImagePath contains "Maayanot" || subsystem contains "com.davidpovarsky"'     --last 3m --style compact 2>/dev/null | tail -n 150 >&2 || echo "Failed to fetch simctl logs" >&2
 
   echo "=== [END DIAGNOSTICS] ===" >&2
 }

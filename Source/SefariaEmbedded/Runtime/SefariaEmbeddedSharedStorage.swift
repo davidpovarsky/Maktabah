@@ -1,5 +1,5 @@
 import Foundation
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 /// Prepares only the original Sefaria-Mobile library directory before Hermes
 /// imports DownloadControl/offline. Original history, authentication, preferences

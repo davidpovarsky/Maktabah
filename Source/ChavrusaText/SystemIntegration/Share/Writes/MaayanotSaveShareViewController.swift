@@ -5,18 +5,18 @@ import SwiftUI
 /// Native Share principal. All content selection and note editing stays inside
 /// the host's extension sheet; completion follows the original durable write.
 @MainActor
-final class MaktabahSaveShareViewController: UIViewController {
-    private var session: MaktabahShareWriteSession?
+final class MaayanotSaveShareViewController: UIViewController {
+    private var session: MaayanotShareWriteSession?
     private var inputTask: Task<Void, Never>?
     private var didFinish = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         MaayanotSystemAppearance.prepare()
-        let session = MaktabahShareWriteSession()
+        let session = MaayanotShareWriteSession()
         self.session = session
         MaayanotExtensionViewHost.install(
-            MaktabahSaveShareView(session: session, cancel: { [weak self] in
+            MaayanotSaveShareView(session: session, cancel: { [weak self] in
                 self?.cancel()
             }, saved: { [weak self] _ in
                 self?.complete()

@@ -6,7 +6,7 @@
 // acceptance is claimed.
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 enum CatalogFixtureError: Error { case providerFailed, appGroupUnavailable, assertion(String) }
 

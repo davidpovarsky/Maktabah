@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Maktabah
+@testable import Maayanot
 
 // Moved from MaktabahTests/AnnotationTreeDiffTests.swift so it runs in the iOS test round; the macOS
 // target is not built in the integration rounds.

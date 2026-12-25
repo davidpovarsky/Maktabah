@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Every line of `MaayanotIcon` shows a real icon.
 final class MaayanotIconTests: XCTestCase {

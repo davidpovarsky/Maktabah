@@ -169,10 +169,10 @@ def macho_identity(path, *, expected_platform=2, expected_filetype=6):
 def verify_simulator_host_launcher(app, evidence, original_sha256, current_sha256):
     """Replay the original Debug launcher's code identity across an ad-hoc reseal."""
     app = Path(app)
-    require(app.parent.name == "Debug-iphonesimulator" and app.name == "Maktabah.app",
+    require(app.parent.name == "Debug-iphonesimulator" and app.name == "Maayanot.app",
             "Only the original Debug simulator host may change its signature storage")
     original = Path(evidence) / "original-host-launcher.macho"
-    current = app / "Maktabah"
+    current = app / "Maayanot"
     original_code = macho_identity(original, expected_platform=7, expected_filetype=2)
     current_code = macho_identity(current, expected_platform=7, expected_filetype=2)
     require(original_code == current_code and digest(original) == original_sha256

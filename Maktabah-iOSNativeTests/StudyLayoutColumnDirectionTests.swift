@@ -1,7 +1,7 @@
 import XCTest
 import SwiftUI
 import UIKit
-@testable import Maktabah
+@testable import Maayanot
 
 /// Regression for manually mirroring x coordinates that SwiftUI already flips
 /// in an RTL Layout. This hosts the actual production Layout and measures real

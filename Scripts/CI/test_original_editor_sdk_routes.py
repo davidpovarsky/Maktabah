@@ -85,7 +85,7 @@ class RouteSourceControls(unittest.TestCase):
         with patch.object(routes, 'sdk_api') as delegated:
             with self.assertRaisesRegex(RuntimeError, 'route receipt changed'):
                 routes.verify(self.root, path.relative_to(self.root).as_posix(),
-                              'Debug', 'iphonesimulator', self.root / 'build/Maktabah.app',
+                              'Debug', 'iphonesimulator', self.root / 'build/Maayanot.app',
                               route_sha256=captured_sha, after_ui=True)
             delegated.assert_not_called()
 

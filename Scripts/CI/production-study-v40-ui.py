@@ -312,7 +312,7 @@ def install_images(core, owner, udid, products, build):
         return {"action": "REUSED_VERIFIED_CURRENT_IMAGES",
                 "images": owner.verify_installed_images(udid, build)}
     except (ValueError, FileNotFoundError):
-        for name in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app"):
+        for name in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app"):
             core.command(["xcrun", "simctl", "install", udid, str(products / name)], timeout=600)
         return {"action": "INSTALLED_CURRENT_QUALIFIED_APP_AND_RUNNER",
                 "images": owner.verify_installed_images(udid, build)}
@@ -481,7 +481,7 @@ def image_resolver(core, udid, products, build):
         stat = path.stat()
         key = (str(path), stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
         if key not in verified:
-            expected = build["complete_native_images"][(products / "Maktabah.app" / name).relative_to(ROOT).as_posix()]
+            expected = build["complete_native_images"][(products / "Maayanot.app" / name).relative_to(ROOT).as_posix()]
             require({"bytes": stat.st_size, "sha256": core.digest(path)} == expected,
                     "Observed process image differs from the qualified build")
             verified[key] = True
@@ -622,7 +622,7 @@ def execute(args):
     types = [t for t in runtime["supportedDeviceTypes"] if "iPad Pro" in t["name"] and "13-inch" in t["name"]]
     owner = retained.RetainedV40Installation(core, args.owned_simulator, args.installation_result)
     udid, device_type, ownership = owner.admit_owner(config, runtime, types)
-    image_bytes = sum(p.stat().st_size for name in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app")
+    image_bytes = sum(p.stat().st_size for name in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app")
                       for p in (products / name).rglob("*") if p.is_file())
     required = image_bytes + plan["payload_peak"] + GIB + 2_000_000_000 + args.reserved_other_bytes
     budget = {"possible_app_runner_copy_bytes": image_bytes, "phase_work_budget_bytes": plan["payload_peak"],

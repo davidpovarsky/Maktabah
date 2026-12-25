@@ -5,7 +5,7 @@ import HanlinPlatformContracts
 /// Capture from the actual original compact reader once, then revalidate the
 /// same source bytes before any inference. This view never auto-sends a prompt.
 struct MaayanotHanlinSharePresentation: View {
-    let reader: MaktabahCompactShareModel
+    let reader: MaayanotCompactShareModel
     @State private var model: MaayanotCompactHanlinModel?
     @State private var error: String?
 

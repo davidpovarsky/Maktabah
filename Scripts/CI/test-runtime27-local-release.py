@@ -256,7 +256,7 @@ class LocalCompleteReleaseControls(unittest.TestCase):
     def products(self, configuration):
         data = "DerivedData" if configuration == "Debug" else "ReleaseDerivedData"
         base = f"build/{data}/Build/Products/{configuration}-iphonesimulator/"
-        names = [base + "Maktabah.app", base + "Maktabah-iOSUITests-Runner.app",
+        names = [base + "Maayanot.app", base + "Maktabah-iOSUITests-Runner.app",
                  base + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]
         hashes = {}
         for index, name in enumerate(names):
@@ -278,7 +278,7 @@ class LocalCompleteReleaseControls(unittest.TestCase):
                   "configuration": configuration, "data_profile": required["data_profile"],
                   "device_udid": "synthetic-" + identity, "os_version": "27.2", "os_build": "fixture-only",
                   "locale": "he_IL", "orientations": ["portrait", "landscape"],
-                  "app_binary_sha256": self.binaries[configuration][base + "Maktabah.app"],
+                  "app_binary_sha256": self.binaries[configuration][base + "Maayanot.app"],
                   "test_binary_sha256": self.binaries[configuration][base + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"],
                   "summary_path": prefix + ".summary.json", "tests_path": prefix + ".tests.json",
                   "log_path": prefix + ".log", "data_evidence_path": prefix + ".data.json"}

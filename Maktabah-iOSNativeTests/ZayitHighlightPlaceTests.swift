@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Item 6 of the 2026-12-21 round. The search engines give terms in base letters
 /// ("לרעכ"); a highlight must still cover the whole word with its final letter

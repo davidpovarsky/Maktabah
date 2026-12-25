@@ -1,4 +1,4 @@
-@testable import Maktabah
+@testable import Maayanot
 import Combine
 import XCTest
 

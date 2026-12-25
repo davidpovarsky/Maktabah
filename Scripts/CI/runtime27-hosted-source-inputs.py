@@ -28,7 +28,7 @@ from study_layout_source_contract import evidence, original_pack, provider_objec
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/artifacts/runtime27-hosted"
 PRODUCTS = ROOT / "build/DerivedData/Build/Products"
-APP = PRODUCTS / "Debug-iphonesimulator/Maktabah.app"
+APP = PRODUCTS / "Debug-iphonesimulator/Maayanot.app"
 PARTIAL = ROOT / "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/partial-original-provider-cases-extended-native.json"
 
 
@@ -141,7 +141,7 @@ def admit_shared_settings_bundle(root, context, app_inputs, native_run, *, origi
     require(result.get("hosted_build_receipt") == evidence(receipt_path),
             "Original hosted build receipt custody changed")
     receipt = handoff.read_json(receipt_path)
-    app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     require(receipt.get("status") == "ORIGINAL_HOSTED_TEST_BUILD_PASS"
             and receipt.get("source_sha") == context["checkout_sha"]
             and receipt.get("original_app_inputs") == app_inputs
@@ -170,7 +170,7 @@ def local_shared_settings_binding(root, context, build_receipt, native_run):
     require(len(originals) == 1 and native_run == originals[0]
             and native_run.resolve() == native_run and native_run.is_file(),
             "SharedSettings supplement requires the one original same-build native xctestrun")
-    app = products / "Debug-iphonesimulator/Maktabah.app"
+    app = products / "Debug-iphonesimulator/Maayanot.app"
     bundle = app / "PlugIns" / (TARGET + ".xctest")
     receipt_path = root / "build/artifacts/runtime27-hosted/hosted-build-receipt.json"
     require(handoff.read_json(receipt_path) == build_receipt
@@ -202,7 +202,7 @@ def verify_local_release_shared_settings(root, context):
     require(len(originals) == 1, "Missing/ambiguous original SharedSettings native xctestrun")
     build_receipt = handoff.read_json(output / "hosted-build-receipt.json")
     binding = local_shared_settings_binding(root, context, build_receipt, originals[0])
-    app = products / "Debug-iphonesimulator/Maktabah.app"
+    app = products / "Debug-iphonesimulator/Maayanot.app"
     reuse = admit_shared_settings_bundle(root, context, immutable_app_inputs(app), originals[0])
     device = result.get("device", {}).get("udid")
     require(isinstance(device, str) and bool(re.fullmatch(

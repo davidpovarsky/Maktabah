@@ -2,7 +2,7 @@
 import AppIntents
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 enum MaktabahLibrarySource: String, AppEnum {
     case otzaria, sefaria, sefariaEmbedded

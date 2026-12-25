@@ -783,8 +783,12 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Kept on purpose:** the licence and source credit in `ThirdPartyNotices` and file headers. App Intent and entity type
   names, saved identifiers (`maktabah.work.v1.` and the like), `originatingApp` and the storage folders: changing those
   disconnects saved shortcuts, notes and downloads and needs a migration.
-- **Next pass:** product names of the app and its extensions, the module name, `MaktabahBackgroundCore`, and the eight Share
-  extension types listed in `runtime_policy.py`. The signing and release scripts name them, so they move together.
+- **Product names:** the iOS app is built as `Maayanot.app` with the module `Maayanot`, and its extensions are
+  `MaayanotShare`, `MaayanotAction`, `MaayanotSystemIntents` and `MaayanotSpotlightPreview`. Bundle ids, entitlements and
+  App Groups did not change. The project file, the `Maktabah-iOS` target and scheme, and the macOS app keep their names;
+  none of them is in the iOS app. Scripts that sign or check a build must look for the new product names.
+- **Navon's SDK:** HanlinSDK is pinned to a commit that says Maayanot and uses `maayanot://` for "Open in Maayanot". With the
+  older commit the button says the app is not installed. Our app does not route `maayanot://study` links to a passage yet.
 - **If undone:** another product's donation sheet and link scheme return, and Shortcuts shows the original's name.
 - **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL`, the iOS target's
   sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`, `AppConfig`, `APP_URL_SCHEME`. An upstream merge

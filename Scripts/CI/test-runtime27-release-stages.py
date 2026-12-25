@@ -167,7 +167,7 @@ class NativeStageFixture(unittest.TestCase):
         self.report = {"checkout_sha": "a" * 40, "status": "RELEASE_BUILD_ONLY_PASS",
                        "scope": "full-release-ui", "release_stage": "build", "full_release_acceptance": False,
                        "built_binary_sha256": {
-                           "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app": "b" * 64,
+                           "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app": "b" * 64,
                            "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest": "c" * 64}}
         matrix = {"appSHA": self.report["checkout_sha"], "baseline": False, "fullMatrixAcceptance": True,
                   "diagnosticCases": [], "releaseManifestSHA256": stages["transfer"].digest(manifest_path), "devices": []}

@@ -272,7 +272,7 @@ def build_observer(args):
     gate.require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
                  and build.get("checkout_sha") == source["checkout_sha"], "Original full app build did not pass")
     products = derived / "Build/Products"
-    app = products / "Debug-iphonesimulator/Maktabah.app"
+    app = products / "Debug-iphonesimulator/Maayanot.app"
     info = plistlib.loads((app / "Info.plist").read_bytes())
     gate.require(info.get("OtzariaDefaultDataProfile") == "miniTest10", "Original miniTest10 app is required")
     ui_runs = list(products.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
@@ -643,7 +643,7 @@ def run_feature(args):
                          == before["test_runs"], "Study substituted another original local UI/observer test-run file")
         for key, path in runs.items():
             shutil.copyfile(path, CORE / "build" / (key + ".xctestrun"))
-        app = products / "Debug-iphonesimulator/Maktabah.app"
+        app = products / "Debug-iphonesimulator/Maayanot.app"
         if not local:
             sdk = module("original_editor_sdk_routes.py")
             sdk["restore"](ROOT, sdk["load"](ROOT), BASE / "sdk-transport")

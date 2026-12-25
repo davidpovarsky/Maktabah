@@ -141,7 +141,7 @@ class SharedSettingsSelection(unittest.TestCase):
                 root = Path(temp)
                 previous = root / "build/artifacts/runtime27-hosted"
                 previous.mkdir(parents=True)
-                app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+                app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
                 bundle = app / "PlugIns/Maktabah-iOSNativeTests.xctest"
                 bundle.mkdir(parents=True)
                 (bundle / "native-test").write_bytes(b"CONTROL FIXTURE: compiled-bundle bytes")

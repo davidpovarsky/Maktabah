@@ -1,5 +1,5 @@
 import Foundation
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 struct OtzariaSecurityScopedBookmarkStore {
     struct RestoredBookmark {

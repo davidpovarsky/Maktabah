@@ -5,7 +5,7 @@ import Foundation
 import UIKit
 import NotebookKit
 import TorahInspectorCore
-@testable import Maktabah
+@testable import Maayanot
 
 /// The note sheet's expanded editor over the original SQLite tables, ledger and
 /// save receipts, in a temporary database. The views themselves are not shown.

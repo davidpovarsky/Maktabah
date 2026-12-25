@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Where Exodus's second structure (Parasha) goes missing on the online Sefaria library. The structures are
 /// counted at each layer the reader's contents use: remote store with the parser, the hybrid store that

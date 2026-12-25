@@ -24,7 +24,7 @@ TEST_TARGET = "9A7A8DF8CEC43F196DDCD80A"
 TEST_CONFIG = "F47AEF17D4EACBE870FB9727"
 TEST_NAME = "Maktabah-iOSNativeTests"
 BUNDLE = "com.davidpovarsky.chavrusatext"
-TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maktabah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maktabah"
+TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maayanot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maayanot"
 KEYS = ("FRAMEWORK_SEARCH_PATHS", "SWIFT_INCLUDE_PATHS",
         "LIBRARY_SEARCH_PATHS", "HEADER_SEARCH_PATHS", "OTHER_SWIFT_FLAGS",
         "SWIFT_OBJC_INTEROP_MODE", "CLANG_CXX_LANGUAGE_STANDARD")
@@ -188,8 +188,8 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     require(settings["OTHER_LDFLAGS"] == ["$(inherited)", "-framework", "AnytypeOriginalEditor"],
             "Unreviewed hosted test linker inputs")
     host_products = (
-        "Maktabah.app/Maktabah.debug.dylib",
-        "Maktabah.app/Frameworks/NotebookKit.framework/NotebookKit",
+        "Maayanot.app/Maayanot.debug.dylib",
+        "Maayanot.app/Frameworks/NotebookKit.framework/NotebookKit",
     )
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
     for name in host_products:

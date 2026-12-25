@@ -1,7 +1,7 @@
 import XCTest
 import Foundation
 import CryptoKit
-@testable import Maktabah
+@testable import Maayanot
 
 /// An independent native oracle: the real Expo/Hermes host and original RPC
 /// responses only. No StudyGraph, study repository, fixture injection, provider

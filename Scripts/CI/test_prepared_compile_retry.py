@@ -155,6 +155,8 @@ class RetryBoundaryTests(unittest.TestCase):
         root = CI.parents[1]
         prior = subprocess.check_output(["git", "show",
             "7e9909992589ce51a06dc3937a110fb9235f3a84:Scripts/CI/hq-stage2-focused-apple.py"], cwd=root)
+        # Only the built product name changed since: Maktabah.app is now Maayanot.app.
+        prior = prior.replace(b"/Maktabah.app", b"/Maayanot.app")
         current = (CI / "hq-stage2-focused-apple.py").read_bytes()
         self.assertEqual(R.original_functions(prior), R.original_functions(current))
         def postbuild(raw):

@@ -1,6 +1,6 @@
 import XCTest
 import HanlinHostContracts
-@testable import Maktabah
+@testable import Maayanot
 
 /// After connecting with book access fails, the chat offers a retry and a way
 /// to continue without the book. It must not just disappear.

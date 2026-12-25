@@ -13,7 +13,7 @@ permissions:
 env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
   CARGO_TERM_COLOR: always
 
 jobs:
@@ -365,7 +365,7 @@ jobs:
               head -n 60 "$f"
             done
             echo "=== Simulator App System Logs ==="
-            xcrun simctl spawn "$IPAD_UDID" log show --predicate 'process == "Maktabah" OR process == "Maktabah-iOSUITests-Runner"' --style syslog --last 5m | tail -n 100 || true
+            xcrun simctl spawn "$IPAD_UDID" log show --predicate 'process == "Maayanot" OR process == "Maktabah-iOSUITests-Runner"' --style syslog --last 5m | tail -n 100 || true
             exit "$TEST_EXIT"
           fi
       - name: Upload Compilation and Test Results

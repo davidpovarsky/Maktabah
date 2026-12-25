@@ -409,7 +409,7 @@ def original_xctestrun(root, receipt):
     for name, value in {
         "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
         "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-        "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+        "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
     }.items():
         require(target.get(name) == value, "Original test products are not relocatable: " + name)
     require(not target.get("SkipTestIdentifiers") and not target.get("OnlyTestIdentifiers"),

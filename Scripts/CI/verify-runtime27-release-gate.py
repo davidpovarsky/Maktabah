@@ -281,9 +281,9 @@ LOCAL_CONTEXT_SCHEMA = "otzaria.runtime27-local-context/1"
 LOCAL_RELEASE_SCHEMA = "otzaria.runtime27-local-complete-release/1"
 LOCAL_EVIDENCE_ROOTS = ("build/artifacts", "build/hq-stage2", "build/study-layout-source-oracle")
 LOCAL_PRODUCT_ROOTS = (
-    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
     "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
-    "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maktabah.app",
+    "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maayanot.app",
     "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maktabah-iOSUITests-Runner.app",
     "build/SafariPrototypeReference/DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app",
 )
@@ -468,7 +468,7 @@ def local_binary_fingerprints(root, result):
     for configuration, report in (("Debug", result), ("Release", production)):
         data = "DerivedData" if configuration == "Debug" else "ReleaseDerivedData"
         base = f"build/{data}/Build/Products/{configuration}-iphonesimulator/"
-        names = [base + "Maktabah.app", base + "Maktabah-iOSUITests-Runner.app",
+        names = [base + "Maayanot.app", base + "Maktabah-iOSUITests-Runner.app",
                  base + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]
         actual = {}
         for name in names:

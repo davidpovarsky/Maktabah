@@ -21,7 +21,7 @@ class ExistingBuildControls(unittest.TestCase):
                         'application_trees': {'Source': 'c' * 40, 'Vendor': 'd' * 40,
                                               'Maktabah.xcodeproj': 'e' * 40,
                                               'Maktabah-iOSUITests': 'f' * 40}}
-        self.info = self.root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist'
+        self.info = self.root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Info.plist'
         self.put(self.info, plistlib.dumps({'OtzariaDefaultDataProfile': 'miniTest10'}))
         self.project = self.root / 'Maktabah.xcodeproj/project.pbxproj'
         self.workspace = self.root / 'Maktabah.xcworkspace/contents.xcworkspacedata'

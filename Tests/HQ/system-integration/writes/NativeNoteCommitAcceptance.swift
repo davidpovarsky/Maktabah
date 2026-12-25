@@ -50,9 +50,9 @@ struct NativeNoteCommitAcceptance {
     }
     static func save(_ value: Annotation, id: UUID = requestID, repository: AnnotationRepository,
                      connection: AnnotationLocalEditorConnection, authorizing: () throws -> Void = {}) throws
-        -> MaktabahOriginalNoteCommit.Result {
-        let digest = try MaktabahOriginalNoteCommit.digest(request: request(value, id: id), annotation: value)
-        return try MaktabahOriginalNoteCommit.save(value, requestID: id, payloadDigest: digest,
+        -> MaayanotOriginalNoteCommit.Result {
+        let digest = try MaayanotOriginalNoteCommit.digest(request: request(value, id: id), annotation: value)
+        return try MaayanotOriginalNoteCommit.save(value, requestID: id, payloadDigest: digest,
             repository: repository, connection: connection, authorizing: authorizing)
     }
     static func count(_ database: SQLiteDatabase, _ table: String) throws -> Int64 {

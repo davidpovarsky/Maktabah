@@ -259,7 +259,7 @@ jobs:
         if: ${{ inputs.existing_release_tag == '' }}
         env:
           OTZARIA_CORPUS_ACCEPTANCE_SKIP_BUILD: "1"
-          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/OtzariaArtifactBuild/Build/Products/Debug-iphonesimulator/Maktabah.app
+          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/OtzariaArtifactBuild/Build/Products/Debug-iphonesimulator/Maayanot.app
           OTZARIA_CORPUS_ACCEPTANCE_REPORT_COPY: ${{ github.workspace }}/build/logs/otzaria-corpus-acceptance.json
           OTZARIA_CORPUS_ACCEPTANCE_INDEX_PATH_FILE: ${{ github.workspace }}/build/logs/otzaria-index-path.txt
           OTZARIA_CORPUS_ACCEPTANCE_DURATION_FILE: ${{ github.workspace }}/build/logs/otzaria-build-duration.txt
@@ -338,7 +338,7 @@ jobs:
             gh api 'repos/${{ github.repository }}/releases?per_page=30' > "$RELEASES_JSON"
           fi
           bash Scripts/run-otzaria-prebuilt-acceptance.sh \
-            build/OtzariaArtifactBuild/Build/Products/Debug-iphonesimulator/Maktabah.app \
+            build/OtzariaArtifactBuild/Build/Products/Debug-iphonesimulator/Maayanot.app \
             "$RUNNER_TEMP/seforim.db" \
             build/otzaria-artifact/otzaria-search-manifest.json \
             build/otzaria-artifact \

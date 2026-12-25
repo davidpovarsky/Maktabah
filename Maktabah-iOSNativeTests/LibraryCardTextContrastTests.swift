@@ -1,6 +1,6 @@
 import XCTest
 import SwiftUI
-@testable import Maktabah
+@testable import Maayanot
 
 /// "המשך קריאה" on the library's recent cards is written in the category colour.
 /// In every category, light and dark, app theme and system theme, it must read

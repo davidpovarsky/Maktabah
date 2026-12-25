@@ -82,7 +82,7 @@ def qualified_build_context():
             "An actual same-checkout app and UI runner build is required")
     routes = build.get("original_editor_routes")
     require(isinstance(routes, dict), "The ordinary editor requires qualified SDK routes")
-    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     result = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))["verify"](
         ROOT, routes["path"], "Debug", "iphonesimulator", app, route_sha256=routes["sha256"], after_ui=True)
     images = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))["code_images"](ROOT)

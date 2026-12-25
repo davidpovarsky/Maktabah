@@ -91,12 +91,12 @@ class StaticAssetControls(unittest.TestCase):
         with self.assertRaises(RuntimeError): native.original_asset_public_symbols(raw)
 
     def test_single_actual_image_owner_projection(self):
-        symbols = {'AnytypeOriginalEditor.framework': {native.ASSET_ENTRY}, 'Maktabah.app': {'_main'}}
+        symbols = {'AnytypeOriginalEditor.framework': {native.ASSET_ENTRY}, 'Maayanot.app': {'_main'}}
         result = native.verify_app_static_owner(self.proof, symbols)
         self.assertFalse(result['duplicateDefinitions'])
 
     def test_duplicate_definition_in_app_is_rejected(self):
-        symbols = {'AnytypeOriginalEditor.framework': {native.ASSET_ENTRY}, 'Maktabah.app': {native.ASSET_ENTRY}}
+        symbols = {'AnytypeOriginalEditor.framework': {native.ASSET_ENTRY}, 'Maayanot.app': {native.ASSET_ENTRY}}
         with self.assertRaises(RuntimeError): native.verify_app_static_owner(self.proof, symbols)
 
     def test_other_asset_namespace_in_another_image_is_rejected(self):
@@ -104,7 +104,7 @@ class StaticAssetControls(unittest.TestCase):
         with self.assertRaises(RuntimeError): native.verify_app_static_owner(self.proof, symbols)
 
     def test_missing_sdk_definition_is_rejected(self):
-        symbols = {'AnytypeOriginalEditor.framework': set(), 'Maktabah.app': {native.ASSET_ENTRY}}
+        symbols = {'AnytypeOriginalEditor.framework': set(), 'Maayanot.app': {native.ASSET_ENTRY}}
         with self.assertRaises(RuntimeError): native.verify_app_static_owner(self.proof, symbols)
 
 

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The original Maktabah writes numbers in Arabic digits. Peninei Halakhah, Prayer 15:11 ends "ט, 10" in the
 /// source and read "ט, ١٠" in the reader.

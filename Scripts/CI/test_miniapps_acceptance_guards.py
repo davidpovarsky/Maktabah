@@ -92,13 +92,13 @@ finally:
         derived = base / "derived"
         products = derived / "Build/Products"
         products.mkdir(parents=True)
-        app = products / "Debug-iphonesimulator/Maktabah.app"
+        app = products / "Debug-iphonesimulator/Maayanot.app"
         evidence = base / "evidence"
         evidence.mkdir()
         original = {
             "Maktabah-iOSUITests": {
                 "IsUITestBundle": True,
-                "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+                "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
                 "OnlyTestIdentifiers": RUNNER_API["SELECTORS"],
                 "UITargetAppEnvironmentVariables": {"ORIGINAL_APP_SETTING": "keep"},
                 "EnvironmentVariables": {"ORIGINAL_RUNNER_SETTING": "keep"},

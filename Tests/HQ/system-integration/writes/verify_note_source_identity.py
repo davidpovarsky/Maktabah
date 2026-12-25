@@ -61,7 +61,7 @@ try:
     module=next(p for p in build_root.rglob("OtzariaActionCore.swiftmodule") if "Products" in p.parts or p.parent.name=="Modules")
     module_dir=module.parent
     objects=[]
-    for name in ("OtzariaActionCore","MaktabahBackgroundCore"):
+    for name in ("OtzariaActionCore","MaayanotBackgroundCore"):
         found=sorted(build_root.glob("**/"+name+"-t.build/Objects-normal/*/*.o"))
         if not found: found=sorted(build_root.glob("**/debug/"+name+".build/*.o"))
         assert found,"Missing original module objects: "+name

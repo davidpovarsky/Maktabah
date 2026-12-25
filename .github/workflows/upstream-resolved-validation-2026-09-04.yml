@@ -19,7 +19,7 @@ permissions:
 env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
   CARGO_TERM_COLOR: always
 
 jobs:

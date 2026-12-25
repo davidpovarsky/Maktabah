@@ -386,11 +386,11 @@ def main():
                 raise RuntimeError("Original hosted menus/source capture failed; UI matrix NOT_RUN")
         products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
         binaries = {}
-        for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app"]:
+        for bundle in [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app"]:
             info = plistlib.loads((bundle / "Info.plist").read_bytes())
             binary = bundle / info["CFBundleExecutable"]
             binaries[str(bundle.relative_to(ROOT))] = hashlib.sha256(binary.read_bytes()).hexdigest()
-            if bundle.name == "Maktabah.app":
+            if bundle.name == "Maayanot.app":
                 report["palette_compiled_code_images"] = capture_palette_code_images(bundle, info["CFBundleExecutable"])
         test_bundle = products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"
         test_info = plistlib.loads((test_bundle / "Info.plist").read_bytes())

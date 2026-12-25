@@ -2,7 +2,7 @@ import Foundation
 #if NATIVE_APPINTENTS_TYPECHECK
 import AppIntents
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 #endif
 
 // Explicit service, catalog, preferences and presentation declarations.

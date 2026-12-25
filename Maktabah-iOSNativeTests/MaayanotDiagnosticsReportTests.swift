@@ -2,7 +2,7 @@ import Core
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// States the simulator cannot reach without the Otzaria library, injected into the
 /// real adapter mapping. Only closed values may reach the report.

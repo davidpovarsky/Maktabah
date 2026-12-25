@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ "$#" -lt 4 ] || [ "$#" -gt 6 ]; then
-  echo "usage: $0 /path/Maktabah.app /path/seforim.db /path/manifest.json /path/package-dir [release-base-url] [releases-json]" >&2
+  echo "usage: $0 /path/Maayanot.app /path/seforim.db /path/manifest.json /path/package-dir [release-base-url] [releases-json]" >&2
   exit 64
 fi
 APP="$1"
@@ -171,7 +171,7 @@ print_diagnostics() {
 
   echo "--- Recent Simulator logs for Maktabah (last 3m) ---" >&2
   xcrun simctl spawn "$UDID" log show \
-    --predicate 'processImagePath contains "Maktabah" || senderImagePath contains "Maktabah" || subsystem contains "com.davidpovarsky"' \
+    --predicate 'processImagePath contains "Maayanot" || senderImagePath contains "Maayanot" || subsystem contains "com.davidpovarsky"' \
     --last 3m --style compact 2>/dev/null | tail -n 150 >&2 || echo "Failed to fetch simctl logs" >&2
 
   echo "=== [END DIAGNOSTICS] ===" >&2

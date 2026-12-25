@@ -1,7 +1,7 @@
 import XCTest
 import SharedSettingsKit
 import ITorahSharedAccountAdapter
-@testable import Maktabah
+@testable import Maayanot
 
 final class OtzariaHanlinSharedAccountConnectionTests: XCTestCase {
     @MainActor

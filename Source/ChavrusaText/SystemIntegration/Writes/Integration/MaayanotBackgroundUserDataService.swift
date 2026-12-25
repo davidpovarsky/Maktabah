@@ -146,7 +146,7 @@ private final class MaayanotNativeMutationPort: ActionUserDataMutationPort {
             try Task.checkCancellation()
             try storage.requireCurrent(publication)
             return MaayanotPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
-                value: .note(annotation, repository, connection, try MaktabahOriginalNoteCommit.digest(request: request, annotation: annotation)))
+                value: .note(annotation, repository, connection, try MaayanotOriginalNoteCommit.digest(request: request, annotation: annotation)))
         case .setFavorite:
             guard editor == nil, request.favorite != nil else { throw MaayanotUserDataWriteError.changedSource }
             if locator != work.locator && locator.position != .canonicalRef(locator.workKey) {
@@ -160,7 +160,7 @@ private final class MaayanotNativeMutationPort: ActionUserDataMutationPort {
             try storage.requireCurrent(publication)
             let title = LibraryPresentationPolicy.prefersHebrew() ? work.heTitle ?? work.title : work.title
             return MaayanotPreparedNativeMutation(request: request, storage: storage, publication: publication, lease: lease,
-                value: .favorite(locator, title, try MaktabahOriginalNoteCommit.digest(request: request, annotation: nil)))
+                value: .favorite(locator, title, try MaayanotOriginalNoteCommit.digest(request: request, annotation: nil)))
         }
     }
 }
@@ -188,7 +188,7 @@ private final class MaayanotPreparedNativeMutation: ActionUserDataPreparedCommit
         let receipt: ActionUserDataMutationReceipt
         switch value {
         case let .note(annotation, repository, connection, digest):
-            let result = try MaktabahOriginalNoteCommit.save(annotation, requestID: request.requestID,
+            let result = try MaayanotOriginalNoteCommit.save(annotation, requestID: request.requestID,
                 payloadDigest: digest, repository: repository, connection: connection) {
                     try storage.requireCurrent(publication)
                     try authorizing()

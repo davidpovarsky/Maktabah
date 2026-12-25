@@ -138,7 +138,7 @@ def entitled_groups(app):
 
 def expected_app(bundle):
     if bundle == CONSUMER:
-        return ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+        return ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     if bundle == PRODUCER:
         return ROOT / "build/miniapps-producer/HanlinMiniApps.app"
     raise RuntimeError("Container recovery is limited to the two original MiniApps participants")

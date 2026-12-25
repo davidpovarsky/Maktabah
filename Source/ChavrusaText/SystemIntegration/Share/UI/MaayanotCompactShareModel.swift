@@ -9,7 +9,7 @@ import OtzariaActionCore
 
 /// Per-extension state. It neither selects a global backend nor creates an app scene.
 @MainActor @Observable
-final class MaktabahCompactShareModel {
+final class MaayanotCompactShareModel {
     enum Surface: String, CaseIterable { case search, library }
     enum SourcePanel: String, Hashable { case contents, related }
     var sourcePanel: SourcePanel?
