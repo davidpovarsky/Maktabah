@@ -52,4 +52,22 @@ final class ShareInputWaitTests: XCTestCase {
             XCTFail("more than the limit")
         } catch { XCTAssertEqual(error as? MaayanotShareInputError, .tooLarge) }
     }
+
+    /// What an app shares as a plain string reaches the extension like this: `loadObject` fails, `loadItem` has the text.
+    private final class PlainStringFromAnotherApp: NSItemProvider, @unchecked Sendable {
+        override func loadObject(ofClass aClass: any NSItemProviderReading.Type,
+                                 completionHandler: @escaping @Sendable ((any NSItemProviderReading)?, (any Error)?) -> Void) -> Progress {
+            completionHandler(nil, CocoaError(.coderReadCorrupt))
+            return Progress()
+        }
+    }
+
+    func testAPlainStringFromAnotherAppIsRead() async throws {
+        let shared = PlainStringFromAnotherApp()
+        shared.registerItem(forTypeIdentifier: UTType.plainText.identifier) { completion, _, _ in
+            completion?("In the beginning" as NSString, nil)
+        }
+        let input = try await MaayanotExtensionInputLoader.load(items: item([shared]))
+        XCTAssertEqual(input.text, "In the beginning")
+    }
 }

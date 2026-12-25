@@ -101,7 +101,12 @@ enum MaayanotExtensionInputLoader {
                 }
                 if type == UTType.plainText.identifier, provider.canLoadObject(ofClass: NSString.self) {
                     let progress = provider.loadObject(ofClass: NSString.self) { object, error in
-                        completion(object as? NSString, error)
+                        if let object = object as? NSString { completion(object, nil); return }
+                        // Text that an app shares as a plain string arrives here as an object, not as the text's bytes,
+                        // and `loadObject` cannot read it: "Find Source" opened empty, with an error.
+                        provider.loadItem(forTypeIdentifier: type, options: nil) { item, itemError in
+                            completion(item, item == nil ? itemError ?? error : nil)
+                        }
                     }
                     token.install(progress)
                 } else if type == UTType.url.identifier, provider.canLoadObject(ofClass: NSURL.self) {
