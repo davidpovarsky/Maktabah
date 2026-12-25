@@ -15,6 +15,3 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash .github/tmp-check/run.sh
         env: { DEV: "${{ matrix.dev }}" }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "look-${{ matrix.os }}-${{ matrix.dev }}", path: out, retention-days: 3 }
