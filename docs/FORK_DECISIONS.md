@@ -83,20 +83,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `MaayanotPanelPaletteTests` (every paper, system light and dark, 4.5:1 for text, secondary text,
   accent, capsule buttons and the current shortcut).
 
-### No donation request, and our own name in shown texts (2026-12-25)
-- **What:** The iOS app has no donation card, sheet or prompt, and does not contain the link to the original developer's
-  donation page. App Intent and Shortcuts texts say Maayanot / מעיינות. Exported notes are `maayanot_annotations.json`.
-- **Why:** Owner request before the App Store release: the app must not look like a copy of the original, which is on the
-  App Store itself. The sheet asked our users to "Support Maktabah" after 100, 300, 600 and 1,000 openings.
-- **Kept on purpose:** the licence and source credit in `ThirdPartyNotices`; type, file, module and storage names, the
-  `maktabah://` scheme and saved Shortcuts identifiers (`maktabah.work.v1.` and the like). Changing those can disconnect
-  saved data and links and needs a migration.
-- **If undone:** the donation sheet of another product returns, and Shortcuts shows the original's name.
-- **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL` (macOS only), the
-  iOS target's sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`. An upstream merge can bring the
-  donation parts back.
-- **Test:** `NativeRoutingAcceptanceTests` (UI) reads one of the texts; no test for the donation removal.
-
+#
 ## Note editor
 
 ### The original form, restored
@@ -745,6 +732,29 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `Source/LibraryBackend/StudyLayout/LibraryStudyCommentators.swift`.
 - **Commit:** 879e0877bb.
 - **Test:** no test.
+
+## Our own name (2026-12-25)
+
+### No donation request, and Maayanot instead of Maktabah
+- **What:** The iOS app has no donation card, sheet or prompt, and does not contain the link to the original developer's
+  donation page. App Intent and Shortcuts texts say Maayanot / מעיינות. Exported notes are `maayanot_annotations.json`.
+  Links are `maayanot://`, the icon file is `IconMaayanot`, requests to servers name Maayanot, and the original
+  developer's catalogue, update and converter addresses are compiled only for macOS. Internal types, functions and files
+  are being renamed `Maktabah…` to `Maayanot…`; the first pass took every name that no open branch was editing.
+- **Why:** Owner request before the App Store release: the app must not look like a copy of the original, which is on the
+  App Store itself. The donation sheet asked our users to "Support Maktabah" after 100, 300, 600 and 1,000 openings.
+- **Old links:** `maktabah://` is no longer registered with iOS, because the original app registers it too. Links saved in
+  Hanlin conversations and in widgets still open: `NativeRouteURL.currentScheme` and `WidgetDeepLink` read the old scheme.
+- **Kept on purpose:** the licence and source credit in `ThirdPartyNotices` and file headers. App Intent and entity type
+  names, saved identifiers (`maktabah.work.v1.` and the like), `originatingApp` and the storage folders: changing those
+  disconnects saved shortcuts, notes and downloads and needs a migration.
+- **Next pass:** the names other branches were editing, the app and extension product names, and the module name.
+- **If undone:** another product's donation sheet and link scheme return, and Shortcuts shows the original's name.
+- **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL`, the iOS target's
+  sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`, `AppConfig`, `APP_URL_SCHEME`. An upstream merge
+  can bring the donation parts back, and its files use the old type names.
+- **Test:** `NativeRouteURLTests.testLinksWithTheOldSchemeStillOpenButAreNeverPublished`; `NativeRoutingAcceptanceTests`
+  (UI) reads one of the texts; no test for the donation removal.
 
 ## Build
 
