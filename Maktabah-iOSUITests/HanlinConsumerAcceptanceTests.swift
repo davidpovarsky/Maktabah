@@ -785,7 +785,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         XCTAssertEqual(UUID(uuidString: try XCTUnwrap(savedSource["id"] as? String)), sourceID)
         XCTAssertEqual(savedSource["messageID"] as? String, assistant["id"] as? String)
         let destination = try XCTUnwrap(URL(string: try XCTUnwrap(savedSource["destination"] as? String)))
-        XCTAssertEqual(destination.scheme, "maktabah")
+        XCTAssertEqual(destination.scheme, "maayanot")
         XCTAssertEqual(destination.host, "action")
         XCTAssertNil(destination.user); XCTAssertNil(destination.password); XCTAssertNil(destination.fragment)
         let activities = try XCTUnwrap(history["activities"] as? [[String: Any]])

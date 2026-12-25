@@ -10,12 +10,12 @@ import ChavrusaUIRoutingHost
 enum MaktabahNativeURLHandler {
     static func handle(_ url: URL, manager: iOSNavigationManager) -> Bool {
         #if DEBUG
-        let scheme = "maktabah-debug"
+        let scheme = "maayanot-debug"
         #else
-        let scheme = "maktabah"
+        let scheme = "maayanot"
         #endif
         let routeURL: URL
-        if url.scheme == scheme, url.host == "action" {
+        if NativeRouteURL.currentScheme(for: url.scheme) == scheme, url.host == "action" {
             routeURL = url
         } else if let universalLink = NativePublicNavigationURLV2.customURL(forUniversalLink: url, scheme: scheme) {
             routeURL = universalLink

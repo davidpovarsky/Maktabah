@@ -40,7 +40,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     nonisolated(unsafe) private let writeQueueKey = DispatchSpecificKey<Bool>()
     /// Serial queue for fire-and-forget writes. Its jobs take `dbLock`, so only `disconnect()` may
     /// `.sync` on it, and never while holding `dbLock`.
-    private let writeQueue = DispatchQueue(label: "org.maktabah.history.writeQueue", qos: .utility)
+    private let writeQueue = DispatchQueue(label: "org.maayanot.history.writeQueue", qos: .utility)
 
     /// Legacy UserDefaults keys — used only for migration
     private let legacyStorageKey = "CloudReadingEntries"

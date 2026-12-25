@@ -190,9 +190,9 @@ final class OtzariaMiniAppsCoordinator {
 
     static var callbackURL: URL {
         #if DEBUG
-        URL(string: "maktabah-debug://miniapps-result")!
+        URL(string: "maayanot-debug://miniapps-result")!
         #else
-        URL(string: "maktabah://miniapps-result")!
+        URL(string: "maayanot://miniapps-result")!
         #endif
     }
 

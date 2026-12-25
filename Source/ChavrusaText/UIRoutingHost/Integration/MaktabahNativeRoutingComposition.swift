@@ -125,9 +125,9 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
     private var historyReaderCatalog: MaayanotNativeHistoryReaderCatalog?
     private lazy var searchContinuationIntentService: NativeSearchContinuationIntentService = {
         #if DEBUG
-        let scheme = "maktabah-debug"
+        let scheme = "maayanot-debug"
         #else
-        let scheme = "maktabah"
+        let scheme = "maayanot"
         #endif
         return NativeSearchContinuationIntentService(snapshot: { [self] in
             try backend.currentBackendSnapshot()
@@ -3010,9 +3010,9 @@ extension MaktabahNativeRoutingComposition {
             return false
         }
         #if DEBUG
-        let scheme = "maktabah-debug"
+        let scheme = "maayanot-debug"
         #else
-        let scheme = "maktabah"
+        let scheme = "maayanot"
         #endif
         let intent = try NativePublicNavigationURLV2.decode(url, scheme: scheme, registry: registry)
         _ = try await openPublicSearchContinuation(intent, manager: manager)
@@ -3482,9 +3482,9 @@ extension MaktabahNativeRoutingComposition {
 
     func open(url: URL, manager: iOSNavigationManager) async throws -> UISceneAcknowledgement? {
         #if DEBUG
-        let scheme = "maktabah-debug"
+        let scheme = "maayanot-debug"
         #else
-        let scheme = "maktabah"
+        let scheme = "maayanot"
         #endif
         if URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedPath.hasPrefix("/v2/") == true {
             let intent = try NativePublicNavigationURLV2.decode(url, scheme: scheme, registry: registry)

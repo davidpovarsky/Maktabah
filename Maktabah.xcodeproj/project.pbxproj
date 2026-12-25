@@ -602,7 +602,7 @@
 		4B7C910E2F83494200454BE1 /* SearchSidebarVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4BF392C12EFC9AB800460756 /* SearchSidebarVC.xib */; };
 		4B7C910F2F83494200454BE1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B32022D2EDAFE88003B95D1 /* Assets.xcassets */; };
 		4B7C91112F83494200454BE1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4B22B2F02F7E3BD300741EEC /* PrivacyInfo.xcprivacy */; };
-		4B7C91122F83494200454BE1 /* IconMaktabah.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaktabah.icon */; };
+		4B7C91122F83494200454BE1 /* IconMaayanot.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaayanot.icon */; };
 		4B7C91132F83494200454BE1 /* LibraryVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4BA726982EFC72E6003CA0ED /* LibraryVC.xib */; };
 		4B7C91142F83494200454BE1 /* OptionSearchVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4BA726A82EFC7B38003CA0ED /* OptionSearchVC.xib */; };
 		4B7C91152F83494200454BE1 /* AnnotationsVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4BF392B92EFC97C500460756 /* AnnotationsVC.xib */; };
@@ -872,7 +872,7 @@
 		F30577492FA46222005732C6 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = F30576E02FA46222005732C6 /* libzstd */; };
 		F305774F2FA46222005732C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B32022D2EDAFE88003B95D1 /* Assets.xcassets */; };
 		F30577512FA46222005732C6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4B22B2F02F7E3BD300741EEC /* PrivacyInfo.xcprivacy */; };
-		F30577522FA46222005732C6 /* IconMaktabah.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaktabah.icon */; };
+		F30577522FA46222005732C6 /* IconMaayanot.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaayanot.icon */; };
 		F305775A2FA46222005732C6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F323BCA02F2EE70200EFD4F4 /* InfoPlist.strings */; };
 		B52F6809C65F440284C8DE34 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 330B6889D39D42A0AAF6ED45 /* AppShortcuts.xcstrings */; };
 		F30577662FA46222005732C6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BF392EB2EFCC15700460756 /* Localizable.xcstrings */; };
@@ -967,7 +967,7 @@
 		F34047CD30367EBC003B4B57 /* DonationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34047CB30367EBC003B4B57 /* DonationSheetView.swift */; };
 		F347296E3031D5EB0094BF0A /* TagFilterSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F347296D3031D5EB0094BF0A /* TagFilterSelectionView.swift */; };
 		F347296F3031D5EB0094BF0A /* TagFilterSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F347296D3031D5EB0094BF0A /* TagFilterSelectionView.swift */; };
-		F349073F2F3064A10036CDAF /* IconMaktabah.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaktabah.icon */; };
+		F349073F2F3064A10036CDAF /* IconMaayanot.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaayanot.icon */; };
 		F34B708C2FC87BFF00BBE904 /* UserFontManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B708B2FC87BFF00BBE904 /* UserFontManager.swift */; };
 		F34D9FC2303D64710000FB79 /* AnnotationRowHeightCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34D9FC1303D64710000FB79 /* AnnotationRowHeightCalculator.swift */; };
 		F34D9FC3303D64710000FB79 /* AnnotationRowHeightCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34D9FC1303D64710000FB79 /* AnnotationRowHeightCalculator.swift */; };
@@ -6250,7 +6250,7 @@
 		F334EB32303F3808001121BE /* ReaderSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderSplitView.swift; sourceTree = "<group>"; };
 		F34047CB30367EBC003B4B57 /* DonationSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonationSheetView.swift; sourceTree = "<group>"; };
 		F347296D3031D5EB0094BF0A /* TagFilterSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagFilterSelectionView.swift; sourceTree = "<group>"; };
-		F349073E2F3064A10036CDAF /* IconMaktabah.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = IconMaktabah.icon; sourceTree = "<group>"; };
+		F349073E2F3064A10036CDAF /* IconMaayanot.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = IconMaayanot.icon; sourceTree = "<group>"; };
 		F34B708B2FC87BFF00BBE904 /* UserFontManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFontManager.swift; sourceTree = "<group>"; };
 		F34D9FC0303D64370000FB79 /* AnnotationRTFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationRTFExporter.swift; sourceTree = "<group>"; };
 		F34D9FC1303D64710000FB79 /* AnnotationRowHeightCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationRowHeightCalculator.swift; sourceTree = "<group>"; };
@@ -8924,7 +8924,7 @@
 				F38A74ED2FF43E9300198CDD /* Info.plist */,
 				F3A775572FB2288E00C82F7B /* iOS-Info.plist */,
 				F3A775582FB2288E00C82F7B /* GoogleService-Info.plist */,
-				F349073E2F3064A10036CDAF /* IconMaktabah.icon */,
+				F349073E2F3064A10036CDAF /* IconMaayanot.icon */,
 				330B6889D39D42A0AAF6ED45 /* AppShortcuts.xcstrings */,
 				4BF392EB2EFCC15700460756 /* Localizable.xcstrings */,
 				4B22B2F02F7E3BD300741EEC /* PrivacyInfo.xcprivacy */,
@@ -10958,7 +10958,7 @@
 				4BF392BF2EFC9AB800460756 /* SearchSidebarVC.xib in Resources */,
 				4B32022E2EDAFE88003B95D1 /* Assets.xcassets in Resources */,
 				4B22B2F12F7E3BD300741EEC /* PrivacyInfo.xcprivacy in Resources */,
-				F349073F2F3064A10036CDAF /* IconMaktabah.icon in Resources */,
+				F349073F2F3064A10036CDAF /* IconMaayanot.icon in Resources */,
 				4BA726962EFC72E6003CA0ED /* LibraryVC.xib in Resources */,
 				4BA726A62EFC7B38003CA0ED /* OptionSearchVC.xib in Resources */,
 				4BF392B72EFC97C500460756 /* AnnotationsVC.xib in Resources */,
@@ -10998,7 +10998,7 @@
 				4B7C910E2F83494200454BE1 /* SearchSidebarVC.xib in Resources */,
 				4B7C910F2F83494200454BE1 /* Assets.xcassets in Resources */,
 				4B7C91112F83494200454BE1 /* PrivacyInfo.xcprivacy in Resources */,
-				4B7C91122F83494200454BE1 /* IconMaktabah.icon in Resources */,
+				4B7C91122F83494200454BE1 /* IconMaayanot.icon in Resources */,
 				4B7C91132F83494200454BE1 /* LibraryVC.xib in Resources */,
 				4B7C91142F83494200454BE1 /* OptionSearchVC.xib in Resources */,
 				4B7C91152F83494200454BE1 /* AnnotationsVC.xib in Resources */,
@@ -11050,7 +11050,7 @@
 				F39B6EF330595DC100CB5E1C /* Library.xcstrings in Resources */,
 				F30577512FA46222005732C6 /* PrivacyInfo.xcprivacy in Resources */,
 				F30577992FA4BE8D005732C6 /* LaunchScreen.storyboard in Resources */,
-				F30577522FA46222005732C6 /* IconMaktabah.icon in Resources */,
+				F30577522FA46222005732C6 /* IconMaayanot.icon in Resources */,
 				F305775A2FA46222005732C6 /* InfoPlist.strings in Resources */,
 				B52F6809C65F440284C8DE34 /* AppShortcuts.xcstrings in Resources */,
 				F30577662FA46222005732C6 /* Localizable.xcstrings in Resources */,
@@ -14121,8 +14121,8 @@
 		4B3202362EDAFE88003B95D1 /* Debug configuration for PBXNativeTarget "Maktabah" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = "maktabah-debug";
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				APP_URL_SCHEME = "maayanot-debug";
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = NO;
@@ -14178,8 +14178,8 @@
 		4B3202372EDAFE88003B95D1 /* Release configuration for PBXNativeTarget "Maktabah" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = maktabah;
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				APP_URL_SCHEME = maayanot;
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = NO;
@@ -14236,8 +14236,8 @@
 		4B7C912C2F83494200454BE1 /* Debug configuration for PBXNativeTarget "Maktabah-Direct" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = "maktabah-debug";
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				APP_URL_SCHEME = "maayanot-debug";
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = NO;
@@ -14292,8 +14292,8 @@
 		4B7C912D2F83494200454BE1 /* Release configuration for PBXNativeTarget "Maktabah-Direct" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = maktabah;
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				APP_URL_SCHEME = maayanot;
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = NO;
@@ -14482,9 +14482,9 @@
 		F305776D2FA46222005732C6 /* Debug configuration for PBXNativeTarget "Maktabah-iOS" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = "maktabah-debug";
+				APP_URL_SCHEME = "maayanot-debug";
 				ANYTYPE_HOST_COMPILATION_CONDITION = DEBUG;
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_USE_OPTIMIZATION_PROFILE = NO;
@@ -14542,9 +14542,9 @@
 		F305776E2FA46222005732C6 /* Release configuration for PBXNativeTarget "Maktabah-iOS" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				APP_URL_SCHEME = maktabah;
+				APP_URL_SCHEME = maayanot;
 				ANYTYPE_HOST_COMPILATION_CONDITION = RELEASE_ANYTYPE;
-				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaktabah;
+				ASSETCATALOG_COMPILER_APPICON_NAME = IconMaayanot;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CHAVRUSATEXT_CODE_SIGN_IDENTITY = "Apple Development";

@@ -246,7 +246,7 @@ struct OtzariaHanlinChatView: View {
                 .frame(width: 0, height: 0).accessibilityHidden(true)
         }
         .environment(\.openURL, OpenURLAction { url in
-            if url.scheme?.lowercased() == "maktabah" {
+            if ["maayanot", "maktabah"].contains(url.scheme?.lowercased() ?? "") {
                 // Native destinations require the exact source row below.
                 return .discarded
             }
@@ -346,7 +346,7 @@ struct OtzariaHanlinChatView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             transcriptContent(message)
                                 .environment(\.openURL, OpenURLAction { url in
-                                    if url.scheme?.lowercased() == "maktabah" {
+                                    if ["maayanot", "maktabah"].contains(url.scheme?.lowercased() ?? "") {
                                         return session.requestNavigation(url, messageID: message.id) ? .handled : .discarded
                                     }
                                     return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded

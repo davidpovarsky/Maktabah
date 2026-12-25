@@ -138,7 +138,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://github.com/bismillah-100/Kitab/releases/download")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     // MARK: - Core Database Path (Caches/)
@@ -260,7 +265,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://github.com/bismillah-100/Kitab/releases/download")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     /// URL index.json (mapping bkid -> release tag + filename).
@@ -274,7 +284,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://raw.githubusercontent.com/bismillah-100/Kitab/main/index.json")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     // MARK: - Core Database Update Check (version.txt based, cached 6 months)
@@ -293,7 +308,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://raw.githubusercontent.com/bismillah-100/Kitab/main/version.txt")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     /// Interval cache: 6 bulan dalam detik

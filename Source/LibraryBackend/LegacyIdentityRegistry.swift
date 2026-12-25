@@ -9,7 +9,7 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
     private let mapKey = "qualifiedLocatorSurrogates.v1"
     private let locatorKey = "qualifiedLocatorReverse.v1"
     private let titleKey = "qualifiedLocatorTitles.v1"
-    private let persistenceQueue = DispatchQueue(label: "com.maktabah.legacy-identity.persistence", qos: .utility)
+    private let persistenceQueue = DispatchQueue(label: "com.maayanot.legacy-identity.persistence", qos: .utility)
     private let persistenceDelay: TimeInterval
     private var map: [String: Int]
     private var reverse: [Int: TextLocator]

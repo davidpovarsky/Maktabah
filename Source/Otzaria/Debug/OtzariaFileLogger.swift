@@ -48,7 +48,7 @@ final class OtzariaLogFile: @unchecked Sendable {
             .appendingPathComponent("OtzariaLogs", isDirectory: true)
         url = parent?.appendingPathComponent(name, isDirectory: false)
         self.maximumBytes = maximumBytes
-        queue = DispatchQueue(label: "org.maktabah.otzaria.log.\(name)")
+        queue = DispatchQueue(label: "org.maayanot.otzaria.log.\(name)")
     }
 
     func append(_ message: String) {

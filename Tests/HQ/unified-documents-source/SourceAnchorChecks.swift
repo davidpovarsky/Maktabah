@@ -290,7 +290,7 @@ private enum SourceAnchorChecks {
                 OtzariaSourceAnchorBridge.sameSourceIdentity(decoded.content!.focusLocator!, match.reference),
                 "Public route changed stable source identity")
             try require(navigation.selection.range == match.range && navigation.intent.presentation == .newTab, "Native selection or presentation lost")
-            try require(url.scheme == "maktabah" && url.path == "/v2/native.reader", "Invented route namespace")
+            try require(url.scheme == "maayanot" && url.path == "/v2/native.reader", "Invented route namespace")
         }
 
         try check("navigation-rejects-unmatched-focus-and-changed-provider-revision") {

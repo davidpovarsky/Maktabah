@@ -89,7 +89,7 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
             "destination": "native.history", "backend": backend, "presentation": "currentTab"], options: [.sortedKeys])
         let token = bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v1/native.history?route=" + token))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v1/native.history?route=" + token))
     }
     @MainActor private func capture(_ name: String) {
         let tree = XCTAttachment(string: app.debugDescription); tree.name = name + "-hierarchy"; tree.lifetime = .keepAlways; add(tree)
@@ -495,7 +495,7 @@ extension NativeRoutingAcceptanceTests {
                         "presentationMode": newTab ? "newTab" : "sameTab"]], options: [.sortedKeys])
         let token = bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v2/native.reader?route=" + token))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v2/native.reader?route=" + token))
     }
 
     private func actualReaderLogURL() throws -> URL {
@@ -744,7 +744,7 @@ extension NativeRoutingAcceptanceTests {
         ], options: [.sortedKeys])
         let token = bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v1/\(destination)?route=\(token)"))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v1/\(destination)?route=\(token)"))
     }
 
     private nonisolated static func rootReceiptFields(_ text: String, request: UUID, destination: String) -> [[String: String]] {
@@ -1325,7 +1325,7 @@ extension NativeRoutingAcceptanceTests {
         let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
         let token = data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v2/\(destination)?route=\(token)"))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v2/\(destination)?route=\(token)"))
     }
 
     @MainActor
@@ -1675,7 +1675,7 @@ extension NativeRoutingAcceptanceTests {
         let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
         let token = data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v2/native.search?route=\(token)"))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v2/native.search?route=\(token)"))
     }
 
     @MainActor
@@ -1837,7 +1837,7 @@ extension NativeRoutingAcceptanceTests {
         let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
         let token = data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        return try XCTUnwrap(URL(string: "maktabah-debug://action/v2/\(destination)?route=\(token)"))
+        return try XCTUnwrap(URL(string: "maayanot-debug://action/v2/\(destination)?route=\(token)"))
     }
 
     @MainActor private func requireOriginalInspectorReceipt(before: Set<String>) throws {
@@ -4917,7 +4917,7 @@ extension NativeRoutingAcceptanceTests {
     private func publicSearchLink(_ returned: URL, entityID: String, page: Bool, https: Bool) throws -> URL {
         let component = try XCTUnwrap(URLComponents(url: returned, resolvingAgainstBaseURL: false))
         let destination = page ? "native.search.nextPage" : "native.search.result"
-        XCTAssertEqual(component.scheme, "maktabah-debug"); XCTAssertEqual(component.host, "action")
+        XCTAssertEqual(component.scheme, "maayanot-debug"); XCTAssertEqual(component.host, "action")
         XCTAssertNil(component.user); XCTAssertNil(component.password); XCTAssertNil(component.port); XCTAssertNil(component.fragment)
         XCTAssertEqual(component.percentEncodedPath, "/v2/" + destination)
         let queries = try XCTUnwrap(component.queryItems)
