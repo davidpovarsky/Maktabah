@@ -96,6 +96,8 @@ struct NotesSyncEngine {
                 try store.queueEverything()
                 continue
             }
+            // It was turned off meanwhile, and the notes are not this account's to change anymore.
+            try Task.checkCancellation()
             try take(page.records, &state)
             // Nothing was looked for in the library that is remembered, so its next opening counts as a new one.
             if library == nil, !state.missing.isEmpty { state.library = "" }
@@ -126,6 +128,7 @@ struct NotesSyncEngine {
         for start in stride(from: 0, to: records.count, by: Self.batch) {
             let group = Array(records[start ..< min(start + Self.batch, records.count)])
             let later = try await server.push(group)
+            try Task.checkCancellation()
             var done = group.map(\.id)
             if operation == .upload {
                 // What the learner changed while it was sent waits for the next time.
