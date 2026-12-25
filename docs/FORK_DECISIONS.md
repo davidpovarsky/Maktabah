@@ -787,6 +787,8 @@ first compiled and run in the second integration build. Until then they are unpr
   `MaayanotShare`, `MaayanotAction`, `MaayanotSystemIntents` and `MaayanotSpotlightPreview`. Bundle ids, entitlements and
   App Groups did not change. The project file, the `Maktabah-iOS` target and scheme, and the macOS app keep their names;
   none of them is in the iOS app. Scripts that sign or check a build must look for the new product names.
+- **Navon's SDK:** HanlinSDK is pinned to a commit that says Maayanot and uses `maayanot://` for "Open in Maayanot". With the
+  older commit the button says the app is not installed. Our app does not route `maayanot://study` links to a passage yet.
 - **If undone:** another product's donation sheet and link scheme return, and Shortcuts shows the original's name.
 - **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL`, the iOS target's
   sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`, `AppConfig`, `APP_URL_SCHEME`. An upstream merge
