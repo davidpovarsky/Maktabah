@@ -2238,7 +2238,7 @@ Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	105	LibraryLoadFailure
 Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	151	hash
 Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	154	CategoryData
 Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	155	visitBooks
-Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	369	MaayanotBookMenu
+Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift	318	MaayanotRecentCardSize
 Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift	5	ChavrusaTextLocalizationResolver
 Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift	6	TabKey
 Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift	10	TalmudHebrewAddressFormatter
@@ -3788,11 +3788,11 @@ Source/Features/Annotations/iOS/AnnotationContentView.swift	200	updated
 Source/Features/Annotations/iOS/AnnotationContentView.swift	207	AnnotationItem
 Source/Features/Annotations/iOS/AnnotationContentView.swift	211	hash
 Source/Features/Annotations/iOS/AnnotationListView.swift	3	AnnotationListView
-Source/Features/Annotations/iOS/AnnotationListView.swift	283	annotationSearch
-Source/Features/Annotations/iOS/AnnotationListView.swift	300	fileExportImportModifiers
-Source/Features/Annotations/iOS/AnnotationListView.swift	325	importOverwriteConfirmation
-Source/Features/Annotations/iOS/AnnotationListView.swift	354	importResultAlert
-Source/Features/Annotations/iOS/AnnotationListView.swift	368	missingBookAlert
+Source/Features/Annotations/iOS/AnnotationListView.swift	287	annotationSearch
+Source/Features/Annotations/iOS/AnnotationListView.swift	304	fileExportImportModifiers
+Source/Features/Annotations/iOS/AnnotationListView.swift	329	importOverwriteConfirmation
+Source/Features/Annotations/iOS/AnnotationListView.swift	358	importResultAlert
+Source/Features/Annotations/iOS/AnnotationListView.swift	372	missingBookAlert
 Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift	10	AnnotationViewControllerWrapper
 Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift	19	makeUIViewController
 Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift	60	updateUIViewController
@@ -4441,8 +4441,9 @@ Source/Features/Reader/ViewModel/ReaderViewModel.swift	101	restoreTOCStructureSe
 Source/Features/Reader/ViewModel/ReaderViewModel.swift	111	restoreTOCStructureSelection
 Source/Features/Reader/ViewModel/ReaderViewModel.swift	159	applyTextVersion
 Source/Features/Reader/ViewModel/ReaderViewModel.swift	188	retainBackendContent
-Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	10	ReaderTabsView
-Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	81	ReaderTabItemView
+Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	12	ReaderTabsRoom
+Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	43	ReaderTabsView
+Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift	115	ReaderTabItemView
 Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift	10	TOCNodeRow
 Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift	10	iOSBookAnnotationsView
 Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift	166	iOSAutoDirectionLabel
