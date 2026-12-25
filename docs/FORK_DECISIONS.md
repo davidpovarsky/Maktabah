@@ -360,6 +360,8 @@ first compiled and run in the second integration build. Until then they are unpr
   read, not after the fewer rows left once editions of one passage were joined.
 - **Why:** Two frequent words needed page after page to find a few results, for up to 6 s and more for every part; the
   exact search asked for rows it already had.
+- **Measured (live server, 2026-12-25):** "לחתוך צנון": 10 results after four rounds and 8.8 s before; now the first
+  100 of 293 in 1.6 s, with all 10 of the old ones among them.
 - **If undone:** searches by several words take many requests again.
 - **Where:** `SefariaRemoteStore.anywhereInPassage`, `SefariaEmbeddedSearchAdapter.executeSearch`.
 - **Test:** `SefariaTextBeforeContentsTests.testAllTheWordsAreOneQuestion`.
