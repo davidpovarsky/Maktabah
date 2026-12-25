@@ -9,7 +9,7 @@ import HanlinHostContracts
 @MainActor
 enum MaayanotNavonChatImport {
     /// A chat over the SDK's size limit. It stays in its file and is shown to read only.
-    struct LongChat: Identifiable, Equatable {
+    struct LongChat: Identifiable, Hashable {
         let id: UUID
         let title: String
     }

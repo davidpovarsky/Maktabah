@@ -188,6 +188,9 @@ final class MaayanotNavonChat {
         lastConversationID = id
         enqueue { [weak self] in
             guard let self, self.isPresented, !self.retired, self.lastConversationID == id else { return }
+            // Two changes in the reader at once ask twice; the first already opened the right place.
+            if self.quotation == nil, let current = self.conversation, current.isOpen,
+               current.session.conversationID == id, let now = try? self.authority.place(), now == self.place { return }
             // A quotation still waiting in a composer that never appeared must not be lost with it.
             if self.quotation == nil, let current = self.conversation, current.session.conversationID == id,
                current.initialDraftPlacement == .waiting { self.quotation = self.lastQuotation }

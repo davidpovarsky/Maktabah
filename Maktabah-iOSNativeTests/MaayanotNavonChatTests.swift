@@ -148,8 +148,8 @@ final class MaayanotNavonChatTests: XCTestCase {
     private func invocation(_ guarantee: HanlinHostWriteGuarantee) throws -> HanlinHostInvocation {
         let tool = HanlinLogicalToolID(providerInstanceID: try .init(validating: "otzaria.actioncore.sefaria"),
                                        localToolID: try .init(validating: "reader.get-section"))
-        return .init(request: .init(id: .init(), logicalToolID: tool, aliasUsed: "read", descriptorRevision: try .init(1),
-                routingTableRevision: .init(1), arguments: .null, origin: .agent, limits: try .init()),
+        return .init(request: .init(id: try .init(validating: "test-call"), logicalToolID: tool, aliasUsed: "read", descriptorRevision: try .init(1),
+                routingTableRevision: .init(1), arguments: .null, origin: .assistantModel, limits: try .init()),
             session: .init(conversationID: UUID(), context: .init(namespace: library.chats, sceneID: UUID(), generation: UUID())),
             runID: UUID(), step: 0, providerCallID: "call", writeGuarantee: guarantee)
     }
