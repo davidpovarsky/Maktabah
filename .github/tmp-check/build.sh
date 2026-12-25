@@ -5,7 +5,7 @@ case $A in cherri) R=cherri;; pureline) R=htrail;; onebusaway) R=onebusaway-ios;
 W=$RUNNER_TEMP/app; git clone -q --depth 1 -b claude/$A-opening-20261225 https://github.com/davidpovarsky/$R.git $W && cd $W && git log -1 --format='BUILDING %H %s' || exit 1
 export GITHUB_WORKSPACE=$W; L=$RUNNER_TEMP/build.log
 prep() { echo "[$(date +%T)] $*"; "$@" > $RUNNER_TEMP/step.log 2>&1 || { echo "STEP FAILED: $*"; tail -40 $RUNNER_TEMP/step.log; return 1; }; }
-xb() { xcodebuild "$@" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
+xb() { xcodebuild "$@" -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
 command -v xcodegen >/dev/null || brew install -q xcodegen >/dev/null 2>&1
 case $A in
 pureline) unset GITHUB_REPOSITORY # as in a local build: the release of the pinned repository
