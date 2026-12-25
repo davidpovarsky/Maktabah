@@ -143,6 +143,78 @@ protocol LibraryStudyRelationshipsProviding: LibraryRelationshipsProviding {
 
 protocol LibraryStudyTextProviding: Sendable {
     func studyText(for link: LibraryStudyLink, version: LibraryTextVersionSelection?) async throws -> [LibraryTextSegment]
+    /// The same texts in one read. Every requested link has an entry; an empty
+    /// one means that the source has no text for it.
+    func studyTexts(for links: [LibraryStudyLink]) async throws -> [String: [LibraryTextSegment]]
+}
+
+/// Comments of one work that a single read can answer.
+struct LibraryStudyTextBatch: Sendable {
+    let links: [LibraryStudyLink]
+    /// The passage of the commentary to read. nil reads the first link's own place.
+    let scope: TextLocator?
+}
+
+enum LibraryStudyTextBatches {
+    /// Otzaria reads any lines of a book at once; the first screen comes first.
+    private static let linesPerRead = 120
+
+    /// The reads for these links, in the order of the links. A chapter of Rashi
+    /// is one request to Sefaria, where its comments one by one are over fifty.
+    static func plan(_ links: [LibraryStudyLink], section: TextLocator) -> [LibraryStudyTextBatch] {
+        var order: [String] = []
+        var members: [String: (links: [LibraryStudyLink], scope: TextLocator?)] = [:]
+        for link in links {
+            let place = place(of: link, section: section)
+            if members[place.key] == nil { order.append(place.key) }
+            members[place.key, default: ([], place.scope)].links.append(link)
+        }
+        return order.flatMap { key -> [LibraryStudyTextBatch] in
+            guard let batch = members[key] else { return [] }
+            guard section.backend == .otzaria else { return [.init(links: batch.links, scope: batch.scope)] }
+            return stride(from: 0, to: batch.links.count, by: linesPerRead).map {
+                .init(links: Array(batch.links[$0..<min($0 + linesPerRead, batch.links.count)]), scope: nil)
+            }
+        }
+    }
+
+    private static func place(of link: LibraryStudyLink, section: TextLocator) -> (key: String, scope: TextLocator?) {
+        let alone = (key: "link|" + link.id, scope: TextLocator?.none)
+        guard link.source.locator.backend == section.backend else { return alone }
+        if section.backend == .otzaria { return (link.groupID, nil) }
+        guard link.targetLocators == [link.source.locator],
+              case .canonicalRef(let ref) = link.source.locator.position,
+              let target = address(ref) else { return alone }
+        // The commentary follows the book's own chapters ("Rashi on Genesis 1"
+        // beside "Genesis 1"). Any other first number may be a whole volume.
+        if section.backend == .sefaria, link.isCommentary, target.parts.count > 1,
+           target.staysInFirstPart, case .canonicalRef(let sectionRef) = section.position,
+           let chapter = address(sectionRef), chapter.parts.count == 1, !chapter.isRange,
+           chapter.parts[0] == target.parts[0] {
+            return passage(target.prefix + " " + target.parts[0], of: link)
+        }
+        guard !target.isRange, target.parts.count > 1 else { return alone }
+        let parent = passage(target.prefix + " " + target.parts.dropLast().joined(separator: ":"), of: link)
+        // The embedded engine opens a passage through one of its comments.
+        return section.backend == .sefaria ? parent : (parent.key, nil)
+    }
+
+    private static func passage(_ ref: String, of link: LibraryStudyLink) -> (key: String, scope: TextLocator?) {
+        let locator = TextLocator(backend: link.source.locator.backend, workKey: link.source.locator.workKey,
+                                  position: .canonicalRef(ref))
+        return (locator.persistenceKey, locator)
+    }
+
+    private static func address(_ ref: String) -> (prefix: String, parts: [String], isRange: Bool, staysInFirstPart: Bool)? {
+        let ref = SefariaRef.canonicalInput(ref)
+        guard let range = ref.range(of: #"\s+[0-9]+[ab]?(?::[0-9]+[ab]?)*(?:-[0-9]+[ab]?(?::[0-9]+[ab]?)*)?$"#,
+                                    options: [.regularExpression, .caseInsensitive]) else { return nil }
+        let ends = ref[range].trimmingCharacters(in: .whitespaces).lowercased().split(separator: "-")
+        let parts = ends[0].split(separator: ":").map(String.init)
+        let last = ends.count > 1 ? ends[1].split(separator: ":").map(String.init) : []
+        return (String(ref[..<range.lowerBound]), parts, ends.count > 1,
+                last.count < parts.count || last.first == parts.first)
+    }
 }
 
 enum LibraryStudyReferenceCoverage {
@@ -243,6 +315,20 @@ enum LibraryStudyGraphMapper {
                                           targetLocators: [source.locator], source: source))
         }
         return .init(sectionLocator: section.locator, links: links, unanchoredSources: unanchored)
+    }
+
+    /// The texts of many links from one passage. Most name exactly one comment,
+    /// which is looked up; comparing every link with every comment is far slower.
+    static func texts(in section: LibraryTextSection, for links: [LibraryStudyLink]) -> [String: [LibraryTextSegment]] {
+        var offsets: [TextLocator: [Int]] = [:]
+        for (offset, segment) in section.segments.enumerated() { offsets[segment.locator, default: []].append(offset) }
+        var result: [String: [LibraryTextSegment]] = [:]
+        for link in links {
+            let exact = link.targetLocators.map { offsets[$0] ?? [] }
+            result[link.id] = exact.contains(where: \.isEmpty) || exact.isEmpty ? targetSegments(in: section, for: link)
+                : Set(exact.joined()).sorted().map { section.segments[$0] }
+        }
+        return result
     }
 
     static func targetSegments(in section: LibraryTextSection, for link: LibraryStudyLink) -> [LibraryTextSegment] {

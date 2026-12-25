@@ -7,11 +7,14 @@ final class LibraryStudyRepository {
     typealias GraphLoader = @MainActor @Sendable (LibraryTextSection) async throws -> LibraryStudyGraph
     typealias TextLoader = @MainActor @Sendable (LibraryStudyLink, LibraryTextVersionSelection?) async throws -> [LibraryTextSegment]
 
+    typealias BatchLoader = @MainActor @Sendable (LibraryStudyTextBatch) async throws -> [String: [LibraryTextSegment]]
+
     static let noMatchingText = "Linked text has no matching segments"
 
     private let resourceGeneration: @MainActor @Sendable () async -> UInt64
     private let graphLoader: GraphLoader
     private let textLoader: TextLoader
+    private let batchLoader: BatchLoader
     private var epoch: UInt64 = 0
     private var lastGeneration: UInt64?
     private var graphs = StudyCache<GraphKey, LibraryStudyGraph>(maximumEntries: 8, maximumCost: 2 * 1_024 * 1_024)
@@ -19,10 +22,12 @@ final class LibraryStudyRepository {
     private let textRequests = StudyTextRequests<TextKey, [LibraryTextSegment]>(maximumConcurrent: 3)
 
     init(generation: @escaping @MainActor @Sendable () async -> UInt64,
-         graphLoader: @escaping GraphLoader, textLoader: @escaping TextLoader) {
+         graphLoader: @escaping GraphLoader, textLoader: @escaping TextLoader,
+         batchLoader: @escaping BatchLoader = { _ in [:] }) {
         self.resourceGeneration = generation
         self.graphLoader = graphLoader
         self.textLoader = textLoader
+        self.batchLoader = batchLoader
     }
 
     func invalidate() {
@@ -73,6 +78,22 @@ final class LibraryStudyRepository {
         texts.insert(result, for: key, cost: result.reduce(0) {
             $0 + $1.primaryText.utf8.count + ($1.translation?.utf8.count ?? 0) + $1.locator.persistenceKey.utf8.count + 64
         })
+        return result
+    }
+
+    /// Many comments in one read, by link. The caller keeps them with the section.
+    func texts(for batch: LibraryStudyTextBatch) async throws -> [String: [LibraryTextSegment]] {
+        try Task.checkCancellation()
+        let generation = await currentGeneration()
+        let requestEpoch = epoch
+        let loader = batchLoader
+        let result = try await cancellable { try await loader(batch) }
+        try await validate(generation: generation, epoch: requestEpoch)
+        let works = Dictionary(batch.links.map { ($0.id, $0.source.locator) }, uniquingKeysWith: { first, _ in first })
+        guard result.allSatisfy({ id, segments in
+            guard let work = works[id] else { return false }
+            return segments.allSatisfy { $0.locator.backend == work.backend && $0.locator.workKey == work.workKey }
+        }) else { throw LibraryBackendError.invalidResponse("Linked text changed source identity") }
         return result
     }
 

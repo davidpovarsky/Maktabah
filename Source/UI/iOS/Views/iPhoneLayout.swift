@@ -209,6 +209,7 @@ struct iPhoneLayout: View {
             AnnotationListView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
+                .opensWithLargeTitle()
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .annotations),
@@ -223,6 +224,7 @@ struct iPhoneLayout: View {
             iOSHistoryView()
                 .modifier(MaktabahNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
+                .opensWithLargeTitle()
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .history),
@@ -254,6 +256,29 @@ extension View {
     func pageColouredBar() -> some View {
         toolbarBackground(Color.appBackground, for: .navigationBar)
     }
+
+    /// With a search field that is always shown, the system opens the bar of a tab small on its first visit, and
+    /// large on the next ones. `.navigationBarTitleDisplayMode(.large)` changes nothing there (tried).
+    func opensWithLargeTitle() -> some View {
+        markerInFrontOfList { LargeTitleOpening() }
+    }
+}
+
+private struct LargeTitleOpening: UIViewControllerRepresentable {
+    final class Controller: UIViewController {
+        private var hasOpened = false
+
+        override func viewIsAppearing(_ animated: Bool) {
+            super.viewIsAppearing(animated)
+            // Once: a list scrolled by the reader keeps its small title when he comes back from a book.
+            guard !hasOpened else { return }
+            hasOpened = true
+            navigationController?.navigationBar.sizeToFit()
+        }
+    }
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
 }
 
 // MARK: - First frame

@@ -340,10 +340,45 @@ first compiled and run in the second integration build. Until then they are unpr
 - **2026-12-23, after measuring app 6 against the demo:** the old screen, the placeholders and the answer are now
   layers in one fixed order (`GlobalSearchMotion`, `SearchLayers`), each put in place before the one over it fades.
   The magnifier rests when the answer is seen, not when the engine ends. While only the words are edited the old
-  results stay, dimmed and not opening; other books, engine or options still show "the search settings changed",
-  because those results no longer match the controls above them.
+  results stay, dimmed and not opening. The same now holds for other books, engine or options, see "A changed
+  setting searches again by itself".
 - **Rejected:** choosing one screen at a time with an animated change between them. SwiftUI drew the history for
   25-40 ms while the kept screen was released, and a second, still empty copy of the placeholders under the answer.
+
+### A changed setting searches again by itself (2026-12-25, approved by the owner)
+- **What:** Other books, sort, mode or options run the search again 0.6 s after the last choice, or when the options or
+  book sheet closes. Until then the old results stay, dimmed and not opening. The notice "the search settings changed"
+  is gone. Edited words still wait for the learner, and a stopped search stays stopped.
+- **Why:** The owner disliked the empty page with its "Search Again" button (2026-12-25).
+- **If undone:** every change of a setting empties the page and needs another tap.
+- **Where:** `configurationDidChange` and `searchAgainForSettings` in `UnifiedSearchSessionController`.
+- **Test:** `SearchLoadingTimingTests.testChangedSettingsSearchAgainByThemselves`. Not yet built or seen on screen.
+
+### "All the words" in Sefaria is one question (2026-12-25)
+- **What:** Several words go to Sefaria's search in one request that allows them any distance apart in a passage. The
+  words were asked one by one before, 100 results of each at a time, and only the common ones kept. A quoted phrase
+  among the words still goes the old way. In the embedded exact search the next page starts after the rows that were
+  read, not after the fewer rows left once editions of one passage were joined.
+- **Why:** Two frequent words needed page after page to find a few results, for up to 6 s and more for every part; the
+  exact search asked for rows it already had.
+- **Measured (live server, 2026-12-25):** "לחתוך צנון": 10 results after four rounds and 8.8 s before; now the first
+  100 of 293 in 1.6 s, with all 10 of the old ones among them.
+- **If undone:** searches by several words take many requests again.
+- **Where:** `SefariaRemoteStore.anywhereInPassage`, `SefariaEmbeddedSearchAdapter.executeSearch`.
+- **Test:** `SefariaTextBeforeContentsTests.testAllTheWordsAreOneQuestion`.
+
+### A search card has one long-press preview (2026-12-25)
+- **What:** Touching the name, the place or the text of a result lifts one preview with all three, and the same menu.
+  The name of a book with several places keeps its own menu, for deleting all of them.
+- **Why:** The card is several List rows (below), and each lifted alone.
+- **Where:** `SearchResultPlaceMenu`. Not yet seen on screen.
+
+### The page takes the card's colour on its way (2026-12-25, approved by the owner)
+- **What:** On iPad the page that shrinks back to its search result turns into the card's colour in the first moments,
+  and a page that opens grows out of it. Library covers are unchanged.
+- **Why:** A white reader over the brown results showed as a white sheet until it landed.
+- **Rejected:** giving the results the reader's colour: one tab would then differ from the rest of the app.
+- **Where:** `MaayanotReaderTransition`. Not yet seen on screen.
 
 ### Search cards open in rows
 - **What:** Each found place is four List rows of its book's card: the place line and arrow; the lines before
@@ -1025,6 +1060,32 @@ first compiled and run in the second integration build. Until then they are unpr
   `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
 - **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
 
+### Notes can pass to Maayanot on Linux through the iTorah account, and a book is found by its title (2026-12-24)
+- **What:** Every exported or synced note also carries `bookTitle`. On arrival the book is looked up by title, and the
+  note is placed only where its quoted text is; otherwise it waits (`NotesSyncState.missing`) and is tried again when the
+  library changes. A note whose book this device cannot name is not sent. Notes use one channel at a time, iCloud or iTorah; saved results and history stay in iCloud. The
+  later change wins.
+- **Why:** A note kept only its book's number, and numbers change between versions of the library, so a note from
+  another device could appear under another book. Owner approved a pilot, one channel at a time (2026-12-24).
+- **Rejected:** both channels together: a note deleted in one returns from the other. Guessing a place when the text is
+  found in several lines.
+- **State:** offered in the settings since 2026-12-25, when the owner approved opening the service. Off until the learner turns it on.
+- **Differs from the original:** one more row under the iCloud one in the settings, shown only when there is a service.
+- **If undone:** notes from another device can land in the wrong book; with both channels deleted notes return.
+- **Where:** `Source/ChavrusaText/NotesSync`, `AnnotationJsonSerializer`, `AppConfig.syncsNotesWithICloud`.
+- **Test:** `Tests/HQ/notes-sync`, `NotesSyncStoreTests`. Seen on screen in the simulator, with only Sefaria.
+
+### Whoever listens to `AnnotationStore.events` does it with a `@Sendable` closure (2026-12-25)
+- **What:** The listeners in the notes sync, the note editor and the reader's note menu are `@Sendable`, as in
+  `LibraryStudyAnnotationCatalog` since 2026-12-20.
+- **Why:** The store sends on the thread that wrote, often a CloudKit worker. A plain closure in a main actor type belongs
+  to the main actor, and Swift stops the app when it is called elsewhere. Builds 11303 and 11306 closed this way within seconds of launch.
+- **Rejected:** sending on the main thread from the store. The editor must learn of a change before the writer goes on.
+- **Exception:** a plain closure is right after `.receive(on: DispatchQueue.main)`. An operator before it (`map`) is not.
+- **If undone:** the app closes when a note arrives from another device.
+- **Where:** `NotesSync.start`, `AnnotationOriginalEditorSourceObservation`, `ReaderAnnotationMenuSource`.
+- **Test:** `NotesSyncStoreTests.testAChangeOnAnotherThreadDoesNotStopTheApp`.
+
 ### The iPhone's list bars: the system decides when the colour is drawn (2026-12-25, corrects "have the page's own colour")
 - **What:** `pageColouredBar` still gives the bar of library, notes and history the page's colour, but no longer forces
   it to be visible. At rest the bar is transparent over a page of the same colour; once the title has shrunk, the
@@ -1062,3 +1123,75 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaktabahUserDataStorage.canonical`, `AnnotationLocalEditorError.errorDescription`.
 - **Test:** `UserDataStorageAcceptance.swift`, "First launch and receipts accept both spellings". It needs a temporary
   folder under `/var`, as on a Mac.
+
+### Mikraot Gedolot opens complete, and only on books that have it (2026-12-25)
+- **What:** The layout is offered only for books that have a Mikraot Gedolot page on AlHaTorah. Its page appears once the
+  first verses have their commentaries (at most 5 s), and the rest of the section is read ahead, from the current verse on.
+  The commentaries of a verse appear together.
+- **Why:** Owner request: the commentaries were seen loading one by one. Each comment was a read of its own that began
+  only when its place was on the screen, three at a time.
+- **How the reads are few:** the old Sefaria library reads a commentary's whole chapter at once, Otzaria reads all the
+  lines of a commentary at once, and the embedded Sefaria engine reads the comments of a verse together.
+- **Rejected:** showing the text first and the commentaries later: every arrival moves the verses. A count of
+  commentaries instead of a list of books: the owner decided by the site.
+- **Known limits:** Otzaria has no canonical name for a book, so it is matched by its Hebrew title. On a narrow screen or
+  with very large text the parallel layout still stacks the commentaries under the verse, on any book.
+- **If undone:** the page fills in piece by piece while it is read.
+- **Where:** `LibraryStudyGedolotBooks`, `LibraryStudyTextBatches`, `LibraryStudyLayoutController.prepare`,
+  `LibraryStudyLinkedTexts.versePlaceholder`.
+- **Test:** `StudyGedolotTests`.
+
+### The kept reading place is measured with all the text above it laid out (2026-12-25, completes "A kept reading place")
+- **What:** Before the kept place is put back, everything from the start of the page to that place is laid out, not only
+  the line itself.
+- **Why:** After a change of width TextKit 2 only estimates the height of the text above. In Mishnah Avot 2 the estimate
+  shrank from turn to turn, and at the second or third return to portrait the page stood on the early mishnayot while
+  the found words were "measured" as in sight. The number of turns decided it, not their direction.
+- **If undone:** a page of short paragraphs shows another passage after two or three turns.
+- **Where:** `iOSCustomIbarotTextView.keptLine`.
+- **Test:** `ReaderPlaceTests.testFoundWordsAreDrawnAfterEveryOfSixTurns`, `testFoundWordsAreDrawnAfterManyChangesOfWidth`.
+  They need the real chapter (`AvotChapter`): invented paragraphs of about the same lengths did not show the fault.
+
+### A page opened for a verse is first drawn at that verse (2026-12-25)
+- **What:** The text view goes to the chosen verse, or to its found words, in the layout that first shows the text. The
+  later step stays and normally finds nothing to move.
+- **Why:** The page was laid out at its beginning and moved afterwards. When the text came late, after a relaunch, the
+  beginning was on the screen for up to a second.
+- **Known limit:** after a relaunch the page opens at its chosen verse, also if the reader had scrolled away from it, as
+  before: loading a page clears its scroll place.
+- **If undone:** the beginning of the chapter flashes before the verse.
+- **Where:** `iOSCustomIbarotTextView.openPage(at:)`.
+- **Test:** `ReaderPlaceTests.testAPageOpenedForAVerseIsFirstDrawnThere`.
+
+### Notes and History open with the large title (2026-12-25)
+- **What:** On its first visit a tab's bar is asked once for its full size (`navigationBar.sizeToFit()`).
+- **Why:** With a search field that is always shown, the system opens the bar small on the first visit only. The field has
+  to stay: the original's automatic one gives the large title but is not on the screen when the tab opens.
+- **Rejected:** `.navigationBarTitleDisplayMode(.large)`, and a bar without the page's colour: both changed nothing.
+- **If undone:** Notes and History open with the small title, Library with the large one.
+- **Where:** `opensWithLargeTitle` in `iPhoneLayout.swift`; in front of the list, or the bar stops following it.
+- **Test:** `LibraryListBarTests.testATabOpensWithItsLargeTitleAndStillFollowsTheList`.
+
+### The library's search window finds its list of books ready (2026-12-25)
+- **What:** The books are sorted once in the background, when the library is shown, and kept until its categories,
+  or the books and names in them, change. The window builds its rows once, and none before something is typed.
+- **Why:** The owner saw the window stall on opening, in the library and in the reader. Each opening sorted about 8,000
+  titles on the main thread, and each redraw of the window built all the rows again.
+- **If undone:** the window stalls on every opening.
+- **Where:** `LibrarySearchBookIndex` and `LibrarySearchMatches` in `LibraryCommandPaletteAdapter.swift`;
+  `CommandPaletteView` when it has a `style`.
+
+### Opening the study-together window does not draw the reader again (2026-12-25)
+- **What:** Whether the window is open is kept in `ReaderMeetingWindow`, which only the window reads. The study panes
+  compare their inputs (`Equatable`), so a change around them does not reach every passage.
+- **Why:** As a state of the reader it drew the whole page again, and in the study layouts every verse and commentary
+  on the screen, before the window could appear.
+- **If a new input is added to a study pane,** add it to the comparison too, or the pane will not follow it.
+- **Where:** `LibraryStudyReaderHost.swift`, `LibraryStudySourcePane.swift`, `LibraryStudyCommentaryPane.swift`.
+
+### Covers do nothing while they scroll (2026-12-25)
+- **What:** A cover's shadow is the shadow of a plain shape behind it; a title is measured once; a card tells where it is
+  only when a book opens or closes; the rows of its menu are made when the menu opens.
+- **Why:** The owner saw the library stall when scrolling in books mode. All four were done for each cover that came in,
+  or for each on every frame.
+- **Where:** `MaayanotBookCover.swift`; `MaayanotReaderZoom` and `MaayanotBookMenuRows` in `MaayanotLibraryHomeView.swift`.

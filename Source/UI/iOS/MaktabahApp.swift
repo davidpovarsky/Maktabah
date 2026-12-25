@@ -76,6 +76,7 @@ struct MaktabahApp: App {
         }
         AppConfig.setupAnnotationsAndResults()
         CloudKitSyncManager.shared.initializeOnLaunch()
+        NotesSync.shared.start()
         if AppConfig.useICloud, CloudKitCoreManager.shared.isAvailable {
             UIApplication.shared.registerForRemoteNotifications()
         }
@@ -110,6 +111,7 @@ struct MaktabahApp: App {
         HistoryViewModel.shared.reloadFromDatabase()
         CloudKitSyncManager.shared.fetchChanges()
         CloudKitSyncManager.shared.retryAllPendingOperations()
+        NotesSync.shared.sync()
     }
 
     private func retryUserDataPreparation() {

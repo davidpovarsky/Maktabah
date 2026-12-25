@@ -7,6 +7,8 @@ struct LibraryStudySourcePane: View {
     let integrated: Bool
     let width: CGFloat
     let selectedGroups: [String]
+    /// The source its actions belong to; they are the same for the same key.
+    let sourceKey: String
     let sourceIsCurrent: () -> Bool
     let onOpen: (TextLocator) -> Void
     @Environment(\.dynamicTypeSize) private var dynamicType
@@ -306,6 +308,15 @@ struct LibraryStudySourcePane: View {
     private func focus(_ locator: TextLocator?) {
         guard sourceIsCurrent(), let locator, model.blocks.contains(where: { $0.locator == locator }) else { return }
         visibleSourceID = locator.persistenceKey
+    }
+}
+
+/// The reader around it draws again for every window, menu and bar change. The
+/// pane follows its own text and choices, so those must not reach each passage.
+extension LibraryStudySourcePane: @MainActor Equatable {
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.model === rhs.model && lhs.reader === rhs.reader && lhs.integrated == rhs.integrated
+            && lhs.width == rhs.width && lhs.selectedGroups == rhs.selectedGroups && lhs.sourceKey == rhs.sourceKey
     }
 }
 #endif

@@ -74,6 +74,35 @@ final class LibraryListBarTests: XCTestCase {
         XCTAssertLessThan(bar.frame.height, atRest - 20, "the large title stayed over the rows")
     }
 
+    /// Notes and History opened with the small title and showed the large one only after a pull (builds 13 to 17).
+    func testATabOpensWithItsLargeTitleAndStillFollowsTheList() async throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        let page = NavigationStack {
+            Rows().ignoresSafeArea()
+                .navigationTitle("Notes")
+                .opensWithLargeTitle()
+                .pageColouredBar()
+        }
+        .searchable(text: .constant(""), placement: .navigationBarDrawer(displayMode: .always))
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        window.rootViewController = UIHostingController(rootView: page)
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(views(UICollectionView.self, in: window).first)
+        let bar = try XCTUnwrap(views(UINavigationBar.self, in: window).first)
+        let opened = bar.frame.height
+        XCTAssertGreaterThan(opened, 140, "opened with the small title")
+        for step in 1...30 {
+            list.setContentOffset(CGPoint(x: 0, y: list.contentOffset.y + CGFloat(10)), animated: false)
+            if step.isMultiple(of: 5) { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        try await Task.sleep(for: .milliseconds(500))
+        XCTAssertLessThan(bar.frame.height, opened - 20, "the large title stayed over the rows")
+    }
+
     /// The system's hard edge gave the bar a lighter band with a line, also at rest (build 15); the soft one left
     /// rows readable behind the search field.
     func testTheIPhonesBarIsOneSurfaceWithThePage() async throws {
