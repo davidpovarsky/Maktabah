@@ -84,8 +84,8 @@
     let directory: NativeSceneDirectory
     let directoryLease: NativeSceneDirectory.Lease
     let driver: InvocationParentDriver
-    let wrapper: MaktabahNativePublicInvocationDriver
-    let source: MaktabahNativePublicInvocation
+    let wrapper: MaayanotNativePublicInvocationDriver
+    let source: MaayanotNativePublicInvocation
     let core: ActionExecutor
     let orchestrator: NativeSceneNavigationOrchestrator
     let invocation: ActionPortInvocation
@@ -118,7 +118,7 @@
             scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision))
         command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)
         let backend = backend, state = state, expected = admitted
-        source = MaktabahNativePublicInvocation(invocation: invocation, sceneID: sceneID,
+        source = MaayanotNativePublicInvocation(invocation: invocation, sceneID: sceneID,
             snapshot: { try backend.currentBackendSnapshot() }, identity: { observed, _ in
                 guard state.ownerAlive else { throw ActionPortError.staleState }
                 if let observed {
@@ -131,7 +131,7 @@
                 state.events.append("source")
             })
         try source.validate(); try source.didActivate(sceneID: sceneID); try source.bindAdmission(admitted)
-        wrapper = MaktabahNativePublicInvocationDriver(original: driver)
+        wrapper = MaayanotNativePublicInvocationDriver(original: driver)
         try wrapper.retain(source); try orchestrator.register(wrapper)
     }
     func finish() {

@@ -105,7 +105,7 @@ struct SearchResultsListView: View {
     var isLoadingMore: Bool = false
     var hasMore: Bool = false
     var automaticallyLoadsMore: Bool = true
-    var nativeContinuation: MaktabahNativeSearchContinuationSource? = nil
+    var nativeContinuation: MaayanotNativeSearchContinuationSource? = nil
     /// Registers each row as the place a book zooms out of.
     var zoom: MaayanotReaderZoom? = nil
     var onLoadMore: (() -> Void)? = nil
@@ -165,7 +165,7 @@ struct SearchResultsListView: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowFrames.list = $0 }
             .background {
                 if let nativeContinuation {
-                    MaktabahSearchContinuationListAdapter.host(source: nativeContinuation,
+                    MaayanotSearchContinuationListAdapter.host(source: nativeContinuation,
                         results: results, groups: cache.groups,
                         selected: $selectedVersionIndex, expanded: $expandedResultIDs,
                         unfold: { unfoldBook(containing: $0, in: sections) }, proxy: proxy)
@@ -306,8 +306,8 @@ struct SearchResultsListView: View {
                 }
                 .background {
                     if part == .found, let nativeContinuation {
-                        MaktabahSearchContinuationRowHost(source: nativeContinuation,
-                            identity: try? MaktabahSearchContinuationIdentity.bytes(item),
+                        MaayanotSearchContinuationRowHost(source: nativeContinuation,
+                            identity: try? MaayanotSearchContinuationIdentity.bytes(item),
                             group: group.id, expanded: isExpanded)
                     }
                 }

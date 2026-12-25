@@ -54,11 +54,11 @@ struct LabelLineAnchor { let heRef: String }
         currentContentId = line
     }
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
+final class OtzariaMaayanotBridge: @unchecked Sendable {
     enum Mode { case paragraph }
     struct Descriptor { let tocEntryId: Int }
     struct Entry { let entryId: Int; let parentId: Int?; let bab: String }
-    static let shared = OtzariaMaktabahBridge()
+    static let shared = OtzariaMaayanotBridge()
     private let lock = NSLock()
     private var titles: [Int: String] = [:]
     private var callCount = 0

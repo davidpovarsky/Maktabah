@@ -39,7 +39,7 @@ final class OtzariaHanlinConversationInteractionTests: XCTestCase, @unchecked Se
         let values: [HanlinJSONValue] = [
             .null, .string("question"), .array([.string("question")]), .object([:]),
             .object(["message": .null]),
-            .object(["message": .string("question"), "url": .string("maktabah://action/forged")]),
+            .object(["message": .string("question"), "url": .string("maayanot://action/forged")]),
             .object(["message": .string("question"), "tools": .array([.string("notes.prepareDraft")])]),
             .object(["message": .string("question"), "grant": .string("contentRead")]),
         ]

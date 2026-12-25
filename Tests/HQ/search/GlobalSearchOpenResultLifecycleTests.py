@@ -56,7 +56,7 @@ extension UserDefaults {
     var activeBackendID: BackendID = .otzaria
     var generation: UInt64 = 10
     var activeCapabilities: BackendCapabilities = [.search]
-    var usesNativeMaktabahDataPath: Bool { activeBackendID == .otzaria }
+    var usesNativeMaayanotDataPath: Bool { activeBackendID == .otzaria }
 }
 @MainActor enum OtzariaDataProfileRegistry {
     static var activeProfileID = "original-profile-fixture"
@@ -74,7 +74,7 @@ final class LibraryDataManager: @unchecked Sendable {
         return answer
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     static func resolveBook(for locator: TextLocator, in library: LibraryDataManager) -> BooksData? {
         library.getBook([701]).first
     }

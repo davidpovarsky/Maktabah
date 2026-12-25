@@ -172,7 +172,7 @@ def verify_app_group_identifiers(root, record):
             "Invalid original App Group source identity")
     require(set(record["files"]) == {
         "Source/Otzaria/Storage/ITorahSharedContainer.swift",
-        "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+        "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataEnvironment.swift",
     }, "App Group separation source inventory differs")
     for relative, entry in record["files"].items():
         current = (root / relative).read_bytes()

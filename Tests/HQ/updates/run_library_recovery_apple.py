@@ -34,8 +34,8 @@ def main():
     boundary.write_text("""import Foundation
 
 enum AppConfig { static let appSupportDir: URL? = nil }
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     var isEnabled: Bool { false }
     func installDatabase(from url: URL) throws { fatalError("Application bridge outside component scope") }
     func activateManagedDatabase(at url: URL) throws { fatalError("Application bridge outside component scope") }

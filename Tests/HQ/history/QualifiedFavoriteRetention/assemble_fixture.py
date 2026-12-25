@@ -29,7 +29,7 @@ def member(source, signature):
 vm_path = 'Source/Features/History/ViewModel/HistoryViewModel.swift'
 db_path = 'Source/Features/History/ViewModel/Extensions/History+Database.swift'
 core_path = 'Source/Features/History/ViewModel/Extensions/History+Core.swift'
-adapter_path = 'Source/LibraryBackend/MaktabahBackendAdapter.swift'
+adapter_path = 'Source/LibraryBackend/MaayanotBackendAdapter.swift'
 cleaning_path = 'Source/Core/TextProcessing/String+TextCleaning.swift'
 decls = [
     '    var entriesByBookId: [Int: ReadingEntry] = [:]',
@@ -70,7 +70,7 @@ for label in ['baseline', 'candidate']:
     receiver += '    func fixtureRevision() -> UInt64? { qualifiedLoadRevision }\n'
     receiver += '    func toggleFavorite(_ bookId: Int) { fatalError("Unused native legacy boundary") }\n'
     receiver += '\n\n'.join(piece for _, _, piece in pieces) + '\n}\n\n@MainActor\n' + publication + '\n'
-    receiver += '\n@MainActor enum MaktabahBackendAdapter {\n' + resolver + '\n}\n'
+    receiver += '\n@MainActor enum MaayanotBackendAdapter {\n' + resolver + '\n}\n'
     receiver += '\nextension String {\n' + normalizer + '\n}\n'
     out = root / 'acceptance/generated' / label
     out.mkdir(parents=True, exist_ok=True)

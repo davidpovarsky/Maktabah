@@ -64,7 +64,7 @@ enum MaayanotHanlinAppearance {
 
 private struct MaayanotHanlinColors: ViewModifier {
     // Read here so a change of theme reaches open Hanlin screens at once. In an extension
-    // MaktabahSystemDefaults has copied the app's choice here before the first screen.
+    // MaayanotSystemDefaults has copied the app's choice here before the first screen.
     @AppStorage("useDefaultTheme") private var useDefaultTheme = false
     @Environment(\.themeAccent) private var accent
 

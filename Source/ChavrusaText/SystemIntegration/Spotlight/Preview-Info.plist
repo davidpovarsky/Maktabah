@@ -9,7 +9,7 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.quicklook.preview</string>
 		<key>NSExtensionPrincipalClass</key>
-		<string>$(PRODUCT_MODULE_NAME).MaktabahSpotlightPreviewController</string>
+		<string>$(PRODUCT_MODULE_NAME).MaayanotSpotlightPreviewController</string>
 		<key>NSExtensionAttributes</key>
 		<dict>
 			<key>QLSupportedContentTypes</key>

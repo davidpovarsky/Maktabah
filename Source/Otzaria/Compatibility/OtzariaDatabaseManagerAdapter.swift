@@ -15,7 +15,7 @@ enum OtzariaDatabaseManagerAdapter {
 
         #if os(iOS)
         do {
-            return try OtzariaMaktabahBridge.shared.openIfNeeded()
+            return try OtzariaMaayanotBridge.shared.openIfNeeded()
         } catch {
             print("Otzaria database could not be opened: \(error)")
             return false
@@ -37,7 +37,7 @@ enum OtzariaDatabaseManagerAdapter {
     static func fetchAllCategories() throws -> [CategoryData]? {
         guard isEnabled else { return nil }
         #if os(iOS)
-        return try OtzariaMaktabahBridge.shared.fetchCategories()
+        return try OtzariaMaayanotBridge.shared.fetchCategories()
         #else
         return nil
         #endif
@@ -46,7 +46,7 @@ enum OtzariaDatabaseManagerAdapter {
     static func fetchAllBooksGroupedByCategory() throws -> [Int: [BooksData]]? {
         guard isEnabled else { return nil }
         #if os(iOS)
-        return try OtzariaMaktabahBridge.shared.fetchBooksGroupedByCategory()
+        return try OtzariaMaayanotBridge.shared.fetchBooksGroupedByCategory()
         #else
         return nil
         #endif
@@ -65,7 +65,7 @@ enum OtzariaDatabaseManagerAdapter {
     static func fetchAllAuthors() -> [(id: Int, muallif: Muallif)]? {
         guard isEnabled else { return nil }
         #if os(iOS)
-        return (try? OtzariaMaktabahBridge.shared.fetchAuthors()) ?? []
+        return (try? OtzariaMaayanotBridge.shared.fetchAuthors()) ?? []
         #else
         return nil
         #endif
@@ -73,7 +73,7 @@ enum OtzariaDatabaseManagerAdapter {
 
     static func fetchBook(byId bookId: Int) throws -> BooksData? {
         #if os(iOS)
-        try OtzariaMaktabahBridge.shared.fetchBook(byId: bookId)
+        try OtzariaMaayanotBridge.shared.fetchBook(byId: bookId)
         #else
         nil
         #endif
@@ -81,7 +81,7 @@ enum OtzariaDatabaseManagerAdapter {
 
     static func resolveBook(stableKey: String, expectedBookId: Int) throws -> BooksData? {
         #if os(iOS)
-        try OtzariaMaktabahBridge.shared.resolveBook(
+        try OtzariaMaayanotBridge.shared.resolveBook(
             stableKey: stableKey,
             expectedBookId: expectedBookId
         )
@@ -93,7 +93,7 @@ enum OtzariaDatabaseManagerAdapter {
     static func bookExists(id: Int) -> Bool? {
         guard isEnabled else { return nil }
         #if os(iOS)
-        return (try? OtzariaMaktabahBridge.shared.fetchBook(byId: id)) != nil
+        return (try? OtzariaMaayanotBridge.shared.fetchBook(byId: id)) != nil
         #else
         return nil
         #endif
@@ -108,7 +108,7 @@ enum OtzariaDatabaseManagerAdapter {
     static func fetchBooksInfo(for bookData: BooksData) -> Bool {
         guard isEnabled else { return false }
         #if os(iOS)
-        OtzariaMaktabahBridge.shared.fetchBookInfo(for: bookData)
+        OtzariaMaayanotBridge.shared.fetchBookInfo(for: bookData)
         return true
         #else
         return false

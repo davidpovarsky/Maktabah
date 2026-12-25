@@ -90,7 +90,7 @@ enum ActionLiveOccurrenceCounter {
 
     private static func capture() throws -> Capture {
         try Task.checkCancellation()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let access = OtzariaDatabaseAccessController.shared
         let selection = access.selectionObservation()
         let generation = bridge.generationSnapshot()

@@ -126,8 +126,8 @@ final class OtzariaDatabaseAccessController: Sendable {
         .init(source: .managedInternal, url: OwnershipFixture.shared.root.appendingPathComponent("seforim.db"))
     }
 }
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     var isEnabled = false
     var restoreResult = false
     var activationFails = false

@@ -3,8 +3,8 @@
 // are doubles; no real index, network, installer or user data is accessed.
 import Foundation
 
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     var databasePath: String? = "fixture-database"
 }
 @MainActor final class BackendCoordinator {

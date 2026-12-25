@@ -30,7 +30,7 @@ SOURCE_PATHS = [
     'Source/Sefaria/Domain/SefariaModels.swift',
     'Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift',
 ]
-ADAPTER_PATH = 'Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift'
+ADAPTER_PATH = 'Source/Otzaria/Reading/MaayanotTorahInspectorAdapter.swift'
 NATIVE_OBSERVER_PATH = 'Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift'
 IDENTITY_ENCODING = ('SHA256 of eight-byte unsigned big-endian UTF8 byte lengths then exact UTF8; '
     'header,count,then original array ordinal,id,sourceRef,rawProviderPayload')
@@ -235,7 +235,7 @@ def original_formatting_fragment(data):
     """Exact complete enum extraction, failing if its original boundary drifts."""
     require(isinstance(data, bytes) and 0 < len(data) <= 512 * 1024,
         'Bound the full original adapter source before identifying its conditional boundary')
-    marker = b'\nenum MaktabahTorahInspectorFormatting {\n'
+    marker = b'\nenum MaayanotTorahInspectorFormatting {\n'
     require(data.startswith(b'#if os(iOS)\n') and data.count(marker) == 1
         and data.endswith(b'}\n#endif\n'),
         'Original complete Formatting enum/conditional boundary changed; no rewritten fallback is permitted')

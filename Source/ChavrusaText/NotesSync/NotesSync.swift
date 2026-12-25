@@ -98,7 +98,7 @@ final class NotesSync {
 
     func sync() {
         guard AppConfig.syncsNotesWithITorah, connecting == nil, let server, let account,
-              !MaktabahUserDataEnvironment.isSuspended else { return }
+              !MaayanotUserDataEnvironment.isSuspended else { return }
         guard running == nil else { needsAnotherRun = true; return }
         needsAnotherRun = false
         status = .syncing
@@ -238,7 +238,7 @@ final class NotesSyncAppStore: NotesSyncStore {
     }
 
     private func pending() throws -> SyncPendingStore {
-        guard !MaktabahUserDataEnvironment.isSuspended, repository.db != nil, let pending = repository.syncPendingStore else {
+        guard !MaayanotUserDataEnvironment.isSuspended, repository.db != nil, let pending = repository.syncPendingStore else {
             throw NotesSyncError.notesUnavailable
         }
         return pending
@@ -306,7 +306,7 @@ struct NotesSyncKeychain: NotesSyncSecretStore {
 enum NotesSyncLibrary {
     /// Tells one build of the library from another. Nil when none is open.
     static func key() -> String? {
-        try? OtzariaMaktabahBridge.shared.withDatabase { db in
+        try? OtzariaMaayanotBridge.shared.withDatabase { db in
             try db.fetch(query: "SELECT (SELECT COUNT(*) FROM book), (SELECT MAX(id) FROM line)") {
                 "\($0.int64(at: 0))-\($0.int64(at: 1))"
             }.first
@@ -318,7 +318,7 @@ extension AnnotationBookResolver.Library {
     typealias Access = @Sendable ((SQLiteDatabase) throws -> Void) throws -> Void
 
     /// Straight from the file of the library: the catalogue on screen may be of Sefaria.
-    static let current = Self { work in try OtzariaMaktabahBridge.shared.withDatabase(work) }
+    static let current = Self { work in try OtzariaMaayanotBridge.shared.withDatabase(work) }
 
     init(_ access: @escaping Access) {
         self.init(

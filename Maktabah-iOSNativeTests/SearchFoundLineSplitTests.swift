@@ -61,7 +61,7 @@ final class SearchFoundLineSplitTests: XCTestCase {
                         after: " מהר סיני אין אנו משגיחין בבת קול שכבר כתבת בהר סיני בתורה (שמות כג, ב) אחרי רבים להטות")
 
     private func content(loaded: Bool, isExpanded: Bool, awaitsText: Bool = false) -> SearchResultCardContent {
-        let snippet = MaktabahSearchSnippetFormatter.formatSnippet(indexed.before + "<b>תורה</b>" + indexed.after).attributedString
+        let snippet = MaayanotSearchSnippetFormatter.formatSnippet(indexed.before + "<b>תורה</b>" + indexed.after).attributedString
         let segment = SearchPreviewSegment(id: "line", primary: .init(
             text: line(book.before, "תורה", book.after), isRTL: true, hasMarks: true), translation: nil, isMatch: true)
         let item = SearchResultItem(archive: "Sefaria", tableName: "t", bookId: 1, bookTitle: "בבא מציעא", page: 0, part: 0,
@@ -116,7 +116,7 @@ final class SearchFoundLineSplitTests: XCTestCase {
     private let query = ["מצוות", "תפילין"]
 
     private func longItem() -> SearchResultItem {
-        let snippet = MaktabahSearchSnippetFormatter.formatSnippet(longSnippet)
+        let snippet = MaayanotSearchSnippetFormatter.formatSnippet(longSnippet)
         return SearchResultItem(archive: "Sefaria", tableName: "t", bookId: 1, bookTitle: "אור שמח", page: 0, part: 0,
                                 attributedText: snippet.attributedString, highlightTerms: snippet.highlightTerms)
     }

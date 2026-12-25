@@ -7,7 +7,7 @@ enum OtzariaBootstrapAdapter {
     private static var corpusPreparationTask: Task<OtzariaPreparedCorpusGeneration, Error>?
     static func restoreForAppLaunch() async throws -> Bool {
         // A second scene must not recover/finalize another scene's live commit.
-        if installationInProgress { return OtzariaMaktabahBridge.shared.isEnabled }
+        if installationInProgress { return OtzariaMaayanotBridge.shared.isEnabled }
         // Keep the original owner through detached recovery and activation.
         installationInProgress = true
         defer { installationInProgress = false }
@@ -26,21 +26,21 @@ enum OtzariaBootstrapAdapter {
         if interruptedPromotion,
            fileManager.fileExists(atPath: storage.finalDatabaseURL.path) {
             do {
-                try OtzariaMaktabahBridge.shared.activateManagedDatabase(
+                try OtzariaMaayanotBridge.shared.activateManagedDatabase(
                     at: storage.finalDatabaseURL
                 )
                 try installer.completePromotion(storage: storage)
                 return true
             } catch {
                 let commitError = error
-                OtzariaMaktabahBridge.shared.resetConnection()
+                OtzariaMaayanotBridge.shared.resetConnection()
                 OtzariaTantivySearchRepository.shared.closeAllEngines()
                 try installer.rollbackPromotion(storage: storage)
-                if try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible() { return true }
+                if try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible() { return true }
                 throw commitError
             }
         }
-        let restored = try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible()
+        let restored = try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible()
         if restored {
             try installer.completePromotion(storage: storage)
         }
@@ -48,11 +48,11 @@ enum OtzariaBootstrapAdapter {
     }
 
     static var shouldSetupTarjamahConnection: Bool {
-        !OtzariaMaktabahBridge.shared.isEnabled
+        !OtzariaMaayanotBridge.shared.isEnabled
     }
 
     static var shouldCheckCoreDatabaseUpdate: Bool {
-        !OtzariaMaktabahBridge.shared.isEnabled
+        !OtzariaMaayanotBridge.shared.isEnabled
     }
 
     static func installDatabase(from url: URL) throws {
@@ -61,7 +61,7 @@ enum OtzariaBootstrapAdapter {
                 String(localized: "otzaria.update.error.running")
             )
         }
-        try OtzariaMaktabahBridge.shared.installDatabase(from: url)
+        try OtzariaMaayanotBridge.shared.installDatabase(from: url)
     }
 
     @discardableResult
@@ -126,7 +126,7 @@ enum OtzariaBootstrapAdapter {
         }
 
         // No active SQLite handle may survive replacement of the managed DB.
-        OtzariaMaktabahBridge.shared.resetConnection()
+        OtzariaMaayanotBridge.shared.resetConnection()
         OtzariaTantivySearchRepository.shared.closeAllEngines()
 
         let finalURL: URL
@@ -135,18 +135,18 @@ enum OtzariaBootstrapAdapter {
         } catch {
             // promote() already restored its own failed filesystem commit.
             // Do not invoke rollback a second time and delete that old file.
-            _ = try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible()
+            _ = try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible()
             throw error
         }
         do {
-            try OtzariaMaktabahBridge.shared.activateManagedDatabase(at: finalURL)
+            try OtzariaMaayanotBridge.shared.activateManagedDatabase(at: finalURL)
             try await service.finishSuccessfulInstall(storage: storage)
         } catch {
             let activationError = error
             let hadPrevious = FileManager.default.fileExists(
                 atPath: storage.previousDatabaseURL.path
             )
-            OtzariaMaktabahBridge.shared.resetConnection()
+            OtzariaMaayanotBridge.shared.resetConnection()
             OtzariaTantivySearchRepository.shared.closeAllEngines()
             do {
                 try await service.rollbackFailedActivation(storage: storage)
@@ -155,10 +155,10 @@ enum OtzariaBootstrapAdapter {
                     "activation failed (\(activationError.localizedDescription)); rollback failed (\(error.localizedDescription))"
                 )
             }
-            OtzariaMaktabahBridge.shared.resetConnection()
+            OtzariaMaayanotBridge.shared.resetConnection()
             if hadPrevious {
                 do {
-                    guard try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible() else {
+                    guard try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible() else {
                         throw OtzariaDatabaseBootstrapError.atomicInstallFailed(
                             "rollback restored the previous file but it could not be activated"
                         )

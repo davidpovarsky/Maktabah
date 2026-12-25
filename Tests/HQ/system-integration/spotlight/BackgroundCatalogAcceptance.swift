@@ -35,7 +35,7 @@ import Darwin
         throw CatalogFixtureError.assertion("expected the original service to reject this snapshot")
     }
     static func unavailable(_ error: any Error) -> Bool {
-        if case MaktabahBackgroundLibraryError.sourceUnavailable = error { return true }
+        if case MaayanotBackgroundLibraryError.sourceUnavailable = error { return true }
         return false
     }
     static func category() -> LibraryCatalogNode {
@@ -53,7 +53,7 @@ import Darwin
     }
 
     static func main() async throws {
-        let service = MaktabahBackgroundLibraryService.shared
+        let service = MaayanotBackgroundLibraryService.shared
         await check("authoritative Otzaria empty catalog is complete") {
             let nodes = try await service.catalog(for: .otzaria)
             try require(nodes.isEmpty, "empty source gained entries")

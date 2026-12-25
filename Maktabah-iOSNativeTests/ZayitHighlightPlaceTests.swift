@@ -32,10 +32,10 @@ final class ZayitHighlightPlaceTests: XCTestCase {
     func testRawLineNumberIsNeverShownAsAPlace() {
         // With no heading for the line (or no library), the book's name stands
         // for the place, not "title + line number".
-        let place = OtzariaMaktabahBridge.shared.readableReference("סנהדרין 8625", title: "סנהדרין",
+        let place = OtzariaMaayanotBridge.shared.readableReference("סנהדרין 8625", title: "סנהדרין",
                                                                     bookID: 999_999, lineIndex: 8624)
         XCTAssertEqual(place, "סנהדרין")
-        XCTAssertEqual(OtzariaMaktabahBridge.shared.readableReference("סנהדרין לב, א", title: "סנהדרין",
+        XCTAssertEqual(OtzariaMaayanotBridge.shared.readableReference("סנהדרין לב, א", title: "סנהדרין",
                                                                        bookID: 999_999, lineIndex: 8624),
                        "סנהדרין לב, א")
     }

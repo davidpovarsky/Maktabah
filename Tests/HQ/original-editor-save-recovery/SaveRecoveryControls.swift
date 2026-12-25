@@ -432,8 +432,8 @@ struct OriginalEditorSaveRecoveryMain {
         // storage and lease must use this owned root before any fixture write.
         let sharedRoot = root.appendingPathComponent("SharedUserData", isDirectory: true)
         guard root.resolvingSymlinksInPath() == root,
-              MaktabahUserDataEnvironment.storage?.root == sharedRoot,
-              !MaktabahUserDataEnvironment.isExtension else {
+              MaayanotUserDataEnvironment.storage?.root == sharedRoot,
+              !MaayanotUserDataEnvironment.isExtension else {
             throw LocalCheckFailure("G4 component escaped its explicit owned data namespace")
         }
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)

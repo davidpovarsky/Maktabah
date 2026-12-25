@@ -521,7 +521,7 @@ def main():
                 case_input["remote"] = remote
             if copied_export is not None:
                 source = Path(copied_export["exportPath"])
-                require(source.name == "maktabah_annotations.json"
+                require(source.name == "maayanot_annotations.json"
                         and digest(source) == copied_export["exportSHA256"], "The actual UI export changed")
                 destination = container / "Documents" / source.name
                 destination.parent.mkdir(exist_ok=True)
@@ -533,7 +533,7 @@ def main():
                     "source": str(source), "destination": str(destination),
                     "sha256": digest(destination), "transformation": "none", "sqliteWrites": 0})
             if reimport:
-                case_input["reimportFilename"] = "maktabah_annotations.json"
+                case_input["reimportFilename"] = "maayanot_annotations.json"
             write(directory / "input.json", case_input)
             environment = os.environ.copy()
             environment.update({

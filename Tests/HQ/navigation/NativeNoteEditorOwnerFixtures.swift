@@ -29,12 +29,12 @@ enum ActionPortError: Error { case staleState }
     func revoke() { revocations += 1; pending = false }
 }
 @MainActor final class SceneBoundaryDouble {
-    var noteEditorOwner: MaktabahNativeNoteEditorOwner?
+    var noteEditorOwner: MaayanotNativeNoteEditorOwner?
     // Presence only: the original detachment never invokes binding behavior.
     var noteDraftBinding: NSObject?
     let presentation = PresentationBoundaryDouble()
     private(set) var revision = 0
-    init(_ owner: MaktabahNativeNoteEditorOwner) { noteEditorOwner = owner }
+    init(_ owner: MaayanotNativeNoteEditorOwner) { noteEditorOwner = owner }
     func nativeStateChanged() throws { revision += 1 }
     // ACTUAL_SCENE_CALLBACK
     // ACTUAL_SCENE_DISMISSAL
@@ -44,7 +44,7 @@ enum ActionPortError: Error { case staleState }
 @MainActor final class World {
     let workspace: WorkspaceBoundaryDouble
     let reader: ReaderViewModel
-    let owner: MaktabahNativeNoteEditorOwner
+    let owner: MaayanotNativeNoteEditorOwner
     let scene: SceneBoundaryDouble
     init() {
         let workspace = WorkspaceBoundaryDouble(), reader = ReaderViewModel()
@@ -52,12 +52,12 @@ enum ActionPortError: Error { case staleState }
         let annotation = Binding(get: { workspace.editingAnnotation },
                                  set: { workspace.setEditingAnnotation($0) })
 #if BOUND_PRESENTATION
-        let owner = MaktabahNativeNoteEditorOwner(id: UUID(), reader: reader, annotation: annotation,
+        let owner = MaayanotNativeNoteEditorOwner(id: UUID(), reader: reader, annotation: annotation,
             presentationID: { workspace.nativeNoteEditorPresentationID })
 #else
         // Historical API adapter: the original owner and callback have no
         // presentation argument. No lifecycle guard is supplied by this double.
-        let owner = MaktabahNativeNoteEditorOwner(id: UUID(), reader: reader, annotation: annotation)
+        let owner = MaayanotNativeNoteEditorOwner(id: UUID(), reader: reader, annotation: annotation)
 #endif
         self.owner = owner; scene = SceneBoundaryDouble(owner)
     }

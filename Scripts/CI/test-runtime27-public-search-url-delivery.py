@@ -22,7 +22,7 @@ class PublicSearchURLTransportTests(unittest.TestCase):
         self.seen, self.calls = set(), []
 
     def url(self, kind="result", https=False):
-        prefix = "https://davidpovarsky.github.io/chavrusatext/action" if https else "maktabah-debug://action"
+        prefix = "https://davidpovarsky.github.io/chavrusatext/action" if https else "maayanot-debug://action"
         return prefix + "/v2/native.search." + kind + "?route=AbC123_-"
 
     def execute(self, url, changes=None, stale=False):
@@ -98,7 +98,7 @@ class PublicSearchURLTransportTests(unittest.TestCase):
             for url in values:
                 with self.subTest(url=url):
                     self.require_rejected(url)
-            self.require_rejected(self.url(kind).replace("maktabah-debug://", "maktabah://"))
+            self.require_rejected(self.url(kind).replace("maayanot-debug://", "maayanot://"))
             self.require_rejected(self.url(kind).replace("://action/", "://foreign/"))
 
     def test_same_transport_nonce_never_delivers_again(self):

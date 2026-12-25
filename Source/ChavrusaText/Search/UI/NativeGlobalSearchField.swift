@@ -6,7 +6,7 @@ struct NativeGlobalSearchField: UIViewRepresentable {
     @Binding var text: String
     /// While true the magnifier travels its small circle.
     var isSearching = false
-    @Environment(\.maktabahNativeRoutingSession) private var nativeSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeSession
     let onSubmit: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -88,10 +88,10 @@ struct NativeGlobalSearchField: UIViewRepresentable {
     #endif
 
     @MainActor final class Coordinator: NSObject, UITextFieldDelegate {
-        private weak var nativeSession: MaktabahNativeSceneSession?
+        private weak var nativeSession: MaayanotNativeSceneSession?
         private weak var nativeField: UISearchTextField?
 
-        func bindNativeField(_ field: UISearchTextField, session: MaktabahNativeSceneSession?) {
+        func bindNativeField(_ field: UISearchTextField, session: MaayanotNativeSceneSession?) {
             guard nativeField !== field || nativeSession !== session else { return }
             if let previous = nativeField { nativeSession?.detachSearchField(previous) }
             nativeField = field; nativeSession = session

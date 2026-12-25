@@ -7,9 +7,9 @@ BASE = "d7c032f6000baca5e8e10e43968d4dca222bd231"
 PREFIX = "Source/ChavrusaText/Annotations/LocalEditor/"
 WRAPPER = "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
 ANNOTATION = "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift"
-BINDING = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift"
+BINDING = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeComponentBinding.swift"
 COORDINATOR = "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift"
-ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
+ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataEnvironment.swift"
 FIXTURE = "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift"
 FIXTURE_DIR = "Tests/HQ/reader-annotation-menu/"
 VIEW_WITNESS = "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift"
@@ -23,8 +23,8 @@ SOURCES = [
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataStorage.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift",
     "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
@@ -134,7 +134,7 @@ def main():
         if b"final class LocalCases" in prefix or b"@main" in prefix: raise RuntimeError("Accepted cases must not be selected")
         (target / "OriginalLocalFixturePrefix.swift").write_bytes(prefix)
         report["fixture_prefix"] = {"sha256": sha(prefix), "bytes": len(prefix), "original_cases_selected": 0}
-        environment = out / "original-MaktabahUserDataEnvironment.swift"
+        environment = out / "original-MaayanotUserDataEnvironment.swift"
         environment.write_bytes(captured[ENVIRONMENT])
         report["owned_group_boundary"] = module("scoped_environment").make_environment(
             environment, target / "OwnedUserDataEnvironment.swift", out / "FIXTURE-ENVIRONMENT-BINDING.json")

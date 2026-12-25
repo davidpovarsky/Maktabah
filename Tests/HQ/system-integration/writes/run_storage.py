@@ -14,7 +14,7 @@ sources = [root / "Source/Core/Database/SQLiteDatabase.swift",
            root / "Source/LibraryBackend/LibraryBackendModels.swift",
            root / "Source/LibraryBackend/LegacyIdentityRegistry.swift",
            root / "Source/LibraryBackend/QualifiedLocatorStore.swift",
-           *[module / name for name in ("MaktabahUserDataFileLease.swift", "MaktabahUserDataStorage.swift",
+           *[module / name for name in ("MaayanotUserDataFileLease.swift", "MaayanotUserDataStorage.swift",
                                        "LegacyIdentitySharedDatabase.swift")],
            Path(__file__).with_name("StorageBoundary.swift"),
            Path(__file__).with_name("UserDataStorageAcceptance.swift")]

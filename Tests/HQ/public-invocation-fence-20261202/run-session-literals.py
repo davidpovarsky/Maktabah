@@ -17,7 +17,7 @@ import sys
 import time
 
 BASE = "4e7262920401d3cc8766b116f854404f45bf0f63"
-PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+PRODUCT = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 BEFORE_SHA = "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
 ORIGINAL_FIXTURES = {
     "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeSceneNavigationOrchestratorTests.swift": "2f2d862102fd432ccae10dd02e8e9b443b3657d41711c90764b790a54b9bfe20",
@@ -128,7 +128,7 @@ def main():
         hook = "// Candidate01 has no original Core-delivered binding."
     generated = "import Foundation\nimport XCTest\nimport OtzariaActionCore\nimport OtzariaUIRouting\nimport ChavrusaUIRoutingHost\n\n"
     generated += "\n\n".join(value for key, value in chunks.items() if key != "actual_receiver_source")
-    generated += "\n@MainActor private func bindOriginalDeliveredReader(_ wrapper: MaktabahNativePublicInvocationDriver, _ reader: ActionOpenReaderCommand) throws {\n    " + hook + "\n}\n"
+    generated += "\n@MainActor private func bindOriginalDeliveredReader(_ wrapper: MaayanotNativePublicInvocationDriver, _ reader: ActionOpenReaderCommand) throws {\n    " + hook + "\n}\n"
     controls = (own / "SessionLiteralControls.swift.in").read_bytes()
     template = controls.decode()
     def exact_method(value, marker):
@@ -137,28 +137,28 @@ def main():
         finish = value.index("\n    }\n", begin) + len("\n    }\n")
         return value[begin:finish]
     integration = "Source/ChavrusaText/UIRoutingHost/Integration/"
-    session_text = (root / (integration + "MaktabahNativeSceneSession.swift")).read_text()
-    binding_text = (root / (integration + "MaktabahNativeSceneBindings.swift")).read_text()
-    surface_text = (root / (integration + "MaktabahNativeSefariaSurfaceBinding.swift")).read_text()
+    session_text = (root / (integration + "MaayanotNativeSceneSession.swift")).read_text()
+    binding_text = (root / (integration + "MaayanotNativeSceneBindings.swift")).read_text()
+    surface_text = (root / (integration + "MaayanotNativeSefariaSurfaceBinding.swift")).read_text()
     semantic_path = "Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift"
     semantic_bytes = (root / semantic_path).read_bytes()
     assert semantic_bytes == git("show", f"{BASE}:{semantic_path}")
     assert sha(semantic_bytes) == "cd342245b2d7983bff2e05ea6500d097543531e64a4a73d369ba696537f3bb83"
-    inspector = segment(binding_text, "@MainActor final class MaktabahNativeInspectorBinding", "// END NATIVE INSPECTOR OWNER BINDING")
+    inspector = segment(binding_text, "@MainActor final class MaayanotNativeInspectorBinding", "// END NATIVE INSPECTOR OWNER BINDING")
     exact = {
         "SEMANTIC_TARGET_ENUM": segment(semantic_bytes.decode(), "enum SefariaEmbeddedSemanticTarget", "/// Private native-to-JS handoff identity"),
         "SEMANTIC_TARGET_METHOD": exact_method(surface_text, "    static func semanticTarget(for destination: UIDestinationID)"),
-        "ROOT_DESTINATION_ENUM": segment(binding_text, "@MainActor enum MaktabahNativeRootDestination", "/// Thin access to existing scene bindings."),
+        "ROOT_DESTINATION_ENUM": segment(binding_text, "@MainActor enum MaayanotNativeRootDestination", "/// Thin access to existing scene bindings."),
         "SESSION_SLOT": exact_method(session_text, "    private struct OriginalPublicEffect {"),
         "SESSION_RETAIN": exact_method(session_text, "    func retainOriginalPublicEffect(_ value: UISceneCommand,"),
         "SESSION_RELEASE": exact_method(session_text, "    func releaseOriginalPublicEffect(requestID: UUID) {"),
         "SESSION_BOUNDARY": exact_method(session_text, "    private func originalPublicEffectBoundary(for value: UISceneCommand,"),
-        "PHONE_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {"),
-        "PHONE_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,\n"),
-        "SEARCH_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition) throws {"),
-        "SEARCH_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition,\n"),
-        "BINDING_APPLY_DEFAULT": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {"),
-        "BINDING_APPLY_BOUNDARY": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,\n"),
+        "PHONE_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil) throws {"),
+        "PHONE_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,\n        tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil,\n"),
+        "SEARCH_LITERAL_DEFAULT": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition) throws {"),
+        "SEARCH_LITERAL_BOUNDARY": exact_method(binding_text, "    func presentOriginalSearchEntry(_ expected: MaayanotNativeSearchEntryParentTransition,\n"),
+        "BINDING_APPLY_DEFAULT": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil) throws {"),
+        "BINDING_APPLY_BOUNDARY": exact_method(binding_text, "    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,\n               tocQueryParent: MaayanotNativeTOCQueryParentPublication? = nil,\n"),
         "INSPECTOR_DEFAULT": exact_method(inspector, "    func apply() throws {"),
         "INSPECTOR_BOUNDARY": exact_method(inspector, "    func apply(beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
     }
@@ -186,13 +186,13 @@ def main():
     new_receiver = segment(text, "    private func receiveReader(_ reader: ActionOpenReaderCommand)", "    func open(url: URL")
     assert new_receiver.replace("        try scenes[pending.sceneID]?.driver.bindCoreReader(reader)\n", "") == old_receiver
     assert "private weak var original: (any NativeParentSelectionSceneDriver)?" in chunks["actual_product_fence"]
-    assert "private weak var retained: MaktabahNativePublicInvocation?" in chunks["actual_product_fence"]
+    assert "private weak var retained: MaayanotNativePublicInvocation?" in chunks["actual_product_fence"]
     assert "try orchestrator.register(driver)" in text
     assert "orchestrator.unregister(entry.driver); entry.driver.retire()" in text
-    assert "publicInvocation: MaktabahNativePublicInvocation? = nil" in text
+    assert "publicInvocation: MaayanotNativePublicInvocation? = nil" in text
     assert "expectedSnapshot: invocation.snapshot" in text
     assert "until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId" in text
-    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    original_session = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
     session = (root / original_session).read_bytes()
     assert sha(session) == expected_source[original_session]["sha256"]
     apply = segment(session.decode(), "    func apply(_ command: UISceneCommand) throws {", "    func waitUntilVisible(_ command: UISceneCommand)")

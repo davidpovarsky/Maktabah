@@ -12,21 +12,21 @@ private struct FixtureFailure: Error { let reason: String }
         var cases: [(String, @MainActor () async throws -> Void)] = []
         for backend in ActionBackendID.allCases {
             cases.append(("background_root_\(backend.rawValue)", {
-                let c = try MaktabahNativeRoutingComposition(backendID: backend)
+                let c = try MaayanotNativeRoutingComposition(backendID: backend)
                 let session = try c.mountFixture(foreground: false), q = try c.query()
                 let roots = try await q.entities(for: [c.rootID(session)])
                 try require(roots.map(\.id) == [c.rootID(session)], "Exact existing window must resolve")
                 try require(c.backend.snapshotCalls == 0 && c.contexts.isEmpty && c.nativeEffectCalls == 0, "Metadata cannot issue live foreground authority")
             }))
             cases.append(("foreground_root_\(backend.rawValue)", {
-                let c = try MaktabahNativeRoutingComposition(backendID: backend)
+                let c = try MaayanotNativeRoutingComposition(backendID: backend)
                 let session = try c.mountFixture(foreground: true), q = try c.query()
                 let roots = try await q.entities(for: [c.rootID(session)])
                 try require(roots.map(\.id) == [c.rootID(session)], "Stable foreground identity must resolve")
                 try require(c.contexts.isEmpty && c.nativeEffectCalls == 0, "No retained grant or native effect")
             }))
             cases.append(("root_identity_survives_background_transition_\(backend.rawValue)", {
-                let c = try MaktabahNativeRoutingComposition(backendID: backend)
+                let c = try MaayanotNativeRoutingComposition(backendID: backend)
                 let session = try c.mountFixture(foreground: true), q = try c.query()
                 c.backend.onNextSnapshot = { try c.setForeground(false, session: session) }
                 defer { c.backend.onNextSnapshot = nil }
@@ -47,7 +47,7 @@ private struct FixtureFailure: Error { let reason: String }
                 try require(c.contexts.isEmpty && c.foregroundPreparationCalls == 0 && c.nativeEffectCalls == 0, "Identity resolution cannot navigate")
             }))
             cases.append(("root_identity_does_not_borrow_busy_ui_admission_\(backend.rawValue)", {
-                let c = try MaktabahNativeRoutingComposition(backendID: backend)
+                let c = try MaayanotNativeRoutingComposition(backendID: backend)
                 let session = try c.mountFixture(foreground: true), q = try c.query()
                 let held = try c.holdOriginalContext(session)
                 defer { c.releaseOriginalContext(held, session: session) }
@@ -64,7 +64,7 @@ private struct FixtureFailure: Error { let reason: String }
             }))
         }
         cases.append(("backend_change_still_refused", {
-            let c = try MaktabahNativeRoutingComposition(), s = try c.mountFixture(foreground: true), q = try c.query()
+            let c = try MaayanotNativeRoutingComposition(), s = try c.mountFixture(foreground: true), q = try c.query()
             c.backend.onSynchronousRead = { count in
                 if count == 2 { c.backend.value = .init(backend: .otzaria, generation: 2) }
             }
@@ -75,7 +75,7 @@ private struct FixtureFailure: Error { let reason: String }
             try require(c.nativeEffectCalls == 0 && c.contexts.isEmpty, "No native effect or leaked context")
         }))
         cases.append(("cancelled_metadata_still_refused", {
-            let c = try MaktabahNativeRoutingComposition(), s = try c.mountFixture(foreground: false), q = try c.query()
+            let c = try MaayanotNativeRoutingComposition(), s = try c.mountFixture(foreground: false), q = try c.query()
             let task = Task { @MainActor in try await q.entities(for: [c.rootID(s)]) }
             task.cancel()
             do { _ = try await task.value; throw FixtureFailure(reason: "Cancelled query accepted") }
@@ -83,7 +83,7 @@ private struct FixtureFailure: Error { let reason: String }
             try require(c.backend.snapshotCalls == 0 && c.nativeEffectCalls == 0 && c.contexts.isEmpty, "Cancellation precedes optional discovery")
         }))
         cases.append(("two_background_windows_keep_exact_selected_identity", {
-            let c = try MaktabahNativeRoutingComposition()
+            let c = try MaayanotNativeRoutingComposition()
             let a = try c.mountFixture("scene.A", foreground: false), b = try c.mountFixture("scene.B", foreground: false)
             let q = try c.query()
             let all = try await q.suggestedEntities(), selected = try await q.entities(for: [c.rootID(b)])

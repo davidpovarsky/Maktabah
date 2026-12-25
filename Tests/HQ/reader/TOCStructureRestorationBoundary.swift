@@ -143,7 +143,7 @@ actor TOCLoaderRefCount {
         try await section(at: locator)
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
         try await LibraryReaderRenderModel.prepare(section: section, preferredMode: .source)
     }

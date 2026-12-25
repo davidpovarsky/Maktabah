@@ -612,7 +612,7 @@ class ReaderViewModel: ViewModelBase {
 
     @MainActor
     func setReaderTextMode(_ mode: LibraryReaderTextMode) {
-        MaktabahBackendAdapter.setReaderTextMode(mode, reader: self)
+        MaayanotBackendAdapter.setReaderTextMode(mode, reader: self)
     }
     #endif
 }

@@ -96,7 +96,7 @@ struct SavedSearchPassage: Codable, Sendable {
     @MainActor
     func searchResult() -> SearchResultItem? {
         let text = NSMutableAttributedString(string: snippet)
-        let highlight = MaktabahSearchSnippetFormatter.attributes(isBold: true, isItalic: false)
+        let highlight = MaayanotSearchSnippetFormatter.attributes(isBold: true, isItalic: false)
         for mark in marks where mark.count == 2 && mark[0] >= 0 && mark[1] > 0 && mark[1] <= text.length - mark[0] {
             text.addAttributes(highlight, range: NSRange(location: mark[0], length: mark[1]))
         }

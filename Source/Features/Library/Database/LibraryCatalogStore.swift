@@ -129,7 +129,7 @@ final class LibraryCatalogStore: Sendable {
             let loadGeneration = s.loadGeneration
             let newTask = Task { [self] in
                 do {
-                    if let generic = try await MaktabahBackendAdapter.loadLibraryIfNeeded() {
+                    if let generic = try await MaayanotBackendAdapter.loadLibraryIfNeeded() {
                         await MainActor.run {
                             guard !Task.isCancelled,
                                   BackendCoordinator.shared.activeBackendID == requestedBackend,
@@ -545,7 +545,7 @@ final class LibraryCatalogStore: Sendable {
         if built || !isLoaded {
             return
         }
-        if await MainActor.run(body: { MaktabahBackendAdapter.usesGenericModels }) {
+        if await MainActor.run(body: { MaayanotBackendAdapter.usesGenericModels }) {
             state.withLock {
                 $0.archives = [:]
                 $0.archivesBuiltFromFullData = true

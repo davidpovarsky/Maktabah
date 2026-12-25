@@ -41,7 +41,7 @@ private enum AppGroupEntitlementResolver {
 /// Pengelola sinkronisasi file I/O secara aman tanpa memblokir cooperative thread pool Swift Concurrency.
 public final class FileCoordinator: Sendable {
     public static let shared = FileCoordinator()
-    private let ioQueue = DispatchQueue(label: "com.maktabah.widget.filecoordinator", qos: .utility)
+    private let ioQueue = DispatchQueue(label: "com.maayanot.widget.filecoordinator", qos: .utility)
 
     private init() {}
 

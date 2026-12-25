@@ -13,7 +13,7 @@ struct AddMaktabahNoteIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Selected Text", table: "SystemIntegration")) var selectedText: String?
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let receipt = try await MaktabahBackgroundUserDataService.shared.createNote(
+        let receipt = try await MaayanotBackgroundUserDataService.shared.createNote(
             at: passage.reference, note: note, selectedText: selectedText)
         return .result(value: receipt.persistentIdentifier,
             dialog: IntentDialog(LocalizedStringResource("Saved the note.", table: "SystemIntegration")))
@@ -29,7 +29,7 @@ struct SetMaktabahPassageFavoriteIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Favorite", table: "SystemIntegration"), default: true) var favorite: Bool
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<Bool> & ProvidesDialog {
-        _ = try await MaktabahBackgroundUserDataService.shared.setFavorite(favorite, at: passage.reference)
+        _ = try await MaayanotBackgroundUserDataService.shared.setFavorite(favorite, at: passage.reference)
         let dialog = favorite
             ? LocalizedStringResource("Added to favorites.", table: "SystemIntegration")
             : LocalizedStringResource("Removed from favorites.", table: "SystemIntegration")
@@ -46,8 +46,8 @@ struct SetMaktabahBookFavoriteIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Favorite", table: "SystemIntegration"), default: true) var favorite: Bool
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<Bool> & ProvidesDialog {
-        let work = try await MaktabahBackgroundLibraryService.shared.work(for: book.reference)
-        _ = try await MaktabahBackgroundUserDataService.shared.setFavorite(favorite,
+        let work = try await MaayanotBackgroundLibraryService.shared.work(for: book.reference)
+        _ = try await MaayanotBackgroundUserDataService.shared.setFavorite(favorite,
             at: ActionAppIdentityBridge.actionRef(work.locator))
         let dialog = favorite
             ? LocalizedStringResource("Added to favorites.", table: "SystemIntegration")

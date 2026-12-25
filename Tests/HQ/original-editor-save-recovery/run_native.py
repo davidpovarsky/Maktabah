@@ -23,7 +23,7 @@ PREFIX = "Source/ChavrusaText/Annotations/LocalEditor/"
 MOUNT = PREFIX + "AnnotationOriginalEditorMount.swift"
 UI = PREFIX + "AnnotationOriginalEditorProductionUI.swift"
 CATALOG = PREFIX + "OriginalAnnotationEditor.xcstrings"
-ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
+ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataEnvironment.swift"
 BASE = "b474116f4cb515190f7323c480e15d1b0ceb12cb"
 CASES = [
     "actual_sqlite_busy_retains_one_capture_and_retries_original_intent",
@@ -50,8 +50,8 @@ SOURCES = [
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataStorage.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift",
     "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
@@ -172,7 +172,7 @@ def main():
         dump(out / "SOURCE-INPUTS.json", report["source_inputs"])
         for path in SOURCES:
             (target / Path(path).name).write_bytes(captured[path])
-        environment_source = out / "original-MaktabahUserDataEnvironment.swift"
+        environment_source = out / "original-MaayanotUserDataEnvironment.swift"
         environment_source.write_bytes(captured[ENVIRONMENT])
         environment_path = Path(__file__).with_name("scoped_environment.py")
         environment_spec = importlib.util.spec_from_file_location("g4_scoped_environment", environment_path)

@@ -25,7 +25,7 @@ result={"schema":"hanlin-preparation-focused-source-controls-v1","started_at":st
         "scope":"Verbatim new production preparation, original private Registration/source observation/projector and original Observation/Mutex latch, surrounded by explicit test-only native/backend/SDK identity ports. Not whole-file, UIKit, original native model execution, SDK ABI or App qualification.",
         "native":"NOT_RUN","whole_app_compile":"NOT_RUN","sdk_compile":"NOT_RUN","tests_executed":False}
 try:
-    source_path="Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    source_path="Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
     observation_path="Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift"
     fixture_path=pathlib.Path(__file__).with_name("Fixture.swift.in")
     source=(repo/source_path).read_bytes()

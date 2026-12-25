@@ -342,7 +342,7 @@ extension OtzariaDatabaseDownloader {
         request.httpMethod = "GET"
         request.timeoutInterval = 60
         request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-        request.setValue("Maktabah-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
         if offset > 0 {
             request.setValue("bytes=\(offset)-", forHTTPHeaderField: "Range")
             if let validator { request.setValue(validator, forHTTPHeaderField: "If-Range") }
@@ -442,7 +442,7 @@ private final class OtzariaDownloadRoundDelegate: NSObject, URLSessionDataDelega
     ) {
         var redirected = request
         redirected.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-        redirected.setValue("Maktabah-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
+        redirected.setValue("Maayanot-iOS-Otzaria-Library", forHTTPHeaderField: "User-Agent")
         if requestedOffset > 0 {
             redirected.setValue("bytes=\(requestedOffset)-", forHTTPHeaderField: "Range")
             if let validator { redirected.setValue(validator, forHTTPHeaderField: "If-Range") }

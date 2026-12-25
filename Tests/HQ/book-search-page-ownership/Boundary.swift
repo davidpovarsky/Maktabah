@@ -133,7 +133,7 @@ enum FixtureTransitionPhase {
     static let shared = BackendCoordinator()
     var activeBackendID: BackendID = .otzaria
     var generation: UInt64 = 1
-    var usesNativeMaktabahDataPath = false
+    var usesNativeMaayanotDataPath = false
     var activeTransitionToken: UInt64 = 0
     var transitionPhase = FixtureTransitionPhase.idle
     var isTransitioning: Bool { if case .idle = transitionPhase { return false }; return true }
@@ -143,7 +143,7 @@ enum FixtureTransitionPhase {
     // ORIGINAL_COORDINATOR_METHODS
 }
 
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     // ORIGINAL_SCOPE_AND_MODEL_SWITCH
     static func searchItem(_ hit: LibrarySearchHit) throws -> SearchResultItem {
         let book = hit.locator.workKey == "controlled-book-B" ? 2 : 1

@@ -64,7 +64,7 @@ def main():
         raise RuntimeError("Insufficient room for bounded source controls")
     output.mkdir(parents=True)
     source = root / "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift"
-    binding = root / "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSefariaSurfaceBinding.swift"
+    binding = root / "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSefariaSurfaceBinding.swift"
     contract = root / "Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift"
     runtime_harness = root / "tools/test_sefaria_visible_surface_runtime.swift"
     membership_harness = root / "tools/test_sefaria_visible_surface_membership.swift"
@@ -72,7 +72,7 @@ def main():
     workspace_harness = root / "tools/test_sefaria_visible_surface_workspace_revision.swift"
     native_module = root / "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
     runtime_manager = root / "Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift"
-    workspace_binding = root / "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspacePresentationBinding.swift"
+    workspace_binding = root / "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWorkspacePresentationBinding.swift"
     bridge_text = source.read_text()
     binding_text = binding.read_text()
     baseline_bridge = args.baseline_bridge.read_text()
@@ -190,7 +190,7 @@ def main():
             "resetSourceSHA256": hashlib.sha256(reset_text.encode()).hexdigest(),
         }, indent=2, sort_keys=True) + "\n")
 
-    workspace_before = subprocess.check_output(git + ["show", args.baseline_source + ":Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspacePresentationBinding.swift"]).decode()
+    workspace_before = subprocess.check_output(git + ["show", args.baseline_source + ":Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeWorkspacePresentationBinding.swift"]).decode()
     for name, text, expected in [
         ("workspace-revision-original", workspace_before, False),
         ("workspace-revision-corrected", workspace_binding.read_text(), True),

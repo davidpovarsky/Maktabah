@@ -63,7 +63,7 @@ enum SharedTorahDataDiagnosticRunner {
                 throw LibraryBackendError.invalidResponse("annotation database was not initialized")
             }
             if backend == .otzaria {
-                guard try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible() else {
+                guard try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible() else {
                     throw LibraryBackendError.invalidResponse("installed Otzaria database was not restored")
                 }
             }
@@ -189,7 +189,7 @@ enum SharedTorahDataDiagnosticRunner {
     ) async {
         do {
             let reference = inspectorReference(for: scenario.sectionLocator)
-            let session = MaktabahTorahInspectorSession()
+            let session = MaayanotTorahInspectorSession()
             let document = try await session.repository.document(
                 for: reference,
                 providerID: backend.rawValue
@@ -303,7 +303,7 @@ enum SharedTorahDataDiagnosticRunner {
             }
             let opened = try await BackendCoordinator.shared.section(at: hit.locator)
             let exact = opened.segments.first { $0.locator == hit.locator }
-            let session = MaktabahTorahInspectorSession()
+            let session = MaayanotTorahInspectorSession()
             let reference = inspectorReference(for: hit.locator)
             let inspected = try await session.repository.document(for: reference, providerID: backend.rawValue)
             let inspectorExact = inspected.segments.contains { $0.canonicalRef == reference }
@@ -526,10 +526,10 @@ enum SharedTorahDataDiagnosticRunner {
     }
 
     private static func prepareCrossBackendIdentityIndex() throws {
-        guard try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible() else {
+        guard try OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible() else {
             throw LibraryBackendError.invalidResponse("installed Otzaria database was not restored")
         }
-        let books = try OtzariaMaktabahBridge.shared.fetchAllBooks()
+        let books = try OtzariaMaayanotBridge.shared.fetchAllBooks()
         CrossBackendBookIdentityIndex.shared.prepare(
             otzariaBooks: books.map { (id: $0.id, title: $0.book) }
         )
@@ -665,7 +665,7 @@ enum SharedTorahDataDiagnosticRunner {
     }
 
     private static func linkedOtzariaLocator() throws -> TextLocator? {
-        try OtzariaMaktabahBridge.shared.withDatabase { database in
+        try OtzariaMaayanotBridge.shared.withDatabase { database in
             try database.fetch(query: """
                 SELECT l.sourceBookId, sourceLine.lineIndex
                 FROM link l

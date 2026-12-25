@@ -44,8 +44,8 @@ final class OtzariaHanlinChatOwner {
     private(set) var navigationReceipt: HanlinHostNavigationReceipt?
     private(set) var bridgeScene: HanlinBridgeHostScene
     @ObservationIgnored private weak var manager: iOSNavigationManager?
-    @ObservationIgnored private weak var nativeSession: MaktabahNativeSceneSession?
-    @ObservationIgnored private let composition: MaktabahNativeRoutingComposition
+    @ObservationIgnored private weak var nativeSession: MaayanotNativeSceneSession?
+    @ObservationIgnored private let composition: MaayanotNativeRoutingComposition
     @ObservationIgnored private var host: OtzariaHanlinHostAdapter?
     @ObservationIgnored private var presentedSceneID: String?
     @ObservationIgnored private var pendingNavigation: OtzariaHanlinNavigationHandoff?
@@ -55,7 +55,7 @@ final class OtzariaHanlinChatOwner {
         let originalSessionID: UUID
         let namespace: HanlinConversationNamespace
         let conversationID: UUID
-        let consent: MaktabahNativeRoutingComposition.HanlinReadConsent?
+        let consent: MaayanotNativeRoutingComposition.HanlinReadConsent?
         let connection: OtzariaHanlinConnectionRequest?
         var recovery: OtzariaHanlinSetupRecovery? = nil
     }
@@ -222,8 +222,8 @@ final class OtzariaHanlinChatOwner {
         }
     }
 
-    init(manager: iOSNavigationManager, session: MaktabahNativeSceneSession,
-         composition: MaktabahNativeRoutingComposition) {
+    init(manager: iOSNavigationManager, session: MaayanotNativeSceneSession,
+         composition: MaayanotNativeRoutingComposition) {
         self.manager = manager; nativeSession = session; self.composition = composition
         // Shown on the connection page: the app's own name, from its one central source.
         // A real deployment keeps the name it was registered with (rebuildBridgeScene).
@@ -447,7 +447,7 @@ final class OtzariaHanlinChatOwner {
         else { waiting.continuation.resume() }
     }
 
-    private func retireExternalBeforeLocal() async throws -> MaktabahNativeRoutingComposition.HanlinSourcePreparation? {
+    private func retireExternalBeforeLocal() async throws -> MaayanotNativeRoutingComposition.HanlinSourcePreparation? {
         guard externalAuthority != nil || bridgeScene.isConfigured else { return nil }
         guard let authority = externalAuthority, let manager, !retired else { throw HanlinHostError.staleContext }
         let originalScene = bridgeScene
@@ -497,7 +497,7 @@ final class OtzariaHanlinChatOwner {
     }
 
     private func openConversation(conversationID: UUID?, expectedNamespace: HanlinConversationNamespace?, readReopen: ReadReopen?,
-                                  sourcePreparation: MaktabahNativeRoutingComposition.HanlinSourcePreparation? = nil) {
+                                  sourcePreparation: MaayanotNativeRoutingComposition.HanlinSourcePreparation? = nil) {
         OtzariaHanlinConnectionDiagnostic.record(.openEntered, flags: [
             .retired: retired, .hasPresentation: presentation != nil,
             .hasNavigationTask: navigationTask != nil, .hasNativeSession: nativeSession != nil,
@@ -513,7 +513,7 @@ final class OtzariaHanlinChatOwner {
         do {
             try sourcePreparation?.validate()
             try inspectorEmbedding?.validateAdmission()
-            let readConnection: (consent: MaktabahNativeRoutingComposition.HanlinReadConsent, dismissedSessionID: UUID, configurationID: UUID)?
+            let readConnection: (consent: MaayanotNativeRoutingComposition.HanlinReadConsent, dismissedSessionID: UUID, configurationID: UUID)?
             if let readReopen, let consent = readReopen.consent, let connection = readReopen.connection {
                 readConnection = (consent, readReopen.originalSessionID, connection.id)
             } else { readConnection = nil }

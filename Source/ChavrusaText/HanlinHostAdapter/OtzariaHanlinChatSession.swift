@@ -1094,7 +1094,7 @@ extension OtzariaHanlinChatSession {
                         throw HanlinHostError.denied
                     }
                     try self.validateOwner()
-                    try MaktabahHanlinConnections.enable(namespace: self.identity.context.namespace,
+                    try MaayanotHanlinConnections.enable(namespace: self.identity.context.namespace,
                         title: self.backgroundConnectionTitle(), configuration: configuration)
                 }
                 self.agent = session
@@ -1134,14 +1134,14 @@ extension OtzariaHanlinChatSession {
 
     func hasBackgroundConnection() -> Bool {
         guard !closed, (try? validateOwner()) != nil,
-              let scope = try? MaktabahHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
-        return (try? MaktabahHanlinConnections.load(scope)) != nil
+              let scope = try? MaayanotHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
+        return (try? MaayanotHanlinConnections.load(scope)) != nil
     }
 
     func disableBackgroundConnection() throws {
         guard !closed else { throw HanlinHostError.staleContext }
         try validateOwner()
-        try MaktabahHanlinConnections.disable(namespace: identity.context.namespace)
+        try MaayanotHanlinConnections.disable(namespace: identity.context.namespace)
     }
 
     private func backgroundConnectionTitle() throws -> String {

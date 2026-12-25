@@ -217,7 +217,7 @@ struct MenuGeometry {
     let alpha: Double
     let visible: CGRect
 }
-@MainActor enum MaktabahNativeSavedResultsGeometry {
+@MainActor enum MaayanotNativeSavedResultsGeometry {
     static var onNextRead: (() -> Void)?
     static func evidence(_ view: UITextView) -> MenuGeometry {
         let hook = onNextRead; onNextRead = nil; hook?()

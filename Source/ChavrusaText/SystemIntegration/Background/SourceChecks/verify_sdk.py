@@ -38,7 +38,7 @@ production = [
     repo / "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
     repo / "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
     repo / "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift",
-    background / "Integration/MaktabahBackgroundLibraryService.swift",
+    background / "Integration/MaayanotBackgroundLibraryService.swift",
     *sorted((background / "Intents").glob("*.swift")),
 ]
 commands = [

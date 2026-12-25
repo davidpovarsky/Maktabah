@@ -225,12 +225,12 @@ final class NativeSearchContinuationIntentServiceTests: XCTestCase, @unchecked S
     @MainActor func testCanonicalCustomAndVerifiedHTTPSUseSameCodecWithoutPrivateData() async throws {
         let fixture = try SearchReferenceFixture(), target = fixture.values[0]
         let service = fixture.service(), custom = try service.link(identifier: target.id)
-        XCTAssertEqual(custom.scheme, "maktabah")
+        XCTAssertEqual(custom.scheme, "maayanot")
         XCTAssertEqual(try NativePublicNavigationURLV2.decode(custom, registry: fixture.registry), target.reference.publicIntent)
         let components = try XCTUnwrap(URLComponents(url: custom, resolvingAgainstBaseURL: false))
         let universal = try XCTUnwrap(URL(string: "https://davidpovarsky.github.io/chavrusatext/action"
             + components.percentEncodedPath + "?" + (components.percentEncodedQuery ?? "")))
-        let mapped = try XCTUnwrap(NativePublicNavigationURLV2.customURL(forUniversalLink: universal, scheme: "maktabah"))
+        let mapped = try XCTUnwrap(NativePublicNavigationURLV2.customURL(forUniversalLink: universal, scheme: "maayanot"))
         XCTAssertEqual(mapped, custom)
         XCTAssertFalse(custom.absoluteString.contains("private query")); XCTAssertFalse(custom.absoluteString.contains("cursor"))
         let receipt = try await service.open(public: NativePublicNavigationURLV2.decode(mapped, registry: fixture.registry),

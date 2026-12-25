@@ -133,7 +133,7 @@ try:
     methods = [excerpt(coordinator_path, marker) for marker in [
         'func search(_ request: LibrarySearchRequest)', 'private func validate(_ requestGeneration:',
         'private func perform<T: Sendable>', 'func withExclusiveResourceUpdate<Result>']]
-    adapter = 'Source/LibraryBackend/MaktabahBackendAdapter.swift'
+    adapter = 'Source/LibraryBackend/MaayanotBackendAdapter.swift'
     scope = [excerpt(adapter, marker) for marker in [
         'static func genericSearchScope(', 'nonisolated static var usesGenericModels:']]
     boundary_raw = (TESTS / 'Boundary.swift').read_bytes()

@@ -75,7 +75,7 @@ try:
     removing=method(cleaning,"func removingHarakat()")
     report["method_slices"]["func removingHarakat()"]={"original_slice_sha256":sha(removing.encode())}
     files.append(write("OriginalBookTextDependency.swift","import Foundation\nextension String {\n"+removing+"}\n"))
-    service_path="Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift"
+    service_path="Source/ChavrusaText/SystemIntegration/Background/Integration/MaayanotBackgroundLibraryService.swift"
     service=source(service_path);files.append(write(service_path,service))
     provider=source("Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift")
     pieces=selected_ios(provider,"func section(at ")+selected_ios(provider,"func tableOfContents(for ")
@@ -90,8 +90,8 @@ try:
     mapper=mapper[:mapper.index("struct OtzariaInspectorRelationshipsProvider:")]
     files.append(write("OriginalInspectorMapper.swift",mapper))
     report["method_slices"]["OtzariaInspectorDocumentMapper"]={"original_slice_sha256":sha(mapper.encode())}
-    side=source("Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift")
-    side=side[:side.index("extension OtzariaMaktabahBridge {")]
+    side=source("Source/Otzaria/Reading/OtzariaMaayanotBridge+LineAnchors.swift")
+    side=side[:side.index("extension OtzariaMaayanotBridge {")]
     files.append(write("OriginalReadingUnitSideCache.swift",side))
     report["method_slices"]["OtzariaReadingUnitSideCache"]={"original_slice_sha256":sha(side.encode())}
     bridge=source("Source/Otzaria/App/OtzariaAppContainer.swift");pieces=[]
@@ -105,7 +105,7 @@ try:
     platform=source("Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift")
     a=platform.index("@MainActor final class BackendCoordinator {");b=platform.index("@MainActor enum BackendComposition",a)
     platform=platform[:a]+platform[b:]
-    a=platform.index("final class OtzariaMaktabahBridge: Sendable {");b=platform.index("enum ITorahSharedContainer {",a)
+    a=platform.index("final class OtzariaMaayanotBridge: Sendable {");b=platform.index("enum ITorahSharedContainer {",a)
     platform=platform[:a]+platform[b:]
     a=platform.index("@MainActor final class ActionBackendCoordinatorFacade:");b=platform.index("enum ITorahSharedContainer {",a)
     platform=platform[:a]+platform[b:]
@@ -120,11 +120,11 @@ try:
     composition=composition.replace("// ORIGINAL_LIVE_IDENTITY",identity).replace("    // ORIGINAL_FOREGROUND_FORWARDER",forwarded)
     files.append(write("ReadingActualFacadeComposition.swift",composition))
     files.append(write("ReadingActionPublicationBoundary.swift",boundary("Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift")))
-    writes=source("Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift")
+    writes=source("Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotBackgroundUserDataService.swift")
     prepare=method(writes,"func prepareNote(at ")
-    report["method_slices"]["MaktabahBackgroundUserDataService.prepareNote"]={"original_slice_sha256":sha(prepare.encode())}
-    files.append(write("OriginalNotePreparation.swift","import Foundation\nimport OtzariaActionCore\n@MainActor final class MaktabahBackgroundUserDataService {\nstatic let shared = MaktabahBackgroundUserDataService()\n"+prepare+"}\n"))
-    error_path="Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift"
+    report["method_slices"]["MaayanotBackgroundUserDataService.prepareNote"]={"original_slice_sha256":sha(prepare.encode())}
+    files.append(write("OriginalNotePreparation.swift","import Foundation\nimport OtzariaActionCore\n@MainActor final class MaayanotBackgroundUserDataService {\nstatic let shared = MaayanotBackgroundUserDataService()\n"+prepare+"}\n"))
+    error_path="Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotUserDataWriteError.swift"
     files.append(write(error_path,source(error_path)))
     for name in ("NoteSourceIdentityBoundary.swift","NoteSourceIdentityAcceptance.swift"):
         files.append(write(name,boundary("Tests/HQ/system-integration/writes/"+name)))

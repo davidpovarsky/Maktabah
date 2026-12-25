@@ -24,7 +24,7 @@ import Combine
     @MainActor static func setup(_ id: String) {
         repository.reset(id + "-A")
         OtzariaDataProfileRegistry.activeProfileID = "fixture-profile"
-        OtzariaMaktabahBridge.shared.databasePath = FixtureEnvironment.root.appendingPathComponent("owned-fixture.sqlite").path
+        OtzariaMaayanotBridge.shared.databasePath = FixtureEnvironment.root.appendingPathComponent("owned-fixture.sqlite").path
         BackendCoordinator.shared.generation += 1
         model = OtzariaTextSearchViewModel()
         model.status = .ready(documentCount: 300)
@@ -132,7 +132,7 @@ import Combine
         }
         await run("revision_changed_same_bytes") {
             await changedBeforePage("revision_changed_same_bytes") {
-                repository.invalidate(databasePath: OtzariaMaktabahBridge.shared.databasePath!)
+                repository.invalidate(databasePath: OtzariaMaayanotBridge.shared.databasePath!)
             }
         }
         await run("a_b_a_original_revision") {
@@ -195,7 +195,7 @@ import Combine
                 let pending = model.fixturePaginationTask
                 await gate.waitUntilEntered()
                 if id == "revision_during_query" {
-                    repository.invalidate(databasePath: OtzariaMaktabahBridge.shared.databasePath!)
+                    repository.invalidate(databasePath: OtzariaMaayanotBridge.shared.databasePath!)
                 } else { repository.replace(Data("replaced-inside-query".utf8), advance: 0) }
                 gate.release(); await pending?.value
                 check(repository.requests.count == 2, "the controlled query actually began before replacement")
@@ -332,7 +332,7 @@ import Combine
                 model.loadNextPage(); let pending = model.fixturePaginationTask
                 await gate.waitUntilEntered()
                 switch selector {
-                case "path": OtzariaMaktabahBridge.shared.databasePath = FixtureEnvironment.root.appendingPathComponent("other-owned.sqlite").path
+                case "path": OtzariaMaayanotBridge.shared.databasePath = FixtureEnvironment.root.appendingPathComponent("other-owned.sqlite").path
                 case "profile": OtzariaDataProfileRegistry.activeProfileID = "other-profile"
                 default: BackendCoordinator.shared.generation += 1
                 }

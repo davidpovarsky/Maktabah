@@ -12,10 +12,10 @@ final class MaktabahSaveShareViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        MaktabahSystemAppearance.prepare()
+        MaayanotSystemAppearance.prepare()
         let session = MaktabahShareWriteSession()
         self.session = session
-        MaktabahExtensionViewHost.install(
+        MaayanotExtensionViewHost.install(
             MaktabahSaveShareView(session: session, cancel: { [weak self] in
                 self?.cancel()
             }, saved: { [weak self] _ in
@@ -26,7 +26,7 @@ final class MaktabahSaveShareViewController: UIViewController {
         inputTask = Task { [weak self, weak session] in
             guard let self, let session, let context = extensionContext else { return }
             do {
-                let input = try await MaktabahExtensionInputLoader.load(from: context)
+                let input = try await MaayanotExtensionInputLoader.load(from: context)
                 try Task.checkCancellation()
                 guard !didFinish else { return }
                 session.reader.receive(input)
@@ -60,7 +60,7 @@ final class MaktabahSaveShareViewController: UIViewController {
         // The explicit original Copy Source action authorizes this export.
         UIPasteboard.general.string = text
         let item = NSExtensionItem()
-        item.attributedTitle = NSAttributedString(string: MaktabahShareCopy.source)
+        item.attributedTitle = NSAttributedString(string: MaayanotShareCopy.source)
         item.attributedContentText = NSAttributedString(string: text)
         item.attachments = [NSItemProvider(object: text as NSString)]
         extensionContext?.completeRequest(returningItems: [item])

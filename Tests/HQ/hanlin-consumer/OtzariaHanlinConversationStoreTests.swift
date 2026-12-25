@@ -40,7 +40,7 @@ final class OtzariaHanlinConversationStoreTests: XCTestCase {
             messages: [user, answer], presentations: [answer.id: snapshot], activities: [],
             reasoning: [answer.id: "Actual stored reasoning"],
             sources: [.init(id: UUID(), messageID: answer.id,
-                destination: URL(string: "maktabah://action/v2/native.reader?route=opaque-unit-record-only")!)])
+                destination: URL(string: "maayanot://action/v2/native.reader?route=opaque-unit-record-only")!)])
         return (root, identity, history)
     }
 

@@ -29,7 +29,7 @@ enum QueryFixtureProviderError: Error { case unavailable }
 #if !NATIVE_APPINTENTS_TYPECHECK
 protocol EntityStringQuery {}
 struct IntentExecutionTargets: Sendable { static let appIntentsExtension = Self() }
-@MainActor enum MaktabahBackgroundPickerSource { static var selected: BackendID = .sefaria }
+@MainActor enum MaayanotBackgroundPickerSource { static var selected: BackendID = .sefaria }
 struct MaktabahBackgroundBookEntity: Sendable {
     let id: String
     let name: String
@@ -75,8 +75,8 @@ struct MaktabahBackgroundLocationEntity: Sendable {
     }
 }
 
-@MainActor final class MaktabahBackgroundLibraryService {
-    static let shared = MaktabahBackgroundLibraryService()
+@MainActor final class MaayanotBackgroundLibraryService {
+    static let shared = MaayanotBackgroundLibraryService()
     enum Mode { case live, suspended, providerError, providerCancellation }
     var mode = Mode.live
     var gate = QueryFixtureGate()

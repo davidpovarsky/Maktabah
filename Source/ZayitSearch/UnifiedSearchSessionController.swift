@@ -305,7 +305,7 @@ final class UnifiedSearchSessionController {
     // MARK: - Backend Awareness
 
     var isSefaria: Bool {
-        !BackendCoordinator.shared.usesNativeMaktabahDataPath
+        !BackendCoordinator.shared.usesNativeMaayanotDataPath
     }
 
     var availableScopes: [UnifiedSearchScope] {
@@ -840,7 +840,7 @@ final class UnifiedSearchSessionController {
     func resolveBook(from item: SearchResultItem) -> BooksData? {
         if let locator = item.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
-            return MaktabahBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryCatalogStore.shared)
+            return MaayanotBackendAdapter.resolveBook(for: resolved.sectionLocator, in: LibraryCatalogStore.shared)
         }
         return OtzariaSearchResultResolver.resolveBook(
             from: item,
@@ -1014,7 +1014,7 @@ final class UnifiedSearchSessionController {
     }
 
     #if os(iOS)
-    let nativeSearchContinuation = MaktabahNativeSearchContinuationSource()
+    let nativeSearchContinuation = MaayanotNativeSearchContinuationSource()
     var nativeContinuationGeneration: Int { searchGeneration }
     var nativeContinuationAcceptsUpdates: Bool { acceptsEngineUpdates }
     var nativeContinuationIsBusy: Bool { originalBackendIsBusy }
@@ -1077,7 +1077,7 @@ final class UnifiedSearchSessionController {
                 part: 1,
                 attributedText: attr,
                 backendLocator: locator,
-                locationDisplayText: OtzariaMaktabahBridge.shared.readableReference(hit.reference,
+                locationDisplayText: OtzariaMaayanotBridge.shared.readableReference(hit.reference,
                     title: hit.bookTitle, bookID: Int(hit.bookId), lineIndex: hit.lineIndex),
                 highlightTerms: hit.matchedTerms,
                 backendHitID: zayitHitID(hit)

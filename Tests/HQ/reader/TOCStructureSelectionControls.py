@@ -133,7 +133,7 @@ final class LegacyIdentitySharedDatabase: @unchecked Sendable {
 @MainActor final class ComponentOwnerBoundary {
     func retirePresentation() { fatalError("Native component routing is outside this probe") }
 }
-enum MaktabahNativeTOCComponents { static let destination = 0 }
+enum MaayanotNativeTOCComponents { static let destination = 0 }
 @Observable @MainActor final class SelectedLocation {
     var id: Int?
     init(_ id: Int?) { self.id = id }

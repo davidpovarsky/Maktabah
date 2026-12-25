@@ -470,32 +470,32 @@
         }
       }
     },
-    "Maktabah destination": {
+    "Maayanot destination": {
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יעד באוצריא"
+            "value": "יעד במעיינות"
           }
         }
       }
     },
-    "Open Maktabah destination": {
+    "Open Maayanot destination": {
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת יעד באוצריא"
+            "value": "פתיחת יעד במעיינות"
           }
         }
       }
     },
-    "Open an available destination in the current Maktabah library.": {
+    "Open an available destination in the current Maayanot library.": {
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת יעד זמין בספריית אוצריא הפעילה."
+            "value": "פתיחת יעד זמין בספרייה הפעילה."
           }
         }
       }
@@ -520,12 +520,12 @@
         }
       }
     },
-    "Maktabah book": {
+    "Maayanot book": {
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ספר באוצריא"
+            "value": "ספר במעיינות"
           }
         }
       }
@@ -550,12 +550,12 @@
         }
       }
     },
-    "Choose a book and a source chapter or passage from the current library, then open it in the selected Maktabah window.": {
+    "Choose a book and a source chapter or passage from the current library, then open it in the selected Maayanot window.": {
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירת ספר ופרק או קטע מהספרייה הפעילה ופתיחתם בחלון אוצריא שנבחר."
+            "value": "בחירת ספר ופרק או קטע מהספרייה הפעילה ופתיחתם בחלון מעיינות שנבחר."
           }
         }
       }
@@ -2811,7 +2811,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maktabah memerlukan file database utama (~17,96 MB) yang diunduh sekali saat pertama kali dibuka. File akan disimpan di folder Application Support."
+            "value": "Maayanot memerlukan file database utama (~17,96 MB) yang diunduh sekali saat pertama kali dibuka. File akan disimpan di folder Application Support."
           }
         },
         "he": {
@@ -4718,19 +4718,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maktabah"
+            "value": "Maayanot"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maktabah"
+            "value": "Maayanot"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מקטבה"
+            "value": "מעיינות"
           }
         }
       }
@@ -15431,18 +15431,18 @@
         }
       }
     },
-    "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab.": {
+    "Choose a source passage, a commentary book and an existing Maayanot window. Open the original commentary reader in a new tab.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab."
+            "value": "Choose a source passage, a commentary book and an existing Maayanot window. Open the original commentary reader in a new tab."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחרו קטע מקור, ספר פירוש וחלון קיים של אוצריא. הפירוש ייפתח בקורא המקורי בטאב חדש."
+            "value": "בחרו קטע מקור, ספר פירוש וחלון קיים של מעיינות. הפירוש ייפתח בקורא המקורי בטאב חדש."
           }
         }
       }
@@ -15479,18 +15479,18 @@
         }
       }
     },
-    "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review.": {
+    "Choose the exact passage already selected in the original reader and its Maayanot window. Open an unsaved draft in the original note editor for review.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review."
+            "value": "Choose the exact passage already selected in the original reader and its Maayanot window. Open an unsaved draft in the original note editor for review."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחרו את הקטע המדויק שכבר מסומן בקורא המקורי ואת החלון שלו באוצריא. טיוטה שלא נשמרה תיפתח לעיון בעורך ההערות המקורי."
+            "value": "בחרו את הקטע המדויק שכבר מסומן בקורא המקורי ואת החלון שלו במעיינות. טיוטה שלא נשמרה תיפתח לעיון בעורך ההערות המקורי."
           }
         }
       }
@@ -15703,18 +15703,18 @@
         }
       }
     },
-    "Open the original Reader at an existing saved history position in the selected Maktabah window.": {
+    "Open the original Reader at an existing saved history position in the selected Maayanot window.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the original Reader at an existing saved history position in the selected Maktabah window."
+            "value": "Open the original Reader at an existing saved history position in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת הקורא במיקום הקריאה השמור בהיסטוריה, בחלון אוצריא שנבחר."
+            "value": "פתיחת הקורא במיקום הקריאה השמור בהיסטוריה, בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16071,34 +16071,34 @@
         }
       }
     },
-    "Select the first tab group of an original study profile in the current library of the selected Maktabah window.": {
+    "Select the first tab group of an original study profile in the current library of the selected Maayanot window.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select the first tab group of an original study profile in the current library of the selected Maktabah window."
+            "value": "Select the first tab group of an original study profile in the current library of the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירת קבוצת הטאבים הראשונה בפרופיל לימוד קיים, בספרייה הנוכחית של חלון אוצריא שנבחר."
+            "value": "בחירת קבוצת הטאבים הראשונה בפרופיל לימוד קיים, בספרייה הנוכחית של חלון מעיינות שנבחר."
           }
         }
       }
     },
-    "Select an original tab group in the current study profile and library of the selected Maktabah window.": {
+    "Select an original tab group in the current study profile and library of the selected Maayanot window.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select an original tab group in the current study profile and library of the selected Maktabah window."
+            "value": "Select an original tab group in the current study profile and library of the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירת קבוצת טאבים קיימת בפרופיל הלימוד ובספרייה הנוכחיים בחלון אוצריא שנבחר."
+            "value": "בחירת קבוצת טאבים קיימת בפרופיל הלימוד ובספרייה הנוכחיים בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16235,62 +16235,62 @@
         }
       }
     },
-    "Maktabah is waiting for the destination to become visible.": {
+    "Maayanot is waiting for the destination to become visible.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אוצריא ממתינה להצגת היעד."
+            "value": "מעיינות ממתינה להצגת היעד."
           }
         }
       }
     },
-    "Open Maktabah to continue navigation.": {
+    "Open Maayanot to continue navigation.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לפתוח את אוצריא כדי להמשיך בניווט."
+            "value": "יש לפתוח את מעיינות כדי להמשיך בניווט."
           }
         }
       }
     },
-    "Select the requested library in Maktabah before continuing.": {
+    "Select the requested library in Maayanot before continuing.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לבחור את הספרייה המבוקשת באוצריא לפני ההמשך."
+            "value": "יש לבחור את הספרייה המבוקשת במעיינות לפני ההמשך."
           }
         }
       }
     },
-    "Choose the destination window in Maktabah.": {
+    "Choose the destination window in Maayanot.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לבחור את חלון היעד באוצריא."
+            "value": "יש לבחור את חלון היעד במעיינות."
           }
         }
       }
     },
-    "Confirm this request in Maktabah.": {
+    "Confirm this request in Maayanot.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לאשר את הבקשה באוצריא."
+            "value": "יש לאשר את הבקשה במעיינות."
           }
         }
       }
@@ -16319,14 +16319,14 @@
         }
       }
     },
-    "The destination is not ready. Try again in Maktabah.": {
+    "The destination is not ready. Try again in Maayanot.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "היעד עדיין אינו מוכן. יש לנסות שוב באוצריא."
+            "value": "היעד עדיין אינו מוכן. יש לנסות שוב במעיינות."
           }
         }
       }
@@ -16343,14 +16343,14 @@
         }
       }
     },
-    "Maktabah could not display this destination.": {
+    "Maayanot could not display this destination.": {
       "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
       "extractionState": "manual",
       "localizations": {
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אוצריא לא הצליחה להציג את היעד."
+            "value": "מעיינות לא הצליחה להציג את היעד."
           }
         }
       }
@@ -16372,19 +16372,19 @@
         }
       }
     },
-    "Open a Settings section or control in the selected Maktabah window.": {
+    "Open a Settings section or control in the selected Maayanot window.": {
       "comment": "Native feature navigation intent or query entry.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open a Settings section or control in the selected Maktabah window."
+            "value": "Open a Settings section or control in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת סעיף או פקד בהגדרות בחלון אוצריא שנבחר."
+            "value": "פתיחת סעיף או פקד בהגדרות בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16423,19 +16423,19 @@
         }
       }
     },
-    "Show the book's table of contents or selected entry in the selected Maktabah window.": {
+    "Show the book's table of contents or selected entry in the selected Maayanot window.": {
       "comment": "Native feature navigation intent or query entry.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show the book's table of contents or selected entry in the selected Maktabah window."
+            "value": "Show the book's table of contents or selected entry in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצגת תוכן העניינים של הספר או הפריט הנבחר בחלון אוצריא שנבחר."
+            "value": "הצגת תוכן העניינים של הספר או הפריט הנבחר בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16474,19 +16474,19 @@
         }
       }
     },
-    "Open reading history in the selected Maktabah window.": {
+    "Open reading history in the selected Maayanot window.": {
       "comment": "Native feature navigation intent or query entry.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open reading history in the selected Maktabah window."
+            "value": "Open reading history in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתיחת היסטוריית הקריאה בחלון אוצריא שנבחר."
+            "value": "פתיחת היסטוריית הקריאה בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16627,19 +16627,19 @@
         }
       }
     },
-    "Search for an exact phrase in the current library and display its results in the selected Maktabah window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library.": {
+    "Search for an exact phrase in the current library and display its results in the selected Maayanot window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search for an exact phrase in the current library and display its results in the selected Maktabah window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library."
+            "value": "Search for an exact phrase in the current library and display its results in the selected Maayanot window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חיפוש ביטוי מדויק בספרייה הפעילה והצגת התוצאות בחלון אוצריא שנבחר. סינון לפי ספרים זמין בספריית אוצריא. אפשרויות המיון תלויות בספרייה שנבחרה."
+            "value": "חיפוש ביטוי מדויק בספרייה הפעילה והצגת התוצאות בחלון מעיינות שנבחר. סינון לפי ספרים זמין בספריית אוצריא. אפשרויות המיון תלויות בספרייה שנבחרה."
           }
         }
       }
@@ -16746,19 +16746,19 @@
         }
       }
     },
-    "Reveal an existing reading-history card in the selected Maktabah window.": {
+    "Reveal an existing reading-history card in the selected Maayanot window.": {
       "comment": "Native History/Favorites record intent or query entry.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reveal an existing reading-history card in the selected Maktabah window."
+            "value": "Reveal an existing reading-history card in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצגת כרטיס קיים מהיסטוריית הקריאה בחלון אוצריא שנבחר."
+            "value": "הצגת כרטיס קיים מהיסטוריית הקריאה בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16797,19 +16797,19 @@
         }
       }
     },
-    "Reveal an existing favorite card in the selected Maktabah window.": {
+    "Reveal an existing favorite card in the selected Maayanot window.": {
       "comment": "Native History/Favorites record intent or query entry.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reveal an existing favorite card in the selected Maktabah window."
+            "value": "Reveal an existing favorite card in the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצגת כרטיס מועדף קיים בחלון אוצריא שנבחר."
+            "value": "הצגת כרטיס מועדף קיים בחלון מעיינות שנבחר."
           }
         }
       }
@@ -16882,19 +16882,19 @@
         }
       }
     },
-    "Select an existing reader tab in the current study profile, group and library of the selected Maktabah window.": {
+    "Select an existing reader tab in the current study profile, group and library of the selected Maayanot window.": {
       "comment": "Original live Reader-tab App Intent. Interpolation follows the existing destination/book catalog contract; Apple metadata extraction remains required.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select an existing reader tab in the current study profile, group and library of the selected Maktabah window."
+            "value": "Select an existing reader tab in the current study profile, group and library of the selected Maayanot window."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירת כרטיסיית קריאה קיימת בפרופיל הלימוד, בקבוצה ובספרייה הנוכחיים בחלון אוצריא שנבחר."
+            "value": "בחירת כרטיסיית קריאה קיימת בפרופיל הלימוד, בקבוצה ובספרייה הנוכחיים בחלון מעיינות שנבחר."
           }
         }
       }

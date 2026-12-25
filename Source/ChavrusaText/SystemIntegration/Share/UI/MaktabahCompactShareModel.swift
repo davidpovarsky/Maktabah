@@ -24,7 +24,7 @@ final class MaktabahCompactShareModel {
     var searchMode: ActionSearchQuery.Mode = .phrase {
         didSet { if oldValue != searchMode { searchConfigurationDidChange() } }
     }
-    private(set) var input: MaktabahSharedInput?
+    private(set) var input: MaayanotSharedInput?
     private(set) var hits: [ActionSearchHit] = []
     private(set) var catalog: [LibraryCatalogNode] = []
     private(set) var nextOffset: Int?
@@ -44,7 +44,7 @@ final class MaktabahCompactShareModel {
     private(set) var selectedTextMode: LibraryReaderTextMode?
     var showReader = false
 
-    @ObservationIgnored private let service: MaktabahBackgroundLibraryService
+    @ObservationIgnored private let service: MaayanotBackgroundLibraryService
     @ObservationIgnored private var searchTask: Task<Void, Never>?
     @ObservationIgnored private var readTask: Task<Void, Never>?
     @ObservationIgnored private var catalogTask: Task<Void, Never>?
@@ -55,14 +55,14 @@ final class MaktabahCompactShareModel {
     @ObservationIgnored private var sourceEntriesTask: Task<Void, Never>?
     @ObservationIgnored private var sourceEntriesGeneration = UUID()
 
-    init(service: MaktabahBackgroundLibraryService = .shared) {
+    init(service: MaayanotBackgroundLibraryService = .shared) {
         self.service = service
         let shared = UserDefaults(suiteName: "group.com.davidpovarsky.chavrusatext")
         backend = shared?.string(forKey: BackendCoordinator.selectionDefaultsKey)
             .flatMap(BackendID.init(rawValue:)) ?? .otzaria
     }
 
-    func receive(_ input: MaktabahSharedInput) {
+    func receive(_ input: MaayanotSharedInput) {
         self.input = input
         query = input.initialQuery
         isLoadingInput = false
@@ -99,8 +99,8 @@ final class MaktabahCompactShareModel {
 
     func search(loadMore: Bool = false) {
         let value = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !value.isEmpty else { errorMessage = MaktabahShareCopy.enterQuery; return }
-        guard value.count <= 512 else { errorMessage = MaktabahShareCopy.longQuery; return }
+        guard !value.isEmpty else { errorMessage = MaayanotShareCopy.enterQuery; return }
+        guard value.count <= 512 else { errorMessage = MaayanotShareCopy.longQuery; return }
         guard !loadMore || nextOffset != nil else { return }
         searchTask?.cancel()
         let generation = UUID()
@@ -136,7 +136,7 @@ final class MaktabahCompactShareModel {
         searchTask?.cancel()
         searchGeneration = UUID()
         isSearching = false
-        errorMessage = MaktabahShareCopy.cancelled
+        errorMessage = MaayanotShareCopy.cancelled
     }
 
     func loadCatalog() {
@@ -404,17 +404,17 @@ final class MaktabahCompactShareModel {
     }
 
     private func message(_ error: Error) -> String {
-        if error is CancellationError { return MaktabahShareCopy.cancelled }
-        if let error = error as? MaktabahShareInputError {
+        if error is CancellationError { return MaayanotShareCopy.cancelled }
+        if let error = error as? MaayanotShareInputError {
             switch error {
-            case .tooLarge: return MaktabahShareCopy.inputTooLarge
-            case .unsupported: return MaktabahShareCopy.unsupported
+            case .tooLarge: return MaayanotShareCopy.inputTooLarge
+            case .unsupported: return MaayanotShareCopy.unsupported
             }
         }
         if let error = error as? LocalizedError, let description = error.errorDescription {
             return description
         }
-        return MaktabahShareCopy.failure
+        return MaayanotShareCopy.failure
     }
 }
 #endif

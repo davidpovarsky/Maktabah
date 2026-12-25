@@ -65,7 +65,7 @@
 }
 
 #if ORIGINAL_PUBLIC_EFFECT_BOUNDARY
-extension LateEffectDriver: MaktabahNativeOriginalEffectSceneDriver {
+extension LateEffectDriver: MaayanotNativeOriginalEffectSceneDriver {
     func retainOriginalPublicEffect(_ command: UISceneCommand,
         validateBeforeEffect: @escaping @MainActor () throws -> Void,
         beforeEffect: @escaping @MainActor () throws -> Void) throws {
@@ -82,8 +82,8 @@ extension LateEffectDriver: MaktabahNativeOriginalEffectSceneDriver {
             let f = try await PublicConsumerFixture(.otzaria)
             let state = InvocationProbeState()
             let driver = LateEffectDriver(f.driver, state: state, deferred: deferred)
-            let wrapper = MaktabahNativePublicInvocationDriver(original: driver)
-            let source = MaktabahNativePublicInvocation(invocation: f.invocation, sceneID: f.sceneID,
+            let wrapper = MaayanotNativePublicInvocationDriver(original: driver)
+            let source = MaayanotNativePublicInvocation(invocation: f.invocation, sceneID: f.sceneID,
                 snapshot: { try f.backend.currentBackendSnapshot() }, identity: { admitted, _ in
                     guard state.ownerAlive else { throw ActionPortError.staleState }
                     if let admitted {

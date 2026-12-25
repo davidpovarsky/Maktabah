@@ -12,7 +12,7 @@ import OtzariaActionCore
         ActionBackendCoordinatorFacade(coordinator: coordinator,
             currentEpoch: { coordinator.activeBackendID == .sefariaEmbedded ? 1 : nil },
             resourceWitness: {
-                let bridge = OtzariaMaktabahBridge.shared
+                let bridge = OtzariaMaayanotBridge.shared
                 let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
                 return .init(databaseGeneration: bridge.generationSnapshot(), searchRevision: 0,
                     profileID: OtzariaDataProfileRegistry.activeProfileID,

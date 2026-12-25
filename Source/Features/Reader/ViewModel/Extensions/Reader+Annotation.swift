@@ -18,7 +18,7 @@ final class ReaderAnnotationMenuSource {
     private let connection: AnnotationLocalEditorConnection
     private let sourceText: String
     private let original: Annotation?
-    private let observation: MaktabahNativeComponentSourceObservation
+    private let observation: MaayanotNativeComponentSourceObservation
     private let lifetime: AnnotationLocalEditorLifetime
     private let storeChanges: AnyCancellable
     private let validatePresentation: () throws -> Void
@@ -33,7 +33,7 @@ final class ReaderAnnotationMenuSource {
         // cannot restore a retained menu, even when the final values compare equal.
         // The store sends on the writer's thread, so the sink is @Sendable.
         let storeChanges = store.events.sink { @Sendable _ in lifetime.retire() }
-        let observation = MaktabahNativeComponentSourceObservation {
+        let observation = MaayanotNativeComponentSourceObservation {
             _ = reader.currentBook; _ = reader.currentContentId; _ = reader.contentText
             _ = reader.currentPage; _ = reader.currentPart; _ = reader.currentDestination
             _ = reader.currentLocator; _ = reader.selectedTextVersion; _ = reader.backendSection

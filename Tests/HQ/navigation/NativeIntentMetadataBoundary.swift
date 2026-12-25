@@ -31,7 +31,7 @@ enum FixtureBoundaryError: Error { case unexpectedNativeExecution }
     func revoke() { revoked += 1 }
 }
 @MainActor final class FixtureManager {}
-@MainActor final class MaktabahNativeSceneSession {
+@MainActor final class MaayanotNativeSceneSession {
     struct Presentation { let inspectorAvailable: Bool }
     let sceneID: UIStableID
     let directory: NativeSceneDirectory
@@ -93,7 +93,7 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
 @MainActor final class FixtureSink: ActionUICommandSink {
     func open(_ command: ActionOpenReaderCommand) async throws -> ActionUIAcknowledgement { throw FixtureBoundaryError.unexpectedNativeExecution }
 }
-@MainActor final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort {
+@MainActor final class MaayanotNativeRoutingComposition: UIDestinationEligibilityPort {
     let backend: FixtureBackend
     let authority: NativeNavigationAuthority
     let directory: NativeSceneDirectory
@@ -101,7 +101,7 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
     let registry: UIDestinationRegistry
     struct Registration {
         let managerID: ObjectIdentifier
-        let session: MaktabahNativeSceneSession
+        let session: MaayanotNativeSceneSession
         let lease: NativeNavigationAuthority.Lease
         let windowNumber: Int
         var publicBinding: (any UIPublicNavigationEligibilityPort)? = nil
@@ -122,10 +122,10 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
         core = try ActionExecutor(state: backend, resolver: ports, search: ports, ui: FixtureSink(), navigationAuthority: authority)
         // ACTUAL_REGISTRY_INITIALIZATION
     }
-    @discardableResult func mountFixture(_ rawID: String = "scene.A", foreground: Bool) throws -> MaktabahNativeSceneSession {
+    @discardableResult func mountFixture(_ rawID: String = "scene.A", foreground: Bool) throws -> MaayanotNativeSceneSession {
         let sceneID = UIStableID(rawValue: rawID)!, manager = FixtureManager()
         managers.append(manager)
-        let session = MaktabahNativeSceneSession(sceneID: sceneID, directory: directory, foreground: foreground)
+        let session = MaayanotNativeSceneSession(sceneID: sceneID, directory: directory, foreground: foreground)
         let lease = try authority.mount(sceneID: sceneID, foreground: foreground)
         // ACTUAL_COMPOSITION_MOUNT_VALIDATOR
         scenes[sceneID] = .init(managerID: ObjectIdentifier(manager), session: session, lease: lease, windowNumber: managers.count)
@@ -137,15 +137,15 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
         guard let service = AppDependencyManager.shared.native else { throw FixtureBoundaryError.unexpectedNativeExecution }
         return .init(service: service)
     }
-    func rootID(_ session: MaktabahNativeSceneSession) -> String {
+    func rootID(_ session: MaayanotNativeSceneSession) -> String {
         NativeIntentService.Destination(backend: backend.value.backend, destination: .init(rawValue: "native.library")!, title: "Library", sceneID: session.sceneID).id
     }
-    func holdOriginalContext(_ session: MaktabahNativeSceneSession) throws -> ActionExecutionContext {
+    func holdOriginalContext(_ session: MaayanotNativeSceneSession) throws -> ActionExecutionContext {
         let value = context(sceneID: session.sceneID, origin: .appIntent, snapshot: backend.value)
         try issue(value, sceneID: session.sceneID)
         return value
     }
-    func releaseOriginalContext(_ value: ActionExecutionContext, session: MaktabahNativeSceneSession) {
+    func releaseOriginalContext(_ value: ActionExecutionContext, session: MaayanotNativeSceneSession) {
         finish(value, sceneID: session.sceneID)
     }
     func invalidateHanlin(sceneID: UIStableID) {}

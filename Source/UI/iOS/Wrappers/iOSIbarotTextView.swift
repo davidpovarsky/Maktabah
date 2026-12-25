@@ -957,7 +957,7 @@ struct PullNavigationIndicator: UIViewRepresentable {
 
 /// SwiftUI Wrapper for iOSCustomIbarotTextView
 struct iOSIbarotTextView: UIViewRepresentable {
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager?
     #if !MAKTABAH_EXTENSION
     @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
@@ -2046,7 +2046,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                           !textView.isDragging, !textView.isTracking, !textView.isDecelerating else {
                         throw ReaderAnnotationMenuSource.stale()
                     }
-                    let geometry = MaktabahNativeSavedResultsGeometry.evidence(textView)
+                    let geometry = MaayanotNativeSavedResultsGeometry.evidence(textView)
                     guard geometry.foreground, !geometry.hidden, !geometry.transitioning,
                           geometry.alpha >= 0.95, geometry.visible.width > 1, geometry.visible.height > 1 else {
                         throw ReaderAnnotationMenuSource.stale()
@@ -2164,7 +2164,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             }
             // The ORIGINAL setters publish even equal/same-ID replacements,
             // including legacy layout without a workspace adapter.
-            let owner = MaktabahNativeComponentSourceObservation(publications: [
+            let owner = MaayanotNativeComponentSourceObservation(publications: [
                 manager.readerSelectionReadPublication, manager.nativeModePresentationPublication
             ]) {
                 _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedBook
@@ -2247,7 +2247,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                         guard case .success(let actualMapping) = mapped, actualMapping.sourceRange == sourceRange else {
                             throw OtzariaReaderStudyViewWitness.WitnessError.stale
                         }
-                        let geometry = MaktabahNativeSavedResultsGeometry.evidence(textView)
+                        let geometry = MaayanotNativeSavedResultsGeometry.evidence(textView)
                         guard geometry.foreground, !geometry.hidden, !geometry.transitioning,
                               geometry.alpha >= 0.95, geometry.visible.width > 1, geometry.visible.height > 1,
                               Self.sharePresenter(in: window) === presenter,

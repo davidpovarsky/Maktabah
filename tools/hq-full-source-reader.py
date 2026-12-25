@@ -58,9 +58,9 @@ def main():
     if args.stress_only:
         # Compile the complete ORIGINAL cache class without the unrelated app
         # bridge extension. Its bytes are copied verbatim, never reimplemented.
-        side_path=ROOT/"Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift"
+        side_path=ROOT/"Source/Otzaria/Reading/OtzariaMaayanotBridge+LineAnchors.swift"
         side=side_path.read_text(encoding="utf-8")
-        marker="extension OtzariaMaktabahBridge {"
+        marker="extension OtzariaMaayanotBridge {"
         assert side.count(marker)==1 and side.startswith("import Foundation\n")
         prefix=side.split(marker)[0]
         generated=owned/"OriginalReadingUnitSideCache.swift"

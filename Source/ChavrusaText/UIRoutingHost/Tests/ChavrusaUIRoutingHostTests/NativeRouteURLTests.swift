@@ -16,15 +16,25 @@ final class NativeRouteURLTests: XCTestCase {
         XCTAssertEqual(try NativeRouteURL.decode(url, registry: registry), .route(input))
     }
     func testLegacyLinksAreDelegatedUnchanged() throws {
-        for value in ["maktabah://history?bkId=103&contentId=5", "maktabah://annotation?id=17"] {
+        for value in ["maayanot://history?bkId=103&contentId=5", "maayanot://annotation?id=17"] {
             let url = URL(string: value)!
             XCTAssertEqual(try NativeRouteURL.decode(url, registry: registry()), .legacy(url))
         }
     }
+    func testLinksWithTheOldSchemeStillOpenButAreNeverPublished() throws {
+        let input = route(), registry = try registry()
+        let current = try NativeRouteURL.encode(input, registry: registry)
+        XCTAssertEqual(current.scheme, "maayanot")
+        let old = try XCTUnwrap(URL(string: current.absoluteString.replacingOccurrences(
+            of: "maayanot://", with: "maktabah://")))
+        XCTAssertEqual(try NativeRouteURL.decode(old, registry: registry), .route(input))
+        XCTAssertThrowsError(try NativeRouteURL.decode(old, scheme: "maayanot-debug", registry: registry))
+        XCTAssertThrowsError(try NativeRouteURL.encode(input, scheme: "maktabah", registry: registry))
+    }
     func testDebugSchemeIsExplicitAndReleaseDoesNotAcceptIt() throws {
-        let url = URL(string: "maktabah-debug://history?bkId=103")!
+        let url = URL(string: "maayanot-debug://history?bkId=103")!
         XCTAssertThrowsError(try NativeRouteURL.decode(url, registry: registry()))
-        XCTAssertEqual(try NativeRouteURL.decode(url, scheme: "maktabah-debug", registry: registry()), .legacy(url))
+        XCTAssertEqual(try NativeRouteURL.decode(url, scheme: "maayanot-debug", registry: registry()), .legacy(url))
     }
     func testRejectsUnknownAndContradictoryParameters() throws {
         let registry = try registry(), url = try NativeRouteURL.encode(route(), registry: registry)
@@ -45,7 +55,7 @@ final class NativeRouteURLTests: XCTestCase {
     }
     func testRejectsPaddingInvalidEncodingAndOversizedURL() throws {
         let registry = try registry(), url = try NativeRouteURL.encode(route(), registry: registry).absoluteString
-        for value in [url + "=", "maktabah://action/v1/fixture.reader?route=a", "maktabah://action/v1/fixture.reader?route=" + String(repeating: "a", count: 6_145)] {
+        for value in [url + "=", "maayanot://action/v1/fixture.reader?route=a", "maayanot://action/v1/fixture.reader?route=" + String(repeating: "a", count: 6_145)] {
             XCTAssertThrowsError(try NativeRouteURL.decode(URL(string: value)!, registry: registry))
         }
     }
@@ -53,7 +63,7 @@ final class NativeRouteURLTests: XCTestCase {
         let registry = try registry()
         let data = Data("{\"version\":1,\"destination\":\"fixture.reader\",\"requestId\":\"\(UUID())\",\"state\":{\"privateState\":{\"draftNote\":\"secret\"}}}".utf8)
         let token = data.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        XCTAssertThrowsError(try NativeRouteURL.decode(URL(string: "maktabah://action/v1/fixture.reader?route=" + token)!, registry: registry))
+        XCTAssertThrowsError(try NativeRouteURL.decode(URL(string: "maayanot://action/v1/fixture.reader?route=" + token)!, registry: registry))
     }
     func testEmptyProductionRegistryDoesNotInstallFixtureRoutes() throws {
         let url = try NativeRouteURL.encode(route(), registry: registry())

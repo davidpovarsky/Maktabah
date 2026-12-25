@@ -26,7 +26,7 @@ enum MaktabahOriginalNoteCommit {
                      authorizing: () throws -> Void) throws -> Result {
         guard annotation.id == nil, let record = annotation.ckRecordId,
               let scope = LibraryStudyAnnotationScope(recordID: record), scope.uuid == requestID,
-              payloadDigest.utf8.count == 64 else { throw MaktabahUserDataWriteError.changedSource }
+              payloadDigest.utf8.count == 64 else { throw MaayanotUserDataWriteError.changedSource }
         let database = connection.database
         return try database.withSerializedAccess {
             try connection.lifetime.withCurrent {
@@ -36,7 +36,7 @@ enum MaktabahOriginalNoteCommit {
                     try database.execute(query: createSQL)
                     let columns = Set(database.tableColumns(tableName: table))
                     guard columns == Set(["request_id", "payload_digest", "annotation_id", "record_id"]) else {
-                        throw MaktabahUserDataWriteError.conflictingRequest
+                        throw MaayanotUserDataWriteError.conflictingRequest
                     }
                     let rows = try database.fetch(query: """
                         SELECT payload_digest, annotation_id, record_id
@@ -46,7 +46,7 @@ enum MaktabahOriginalNoteCommit {
                         }
                     if let old = rows.first {
                         guard rows.count == 1, old.0 == payloadDigest, old.1 > 0, old.2 == record else {
-                            throw MaktabahUserDataWriteError.conflictingRequest
+                            throw MaayanotUserDataWriteError.conflictingRequest
                         }
                         // A later user edit/deletion must not be overwritten
                         // by retrying an already completed native request.
@@ -65,7 +65,7 @@ enum MaktabahOriginalNoteCommit {
                     // sync and receipt if cancellation/freshness fails here.
                     try authorizing()
                 }
-                guard let result else { throw MaktabahUserDataWriteError.changedSource }
+                guard let result else { throw MaayanotUserDataWriteError.changedSource }
                 // Do not check cancellation after the original COMMIT.
                 return result
             }

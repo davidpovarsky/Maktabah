@@ -356,7 +356,7 @@ enum SettingsActions {
 
         // 2. Putus koneksi, pindahkan file, lalu sambungkan kembali di folder baru. Jika gagal,
         //    bootstrap menyambungkan kembali folder yang masih aktif.
-        try MaktabahUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: checkCollisions) {
+        try MaayanotUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: checkCollisions) {
             if let oldURL, fm.fileExists(atPath: oldURL.path) {
                 try migrateDatabaseFiles(from: oldURL, to: newURL, resolution: resolution, fm: fm)
             }
@@ -409,7 +409,7 @@ enum SettingsActions {
 
     /// Atomic for the whole set: sources are removed only after every file is installed, and any
     /// failure restores the destination. Copying under temporary names keeps an interrupted move
-    /// resumable by `MaktabahUserDataStorage`, which never sees a half-copied database.
+    /// resumable by `MaayanotUserDataStorage`, which never sees a half-copied database.
     static func migrateDatabaseFiles(
         from oldURL: URL,
         to newURL: URL,
@@ -423,7 +423,7 @@ enum SettingsActions {
         var staging = MigrationStaging()
 
         do {
-            for name in MaktabahUserDataStorage.databaseNames {
+            for name in MaayanotUserDataStorage.databaseNames {
                 try stageDatabaseFamily(
                     name, from: oldURL, to: newURL, resolution: resolution, fm: fm, staging: &staging
                 )

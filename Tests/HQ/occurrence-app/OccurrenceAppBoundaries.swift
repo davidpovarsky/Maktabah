@@ -34,8 +34,8 @@ struct OtzariaDatabaseStorage {
     }
 }
 
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     private let lock = NSLock()
     private var generation: UInt64 = 1
     var databasePath: String? { OtzariaDatabaseAccessController.shared.currentURL?.path }

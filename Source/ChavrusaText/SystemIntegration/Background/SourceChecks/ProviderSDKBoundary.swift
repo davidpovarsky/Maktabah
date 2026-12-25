@@ -23,8 +23,8 @@ import MaktabahBackgroundCore
 @MainActor enum ActionLiveBackendBridge {
  static func make(coordinator: BackendCoordinator) -> ActionBackendCoordinatorFacade { .init() }
 }
-final class OtzariaMaktabahBridge: Sendable {
- static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: Sendable {
+ static let shared = OtzariaMaayanotBridge()
  func restoreDatabaseIfPossible() throws -> Bool { fatalError() }
 }
 enum ITorahSharedContainer {
