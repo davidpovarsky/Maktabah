@@ -449,6 +449,14 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    @MainActor private final class Standstill {
+        private(set) var count = 0
+        func happen() {
+            count += 1
+            usleep(1_500_000)
+        }
+    }
+
     /// On a busy device the app can stand still after a turn. UIKit's late correction then comes more than a second
     /// after the turn and could be taken for someone's scrolling (app 18 on a loaded Mac lost the words in landscape).
     func testFoundWordsOutliveAStandstillAfterATurn() async throws {
@@ -460,13 +468,10 @@ final class ReaderPlaceTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(1200))
             let before = try self.drawnMark(text, in: window)
             XCTAssertGreaterThan(before, 300, "the mark is not drawn before turning")
-            var standstills = 0
+            let standstill = Standstill()
             let watch = text.observe(\.bounds, options: [.old, .new]) { _, change in
                 guard let old = change.oldValue?.width, let new = change.newValue?.width, abs(new - old) > 200 else { return }
-                DispatchQueue.main.async {
-                    standstills += 1
-                    Thread.sleep(forTimeInterval: 1.5)
-                }
+                Task { @MainActor in standstill.happen() }
             }
             defer { watch.invalidate() }
             for turn in 1...6 {
@@ -474,7 +479,7 @@ final class ReaderPlaceTests: XCTestCase {
                 XCTAssertGreaterThan(try self.drawnMark(text, in: window), before / 2,
                                      "turn \(turn), \(text.contentOffset.y) of \(text.contentSize.height)")
             }
-            XCTAssertGreaterThanOrEqual(standstills, 6, "the app never stood still")
+            XCTAssertGreaterThanOrEqual(standstill.count, 6, "the app never stood still")
         }
     }
 
