@@ -121,6 +121,17 @@ final class LibraryListBarTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(600))
             let colour = try colours()
             let edge = bar.convert(bar.bounds, to: window).maxY
+            if !scrolled {
+                // An opaque bar has the right colour too, and hid the large title behind it (build 16).
+                let field = try XCTUnwrap(views(UISearchTextField.self, in: window).first)
+                let top = field.convert(field.bounds, to: window).minY
+                var written = 0
+                for y in stride(from: top - 48, to: top - 6, by: 1) {
+                    for x in stride(from: CGFloat(16), to: 374, by: 1)
+                    where (zip(colour(x, y), colour(3, edge + 60)).map { abs($0 - $1) }.max() ?? 0) > 100 { written += 1 }
+                }
+                XCTAssertGreaterThan(written, 200, "no large title above the search field")
+            }
             // The margin beside the rows, from above the bar's lower edge to below it.
             for y in stride(from: edge - 30, through: edge + 30, by: 1) {
                 assertSame(colour(3, y), colour(3, edge + 60), "scrolled \(scrolled), y \(y)")

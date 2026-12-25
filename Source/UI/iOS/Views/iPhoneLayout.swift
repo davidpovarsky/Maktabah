@@ -252,7 +252,6 @@ extension View {
     /// the page, and no rows behind it. The system's edge effects give one or the other.
     func pageColouredBar() -> some View {
         toolbarBackground(Color.appBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
