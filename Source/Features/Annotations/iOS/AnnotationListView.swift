@@ -121,11 +121,13 @@ struct AnnotationListView: View {
     private func annotationToolbarMenu(viewModel: AnnotationViewModel) -> some View {
         @Bindable var viewModel = viewModel
         Menu {
+            // Submenus: with every choice in one list the iPad's menu was too tall and its last row began cut.
             Picker("Group By", selection: $viewModel.groupingMode) {
                 Text("Book").tag(AnnotationGroupingMode.book)
                 Text("Tag").tag(AnnotationGroupingMode.tag)
                 Text(.Annotation.timeline).tag(AnnotationGroupingMode.timeline)
             }
+            .pickerStyle(.menu)
 
             Divider()
 
@@ -135,11 +137,13 @@ struct AnnotationListView: View {
                 Text("Place in Book").tag(AnnotationSortField.page)
                 Text("Part").tag(AnnotationSortField.part)
             }
+            .pickerStyle(.menu)
 
             Picker("Order", selection: $viewModel.sortAscending) {
                 Text("Ascending").tag(true)
                 Text("Descending").tag(false)
             }
+            .pickerStyle(.menu)
 
             Divider()
 
