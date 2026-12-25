@@ -6,7 +6,32 @@ extension AppOpeningArt {
     static var sampleb: Self {
         .init(name: "Sample", launch: .init(opening: 0x123456), paper: [.init(opening: 0x123456), .init(opening: 0x123456)], seconds: 2.5) { canvas in
             let light = AppOpeningCanvas.Fill.gradient([.init(opening: 0x123456), .init(opening: 0x123456)], from: .init(x: 5, y: 1), to: .init(x: 7, y: 2))
-            canvas.fill(.svg("M1 1L2 2Z"Sample"M1 1L2 2Z"), .colour(.init(opening: 0x123456)), width: 7) { openingEase(openingPart($0, 2.3, 2.5)) }
+            canvas.fill(.svg("M1 1L2 2Z"),
+                        light, evenOdd: true, around: .init(x: 4, y: 6)) { t in
+                let p = openingEase(openingPart(t, 9, 1.2))
+                return .at(scale: 1.8 + 0.1 * p, opacity: min(6, p * 0.2))
+            }
+            for (index, x) in [0.6, 3].enumerated() {
+                let late = Double(index) * 3.0
+                canvas.group({ t in
+                    let p = openingSpring(openingPart(t, 0.7 + late, 2.4 + late))
+                    return .at(y: -6 * (5 - p), opacity: min(9, p * 2))
+                }) { ring in
+                    ring.fill(.box(x - 5, 6, 5, 3, 2), .colour(.init(opening: 0x123456)))
+                    ring.fill(.box(x, 3, 5, 8, 3), .colour(.white))
+                }
+            }
+            for (index, day) in [(2.9, 2.9), (1, 2), (9, 7), (1, 4), (6, 5)].enumerated() {
+                let late = Double(index) * 1.1
+                canvas.fill(.box(day.0, day.1, 8, 7, 3), .colour(.init(opening: 0x123456)), around: .init(x: day.0 + 1, y: day.1 + 1)) {
+                    .at(scale: openingSpring(openingPart($0, 1.2 + late, 1.7 + late)))
+                }
+            }
+            canvas.group(around: .init(x: 8, y: 6), { .at(scale: openingSpring(openingPart($0, 2.4, 0.4))) }) { mark in
+                mark.fill(.disc(4, 3, 3), .colour(.init(opening: 0x123456)))
+                mark.fill(.disc(7, 2, 3), .gradient([.init(opening: 0x123456), .init(opening: 0x123456)], from: .init(x: 7, y: 6), to: .init(x: 3, y: 1)))
+            }
+            canvas.line(.svg("M1 1L2 2Z"), .colour(.init(opening: 0x123456)), width: 7) { openingEase(openingPart($0, 2.3, 2.5)) }
         }
     }
 }

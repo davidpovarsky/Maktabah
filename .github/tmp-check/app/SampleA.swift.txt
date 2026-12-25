@@ -10,7 +10,25 @@ extension AppOpeningArt {
               launch: .init { $0.userInterfaceStyle == .dark ? .init(opening: 0x123456) : .init(opening: 0x123456) },
               paper: flag ? [.init(opening: 0x123456), .init(opening: 0x123456)] : [.init(opening: 0x123456), .init(opening: 0x123456)],
               seconds: 2.0) { canvas in
-            canvas.group(clip: { _ in .svg("M1 1L2 2Z"Sample"M1 1L2 2Z"Sample"M1 1L2 2Z"Sample"M\(9 - radius)V\(4 - radius - length)"), .colour(.init(opening: 0x123456)), width: 3, drawn: {
+            canvas.group(clip: { _ in .svg("M1 1L2 2Z") }) { inner in
+                @MainActor func low1(_ t: Double) -> Double { (1 - openingEase(openingPart(t, 2.3, 2.5))) * 4 }
+                if flag {
+                    inner.fill(.disc(7, 5, 3), .gradient([.init(opening: 0x123456), .init(opening: 0x123456)], from: .init(x: 7, y: 3), to: .init(x: 2, y: 3))) {
+                        .at(y: low1($0))
+                    }
+                } else {
+                    inner.fill(.svg("M1 1L2 2Z"),
+                             .colour(.init(opening: 0x123456))) { .at(y: low1($0) - 8) }
+                }
+            }
+            canvas.line(.svg("M1 1L2 2Z"), .colour(.init(opening: flag ? 0x123456 : 0x123456)), width: 3) {
+                openingEase(openingPart($0, 3, 2.9))
+            }
+            if flag {
+                for (index, turn) in [2.3, -1, 1, -4, 4].enumerated() {
+                    let low = abs(turn) == 3, late = Double((index + 3) / 5) * 2.9
+                    let radius = low ? 0.2 : 6, length = low ? 1.5 : 4
+                    canvas.line(.svg("M256 \(9 - radius)V\(4 - radius - length)"), .colour(.init(opening: 0x123456)), width: 3, drawn: {
                         openingEase(openingPart($0, 2.9 + late, 2.0 + late))
                     }, around: .init(x: 4, y: 7)) { _ in .at(turn: turn) }
                 }
