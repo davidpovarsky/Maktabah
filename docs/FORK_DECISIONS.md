@@ -1055,3 +1055,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `LibraryStudyGedolotBooks`, `LibraryStudyTextBatches`, `LibraryStudyLayoutController.prepare`,
   `LibraryStudyLinkedTexts.versePlaceholder`.
 - **Test:** `StudyGedolotTests`.
+
+### The opening: the icon's books land on the shelf (2026-12-25)
+- **What:** On a full launch the four books of the app's icon fall onto the shelf one after another, the last leans on
+  the others, and the app's name appears: one second, then the app's own first screen. The launch screen has the
+  opening's colour. A tap skips it. After 1.6 s "Preparing Library…" is added, and after 6 s the app's own screen takes over.
+- **Why:** Owner request: an opening that suits each app, as in Nook. He chose to build this one first (2026-12-25).
+  The library is prepared at that moment anyway, behind a white screen and a spinner.
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (only the launch screen's colour stays until the library is ready, in place of the white spinner); when
+  tests launch the app with arguments (`-MaayanotOpening` plays it there too).
+- **Reduce Motion:** the finished picture fades in, without movement.
+- **Why a window of its own and Core Animation:** the original's screens stay untouched, and the preparation holds the
+  main thread, where a SwiftUI animation would stand still. That work begins before UIKit's `didActivate`, so the
+  movement starts at `willEnterForeground`; started on activation, it began only after the work.
+- **If undone:** also return `LaunchScreen.storyboard` to the system background, or the launch screen stays burgundy.
+- **Where:** `MaayanotOpening.swift`; one line in `MaktabahApp.init` and one modifier in `iOSBootstrapView`.
+- **Test:** `MaayanotOpeningTests`.
