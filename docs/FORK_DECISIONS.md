@@ -1016,6 +1016,17 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `Source/ChavrusaText/NotesSync`, `AnnotationJsonSerializer`, `AppConfig.syncsNotesWithICloud`.
 - **Test:** `Tests/HQ/notes-sync`, `NotesSyncStoreTests`. Seen on screen in the simulator, with only Sefaria.
 
+### Whoever listens to `AnnotationStore.events` does it with a `@Sendable` closure (2026-12-25)
+- **What:** The listeners in the notes sync, the note editor and the reader's note menu are `@Sendable`, as in
+  `LibraryStudyAnnotationCatalog` since 2026-12-20.
+- **Why:** The store sends on the thread that wrote, often a CloudKit worker. A plain closure in a main actor type belongs
+  to the main actor, and Swift stops the app when it is called elsewhere. Builds 11303 and 11306 closed this way within seconds of launch.
+- **Rejected:** sending on the main thread from the store. The editor must learn of a change before the writer goes on.
+- **Exception:** a plain closure is right after `.receive(on: DispatchQueue.main)`. An operator before it (`map`) is not.
+- **If undone:** the app closes when a note arrives from another device.
+- **Where:** `NotesSync.start`, `AnnotationOriginalEditorSourceObservation`, `ReaderAnnotationMenuSource`.
+- **Test:** `NotesSyncStoreTests.testAChangeOnAnotherThreadDoesNotStopTheApp`.
+
 ### The iPhone's list bars: the system decides when the colour is drawn (2026-12-25, corrects "have the page's own colour")
 - **What:** `pageColouredBar` still gives the bar of library, notes and history the page's colour, but no longer forces
   it to be visible. At rest the bar is transparent over a page of the same colour; once the title has shrunk, the

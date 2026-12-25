@@ -71,12 +71,14 @@ final class NotesSync {
 
     func start() {
         guard isAvailable, changes == nil else { return }
-        let changed = AnnotationStore.shared.events.map { _ in }
+        // The store sends on the writer's thread: a CloudKit worker, or this sync. A closure written here
+        // belongs to the main actor and stops the app on any other thread, so these are @Sendable.
+        let changed = AnnotationStore.shared.events.map { @Sendable _ in }
         // Notes that wait for a library are tried again when one opens or is replaced.
         let library = Publishers.Merge(NotificationCenter.default.publisher(for: .libraryCatalogDidLoad),
-                                       NotificationCenter.default.publisher(for: .otzariaManagedLibraryDidUpdate)).map { _ in }
+                                       NotificationCenter.default.publisher(for: .otzariaManagedLibraryDidUpdate)).map { @Sendable _ in }
         // What was written on the computer, while the app stays open here.
-        let fromTimeToTime = Timer.publish(every: 300, on: .main, in: .common).autoconnect().map { _ in }
+        let fromTimeToTime = Timer.publish(every: 300, on: .main, in: .common).autoconnect().map { @Sendable _ in }
         changes = Publishers.Merge3(changed, library, fromTimeToTime)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in MainActor.assumeIsolated { self?.syncSoon() } }
