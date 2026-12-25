@@ -76,6 +76,15 @@ struct SyncPendingStore: Sendable {
         }
     }
 
+    /// Record names with the second in which each was put in the queue.
+    func pendingTimes(operation: String) throws -> [String: Int64] {
+        let rows = try db.fetch(
+            query: "SELECT ck_record_id, queued_at FROM sync_pending WHERE operation = ?;",
+            parameters: [operation]
+        ) { ($0.string(at: 0) ?? "", $0.int64(at: 1)) }
+        return Dictionary(rows, uniquingKeysWith: max)
+    }
+
     func fetchPendingSync(operation: String) -> [String] {
         (try? db.fetch(
             query: "SELECT ck_record_id FROM sync_pending WHERE operation = ? ORDER BY queued_at ASC;",

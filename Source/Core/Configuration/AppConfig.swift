@@ -496,6 +496,14 @@ enum AppConfig {
         set { UserDefaults.standard.set(newValue, forKey: useICloudKey) }
     }
 
+    /// The notes use one channel at a time. The rest of iCloud, as saved results and history, isn't changed by it.
+    static var syncsNotesWithITorah: Bool {
+        get { UserDefaults.standard.bool(forKey: "sync_notes_with_itorah") }
+        set { UserDefaults.standard.set(newValue, forKey: "sync_notes_with_itorah") }
+    }
+
+    static var syncsNotesWithICloud: Bool { useICloud && !syncsNotesWithITorah }
+
     static var useCrossPlatformSync: Bool {
         get { UserDefaults.standard.bool(forKey: useCrossPlatformSyncKey) }
         set { UserDefaults.standard.set(newValue, forKey: useCrossPlatformSyncKey) }

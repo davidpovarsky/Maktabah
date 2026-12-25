@@ -1036,6 +1036,32 @@ first compiled and run in the second integration build. Until then they are unpr
   `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
 - **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
 
+### Notes can pass to Maayanot on Linux through the iTorah account, and a book is found by its title (2026-12-24)
+- **What:** Every exported or synced note also carries `bookTitle`. On arrival the book is looked up by title, and the
+  note is placed only where its quoted text is; otherwise it waits (`NotesSyncState.missing`) and is tried again when the
+  library changes. A note whose book this device cannot name is not sent. Notes use one channel at a time, iCloud or iTorah; saved results and history stay in iCloud. The
+  later change wins.
+- **Why:** A note kept only its book's number, and numbers change between versions of the library, so a note from
+  another device could appear under another book. Owner approved a pilot, one channel at a time (2026-12-24).
+- **Rejected:** both channels together: a note deleted in one returns from the other. Guessing a place when the text is
+  found in several lines.
+- **State:** offered in the settings since 2026-12-25, when the owner approved opening the service. Off until the learner turns it on.
+- **Differs from the original:** one more row under the iCloud one in the settings, shown only when there is a service.
+- **If undone:** notes from another device can land in the wrong book; with both channels deleted notes return.
+- **Where:** `Source/ChavrusaText/NotesSync`, `AnnotationJsonSerializer`, `AppConfig.syncsNotesWithICloud`.
+- **Test:** `Tests/HQ/notes-sync`, `NotesSyncStoreTests`. Seen on screen in the simulator, with only Sefaria.
+
+### Whoever listens to `AnnotationStore.events` does it with a `@Sendable` closure (2026-12-25)
+- **What:** The listeners in the notes sync, the note editor and the reader's note menu are `@Sendable`, as in
+  `LibraryStudyAnnotationCatalog` since 2026-12-20.
+- **Why:** The store sends on the thread that wrote, often a CloudKit worker. A plain closure in a main actor type belongs
+  to the main actor, and Swift stops the app when it is called elsewhere. Builds 11303 and 11306 closed this way within seconds of launch.
+- **Rejected:** sending on the main thread from the store. The editor must learn of a change before the writer goes on.
+- **Exception:** a plain closure is right after `.receive(on: DispatchQueue.main)`. An operator before it (`map`) is not.
+- **If undone:** the app closes when a note arrives from another device.
+- **Where:** `NotesSync.start`, `AnnotationOriginalEditorSourceObservation`, `ReaderAnnotationMenuSource`.
+- **Test:** `NotesSyncStoreTests.testAChangeOnAnotherThreadDoesNotStopTheApp`.
+
 ### The iPhone's list bars: the system decides when the colour is drawn (2026-12-25, corrects "have the page's own colour")
 - **What:** `pageColouredBar` still gives the bar of library, notes and history the page's colour, but no longer forces
   it to be visible. At rest the bar is transparent over a page of the same colour; once the title has shrunk, the

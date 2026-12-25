@@ -1474,6 +1474,11 @@
 		C602CE80DF39A5B42186166E /* MaayanotSidebarAdaptableTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */; };
 		F5B7AD9BDB9271AFAEEC9A48 /* MaayanotLibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */; };
 		5CA2D1220000000000000B01 /* LibraryPlacePath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A01 /* LibraryPlacePath.swift */; };
+		5CA2D1241224000000000B00 /* AnnotationBookResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */; };
+		5CA2D1241224000000000B01 /* NotesSyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A01 /* NotesSyncEngine.swift */; };
+		5CA2D1241224000000000B02 /* NotesSyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A02 /* NotesSyncClient.swift */; };
+		5CA2D1241224000000000B03 /* NotesSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A03 /* NotesSync.swift */; };
+		5CA2D1241224000000000B04 /* NotesSyncSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */; };
 		5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */; };
 		5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A03 /* SearchFieldLens.swift */; };
 		F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */; };
@@ -6507,6 +6512,11 @@
 		649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Navigation/MaayanotSidebarAdaptableTabs.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A01 /* LibraryPlacePath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlacePath.swift; path = Source/ChavrusaText/Library/LibraryPlacePath.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AnnotationBookResolver.swift; path = Source/ChavrusaText/NotesSync/AnnotationBookResolver.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241224000000000A01 /* NotesSyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncEngine.swift; path = Source/ChavrusaText/NotesSync/NotesSyncEngine.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241224000000000A02 /* NotesSyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncClient.swift; path = Source/ChavrusaText/NotesSync/NotesSyncClient.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241224000000000A03 /* NotesSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSync.swift; path = Source/ChavrusaText/NotesSync/NotesSync.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncSettingsRow.swift; path = Source/ChavrusaText/NotesSync/NotesSyncSettingsRow.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlaceRow.swift; path = Source/ChavrusaText/Library/LibraryPlaceRow.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A03 /* SearchFieldLens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchFieldLens.swift; path = Source/ChavrusaText/Search/UI/SearchFieldLens.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotBookCover.swift; sourceTree = SOURCE_ROOT; };
@@ -10195,6 +10205,11 @@
 				649C64524B075C9CEF4B7B3C /* MaayanotSidebarAdaptableTabs.swift */,
 				06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */,
 				5CA2D1220000000000000A01 /* LibraryPlacePath.swift */,
+				5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */,
+				5CA2D1241224000000000A01 /* NotesSyncEngine.swift */,
+				5CA2D1241224000000000A02 /* NotesSyncClient.swift */,
+				5CA2D1241224000000000A03 /* NotesSync.swift */,
+				5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */,
 				5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */,
 				06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */,
 				06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */,
@@ -12268,6 +12283,11 @@
 				C602CE80DF39A5B42186166E /* MaayanotSidebarAdaptableTabs.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A48 /* MaayanotLibraryHomeView.swift in Sources */,
 				5CA2D1220000000000000B01 /* LibraryPlacePath.swift in Sources */,
+				5CA2D1241224000000000B00 /* AnnotationBookResolver.swift in Sources */,
+				5CA2D1241224000000000B01 /* NotesSyncEngine.swift in Sources */,
+				5CA2D1241224000000000B02 /* NotesSyncClient.swift in Sources */,
+				5CA2D1241224000000000B03 /* NotesSync.swift in Sources */,
+				5CA2D1241224000000000B04 /* NotesSyncSettingsRow.swift in Sources */,
 				5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */,
 				5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */,

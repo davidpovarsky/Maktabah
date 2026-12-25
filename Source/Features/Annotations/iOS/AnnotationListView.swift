@@ -207,7 +207,9 @@ struct AnnotationListView: View {
     private func exportAnnotations() {
         Task.detached(priority: .userInitiated) {
             let allAnnotations = AnnotationStore.shared.loadAnnotations()
-            if let jsonString = AnnotationJsonSerializer.encode(annotations: allAnnotations) {
+            if let jsonString = AnnotationJsonSerializer.encode(
+                annotations: allAnnotations, bookTitle: AnnotationBookResolver(library: .current).title
+            ) {
                 await MainActor.run {
                     nativeModalWillChange()
                     exportDocument = AnnotationJsonDocument(jsonString: jsonString)
@@ -229,7 +231,10 @@ struct AnnotationListView: View {
                 defer { url.stopAccessingSecurityScopedResource() }
                 do {
                     let data = try Data(contentsOf: url)
-                    let decoded = try AnnotationJsonSerializer.decode(from: data)
+                    // The numbers of the books may be of another version of the library.
+                    let decoded = try AnnotationJsonSerializer.decode(
+                        from: data, resolve: AnnotationBookResolver(library: .current).resolve
+                    )
                     await MainActor.run {
                         guard !decoded.isEmpty else {
                             showImportAlert(title: String(localized: .Annotation.importAnnotations), message: String(localized: .Annotation.noAnnotationsFoundInFile))

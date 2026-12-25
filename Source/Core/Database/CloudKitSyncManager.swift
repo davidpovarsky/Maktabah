@@ -555,7 +555,9 @@ final class CloudKitSyncManager: Sendable {
         retryCount: Int = 0,
         completion: SyncProgress = nil
     ) {
-        guard AppConfig.useICloud, !ckRecordIds.isEmpty else {
+        // Their queue stays for the iTorah sync.
+        let isOfOtherChannel = target == .annotation && AppConfig.syncsNotesWithITorah
+        guard AppConfig.useICloud, !isOfOtherChannel, !ckRecordIds.isEmpty else {
             completion?(.success(()))
             return
         }
@@ -784,7 +786,9 @@ final class CloudKitSyncManager: Sendable {
         let idsToDelete = recordIDsToDelete.map(\.recordName)
         var success = true
 
-        if recordsToSave.contains(where: { $0.recordType == AnnotationSyncHandler.recordType }) || !idsToDelete.isEmpty {
+        // Everything is asked again when the notes return to iCloud (NotesSync.turnOff).
+        if AppConfig.syncsNotesWithICloud,
+           recordsToSave.contains(where: { $0.recordType == AnnotationSyncHandler.recordType }) || !idsToDelete.isEmpty {
             guard let annotationOwner else { return false }
             let envelopeBatch: AnnotationCloudImportBatch
             do {

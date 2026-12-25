@@ -6,6 +6,7 @@ import OSLog
 // CKContainer in this non-entitled Foundation executable. Account/transport
 // controls use the explicit internal client bundle; no request reaches CloudKit.
 enum AppConfig {
+    static var syncsNotesWithICloud: Bool { useICloud }
     static let useICloud = false
     static let useCrossPlatformSync = false
     static let customWorkerURL = ""
