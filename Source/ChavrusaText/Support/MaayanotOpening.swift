@@ -50,9 +50,13 @@ final class MaayanotOpening {
         arguments.count <= 1 || arguments.contains("-MaayanotOpening")
     }
 
-    /// The person asked for one thing and should get it at once.
-    func sceneConnects(openingDirectly: Bool) {
-        if openingDirectly { opensDirectly = true }
+    /// The person asked for one thing and should get it at once. A scene connects before it enters the foreground,
+    /// where the opening begins.
+    func sceneConnects(_ options: UIScene.ConnectionOptions) {
+        if !options.urlContexts.isEmpty || !options.userActivities.isEmpty
+            || options.notificationResponse != nil || options.shortcutItem != nil {
+            opensDirectly = true
+        }
     }
 
     /// The first screen's own state: the opening leaves once the library is checked.
@@ -121,13 +125,22 @@ final class MaayanotOpening {
 }
 
 extension AppDelegate {
-    /// The only place UIKit tells what opened the app before anything is drawn.
+    /// UIKit asks this only about a new scene session. For one that it saved, what opened the app is known to the
+    /// scene delegate alone.
     @objc(application:configurationForConnectingSceneSession:options:)
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        MaayanotOpening.shared.sceneConnects(openingDirectly: !options.urlContexts.isEmpty
-            || !options.userActivities.isEmpty || options.notificationResponse != nil || options.shortcutItem != nil)
-        return UISceneConfiguration(name: nil, sessionRole: session.role)
+        MaayanotOpening.shared.sceneConnects(options)
+        let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+        if session.role == .windowApplication { configuration.delegateClass = MaayanotOpeningSceneDelegate.self }
+        return configuration
+    }
+}
+
+/// Only tells the opening what opened the app.
+final class MaayanotOpeningSceneDelegate: NSObject, UIWindowSceneDelegate {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        MaayanotOpening.shared.sceneConnects(options)
     }
 }
 
