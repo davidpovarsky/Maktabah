@@ -6,7 +6,7 @@ extension OtzariaMiniAppsDocument {
     @MainActor
     init(annotation: Annotation, draft: String, selection: NSRange?, isReaderSelection: Bool,
          editorID: UUID?, title: String) throws {
-        guard let profile = AnnotationRepository.shared.dbURL else { throw OtzariaMiniAppsError.missingDocument }
+        guard let profile = AnnotationRepository.shared.dbURL else { throw AnnotationLocalEditorError.noConnection }
         self.profile = profile.standardizedFileURL.resolvingSymlinksInPath().path
         annotationID = annotation.id
         annotationUUID = annotation.ckRecordId ?? UUID().uuidString

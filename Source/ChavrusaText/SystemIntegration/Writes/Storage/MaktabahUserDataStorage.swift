@@ -31,7 +31,19 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
     var leaseURL: URL { root.appendingPathComponent("connections.lock") }
     var defaultFolder: URL { root.appendingPathComponent("Databases", isDirectory: true) }
 
-    init(root: URL) { self.root = root.standardizedFileURL }
+    init(root: URL) { self.root = Self.canonical(root) }
+
+    /// One spelling per folder, whether or not it exists yet. iOS reports the
+    /// group container under /private/var, and Foundation drops "/private" only
+    /// once the folder is there: on a first launch the same folder would have
+    /// two spellings, before and after it is created.
+    private static func canonical(_ url: URL) -> URL {
+        let standardized = url.standardizedFileURL
+        guard standardized.path.hasPrefix("/private/var/") else { return standardized }
+        return URL(fileURLWithPath: String(standardized.path.dropFirst("/private".count)), isDirectory: true)
+    }
+
+    private static func sameFolder(_ a: URL, _ b: URL) -> Bool { canonical(a).path == canonical(b).path }
 
     /// A nil location means this installation has not started migration. A
     /// preparing receipt is an error: callers must not reopen a partial legacy
@@ -63,7 +75,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
     /// extension always requires a ready receipt and the exact published path.
     func connectionLease(for databaseURL: URL, extensionProcess: Bool) throws -> MaktabahUserDataFileLease {
         lock.lock(); defer { lock.unlock() }
-        let folder = databaseURL.deletingLastPathComponent().standardizedFileURL
+        let folder = Self.canonical(databaseURL.deletingLastPathComponent())
         guard Self.databaseNames.contains(databaseURL.lastPathComponent) else {
             throw MaktabahUserDataStorageError.wrongLocation
         }
@@ -75,7 +87,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         if let location = try readLocation() {
             guard location.phase == .ready else { throw MaktabahUserDataStorageError.notPrepared }
             let canonical = try resolve(location)
-            guard canonical.standardizedFileURL == folder else { throw MaktabahUserDataStorageError.wrongLocation }
+            guard Self.sameFolder(canonical, folder) else { throw MaktabahUserDataStorageError.wrongLocation }
             lease.retainSecurityScope(canonical)
         } else if extensionProcess {
             throw MaktabahUserDataStorageError.notPrepared
@@ -90,7 +102,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         guard maintenanceLease == nil else { throw MaktabahUserDataStorageError.busy }
         let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: true)
         maintenanceLease = lease
-        maintenanceFolders = Set(folders.map { $0.standardizedFileURL.path })
+        maintenanceFolders = Set(folders.map { Self.canonical($0).path })
         defer {
             // Connections opened during schema preparation retain this exact
             // descriptor; releasing the maintenance call cannot unlock them.
@@ -113,7 +125,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             }
             if let existing = location, existing.phase == .ready {
                 let folder = try resolve(existing)
-                maintenanceFolders.insert(folder.standardizedFileURL.path)
+                maintenanceFolders.insert(Self.canonical(folder).path)
                 maintenanceLease?.retainSecurityScope(folder)
                 try openOriginalStores(folder)
                 if existing != previous {
@@ -122,7 +134,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 return folder
             }
             if location == nil {
-                let folder = (customFolder ?? defaultFolder).standardizedFileURL
+                let folder = Self.canonical(customFolder ?? defaultFolder)
                 var bookmark: Data?
                 var migration: Migration?
                 if customFolder != nil {
@@ -137,7 +149,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                         FileManager.default.fileExists(atPath: legacyFolder.appendingPathComponent($0).path)
                     }
                     let staging = root.appendingPathComponent("Migration-\(UUID().uuidString)", isDirectory: true)
-                    migration = .init(sourcePath: legacyFolder.standardizedFileURL.path,
+                    migration = .init(sourcePath: Self.canonical(legacyFolder).path,
                         stagingPath: staging.path, filenames: files)
                 }
                 location = .init(revision: UUID(), phase: .preparing, folderPath: folder.path,
@@ -148,7 +160,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                 throw MaktabahUserDataStorageError.invalidState
             }
             let folder = try resolve(prepared)
-            maintenanceFolders.insert(folder.standardizedFileURL.path)
+            maintenanceFolders.insert(Self.canonical(folder).path)
             maintenanceLease?.retainSecurityScope(folder)
             if let migration = prepared.migration { try resume(migration, destination: folder) }
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -167,12 +179,12 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
                       moveAndOpenOriginalStores: () throws -> Void) throws {
         try withMaintenance(folders: [source, destination]) {
             try validate()
-            let canonical = destination.standardizedFileURL
-            let bookmark = canonical == defaultFolder ? nil : try Self.bookmark(for: canonical)
+            let canonical = Self.canonical(destination)
+            let bookmark = canonical.path == defaultFolder.path ? nil : try Self.bookmark(for: canonical)
             let files = Self.databaseFiles.filter {
                 FileManager.default.fileExists(atPath: source.appendingPathComponent($0).path)
             }
-            let migration = Migration(sourcePath: source.standardizedFileURL.path,
+            let migration = Migration(sourcePath: Self.canonical(source).path,
                 stagingPath: canonical.path, filenames: files, direct: true)
             let preparing = Location(revision: UUID(), phase: .preparing, folderPath: canonical.path,
                                      bookmark: bookmark, migration: migration)
@@ -218,7 +230,9 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             return valid(a) && valid(b)
         }
         var result = saved
-        if old.standardizedFileURL.path != defaultFolder.standardizedFileURL.path {
+        if Self.sameFolder(old, defaultFolder) {
+            result.folderPath = defaultFolder.path
+        } else {
             guard sameContainerLayout(old, defaultFolder, prefix: ["Containers","Shared","AppGroup"],
                                       suffix: ["SystemUserData","v1","Databases"]),
                   !manager.fileExists(atPath: old.path) else { throw MaktabahUserDataStorageError.wrongLocation }
@@ -234,11 +248,10 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         if let plan = saved.migration {
             let staging = URL(fileURLWithPath: plan.stagingPath, isDirectory: true)
             let name = staging.lastPathComponent
-            guard staging.deletingLastPathComponent().standardizedFileURL.path ==
-                    old.deletingLastPathComponent().standardizedFileURL.path,
+            guard Self.sameFolder(staging.deletingLastPathComponent(), old.deletingLastPathComponent()),
                   name.hasPrefix("Migration-") else { throw MaktabahUserDataStorageError.invalidState }
             var source = URL(fileURLWithPath: plan.sourcePath, isDirectory: true)
-            if source.standardizedFileURL.path != legacyFolder.standardizedFileURL.path {
+            if !Self.sameFolder(source, legacyFolder) {
                 guard sameContainerLayout(source, legacyFolder, prefix: ["Containers","Data","Application"],
                     suffix: ["Library","Application Support",legacyFolder.lastPathComponent]),
                     !manager.fileExists(atPath: source.path) else { throw MaktabahUserDataStorageError.conflict }
@@ -252,7 +265,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
 
     private func resolve(_ location: Location) throws -> URL {
         guard let bookmark = location.bookmark else {
-            guard location.folderPath == defaultFolder.path else { throw MaktabahUserDataStorageError.wrongLocation }
+            guard Self.sameFolder(URL(fileURLWithPath: location.folderPath, isDirectory: true), defaultFolder) else { throw MaktabahUserDataStorageError.wrongLocation }
             return defaultFolder
         }
         var stale = false
@@ -264,7 +277,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
         let url = try URL(resolvingBookmarkData: bookmark, options: options, relativeTo: nil, bookmarkDataIsStale: &stale)
         // A stale bookmark can resolve to a renamed location. Do not silently
         // authorize a different folder during a prepared mutation.
-        guard !stale, url.standardizedFileURL.path == location.folderPath else {
+        guard !stale, Self.sameFolder(url, URL(fileURLWithPath: location.folderPath, isDirectory: true)) else {
             throw MaktabahUserDataStorageError.wrongLocation
         }
         return url
@@ -287,8 +300,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             throw MaktabahUserDataStorageError.invalidState
         }
         if migration.direct {
-            guard staging.standardizedFileURL == destination.standardizedFileURL,
-                  source.standardizedFileURL != destination.standardizedFileURL else {
+            guard Self.sameFolder(staging, destination), !Self.sameFolder(source, destination) else {
                 throw MaktabahUserDataStorageError.invalidState
             }
             try manager.createDirectory(at: destination, withIntermediateDirectories: true)
@@ -305,7 +317,7 @@ final class MaktabahUserDataStorage: @unchecked Sendable {
             }
             return
         }
-        guard staging.deletingLastPathComponent().standardizedFileURL.path == root.path,
+        guard Self.sameFolder(staging.deletingLastPathComponent(), root),
               staging.lastPathComponent.hasPrefix("Migration-") else {
             throw MaktabahUserDataStorageError.invalidState
         }
