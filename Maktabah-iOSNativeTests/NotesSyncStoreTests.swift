@@ -141,4 +141,10 @@ final class NotesSyncStoreTests: XCTestCase {
         XCTAssertTrue(NotesSync.shared.isAvailable)
         XCTAssertFalse(NotesSync.shared.isOn)
     }
+
+    /// iCloud and the sync itself write notes away from the main thread. The app closed there in build 11306.
+    @MainActor func testAChangeOnAnotherThreadDoesNotStopTheApp() async {
+        NotesSync.shared.start()
+        await Task.detached { AnnotationStore.shared.events.send(.treeInvalidated) }.value
+    }
 }
