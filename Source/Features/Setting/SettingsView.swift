@@ -216,6 +216,7 @@ extension SettingsView {
     private var assistantSection: some View {
         Section {
             MaayanotHanlinLauncherSettingsRow()
+            if MaayanotNavonScreen.isOn { MaayanotNavonSettingsRows() }
             if let hanlinBridgeScene {
                 NavigationLink {
                     OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)

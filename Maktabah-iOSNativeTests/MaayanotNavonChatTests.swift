@@ -102,6 +102,20 @@ final class MaayanotNavonChatTests: XCTestCase {
         XCTAssertEqual(library.issued.count, 2, "The same book must not reopen the chat")
     }
 
+    func testTheOldScreenLeavesBeforeTheChatOpensAgain() async throws {
+        chat.open()
+        try await eventually("opened") { self.chat.conversation != nil }
+        let first = try XCTUnwrap(chat.conversation?.session)
+        chat.screenAppeared(first.id)
+        library.work = "Exodus"
+        chat.followReader()
+        try await eventually("closed") { self.chat.conversation == nil }
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(library.issued.count, 1, "The old screen has not saved its unsent text yet")
+        chat.screenDisappeared(first.id)
+        try await eventually("reopened") { self.library.issued.count == 2 && self.chat.conversation != nil }
+    }
+
     func testAQuotationWaitsUnsentInANewChat() async throws {
         chat.open(quotation: "A quotation\n(Genesis 1:1)")
         try await eventually("opened") { self.chat.conversation != nil }

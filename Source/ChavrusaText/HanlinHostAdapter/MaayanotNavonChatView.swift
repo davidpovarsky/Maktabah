@@ -46,6 +46,8 @@ struct MaayanotNavonChatView: View {
         if let conversation = chat.conversation {
             HanlinConversationView(hostedConversation: conversation)
                 .hanlinOpenSource { chat.openSource($0.url, coversReader: coversReader) }
+                .onAppear { chat.screenAppeared(conversation.session.id) }
+                .onDisappear { chat.screenDisappeared(conversation.session.id) }
         } else if chat.isUnavailable {
             ContentUnavailableView(String(localized: "\(MaayanotName.hanlin.text) unavailable"), icon: .assistant,
                 description: Text(String(localized: "The original study window is not ready. Try again from the reader.")))
@@ -63,6 +65,44 @@ struct MaayanotNavonChatView: View {
                 .navigationTitle(String(localized: "Conversations"))
                 .navigationBarTitleDisplayMode(.inline)
         }
+    }
+}
+
+/// What the old connection form held and the SDK's screen has no place for: book access,
+/// and turning off a connection saved for Shortcuts. Saving a new one needs an address, a
+/// model and a key, which the SDK keeps to itself, so that still needs the old screen.
+struct MaayanotNavonSettingsRows: View {
+    @AppStorage(OtzariaHanlinBookAccess.key) private var readsOpenBook = OtzariaHanlinBookAccess.defaultValue
+    @State private var saved: [MaktabahHanlinConnectionScope: String] = [:]
+    @State private var errorMessage: String?
+
+    var body: some View {
+        Toggle(String(localized: "Let the assistant read and search the open book"), isOn: $readsOpenBook)
+            .accessibilityIdentifier("settings-navon-book-access")
+            .task { load() }
+        ForEach(saved.sorted { $0.value < $1.value }, id: \.key) { scope, title in
+            LabeledContent {
+                Button(String(localized: "Disable background use", table: "SystemIntegration"), role: .destructive) {
+                    do { try MaktabahHanlinConnections.disable(scope); load() }
+                    catch { errorMessage = MaktabahHanlinFailure.message(error) }
+                }
+            } label: {
+                Text(title)
+                Text(String(localized: "Shortcuts and extensions", table: "SystemIntegration"))
+            }
+        }
+        if let errorMessage { Text(errorMessage).font(.footnote).foregroundStyle(.red) }
+    }
+
+    private func load() {
+        do {
+            // A connection that no longer loads must still be possible to turn off.
+            saved = try Dictionary(uniqueKeysWithValues: MaktabahHanlinConnections.savedScopes().map {
+                ($0, (try? MaktabahHanlinConnections.load($0).title)
+                    ?? String(localized: "Shortcuts and extensions", table: "SystemIntegration"))
+            })
+            errorMessage = nil
+        } catch { errorMessage = MaktabahHanlinFailure.message(error) }
     }
 }
 #endif

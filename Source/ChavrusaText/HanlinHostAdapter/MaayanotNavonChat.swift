@@ -62,6 +62,8 @@ final class MaayanotNavonChat {
     @ObservationIgnored private var transition: Task<Void, Never>?
     @ObservationIgnored private var watching = UUID()
     @ObservationIgnored private var retired = false
+    /// The session whose screen is in the window now.
+    @ObservationIgnored private var visibleScreen: UUID?
 
     init(application: HanlinApplicationContext, authority: any MaayanotNavonAuthority,
          onSourceUnavailable: @escaping @MainActor () -> Void) {
@@ -149,6 +151,9 @@ final class MaayanotNavonChat {
 
     // MARK: Sessions
 
+    func screenAppeared(_ session: UUID) { visibleScreen = session }
+    func screenDisappeared(_ session: UUID) { if visibleScreen == session { visibleScreen = nil } }
+
     /// One change at a time: the SDK refuses a chat that is still closing.
     private func enqueue(_ work: @escaping @MainActor () async -> Void) {
         let previous = transition
@@ -194,6 +199,10 @@ final class MaayanotNavonChat {
         // A failed last write still releases the chat; the SDK keeps what was saved.
         try? await current.revokeAndDrain()
         if conversation === current { conversation = nil; place = nil }
+        // The SDK's screen saves unsent text as it leaves, and the next screen of the same
+        // chat reads it as it appears. Opened in one step, the text would be lost. Bounded,
+        // so a screen that never reports leaving cannot keep the chat closed.
+        for _ in 0..<50 where visibleScreen == current.session.id { try? await Task.sleep(for: .milliseconds(20)) }
     }
 
     /// The reader moved to another book: the same chat opens again with the new permission.

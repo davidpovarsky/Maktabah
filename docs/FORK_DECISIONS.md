@@ -1000,3 +1000,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `OfflineLibraryManagementViewModel.removals`, `SefariaBundleDownloadService`, `SefariaUpdateManager`,
   `SefariaRemoteStore.searchOr`/`searchContains`, `MaktabahExtensionInputLoader`, `iOSNavigationManager.publishTransition`.
 - **Test:** `LoadingWaitsTests`, `SefariaTextBeforeContentsTests`, `Tests/HQ/share-input`.
+
+### Navon's full screen from the SDK, behind a switch that is off (2026-12-25)
+- **What:** `MaayanotNavonScreen` puts the SDK's own conversation screen in Navon's window instead of the app's chat and
+  its connection form. It is off until the owner approves the screenshots, and the old chat is untouched. A model is
+  connected on the SDK's screen. The study panel keeps the old chat.
+- **Why:** Owner request: no technical form, and one chat screen for all iTorah apps.
+- **Book:** The permission names one book, reading only, and every call checks that it is still the open one. The chat's
+  namespace has no book in it, so another book reopens the same chat with a new permission.
+- **Sources:** The SDK makes no source cards from a host's tool results, so the tools add a short `maktabah://book/…`
+  link beside each place and the model cites it. The full navigation link is a long token that a model does not copy.
+- **Rejected:** reusing the old chat's registration: it ends on every page turn, which would close the chat.
+- **Limits:** The old JSON chats are not in the new list. Saving a connection for Shortcuts still needs the old form;
+  Settings can only turn off a saved one.
+- **If undone:** the app's own chat screen and form remain, as with the switch off.
+- **Where:** `MaayanotNavonChat`, `MaayanotNavonBookHost`, `MaayanotNavonChatView`, the "Navon's full screen" part of
+  `MaktabahNativeRoutingComposition`.
+- **Test:** `MaayanotNavonChatTests`.
