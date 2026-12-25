@@ -94,7 +94,7 @@ Maktabah-iOSNativeTests/BookTextDigitsTests.swift	1638	בדיקות
 Maktabah-iOSNativeTests/ContentsLanguageTests.swift	7665	בדיקות
 Maktabah-iOSNativeTests/ForkDecisionGuardTests.swift	18344	בדיקות
 Maktabah-iOSNativeTests/LibraryCardTextContrastTests.swift	5737	בדיקות
-Maktabah-iOSNativeTests/LibraryListBarTests.swift	9402	בדיקות
+Maktabah-iOSNativeTests/LibraryListBarTests.swift	10540	בדיקות
 Maktabah-iOSNativeTests/LibraryOpenRequestTests.swift	3937	בדיקות
 Maktabah-iOSNativeTests/LibraryPassageLookupRowTests.swift	6950	בדיקות
 Maktabah-iOSNativeTests/LibraryPlacePathTests.swift	12780	בדיקות
@@ -114,7 +114,7 @@ Maktabah-iOSNativeTests/PlaceLookupRaceTests.swift	8280	בדיקות
 Maktabah-iOSNativeTests/ReaderBottomBarTests.swift	8338	בדיקות
 Maktabah-iOSNativeTests/ReaderLoadingStateTests.swift	1183	בדיקות
 Maktabah-iOSNativeTests/ReaderPassageTextTests.swift	7027	בדיקות
-Maktabah-iOSNativeTests/ReaderPlaceTests.swift	8336	בדיקות
+Maktabah-iOSNativeTests/ReaderPlaceTests.swift	18273	בדיקות
 Maktabah-iOSNativeTests/ReaderStageTests.swift	26431	בדיקות
 Maktabah-iOSNativeTests/ReaderTabsRoomTests.swift	6464	בדיקות
 Maktabah-iOSNativeTests/SearchCardGrowthTests.swift	13900	בדיקות
@@ -1566,7 +1566,7 @@ Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift	1513	שי
 Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift	12746	שירותים וליבה
 Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift	16042	מימוש
 Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift	25786	מימוש
-Source/Localizable.xcstrings	472948	משאבים ונכסים
+Source/Localizable.xcstrings	472946	משאבים ונכסים
 Source/Maktabah.entitlements	1008	בנייה וכלים
 Source/MaktabahDirect.entitlements	1160	בנייה וכלים
 Source/Otzaria/Actions/.gitignore	35	משאבים ונכסים
@@ -1847,10 +1847,10 @@ Source/UI/iOS/Views/Common/iOSTabBarVisibilityPolicy.swift	564	מסכים וממ
 Source/UI/iOS/Views/LaunchScreen.storyboard	1967	מסכים וממשק
 Source/UI/iOS/Views/iOSMainView.swift	14750	מסכים וממשק
 Source/UI/iOS/Views/iPadLayout.swift	35412	מסכים וממשק
-Source/UI/iOS/Views/iPhoneLayout.swift	12897	מסכים וממשק
+Source/UI/iOS/Views/iPhoneLayout.swift	12948	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListViewController.swift	2649	מסכים וממשק
 Source/UI/iOS/Wrappers/BookListWrapper.swift	627	מסכים וממשק
-Source/UI/iOS/Wrappers/iOSIbarotTextView.swift	109332	מסכים וממשק
+Source/UI/iOS/Wrappers/iOSIbarotTextView.swift	111427	מסכים וממשק
 Source/UI/macOS/Add-On View/BundledArabicButton.swift	353	מסכים וממשק
 Source/UI/macOS/Add-On View/BundledArabicTextField.swift	313	מסכים וממשק
 Source/UI/macOS/Add-On View/InitProgress.swift	638	מסכים וממשק
@@ -4075,7 +4075,7 @@ Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyReaderResol
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudyShareContractTests.swift	13282	בדיקות
 Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/StudySharingTransportTests.swift	12528	בדיקות
 ci_scripts/ci_pre_xcodebuild.sh	323	מימוש
-docs/FORK_DECISIONS.md	78853	תיעוד
+docs/FORK_DECISIONS.md	81063	תיעוד
 docs/Optimasi Disk.md	5758	תיעוד
 docs/Struktur Kitab.md	12444	תיעוד
 docs/ai-team/ASANA_POLICY.md	6207	תיעוד
