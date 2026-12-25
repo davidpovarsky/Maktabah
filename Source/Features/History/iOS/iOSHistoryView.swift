@@ -8,7 +8,6 @@ import SwiftUI
 struct iOSHistoryView: View {
     var viewModel = HistoryViewModel.shared
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
-    var donationManager = DonationManager.shared
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -20,10 +19,6 @@ struct iOSHistoryView: View {
             if !filteredHistory.isEmpty {
                 HistorySection(books: filteredHistory, viewModel: viewModel)
                     .id(MaktabahNativeHistoryRecords.originalGridID)
-            }
-
-            if donationManager.shouldShowDonation {
-                donationCard(topPad: 26, btmPad: 4)
             }
 
             if !filteredFavorites.isEmpty {
@@ -38,17 +33,6 @@ struct iOSHistoryView: View {
             } else if filteredHistory.isEmpty {
                 HistoryEmptyState(searchText: viewModel.searchText)
             }
-
-            #if DEBUG
-            donationCard(topPad: 12, btmPad: 24)
-            #else
-            if filteredHistory.count > 10,
-               filteredFavorites.count > 5,
-               !donationManager.shouldShowDonation
-            {
-                donationCard(topPad: 12, btmPad: 24)
-            }
-            #endif
         }
         .refreshable {
             CloudKitSyncManager.shared.fetchChanges()
@@ -71,22 +55,6 @@ struct iOSHistoryView: View {
         }
         .modifier(MaktabahNativeHistoryRecordContainer(model: viewModel, proxy: nativeRecordScroll))
         }
-    }
-
-    private func donationCard(
-        topPad: CGFloat,
-        btmPad: CGFloat
-    ) -> some View {
-        Section {
-            DonationHistoryButton {
-                donationManager.showDonationSheet = true
-            }
-        }
-        .listRowInsets(.init(
-            top: topPad, leading: 16, bottom: btmPad, trailing: 16
-        ))
-        .listRowSeparator(.hidden)
-        .listRowBackground(Color.clear)
     }
 }
 

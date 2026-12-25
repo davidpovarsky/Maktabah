@@ -382,7 +382,7 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
         try openInExistingProcess(historyURL("sefaria", request: request))
         let alert = app.alerts["Unable to open link"]
         XCTAssertTrue(alert.waitForExistence(timeout: 15))
-        XCTAssertTrue(alert.staticTexts["Select the requested library in Maktabah before continuing."].exists)
+        XCTAssertTrue(alert.staticTexts["Select the requested library in Maayanot before continuing."].exists)
         XCTAssertFalse(history.exists)
         let sidecar = try workspaceSidecarURL().standardizedFileURL
         let parent = try workspaceContainerParent().standardizedFileURL
@@ -1166,7 +1166,7 @@ extension NativeRoutingAcceptanceTests {
         if rejectedBackend {
             let alert = app.alerts["Unable to open link"]
             XCTAssertTrue(alert.waitForExistence(timeout: 15))
-            XCTAssertTrue(alert.staticTexts["Select the requested library in Maktabah before continuing."].exists)
+            XCTAssertTrue(alert.staticTexts["Select the requested library in Maayanot before continuing."].exists)
             XCTAssertFalse(history.exists)
             let sidecar = try workspaceSidecarURL().standardizedFileURL
             let parent = try workspaceContainerParent().standardizedFileURL

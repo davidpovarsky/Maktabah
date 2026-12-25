@@ -17,7 +17,9 @@ import AppKit
 final class DonationManager {
     static let shared = DonationManager()
 
+    #if os(macOS)
     let donationURL = URL(string: "https://sociabuzz.com/ghoysmawahib/support")!
+    #endif
 
     /// Milestones aktivasi: 100, 300, 600, 1000 kali dibuka
     private let milestones: Set<Int> = [100, 300, 600, 1000]

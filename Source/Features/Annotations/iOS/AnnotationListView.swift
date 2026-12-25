@@ -312,7 +312,7 @@ private extension View {
             isPresented: isExporting,
             document: exportDocument,
             contentType: .json,
-            defaultFilename: "maktabah_annotations.json"
+            defaultFilename: "maayanot_annotations.json"
         ) { result in
             if case let .failure(error) = result {
                 onExportFailed(error)

@@ -3,7 +3,7 @@ import AppIntents
 import Foundation
 
 public struct NativeBookEntity: AppEntity {
-    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Maktabah book"
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Maayanot book"
     public static let defaultQuery = NativeBookEntityQuery()
     public let id: String
     public let title: String
@@ -62,7 +62,7 @@ public struct NativeReaderWindowEntityQuery: EntityStringQuery {
 }
 public struct OpenBookAtLocationIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open a book at a chapter or passage"
-    public static let description = IntentDescription("Choose a book and a source chapter or passage from the current library, then open it in the selected Maktabah window.")
+    public static let description = IntentDescription("Choose a book and a source chapter or passage from the current library, then open it in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Book") public var book: NativeBookEntity
     @Parameter(title: "Chapter or passage") public var location: NativeBookLocationEntity

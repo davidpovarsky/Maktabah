@@ -87,7 +87,6 @@ struct iOSMainView: View {
     @State private var showSettings = false
     @State private var sidebar = ReaderSidebarPageCoordinator()
     @State private var sefariaEmbeddedAcceptanceResult: String?
-    @Bindable var donationManager = DonationManager.shared
 
     // Restore the global destination before TabView creates its first native
     // container. Switching from a temporary Reader in onAppear can leave the
@@ -183,12 +182,6 @@ struct iOSMainView: View {
             .tint(.header)
             .environment(\.themeAccent, .header)
         }
-        .sheet(isPresented: $donationManager.showDonationSheet) {
-            DonationSheetView(onDismiss: {
-                donationManager.dismiss()
-                donationManager.showDonationSheet = false
-            })
-        }
         .sheet(item: $bManager.selectedBookForInfo) { book in
             iOSBookInfoView(book: book)
                 .modifier(MaktabahNativeBookInfoSheet(book: book))
@@ -213,8 +206,6 @@ struct iOSMainView: View {
                 if AppConfig.useICloud {
                     CloudKitSyncManager.shared.fetchChanges()
                 }
-                DonationManager.shared.recordActivation()
-                DonationManager.shared.checkAndPromptIOSSheet()
                 navigationManager.restoreSessionIfNeeded()
             } else if newPhase == .inactive || newPhase == .background {
                 if newPhase == .background { spotlightRouter.cancel() }

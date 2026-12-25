@@ -83,6 +83,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `MaayanotPanelPaletteTests` (every paper, system light and dark, 4.5:1 for text, secondary text,
   accent, capsule buttons and the current shortcut).
 
+### No donation request, and our own name in shown texts (2026-12-25)
+- **What:** The iOS app has no donation card, sheet or prompt, and does not contain the link to the original developer's
+  donation page. App Intent and Shortcuts texts say Maayanot / מעיינות. Exported notes are `maayanot_annotations.json`.
+- **Why:** Owner request before the App Store release: the app must not look like a copy of the original, which is on the
+  App Store itself. The sheet asked our users to "Support Maktabah" after 100, 300, 600 and 1,000 openings.
+- **Kept on purpose:** the licence and source credit in `ThirdPartyNotices`; type, file, module and storage names, the
+  `maktabah://` scheme and saved Shortcuts identifiers (`maktabah.work.v1.` and the like). Changing those can disconnect
+  saved data and links and needs a migration.
+- **If undone:** the donation sheet of another product returns, and Shortcuts shows the original's name.
+- **Where:** `iOSMainView`, `iOSHistoryView`, `HistoryFavoriteSections`, `DonationManager.donationURL` (macOS only), the
+  iOS target's sources and resources, `ChavrusaUIRoutingHost`, `Localizable.xcstrings`. An upstream merge can bring the
+  donation parts back.
+- **Test:** `NativeRoutingAcceptanceTests` (UI) reads one of the texts; no test for the donation removal.
+
 ## Note editor
 
 ### The original form, restored

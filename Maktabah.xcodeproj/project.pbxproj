@@ -965,7 +965,6 @@
 		F334EB34303F382C001121BE /* ReaderSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F334EB32303F3808001121BE /* ReaderSplitView.swift */; };
 		F34047CC30367EBC003B4B57 /* DonationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34047CB30367EBC003B4B57 /* DonationSheetView.swift */; };
 		F34047CD30367EBC003B4B57 /* DonationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34047CB30367EBC003B4B57 /* DonationSheetView.swift */; };
-		F34047CE303680D0003B4B57 /* DonationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34047CB30367EBC003B4B57 /* DonationSheetView.swift */; };
 		F347296E3031D5EB0094BF0A /* TagFilterSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F347296D3031D5EB0094BF0A /* TagFilterSelectionView.swift */; };
 		F347296F3031D5EB0094BF0A /* TagFilterSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F347296D3031D5EB0094BF0A /* TagFilterSelectionView.swift */; };
 		F349073F2F3064A10036CDAF /* IconMaktabah.icon in Resources */ = {isa = PBXBuildFile; fileRef = F349073E2F3064A10036CDAF /* IconMaktabah.icon */; };
@@ -1208,7 +1207,6 @@
 		F3D0815E2F9EFE5C00E017C7 /* Tag.xib in Resources */ = {isa = PBXBuildFile; fileRef = F3D0815C2F9EFE5C00E017C7 /* Tag.xib */; };
 		F3D08C752FDC739900A0E733 /* AnnotationViewControllerWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D08C742FDC739900A0E733 /* AnnotationViewControllerWrapper.swift */; };
 		F3D0965B3037CB8800E4A7D7 /* Donation.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F3D0965A3037CB8800E4A7D7 /* Donation.xcstrings */; };
-		F3D0965C3037CB8800E4A7D7 /* Donation.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F3D0965A3037CB8800E4A7D7 /* Donation.xcstrings */; };
 		F3D0965D3037CB8800E4A7D7 /* Donation.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F3D0965A3037CB8800E4A7D7 /* Donation.xcstrings */; };
 		F3D122672FF5459900F44E89 /* CachedArabicLayoutFragment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D122662FF5459900F44E89 /* CachedArabicLayoutFragment.swift */; };
 		F3D122682FF5459900F44E89 /* CachedArabicLayoutFragment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D122662FF5459900F44E89 /* CachedArabicLayoutFragment.swift */; };
@@ -11050,7 +11048,6 @@
 				F37C05A73050066A009DFDF7 /* Annotation.xcstrings in Resources */,
 				F39B6EE330595DC100CB5E1C /* Setting.xcstrings in Resources */,
 				F39B6EF330595DC100CB5E1C /* Library.xcstrings in Resources */,
-				F3D0965C3037CB8800E4A7D7 /* Donation.xcstrings in Resources */,
 				F30577512FA46222005732C6 /* PrivacyInfo.xcprivacy in Resources */,
 				F30577992FA4BE8D005732C6 /* LaunchScreen.storyboard in Resources */,
 				F30577522FA46222005732C6 /* IconMaktabah.icon in Resources */,
@@ -12539,7 +12536,6 @@
 				F30577932FA4982A005732C6 /* TextViewState.swift in Sources */,
 				F36382642FA760FF0006636C /* iOSHierarchicalCollectionViewController.swift in Sources */,
 				4B3B7AA130CA333D0067421A /* SearchResultsCollectionView.swift in Sources */,
-				F34047CE303680D0003B4B57 /* DonationSheetView.swift in Sources */,
 				F30576E52FA46222005732C6 /* AppConfig.swift in Sources */,
 				F3A000042FA46222005732C6 /* AppLogger.swift in Sources */,
 				F30576EC2FA46222005732C6 /* SettingsActions.swift in Sources */,
