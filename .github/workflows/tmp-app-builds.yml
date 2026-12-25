@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 5
-      matrix: { app: [onebusaway, navon] }
+      matrix: { app: [cherri, niv, machberet] }
     name: ${{ matrix.app }}
     runs-on: xcode-27
     timeout-minutes: 120
