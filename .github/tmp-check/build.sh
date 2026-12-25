@@ -1,13 +1,16 @@
 set -o pipefail
 A=$1; T=$PWD/.github/tmp-check
 X=$(ls -d /Applications/Xcode_27*.app | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1); [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); ls -d /Applications/Xcode*; export DEVELOPER_DIR="$X/Contents/Developer"; xcodebuild -version
-case $A in cherri) R=cherri;; onebusaway) R=onebusaway-ios;; niv) R=iikb;; machberet) R=notebook-hebrew;; navon) R=hanlin-ai;; esac
+case $A in cherri) R=cherri;; pureline) R=htrail;; onebusaway) R=onebusaway-ios;; niv) R=iikb;; machberet) R=notebook-hebrew;; navon) R=hanlin-ai;; esac
 W=$RUNNER_TEMP/app; git clone -q --depth 1 -b claude/$A-opening-20261225 https://github.com/davidpovarsky/$R.git $W && cd $W && git log -1 --format='BUILDING %H %s' || exit 1
 export GITHUB_WORKSPACE=$W; L=$RUNNER_TEMP/build.log
 prep() { echo "[$(date +%T)] $*"; "$@" > $RUNNER_TEMP/step.log 2>&1 || { echo "STEP FAILED: $*"; tail -40 $RUNNER_TEMP/step.log; return 1; }; }
 xb() { xcodebuild "$@" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
 command -v xcodegen >/dev/null || brew install -q xcodegen >/dev/null 2>&1
 case $A in
+pureline) prep git submodule update --init --recursive --depth 1; V=1.26.5; prep go install golang.org/dl/go$V@latest; prep $(go env GOPATH)/bin/go$V download; mkdir -p $HOME/toolchains; ln -s $HOME/sdk/go$V $HOME/toolchains/go$V
+  command -v python3.11 >/dev/null || brew install -q python@3.11 >/dev/null 2>&1; python3.11 -m venv $RUNNER_TEMP/venv; export PATH=$RUNNER_TEMP/venv/bin:$PATH
+  prep bash scripts/prepare_image_filter_models.sh; cd iosapp; prep xcodegen generate; ls; xb -project $(ls -d *.xcodeproj | head -1) -scheme HTTrailiOS PURELINE_SVG_SOURCE_PACKAGES_DIR=$RUNNER_TEMP/dd/SourcePackages;;
 cherri) prep python3 ios/scripts/build_documentation_index.py --docs $RUNNER_TEMP/docs --fetch; mkdir -p ios/.build; cp $RUNNER_TEMP/step.log ios/.build/documentation-receipt.json
   export CHERRI_NATIVE_PRESENTATION_PYTHON=$(python3 -I -B -c 'import sys; print(sys.executable)')
   ( cd ios/WebPreview && prep npm install --no-audit --no-fund && prep npm run build )
