@@ -161,7 +161,15 @@ public enum FuzzyMatcher {
 
     /// Case, diacritic and width folding of one character, so "É" matches "e".
     static func fold(_ character: Character) -> String {
-        String(character).folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+        // Folding leaves these as they are, and Foundation takes long over thousands of titles.
+        if let scalar = character.unicodeScalars.first, character.unicodeScalars.count == 1,
+           foldsToItself(scalar.value) { return String(character) }
+        return String(character).folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    /// Hebrew letters, and ASCII without control characters and capitals.
+    private static func foldsToItself(_ scalar: UInt32) -> Bool {
+        (0x05D0...0x05EA).contains(scalar) || (0x20...0x40).contains(scalar) || (0x5B...0x7E).contains(scalar)
     }
 
     private static func foldTokens(_ character: Character) -> [String] {

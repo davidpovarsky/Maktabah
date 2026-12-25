@@ -407,6 +407,19 @@ enum SefariaRef {
             .max(by: { $0.count < $1.count })
     }
 
+    /// The same for a page of results: looks up the reference's own beginnings
+    /// instead of comparing every title with it.
+    static func workKey(from canonicalRef: String, among titles: Set<String>) -> String? {
+        if titles.contains(canonicalRef) { return canonicalRef }
+        var end = canonicalRef.endIndex
+        while let space = canonicalRef[..<end].lastIndex(of: " ") {
+            let title = String(canonicalRef[..<space])
+            if titles.contains(title) { return title }
+            end = space
+        }
+        return nil
+    }
+
     static func talmudAddress(offset: Int) -> String {
         "\(offset / 2 + 2)\(offset.isMultiple(of: 2) ? "a" : "b")"
     }

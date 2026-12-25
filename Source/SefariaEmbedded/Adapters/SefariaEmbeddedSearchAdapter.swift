@@ -128,7 +128,10 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
             )
         }
 
-        let nextOffset: Int? = (start + hits.count < total) ? (start + hits.count) : nil
+        // The engine joins the editions of one passage, so fewer rows come back
+        // than were read. Counting the joined rows asked for the same ones again.
+        let read = ((json["fidelity"] as? [String: Any])?["rawHitCount"] as? Int) ?? rawHits.count
+        let nextOffset: Int? = (read > 0 && start + read < total) ? (start + read) : nil
 
         return LibrarySearchPage(
             hits: hits,

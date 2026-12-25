@@ -60,7 +60,7 @@ final class SearchLoadingTimingTests: XCTestCase {
     func testTheScreenAtSubmitIsKeptWhateverItWas() {
         func kept(dirty: Bool = false, words: Bool = false, submitted: Bool = true, cancelled: Bool = false, count: Int = 0,
                   error: String? = nil, missing: Bool = false) -> Timing.Kept {
-            Timing.screenAtSubmit(isDirty: dirty, onlyWordsChanged: words, hasSubmitted: submitted, wasCancelled: cancelled,
+            Timing.screenAtSubmit(isDirty: dirty, wordsChanged: words, hasSubmitted: submitted, wasCancelled: cancelled,
                                   resultCount: count, errorMessage: error, packageMissing: missing)
         }
         XCTAssertEqual(kept(count: 12), .results)
@@ -69,16 +69,64 @@ final class SearchLoadingTimingTests: XCTestCase {
         XCTAssertEqual(kept(missing: true), .missingIndex)
         XCTAssertEqual(kept(submitted: false), .history)
         XCTAssertEqual(kept(cancelled: true), .cancelled)
-        XCTAssertEqual(kept(dirty: true, count: 3), .settingsChanged)
-        // Edited words keep the old results, dimmed; without results the start
-        // screen shows, and the notice is only for changed books or settings.
+        // Changed settings, like edited words, keep the old results, dimmed.
+        XCTAssertEqual(kept(dirty: true, count: 3), .outdatedResults)
+        // Without results edited words show the start screen; changed settings
+        // search again at once, so what was there stays until then.
         XCTAssertEqual(kept(dirty: true, words: true, count: 3), .outdatedResults)
         XCTAssertEqual(kept(dirty: true, words: true), .history)
         XCTAssertEqual(kept(dirty: true, words: true, error: "x"), .history)
-        XCTAssertEqual(kept(dirty: true), .settingsChanged)
+        XCTAssertEqual(kept(dirty: true), .noResults)
+        XCTAssertEqual(kept(dirty: true, error: "x"), .error("x"))
+        XCTAssertEqual(kept(dirty: true, cancelled: true), .cancelled)
         // An empty or failed search is not turned into the history.
         XCTAssertNotEqual(kept(), .history)
         XCTAssertNotEqual(kept(error: "x"), .history)
+    }
+
+    /// Another sort or mode searches again by itself, once for several choices;
+    /// edited words wait for the learner, and an open options sheet for its end.
+    @MainActor
+    func testChangedSettingsSearchAgainByThemselves() async throws {
+        func answered() -> UnifiedSearchSessionController {
+            let session = UnifiedSearchSessionController()
+            session.showSavedResults([], query: "אמר", mode: .phrase, distance: 0)
+            return session
+        }
+        func change(_ session: UnifiedSearchSessionController) {
+            session.sefariaSortOrder = .canonical
+            session.otzariaOrder = .relevance
+            session.configurationDidChange()
+        }
+        let pause = Timing.settingsPause + .milliseconds(400)
+
+        let session = answered()
+        change(session)
+        session.selectedBookIds = [1]
+        session.configurationDidChange()
+        XCTAssertEqual(session.submissionRevision, 0, "not before the learner has finished choosing")
+        try await Task.sleep(for: pause)
+        XCTAssertEqual(session.submissionRevision, 1, "one search for all the choices")
+        XCTAssertFalse(session.resultsAreDirty)
+        session.clearResults()
+
+        let edited = answered()
+        edited.query = "אמר רבי"
+        edited.configurationDidChange()
+        change(edited)
+        try await Task.sleep(for: pause)
+        XCTAssertEqual(edited.submissionRevision, 0, "half-typed words are not searched")
+
+        let choosing = answered()
+        choosing.showsAdvancedOptions = true
+        change(choosing)
+        try await Task.sleep(for: pause)
+        XCTAssertEqual(choosing.submissionRevision, 0, "the options are still open")
+        choosing.showsAdvancedOptions = false
+        choosing.searchAgainForSettings()
+        try await Task.sleep(for: pause)
+        XCTAssertEqual(choosing.submissionRevision, 1)
+        choosing.clearResults()
     }
 
     func testReduceMotionKeepsTheMagnifierStillAndResultsAppearAtOnce() {
@@ -123,7 +171,7 @@ final class SearchLoadingTimingTests: XCTestCase {
     @MainActor
     func testNoOtherScreenAndNoEmptyMomentBetweenTwoSearches() async {
         // 350 and 450 ms: the answer comes while the old screen still fades.
-        for old in [Timing.Kept.outdatedResults, .results, .settingsChanged, .noResults, .history] {
+        for old in [Timing.Kept.outdatedResults, .results, .noResults, .history] {
             for delay in [120, 350, 450, 900] {
                 for reduceMotion in [false, true] {
                     let seen = await screens(from: old, answerAfter: .milliseconds(delay), reduceMotion: reduceMotion)
@@ -162,7 +210,7 @@ final class SearchLoadingTimingTests: XCTestCase {
     @MainActor
     func testStopAndAnEditShowTheirScreenAtOnceInEveryPhase() {
         for phase in [GlobalSearchMotion.Phase.rest, .placing, .leaving, .waiting, .arriving, .covering, .settling] {
-            for screen in [Timing.Kept.cancelled, .outdatedResults, .settingsChanged] {
+            for screen in [Timing.Kept.cancelled, .outdatedResults] {
                 let layers = SearchLayers(phase: phase, isSearching: false, isInterrupted: true, held: .results, current: screen)
                 XCTAssertEqual(layers.front, screen)
                 XCTAssertTrue(layers.frontIsVisible)
