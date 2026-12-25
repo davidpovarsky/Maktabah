@@ -1,0 +1,26 @@
+name: Temporary opening check
+on:
+  push:
+    branches: [claude/tmp-maayanot-opening-check]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-26, macos-26-intel] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/tmp-check/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "look-${{ matrix.os }}", path: out, retention-days: 3 }
+  typecheck:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: bash .github/tmp-check/typecheck.sh
