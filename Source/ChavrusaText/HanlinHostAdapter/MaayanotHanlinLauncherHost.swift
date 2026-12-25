@@ -27,8 +27,11 @@ enum MaayanotHanlinNames {
     /// introduces itself by its own name. An agent the user configured already has
     /// a name in its prompt, so it is not given a second one.
     static func chatInstructions(agentPrompt: String?, hostRules: String) -> String {
-        (agentPrompt ?? "In this app your name is \(MaayanotName.hanlin.english) (in Hebrew: \(MaayanotName.hanlin.hebrew)); give it when asked who you are, but never deny being an AI, and if asked which model or provider you run on, answer truthfully or say you do not know.")
-            + "\n\n" + hostRules
+        (agentPrompt ?? identityRule) + "\n\n" + hostRules
+    }
+
+    static var identityRule: String {
+        "In this app your name is \(MaayanotName.hanlin.english) (in Hebrew: \(MaayanotName.hanlin.hebrew)); give it when asked who you are, but never deny being an AI, and if asked which model or provider you run on, answer truthfully or say you do not know."
     }
 }
 
@@ -162,8 +165,10 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
                     .padding(.bottom, bottomClearance)
                 }
             }
-            .hanlinChatPresentation(controller: controller, labels: labels) { _ in
-                if let owner, let session = owner.presentation {
+            .hanlinChatPresentation(controller: controller, labels: labels) { mode in
+                if let navon = owner?.navon {
+                    MaayanotNavonChatView(chat: navon, coversReader: mode == .sheet)
+                } else if let owner, let session = owner.presentation {
                     OtzariaHanlinChatView(session: session, owner: owner, showsClose: false)
                         .onAppear {
                             applyPendingQuickPrompt(to: session)
@@ -175,6 +180,13 @@ struct MaayanotHanlinPresentationOverlay: ViewModifier {
             }
             .onChange(of: controller.isPresented) { _, presented in
                 guard let owner else { return }
+                if let navon = owner.navon {
+                    if !presented { navon.close() }
+                    // A question typed in the launcher waits in the composer, like a quotation.
+                    else if let prompt = pendingQuickPrompt { pendingQuickPrompt = nil; navon.open(quotation: prompt) }
+                    else if !navon.isPresented { navon.open() }
+                    return
+                }
                 if presented {
                     if owner.presentation == nil {
                         owner.open()

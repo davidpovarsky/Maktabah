@@ -1,6 +1,54 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "New chat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New chat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צ׳אט חדש"
+          }
+        }
+      }
+    },
+    "The quotation can open in a new chat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The quotation can open in a new chat."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לפתוח את הציטוט בצ׳אט חדש."
+          }
+        }
+      }
+    },
+    "There is already text in this chat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already text in this chat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר יש טקסט בצ׳אט הזה"
+          }
+        }
+      }
+    },
     "Manage %@": {
       "extractionState": "manual",
       "localizations": {

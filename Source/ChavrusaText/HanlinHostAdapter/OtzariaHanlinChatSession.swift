@@ -55,7 +55,7 @@ struct OtzariaHanlinConversationInteractionSource: HanlinHostInteractionSource {
 /// private application catalog never creates an SDK conversation or adopts the
 /// Hanlin app's CloudKit, App Group, credentials or conversation database.
 @MainActor
-private enum OtzariaHanlinApplicationCatalog {
+enum OtzariaHanlinApplicationCatalog {
     private static var retained: HanlinApplicationContext?
 
     static func context() throws -> HanlinApplicationContext {
@@ -66,10 +66,15 @@ private enum OtzariaHanlinApplicationCatalog {
             guard retained.configuration.appIdentifier == appID else { throw HanlinHostError.staleContext }
             return retained
         }
+        // The one place that decides where provider accounts come from. The accounts
+        // shared by all iTorah apps will be passed here, as this context's credentials.
         let context = try HanlinApplicationContext(configuration: .init(
             appIdentifier: appID, accountIdentifier: "local-provider-catalog",
             workspaceIdentifier: "application-models", storage: .applicationSupport,
-            runtime: .applicationSupport(appIdentifier: appID)))
+            runtime: .applicationSupport(appIdentifier: appID),
+            // The full screen reports scene changes to the SDK. This app has its own
+            // scripts and background jobs, so the SDK must not start a second set.
+            embeddedHost: MaayanotNavonScreen.isOn))
         retained = context
         return context
     }

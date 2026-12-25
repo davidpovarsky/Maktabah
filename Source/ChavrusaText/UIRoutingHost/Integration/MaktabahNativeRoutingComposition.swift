@@ -38,6 +38,8 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         // read consent has not yet been consumed. Foreground/source transitions
         // must revoke it even when the live SDK registration is already gone.
         var pendingHanlinReadConsent: HanlinReadConsent?
+        /// Navon's full screen. Kept apart from `hanlin`, which ends on every page turn.
+        var navon: NavonRegistration?
     }
     private var scenes: [UIStableID: Registration] = [:]
     private var contexts: [UIStableID: ActionExecutionContext] = [:]
@@ -76,6 +78,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let currentWorkReadSource: MaktabahNativeSceneProjection.HanlinCurrentWorkReadSource?
         let selectedRange: UIUTF16Range?
         let locale: String
+    }
+    private struct NavonRegistration {
+        let session: HanlinHostSession
+        let binding: OtzariaHanlinBinding
+        let place: MaayanotNavonPlace
     }
     private struct HanlinRegistration {
         let session: HanlinHostSession
@@ -938,6 +945,10 @@ extension MaktabahNativeRoutingComposition {
     }
 
     func current(for session: HanlinHostSession) async throws -> OtzariaHanlinBinding {
+        if let navon = try navonRegistration(for: session.context) {
+            guard navon.session == session else { throw HanlinHostError.staleContext }
+            return navon.binding
+        }
         let (_, _, active) = try hanlinRegistration(for: session.context)
         guard active.session == session else { throw HanlinHostError.staleContext }
         try requireHanlinReadConnection(active)
@@ -945,6 +956,7 @@ extension MaktabahNativeRoutingComposition {
     }
 
     func current(for context: HanlinHostContext) async throws -> OtzariaHanlinBinding {
+        if let navon = try navonRegistration(for: context) { return navon.binding }
         let active = try hanlinRegistration(for: context).2
         try requireHanlinReadConnection(active)
         return active.binding
@@ -1112,6 +1124,98 @@ extension MaktabahNativeRoutingComposition {
             successorSession: successor)
         try acknowledgement.validate(for: destination, session: session)
         return acknowledgement
+    }
+}
+
+// MARK: - Navon's full screen
+
+/// The chat outlives the page and the book. Its permission does not: it names one open
+/// book, and every call checks that this book is still the one open in the reader.
+extension MaktabahNativeRoutingComposition {
+    private func navonScene(_ manager: iOSNavigationManager) throws -> (id: UIStableID, entry: Registration) {
+        let matches = scenes.filter { $0.value.managerID == ObjectIdentifier(manager) }
+        guard matches.count == 1, let (id, entry) = matches.first,
+              entry.session.mounted, entry.session.foreground else { throw HanlinHostError.staleContext }
+        return (id, entry)
+    }
+
+    /// Reads the open tab only, so turning a page changes nothing here.
+    func navonPlace(manager: iOSNavigationManager) throws -> MaayanotNavonPlace {
+        _ = try navonScene(manager)
+        let snapshot = try backend.currentBackendSnapshot()
+        guard manager.currentMode == .viewer, let tabID = manager.activeTabId,
+              let tab = manager.openTabs.first(where: { $0.id == tabID }),
+              MaktabahApp.isIpad || manager.selectedBook === tab.book,
+              let book = tab.book.backendLocator,
+              ActionAppIdentityBridge.actionBackend(book.backend) == snapshot.backend else {
+            return .init(backend: snapshot, book: nil)
+        }
+        return .init(backend: snapshot, book: try? .init(
+            workRef: .init(backend: snapshot.backend, workKey: book.workKey), title: tab.book.title))
+    }
+
+    /// The study profile's own chats, whichever book or library is open. With the book in
+    /// it, a saved chat could not open again beside another book.
+    func navonNamespace(manager: iOSNavigationManager) throws -> HanlinConversationNamespace {
+        guard let source = try navonScene(manager).entry.session.workspaceProjectionSource, source.isAuthoritative,
+              let mapping = try source.read()?.mappingOwnershipObservation() else { throw HanlinHostError.staleContext }
+        return try .init(app: "otzaria", account: mapping.projection.profileID.uuidString,
+                         workspace: "navon", space: "chats")
+    }
+
+    func issueNavonSession(manager: iOSNavigationManager, conversationID: UUID, namespace: HanlinConversationNamespace,
+                           for place: MaayanotNavonPlace) throws -> (session: HanlinHostSession, library: any HanlinHostIntegration) {
+        let (sceneID, entry) = try navonScene(manager)
+        let current = try navonPlace(manager: manager)
+        guard current.backend == place.backend, place.book == nil || current.book == place.book else {
+            throw HanlinHostError.staleContext
+        }
+        let sdkContext = HanlinHostContext(namespace: namespace, sceneID: entry.hanlinSceneID, generation: UUID(),
+            objectReference: place.book?.workRef.workKey, sourceRevision: "backend:" + String(place.backend.generation),
+            localeIdentifier: Locale.current.identifier)
+        let metadata = context(sceneID: sceneID, origin: .internalAI, snapshot: place.backend)
+        // Reading and searching the one book. No scope here can change the user's data.
+        let reading = try place.book?.readContext(from: metadata)
+        let binding = OtzariaHanlinBinding(context: sdkContext, executionContext: metadata, backend: place.backend,
+            catalogRevision: .init(place.backend.generation),
+            availableReadActions: OtzariaHanlinHostAdapter.metadataReadActions
+                .union(reading == nil ? [] : OtzariaHanlinHostAdapter.currentWorkReadActions),
+            searchExecutionContext: reading, readerExecutionContext: reading)
+        let session = HanlinHostSession(conversationID: conversationID, context: sdkContext)
+        let library = try OtzariaHanlinHostAdapter(core: core, authority: self)
+        scenes[sceneID]?.navon = .init(session: session, binding: binding, place: place)
+        return (session, library)
+    }
+
+    /// Nil when the context is not a Navon session, so the older chat's own check decides.
+    private func navonRegistration(for context: HanlinHostContext) throws -> NavonRegistration? {
+        try Task.checkCancellation()
+        guard let entry = scenes.values.first(where: { $0.navon?.binding.context == context }),
+              let navon = entry.navon else { return nil }
+        guard let manager = entry.manager else { throw HanlinHostError.staleContext }
+        let current = try navonPlace(manager: manager)
+        guard current.backend == navon.place.backend,
+              navon.place.book == nil || current.book == navon.place.book else { throw HanlinHostError.staleContext }
+        return navon
+    }
+
+    func validateNavonSession(_ session: HanlinHostSession) throws {
+        guard try navonRegistration(for: session.context)?.session == session else { throw HanlinHostError.staleContext }
+    }
+
+    func closeNavonSession(_ session: HanlinHostSession) {
+        guard let (sceneID, _) = scenes.first(where: { $0.value.navon?.session == session }) else { return }
+        scenes[sceneID]?.navon = nil
+    }
+
+    /// A tapped source takes the same road as every link into the reader.
+    func openNavonSource(_ place: ActionTextRef, manager: iOSNavigationManager) async throws {
+        let resolved = ReaderDestinationResolver.resolve(locator: try ActionAppIdentityBridge.appLocator(place))
+        let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
+            focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef), presentationMode: .sameTab)
+        try NativeIntentOutcome.requireVisibleAcknowledgement(try await open(public: .init(
+            destination: UIDestinationID(rawValue: "native.reader")!, backend: place.backend,
+            content: content, presentation: .currentTab), manager: manager, until: deadline()))
     }
 }
 

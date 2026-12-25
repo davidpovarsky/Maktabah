@@ -97,7 +97,10 @@ final class OtzariaHanlinChatOwner {
     }
     @ObservationIgnored private var pendingInspectorReopen: InspectorReopen?
 
-    var isModalPresented: Bool { isPresented && inspectorEmbedding == nil }
+    /// Navon's full screen from the SDK, in place of `presentation`; nil while `MaayanotNavonScreen` is off.
+    @ObservationIgnored let navon: MaayanotNavonChat?
+
+    var isModalPresented: Bool { navon?.isPresented ?? (isPresented && inspectorEmbedding == nil) }
     var inspectorContextID: UUID? { inspectorEmbedding?.context.id }
     var canAdmitInspector: Bool {
         !retired && presentation == nil && navigationTask == nil && presentationCompletion == nil
@@ -225,6 +228,13 @@ final class OtzariaHanlinChatOwner {
     init(manager: iOSNavigationManager, session: MaktabahNativeSceneSession,
          composition: MaktabahNativeRoutingComposition) {
         self.manager = manager; nativeSession = session; self.composition = composition
+        navon = MaayanotNavonScreen.isOn ? (try? OtzariaHanlinApplicationCatalog.context()).map { application in
+            MaayanotNavonChat(application: application,
+                authority: MaayanotNavonLibrary(composition: composition, manager: manager)) { [weak manager] in
+                    manager?.alertMessage = .init(title: String(localized: "Source unavailable"),
+                        message: String(localized: "The source could not be opened in the original study window."))
+                }
+        } : nil
         // Shown on the connection page: the app's own name, from its one central source.
         // A real deployment keeps the name it was registered with (rebuildBridgeScene).
         bridgeScene = HanlinBridgeHostScene(appDisplayName: MaayanotName.appName.text,
@@ -233,6 +243,7 @@ final class OtzariaHanlinChatOwner {
 
     func open(conversationID: UUID? = nil, expectedNamespace: HanlinConversationNamespace? = nil,
               initialDraft: String? = nil) {
+        if let navon { navon.open(quotation: initialDraft); return }
         guard inspectorEmbedding == nil, pendingInspectorReopen == nil, presentationCompletion == nil,
               localHandoff == nil, externalFactoryID == nil, inspectorAdmissionID == nil,
               configurationInFlight == nil else { return }
@@ -920,6 +931,7 @@ final class OtzariaHanlinChatOwner {
         let completion = presentationCompletion
         let navigation = navigationTask
         let handoff = localHandoff
+        let navonClosing = navon?.retire()
         // Publish the join before synchronous revocation callbacks can reenter.
         // Each original retire method returns its own retained, idempotent task.
         let task = Task { @MainActor in
@@ -934,6 +946,7 @@ final class OtzariaHanlinChatOwner {
             await completion?.value
             await navigation?.value
             await handoff?.value
+            await navonClosing?.value
             if let failure { throw failure }
         }
         retirementTask = task
