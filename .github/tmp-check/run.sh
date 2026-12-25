@@ -4,7 +4,7 @@ say() { echo "[$(date +%T)] $*"; }
 OUT=$PWD/out; mkdir -p $OUT; A=/tmp/Opening.app; mkdir -p $A; ARCH=$(uname -m)
 T=.github/tmp-check/app; cp $T/SampleA.swift.txt /tmp/SampleA.swift; cp $T/SampleB.swift.txt /tmp/SampleB.swift; F="$T/App.swift $T/AppOpening.swift $T/art/*.swift"; G="$F /tmp/SampleA.swift /tmp/SampleB.swift"
 C="xcrun swiftc -sdk $SDK -target $ARCH-apple-ios17.0-simulator -parse-as-library"
-for mode in "-swift-version 5" "-swift-version 6" "-swift-version 6 -default-isolation MainActor"; do say "MODE $mode"; $C $mode -typecheck $G 2>&1 | grep -E 'error|warning' | sort -u | head -30; done
+:
 $C -swift-version 6 -o $A/Opening $F 2>&1 | grep error: ; ls $A/Opening || exit 1
 cp $T/Info.plist $A/
 swiftc_mac() { SDKROOT=$(xcrun --sdk macosx --show-sdk-path) xcrun swiftc -swift-version 5 -o /tmp/sheet .github/tmp-check/sheet.swift; }; swiftc_mac 2>&1 | grep error; ls /tmp/sheet
@@ -27,7 +27,10 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
   if [ $DEV = ipad ]; then
     still 1 light; still 1 light; B=check.swiftui; shot swiftui -AppOpening -live miniApps
   else
-    xcrun simctl launch $U check.swiftui; sleep 10; xcrun simctl terminate $U check.swiftui
-    B=check.swiftui; shot swiftui -AppOpening -live miniApps; shot swiftui-cherri -AppOpening
+    B=check.swiftui; xcrun simctl launch $U $B; sleep 25; xcrun simctl terminate $U $B; sleep 3
+    ( xcrun simctl launch --console-pty $U $B -AppOpening -live miniApps > /tmp/c1.log 2>&1 & ); sleep 30; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; say "NORMAL"; cat /tmp/c1.log
+    sleep 3; ( xcrun simctl launch --console-pty --wait-for-debugger $U $B >/dev/null 2>&1 & ); sleep 1; xcrun simctl terminate $U $B
+    xcrun simctl openurl $U openingcheck://x; sleep 25; xcrun simctl io $U screenshot /tmp/t.png; xcrun simctl spawn $U defaults read $B; xcrun simctl terminate $U $B
+    for f in s t; do sips -s format jpeg -Z 700 /tmp/$f.png --out /tmp/$f.jpg >/dev/null; echo "B64BEGIN shot-$f"; base64 -b 76 -i /tmp/$f.jpg; echo; echo "B64END"; done
   fi
 }

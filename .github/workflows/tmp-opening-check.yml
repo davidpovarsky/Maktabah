@@ -1,6 +1,7 @@
 name: Temporary opening check
 on:
-  workflow_dispatch:
+  push:
+    branches: [claude/tmp-maayanot-opening-check]
 permissions:
   contents: read
 jobs:
