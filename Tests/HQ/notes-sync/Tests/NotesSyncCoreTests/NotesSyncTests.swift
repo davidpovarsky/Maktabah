@@ -13,8 +13,11 @@ private final class MemoryServer: NotesSyncServer, @unchecked Sendable {
     var pushed = 0
     /// Called in the middle of a push, as a change of the learner while it runs.
     var whilePushing: () -> Void = {}
+    /// Called while the changes are on their way.
+    var whileAsking: () -> Void = {}
 
     func changes(after cursor: String) async throws -> NotesSyncPage {
+        defer { whileAsking() }
         let parts = cursor.split(separator: ".")
         if !cursor.isEmpty, parts[0] != epoch { throw NotesSyncError.cursorExpired }
         let seen = cursor.isEmpty ? 0 : Int(parts[1])!
@@ -180,6 +183,33 @@ final class NotesSyncTests: XCTestCase {
         server.whilePushing = { one.store.write(makeNote(note: "עכשיו"), at: 100) }
         try await one.sync(server)
         XCTAssertEqual(Array(one.store.queue(.upload).keys), [recordName])
+    }
+
+    func testAnAnswerAfterItIsTurnedOffChangesNothing() async throws {
+        let one = Device(first), two = Device(first)
+        one.store.write(makeNote(), at: 100)
+        try await one.sync(server)
+        let turnOff: () -> Void = { withUnsafeCurrentTask { $0?.cancel() } }
+        func stops(_ device: Device) async {
+            // Only this task touches it, and it is waited for.
+            nonisolated(unsafe) let device = device
+            let isStopped = await Task { [server] in
+                do { try await device.sync(server); return false } catch { return error is CancellationError }
+            }.value
+            XCTAssertTrue(isStopped)
+        }
+
+        server.whileAsking = turnOff
+        await stops(two)
+        XCTAssertTrue(two.store.notes.isEmpty)
+        XCTAssertEqual(two.state.cursor, "")
+
+        // Sent, but still in the queue: iCloud takes it from there.
+        server.whileAsking = {}
+        server.whilePushing = turnOff
+        two.store.delete(recordName, at: 200)
+        await stops(two)
+        XCTAssertEqual(Array(two.store.queue(.delete).keys), [recordName])
     }
 
     func testANoteWithoutAPlaceWaitsForALibraryThatHasIt() async throws {

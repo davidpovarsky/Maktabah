@@ -1070,6 +1070,8 @@ first compiled and run in the second integration build. Until then they are unpr
   another device could appear under another book. Owner approved a pilot, one channel at a time (2026-12-24).
 - **Rejected:** both channels together: a note deleted in one returns from the other. Guessing a place when the text is
   found in several lines.
+- **Turning it off:** the sync that runs is cancelled and waited for, and only then does iCloud get the notes back. Without
+  the wait, a late answer of the account changed notes that iCloud was already handling (2026-12-25).
 - **State:** offered in the settings since 2026-12-25, when the owner approved opening the service. Off until the learner turns it on.
 - **Differs from the original:** one more row under the iCloud one in the settings, shown only when there is a service.
 - **If undone:** notes from another device can land in the wrong book; with both channels deleted notes return.

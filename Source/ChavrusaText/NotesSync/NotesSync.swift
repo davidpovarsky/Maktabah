@@ -52,6 +52,8 @@ final class NotesSync {
     private let transport: NotesSyncTransport
     private var connecting: Task<Void, Never>?
     private var running: Task<Void, Never>?
+    /// From the moment that it is turned off, until its last sync has stopped and iCloud has the notes again.
+    private var leaving: Task<Void, Never>?
     private var needsAnotherRun = false
     private var delayed: Task<Void, Never>?
     private var changes: AnyCancellable?
@@ -97,7 +99,7 @@ final class NotesSync {
     }
 
     func sync() {
-        guard AppConfig.syncsNotesWithITorah, connecting == nil, let server, let account,
+        guard AppConfig.syncsNotesWithITorah, isOn, connecting == nil, let server, let account,
               !MaayanotUserDataEnvironment.isSuspended else { return }
         guard running == nil else { needsAnotherRun = true; return }
         needsAnotherRun = false
@@ -108,7 +110,7 @@ final class NotesSync {
             guard let self else { return }
             running = nil
             // It was turned off, or another account was connected, while it ran.
-            guard let result, isOn else { return }
+            guard let result, isOn, !Task.isCancelled else { return }
             status = result
             if needsAnotherRun, case .synced = result { needsAnotherRun = false; await syncIfWaiting() }
         }
@@ -155,8 +157,11 @@ final class NotesSync {
         isOn = true
         status = .syncing
         connecting = Task { [weak self] in
+            // The end of the last connection signs out, and must not end this one.
+            await self?.leaving?.value
             var failure: (any Error)?
             do {
+                try Task.checkCancellation()
                 let request = try await account.start(name: MaayanotName.appName.text)
                 try Task.checkCancellation()
                 self?.status = .waiting(code: request.code)
@@ -189,19 +194,26 @@ final class NotesSync {
         approvalPage = nil
         isOn = false
         status = .idle
-        guard AppConfig.syncsNotesWithITorah else { return }
-        let deleted = Array(NotesSyncSavedState.state.deleted)
-        AppConfig.syncsNotesWithITorah = false
-        NotesSyncSavedState.begin()
-        Task.detached { [account] in
-            await account?.signOut()
-            guard AppConfig.useICloud else { return }
-            // iCloud didn't hear of what was done meanwhile. The deletions go first, or their notes would return.
-            try? NotesSyncAppStore().queueEverything()
-            CloudKitSyncManager.shared.delete(ckRecordIds: deleted, target: .annotation) { _ in
-                CloudKitSyncManager.shared.retryAllPendingOperations()
-                CloudKitSyncManager.shared.resetChangeToken()
-            }
+        guard AppConfig.syncsNotesWithITorah, leaving == nil else { return }
+        running?.cancel()
+        leaving = Task { [running, account] in
+            // An answer that is on its way changes nothing anymore, and what is being written is finished first.
+            // Until then iCloud stays out, or both would write the same notes.
+            await running?.value
+            let deleted = Array(NotesSyncSavedState.state.deleted)
+            AppConfig.syncsNotesWithITorah = false
+            NotesSyncSavedState.begin()
+            await Task.detached {
+                await account?.signOut()
+                guard AppConfig.useICloud else { return }
+                // iCloud didn't hear of what was done meanwhile. The deletions go first, or their notes would return.
+                try? NotesSyncAppStore().queueEverything()
+                CloudKitSyncManager.shared.delete(ckRecordIds: deleted, target: .annotation) { _ in
+                    CloudKitSyncManager.shared.retryAllPendingOperations()
+                    CloudKitSyncManager.shared.resetChangeToken()
+                }
+            }.value
+            leaving = nil
         }
     }
 }
