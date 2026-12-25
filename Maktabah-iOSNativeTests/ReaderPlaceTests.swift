@@ -332,6 +332,84 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    // MARK: What is drawn, over many turns
+
+    /// Paragraphs as long as those of Avot 2, the found words opening the last one, as on the phone.
+    private var mishnayot: String {
+        let words = ["הוא", "היה", "אומר", "עליך", "המלאכה", "לגמור", "ולא", "אתה", "בן", "חורין", "ליבטל", "ממנה"]
+        var next = 0
+        return [420, 190, 120, 330, 100, 160, 110, 340, 290, 700, 130, 220, 250, 140, 130, 177].map { length in
+            var paragraph = ""
+            while paragraph.count < length { paragraph += words[(next * 7 + next / 5) % words.count] + " "; next += 1 }
+            return paragraph
+        }.joined(separator: "\n\n")
+    }
+
+    /// The marked words' pixels between the bars. TextKit's own answer is no proof: when it had the text above only
+    /// estimated it put the found words "in sight" while the page showed other mishnayot (app 17).
+    private func drawnMark(_ text: UITextView, in window: UIWindow) throws -> Int {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let picture = try XCTUnwrap(image.cgImage), side = picture.width
+        var pixels = [UInt8](repeating: 0, count: side * picture.height * 4)
+        try XCTUnwrap(CGContext(data: &pixels, width: side, height: picture.height, bitsPerComponent: 8, bytesPerRow: side * 4,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            .draw(picture, in: CGRect(x: 0, y: 0, width: side, height: picture.height))
+        let free = text.convert(text.bounds.inset(by: text.adjustedContentInset), to: window).intersection(window.bounds)
+        return (Int(free.minY)..<Int(free.maxY)).reduce(0) { sum, y in
+            sum + (Int(free.minX)..<Int(free.maxX)).filter { x in
+                let i = (y * side + x) * 4
+                return pixels[i] > 200 && pixels[i + 1] < 90 && pixels[i + 2] < 90
+            }.count
+        }
+    }
+
+    func testFoundWordsAreDrawnAfterEveryOfSixTurns() async throws {
+        let string = mishnayot
+        let last = (string as NSString).range(of: "\n\n", options: .backwards)
+        let found = NSRange(location: NSMaxRange(last), length: 12)
+        try await onTheRealPage(string) { window, text in
+            text.scrollReaderRangeToVisible(found)
+            text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
+            try await Task.sleep(for: .milliseconds(1200))
+            let before = try self.drawnMark(text, in: window)
+            XCTAssertGreaterThan(before, 300, "the mark is not drawn before turning")
+            for turn in 1...6 {
+                for landscape in [true, false] {
+                    try await self.turn(window, landscape: landscape)
+                    let drawn = try self.drawnMark(text, in: window)
+                    print("DRAWN turn \(turn) landscape \(landscape): \(drawn), \(text.contentOffset.y) of \(text.contentSize.height)")
+                    XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), landscape \(landscape), \(text.contentOffset.y) of \(text.contentSize.height)")
+                }
+            }
+        }
+    }
+
+    /// The same without the device's own turn, for the iPad too.
+    func testFoundWordsAreDrawnAfterManyChangesOfWidth() async throws {
+        let string = mishnayot
+        let last = (string as NSString).range(of: "\n\n", options: .backwards)
+        let found = NSRange(location: NSMaxRange(last), length: 12)
+        let (window, text, _) = try reader(string)
+        defer { window.isHidden = true }
+        text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
+        text.scrollReaderRangeToVisible(found)
+        try await Task.sleep(for: .milliseconds(1200))
+        let before = try drawnMark(text, in: window)
+        XCTAssertGreaterThan(before, 300, "the mark is not drawn before turning")
+        for turn in 1...6 {
+            // In landscape a window that did not turn cuts the text's sides, so only the way back is read.
+            try await turnInTheAppsSteps(text, landscape: true)
+            try await turnInTheAppsSteps(text, landscape: false)
+            let drawn = try drawnMark(text, in: window)
+            print("DRAWN steps \(turn): \(drawn), \(text.contentOffset.y) of \(text.contentSize.height)")
+            XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), \(text.contentOffset.y) of \(text.contentSize.height)")
+        }
+    }
+
     /// A tap on the page hides its bars. The kept words must not move with the bar's edge.
     func testTheTextStandsStillWhenOnlyTheBarsChange() throws {
         let (window, text, _) = try reader(longParagraph)

@@ -223,7 +223,9 @@ class iOSCustomIbarotTextView: UITextView {
         let source = NSRange(location: anchor.sourceCharacterIndex, length: 1)
         let displayedRange = currentRenderResult?.displayedRange(forSourceRange: source) ?? source
         guard displayedRange.location != NSNotFound, displayedRange.location < textStorage.length else { return nil }
-        textLayoutManager.ensureLayout(for: displayedRange)
+        // All the text above, too. Its estimated height shrank with every turn, and at the third the place was measured
+        // where the page showed other mishnayot. What is already laid out costs nothing again.
+        textLayoutManager.ensureLayout(for: NSRange(location: 0, length: NSMaxRange(displayedRange)))
         guard let position = position(from: beginningOfDocument, offset: displayedRange.location) else { return nil }
         let caret = convert(caretRect(for: position), from: textInputView)
         guard caret.minY.isFinite, caret.height.isFinite, caret.height > 0 else { return nil }
