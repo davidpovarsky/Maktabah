@@ -40,10 +40,11 @@ final class ReaderTabsRoomTests: XCTestCase {
         (view as? V).map { [$0] } ?? view.subviews.flatMap { views(type, in: $0) }
     }
 
+    /// Its own width, as a horizontal scroll view asks for it: offered more room, every name grows to its limit.
     private func itemWidth(_ tab: iOSNavigationManager.ReaderTab, isActive: Bool, room: CGFloat) -> CGFloat {
         UIHostingController(rootView: ReaderTabItemView(
             tab: tab, isActive: isActive, nameWidth: ReaderTabItemView.nameWidth(room: room), onSelect: {}, onClose: {}
-        )).sizeThatFits(in: CGSize(width: 10_000, height: 100)).width
+        ).fixedSize()).sizeThatFits(in: CGSize(width: 10_000, height: 100)).width
     }
 
     /// The strip in a real navigation bar, first with nothing open and then in the narrower room.
