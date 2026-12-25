@@ -29,5 +29,5 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
   still() { xcrun simctl launch $U $B -page $1 -x $2; sleep 14; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; sips -s format jpeg -s formatOptions 70 -Z 2000 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "B64BEGIN page$1-$2"; base64 -b 76 -i /tmp/s.jpg; echo; echo "B64END"; }
   run() { D=$1; shift; say "== $*"; ( xcrun simctl launch --console-pty $U "$@" > /tmp/c.log 2>&1 & ); sleep $D; xcrun simctl io $U screenshot /tmp/s$N.png; xcrun simctl terminate $U $1; cat /tmp/c.log; sips -s format jpeg -Z 700 /tmp/s$N.png --out /tmp/s$N.jpg >/dev/null; echo "B64BEGIN shot-$N"; base64 -b 76 -i /tmp/s$N.jpg; echo; echo "B64END"; N=$((N+1)); sleep 3; }
   N=1
-  run 25 check.opening; run 14 check.opening -reduced YES
+  N=1; run 25 check.opening; run 14 check.opening -reduced YES
 }
