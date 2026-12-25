@@ -7,11 +7,45 @@
 
 import SwiftUI
 
+/// The top bar's room for the book tabs. The bar asks the strip for its own width, so that width must already
+/// fit between the buttons. Sizes measured on an 11-inch iPad, iPadOS 27.2 (build 16), each rounded up.
+struct ReaderTabsRoom: Equatable {
+    var readerWidth: CGFloat
+    var sidebarIsOpen = false
+    var hasBackButton = true
+    var hasStudyButtons = true
+    var hasSearchMarks = false
+    var studyPanelIsOpen = false
+
+    static let button: CGFloat = 56
+    /// The study panel's own two buttons, search and close, are wider.
+    static let panelButton: CGFloat = 67
+    static let sideMargin: CGFloat = 9
+    static let sidebarButton: CGFloat = 55
+    static let gap: CGFloat = 12
+
+    var leading: CGFloat {
+        let count = (hasBackButton ? 1 : 0) + (hasStudyButtons ? 2 : 0)
+        return (sidebarIsOpen ? 0 : Self.sidebarButton) + (count > 0 ? Self.sideMargin + CGFloat(count) * Self.button : 0)
+    }
+
+    /// Search, "…" and the study panel's button are always there.
+    var trailing: CGFloat {
+        Self.sideMargin + CGFloat(hasSearchMarks ? 4 : 3) * Self.button + (studyPanelIsOpen ? 2 * Self.panelButton : 0)
+    }
+
+    /// Nil until the reader has a width.
+    var width: CGFloat? {
+        readerWidth > 0 ? max(66, readerWidth - leading - trailing - 2 * Self.gap) : nil
+    }
+}
+
 struct ReaderTabsView: View {
+    /// Nil leaves the strip its own width.
+    var room: CGFloat?
     @Environment(iOSNavigationManager.self) var bManager
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.chavrusaReaderNavigationChromeVisible) private var chromeVisible
-    @State private var stripWidth: CGFloat = 0
 
     private var isCompactHeight: Bool {
         verticalSizeClass == .compact
@@ -26,7 +60,7 @@ struct ReaderTabsView: View {
                             tab: tab,
                             isActive: bManager.activeTabId == tab.id,
                             isCompactHeight: isCompactHeight,
-                            nameWidth: ReaderTabItemView.nameWidth(strip: stripWidth),
+                            nameWidth: ReaderTabItemView.nameWidth(room: room),
                             onSelect: {
                                 bManager.selectTab(id: tab.id)
                                 scrollToTab(tab.id, proxy: proxy)
@@ -39,6 +73,7 @@ struct ReaderTabsView: View {
                 .padding(.horizontal, 4)
             }
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .frame(maxWidth: room)
             .padding(.vertical, isCompactHeight ? 2 : 4)
             .background(Color(.systemBackground).opacity(0.4))
             .clipShape(RoundedRectangle(cornerRadius: 30))
@@ -63,8 +98,7 @@ struct ReaderTabsView: View {
             }
             // Opening the sidebar narrows the strip, and a scroll view keeps its offset. Only a new
             // width moves it: the reader's own scrolling of the strip stays as it is.
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
-                stripWidth = width
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { _ in
                 guard let activeId = bManager.activeTabId else { return }
                 proxy.scrollTo(activeId, anchor: .center)
             }
@@ -86,10 +120,11 @@ struct ReaderTabItemView: View {
     let onSelect: () -> Void
     let onClose: () -> Void
 
-    /// Beside the study panel the strip is narrower than a long name: the tab was cut at both ends, with its
-    /// close button and without a "…". 60 pt are the close button, the gaps and the margins.
-    static func nameWidth(strip: CGFloat) -> CGFloat {
-        strip > 0 ? min(250, max(60, strip - 60)) : 250
+    /// The open tab always fits, a long name with a "…". 54 pt are the close button, the gaps and the margins.
+    /// Never take this from the strip's measured width: the strip then resizes itself while the bar lays it out,
+    /// and the bar gives it the width of all the tabs, under the buttons (builds 15 and 16).
+    static func nameWidth(room: CGFloat?) -> CGFloat {
+        room.map { min(250, max(12, $0 - 54)) } ?? 250
     }
 
     var body: some View {
