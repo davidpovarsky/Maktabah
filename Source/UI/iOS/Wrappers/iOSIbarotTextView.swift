@@ -160,6 +160,7 @@ class iOSCustomIbarotTextView: UITextView {
             applyPendingScrollRestore()
         }
         placePageStart()
+        placeOpeningRange()
     }
 
     private var freeHeight: CGFloat {
@@ -345,6 +346,29 @@ class iOSCustomIbarotTextView: UITextView {
     /// still changing its width and bars, until the reader or the app scrolls.
     private var holdsPageStart = false
     private var isPlacingPageStart = false
+
+    /// The verse a page is opened for, until the page has a size.
+    private var openingRange: NSRange?
+
+    /// A page opened for a verse is first drawn at that verse. Moved there in a later step, it showed its beginning
+    /// first, after a relaunch for up to a second. A page that has a place of its own is left alone.
+    func openPage(at range: NSRange) {
+        guard pendingRestoreOffset.map({ $0 <= 0 }) ?? holdsPageStart else { return }
+        openingRange = range
+        placeOpeningRange()
+    }
+
+    func forgetOpeningRange() { openingRange = nil }
+
+    private func placeOpeningRange() {
+        guard let range = openingRange, freeHeight > 0 else { return }
+        openingRange = nil
+        guard !isTracking, !isDragging, !isDecelerating else { return }
+        let restoring = isRestoringScroll
+        isRestoringScroll = true
+        scrollReaderRangeToVisible(range)
+        isRestoringScroll = restoring
+    }
 
     private func placePageStart() {
         guard holdsPageStart, bounds.height > 0 else { return }
@@ -1062,6 +1086,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         if context.coordinator.restoredContentId != viewModel.currentContentId
             || context.coordinator.restoredBookId != viewModel.currentBook?.id {
             textView.releasePlace() // a place in the page before this one
+            textView.forgetOpeningRange()
         }
         setupViewModelClosure(for: textView, context: context)
 
@@ -1488,6 +1513,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
                   let renderResult = textView.currentRenderResult {
             let displayedSelected = renderResult.displayedRange(forSourceRange: ticket.identity.sourceRange)
             if displayedSelected.location != NSNotFound, displayedSelected.length > 0 {
+                textView.openPage(at: foundWords(in: textView, searchRanges: searchRanges, within: displayedSelected, consuming: false)
+                    ?? displayedSelected)
                 DispatchQueue.main.async { [weak textView, weak coordinator, weak viewModel] in
                     guard isCurrentRender(), let textView, let coordinator, let viewModel,
                           viewModel.selectedSegmentRange == ticket.identity.sourceRange,
@@ -1509,9 +1536,10 @@ struct iOSIbarotTextView: UIViewRepresentable {
 
     /// The found words that the opened search card shows. Once for each opened result: later moves in the book, and a
     /// restored one, keep their own place.
-    private func foundWords(in textView: iOSCustomIbarotTextView, searchRanges: [NSRange], within part: NSRange? = nil) -> NSRange? {
+    private func foundWords(in textView: iOSCustomIbarotTextView, searchRanges: [NSRange], within part: NSRange? = nil,
+                            consuming: Bool = true) -> NSRange? {
         guard let passage = viewModel.searchPassage else { return nil }
-        viewModel.searchPassage = nil
+        if consuming { viewModel.searchPassage = nil }
         let part = part ?? NSRange(location: 0, length: textView.textStorage.length)
         let marks = searchRanges.filter { $0.location >= part.location && NSMaxRange($0) <= NSMaxRange(part) }
             .map { NSRange(location: $0.location - part.location, length: $0.length) }

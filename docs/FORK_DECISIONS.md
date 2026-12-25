@@ -1025,3 +1025,34 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** in landscape a long paragraph shows its first lines instead of the found words.
 - **Where:** `iOSCustomIbarotTextView.bounds` and `keepPlace`.
 - **Test:** `ReaderPlaceTests.testAFoundWordOutlivesTheLateRealHeight`, `testTheLineBeingReadOutlivesTheLateRealHeight`.
+
+### The kept reading place is measured with all the text above it laid out (2026-12-25, completes "A kept reading place")
+- **What:** Before the kept place is put back, everything from the start of the page to that place is laid out, not only
+  the line itself.
+- **Why:** After a change of width TextKit 2 only estimates the height of the text above. In Mishnah Avot 2 the estimate
+  shrank from turn to turn, and at the second or third return to portrait the page stood on the early mishnayot while
+  the found words were "measured" as in sight. The number of turns decided it, not their direction.
+- **If undone:** a page of short paragraphs shows another passage after two or three turns.
+- **Where:** `iOSCustomIbarotTextView.keptLine`.
+- **Test:** `ReaderPlaceTests.testFoundWordsAreDrawnAfterEveryOfSixTurns`, `testFoundWordsAreDrawnAfterManyChangesOfWidth`.
+  They need the real chapter (`AvotChapter`): invented paragraphs of about the same lengths did not show the fault.
+
+### A page opened for a verse is first drawn at that verse (2026-12-25)
+- **What:** The text view goes to the chosen verse, or to its found words, in the layout that first shows the text. The
+  later step stays and normally finds nothing to move.
+- **Why:** The page was laid out at its beginning and moved afterwards. When the text came late, after a relaunch, the
+  beginning was on the screen for up to a second.
+- **Known limit:** after a relaunch the page opens at its chosen verse, also if the reader had scrolled away from it, as
+  before: loading a page clears its scroll place.
+- **If undone:** the beginning of the chapter flashes before the verse.
+- **Where:** `iOSCustomIbarotTextView.openPage(at:)`.
+- **Test:** `ReaderPlaceTests.testAPageOpenedForAVerseIsFirstDrawnThere`.
+
+### Notes and History open with the large title (2026-12-25)
+- **What:** On its first visit a tab's bar is asked once for its full size (`navigationBar.sizeToFit()`).
+- **Why:** With a search field that is always shown, the system opens the bar small on the first visit only. The field has
+  to stay: the original's automatic one gives the large title but is not on the screen when the tab opens.
+- **Rejected:** `.navigationBarTitleDisplayMode(.large)`, and a bar without the page's colour: both changed nothing.
+- **If undone:** Notes and History open with the small title, Library with the large one.
+- **Where:** `opensWithLargeTitle` in `iPhoneLayout.swift`; in front of the list, or the bar stops following it.
+- **Test:** `LibraryListBarTests.testATabOpensWithItsLargeTitleAndStillFollowsTheList`.

@@ -74,6 +74,35 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    /// The first drawing of a page opened for a verse already shows it, whether the page has its size (a relaunch, when
+    /// the text comes late) or not (a search result), and a place of the page's own is left alone.
+    func testAPageOpenedForAVerseIsFirstDrawnThere() throws {
+        for hasSize in [true, false] {
+            let (window, text, _) = try reader()
+            defer { window.isHidden = true }
+            let box = try XCTUnwrap(text.superview)
+            if !hasSize {
+                box.frame.size = .zero
+                box.layoutIfNeeded()
+            }
+            text.pendingRestoreOffset = 0
+            if hasSize { text.applyPendingScrollRestore() }
+            text.openPage(at: range(of: 16))
+            if !hasSize {
+                box.frame.size = CGSize(width: 402, height: 874)
+                box.layoutIfNeeded()
+                text.layoutIfNeeded()
+            }
+            XCTAssertTrue(try isShown(range(of: 16), in: text), "has size \(hasSize)")
+
+            text.pendingRestoreOffset = 700
+            text.applyPendingScrollRestore()
+            let own = text.contentOffset.y
+            text.openPage(at: range(of: 1))
+            XCTAssertEqual(text.contentOffset.y, own, accuracy: 1, "the saved place was lost")
+        }
+    }
+
     /// The found word of a search result can be brought into view between a change of width and its layout.
     func testAPlaceKeptFromBeforeDoesNotOverrideAFoundWord() throws {
         let (window, text, _) = try reader()
@@ -334,17 +363,6 @@ final class ReaderPlaceTests: XCTestCase {
 
     // MARK: What is drawn, over many turns
 
-    /// Paragraphs as long as those of Avot 2, the found words opening the last one, as on the phone.
-    private var mishnayot: String {
-        let words = ["הוא", "היה", "אומר", "עליך", "המלאכה", "לגמור", "ולא", "אתה", "בן", "חורין", "ליבטל", "ממנה"]
-        var next = 0
-        return [420, 190, 120, 330, 100, 160, 110, 340, 290, 700, 130, 220, 250, 140, 130, 177].map { length in
-            var paragraph = ""
-            while paragraph.count < length { paragraph += words[(next * 7 + next / 5) % words.count] + " "; next += 1 }
-            return paragraph
-        }.joined(separator: "\n\n")
-    }
-
     /// The marked words' pixels between the bars. TextKit's own answer is no proof: when it had the text above only
     /// estimated it put the found words "in sight" while the page showed other mishnayot (app 17).
     private func drawnMark(_ text: UITextView, in window: UIWindow) throws -> Int {
@@ -367,10 +385,30 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    /// Where the word lies when all the text above it has its real height: measured in a layout of its own, because
+    /// asking the page itself would lay it out and hide the fault.
+    private func realPlace(of range: NSRange, in text: UITextView) throws -> CGFloat {
+        let content = NSTextContentStorage(), manager = NSTextLayoutManager()
+        content.addTextLayoutManager(manager)
+        let container = NSTextContainer(size: CGSize(width: text.textContainer.size.width, height: 0))
+        container.lineFragmentPadding = text.textContainer.lineFragmentPadding
+        manager.textContainer = container
+        content.textStorage?.setAttributedString(text.textStorage)
+        manager.ensureLayout(for: manager.documentRange)
+        let start = try XCTUnwrap(content.location(manager.documentRange.location, offsetBy: range.location))
+        let fragment = try XCTUnwrap(manager.textLayoutFragment(for: start))
+        let inside = content.offset(from: fragment.rangeInElement.location, to: start)
+        let line = try XCTUnwrap(fragment.textLineFragments.first { NSLocationInRange(inside, $0.characterRange) })
+        return text.textContainerInset.top + fragment.layoutFragmentFrame.minY + line.typographicBounds.minY
+    }
+
+    private func place(of range: NSRange, in text: UITextView) throws -> CGFloat {
+        text.caretRect(for: try XCTUnwrap(text.position(from: text.beginningOfDocument, offset: range.location))).minY
+    }
+
     func testFoundWordsAreDrawnAfterEveryOfSixTurns() async throws {
-        let string = mishnayot
-        let last = (string as NSString).range(of: "\n\n", options: .backwards)
-        let found = NSRange(location: NSMaxRange(last), length: 12)
+        let string = AvotChapter.text
+        let found = (string as NSString).range(of: "לא עליך המלאכה לגמור")
         try await onTheRealPage(string) { window, text in
             text.scrollReaderRangeToVisible(found)
             text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
@@ -381,8 +419,10 @@ final class ReaderPlaceTests: XCTestCase {
                 for landscape in [true, false] {
                     try await self.turn(window, landscape: landscape)
                     let drawn = try self.drawnMark(text, in: window)
-                    print("DRAWN turn \(turn) landscape \(landscape): \(drawn), \(text.contentOffset.y) of \(text.contentSize.height)")
                     XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), landscape \(landscape), \(text.contentOffset.y) of \(text.contentSize.height)")
+                    // On an estimate the words can still land in sight, and are lost a turn later.
+                    XCTAssertEqual(try self.place(of: found, in: text), try self.realPlace(of: found, in: text), accuracy: 30,
+                                   "turn \(turn), landscape \(landscape): an estimated place")
                 }
             }
         }
@@ -390,9 +430,8 @@ final class ReaderPlaceTests: XCTestCase {
 
     /// The same without the device's own turn, for the iPad too.
     func testFoundWordsAreDrawnAfterManyChangesOfWidth() async throws {
-        let string = mishnayot
-        let last = (string as NSString).range(of: "\n\n", options: .backwards)
-        let found = NSRange(location: NSMaxRange(last), length: 12)
+        let string = AvotChapter.text
+        let found = (string as NSString).range(of: "לא עליך המלאכה לגמור")
         let (window, text, _) = try reader(string)
         defer { window.isHidden = true }
         text.textStorage.addAttribute(.backgroundColor, value: UIColor.red, range: found)
@@ -405,8 +444,8 @@ final class ReaderPlaceTests: XCTestCase {
             try await turnInTheAppsSteps(text, landscape: true)
             try await turnInTheAppsSteps(text, landscape: false)
             let drawn = try drawnMark(text, in: window)
-            print("DRAWN steps \(turn): \(drawn), \(text.contentOffset.y) of \(text.contentSize.height)")
             XCTAssertGreaterThan(drawn, before / 2, "turn \(turn), \(text.contentOffset.y) of \(text.contentSize.height)")
+            XCTAssertEqual(try place(of: found, in: text), try realPlace(of: found, in: text), accuracy: 30, "turn \(turn): an estimated place")
         }
     }
 
