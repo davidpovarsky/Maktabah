@@ -1154,13 +1154,14 @@ extension MaktabahNativeRoutingComposition {
             workRef: .init(backend: snapshot.backend, workKey: book.workKey), title: tab.book.title))
     }
 
-    /// The study profile's own chats, whichever book or library is open. With the book in
-    /// it, a saved chat could not open again beside another book.
+    /// The profile, group and library, as in the older chat, whose saved chats are imported
+    /// under this same owner. Never the book: a chat could not open again beside another.
     func navonNamespace(manager: iOSNavigationManager) throws -> HanlinConversationNamespace {
         guard let source = try navonScene(manager).entry.session.workspaceProjectionSource, source.isAuthoritative,
               let mapping = try source.read()?.mappingOwnershipObservation() else { throw HanlinHostError.staleContext }
         return try .init(app: "otzaria", account: mapping.projection.profileID.uuidString,
-                         workspace: "navon", space: "chats")
+                         workspace: mapping.projection.groupID.uuidString,
+                         space: backend.currentBackendSnapshot().backend.rawValue)
     }
 
     func issueNavonSession(manager: iOSNavigationManager, conversationID: UUID, namespace: HanlinConversationNamespace,
@@ -1209,7 +1210,12 @@ extension MaktabahNativeRoutingComposition {
     }
 
     /// A tapped source takes the same road as every link into the reader.
-    func openNavonSource(_ place: ActionTextRef, manager: iOSNavigationManager) async throws {
+    func openNavonSource(_ source: URL, manager: iOSNavigationManager) async throws {
+        guard let place = MaayanotNavonSource.place(from: source) else {
+            // An imported chat holds the app's full link, which has its own checks.
+            guard let result = try await open(url: source, manager: manager) else { throw HanlinHostError.invalidArguments }
+            return try NativeIntentOutcome.requireVisibleAcknowledgement(result)
+        }
         let resolved = ReaderDestinationResolver.resolve(locator: try ActionAppIdentityBridge.appLocator(place))
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
             focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef), presentationMode: .sameTab)

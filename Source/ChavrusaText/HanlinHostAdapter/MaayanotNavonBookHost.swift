@@ -11,12 +11,14 @@ import OtzariaActionCore
 enum MaayanotNavonSource {
     private static let scheme = "maktabah"
     private static let host = "book"
+    /// The app's full navigation link, which the sources of imported chats hold.
+    private static let savedHost = "action"
     /// Brackets are encoded too: a bare ")" would end a Markdown link in the middle.
     private static let plain = CharacterSet(charactersIn:
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 
     static func isSource(_ url: URL) -> Bool {
-        url.scheme?.lowercased() == scheme && url.host()?.lowercased() == host
+        url.scheme?.lowercased() == scheme && [host, savedHost].contains(url.host()?.lowercased())
     }
 
     static func url(for place: ActionTextRef) -> URL? {
@@ -29,9 +31,13 @@ enum MaayanotNavonSource {
         return URL(string: "\(scheme)://\(host)/\(place.backend.rawValue)?work=\(work)&\(position.name)=\(value)")
     }
 
+    static func isWellFormed(_ url: URL) -> Bool {
+        isSource(url) && (url.host()?.lowercased() == savedHost || place(from: url) != nil)
+    }
+
     /// The link comes back through the model, so nothing in it is taken as it is.
     static func place(from url: URL) -> ActionTextRef? {
-        guard isSource(url), url.absoluteString.utf8.count <= 4_096,
+        guard url.scheme?.lowercased() == scheme, url.host()?.lowercased() == host, url.absoluteString.utf8.count <= 4_096,
               let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               parts.user == nil, parts.password == nil, parts.port == nil, parts.fragment == nil,
               let backend = ActionBackendID(rawValue: String(parts.path.dropFirst())),

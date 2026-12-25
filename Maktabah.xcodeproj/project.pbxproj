@@ -1466,6 +1466,7 @@
 		FBB04E8421920F230B29069D /* HanlinPlatformContracts in Frameworks */ = {isa = PBXBuildFile; productRef = AB1C35328B7CAAA7507D9019; };
 		98A05700AC19A0B451C190A6 /* OtzariaHanlinHostAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901E86F1554BCAB407B6A5A6; };
 		D9ABE98FD86C08EB2CD0E6E6 /* OtzariaHanlinChatOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E566DCD8C30AE14FE4CBEBA /* OtzariaHanlinChatOwner.swift */; };
+		350BBFC0AB76B4D5500B2ECA /* MaayanotNavonChatImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA73810EAA5F62043736B11C /* MaayanotNavonChatImport.swift */; };
 		4E5016E641BA621F6155D7C2 /* MaayanotNavonChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9921C23E53AE277A98FB51 /* MaayanotNavonChatView.swift */; };
 		A7B91E369950A41622E580FF /* MaayanotNavonChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB590030335199CCE21F073C /* MaayanotNavonChat.swift */; };
 		7CC3169BB9C41B0846829F97 /* MaayanotNavonBookHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69815D60CC07DED9E4F49981 /* MaayanotNavonBookHost.swift */; };
@@ -6501,6 +6502,7 @@
 		AFA71DFF1B37DDE8B890673D /* NativeGlobalSearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NativeGlobalSearchField.swift; path = Source/ChavrusaText/Search/UI/NativeGlobalSearchField.swift; sourceTree = SOURCE_ROOT; };
 		901E86F1554BCAB407B6A5A6 /* OtzariaHanlinHostAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift; sourceTree = SOURCE_ROOT; };
 		6E566DCD8C30AE14FE4CBEBA /* OtzariaHanlinChatOwner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift; sourceTree = SOURCE_ROOT; };
+		CA73810EAA5F62043736B11C /* MaayanotNavonChatImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotNavonChatImport.swift; sourceTree = SOURCE_ROOT; };
 		6E9921C23E53AE277A98FB51 /* MaayanotNavonChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotNavonChatView.swift; sourceTree = SOURCE_ROOT; };
 		FB590030335199CCE21F073C /* MaayanotNavonChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotNavonChat.swift; sourceTree = SOURCE_ROOT; };
 		69815D60CC07DED9E4F49981 /* MaayanotNavonBookHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/MaayanotNavonBookHost.swift; sourceTree = SOURCE_ROOT; };
@@ -10190,6 +10192,7 @@
 				901E86F1554BCAB407B6A5A6 /* OtzariaHanlinHostAdapter.swift */,
 				A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */,
 				6E566DCD8C30AE14FE4CBEBA /* OtzariaHanlinChatOwner.swift */,
+				CA73810EAA5F62043736B11C /* MaayanotNavonChatImport.swift */,
 				6E9921C23E53AE277A98FB51 /* MaayanotNavonChatView.swift */,
 				FB590030335199CCE21F073C /* MaayanotNavonChat.swift */,
 				69815D60CC07DED9E4F49981 /* MaayanotNavonBookHost.swift */,
@@ -12264,6 +12267,7 @@
 				98A05700AC19A0B451C190A6 /* OtzariaHanlinHostAdapter.swift in Sources */,
 				F4F53D249BD2F67EDD1ADC4C /* OtzariaHanlinTorahInstallation.swift in Sources */,
 				D9ABE98FD86C08EB2CD0E6E6 /* OtzariaHanlinChatOwner.swift in Sources */,
+				350BBFC0AB76B4D5500B2ECA /* MaayanotNavonChatImport.swift in Sources */,
 				4E5016E641BA621F6155D7C2 /* MaayanotNavonChatView.swift in Sources */,
 				A7B91E369950A41622E580FF /* MaayanotNavonChat.swift in Sources */,
 				7CC3169BB9C41B0846829F97 /* MaayanotNavonBookHost.swift in Sources */,

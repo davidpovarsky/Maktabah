@@ -1,6 +1,7 @@
 #if os(iOS)
 import AI_Hanlin
 import Foundation
+import HanlinChatCore
 import HanlinHostContracts
 import Observation
 import OtzariaActionCore
@@ -35,7 +36,7 @@ protocol MaayanotNavonAuthority: AnyObject {
         -> (session: HanlinHostSession, library: any HanlinHostIntegration)
     func validate(_ session: HanlinHostSession) throws
     func close(_ session: HanlinHostSession)
-    func open(_ place: ActionTextRef) async throws
+    func open(_ source: URL) async throws
 }
 
 /// One window's Navon chat. The SDK owns the screen, the messages and the model;
@@ -58,7 +59,13 @@ final class MaayanotNavonChat {
     @ObservationIgnored private var lastQuotation: String?
     /// Kept after the window closes, so pulling it down does not lose the chat.
     @ObservationIgnored private var lastConversationID: UUID?
-    @ObservationIgnored private var sourceAfterClosing: ActionTextRef?
+    /// The study profile, group and library the open chat belongs to. It stays when the
+    /// reader opens a book of another library: a chat cannot move to another owner.
+    @ObservationIgnored private var chatNamespace: HanlinConversationNamespace?
+    @ObservationIgnored private let oldChats: OtzariaHanlinConversationStore?
+    @ObservationIgnored private var importedNamespaces: Set<HanlinConversationNamespace> = []
+    private(set) var longChats: [HanlinConversationNamespace: [MaayanotNavonChatImport.LongChat]] = [:]
+    @ObservationIgnored private var sourceAfterClosing: URL?
     @ObservationIgnored private var transition: Task<Void, Never>?
     @ObservationIgnored private var watching = UUID()
     @ObservationIgnored private var retired = false
@@ -66,16 +73,28 @@ final class MaayanotNavonChat {
     @ObservationIgnored private var visibleScreen: UUID?
 
     init(application: HanlinApplicationContext, authority: any MaayanotNavonAuthority,
-         onSourceUnavailable: @escaping @MainActor () -> Void) {
+         oldChats: OtzariaHanlinConversationStore? = nil, onSourceUnavailable: @escaping @MainActor () -> Void) {
         self.application = application
         self.authority = authority
+        self.oldChats = oldChats
         self.onSourceUnavailable = onSourceUnavailable
     }
 
-    /// Chats of this app in the SDK's store. The old screen's JSON chats are not here yet:
-    /// importing them belongs in this list's place, under this same namespace.
-    var historyNamespace: HanlinConversationNamespace? {
-        conversation?.session.context.namespace ?? (try? authority.namespace())
+    var historyNamespace: HanlinConversationNamespace? { chatNamespace ?? (try? authority.namespace()) }
+
+    /// Once for each profile, group and library, beside the chat that is opening.
+    private func importOldChats() {
+        guard let oldChats, let namespace = historyNamespace, importedNamespaces.insert(namespace).inserted else { return }
+        Task { [weak self, application] in
+            let long = await MaayanotNavonChatImport.run(from: oldChats, namespace: namespace, into: application)
+            if !long.isEmpty { self?.longChats[namespace] = long }
+        }
+    }
+
+    /// The text of a chat that is too long for the SDK, from its own old file.
+    func messages(ofLongChat id: UUID) -> [HanlinChatMessage] {
+        guard let namespace = historyNamespace else { return [] }
+        return (try? oldChats?.saved(id, namespace: namespace))?.history.messages ?? []
     }
 
     // MARK: Opening and closing
@@ -84,10 +103,12 @@ final class MaayanotNavonChat {
     /// It waits in the composer; nothing is sent.
     func open(quotation: String? = nil) {
         guard !retired else { return }
-        let id = isPresented || quotation == nil ? lastConversationID : nil
         if isPresented, quotation == nil, conversation != nil { return }
+        let isHere = isPresented || (quotation == nil && (try? authority.namespace()) == chatNamespace)
         isPresented = true
-        mount(id ?? UUID(), quotation: quotation)
+        if isHere, let lastConversationID { mount(lastConversationID, quotation: quotation) }
+        else { startNewChat(quotation: quotation) }
+        importOldChats()
         watch()
     }
 
@@ -100,6 +121,7 @@ final class MaayanotNavonChat {
     func startNewChat(quotation: String? = nil) {
         guard !retired, isPresented else { return }
         unplacedQuotation = nil
+        chatNamespace = nil
         mount(UUID(), quotation: quotation)
     }
 
@@ -135,17 +157,17 @@ final class MaayanotNavonChat {
     /// - Returns: false for an address that is not a place in the library, which the SDK then opens.
     func openSource(_ url: URL?, coversReader: Bool) -> Bool {
         guard let url, MaayanotNavonSource.isSource(url) else { return false }
-        guard let source = MaayanotNavonSource.place(from: url) else { onSourceUnavailable(); return true }
+        guard MaayanotNavonSource.isWellFormed(url) else { onSourceUnavailable(); return true }
         if coversReader {
-            sourceAfterClosing = source
+            sourceAfterClosing = url
             isPresented = false // The window closes and calls `close()`, which shows the source.
         } else {
-            Task { await show(source) }
+            Task { await show(url) }
         }
         return true
     }
 
-    private func show(_ source: ActionTextRef) async {
+    private func show(_ source: URL) async {
         do { try await authority.open(source) } catch { if !retired { onSourceUnavailable() } }
     }
 
@@ -178,7 +200,9 @@ final class MaayanotNavonChat {
 
     private func issue(_ id: UUID) throws {
         let place = try authority.place()
-        let (session, library) = try authority.issue(conversationID: id, namespace: authority.namespace(), for: place)
+        let namespace = try chatNamespace ?? authority.namespace()
+        let (session, library) = try authority.issue(conversationID: id, namespace: namespace, for: place)
+        chatNamespace = namespace
         do {
             conversation = try application.openHostedConversation(session: session, initialDraft: quotation,
                 validate: { [weak self] in
@@ -277,6 +301,6 @@ final class MaayanotNavonLibrary: MaayanotNavonAuthority {
 
     func validate(_ session: HanlinHostSession) throws { try composition.validateNavonSession(session) }
     func close(_ session: HanlinHostSession) { composition.closeNavonSession(session) }
-    func open(_ place: ActionTextRef) async throws { try await composition.openNavonSource(place, manager: current()) }
+    func open(_ source: URL) async throws { try await composition.openNavonSource(source, manager: current()) }
 }
 #endif

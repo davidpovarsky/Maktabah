@@ -18,7 +18,7 @@ final class MaayanotNavonChatTests: XCTestCase {
         var work: String? = "Genesis"
         var issued: [HanlinHostSession] = []
         var open: Set<UUID> = []
-        var shown: [ActionTextRef] = []
+        var shown: [URL] = []
         let chats = try! HanlinConversationNamespace(app: "test-" + UUID().uuidString, account: "a", workspace: "w", space: "s")
 
         func place() throws -> MaayanotNavonPlace {
@@ -38,7 +38,7 @@ final class MaayanotNavonChatTests: XCTestCase {
             guard open.contains(session.id) else { throw HanlinHostError.staleContext }
         }
         func close(_ session: HanlinHostSession) { open.remove(session.id) }
-        func open(_ place: ActionTextRef) async throws { shown.append(place) }
+        func open(_ source: URL) async throws { shown.append(source) }
     }
 
     private struct Tools: HanlinHostIntegration {
@@ -180,9 +180,10 @@ final class MaayanotNavonChatTests: XCTestCase {
             XCTAssertEqual(MaayanotNavonSource.place(from: url), place)
             XCTAssertNil(url.absoluteString.rangeOfCharacter(from: CharacterSet(charactersIn: "() ")), "Breaks a Markdown link")
         }
-        for bad in ["https://example.com/sefaria?work=a&ref=b", "maktabah://action/v2/native.reader?route=x"] {
-            XCTAssertFalse(chat.openSource(URL(string: bad), coversReader: false), "Not ours, so the SDK opens it")
-        }
+        XCTAssertFalse(chat.openSource(URL(string: "https://example.com/sefaria?work=a&ref=b"), coversReader: false),
+                       "Not ours, so the SDK opens it")
+        XCTAssertTrue(MaayanotNavonSource.isWellFormed(try XCTUnwrap(URL(string: "maktabah://action/v2/native.reader?route=x"))),
+                      "The sources of an imported chat")
         for bad in ["maktabah://book/other?work=a&ref=b", "maktabah://book/sefaria?work=a", "maktabah://book/otzaria?work=book:7&line=-1"] {
             XCTAssertNil(MaayanotNavonSource.place(from: try XCTUnwrap(URL(string: bad))))
             XCTAssertTrue(chat.openSource(URL(string: bad), coversReader: false))
@@ -194,12 +195,12 @@ final class MaayanotNavonChatTests: XCTestCase {
         chat.open()
         try await eventually("opened") { self.chat.conversation != nil }
         let place = ActionTextRef(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1:3"))
-        let url = MaayanotNavonSource.url(for: place)
+        let url = try XCTUnwrap(MaayanotNavonSource.url(for: place))
         XCTAssertTrue(chat.openSource(url, coversReader: true))
         XCTAssertFalse(chat.isPresented)
         XCTAssertTrue(library.shown.isEmpty)
         chat.close()
-        try await eventually("shown") { self.library.shown == [place] }
+        try await eventually("shown") { self.library.shown == [url] }
     }
 
     func testToolAnswersCarryLinksBesideThePlace() async throws {

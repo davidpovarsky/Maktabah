@@ -230,7 +230,7 @@ final class OtzariaHanlinChatOwner {
         self.manager = manager; nativeSession = session; self.composition = composition
         navon = MaayanotNavonScreen.isOn ? (try? OtzariaHanlinApplicationCatalog.context()).map { application in
             MaayanotNavonChat(application: application,
-                authority: MaayanotNavonLibrary(composition: composition, manager: manager)) { [weak manager] in
+                authority: MaayanotNavonLibrary(composition: composition, manager: manager), oldChats: .shared) { [weak manager] in
                     manager?.alertMessage = .init(title: String(localized: "Source unavailable"),
                         message: String(localized: "The source could not be opened in the original study window."))
                 }

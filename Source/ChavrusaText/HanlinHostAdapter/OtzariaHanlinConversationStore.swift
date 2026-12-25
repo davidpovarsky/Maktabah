@@ -250,6 +250,24 @@ final class OtzariaHanlinConversationStore {
         }.sorted { $0.updatedAt > $1.updatedAt }
     }
 
+    /// File names only, so that one damaged file cannot hide the others as in `summaries`.
+    func savedIDs(namespace: HanlinConversationNamespace) throws -> [UUID] {
+        do {
+            return try FileManager.default.contentsOfDirectory(at: directory(namespace),
+                includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
+                .filter { $0.pathExtension == "json" }
+                .compactMap { UUID(uuidString: $0.deletingPathExtension().lastPathComponent) }
+        } catch let error as NSError where error.domain == NSCocoaErrorDomain
+            && [NSFileReadNoSuchFileError, NSFileNoSuchFileError].contains(error.code) { return [] }
+    }
+
+    /// Nil for a deleted chat, and for one that never held anything of the user's.
+    func saved(_ id: UUID, namespace: HanlinConversationNamespace) throws
+        -> (updatedAt: Date, history: OtzariaHanlinHistory, metadata: HanlinConversationRecord?)? {
+        guard let value = try read(id, namespace: namespace), !value.deleted, let history = value.history else { return nil }
+        return (value.updatedAt, history, value.metadata)
+    }
+
     func history(_ id: UUID, namespace: HanlinConversationNamespace) throws -> (OtzariaHanlinHistory, UInt64)? {
         guard let value = try read(id, namespace: namespace), !value.deleted,
               let history = value.history, let revision = value.historyRevision else { return nil }

@@ -1,5 +1,7 @@
 #if os(iOS)
 import AI_Hanlin
+import HanlinChatCore
+import HanlinHostContracts
 import SwiftUI
 
 /// The SDK's full chat in the app's window. The app adds only its colours, the list of
@@ -8,6 +10,7 @@ struct MaayanotNavonChatView: View {
     @Bindable var chat: MaayanotNavonChat
     let coversReader: Bool
     @State private var showsHistory = false
+    @State private var longChat: MaayanotNavonChatImport.LongChat?
 
     private var offersNewChat: Binding<Bool> {
         Binding(get: { chat.unplacedQuotation != nil }, set: { if !$0 { chat.unplacedQuotation = nil } })
@@ -29,7 +32,11 @@ struct MaayanotNavonChatView: View {
                         .accessibilityIdentifier("navon-new-chat")
                     }
                 }
-                .navigationDestination(isPresented: $showsHistory) { history }
+                .navigationDestination(isPresented: $showsHistory) {
+                    history.navigationDestination(item: $longChat) { old in
+                        MaayanotNavonLongChatView(messages: chat.messages(ofLongChat: old.id), title: old.title)
+                    }
+                }
         }
         .alert(String(localized: "There is already text in this chat"), isPresented: offersNewChat,
                presenting: chat.unplacedQuotation) { quotation in
@@ -56,15 +63,43 @@ struct MaayanotNavonChatView: View {
         }
     }
 
+    @ViewBuilder private func longChats(in namespace: HanlinConversationNamespace) -> some View {
+        if let long = chat.longChats[namespace] {
+            Menu(String(localized: "Long chats, for reading only")) {
+                ForEach(long) { old in Button(old.title) { longChat = old } }
+            }
+            .padding()
+            .accessibilityIdentifier("navon-long-chats")
+        }
+    }
+
     @ViewBuilder private var history: some View {
         if let namespace = chat.historyNamespace {
             HanlinHostedConversationListView(context: chat.application, namespace: namespace,
                 selectedID: chat.conversation?.session.conversationID,
                 onOpen: { id in showsHistory = false; chat.open(conversationID: id) },
                 onDelete: { id in chat.deleted(id) })
+                .safeAreaInset(edge: .bottom) { longChats(in: namespace) }
                 .navigationTitle(String(localized: "Conversations"))
                 .navigationBarTitleDisplayMode(.inline)
         }
+    }
+}
+
+/// An old chat over the SDK's size limit, from its own file. Reading only.
+private struct MaayanotNavonLongChatView: View {
+    let messages: [HanlinChatMessage]
+    let title: String
+
+    var body: some View {
+        List(messages) { message in
+            VStack(alignment: .leading, spacing: 4) {
+                if message.role == "assistant" { Text(MaayanotName.hanlin.text).font(.caption).foregroundStyle(.secondary) }
+                Text(message.content).textSelection(.enabled)
+            }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Long chats, for reading only": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long chats, for reading only"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחות ארוכות, לקריאה בלבד"
+          }
+        }
+      }
+    },
     "New chat": {
       "localizations": {
         "en": {
