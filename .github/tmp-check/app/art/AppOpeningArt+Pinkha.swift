@@ -6,20 +6,20 @@ extension AppOpeningArt {
     /// the lines appear.
     static var pinkha: Self {
         .init(name: "Pinkha", launch: .init(opening: 0x884ee1), paper: [.init(opening: 0xa670f7), .init(opening: 0x6a2dcb)], seconds: 1) { canvas in
-            func fold(_ t: Double) -> Double { openingEase(openingPart(t, 0.5, 0.68)) }
-            func behind(_ box: CGRect, from: Double, _ over: Double, _ fill: [UIColor], _ corner: UIColor) {
-                func shape(_ t: Double) -> Leaf {
+            @MainActor func fold(_ t: Double) -> Double { openingEase(openingPart(t, 0.5, 0.68)) }
+            @MainActor func behind(_ box: CGRect, from: Double, _ over: Double, _ fill: [UIColor], _ corner: UIColor) {
+                @MainActor func shape(_ t: Double) -> Leaf {
                     let p = openingEase(openingPart(t, from, from + over))
                     return .init(x: openingMix(70, box.minX, p), y: openingMix(194, box.minY, p), width: openingMix(269, box.width, p),
                                  height: openingMix(251, box.height, p), corner: 28, cut: openingMix(28, 82, fold(t)), round: 1 - fold(t))
                 }
-                func seen(_ t: Double) -> Double { t > from ? 1 : 0 }
+                @MainActor func seen(_ t: Double) -> Double { t > from ? 1 : 0 }
                 canvas.fill(changing: { shape($0).page }, .gradient(fill, from: .init(x: box.minX, y: box.minY), to: .init(x: box.minX, y: box.maxY))) { .at(opacity: seen($0)) }
                 canvas.fill(changing: { shape($0).fold }, .colour(corner)) { .at(opacity: seen($0) * fold($0)) }
             }
             behind(.init(x: 158, y: 72, width: 282, height: 311), from: 0.5, 0.4, [.init(opening: 0xcdb3f9), .init(opening: 0x8a5fe0)], .init(opening: 0xb996f5))
             behind(.init(x: 106, y: 129, width: 291, height: 274), from: 0.52, 0.34, [.init(opening: 0xdfcdfc), .init(opening: 0xa78af0)], .init(opening: 0xc9b0f9))
-            func front(_ t: Double) -> Leaf {
+            @MainActor func front(_ t: Double) -> Leaf {
                 let p = openingEase(openingPart(t, 0.32, 0.52))
                 let pulse = 62 + 26 * sin(openingPart(t, 0, 0.32) * .pi * 2 - 1.2)
                 let corner = openingMix(pulse, 28, p)

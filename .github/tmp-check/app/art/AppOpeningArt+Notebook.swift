@@ -9,7 +9,7 @@ extension AppOpeningArt {
             canvas.group({ .at(y: 520 * (1 - openingSpring(openingPart($0, 0, 0.32)))) }) { sheet in
                 sheet.fill(changing: { t in
                     let p = openingEase(openingPart(t, 0.8, 0.98))
-                    func m(_ a: Double, _ b: Double) -> Double { openingMix(a, b, p) }
+                    @MainActor func m(_ a: Double, _ b: Double) -> Double { openingMix(a, b, p) }
                     return .svg("M130 71H394Q424 71 424 101V\(m(421, 183))L\(m(394, 325)) \(m(451, 383))L\(m(394, 323)) 451H130Q100 451 100 421V101Q100 71 130 71Z")
                 }, .gradient([.init(opening: 0xfffaf0), .init(opening: 0xfbd193)], from: .init(x: 100, y: 71), to: .init(x: 230, y: 451)))
                 for y in rings { sheet.fill(.disc(133, y + 14, 15), .colour(.init(opening: 0x8a4a2c))) }

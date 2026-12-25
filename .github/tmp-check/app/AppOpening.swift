@@ -358,14 +358,13 @@ final class AppOpeningCanvas {
         case radial([UIColor], centre: CGPoint, radius: CGFloat)
     }
 
-    typealias Motion = (Double) -> AppOpeningPose
+    typealias Motion = @MainActor (Double) -> AppOpeningPose
 
     let layer = CALayer()
-    private var tracks: [(CALayer, String, (Double) -> Any)] = []
+    private var tracks: [(CALayer, String, @MainActor (Double) -> Any)] = []
 
     init() { layer.bounds = CGRect(x: 0, y: 0, width: 512, height: 512) }
 
-    /// A filled shape. `path` may change over time as long as it keeps its number of points.
     func fill(_ path: CGPath, _ fill: Fill, evenOdd: Bool = false,
               around pivot: CGPoint = .init(x: 256, y: 256), _ motion: Motion? = nil) {
         let shape = Self.shape(path)
@@ -374,7 +373,8 @@ final class AppOpeningCanvas {
         add(shape, fill, around: pivot, motion)
     }
 
-    func fill(changing path: @escaping (Double) -> CGPath, _ fill: Fill, around pivot: CGPoint = .init(x: 256, y: 256),
+    /// The path changes over time and keeps its number of points.
+    func fill(changing path: @escaping @MainActor (Double) -> CGPath, _ fill: Fill, around pivot: CGPoint = .init(x: 256, y: 256),
               _ motion: Motion? = nil) {
         let shape = Self.shape(path(0))
         shape.fillColor = UIColor.black.cgColor
@@ -383,8 +383,8 @@ final class AppOpeningCanvas {
     }
 
     /// A line that is drawn from its beginning: `drawn` goes from 0 to 1.
-    func line(_ path: CGPath, _ fill: Fill, width: CGFloat, around pivot: CGPoint = .init(x: 256, y: 256),
-              _ motion: Motion? = nil, drawn: ((Double) -> Double)? = nil) {
+    func line(_ path: CGPath, _ fill: Fill, width: CGFloat, drawn: (@MainActor (Double) -> Double)? = nil,
+              around pivot: CGPoint = .init(x: 256, y: 256), moves motion: Motion? = nil) {
         let shape = Self.shape(path)
         shape.fillColor = nil
         shape.strokeColor = UIColor.black.cgColor
@@ -400,8 +400,8 @@ final class AppOpeningCanvas {
     }
 
     /// Pieces that move, or are cut off, together.
-    func group(around pivot: CGPoint = .init(x: 256, y: 256), clip: ((Double) -> CGPath)? = nil,
-               _ motion: Motion? = nil, _ pieces: (AppOpeningCanvas) -> Void) {
+    func group(around pivot: CGPoint = .init(x: 256, y: 256), clip: (@MainActor (Double) -> CGPath)? = nil,
+               _ motion: Motion? = nil, _ pieces: @MainActor (AppOpeningCanvas) -> Void) {
         let inner = AppOpeningCanvas()
         pieces(inner)
         inner.layer.frame = layer.bounds

@@ -7,7 +7,7 @@ extension AppOpeningArt {
         .init(name: text(hebrew: "אסופות", other: "Asufot"), launch: .init(opening: 0x109e98),
               paper: [.init(opening: 0x1fc3ab), .init(opening: 0x007a86)], seconds: 1) { canvas in
             let spine = CGPoint(x: 259, y: 255)
-            func opened(_ t: Double) -> Double { openingEase(openingPart(t, 0.5, 0.92)) }
+            @MainActor func opened(_ t: Double) -> Double { openingEase(openingPart(t, 0.5, 0.92)) }
             canvas.group(around: spine, { t in
                 .init(width: opened(t), opacity: opened(t) > 0 ? 1 : 0)
             }) { book in

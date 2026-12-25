@@ -8,7 +8,7 @@ extension AppOpeningArt {
               paper: [.init(opening: 0x78aa36), .init(opening: 0x78aa36)], seconds: 0.8) { canvas in
             let black = AppOpeningCanvas.Fill.colour(.black), white = AppOpeningCanvas.Fill.colour(.white)
             canvas.group({ _ in .at(x: -6, y: -90) }) { street in
-                func comes(_ index: Int, _ pieces: (AppOpeningCanvas) -> Void) {
+                @MainActor func comes(_ index: Int, _ pieces: @MainActor (AppOpeningCanvas) -> Void) {
                     let late = Double(index) * 0.12
                     street.group({ .at(x: 620 * (1 - openingSpring(openingPart($0, late, late + 0.55)))) }, pieces)
                 }
