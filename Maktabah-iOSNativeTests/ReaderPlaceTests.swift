@@ -168,6 +168,58 @@ final class ReaderPlaceTests: XCTestCase {
         }
     }
 
+    /// The steps of a turn as measured in the app on the iPhone: first the camera's sides at the old height, then the
+    /// new size, and only after about 0.4 s the text's real height, with which UIKit goes to the paragraph's start.
+    /// A test that looked before that passed while the phone was wrong (app 16).
+    private func turnInTheAppsSteps(_ text: DraggedTextView, landscape: Bool) async throws {
+        let box = try XCTUnwrap(text.superview)
+        let sizes = landscape ? [CGSize(width: 278, height: 874), CGSize(width: 750, height: 402)]
+            : [CGSize(width: 874, height: 402), CGSize(width: 402, height: 874)]
+        // Only the first step is animated: with both or neither animated, UIKit did not lose the place (measured).
+        UIView.animate(withDuration: 0.4) {
+            text.contentInset = .init(top: landscape ? 78 : 116, left: 0, bottom: 82, right: 0)
+            box.frame.size = sizes[0]
+            box.layoutIfNeeded()
+            text.layoutIfNeeded()
+        }
+        try await Task.sleep(for: .milliseconds(40))
+        box.frame.size = sizes[1]
+        box.layoutIfNeeded()
+        text.layoutIfNeeded()
+        try await Task.sleep(for: .milliseconds(1500))
+    }
+
+    func testAFoundWordOutlivesTheLateRealHeight() async throws {
+        let paragraph = (0..<1400).map { "מילה\($0)" }.joined(separator: " ")
+        let chapter = verses.joined(separator: "\n\n\n")
+        for (string, word) in [(paragraph, "מילה1100"), (chapter, "(16)")] {
+            let (window, text, _) = try reader(string)
+            defer { window.isHidden = true }
+            let found = (string as NSString).range(of: word)
+            text.scrollReaderRangeToVisible(found)
+            try await Task.sleep(for: .milliseconds(1200))
+            for landscape in [true, false, true, false] {
+                try await turnInTheAppsSteps(text, landscape: landscape)
+                XCTAssertTrue(try isInSight(found, in: text), "\(word), landscape \(landscape), at \(text.contentOffset.y) of \(text.contentSize.height)")
+            }
+        }
+    }
+
+    func testTheLineBeingReadOutlivesTheLateRealHeight() async throws {
+        let paragraph = (0..<1400).map { "מילה\($0)" }.joined(separator: " ")
+        let (window, text, _) = try reader(paragraph)
+        defer { window.isHidden = true }
+        text.scrollReaderRangeToVisible((paragraph as NSString).range(of: "מילה1100"))
+        try await Task.sleep(for: .milliseconds(1200))
+        text.setContentOffset(CGPoint(x: 0, y: text.contentOffset.y - 900), animated: false)
+        try await Task.sleep(for: .milliseconds(300))
+        let read = try firstCharacterInSight(text)
+        for landscape in [true, false, true, false] {
+            try await turnInTheAppsSteps(text, landscape: landscape)
+            XCTAssertEqual(try firstCharacterInSight(text), read, accuracy: 120, "landscape \(landscape)")
+        }
+    }
+
     // MARK: A real turn
 
     private func subviews<V: UIView>(_ type: V.Type, in view: UIView) -> [V] {

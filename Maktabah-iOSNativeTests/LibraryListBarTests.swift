@@ -116,6 +116,13 @@ final class LibraryListBarTests: XCTestCase {
             XCTAssertLessThanOrEqual(zip(one, other).map { abs($0 - $1) }.max() ?? 255, 3, "\(message): \(one), \(other)")
         }
 
+        // The system starts this page with the small title. Pulled down, as by a finger, it opens the large one.
+        for _ in 0..<4 where bar.frame.height < 140 {
+            list.setContentOffset(CGPoint(x: 0, y: -list.adjustedContentInset.top - 60), animated: false)
+            try await Task.sleep(for: .milliseconds(500))
+        }
+        XCTAssertGreaterThan(bar.frame.height, 140, "no room for a large title")
+
         for scrolled in [false, true] {
             list.setContentOffset(CGPoint(x: 0, y: -list.adjustedContentInset.top + (scrolled ? 420 : 0)), animated: false)
             try await Task.sleep(for: .milliseconds(600))

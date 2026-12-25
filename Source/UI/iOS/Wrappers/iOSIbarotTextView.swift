@@ -31,6 +31,8 @@ class iOSCustomIbarotTextView: UITextView {
     private var placedLayout: PlacedLayout?
     private var settlesUntil: CFTimeInterval = 0
     private var placements = 0
+    /// UIKit moves the text along with a changing bar, also when the bar ends at the height it had.
+    private var barsChangedAt: CFTimeInterval = 0
     /// UIKit's own corrections and ours are not a reader who scrolls away.
     private var keepsPlaceWhileMoving = false
 
@@ -53,9 +55,10 @@ class iOSCustomIbarotTextView: UITextView {
             let changesWidth = abs(newValue.width - bounds.width) > 0.5
             guard changesWidth || abs(newValue.height - bounds.height) > 0.5 else {
                 // Moved in an unchanged layout: someone scrolled, also without a finger (VoiceOver, the status bar).
-                // When UIKit cuts the position, the heights or the bars have changed first.
+                // When UIKit moves the position itself, the heights or the bars have changed first.
                 if keptPlace != nil, !keepsPlaceWhileMoving, abs(newValue.minY - bounds.minY) > 1,
-                   CACurrentMediaTime() >= settlesUntil, placedLayout == currentLayout { releasePlace() }
+                   CACurrentMediaTime() >= settlesUntil, CACurrentMediaTime() > barsChangedAt + 0.1,
+                   placedLayout == currentLayout { releasePlace() }
                 return
             }
             guard changesWidth || keptPlace != nil, !isDragging, !isDecelerating else { return }
@@ -66,6 +69,11 @@ class iOSCustomIbarotTextView: UITextView {
             }
             settlesUntil = CACurrentMediaTime() + 1
             placements = 0
+        }
+        didSet {
+            // About 0.4 s after a turn UIKit replaces the estimated height by the real one and goes to the start of the
+            // paragraph on the screen, and no layout pass follows by itself: the place was lost there (measured, app 16).
+            if keptPlace != nil, !keepsPlaceWhileMoving, bounds.minY != oldValue.minY { setNeedsLayout() }
         }
     }
 
@@ -84,7 +92,7 @@ class iOSCustomIbarotTextView: UITextView {
     }
 
     /// Checked in every layout pass for as long as the place is kept, and not for a time after a turn: the bars, the
-    /// text's width and its real height arrive when they arrive, and each can make UIKit cut the position.
+    /// text's width and its real height arrive when they arrive, and each can make UIKit move the position.
     private func keepPlace() {
         guard keptPlace != nil else { return }
         guard !isDragging, !isDecelerating else { releasePlace(); return }
@@ -93,11 +101,7 @@ class iOSCustomIbarotTextView: UITextView {
             let freeTop = contentOffset.y + adjustedContentInset.top
             if line.maxY > freeTop, line.minY < freeTop + freeHeight {
                 // Only the bars came or went (a tap on the page): the text must not jump after them.
-                if placedLayout.insets != adjustedContentInset, let place = keptPlace {
-                    keptPlace = ViewportAnchor(sourceCharacterIndex: place.sourceCharacterIndex,
-                                               verticalOffset: line.minY - freeTop, freeHeight: freeHeight)
-                    self.placedLayout = currentLayout
-                }
+                self.placedLayout = currentLayout
                 return
             }
         }
@@ -363,6 +367,7 @@ class iOSCustomIbarotTextView: UITextView {
 
     override func adjustedContentInsetDidChange() {
         super.adjustedContentInsetDidChange()
+        barsChangedAt = CACurrentMediaTime()
         if keptPlace != nil {
             placements = 0
             setNeedsLayout()
