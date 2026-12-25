@@ -56,6 +56,11 @@ struct LibraryStudyLinkedTexts: View {
         return snapshot
     }
 
+    /// Read ahead with the section, or for this verse alone.
+    private func segments(_ link: LibraryStudyLink, accepted: Snapshot?) -> [LibraryTextSegment]? {
+        model.texts[link.id] ?? accepted?.loaded[link.id]
+    }
+
     private func isCurrent(_ snapshot: Snapshot) -> Bool {
         self.snapshot?.id == snapshot.id && snapshot.request == request && model.isCurrent(reader)
     }
@@ -83,13 +88,20 @@ struct LibraryStudyLinkedTexts: View {
         let expected = request
         let accepted = currentSnapshot
         let speakers = speakers
-        LibraryStudyColumns(count: columns, spacing: columns > 1 ? 24 : 14, division: division,
-                            key: "\(expected.hashValue)|\(reader.studyLayoutPreferences.commentarySize)",
-                            isLoaded: speakers.allSatisfy { isSettled($0, accepted: accepted) }) {
-            // One block per commentator: its name never parts from its words,
-            // and a new column always begins with a name.
-            ForEach(speakers) { speaker in
-                commentary(of: speaker, accepted: accepted)
+        Group {
+            if speakers.allSatisfy({ isSettled($0, accepted: accepted) }) {
+                LibraryStudyColumns(count: columns, spacing: columns > 1 ? 24 : 14, division: division,
+                                    key: "\(expected.hashValue)|\(reader.studyLayoutPreferences.commentarySize)",
+                                    isLoaded: true) {
+                    // One block per commentator: its name never parts from its words,
+                    // and a new column always begins with a name.
+                    ForEach(speakers) { speaker in
+                        commentary(of: speaker, accepted: accepted)
+                    }
+                }
+            } else {
+                // The commentaries of a verse appear together, never one by one.
+                versePlaceholder(publication: accepted)
             }
         }
         .task(id: expected) { beginPublication(expected) }
@@ -129,7 +141,7 @@ struct LibraryStudyLinkedTexts: View {
         var all: [(piece: Piece, letters: Int)] = [], letters = 0, isWaiting = false
         for link in speaker.links {
             if let failure = accepted?.failures[link.id] { all.append((.failure(link, failure), 0)); continue }
-            guard let segments = accepted?.loaded[link.id] else {
+            guard let segments = segments(link, accepted: accepted) else {
                 all.append((.loading(link), 0)); isWaiting = true
                 continue
             }
@@ -160,8 +172,13 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     private func isSettled(_ speaker: Speaker, accepted: Snapshot?) -> Bool {
+        awaited(speaker, accepted: accepted).isEmpty
+    }
+
+    /// The comments without which this commentator cannot be shown yet.
+    private func awaited(_ speaker: Speaker, accepted: Snapshot?) -> [LibraryStudyLink] {
         let content = pieces(speaker, accepted: accepted)
-        return content.isLong || !content.shown.contains { if case .loading = $0 { true } else { false } }
+        return content.isLong ? [] : content.shown.compactMap { if case .loading(let link) = $0 { link } else { nil } }
     }
 
     private func commentary(of speaker: Speaker, accepted: Snapshot?) -> some View {
@@ -176,6 +193,7 @@ struct LibraryStudyLinkedTexts: View {
 
     @ViewBuilder
     private func texts(_ shown: [Piece], accepted: Snapshot?) -> some View {
+        let source = model.requestKey
         ForEach(shown) { piece in
             switch piece {
             case .text(let fragment, let lines):
@@ -185,7 +203,7 @@ struct LibraryStudyLinkedTexts: View {
                     emphasis: fragment.emphasis,
                     alignment: columnWidth >= 260 ? .justified : nil,
                     lineLimit: lines,
-                    sourceIsCurrent: { accepted.map(isCurrent) ?? false }, onTap: nil)
+                    sourceIsCurrent: { accepted.map(isCurrent) ?? (model.requestKey == source && model.isCurrent(reader)) }, onTap: nil)
                     .accessibilityIdentifier("study-commentary-\(fragment.context.locator.persistenceKey)")
             case .loading(let link):
                 loadingPlaceholder(link, publication: accepted)
@@ -234,13 +252,13 @@ struct LibraryStudyLinkedTexts: View {
         if let publication {
             placeholderContent
                 .onScrollVisibilityChange(threshold: 0.01) { visible in
-                    setVisibility(visible, for: link, publication: publication)
+                    setVisibility(visible, for: link.id, publication: publication)
                 }
-                .task(id: isVisible(link, publication: publication)) {
-                    await hydrate(link, publication: publication)
+                .task(id: isVisible(link.id, publication: publication)) {
+                    await hydrate(link, seenAs: link.id, publication: publication)
                 }
                 .onDisappear {
-                    setVisibility(false, for: link, publication: publication)
+                    setVisibility(false, for: link.id, publication: publication)
                 }
                 // A new publication gets a fresh native visibility observation,
                 // including when its placeholder is already inside the viewport.
@@ -250,21 +268,58 @@ struct LibraryStudyLinkedTexts: View {
         }
     }
 
+    private static let verse = "verse"
+
+    @ViewBuilder
+    private func versePlaceholder(publication: Snapshot?) -> some View {
+        if let publication {
+            placeholderContent
+                .onScrollVisibilityChange(threshold: 0.01) { visible in
+                    setVisibility(visible, for: Self.verse, publication: publication)
+                }
+                .task(id: isVisible(Self.verse, publication: publication)) {
+                    await hydrateVerse(publication: publication)
+                }
+                .onDisappear { setVisibility(false, for: Self.verse, publication: publication) }
+                .id(PlaceholderIdentity(publication: publication.id, link: Self.verse))
+        } else {
+            placeholderContent
+        }
+    }
+
+    /// The section is being read ahead. A verse that is on screen before its
+    /// turn, or whose reading failed, soon asks for its own comments.
+    @MainActor
+    private func hydrateVerse(publication: Snapshot) async {
+        guard isVisible(Self.verse, publication: publication) else { return }
+        if model.isPreparingTexts { try? await Task.sleep(for: .seconds(2)) }
+        var asked = Set<String>()
+        while !Task.isCancelled, let accepted = currentSnapshot, accepted.id == publication.id {
+            let links = speakers.flatMap { awaited($0, accepted: accepted) }.filter { asked.insert($0.id).inserted }
+            guard !links.isEmpty else { return }
+            await withTaskGroup(of: Void.self) { reads in
+                for link in links {
+                    reads.addTask { @MainActor in await hydrate(link, seenAs: Self.verse, publication: publication) }
+                }
+            }
+        }
+    }
+
     /// Holds about four lines, so the columns barely move when the text arrives.
     private var placeholderContent: some View {
         ProgressView().controlSize(.small)
         .frame(maxWidth: .infinity, minHeight: CGFloat(reader.studyLayoutPreferences.commentarySize) * 5, alignment: .topLeading)
     }
 
-    private func isVisible(_ link: LibraryStudyLink, publication: Snapshot) -> Bool {
-        visiblePublications[link.id] == publication.id
+    private func isVisible(_ place: String, publication: Snapshot) -> Bool {
+        visiblePublications[place] == publication.id
     }
 
     @MainActor
-    private func setVisibility(_ visible: Bool, for link: LibraryStudyLink, publication: Snapshot) {
-        guard isCurrent(publication), publication.request.links.contains(link.id) else { return }
-        if visible { visiblePublications[link.id] = publication.id }
-        else { visiblePublications.removeValue(forKey: link.id) }
+    private func setVisibility(_ visible: Bool, for place: String, publication: Snapshot) {
+        guard isCurrent(publication) else { return }
+        if visible { visiblePublications[place] = publication.id }
+        else { visiblePublications.removeValue(forKey: place) }
     }
 
     @MainActor
@@ -289,7 +344,7 @@ struct LibraryStudyLinkedTexts: View {
         let size = CGFloat(reader.studyLayoutPreferences.commentarySize)
         let isTranslated = translated.contains(speaker.id)
         let canTranslate = reader.currentReaderTextMode != .both && speaker.links.contains { link in
-            accepted?.loaded[link.id]?.contains { $0.translation?.isEmpty == false } == true
+            segments(link, accepted: accepted)?.contains { $0.translation?.isEmpty == false } == true
         }
         return HStack(spacing: 0) {
             Menu {
@@ -360,7 +415,7 @@ struct LibraryStudyLinkedTexts: View {
 
     /// The whole comment, including parts that the page has not needed yet.
     private func withWholeText(of speaker: Speaker, _ action: @escaping @MainActor (String) -> Void) {
-        let loaded = currentSnapshot?.loaded ?? [:], mode = reader.currentReaderTextMode, repository = model.repository
+        let loaded = model.texts.merging(currentSnapshot?.loaded ?? [:]) { first, _ in first }, mode = reader.currentReaderTextMode, repository = model.repository
         Task { @MainActor in
             var parts: [String] = []
             for link in speaker.links {
@@ -376,29 +431,30 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     private func draft(_ speaker: Speaker, accepted: Snapshot?) -> LibraryStudySelectionDraft? {
-        guard let link = speaker.links.first, let segments = accepted?.loaded[link.id],
+        guard let link = speaker.links.first, let segments = segments(link, accepted: accepted),
               let context = fragments(link, segments: segments, translated: false).first?.context else { return nil }
         return LibraryStudySelectionDraft(context: context,
             fragmentRange: NSRange(location: 0, length: (context.text as NSString).length))
     }
 
     @MainActor
-    private func hydrate(_ link: LibraryStudyLink, publication: Snapshot) async {
+    private func hydrate(_ link: LibraryStudyLink, seenAs place: String, publication: Snapshot) async {
         guard !Task.isCancelled, isCurrent(publication),
-              isVisible(link, publication: publication),
+              isVisible(place, publication: publication),
               publication.request.links.contains(link.id),
+              segments(link, accepted: publication) == nil,
               snapshot?.loaded[link.id] == nil, snapshot?.failures[link.id] == nil else { return }
         let repository = model.repository
         do {
             let segments = try await repository.text(for: link)
             guard !Task.isCancelled, isCurrent(publication),
-                  isVisible(link, publication: publication) else { return }
+                  isVisible(place, publication: publication) else { return }
             snapshot?.loaded[link.id] = segments
         } catch is CancellationError {
             return
         } catch {
             guard !Task.isCancelled, isCurrent(publication),
-                  isVisible(link, publication: publication) else { return }
+                  isVisible(place, publication: publication) else { return }
             // The source lists a comment that has no text of its own.
             if case LibraryBackendError.invalidResponse(LibraryStudyRepository.noMatchingText) = error {
                 snapshot?.loaded[link.id] = []

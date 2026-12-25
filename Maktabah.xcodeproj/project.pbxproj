@@ -1612,6 +1612,7 @@
 		1B2252107EEF68665760FBAC /* LibraryStudyCommentaryPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */; };
 		AEBA488AA22DC3F33E5CBABB /* LibraryStudyLayoutController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */; };
 		1E6DB250072A603002005846 /* LibraryStudyLayoutControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */; };
+		1E6DB250072A603002005A01 /* LibraryStudyGedolotBooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84857E270B71CA22531E0A02 /* LibraryStudyGedolotBooks.swift */; };
 		521AC02510197DF2FC6ADFE0 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
 		B46E3BE8332F42A65FACBC84 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
 		A1333241FB1019C577DF9959 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
@@ -6606,6 +6607,7 @@
 		06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift"; sourceTree = SOURCE_ROOT; };
 		0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"; sourceTree = SOURCE_ROOT; };
 		84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"; sourceTree = SOURCE_ROOT; };
+		84857E270B71CA22531E0A02 /* LibraryStudyGedolotBooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyGedolotBooks.swift"; sourceTree = SOURCE_ROOT; };
 		2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift"; sourceTree = SOURCE_ROOT; };
 		449F3916DECF78E6E1A27555 /* LibraryStudyLinkedTexts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift"; sourceTree = SOURCE_ROOT; };
 		70A99E1279859EF907EE229C /* LibraryStudyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift"; sourceTree = SOURCE_ROOT; };
@@ -8597,6 +8599,7 @@
 				449F3916DECF78E6E1A27555 /* LibraryStudyLinkedTexts.swift */,
 				2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */,
 				84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */,
+				84857E270B71CA22531E0A02 /* LibraryStudyGedolotBooks.swift */,
 				0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */,
 				06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */,
 				4BCDDEB378A7D67D9E8F0AD3 /* LibraryStudyColumns.swift */,
@@ -12168,6 +12171,7 @@
 				EA937F3F2BFDB3B195198B49 /* LibraryStudyLinkedTexts.swift in Sources */,
 				A1333241FB1019C577DF9959 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				1E6DB250072A603002005846 /* LibraryStudyLayoutControls.swift in Sources */,
+				1E6DB250072A603002005A01 /* LibraryStudyGedolotBooks.swift in Sources */,
 				AEBA488AA22DC3F33E5CBABB /* LibraryStudyLayoutController.swift in Sources */,
 				1B2252107EEF68665760FBAC /* LibraryStudyCommentaryPane.swift in Sources */,
 				A8A44DCC42E65B58C1E7B62A /* LibraryStudyColumns.swift in Sources */,

@@ -33,9 +33,21 @@ final class LibraryStudyLayoutController {
     private(set) var linksError: String?
     private(set) var requestKey = ""
     private(set) var sourceText = ""
+    /// Texts of the chosen comments, by link, read ahead of the reader.
+    private(set) var texts: [String: [LibraryTextSegment]] = [:]
+    private(set) var isPreparingTexts = false
+    /// A new value for every graph, also when its source is the same.
+    private(set) var linksRevision = 0
+    /// Mikraot Gedolot opens complete: its page waits until the first verses
+    /// have their commentaries, but never longer than `longestHold`.
+    private(set) var isHoldingPage = false
     @ObservationIgnored let repository = LibraryStudyRepository()
     @ObservationIgnored private var nativeAnchors: [String: OtzariaLineAnchor] = [:]
     @ObservationIgnored private var presentationIndex: LibraryStudyPresentationIndex?
+    @ObservationIgnored private var unpublishedTexts: [String: [LibraryTextSegment]] = [:]
+    @ObservationIgnored private var publishing: Task<Void, Never>?
+    @ObservationIgnored private var holdLimit: Task<Void, Never>?
+    private static let longestHold = Duration.seconds(5)
 
     static func key(for reader: ReaderViewModel) -> String {
         let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
@@ -89,12 +101,16 @@ final class LibraryStudyLayoutController {
         sourceText = reader.contentText
         blocks = []; graph = nil; groups = []; nativeAnchors = [:]
         presentationIndex = nil
+        texts = [:]; unpublishedTexts = [:]; publishing?.cancel(); publishing = nil
+        isPreparingTexts = false
         error = nil; linksError = nil; isLoading = true; isLoadingLinks = false
+        holdPage()
         repository.invalidate()
         if reader.currentBook?.backendLocator != nil, !reader.hasCurrentBackendContent {
             if case .error(let message) = reader.state {
                 error = message
                 isLoading = false
+                releasePage()
             }
             return
         }
@@ -179,7 +195,9 @@ final class LibraryStudyLayoutController {
                 guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key,
                       LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
+                isPreparingTexts = true
                 graph = result
+                linksRevision += 1
                 let grouped = Dictionary(grouping: result.links, by: \.groupID)
                 groups = grouped.compactMap { id, links in
                     guard let first = links.first else { return nil }
@@ -197,6 +215,7 @@ final class LibraryStudyLayoutController {
                 guard requestKey == key, Self.key(for: reader) == key,
                       LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 linksError = error.localizedDescription
+                releasePage()
             }
             isLoadingLinks = false
         } catch is CancellationError { return }
@@ -205,7 +224,90 @@ final class LibraryStudyLayoutController {
                   LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             self.error = error.localizedDescription
             isLoading = false; isLoadingLinks = false
+            releasePage()
         }
+    }
+
+    // MARK: Reading ahead
+
+    /// Reads the comments of these commentators for the whole section, from the
+    /// current verse onwards, so that they are there before the reader arrives.
+    /// What fails here is read again when its verse is on screen.
+    func prepare(groups: [String], reader: ReaderViewModel) async {
+        guard let graph, isCurrent(reader) else { return }
+        let key = requestKey, repository = repository
+        let active = reader.studyLayoutPreferences.activeSourceLocator
+        let start = blocks.firstIndex { $0.locator == active } ?? 0
+        let order = Array(blocks[start...]) + blocks[..<start].reversed()
+        func missing(_ blocks: some Sequence<LibraryStudySourceBlock>) -> [LibraryStudyLink] {
+            var seen = Set<String>()
+            return blocks.flatMap { displayedLinks(for: $0.locator, groups: groups) }
+                .filter { texts[$0.id] == nil && seen.insert($0.id).inserted }
+        }
+        isPreparingTexts = true
+        var firstScreen = Set(missing(order.prefix(3)).map(\.id))
+        if firstScreen.isEmpty { releasePage() }
+        var batches = LibraryStudyTextBatches.plan(missing(order), section: graph.sectionLocator).makeIterator()
+        // The embedded engine reads verse by verse, so it gets more at a time.
+        let readsAtOnce = graph.sectionLocator.backend == .sefariaEmbedded ? 6 : 4
+        await withTaskGroup(of: [String: [LibraryTextSegment]]?.self) { reads in
+            func readNext() {
+                guard !Task.isCancelled, let batch = batches.next() else { return }
+                reads.addTask { try? await repository.texts(for: batch) }
+            }
+            for _ in 0..<readsAtOnce { readNext() }
+            for await result in reads {
+                guard !Task.isCancelled, requestKey == key else { continue }
+                if let result {
+                    unpublishedTexts.merge(result) { first, _ in first }
+                    let wasWaiting = !firstScreen.isEmpty
+                    firstScreen.subtract(result.keys)
+                    if wasWaiting, firstScreen.isEmpty {
+                        publishTexts()
+                        releasePage()
+                    } else {
+                        publishTextsSoon()
+                    }
+                }
+                readNext()
+            }
+        }
+        guard !Task.isCancelled, requestKey == key else { return }
+        publishTexts()
+        isPreparingTexts = false
+        releasePage()
+    }
+
+    /// Many small answers become few changes of the page.
+    private func publishTextsSoon() {
+        guard publishing == nil else { return }
+        publishing = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(150))
+            guard !Task.isCancelled else { return }
+            self?.publishTexts()
+        }
+    }
+
+    private func publishTexts() {
+        publishing?.cancel(); publishing = nil
+        guard !unpublishedTexts.isEmpty else { return }
+        texts.merge(unpublishedTexts) { first, _ in first }
+        unpublishedTexts = [:]
+    }
+
+    private func holdPage() {
+        isHoldingPage = true
+        holdLimit?.cancel()
+        holdLimit = Task { [weak self] in
+            try? await Task.sleep(for: Self.longestHold)
+            guard !Task.isCancelled else { return }
+            self?.isHoldingPage = false
+        }
+    }
+
+    private func releasePage() {
+        holdLimit?.cancel(); holdLimit = nil
+        if isHoldingPage { isHoldingPage = false }
     }
 
     func selectedGroupIDs(_ preferences: LibraryStudyLayoutPreferences) -> [String] {
