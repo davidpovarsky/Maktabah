@@ -25,10 +25,9 @@ case $DEV in ipad) set -- ipad $ipad;; *) set -- phone $phone;; esac; n=$1; say 
   say booted
   still() { xcrun simctl launch $U $B -page $1 -x $2; sleep 14; xcrun simctl io $U screenshot /tmp/s.png; xcrun simctl terminate $U $B; sips -s format jpeg -s formatOptions 70 -Z 2000 /tmp/s.png --out /tmp/s.jpg >/dev/null; echo "B64BEGIN page$1-$2"; base64 -b 76 -i /tmp/s.jpg; echo; echo "B64END"; }
   if [ $DEV = ipad ]; then
-    still 1 light; still 1 light; still 0 light
-    xcrun simctl ui $U appearance dark; still 0 dark
+    still 1 light; still 1 light; B=check.swiftui; shot swiftui -AppOpening -live miniApps
   else
-    for a in asufot pinkha notebook niv signedIn oneBusAway; do shot $a -AppOpening -live $a; done
+    xcrun simctl launch $U check.swiftui; sleep 10; xcrun simctl terminate $U check.swiftui
     B=check.swiftui; shot swiftui -AppOpening -live miniApps; shot swiftui-cherri -AppOpening
   fi
 }

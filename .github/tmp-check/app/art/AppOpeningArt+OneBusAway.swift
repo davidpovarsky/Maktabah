@@ -25,7 +25,7 @@ extension AppOpeningArt {
                     tram.fill(.box(386, 262, 104, 172, 16), black)
                     tram.fill(.joined(.box(398, 278, 80, 16), .box(394, 302, 88, 84, 8), .disc(408, 412, 11), .disc(468, 412, 11)), white)
                 }
-                street.line(.svg("M20 507H492"), .colour(.init(opening: 0x2f4a0c)), width: 10) { openingEase(openingPart($0, 0, 0.3)) }
+                street.line(.svg("M20 512H492"), .colour(.init(opening: 0x2f4a0c)), width: 10) { openingEase(openingPart($0, 0, 0.3)) }
             }
         }
     }

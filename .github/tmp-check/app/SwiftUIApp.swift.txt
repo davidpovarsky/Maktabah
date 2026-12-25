@@ -13,7 +13,7 @@ final class Delegate: NSObject, UIApplicationDelegate {
     var body: some Scene {
         WindowGroup { NavigationStack { Group { if ready { Text("ready \(String(describing: phase))") } else {
             ProgressView("storage").onAppear { AppOpening.shared.appIsBusy(true) }.onDisappear { AppOpening.shared.appIsBusy(false) }
-                .task { Thread.sleep(forTimeInterval: 0.4); try? await Task.sleep(for: .seconds(2.6)); ready = true } } }.navigationTitle("App") } }
+                .task { usleep(400_000); try? await Task.sleep(for: .seconds(2.6)); ready = true } } }.navigationTitle("App") } }
         WindowGroup(id: "second", for: UUID.self) { _ in Text("second") }
     }
 }
