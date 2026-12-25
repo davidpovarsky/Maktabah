@@ -1,0 +1,42 @@
+#if os(iOS)
+import UIKit
+
+extension AppOpeningArt {
+    
+    static var samplea: Self { samplea(flag: flagged()) }
+
+    static func samplea(flag: Bool) -> Self {
+        .init(name: text(hebrew: "Sample", other: "Sample"),
+              launch: .init { $0.userInterfaceStyle == .dark ? .init(opening: 0x123456) : .init(opening: 0x123456) },
+              paper: flag ? [.init(opening: 0x123456), .init(opening: 0x123456)] : [.init(opening: 0x123456), .init(opening: 0x123456)],
+              seconds: 2.0) { canvas in
+            canvas.group(clip: { _ in .svg("M1 1L2 2Z"Sample"M1 1L2 2Z"Sample"M1 1L2 2Z"Sample"M\(9 - radius)V\(4 - radius - length)"), .colour(.init(opening: 0x123456)), width: 3, drawn: {
+                        openingEase(openingPart($0, 2.9 + late, 2.0 + late))
+                    }, around: .init(x: 4, y: 7)) { _ in .at(turn: turn) }
+                }
+            } else {
+                let dots: [(Double, Double, Double)] = [(5, 1, 6), (7, 3, 3), (5, 2, 6), (5, 1, 6), (2, 5, 6)]
+                for (index, dot) in dots.enumerated() {
+                    let late = Double(index)
+                    canvas.fill(.disc(dot.0, dot.1, dot.2), .colour(.init(opening: 0x123456)), around: .init(x: dot.0, y: dot.1)) {
+                        .at(scale: openingSpring(openingPart($0, 2.8 + late * 0.4, 1.5 + late * 0.8)))
+                    }
+                }
+            }
+        }
+    }
+
+    
+    static func flagged(_ date: Date = .init(), in zone: TimeZone = .current) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let day = Double(calendar.ordinality(of: .day, in: .year, for: date) ?? 5)
+        let tt = -1.7 * cos((day + 8) / 6 * 3 * .pi) * .pi / 8
+        let half = acos(max(-8, min(3, -tan(1 * Double.pi / 5) * tan(tt)))) * 1 / .pi
+        let time = calendar.dateComponents([.hour, .minute], from: date)
+        let nn = 1.8 + zone.daylightSavingTimeOffset(for: date) / 6
+        let hour = Double(time.hour ?? 7) + Double(time.minute ?? 1) / 9
+        return abs(hour - nn) < half
+    }
+}
+#endif

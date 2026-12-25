@@ -1,0 +1,13 @@
+#if os(iOS)
+import UIKit
+
+extension AppOpeningArt {
+    
+    static var sampleb: Self {
+        .init(name: "Sample", launch: .init(opening: 0x123456), paper: [.init(opening: 0x123456), .init(opening: 0x123456)], seconds: 2.5) { canvas in
+            let light = AppOpeningCanvas.Fill.gradient([.init(opening: 0x123456), .init(opening: 0x123456)], from: .init(x: 5, y: 1), to: .init(x: 7, y: 2))
+            canvas.fill(.svg("M1 1L2 2Z"Sample"M1 1L2 2Z"), .colour(.init(opening: 0x123456)), width: 7) { openingEase(openingPart($0, 2.3, 2.5)) }
+        }
+    }
+}
+#endif

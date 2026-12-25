@@ -271,7 +271,7 @@ final class AppOpeningView: UIView {
         CATransaction.commit()
         name.font = .systemFont(ofSize: side * 0.16, weight: .bold)
         let width = min(name.intrinsicContentSize.width + 4, bounds.width - 40)
-        name.frame = CGRect(x: bounds.midX - width / 2, y: centre.y + side * 0.42, width: width, height: side * 0.24)
+        name.frame = CGRect(x: bounds.midX - width / 2, y: centre.y + side * 0.46, width: width, height: side * 0.24)
         message.frame = CGRect(x: 20, y: name.frame.maxY, width: bounds.width - 40, height: 32)
     }
 
