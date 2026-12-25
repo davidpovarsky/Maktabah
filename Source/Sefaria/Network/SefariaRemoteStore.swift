@@ -357,8 +357,13 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         if request.options.searchMode == .or && terms.count > 1 {
             return try await searchOr(terms: terms, request: request)
         }
+        var request = request
         if request.options.searchMode == .contains && terms.count > 1 {
-            return try await searchContains(terms: terms, request: request)
+            // A quoted phrase among the words has to be matched as it stands.
+            if terms.contains(where: { $0.contains(where: \.isWhitespace) }) {
+                return try await searchContains(terms: terms, request: request)
+            }
+            request = Self.anywhereInPassage(terms, request)
         }
 
         invalidateSearchSession()
@@ -368,6 +373,21 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         hydrateCatalogInBackgroundIfNeeded()
         return page
     }
+
+    /// All the words, in any order and at any distance within one passage, as
+    /// one question to the server. Asking for each word by itself and keeping
+    /// what is common read thousands of results of two frequent words to find
+    /// a few, page after page.
+    private static func anywhereInPassage(_ terms: [String], _ request: LibrarySearchRequest) -> LibrarySearchRequest {
+        var options = request.options
+        options.searchMode = .phrase
+        options.wordDistance = wholePassage
+        return LibrarySearchRequest(query: terms.joined(separator: " "), offset: request.offset, limit: request.limit,
+                                    filters: request.filters, scopeWorkKeys: request.scopeWorkKeys, options: options)
+    }
+
+    /// More words apart than any passage is long.
+    static let wholePassage = 10_000
 
     /// Preserve actual source evidence at the existing provider boundary.
     /// No second provider, query, catalog parser or action-wire DTO is created.
@@ -843,7 +863,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit], wordCount: Int = 1) -> [LibrarySearchHit] {
         rawHits.compactMap { hit -> LibrarySearchHit? in
-            guard let work = SefariaRef.workKey(from: hit.source.ref, knownTitles: Array(knownTitles))
+            guard let work = SefariaRef.workKey(from: hit.source.ref, among: knownTitles)
                 ?? hit.source.indexTitle
                 ?? hit.source.path?.split(separator: "/").last.map(String.init)
                 ?? hit.source.title else { return nil }

@@ -339,10 +339,43 @@ first compiled and run in the second integration build. Until then they are unpr
 - **2026-12-23, after measuring app 6 against the demo:** the old screen, the placeholders and the answer are now
   layers in one fixed order (`GlobalSearchMotion`, `SearchLayers`), each put in place before the one over it fades.
   The magnifier rests when the answer is seen, not when the engine ends. While only the words are edited the old
-  results stay, dimmed and not opening; other books, engine or options still show "the search settings changed",
-  because those results no longer match the controls above them.
+  results stay, dimmed and not opening. The same now holds for other books, engine or options, see "A changed
+  setting searches again by itself".
 - **Rejected:** choosing one screen at a time with an animated change between them. SwiftUI drew the history for
   25-40 ms while the kept screen was released, and a second, still empty copy of the placeholders under the answer.
+
+### A changed setting searches again by itself (2026-12-25, proposed, not yet approved by the owner)
+- **What:** Other books, sort, mode or options run the search again 0.6 s after the last choice, or when the options or
+  book sheet closes. Until then the old results stay, dimmed and not opening. The notice "the search settings changed"
+  is gone. Edited words still wait for the learner, and a stopped search stays stopped.
+- **Why:** The owner disliked the empty page with its "Search Again" button (2026-12-25).
+- **If undone:** every change of a setting empties the page and needs another tap.
+- **Where:** `configurationDidChange` and `searchAgainForSettings` in `UnifiedSearchSessionController`.
+- **Test:** `SearchLoadingTimingTests.testChangedSettingsSearchAgainByThemselves`. Not yet built or seen on screen.
+
+### "All the words" in Sefaria is one question (2026-12-25)
+- **What:** Several words go to Sefaria's search in one request that allows them any distance apart in a passage. The
+  words were asked one by one before, 100 results of each at a time, and only the common ones kept. A quoted phrase
+  among the words still goes the old way. In the embedded exact search the next page starts after the rows that were
+  read, not after the fewer rows left once editions of one passage were joined.
+- **Why:** Two frequent words needed page after page to find a few results, for up to 6 s and more for every part; the
+  exact search asked for rows it already had.
+- **If undone:** searches by several words take many requests again.
+- **Where:** `SefariaRemoteStore.anywhereInPassage`, `SefariaEmbeddedSearchAdapter.executeSearch`.
+- **Test:** `SefariaTextBeforeContentsTests.testAllTheWordsAreOneQuestion`.
+
+### A search card has one long-press preview (2026-12-25)
+- **What:** Touching the name, the place or the text of a result lifts one preview with all three, and the same menu.
+  The name of a book with several places keeps its own menu, for deleting all of them.
+- **Why:** The card is several List rows (below), and each lifted alone.
+- **Where:** `SearchResultPlaceMenu`. Not yet seen on screen.
+
+### The page takes the card's colour on its way (2026-12-25, proposed, not yet approved by the owner)
+- **What:** On iPad the page that shrinks back to its search result turns into the card's colour in the first moments,
+  and a page that opens grows out of it. Library covers are unchanged.
+- **Why:** A white reader over the brown results showed as a white sheet until it landed.
+- **Rejected:** giving the results the reader's colour: one tab would then differ from the rest of the app.
+- **Where:** `MaayanotReaderTransition`. Not yet seen on screen.
 
 ### Search cards open in rows
 - **What:** Each found place is four List rows of its book's card: the place line and arrow; the lines before
