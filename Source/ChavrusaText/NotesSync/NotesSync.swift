@@ -14,13 +14,13 @@ import Security
 final class NotesSync {
     static let shared = NotesSync()
 
-    /// Empty until the service is open to the public, and then the settings show nothing of it.
+    /// Where the service is. Without an address the settings show nothing of it.
     nonisolated static let serverURL: URL? = {
         // The checks run a Release build in the simulator. A device never takes an address from outside.
         #if targetEnvironment(simulator)
         if let test = ProcessInfo.processInfo.environment["MAAYANOT_SYNC_SERVER"] { return URL(string: test) }
         #endif
-        return nil
+        return URL(string: "https://api.itorah.pp.ua")
     }()
 
     enum Status: Equatable {

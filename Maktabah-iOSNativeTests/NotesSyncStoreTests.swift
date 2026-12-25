@@ -135,8 +135,10 @@ final class NotesSyncStoreTests: XCTestCase {
         XCTAssertEqual(AppConfig.syncsNotesWithICloud, AppConfig.useICloud)
     }
 
-    @MainActor func testNothingIsShownUntilThereIsAService() {
-        XCTAssertNil(NotesSync.serverURL)
-        XCTAssertFalse(NotesSync.shared.isAvailable)
+    /// The service is there for whoever turns it on. Until then the notes stay in the channel that they had.
+    @MainActor func testTheServiceIsOfferedAndOffUntilTheLearnerTurnsItOn() {
+        XCTAssertEqual(NotesSync.serverURL?.absoluteString, "https://api.itorah.pp.ua")
+        XCTAssertTrue(NotesSync.shared.isAvailable)
+        XCTAssertFalse(NotesSync.shared.isOn)
     }
 }
