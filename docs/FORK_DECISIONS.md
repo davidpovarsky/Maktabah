@@ -344,7 +344,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Rejected:** choosing one screen at a time with an animated change between them. SwiftUI drew the history for
   25-40 ms while the kept screen was released, and a second, still empty copy of the placeholders under the answer.
 
-### A changed setting searches again by itself (2026-12-25, proposed, not yet approved by the owner)
+### A changed setting searches again by itself (2026-12-25, approved by the owner)
 - **What:** Other books, sort, mode or options run the search again 0.6 s after the last choice, or when the options or
   book sheet closes. Until then the old results stay, dimmed and not opening. The notice "the search settings changed"
   is gone. Edited words still wait for the learner, and a stopped search stays stopped.
@@ -372,7 +372,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why:** The card is several List rows (below), and each lifted alone.
 - **Where:** `SearchResultPlaceMenu`. Not yet seen on screen.
 
-### The page takes the card's colour on its way (2026-12-25, proposed, not yet approved by the owner)
+### The page takes the card's colour on its way (2026-12-25, approved by the owner)
 - **What:** On iPad the page that shrinks back to its search result turns into the card's colour in the first moments,
   and a page that opens grows out of it. Library covers are unchanged.
 - **Why:** A white reader over the brown results showed as a white sheet until it landed.
