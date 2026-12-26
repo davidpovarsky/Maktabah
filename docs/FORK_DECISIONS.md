@@ -1218,4 +1218,5 @@ first compiled and run in the second integration build. Until then they are unpr
   movement starts at `willEnterForeground`; started on activation, it began only after the work.
 - **If undone:** also return `LaunchScreen.storyboard` to the system background, or the launch screen stays burgundy.
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
-- **Test:** `MaayanotOpeningTests`.
+- **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
+  whole test bundle did not compile (2026-12-27).

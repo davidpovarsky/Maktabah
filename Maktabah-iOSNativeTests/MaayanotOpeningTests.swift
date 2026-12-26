@@ -15,10 +15,9 @@ final class MaayanotOpeningTests: XCTestCase {
     func testTheLaunchScreenHasTheOpeningsColour() throws {
         let launch = UIStoryboard(name: "LaunchScreen", bundle: .main).instantiateInitialViewController()
         let colour = try XCTUnwrap(launch?.view.backgroundColor)
-        var a = [CGFloat](repeating: 0, count: 4), b = a
-        colour.getRed(&a[0], green: &a[1], blue: &a[2], alpha: &a[3])
-        MaayanotOpeningView.launchColor.getRed(&b[0], green: &b[1], blue: &b[2], alpha: &b[3])
-        for (x, y) in zip(a, b) { XCTAssertEqual(x, y, accuracy: 0.01) }
+        for (x, y) in zip(parts(of: colour), parts(of: MaayanotOpeningView.launchColor)) {
+            XCTAssertEqual(x, y, accuracy: 0.01)
+        }
     }
 
     /// The last book leans on the others, and everything is inside the screen at rest.
@@ -34,5 +33,12 @@ final class MaayanotOpeningTests: XCTestCase {
             let last = try XCTUnwrap(places.last?.sublayers?.first)
             XCTAssertLessThan(last.transform.m12, 0)
         }
+    }
+
+    /// Four variables and not one array: Swift refuses several `&array[i]` in one call.
+    private func parts(of colour: UIColor) -> [CGFloat] {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        XCTAssertTrue(colour.getRed(&red, green: &green, blue: &blue, alpha: &alpha))
+        return [red, green, blue, alpha]
     }
 }
