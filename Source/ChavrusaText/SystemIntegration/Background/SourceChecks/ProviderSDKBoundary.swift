@@ -21,7 +21,8 @@ import MaktabahBackgroundCore
  func search(_ query: ActionSearchQuery, invocation: ActionPortInvocation) async throws -> ActionSearchPage { fatalError() }
 }
 @MainActor enum ActionLiveBackendBridge {
- static func make(coordinator: BackendCoordinator) -> ActionBackendCoordinatorFacade { .init() }
+ static func make(coordinator: BackendCoordinator,
+                  legacyNetwork: (@Sendable () async -> ActionReadinessEvidence)? = nil) -> ActionBackendCoordinatorFacade { .init() }
 }
 final class OtzariaMaayanotBridge: Sendable {
  static let shared = OtzariaMaayanotBridge()
@@ -41,6 +42,10 @@ enum SefariaExportContract { static let currentSchema = "test" }
 @MainActor final class SefariaBackend {
  static let shared = SefariaBackend()
  let sharedStorageIsReady = true
+ let remote = SefariaRemoteStore()
+}
+actor SefariaRemoteStore {
+ func observeSearchService(timeout: TimeInterval = 2) async throws -> Bool { fatalError() }
 }
 @MainActor final class SefariaExpoLifecycleAdapter {
  static let shared = SefariaExpoLifecycleAdapter()

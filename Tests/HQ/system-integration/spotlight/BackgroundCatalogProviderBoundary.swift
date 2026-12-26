@@ -122,7 +122,8 @@ final class CatalogAdmissionFixture: @unchecked Sendable {
     }
 }
 @MainActor enum ActionLiveBackendBridge {
-    static func make(coordinator: BackendCoordinator) -> ActionBackendCoordinatorFacade {
+    static func make(coordinator: BackendCoordinator,
+                     legacyNetwork: (@Sendable () async -> ActionReadinessEvidence)? = nil) -> ActionBackendCoordinatorFacade {
         .init(coordinator: coordinator)
     }
 }
@@ -139,6 +140,7 @@ enum ITorahSharedContainer {
 @MainActor final class SefariaBackend {
     static let shared = SefariaBackend()
     let sharedStorageIsReady = true
+    let remote = SefariaRemoteStore()
     var snapshot: SefariaCatalogSnapshotStore
     var catalog: SefariaHybridCatalogStore
 
@@ -156,6 +158,9 @@ enum ITorahSharedContainer {
     }
 }
 actor SefariaRemoteStore {
+    func observeSearchService(timeout: TimeInterval = 2) async throws -> Bool {
+        fatalError("not part of the catalog regression")
+    }
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
         try await CatalogProviderFixture.remoteCatalog(forceRefresh: forceRefresh)
     }

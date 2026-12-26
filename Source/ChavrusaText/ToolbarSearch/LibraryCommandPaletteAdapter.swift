@@ -200,7 +200,7 @@ struct LibraryCommandPaletteAdapter: View {
                 searchIcon: AnyView(SearchLensIcon(isSearching: isResolvingPassage))),
             onDismiss: onDismiss
         )
-        .modifier(LibraryPaletteAccent())
+        .themeAccentAndTint()
         .accessibilityIdentifier("reader-library-command-palette")
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: .init("ChavrusaCommandPaletteEscapeObservation"))) {
@@ -209,14 +209,6 @@ struct LibraryCommandPaletteAdapter: View {
         .onAppear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterAppeared) }
         .onDisappear { LibraryCommandPaletteEscapeObservation.recordHost(.adapterDisappeared) }
         #endif
-    }
-}
-
-/// The app's own tint instead of the component's system blue.
-private struct LibraryPaletteAccent: ViewModifier {
-    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
-    func body(content: Content) -> some View {
-        content.accentColor(useDefaultTheme ? nil : Color(.iosTint)).themeTint()
     }
 }
 

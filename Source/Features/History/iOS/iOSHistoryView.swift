@@ -41,13 +41,17 @@ struct iOSHistoryView: View {
         .withActiveIntegrationStates()
         .navigationTitle(Text(.Library.historyAndFavorites))
         .toolbar {
-            // The system's large title neither wraps nor shrinks: at the largest text sizes it was cut.
+            // The system's large title neither wraps nor shrinks: at the largest text sizes it was cut. The bar offers
+            // this one too little height, and it shrank to fit that (build 19). So it keeps its own height, at the
+            // first accessibility size, and only the width of the screen makes it smaller.
             if !MaayanotApp.isIpad, typeSize.isAccessibilitySize {
                 ToolbarItem(placement: .largeTitle) {
                     Text(.Library.historyAndFavorites)
                         .font(.largeTitle.bold())
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .dynamicTypeSize(.accessibility1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityAddTraits(.isHeader)
                 }

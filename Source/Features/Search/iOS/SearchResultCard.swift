@@ -642,7 +642,9 @@ private struct SearchResultPlacePreview: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(16)
-        .frame(idealWidth: 480, maxWidth: 560, alignment: .leading)
+        // The system narrows a wide preview (343 points on iPad, the screen on iPhone) but keeps the height it had at
+        // its own width: a wider one lost the book's name and the last lines. 320 fits every device.
+        .frame(width: 320, alignment: .leading)
         .background(Color.appCellBackground)
     }
 }

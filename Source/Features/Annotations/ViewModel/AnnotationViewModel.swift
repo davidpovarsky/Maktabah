@@ -322,25 +322,18 @@ class AnnotationViewModel: ViewModelBase {
     var onTreeUpdate: (@MainActor ([AnnotationNode], AnnotationGroupingMode) -> Void)?
 
     private var bufferedDiffs: [AnnotationTreeDiff] = []
-    private var diffObserverTask: Task<Void, Never>?
-
-    deinit {
-        MainActor.assumeIsolated {
-            diffObserverTask?.cancel()
-            diffObserverTask = nil
-        }
-    }
+    private var diffObserver: AnyCancellable?
 
     override init() {
         super.init()
 
-        diffObserverTask = Task { @MainActor [weak self] in
-            for await diff in AnnotationTreeBuilder.shared.diffPublisher.values {
-                guard !Task.isCancelled else { break }
-                guard let self else { break }
-                handleTreeDiff(diff)
+        // Not `for await ... in diffPublisher.values`: that drops what is sent while the loop is busy, and a
+        // sync sends "updated" and "added" back to back, so the added notes were missing until a relaunch.
+        diffObserver = AnnotationTreeBuilder.shared.diffPublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] diff in
+                MainActor.assumeIsolated { self?.handleTreeDiff(diff) }
             }
-        }
 
         if AnnotationTreeBuilder.shared.currentRootNode() != nil {
             reloadFromTree()
