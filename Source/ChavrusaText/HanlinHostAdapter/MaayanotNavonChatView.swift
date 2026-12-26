@@ -78,6 +78,9 @@ struct MaayanotNavonChatView: View {
                 ForEach(long) { old in Button(old.title) { longChat = old } }
             }
             .padding()
+            // The list scrolls under this row, so without a background two texts lie on each other.
+            .frame(maxWidth: .infinity)
+            .background(.bar)
             .accessibilityIdentifier("navon-long-chats")
         }
     }

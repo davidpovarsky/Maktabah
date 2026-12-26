@@ -1076,3 +1076,14 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** the double bar returns, or the side column has no button to close it.
 - **Where:** `MaayanotNavonChatView`, `MaayanotHanlinPresentationOverlay`, `OtzariaHanlinChatOwner.openQuotation`.
 - **Test:** the quotation tests in `MaayanotNavonChatTests`; the bar was checked on screenshots.
+
+### A source Navon cites from another book opens in its own tab (2026-12-26)
+- **What:** `openNavonSource` keeps the current tab only when the source is in the open book of the same library.
+  A refusal is logged with its fixed code, never with the link.
+- **Why:** The routing layer refuses another book in the current tab (`current_reader_binding_unavailable`), so every
+  such source ended in "the source is not available".
+- **Not settled:** on the test library a tapped source still ends in that message, because the reader gives no proof
+  that its text is visible (`native_effect_uncertain`). The cause is not known.
+- **If undone:** a source from any book but the open one is always refused.
+- **Where:** `MaayanotNavonPlace.holds`, `MaktabahNativeRoutingComposition.openNavonSource`.
+- **Test:** `testOnlyASourceInTheOpenBookStaysInItsTab` checks the choice, not the opening on screen.

@@ -1217,11 +1217,13 @@ extension MaktabahNativeRoutingComposition {
             return try NativeIntentOutcome.requireVisibleAcknowledgement(result)
         }
         let resolved = ReaderDestinationResolver.resolve(locator: try ActionAppIdentityBridge.appLocator(place))
+        let isOpenBook = try navonPlace(manager: manager).holds(place)
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
-            focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef), presentationMode: .sameTab)
+            focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef),
+            presentationMode: isOpenBook ? .sameTab : .newTab)
         try NativeIntentOutcome.requireVisibleAcknowledgement(try await open(public: .init(
             destination: UIDestinationID(rawValue: "native.reader")!, backend: place.backend,
-            content: content, presentation: .currentTab), manager: manager, until: deadline()))
+            content: content, presentation: isOpenBook ? .currentTab : .newTab), manager: manager, until: deadline()))
     }
 }
 

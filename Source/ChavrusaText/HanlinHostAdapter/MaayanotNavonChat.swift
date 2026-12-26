@@ -1,10 +1,12 @@
 #if os(iOS)
 import AI_Hanlin
+import ChavrusaUIRoutingHost
 import Foundation
 import HanlinChatCore
 import HanlinHostContracts
 import Observation
 import OtzariaActionCore
+import OtzariaUIRouting
 
 /// The one switch between the app's own chat and Navon's full screen from the SDK.
 enum MaayanotNavonScreen {
@@ -24,6 +26,12 @@ enum MaayanotNavonScreen {
 struct MaayanotNavonPlace: Equatable {
     let backend: ActionBackendSnapshot
     let book: OtzariaHanlinCurrentWorkReadScope?
+
+    /// The reader's current tab moves only inside its own book: the routing layer refuses
+    /// another book there, so a source from another book needs its own tab.
+    func holds(_ source: ActionTextRef) -> Bool {
+        book?.workRef.backend == source.backend && book?.workRef.workKey == source.workKey
+    }
 }
 
 /// What waits unsent in the composer: a passage to ask about, or a question from the launcher.
@@ -174,7 +182,12 @@ final class MaayanotNavonChat {
     }
 
     private func show(_ source: URL) async {
-        do { try await authority.open(source) } catch { if !retired { onSourceUnavailable() } }
+        do { try await authority.open(source) } catch {
+            // A fixed code only: the link and an error's own text may hold private words.
+            let code = (error as? UIRouteError)?.code ?? (error as? NativeIntentOutcome)?.code ?? "navon_source_refused"
+            OtzariaFileLogger.shared.log("[NavonSource] code=\(code)")
+            if !retired { onSourceUnavailable() }
+        }
     }
 
     // MARK: Sessions

@@ -226,6 +226,18 @@ final class MaayanotNavonChatTests: XCTestCase {
         XCTAssertEqual(unavailable, 3)
     }
 
+    /// The routing layer refuses another book in the current tab, so such a source must ask for its own.
+    func testOnlyASourceInTheOpenBookStaysInItsTab() throws {
+        func source(_ backend: ActionBackendID, _ work: String) -> ActionTextRef {
+            .init(backend: backend, workKey: work, position: .canonicalRef("Genesis 1:3"))
+        }
+        XCTAssertTrue(try library.place().holds(source(.sefaria, "Genesis")))
+        XCTAssertFalse(try library.place().holds(source(.sefaria, "Exodus")))
+        XCTAssertFalse(try library.place().holds(source(.sefariaEmbedded, "Genesis")), "Another library")
+        library.work = nil
+        XCTAssertFalse(try library.place().holds(source(.sefaria, "Genesis")), "No open book")
+    }
+
     func testATappedSourceClosesTheSheetFirst() async throws {
         chat.open()
         try await eventually("opened") { self.chat.conversation != nil }
