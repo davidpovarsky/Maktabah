@@ -53,6 +53,7 @@ struct MaayanotApp: App {
         MaayanotUserDataEnvironment.setSuspended(true)
         BackendComposition.registerAll()
         MaayanotNativeRoutingComposition.shared.installIntentDependency()
+        MaayanotOpening.shared.install()
     }
 
     private func prepareLibrary() {
