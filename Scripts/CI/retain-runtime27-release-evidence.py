@@ -283,7 +283,7 @@ def inventory(root, transport, *, debug_build=False, debug_members=None):
     if debug_build:
         roots += [root / DEBUG_METADATA,
                   *(root / DEBUG_PRODUCTS / 'Debug-iphonesimulator' / name
-                    for name in ('Maktabah.app', 'Maktabah-iOSUITests-Runner.app'))]
+                    for name in ('Maayanot.app', 'Maktabah-iOSUITests-Runner.app'))]
     for path in roots:
         if path.exists() or path.is_symlink():
             require(path.is_dir() and not path.is_symlink() and path.resolve() == path,

@@ -1,5 +1,5 @@
 import CommandPalette
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 import OSLog
 import SwiftUI
 

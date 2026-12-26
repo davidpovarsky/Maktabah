@@ -8,7 +8,7 @@ import Foundation
 import CryptoKit
 import Darwin
 import AnytypeOriginalEditor
-@testable import Maktabah
+@testable import Maayanot
 
 /// Runs only in the genuine iOS application host. It uses the closed production
 /// batch factory, original native materialization/export, and the original Host

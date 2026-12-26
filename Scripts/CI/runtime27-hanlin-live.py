@@ -287,7 +287,7 @@ def bind_original_build(context, build):
 def verify_qualified_sdk(build):
     routes = build.get("original_editor_routes")
     require(isinstance(routes, dict), "Live Host requires the final qualified original SDK routes")
-    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     # Verify exact current code/resources/signatures against the actual build's
     # original ownership/runtime proofs before and after this single UI journey.
     return runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))["verify"](

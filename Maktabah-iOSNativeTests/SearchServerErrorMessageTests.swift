@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// A failed online search tells the reader in plain words, without a status code, when Sefaria's server
 /// fails (5xx, after the client's own retry). Other statuses keep their exact message.

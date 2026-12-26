@@ -1,7 +1,7 @@
 import XCTest
 import SwiftUI
 import HanlinPlatformContracts
-@testable import Maktabah
+@testable import Maayanot
 
 /// The colours the app gives to the Hanlin screens, in light and dark: text,
 /// secondary text and text on the tint read at 4.5:1. The system theme leaves

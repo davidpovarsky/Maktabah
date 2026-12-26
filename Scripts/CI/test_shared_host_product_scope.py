@@ -185,14 +185,14 @@ class ProductScopeControls(unittest.TestCase):
                 self.command_count += 1
                 return f.command(argv, **kwargs)
             return f.app, f.evidence, command
-        app = self.root / 'build/products/Maktabah.app'
+        app = self.root / 'build/products/Maayanot.app'
         app.mkdir(parents=True)
         images = {app.name: app}
         for name in (RUNTIME.RUNTIME, RUNTIME.EDITOR, 'Unrelated'):
             images[name + '.framework'] = app / 'Frameworks' / (name + '.framework')
         for name, directory in images.items():
             directory.mkdir(parents=True, exist_ok=True)
-            executable = 'Maktabah' if name == app.name else name[:-len('.framework')]
+            executable = 'Maayanot' if name == app.name else name[:-len('.framework')]
             (directory / 'Info.plist').write_bytes(plistlib.dumps({'CFBundleExecutable': executable}))
             (directory / executable).write_bytes(('SYNTHETIC IMAGE ONLY ' + name).encode())
         runtime = RUNTIME.RUNTIME + '.framework'

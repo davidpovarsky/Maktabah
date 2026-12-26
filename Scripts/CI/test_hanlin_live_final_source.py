@@ -193,7 +193,7 @@ class RealGitLiveSourceAdmission(unittest.TestCase):
                  "final_product_source": admission,
                  "generated_project_sha256": "original project", "workspace_sha256": "original workspace",
                  "execution_inputs": {RUNNER: {"sha256": "before"}, VERIFIER: {"sha256": admission["verifier_sha256"]}},
-                 "binaries": {"Maktabah.app/Maktabah.debug.dylib": "same built image"}}
+                 "binaries": {"Maayanot.app/Maayanot.debug.dylib": "same built image"}}
         path = self.root / "build/prior-source.json"
         path.parent.mkdir()
         path.write_bytes(encoded(prior))

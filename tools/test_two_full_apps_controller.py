@@ -56,25 +56,25 @@ class Fixture:
         self.stack = contextlib.ExitStack()
         self.stack.enter_context(mock.patch.object(m, "ROOT", self.root))
         self.products = self.root / "build/DerivedData/Build/Products"
-        self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
+        self.app = self.products / "Debug-iphonesimulator/Maayanot.app"
         self.runner = self.products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"
         self.bundle = self.runner / "PlugIns/Maktabah-iOSUITests.xctest"
         for p in (self.app, self.runner, self.bundle):
             p.mkdir(parents=True, exist_ok=True)
         self.images = {}
-        for p in (self.app / "Maktabah", self.runner / "Maktabah-iOSUITests-Runner",
+        for p in (self.app / "Maayanot", self.runner / "Maktabah-iOSUITests-Runner",
                   self.bundle / "Maktabah-iOSUITests"):
             p.write_bytes(b"CONTROLLED_NON_NATIVE_IMAGE_" + p.name.encode())
             self.images[str(p.relative_to(self.root))] = {"bytes": p.stat().st_size, "sha256": m.digest(p)}
-        self.info = {"CFBundleIdentifier": m.BUNDLE, "CFBundleExecutable": "Maktabah",
+        self.info = {"CFBundleIdentifier": m.BUNDLE, "CFBundleExecutable": "Maayanot",
                      "CFBundleDisplayName": "Controlled original app", "UIFileSharingEnabled": True,
                      "OtzariaDefaultDataProfile": "production"}
         (self.app / "Info.plist").write_bytes(plistlib.dumps(self.info))
         self.target = {"BlueprintName": "Maktabah-iOSUITests", "IsUITestBundle": True,
                        "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
                        "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-                       "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
-                       "DependentProductPaths": ["__TESTROOT__/Debug-iphonesimulator/Maktabah.app"],
+                       "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
+                       "DependentProductPaths": ["__TESTROOT__/Debug-iphonesimulator/Maayanot.app"],
                        "CommandLineArguments": []}
         self.test_run = self.products / "Maktabah.xctestrun"
         self.save_target()

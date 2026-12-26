@@ -1031,9 +1031,9 @@ jobs:
       - name: Verify App Bundle Staged Resources
         run: |
           echo "=== Verifying built app bundle resources ==="
-          BUILT_APP="build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+          BUILT_APP="build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
           if [ ! -d "${BUILT_APP}" ]; then
-            BUILT_APP=$(find build -name "Maktabah.app" -type d | head -n 1)
+            BUILT_APP=$(find build -name "Maayanot.app" -type d | head -n 1)
           fi
           if [ -n "${BUILT_APP}" ] && [ -d "${BUILT_APP}" ]; then
             echo "Found built app at: ${BUILT_APP}"
@@ -1050,7 +1050,7 @@ jobs:
               codesign --force --deep --sign - "${RUNNER}"
             fi
           else
-            echo "::error::Maktabah.app not found at expected path!"
+            echo "::error::Maayanot.app not found at expected path!"
             exit 1
           fi
 
@@ -1066,9 +1066,9 @@ jobs:
           xcrun simctl boot "${SIM_UDID}" || true
           xcrun simctl bootstatus "${SIM_UDID}" -b
           
-          BUILT_APP="build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+          BUILT_APP="build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
           if [ ! -d "${BUILT_APP}" ]; then
-            BUILT_APP=$(find build -name "Maktabah.app" -type d | head -n 1)
+            BUILT_APP=$(find build -name "Maayanot.app" -type d | head -n 1)
           fi
           
           echo "Installing ${BUILT_APP} into simulator..."
@@ -1079,14 +1079,14 @@ jobs:
           
           sleep 8
           echo "Verifying process is running..."
-          xcrun simctl spawn "${SIM_UDID}" ps aux | grep "Maktabah" || true
+          xcrun simctl spawn "${SIM_UDID}" ps aux | grep "Maayanot" || true
           
           echo "Capturing simulator launch screenshot..."
           mkdir -p build/artifacts
           xcrun simctl io "${SIM_UDID}" screenshot build/artifacts/simulator-launch.png || true
           
           echo "Collecting simulator process logs..."
-          xcrun simctl spawn "${SIM_UDID}" log show --predicate 'process == "Maktabah"' --style compact --last 2m > build/artifacts/simulator-app.log || true
+          xcrun simctl spawn "${SIM_UDID}" log show --predicate 'process == "Maayanot"' --style compact --last 2m > build/artifacts/simulator-app.log || true
 
           echo "Terminating standalone launch before running test runner..."
           xcrun simctl terminate "${SIM_UDID}" com.davidpovarsky.chavrusatext || true

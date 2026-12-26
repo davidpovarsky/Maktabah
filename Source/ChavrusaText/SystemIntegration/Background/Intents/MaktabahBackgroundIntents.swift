@@ -2,7 +2,7 @@
 import AppIntents
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 struct FindMaktabahBooksIntent: AppIntent {
     static let title = LocalizedStringResource("Find Books", table: "SystemIntegration")

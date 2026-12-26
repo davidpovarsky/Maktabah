@@ -156,7 +156,7 @@ class DeviceBuildProductControls(unittest.TestCase):
         self.root = Path(self.temporary.name).resolve()
         self.products = self.root / "build/DerivedData/BuildProductsPath/Release-iphoneos"
         self.target_parent = self.root / "build/DerivedData/InstallationBuildProductsLocation/Applications"
-        self.target = self.target_parent / "Maktabah.app"
+        self.target = self.target_parent / "Maayanot.app"
         self.target.mkdir(parents=True)
         self.pods = ["FirebaseCore", "nanopb"]
         self.libraries = {}
@@ -168,7 +168,7 @@ class DeviceBuildProductControls(unittest.TestCase):
         self.environment = {"ACTION": "install", "CONFIGURATION": "Release", "PLATFORM_NAME": "iphoneos",
                             "TARGET_NAME": M["TARGET"], "PRODUCT_BUNDLE_IDENTIFIER": M["BUNDLE"], "ARCHS": "arm64",
                             "BUILT_PRODUCTS_DIR": str(self.products), "TARGET_BUILD_DIR": str(self.target_parent),
-                            "WRAPPER_NAME": "Maktabah.app", "FULL_PRODUCT_NAME": "Maktabah.app"}
+                            "WRAPPER_NAME": "Maayanot.app", "FULL_PRODUCT_NAME": "Maayanot.app"}
         self.source = "a" * 40
 
     def capture(self):

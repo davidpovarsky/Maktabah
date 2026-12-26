@@ -44,8 +44,8 @@ production = [
 commands = [
     ("action-core-sdk", base + ["-parse-as-library", "-emit-module", "-module-name", "OtzariaActionCore",
      "-emit-module-path", str(modules / "OtzariaActionCore.swiftmodule")] + list(map(str, core)) + [str(bundle)]),
-    ("background-core-sdk", base + ["-parse-as-library", "-emit-module", "-module-name", "MaktabahBackgroundCore",
-     "-emit-module-path", str(modules / "MaktabahBackgroundCore.swiftmodule")] + list(map(str, background_core))),
+    ("background-core-sdk", base + ["-parse-as-library", "-emit-module", "-module-name", "MaayanotBackgroundCore",
+     "-emit-module-path", str(modules / "MaayanotBackgroundCore.swiftmodule")] + list(map(str, background_core))),
     ("service-and-intents-sdk", base + ["-typecheck", "-application-extension", "-D", "MAKTABAH_EXTENSION",
      "-module-name", "MaktabahBackgroundSDKCheck", str(background / "SourceChecks/ProviderSDKBoundary.swift")]
      + list(map(str, production))),

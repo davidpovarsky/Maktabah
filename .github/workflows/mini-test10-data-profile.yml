@@ -485,7 +485,7 @@ jobs:
             -derivedDataPath build/MiniTest10Build -clonedSourcePackagesDirPath build/SourcePackages \
             -disableAutomaticPackageResolution OTZARIA_DEFAULT_DATA_PROFILE="$PROFILE_ID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
-          MINI_APP="build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maktabah.app"
+          MINI_APP="build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maayanot.app"
           test "$(/usr/libexec/PlistBuddy -c 'Print :OtzariaDefaultDataProfile' "$MINI_APP/Info.plist")" = "$PROFILE_ID"
           test "$(xcodebuild -showBuildSettings -project Maktabah.xcodeproj -scheme Maktabah-iOS -configuration Release \
             | awk '/ OTZARIA_DEFAULT_DATA_PROFILE = / { print $3; exit }')" = production
@@ -506,7 +506,7 @@ jobs:
             -derivedDataPath build/MiniTest10DeviceBuild -clonedSourcePackagesDirPath build/SourcePackages \
             -disableAutomaticPackageResolution OTZARIA_DEFAULT_DATA_PROFILE="$PROFILE_ID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
-          DEVICE_APP="build/MiniTest10DeviceBuild/Build/Products/Release-iphoneos/Maktabah.app"
+          DEVICE_APP="build/MiniTest10DeviceBuild/Build/Products/Release-iphoneos/Maayanot.app"
           test -d "$DEVICE_APP"
           test "$(/usr/libexec/PlistBuddy -c 'Print :OtzariaDefaultDataProfile' "$DEVICE_APP/Info.plist")" = "$PROFILE_ID"
           test ! -e "$DEVICE_APP/seforim.db"
@@ -543,7 +543,7 @@ jobs:
         if: steps.release-check.outputs.reused != 'true' && steps.otzaria-artifact-cache.outputs.cache-hit != 'true'
         env:
           OTZARIA_CORPUS_ACCEPTANCE_SKIP_BUILD: "1"
-          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maktabah.app
+          OTZARIA_CORPUS_ACCEPTANCE_APP_PATH: ${{ github.workspace }}/build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maayanot.app
           OTZARIA_CORPUS_ACCEPTANCE_REPORT_COPY: ${{ github.workspace }}/build/miniTest10/logs/otzaria-acceptance.json
           OTZARIA_CORPUS_ACCEPTANCE_INDEX_PATH_FILE: ${{ github.workspace }}/build/miniTest10/logs/otzaria-index-path.txt
           OTZARIA_CORPUS_ACCEPTANCE_DURATION_FILE: ${{ github.workspace }}/build/miniTest10/logs/otzaria-duration.txt
@@ -701,7 +701,7 @@ jobs:
           OTZARIA_LEXICAL_DATABASE_PATH: ${{ runner.temp }}/miniTest10/lexical.db
         run: |
           set -euo pipefail
-          APP="$(pwd)/build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maktabah.app"
+          APP="$(pwd)/build/MiniTest10Build/Build/Products/Debug-iphonesimulator/Maayanot.app"
           bash Scripts/run-mini-test10-bootstrap-acceptance.sh "$APP" "$OTZARIA_LEXICAL_DATABASE_PATH"
           bash Scripts/run-otzaria-prebuilt-acceptance.sh "$APP" \
             "$(pwd)/build/miniTest10/database/miniTest10-seforim.db" \

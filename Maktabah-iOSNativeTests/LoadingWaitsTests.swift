@@ -1,6 +1,6 @@
 import os
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// What is ready must not wait for what is slow (FORK_DECISIONS: text before contents).
 @MainActor

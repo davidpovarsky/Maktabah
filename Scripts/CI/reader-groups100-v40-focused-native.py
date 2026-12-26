@@ -385,7 +385,7 @@ def execute(args):
     types = [t for t in runtime["supportedDeviceTypes"] if "iPad Pro" in t["name"] and "13-inch" in t["name"]]
     owner = retained.RetainedV40Installation(core, args.owned_simulator, args.installation_result)
     udid, device_type, ownership = owner.admit_owner(config, runtime, types)
-    image_bytes = sum(p.stat().st_size for name in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app")
+    image_bytes = sum(p.stat().st_size for name in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app")
                       for p in (products / name).rglob("*") if p.is_file())
     budget = {"possible_app_runner_copy_bytes": image_bytes, "catalog_and_evidence_budget_bytes": 1024**3,
               "os_margin_bytes": 2_000_000_000, "other_reserved_bytes": args.reserved_other_bytes,
@@ -403,7 +403,7 @@ def execute(args):
     try:
         core.command(["xcrun", "simctl", "boot", udid])
         core.command(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=900)
-        core.command(["xcrun", "simctl", "install", udid, str(products / "Maktabah.app")], timeout=600)
+        core.command(["xcrun", "simctl", "install", udid, str(products / "Maayanot.app")], timeout=600)
         database, installation = owner.admit_current_installation(config, udid, build)
         catalog_dir, catalog = core.prepare_catalog(config, installation)
         container = Path(core.command(["xcrun", "simctl", "get_app_container", udid, core.BUNDLE, "data"]).stdout.strip()).resolve(strict=True)

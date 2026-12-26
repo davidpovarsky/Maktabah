@@ -350,10 +350,10 @@ def main():
     project_id=re.search(r"\brootObject = ([A-F0-9]{24})",p.text).group(1)
     products=re.search(r"\bproductRefGroup = ([A-F0-9]{24})",p.text).group(1)
     background=p.identifier("package:Background")
-    put(p,"XCLocalSwiftPackageReference",background,"MaktabahBackgroundCore",
+    put(p,"XCLocalSwiftPackageReference",background,"MaayanotBackgroundCore",
         ["isa = XCLocalSwiftPackageReference;","relativePath = Source/ChavrusaText/SystemIntegration/Background;"])
-    p.append(project_id,"packageReferences",background + " /* MaktabahBackgroundCore */,")
-    packages={"MaktabahBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
+    p.append(project_id,"packageReferences",background + " /* MaayanotBackgroundCore */,")
+    packages={"MaayanotBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
               "TorahInspectorCore":"A10000000000000000000001","ZIPFoundation":"CEF000000000000000000001",
               "libzstd":"F30576E12FA46222005732C6",
               "HanlinChatCore":"7ACD0375437AEDE1033DEFB5",
@@ -363,7 +363,7 @@ def main():
               "HanlinChatUI":"7ACD0375437AEDE1033DEFB5",
               "HanlinPlatformContracts":"7ACD0375437AEDE1033DEFB5",
               "HanlinPresentationKit":"7ACD0375437AEDE1033DEFB5"}
-    package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    package(p,"Maktabah-iOS","MaayanotBackgroundCore",background)
     for definition in manifest.get("hostRemotePackages", []):
         host_remote_package(p, project_id, definition)
     for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])

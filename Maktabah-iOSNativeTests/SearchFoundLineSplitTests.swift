@@ -1,6 +1,6 @@
 import XCTest
 import SwiftUI
-@testable import Maktabah
+@testable import Maayanot
 
 /// The found line of a search result is the same words folded and open, so its
 /// row keeps its height (docs/FORK_DECISIONS.md, "Search cards open in

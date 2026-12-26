@@ -7,8 +7,8 @@ import OtzariaActionCore
 /// The Share host adds original write operations to the same compact browser.
 /// It holds only an unsaved draft; the original repository owns every commit.
 @MainActor @Observable
-final class MaktabahShareWriteSession {
-    let reader = MaktabahCompactShareModel()
+final class MaayanotShareWriteSession {
+    let reader = MaayanotCompactShareModel()
     var draft: MaayanotBackgroundNoteDraft?
     var errorMessage: String?
     private(set) var isPreparing = false

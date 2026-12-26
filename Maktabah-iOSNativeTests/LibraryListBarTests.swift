@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The library and the notes are UIKit lists inside a SwiftUI navigation stack. The bar follows such a list
 /// only while no other UIKit view lies behind it: with one there, rows were printed over the search field

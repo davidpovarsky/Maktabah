@@ -884,7 +884,7 @@ def execute(args, core, source):
     retained = support("reader-full-v40-ui-observation.py")
     owner = retained.RetainedV40Installation(core, args.owned_simulator, args.installation_result)
     udid, device_type, ownership = owner.admit_owner(config, runtime, types)
-    image_bytes = sum(p.stat().st_size for name in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app")
+    image_bytes = sum(p.stat().st_size for name in ("Maayanot.app", "Maktabah-iOSUITests-Runner.app")
                       for p in (products / name).rglob("*") if p.is_file())
     require(all(type(v) is int and 0 < v <= 64 * 1024**3 for v in
                 (args.trace_bytes_per_cell, args.artifact_bytes_per_cell, args.catalog_bytes, args.os_margin_bytes, args.finalization_reserve_bytes))
