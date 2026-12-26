@@ -29,7 +29,7 @@ final class BookUpdateManager: Sendable {
         let ftsSourceURL: URL
         let authorContext: AuthorContext?
         let workingDirectory: URL
-        var safetyContext: MaktabahBookUpdateSafety.Context? = nil
+        var safetyContext: MaayanotBookUpdateSafety.Context? = nil
     }
 
     struct AuthorContext: Sendable {
@@ -66,16 +66,16 @@ final class BookUpdateManager: Sendable {
         _ entry: BookIndexEntry,
         authIndex: [Int: AuthIndexEntry]
     ) async throws -> StagedBookUpdate {
-        let safetyContext = try await MaktabahBookUpdateSafety.preflight()
-        try MaktabahBookUpdateSafety.requireStagingCapacity(entry.fileSize)
+        let safetyContext = try await MaayanotBookUpdateSafety.preflight()
+        try MaayanotBookUpdateSafety.requireStagingCapacity(entry.fileSize)
         let (metadata, workingDirectory) = try await downloadAndReadMetadata(entry: entry)
-        try await MaktabahBookUpdateSafety.revalidate(safetyContext)
-        try MaktabahBookUpdateSafety.validateBookIdentity(expected: entry.bkid, actual: metadata.bkid, archive: metadata.archive)
-        guard metadata.bVer.map(Int64.init) == entry.versionName else { throw MaktabahBookUpdateSafety.Failure.incompatibleSchema }
+        try await MaayanotBookUpdateSafety.revalidate(safetyContext)
+        try MaayanotBookUpdateSafety.validateBookIdentity(expected: entry.bkid, actual: metadata.bkid, archive: metadata.archive)
+        guard metadata.bVer.map(Int64.init) == entry.versionName else { throw MaayanotBookUpdateSafety.Failure.incompatibleSchema }
         let bookArtifacts = try await downloadBookAndFtsSource(metadata: metadata, entry: entry)
         let authorContext = resolveAuthorContext(metadata: metadata, authIndex: authIndex)
 
-        try await MaktabahBookUpdateSafety.revalidate(safetyContext)
+        try await MaayanotBookUpdateSafety.revalidate(safetyContext)
         return StagedBookUpdate(
             entry: entry,
             metadata: metadata,
@@ -160,7 +160,7 @@ final class BookUpdateManager: Sendable {
         bookId: Int,
         workingDirectory: URL
     ) throws -> URL {
-        try MaktabahBookUpdateSafety.requireCurrent()
+        try MaayanotBookUpdateSafety.requireCurrent()
         let ftsSourceURL = workingDirectory.appendingPathComponent(
             "b\(bookId)_fts_source_\(UUID().uuidString).sqlite"
         )
@@ -198,7 +198,7 @@ final class BookUpdateManager: Sendable {
     }
 
     func makeWorkingDirectory() throws -> URL {
-        try MaktabahBookUpdateSafety.requireCurrent()
+        try MaayanotBookUpdateSafety.requireCurrent()
         guard let filesPath = AppConfig.databaseFilesPath else {
             throw NSError(
                 domain: "BookUpdate",
@@ -223,7 +223,7 @@ final class BookUpdateManager: Sendable {
     }
 
     func cleanupWorkingDirectory() {
-        guard (try? MaktabahBookUpdateSafety.requireCurrent()) != nil else { return }
+        guard (try? MaayanotBookUpdateSafety.requireCurrent()) != nil else { return }
         guard let filesPath = AppConfig.databaseFilesPath else { return }
         let directory = URL(fileURLWithPath: filesPath).appendingPathComponent("Updates", isDirectory: true)
         FileManager.default.cleanupDirectory(at: directory)
@@ -235,12 +235,12 @@ final class BookUpdateManager: Sendable {
         SQLite: Bool = false,
         filePrefix: String? = nil
     ) async throws -> URL {
-        try MaktabahBookUpdateSafety.requireCurrent()
+        try MaayanotBookUpdateSafety.requireCurrent()
         try Task.checkCancellation()
         let (tempURL, _) = try await URLSession.shared.download(from: url)
         defer { try? FileManager.default.removeItem(at: tempURL) }
         try Task.checkCancellation()
-        try MaktabahBookUpdateSafety.requireCurrent()
+        try MaayanotBookUpdateSafety.requireCurrent()
         let defaultName =
             url.lastPathComponent.isEmpty ? "download" : url.lastPathComponent
         let cleanedPrefix = filePrefix?.trimmingCharacters(

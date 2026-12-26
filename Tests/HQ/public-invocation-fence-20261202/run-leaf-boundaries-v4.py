@@ -74,24 +74,24 @@ def main():
     template = (own / "LeafBoundaryControlsV4.swift.in").read_bytes()
     generated = template.decode()
     groups = {
-        "PHONE": "MaktabahNativePhoneTOCPresentation.swift",
-        "SEARCH": "MaktabahNativeSearchEntry.swift",
-        "SAVED": "MaktabahNativeSavedResultsBinding.swift",
-        "ANNOTATION": "MaktabahNativeAnnotationEditorControls.swift",
-        "QUERY": "MaktabahNativeTOCQueryFocusBinding.swift",
-        "WORKSPACE": "MaktabahNativeWorkspacePresentationBinding.swift",
-        "SEFARIA": "MaktabahNativeSefariaSurfaceBinding.swift",
+        "PHONE": "MaayanotNativePhoneTOCPresentation.swift",
+        "SEARCH": "MaayanotNativeSearchEntry.swift",
+        "SAVED": "MaayanotNativeSavedResultsBinding.swift",
+        "ANNOTATION": "MaayanotNativeAnnotationEditorControls.swift",
+        "QUERY": "MaayanotNativeTOCQueryFocusBinding.swift",
+        "WORKSPACE": "MaayanotNativeWorkspacePresentationBinding.swift",
+        "SEFARIA": "MaayanotNativeSefariaSurfaceBinding.swift",
     }
     selections = {}
     for label, name in groups.items():
         selections[label + "_BIND"] = (name, "    func bindOriginalEffect(requestID: UUID,")
         selections[label + "_BEFORE"] = (name, "    private func beforeOriginalEffect(_ value: Pending) throws {")
     selections.update({
-        "FIELD_REVEAL_DEFAULT": ("MaktabahNativeTOCQueryField.swift", "    func reveal(requestID: UUID, validate: @MainActor () throws -> Void) throws"),
-        "FIELD_REVEAL_BOUNDARY": ("MaktabahNativeTOCQueryField.swift", "    func reveal(requestID: UUID, beforeOriginalEffect: (@MainActor () throws -> Void)?,"),
-        "FIELD_RELEASE": ("MaktabahNativeTOCQueryField.swift", "    func releaseFocus(requestID: UUID) {"),
-        "PARENT_DEFAULT": ("MaktabahNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step) throws {"),
-        "PARENT_BOUNDARY": ("MaktabahNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
+        "FIELD_REVEAL_DEFAULT": ("MaayanotNativeTOCQueryField.swift", "    func reveal(requestID: UUID, validate: @MainActor () throws -> Void) throws"),
+        "FIELD_REVEAL_BOUNDARY": ("MaayanotNativeTOCQueryField.swift", "    func reveal(requestID: UUID, beforeOriginalEffect: (@MainActor () throws -> Void)?,"),
+        "FIELD_RELEASE": ("MaayanotNativeTOCQueryField.swift", "    func releaseFocus(requestID: UUID) {"),
+        "PARENT_DEFAULT": ("MaayanotNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step) throws {"),
+        "PARENT_BOUNDARY": ("MaayanotNativeTOCQueryParentPublication.swift", "    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {"),
     })
     for label, (name, marker) in selections.items():
         path = INTEGRATION + name
@@ -100,7 +100,7 @@ def main():
         generated = generated.replace("@@" + label + "@@", body)
         manifest["extractions"].append({"label": label, "path": path, "source_sha256": sha((root / path).read_bytes()),
                                         "method_bytes": len(body.encode()), "method_sha256": sha(body.encode())})
-    toc_path = INTEGRATION + "MaktabahNativeTOCComponents.swift"
+    toc_path = INTEGRATION + "MaayanotNativeTOCComponents.swift"
     old_toc = git("show", f"{BASE}:{toc_path}").decode()
     new_toc = (root / toc_path).read_text()
     old_capture = method(old_toc, "    static func captureOriginalSource(_ anchor: Anchor, manager: iOSNavigationManager) throws")
@@ -108,9 +108,9 @@ def main():
     normalized = new_capture.replace("captureOriginalSourceWithClaimObservation", "captureOriginalSource").replace("-> (validate: @MainActor () throws -> Void, claimObservation: NativeComponentSourceObservation)", "-> @MainActor () throws -> Void").replace("let validate: @MainActor () throws -> Void = { [weak manager, weak reader, weak model] in", "return { [weak manager, weak reader, weak model] in").replace("        return (validate, observation.retainedClaimObservation)\n", "")
     assert normalized == old_capture
     for name, literal in [
-        ("MaktabahNativePhoneTOCPresentation.swift", "finalEffectObservations: [observation.retainedClaimObservation, readerSourceCapture.claimObservation]"),
-        ("MaktabahNativeSearchEntry.swift", "finalEffectObservations: [observation.retainedClaimObservation, zayitInput]"),
-        ("MaktabahNativeSavedResultsBinding.swift", "finalEffectObservations: [observation.retainedClaimObservation]"),
+        ("MaayanotNativePhoneTOCPresentation.swift", "finalEffectObservations: [observation.retainedClaimObservation, readerSourceCapture.claimObservation]"),
+        ("MaayanotNativeSearchEntry.swift", "finalEffectObservations: [observation.retainedClaimObservation, zayitInput]"),
+        ("MaayanotNativeSavedResultsBinding.swift", "finalEffectObservations: [observation.retainedClaimObservation]"),
     ]:
         assert (root / (INTEGRATION + name)).read_text().count(literal) == 1
     manifest["same_capture_proof"] = {"old_toc_method_sha256": sha(old_capture.encode()), "new_toc_method_sha256": sha(new_capture.encode()), "normalized_exact": True, "source_latch_initializers": "one exact original capture each, no new latch or snapshot"}
@@ -118,10 +118,10 @@ def main():
     # Preserve literal call-site evidence separately from executed method tests.
     # Presence alone is not semantic proof of callback/effect ordering.
     placements = {
-        "MaktabahNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
-        "MaktabahNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
-        "MaktabahNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
-        "MaktabahNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
+        "MaayanotNativePhoneTOCPresentation.swift": ["try beforeOriginalEffect(value)", "try registration.present()"],
+        "MaayanotNativeSavedResultsBinding.swift": ["try beforeOriginalEffect(value)", "let permit = Publication(pending: value, field: field, token: token)"],
+        "MaayanotNativeAnnotationEditorControls.swift": ["try beforeOriginalEffect(value)", "source.scrolled = true\n                scroll(anchor)"],
+        "MaayanotNativeSearchEntry.swift": ["try beforeOriginalEffect(value)", "field.isFirstResponder || field.becomeFirstResponder()"],
     }
     manifest["literal_presence_checks"] = []
     for name, needles in placements.items():

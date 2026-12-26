@@ -52,6 +52,7 @@ struct MaayanotLibraryHomeView: View {
         .task { await library.loadLibrary() }
         .onChange(of: library.displayedCategories.map(ObjectIdentifier.init), initial: true) { _, _ in
             shelves = library.displayedCategories.compactMap(MaayanotShelf.init)
+            LibrarySearchBookIndex.shared.prepare(library.displayedCategories)
             var places: [Int: (name: String, palette: MaayanotCoverPalette)] = [:]
             for shelf in shelves { shelf.category.visitBooks { places[$0.id] = (shelf.category.name, shelf.palette) } }
             categories = places
@@ -392,38 +393,11 @@ struct MaayanotBookMenu: ViewModifier {
     @Environment(iOSNavigationManager.self) private var navigationManager
     @Environment(\.locale) private var locale
     @State private var confirmsDeletion = false
-    private var history: HistoryViewModel { .shared }
     private var library: LibraryViewModel { navigationManager.libraryViewModel }
-    /// A recent book may belong to another engine, which cannot download it.
-    private var isDownloadable: Bool {
-        library.managesOfflineWorks
-            && book.backendLocator?.backend == BackendCoordinator.shared.activeBackendID
-    }
 
     func body(content: Content) -> some View {
         content.contextMenu {
-            Button(action: open) {
-                Label(StudyWorkspaceText(locale: locale)("Open", "פתיחה"), icon: .openBook)
-            }
-            Button { history.toggleFavorite(book) } label: {
-                if history.isFavorite(book) { Label(String(localized: "Remove Favorite"), icon: .removeFavorite) }
-                else { Label(String(localized: "Add Favorite"), icon: .addFavorite) }
-            }
-            Button { navigationManager.selectedBookForInfo = book } label: { BookInfoLabel() }
-            if isDownloadable {
-                if library.isBookDownloaded(book) {
-                    Button(role: .destructive) { confirmsDeletion = true } label: {
-                        Label(.Library.deleteDownload, icon: .delete)
-                    }
-                } else {
-                    Button {
-                        OtzariaLibraryImportActions.handleDownloadSingleBook(
-                            book, viewModel: library, navigationManager: navigationManager)
-                    } label: {
-                        Label(String(localized: "Download"), icon: .download)
-                    }
-                }
-            }
+            MaayanotBookMenuRows(book: book, navigationManager: navigationManager, locale: locale, open: open) { confirmsDeletion = true }
         } preview: {
             MaayanotBookPreview(book: book, palette: palette, categoryName: categoryName)
                 .environment(\.locale, locale)
@@ -433,6 +407,48 @@ struct MaayanotBookMenu: ViewModifier {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(LibraryViewModel.deleteConfirmationMessage(for: [book]))
+        }
+    }
+}
+
+/// The menu's rows, a view of their own so that they are made when the menu opens
+/// and not for every cover that scrolls in.
+private struct MaayanotBookMenuRows: View {
+    let book: BooksData
+    let navigationManager: iOSNavigationManager
+    let locale: Locale
+    let open: () -> Void
+    let delete: () -> Void
+    private var history: HistoryViewModel { .shared }
+    private var library: LibraryViewModel { navigationManager.libraryViewModel }
+    /// A recent book may belong to another engine, which cannot download it.
+    private var isDownloadable: Bool {
+        library.managesOfflineWorks
+            && book.backendLocator?.backend == BackendCoordinator.shared.activeBackendID
+    }
+
+    var body: some View {
+        Button(action: open) {
+            Label(StudyWorkspaceText(locale: locale)("Open", "פתיחה"), icon: .openBook)
+        }
+        Button { history.toggleFavorite(book) } label: {
+            if history.isFavorite(book) { Label(String(localized: "Remove Favorite"), icon: .removeFavorite) }
+            else { Label(String(localized: "Add Favorite"), icon: .addFavorite) }
+        }
+        Button { navigationManager.selectedBookForInfo = book } label: { BookInfoLabel() }
+        if isDownloadable {
+            if library.isBookDownloaded(book) {
+                Button(role: .destructive) { delete() } label: {
+                    Label(.Library.deleteDownload, icon: .delete)
+                }
+            } else {
+                Button {
+                    OtzariaLibraryImportActions.handleDownloadSingleBook(
+                        book, viewModel: library, navigationManager: navigationManager)
+                } label: {
+                    Label(String(localized: "Download"), icon: .download)
+                }
+            }
         }
     }
 }
@@ -480,11 +496,17 @@ final class MaayanotReaderZoom {
     var source: String?
     /// Where the fingers left the page that is now closing; nil for the Back button.
     fileprivate var pinch: MaayanotReaderPinch?
-    fileprivate var frames: [String: CGRect] = [:]
+    /// How to ask each card on screen where it is. Written down by the cards themselves
+    /// it was new for every card on every frame of a scroll.
+    fileprivate var frames: [String: () -> CGRect] = [:]
+    /// The card's place when the book last began to open or close.
+    fileprivate private(set) var sourceFrame: CGRect?
     private var placed: (id: String, frame: () -> CGRect?)?
-    fileprivate var sourceFrame: CGRect? {
-        guard let source else { return nil }
-        return frames[source] ?? (placed?.id == source ? placed?.frame() : nil)
+    /// Asked as the book sets off, outside any drawing.
+    fileprivate func findSource() {
+        guard let source else { sourceFrame = nil; return }
+        let card = frames[source]?() ?? .zero
+        sourceFrame = card.isEmpty ? (placed?.id == source ? placed?.frame() : nil) : card
     }
     /// For a card whose view may be recycled while the book is open. Asked again
     /// on closing: after a rotation the card stands elsewhere, or is not on screen.
@@ -503,7 +525,11 @@ struct MaayanotReaderZoomSource: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { zoom.frames[id] = $0 }
+            .background {
+                GeometryReader { card in
+                    Color.clear.onAppear { zoom.frames[id] = { card.frame(in: .global) } }
+                }
+            }
             .onDisappear { zoom.frames[id] = nil }
     }
 }
@@ -548,7 +574,8 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
                     // home indicator, and the library showed below it. This padding does not depend on the motion.
                     .background { paper.padding(.top, -insets.top).padding(.bottom, -insets.bottom) }
                     .modifier(MaayanotReaderPinchEffect(pinch: pinch, reduceMotion: reduceMotion))
-                    .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft))
+                    .transition(MaayanotReaderTransition(zoom: zoom, reduceMotion: reduceMotion, rightToLeft: layoutDirection == .rightToLeft,
+                                                         insets: insets))
                     .zIndex(1)
             }
         }
@@ -575,6 +602,7 @@ struct MaayanotReaderStage<Screens: View, Reader: View>: View {
     private func move(_ open: Bool) {
         hasLanded = false
         zoom.pinch = open ? nil : pinch
+        zoom.findSource()
         // Not a spring: its tail left a strip of the screen below beside the page for up to 0.6 s.
         // This motion reaches the edges and stops.
         var transaction = Transaction(animation: .easeOut(duration: 0.4))
@@ -784,6 +812,8 @@ private struct MaayanotReaderTransition: Transition {
     let zoom: MaayanotReaderZoom
     let reduceMotion: Bool
     let rightToLeft: Bool
+    /// How far the page's paper reaches above and below it.
+    let insets: EdgeInsets
 
     func body(content: Content, phase: TransitionPhase) -> some View {
         let away = !phase.isIdentity && !reduceMotion
@@ -795,7 +825,19 @@ private struct MaayanotReaderTransition: Transition {
         let fades = !phase.isIdentity && !slides
         // The page is solid while it is large, and gives way to the card near its size.
         let fade: Animation = phase == .didDisappear ? .easeIn(duration: 0.18).delay(shrinks ? 0 : 0.2) : .easeOut(duration: 0.18)
+        // A white page over the brown results stood out until its last moment. On the way it takes the colour
+        // of the result's card, and on opening it grows out of that colour.
+        let blends = card != nil && SearchResultZoom.isResult(zoom.source)
+        let blend: Animation = phase == .didDisappear ? .easeOut(duration: 0.16) : .easeOut(duration: 0.3)
         content
+            .overlay {
+                Color.appCellBackground
+                    .padding(.top, -insets.top)
+                    .padding(.bottom, -insets.bottom)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .animation(blend) { $0.opacity(blends ? 1 : 0) }
+            }
             .visualEffect { [rightToLeft] page, proxy in
                 let full = proxy.frame(in: .global)
                 let landing = card.map { (held ?? .none).landing(on: $0, page: full) }

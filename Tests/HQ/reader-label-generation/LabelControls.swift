@@ -85,7 +85,7 @@ struct LabelCheck: Codable {
             setupErrors: setupErrors, checks: checks, pass: pass, fail: fail,
             traces: LabelProbeSink.traces, originalHost: host?.originalIdentity,
             finalHost: host.map { String(describing: ObjectIdentifier($0.hosting)) },
-            bridgeCalls: OtzariaMaktabahBridge.shared.observation().calls,
+            bridgeCalls: OtzariaMaayanotBridge.shared.observation().calls,
             transitionPortTrace: BackendCoordinator.shared.phaseTrace
         )
         let encoder = JSONEncoder()
@@ -101,7 +101,7 @@ struct LabelCheck: Codable {
             setupErrors.append("Initial non-foreground policy unavailable")
             emit()
         }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         bridge.setTitle("פרק א", book: 107)
         let reader = ReaderViewModel("reader", book: .init(id: 107, book: "ספר בדיקה"), line: 25)
         host = LabelFixtureHost(reader)

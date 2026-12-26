@@ -1,6 +1,6 @@
 import OtzariaActionCore
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The place resolver's catalogue projection is kept for the active library and shared by lookups: one projection
 /// for many lookups, one for two at the same time, a new one after a catalogue load or a library switch.

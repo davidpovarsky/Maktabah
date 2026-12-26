@@ -72,7 +72,7 @@ def dispatch_request(request, token, udid, seen, run=subprocess.run, now=time.ti
                 or not 0 <= now() - request.stat().st_mtime < 30
                 or not isinstance(url, str) or len(url) > 6144
                 or not (
-                    re.fullmatch(r"maktabah-debug://action/(?:v[12]/native\.(?:history|search|annotations|library|reader\.toc)|v2/native\.reader(?:\.inspector)?|v2/native\.search\.(?:result|nextPage))\?route=[A-Za-z0-9_-]+", url)
+                    re.fullmatch(r"maayanot-debug://action/(?:v[12]/native\.(?:history|search|annotations|library|reader\.toc)|v2/native\.reader(?:\.inspector)?|v2/native\.search\.(?:result|nextPage))\?route=[A-Za-z0-9_-]+", url)
                     # Exact production-origin HTTPS roots for real Universal Link
                     # acceptance. This remains transport-only; the app validates
                     # the public-v2 payload and actual native receipt.

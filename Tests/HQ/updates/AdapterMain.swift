@@ -12,28 +12,28 @@ import Foundation
                 BackendCoordinator.shared.isTransitioning = transitioning
                 for saved in [nil, "otzaria", "sefaria", "sefariaEmbedded", "maktabah", "unknown"] as [String?] {
                     fixturePersistedBackend = saved
-                    precondition(!MaktabahBookUpdateSafety.isMaktabahActive)
+                    precondition(!MaayanotBookUpdateSafety.isMaayanotActive)
                     do {
-                        _ = try await MaktabahBookUpdateSafety.preflight()
+                        _ = try await MaayanotBookUpdateSafety.preflight()
                         fatalError("Unsupported backend must fail before paths, network or SQL")
-                    } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+                    } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
                     do {
                         _ = try await manager.fetchCSVString(from: unreachable)
                         fatalError("Unsupported backend reached catalog HTTP")
-                    } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+                    } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
                     do {
                         _ = try await manager.downloadFile(from: unreachable, to: URL(fileURLWithPath: "/absent"))
                         fatalError("Unsupported backend reached download HTTP")
-                    } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+                    } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
                     do {
                         _ = try manager.makeWorkingDirectory()
                         fatalError("Unsupported backend reached staging")
-                    } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+                    } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
                     manager.cleanupWorkingDirectory()
                     do {
-                        try MaktabahBookUpdateSafety.requireCurrent()
+                        try MaayanotBookUpdateSafety.requireCurrent()
                         fatalError("Saved strings must never authorize a foreign catalog")
-                    } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+                    } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
                     precondition(fixturePathReads == 0)
                     checks += 1
                 }
@@ -41,12 +41,12 @@ import Foundation
             print("PASS \(active.rawValue): all saved identities and transition states rejected before path lookup")
         }
         fixturePersistedBackend = "maktabah"
-        let context = MaktabahBookUpdateSafety.Context(generation: 0, main: "/absent", special: "/absent", archives: "/absent")
-        try MaktabahBookUpdateSafety.$operationContext.withValue(context) {
+        let context = MaayanotBookUpdateSafety.Context(generation: 0, main: "/absent", special: "/absent", archives: "/absent")
+        try MaayanotBookUpdateSafety.$operationContext.withValue(context) {
             do {
-                try MaktabahBookUpdateSafety.requireCurrent(context)
+                try MaayanotBookUpdateSafety.requireCurrent(context)
                 fatalError("A supplied context must not grant backend authority")
-            } catch MaktabahBookUpdateSafety.Failure.unsupportedBackend { }
+            } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
         }
         checks += 1
         precondition(fixturePathReads == 0)

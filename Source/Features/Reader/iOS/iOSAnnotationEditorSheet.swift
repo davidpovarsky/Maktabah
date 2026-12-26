@@ -18,7 +18,7 @@ struct iOSAnnotationEditorSheet: View {
     var nativeSurface: (@MainActor () -> AnyView)? = nil
     // Optional same-scene original List ownership; other presenters keep nil.
     #if !MAKTABAH_EXTENSION
-    var nativeControls: MaktabahNativeAnnotationEditorControls.Attachment? = nil
+    var nativeControls: MaayanotNativeAnnotationEditorControls.Attachment? = nil
     #endif
     @State private var nativeEditorViewID = UUID()
     @FocusState private var nativeTagsFocused: Bool
@@ -123,7 +123,7 @@ struct iOSAnnotationEditorSheet: View {
                         .frame(minHeight: 100)
                         .disabled(!allowsScrollingText || isEditingOperationActive)
                         #if !MAKTABAH_EXTENSION
-                        .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
+                        .modifier(MaayanotNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .body, bodyTextView: { editorTextView }))
                         #endif
                 }
@@ -167,7 +167,7 @@ struct iOSAnnotationEditorSheet: View {
                 ThemeSection("Style") {
                     Toggle("Underline", isOn: underlineBinding)
                         #if !MAKTABAH_EXTENSION
-                        .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
+                        .modifier(MaayanotNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .style))
                         #endif
 
@@ -205,9 +205,9 @@ struct iOSAnnotationEditorSheet: View {
                 ThemeSection("Tags (comma separated)") {
                     TextField("tag1, tag2...", text: nativeEditorBinding($tagsText))
                         #if !MAKTABAH_EXTENSION
-                        .modifier(MaktabahNativeAnnotationEditorTagsFocus(enabled: nativeControls != nil,
+                        .modifier(MaayanotNativeAnnotationEditorTagsFocus(enabled: nativeControls != nil,
                             focused: $nativeTagsFocused))
-                        .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
+                        .modifier(MaayanotNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .tags))
                         #endif
                         .environment(\.layoutDirection, .rightToLeft)
@@ -232,7 +232,7 @@ struct iOSAnnotationEditorSheet: View {
             }
             .background { nativeSurface?() }
             #if !MAKTABAH_EXTENSION
-            .modifier(MaktabahNativeAnnotationEditorForm(attachment: nativeControls,
+            .modifier(MaayanotNativeAnnotationEditorForm(attachment: nativeControls,
                 viewID: nativeEditorViewID, snapshot: {
                     .init(annotation: annotation, note: noteText, nativeNote: editorTextView?.text,
                         tags: tagsText, color: selectedColorHex, underline: isUnderline,

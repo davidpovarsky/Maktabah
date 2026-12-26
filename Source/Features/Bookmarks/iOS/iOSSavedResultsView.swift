@@ -20,7 +20,7 @@ enum MoveTarget: Identifiable {
 struct iOSSavedResultsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(iOSNavigationManager.self) var navigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
 
     let viewModel: ResultsViewModel = .shared
 
@@ -55,7 +55,7 @@ struct iOSSavedResultsView: View {
                     )
                     .background {
                         if let binding = nativeRoutingSession?.savedResultsBinding {
-                            MaktabahNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner,
+                            MaayanotNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner,
                                 folder: nil, reveal: { _ in })
                                 .allowsHitTesting(false).accessibilityHidden(true)
                         }
@@ -81,11 +81,11 @@ struct iOSSavedResultsView: View {
         }
         .background {
             if let binding = nativeRoutingSession?.savedResultsBinding {
-                MaktabahNativeSavedResultsSheetWitness(binding: binding, access: nativeSheetAccess)
+                MaayanotNativeSavedResultsSheetWitness(binding: binding, access: nativeSheetAccess)
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
-        .modifier(MaktabahNativeRoutingSurface(kind: .savedResults))
+        .modifier(MaayanotNativeRoutingSurface(kind: .savedResults))
         // Sheet & Alerts
         .sheet(item: nativeStateBinding($itemToMove, field: .operation)) { target in
             iOSMoveItemView(target: target)
@@ -156,7 +156,7 @@ struct iOSSavedResultsView: View {
     /// Capture the actual original State storage, never a copied View value.
     /// These hooks observe changes; ordinary UI setters always execute once.
     @MainActor private func nativeStateBinding<Value>(_ original: Binding<Value>,
-        field: MaktabahNativeSavedResultsBinding.StateField) -> Binding<Value> {
+        field: MaayanotNativeSavedResultsBinding.StateField) -> Binding<Value> {
         let binding = nativeRoutingSession?.savedResultsBinding, owner = nativeSheetOwner
         return Binding(get: { original.wrappedValue }, set: { [weak binding] value in
             binding?.sheetStateWillPublish(owner: owner, field: field,
@@ -165,7 +165,7 @@ struct iOSSavedResultsView: View {
             binding?.sheetStateDidPublish(owner: owner, field: field)
         })
     }
-    @MainActor private var nativeSheetAccess: MaktabahNativeSavedResultsBinding.SheetAccess {
+    @MainActor private var nativeSheetAccess: MaayanotNativeSavedResultsBinding.SheetAccess {
         let path = $nativeNavigationPath, query = $searchText, loading = $isLoading
         let move = $itemToMove, deleting = $folderToDelete, rename = $itemToRename
         let switching = $resultToSwitchFor, failure = $openFailure, opening = $isOpening
@@ -213,10 +213,10 @@ struct iOSSavedResultsView: View {
                 Section("Results") {
                     ForEach(matchingResults) { result in
                         ResultRow(result: result, action: { loadResult(result) })
-                            .id(MaktabahNativeSavedResultsBinding.ScrollKey.result(result))
+                            .id(MaayanotNativeSavedResultsBinding.ScrollKey.result(result))
                             .background {
                                 if let binding = nativeRoutingSession?.savedResultsBinding {
-                                    MaktabahNativeSavedResultsRowWitness(binding: binding, owner: nativeSheetOwner,
+                                    MaayanotNativeSavedResultsRowWitness(binding: binding, owner: nativeSheetOwner,
                                         folder: nil, node: .result(result))
                                         .allowsHitTesting(false).accessibilityHidden(true)
                                 }
@@ -238,7 +238,7 @@ struct iOSSavedResultsView: View {
         }
         .background {
             if let binding = nativeRoutingSession?.savedResultsBinding {
-                MaktabahNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner, folder: nil,
+                MaayanotNativeSavedResultsPageWitness(binding: binding, owner: nativeSheetOwner, folder: nil,
                     reveal: { proxy.scrollTo($0, anchor: .center) })
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
@@ -325,7 +325,7 @@ private extension iOSNavigationManager {
         let coordinator = BackendCoordinator.shared
         let backend = result.libraryBackend
         if coordinator.activeBackendID != backend {
-            if backend == .otzaria, !OtzariaMaktabahBridge.shared.isEnabled {
+            if backend == .otzaria, !OtzariaMaayanotBridge.shared.isEnabled {
                 return String(localized: "\(backend.maayanotName.text) is not set up on this device. Choose it in Settings first.")
             }
             guard await coordinator.commitAsync(backend), coordinator.activeBackendID == backend else {
@@ -358,7 +358,7 @@ struct iOSFolderContentList: View {
     let onMoveResult: (ResultNode) -> Void
     let onRenameResult: (ResultNode) -> Void
     let onNewFolder: (FolderNode?) -> Void
-    var nativeBinding: MaktabahNativeSavedResultsBinding? = nil
+    var nativeBinding: MaayanotNativeSavedResultsBinding? = nil
     var nativeOwner: UUID? = nil
 
     let viewModel: ResultsViewModel = .shared
@@ -402,10 +402,10 @@ struct iOSFolderContentList: View {
 
             ForEach(results) { result in
                 ResultRow(result: result, action: { onSelectResult(result) })
-                    .id(MaktabahNativeSavedResultsBinding.ScrollKey.result(result))
+                    .id(MaayanotNativeSavedResultsBinding.ScrollKey.result(result))
                     .background {
                         if let binding = nativeBinding, let owner = nativeOwner {
-                            MaktabahNativeSavedResultsRowWitness(binding: binding, owner: owner,
+                            MaayanotNativeSavedResultsRowWitness(binding: binding, owner: owner,
                                 folder: folder, node: .result(result))
                                 .allowsHitTesting(false).accessibilityHidden(true)
                         }
@@ -421,7 +421,7 @@ struct iOSFolderContentList: View {
         }
         .background {
             if let binding = nativeBinding, let owner = nativeOwner {
-                MaktabahNativeSavedResultsPageWitness(binding: binding, owner: owner, folder: folder,
+                MaayanotNativeSavedResultsPageWitness(binding: binding, owner: owner, folder: folder,
                     reveal: { proxy.scrollTo($0, anchor: .center) })
                     .allowsHitTesting(false).accessibilityHidden(true)
             }

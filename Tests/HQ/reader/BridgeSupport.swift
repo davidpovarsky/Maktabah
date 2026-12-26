@@ -2,8 +2,8 @@ import Foundation
 
 // Only the app environment is doubled. The runner inserts the exact production
 // bridge methods and compiles both complete reading/line-anchor extensions.
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge(database: SQLiteDatabase())
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge(database: SQLiteDatabase())
     let lock = NSRecursiveLock()
     var dbGeneration: UInt64 = 0
     var database: SQLiteDatabase?

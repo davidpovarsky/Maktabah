@@ -60,7 +60,7 @@ import Foundation
         var plans: [Result<FixtureCatalog, FixtureFailure>] = [.success(original)]
         if scenario == .successorBeforeReturn || scenario == .reloadBeforeReturn { plans.append(.success(replacement)) }
         if scenario == .providerFailure { plans = [.failure(.fetch)] }
-        MaktabahBackendAdapter.reset(plans)
+        MaayanotBackendAdapter.reset(plans)
         let manager = LibraryDataManager.ownedFixture()
         let executor = ManualTaskExecutor()
         let (caller, completion) = start(manager, executor: executor)
@@ -78,7 +78,7 @@ import Foundation
         default:
             await holdOriginalReturn(executor, beforeCheck: scenario == .switchBeforeCheck)
             initialFacts = executor.facts()
-            check(MaktabahBackendAdapter.calls == 1, "Expected the original adapter return before the held job")
+            check(MaayanotBackendAdapter.calls == 1, "Expected the original adapter return before the held job")
             check(!completion.completed, "Original owner already finished before the held return")
             beforeRetirement = manager.fixtureSnapshot()
             switch scenario {
@@ -148,13 +148,13 @@ import Foundation
         }
         check(!final.loading, "Completed original loadingTask was not released")
         let expectedCalls = scenario == .successorBeforeReturn || scenario == .reloadBeforeReturn ? 2 : 1
-        check(MaktabahBackendAdapter.calls == expectedCalls, "Unexpected adapter call or duplicate load")
+        check(MaayanotBackendAdapter.calls == expectedCalls, "Unexpected adapter call or duplicate load")
         check(executor.facts().queued == 0 && completion.completed, "Owned executor jobs were not completely drained")
         var row: [String: Any] = [
             "case": name, "status": failures.isEmpty ? "PASS" : "FAIL", "failures": failures,
             "assertions": checks, "final": json(final),
             "coordinatorBackend": coordinator.activeBackendID.rawValue,
-            "coordinatorGeneration": coordinator.generation, "adapterCalls": MaktabahBackendAdapter.calls,
+            "coordinatorGeneration": coordinator.generation, "adapterCalls": MaayanotBackendAdapter.calls,
             "executor": json(executor.facts())
         ]
         if let value = beforeRetirement { row["beforeRetirement"] = json(value) }

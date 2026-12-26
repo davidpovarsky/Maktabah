@@ -6,7 +6,7 @@ import UIKit
 
 struct iOSLibraryView: View {
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
-    @Environment(\.maktabahNativeRoutingSession) private var nativeSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeSession
     @Environment(\.readerSidebarCatalogToolbarHidden) private var sidebarHidesToolbar
     @Environment(\.otzariaHanlinChatOwner) private var studyChatOwner
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -34,7 +34,7 @@ struct iOSLibraryView: View {
                                             listIsEmpty: viewModel.displayedCategories.isEmpty)
                 }
             }
-            .modifier(MaktabahNativeLibraryComponentContainer(model: viewModel))
+            .modifier(MaayanotNativeLibraryComponentContainer(model: viewModel))
             .onChange(of: viewModel.selectedBookIds) { _, _ in
                 handleSelectionChange(viewModel: viewModel)
             }
@@ -55,10 +55,10 @@ struct iOSLibraryView: View {
                 }
             }
             .sheet(isPresented: $viewModel.showingUpdateSheet) {
-                if MaktabahBookUpdateSafety.isMaktabahActive { UpdateView() }
+                if MaayanotBookUpdateSafety.isMaayanotActive { UpdateView() }
             }
             .task {
-                if MaktabahBookUpdateSafety.isMaktabahActive { viewModel.checkBookUpdatesPeriodically() }
+                if MaayanotBookUpdateSafety.isMaayanotActive { viewModel.checkBookUpdatesPeriodically() }
             }
             .alert(.Library.importSuccess, isPresented: $viewModel.showImportSuccessAlert) {
                 Button("OK", role: .cancel) {}
@@ -122,7 +122,7 @@ struct iOSLibraryView: View {
         .themeTint()
         .ignoresSafeArea()
         .accessibilityIdentifier("library-contents-list")
-        .markerInFrontOfList { MaktabahNativeLibraryComponentMarker(anchor: .contents, model: viewModel) }
+        .markerInFrontOfList { MaayanotNativeLibraryComponentMarker(anchor: .contents, model: viewModel) }
         .overlay {
             if viewModel.state == .loading {
                 ProgressView {
@@ -216,7 +216,7 @@ struct iOSLibraryView: View {
             )
         }
         .accessibilityIdentifier("library-grouping")
-        .background { MaktabahNativeLibraryComponentMarker(anchor: .grouping, model: viewModel) }
+        .background { MaayanotNativeLibraryComponentMarker(anchor: .grouping, model: viewModel) }
     }
 
     private func downloadedFilterToggle(viewModel: LibraryViewModel) -> some View {
@@ -229,7 +229,7 @@ struct iOSLibraryView: View {
         .labelStyle(.iconOnly)
         .toggleStyle(.button)
         .accessibilityIdentifier("library-downloaded-filter")
-        .background { MaktabahNativeLibraryComponentMarker(anchor: .downloadedFilter, model: viewModel) }
+        .background { MaayanotNativeLibraryComponentMarker(anchor: .downloadedFilter, model: viewModel) }
     }
 
     private func optionsMenu(viewModel: LibraryViewModel) -> some View {
@@ -241,7 +241,7 @@ struct iOSLibraryView: View {
         .accessibilityLabel(String(localized: .Library.libraryOptions))
         .help(String(localized: .Library.libraryOptions))
         .accessibilityIdentifier("library-options")
-        .background { MaktabahNativeLibraryComponentMarker(anchor: .options, model: viewModel) }
+        .background { MaayanotNativeLibraryComponentMarker(anchor: .options, model: viewModel) }
     }
 }
 
@@ -260,7 +260,7 @@ private struct LibraryOptionsMenuItems: View {
             }
         }
 
-        if MaktabahBookUpdateSafety.isMaktabahActive {
+        if MaayanotBookUpdateSafety.isMaayanotActive {
             Button {
                 showList()
                 viewModel.showingUpdateSheet = true

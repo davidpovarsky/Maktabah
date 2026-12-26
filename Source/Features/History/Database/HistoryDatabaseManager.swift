@@ -40,7 +40,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     nonisolated(unsafe) private let writeQueueKey = DispatchSpecificKey<Bool>()
     /// Serial queue for fire-and-forget writes. Its jobs take `dbLock`, so only `disconnect()` may
     /// `.sync` on it, and never while holding `dbLock`.
-    private let writeQueue = DispatchQueue(label: "org.maktabah.history.writeQueue", qos: .utility)
+    private let writeQueue = DispatchQueue(label: "org.maayanot.history.writeQueue", qos: .utility)
 
     /// Legacy UserDefaults keys — used only for migration
     private let legacyStorageKey = "CloudReadingEntries"
@@ -80,7 +80,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     /// its caller; the normal app entry above retains its existing logging.
     func setupDatabaseThrowing(at folder: URL? = nil) throws {
         guard let folderURL = folder ?? configProvider.current.userDataFolderURL else {
-            throw MaktabahUserDataStorageError.notPrepared
+            throw MaayanotUserDataStorageError.notPrepared
         }
         let fm = FileManager.default
         if !fm.fileExists(atPath: folderURL.path) {
@@ -91,7 +91,7 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
         // while it reopens this manager.
         // An injected configuration is not the shared folder and takes no lease.
         let lifetime = try configProvider is LiveConfigurationProvider
-            ? MaktabahUserDataEnvironment.connectionLifetime(for: url)
+            ? MaayanotUserDataEnvironment.connectionLifetime(for: url)
             : nil
         let db = try SQLiteDatabase(path: url.path, fileLifetime: lifetime)
         db.enableWALMode()

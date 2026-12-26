@@ -17,7 +17,7 @@ final class iOSReaderSessionManager: @unchecked Sendable {
     static let shared = iOSReaderSessionManager()
 
     private let fileManager = FileManager.default
-    private let sessionWriter = SerializedSessionWriter(queueLabel: "com.maktabah.sessionManager.io")
+    private let sessionWriter = SerializedSessionWriter(queueLabel: "com.maayanot.sessionManager.io")
 
     private var statesDirectory: URL {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]

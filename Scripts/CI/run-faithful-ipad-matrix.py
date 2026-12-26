@@ -43,7 +43,7 @@ def main(live_provider=None):
     root = Path.cwd()
     artifacts = root / "build/artifacts"
     artifacts.mkdir(parents=True, exist_ok=True)
-    app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     prototype = root / "build/SafariPrototypeReference/DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app"
     if not app.is_dir():
         raise SystemExit("The actual built app is missing")

@@ -8,7 +8,7 @@ import OtzariaUIRouting
 public struct ChavrusaRoutingIntents: AppIntentsPackage {}
 
 public struct NativeDestinationEntity: AppEntity {
-    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Maktabah destination"
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Maayanot destination"
     public static let defaultQuery = NativeDestinationEntityQuery()
     public let id: String
     public let title: String
@@ -36,8 +36,8 @@ public struct NativeDestinationEntityQuery: EntityStringQuery {
 }
 
 public struct OpenNativeDestinationIntent: AppIntent {
-    public static let title: LocalizedStringResource = "Open Maktabah destination"
-    public static let description = IntentDescription("Open an available destination in the current Maktabah library.")
+    public static let title: LocalizedStringResource = "Open Maayanot destination"
+    public static let description = IntentDescription("Open an available destination in the current Maayanot library.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Destination") public var destination: NativeDestinationEntity
     @Dependency private var service: NativeIntentService

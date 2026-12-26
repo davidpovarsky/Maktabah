@@ -17,7 +17,7 @@ import subprocess
 import time
 
 
-COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 MAPPING = "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift"
 BOUNDARY = "Tests/HQ/semantic-journeys/NativeJourneyBoundary.swift"
 INVENTORY = "Tests/HQ/semantic-journeys/HOST_CASES.json"

@@ -143,7 +143,7 @@ private struct Hydrated: Sendable {
         let out = URL(fileURLWithPath: CommandLine.arguments[4], isDirectory: true)
         let database = try SQLiteDatabase(path: uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI | SQLITE_OPEN_FULLMUTEX, queryOnly: true)
         try require(sqlite3_db_readonly(database.dbPointer, "main") == 1, "Real SQLite handle must be read-only")
-        let bridge = OtzariaMaktabahBridge(database: database)
+        let bridge = OtzariaMaayanotBridge(database: database)
         let reader = OtzariaReadingUnitService(database: database)
         let trace = SQLTrace()
         let context = Unmanaged.passUnretained(trace).toOpaque()

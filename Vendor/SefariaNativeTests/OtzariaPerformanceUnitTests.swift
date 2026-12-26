@@ -264,7 +264,7 @@ func runOtzariaPerformanceUnitTests() async throws {
 
     // 8. Test Database Generation Tracking
     do {
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let initialGen = bridge.dbGeneration
         bridge.resetConnection()
         let nextGen = bridge.dbGeneration

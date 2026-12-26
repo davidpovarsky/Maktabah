@@ -37,11 +37,11 @@ final class OtzariaAppContainer: ObservableObject {
 
     func restoreDatabaseIfPossible() async {
         do {
-            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
+            try await OtzariaMaayanotBridge.shared.waitForManagedCorpusRead()
             guard let url = try accessController.restoreIfNeeded() else {
                 if repositories != nil || databaseURL != nil {
                     resetConnection()
-                    OtzariaMaktabahBridge.shared.resetConnection()
+                    OtzariaMaayanotBridge.shared.resetConnection()
                     repositories = nil
                     databaseURL = nil
                     bumpDatabaseToken()
@@ -61,14 +61,14 @@ final class OtzariaAppContainer: ObservableObject {
         defer { isOpeningDatabase = false }
 
         do {
-            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
+            try await OtzariaMaayanotBridge.shared.waitForManagedCorpusRead()
         } catch {
             databaseError = error.localizedDescription
             return
         }
 
         resetConnection()
-        OtzariaMaktabahBridge.shared.resetConnection()
+        OtzariaMaayanotBridge.shared.resetConnection()
         repositories = nil
         databaseURL = nil
 
@@ -86,7 +86,7 @@ final class OtzariaAppContainer: ObservableObject {
             return
         }
         resetConnection()
-        OtzariaMaktabahBridge.shared.resetConnection()
+        OtzariaMaayanotBridge.shared.resetConnection()
         repositories = nil
         databaseURL = nil
         databaseError = nil
@@ -99,14 +99,14 @@ final class OtzariaAppContainer: ObservableObject {
         defer { isOpeningDatabase = false }
 
         do {
-            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
+            try await OtzariaMaayanotBridge.shared.waitForManagedCorpusRead()
         } catch {
             databaseError = error.localizedDescription
             return
         }
 
         resetConnection()
-        OtzariaMaktabahBridge.shared.resetConnection()
+        OtzariaMaayanotBridge.shared.resetConnection()
         repositories = nil
 
         do {
@@ -144,8 +144,8 @@ struct OtzariaAppRepositories {
     let sources: any OtzariaSourceRepository
 }
 
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
 
     private let accessController = OtzariaDatabaseAccessController.shared
     private let unitModeKey = "otzaria_reader_unit_mode"
@@ -453,12 +453,12 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
     /// managed source. The recursive bridge owner is acquired BEFORE any storage
     /// lock; the callback is synchronous and cannot use openIfNeeded.
     final class ManagedCorpusTransition {
-        private unowned let bridge: OtzariaMaktabahBridge
+        private unowned let bridge: OtzariaMaayanotBridge
         private var expected: OtzariaDatabaseAccessController.SelectionObservation
         private let selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission
         private var active = true
 
-        fileprivate init(bridge: OtzariaMaktabahBridge,
+        fileprivate init(bridge: OtzariaMaayanotBridge,
                          selection: OtzariaDatabaseAccessController.SelectionObservation,
                          selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission) {
             self.bridge = bridge

@@ -62,14 +62,14 @@ with tempfile.TemporaryDirectory(prefix="hq-reader-") as directory:
     unit = temp / "ReadingUnit.swift"
     unit.write_text((reading / "OtzariaReadingUnit.swift").read_text(encoding="utf-8").split("#if os(iOS)")[0], encoding="utf-8")
     cache = temp / "SideCache.swift"
-    cache.write_text((reading / "OtzariaMaktabahBridge+LineAnchors.swift").read_text(encoding="utf-8").split("extension OtzariaMaktabahBridge")[0], encoding="utf-8")
+    cache.write_text((reading / "OtzariaMaayanotBridge+LineAnchors.swift").read_text(encoding="utf-8").split("extension OtzariaMaayanotBridge")[0], encoding="utf-8")
     app = (ROOT / "Source/Otzaria/App/OtzariaAppContainer.swift").read_text(encoding="utf-8")
     bridge = temp / "Bridge.swift"
     bridge.write_text((fixtures / "BridgeSupport.swift").read_text(encoding="utf-8") + "\n" + "\n".join([
-        "extension OtzariaMaktabahBridge {",
+        "extension OtzariaMaayanotBridge {",
         *[method(app, marker) for marker in ["func generationSnapshot()", "func withReadingUnitService<T>", "func withCachedReadingUnit(", "func withDatabase<T>"]],
         # Match bridge reset, not the MainActor container reset.
-        method(app[app.index("final class OtzariaMaktabahBridge"):], "func resetConnection()"),
+        method(app[app.index("final class OtzariaMaayanotBridge"):], "func resetConnection()"),
         method(app, "func clearAllCaches()"), "}",
     ]), encoding="utf-8")
     adapter = temp / "AdapterSection.swift"
@@ -201,7 +201,7 @@ with tempfile.TemporaryDirectory(prefix="hq-reader-") as directory:
             if suite in ["service", "bridge"]:
                 sources += [reading / "OtzariaReadingUnitDescriptor.swift", reading / "OtzariaReadingUnitService.swift", fixtures / "ServiceSupport.swift"]
             if suite == "bridge":
-                sources += [bridge, adapter, ROOT / "Source/LibraryBackend/LibraryBackendModels.swift", reading / "OtzariaMaktabahBridge+LineAnchors.swift", reading / "OtzariaMaktabahBridge+ReadingUnits.swift"]
+                sources += [bridge, adapter, ROOT / "Source/LibraryBackend/LibraryBackendModels.swift", reading / "OtzariaMaayanotBridge+LineAnchors.swift", reading / "OtzariaMaayanotBridge+ReadingUnits.swift"]
         sources += [fixtures / f"{suite.title()}Tests.swift"]
         executable = temp / f"{suite}.exe"
         start = time.perf_counter()

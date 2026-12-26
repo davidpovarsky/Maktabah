@@ -24,7 +24,7 @@ actor SefariaHTTPClient {
         maxAttempts: Int? = nil
     ) async throws -> T {
         var request = URLRequest(url: url, timeoutInterval: timeoutInterval)
-        request.setValue("Maktabah/1 SefariaNative", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot/1 SefariaNative", forHTTPHeaderField: "User-Agent")
         #if DEBUG && (targetEnvironment(simulator) || SEFARIA_TOC_TRANSPORT_ACCEPTANCE_TESTS)
         SefariaTOCTransportAcceptance.tag(&request)
         #endif
@@ -38,7 +38,7 @@ actor SefariaHTTPClient {
         var request = URLRequest(url: url, timeoutInterval: timeoutInterval)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Maktabah/1 SefariaNative", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot/1 SefariaNative", forHTTPHeaderField: "User-Agent")
         request.httpBody = try JSONEncoder().encode(body)
         return try await send(type, request: request, maxAttempts: maxAttempts ?? maximumAttempts)
     }
@@ -47,7 +47,7 @@ actor SefariaHTTPClient {
         var request = URLRequest(url: url, timeoutInterval: 300)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Maktabah/1 SefariaNative", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot/1 SefariaNative", forHTTPHeaderField: "User-Agent")
         request.httpBody = try JSONEncoder().encode(body)
         do {
             let (data, response) = try await session.data(for: request)
@@ -63,7 +63,7 @@ actor SefariaHTTPClient {
 
     func data(url: URL) async throws -> Data {
         var request = URLRequest(url: url, timeoutInterval: 120)
-        request.setValue("Maktabah/1 SefariaNative", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot/1 SefariaNative", forHTTPHeaderField: "User-Agent")
         do {
             let (data, response) = try await session.data(for: request)
             try validate(response)
@@ -75,7 +75,7 @@ actor SefariaHTTPClient {
 
     func download(url: URL) async throws -> (URL, HTTPURLResponse) {
         var request = URLRequest(url: url, timeoutInterval: 300)
-        request.setValue("Maktabah/1 SefariaNative", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot/1 SefariaNative", forHTTPHeaderField: "User-Agent")
         do {
             let (temporary, response) = try await session.download(for: request)
             try validate(response)
@@ -212,7 +212,7 @@ enum SefariaTOCTransportAcceptance {
         }
     }
 
-    private static let propertyKey = "org.maktabah.native-toc-one-shot"
+    private static let propertyKey = "org.maayanot.native-toc-one-shot"
     private static let admission = Admission()
 
     static let configuration: Configuration? = {

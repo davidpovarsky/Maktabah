@@ -71,16 +71,16 @@
     let fixture: PublicConsumerFixture
     let state: InvocationProbeState
     let driver: InvocationProbeDriver
-    let wrapper: MaktabahNativePublicInvocationDriver
-    let source: MaktabahNativePublicInvocation
+    let wrapper: MaayanotNativePublicInvocationDriver
+    let source: MaayanotNativePublicInvocation
 }
 
 @MainActor final class PublicInvocationFenceTests: XCTestCase, @unchecked Sendable {
     private func source(_ fixture: PublicConsumerFixture, _ state: InvocationProbeState,
                         invocation: ActionPortInvocation? = nil,
-                        predicate: (@MainActor () throws -> Void)? = nil) -> MaktabahNativePublicInvocation {
+                        predicate: (@MainActor () throws -> Void)? = nil) -> MaayanotNativePublicInvocation {
         let capturedRevision = state.sourceRevision
-        return MaktabahNativePublicInvocation(invocation: invocation ?? fixture.invocation,
+        return MaayanotNativePublicInvocation(invocation: invocation ?? fixture.invocation,
             sceneID: fixture.sceneID, snapshot: {
                 state.inFenceSnapshot = true
                 defer { state.inFenceSnapshot = false }
@@ -104,7 +104,7 @@
 
     private func install(_ fixture: PublicConsumerFixture, baseline: Bool = false) throws -> InstalledInvocationProbe {
         let state = InvocationProbeState(), driver = InvocationProbeDriver(fixture.driver, state: state)
-        let wrapper = MaktabahNativePublicInvocationDriver(original: driver)
+        let wrapper = MaayanotNativePublicInvocationDriver(original: driver)
         let retained = source(fixture, state)
         try retained.validate(); try retained.didActivate(sceneID: fixture.sceneID)
         try retained.bindAdmission(fixture.admitted)
@@ -237,7 +237,7 @@
     func testCaughtSynchronousReentryCannotRearmSource() async throws {
         let f = try await PublicConsumerFixture(.otzaria), state = InvocationProbeState()
         defer { f.authority.release(f.admitted) }
-        var retained: MaktabahNativePublicInvocation!
+        var retained: MaayanotNativePublicInvocation!
         var recursiveErrorCaught = false
         retained = source(f, state, predicate: {
             do { try retained.validate() }
@@ -306,7 +306,7 @@
         let f = try await PublicConsumerFixture(.otzaria), prepared = try await f.surfacePlan()
         defer { f.authority.release(f.admitted) }
         let state = InvocationProbeState(), original = InvocationProbeDriver(f.driver, state: state)
-        let wrapper = MaktabahNativePublicInvocationDriver(original: original)
+        let wrapper = MaayanotNativePublicInvocationDriver(original: original)
         original.parentKind = .readerTab
         try wrapper.validateSurface(prepared.command); try wrapper.beginObservation(prepared.command)
         let kind = try wrapper.originalParentSelectionKind(for: prepared.command)
@@ -330,13 +330,13 @@
         let state = InvocationProbeState()
         var original: InvocationProbeDriver? = InvocationProbeDriver(f.driver, state: state)
         weak var weakOriginal = original
-        let wrapper = MaktabahNativePublicInvocationDriver(original: original!)
+        let wrapper = MaayanotNativePublicInvocationDriver(original: original!)
         original = nil
         XCTAssertNil(weakOriginal)
         XCTAssertThrowsError(try wrapper.validateSurface(prepared.command))
         let owned = InvocationProbeDriver(f.driver, state: state)
-        let second = MaktabahNativePublicInvocationDriver(original: owned)
-        var retained: MaktabahNativePublicInvocation? = source(f, state)
+        let second = MaayanotNativePublicInvocationDriver(original: owned)
+        var retained: MaayanotNativePublicInvocation? = source(f, state)
         weak var weakSource = retained
         try second.retain(retained!); retained = nil
         XCTAssertNil(weakSource)
@@ -354,7 +354,7 @@
         XCTAssertNil(f.driver.command); XCTAssertEqual(p.driver.ended, [f.invocation.requestId])
         XCTAssertThrowsError(try p.wrapper.apply(prepared.command))
         let replacementDriver = InvocationProbeDriver(f.driver, state: InvocationProbeState())
-        let replacement = MaktabahNativePublicInvocationDriver(original: replacementDriver)
+        let replacement = MaayanotNativePublicInvocationDriver(original: replacementDriver)
         try f.orchestrator.register(replacement)
         f.orchestrator.unregister(p.wrapper) // exact old identity cannot remove its replacement
         let result = await f.orchestrator.commitPrepared(prepared, admitted: f.admitted)
@@ -379,7 +379,7 @@
             let f = try await PublicConsumerFixture(.otzaria, reader: true), p = try install(f)
             defer { p.wrapper.release(p.source); f.authority.release(f.admitted) }
             guard case .reader(let route) = try await f.bind() else { return XCTFail("No original reader plan") }
-            var foreign: MaktabahNativePublicInvocation?
+            var foreign: MaayanotNativePublicInvocation?
             if mode == "request" {
                 p.wrapper.release(p.source)
                 let invocation = ActionPortInvocation(requestId: UUID(), snapshot: f.invocation.snapshot,

@@ -36,7 +36,7 @@ extension SearchViewModel {
     @MainActor
     func resolveBook(from result: SearchResultItem) -> BooksData? {
         if let locator = result.backendLocator {
-            return MaktabahBackendAdapter.resolveBook(for: locator, in: ldm)
+            return MaayanotBackendAdapter.resolveBook(for: locator, in: ldm)
         }
         return OtzariaSearchResultResolver.resolveBook(
             from: result,

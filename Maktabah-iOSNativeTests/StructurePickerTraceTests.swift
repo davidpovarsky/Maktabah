@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Where Exodus's second structure (Parasha) goes missing on the online Sefaria library. The structures are
 /// counted at each layer the reader's contents use: remote store with the parser, the hybrid store that
@@ -44,7 +44,7 @@ final class StructurePickerTraceTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "StructurePickerTraceTests-\(UUID().uuidString)"))
         let coordinator = BackendCoordinator(defaults: defaults, initialBackend: .sefaria)
         coordinator.register(LibraryBackendRegistration(id: .sefaria, sourceDescription: "fake", capabilities: [],
-                                                         navigation: FakeNavigation(), usesNativeMaktabahDataPath: false,
+                                                         navigation: FakeNavigation(), usesNativeMaayanotDataPath: false,
                                                          invalidateTransientState: {}))
         let structures = try await coordinator.navigationStructures(for: exodus)
         XCTAssertEqual(structures.map(\.id), ["primary", "Parasha"])

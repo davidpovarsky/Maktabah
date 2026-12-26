@@ -54,7 +54,7 @@ enum OtzariaLibraryImportActions {
     }
 
     static func disconnectDatabase(viewModel: LibraryViewModel) {
-        OtzariaMaktabahBridge.shared.forgetDatabase()
+        OtzariaMaayanotBridge.shared.forgetDatabase()
         BookMutationEngine.shared.switchLibraryFolder()
         Task { await viewModel.refreshLibrary() }
     }
@@ -64,7 +64,7 @@ enum OtzariaLibraryImportActions {
         viewModel: LibraryViewModel
     ) throws {
         guard let url = try result.get().first else { return }
-        try OtzariaMaktabahBridge.shared.installDatabase(from: url)
+        try OtzariaMaayanotBridge.shared.installDatabase(from: url)
         BookMutationEngine.shared.switchLibraryFolder()
         Task { await viewModel.refreshLibrary() }
     }

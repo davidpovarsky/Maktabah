@@ -34,7 +34,7 @@ host_products = [p for p in target['packageProductDependencies'] if objects[p]['
 if host_products:
     host_product = host_products[0]
     host_link = next(p for p in objects[framework_id]['files'] if objects[p].get('productRef')==host_product)
-    host_ref = next(p for p,v in objects.items() if v.get('path')=='Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift')
+    host_ref = next(p for p,v in objects.items() if v.get('path')=='Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift')
     host_build = next(p for p in objects[source_id]['files'] if objects[p].get('fileRef')==host_ref)
     cases.update({
         'host_product_not_on_app':(remove_item(target_id,host_product),1),

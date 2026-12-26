@@ -47,7 +47,7 @@ SOURCE_PATHS = [
     "Source/Core/Configuration/AppLogger.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaayanotUserDataFileLease.swift",
     "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
     "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
 ]

@@ -517,7 +517,7 @@ final class ArchiveSQLiteEngine: Sendable {
 
             do {
                 try archiveDb.safeAttachDatabase(
-                    path: MaktabahBookUpdateSafety.existingDatabaseURI(path: compressedSourceURL.path, readOnly: true),
+                    path: MaayanotBookUpdateSafety.existingDatabaseURI(path: compressedSourceURL.path, readOnly: true),
                     schema: "source_db"
                 )
                 try engine.copyBookAndTocTables(
@@ -591,11 +591,11 @@ final class ArchiveSQLiteEngine: Sendable {
         let bookTable = "b\(bookId)"
         // mode=ro/rw never creates a missing attachment.
         try archiveDb.safeAttachDatabase(
-            path: MaktabahBookUpdateSafety.existingDatabaseURI(path: ftsSourceURL.path, readOnly: true),
+            path: MaayanotBookUpdateSafety.existingDatabaseURI(path: ftsSourceURL.path, readOnly: true),
             schema: "fts_source_db"
         )
         try archiveDb.safeAttachDatabase(
-            path: MaktabahBookUpdateSafety.existingDatabaseURI(path: ftsWritePath),
+            path: MaayanotBookUpdateSafety.existingDatabaseURI(path: ftsWritePath),
             schema: "fts_db"
         )
 
@@ -784,7 +784,7 @@ final class ArchiveSQLiteEngine: Sendable {
                 }
                 if let archivePath {
                     try ftsDb.safeAttachDatabase(
-                        path: MaktabahBookUpdateSafety.existingDatabaseURI(path: archivePath, readOnly: true),
+                        path: MaayanotBookUpdateSafety.existingDatabaseURI(path: archivePath, readOnly: true),
                         schema: "source_db"
                     )
                     defer { _ = sqlite3_exec(ftsDb, "DETACH DATABASE source_db;", nil, nil, nil) }
@@ -862,7 +862,7 @@ final class ArchiveSQLiteEngine: Sendable {
                 }
                 if let archivePath {
                     try? ftsDb.safeAttachDatabase(
-                        path: MaktabahBookUpdateSafety.existingDatabaseURI(path: archivePath, readOnly: true),
+                        path: MaayanotBookUpdateSafety.existingDatabaseURI(path: archivePath, readOnly: true),
                         schema: "source_db"
                     )
                     defer { _ = sqlite3_exec(ftsDb, "DETACH DATABASE source_db;", nil, nil, nil) }
@@ -1109,7 +1109,7 @@ final class ArchiveSQLiteEngine: Sendable {
         if fm.fileExists(atPath: ftsPath + "-wal") {
             _ = sqlite3_exec(db, "PRAGMA fts_db.journal_mode = DELETE;", nil, nil, nil)
         }
-        try MaktabahBookUpdateSafety.checkpointAndClose(db)
+        try MaayanotBookUpdateSafety.checkpointAndClose(db)
     }
 
     /// Consumes `db`. Sidecars are deleted only for a private temporary copy whose WAL was fully
@@ -1119,7 +1119,7 @@ final class ArchiveSQLiteEngine: Sendable {
             sqlite3_close_v2(db)
             return
         }
-        try MaktabahBookUpdateSafety.checkpointAndClose(db, schemas: ["main"])
+        try MaayanotBookUpdateSafety.checkpointAndClose(db, schemas: ["main"])
         fm.removeDatabaseSidecars(atPath: writePath)
     }
 

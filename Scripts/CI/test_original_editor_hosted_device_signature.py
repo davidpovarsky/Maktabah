@@ -34,7 +34,7 @@ class HostedDeviceSignatureBindingControls(unittest.TestCase):
             'admission_sha256': SDK['digest'](self.f.admission), 'distribution_files': files,
             'dynamic_frameworks': ['AnytypeOriginalEditor.framework'], 'resource_bundles': []}
         # These are deliberately metadata-only synthetic exports, never code-signed products.
-        self.target = self.f.root / 'build/controls/Maktabah.app'
+        self.target = self.f.root / 'build/controls/Maayanot.app'
         self.target.mkdir(parents=True)
         self.evidence = self.f.root / 'build/device-binding-control'
         self.receipt = self.f.root / 'build/synthetic-device-admission.json'

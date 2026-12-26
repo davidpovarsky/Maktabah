@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The iPhone library search shows the exact place for typed text in one row:
 /// looking, then the place, "not found" or "could not check". The row used to

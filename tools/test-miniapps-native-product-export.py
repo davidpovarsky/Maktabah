@@ -23,7 +23,7 @@ class NativeProductArchiveClosureTests(unittest.TestCase):
         self.root = Path(self.temp.name).resolve()
         self.products = self.root / "build/DerivedData/Build/Products"
         self.debug = self.products / "Debug-iphonesimulator"
-        self.app = self.debug / "Maktabah.app"
+        self.app = self.debug / "Maayanot.app"
         self.runner = self.debug / "Maktabah-iOSUITests-Runner.app"
         self.test_bundle = self.runner / "PlugIns/Maktabah-iOSUITests.xctest"
         for path in [self.app, self.runner, self.test_bundle]:
@@ -41,7 +41,7 @@ class NativeProductArchiveClosureTests(unittest.TestCase):
         self.configuration = {"TestConfigurations": [{"TestTargets": [{
             "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
             "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
             "DependentProductPaths": []}]}]}
         def require(condition, message):
             if not condition:
@@ -80,7 +80,7 @@ class NativeProductArchiveClosureTests(unittest.TestCase):
             names = set(actual.getnames())
             self.assertIn("Debug-iphonesimulator/Shared.framework/native.fixture", names)
             self.assertIn("Debug-iphonesimulator/Referenced.bundle/resource.fixture", names)
-            self.assertEqual(actual.getmember("Debug-iphonesimulator/Maktabah.app/native.fixture").linkname,
+            self.assertEqual(actual.getmember("Debug-iphonesimulator/Maayanot.app/native.fixture").linkname,
                              "../Shared.framework/native.fixture")
             self.assertTrue(set(manifest["files"]) <= names)
         self.assertIn("Debug-iphonesimulator/Referenced.bundle",

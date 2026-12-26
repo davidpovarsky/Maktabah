@@ -12,7 +12,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 QUERIES = "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntents.swift"
 BOUNDARY = "Tests/HQ/navigation/NativeIntentMetadataBoundary.swift"
 FIXTURE = "Tests/HQ/navigation/NativeIntentMetadataAcceptance.swift"

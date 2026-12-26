@@ -299,7 +299,7 @@ struct LibraryStudyLinkedTexts: View {
             guard !links.isEmpty else { return }
             await withTaskGroup(of: Void.self) { reads in
                 for link in links {
-                    reads.addTask { @MainActor in await hydrate(link, seenAs: Self.verse, publication: publication) }
+                    reads.addTask { await hydrate(link, seenAs: Self.verse, publication: publication) }
                 }
             }
         }

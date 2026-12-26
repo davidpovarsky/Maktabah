@@ -10,7 +10,7 @@ import Foundation
             backendSearchPath: filter)
     }
     static func item(_ backend: BackendID, work: String = "Genesis") throws -> SearchResultItem {
-        try MaktabahBackendAdapter.searchItem(from: LibrarySearchHit(
+        try MaayanotBackendAdapter.searchItem(from: LibrarySearchHit(
             locator: TextLocator(backend: backend, workKey: work, position: .canonicalRef(work + " 1:2")),
             displayRef: work + " 1:2", heRef: nil, snippet: "explicit input", score: 1))
     }
@@ -123,15 +123,15 @@ import Foundation
             2: book(backend, work: "Exodus", id: 2, filter: nil),
             3: book(.sefaria, work: "Genesis", id: 3)
         ]
-        let scope = try MaktabahBackendAdapter.genericSearchScope(bookIDs: [1,2], in: library)
+        let scope = try MaayanotBackendAdapter.genericSearchScope(bookIDs: [1,2], in: library)
         record("partial_filters_retain_complete_work_set", scope.workKeys == ["Genesis","Exodus"] && scope.filters.isEmpty)
         for (name, ids) in [("unknown_selection_refuses_whole_scope", Set([1,99])),
                             ("foreign_selection_refuses_whole_scope", Set([1,3]))] {
-            do { _ = try MaktabahBackendAdapter.genericSearchScope(bookIDs: ids, in: library); record(name,false) }
+            do { _ = try MaayanotBackendAdapter.genericSearchScope(bookIDs: ids, in: library); record(name,false) }
             catch { record(name,true) }
         }
         library.isDataLoaded = false
-        let empty = try MaktabahBackendAdapter.genericSearchScope(bookIDs: [], in: library)
+        let empty = try MaayanotBackendAdapter.genericSearchScope(bookIDs: [], in: library)
         record("unscoped_search_does_not_require_catalog", empty.workKeys.isEmpty && empty.filters.isEmpty)
         model.query = "initial refusal"; model.selectedBookIds = [1]
         model.isLoadingMoreBackendResults = true
@@ -153,7 +153,7 @@ import Foundation
                !model.isLoadingMoreBackendResults && model.backendPaginationErrorMessage != nil
                && model.paginationState.nextOffset == 50)
         library.isDataLoaded = true; library.loadedBackendGeneration = BackendCoordinator.shared.generation + 1
-        do { _ = try MaktabahBackendAdapter.genericSearchScope(bookIDs: [1], in: library);record("stale_catalog_generation_refused",false) }
+        do { _ = try MaayanotBackendAdapter.genericSearchScope(bookIDs: [1], in: library);record("stale_catalog_generation_refused",false) }
         catch { record("stale_catalog_generation_refused",true) }
     }
     static func embedded() async throws {

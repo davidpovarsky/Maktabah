@@ -25,7 +25,7 @@ import OtzariaUIRouting
     try require(CallerFixture.receivedManager === manager && CallerFixture.receivedOrigin == .inApp,
                 "Menu changed manager/origin")
 }
-@MainActor func prepareRouter(category: Bool = false) throws -> (MaktabahSpotlightRouter, SpotlightLibraryIdentity, UUID, UInt64) {
+@MainActor func prepareRouter(category: Bool = false) throws -> (MaayanotSpotlightRouter, SpotlightLibraryIdentity, UUID, UInt64) {
     let work = try ReadingSourceFixture.work(31)
     let identity: SpotlightLibraryIdentity
     if category {
@@ -42,9 +42,9 @@ import OtzariaUIRouting
     CallerFixture.projectionIdentifiers = [identity.searchableIdentifier]
     let id = UUID(), end = SystemActionClock().now() + 30_000_000_000
     CallerFixture.expectedRouterRequest = id; CallerFixture.expectedRouterDeadline = end
-    return (MaktabahSpotlightRouter(), identity, id, end)
+    return (MaayanotSpotlightRouter(), identity, id, end)
 }
-@MainActor func runRouter(_ prepared: (MaktabahSpotlightRouter, SpotlightLibraryIdentity, UUID, UInt64),
+@MainActor func runRouter(_ prepared: (MaayanotSpotlightRouter, SpotlightLibraryIdentity, UUID, UInt64),
                           manager: iOSNavigationManager) async throws {
     try await prepared.0.callerControlNavigate(prepared.1, request: prepared.2, manager: manager, until: prepared.3)
 }
@@ -59,7 +59,7 @@ import OtzariaUIRouting
         controls.append(("menu.retained-invocation-pure-callback-self-retiring-publication", {
             let (manager, source) = try CallerFixture.reset(databasePath: database)
             CallerFixture.afterEffect = { CallerFixture.publicationCurrent = false }
-            try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source,
+            try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source,
                 isCurrent: { CallerFixture.publicationCurrent })
             try exactMenuInvocation(manager: manager); try pureCallback()
             try require(!CallerFixture.publicationCurrent && CallerFixture.nativeEffects == 1,
@@ -71,7 +71,7 @@ import OtzariaUIRouting
             let (_, source) = try CallerFixture.reset(databasePath: database)
             CallerFixture.beforeCallback = { CallerFixture.publicationCurrent = false }
             try await expectRejection {
-                try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source,
+                try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source,
                     isCurrent: { CallerFixture.publicationCurrent })
             }
             try pureCallback(); try require(CallerFixture.nativeEffects == 0, "Stale publication reached synthetic mutation")
@@ -80,7 +80,7 @@ import OtzariaUIRouting
             let (_, source) = try CallerFixture.reset(databasePath: database)
             CallerFixture.beforeCallback = { source.isFocused = false }
             try await expectRejection {
-                try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
+                try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
             }
             try pureCallback(); try require(CallerFixture.nativeEffects == 0, "Lost focus reached synthetic mutation")
         }))
@@ -88,7 +88,7 @@ import OtzariaUIRouting
             let (_, source) = try CallerFixture.reset(databasePath: database)
             CallerFixture.beforeCallback = { source.replacementManager = iOSNavigationManager() }
             try await expectRejection {
-                try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
+                try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
             }
             try pureCallback(); try require(CallerFixture.nativeEffects == 0, "Foreign owner reached synthetic mutation")
         }))
@@ -97,7 +97,7 @@ import OtzariaUIRouting
                 let (_, source) = try CallerFixture.reset(databasePath: database)
                 CallerFixture.fault = fault
                 try await expectRejection {
-                    try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
+                    try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
                 }
                 try pureCallback()
                 try require(CallerFixture.nativeEffects == 1 && CallerFixture.validatedReceipts == 1,
@@ -110,14 +110,14 @@ import OtzariaUIRouting
             let (_, source) = try CallerFixture.reset(databasePath: database)
             CallerFixture.beforeCallback = { withUnsafeCurrentTask { $0?.cancel() } }
             try await expectRejection {
-                try await MaktabahSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
+                try await MaayanotSystemMenuActions.callerControlNavigate(CallerFixture.readerIntent(), source: source, isCurrent: { true })
             }
             try pureCallback(); try require(CallerFixture.nativeEffects == 0, "Cancelled caller reached synthetic mutation")
         }))
         controls.append(("spotlight.work-retained-invocation-pure-callback-no-post-refresh", {
             let (manager, _) = try CallerFixture.reset(databasePath: database)
             let prepared = try prepareRouter()
-            let source = try MaktabahNativeRoutingComposition.shared.systemNavigationSnapshot()
+            let source = try MaayanotNativeRoutingComposition.shared.systemNavigationSnapshot()
             CallerFixture.afterEffect = { CallerFixture.publicationCurrent = false }
             try await runRouter(prepared, manager: manager)
             try pureCallback()

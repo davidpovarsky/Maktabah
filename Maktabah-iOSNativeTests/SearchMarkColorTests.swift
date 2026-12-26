@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// FORK_DECISIONS, "One colour for each searched word in the reader".
 final class SearchMarkColorTests: XCTestCase {

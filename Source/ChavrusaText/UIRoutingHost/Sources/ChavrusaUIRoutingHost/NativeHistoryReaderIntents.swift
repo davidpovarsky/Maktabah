@@ -43,7 +43,7 @@ public struct NativeHistoryReadingWindowQuery: EntityStringQuery {
 
 public struct ResumeHistoryReadingIntent: AppIntent {
     public static let title: LocalizedStringResource = "Resume reading from history"
-    public static let description = IntentDescription("Open the original Reader at an existing saved history position in the selected Maktabah window.")
+    public static let description = IntentDescription("Open the original Reader at an existing saved history position in the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Saved reading position", query: NativeHistoryReadingEntityQuery())
     public var entry: NativeHistoryReadingEntity

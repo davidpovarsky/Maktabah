@@ -73,7 +73,7 @@ def generate(repo, destination):
     integration = "Source/ChavrusaText/UIRoutingHost/Integration/"
     tree = "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift"
     model = "Source/Features/Library/ViewModel/LibraryViewModel.swift"
-    binding = integration + "MaktabahNativeLibraryQueryBinding.swift"
+    binding = integration + "MaayanotNativeLibraryQueryBinding.swift"
     chunks, manifest = {}, []
 
     def take(token, path, marker, ios=False):
@@ -94,8 +94,8 @@ def generate(repo, destination):
     take("ORIGINAL_LIBRARY_ERROR", tree, "private enum LibrarySnapshotBuildError:")
     take("ORIGINAL_LIBRARY_PLAN", tree, "private struct LibrarySnapshotPlan {")
     take("ORIGINAL_CANONICAL_READER", tree, "static func nativeRoutingCanonicalCategories(")
-    take("ORIGINAL_COMPONENT_OBSERVATION", integration + "MaktabahNativeComponentBinding.swift",
-         "@MainActor final class MaktabahNativeComponentSourceObservation {")
+    take("ORIGINAL_COMPONENT_OBSERVATION", integration + "MaayanotNativeComponentBinding.swift",
+         "@MainActor final class MaayanotNativeComponentSourceObservation {")
     take("ORIGINAL_ROOT_PROPERTY", model, "var rootCategories:", ios=True)
     take("ORIGINAL_BASE_PROPERTY", model, "var baseCategories:", ios=True)
     take("ORIGINAL_BASE_SETTER", model, "func setBaseCategories(")
@@ -103,9 +103,9 @@ def generate(repo, destination):
     take("ORIGINAL_SCOPE_CATALOG", binding, "@MainActor private final class ScopeCatalog {")
     take("ORIGINAL_SCOPE_LOOKUP", binding, "func scopeCatalog(")
     take("ORIGINAL_QUERY_STALE", binding, "private func stale() -> UIRouteError {")
-    path = integration + "MaktabahNativeLibraryListPublication.swift"
+    path = integration + "MaayanotNativeLibraryListPublication.swift"
     original = (repo / path).read_text()
-    start = original.index("@MainActor final class MaktabahNativeLibraryListPublication {")
+    start = original.index("@MainActor final class MaayanotNativeLibraryListPublication {")
     end = original.index("    @MainActor final class Witness", start)
     prefix = original[start:end]
     chunks["ORIGINAL_QUERY_BASE_PUBLICATION"] = prefix + "}\n"

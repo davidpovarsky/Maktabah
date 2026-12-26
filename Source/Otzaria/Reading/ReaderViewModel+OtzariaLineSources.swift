@@ -61,7 +61,7 @@ extension ReaderViewModel {
 
         OtzariaFileLogger.shared.log("[ReaderViewModel] Otzaria text tapped characterIndex=\(characterIndex) bookId=\(currentBook.id) contentId=\(currentContentId)")
 
-        if let anchor = OtzariaMaktabahBridge.shared.lineAnchor(
+        if let anchor = OtzariaMaayanotBridge.shared.lineAnchor(
             bookId: currentBook.id,
             contentId: currentContentId,
             characterIndex: characterIndex
@@ -73,7 +73,7 @@ extension ReaderViewModel {
             let contentId = currentContentId
             otzariaSourcesLoadTask = Task { @MainActor [weak self] in
                 guard let self else { return }
-                guard let anchor = await OtzariaMaktabahBridge.shared.lineAnchorAsync(
+                guard let anchor = await OtzariaMaayanotBridge.shared.lineAnchorAsync(
                     bookId: bookId,
                     contentId: contentId,
                     characterIndex: characterIndex
@@ -130,7 +130,7 @@ extension ReaderViewModel {
 
     func resolveOtzariaLineAnchor(for selectedRange: NSRange) -> OtzariaLineAnchor? {
         guard OtzariaBackendActivation.isActive, let currentBook else { return nil }
-        return OtzariaMaktabahBridge.shared.lineAnchor(
+        return OtzariaMaayanotBridge.shared.lineAnchor(
             bookId: currentBook.id,
             contentId: currentContentId,
             characterIndex: selectedRange.location

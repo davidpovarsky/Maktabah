@@ -28,7 +28,7 @@ on:
       - "codex/otzaria-search-upgrade-clean"
     paths: &otzaria_paths
       - "Source/Otzaria/**"
-      - "Source/iOS/MaktabahApp.swift"
+      - "Source/UI/iOS/MaayanotApp.swift"
       - "Source/iOS/Managers/BootstrapManager.swift"
       - "Source/iOS/Views/Bootstrap/BootstrapView.swift"
       - "Source/iOS/Views/iPadLayout.swift"
@@ -299,7 +299,7 @@ jobs:
           xcrun swiftc \
             Source/LibraryBackend/LibraryBackendModels.swift \
             Source/LibraryBackend/LibraryPresentationPolicy+Display.swift \
-            Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift \
+            Source/LibraryBackend/MaayanotSearchSnippetFormatter.swift \
             Source/LibraryBackend/LibraryBackendProtocols.swift \
             Source/LibraryBackend/BackendCoordinator.swift \
             Source/LibraryBackend/LegacyIdentityRegistry.swift \
@@ -889,7 +889,7 @@ jobs:
         env:
           OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR: ${{ github.workspace }}/build/logs
         run: |
-          APP="$GITHUB_WORKSPACE/build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+          APP="$GITHUB_WORKSPACE/build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
           test -f "$APP/dictionary.json"
           test -f "$APP/Acronyms.json"
           bash Scripts/run-otzaria-native-bootstrap-acceptance.sh "$APP" --dictionary-only

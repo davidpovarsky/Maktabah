@@ -26,7 +26,7 @@ enum ActionLiveBackendBridge {
             epoch: { await SefariaJSRPCBridge.shared.sessionEpoch },
             currentEpoch: { SefariaJSRPCBridge.shared.currentSessionEpoch },
             resourceWitness: {
-                let bridge = OtzariaMaktabahBridge.shared
+                let bridge = OtzariaMaayanotBridge.shared
                 let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
                 let generation = bridge.generationSnapshot()
                 let path = selection.url?.path
@@ -109,7 +109,7 @@ private enum ActionLiveOtzariaWorkIdentity {
     /// The facade separately joins these identities to the actual source catalog.
     static func catalog(invocation: ActionPortInvocation) async throws -> [ActionOtzariaWorkIdentity] {
         guard invocation.snapshot.backend == .otzaria else { throw ActionPortError.invalidResponse }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let access = OtzariaDatabaseAccessController.shared
         let selection = access.selectionObservation()
         let profile = OtzariaDataProfileRegistry.activeProfileID
@@ -174,7 +174,7 @@ private enum ActionLiveOtzariaWorkIdentity {
         guard invocation.snapshot.backend == .otzaria, !workKey.isEmpty, workKey.count <= 512 else {
             throw ActionPortError.invalidResponse
         }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let access = OtzariaDatabaseAccessController.shared
         let selection = access.selectionObservation()
         let profile = OtzariaDataProfileRegistry.activeProfileID
@@ -228,7 +228,7 @@ private enum ActionLiveSearchExecutionPreparation {
         -> ActionExistingSearchPreparationObservation {
         try check(invocation)
         guard invocation.snapshot.backend == .otzaria else { return .unavailable }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let access = OtzariaDatabaseAccessController.shared
         let selection = access.selectionObservation()
         let profile = OtzariaDataProfileRegistry.activeProfileID
@@ -335,7 +335,7 @@ private enum ActionLiveSearchExecutionPreparation {
         guard query.backend == .otzaria, invocation.snapshot.backend == .otzaria else {
             throw ActionPortError.unavailable
         }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let access = OtzariaDatabaseAccessController.shared
         let selection = access.selectionObservation()
         let generation = bridge.generationSnapshot()
@@ -457,14 +457,14 @@ private enum ActionLiveReadinessProof {
     /// manager's recovery/status helpers: a semantic read must not repair/move
     /// indexes or refresh/download data as a side effect.
     static func otzaria() -> (Bool, Bool, ActionReadinessEvidence) {
-        let databaseReady = (try? OtzariaMaktabahBridge.shared.withDatabase { database in
+        let databaseReady = (try? OtzariaMaayanotBridge.shared.withDatabase { database in
             let book = try database.fetch(query: "SELECT 1 FROM book LIMIT 1") { $0.int(at: 0) }.first == 1
             let category = try database.fetch(query: "SELECT 1 FROM category LIMIT 1") { $0.int(at: 0) }.first == 1
             return book && category
         }) == true
         let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
         guard databaseReady, let path = selection.url?.path,
-              path == OtzariaMaktabahBridge.shared.databasePath else { return (databaseReady, false, .unavailable) }
+              path == OtzariaMaayanotBridge.shared.databasePath else { return (databaseReady, false, .unavailable) }
         let profile = OtzariaDataProfileRegistry.activeProfileID
         do {
             let manager = OtzariaSearchIndexManager.shared
@@ -498,7 +498,7 @@ private enum ActionLiveReadinessProof {
             let count = OtzariaTantivySearchRepository.shared.observedOpenIndexDocumentCount(databasePath: path)
             guard selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
                   profile == OtzariaDataProfileRegistry.activeProfileID,
-                  path == OtzariaMaktabahBridge.shared.databasePath else { return (true, false, .unknown) }
+                  path == OtzariaMaayanotBridge.shared.databasePath else { return (true, false, .unknown) }
             guard let count else { return (true, true, .unknown) }
             return (true, true, count > 0 && (expectedCount == nil || count == expectedCount) ? .ready : .unavailable)
         } catch { return (true, false, .unavailable) }

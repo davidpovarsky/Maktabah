@@ -128,7 +128,7 @@ try:
     receipt["source_before"] = source_pins()
     receipt["toolchain"] = subprocess.check_output(["xcrun", "swiftc", "--version"], text=True, stderr=subprocess.STDOUT, timeout=5)
     cache = output / "ModuleCache"
-    common = [inputs / "HanlinQueryBoundary.swift", inputs / "HanlinQueryCancellationChecks.swift", inputs / "MaktabahHanlinRequestPolicy.swift"]
+    common = [inputs / "HanlinQueryBoundary.swift", inputs / "HanlinQueryCancellationChecks.swift", inputs / "MaayanotHanlinRequestPolicy.swift"]
     for variant in ("baseline", "candidate"):
         binary = output / (variant + "-checks")
         step(variant + "-compile", ["/usr/bin/time", "-l", "xcrun", "swiftc", "-j", "1", "-swift-version", "6",
@@ -146,7 +146,7 @@ try:
          "-strict-concurrency=complete", "-parse-as-library", "-typecheck", "-D", "NATIVE_APPINTENTS_TYPECHECK",
          "-sdk", sdk, "-target", "arm64-apple-ios27.0-simulator", "-module-cache-path", str(output / "IOSModuleCache"),
          str(inputs / "candidate/CompleteOriginal.swift"), str(inputs / "HanlinQueryBoundary.swift"),
-         str(inputs / "MaktabahHanlinRequestPolicy.swift")], 0, 50)
+         str(inputs / "MaayanotHanlinRequestPolicy.swift")], 0, 50)
     receipt["status"] = "RED_GREEN_7_TO_16_AND_IOS_TYPECHECK_PASS"
 except BaseException as error:
     receipt["status"] = "FAILED"

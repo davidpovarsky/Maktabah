@@ -20,7 +20,7 @@ extension SearchViewModel {
 
     func updateDisplayedCategories() {
         let base: [CategoryData]
-        if MaktabahBackendAdapter.usesGenericModels {
+        if MaayanotBackendAdapter.usesGenericModels {
             base = ldm.allRootCategories
         } else if AppConfig.isUsingBundleMode {
             base = ldm.filterIntegrated()

@@ -121,7 +121,7 @@ final class BookAnnotationsViewModel {
         switch (locator.backend, locator.position) {
         case (.otzaria, .legacyLine(let line)):
             return Annotation.extractOtzariaBookId(from: locator.workKey).flatMap {
-                OtzariaMaktabahBridge.shared.reference(bookID: $0, atOrAfterLine: line)
+                OtzariaMaayanotBridge.shared.reference(bookID: $0, atOrAfterLine: line)
             }
         case (_, .canonicalRef(let reference)):
             guard LibraryPresentationPolicy.prefersHebrew(), let place = MaayanotReadingPlace.label(for: locator) else { return reference }

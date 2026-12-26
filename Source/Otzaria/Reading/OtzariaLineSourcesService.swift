@@ -175,7 +175,7 @@ private final class OtzariaStudyTextCapabilitiesCache: @unchecked Sendable {
     }
 }
 
-extension OtzariaMaktabahBridge {
+extension OtzariaMaayanotBridge {
     func fetchLinksForLine(_ line: OtzariaLineAnchor) throws -> [OtzariaLinkedSource] {
         try getLinks(
             bookID: line.bookId,
@@ -491,7 +491,7 @@ extension OtzariaMaktabahBridge {
             throw CancellationError()
         } catch {
             OtzariaFileLogger.shared.log(
-                "[OtzariaMaktabahBridge] getLinks error bookId=\(bookID) "
+                "[OtzariaMaayanotBridge] getLinks error bookId=\(bookID) "
                     + "lineCount=\(uniqueIndexes.count) error=\(error.localizedDescription)"
             )
             throw error
@@ -824,7 +824,7 @@ extension OtzariaMaktabahBridge {
 
 public enum OtzariaLineSourcesService {
     public static func clearCategoryCache() {
-        OtzariaMaktabahBridge.clearCategoryCache()
+        OtzariaMaayanotBridge.clearCategoryCache()
     }
 }
 #endif

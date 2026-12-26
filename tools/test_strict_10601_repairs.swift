@@ -110,7 +110,7 @@ private struct Catalog: LibraryCatalogProviding {
         for backend in [BackendID.otzaria, .sefaria, .sefariaEmbedded] {
             coordinator.register(.init(id: backend, sourceDescription: backend.rawValue, capabilities: [],
                 catalog: Catalog(backend: backend, fails: backend == .sefariaEmbedded),
-                usesNativeMaktabahDataPath: backend == .otzaria, invalidateTransientState: {}))
+                usesNativeMaayanotDataPath: backend == .otzaria, invalidateTransientState: {}))
         }
         let target = try await coordinator.catalog(for: .sefaria)
         try expect(target.first?.work?.locator.backend == .sefaria && coordinator.activeBackendID == .otzaria,

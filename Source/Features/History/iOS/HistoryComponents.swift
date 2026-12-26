@@ -117,7 +117,7 @@ struct SyncedScrollRow: View {
     var isRTL: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.nativeHistoryRecordScope) private var nativeRecordScope
-    @State private var nativeRecordScroll = MaktabahNativeHistoryScrollOwner()
+    @State private var nativeRecordScroll = MaayanotNativeHistoryScrollOwner()
 
     var body: some View {
         SyncedUIScrollView(
@@ -157,7 +157,7 @@ struct SyncedUIScrollView<Content: View>: UIViewRepresentable {
     let rowIndex: Int
     var scrollState: ScrollState
     var isRTL: Bool
-    var nativeRecordScroll: MaktabahNativeHistoryScrollOwner?
+    var nativeRecordScroll: MaayanotNativeHistoryScrollOwner?
     @ViewBuilder let content: Content
 
     func makeCoordinator() -> Coordinator {
@@ -231,7 +231,7 @@ struct SyncedUIScrollView<Content: View>: UIViewRepresentable {
         var isRTL: Bool
         weak var scrollView: UIScrollView?
         var hostedController: UIHostingController<Content>?
-        var nativeRecordScroll: MaktabahNativeHistoryScrollOwner?
+        var nativeRecordScroll: MaayanotNativeHistoryScrollOwner?
 
         func attachNativeRecordScroll() {
             guard let scrollView, let content = hostedController?.view else { return }
@@ -280,10 +280,10 @@ struct BookCard: View {
     @Environment(\.nativeHistoryRecordScope) private var nativeRecordScope
     @Environment(\.nativeHistoryScrollOwner) private var nativeRecordScroll
     private var nativePopover: Binding<Bool> {
-        MaktabahNativeHistoryRecordState.binding($showPopover, scope: nativeRecordScope)
+        MaayanotNativeHistoryRecordState.binding($showPopover, scope: nativeRecordScope)
     }
     private var nativeDeletion: Binding<Bool> {
-        MaktabahNativeHistoryRecordState.binding($isDeleted, scope: nativeRecordScope)
+        MaayanotNativeHistoryRecordState.binding($isDeleted, scope: nativeRecordScope)
     }
 
     var body: some View {
@@ -365,12 +365,12 @@ struct BookCard: View {
             )
         }
         .padding(
-            .horizontal, MaktabahApp.isIpad ? 0 : historySection ? 0 : 2
+            .horizontal, MaayanotApp.isIpad ? 0 : historySection ? 0 : 2
         )
         .buttonStyle(.plain)
-        .accessibilityIdentifier(MaktabahNativeHistoryRecords.accessibilityID(
+        .accessibilityIdentifier(MaayanotNativeHistoryRecords.accessibilityID(
             book: book, kind: historySection ? .history : .favorite, model: viewModel))
-        .background(MaktabahNativeHistoryRecordWitness(scope: nativeRecordScope,
+        .background(MaayanotNativeHistoryRecordWitness(scope: nativeRecordScope,
             kind: historySection ? .history : .favorite, book: book,
             scroll: nativeRecordScroll, blocked: showPopover || isDeleted))
     }

@@ -9,10 +9,10 @@ import Dispatch
 }
 @MainActor private final class SemanticFixture {
     let original = SemanticOriginalState()
-    let rootPublications = MaktabahNativeRootPublicationSource()
+    let rootPublications = MaayanotNativeRootPublicationSource()
     let originalTab = SemanticOriginalTab()
     let originalMode = SemanticOriginalMode()
-    let windowSource = MaktabahNativeWindowSource()
+    let windowSource = MaayanotNativeWindowSource()
     let originalView = UIView()
     let originalWindow = UIWindow()
     let authority = SefariaRPCSessionEpoch()
@@ -254,7 +254,7 @@ private struct SemanticControlReport: Codable {
             let f = try SemanticFixture(), json = try f.json, session = SemanticWindowSession()
             session.attachWindowSource(f.windowSource)
             session.sefariaRootSources[UUID()] = f.root
-            session.attachWindowSource(MaktabahNativeWindowSource())
+            session.attachWindowSource(MaayanotNativeWindowSource())
             session.attachWindowSource(f.windowSource)
             try expect(session.windowSource === f.windowSource && session.windowSourceRevision == 3,
                        "actual original attachment revision did not retain both replacements")

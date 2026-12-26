@@ -207,7 +207,7 @@ class Evidence:
         return value
 
     def installed_images(self, records):
-        require(isinstance(records, dict) and set(records) == {"Maktabah.app", "Maktabah-iOSUITests-Runner.app"},
+        require(isinstance(records, dict) and set(records) == {"Maayanot.app", "Maktabah-iOSUITests-Runner.app"},
                 "Both original installed app and XCTest image closures are required")
         for product, record in records.items():
             prefix = "build/DerivedData/Build/Products/Debug-iphonesimulator/" + product + "/"

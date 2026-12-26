@@ -2,7 +2,7 @@
 """Original Reader models/coordinator/resolver and native projection methods; explicit UI/manager/Action DTO doubles."""
 import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PROJECTION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+PROJECTION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneProjection.swift"
 COORDINATOR = "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift"
 COPIED = ["Source/LibraryBackend/LibraryBackendModels.swift", COORDINATOR,
           "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift"]

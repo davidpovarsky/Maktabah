@@ -69,7 +69,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ArabicFont.registerCustomFonts()
         AppConfig.initializeMode()
         AppConfig.setupAnnotationsAndResults()
-        if BackendCoordinator.shared.usesNativeMaktabahDataPath {
+        if BackendCoordinator.shared.usesNativeMaayanotDataPath {
             CoreDatabaseBootstrap.run()
         }
         UserDefaults.standard.register(defaults: ["AplFirstLaunch": true])

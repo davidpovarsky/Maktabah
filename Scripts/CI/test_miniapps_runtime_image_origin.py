@@ -116,9 +116,9 @@ class ImageOriginIntegrityTests(unittest.TestCase):
         derived = self.base / "derived"
         products = derived / "Build/Products"
         products.mkdir(parents=True)
-        app = products / "Debug-iphonesimulator/Maktabah.app"
+        app = products / "Debug-iphonesimulator/Maayanot.app"
         ui = {
-            "IsUITestBundle": True, "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+            "IsUITestBundle": True, "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
             "OnlyTestIdentifiers": ["MiniAppsAnnotationAcceptanceTests/testOriginalNativeFilesRoundTripAndReplayAfterColdReopen"],
             "UITargetAppEnvironmentVariables": {"DYLD_LIBRARY_PATH": "/unqualified",
                 "__XPC_DYLD_LIBRARY_PATH": "/unqualified", "ORIGINAL_OTHER_VALUE": "keep"},

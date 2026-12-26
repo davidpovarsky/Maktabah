@@ -174,7 +174,7 @@ class HostedIdentity(unittest.TestCase):
     def files(self):
         paths = {"build/artifacts/runtime27-debug-consumer/build/RESULT.json": b'{"status":"FAIL"}\n',
                  "build/original-editor-hosted-metadata/debug-simulator/current-private-mirror.json": b"{}\n",
-                 "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Maktabah": b"synthetic binary",
+                 "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Maayanot": b"synthetic binary",
                  "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/Runner": b"synthetic runner",
                  "build/DerivedData/Build/Products/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun": b"synthetic plist",
                  "build/DerivedData/ModuleCache.noindex/excluded": b"cache",
@@ -183,9 +183,9 @@ class HostedIdentity(unittest.TestCase):
             p = self.root / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(raw)
-        app = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
-        (app / "Maktabah").chmod(0o755)
-        (app / "OwnedLink").symlink_to("Maktabah")
+        app = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
+        (app / "Maayanot").chmod(0o755)
+        (app / "OwnedLink").symlink_to("Maayanot")
         return paths
 
     def test_debug_retention_adds_metadata_and_exact_products_only(self):
@@ -195,7 +195,7 @@ class HostedIdentity(unittest.TestCase):
         self.assertNotIn("build/original-editor-hosted-metadata", old)
         self.assertFalse(any("DerivedData" in name for name in old))
         self.assertIn("build/original-editor-hosted-metadata/debug-simulator/current-private-mirror.json", new)
-        executable = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Maktabah"
+        executable = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Maayanot"
         self.assertEqual(new[executable]["mode"], 0o755)
         self.assertEqual(new[executable.rsplit("/", 1)[0] + "/OwnedLink"]["kind"], "symlink")
         self.assertFalse(any("ModuleCache" in name or "/assets/" in name for name in new))
@@ -203,7 +203,7 @@ class HostedIdentity(unittest.TestCase):
 
     def test_debug_inventory_rejects_credential_and_escaping_product_links(self):
         self.files()
-        app = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+        app = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
         secret = app / "AuthKey_fixture.p8"
         secret.write_text("synthetic forbidden filename, not credentials")
         with self.assertRaises(RuntimeError):
@@ -227,7 +227,7 @@ class HostedIdentity(unittest.TestCase):
         with tarfile.open(fileobj=io.BytesIO(retained), mode="r:gz") as archive:
             name = "build/artifacts/runtime27-debug-consumer/build/RESULT.json"
             self.assertEqual(archive.extractfile(name).read(), paths[name])
-            executable = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Maktabah"
+            executable = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Maayanot"
             self.assertEqual(archive.getmember(executable).mode, 0o755)
             self.assertTrue(archive.getmember(executable.rsplit("/", 1)[0] + "/OwnedLink").issym())
 

@@ -32,7 +32,7 @@ def main():
     if "private var routingWorkspaceOwner:" in life:
         exposed = block(life, "private var routingWorkspaceOwner:")
     else:
-        marker = ".environment(\\.maktabahNativeWorkspaceOwner, "
+        marker = ".environment(\\.maayanotNativeWorkspaceOwner, "
         start = life.index(marker) + len(marker)
         exposed = "return " + life[start:life.index(")\n", start)]
     background = block(life, ".background")

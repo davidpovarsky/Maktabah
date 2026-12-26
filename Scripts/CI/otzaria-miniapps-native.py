@@ -412,7 +412,7 @@ def restore_producer():
 def binaries():
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
     result = {}
-    for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app",
+    for bundle in [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app",
                    products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]:
         info = plistlib.loads((bundle / "Info.plist").read_bytes())
         for path in [bundle / "Info.plist", bundle / info["CFBundleExecutable"], *sorted(bundle.glob("*.dylib"))]:
@@ -546,7 +546,7 @@ def export_built_products():
                 "Application MiniApps source changed before original product export")
         require_application_build_source(current, build)
     products = ROOT / "build/DerivedData/Build/Products"
-    primary_roots = [products / "Debug-iphonesimulator/Maktabah.app",
+    primary_roots = [products / "Debug-iphonesimulator/Maayanot.app",
                      products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"]
     runtime_closure = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-consumer-runtime-closure.py"))["audit"](
         ROOT, primary_roots[0], OUT / "consumer-runtime-closure")
@@ -1004,7 +1004,7 @@ class ActualMiniAppsProducer:
         self.image_evidence.mkdir(parents=True, exist_ok=False)
         for role, artifact, bundle, required, names in [
             ("producer", producer, PRODUCER, ["Frameworks/NativeScript.framework/NativeScript"], ["Hanlin MiniApps"]),
-            ("consumer", products / "Maktabah.app", BUNDLE, [], ["אוצריא", "Maktabah", "ChavrusaText"])
+            ("consumer", products / "Maayanot.app", BUNDLE, [], ["אוצריא", "Maayanot", "ChavrusaText"])
         ]:
             audit = images["ImageAudit"](ROOT, self.image_evidence / role, artifact,
                 bundle_id=bundle, runner_bundle_id=runner["CFBundleIdentifier"],
@@ -1062,7 +1062,7 @@ class ActualMiniAppsProducer:
         helper = runpy.run_path(str(ROOT / "Scripts/CI/miniapps_runtime_image_origin.py"))
         original = helper["create_bundled_ui_configuration"](
             ROOT, self.image_evidence,
-            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
             ROOT / "build/DerivedData")
         require(command[:2] == ["xcodebuild", "test-without-building"] and "-xctestrun" not in command,
                 "MiniApps image-origin admission requires the original same-job UI command")
@@ -1342,7 +1342,7 @@ def collect(*, recovery=False):
         require(build["status"] == "SIMULATOR_BUILD_FOR_REAL_UI_PASS" and build["checkout_sha"] == context["checkout_sha"],
                 "No matching original app and UI runner build")
         require(binaries() == json.loads((OUT / "built-binaries.json").read_text()), "Actual native code images changed")
-        info = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist"
+        info = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Info.plist"
         require(build.get("simulator_embedded_data_profile") == "miniTest10"
                 and digest(info) == build.get("built_app_info_sha256")
                 and plistlib.loads(info.read_bytes()).get("OtzariaDefaultDataProfile") == "miniTest10",

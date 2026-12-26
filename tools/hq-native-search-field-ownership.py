@@ -8,7 +8,7 @@ p.add_argument("--source-ref")
 p.add_argument("--artifacts-dir",type=Path,required=True)
 a=p.parse_args()
 repo=Path(__file__).resolve().parent.parent
-rel="Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+rel="Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeSceneSession.swift"
 raw=(subprocess.check_output(["git","show",a.source_ref+":"+rel],cwd=repo) if a.source_ref else (repo/rel).read_bytes())
 source=raw.decode("utf-8")
 start=source.index("    func attachSearchField(")

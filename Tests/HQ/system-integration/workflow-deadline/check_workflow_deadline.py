@@ -19,7 +19,7 @@ SPEC = importlib.util.spec_from_file_location("system_workflow_deadline", HELPER
 API = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(API)
 EXPECTED = {"R2": (16920, 582), "R3": (20880, 648), "R4": (28980, 783), "R5": (47640, 1094)}
-TARGETS = ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare")
+TARGETS = ("MaayanotSystemIntents", "MaayanotAction", "MaayanotSpotlightPreview", "MaayanotShare")
 SUFFIXES = ("SystemIntents", "Action", "SpotlightPreview", "Share")
 
 

@@ -9,7 +9,7 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
     private let mapKey = "qualifiedLocatorSurrogates.v1"
     private let locatorKey = "qualifiedLocatorReverse.v1"
     private let titleKey = "qualifiedLocatorTitles.v1"
-    private let persistenceQueue = DispatchQueue(label: "com.maktabah.legacy-identity.persistence", qos: .utility)
+    private let persistenceQueue = DispatchQueue(label: "com.maayanot.legacy-identity.persistence", qos: .utility)
     private let persistenceDelay: TimeInterval
     private var map: [String: Int]
     private var reverse: [Int: TextLocator]
@@ -42,7 +42,7 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         if let sharedDatabase { return try sharedDatabase.id(for: locator, title: title) }
         #if MAKTABAH_EXTENSION
-        throw MaktabahUserDataStorageError.notPrepared
+        throw MaayanotUserDataStorageError.notPrepared
         #else
         if let title = title, titles[locator.persistenceKey] != title {
             titles[locator.persistenceKey] = title

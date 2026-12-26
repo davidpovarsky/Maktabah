@@ -37,8 +37,8 @@ PARSE += [
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/CloudKitSyncManager.swift",
     "Source/Core/CloudKit/CloudKitCoreManager.swift",
-    "Source/Core/Configuration/NetworkMonitor.swift", "Source/UI/iOS/MaktabahApp.swift",
-    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+    "Source/Core/Configuration/NetworkMonitor.swift", "Source/UI/iOS/MaayanotApp.swift",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingHost.swift",
 ]
 
 

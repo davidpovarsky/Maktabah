@@ -221,7 +221,7 @@ actor OtzariaMagicDictionaryManager {
         try requireHTTPS(url)
         var request = URLRequest(url: url)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("Maktabah-Otzaria-Search", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot-Otzaria-Search", forHTTPHeaderField: "User-Agent")
         if url.host == "api.github.com" {
             let env = ProcessInfo.processInfo.environment
             if let token = env["GH_TOKEN"] ?? env["GITHUB_TOKEN"], !token.isEmpty {

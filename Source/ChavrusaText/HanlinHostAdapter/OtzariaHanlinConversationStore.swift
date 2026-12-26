@@ -94,7 +94,7 @@ struct OtzariaHanlinHistory: Codable, Hashable, Sendable {
                   && ($0.result?.utf8.count ?? 0) <= 262_144 }) else { throw HanlinHostError.invalidRecord }
         guard Set(sources.map(\.id)).count == sources.count,
               sources.allSatisfy({ assistants.contains($0.messageID)
-                  && $0.destination.scheme == "maktabah" && $0.destination.host == "action"
+                  && ["maayanot", "maktabah"].contains($0.destination.scheme ?? "") && $0.destination.host == "action"
                   && $0.destination.user == nil && $0.destination.password == nil
                   && $0.destination.fragment == nil && $0.destination.absoluteString.utf8.count <= 16_384 }) else {
             throw HanlinHostError.invalidRecord

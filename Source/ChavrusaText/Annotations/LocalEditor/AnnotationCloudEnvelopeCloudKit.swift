@@ -351,7 +351,7 @@ enum AnnotationCloudUploadPipeline {
     static func upload(annotations: [Annotation], repository: AnnotationRepository,
                        debounce: Bool, trackPending: Bool,
                        completion: (@Sendable (Result<Void, any Error>) -> Void)?) {
-        guard AppConfig.useICloud else { completion?(.success(())); return }
+        guard AppConfig.syncsNotesWithICloud else { completion?(.success(())); return }
         guard !annotations.isEmpty else { completion?(.success(())); return }
         let connection: AnnotationLocalEditorConnection
         let client: AnnotationLocalEditorCloudClient

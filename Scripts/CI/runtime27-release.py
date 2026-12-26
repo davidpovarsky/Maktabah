@@ -151,7 +151,7 @@ def collect_configurations(root, report, manifest, *, native_only=False):
         configuration = "Release" if production_case else "Debug"
         products = f"build/{'ReleaseDerivedData' if production_case else 'DerivedData'}/Build/Products/{configuration}-iphonesimulator/"
         binaries = production.get("built_binary_sha256", {}) if production_case else report.get("built_binary_sha256", {})
-        app_hash = binaries.get(products + "Maktabah.app")
+        app_hash = binaries.get(products + "Maayanot.app")
         test_hash = binaries.get(products + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest")
         require(re.fullmatch(r"[a-f0-9]{64}", app_hash or "") and re.fullmatch(r"[a-f0-9]{64}", test_hash or ""),
                 "Missing actual built app or native test binary fingerprint")

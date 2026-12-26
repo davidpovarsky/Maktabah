@@ -246,7 +246,7 @@ final class ZayitSearchSessionController: ObservableObject {
         guard selection.source == .managedInternal,
               selection.url.map(resolved) == resolved(canonical.databaseURL),
               matches(paths, canonical) else { throw TorahProviderError.staleSource }
-        let corpus = MaktabahTorahCorpusAccess.access(paths: canonical)
+        let corpus = MaayanotTorahCorpusAccess.access(paths: canonical)
         let repository = repository
         try await model.configure(scopedSearch: { [weak self] in
             guard let self else { throw CancellationError() }

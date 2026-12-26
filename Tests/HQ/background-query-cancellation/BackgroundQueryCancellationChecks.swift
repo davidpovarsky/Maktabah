@@ -33,12 +33,12 @@ enum QueryOutcome {
         catch QueryFixtureProviderError.unavailable { return .providerError }
         catch { return .other(String(describing: error)) }
     }
-    static func check(_ name: String, mode: MaktabahBackgroundLibraryService.Mode = .live,
+    static func check(_ name: String, mode: MaayanotBackgroundLibraryService.Mode = .live,
                       preCancelled: Bool = false, cancelAfterSuspension: Bool = false,
                       expected: String, count: Int = 0, calls: Int,
                       extra: @MainActor (QueryOutcome) -> Bool = { _ in true },
                       _ operation: @escaping Operation) async -> QueryCheck {
-        let service = MaktabahBackgroundLibraryService.shared
+        let service = MaayanotBackgroundLibraryService.shared
         service.reset(mode)
         let task = Task { @MainActor in try await operation() }
         if preCancelled { task.cancel() }
@@ -56,13 +56,13 @@ enum QueryOutcome {
                      providerCalls: service.calls.count, providerReplies: service.replies)
     }
     static func main() async throws {
-        let book = MaktabahBackgroundBookQuery()
-        let location = MaktabahBackgroundLocationQuery()
+        let book = MaayanotBackgroundBookQuery()
+        let location = MaayanotBackgroundLocationQuery()
         let workRef = ActionWorkRef(backend: .otzaria, workKey: "fixture-book")
         let textRef = ActionTextRef(backend: .otzaria, workKey: "fixture-book", position: .legacyLine(7))
         let workID = try BackgroundEntityIdentity.work(workRef)
         let textID = try BackgroundEntityIdentity.location(textRef)
-        let service = MaktabahBackgroundLibraryService.shared
+        let service = MaayanotBackgroundLibraryService.shared
         var rows: [QueryCheck] = []
 
         rows.append(await check("cancelled_empty_book_ids", preCancelled: true, expected: "cancelled", calls: 0) { try await book.entities(for: []).map(\.id) })

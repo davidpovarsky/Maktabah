@@ -77,7 +77,7 @@ react_projection["simulator_arguments"](
     root, root / "build/ReleaseDerivedData", projection_output, configuration="Release",
     accepted=report["react_header_projection"])
 products = root / "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator"
-release_app = products / "Maktabah.app"
+release_app = products / "Maayanot.app"
 run(["bash", "Scripts/copy-sefaria-bundle-resources.sh", str(release_app)])
 run(["codesign", "--force", "--sign", "-", str(release_app)])
 run(["codesign", "--force", "--deep", "--sign", "-", str(products / "Maktabah-iOSUITests-Runner.app")])
@@ -149,7 +149,7 @@ try:
         temporary_owner.replace(r6_owner_receipt)
     run(["xcrun", "simctl", "boot", udid], timeout=90)
     run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=900)
-    debug_app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    debug_app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     run(["xcrun", "simctl", "install", udid, str(debug_app)], timeout=600)
     (root / "sim_udid.txt").write_text(udid)
     # The existing native installer validates digest/schema/quick_check and

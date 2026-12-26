@@ -3,7 +3,7 @@ import SQLite3
 
 // Host lifetime, two DTOs and telemetry are explicit boundaries. The SQLite
 // wrapper, query, schema projection, decoder, models and classifier are production.
-final class OtzariaMaktabahBridge: @unchecked Sendable {
+final class OtzariaMaayanotBridge: @unchecked Sendable {
     let database: SQLiteDatabase
     init(database: SQLiteDatabase) { self.database = database }
     func withDatabase<T>(_ work: (SQLiteDatabase) throws -> T) throws -> T { try work(database) }
@@ -32,7 +32,7 @@ enum StudySQLError: Error { case failed(String) }
     static func main() async throws {
         let db = try SQLiteDatabase(path: CommandLine.arguments[1],
             flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX, queryOnly: true)
-        let bridge = OtzariaMaktabahBridge(database: db)
+        let bridge = OtzariaMaayanotBridge(database: db)
         let trace = StudySQLTrace()
         let context = Unmanaged.passUnretained(trace).toOpaque()
         precondition(sqlite3_trace_v2(db.dbPointer, UInt32(SQLITE_TRACE_STMT), { _, context, raw, _ in

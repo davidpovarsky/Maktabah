@@ -13,14 +13,14 @@ struct SettingsView: View {
     var ftsManager = FtsMigrationManager.shared
     #if os(iOS)
     @State private var showFtsMigrationOverlay = false
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
 
     /// Bundle mode, library folder, full download and version checks manage the
     /// original Maktabah library. Otzaria shares its data path, not its files.
-    private var hasMaktabahLibrary: Bool {
-        MaktabahBookUpdateSafety.supportsLegacyUpdates(backendCoordinator.activeBackendID)
+    private var hasMaayanotLibrary: Bool {
+        MaayanotBookUpdateSafety.supportsLegacyUpdates(backendCoordinator.activeBackendID)
     }
 
     var body: some View {
@@ -32,7 +32,7 @@ struct SettingsView: View {
             #endif
         }
         .onAppear {
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 ftsManager.checkNeedsMigration()
             }
         }
@@ -52,7 +52,7 @@ struct SettingsView: View {
                             #if os(macOS)
                             SettingsActions.showFtsMigrationModal()
                             #else
-                            MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
+                            MaayanotNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
                             showFtsMigrationOverlay = true
                             #endif
                         } label: {
@@ -63,7 +63,7 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.vertical, 4)
-                .maktabahSettingsComponent(.searchIndex)
+                .maayanotSettingsComponent(.searchIndex)
             } header: {
                 Text(.Setting.searchIndex)
             }
@@ -78,14 +78,14 @@ extension SettingsView {
     private var macOSForm: some View {
         Form {
             librarySourceSection
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 databaseModeSection
                 searchIndexSection
                 libraryStorageSection
             }
             annotationsSection
             searchSection
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 downloadsSection
                 if shouldShowUpdatesSection { updatesSection }
             }
@@ -111,7 +111,7 @@ extension SettingsView {
         Form {
             librarySourceSection
                 .listRowBackground(Color.appCellBackground)
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 databaseModeSection
                     .listRowBackground(Color.appCellBackground)
                 searchIndexSection
@@ -136,7 +136,7 @@ extension SettingsView {
             assistantSection
                 .listRowBackground(Color.appCellBackground)
 
-            if hasMaktabahLibrary,
+            if hasMaayanotLibrary,
                AppConfig.isUsingBundleMode,
                viewModel.hasPendingVacuum || viewModel.isVacuuming
             {
@@ -144,12 +144,12 @@ extension SettingsView {
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if hasMaktabahLibrary, shouldShowUpdatesSection {
+            if hasMaayanotLibrary, shouldShowUpdatesSection {
                 updatesSection
                     .listRowBackground(Color.appCellBackground)
             }
 
-            if hasMaktabahLibrary {
+            if hasMaayanotLibrary {
                 downloadsSection
                     .listRowBackground(Color.appCellBackground)
             }
@@ -170,13 +170,13 @@ extension SettingsView {
                     .zIndex(10)
                 FtsMigrationProgressView(
                     onCancel: {
-                        MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
+                        MaayanotNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
                         showFtsMigrationOverlay = false
                     },
                     onUpdate: {
                         try await ftsManager.performMigration()
                         await MainActor.run {
-                            MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
+                            MaayanotNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)
                             showFtsMigrationOverlay = false
                         }
                     }
@@ -186,8 +186,8 @@ extension SettingsView {
             }
         }
         .animation(.easeInOut, value: showFtsMigrationOverlay)
-        .modifier(MaktabahNativeComponentContainer(
-            owner: nativeRoutingSession?.componentOwner(for: MaktabahNativeSettingsComponents.destination),
+        .modifier(MaayanotNativeComponentContainer(
+            owner: nativeRoutingSession?.componentOwner(for: MaayanotNativeSettingsComponents.destination),
             blocked: { showFtsMigrationOverlay || viewModel.showCollisionAlert },
             reveal: { anchor in proxy.scrollTo(anchor.rawValue, anchor: .center) }
         ))
@@ -206,7 +206,7 @@ extension SettingsView {
             }
             .controlSize(.regular)
             .accessibilityIdentifier("settings-component-appearance")
-            .maktabahSettingsComponent(.appearance)
+            .maayanotSettingsComponent(.appearance)
         } header: {
             Text(.Setting.appearance)
         }
@@ -228,7 +228,7 @@ extension SettingsView {
                 OtzariaMiniAppsPreferences()
             }
             .accessibilityIdentifier("settings-miniapps-preferences")
-            .maktabahSettingsComponent(.miniApps)
+            .maayanotSettingsComponent(.miniApps)
         } header: {
             Text(.Setting.assistantAndAddOns)
         }
@@ -250,7 +250,7 @@ extension SettingsView {
             } label: {
                 Text(.Setting.credits)
             }
-            .maktabahSettingsComponent(.searchCredits)
+            .maayanotSettingsComponent(.searchCredits)
         }
     }
 
@@ -285,7 +285,7 @@ extension SettingsView {
                 }
             }
             .disabled(viewModel.isVacuuming)
-            .maktabahSettingsComponent(.optimization)
+            .maayanotSettingsComponent(.optimization)
 
             Text(.Setting.optimizationDesc)
                 .padding(2)
@@ -309,7 +309,7 @@ extension SettingsView {
                     guard !backendCoordinator.isTransitioning else { return }
                     guard requestedBackend != backendCoordinator.activeBackendID else { return }
                     #if os(iOS)
-                    if requestedBackend == .otzaria, !OtzariaMaktabahBridge.shared.isEnabled {
+                    if requestedBackend == .otzaria, !OtzariaMaayanotBridge.shared.isEnabled {
                         backendCoordinator.beginConfiguration(of: .otzaria)
                         NotificationCenter.default.post(
                             name: .libraryBackendConfigurationRequested,
@@ -334,7 +334,7 @@ extension SettingsView {
                 Text(.Setting.bookSource)
             }
             .accessibilityIdentifier("settings-library-source-picker")
-            .maktabahSettingsComponent(.backend)
+            .maayanotSettingsComponent(.backend)
             .disabled(backendCoordinator.isTransitioning)
 
             #if DEBUG
@@ -381,7 +381,7 @@ extension SettingsView {
                 NavigationLink("Manage Offline Library") {
                     OfflineLibraryManagementView()
                 }
-                .maktabahSettingsComponent(.offline)
+                .maayanotSettingsComponent(.offline)
             }
 
             #if os(iOS)
@@ -389,7 +389,7 @@ extension SettingsView {
                 SearchDataView(showsCloseButton: false)
             }
             .accessibilityIdentifier("settings-component-search-data")
-            .maktabahSettingsComponent(.searchData)
+            .maayanotSettingsComponent(.searchData)
             #endif
         } header: {
             Text(MaayanotName.library.text)
@@ -411,7 +411,7 @@ extension SettingsView {
                         .foregroundStyle(.secondary)
                 }
             }.controlSize(.regular)
-            .maktabahSettingsComponent(.databaseMode)
+            .maayanotSettingsComponent(.databaseMode)
         } header: {
             Text(.Setting.databaseMode)
         }
@@ -429,7 +429,7 @@ extension SettingsView {
             }
             .controlSize(.regular)
             .accessibilityIdentifier("settings-component-history")
-            .maktabahSettingsComponent(.history)
+            .maayanotSettingsComponent(.history)
         } header: {
             Text(.Setting.history)
         }
@@ -483,7 +483,11 @@ extension SettingsView {
             .controlSize(.regular)
             .disabled(viewModel.isProcessingICloud)
             .accessibilityIdentifier("settings-component-cloud")
-            .maktabahSettingsComponent(.cloud)
+            .maayanotSettingsComponent(.cloud)
+
+            #if os(iOS)
+            if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
+            #endif
 
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -495,7 +499,7 @@ extension SettingsView {
             }
             .controlSize(.regular)
             .accessibilityIdentifier("settings-component-missing-books")
-            .maktabahSettingsComponent(.annotations)
+            .maayanotSettingsComponent(.annotations)
 
             #if os(macOS)
             if viewModel.useICloud {
@@ -548,7 +552,7 @@ extension SettingsView {
         } label: {
             Text(.Setting.chooseLibraryFolder)
         }
-        .maktabahSettingsComponent(.storage)
+        .maayanotSettingsComponent(.storage)
 
         Button {
             viewModel.setBundleMode(true)
@@ -636,7 +640,7 @@ extension SettingsView {
                     }
                 }
                 .controlSize(.regular)
-                .maktabahSettingsComponent(.updates)
+                .maayanotSettingsComponent(.updates)
             }
         } header: {
             Text(.Setting.updates)
@@ -651,7 +655,7 @@ extension SettingsView {
                 } label: {
                     Text(.Setting.downloadFullLibraryGoogleDrive)
                 }
-                .maktabahSettingsComponent(.downloads)
+                .maayanotSettingsComponent(.downloads)
                 #if os(macOS)
                 Button {
                     viewModel.openSelectiveDownload()

@@ -112,7 +112,7 @@ __ORIGINAL_RESOURCE_WITNESS__
 __ORIGINAL_BACKEND_PUBLICATION__
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     // Adapter/provider boundary. Only the original LibraryDataManager owner
     // methods and state are accepted; no real catalog/SQL provider is invoked.
     static func loadLibraryIfNeeded() async throws -> (roots: [CategoryData], books: [Int: BooksData])? {

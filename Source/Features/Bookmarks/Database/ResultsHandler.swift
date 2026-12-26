@@ -197,7 +197,7 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
 
         do {
-            let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: url)
+            let lifetime = try MaayanotUserDataEnvironment.connectionLifetime(for: url)
             let database = try SQLiteDatabase(path: url.path, flags: flags, fileLifetime: lifetime)
             database.enableWALMode()
             try? database.execute(query: "PRAGMA foreign_keys = ON;")

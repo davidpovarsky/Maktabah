@@ -129,7 +129,7 @@ private extension OtzariaSearchArtifactDownloader {
             var request = URLRequest(url: remoteURL)
             request.timeoutInterval = 60
             request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-            request.setValue("Maktabah-iOS-Otzaria-Search", forHTTPHeaderField: "User-Agent")
+            request.setValue("Maayanot-iOS-Otzaria-Search", forHTTPHeaderField: "User-Agent")
             if offset > 0 { request.setValue("bytes=\(offset)-", forHTTPHeaderField: "Range") }
 
             let delegate = OtzariaArtifactDownloadDelegate(

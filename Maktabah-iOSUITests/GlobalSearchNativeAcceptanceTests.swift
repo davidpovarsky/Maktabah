@@ -340,19 +340,17 @@ final class GlobalSearchNativeAcceptanceTests: FaithfulReaderUIBase {
     }
 
     @MainActor
-    func testModeEditRequiresExplicitRerun() throws {
+    func testModeEditSearchesAgainByItself() throws {
         try launchSearch(backend: "otzaria")
         let query = try fixtureQuery()
         try submit(query)
         _ = try firstOriginalRow()
         try chooseMode("exact")
-        try require("global-search-dirty")
-        XCTAssertFalse(element("global-search-loading").exists)
-        XCTAssertFalse(element("global-search-results").exists)
+        XCTAssertFalse(element("global-search-rerun").exists)
         XCTAssertEqual(try queryField().value as? String, query)
-        try require("global-search-rerun").tap()
-        _ = try firstOriginalRow()
-        XCTAssertFalse(element("global-search-dirty").exists)
+        eventually("The changed mode must bring its own results without a tap", timeout: 90) {
+            (try? self.firstOriginalRow().isEnabled) == true
+        }
     }
 
     @MainActor
@@ -2463,7 +2461,6 @@ final class SefariaFullSearchContextAcceptanceTests: MaktabahUITestBase {
         try ui.require("global-search-count", timeout: 120)
         try ui.require("global-search-header-sort").tap()
         try ui.require("global-search-sort-canonical").tap()
-        try ui.require("global-search-rerun").tap()
         try ui.wait("The original canonical first page must contain exactly 100 results", timeout: 120) {
             (try? self.ui.loadedCount()) == 100
         }

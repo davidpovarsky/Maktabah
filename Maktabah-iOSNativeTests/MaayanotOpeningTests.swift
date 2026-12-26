@@ -1,14 +1,14 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// FORK_DECISIONS: "The opening: the icon's books land on the shelf".
 @MainActor
 final class MaayanotOpeningTests: XCTestCase {
     /// Tests launch the app with arguments; the opening would stand in front of what they look for.
     func testItStaysAwayWhenTheAppIsLaunchedWithArguments() {
-        XCTAssertTrue(MaayanotOpening.isWanted(arguments: ["Maktabah"]))
-        XCTAssertFalse(MaayanotOpening.isWanted(arguments: ["Maktabah", "-smokeBypassBootstrap"]))
-        XCTAssertTrue(MaayanotOpening.isWanted(arguments: ["Maktabah", "-smokeBypassBootstrap", "-MaayanotOpening"]))
+        XCTAssertTrue(MaayanotOpening.isWanted(arguments: ["Maayanot"]))
+        XCTAssertFalse(MaayanotOpening.isWanted(arguments: ["Maayanot", "-smokeBypassBootstrap"]))
+        XCTAssertTrue(MaayanotOpening.isWanted(arguments: ["Maayanot", "-smokeBypassBootstrap", "-MaayanotOpening"]))
     }
 
     /// The launch screen holds this colour as text, so the two can drift apart.

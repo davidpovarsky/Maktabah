@@ -16,14 +16,14 @@ final class OtzariaReaderStudyViewWitness {
     private let sourceText: String
     private let token: ReaderContentRequestToken?
     private let initialContent: ReaderInitialContentSourceObservation
-    private let publication: MaktabahNativeComponentSourceObservation
+    private let publication: MaayanotNativeComponentSourceObservation
     private let lifetime = AnnotationLocalEditorLifetime()
     private var phase = Phase.observing
     private var menuLifetime: AnnotationLocalEditorLifetime?
     private var sourceRange: NSRange?
     private var validatePresentation: (() throws -> Void)?
     private var retirementSubscriptions: [AnyCancellable] = []
-    private var originalReadObservations: [MaktabahNativeComponentSourceObservation] = []
+    private var originalReadObservations: [MaayanotNativeComponentSourceObservation] = []
     private var studyCapture: OtzariaReaderStudyCapture?
 
     /// Call before the menu's original mapping/reference/presentation getters.
@@ -46,7 +46,7 @@ final class OtzariaReaderStudyViewWitness {
     }
 
     private init(reader: ReaderViewModel) throws {
-        let publication = MaktabahNativeComponentSourceObservation {
+        let publication = MaayanotNativeComponentSourceObservation {
             _ = reader.currentBook; _ = reader.currentContentId; _ = reader.contentText
             _ = reader.currentPage; _ = reader.currentPart; _ = reader.currentDestination
             _ = reader.currentLocator; _ = reader.selectedTextVersion; _ = reader.loadedBackendTextVersion
@@ -116,7 +116,7 @@ final class OtzariaReaderStudyViewWitness {
             // example the TOC used by getShareReference). Later equal values
             // must not refresh the already captured citation's publication.
             var result: Result<Value, Error>?
-            let originalRead = MaktabahNativeComponentSourceObservation {
+            let originalRead = MaayanotNativeComponentSourceObservation {
                 result = Result { try originalGetter() }
             }
             originalReadObservations.append(originalRead)

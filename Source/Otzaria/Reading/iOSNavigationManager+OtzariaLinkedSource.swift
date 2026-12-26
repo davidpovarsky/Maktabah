@@ -6,7 +6,7 @@ extension iOSNavigationManager {
         guard OtzariaBackendActivation.isActive else { return }
 
         let book = LibraryCatalogStore.shared.getBook([source.linkedBookId]).first
-            ?? (try? OtzariaMaktabahBridge.shared.fetchBook(byId: source.linkedBookId))
+            ?? (try? OtzariaMaayanotBridge.shared.fetchBook(byId: source.linkedBookId))
 
         guard let book else {
             OtzariaFileLogger.shared.log("[iOSNavigationManager] Otzaria linked source missing book linkedBookId=\(source.linkedBookId) linkedLineId=\(source.linkedLineId)")
@@ -23,7 +23,7 @@ extension iOSNavigationManager {
         case .otzaria:
             guard case .legacyLine(let lineIndex) = locator.position,
                   lineIndex >= 0,
-                  let book = try? OtzariaMaktabahBridge.shared.resolveBook(
+                  let book = try? OtzariaMaayanotBridge.shared.resolveBook(
                     stableKey: locator.workKey,
                     expectedBookId: 0
                   ) else { return }
@@ -42,7 +42,7 @@ extension iOSNavigationManager {
                 }
             }
             let resolved = ReaderDestinationResolver.resolve(locator: targetLocator)
-            guard let book = MaktabahBackendAdapter.resolveBook(
+            guard let book = MaayanotBackendAdapter.resolveBook(
                 for: resolved.sectionLocator,
                 in: LibraryCatalogStore.shared
             ) else { return }

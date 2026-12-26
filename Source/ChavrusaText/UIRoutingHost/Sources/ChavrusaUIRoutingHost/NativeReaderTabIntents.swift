@@ -27,7 +27,7 @@ public struct NativeReaderTabEntityQuery: EntityStringQuery {
 public struct OpenReaderTabIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open a reader tab"
     public static let description = IntentDescription(
-        "Select an existing reader tab in the current study profile, group and library of the selected Maktabah window.")
+        "Select an existing reader tab in the current study profile, group and library of the selected Maayanot window.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Reader tab") public var tab: NativeReaderTabEntity
     @Dependency private var service: NativeReaderTabIntentService

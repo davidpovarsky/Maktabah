@@ -138,7 +138,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://github.com/bismillah-100/Kitab/releases/download")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     // MARK: - Core Database Path (Caches/)
@@ -260,7 +265,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://github.com/bismillah-100/Kitab/releases/download")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     /// URL index.json (mapping bkid -> release tag + filename).
@@ -274,7 +284,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://raw.githubusercontent.com/bismillah-100/Kitab/main/index.json")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     // MARK: - Core Database Update Check (version.txt based, cached 6 months)
@@ -293,7 +308,12 @@ enum AppConfig {
         {
             return url
         }
+        #if os(macOS)
         return URL(string: "https://raw.githubusercontent.com/bismillah-100/Kitab/main/version.txt")
+        #else
+        // Our iOS app reads the Otzaria and Sefaria libraries, never the original catalogue.
+        return nil
+        #endif
     }
 
     /// Interval cache: 6 bulan dalam detik
@@ -379,17 +399,17 @@ enum AppConfig {
                 #endif
             }()
 
-            let maktabahDir = appSupport.appendingPathComponent(folderName, isDirectory: true)
+            let maayanotDir = appSupport.appendingPathComponent(folderName, isDirectory: true)
 
             // Buat folder Maktabah kalau belum ada
-            if !fm.fileExists(atPath: maktabahDir.path) {
+            if !fm.fileExists(atPath: maayanotDir.path) {
                 try fm.createDirectory(
-                    at: maktabahDir,
+                    at: maayanotDir,
                     withIntermediateDirectories: true
                 )
             }
 
-            return maktabahDir
+            return maayanotDir
         } catch {
             Logger.app.error("Failed to create Maktabah folder: \(error.localizedDescription, privacy: .public)")
             return nil
@@ -496,6 +516,14 @@ enum AppConfig {
         set { UserDefaults.standard.set(newValue, forKey: useICloudKey) }
     }
 
+    /// The notes use one channel at a time. The rest of iCloud, as saved results and history, isn't changed by it.
+    static var syncsNotesWithITorah: Bool {
+        get { UserDefaults.standard.bool(forKey: "sync_notes_with_itorah") }
+        set { UserDefaults.standard.set(newValue, forKey: "sync_notes_with_itorah") }
+    }
+
+    static var syncsNotesWithICloud: Bool { useICloud && !syncsNotesWithITorah }
+
     static var useCrossPlatformSync: Bool {
         get { UserDefaults.standard.bool(forKey: useCrossPlatformSyncKey) }
         set { UserDefaults.standard.set(newValue, forKey: useCrossPlatformSyncKey) }
@@ -522,7 +550,7 @@ enum AppConfig {
 
     static func folder(for key: String) -> URL? {
         if key == annotationsAndResultsFolder {
-            return MaktabahUserDataEnvironment.folderForOriginalOwner(legacy: { resolvedPath(for: key) ?? appSupportDir })
+            return MaayanotUserDataEnvironment.folderForOriginalOwner(legacy: { resolvedPath(for: key) ?? appSupportDir })
         }
         if let custom = resolvedPath(for: key) {
             return custom
@@ -681,13 +709,13 @@ enum AppConfig {
         // Migrasi dari iCloud Drive ke folder aktif jika aktif
         if useICloud, let iCloud = iCloudFolderURL, let dest = activeFolder,
            iCloud.standardized != dest.standardized,
-           MaktabahUserDataStorage.databaseNames.contains(where: {
+           MaayanotUserDataStorage.databaseNames.contains(where: {
                fm.fileExists(atPath: iCloud.appendingPathComponent($0).path)
                    && !fm.fileExists(atPath: dest.appendingPathComponent($0).path)
            })
         {
             do {
-                try MaktabahUserDataBootstrap.changeFolder(from: iCloud, to: dest) {
+                try MaayanotUserDataBootstrap.changeFolder(from: iCloud, to: dest) {
                     try migrateFiles(from: iCloud, to: dest)
                 }
             } catch {
@@ -787,9 +815,9 @@ enum AppConfig {
             do {
                 // 1. Disconnect every store, move the files and reopen at the default location. On
                 //    failure the bootstrap reconnects the previous folder and iCloud stays off.
-                if let source = oldFolder, let destination = MaktabahUserDataBootstrap.defaultFolder,
+                if let source = oldFolder, let destination = MaayanotUserDataBootstrap.defaultFolder,
                    source.standardizedFileURL != destination.standardizedFileURL {
-                    try MaktabahUserDataBootstrap.changeFolder(from: source, to: destination) {
+                    try MaayanotUserDataBootstrap.changeFolder(from: source, to: destination) {
                         try migrateFiles(from: source, to: destination)
                         UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
                     }
