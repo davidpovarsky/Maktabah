@@ -1,5 +1,5 @@
 set -o pipefail
-A=$1; T=$PWD/.github/tmp-check
+A=$1; SC=AI_HLY; [ $A = miniapps ] && { A=navon; SC=HanlinMiniApps; }; T=$PWD/.github/tmp-check
 X=$(ls -d /Applications/Xcode_27*.app | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1); [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); ls -d /Applications/Xcode*; export DEVELOPER_DIR="$X/Contents/Developer"; xcodebuild -version
 case $A in cherri) R=cherri;; pureline) R=htrail;; onebusaway) R=onebusaway-ios;; niv) R=iikb;; machberet) R=notebook-hebrew;; navon) R=hanlin-ai;; esac
 W=$RUNNER_TEMP/app; git clone -q --depth 1 -b claude/$A-opening-20261225 https://github.com/davidpovarsky/$R.git $W && cd $W && git log -1 --format='BUILDING %H %s' || exit 1
@@ -29,7 +29,7 @@ navon) printf 'HANLIN_API_KEY =\nHANLIN_OPEN_API_KEY =\nSWIFT_ENABLE_EXPLICIT_MO
   prep bash Scripts/Runtime/prepare-runtime-core.sh; prep npm ci --ignore-scripts --no-audit --no-fund --prefix Scripts/ScriptingCompiler
   prep npm ci --ignore-scripts --no-audit --no-fund --prefix AI_HLY/Downstream/RuntimeCore/Node/Host; prep npm run test:production --prefix Scripts/ScriptingCompiler; rm -rf AI_HLY/Downstream/RuntimeCore/Node/Host/node_modules
   prep bash Scripts/Runtime/prepare-runtime-host.sh; cp build/runtime-host/RuntimeHostResources.zip AI_HLY/RuntimeHostResources.zip
-  xcodebuild -list -project AI_HLY.xcodeproj | tail -20; xb -project AI_HLY.xcodeproj -scheme AI_HLY;;
+  xcodebuild -list -project AI_HLY.xcodeproj | tail -20; xb -project AI_HLY.xcodeproj -scheme $SC;;
 esac
 s=$?; echo "[$(date +%T)] RESULT $A exit $s"; grep -E '\*\* BUILD' $L
 grep -E 'error:|fatal error|Undefined symbol|ld: ' $L | sort -u | cut -c1-300 | head -50
