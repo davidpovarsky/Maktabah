@@ -116,7 +116,7 @@ enum OccurrenceAppQualifiedCases {
             try? fixture.restoreMetadata()
         }
         let before = OtzariaDatabaseAccessController.shared.selectionObservation()
-        let generation = OtzariaMaktabahBridge.shared.generationSnapshot()
+        let generation = OtzariaMaayanotBridge.shared.generationSnapshot()
         let (task, observation) = launchAppOccurrence(fixture)
         guard await appOccurrenceWait(barrier.entered, deadline: .now() + .seconds(3)) else {
             task.cancel(); barrier.release(); await task.value
@@ -130,10 +130,10 @@ enum OccurrenceAppQualifiedCases {
             let after = owner.selectionObservation()
             try requireAppOccurrence(after.url == before.url && after.source == before.source &&
                                      after.revision == before.revision + 2 &&
-                                     generation == OtzariaMaktabahBridge.shared.generationSnapshot(),
+                                     generation == OtzariaMaayanotBridge.shared.generationSnapshot(),
                                      "Only actual owner revision changes across the A -> B -> A publication")
         case "generation":
-            OtzariaMaktabahBridge.shared.occurrenceFixtureAdvanceGeneration()
+            OtzariaMaayanotBridge.shared.occurrenceFixtureAdvanceGeneration()
         case "manifest":
             var bytes = fixture.databaseManifestBytes
             bytes.append(contentsOf: [0x20, 0x0a])

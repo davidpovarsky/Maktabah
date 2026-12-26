@@ -26,13 +26,13 @@ class HostedInputControls(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.products = Path(self.temporary.name)
-        self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
+        self.app = self.products / "Debug-iphonesimulator/Maayanot.app"
         (self.app / "PlugIns" / (TARGET + ".xctest")).mkdir(parents=True)
         (self.app / "Info.plist").write_bytes(plistlib.dumps({
-            "CFBundleIdentifier": BUNDLE, "CFBundleExecutable": "Maktabah"}))
-        (self.app / "Maktabah").write_bytes(b"portable input-control fixture, not an app")
+            "CFBundleIdentifier": BUNDLE, "CFBundleExecutable": "Maayanot"}))
+        (self.app / "Maayanot").write_bytes(b"portable input-control fixture, not an app")
         (self.app / "main.jsbundle").write_bytes(b"portable source-control fixture")
-        self.target = {"TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+        self.target = {"TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
             "TestBundlePath": "__TESTHOST__/PlugIns/" + TARGET + ".xctest",
             "EnvironmentVariables": {"ORIGINAL_FIELD": "unchanged"}, "IsUITestBundle": False}
         self.document = {TARGET: self.target, "__xctestrun_metadata__": {"FormatVersion": 1}}

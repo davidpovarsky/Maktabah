@@ -1771,7 +1771,7 @@ extension StudyLayoutNativeBase {
         let bytes = try JSONSerialization.data(withJSONObject: route, options: [.sortedKeys])
         let encoded = bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        let url = "maktabah-debug://action/v2/native.reader?route=" + encoded
+        let url = "maayanot-debug://action/v2/native.reader?route=" + encoded
         let environment = ProcessInfo.processInfo.environment
         let token = try XCTUnwrap(environment["R27_URL_TOKEN"], "Original owned URL delivery service is required")
         let udid = try XCTUnwrap(environment["R27_URL_UDID"])

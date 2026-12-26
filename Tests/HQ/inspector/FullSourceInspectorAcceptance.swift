@@ -3,7 +3,7 @@ import SQLite3
 
 // Explicit host/DTO/logging boundaries; all relationship SQL, schema, decoder,
 // source classification/grouping, normalizer and SQLite wrapper are production.
-final class OtzariaMaktabahBridge: @unchecked Sendable {
+final class OtzariaMaayanotBridge: @unchecked Sendable {
     let database: SQLiteDatabase
     init(database: SQLiteDatabase) { self.database = database }
     func withDatabase<T>(_ work: (SQLiteDatabase) throws -> T) throws -> T {
@@ -75,7 +75,7 @@ final class SQLTrace: @unchecked Sendable {
         let capabilities = try OtzariaDatabaseCapabilities(database: db)
         precondition(capabilities.hasSplitLineContent && capabilities.hasZstdDictionaries)
         precondition(capabilities.hasLinkRanges && capabilities.hasSuppressedLinkSides)
-        let bridge = OtzariaMaktabahBridge(database: db)
+        let bridge = OtzariaMaayanotBridge(database: db)
         let trace = SQLTrace()
         let context = Unmanaged.passUnretained(trace).toOpaque()
         precondition(sqlite3_trace_v2(db.dbPointer, UInt32(SQLITE_TRACE_STMT), { _, context, raw, _ in

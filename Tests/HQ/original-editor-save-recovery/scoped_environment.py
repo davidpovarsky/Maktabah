@@ -34,8 +34,8 @@ def make_environment(source, output, manifest):
 // Explicit standalone fixture namespace only. The two original admission
 // declarations below remain byte-exact; complete Storage and FileLease files
 // are compiled unchanged. Never resolve or touch the live application group.
-enum MaktabahUserDataEnvironment {
-    static let storage: MaktabahUserDataStorage? = {
+enum MaayanotUserDataEnvironment {
+    static let storage: MaayanotUserDataStorage? = {
         precondition(CommandLine.arguments.count == 2, "owned fixture root required")
         let fixture = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true).standardizedFileURL
         precondition(fixture.path.hasPrefix("/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/"),
@@ -44,7 +44,7 @@ enum MaktabahUserDataEnvironment {
                      "exact fixture leaf required")
         precondition(fixture.resolvingSymlinksInPath() == fixture,
                      "fixture namespace must not redirect")
-        return MaktabahUserDataStorage(root: fixture.appendingPathComponent("SharedUserData", isDirectory: true))
+        return MaayanotUserDataStorage(root: fixture.appendingPathComponent("SharedUserData", isDirectory: true))
     }()
 
 """ + policy + "\n\n" + connection + "\n}\n"

@@ -165,7 +165,7 @@ public final class NativeSearchContinuationIntentService {
     private var dispatched: [UUID: UInt64] = [:]
 
     public init(snapshot: @escaping Snapshot, catalog: @escaping Catalog, navigate: @escaping Navigate,
-                registry: UIDestinationRegistry, urlScheme: String = "maktabah",
+                registry: UIDestinationRegistry, urlScheme: String = "maayanot",
                 now: @escaping @MainActor @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }) {
         self.snapshot = snapshot; self.catalog = catalog; self.navigate = navigate
         self.registry = registry; self.urlScheme = urlScheme; self.now = now

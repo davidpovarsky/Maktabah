@@ -478,10 +478,10 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
         changed = {name for name, sha in current.items() if original_hashes.get(name) != sha}
         require(previous['status'] == 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS'
                 and previous['producer'] == owner['producer']
-                and original_hashes.keys() == current.keys() and changed <= {'Maktabah.app'},
+                and original_hashes.keys() == current.keys() and changed <= {'Maayanot.app'},
                 'Previously verified app/provider image closure changed during UI execution')
         if changed:
-            verify_simulator_host_launcher(app, evidence, original_hashes['Maktabah.app'], current['Maktabah.app'])
+            verify_simulator_host_launcher(app, evidence, original_hashes['Maayanot.app'], current['Maayanot.app'])
         if current_contract is not None:
             ownership_api.validate_reuse(current_contract, previous, app)
         reused = {**previous, 'source_receipt_sha256': digest(evidence / 'shared-app-ownership.json'),
@@ -489,7 +489,7 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
                   'native_symbol_commands_replayed': False}
         if changed:
             reused.update(verification='SIGNATURE_ONLY_HOST_CHANGE_REUSES_PRE_UI_NATIVE_SYMBOL_PROOF',
-                          hosted_launcher_sha256=current['Maktabah.app'])
+                          hosted_launcher_sha256=current['Maayanot.app'])
         (evidence / 'after-ui-shared-app-ownership.json').write_text(
             json.dumps(reused, indent=2, sort_keys=True) + '\n')
         return reused

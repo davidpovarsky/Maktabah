@@ -387,8 +387,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     let activeBackendID: BackendID = .sefariaEmbedded
     let generation: UInt64 = 1
 }
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     struct Mode { let storageValue: String }
     func generationSnapshot() -> String { fatalError("unused Otzaria endpoint") }
     var currentReadingUnitMode: Mode { fatalError("unused Otzaria endpoint") }

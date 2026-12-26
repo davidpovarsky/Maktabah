@@ -676,7 +676,7 @@ enum NoteSourceReference {
               case .legacyLine(let line) = locator.position,
               let book = Annotation.extractOtzariaBookId(from: locator.workKey) else { return nil }
         let found = await Task.detached(priority: .userInitiated) {
-            try? OtzariaMaktabahBridge.shared.fetchLineContent(bookId: book, lineIndex: Int(line))?.heRef
+            try? OtzariaMaayanotBridge.shared.fetchLineContent(bookId: book, lineIndex: Int(line))?.heRef
         }.value
         guard let found, !found.isEmpty else { return nil }
         return joined(title: annotation.resolvedBookTitle, place: found)

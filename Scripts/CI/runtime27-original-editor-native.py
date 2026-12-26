@@ -380,7 +380,7 @@ def prepare():
 def built_binaries():
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
     identities = {}
-    for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app",
+    for bundle in [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app",
                    products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]:
         info = plistlib.loads((bundle / "Info.plist").read_bytes())
         for path in [bundle / info["CFBundleExecutable"], *sorted(bundle.glob("*.dylib"))]:
@@ -867,7 +867,7 @@ def collect():
         write(OUT / "original-post-ui-input-audit.json", build)
         sdk = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
         sdk["verify_built_app"](ROOT, build["original_editor_distribution"],
-            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
             ROOT / "build/hq-stage2/original-editor", after_ui=True)
         runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["collect_cases"](report, json.loads(SELECTION.read_text()))
         strict = json.loads((ARTIFACTS / "runtime27/verified-11-reader.json").read_text())

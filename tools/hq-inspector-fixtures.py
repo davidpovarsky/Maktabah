@@ -175,7 +175,7 @@ def run():
         models = production(ROOT / "Source/Otzaria/Domain/OtzariaModels.swift")
         source = production(READING / "OtzariaLineSourcesService.swift")
         source = source.replace("import TorahInspectorCore", "")
-        adapter = production(READING / "MaktabahTorahInspectorAdapter.swift")
+        adapter = production(READING / "MaayanotTorahInspectorAdapter.swift")
         units = production(READING / "OtzariaReadingUnit.swift")
         library = production(ROOT / "Source/LibraryBackend/LibraryBackendModels.swift")
         compatibility = production(ROOT / "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift")
@@ -204,7 +204,7 @@ def run():
             source,
             "@MainActor final class NoteScopeFixture { var otzariaUnitsByReference: [String: OtzariaReadingUnit] = [:]\n"
             "var readerViewModel: ReaderViewModel?\nlet coordinator = BackendCoordinator.shared\n"
-            "let otzaria = OtzariaMaktabahBridge.shared\n"
+            "let otzaria = OtzariaMaayanotBridge.shared\n"
             "var locatorsByReference: [String: TextLocator] = [:]\n"
             + block(adapter, "    func selection(", "    func locator(for selection:")
             + block(adapter, "    private func currentUnitSelection(", "    private func document(")
@@ -218,10 +218,10 @@ def run():
             'static func reference(for locator: TextLocator) -> String { if case .canonicalRef(let ref) = locator.position { return ref }; return locator.persistenceKey }\n'
             'func cacheKey(providerID: String, reference: String) -> String { "\\(providerID):\\(reference)" }\n'
             + notes + contains + "}\n",
-            block(adapter, "enum MaktabahTorahInspectorFormatting", "    static func relationshipKind(") + "}\n",
+            block(adapter, "enum MaayanotTorahInspectorFormatting", "    static func relationshipKind(") + "}\n",
             "@MainActor final class DocumentScopeFixture {\n"
             "let coordinator = BackendCoordinator.shared\n"
-            "let otzaria = OtzariaMaktabahBridge(database: SQLiteDatabase(path: CommandLine.arguments[3]))\n"
+            "let otzaria = OtzariaMaayanotBridge(database: SQLiteDatabase(path: CommandLine.arguments[3]))\n"
             "var preferredMode: LibraryReaderTextMode = .source\n"
             "var locators: [String: TextLocator] = [:]\n"
             "var units: [String: OtzariaReadingUnit] = [:]\n"

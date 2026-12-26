@@ -159,7 +159,7 @@ final class OccurrenceAppFixture: @unchecked Sendable {
     }
 
     var snapshot: ActionBackendSnapshot {
-        .init(backend: .otzaria, generation: OtzariaMaktabahBridge.shared.generationSnapshot())
+        .init(backend: .otzaria, generation: OtzariaMaayanotBridge.shared.generationSnapshot())
     }
     func invocation(milliseconds: UInt64 = 5_000) -> ActionPortInvocation {
         .init(requestId: UUID(), snapshot: snapshot,

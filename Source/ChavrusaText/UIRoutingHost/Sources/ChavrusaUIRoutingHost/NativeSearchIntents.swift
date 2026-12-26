@@ -59,7 +59,7 @@ public enum NativeSearchIntentSort: String, AppEnum {
 public struct ShowSearchResultsIntent: AppIntent {
     public static let title: LocalizedStringResource = "Show search results"
     public static let description = IntentDescription(
-        "Search for an exact phrase in the current library and display its results in the selected Maktabah window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library.")
+        "Search for an exact phrase in the current library and display its results in the selected Maayanot window. Book filters are available in the Otzaria library. Sorting choices depend on the selected library.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Search phrase") public var query: String
     @Parameter(title: "Books (optional)") public var books: [NativeSearchScopeEntity]?

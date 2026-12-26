@@ -1,7 +1,7 @@
 """Extract the complete app waiter into the established explicit native shell."""
 import hashlib,json,pathlib,subprocess,sys
 root=pathlib.Path(__file__).resolve().parents[1]
-source_path='Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift'
+source_path='Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift'
 before='--before' in sys.argv
 raw=subprocess.check_output(['git','-C',str(root),'show','41cb39e3df7ee8e8d942d2f12d961efad83a41b7:'+source_path]) if before else (root/source_path).read_bytes()
 source=raw.decode().replace('\r\n','\n')

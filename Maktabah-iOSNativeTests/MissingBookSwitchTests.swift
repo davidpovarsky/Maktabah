@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// A saved tab whose book is gone used to refuse its whole library, or its whole study group, at every try
 /// (FORK_DECISIONS: "A missing book takes its own tab, not the library"). The catalogue here is made up.
@@ -158,7 +158,7 @@ final class MissingBookSwitchTests: XCTestCase {
     private func withOpenLibrary(_ snapshot: LibraryCatalogSnapshot, _ body: () async throws -> Void) async throws {
         let coordinator = BackendCoordinator.shared, before = coordinator.activeBackendID
         coordinator.register(.init(id: Self.target, sourceDescription: "invented", capabilities: [.catalog],
-            catalog: InventedLibrary(snapshot: snapshot), usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+            catalog: InventedLibrary(snapshot: snapshot), usesNativeMaayanotDataPath: false, invalidateTransientState: {}))
         var failure: Error?
         do {
             try coordinator.commitChecked(Self.target)

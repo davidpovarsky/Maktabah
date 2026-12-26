@@ -59,14 +59,14 @@ enum iOSTab { case viewer, library
 }
 // The real root publisher has an optional TOC parent. It remains nil in every
 // control; these signatures permit compilation, not TOC behavior or authority.
-@MainActor final class MaktabahNativeTOCQueryParentPublication {
+@MainActor final class MaayanotNativeTOCQueryParentPublication {
     func retire() {}
-    func originalColumnWillChange(root: MaktabahNativeRootPublicationSource, to: NavigationSplitViewVisibility) {}
-    func originalColumnDidChange(root: MaktabahNativeRootPublicationSource, actual: NavigationSplitViewVisibility) {}
-    func originalSelectionWillChange(root: MaktabahNativeRootPublicationSource, to: iOSTab) {}
-    func originalSelectionDidChange(root: MaktabahNativeRootPublicationSource, actual: iOSTab) {}
-    func originalSettingsWillChange(root: MaktabahNativeRootPublicationSource, to: Bool) {}
-    func originalSettingsDidChange(root: MaktabahNativeRootPublicationSource, actual: Bool) {}
+    func originalColumnWillChange(root: MaayanotNativeRootPublicationSource, to: NavigationSplitViewVisibility) {}
+    func originalColumnDidChange(root: MaayanotNativeRootPublicationSource, actual: NavigationSplitViewVisibility) {}
+    func originalSelectionWillChange(root: MaayanotNativeRootPublicationSource, to: iOSTab) {}
+    func originalSelectionDidChange(root: MaayanotNativeRootPublicationSource, actual: iOSTab) {}
+    func originalSettingsWillChange(root: MaayanotNativeRootPublicationSource, to: Bool) {}
+    func originalSettingsDidChange(root: MaayanotNativeRootPublicationSource, actual: Bool) {}
 }
 @MainActor final class AnyCancellable {}
 @MainActor final class PublisherBoundary {
@@ -194,7 +194,7 @@ struct ReaderTabBoundary { let id: UUID; let book: BooksData; let viewModel: Rea
     var manager: iOSNavigationManager
     var ready = true
     var sidebar: SidebarBoundary?
-    var rootPublications: MaktabahNativeRootPublicationSource? = .init()
+    var rootPublications: MaayanotNativeRootPublicationSource? = .init()
     private var selected = iOSTab.viewer
     private var settings = false
     var selectedTab: Binding<iOSTab> {
@@ -255,14 +255,14 @@ struct CommandBoundary {
     // ORIGINAL_CHAT_REVISION_DECLARATION
     // ORIGINAL_HISTORY_DECLARATIONS
     @ObservationIgnored var readerToolEditorPublicationRevision: UInt64? = 0
-    @ObservationIgnored var noteEditorOwner: MaktabahNativeNoteEditorOwner?
-    @ObservationIgnored var noteDraftBinding: MaktabahNativeNoteDraftBinding?
+    @ObservationIgnored var noteEditorOwner: MaayanotNativeNoteEditorOwner?
+    @ObservationIgnored var noteDraftBinding: MaayanotNativeNoteDraftBinding?
     @ObservationIgnored var command: CommandBoundary?
     let bindings: BindingsBoundary
     let sceneID = UIStableID(rawValue: "synthetic-portable-scene")
     let presentation = PresentationBoundary()
     let originalAnnotationPresentationPublication = NativeComponentSourcePublication()
-    var workspaceProjectionSource: MaktabahNativeWorkspaceProjectionSource?
+    var workspaceProjectionSource: MaayanotNativeWorkspaceProjectionSource?
     var hasOriginalWorkspacePresentation = false
     var hasOriginalSefariaSurface = false
     var retainedSefariaSurface = false
@@ -325,13 +325,13 @@ struct CommandBoundary {
     let manager: iOSNavigationManager
     let scene: SceneBoundary
     let workspace: WorkspaceBoundary
-    let owner: MaktabahNativeNoteEditorOwner
+    let owner: MaayanotNativeNoteEditorOwner
     let annotationOwnerID = UUID()
     let searchOwnerID = UUID()
     let nativeWindow = UIWindow()
     let nativeSourceView = UIView()
-    let nativeWindowSource = MaktabahNativeWindowSource()
-    let nativeWorkspaceOwner = MaktabahNativeWorkspaceOwner()
+    let nativeWindowSource = MaayanotNativeWindowSource()
+    let nativeWorkspaceOwner = MaayanotNativeWorkspaceOwner()
     let nativeWorkspace: StudyWorkspaceNavigationAdapter
     init() throws {
         let text = "ראש — שָׁלוֹם 😀 סוף"

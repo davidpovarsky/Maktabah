@@ -66,8 +66,8 @@ final class CatalogSQLiteWriter: Sendable {
     /// Isolated configurations never consult the active backend.
     private func requireUpdateTarget(_ path: String?) throws {
         guard configProvider is LiveConfigurationProvider else { return }
-        guard let path else { throw MaktabahBookUpdateSafety.Failure.missingFile }
-        try MaktabahBookUpdateSafety.requireExistingWritableFile(path)
+        guard let path else { throw MaayanotBookUpdateSafety.Failure.missingFile }
+        try MaayanotBookUpdateSafety.requireExistingWritableFile(path)
     }
 
     func withMainDatabase<T>(_ work: (OpaquePointer) throws -> T) throws -> T {

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The iPad reader is a split view and must never stand inside a screen's NavigationStack: there SwiftUI could lay
 /// it out thousands of times on a busy device. The loop itself comes and goes, so this checks the structure of the
@@ -40,7 +40,7 @@ final class ReaderStageTests: XCTestCase {
         @State var tab: iOSTab
         @State private var columns: NavigationSplitViewVisibility = .detailOnly
         @State private var settings = false
-        @State private var publications = MaktabahNativeRootPublicationSource()
+        @State private var publications = MaayanotNativeRootPublicationSource()
         @State private var sidebar = ReaderSidebarPageCoordinator()
 
         var body: some View {
@@ -65,7 +65,7 @@ final class ReaderStageTests: XCTestCase {
         var restoresSavedSession = false
         @State var tab: iOSTab
         @State private var settings = false
-        @State private var publications = MaktabahNativeRootPublicationSource()
+        @State private var publications = MaayanotNativeRootPublicationSource()
 
         var body: some View {
             iPhoneLayout(bManager: manager,

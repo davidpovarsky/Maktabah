@@ -17,7 +17,7 @@ import sys
 SCHEMA = "otzaria.mac-prepared-inputs/1"
 BUILD_STATUS = "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
 PRODUCT_PATHS = [
-    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
     "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
     "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest",
 ]

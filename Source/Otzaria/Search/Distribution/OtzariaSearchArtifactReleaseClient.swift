@@ -202,7 +202,7 @@ private extension OtzariaSearchArtifactReleaseClient {
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
-        request.setValue("Maktabah-iOS-Otzaria-Search", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot-iOS-Otzaria-Search", forHTTPHeaderField: "User-Agent")
         return request
     }
 

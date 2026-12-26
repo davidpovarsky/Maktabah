@@ -399,7 +399,7 @@ def run_native(report):
              if "iPad Pro" in item["name"] and "11-inch" in item["name"]]
     require(types, "No original 11-inch iPad type for the matched runtime")
     device_type = sorted(types, key=lambda item: item["name"])[-1]
-    app = ROOT / "build/hq-stage2/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/hq-stage2/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     require(app.is_dir(), "Original app product is missing")
     udid = command(["xcrun", "simctl", "create", "Otzaria-v32-" + report["checkout_sha"][:12],
                     device_type["identifier"], runtime])

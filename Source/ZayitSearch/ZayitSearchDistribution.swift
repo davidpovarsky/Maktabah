@@ -684,7 +684,7 @@ private extension ZayitSearchArtifactService {
         }
         let url = URL(string: "https://api.github.com/repos/\(Self.repository)/releases?per_page=100")!
         var request = URLRequest(url: url)
-        request.setValue("Maktabah-iOS-Zayit", forHTTPHeaderField: "User-Agent")
+        request.setValue("Maayanot-iOS-Zayit", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             throw ZayitSearchDistributionError.unavailable

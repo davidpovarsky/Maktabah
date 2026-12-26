@@ -48,18 +48,18 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     // The exact original mode setter remains the sole publisher. These fixed
     // weak hooks cannot call UI, a renderer, admission, or an arbitrary observer.
-    @ObservationIgnored private(set) weak var nativeTOCQueryParent: MaktabahNativeTOCQueryParentPublication?
+    @ObservationIgnored private(set) weak var nativeTOCQueryParent: MaayanotNativeTOCQueryParentPublication?
     @ObservationIgnored private(set) var nativeTOCModeWriteDepth: UInt64? = 0
-    @ObservationIgnored private weak var nativeTOCModeWriteOwner: MaktabahNativeTOCQueryParentPublication?
+    @ObservationIgnored private weak var nativeTOCModeWriteOwner: MaayanotNativeTOCQueryParentPublication?
 
-    func attachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) throws {
+    func attachNativeTOCQueryParent(_ original: MaayanotNativeTOCQueryParentPublication) throws {
         guard nativeTOCModeWriteDepth == 0, nativeTOCQueryParent == nil else {
             nativeTOCQueryParent?.retire(); original.retire()
             throw UIRouteError(.staleState, "native_toc_mode_publication_busy")
         }
         nativeTOCQueryParent = original
     }
-    func detachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) {
+    func detachNativeTOCQueryParent(_ original: MaayanotNativeTOCQueryParentPublication) {
         guard nativeTOCQueryParent === original else { return }
         nativeTOCQueryParent = nil
     }
@@ -105,7 +105,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     @ObservationIgnored private weak var activeReaderTabPresentation: ActiveReaderTabPresentation?
     private(set) var selectedBookPresentationRevision: UInt64? = 0
     private(set) var selectedBookPresentationMode: AppMode?
-    @ObservationIgnored let nativeBookInfoSetterPublication = MaktabahNativeBookInfoSetterPublication()
+    @ObservationIgnored let nativeBookInfoSetterPublication = MaayanotNativeBookInfoSetterPublication()
     var selectedBookForInfo: BooksData? {
         willSet { nativeBookInfoSetterPublication.originalWillSet(newValue) }
         didSet { nativeBookInfoSetterPublication.originalDidSet(selectedBookForInfo) }
@@ -482,7 +482,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
         var hasPublishedBook: Bool { bookPhase == .published }
 
         fileprivate init(requestID: UUID, manager: iOSNavigationManager, tab: ReaderTab) throws {
-            guard !MaktabahApp.isIpad, manager.activeTabId == tab.id,
+            guard !MaayanotApp.isIpad, manager.activeTabId == tab.id,
                   manager.selectedBook == nil, manager.selectedBookPresentationMode == nil,
                   let revision = manager.selectedBookPresentationRevision, revision < .max else {
                 throw StudyWorkspaceError.invalidMembership
@@ -492,7 +492,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
         private func originalOwner() throws -> iOSNavigationManager {
             guard phase != .invalid, phase != .released, let manager,
-                  manager.activeReaderTabPresentation === self, !MaktabahApp.isIpad,
+                  manager.activeReaderTabPresentation === self, !MaayanotApp.isIpad,
                   manager.activeTabId == tab.id else { throw StudyWorkspaceError.invalidMembership }
             let matches = manager.openTabs.filter { $0.id == tab.id }
             guard matches.count == 1, let actual = matches.first,
@@ -683,7 +683,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 }
                 await Task.yield()
 
-                if !MaktabahApp.isIpad, self?.selectedBook != nil {
+                if !MaayanotApp.isIpad, self?.selectedBook != nil {
                     // Do not automatically push a new book if there is already an active reader on iPhone
                 } else {
                     self?.presentReader(book, options: OpenBookOptions(contentId: initialContentId))

@@ -15,7 +15,7 @@ SOURCE_PATHS=[BASE+p for p in ["AnnotationEditorPresentationHost.swift","Annotat
     "AnnotationEditorDraftSwitch.swift"]]+["Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift"]
 PARENT_PATHS=["Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
               "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
-              "Source/UI/iOS/MaktabahApp.swift"]
+              "Source/UI/iOS/MaayanotApp.swift"]
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def utc(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def allocated(p): return int(subprocess.check_output(["du","-sk",str(p)],text=True).split()[0])*1024

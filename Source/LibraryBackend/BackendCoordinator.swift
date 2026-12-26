@@ -380,8 +380,8 @@ final class BackendCoordinator {
         activeCapabilities
     }
 
-    var usesNativeMaktabahDataPath: Bool {
-        registrations[activeBackendID]?.usesNativeMaktabahDataPath ?? true
+    var usesNativeMaayanotDataPath: Bool {
+        registrations[activeBackendID]?.usesNativeMaayanotDataPath ?? true
     }
 
     var activeSourceDescription: String {

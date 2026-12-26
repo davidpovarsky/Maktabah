@@ -118,7 +118,7 @@ class Producer:
             "fullReleaseAcceptance": False, "originalInputs": [], "cases": [],
             "orchestrationBudget": orchestration_budget(self.repo)}
         self.products = self.build / "DerivedData/Build/Products"
-        self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
+        self.app = self.products / "Debug-iphonesimulator/Maayanot.app"
         self.temporary_tests = {}; self.host = None; self.host_log = None; self.language_before = None
         self.hanlin = None; self.fresh_simulator_owner = args.fresh_simulator_owner
 
@@ -196,7 +196,7 @@ class Producer:
         share = self.phase.get("shareSurface")
         share_evidence = None
         if share is not None:
-            path = self.extensions["MaktabahShare"] / "Info.plist"
+            path = self.extensions["MaayanotShare"] / "Info.plist"
             require(path.is_file() and not path.is_symlink()
                     and path.resolve().is_relative_to(self.installed_app.resolve())
                     and 0 < path.stat().st_size <= 1_048_576, "Missing bounded owned Share metadata")
@@ -266,11 +266,11 @@ class Producer:
                               "hanlinPassage": "Passage", "hanlinConnection": "Saved model connection"}.items():
                 label(name, self.installed_app,
                     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings", "SystemIntegration", key)
-        for target in ["MaktabahAction", "MaktabahShare"]:
+        for target in ["MaayanotAction", "MaayanotShare"]:
             if target not in self.extensions:
                 continue
             bundle = self.extensions[target]
-            if target == "MaktabahAction":
+            if target == "MaayanotAction":
                 name, catalog = "actionTitle", "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings"
             else:
                 surface = self.phase["shareSurface"]

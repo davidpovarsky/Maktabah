@@ -52,18 +52,18 @@ struct FixtureBook { let id: Int; let backendLocator: TextLocator? }
     }
     func reservedNativeReader(requestID: UUID) throws -> Reservation { throw ActionPortError.notSupported }
 }
-@MainActor enum MaktabahNativeReaderBinding {
+@MainActor enum MaayanotNativeReaderBinding {
     // The actual adapter's unrelated reader-content branch is deliberately not
     // enabled by this Inspector fixture. No fake successful reader resolution.
     static func appDestination(_ content: ActionReaderDestination) throws -> LibraryReaderDestination {
         throw ActionPortError.notSupported
     }
 }
-enum MaktabahNativeRootDestination { case search, tableOfContents; var isAvailable: Bool { true } }
+enum MaayanotNativeRootDestination { case search, tableOfContents; var isAvailable: Bool { true } }
 @MainActor final class HistoryViewModel { static let shared = HistoryViewModel(); var searchText = "" }
 struct FixtureSceneBindings {
     let manager: iOSNavigationManager
-    func isRootAvailable(_ destination: MaktabahNativeRootDestination) -> Bool { true }
+    func isRootAvailable(_ destination: MaayanotNativeRootDestination) -> Bool { true }
 }
 // UIKit's evidence is the explicit boundary: tests independently control these
 // facts. No claim is made that a real UIKit view appeared or became hittable.
@@ -81,7 +81,7 @@ enum NativeSurfaceWitness {
     let workspace: StudyWorkspaceNavigationAdapter
     var renderedReader = true
     func surface(_ kind: Surface) throws -> NativeSurfaceState? {
-        guard let reader = MaktabahNativeInspectorBinding.currentReader(in: manager),
+        guard let reader = MaayanotNativeInspectorBinding.currentReader(in: manager),
               let destination = reader.currentDestination else { return nil }
         let group = UIStableID(rawValue: workspace.projection.groupID.uuidString)!
         let profile = UIStableID(rawValue: workspace.projection.profileID.uuidString)!
@@ -100,7 +100,7 @@ enum NativeSurfaceWitness {
     }
     func hasRenderedReaderEvidence(sceneID: UIStableID) -> Bool { renderedReader }
     func identity() throws -> NativeSceneIdentity {
-        let reader = MaktabahNativeInspectorBinding.currentReader(in: manager)
+        let reader = MaayanotNativeInspectorBinding.currentReader(in: manager)
         return .init(topLevel: 0, activeTabID: manager.activeTabId.flatMap { .init(rawValue: $0.uuidString) },
             section: try reader?.currentDestination.map { try ActionAppIdentityBridge.actionRef($0.sectionLocator) },
             selectedRange: .init(location: 2, length: 3),
@@ -121,7 +121,7 @@ enum NativeSurfaceWitness {
     var command: UISceneCommand?
     var visible: [UIDestinationID: NativeSurfaceWitness.Evidence] = [:]
     var visibilityChecks: [UIDestinationID: @MainActor () -> NativeSurfaceWitness.Evidence?] = [:]
-    var inspectorBinding: MaktabahNativeInspectorBinding?
+    var inspectorBinding: MaayanotNativeInspectorBinding?
     var noteDraftBinding: FixtureNoteBinding?
     init(sceneID: UIStableID, directory: NativeSceneDirectory, manager: iOSNavigationManager,
          workspace: StudyWorkspaceNavigationAdapter) {
@@ -187,9 +187,9 @@ struct FixturePorts: ActionResolverPort, ActionSearchPort {
     let lease: NativeNavigationAuthority.Lease
     let directory: NativeSceneDirectory
     let workspace: StudyWorkspaceNavigationAdapter
-    let owner = MaktabahNativeWorkspaceOwner()
+    let owner = MaayanotNativeWorkspaceOwner()
     let session: FixtureSceneSession
-    let host: MaktabahNativePublicBindingAdapter
+    let host: MaayanotNativePublicBindingAdapter
     let core: ActionExecutor
     let context: ActionExecutionContext
     let invocation: ActionPortInvocation

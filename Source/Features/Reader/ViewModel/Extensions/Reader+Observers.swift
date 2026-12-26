@@ -27,7 +27,7 @@ extension ReaderViewModel {
 
     /// Lifecycle events describe the original Maktabah library only. A book
     /// shown by another backend can share a numeric ID but never its lifetime.
-    private var followsMaktabahLibraryLifecycle: Bool {
+    private var followsMaayanotLibraryLifecycle: Bool {
         currentBook?.backendLocator == nil && !OtzariaBookConnectionAdapter.isEnabled
     }
 
@@ -38,7 +38,7 @@ extension ReaderViewModel {
         #else
         let resetsEveryBook = false
         #endif
-        guard resetsEveryBook || followsMaktabahLibraryLifecycle else { return }
+        guard resetsEveryBook || followsMaayanotLibraryLifecycle else { return }
         switch event {
         case let .deleted(bookIds, _, removedFromCatalog):
             guard let book = currentBook, bookIds.contains(book.id) else { return }

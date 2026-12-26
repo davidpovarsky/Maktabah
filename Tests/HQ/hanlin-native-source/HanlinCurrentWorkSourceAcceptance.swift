@@ -5,13 +5,13 @@ import Foundation
     let reader = ReaderViewModel()
     let id = UUID()
     let book: BooksData
-    var projection: MaktabahNativeSceneProjection
+    var projection: MaayanotNativeSceneProjection
     static func ref(_ line: Int, work: String = "book:3891", backend: BackendID = .otzaria) -> TextLocator {
         .init(backend: backend, workKey: work, position: .legacyLine(line))
     }
     init(request: Int = 522) {
         BackendCoordinator.shared.activeBackendID = .otzaria
-        MaktabahApp.isIpad = true
+        MaayanotApp.isIpad = true
         book = .init(id: 3891, backendLocator: Self.ref(0))
         projection = .init(manager: manager)
         reader.currentBook = book

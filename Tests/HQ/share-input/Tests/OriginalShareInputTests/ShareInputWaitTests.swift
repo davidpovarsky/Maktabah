@@ -22,7 +22,7 @@ final class ShareInputWaitTests: XCTestCase {
 
     func testAFailedPagePropertyListLeavesTheText() async throws {
         let page = provider(.propertyList) { $0(nil, URLError(.cannotOpenFile)) }
-        let input = try await MaktabahExtensionInputLoader.load(
+        let input = try await MaayanotExtensionInputLoader.load(
             items: item([page, NSItemProvider(object: "In the beginning" as NSString)]))
         XCTAssertEqual(input.text, "In the beginning")
     }
@@ -30,7 +30,7 @@ final class ShareInputWaitTests: XCTestCase {
     func testASilentAttachmentIsLeftBehind() async throws {
         let silent = provider(.propertyList) { _ in }
         let started = Date()
-        let input = try await MaktabahExtensionInputLoader.load(
+        let input = try await MaayanotExtensionInputLoader.load(
             items: item([silent, NSItemProvider(object: "In the beginning" as NSString)]), patience: .milliseconds(300))
         XCTAssertEqual(input.text, "In the beginning")
         XCTAssertLessThan(Date().timeIntervalSince(started), 5)
@@ -38,18 +38,18 @@ final class ShareInputWaitTests: XCTestCase {
 
     func testOnlySilenceEndsInAnError() async {
         do {
-            _ = try await MaktabahExtensionInputLoader.load(
+            _ = try await MaayanotExtensionInputLoader.load(
                 items: item([provider(.propertyList) { _ in }]), patience: .milliseconds(100))
             XCTFail("nothing was read")
         } catch {}
     }
 
     func testTooMuchTextIsStillRefused() async {
-        let long = String(repeating: "a", count: MaktabahSharedInput.maximumTextBytes + 1)
+        let long = String(repeating: "a", count: MaayanotSharedInput.maximumTextBytes + 1)
         do {
-            _ = try await MaktabahExtensionInputLoader.load(
+            _ = try await MaayanotExtensionInputLoader.load(
                 items: item([NSItemProvider(object: long as NSString), NSItemProvider(object: "short" as NSString)]))
             XCTFail("more than the limit")
-        } catch { XCTAssertEqual(error as? MaktabahShareInputError, .tooLarge) }
+        } catch { XCTAssertEqual(error as? MaayanotShareInputError, .tooLarge) }
     }
 }

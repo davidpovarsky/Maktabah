@@ -73,8 +73,8 @@ final class SQLiteDatabase: @unchecked Sendable {
         return mapped
     }
 }
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge(database: SQLiteDatabase(path: "unused"))
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge(database: SQLiteDatabase(path: "unused"))
     let database: SQLiteDatabase
     var currentReadingUnitMode: OtzariaUnitMode = .chapter
     var cachedAnchor: OtzariaLineAnchor?

@@ -30,7 +30,7 @@ CONTRACT_PATHS = [
     "Source/SefariaEmbedded/Bridge",
     "Source/SefariaEmbedded/Runtime",
     "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
-    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaayanotBackgroundLibraryService.swift",
 ]
 PACKAGES = ["expo", "expo-modules-core", "expo-file-system", "react-native",
             "metro", "@react-native/metro-config", "react-native-svg-transformer"]

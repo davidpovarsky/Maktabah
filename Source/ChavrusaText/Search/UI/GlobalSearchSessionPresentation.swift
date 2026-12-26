@@ -71,8 +71,15 @@ extension UnifiedSearchSessionController {
         hasSubmitted && (configurationInvalidated || submittedConfiguration != requestConfiguration)
     }
 
-    /// The books, engine and options are still those of the shown results, so
-    /// these stay (dimmed) while the words are edited.
+    /// The words in the field are no longer those that were searched.
+    var wordsChanged: Bool {
+        submittedConfiguration?.first != requestConfiguration.first
+    }
+
+    /// The advanced options or the book filter are open: more choices may follow.
+    var isChoosingSettings: Bool { showsAdvancedOptions || showsBookFilterSheet }
+
+    /// The books, engine and options are still those of the shown results.
     var onlyWordsChanged: Bool {
         guard let submittedConfiguration else { return false }
         return submittedConfiguration.dropFirst() == requestConfiguration.dropFirst()
@@ -83,7 +90,7 @@ extension UnifiedSearchSessionController {
         // A cleared field is a new start, not outdated results.
         if resultsAreDirty, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return .history }
         return SearchPlaceholderTiming.screenAtSubmit(
-            isDirty: resultsAreDirty, onlyWordsChanged: onlyWordsChanged, hasSubmitted: hasSubmitted,
+            isDirty: resultsAreDirty, wordsChanged: wordsChanged || stoppedUnanswered, hasSubmitted: hasSubmitted,
             wasCancelled: wasCancelled, resultCount: results.count, errorMessage: errorMessage,
             packageMissing: packageMissing)
     }

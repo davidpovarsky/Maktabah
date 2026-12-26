@@ -52,7 +52,7 @@ struct iOSReaderTabView: View {
                 .id(activeTab.id)
                 .toolbar {
                     if usesToolbarDocumentTabs, bManager.openTabs.count > 1 {
-                        if isRegularLayout || MaktabahApp.isIpad {
+                        if isRegularLayout || MaayanotApp.isIpad {
                             ToolbarItem(placement: .principal) {
                                 ReaderTabsView(room: tabsRoom(for: activeTab))
                             }
@@ -74,7 +74,7 @@ struct iOSReaderTabView: View {
                             .foregroundColor(.secondary)
                     }
                 }
-                .modifier(MaktabahNativeRoutingSurface(kind: .emptyReader))
+                .modifier(MaayanotNativeRoutingSurface(kind: .emptyReader))
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { readerWidth = $0 }

@@ -28,7 +28,7 @@ import ChavrusaUIRoutingHost
         let model = makeModel([original])
         model.setBaseCategories([filtered], reload: false)
         model.displayedCategories = [filtered]
-        let binding = MaktabahNativeLibraryQueryBinding(model: model)
+        let binding = MaayanotNativeLibraryQueryBinding(model: model)
         let record = try XCTUnwrap(binding.scopeCatalog(.suggested).first)
         let actual = try binding.retainedCategory(record)
         XCTAssertTrue(actual === original)
@@ -42,7 +42,7 @@ import ChavrusaUIRoutingHost
         second.children = [BooksData(20, "Second book")]
         let displayCopy = second.copy(); displayCopy.children = second.children
         let model = makeModel([first, second]); model.displayedCategories = [displayCopy]
-        let binding = MaktabahNativeLibraryQueryBinding(model: model)
+        let binding = MaayanotNativeLibraryQueryBinding(model: model)
         let records = try binding.scopeCatalog(.suggested)
         XCTAssertEqual(records.count, 2)
         XCTAssertNotEqual(records[0].id, records[1].id)
@@ -57,7 +57,7 @@ import ChavrusaUIRoutingHost
     func testEqualAndABAChildPublicationsRetirePreviouslyIssuedScope() async throws {
         for aba in [false, true] {
             let root = category(1); root.children = [BooksData(10, "Book")]
-            let model = makeModel([root]), binding = MaktabahNativeLibraryQueryBinding(model: model)
+            let model = makeModel([root]), binding = MaayanotNativeLibraryQueryBinding(model: model)
             let record = try XCTUnwrap(binding.scopeCatalog(.suggested).first)
             let original = root.children
             if aba { root.children = [] }
@@ -72,7 +72,7 @@ import ChavrusaUIRoutingHost
     func testChildWriteInProgressCannotBeCapturedAsStableCategory() async throws {
         let root = category(1), model = makeModel([])
         model.rootCategories = [root]
-        let binding = MaktabahNativeLibraryQueryBinding(model: model)
+        let binding = MaayanotNativeLibraryQueryBinding(model: model)
         let before = try XCTUnwrap(binding.scopeCatalog(.suggested).first)
         root.nativeQueryChildrenRevision.willPublish()
         defer { if root.nativeQueryChildrenRevision.revision == nil { root.nativeQueryChildrenRevision.didPublish() } }
@@ -88,7 +88,7 @@ import ChavrusaUIRoutingHost
         for mutation in 0..<5 {
             let root = category(1), model = makeModel([])
             model.rootCategories = [root]
-            let binding = MaktabahNativeLibraryQueryBinding(model: model)
+            let binding = MaayanotNativeLibraryQueryBinding(model: model)
             let record = try XCTUnwrap(binding.scopeCatalog(.suggested).first)
             switch mutation {
             case 0: model.rootCategories = [root] // Equal original publication still invalidates.
@@ -104,7 +104,7 @@ import ChavrusaUIRoutingHost
     func testOriginalDataNotificationRetiresScopeWithoutChangingVisibleMetadata() async throws {
         let root = category(1), model = makeModel([])
         model.rootCategories = [root]
-        let binding = MaktabahNativeLibraryQueryBinding(model: model)
+        let binding = MaayanotNativeLibraryQueryBinding(model: model)
         let record = try XCTUnwrap(binding.scopeCatalog(.suggested).first)
         NotificationCenter.default.post(name: .booksChanged, object: nil)
         XCTAssertThrowsError(try binding.retainedCategory(record))

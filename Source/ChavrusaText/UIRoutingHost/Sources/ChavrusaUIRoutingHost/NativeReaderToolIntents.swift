@@ -38,7 +38,7 @@ public struct NativeNoteDraftLocationQuery: EntityStringQuery {
 
 public struct OpenCommentaryAtLocationIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open commentary at a passage"
-    public static let description = IntentDescription("Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab.")
+    public static let description = IntentDescription("Choose a source passage, a commentary book and an existing Maayanot window. Open the original commentary reader in a new tab.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Book") public var book: NativeBookEntity
     @Parameter(title: "Chapter or passage", query: NativeCommentaryBaseLocationQuery()) public var location: NativeBookLocationEntity
@@ -58,7 +58,7 @@ public struct OpenCommentaryAtLocationIntent: AppIntent {
 
 public struct PrepareReaderNoteDraftIntent: AppIntent {
     public static let title: LocalizedStringResource = "Prepare an unsaved note for a selected passage"
-    public static let description = IntentDescription("Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review.")
+    public static let description = IntentDescription("Choose the exact passage already selected in the original reader and its Maayanot window. Open an unsaved draft in the original note editor for review.")
     public static let supportedModes: IntentModes = .foreground
     @Parameter(title: "Book") public var book: NativeBookEntity
     @Parameter(title: "Selected passage", query: NativeNoteDraftLocationQuery()) public var location: NativeBookLocationEntity

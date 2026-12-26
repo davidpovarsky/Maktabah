@@ -805,7 +805,7 @@
         "assessment": "integration_required",
         "behavior": "Neutral destination bridged to generic Maktabah reader",
         "evidence": [
-          "Source/LibraryBackend/MaktabahBackendAdapter.swift:1",
+          "Source/LibraryBackend/MaayanotBackendAdapter.swift:1",
           "Source/Sefaria/App/SefariaBackend.swift:45"
         ]
       },

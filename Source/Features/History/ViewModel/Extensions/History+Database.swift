@@ -60,7 +60,7 @@ extension HistoryViewModel {
 
         // Books kept by number, from before readings carried their source. They
         // belong to the local library only and join the newer records below.
-        let isLocal = BackendCoordinator.shared.usesNativeMaktabahDataPath
+        let isLocal = BackendCoordinator.shared.usesNativeMaayanotDataPath
         let olderHistory = isLocal ? hIds.compactMap { id in
             booksDict[id].map { (book: $0, date: entriesByBookId[id]?.lastOpenedAt ?? .distantPast) }
         } : []
@@ -84,7 +84,7 @@ extension HistoryViewModel {
                 // one card, at its latest position.
                 var listed: Set<Int> = []
                 let recorded = relevant.filter { $0.lastOpened != .distantPast }.compactMap { entry in
-                    MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryCatalogStore.shared)
+                    MaayanotBackendAdapter.resolveBook(for: entry.locator, in: LibraryCatalogStore.shared)
                         .map { (book: $0, date: entry.lastOpened) }
                 }
                 self.historyBooks = (recorded + olderHistory)
@@ -94,7 +94,7 @@ extension HistoryViewModel {
                 var starred: Set<Int> = []
                 self.favoriteBooks = (publicationEntries.favoriteLocators
                     .filter { $0.backend == active }.compactMap { locator in
-                        MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared)
+                        MaayanotBackendAdapter.resolveBook(for: locator, in: LibraryCatalogStore.shared)
                     } + olderFavorites).filter { starred.insert($0.id).inserted }
                 self.completeQualifiedPublication(publicationLoad, entries: publicationEntries)
             }

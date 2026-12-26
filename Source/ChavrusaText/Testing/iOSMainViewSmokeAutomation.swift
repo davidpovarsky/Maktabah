@@ -189,9 +189,9 @@ struct iOSMainViewSmokeAutomation {
     @MainActor
     private func runSefariaEmbeddedComprehensiveAcceptance() async {
         let report = await SefariaEmbeddedAcceptanceDiagnosticRunner.run(visibleSurfaceProvider: {
-            try await MaktabahNativeRoutingComposition.shared.performOriginalSefariaSurfaceAcceptance(manager: navigationManager)
+            try await MaayanotNativeRoutingComposition.shared.performOriginalSefariaSurfaceAcceptance(manager: navigationManager)
         }, nativeReaderProvider: { locator, epoch in
-            try await MaktabahNativeRoutingComposition.shared.performOriginalSefariaSearchResultAcceptance(
+            try await MaayanotNativeRoutingComposition.shared.performOriginalSefariaSearchResultAcceptance(
                 locator: locator, epoch: epoch, manager: navigationManager)
         }) {
             await self.runBackendSwitchSnapshotRegression()
@@ -300,7 +300,7 @@ struct iOSMainViewSmokeAutomation {
     @MainActor
     private func runBackendSwitchSnapshotRegression() async -> (succeeded: Bool, failureDetail: String?) {
         let model = navigationManager.libraryViewModel
-        let backendsToTest: [BackendID] = OtzariaMaktabahBridge.shared.isEnabled
+        let backendsToTest: [BackendID] = OtzariaMaayanotBridge.shared.isEnabled
             ? [.otzaria, .sefaria, .sefariaEmbedded, .sefaria]
             : [.sefaria, .sefariaEmbedded, .sefaria, .sefariaEmbedded]
         for backend in backendsToTest {
@@ -436,7 +436,7 @@ struct iOSMainViewSmokeAutomation {
 
         case .otzaria:
             _ = try? await OtzariaBootstrapAdapter.restoreForAppLaunch()
-            let linked = try? OtzariaMaktabahBridge.shared.withDatabase { database in
+            let linked = try? OtzariaMaayanotBridge.shared.withDatabase { database in
                 try database.fetch(query: """
                     SELECT l.sourceBookId, sourceLine.lineIndex
                     FROM link l
@@ -450,7 +450,7 @@ struct iOSMainViewSmokeAutomation {
 
             let bookId = linked?.0 ?? 1
             let lineIndex = linked?.1 ?? 1
-            let bookTitle: String = (try? OtzariaMaktabahBridge.shared.withDatabase { database -> String in
+            let bookTitle: String = (try? OtzariaMaayanotBridge.shared.withDatabase { database -> String in
                 let rows = try database.fetch(query: "SELECT title FROM book WHERE id = \(bookId) LIMIT 1") { row in
                     row.string(at: 0) ?? "ספר"
                 }
@@ -488,7 +488,7 @@ struct iOSMainViewSmokeAutomation {
             if inspectorMode != .none {
                 try? await Task.sleep(for: .milliseconds(500))
                 activeTab.viewModel.selectedSegmentLocator = locator
-                if let anchor = await OtzariaMaktabahBridge.shared.lineAnchorAsync(
+                if let anchor = await OtzariaMaayanotBridge.shared.lineAnchorAsync(
                     bookId: bookId,
                     contentId: lineIndex,
                     characterIndex: 0

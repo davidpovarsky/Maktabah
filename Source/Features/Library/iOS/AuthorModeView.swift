@@ -19,13 +19,13 @@ struct AuthorModeView: View {
             } else if OtzariaBackendActivation.isActive {
                 OtzariaAuthorsModeView(onOpenBook: onOpenBook)
             } else {
-                maktabahNarratorsView(viewModel: navigationManager.authorViewModel)
+                maayanotNarratorsView(viewModel: navigationManager.authorViewModel)
             }
         }
     }
 
     @ViewBuilder
-    private func maktabahNarratorsView(viewModel: NarratorViewModel) -> some View {
+    private func maayanotNarratorsView(viewModel: NarratorViewModel) -> some View {
         Group {
             if viewModel.state == .loading {
                 ProgressView("Loading Narrators...")

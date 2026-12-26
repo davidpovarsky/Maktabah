@@ -26,7 +26,7 @@ final class OtzariaAuthorsViewModel: ObservableObject {
 
         do {
             authors = try await Task.detached(priority: .userInitiated) {
-                try OtzariaMaktabahBridge.shared.fetchOtzariaAuthorsWithBookCounts()
+                try OtzariaMaayanotBridge.shared.fetchOtzariaAuthorsWithBookCounts()
             }.value
         } catch {
             errorMessage = error.localizedDescription
@@ -40,7 +40,7 @@ final class OtzariaAuthorsViewModel: ObservableObject {
 
         do {
             let books = try await Task.detached(priority: .userInitiated) {
-                try OtzariaMaktabahBridge.shared.fetchBooksForOtzariaAuthor(authorId: author.id)
+                try OtzariaMaayanotBridge.shared.fetchBooksForOtzariaAuthor(authorId: author.id)
             }.value
             booksByAuthor[author.id] = books
             return books

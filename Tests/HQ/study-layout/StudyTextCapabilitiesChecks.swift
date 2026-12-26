@@ -133,13 +133,13 @@ private struct Workload: Decodable, Sendable {
 }
 private struct Inputs: Decodable, Sendable { let workloads: [Workload] }
 
-private func text(_ bridge: OtzariaMaktabahBridge) throws -> String {
+private func text(_ bridge: OtzariaMaayanotBridge) throws -> String {
     let rows = try bridge.fetchStudyText(bookID: 7, lineIndices: [0])
     try require(rows.count == 1 && rows[0].lineIndex == 0, "Actual fixture text identity changed")
     return rows[0].content
 }
 private func fixture(_ directory: URL, _ name: String, split: Bool = false, body: String = "original") throws
-    -> (writer: SQLiteDatabase, reader: SQLiteDatabase, bridge: OtzariaMaktabahBridge) {
+    -> (writer: SQLiteDatabase, reader: SQLiteDatabase, bridge: OtzariaMaayanotBridge) {
     let path = directory.appendingPathComponent(name + ".sqlite").path
     let writer = try SQLiteDatabase(path: path)
     let journal = try writer.fetch(query: "PRAGMA journal_mode=WAL") { $0.string(at: 0) }
@@ -158,7 +158,7 @@ private func fixture(_ directory: URL, _ name: String, split: Bool = false, body
     }
     let reader = try SQLiteDatabase(path: path, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX)
     try require(sqlite3_db_readonly(reader.dbPointer, "main") == 1, "Fixture must use a real read-only main connection")
-    return (writer, reader, OtzariaMaktabahBridge(database: reader))
+    return (writer, reader, OtzariaMaayanotBridge(database: reader))
 }
 private func split(_ writer: SQLiteDatabase, body: String) throws {
     try writer.transaction {
@@ -180,7 +180,7 @@ private func split(_ writer: SQLiteDatabase, body: String) throws {
     }
 
     @MainActor private static func gatedRead(
-        _ bridge: OtzariaMaktabahBridge, trace: NativeTrace, prefix: String, occurrence: Int = 1,
+        _ bridge: OtzariaMaayanotBridge, trace: NativeTrace, prefix: String, occurrence: Int = 1,
         action: (Task<String, Error>, NativeGate) async throws -> Void
     ) async throws -> Result<String, Error> {
         let gate = NativeGate()
@@ -240,7 +240,7 @@ private func split(_ writer: SQLiteDatabase, body: String) throws {
         try check("dropping TEMP shadow restores original main projection", try text(temp.bridge) == "main split")
 
         let mutableTrace = NativeTrace(); try mutableTrace.attach(ordinary.writer); defer { mutableTrace.detach(ordinary.writer) }
-        let mutable = OtzariaMaktabahBridge(database: ordinary.writer)
+        let mutable = OtzariaMaayanotBridge(database: ordinary.writer)
         _ = try text(mutable); _ = try text(mutable)
         try check("writable main connection preserves original uncached behavior", mutableTrace.inventories == 2)
 
@@ -290,7 +290,7 @@ private func split(_ writer: SQLiteDatabase, body: String) throws {
             try coldResult.get() == "cold changed" && (!warmReuse || coldTrace.inventories == 2),
             details: ["actualColdInventories": coldTrace.inventories])
 
-        var owners: [(SQLiteDatabase, OtzariaMaktabahBridge, NativeTrace)] = []
+        var owners: [(SQLiteDatabase, OtzariaMaayanotBridge, NativeTrace)] = []
         for index in 0..<5 {
             let item = try fixture(out, "bounded-\(index)", body: "owner \(index)")
             let observation = NativeTrace(); try observation.attach(item.reader)
@@ -313,7 +313,7 @@ private func split(_ writer: SQLiteDatabase, body: String) throws {
             var reader: SQLiteDatabase? = try SQLiteDatabase(path: out.appendingPathComponent("bounded-4.sqlite").path,
                 flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX)
             released = reader
-            var bridge: OtzariaMaktabahBridge? = OtzariaMaktabahBridge(database: reader!)
+            var bridge: OtzariaMaayanotBridge? = OtzariaMaayanotBridge(database: reader!)
             _ = try text(bridge!)
             bridge = nil; reader = nil
         }
@@ -346,7 +346,7 @@ private func split(_ writer: SQLiteDatabase, body: String) throws {
         var samples: [[String: Any]] = []
         for sample in 0..<3 {
             let database = try SQLiteDatabase(path: uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI | SQLITE_OPEN_FULLMUTEX, queryOnly: true)
-            let bridge = OtzariaMaktabahBridge(database: database)
+            let bridge = OtzariaMaayanotBridge(database: database)
             let trace = NativeTrace(); try trace.attach(database); defer { trace.detach(database) }
             var actualRecords: [[String: Any]] = []
             let start = Date()

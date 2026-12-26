@@ -21,14 +21,14 @@ struct AskMaktabahPassageIntent: ProgressReportingIntent, CancellableIntent {
     }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetIntent {
-        let selection = MaktabahHanlinPassageSelection(locator: try ActionAppIdentityBridge.appLocator(passage.reference))
-        let control = MaktabahHanlinRequestControl()
+        let selection = MaayanotHanlinPassageSelection(locator: try ActionAppIdentityBridge.appLocator(passage.reference))
+        let control = MaayanotHanlinRequestControl()
         let report = progress
         report.totalUnitCount = -1
         report.completedUnitCount = 0
         report.localizedDescription = String(localized: "Ask about a passage", table: "SystemIntegration")
         let answer = try await withIntentCancellationHandler {
-            try await MaktabahHanlinResponder.shared.answer(question: question, selection: selection,
+            try await MaayanotHanlinResponder.shared.answer(question: question, selection: selection,
                 connectionID: connection.id, control: control) { event in
                     switch event {
                     case .preparing:

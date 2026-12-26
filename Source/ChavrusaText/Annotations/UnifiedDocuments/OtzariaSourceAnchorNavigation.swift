@@ -38,7 +38,7 @@ struct OtzariaSourceAnchorNavigation: Sendable, Equatable {
 
     /// Uses the original URL and registry codecs. Execution still goes through
     /// native public eligibility and canonical reader.open with fresh local state.
-    func publicURL(registry: UIDestinationRegistry, scheme: String = "maktabah") throws -> URL {
+    func publicURL(registry: UIDestinationRegistry, scheme: String = "maayanot") throws -> URL {
         try NativePublicNavigationURLV2.encode(intent, scheme: scheme, registry: registry)
     }
 }

@@ -42,12 +42,13 @@ struct iOSReaderView: View {
     }
 
     var ipad: Bool {
-        MaktabahApp.isIpad
+        MaayanotApp.isIpad
     }
 
     @State private var showingBookInfo = false
     @State private var showingBookAnnotations = false
-    @State private var showingMeeting = false
+    /// Read only by the window itself, so opening it does not draw the page again.
+    @State private var meetingWindow = ReaderMeetingWindow()
     @State private var showingOptions = false
     @State private var showingAnnotationActionSheet = false
     @State private var showingSearch = false
@@ -87,7 +88,7 @@ struct iOSReaderView: View {
     }
 
     private var shouldShowPrimarySidebarButton: Bool {
-        guard MaktabahApp.isIpad else { return false }
+        guard MaayanotApp.isIpad else { return false }
 
         // iPadOS 27 restores the native NavigationSplitView sidebar toggle.
         // Keep the manual fallback only for iPadOS 26 and earlier.
@@ -201,7 +202,7 @@ struct iOSReaderView: View {
             #if canImport(iTorahCommunicationKit) && !MAKTABAH_EXTENSION
             Button(action: {
                 DispatchQueue.main.async {
-                    showingMeeting = true
+                    meetingWindow.isPresented = true
                 }
             }) {
                 Label(StudyWorkspaceText(locale: readerLocale)(.chavruta), systemImage: "person.2")
@@ -255,7 +256,7 @@ struct iOSReaderView: View {
     }
 
     var body: some View {
-        LibraryStudyReaderHost(viewModel: viewModel, meetingVisible: $showingMeeting) {
+        LibraryStudyReaderHost(viewModel: viewModel, meetingWindow: meetingWindow) {
             _ReaderTextContentView(
                 book: book,
                 viewModel: viewModel,
@@ -280,7 +281,7 @@ struct iOSReaderView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .bottomBar)
         .toolbarBackground(.hidden, for: .tabBar)
-        .readerModifier(when: !MaktabahApp.isIpad, transform: { view in
+        .readerModifier(when: !MaayanotApp.isIpad, transform: { view in
             view.toolbarVisibility(
                 isReading ? .hidden : .visible,
                 for: .navigationBar, .bottomBar

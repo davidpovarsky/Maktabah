@@ -20,7 +20,7 @@ struct iOSBookSearchView: View {
     @State private var showingSaveResults = false
 
     private var usesNativeFTS: Bool {
-        BackendCoordinator.shared.usesNativeMaktabahDataPath
+        BackendCoordinator.shared.usesNativeMaayanotDataPath
     }
 
     private func submit() {

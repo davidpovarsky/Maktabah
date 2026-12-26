@@ -17,7 +17,7 @@ class OwnedURLTransportTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.token, self.udid, self.nonce = "private-job-token", str(uuid.uuid4()).upper(), str(uuid.uuid4()).upper()
-        self.url = "maktabah-debug://action/v1/native.history?route=AbC123_-"
+        self.url = "maayanot-debug://action/v1/native.history?route=AbC123_-"
         self.request = Path(self.directory.name) / f"r27-url-{self.token}-{self.nonce}.request.json"
         self.payload = dict(token=self.token, nonce=self.nonce, udid=self.udid, url=self.url)
         self.calls, self.seen = [], set()

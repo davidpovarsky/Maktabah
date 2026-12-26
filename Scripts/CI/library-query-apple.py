@@ -78,7 +78,7 @@ def prepare(repo, out, result):
         raise ValueError("Expected the final, integrated Host53 source")
     paths.update([HANDOFF, SHARED, "Scripts/CI/library-query-apple.py",
                   "Scripts/CI/select-runtime27-toolchain.py", ".github/workflows/otzaria-library-query-apple.yml",
-                  HOST + "/Integration/MaktabahNativeComponentBinding.swift"])
+                  HOST + "/Integration/MaayanotNativeComponentBinding.swift"])
     paths.update(str(p.relative_to(repo)) for p in (repo / CONTROLS).iterdir() if p.is_file())
     if result.get("reuseRetainedApple"):
         paths.update(RETAINED + "/" + name for name in ["RESULT.json", "SOURCE_INPUTS.json", "PROVENANCE.json"])
@@ -204,7 +204,7 @@ def verify_pbx(path):
     document = json.loads(path.read_text())
     objects = document["objects"]
     main = objects[document["rootObject"]]["mainGroup"]
-    wanted = HOST + "/Integration/MaktabahNativeLibraryQueryBinding.swift"
+    wanted = HOST + "/Integration/MaayanotNativeLibraryQueryBinding.swift"
     refs = []
 
     def walk(key, parent, ancestors):

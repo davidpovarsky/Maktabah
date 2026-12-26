@@ -8,7 +8,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
 
     func authors() async throws -> [LibraryAuthor] {
         #if os(iOS)
-        return try OtzariaMaktabahBridge.shared.fetchAuthors().map {
+        return try OtzariaMaayanotBridge.shared.fetchAuthors().map {
             .init(id: "otzaria-author:\($0.id)", name: $0.muallif.nama,
                 biography: $0.muallif.info.isEmpty ? nil : $0.muallif.info)
         }
@@ -19,8 +19,8 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
 
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
         #if os(iOS)
-        let categories = try OtzariaMaktabahBridge.shared.fetchCategories()
-        let books = try OtzariaMaktabahBridge.shared.fetchAllBooks()
+        let categories = try OtzariaMaayanotBridge.shared.fetchCategories()
+        let books = try OtzariaMaayanotBridge.shared.fetchAllBooks()
         var children: [Int?: [CategoryData]] = [:]
         categories.forEach { children[$0.parentId, default: []].append($0) }
         let groupedBooks = Dictionary(grouping: books, by: \BooksData.catId)
@@ -66,7 +66,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                     #endif
                     throw LibraryBackendError.invalidLocator
                 }
-                let bridge = OtzariaMaktabahBridge.shared
+                let bridge = OtzariaMaayanotBridge.shared
                 let generation = try bridge.withDatabase { _ in bridge.generationSnapshot() }
                 let bookID: Int?
                 if locator.workKey.hasPrefix("book:"),
@@ -74,7 +74,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                     bookID = parsed
                 } else if let parsed = Int(locator.workKey) {
                     bookID = parsed
-                } else if let resolved = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: locator.workKey, expectedBookId: 0) {
+                } else if let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(stableKey: locator.workKey, expectedBookId: 0) {
                     bookID = resolved.id
                 } else {
                     bookID = nil
@@ -86,7 +86,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                     throw LibraryBackendError.invalidLocator
                 }
 
-                let mode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+                let mode = OtzariaMaayanotBridge.shared.currentReadingUnitMode
                 // The legacy optional bridge methods log and erase SQL/decode errors.
                 // Preserve those errors here so a failed chapter cannot appear as a
                 // successful single-row fallback or as the last navigation unit.
@@ -128,8 +128,8 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 try Task.checkCancellation()
                 guard generation == bridge.generationSnapshot() else { throw CancellationError() }
                 let content = line == 0
-                    ? OtzariaMaktabahBridge.shared.getFirstContent(bookId: bookID)
-                    : OtzariaMaktabahBridge.shared.getContent(bookId: bookID, contentId: line)
+                    ? OtzariaMaayanotBridge.shared.getFirstContent(bookId: bookID)
+                    : OtzariaMaayanotBridge.shared.getContent(bookId: bookID, contentId: line)
                 guard let content else {
                     #if DEBUG
                     Self.debugLog("stage=fallback_nil errorCategory=invalidLocator bookId=\(bookID) lineIndex=\(line) mode=\(mode.storageValue)")
@@ -137,8 +137,8 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                     throw LibraryBackendError.invalidLocator
                 }
                 let current = TextLocator(backend: .otzaria, workKey: locator.workKey, position: .legacyLine(content.id))
-                let previous = OtzariaMaktabahBridge.shared.getPreviousContent(bookId: bookID, before: content.id)
-                let next = OtzariaMaktabahBridge.shared.getNextContent(bookId: bookID, after: content.id)
+                let previous = OtzariaMaayanotBridge.shared.getPreviousContent(bookId: bookID, before: content.id)
+                let next = OtzariaMaayanotBridge.shared.getNextContent(bookId: bookID, after: content.id)
                 // Newlines inside a SQLite row are not additional SQLite line IDs.
                 let segments = [LibraryTextSegment(locator: current, heRef: content.heRef, primaryText: content.nash, translation: nil)]
                 try Task.checkCancellation()
@@ -170,7 +170,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
             onCancel: { backgroundTask.cancel() }
         )
         try Task.checkCancellation()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         guard result.generation == bridge.generationSnapshot(), result.mode == bridge.currentReadingUnitMode else {
             #if DEBUG
             Self.debugLog("stage=outer_fence_stale errorCategory=cancellation")
@@ -234,14 +234,14 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
             bookID = parsed
         } else if let parsed = Int(work.locator.workKey) {
             bookID = parsed
-        } else if let resolved = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: work.locator.workKey, expectedBookId: 0) {
+        } else if let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(stableKey: work.locator.workKey, expectedBookId: 0) {
             bookID = resolved.id
         } else {
             bookID = nil
         }
         guard let bookID,
-              let book = try OtzariaMaktabahBridge.shared.fetchBook(byId: bookID) else { return [] }
-        let entries = OtzariaMaktabahBridge.shared.getTOCEntries(for: book)
+              let book = try OtzariaMaayanotBridge.shared.fetchBook(byId: bookID) else { return [] }
+        let entries = OtzariaMaayanotBridge.shared.getTOCEntries(for: book)
         let entryIds = Set(entries.map { $0.entryId })
         
         var childrenByParentId: [Int: [TOC]] = [:]
@@ -304,7 +304,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 ids.insert(id)
             } else {
                 #if os(iOS)
-                if let resolved = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: trimmed, expectedBookId: 0) {
+                if let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(stableKey: trimmed, expectedBookId: 0) {
                     ids.insert(resolved.id)
                 }
                 #endif
@@ -331,7 +331,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
         _ request: LibrarySearchRequest,
         pageSearch: @escaping @Sendable (String, OtzariaSearchRequest) async throws -> OtzariaSearchPage
     ) async throws -> LibrarySearchPage {
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         let generation = try bridge.withDatabase { _ in bridge.generationSnapshot() }
         let selectedBookIds: Set<Int>?
         if request.filters.isEmpty {
@@ -344,7 +344,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
             selectedBookIds = resolved
         }
 
-        if let databasePath = OtzariaMaktabahBridge.shared.databasePath {
+        if let databasePath = OtzariaMaayanotBridge.shared.databasePath {
             let indexURL = OtzariaSearchIndexManager.shared.indexURL(for: databasePath)
             if FileManager.default.fileExists(atPath: indexURL.path) {
                 let sortedBookIDs = selectedBookIds?.sorted()
@@ -405,7 +405,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
         }
 
         let fetchLimit = request.limit + 1
-        let results = OtzariaMaktabahBridge.shared.search(
+        let results = OtzariaMaayanotBridge.shared.search(
             query: request.query,
             selectedBookIds: selectedBookIds,
             offset: request.offset,
@@ -441,13 +441,13 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
             bookID = parsed
         } else if let parsed = Int(workKey) {
             bookID = parsed
-        } else if let resolved = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: workKey, expectedBookId: 0) {
+        } else if let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(stableKey: workKey, expectedBookId: 0) {
             bookID = resolved.id
         } else {
             bookID = nil
         }
         guard let bookID else { return nil }
-        return OtzariaMaktabahBridge.shared.workMetadata(for: bookID)
+        return OtzariaMaayanotBridge.shared.workMetadata(for: bookID)
         #else
         throw LibraryBackendError.capabilityUnavailable
         #endif

@@ -20,6 +20,9 @@ enum SearchPlaceholderTiming {
     /// How long the magnifier still circles while the results fade in, so that
     /// its glide ends when they are fully shown.
     static let lensRest = Duration.milliseconds(50)
+    /// A changed setting searches again this long after the last choice, so
+    /// that several books chosen one after another make one search.
+    static let settingsPause = Duration.milliseconds(600)
     /// One round of the magnifier, and its glide back to rest.
     static let lensRound = 1.2
     static let lensReturn = 0.22
@@ -76,20 +79,21 @@ enum SearchPlaceholderTiming {
     /// until the placeholders or the answer arrive: a quick answer then never
     /// flashes another screen in between.
     enum Kept: Equatable {
-        case results, noResults, error(String), missingIndex, cancelled, settingsChanged, history
-        /// Results of the words before the last edit, dimmed; every other
-        /// setting is still the one they were found with.
+        case results, noResults, error(String), missingIndex, cancelled, history
+        /// Results of the words, books or settings before the last change,
+        /// dimmed until the new search has its answer.
         case outdatedResults
     }
 
     /// The same order of screens as the search content view.
-    static func screenAtSubmit(isDirty: Bool, onlyWordsChanged: Bool, hasSubmitted: Bool, wasCancelled: Bool,
+    static func screenAtSubmit(isDirty: Bool, wordsChanged: Bool, hasSubmitted: Bool, wasCancelled: Bool,
                                resultCount: Int, errorMessage: String?, packageMissing: Bool) -> Kept {
-        // Results of other books, another engine or other options would not
-        // match what the controls above them now say.
-        // With no results to keep, edited words are just a new search being typed: the calm start screen,
-        // not the notice, which told of changed settings that nobody had changed.
-        if isDirty { return onlyWordsChanged ? (resultCount > 0 ? .outdatedResults : .history) : .settingsChanged }
+        if isDirty {
+            if resultCount > 0 { return .outdatedResults }
+            // With no results to keep, edited words are just a new search being typed: the calm start screen.
+            if wordsChanged { return .history }
+            // Changed settings search again at once; what was there stays until then.
+        }
         if wasCancelled { return .cancelled }
         if resultCount > 0 { return .results }
         guard hasSubmitted else { return .history }

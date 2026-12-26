@@ -271,7 +271,7 @@ def main():
                         for key in ("id", "name", "size", "digest", "browser_download_url")),
                         "Selected release asset identity changed: " + asset["name"])
             (out / "observed-selected-release.json").write_bytes(raw)
-            app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+            app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
             report["build_before"] = qualified_build_context(app, final_product_source=args.final_product_source)
             info = plistlib.loads((app / "Info.plist").read_bytes())
             bundle_id = info["CFBundleIdentifier"]

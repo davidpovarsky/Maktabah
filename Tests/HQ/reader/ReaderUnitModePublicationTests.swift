@@ -14,8 +14,8 @@ enum UnitLegacyPort {
     static var calls: [String] { state.withLock { $0.calls } }
 }
 @MainActor enum OtzariaBackendActivation { static var isActive = true }
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     var currentReadingUnitMode: OtzariaUnitMode = .line
     func getAvailableReadingUnitModes(bookId: Int) -> [OtzariaUnitLevelOption] { [] }
 }
@@ -49,7 +49,7 @@ enum UnitLegacyPort {
               locator.workKey.hasPrefix("book:"), let bookID = Int(locator.workKey.dropFirst(5)) else {
             throw LibraryBackendError.invalidLocator
         }
-        let mode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+        let mode = OtzariaMaayanotBridge.shared.currentReadingUnitMode
         if failNext { failNext = false; throw LibraryBackendError.unavailableOffline }
         let start: Int
         let count: Int
@@ -121,7 +121,7 @@ enum UnitLegacyPort {
     static func fresh(_ mode: OtzariaUnitMode = .line, legacy: Bool = false) -> ReaderViewModel {
         UnitProvider.shared.reset(); UnitLegacyPort.reset()
         OtzariaBackendActivation.isActive = true
-        OtzariaMaktabahBridge.shared.currentReadingUnitMode = mode
+        OtzariaMaayanotBridge.shared.currentReadingUnitMode = mode
         let backend = BackendCoordinator.shared
         backend.activeBackendID = .otzaria; backend.generation += 1
         backend.configuration[BackendCoordinator.key(target(0))] = .init(structures: [], navigation: [], fallback: [])

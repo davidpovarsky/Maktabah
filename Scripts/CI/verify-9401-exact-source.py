@@ -420,7 +420,7 @@ def source_issues(files, baseline):
     compact = string(COMPACT)
     if (compact.count("Exact9401WorkspaceLifecycle(") != 1 or "await adapter.attach(manager)" not in sidebar
             or "StudyWorkspaceCheckpointObserver(manager: manager, workspace: workspace)" not in sidebar
-            or "if MaktabahApp.isIpad" not in sidebar):
+            or "if MaayanotApp.isIpad" not in sidebar):
         issues.append("FEATURE_COORDINATOR_MISSING")
     if "sidebarCoordinator.page == .contents" not in reader or "sidebarCoordinator.showContents()" not in workspace:
         issues.append("BLOCKED_SHARED_TOC_ACTION_HOOK")

@@ -4952,7 +4952,7 @@ extension FaithfulProductionReleaseTests {
         let routeBytes = try JSONSerialization.data(withJSONObject: route, options: [.sortedKeys])
         let encoded = routeBytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
-        let url = "maktabah-debug://action/v2/native.reader?route=" + encoded
+        let url = "maayanot-debug://action/v2/native.reader?route=" + encoded
         let token = try XCTUnwrap(ProcessInfo.processInfo.environment["R27_URL_TOKEN"])
         let udid = try XCTUnwrap(ProcessInfo.processInfo.environment["R27_URL_UDID"])
         let nonce = UUID().uuidString

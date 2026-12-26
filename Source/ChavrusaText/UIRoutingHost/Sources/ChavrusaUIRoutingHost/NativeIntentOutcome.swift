@@ -7,16 +7,16 @@ public struct NativeIntentOutcome: Error, LocalizedError, Sendable, Equatable {
     public let code: String
     public var errorDescription: String? {
         switch status {
-        case .uiQueued: NSLocalizedString("Maktabah is waiting for the destination to become visible.", comment: "System intent navigation outcome")
-        case .requiresForeground: NSLocalizedString("Open Maktabah to continue navigation.", comment: "System intent navigation outcome")
-        case .requiresBackendSwitch: NSLocalizedString("Select the requested library in Maktabah before continuing.", comment: "System intent navigation outcome")
-        case .needsDisambiguation: NSLocalizedString("Choose the destination window in Maktabah.", comment: "System intent navigation outcome")
-        case .requiresConfirmation: NSLocalizedString("Confirm this request in Maktabah.", comment: "System intent navigation outcome")
+        case .uiQueued: NSLocalizedString("Maayanot is waiting for the destination to become visible.", comment: "System intent navigation outcome")
+        case .requiresForeground: NSLocalizedString("Open Maayanot to continue navigation.", comment: "System intent navigation outcome")
+        case .requiresBackendSwitch: NSLocalizedString("Select the requested library in Maayanot before continuing.", comment: "System intent navigation outcome")
+        case .needsDisambiguation: NSLocalizedString("Choose the destination window in Maayanot.", comment: "System intent navigation outcome")
+        case .requiresConfirmation: NSLocalizedString("Confirm this request in Maayanot.", comment: "System intent navigation outcome")
         case .staleState: NSLocalizedString("The destination changed. Choose it again.", comment: "System intent navigation outcome")
         case .notSupported: NSLocalizedString("This destination is not available in the selected library.", comment: "System intent navigation outcome")
-        case .unavailable: NSLocalizedString("The destination is not ready. Try again in Maktabah.", comment: "System intent navigation outcome")
+        case .unavailable: NSLocalizedString("The destination is not ready. Try again in Maayanot.", comment: "System intent navigation outcome")
         case .cancelled: NSLocalizedString("Navigation was cancelled.", comment: "System intent navigation outcome")
-        default: NSLocalizedString("Maktabah could not display this destination.", comment: "System intent navigation outcome")
+        default: NSLocalizedString("Maayanot could not display this destination.", comment: "System intent navigation outcome")
         }
     }
     public static func requireVisibleAcknowledgement(_ result: UISceneAcknowledgement) throws {

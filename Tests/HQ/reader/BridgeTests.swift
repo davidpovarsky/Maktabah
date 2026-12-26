@@ -5,7 +5,7 @@ private enum ReaderFixtureError: Error { case sourceUnavailable, navigationUnava
 @main struct BridgeTests {
     static func main() async throws {
         let cache = OtzariaReadingUnitSideCache.shared
-        let bridge = OtzariaMaktabahBridge(database: SQLiteDatabase())
+        let bridge = OtzariaMaayanotBridge(database: SQLiteDatabase())
         cache.clear()
         let loaded = bridge.getFirstReadingUnit(bookId: 103, mode: .paragraph)!
         precondition(cache.unit(bookId: 103, contentId: 0, mode: .paragraph) != nil)
@@ -52,7 +52,7 @@ private enum ReaderFixtureError: Error { case sourceUnavailable, navigationUnava
         let replacedBeforeLease = await bridge.lineAnchorAsync(bookId: 103, contentId: 0, characterIndex: 0)
         precondition(replacedBeforeLease == nil, "anchor request started before DB replacement must not adopt the new DB lease")
 
-        let shared = OtzariaMaktabahBridge.shared
+        let shared = OtzariaMaayanotBridge.shared
         shared.resetConnection()
         let empty = SQLiteDatabase()
         empty.lines = []; empty.mappings = []; empty.entries = []

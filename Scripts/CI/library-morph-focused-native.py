@@ -114,11 +114,11 @@ def execute():
     driver = runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))
     products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
     binaries = {}
-    for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app",
+    for bundle in [products / "Maayanot.app", products / "Maktabah-iOSUITests-Runner.app",
                    products / "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]:
         info = plistlib.loads((bundle / "Info.plist").read_bytes())
         binaries[str(bundle.relative_to(ROOT))] = hashlib.sha256((bundle / info["CFBundleExecutable"]).read_bytes()).hexdigest()
-        if bundle.name == "Maktabah.app":
+        if bundle.name == "Maayanot.app":
             driver["capture_palette_code_images"](bundle, info["CFBundleExecutable"])
     for test_run in products.parent.glob("*.xctestrun"):
         shutil.copyfile(test_run, OUT / test_run.name)

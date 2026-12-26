@@ -38,11 +38,11 @@ func runBackendCoordinatorTests() async throws {
     let coordinator = BackendCoordinator(defaults: defaults)
     coordinator.register(.init(id: .otzaria, sourceDescription: "O", capabilities: [.catalog],
         catalog: FixtureCatalog(delay: 500_000_000, title: "old"), text: nil, navigation: nil,
-        search: nil, authors: nil, metadata: nil, relationships: nil, offline: nil, usesNativeMaktabahDataPath: true,
+        search: nil, authors: nil, metadata: nil, relationships: nil, offline: nil, usesNativeMaayanotDataPath: true,
         invalidateTransientState: {}))
     coordinator.register(.init(id: .sefaria, sourceDescription: "S", capabilities: [.catalog],
         catalog: FixtureCatalog(title: "new"), text: nil, navigation: nil,
-        search: nil, authors: nil, metadata: nil, relationships: nil, offline: nil, usesNativeMaktabahDataPath: false,
+        search: nil, authors: nil, metadata: nil, relationships: nil, offline: nil, usesNativeMaayanotDataPath: false,
         invalidateTransientState: {}))
     try expect(coordinator.activeBackendID == .otzaria, "default Otzaria selection")
     try expect(coordinator.committedBackendID == nil, "default backend is not committed")
@@ -118,11 +118,11 @@ func runBackendCoordinatorTests() async throws {
     relationshipCoordinator.register(.init(id: .otzaria, sourceDescription: "O", capabilities: [.links],
         catalog: nil, text: nil, navigation: nil, search: nil, authors: nil, metadata: nil,
         relationships: FixtureRelationships(delay: 500_000_000, backend: .otzaria), offline: nil,
-        usesNativeMaktabahDataPath: true, invalidateTransientState: {}))
+        usesNativeMaayanotDataPath: true, invalidateTransientState: {}))
     relationshipCoordinator.register(.init(id: .sefaria, sourceDescription: "S", capabilities: [.links],
         catalog: nil, text: nil, navigation: nil, search: nil, authors: nil, metadata: nil,
         relationships: FixtureRelationships(backend: .sefaria), offline: nil,
-        usesNativeMaktabahDataPath: false, invalidateTransientState: {}))
+        usesNativeMaayanotDataPath: false, invalidateTransientState: {}))
     let otzariaLocator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1))
     let staleRelationships = Task { try await relationshipCoordinator.links(for: otzariaLocator) }
     try await Task.sleep(nanoseconds: 20_000_000)
@@ -136,9 +136,9 @@ func runBackendCoordinatorTests() async throws {
     try expect(currentRelationships.first?.displayRef == "sefaria", "active relationship provider is selected")
 
     try expect(coordinator.capabilities.contains(.catalog), "coordinator reflects active backend capabilities")
-    try expect(coordinator.usesNativeMaktabahDataPath == false, "Sefaria does not use native Maktabah data path")
+    try expect(coordinator.usesNativeMaayanotDataPath == false, "Sefaria does not use native Maktabah data path")
     coordinator.select(.otzaria)
-    try expect(coordinator.usesNativeMaktabahDataPath == true, "Otzaria uses native Maktabah data path")
+    try expect(coordinator.usesNativeMaayanotDataPath == true, "Otzaria uses native Maktabah data path")
 
     #if OTZARIA_INSPECTOR_MAPPING_TESTS
     try runOtzariaInspectorMappingTests()

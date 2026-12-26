@@ -17,7 +17,7 @@ enum OtzariaBookConnectionAdapter {
         let start = Date()
         log("connect start enabled=true archive=\(archive)")
         do {
-            try OtzariaMaktabahBridge.shared.openIfNeeded()
+            try OtzariaMaayanotBridge.shared.openIfNeeded()
             log("connect done enabled=true archive=\(archive) durationMs=\(elapsedMs(start))")
             return true
         } catch {
@@ -34,7 +34,7 @@ enum OtzariaBookConnectionAdapter {
 
         #if os(iOS)
         let start = Date()
-        let content = OtzariaMaktabahBridge.shared.getContent(
+        let content = OtzariaMaayanotBridge.shared.getContent(
             bookId: bookId,
             contentId: contentId
         )
@@ -50,7 +50,7 @@ enum OtzariaBookConnectionAdapter {
 
         #if os(iOS)
         let start = Date()
-        let content = OtzariaMaktabahBridge.shared.getFirstContent(bookId: bookId)
+        let content = OtzariaMaayanotBridge.shared.getFirstContent(bookId: bookId)
         log("getFirstContent enabled=true bookId=\(bookId) result=\(content == nil ? "nil" : "ok") durationMs=\(elapsedMs(start))")
         return content
         #else
@@ -62,7 +62,7 @@ enum OtzariaBookConnectionAdapter {
         guard isEnabled, let bookId = Int(bkid) else { return nil }
 
         #if os(iOS)
-        return OtzariaMaktabahBridge.shared.getContent(
+        return OtzariaMaayanotBridge.shared.getContent(
             bookId: bookId,
             contentId: page
         )
@@ -76,7 +76,7 @@ enum OtzariaBookConnectionAdapter {
 
         #if os(iOS)
         let start = Date()
-        let content = OtzariaMaktabahBridge.shared.getNextContent(
+        let content = OtzariaMaayanotBridge.shared.getNextContent(
             bookId: currentBook.id,
             after: contentId
         )
@@ -92,7 +92,7 @@ enum OtzariaBookConnectionAdapter {
 
         #if os(iOS)
         let start = Date()
-        let content = OtzariaMaktabahBridge.shared.getPreviousContent(
+        let content = OtzariaMaayanotBridge.shared.getPreviousContent(
             bookId: currentBook.id,
             before: contentId
         )
@@ -106,7 +106,7 @@ enum OtzariaBookConnectionAdapter {
     static func getTotalParts(bkid: String) -> Int? {
         guard isEnabled, let bookId = Int(bkid) else { return nil }
         #if os(iOS)
-        return OtzariaMaktabahBridge.shared.getTotalParts(bookId: bookId)
+        return OtzariaMaayanotBridge.shared.getTotalParts(bookId: bookId)
         #else
         return nil
         #endif
@@ -115,7 +115,7 @@ enum OtzariaBookConnectionAdapter {
     static func getMaxPage(bkid: String) -> Int? {
         guard isEnabled, let bookId = Int(bkid) else { return nil }
         #if os(iOS)
-        return OtzariaMaktabahBridge.shared.getMaxPage(bookId: bookId)
+        return OtzariaMaayanotBridge.shared.getMaxPage(bookId: bookId)
         #else
         return nil
         #endif
@@ -124,7 +124,7 @@ enum OtzariaBookConnectionAdapter {
     static func getMinPage(bkid: String) -> Int? {
         guard isEnabled, let bookId = Int(bkid) else { return nil }
         #if os(iOS)
-        return OtzariaMaktabahBridge.shared.getMinPage(bookId: bookId)
+        return OtzariaMaayanotBridge.shared.getMinPage(bookId: bookId)
         #else
         return nil
         #endif
@@ -135,7 +135,7 @@ enum OtzariaBookConnectionAdapter {
 
         #if os(iOS)
         let start = Date()
-        let entries = OtzariaMaktabahBridge.shared.getTOCEntries(for: book)
+        let entries = OtzariaMaayanotBridge.shared.getTOCEntries(for: book)
         log("getTOCEntries enabled=true bookId=\(book.id) count=\(entries.count) durationMs=\(elapsedMs(start))")
         return entries
         #else

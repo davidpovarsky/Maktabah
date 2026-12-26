@@ -19,7 +19,7 @@ TESTS = {
     "NativeReaderIntentServiceTests": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeReaderIntentServiceTests.swift",
     "NativeReaderCompoundIntentTests": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeReaderCompoundIntentTests.swift",
 }
-COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+COMPOSITION = "Source/ChavrusaText/UIRoutingHost/Integration/MaayanotNativeRoutingComposition.swift"
 INVENTORY = "Tests/HQ/semantic-app-intent/CASES.json"
 
 def sha(data: bytes) -> str:

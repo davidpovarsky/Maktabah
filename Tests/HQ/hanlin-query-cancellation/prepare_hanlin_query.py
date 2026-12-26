@@ -17,7 +17,7 @@ root, output = args.source_root.resolve(), args.output.resolve()
 assert not output.exists()
 output.mkdir(parents=True)
 relative = "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift"
-policy = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift"
+policy = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaayanotHanlinRequestPolicy.swift"
 fixture = root / "Tests/HQ/hanlin-query-cancellation"
 baseline = subprocess.check_output(["git", "-C", str(root), "show", args.baseline + ":" + relative])
 candidate = (root / relative).read_bytes()
@@ -29,7 +29,7 @@ for variant, raw in (("baseline", baseline), ("candidate", candidate)):
     destination.mkdir()
     (destination / "CompleteOriginal.swift").write_bytes(raw)
     text = raw.decode()
-    start = text.index("struct MaktabahHanlinConnectionQuery: EntityStringQuery {")
+    start = text.index("struct MaayanotHanlinConnectionQuery: EntityStringQuery {")
     end = text.rindex("\n#endif")
     query = text[start:end] + "\n"
     assert query.count("func entities(") == 2 and query.count("func suggestedEntities(") == 1

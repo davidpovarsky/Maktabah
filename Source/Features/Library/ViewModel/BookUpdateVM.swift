@@ -173,16 +173,16 @@ final class BookUpdateViewModel {
 
     private func executeBookUpdates(selectedItems: [BookUpdateItem]) async {
         do {
-            let safetyContext = try await MaktabahBookUpdateSafety.preflight()
-            try MaktabahBookUpdateSafety.requireStagingCapacity(totalSelectedSize)
+            let safetyContext = try await MaayanotBookUpdateSafety.preflight()
+            try MaayanotBookUpdateSafety.requireStagingCapacity(totalSelectedSize)
             defer {
-                if (try? MaktabahBookUpdateSafety.requireCurrent(safetyContext)) != nil {
+                if (try? MaayanotBookUpdateSafety.requireCurrent(safetyContext)) != nil {
                     BookUpdateManager.shared.cleanupWorkingDirectory()
                 }
             }
             let authEntries = try await BookUpdateManager.shared.fetchAuthIndexEntriesIfNeeded(from: Self.authCSVURL)
             let authIndexMap = Dictionary(authEntries.map { ($0.authId, $0) }, uniquingKeysWith: { _, latest in latest })
-            try await MaktabahBookUpdateSafety.revalidate(safetyContext)
+            try await MaayanotBookUpdateSafety.revalidate(safetyContext)
 
             let selectedContexts = createSelectedContexts(from: selectedItems)
             for context in selectedContexts {
@@ -200,7 +200,7 @@ final class BookUpdateViewModel {
                 progressMessage = "The download was incomplete. No book updates were applied. Reopen Books Updates after checking the library."
                 return
             }
-            try await MaktabahBookUpdateSafety.revalidate(safetyContext)
+            try await MaayanotBookUpdateSafety.revalidate(safetyContext)
 
             progressMessage = String(localized: .Library.downloadPhaseCompleted(stagedUpdates.count, selectedItems.count))
 

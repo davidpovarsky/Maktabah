@@ -51,7 +51,10 @@ final class AnnotationOriginalEditorSourceObservation {
         mappingSubscription = mapping.source.subscribeInvalidation(owner: self) { owner, _ in
             owner.retire()
         }
-        annotationSubscription = store.events.sink { [lifetime, recordID] event in
+        // The store sends on the writer's thread, often a CloudKit worker. A sink
+        // written here belongs to the main actor and would stop the app there,
+        // so every sink on the store in this file is @Sendable.
+        annotationSubscription = store.events.sink { @Sendable [lifetime, recordID] event in
             if Self.affects(event, id: id, uuid: uuid, recordID: recordID) { lifetime.retire() }
         }
         try requireCurrent()
@@ -91,7 +94,7 @@ final class AnnotationOriginalEditorSourceObservation {
             return
         }
         localSession = session
-        let next = store.events.sink { [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, session, sessionID = session.id] event in
+        let next = store.events.sink { @Sendable [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, session, sessionID = session.id] event in
             if Self.affects(event, id: id, uuid: uuid, recordID: recordID, sessionID: sessionID) {
                 lifetime.retire()
                 session.retire()
@@ -114,7 +117,7 @@ final class AnnotationOriginalEditorSourceObservation {
             throw AnnotationLocalEditorError.wrongOwner
         }
         nativeSource = source
-        let next = store.events.sink { [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, localSession, source, sessionID = localSession.id] event in
+        let next = store.events.sink { @Sendable [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, localSession, source, sessionID = localSession.id] event in
             if Self.affects(event, id: id, uuid: uuid, recordID: recordID, sessionID: sessionID) {
                 lifetime.retire()
                 localSession.retire()
@@ -215,7 +218,7 @@ final class AnnotationOriginalEditorSourceObservation {
             try lifetime.bindLocalAnnotationRetirement(source)
             try presentationLifetime.bindLocalAnnotationRetirement(source)
             localAnnotation = source
-            let next = store.events.sink { [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, local, source, sessionID = local.id] event in
+            let next = store.events.sink { @Sendable [lifetime, id = annotationID, uuid = annotationUUID, recordID = originalRecordID, local, source, sessionID = local.id] event in
                 if Self.affects(event, id: id, uuid: uuid, recordID: recordID, sessionID: sessionID) {
                     lifetime.retire()
                     local.retire()

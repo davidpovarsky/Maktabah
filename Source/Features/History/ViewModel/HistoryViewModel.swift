@@ -188,11 +188,11 @@ final class HistoryQualifiedPublication {
             self.revision = revision
             backend = source.activeBackendID; generation = source.generation
             transition = source.activeTransitionToken
-            qualified = !source.usesNativeMaktabahDataPath && !source.isTransitioning
+            qualified = !source.usesNativeMaayanotDataPath && !source.isTransitioning
         }
         var isCurrent: Bool {
             let source = BackendCoordinator.shared
-            return revision != nil && qualified && !source.usesNativeMaktabahDataPath
+            return revision != nil && qualified && !source.usesNativeMaayanotDataPath
                 && !source.isTransitioning && source.activeBackendID == backend
                 && source.generation == generation && source.activeTransitionToken == transition
         }

@@ -201,7 +201,7 @@ def admitted_context(inputs, contracts):
             "Caller source identity differs from the original admitted checkout/application")
     v40 = contracts["v40"]
     v40_source = v40["source_context"](source["checkout_sha"], allow_build_projection=True)
-    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     require(Path(inputs["app"]) == app and app.resolve(strict=True) == app, "Wrong original built app")
     build = v40["qualified_build_context"](app)
     build_receipt = check_pin(inputs["buildReceipt"])
@@ -521,7 +521,7 @@ def main():
                 case_input["remote"] = remote
             if copied_export is not None:
                 source = Path(copied_export["exportPath"])
-                require(source.name == "maktabah_annotations.json"
+                require(source.name == "maayanot_annotations.json"
                         and digest(source) == copied_export["exportSHA256"], "The actual UI export changed")
                 destination = container / "Documents" / source.name
                 destination.parent.mkdir(exist_ok=True)
@@ -533,7 +533,7 @@ def main():
                     "source": str(source), "destination": str(destination),
                     "sha256": digest(destination), "transformation": "none", "sqliteWrites": 0})
             if reimport:
-                case_input["reimportFilename"] = "maktabah_annotations.json"
+                case_input["reimportFilename"] = "maayanot_annotations.json"
             write(directory / "input.json", case_input)
             environment = os.environ.copy()
             environment.update({

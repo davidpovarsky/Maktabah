@@ -2,7 +2,7 @@
 // This file is not shipped and no runtime success is asserted from these bodies.
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 @MainActor final class BackendCoordinator {
  static let selectionDefaultsKey = "activeLibraryBackend.v1"
  init(initialBackend: BackendID? = nil) {}
@@ -23,8 +23,8 @@ import MaktabahBackgroundCore
 @MainActor enum ActionLiveBackendBridge {
  static func make(coordinator: BackendCoordinator) -> ActionBackendCoordinatorFacade { .init() }
 }
-final class OtzariaMaktabahBridge: Sendable {
- static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: Sendable {
+ static let shared = OtzariaMaayanotBridge()
  func restoreDatabaseIfPossible() throws -> Bool { fatalError() }
 }
 enum ITorahSharedContainer {

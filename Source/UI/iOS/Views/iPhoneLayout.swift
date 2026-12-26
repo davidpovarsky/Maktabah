@@ -11,12 +11,12 @@ import SwiftUI
 
 struct iPhoneLayout: View {
     @Bindable var bManager: iOSNavigationManager
-    @MaktabahNativeRecordedBinding var selectedTab: iOSTab
-    @MaktabahNativeRecordedBinding var showSettings: Bool
+    @MaayanotNativeRecordedBinding var selectedTab: iOSTab
+    @MaayanotNativeRecordedBinding var showSettings: Bool
     @State private var showingAddFavorites = false
     @AppStorage("lastSelectedTab") private var savedSelectedTab: iOSTab = .viewer
     @StateObject private var backendCoordinator = BackendCoordinator.shared
-    @Environment(\.maktabahNativeRoutingSession) private var routingSession
+    @Environment(\.maayanotNativeRoutingSession) private var routingSession
 
     var libraryOnly = false
 
@@ -51,7 +51,7 @@ struct iPhoneLayout: View {
         TabView(selection: shownTab) {
             Tab(iOSTab.viewer.title, systemImage: iOSTab.viewer.icon, value: .viewer) {
                 viewerTabContent
-                    .modifier(MaktabahNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
+                    .modifier(MaayanotNativeViewerParentSurface(manager: bManager, selectedTab: selectedTab))
                     .overlay {
                         FirstFrameTabBarHider(hides: tabBarUnderReader == .hidden)
                             .allowsHitTesting(false).accessibilityHidden(true)
@@ -110,7 +110,7 @@ struct iPhoneLayout: View {
             if selectedTab != canonical {
                 selectedTab = canonical
             }
-            MaktabahNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
+            MaayanotNativeViewerModePublication.perform(host: routingSession?.viewerParentHost,
                 manager: bManager, mode: canonical.appMode) {
                 bManager.switchToMode(canonical.appMode)
             }
@@ -153,7 +153,7 @@ struct iPhoneLayout: View {
     private var viewerTabContent: some View {
         NavigationStack {
             iOSLibraryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .library))
+                .modifier(MaayanotNativeRoutingSurface(kind: .library))
                 .navigationTitle(iOSTab.viewer.title)
                 .pageColouredBar()
                 .adaptiveReaderPush(
@@ -174,7 +174,7 @@ struct iPhoneLayout: View {
     private var searchTabContent: some View {
         NavigationStack {
             SearchModeView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .search))
+                .modifier(MaayanotNativeRoutingSurface(kind: .search))
                 .navigationTitle(iOSTab.search.title)
                 // No zoom on iPhone: when the book closes, UIKit asserts that the
                 // zoom's source is in a window, and here the search screen that
@@ -207,8 +207,9 @@ struct iPhoneLayout: View {
     private var annotationsTabContent: some View {
         NavigationStack {
             AnnotationListView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .annotations))
+                .modifier(MaayanotNativeRoutingSurface(kind: .annotations))
                 .navigationTitle(iOSTab.annotations.title)
+                .opensWithLargeTitle()
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .annotations),
@@ -221,8 +222,9 @@ struct iPhoneLayout: View {
     private var historyTabContent: some View {
         NavigationStack {
             iOSHistoryView()
-                .modifier(MaktabahNativeRoutingSurface(kind: .history))
+                .modifier(MaayanotNativeRoutingSurface(kind: .history))
                 .navigationTitle(iOSTab.history.title)
+                .opensWithLargeTitle()
                 .pageColouredBar()
                 .adaptiveReaderPush(
                     item: readerSelection(in: .history),
@@ -254,6 +256,29 @@ extension View {
     func pageColouredBar() -> some View {
         toolbarBackground(Color.appBackground, for: .navigationBar)
     }
+
+    /// With a search field that is always shown, the system opens the bar of a tab small on its first visit, and
+    /// large on the next ones. `.navigationBarTitleDisplayMode(.large)` changes nothing there (tried).
+    func opensWithLargeTitle() -> some View {
+        markerInFrontOfList { LargeTitleOpening() }
+    }
+}
+
+private struct LargeTitleOpening: UIViewControllerRepresentable {
+    final class Controller: UIViewController {
+        private var hasOpened = false
+
+        override func viewIsAppearing(_ animated: Bool) {
+            super.viewIsAppearing(animated)
+            // Once: a list scrolled by the reader keeps its small title when he comes back from a book.
+            guard !hasOpened else { return }
+            hasOpened = true
+            navigationController?.navigationBar.sizeToFit()
+        }
+    }
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
 }
 
 // MARK: - First frame

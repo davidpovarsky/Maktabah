@@ -7,7 +7,7 @@ private func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
 }
 
 private func inspect(_ bounds: Range<Int>, limit: Int = 40) {
-    let groups = MaktabahSystemMenuPage.groups(in: bounds, maximumItems: limit)
+    let groups = MaayanotSystemMenuPage.groups(in: bounds, maximumItems: limit)
     if bounds.isEmpty {
         expect(groups.isEmpty, "Empty source must produce no ranges")
         return
@@ -38,8 +38,8 @@ for limit in [2, 3, 7, 40, 101] {
 // Recursively expanding a wide actual catalog must enumerate each original
 // occurrence exactly once, including duplicate titles/IDs at different indexes.
 func leaves(_ bounds: Range<Int>) -> [Int] {
-    if bounds.count <= MaktabahSystemMenuPage.maximumItems { return Array(bounds) }
-    return MaktabahSystemMenuPage.groups(in: bounds).flatMap(leaves)
+    if bounds.count <= MaayanotSystemMenuPage.maximumItems { return Array(bounds) }
+    return MaayanotSystemMenuPage.groups(in: bounds).flatMap(leaves)
 }
 for count in [41, 1600, 1601, 80_003] {
     expect(leaves(0..<count) == Array(0..<count), "All original occurrences remain reachable")
@@ -51,8 +51,8 @@ for bounds in [0..<Int.max, (Int.max - 1_000_000)..<Int.max, (Int.max - 1)..<Int
     for chooseLast in [false, true] {
         var current = bounds
         var levels = 0
-        while current.count > MaktabahSystemMenuPage.maximumItems {
-            let children = MaktabahSystemMenuPage.groups(in: current)
+        while current.count > MaayanotSystemMenuPage.maximumItems {
+            let children = MaayanotSystemMenuPage.groups(in: current)
             current = chooseLast ? children.last! : children.first!
             levels += 1
             expect(levels < 32, "Extreme range must reach a leaf with bounded menu depth")
@@ -60,6 +60,6 @@ for bounds in [0..<Int.max, (Int.max - 1_000_000)..<Int.max, (Int.max - 1)..<Int
         }
     }
 }
-expect(MaktabahSystemMenuPage.groups(in: 0..<20, maximumItems: 1).isEmpty, "Invalid fanout is rejected")
-expect(MaktabahSystemMenuPage.groups(in: -1..<20).isEmpty, "Negative source indexes are rejected")
+expect(MaayanotSystemMenuPage.groups(in: 0..<20, maximumItems: 1).isEmpty, "Invalid fanout is rejected")
+expect(MaayanotSystemMenuPage.groups(in: -1..<20).isEmpty, "Negative source indexes are rejected")
 print("PASS: system-menu partition invariants (\(checks) checks)")

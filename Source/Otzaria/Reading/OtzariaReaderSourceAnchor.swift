@@ -83,7 +83,7 @@ enum OtzariaReaderSourceAnchorService {
 
     static func observe() throws -> Observation {
         try Task.checkCancellation()
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         return try bridge.withDatabase { _ in
             let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
             let profile = OtzariaDataProfileRegistry.activeIdentity
@@ -167,7 +167,7 @@ enum OtzariaReaderSourceAnchorService {
         // Only this already-rendered result can identify that root's source line.
         let index = requestedIndex == 0 ? renderedIndex : requestedIndex
         try requireCurrent(observation)
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         guard try bridge.resolveBook(stableKey: locator.workKey, expectedBookId: 0)?.id == bookID else {
             throw OtzariaReaderSourceAnchorError.unresolved
         }
@@ -192,7 +192,7 @@ enum OtzariaReaderSourceAnchorService {
               anchor.locator == savedLocator, anchor.locator.backend == .otzaria,
               bookLocator?.backend == .otzaria, anchor.textVersion == version,
               let mode = OtzariaUnitMode(rawValue: anchor.unitMode),
-              mode == OtzariaMaktabahBridge.shared.currentReadingUnitMode else {
+              mode == OtzariaMaayanotBridge.shared.currentReadingUnitMode else {
             throw OtzariaReaderSourceAnchorError.unresolved
         }
         let observation = try observe()
@@ -204,7 +204,7 @@ enum OtzariaReaderSourceAnchorService {
               OtzariaLibraryRelease.sha256Value("sha256:" + anchor.corpus.archiveSHA256) != nil else {
             throw OtzariaReaderSourceAnchorError.unresolved
         }
-        let bridge = OtzariaMaktabahBridge.shared
+        let bridge = OtzariaMaayanotBridge.shared
         guard let bookLocator,
               try bridge.resolveBook(stableKey: bookLocator.workKey, expectedBookId: 0)?.id == bookID,
               try bridge.resolveBook(stableKey: anchor.locator.workKey, expectedBookId: 0)?.id == bookID else {

@@ -5,21 +5,21 @@ import SwiftUI
 /// the reader's later checkpoints.
 struct CompactStudyWorkspaceHostModifier: ViewModifier {
     let manager: iOSNavigationManager
-    @State private var workspaceOwner = MaktabahNativeWorkspaceOwner()
+    @State private var workspaceOwner = MaayanotNativeWorkspaceOwner()
     private var workspace: StudyWorkspaceNavigationAdapter? { workspaceOwner.current }
-    private var routingSession: MaktabahNativeSceneSession? { workspaceOwner.nativeRoutingSession }
+    private var routingSession: MaayanotNativeSceneSession? { workspaceOwner.nativeRoutingSession }
     @State private var sceneID = ""
     @State private var showsOverview = false
     @State private var presentationViewID = UUID()
     @Environment(\.scenePhase) private var scenePhase
 
     private var overviewBinding: Binding<Bool> {
-        maktabahWorkspaceOriginalBinding($showsOverview, binding: routingSession?.workspacePresentation,
+        maayanotWorkspaceOriginalBinding($showsOverview, binding: routingSession?.workspacePresentation,
             host: .compactRoot, stateOwnerID: presentationViewID, change: .overview)
     }
 
     private static var isEnabled: Bool {
-        !MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled
+        !MaayanotApp.isIpad && ChavrusaTextReaderUI.isEnabled
     }
 
     /// Each enabled layout owns its existing study overview presentation.
@@ -40,7 +40,7 @@ struct CompactStudyWorkspaceHostModifier: ViewModifier {
                     ReaderSceneIdentityReader { sceneID = $0 }
                         .frame(width: 0, height: 0).accessibilityHidden(true)
                     if let workspace {
-                        Color.clear.modifier(MaktabahNativeWorkspaceOriginalHost(
+                        Color.clear.modifier(MaayanotNativeWorkspaceOriginalHost(
                             binding: routingSession?.workspacePresentation, kind: .compactRoot,
                             stateOwnerID: presentationViewID, workspace: workspace, manager: manager,
                             overviewPresented: { showsOverview },
@@ -88,7 +88,7 @@ struct CompactStudyWorkspaceHostModifier: ViewModifier {
                                 // Keep the original phone NavigationStack's Back action.
                                 manager.selectedBook = nil
                             }, onClose: { overviewBinding.wrappedValue = false })
-                                .environment(\.maktabahNativeRoutingSession, routingSession)
+                                .environment(\.maayanotNativeRoutingSession, routingSession)
                         } else {
                             ProgressView().accessibilityLabel("טעינת סביבת הלימוד")
                         }

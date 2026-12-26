@@ -108,8 +108,8 @@ struct LibraryStudyPresentationIndex {
 }
 // Only the explicit native-provider double crosses Task.detached. Its mutable
 // fixture is protected by this lock; no production concurrency setting changes.
-final class OtzariaMaktabahBridge: @unchecked Sendable {
-    static let shared = OtzariaMaktabahBridge()
+final class OtzariaMaayanotBridge: @unchecked Sendable {
+    static let shared = OtzariaMaayanotBridge()
     let currentReadingUnitMode = 0
     private let lock = NSLock()
     private var unit: OtzariaReadingUnit?
@@ -180,13 +180,13 @@ CHECKS = r'''import Foundation
 
             let nativeReader = makeReader(new)
             nativeReader.backendRenderModel = nil
-            OtzariaMaktabahBridge.shared.setUnit(.init(plainText: old,
+            OtzariaMaayanotBridge.shared.setUnit(.init(plainText: old,
                 lineAnchors: [.init(lineIndex: 1, range: NSRange(location: old.utf16.count - 1, length: 1))]))
             let nativeModel = LibraryStudyLayoutController()
             await nativeModel.load(nativeReader)
             check(nativeModel.blocks.first?.readerRange == nil, name + " canonically equal native unit cannot donate ranges")
             check(nativeModel.blocks.first?.text == "x", name + " native mismatch retains original segment fallback")
-            OtzariaMaktabahBridge.shared.setUnit(.init(plainText: new,
+            OtzariaMaayanotBridge.shared.setUnit(.init(plainText: new,
                 lineAnchors: [.init(lineIndex: 1, range: NSRange(location: new.utf16.count - 1, length: 1))]))
             let exactNative = LibraryStudyLayoutController()
             await exactNative.load(nativeReader)

@@ -575,7 +575,7 @@ func testReaderDestinationFocusLocatorPreservationContract() throws {
 
 func testSefariaHTMLSnippetFormattingContract() throws {
     let rawSnippet = "לפני <b>הודו</b> אחרי <em>חיים</em> וביטויים עם תגיות <br>, &quot;, &#39;, &amp;."
-    let (formatted, highlightTerms) = MaktabahSearchSnippetFormatter.formatSnippet(rawSnippet)
+    let (formatted, highlightTerms) = MaayanotSearchSnippetFormatter.formatSnippet(rawSnippet)
     let plain = formatted.string
 
     // 1. Text is free of raw HTML tags and entities are decoded

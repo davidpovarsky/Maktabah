@@ -5,7 +5,7 @@ enum OtzariaBackendActivation {
         let selected = UserDefaults.standard.string(forKey: BackendCoordinator.selectionDefaultsKey)
             .flatMap(BackendID.init(rawValue:)) ?? .otzaria
         #if os(iOS)
-        return selected == .otzaria && OtzariaMaktabahBridge.shared.isEnabled
+        return selected == .otzaria && OtzariaMaayanotBridge.shared.isEnabled
         #else
         return false
         #endif

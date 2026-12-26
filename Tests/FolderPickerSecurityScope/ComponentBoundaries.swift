@@ -45,12 +45,12 @@ enum AppConfig {
     }
 }
 
-enum MaktabahUserDataStorage {
+enum MaayanotUserDataStorage {
     // ORIGINAL_DATABASE_NAME_DECLARATIONS
 }
 
 @MainActor
-enum MaktabahUserDataBootstrap {
+enum MaayanotUserDataBootstrap {
     // Explicit memory-only transaction boundary. Original callback closures execute;
     // the store, lease, migration, database and provider implementation do not.
     static func changeFolder(from oldURL: URL, to newURL: URL,

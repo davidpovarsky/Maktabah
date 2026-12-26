@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 import OtzariaActionCore
-@testable import MaktabahBackgroundCore
+@testable import MaayanotBackgroundCore
 
 @Suite struct BackgroundActionSessionTests {
     @Test func identitiesRetainBackendWorkPositionAndRevisions() throws {

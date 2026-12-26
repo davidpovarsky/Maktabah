@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// On a clean install the library's own resolver can take half a minute or report itself unavailable, while
 /// Sefaria's name lookup answers at once. "שמות כ" must then give Exodus 20, not "could not check".

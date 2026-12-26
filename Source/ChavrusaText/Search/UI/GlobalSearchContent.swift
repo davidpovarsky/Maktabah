@@ -32,6 +32,9 @@ struct GlobalSearchContent<Results: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.appBackground)
         .onChange(of: session.requestConfiguration) { _, _ in session.configurationDidChange() }
+        .onChange(of: session.isChoosingSettings) { _, isChoosing in
+            if !isChoosing { session.searchAgainForSettings() }
+        }
         // A new submission restarts the timing; the old run's task is cancelled,
         // so its late steps never touch the new one.
         .task(id: SearchRun(isSearching: session.isSearching, revision: session.submissionRevision)) {
@@ -48,30 +51,15 @@ struct GlobalSearchContent<Results: View>: View {
     private func screen(_ screen: SearchPlaceholderTiming.Kept) -> some View {
         switch screen {
         case .results, .outdatedResults:
-            // Old results of other words stay to be read, but they no longer
-            // open: a book opens at the words of the search it came from.
+            // Old results of other words or settings stay to be read, but they no
+            // longer open: a book opens at the words of the search it came from.
             resultsContent
                 .opacity(screen == .outdatedResults ? 0.45 : 1)
                 .disabled(screen == .outdatedResults)
         case .noResults, .error, .missingIndex: GlobalSearchEmptyFeedback(session: session, onSubmit: onSubmit, kept: screen)
         case .cancelled: cancelledNotice
-        case .settingsChanged: settingsChangedNotice
         case .history: GlobalSearchHistoryContent(session: session, viewModel: viewModel, onSubmit: onSubmit)
         }
-    }
-
-    private var settingsChangedNotice: some View {
-        ContentUnavailableView {
-            Label(text("The search settings changed", "הגדרות החיפוש השתנו"), icon: .retry)
-        } description: {
-            Text(text("The previous results are out of date. Search again to use the chosen query, books and settings.", "התוצאות הקודמות אינן מעודכנות. הפעילו חיפוש מחדש כדי להשתמש בשאילתה, בספרים ובהגדרות שנבחרו."))
-        } actions: {
-            Button(text("Search Again", "חפש מחדש"), action: onSubmit)
-                .disabled(session.optionsValidationMessage != nil || session.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("global-search-rerun")
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("global-search-dirty")
     }
 
     private var cancelledNotice: some View {

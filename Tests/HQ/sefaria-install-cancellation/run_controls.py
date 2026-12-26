@@ -219,12 +219,12 @@ try:
         '-o', str(modules / 'libZIPFoundation.dylib')], 'compile-zip')
     if code: raise RuntimeError('original ZIPFoundation compile failed')
     code = run([swift, *strict, '-parse-as-library', '-emit-library', '-emit-module',
-        '-module-name', 'MaktabahBackgroundCore', '-emit-module-path', str(modules / 'MaktabahBackgroundCore.swiftmodule'),
-        *common, str(background_path), '-o', str(modules / 'libMaktabahBackgroundCore.dylib')], 'compile-background')
+        '-module-name', 'MaayanotBackgroundCore', '-emit-module-path', str(modules / 'MaayanotBackgroundCore.swiftmodule'),
+        *common, str(background_path), '-o', str(modules / 'libMaayanotBackgroundCore.dylib')], 'compile-background')
     if code: raise RuntimeError('original BackgroundSharedStorage compile failed')
     executable = out / 'CancellationControls'
     code = run([swift, *strict, '-parse-as-library', *common, '-I', str(modules), '-L', str(modules),
-        '-lZIPFoundation', '-lMaktabahBackgroundCore', '-Xlinker', '-rpath', '-Xlinker', str(modules),
+        '-lZIPFoundation', '-lMaayanotBackgroundCore', '-Xlinker', '-rpath', '-Xlinker', str(modules),
         *map(str, sorted(compiled.glob('*.swift'))), '-o', str(executable)], 'compile-controls')
     if code: raise RuntimeError('original installer/control compile failed')
     result['compile'] = 'PASS'

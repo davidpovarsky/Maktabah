@@ -127,7 +127,7 @@ def main(args):
     (stage / "OriginalLibraryGenericLifetime.swift").write_text(harness)
     (stage / Path(CONTROLS).name).write_bytes(controls)
     (stage / Path(MODELS).name).write_bytes(source(MODELS))
-    source("Source/LibraryBackend/MaktabahBackendAdapter.swift")
+    source("Source/LibraryBackend/MaayanotBackendAdapter.swift")
     interface = Path("/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftinterface")
     interface_bytes = interface.read_bytes()
     manifest["originalTaskExecutorAPI"] = {"path": str(interface), "sha256": sha(interface_bytes),

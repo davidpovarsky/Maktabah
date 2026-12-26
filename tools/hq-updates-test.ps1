@@ -11,7 +11,7 @@ $header = (Join-Path $sdk.FullName 'um/winsqlite/winsqlite3.h').Replace('\','/')
 $lib = Join-Path (Split-Path (Split-Path $sdk.FullName -Parent) -Parent) "Lib/$($sdk.Name)/um/x64"
 Set-Content -LiteralPath (Join-Path $moduleRoot 'module.modulemap') -Encoding utf8 -Value "module SQLite3 [system] { header `"$header`" link `"winsqlite3`" export * }"
 $exe = Join-Path $buildRoot 'hq-updates-tests.exe'
-$service = Join-Path $repo 'Source/ChavrusaText/BookUpdates/MaktabahBookUpdateSafety.swift'
+$service = Join-Path $repo 'Source/ChavrusaText/BookUpdates/MaayanotBookUpdateSafety.swift'
 $parser = Join-Path $buildRoot 'ProductionCatalog.swift'
 & py -3.12 -B (Join-Path $repo 'tools/hq-updates-extract-fixtures.py') $parser
 if ($LASTEXITCODE -ne 0) { throw 'Catalog fixture extraction failed.' }

@@ -78,11 +78,11 @@ struct iOSReaderWorkspaceView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.chavrusaReaderSidebar) private var sidebarCoordinator
     @Environment(\.layoutDirection) private var layoutDirection
-    @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
+    @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
 
     @State private var detailColumnWidth: CGFloat = 0
-    @State private var nativePhoneTOCAttachment = MaktabahNativePhoneTOCViewAttachment()
-    @State private var nativeInspectorWorkspace = MaktabahNativeInspectorWorkspace()
+    @State private var nativePhoneTOCAttachment = MaayanotNativePhoneTOCViewAttachment()
+    @State private var nativeInspectorWorkspace = MaayanotNativeInspectorWorkspace()
     @State private var compactContentsRequested = false
     @State private var compactUsesContentsFallback = false
     @State private var panelWidth = Self.defaultPanelWidth
@@ -99,7 +99,7 @@ struct iOSReaderWorkspaceView: View {
     @State private var floatingPanelState: FloatingPanelState? = .hidden
     @State private var selectedTool: TorahStudyTool = .commentaries
     @State private var selectedToolID: TorahStudyToolID = .commentaries
-    @State private var inspectorSession: MaktabahTorahInspectorSession
+    @State private var inspectorSession: MaayanotTorahInspectorSession
     @State private var inspectorContentID = UUID()
     @State private var editingAnnotation: Annotation?
     @State private var fallbackNoteHost: NativeStudySheetPresentationState.NoteHost = .reader
@@ -137,7 +137,7 @@ struct iOSReaderWorkspaceView: View {
         self._compactPanelDetent = State(initialValue: scenario == "studyCompactLarge" ? .large : .medium)
         self._runsCompactTOCTransitionSmoke = State(initialValue: scenario == "compactStudyToTOC")
         self._runsFloatingFullSmoke = State(initialValue: scenario == "studyFloatingFull")
-        self._inspectorSession = State(initialValue: MaktabahTorahInspectorSession(viewModel: viewModel))
+        self._inspectorSession = State(initialValue: MaayanotTorahInspectorSession(viewModel: viewModel))
     }
 
     private var useWideLayout: Bool {
@@ -239,7 +239,7 @@ struct iOSReaderWorkspaceView: View {
             }
         }
         .background {
-            MaktabahNativeInspectorWorkspaceWitness(workspace: nativeInspectorWorkspace,
+            MaayanotNativeInspectorWorkspaceWitness(workspace: nativeInspectorWorkspace,
                 binding: nativeRoutingSession?.inspectorSelection,
                 access: .init(reader: viewModel, book: book, manager: navigationManager,
                     session: { inspectorSession }, tool: { selectedTool }, contentID: { inspectorContentID },
@@ -283,9 +283,9 @@ struct iOSReaderWorkspaceView: View {
             }
         }
         .task {
-            await MaktabahNativeRoutingComposition.shared.runNoteDraftAcceptanceProbe(
+            await MaayanotNativeRoutingComposition.shared.runNoteDraftAcceptanceProbe(
                 manager: navigationManager, reader: viewModel, currentDraft: { editingAnnotation })
-            await MaktabahNativeRoutingComposition.shared.runCommentaryAcceptanceProbe(
+            await MaayanotNativeRoutingComposition.shared.runCommentaryAcceptanceProbe(
                 manager: navigationManager, reader: viewModel)
         }
         #endif
@@ -386,7 +386,7 @@ struct iOSReaderWorkspaceView: View {
             onSelect: selectTOCNode
         )
         .toolbar(removing: .sidebarToggle)
-        .modifier(MaktabahNativeRoutingSurface(kind: .tableOfContents))
+        .modifier(MaayanotNativeRoutingSurface(kind: .tableOfContents))
     }
 
     @ViewBuilder
@@ -441,7 +441,7 @@ struct iOSReaderWorkspaceView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reader-surface")
         .toolbar {
-            if !MaktabahApp.isIpad {
+            if !MaayanotApp.isIpad {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 1) {
                         Text(readerHeaderTitle)
@@ -904,7 +904,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func attachNativePhoneTOC() {
-        guard !MaktabahApp.isIpad, let session = nativeRoutingSession,
+        guard !MaayanotApp.isIpad, let session = nativeRoutingSession,
               let owner = session.phoneTOCPresentation,
               let source = session.workspaceProjectionSource, source.isAuthoritative,
               let workspace = try? source.read(),
@@ -964,7 +964,7 @@ struct iOSReaderWorkspaceView: View {
         presentContents()
     }
 
-    private func presentContents(nativePhoneOwner: MaktabahNativePhoneTOCPresentationBinding? = nil) {
+    private func presentContents(nativePhoneOwner: MaayanotNativePhoneTOCPresentationBinding? = nil) {
         nativeInspectorWorkspace.originalWillChange(.foreign)
         if let nativePhoneOwner {
             // Only the exact retained canonical callback bypasses user-state

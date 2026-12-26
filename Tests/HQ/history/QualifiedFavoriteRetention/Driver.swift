@@ -56,9 +56,9 @@ struct Evidence: Codable {
         .init(locator: locator, title: "Existing " + locator.workKey, lastOpened: old, isFavorite: favorite)
     }
     static func seed(_ value: SavedState) throws {
-        let lease = try MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
+        let lease = try MaayanotUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
         defer { withExtendedLifetime(lease) {} }
-        try MaktabahUserDataAtomicFile.write(value, to: fileURL)
+        try MaayanotUserDataAtomicFile.write(value, to: fileURL)
     }
     static func diskState() throws -> SavedState {
         try JSONDecoder().decode(SavedState.self, from: Data(contentsOf: fileURL))
@@ -207,7 +207,7 @@ struct Evidence: Codable {
         try seed(cold)
         LibraryDataManager.shared.available = [:]
         try await publish(model)
-        let direct = MaktabahBackendAdapter.resolveBook(for: a, in: LibraryDataManager.shared)
+        let direct = MaayanotBackendAdapter.resolveBook(for: a, in: LibraryDataManager.shared)
         check("original-resolver-retains-cold-fallback",
               direct?.id == 101 && direct?.book == "Catalog work-A" && direct?.backendLocator == a)
         check("consumer-preserves-same-cold-result",
@@ -216,7 +216,7 @@ struct Evidence: Codable {
               && model.favoriteBooks.first?.backendLocator == direct?.backendLocator)
         let missing = locator("unprovided-identity")
         check("unprovided-fixture-identity-remains-unresolved",
-              MaktabahBackendAdapter.resolveBook(for: missing, in: LibraryDataManager.shared) == nil)
+              MaayanotBackendAdapter.resolveBook(for: missing, in: LibraryDataManager.shared) == nil)
         check("cold-read-does-not-change-saved-favorites", try diskState().favorites == cold.favorites)
 
         begin("32-concurrent-original-toggle-calls-keep-even-parity")

@@ -8,7 +8,7 @@ import Foundation
     var activeBackendID: BackendID = .sefaria
     var generation: UInt64 = 1
     var activeTransitionToken: UInt64 = 1
-    var usesNativeMaktabahDataPath = false
+    var usesNativeMaayanotDataPath = false
     var isTransitioning = false
 }
 @MainActor final class LibraryDataManager {
@@ -48,8 +48,8 @@ import Foundation
         FixtureIdentityInputs.shared.titles[FixtureIdentityInputs.shared.key(locator)]
     }
 }
-@MainActor final class OtzariaMaktabahBridge {
-    static let shared = OtzariaMaktabahBridge()
+@MainActor final class OtzariaMaayanotBridge {
+    static let shared = OtzariaMaayanotBridge()
     func resolveBook(stableKey: String, expectedBookId: Int) throws -> BooksData? {
         fatalError("Unused Otzaria bridge; no engine or deleted-source assertion")
     }

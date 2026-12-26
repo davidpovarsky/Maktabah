@@ -158,19 +158,19 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
 
     /// Import, online update and ID change must own the active Maktabah library. Returns nil for an
     /// isolated (injected) configuration, which never touches the live library or its backend state.
-    private func safetyPreflight() async throws -> MaktabahBookUpdateSafety.Context? {
+    private func safetyPreflight() async throws -> MaayanotBookUpdateSafety.Context? {
         guard configProvider is LiveConfigurationProvider else { return nil }
-        return try await MaktabahBookUpdateSafety.preflight()
+        return try await MaayanotBookUpdateSafety.preflight()
     }
 
-    private func revalidate(_ context: MaktabahBookUpdateSafety.Context?) async throws {
+    private func revalidate(_ context: MaayanotBookUpdateSafety.Context?) async throws {
         guard let context else { return }
-        try await MaktabahBookUpdateSafety.revalidate(context)
+        try await MaayanotBookUpdateSafety.revalidate(context)
     }
 
-    private func requireArchive(_ archiveId: Int, context: MaktabahBookUpdateSafety.Context?) throws {
+    private func requireArchive(_ archiveId: Int, context: MaayanotBookUpdateSafety.Context?) throws {
         guard context != nil else { return }
-        try MaktabahBookUpdateSafety.requireArchive(archiveId)
+        try MaayanotBookUpdateSafety.requireArchive(archiveId)
     }
 
     // MARK: - 1. Offline Import / Replace
@@ -186,7 +186,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
         let targetBookId = resolvedMetadata.bkid
         let newArchiveId = resolvedMetadata.archive
         if safetyContext != nil {
-            try MaktabahBookUpdateSafety.validateBookIdentity(
+            try MaayanotBookUpdateSafety.validateBookIdentity(
                 expected: targetBookId, actual: targetBookId, archive: newArchiveId
             )
         }
@@ -199,7 +199,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
             resolveState: { self.resolveExistingArchiveId(for: targetBookId) }
         ) { actualExistingArchiveId, lease -> BookUpdateResult in
             try await self.revalidate(safetyContext)
-            return try MaktabahBookUpdateSafety.$operationContext.withValue(safetyContext) {
+            return try MaayanotBookUpdateSafety.$operationContext.withValue(safetyContext) {
                 try self.performOfflineDiskWrite(
                     sourceURL: sourceURL,
                     metadata: resolvedMetadata,
@@ -277,13 +277,13 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
         let safetyContext = try await safetyPreflight()
         if let safetyContext {
             guard stagedUpdate.safetyContext == safetyContext else {
-                throw MaktabahBookUpdateSafety.Failure.changedLibrary
+                throw MaayanotBookUpdateSafety.Failure.changedLibrary
             }
-            try MaktabahBookUpdateSafety.validateBookIdentity(
+            try MaayanotBookUpdateSafety.validateBookIdentity(
                 expected: stagedUpdate.entry.bkid, actual: bookId, archive: newArchiveId
             )
             guard stagedUpdate.metadata.bVer.map(Int64.init) == stagedUpdate.entry.versionName else {
-                throw MaktabahBookUpdateSafety.Failure.incompatibleSchema
+                throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
             }
         }
         try requireArchive(newArchiveId, context: safetyContext)
@@ -299,7 +299,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
         }
 
         if let authorContext = stagedUpdate.authorContext {
-            try await MaktabahBookUpdateSafety.$operationContext.withValue(safetyContext) {
+            try await MaayanotBookUpdateSafety.$operationContext.withValue(safetyContext) {
                 try await ensureAuthor(authorContext, stagedUpdate.workingDirectory)
             }
         }
@@ -317,7 +317,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
             resolveState: { self.resolveExistingArchiveId(for: bookId) }
         ) { actualOldArchiveId, lease -> BookUpdateResult in
             try await self.revalidate(safetyContext)
-            return try MaktabahBookUpdateSafety.$operationContext.withValue(safetyContext) {
+            return try MaayanotBookUpdateSafety.$operationContext.withValue(safetyContext) {
                 try self.performStagedOnlineWrite(
                     StagedOnlineWriteRequest(
                         stagedUpdate: stagedUpdate,
@@ -472,7 +472,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
             resolveState: { try self.catalogWriter.fetchArchiveId(for: oldId) }
         ) { actualArchiveId, lease -> [UserDataMigrationHandle] in
             try await self.revalidate(safetyContext)
-            return try await MaktabahBookUpdateSafety.$operationContext.withValue(safetyContext) {
+            return try await MaayanotBookUpdateSafety.$operationContext.withValue(safetyContext) {
                 try await self.performBookIdChangeTransaction(
                     from: oldId,
                     to: newId,

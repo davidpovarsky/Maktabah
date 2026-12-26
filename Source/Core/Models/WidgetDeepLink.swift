@@ -7,9 +7,9 @@ enum WidgetDeepLink: Equatable {
     var url: URL {
         var components = URLComponents()
         #if DEBUG
-        components.scheme = "maktabah-debug"
+        components.scheme = "maayanot-debug"
         #else
-        components.scheme = "maktabah"
+        components.scheme = "maayanot"
         #endif
         switch self {
         case let .annotation(id):
@@ -27,10 +27,11 @@ enum WidgetDeepLink: Equatable {
     }
 
     static func parse(from url: URL) -> WidgetDeepLink? {
+        // A widget drawn before the update still carries the old scheme.
         #if DEBUG
-        guard url.scheme == "maktabah-debug" else { return nil }
+        guard ["maayanot-debug", "maktabah-debug"].contains(url.scheme) else { return nil }
         #else
-        guard url.scheme == "maktabah" else { return nil }
+        guard ["maayanot", "maktabah"].contains(url.scheme) else { return nil }
         #endif
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
         let host = url.host ?? components.host
