@@ -287,6 +287,7 @@ enum OtzariaLibraryUpdateNavigation {
                 )
                 // The book is back: from here a failure is one of loading, not of a missing book.
                 reader.unopenedTab?.bookIsMissing = false
+                reader.unopenedTab?.wasLookedFor = false
                 let pending = reader.readerState.otzariaRestorationPosition
                 let locator = pending == nil ? (reader.currentDestination?.focusLocator ?? reader.currentLocator ?? reader.readerState.currentLocator) : pending?.locator
                 let savedBook = pending?.book ?? .init(bookID: tab.book.id, title: tab.book.title,

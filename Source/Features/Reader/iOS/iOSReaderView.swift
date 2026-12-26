@@ -590,8 +590,12 @@ extension _ReaderTextContentView: @MainActor Equatable {
 enum ReaderLoadingPhase: Equatable {
     case text, waiting, failed(String), missingBook
 
-    static func of(contentIsEmpty: Bool, state: ViewModelState, bookIsMissing: Bool = false) -> ReaderLoadingPhase {
-        if case .error(let message) = state { return bookIsMissing ? .missingBook : .failed(message) }
+    static func of(contentIsEmpty: Bool, state: ViewModelState, savedTab: UnopenedSavedTab? = nil) -> ReaderLoadingPhase {
+        if case .error(let message) = state {
+            if savedTab?.bookIsMissing == true { return .missingBook }
+            // Until it is known whether the book is gone, the page goes on loading.
+            return savedTab?.reasonIsUnknown == true ? .waiting : .failed(message)
+        }
         return contentIsEmpty ? .waiting : .text
     }
 }
@@ -609,7 +613,7 @@ struct ReaderLoadingOverlay: View {
 
     var body: some View {
         let phase = ReaderLoadingPhase.of(contentIsEmpty: viewModel.contentText.isEmpty, state: viewModel.state,
-                                          bookIsMissing: viewModel.savedBookIsMissing)
+                                          savedTab: viewModel.unopenedTab)
         let text = StudyWorkspaceText(locale: locale)
         // A real base view, so the task below runs in every phase (a Group of
         // EmptyView alone has no view to attach it to); it passes touches on.
@@ -624,6 +628,8 @@ struct ReaderLoadingOverlay: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(paper)
                         .accessibilityLabel(text("Loading the text", "טוען את הטקסט"))
+                } else if !viewModel.contentText.isEmpty {
+                    paper // a failed load writes its message into the page text, which must not flash here
                 }
             case .failed(let message):
                 VStack(spacing: 12) {
@@ -652,11 +658,11 @@ struct ReaderLoadingOverlay: View {
         }
         .task(id: phase) {
             spinnerDue = false
-            if case .failed = phase { await viewModel.checkWhetherSavedBookIsMissing() }
             guard phase == .waiting else { return }
             try? await Task.sleep(for: Self.spinnerDelay)
             if !Task.isCancelled { spinnerDue = true }
         }
+        .task(id: viewModel.savedBookNeedsLookup) { await viewModel.checkWhetherSavedBookIsMissing() }
     }
 
     private func retry() {

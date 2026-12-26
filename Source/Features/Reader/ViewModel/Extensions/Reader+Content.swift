@@ -189,6 +189,9 @@ extension ReaderViewModel {
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
                     self.contentText = error.localizedDescription
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
+                    #if os(iOS)
+                    self.noteSavedBookFailure(error)
+                    #endif
                     self.state = .error(error.localizedDescription)
                     #if os(macOS)
                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
@@ -472,6 +475,9 @@ extension ReaderViewModel {
                     : OtzariaReaderSourceAnchorError.unresolved.localizedDescription
                 self.contentText = message
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                #if os(iOS)
+                self.noteSavedBookFailure(error)
+                #endif
                 self.state = .error(message)
                 #if os(macOS)
                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }

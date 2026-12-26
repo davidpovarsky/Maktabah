@@ -14642,6 +14642,23 @@
         }
       }
     },
+    "This text was not found in the library.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This text was not found in the library."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטקסט הזה לא נמצא בספרייה."
+          }
+        }
+      }
+    },
     "The server returned HTTP %lld.": {
       "extractionState": "manual",
       "localizations": {

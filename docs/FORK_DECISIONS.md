@@ -1024,6 +1024,9 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `SavedBookStanding` in `BackendCoordinator.swift`; `resolveSavedBook` and `UnopenedSavedTab` in
   `TargetBackendBookResolver.swift`; `ReaderLoadingOverlay`.
 - **Test:** `MissingBookSwitchTests`. The notice is not yet seen on screen.
+- **Added 2026-12-26:** at launch the server's own answer ("HTTP 404") showed for seconds before the notice. A saved tab that
+  fails to load now goes on showing the loading state until the library was asked about the book; having no connection is
+  said at once. Test: `ReaderLoadingStateTests`.
 
 ### Navon's window has no close button, and closing it from inside works
 - **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X

@@ -92,6 +92,13 @@ enum SefariaBookIdentityValidator: Sendable {
 struct UnopenedSavedTab: Equatable, Sendable {
     let session: iOSReaderTabSession
     var bookIsMissing: Bool
+    /// The library was asked about the book after a failed load, and did not say that it is gone.
+    var wasLookedFor = false
+    /// The device had no connection, so the failure says nothing about the book.
+    var failedOffline = false
+
+    /// The load failed and it is not yet known why.
+    var reasonIsUnknown: Bool { !bookIsMissing && !wasLookedFor && !failedOffline }
 }
 
 #if canImport(UIKit)
@@ -391,14 +398,28 @@ extension ReaderViewModel {
         state = .error("")
     }
 
+    /// A saved tab failed to load and the library was not asked about its book yet.
+    var savedBookNeedsLookup: Bool {
+        guard case .error = state, let saved = unopenedTab else { return false }
+        return !saved.bookIsMissing && !saved.wasLookedFor
+    }
+
+    /// Called before the failure is published. Without a connection the learner reads that at once; any other
+    /// failure waits for the lookup, or the server's own answer shows for seconds before the missing-book notice.
+    func noteSavedBookFailure(_ error: any Error) {
+        guard unopenedTab != nil else { return }
+        unopenedTab?.wasLookedFor = false
+        unopenedTab?.failedOffline = error is URLError
+    }
+
     /// A saved tab failed to load: is the network at fault, or is the book gone?
     func checkWhetherSavedBookIsMissing() async {
-        guard let saved = unopenedTab, !saved.bookIsMissing else { return }
+        guard let saved = unopenedTab, savedBookNeedsLookup else { return }
         let backend = BackendCoordinator.shared.activeBackendID
-        guard await ChavrusaTextTargetBackendBookResolver.shared.isMissing(saved.session, in: backend),
-              BackendCoordinator.shared.activeBackendID == backend,
+        let isMissing = await ChavrusaTextTargetBackendBookResolver.shared.isMissing(saved.session, in: backend)
+        guard !Task.isCancelled, BackendCoordinator.shared.activeBackendID == backend,
               unopenedTab == saved, case .error = state else { return }
-        unopenedTab?.bookIsMissing = true
+        if isMissing { unopenedTab?.bookIsMissing = true } else { unopenedTab?.wasLookedFor = true }
     }
 }
 #endif
