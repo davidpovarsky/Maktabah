@@ -9,7 +9,7 @@ import UnifiedDocumentsSDK
 import UnifiedDocumentsProvenance
 import PinkhaAnyEngine
 #endif
-@testable import Maktabah
+@testable import Maayanot
 
 /// Actual original SQLite/ledger checks in disposable databases. The intention
 /// fixture encodes the ORIGINAL public UnifiedOpaquePayload, not a mirror SDK.

@@ -13,7 +13,7 @@ on:
 env:
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
-  PRODUCT_NAME: Maktabah
+  PRODUCT_NAME: Maayanot
 
 jobs:
   validate-merged-code:

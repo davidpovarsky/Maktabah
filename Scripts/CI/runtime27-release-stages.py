@@ -139,7 +139,7 @@ def native_stage(args, run_logged, controller):
         sdk_routes["restore"](ROOT, sdk_routes["load"](ROOT), OUT / "native-sdk-transport")
         report["original_sdk_before_native"] = sdk_routes["verify"](
             ROOT, "build/hq-stage2/original-editor-routes.json", "Debug", "iphonesimulator",
-            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
             route_sha256=build["original_editor_routes"]["sha256"], after_ui=True)
         original_run = transfer.original_xctestrun(ROOT, build_receipt)
         set_release_environment()
@@ -162,7 +162,7 @@ def native_stage(args, run_logged, controller):
         report["original_products_after_native"] = transfer.verify_products(ROOT, build_receipt)
         report["original_sdk_after_native"] = sdk_routes["verify"](
             ROOT, "build/hq-stage2/original-editor-routes.json", "Debug", "iphonesimulator",
-            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+            ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
             route_sha256=build["original_editor_routes"]["sha256"], after_ui=True)
         require(code == 0, "Original full native matrix failed; production remains blocked")
         checked = strict_native_configurations(report, manifest)
@@ -288,7 +288,7 @@ def production_stage(args, run_logged, controller):
                           interrupt_controller=controller)
         require(code == 0, "Original full-corpus Release acceptance failed")
         report["original_products_after_production"] = transfer.verify_products(ROOT, build_receipt)
-        release_bundle = ROOT / "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maktabah.app/main.jsbundle"
+        release_bundle = ROOT / "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maayanot.app/main.jsbundle"
         require(transfer.digest(release_bundle) == build["resource_inputs"]["jsbundle_sha256"],
                 "Release bundled a different original Embedded resource")
         release["reverify_original_inputs"](ROOT, report, OUT / "after-release-inputs")

@@ -9,12 +9,12 @@ API = runpy.run_path(str(Path(__file__).with_name("miniapps-consumer-runtime-clo
 class OriginalEngineOwnershipControls(unittest.TestCase):
     def setUp(self):
         self.original = {
-            "application_executable": "Maktabah",
+            "application_executable": "Maayanot",
             "allowed_original_framework_modules": ["React", "React_Core", "ExpoModulesCore", "hermes"],
         }
 
     def test_original_static_and_locked_framework_owner_remain_distinct(self):
-        self.assertEqual(API["original_image_owner"]("Maktabah", self.original),
+        self.assertEqual(API["original_image_owner"]("Maayanot", self.original),
                          "ORIGINAL_SEFARIA_STATIC_LINK_IN_APPLICATION")
         self.assertEqual(API["original_image_owner"]("Frameworks/React_Core.framework/React_Core", self.original),
                          "ORIGINAL_SEFARIA_LOCKED_POD_FRAMEWORK")

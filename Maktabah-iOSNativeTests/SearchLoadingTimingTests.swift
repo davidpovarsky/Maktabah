@@ -1,5 +1,5 @@
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The timing of a running search, as in the owner-approved demo
 /// (docs/FORK_DECISIONS.md, "Search animation", 2026-12-22).

@@ -217,7 +217,7 @@ class MiniAppsApplicationSourceControls(unittest.TestCase):
     def test_post_ui_application_recheck_preserves_exclusive_original_hq_output(self):
         context = {"checkout_sha": HEAD, "producer_inputs": self.config,
                    "miniapps_application_source": copy.deepcopy(self.proof)}
-        info = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist"
+        info = self.root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/Info.plist"
         info.parent.mkdir(parents=True)
         info.write_bytes(plistlib.dumps({"OtzariaDefaultDataProfile": "miniTest10"}))
         project = self.root / "Maktabah.xcodeproj/project.pbxproj"

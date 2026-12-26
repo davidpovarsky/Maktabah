@@ -2,7 +2,7 @@ import OtzariaActionCore
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The share windows run in a new process each time, so their first search meets Sefaria's slowest answer.
 @MainActor

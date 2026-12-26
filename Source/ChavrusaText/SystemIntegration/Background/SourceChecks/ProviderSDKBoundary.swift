@@ -2,7 +2,7 @@
 // This file is not shipped and no runtime success is asserted from these bodies.
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 @MainActor final class BackendCoordinator {
  static let selectionDefaultsKey = "activeLibraryBackend.v1"
  init(initialBackend: BackendID? = nil) {}

@@ -34,7 +34,7 @@ from runtime27_hosted_inputs import immutable_app_inputs
 SCHEMA = "otzaria.explicit-debug-consumer/1"
 SELECTION_SCHEMA = "otzaria.explicit-debug-selection/1"
 PRODUCTS = "build/DerivedData/Build/Products"
-APP = PRODUCTS + "/Debug-iphonesimulator/Maktabah.app"
+APP = PRODUCTS + "/Debug-iphonesimulator/Maayanot.app"
 SDK_EVIDENCE = "build/hq-stage2/original-editor"
 BUILD_RESULT = "build/hq-stage2/result.json"
 INPUT_CAPTURE_SCHEMA = "otzaria.original-debug-input-capture/1"

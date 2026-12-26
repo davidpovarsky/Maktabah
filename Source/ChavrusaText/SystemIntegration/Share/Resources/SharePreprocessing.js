@@ -1,6 +1,6 @@
 /* The extension receives only the content deliberately shared by Safari. */
-var MaktabahSharePreprocessing = function () {};
-MaktabahSharePreprocessing.prototype = {
+var MaayanotSharePreprocessing = function () {};
+MaayanotSharePreprocessing.prototype = {
     run: function (arguments) {
         var selected = window.getSelection();
         arguments.completionFunction({
@@ -10,4 +10,4 @@ MaktabahSharePreprocessing.prototype = {
         });
     }
 };
-var ExtensionPreprocessingJS = new MaktabahSharePreprocessing();
+var ExtensionPreprocessingJS = new MaayanotSharePreprocessing();

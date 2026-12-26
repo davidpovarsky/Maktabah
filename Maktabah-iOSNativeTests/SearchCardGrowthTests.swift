@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// A growing row of a search place shows `progress` of its full height, so the
 /// List gets a new height in every frame of the spring and the rows below and

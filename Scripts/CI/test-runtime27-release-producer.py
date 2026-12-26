@@ -187,7 +187,7 @@ class ReleaseProducerTests(unittest.TestCase):
 
     def binaries(self, configuration):
         prefix = f"build/{'ReleaseDerivedData' if configuration == 'Release' else 'DerivedData'}/Build/Products/{configuration}-iphonesimulator/"
-        return {prefix + "Maktabah.app": "a" * 64,
+        return {prefix + "Maayanot.app": "a" * 64,
                 prefix + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest": "b" * 64}
 
     def write(self, name, text):

@@ -1645,9 +1645,9 @@
 		AC807A46A3AF5826FC8D5CD7 /* MaayanotSystemMenuText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA503774D23537A29A38B52C /* MaayanotSystemMenuText.swift */; };
 		0DA8DFBDB17DC1467DA90880 /* MaayanotSystemMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C4486636298A95EDE2E81A /* MaayanotSystemMenus.swift */; };
 		C5530CCD299EC8D9DA2434D7 /* SystemMenus.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A533D2C6F92515283D2E7D0C /* SystemMenus.xcstrings */; };
-		8B778B8EE15322205B3FDE1B /* MaktabahBackgroundCore in Frameworks */ = {
+		8B778B8EE15322205B3FDE1B /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 679D5ACF7130DDA41BE13DF2 /* MaktabahBackgroundCore */;
+			productRef = 679D5ACF7130DDA41BE13DF2 /* MaayanotBackgroundCore */;
 		};
 		C390066E5C963980EDB23462 /* MaayanotBackgroundLibraryService.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -1738,9 +1738,9 @@
 			isa = PBXBuildFile;
 			fileRef = F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */;
 		};
-		966F872FEF958210807EED91 /* MaktabahBackgroundCore in Frameworks */ = {
+		966F872FEF958210807EED91 /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 57DA314944BF54DD7F73D42B /* MaktabahBackgroundCore */;
+			productRef = 57DA314944BF54DD7F73D42B /* MaayanotBackgroundCore */;
 		};
 		D5C26837CECB332DE1E26707 /* LegacyIdentitySharedDatabase.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -1766,9 +1766,9 @@
 			isa = PBXBuildFile;
 			fileRef = F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */;
 		};
-		CAFF9345C118B0367E0ADC2D /* MaktabahBackgroundCore in Frameworks */ = {
+		CAFF9345C118B0367E0ADC2D /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 82DAFD2606B2DFCFE3C98888 /* MaktabahBackgroundCore */;
+			productRef = 82DAFD2606B2DFCFE3C98888 /* MaayanotBackgroundCore */;
 		};
 		6359DED80E3E9DF8D8AA3622 /* SefariaEmbeddedSharedStorage.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -1786,14 +1786,14 @@
 			isa = PBXBuildFile;
 			fileRef = 1018B99947BD315F54EBCC5D /* LibraryTextSectionWindow.swift */;
 		};
-		1250D665CB7C6433157D60A1 /* MaktabahSystemIntents.appex in Embed ExtensionKit Extensions */ = {
+		1250D665CB7C6433157D60A1 /* MaayanotSystemIntents.appex in Embed ExtensionKit Extensions */ = {
 			isa = PBXBuildFile;
 			fileRef = 1D181E66ACE2440378405681;
 			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
 		};
-		3C0B07BF77945928CAC37116 /* MaktabahBackgroundCore in Frameworks */ = {
+		3C0B07BF77945928CAC37116 /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 206DFE55C6358A0D2D570B09 /* MaktabahBackgroundCore */;
+			productRef = 206DFE55C6358A0D2D570B09 /* MaayanotBackgroundCore */;
 		};
 		8F26570E6139FDF41856D960 /* OtzariaActionCore in Frameworks */ = {
 			isa = PBXBuildFile;
@@ -2615,9 +2615,9 @@
 			isa = PBXBuildFile;
 			fileRef = 11D82EA3B006263ED6C39D46 /* MaayanotBackgroundUserDataService.swift */;
 		};
-		92EED0E2DA0EA5E549F1F3B0 /* MaktabahOriginalNoteCommit.swift in Sources */ = {
+		92EED0E2DA0EA5E549F1F3B0 /* MaayanotOriginalNoteCommit.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = CB37446E8FCAE3E735C20A88 /* MaktabahOriginalNoteCommit.swift */;
+			fileRef = CB37446E8FCAE3E735C20A88 /* MaayanotOriginalNoteCommit.swift */;
 		};
 		F9A7497794250BA6C6C7BA50 /* MaayanotUserDataWriteError.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -2627,9 +2627,9 @@
 			isa = PBXBuildFile;
 			fileRef = 0E4B7218E59D66037A73CF7D /* MaktabahUserDataIntents.swift */;
 		};
-		6A340F088A9404B5249ADE9B /* MaktabahCompactNoteEditor.swift in Sources */ = {
+		6A340F088A9404B5249ADE9B /* MaayanotCompactNoteEditor.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = CA5AE647128045E18A2FAC81 /* MaktabahCompactNoteEditor.swift */;
+			fileRef = CA5AE647128045E18A2FAC81 /* MaayanotCompactNoteEditor.swift */;
 		};
 		B1FF77E6647CA6AEDFA5A876 /* SharedUserDataChangeSignal.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -2787,9 +2787,9 @@
 			isa = PBXBuildFile;
 			fileRef = 11D82EA3B006263ED6C39D46 /* MaayanotBackgroundUserDataService.swift */;
 		};
-		6D06E448E4296DD56437665F /* MaktabahOriginalNoteCommit.swift in Sources */ = {
+		6D06E448E4296DD56437665F /* MaayanotOriginalNoteCommit.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = CB37446E8FCAE3E735C20A88 /* MaktabahOriginalNoteCommit.swift */;
+			fileRef = CB37446E8FCAE3E735C20A88 /* MaayanotOriginalNoteCommit.swift */;
 		};
 		DD9A6F8B137C7E15F9E92EB3 /* MaayanotUserDataWriteError.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -2839,14 +2839,14 @@
 			isa = PBXBuildFile;
 			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
 		};
-		209A2F03C6EA7379A74FB85C /* MaktabahAction.appex in Embed System App Extensions */ = {
+		209A2F03C6EA7379A74FB85C /* MaayanotAction.appex in Embed System App Extensions */ = {
 			isa = PBXBuildFile;
 			fileRef = 4AE28A8895E70981BBF9A597;
 			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
 		};
-		49F0F0C3F9DD5C5F8B914FCB /* MaktabahBackgroundCore in Frameworks */ = {
+		49F0F0C3F9DD5C5F8B914FCB /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 51059753D9677B50FCDC4AFA /* MaktabahBackgroundCore */;
+			productRef = 51059753D9677B50FCDC4AFA /* MaayanotBackgroundCore */;
 		};
 		C4016EA29FAF3D6030D30DDC /* OtzariaActionCore in Frameworks */ = {
 			isa = PBXBuildFile;
@@ -2992,17 +2992,17 @@
 			isa = PBXBuildFile;
 			fileRef = AC5750553A2DAB62E52B134B /* MaayanotExtensionInputLoader.swift */;
 		};
-		7AEB687DD2660BAB0BBF6FA1 /* MaktabahShareViewController.swift in Sources */ = {
+		7AEB687DD2660BAB0BBF6FA1 /* MaayanotShareViewController.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 6D4A83463B82476C9BC982FA /* MaktabahShareViewController.swift */;
+			fileRef = 6D4A83463B82476C9BC982FA /* MaayanotShareViewController.swift */;
 		};
-		9C2FDD17FD39DD03627D3BC1 /* MaktabahCompactShareModel.swift in Sources */ = {
+		9C2FDD17FD39DD03627D3BC1 /* MaayanotCompactShareModel.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = F848F1FB91D30C29BA499C53 /* MaktabahCompactShareModel.swift */;
+			fileRef = F848F1FB91D30C29BA499C53 /* MaayanotCompactShareModel.swift */;
 		};
-		9364EAC3617E702CB9A40CED /* MaktabahCompactShareView.swift in Sources */ = {
+		9364EAC3617E702CB9A40CED /* MaayanotCompactShareView.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 38E64A15B2D0F25E2CCDCDEF /* MaktabahCompactShareView.swift */;
+			fileRef = 38E64A15B2D0F25E2CCDCDEF /* MaayanotCompactShareView.swift */;
 		};
 		57191D9B807A74842532EAAD /* MaayanotCompactSourceLinksView.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -3696,14 +3696,14 @@
 			isa = PBXBuildFile;
 			fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;
 		};
-		B7875D46BC7C5AB6788C1B2E /* MaktabahSpotlightPreview.appex in Embed System App Extensions */ = {
+		B7875D46BC7C5AB6788C1B2E /* MaayanotSpotlightPreview.appex in Embed System App Extensions */ = {
 			isa = PBXBuildFile;
 			fileRef = 662AF5FDC00740A48C009E58;
 			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
 		};
-		E15968960FBFB1DFC6DA1053 /* MaktabahBackgroundCore in Frameworks */ = {
+		E15968960FBFB1DFC6DA1053 /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 1EA065CD245506774F12FE9F /* MaktabahBackgroundCore */;
+			productRef = 1EA065CD245506774F12FE9F /* MaayanotBackgroundCore */;
 		};
 		18B09840359102F92030DE8F /* OtzariaActionCore in Frameworks */ = {
 			isa = PBXBuildFile;
@@ -4465,14 +4465,14 @@
 			isa = PBXBuildFile;
 			fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;
 		};
-		B2AF8485705AB67FA11AFB3B /* MaktabahShare.appex in Embed System App Extensions */ = {
+		B2AF8485705AB67FA11AFB3B /* MaayanotShare.appex in Embed System App Extensions */ = {
 			isa = PBXBuildFile;
 			fileRef = 6F517BF5DD2D94B51AC8A9FB;
 			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
 		};
-		2D02361A5C6CC6469D26A8FC /* MaktabahBackgroundCore in Frameworks */ = {
+		2D02361A5C6CC6469D26A8FC /* MaayanotBackgroundCore in Frameworks */ = {
 			isa = PBXBuildFile;
-			productRef = 87B776C7E4D8F34DAD06D503 /* MaktabahBackgroundCore */;
+			productRef = 87B776C7E4D8F34DAD06D503 /* MaayanotBackgroundCore */;
 		};
 		4B87B93926813DDCF0A73E22 /* OtzariaActionCore in Frameworks */ = {
 			isa = PBXBuildFile;
@@ -4646,13 +4646,13 @@
 			isa = PBXBuildFile;
 			fileRef = AC5750553A2DAB62E52B134B /* MaayanotExtensionInputLoader.swift */;
 		};
-		CFC135E3E007306881461142 /* MaktabahCompactShareModel.swift in Sources */ = {
+		CFC135E3E007306881461142 /* MaayanotCompactShareModel.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = F848F1FB91D30C29BA499C53 /* MaktabahCompactShareModel.swift */;
+			fileRef = F848F1FB91D30C29BA499C53 /* MaayanotCompactShareModel.swift */;
 		};
-		B80DEB581E8B49D2ABC2B99D /* MaktabahCompactShareView.swift in Sources */ = {
+		B80DEB581E8B49D2ABC2B99D /* MaayanotCompactShareView.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 38E64A15B2D0F25E2CCDCDEF /* MaktabahCompactShareView.swift */;
+			fileRef = 38E64A15B2D0F25E2CCDCDEF /* MaayanotCompactShareView.swift */;
 		};
 		2B3CC589B2EA73E6D1555E40 /* MaayanotCompactSourceLinksView.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -4662,17 +4662,17 @@
 			isa = PBXBuildFile;
 			fileRef = B605E71D8D770DC247FF804A /* MaayanotShareCopy.swift */;
 		};
-		69BA53650976E70AEA1EB5DC /* MaktabahSaveShareView.swift in Sources */ = {
+		69BA53650976E70AEA1EB5DC /* MaayanotSaveShareView.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 510B81BC140C64E47ED39195 /* MaktabahSaveShareView.swift */;
+			fileRef = 510B81BC140C64E47ED39195 /* MaayanotSaveShareView.swift */;
 		};
-		8F8DF7FCDBDF69C7C3C52C6F /* MaktabahSaveShareViewController.swift in Sources */ = {
+		8F8DF7FCDBDF69C7C3C52C6F /* MaayanotSaveShareViewController.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = FBCBCC83C232273C5BAADB11 /* MaktabahSaveShareViewController.swift */;
+			fileRef = FBCBCC83C232273C5BAADB11 /* MaayanotSaveShareViewController.swift */;
 		};
-		F6DF315828C78C5C1189EBBF /* MaktabahShareWriteSession.swift in Sources */ = {
+		F6DF315828C78C5C1189EBBF /* MaayanotShareWriteSession.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 175A806300BF88A902A9841B /* MaktabahShareWriteSession.swift */;
+			fileRef = 175A806300BF88A902A9841B /* MaayanotShareWriteSession.swift */;
 		};
 		4D5553B225799E96CA94E6BA /* MaayanotBackgroundNoteDraft.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -4682,17 +4682,17 @@
 			isa = PBXBuildFile;
 			fileRef = 11D82EA3B006263ED6C39D46 /* MaayanotBackgroundUserDataService.swift */;
 		};
-		0015DA5B875982906B6CA55F /* MaktabahOriginalNoteCommit.swift in Sources */ = {
+		0015DA5B875982906B6CA55F /* MaayanotOriginalNoteCommit.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = CB37446E8FCAE3E735C20A88 /* MaktabahOriginalNoteCommit.swift */;
+			fileRef = CB37446E8FCAE3E735C20A88 /* MaayanotOriginalNoteCommit.swift */;
 		};
 		D2046B6A2B8A08E42F34985A /* MaayanotUserDataWriteError.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 966EF18829EAF0DB23D7AC3B /* MaayanotUserDataWriteError.swift */;
 		};
-		FBA92801F3E194E854F63EB5 /* MaktabahCompactNoteEditor.swift in Sources */ = {
+		FBA92801F3E194E854F63EB5 /* MaayanotCompactNoteEditor.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = CA5AE647128045E18A2FAC81 /* MaktabahCompactNoteEditor.swift */;
+			fileRef = CA5AE647128045E18A2FAC81 /* MaayanotCompactNoteEditor.swift */;
 		};
 		BA8D87B5E3940F6E85F277C6 /* SharedUserDataChangeSignal.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -5661,28 +5661,28 @@
 			containerPortal = 4B3202202EDAFE85003B95D1;
 			proxyType = 1;
 			remoteGlobalIDString = 2D2AA56E77D91C1C5D1DBB8D;
-			remoteInfo = "MaktabahSystemIntents";
+			remoteInfo = "MaayanotSystemIntents";
 		};
 		58C7EF1210563A42B7376667 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4B3202202EDAFE85003B95D1;
 			proxyType = 1;
 			remoteGlobalIDString = E7DB4E266EA0A730A28AF4DD;
-			remoteInfo = "MaktabahAction";
+			remoteInfo = "MaayanotAction";
 		};
 		41EEB083564AF6734895EB6F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4B3202202EDAFE85003B95D1;
 			proxyType = 1;
 			remoteGlobalIDString = F6ECDC9818CEE264FFF08A88;
-			remoteInfo = "MaktabahSpotlightPreview";
+			remoteInfo = "MaayanotSpotlightPreview";
 		};
 		6121E92DF4A8F8694340FEC8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4B3202202EDAFE85003B95D1;
 			proxyType = 1;
 			remoteGlobalIDString = FA8F239DCEBD598462DDE4FA;
-			remoteInfo = "MaktabahShare";
+			remoteInfo = "MaayanotShare";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -5720,7 +5720,7 @@
 			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
 			dstSubfolderSpec = 16;
 			files = (
-				1250D665CB7C6433157D60A1 /* MaktabahSystemIntents.appex */,
+				1250D665CB7C6433157D60A1 /* MaayanotSystemIntents.appex */,
 			);
 			name = "Embed ExtensionKit Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5742,9 +5742,9 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				209A2F03C6EA7379A74FB85C /* MaktabahAction.appex */,
-				B7875D46BC7C5AB6788C1B2E /* MaktabahSpotlightPreview.appex */,
-				B2AF8485705AB67FA11AFB3B /* MaktabahShare.appex */,
+				209A2F03C6EA7379A74FB85C /* MaayanotAction.appex */,
+				B7875D46BC7C5AB6788C1B2E /* MaayanotSpotlightPreview.appex */,
+				B2AF8485705AB67FA11AFB3B /* MaayanotShare.appex */,
 			);
 			name = "Embed System App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -6208,7 +6208,7 @@
 		E87C90E12F83494200454BE1 /* FtsQueryParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FtsQueryParser.swift; sourceTree = "<group>"; };
 		EFE3AE2EFB6F325DA88C5714 /* AnnotationProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnnotationProvider.swift; sourceTree = "<group>"; };
 		F300A2EB2F2DCE860095015E /* StorageError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageError.swift; sourceTree = "<group>"; };
-		F305776F2FA46222005732C6 /* Maktabah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Maktabah.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F305776F2FA46222005732C6 /* Maayanot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Maayanot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30577722FA463B1005732C6 /* iOSNavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSNavigationManager.swift; sourceTree = "<group>"; };
 		F30577752FA463B1005732C6 /* iOSReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSReaderView.swift; sourceTree = "<group>"; };
 		F30577772FA463B1005732C6 /* AnnotationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationListView.swift; sourceTree = "<group>"; };
@@ -6732,11 +6732,11 @@
 			sourceTree = SOURCE_ROOT;
 		};
 
-		1D181E66ACE2440378405681 /* MaktabahSystemIntents.appex */ = {
+		1D181E66ACE2440378405681 /* MaayanotSystemIntents.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.extensionkit-extension;
 			includeInIndex = 0;
-			path = "MaktabahSystemIntents.appex";
+			path = "MaayanotSystemIntents.appex";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		27CEA163B60EE5AE993483F7 /* MaayanotIntentsExtension.swift */ = {
@@ -7795,10 +7795,10 @@
 			path = "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotBackgroundUserDataService.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		CB37446E8FCAE3E735C20A88 /* MaktabahOriginalNoteCommit.swift */ = {
+		CB37446E8FCAE3E735C20A88 /* MaayanotOriginalNoteCommit.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaayanotOriginalNoteCommit.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		966EF18829EAF0DB23D7AC3B /* MaayanotUserDataWriteError.swift */ = {
@@ -7813,10 +7813,10 @@
 			path = "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		CA5AE647128045E18A2FAC81 /* MaktabahCompactNoteEditor.swift */ = {
+		CA5AE647128045E18A2FAC81 /* MaayanotCompactNoteEditor.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaayanotCompactNoteEditor.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		F5C25DBB794DD20ED021228E /* SharedUserDataChangeSignal.swift */ = {
@@ -7993,11 +7993,11 @@
 			path = "Source/Features/Annotations/Models/Annotation.xcstrings";
 			sourceTree = SOURCE_ROOT;
 		};
-		4AE28A8895E70981BBF9A597 /* MaktabahAction.appex */ = {
+		4AE28A8895E70981BBF9A597 /* MaayanotAction.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.app-extension;
 			includeInIndex = 0;
-			path = "MaktabahAction.appex";
+			path = "MaayanotAction.appex";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		EB04D574DEBA9A5C2DE55658 /* ReaderSelectionRangeMapper.swift */ = {
@@ -8048,22 +8048,22 @@
 			path = "Source/ChavrusaText/SystemIntegration/Share/Integration/MaayanotExtensionInputLoader.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		6D4A83463B82476C9BC982FA /* MaktabahShareViewController.swift */ = {
+		6D4A83463B82476C9BC982FA /* MaayanotShareViewController.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/Integration/MaayanotShareViewController.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		F848F1FB91D30C29BA499C53 /* MaktabahCompactShareModel.swift */ = {
+		F848F1FB91D30C29BA499C53 /* MaayanotCompactShareModel.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaayanotCompactShareModel.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		38E64A15B2D0F25E2CCDCDEF /* MaktabahCompactShareView.swift */ = {
+		38E64A15B2D0F25E2CCDCDEF /* MaayanotCompactShareView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaayanotCompactShareView.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		91C508FDD9DDB510B9BE4091 /* MaayanotCompactSourceLinksView.swift */ = {
@@ -8114,11 +8114,11 @@
 			path = "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js";
 			sourceTree = SOURCE_ROOT;
 		};
-		662AF5FDC00740A48C009E58 /* MaktabahSpotlightPreview.appex */ = {
+		662AF5FDC00740A48C009E58 /* MaayanotSpotlightPreview.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.app-extension;
 			includeInIndex = 0;
-			path = "MaktabahSpotlightPreview.appex";
+			path = "MaayanotSpotlightPreview.appex";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		9F63AC3F65F6A757E824CFC4 /* MaayanotSpotlightPreviewController.swift */ = {
@@ -8139,29 +8139,29 @@
 			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings";
 			sourceTree = SOURCE_ROOT;
 		};
-		6F517BF5DD2D94B51AC8A9FB /* MaktabahShare.appex */ = {
+		6F517BF5DD2D94B51AC8A9FB /* MaayanotShare.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.app-extension;
 			includeInIndex = 0;
-			path = "MaktabahShare.appex";
+			path = "MaayanotShare.appex";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		510B81BC140C64E47ED39195 /* MaktabahSaveShareView.swift */ = {
+		510B81BC140C64E47ED39195 /* MaayanotSaveShareView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotSaveShareView.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		FBCBCC83C232273C5BAADB11 /* MaktabahSaveShareViewController.swift */ = {
+		FBCBCC83C232273C5BAADB11 /* MaayanotSaveShareViewController.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotSaveShareViewController.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		175A806300BF88A902A9841B /* MaktabahShareWriteSession.swift */ = {
+		175A806300BF88A902A9841B /* MaayanotShareWriteSession.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift";
+			path = "Source/ChavrusaText/SystemIntegration/Share/Writes/MaayanotShareWriteSession.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		78A5096063F0EAE225A32CAB /* iOSAnnotationEditorSheet.swift */ = {
@@ -8301,7 +8301,7 @@
 				CEF000000000000000000003 /* ZIPFoundation in Frameworks */,
 				4B88322F2F7EB3A7004C6213 /* libzstd in Frameworks */,
 				FC6CF820BC9E44AE868BB8BC /* OtzariaActionCore in Frameworks */,
-				966F872FEF958210807EED91 /* MaktabahBackgroundCore in Frameworks */,
+				966F872FEF958210807EED91 /* MaayanotBackgroundCore in Frameworks */,
 			);
 		};
 		4B7C91072F83494200454BE1 /* Frameworks */ = {
@@ -8311,7 +8311,7 @@
 				4B7C91322F834CF700454BE1 /* Sparkle in Frameworks */,
 				4B7C91092F83494200454BE1 /* libzstd in Frameworks */,
 				08E82065938C41AB52292267 /* OtzariaActionCore in Frameworks */,
-				CAFF9345C118B0367E0ADC2D /* MaktabahBackgroundCore in Frameworks */,
+				CAFF9345C118B0367E0ADC2D /* MaayanotBackgroundCore in Frameworks */,
 			);
 		};
 		4BD8A4E4307E521A00E04BCB /* Frameworks */ = {
@@ -8351,7 +8351,7 @@
 				84D12781C078EB5DB21319C0 /* MaktabahZayitSearch.xcframework in Frameworks */,
 				0F6DD92722DC911905F3771D /* OtzariaActionCore in Frameworks */,
 				DCACB3D4B595024586832F5F /* OtzariaUIRouting in Frameworks */,
-				8B778B8EE15322205B3FDE1B /* MaktabahBackgroundCore in Frameworks */,
+				8B778B8EE15322205B3FDE1B /* MaayanotBackgroundCore in Frameworks */,
 				BAE9B2C6427BA62140F289E2 /* NotebookKit in Frameworks */,
 				FC875883631E2B2B47C42D42 /* HanlinScriptExtensions in Frameworks */,
 				84CFEB30DAD8B3A7141B56F0 /* SharedSettingsKit in Frameworks */,
@@ -8371,7 +8371,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3C0B07BF77945928CAC37116 /* MaktabahBackgroundCore in Frameworks */,
+				3C0B07BF77945928CAC37116 /* MaayanotBackgroundCore in Frameworks */,
 				8F26570E6139FDF41856D960 /* OtzariaActionCore in Frameworks */,
 				81960066E3DE9DB5693E61C3 /* TorahInspectorCore in Frameworks */,
 				634A6252445AF195EA61F85B /* ZIPFoundation in Frameworks */,
@@ -8387,7 +8387,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				49F0F0C3F9DD5C5F8B914FCB /* MaktabahBackgroundCore in Frameworks */,
+				49F0F0C3F9DD5C5F8B914FCB /* MaayanotBackgroundCore in Frameworks */,
 				C4016EA29FAF3D6030D30DDC /* OtzariaActionCore in Frameworks */,
 				9FDB8EE6549171F5A4D056ED /* TorahInspectorCore in Frameworks */,
 				10C0D7119F3D5E420F67E79D /* ZIPFoundation in Frameworks */,
@@ -8407,7 +8407,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E15968960FBFB1DFC6DA1053 /* MaktabahBackgroundCore in Frameworks */,
+				E15968960FBFB1DFC6DA1053 /* MaayanotBackgroundCore in Frameworks */,
 				18B09840359102F92030DE8F /* OtzariaActionCore in Frameworks */,
 				5D19FF80B9A134922F13E3A3 /* TorahInspectorCore in Frameworks */,
 				6D10AD5CCF1CE200664DF3E4 /* ZIPFoundation in Frameworks */,
@@ -8420,7 +8420,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2D02361A5C6CC6469D26A8FC /* MaktabahBackgroundCore in Frameworks */,
+				2D02361A5C6CC6469D26A8FC /* MaayanotBackgroundCore in Frameworks */,
 				4B87B93926813DDCF0A73E22 /* OtzariaActionCore in Frameworks */,
 				93F9A45041EDE7F965F00794 /* TorahInspectorCore in Frameworks */,
 				48AD58AE67E91583AABC9F96 /* ZIPFoundation in Frameworks */,
@@ -8906,15 +8906,15 @@
 			children = (
 				4B3202282EDAFE85003B95D1 /* Maktabah Debug.app */,
 				4B7C912E2F83494200454BE1 /* Maktabah Debug.app */,
-				F305776F2FA46222005732C6 /* Maktabah.app */,
+				F305776F2FA46222005732C6 /* Maayanot.app */,
 				7CF4D3EED1CCDF5AC98A3B54 /* MaktabahWidgetExtension.appex */,
 				4BD8A4E7307E521A00E04BCB /* MaktabahTests.xctest */,
 				F30578022FA46222005732C6 /* Maktabah-iOSUITests.xctest */,
 				DA0739AC20CFFFFFB5B5B372 /* Maktabah-iOSNativeTests.xctest */,
-				1D181E66ACE2440378405681 /* MaktabahSystemIntents.appex */,
-				4AE28A8895E70981BBF9A597 /* MaktabahAction.appex */,
-				662AF5FDC00740A48C009E58 /* MaktabahSpotlightPreview.appex */,
-				6F517BF5DD2D94B51AC8A9FB /* MaktabahShare.appex */,
+				1D181E66ACE2440378405681 /* MaayanotSystemIntents.appex */,
+				4AE28A8895E70981BBF9A597 /* MaayanotAction.appex */,
+				662AF5FDC00740A48C009E58 /* MaayanotSpotlightPreview.appex */,
+				6F517BF5DD2D94B51AC8A9FB /* MaayanotShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -10467,10 +10467,10 @@
 				2DC550D396FB5A2C8C581267 /* LibraryCompactTextView.swift */,
 				FD8D465F01DB17B4E58E8511 /* MaayanotBackgroundNoteDraft.swift */,
 				11D82EA3B006263ED6C39D46 /* MaayanotBackgroundUserDataService.swift */,
-				CB37446E8FCAE3E735C20A88 /* MaktabahOriginalNoteCommit.swift */,
+				CB37446E8FCAE3E735C20A88 /* MaayanotOriginalNoteCommit.swift */,
 				966EF18829EAF0DB23D7AC3B /* MaayanotUserDataWriteError.swift */,
 				0E4B7218E59D66037A73CF7D /* MaktabahUserDataIntents.swift */,
-				CA5AE647128045E18A2FAC81 /* MaktabahCompactNoteEditor.swift */,
+				CA5AE647128045E18A2FAC81 /* MaayanotCompactNoteEditor.swift */,
 				F5C25DBB794DD20ED021228E /* SharedUserDataChangeSignal.swift */,
 				4F61B1B2CA65FDC02E2CF1A3 /* MaayanotSharedUserDataObserver.swift */,
 				9FC66D7EEC3401DFE1F0CE2E /* MaayanotHanlinRequestPolicy.swift */,
@@ -10508,9 +10508,9 @@
 				6F2A6F06B2E1DFAE40D2FE18 /* MaayanotHanlinSharePresentation.swift */,
 				894BEF0B6CCB256A42876EE4 /* MaayanotSharedInput.swift */,
 				AC5750553A2DAB62E52B134B /* MaayanotExtensionInputLoader.swift */,
-				6D4A83463B82476C9BC982FA /* MaktabahShareViewController.swift */,
-				F848F1FB91D30C29BA499C53 /* MaktabahCompactShareModel.swift */,
-				38E64A15B2D0F25E2CCDCDEF /* MaktabahCompactShareView.swift */,
+				6D4A83463B82476C9BC982FA /* MaayanotShareViewController.swift */,
+				F848F1FB91D30C29BA499C53 /* MaayanotCompactShareModel.swift */,
+				38E64A15B2D0F25E2CCDCDEF /* MaayanotCompactShareView.swift */,
 				91C508FDD9DDB510B9BE4091 /* MaayanotCompactSourceLinksView.swift */,
 				B605E71D8D770DC247FF804A /* MaayanotShareCopy.swift */,
 				FF71DBAD781B3745EC5B6D3A /* SearchResultsListView.swift */,
@@ -10522,9 +10522,9 @@
 				9F63AC3F65F6A757E824CFC4 /* MaayanotSpotlightPreviewController.swift */,
 				03479AE00CA1E27E3EFF918F /* SpotlightPreviewView.swift */,
 				73F9F43F279C519444B9E3CA /* InfoPlist.xcstrings */,
-				510B81BC140C64E47ED39195 /* MaktabahSaveShareView.swift */,
-				FBCBCC83C232273C5BAADB11 /* MaktabahSaveShareViewController.swift */,
-				175A806300BF88A902A9841B /* MaktabahShareWriteSession.swift */,
+				510B81BC140C64E47ED39195 /* MaayanotSaveShareView.swift */,
+				FBCBCC83C232273C5BAADB11 /* MaayanotSaveShareViewController.swift */,
+				175A806300BF88A902A9841B /* MaayanotShareWriteSession.swift */,
 				78A5096063F0EAE225A32CAB /* iOSAnnotationEditorSheet.swift */,
 				3A6F53C47C25699D638E9287 /* ThemeComponents.swift */,
 				CAF4BE1830EED136F18D583C /* InfoPlist.xcstrings */,
@@ -10587,7 +10587,7 @@
 				CEF000000000000000000002 /* ZIPFoundation */,
 				4B88322E2F7EB3A7004C6213 /* libzstd */,
 				582B5506A83D2F6132847CA7 /* OtzariaActionCore */,
-				57DA314944BF54DD7F73D42B /* MaktabahBackgroundCore */,
+				57DA314944BF54DD7F73D42B /* MaayanotBackgroundCore */,
 			);
 			productName = maktab;
 			productReference = 4B3202282EDAFE85003B95D1 /* Maktabah Debug.app */;
@@ -10614,7 +10614,7 @@
 				4B7C90A32F83494200454BE1 /* libzstd */,
 				4B7C91312F834CF700454BE1 /* Sparkle */,
 				582B5506A83D2F6132847CA7 /* OtzariaActionCore */,
-				82DAFD2606B2DFCFE3C98888 /* MaktabahBackgroundCore */,
+				82DAFD2606B2DFCFE3C98888 /* MaayanotBackgroundCore */,
 			);
 			productName = maktab;
 			productReference = 4B7C912E2F83494200454BE1 /* Maktabah Debug.app */;
@@ -10672,10 +10672,10 @@
 			buildRules = (
 			);
 			dependencies = (
-				8BE7437C13984DF463BFBE63 /* MaktabahSystemIntents */,
-				5E24893184B5E3FBEE379D18 /* MaktabahAction */,
-				50A1F96AC64FA0322AD7B83F /* MaktabahSpotlightPreview */,
-				51D8DD928C89700AE25E7132 /* MaktabahShare */,
+				8BE7437C13984DF463BFBE63 /* MaayanotSystemIntents */,
+				5E24893184B5E3FBEE379D18 /* MaayanotAction */,
+				50A1F96AC64FA0322AD7B83F /* MaayanotSpotlightPreview */,
+				51D8DD928C89700AE25E7132 /* MaayanotShare */,
 			);
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
@@ -10706,14 +10706,14 @@
 				F30576E02FA46222005732C6 /* libzstd */,
 				582B5506A83D2F6132847CA7 /* OtzariaActionCore */,
 				BC588C1940F9011A8FBA04C1 /* OtzariaUIRouting */,
-				679D5ACF7130DDA41BE13DF2 /* MaktabahBackgroundCore */,
+				679D5ACF7130DDA41BE13DF2 /* MaayanotBackgroundCore */,
 				91FE0F0A18BBBB64E21ECF70 /* NotebookKit */,
 				FFA649AC70277EA756A19416 /* HanlinScriptExtensions */,
 				2A4EBC625635F18DBEF5237E /* SharedSettingsKit */,
 				76FB0E6370D7429026C9775B /* ITorahSharedAccountAdapter */,
 			);
 			productName = maktab;
-			productReference = F305776F2FA46222005732C6 /* Maktabah.app */;
+			productReference = F305776F2FA46222005732C6 /* Maayanot.app */;
 			productType = "com.apple.product-type.application";
 		};
 		9A7A8DF8CEC43F196DDCD80A /* Maktabah-iOSNativeTests */ = {
@@ -10741,7 +10741,7 @@
 			productReference = DA0739AC20CFFFFFB5B5B372 /* Maktabah-iOSNativeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		2D2AA56E77D91C1C5D1DBB8D /* MaktabahSystemIntents */ = {
+		2D2AA56E77D91C1C5D1DBB8D /* MaayanotSystemIntents */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 28E2B9927F51ED1116AC0050;
 			buildPhases = (
@@ -10754,9 +10754,9 @@
 			);
 			dependencies = (
 			);
-			name = "MaktabahSystemIntents";
+			name = "MaayanotSystemIntents";
 			packageProductDependencies = (
-				206DFE55C6358A0D2D570B09 /* MaktabahBackgroundCore */,
+				206DFE55C6358A0D2D570B09 /* MaayanotBackgroundCore */,
 				289961D2BFE8F1A8B0ABFF17 /* OtzariaActionCore */,
 				74191494B94900FD13885B3E /* TorahInspectorCore */,
 				119C80803102DB93D6A6583D /* ZIPFoundation */,
@@ -10765,11 +10765,11 @@
 				CA599F9C2955DDC8CCBB14F5 /* HanlinHostContracts */,
 				2E5A1F9125CA156BF4E7178B /* HanlinScriptExtensions */,
 			);
-			productName = "MaktabahSystemIntents";
+			productName = "MaayanotSystemIntents";
 			productReference = 1D181E66ACE2440378405681;
 			productType = "com.apple.product-type.extensionkit-extension";
 		};
-		E7DB4E266EA0A730A28AF4DD /* MaktabahAction */ = {
+		E7DB4E266EA0A730A28AF4DD /* MaayanotAction */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 01771CCF45B80DB3B05FA817;
 			buildPhases = (
@@ -10782,9 +10782,9 @@
 			);
 			dependencies = (
 			);
-			name = "MaktabahAction";
+			name = "MaayanotAction";
 			packageProductDependencies = (
-				51059753D9677B50FCDC4AFA /* MaktabahBackgroundCore */,
+				51059753D9677B50FCDC4AFA /* MaayanotBackgroundCore */,
 				D19E7633413E89420A51BFC8 /* OtzariaActionCore */,
 				BE20A2D18BB2823F963BE03B /* TorahInspectorCore */,
 				314BA92923A56BD67867EBC6 /* ZIPFoundation */,
@@ -10797,11 +10797,11 @@
 				1AA32897E053350B80855946 /* HanlinScriptUI */,
 				143531B6ECC320D19DE9F3FE /* HanlinPlatformContracts */,
 			);
-			productName = "MaktabahAction";
+			productName = "MaayanotAction";
 			productReference = 4AE28A8895E70981BBF9A597;
 			productType = "com.apple.product-type.app-extension";
 		};
-		F6ECDC9818CEE264FFF08A88 /* MaktabahSpotlightPreview */ = {
+		F6ECDC9818CEE264FFF08A88 /* MaayanotSpotlightPreview */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63CA90AD1EF641E107BD4F1F;
 			buildPhases = (
@@ -10814,19 +10814,19 @@
 			);
 			dependencies = (
 			);
-			name = "MaktabahSpotlightPreview";
+			name = "MaayanotSpotlightPreview";
 			packageProductDependencies = (
-				1EA065CD245506774F12FE9F /* MaktabahBackgroundCore */,
+				1EA065CD245506774F12FE9F /* MaayanotBackgroundCore */,
 				809E36B574E911127CB4C268 /* OtzariaActionCore */,
 				0B07E72C085979E8EFD35CE6 /* TorahInspectorCore */,
 				51FC12E54D3B8C2BDB4EF0C0 /* ZIPFoundation */,
 				2944B2AFEB7A991DB1A071F8 /* libzstd */,
 			);
-			productName = "MaktabahSpotlightPreview";
+			productName = "MaayanotSpotlightPreview";
 			productReference = 662AF5FDC00740A48C009E58;
 			productType = "com.apple.product-type.app-extension";
 		};
-		FA8F239DCEBD598462DDE4FA /* MaktabahShare */ = {
+		FA8F239DCEBD598462DDE4FA /* MaayanotShare */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7DA5E63BE570242B4C963AD6;
 			buildPhases = (
@@ -10839,9 +10839,9 @@
 			);
 			dependencies = (
 			);
-			name = "MaktabahShare";
+			name = "MaayanotShare";
 			packageProductDependencies = (
-				87B776C7E4D8F34DAD06D503 /* MaktabahBackgroundCore */,
+				87B776C7E4D8F34DAD06D503 /* MaayanotBackgroundCore */,
 				571F5063EA42540C874BC46D /* OtzariaActionCore */,
 				F13970BF466790644ABA5DCB /* TorahInspectorCore */,
 				5D2E334C9619FF59F0387BB0 /* ZIPFoundation */,
@@ -10854,7 +10854,7 @@
 				3D17E18ED4F1550D676A14B3 /* HanlinScriptUI */,
 				5F75A47791A01DC6C8EF18B0 /* HanlinPlatformContracts */,
 			);
-			productName = "MaktabahShare";
+			productName = "MaayanotShare";
 			productReference = 6F517BF5DD2D94B51AC8A9FB;
 			productType = "com.apple.product-type.app-extension";
 		};
@@ -10921,7 +10921,7 @@
 				4B7C91302F834CF700454BE1 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				44E970B960139E9AA64F4E71 /* OtzariaActionCore local package */,
 				68DF418172DF6306B7606B65 /* OtzariaUIRouting local package */,
-				0BB8AE99FA78D165FAA53520 /* MaktabahBackgroundCore */,
+				0BB8AE99FA78D165FAA53520 /* MaayanotBackgroundCore */,
 				CD7A779DD168BF5661C8A6E6 /* Original NotebookKit package */,
 				4A9FE1115BECC35F51ABA805 /* Settings-iOS */,
 				DA1A20261221000000000003 /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */,
@@ -10938,10 +10938,10 @@
 				4BD8A4E6307E521A00E04BCB /* MaktabahTests */,
 				F30578012FA46222005732C6 /* Maktabah-iOSUITests */,
 				9A7A8DF8CEC43F196DDCD80A /* Maktabah-iOSNativeTests */,
-				2D2AA56E77D91C1C5D1DBB8D /* MaktabahSystemIntents */,
-				E7DB4E266EA0A730A28AF4DD /* MaktabahAction */,
-				F6ECDC9818CEE264FFF08A88 /* MaktabahSpotlightPreview */,
-				FA8F239DCEBD598462DDE4FA /* MaktabahShare */,
+				2D2AA56E77D91C1C5D1DBB8D /* MaayanotSystemIntents */,
+				E7DB4E266EA0A730A28AF4DD /* MaayanotAction */,
+				F6ECDC9818CEE264FFF08A88 /* MaayanotSpotlightPreview */,
+				FA8F239DCEBD598462DDE4FA /* MaayanotShare */,
 			);
 		};
 /* End PBXProject section */
@@ -12922,10 +12922,10 @@
 				2E5BB9DB7A1F53B9CBA34645 /* LibraryCompactTextView.swift in Sources */,
 				15B4F33091EDE2FA7555699C /* MaayanotBackgroundNoteDraft.swift in Sources */,
 				F24260F5B9CF40BC6642697E /* MaayanotBackgroundUserDataService.swift in Sources */,
-				92EED0E2DA0EA5E549F1F3B0 /* MaktabahOriginalNoteCommit.swift in Sources */,
+				92EED0E2DA0EA5E549F1F3B0 /* MaayanotOriginalNoteCommit.swift in Sources */,
 				F9A7497794250BA6C6C7BA50 /* MaayanotUserDataWriteError.swift in Sources */,
 				34B95BE6CEF47E2DF898BABB /* MaktabahUserDataIntents.swift in Sources */,
-				6A340F088A9404B5249ADE9B /* MaktabahCompactNoteEditor.swift in Sources */,
+				6A340F088A9404B5249ADE9B /* MaayanotCompactNoteEditor.swift in Sources */,
 				B1FF77E6647CA6AEDFA5A876 /* SharedUserDataChangeSignal.swift in Sources */,
 				4648A1AA926D20FCC85050F8 /* MaayanotSharedUserDataObserver.swift in Sources */,
 				1BB64D3B514DBAF0AEA6D5D7 /* MaayanotHanlinRequestPolicy.swift in Sources */,
@@ -12994,7 +12994,7 @@
 				BA7A53C71F89D09C920EAFDF /* MaayanotIntentsExtension.swift in Sources */,
 				5FA941DB9FC60CC33B44E549 /* MaayanotBackgroundNoteDraft.swift in Sources */,
 				AE93BFBED7B3BA77BA262F91 /* MaayanotBackgroundUserDataService.swift in Sources */,
-				6D06E448E4296DD56437665F /* MaktabahOriginalNoteCommit.swift in Sources */,
+				6D06E448E4296DD56437665F /* MaayanotOriginalNoteCommit.swift in Sources */,
 				DD9A6F8B137C7E15F9E92EB3 /* MaayanotUserDataWriteError.swift in Sources */,
 				F9630E496D3A11452B3753EF /* MaktabahUserDataIntents.swift in Sources */,
 				6932812663BF6D007179BFE6 /* SharedUserDataChangeSignal.swift in Sources */,
@@ -13190,9 +13190,9 @@
 				C3B366D685869F314D562143 /* LibraryCompactTextView.swift in Sources */,
 				B10E42045BB660E9D9FD4933 /* MaayanotSharedInput.swift in Sources */,
 				478E98C81514880F0BE90D1E /* MaayanotExtensionInputLoader.swift in Sources */,
-				7AEB687DD2660BAB0BBF6FA1 /* MaktabahShareViewController.swift in Sources */,
-				9C2FDD17FD39DD03627D3BC1 /* MaktabahCompactShareModel.swift in Sources */,
-				9364EAC3617E702CB9A40CED /* MaktabahCompactShareView.swift in Sources */,
+				7AEB687DD2660BAB0BBF6FA1 /* MaayanotShareViewController.swift in Sources */,
+				9C2FDD17FD39DD03627D3BC1 /* MaayanotCompactShareModel.swift in Sources */,
+				9364EAC3617E702CB9A40CED /* MaayanotCompactShareView.swift in Sources */,
 				57191D9B807A74842532EAAD /* MaayanotCompactSourceLinksView.swift in Sources */,
 				9D9BC15E0A718AE85B13FE25 /* MaayanotShareCopy.swift in Sources */,
 				23E813219EBA03EF31C614D3 /* LegacyIdentitySharedDatabase.swift in Sources */,
@@ -13577,18 +13577,18 @@
 				E871212D9D08ADB649C2E622 /* LibraryCompactTextView.swift in Sources */,
 				3F1C4D9ECF4BDAEC6106BA2D /* MaayanotSharedInput.swift in Sources */,
 				B49072477EECA77C6F1DA022 /* MaayanotExtensionInputLoader.swift in Sources */,
-				CFC135E3E007306881461142 /* MaktabahCompactShareModel.swift in Sources */,
-				B80DEB581E8B49D2ABC2B99D /* MaktabahCompactShareView.swift in Sources */,
+				CFC135E3E007306881461142 /* MaayanotCompactShareModel.swift in Sources */,
+				B80DEB581E8B49D2ABC2B99D /* MaayanotCompactShareView.swift in Sources */,
 				2B3CC589B2EA73E6D1555E40 /* MaayanotCompactSourceLinksView.swift in Sources */,
 				06850D50EAF6BFDD22E46C9F /* MaayanotShareCopy.swift in Sources */,
-				69BA53650976E70AEA1EB5DC /* MaktabahSaveShareView.swift in Sources */,
-				8F8DF7FCDBDF69C7C3C52C6F /* MaktabahSaveShareViewController.swift in Sources */,
-				F6DF315828C78C5C1189EBBF /* MaktabahShareWriteSession.swift in Sources */,
+				69BA53650976E70AEA1EB5DC /* MaayanotSaveShareView.swift in Sources */,
+				8F8DF7FCDBDF69C7C3C52C6F /* MaayanotSaveShareViewController.swift in Sources */,
+				F6DF315828C78C5C1189EBBF /* MaayanotShareWriteSession.swift in Sources */,
 				4D5553B225799E96CA94E6BA /* MaayanotBackgroundNoteDraft.swift in Sources */,
 				C7598C4AFF9FBD24F3445F90 /* MaayanotBackgroundUserDataService.swift in Sources */,
-				0015DA5B875982906B6CA55F /* MaktabahOriginalNoteCommit.swift in Sources */,
+				0015DA5B875982906B6CA55F /* MaayanotOriginalNoteCommit.swift in Sources */,
 				D2046B6A2B8A08E42F34985A /* MaayanotUserDataWriteError.swift in Sources */,
-				FBA92801F3E194E854F63EB5 /* MaktabahCompactNoteEditor.swift in Sources */,
+				FBA92801F3E194E854F63EB5 /* MaayanotCompactNoteEditor.swift in Sources */,
 				BA8D87B5E3940F6E85F277C6 /* SharedUserDataChangeSignal.swift in Sources */,
 				D5366A7F4C9B50649425A132 /* LegacyIdentitySharedDatabase.swift in Sources */,
 				AE5B40A336372F4284F749FD /* MaayanotUserDataEnvironment.swift in Sources */,
@@ -13792,22 +13792,22 @@
 			target = F30576DD2FA46222005732C6 /* Maktabah-iOS */;
 			targetProxy = 9C01A559722E3DAD707EB015 /* PBXContainerItemProxy */;
 		};
-		8BE7437C13984DF463BFBE63 /* MaktabahSystemIntents */ = {
+		8BE7437C13984DF463BFBE63 /* MaayanotSystemIntents */ = {
 			isa = PBXTargetDependency;
 			target = 2D2AA56E77D91C1C5D1DBB8D;
 			targetProxy = 20A8FD0C005C7727A8854A9A;
 		};
-		5E24893184B5E3FBEE379D18 /* MaktabahAction */ = {
+		5E24893184B5E3FBEE379D18 /* MaayanotAction */ = {
 			isa = PBXTargetDependency;
 			target = E7DB4E266EA0A730A28AF4DD;
 			targetProxy = 58C7EF1210563A42B7376667;
 		};
-		50A1F96AC64FA0322AD7B83F /* MaktabahSpotlightPreview */ = {
+		50A1F96AC64FA0322AD7B83F /* MaayanotSpotlightPreview */ = {
 			isa = PBXTargetDependency;
 			target = F6ECDC9818CEE264FFF08A88;
 			targetProxy = 41EEB083564AF6734895EB6F;
 		};
-		51D8DD928C89700AE25E7132 /* MaktabahShare */ = {
+		51D8DD928C89700AE25E7132 /* MaayanotShare */ = {
 			isa = PBXTargetDependency;
 			target = FA8F239DCEBD598462DDE4FA;
 			targetProxy = 6121E92DF4A8F8694340FEC8;
@@ -14553,7 +14553,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_CXX_LIBRARY = "libc++";
 				SWIFT_OBJC_INTEROP_MODE = objcxx;
-				PRODUCT_NAME = Maktabah;
+				PRODUCT_NAME = Maayanot;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -14617,7 +14617,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_CXX_LIBRARY = "libc++";
 				SWIFT_OBJC_INTEROP_MODE = objcxx;
-				PRODUCT_NAME = Maktabah;
+				PRODUCT_NAME = Maayanot;
 				PROVISIONING_PROFILE_SPECIFIER = "$(CHAVRUSATEXT_PROFILE_SPECIFIER)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -14639,7 +14639,7 @@
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/Maktabah.app/Frameworks",
+					"$(BUILT_PRODUCTS_DIR)/Maayanot.app/Frameworks",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
@@ -14669,7 +14669,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maktabah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maktabah";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maayanot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maayanot";
 				TEST_TARGET_NAME = "Maktabah-iOS";
 				USES_XCTEST = YES;
 			};
@@ -14687,7 +14687,7 @@
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/Maktabah.app/Frameworks",
+					"$(BUILT_PRODUCTS_DIR)/Maayanot.app/Frameworks",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
@@ -14717,7 +14717,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maktabah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maktabah";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maayanot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maayanot";
 				TEST_TARGET_NAME = "Maktabah-iOS";
 				USES_XCTEST = YES;
 			};
@@ -15095,7 +15095,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		28E2B9927F51ED1116AC0050 /* Build configuration list for MaktabahSystemIntents */ = {
+		28E2B9927F51ED1116AC0050 /* Build configuration list for MaayanotSystemIntents */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				040F503473332C6AAB396A64 /* Debug */,
@@ -15104,7 +15104,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		01771CCF45B80DB3B05FA817 /* Build configuration list for MaktabahAction */ = {
+		01771CCF45B80DB3B05FA817 /* Build configuration list for MaayanotAction */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D89AF72AF33204AAD640E90F /* Debug */,
@@ -15113,7 +15113,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		63CA90AD1EF641E107BD4F1F /* Build configuration list for MaktabahSpotlightPreview */ = {
+		63CA90AD1EF641E107BD4F1F /* Build configuration list for MaayanotSpotlightPreview */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				55B84ABBBD222A7676CC9D4B /* Debug */,
@@ -15122,7 +15122,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7DA5E63BE570242B4C963AD6 /* Build configuration list for MaktabahShare */ = {
+		7DA5E63BE570242B4C963AD6 /* Build configuration list for MaayanotShare */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FBF9F6E8E88037145DE0A56A /* Debug */,
@@ -15146,7 +15146,7 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Source/ChavrusaText/UIRoutingHost;
 		};
-		0BB8AE99FA78D165FAA53520 /* MaktabahBackgroundCore */ = {
+		0BB8AE99FA78D165FAA53520 /* MaayanotBackgroundCore */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Source/ChavrusaText/SystemIntegration/Background;
 		};
@@ -15315,25 +15315,25 @@
 		61E07D48951CEA128AC5733B /* HanlinChatUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinChatUI; };
 		B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinPresentationKit; };
 		D8320A0FB8BA35EB57884C8B /* HanlinRichUI */ = {isa = XCSwiftPackageProductDependency; package = 7ACD0375437AEDE1033DEFB5; productName = HanlinRichUI; };
-		679D5ACF7130DDA41BE13DF2 /* MaktabahBackgroundCore */ = {
+		679D5ACF7130DDA41BE13DF2 /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
-		57DA314944BF54DD7F73D42B /* MaktabahBackgroundCore */ = {
+		57DA314944BF54DD7F73D42B /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
-		82DAFD2606B2DFCFE3C98888 /* MaktabahBackgroundCore */ = {
+		82DAFD2606B2DFCFE3C98888 /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
-		206DFE55C6358A0D2D570B09 /* MaktabahBackgroundCore */ = {
+		206DFE55C6358A0D2D570B09 /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
 		289961D2BFE8F1A8B0ABFF17 /* OtzariaActionCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -15376,10 +15376,10 @@
 			package = 7ACD0375437AEDE1033DEFB5;
 			productName = "HanlinScriptExtensions";
 		};
-		51059753D9677B50FCDC4AFA /* MaktabahBackgroundCore */ = {
+		51059753D9677B50FCDC4AFA /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
 		D19E7633413E89420A51BFC8 /* OtzariaActionCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -15431,10 +15431,10 @@
 			package = 7ACD0375437AEDE1033DEFB5;
 			productName = "HanlinScriptUI";
 		};
-		1EA065CD245506774F12FE9F /* MaktabahBackgroundCore */ = {
+		1EA065CD245506774F12FE9F /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
 		809E36B574E911127CB4C268 /* OtzariaActionCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -15456,10 +15456,10 @@
 			package = F30576E12FA46222005732C6;
 			productName = "libzstd";
 		};
-		87B776C7E4D8F34DAD06D503 /* MaktabahBackgroundCore */ = {
+		87B776C7E4D8F34DAD06D503 /* MaayanotBackgroundCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0BB8AE99FA78D165FAA53520;
-			productName = "MaktabahBackgroundCore";
+			productName = "MaayanotBackgroundCore";
 		};
 		571F5063EA42540C874BC46D /* OtzariaActionCore */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import MaktabahBackgroundCore
+@testable import MaayanotBackgroundCore
 
 @Suite struct BackgroundSharedStorageTests {
     private func temporaryRoot() throws -> URL {

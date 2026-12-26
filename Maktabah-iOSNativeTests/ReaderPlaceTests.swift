@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Turned to landscape, the reader went from Avot 2:16 to about 2:11 (app 14): after a change of width TextKit
 /// has only estimated heights for the text above, and the old place was measured once, on the estimate.

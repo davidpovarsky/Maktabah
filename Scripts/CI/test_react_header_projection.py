@@ -242,7 +242,7 @@ class ProjectionTests(unittest.TestCase):
         settings=temporary/"original-device-settings.json"
         rows=self.archive_settings(products)
         extension=self.archive_settings(products)[0]
-        extension["target"]="MaktabahSystemIntents"
+        extension["target"]="MaayanotSystemIntents"
         extension["buildSettings"]["WRAPPER_EXTENSION"]="appex"
         settings.write_text(json.dumps(rows+[extension]))
         commands=temporary/"xcode-calls.jsonl"
@@ -332,7 +332,7 @@ else:
         derived=self.root/"build/signed-ios/DerivedData"
         settings=self.archive_settings(derived/"Release-iphoneos")
         extension=self.archive_settings(derived/"other/Release-iphoneos")[0]
-        extension["target"]="MaktabahAction"
+        extension["target"]="MaayanotAction"
         extension["buildSettings"]["WRAPPER_EXTENSION"]="appex"
         settings.append(extension)
         with self.assertRaisesRegex(ValueError,"different products"):archive_products_include(self.root,derived,settings)

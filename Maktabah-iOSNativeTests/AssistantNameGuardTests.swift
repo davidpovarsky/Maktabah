@@ -1,7 +1,7 @@
 import HanlinChatPresentation
 import HanlinLocalization
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// The assistant's name lives in `Names.xcstrings` alone (see `MaayanotName`).
 final class AssistantNameGuardTests: XCTestCase {

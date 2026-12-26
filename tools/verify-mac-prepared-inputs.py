@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory(prefix="otzaria-debug-image-control-") as tempo
         bundle=root/name;bundle.mkdir(parents=True,exist_ok=True)
         (bundle/"Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable":"control-executable"}))
         (bundle/"control-executable").write_bytes(b"\xcf\xfa\xed\xfe"+b"control image")
-    debug=root/mod["PRODUCT_PATHS"][0]/"Maktabah.debug.dylib"
+    debug=root/mod["PRODUCT_PATHS"][0]/"Maayanot.debug.dylib"
     debug.write_bytes(b"\xcf\xfa\xed\xfe"+b"actual app-code container fixture")
     images=original_images(root)
     assert debug.relative_to(root).as_posix() in images and len(images)==4

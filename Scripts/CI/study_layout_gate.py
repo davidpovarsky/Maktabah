@@ -730,7 +730,7 @@ def verify_test_products(root, products, test_runs, original):
     """The same actual app/UI/native products are required in both executions."""
     require(set(test_runs) == {"ui", "observer"}, "Both genuine schemes must have actual test products")
     ui_path = test_runs["ui"]["path"]
-    prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
                 "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app")
     selected = [p for p in products if p["path"] == ui_path or any(p["path"] == k or p["path"].startswith(k + "/") for k in prefixes)]
     require(original == selected, "Observer app/UI inventory is not the complete original handoff subset")
@@ -750,13 +750,13 @@ def verify_test_products(root, products, test_runs, original):
             for key, value in {
                 "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
                 "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-                "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+                "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
             }.items():
                 require(document[target].get(key) == value, "Original UI product path changed")
         else:
             host = document[target].get("TestHostPath", "")
-            require(host in ("__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
-                             "__TESTROOT__/Debug-iphonesimulator/Maktabah.app/Maktabah"),
+            require(host in ("__TESTROOT__/Debug-iphonesimulator/Maayanot.app",
+                             "__TESTROOT__/Debug-iphonesimulator/Maayanot.app/Maayanot"),
                     "Original hosted observer targets another app")
             bundle = document[target].get("TestBundlePath", "")
             require(isinstance(bundle, str) and bundle.endswith("/Maktabah-iOSNativeTests.xctest"),
@@ -868,7 +868,7 @@ def local_build_binding(repository, parent):
     embedding_record = local_sealed_record(repository, parent, embedding_path)
     after_record = local_sealed_record(repository, parent, after_path)
     embedding, after = read(repository, embedding_path), read(repository, after_path)
-    app = repository / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    app = repository / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app"
     require(embedding.get("status") == "EXACT_PRODUCTS_PRESENT" and embedding.get("overwritten_products") == 0
             and embedding.get("codesign_on_copy") is False and embedding.get("remove_headers_on_copy") is False
             and embedding.get("target") == str(app), "Parent SDK embedding targets another product")
@@ -1009,7 +1009,7 @@ def verify_local_build_binding(root, result, parent):
     original = file_bytes(root, "build/original-build.json")
     require(len(original) == binding["original_build"]["bytes"]
             and sha(original) == binding["original_build"]["sha256"], "Retained local build receipt changed")
-    prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app",
                 "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app")
     selected = [p for p in binding["products"] if p["path"] == binding["test_runs"]["ui"]["path"]
                 or any(p["path"] == k or p["path"].startswith(k + "/") for k in prefixes)]

@@ -52,7 +52,7 @@ class ExportedProductControls(unittest.TestCase):
         self.context = {"checkout_sha": git("rev-parse", "HEAD"), "application_source_sha": git("rev-parse", "HEAD"),
             "application_trees": {name: git("rev-parse", "HEAD:" + name)
                 for name in ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests")}}
-        self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
+        self.app = self.products / "Debug-iphonesimulator/Maayanot.app"
         self.runner = self.products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"
         for bundle in (self.app, self.runner, self.runner / "PlugIns/Maktabah-iOSUITests.xctest"):
             put(bundle / "Info.plist", plistlib.dumps({"CFBundleExecutable": "control", "OtzariaDefaultDataProfile": "miniTest10"}))
@@ -62,7 +62,7 @@ class ExportedProductControls(unittest.TestCase):
             "IsUITestBundle": True, "IsXCTRunnerHostedTestBundle": True,
             "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
             "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
-            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app"}}))
+            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maayanot.app"}}))
         self.roots = [self.app, self.runner, self.xctestrun]
         self.build_path = self.root / "build/hq-stage2/result.json"
         self.build = {**copy.deepcopy(self.context), "status": "SIMULATOR_BUILD_FOR_REAL_UI_PASS",

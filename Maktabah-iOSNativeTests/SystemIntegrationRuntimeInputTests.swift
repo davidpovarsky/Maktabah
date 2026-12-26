@@ -5,7 +5,7 @@ import SQLite3
 import TorahInspectorCore
 import UIKit
 import XCTest
-@testable import Maktabah
+@testable import Maayanot
 
 /// Input production inside the genuine application host. This observes the
 /// original registered owners before separate OS-surface tests run. It never

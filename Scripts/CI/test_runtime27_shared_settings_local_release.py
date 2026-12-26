@@ -68,7 +68,7 @@ class LocalSharedSettingsControls(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.products = self.root / "build/DerivedData/Build/Products"
-        self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
+        self.app = self.products / "Debug-iphonesimulator/Maayanot.app"
         self.bundle = self.app / "PlugIns/Maktabah-iOSNativeTests.xctest"
         self.bundle.mkdir(parents=True)
         self.native_image = self.bundle / "SyntheticNativeBundle"

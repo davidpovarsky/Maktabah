@@ -1223,14 +1223,14 @@ class RetainedPendingEvidence:
         raw_manifest = self.read(retained_manifest, expected=self.out / "admitted-installation-manifest.json",
                                  maximum=131072, json_value=False)
         validate_manifest_copy(retained_manifest, admission["installationManifest"], raw_manifest)
-        prefix = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/"
+        prefix = "build/DerivedData/Build/Products/Debug-iphonesimulator/Maayanot.app/"
         expected = {key[len(prefix):]: value for key, value in self.evidence.build["complete_native_images"].items()
                     if key.startswith(prefix)}
         images = admission.get("installedImages", {})
         require(expected and admission.get("expectedNativeImages") == expected
                 and set(images.get("images", {})) == set(expected), "Actual installed app image closure differs")
         installed_app = Path(images["appContainer"])
-        require(installed_app.is_absolute() and ".." not in installed_app.parts and installed_app.name == "Maktabah.app"
+        require(installed_app.is_absolute() and ".." not in installed_app.parts and installed_app.name == "Maayanot.app"
                 and "/Devices/" + self.evidence.udid + "/data/" in str(installed_app)
                 and Path(images["executable"]).parent == installed_app
                 and Path(images["executable"]).name in expected, "Actual native executable is outside this device/app")

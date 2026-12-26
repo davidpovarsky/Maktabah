@@ -2,7 +2,7 @@
 import AppIntents
 import Foundation
 import SwiftUI
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 /// System re-evaluation renders retained parameters only. This type imports no
 /// Hanlin SDK, loads no config/credential and never calls the responder. Plain

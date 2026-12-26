@@ -4,11 +4,11 @@
 // making the consumer's independent outer witness observable.
 import Foundation
 import OtzariaActionCore
-import MaktabahBackgroundCore
+import MaayanotBackgroundCore
 
 @MainActor final class BackgroundActionSession {
-    private let original: MaktabahBackgroundCore.BackgroundActionSession
-    static let readActions = MaktabahBackgroundCore.BackgroundActionSession.readActions
+    private let original: MaayanotBackgroundCore.BackgroundActionSession
+    static let readActions = MaayanotBackgroundCore.BackgroundActionSession.readActions
     init(backend: ActionBackendID, executor: ActionExecutor) {
         original = .init(backend: backend, executor: executor)
     }

@@ -156,7 +156,7 @@ try:
     step("ios-original-action-contracts", [*ios, "-emit-module", "-module-name", "OtzariaActionCore",
          "-emit-module-path", str(modules / "OtzariaActionCore.swiftmodule"), *map(str, core)], 0, 45)
     step("ios-original-background-contracts", [*ios, "-I", str(modules), "-emit-module",
-         "-module-name", "MaktabahBackgroundCore", "-emit-module-path", str(modules / "MaktabahBackgroundCore.swiftmodule"),
+         "-module-name", "MaayanotBackgroundCore", "-emit-module-path", str(modules / "MaayanotBackgroundCore.swiftmodule"),
          str(domain / "CompleteIdentity.swift"), str(domain / "IOSBackgroundModels.swift")], 0, 45)
     step("ios-appintents-typecheck", [*ios, "-I", str(modules), "-typecheck",
          "-D", "NATIVE_APPINTENTS_TYPECHECK", str(inputs / "candidate/CompleteOriginal.swift"),

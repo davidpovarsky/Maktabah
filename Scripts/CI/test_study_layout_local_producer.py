@@ -288,6 +288,8 @@ class LocalProducerControls(unittest.TestCase):
     def test_all_original_native_observer_interaction_and_source_bodies_unchanged(self):
         old = subprocess.check_output(["git", "show", BASELINE + ":Scripts/CI/study-layout-native.py"],
                                       cwd=CI, text=True)
+        # Only the built product name changed since: Maktabah.app is now Maayanot.app.
+        old = old.replace("/Maktabah.app", "/Maayanot.app")
         current = (CI / "study-layout-native.py").read_text()
         original = {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(old).body if isinstance(n, ast.FunctionDef)}
         actual = {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(current).body if isinstance(n, ast.FunctionDef)}
