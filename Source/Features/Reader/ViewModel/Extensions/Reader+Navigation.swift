@@ -37,7 +37,8 @@ extension ReaderViewModel {
             currentLocator: backendSection?.locator ?? currentBook?.backendLocator,
             backendSectionNext: backendSection?.next,
             backendSectionPrevious: backendSection?.previous,
-            navigationItems: navigationItems
+            navigationItems: navigationItems,
+            isCommentaryPage: backendSection?.isCommentaryPage == true
         )
         switch action {
         case .loadBackendLocator(let locator, let scrollTarget):
@@ -64,7 +65,8 @@ extension ReaderViewModel {
             currentLocator: backendSection?.locator ?? currentBook?.backendLocator,
             backendSectionNext: backendSection?.next,
             backendSectionPrevious: backendSection?.previous,
-            navigationItems: navigationItems
+            navigationItems: navigationItems,
+            isCommentaryPage: backendSection?.isCommentaryPage == true
         )
         switch action {
         case .loadBackendLocator(let locator, let scrollTarget):
@@ -82,12 +84,25 @@ extension ReaderViewModel {
         }
     }
 
+    // Both a new tab and an existing tab receive the old numeric group ID
+    // from the global list. Use its own note's segment for the initial focus.
+    func annotationPassage(_ locator: TextLocator, contentID: Int) -> TextLocator {
+        #if os(iOS)
+        if let note = annotationEvent?.annotation ?? targetAnnotation, note.bkId == currentBook?.id,
+           note.contentId == contentID, let anchor = note.backendLocator,
+           anchor.commentaryGroup == locator { return anchor }
+        #endif
+        return locator
+    }
+
     func fetchContentById(_ contentId: Int) {
         guard let currentBook else { return }
         if let bookLocator = currentBook.backendLocator {
             guard let resolved = ReaderDestinationResolver.resolve(
                 contentID: contentId, in: bookLocator,
-                registeredLocator: LegacyIdentityRegistry.shared.locator(for: contentId)
+                registeredLocator: LegacyIdentityRegistry.shared.locator(for: contentId).map {
+                    annotationPassage($0, contentID: contentId)
+                }
             ) else { return }
             loadBackendContent(resolved.destination)
             return

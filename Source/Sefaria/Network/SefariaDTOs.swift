@@ -152,6 +152,17 @@ struct SefariaTextsV3DTO: Codable, Sendable {
     let next: String?
     let prev: String?
     let indexTitle: String
+    var textDepth: Int?
+    var sectionNames: [String]?
+    var addressTypes: [String]?
+    var isDependant: Bool?
+
+    func section(origin: LibraryTextSection.Origin) -> SefariaSection {
+        let schema = SefariaRef.commentarySchema(depth: textDepth, names: sectionNames, types: addressTypes)
+        return SefariaSection(ref: ref, heRef: heRef, sectionRef: sectionRef, indexTitle: indexTitle,
+            next: next, prev: prev, versions: versions, linksBySegment: [], origin: origin,
+            commentarySchema: isDependant == false ? false : schema)
+    }
 }
 
 struct SefariaNameDTO: Decodable, Sendable {

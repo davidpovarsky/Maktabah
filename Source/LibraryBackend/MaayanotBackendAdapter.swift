@@ -133,11 +133,11 @@ enum MaayanotBackendAdapter {
 
     /// Re-read the existing preference after suspension: a mode changed while
     /// a large chapter was preparing must not publish an obsolete rendering.
-    static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
+    static func preparedRenderModel(from section: LibraryTextSection, focus: TextLocator? = nil) async throws -> LibraryReaderRenderModel {
         while true {
             try Task.checkCancellation()
             let mode = TextViewState.shared.readerTextMode
-            let model = try await LibraryReaderRenderModel.prepare(section: section, preferredMode: mode)
+            let model = try await LibraryReaderRenderModel.prepare(section: section, preferredMode: mode, focus: focus)
             if TextViewState.shared.readerTextMode == mode { return model }
         }
     }
@@ -160,12 +160,13 @@ enum MaayanotBackendAdapter {
                 if reader.contentLoadCoordinator.isTokenActive(token) { reader.backendLoadTask = nil }
             }
             do {
-                let model = try await preparedRenderModel(from: section)
+                let model = try await preparedRenderModel(from: section, focus: reader.currentDestination?.focusLocator)
                 try Task.checkCancellation()
                 guard reader.contentLoadCoordinator.canApplyContent(
                     token: token, currentBookLocator: reader.currentBook?.backendLocator) else { return }
                 reader.backendRenderModel = model
-                reader.selectedSegmentLocator = nil
+                reader.selectedSegmentLocator = model.commentaryFocus(in: section.locator,
+                    requested: reader.currentDestination?.focusLocator)
                 let content = try content(from: section, renderModel: model)
                 guard reader.retainBackendContent(content, version: version, token: token) else { return }
                 reader.updateContentState(with: content)
