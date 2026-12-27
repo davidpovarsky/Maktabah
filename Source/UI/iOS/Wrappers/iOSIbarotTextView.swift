@@ -1224,7 +1224,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
             isImported: isImported,
             fontName: state.fontName,
             fontSize: state.fontSize,
-            lineHeight: state.lineHeight
+            lineHeight: state.lineHeight,
+            correctionMarks: correctionMarks
         )
 
         if let lastKey = context.coordinator.lastRenderKey, lastKey == currentKey,
@@ -1279,11 +1280,22 @@ struct iOSIbarotTextView: UIViewRepresentable {
         let fontName: String
         let fontSize: CGFloat
         let lineHeight: Double
+        let correctionMarks: [CorrectionMark]
     }
 
     struct RenderedAttributedContent {
         let attributedString: NSMutableAttributedString
         let searchRanges: [NSRange]
+    }
+
+    /// Words that wait for review. The marks are of this text only while the page and its lines are the same.
+    private var correctionMarks: [CorrectionMark] {
+        #if MAKTABAH_EXTENSION
+        return []
+        #else
+        guard let model = viewModel.backendRenderModel, SourceTextIdentity.sameBytes(model.text, text) else { return [] }
+        return TextCorrections.shared.marks(in: model)
+        #endif
     }
 
     /// Bold where the source has it, such as the words a commentary quotes.
@@ -1338,6 +1350,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         if state.clickableAnnotation {
             applyClickableAnnotationLinks(to: attributedString)
         }
+        CorrectionMark.apply(correctionMarks, to: attributedString, renderResult)
 
         var searchRanges: [NSRange] = []
 
@@ -1816,6 +1829,14 @@ struct iOSIbarotTextView: UIViewRepresentable {
             let originalParent = parent
             // 1. Check if the item is a link
             if case let .link(url) = textItem.content {
+                #if !MAKTABAH_EXTENSION
+                if url.scheme == CorrectionMark.scheme, let id = url.host {
+                    let range = textItem.range
+                    return UIAction { [weak textView] _ in
+                        if let textView { CorrectionPresenter.showStatus(of: id, range: range, in: textView) }
+                    }
+                }
+                #endif
                 // 2. Extract your custom logic
                 if url.scheme == "annotation",
                    let idString = url.host,
@@ -1938,9 +1959,19 @@ struct iOSIbarotTextView: UIViewRepresentable {
             )
             if !menuChildren.isEmpty { actions.insert(customMenu, at: 1) }
             #if !MAKTABAH_EXTENSION
+            var passage = passageActions(sourceText: sourceText, sourceRange: sourceRange,
+                original: originalParent, lifetime: miniAppsLifetime)
+            if let model = originalParent.viewModel.backendRenderModel, SourceTextIdentity.sameBytes(model.text, sourceText),
+               let target = TextCorrections.shared.target(in: model, range: sourceRange) {
+                passage.append(CorrectionPresenter.action(for: target, range: range, in: textView,
+                                                          identifier: "reader-suggest-correction") { [weak self] in
+                    guard let self else { return false }
+                    return self.miniAppsMenuLifetime === miniAppsLifetime && miniAppsLifetime.isCurrent
+                        && self.parent.viewModel === originalParent.viewModel
+                })
+            }
             // Straight after the system's own Copy, as the reader looks for them there.
-            actions.insert(contentsOf: passageActions(sourceText: sourceText, sourceRange: sourceRange,
-                original: originalParent, lifetime: miniAppsLifetime), at: min(1, actions.count))
+            actions.insert(contentsOf: passage, at: min(1, actions.count))
             #endif
             return UIMenu(children: actions)
         }

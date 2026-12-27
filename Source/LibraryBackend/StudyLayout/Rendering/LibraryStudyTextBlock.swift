@@ -2,6 +2,30 @@
 import SwiftUI
 import UIKit
 
+/// Words that this learner corrected and that wait for review. The text itself stays as it is in the book.
+struct CorrectionMark: Equatable {
+    static let scheme = "correction"
+
+    let id: String
+    let range: NSRange
+
+    /// Dots under the words, and a tap that tells what became of them. A note on the same words keeps its own tap.
+    static func apply(_ marks: [CorrectionMark], to text: NSMutableAttributedString, _ rendered: ArabicRenderResult) {
+        for mark in marks {
+            let range = rendered.displayedRange(forSourceRange: mark.range)
+            guard range.location != NSNotFound, range.location >= 0, range.length > 0, NSMaxRange(range) <= text.length else { continue }
+            text.addAttributes([.underlineStyle: NSUnderlineStyle([.thick, .patternDot]).rawValue,
+                                .underlineColor: UIColor.header], range: range)
+            guard let url = URL(string: "\(scheme)://\(mark.id)") else { continue }
+            var free: [NSRange] = []
+            text.enumerateAttribute(.link, in: range) { link, part, _ in
+                if link == nil { free.append(part) }
+            }
+            for part in free { text.addAttribute(.link, value: url, range: part) }
+        }
+    }
+}
+
 /// A measured paragraph in a study layout. Text processing, Unicode mappings,
 /// native selection and annotation drawing belong to the original reader.
 /// The caller owns the document and translates block-local ranges when needed.
@@ -34,6 +58,8 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
     /// A verse number written inside the text itself, and the menu it opens.
     var numberRange: NSRange? = nil
     var numberMenu: (() -> UIMenu)? = nil
+    var correctionMarks: [CorrectionMark] = []
+    var onTapCorrection: ((String, NSRange, UITextView) -> Void)? = nil
 
     @Environment(\.sizeCategory) private var sizeCategory
     private var state = TextViewState.shared
@@ -59,7 +85,9 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         onTapCharacter: ((TextLocator, Int) -> Void)? = nil,
         selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil,
         numberRange: NSRange? = nil,
-        numberMenu: (() -> UIMenu)? = nil
+        numberMenu: (() -> UIMenu)? = nil,
+        correctionMarks: [CorrectionMark] = [],
+        onTapCorrection: ((String, NSRange, UITextView) -> Void)? = nil
     ) {
         self.text = text
         self.locator = locator
@@ -82,6 +110,8 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         self.selectionActions = selectionActions
         self.numberRange = numberRange
         self.numberMenu = numberMenu
+        self.correctionMarks = correctionMarks
+        self.onTapCorrection = onTapCorrection
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -134,7 +164,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             enhancedUnderline: state.enhancedUnderline,
             annotations: annotations, selectedRange: selectedSourceRange,
             highlightTerms: highlightTerms, highlightQuery: highlightQuery, direction: direction,
-            numberRange: numberRange,
+            numberRange: numberRange, correctionMarks: correctionMarks,
             sizeCategory: String(describing: sizeCategory)
         )
         // Canonically equal text may have different UTF-16 offsets. Keep
@@ -180,6 +210,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                 }
             }
         }
+        CorrectionMark.apply(correctionMarks, to: attributed, result)
         if !highlightTerms.isEmpty {
             _ = attributed.highlightSearchText(searchText: "", mode: nil,
                 baseColor: .highlightText, nearDistance: 10, highlightTerms: highlightTerms, colorsFollow: highlightQuery)
@@ -321,6 +352,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         let highlightQuery: String
         let direction: LibraryTextDirection
         let numberRange: NSRange?
+        let correctionMarks: [CorrectionMark]
         let sizeCategory: String
     }
 
@@ -385,6 +417,13 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
                       defaultAction: UIAction) -> UIAction? {
             // No primary action: a tap on the verse number opens its menu.
             if case .tag(LibraryStudyTextBlock.numberTag) = textItem.content { return nil }
+            if case .link(let url) = textItem.content, url.scheme == CorrectionMark.scheme, let id = url.host {
+                let range = textItem.range
+                return UIAction { [weak self, weak textView] _ in
+                    guard let self, let textView else { return }
+                    self.parent.onTapCorrection?(id, range, textView)
+                }
+            }
             guard case .link(let url) = textItem.content,
                   url.scheme == "annotation", let raw = url.host, let id = Int64(raw) else {
                 return defaultAction

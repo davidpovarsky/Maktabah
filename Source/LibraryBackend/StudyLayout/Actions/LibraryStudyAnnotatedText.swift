@@ -84,7 +84,11 @@ struct LibraryStudyAnnotatedText: View {
                     onTap?(context.fragmentRange.location + index)
                 }, selectionActions: { locator, range, source, textView in
                     selectionActions(owner: owner, locator: locator, range: range, source: source, textView: textView)
-                }, numberRange: numberRange, numberMenu: numberMenu)
+                }, numberRange: numberRange, numberMenu: numberMenu, correctionMarks: correctionMarks,
+                onTapCorrection: { id, range, textView in
+                    guard isCurrent(owner) else { return }
+                    CorrectionPresenter.showStatus(of: id, range: range, in: textView)
+                })
                 // A retained native menu must not acquire a new coordinator parent
                 // after the same document is published under another request.
                 .id(ObjectIdentifier(owner))
@@ -116,6 +120,22 @@ struct LibraryStudyAnnotatedText: View {
                 Button(String(localized: "OK"), role: .cancel) { errorMessage = nil }
             } message: { Text(errorMessage ?? "") }
     }
+
+    /// Words of this fragment that wait for review.
+    private var correctionMarks: [CorrectionMark] {
+        guard showsSourceText else { return [] }
+        return TextCorrections.shared.marks(in: context.documentText, at: context.locator, reference: writtenReference).compactMap { mark in
+            let range = NSIntersectionRange(mark.range, context.fragmentRange)
+            guard range.length > 0 else { return nil }
+            return CorrectionMark(id: mark.id, range: NSRange(location: range.location - context.fragmentRange.location, length: range.length))
+        }
+    }
+
+    /// A line without a reference has its number for a title.
+    private var writtenReference: String? { context.title == context.locator.position.description ? nil : context.title }
+
+    /// A translation is not the text of the book.
+    private var showsSourceText: Bool { reader.backendRenderModel.map { $0.mode == .source } ?? true }
 
     private func refreshLifetime() {
         guard !isCurrent(lifetime) else { return }
@@ -203,6 +223,13 @@ struct LibraryStudyAnnotatedText: View {
                     try requireCurrent(owner: owner, locator: locator, source: source)
                     hanlinOwner.openStudySelection(selection)
                 }
+            })
+        }
+        if showsSourceText, let documentRange = context.documentRange(forFragmentRange: range),
+           let target = TextCorrections.shared.target(at: locator, reference: writtenReference, text: context.documentText, range: documentRange) {
+            result.append(CorrectionPresenter.action(for: target, range: textView.selectedRange, in: textView,
+                                                     identifier: "study-suggest-correction") {
+                owner.id == lifetimeID && isCurrent(owner)
             })
         }
         result += [share, miniApps]

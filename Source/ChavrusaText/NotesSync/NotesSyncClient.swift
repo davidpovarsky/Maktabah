@@ -39,8 +39,9 @@ actor NotesSyncAccount {
     /// Each refresh replaces the token, so two at once would end the connection.
     private var refreshing: Task<String, any Error>?
 
-    init(server: URL, secrets: any NotesSyncSecretStore, transport: @escaping NotesSyncTransport) {
-        base = server.appendingPathComponent("oauth/sync")
+    /// Each service of the account has its own sign-in, at its own path.
+    init(server: URL, path: String = "oauth/sync", secrets: any NotesSyncSecretStore, transport: @escaping NotesSyncTransport) {
+        base = server.appendingPathComponent(path)
         self.secrets = secrets
         self.transport = transport
     }
