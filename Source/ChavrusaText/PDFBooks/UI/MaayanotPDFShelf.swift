@@ -23,7 +23,7 @@ struct MaayanotPDFShelf: View {
             }
         }
         .modifier(MaayanotPDFImporting(model: model, isPresented: $showsImporter))
-        .fullScreenCover(item: $opened) { MaayanotPDFReaderView(book: $0) }
+        .fullScreenCover(item: $opened, onDismiss: { Task { await model.reload() } }) { MaayanotPDFReaderView(book: $0) }
         .sheet(isPresented: $showsAll) { MaayanotPDFLibraryView() }
         .task { await model.follow() }
         .accessibilityElement(children: .contain)
@@ -126,7 +126,7 @@ struct MaayanotPDFLibraryView: View {
             }
         }
         .modifier(MaayanotPDFImporting(model: model, isPresented: $showsImporter))
-        .fullScreenCover(item: $opened) { MaayanotPDFReaderView(book: $0) }
+        .fullScreenCover(item: $opened, onDismiss: { Task { await model.reload() } }) { MaayanotPDFReaderView(book: $0) }
         .task { await model.follow() }
         .accessibilityIdentifier("pdf-library")
     }

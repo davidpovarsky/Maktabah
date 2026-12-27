@@ -63,11 +63,9 @@ struct MaayanotPDFReaderView: View {
     }
 
     private func close() {
-        Task {
-            // The place is saved before the shelf is shown again.
-            await session?.close()
-            dismiss()
-        }
+        // Closing empties the page, so the screen leaves first.
+        dismiss()
+        Task { await session?.close() }
     }
 }
 
