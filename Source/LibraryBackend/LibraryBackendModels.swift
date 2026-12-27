@@ -1321,6 +1321,7 @@ extension LibraryTextSection {
               !segment.primaryText.readerPlainText.isEmpty, segments.contains(segment),
               let credit = segment.sourceCredit ?? soleCredit(for: .source), let title = credit.title,
               let language = credit.language else { return nil }
-        return .init(title: String(title.prefix(200)), language: language, credit: credit)
+        // The corrections server counts code points, so a vowel point counts too.
+        return .init(title: String(title.unicodeScalars.prefix(200)), language: language, credit: credit)
     }
 }

@@ -14,7 +14,7 @@ final class TextCorrectionTests: XCTestCase {
         try XCTSkipIf(TextCorrections.serverURL != nil, "This run was given a server")
         XCTAssertFalse(TextCorrections.shared.isAvailable)
         XCTAssertNil(TextCorrections.shared.target(at: locator(), reference: "א, א", text: "משה קבל תורה",
-                                                   range: NSRange(location: 0, length: 3)))
+                                                   range: NSRange(location: 0, length: 3), version: nil))
         XCTAssertEqual(TextCorrections.shared.marks(in: "משה קבל תורה", at: locator(), reference: nil), [])
     }
 

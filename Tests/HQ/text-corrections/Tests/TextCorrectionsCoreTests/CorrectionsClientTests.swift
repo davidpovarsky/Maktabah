@@ -63,6 +63,20 @@ final class CorrectionsClientTests: XCTestCase {
         XCTAssertEqual(body["version"] as? String, "דפוס וילנה")
     }
 
+    /// The server accepts 200 code points, and each vowel point is one.
+    func testALongNameWithVowelPointsFitsTheServersLimit() throws {
+        let title = String(repeating: "בָּ", count: 100)
+        let line = TextLocator(backend: .otzaria, workKey: "book:7", position: .legacyLine(0))
+        let segment = LibraryTextSegment(locator: line, heRef: nil, primaryText: "משה", translation: nil,
+                                         sourceCredit: LibraryTextCredit(title: title, language: "he", role: .source))
+        let page = LibraryTextSection(locator: line, displayRef: "", heRef: nil, segments: [segment], previous: nil, next: nil,
+                                      versions: [], links: [], origin: .offline)
+        let version = try XCTUnwrap(page.displayedTextVersion(for: line, in: LibraryReaderRenderModel(section: page, preferredMode: .source)))
+        XCTAssertEqual(version.title.unicodeScalars.count, 200)
+        XCTAssertTrue(title.unicodeScalars.starts(with: version.title.unicodeScalars))
+        XCTAssertEqual(version.credit.title, title)
+    }
+
     func testARefusalKeepsItsReason() async throws {
         let (client, _) = client([(#"{"error":"already_corrected"}"#, 409)])
         do {

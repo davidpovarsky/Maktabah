@@ -116,4 +116,4 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 ## A correction names the edition that was read (2026-12-27)
 
-A report could carry the edition's name, but nothing filled it, so a reviewer could not tell a mistake from another edition. Both correction menus now send the title of the edition shown at the chosen line. Leave it out when the edition is unknown; never guess it. `CorrectionsClientTests` checks the field that is sent; no automated test covers the two menus.
+A report could carry the edition's name, but nothing filled it, so a reviewer could not tell a mistake from another edition. Both correction menus now send the title of the edition shown at the chosen line. Leave it out when the edition is unknown; never guess it. The name is cut to 200 code points, as the server counts them; counting whole letters let a long name with vowel points through, and the report could be refused. `CorrectionsClientTests` checks the field that is sent and the cut; no automated test covers the two menus.
