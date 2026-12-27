@@ -71,6 +71,13 @@ Opening a whole commentary page could bypass the edition checks for each group. 
 - **Marks.** Whole-page matching could miss small spelling changes or find words in a different mishnah. Require one supported match on the marked segment, expose withheld marks, preserve saved words and coordinates on edits, and leave study records under their existing digest rules. No migration or alignment data.
 - **Attribution.** Embedded pages lacked versions and work metadata alone could misidentify a line. Credits now follow the returned version, downloaded index, confirmed replacement or documented project terms. Keep unknown fields unknown, retain raw restrictions, and return a correction title of at most 200 characters only for an identified, visible source. Project attribution alone cannot establish a Sefaria edition.
 - **Regression coverage.** `MishnahEditionTests`, `EmbeddedTextCreditTests`, `LibraryTextCreditTests` and `AnnotationTextVersionTests` cover these contracts. The portable stabilization script lacked the parser and its dependencies. Include those sources to exercise the same reader implementation on Linux.
+## A private kit in the public project (2026-12-27)
+
+- **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.
+- **Now:** the check allows iTorahShortcutsKit and still forbids the other private repositories on its list.
+- **Why:** David chose to keep the kit private and make this one exception. Other people cannot build the app from the public code alone.
+- **Do not break:** add no other private repository without David's decision. `Scripts/CI/check_source_hygiene.py` holds the list.
+
 ## A note in the learner's own notes app (2026-12-27)
 
 - **Before:** a note could be written only inside Maayanot. The app did not tell Shortcuts where its iPad window is.
