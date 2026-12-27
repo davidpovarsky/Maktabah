@@ -66,6 +66,9 @@ struct iOSBootstrapView: View {
         .task {
             await bootstrapManager.prepareIfNeeded()
         }
+        .onChange(of: bootstrapManager.isChecking && !bootstrapManager.isReady, initial: true) { _, checking in
+            MaayanotOpening.shared.libraryChecking(checking)
+        }
         .onReceive(NotificationCenter.default.publisher(for: .requireCoreDownload)) { notification in
             let isCancellable = notification.userInfo?["isCancellable"] as? Bool ?? false
             bootstrapManager.reloadLibrary(isCancellable: isCancellable)
