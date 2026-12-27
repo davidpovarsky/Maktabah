@@ -1250,3 +1250,6 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
 - **Commit:** the one that adds this entry (`claude/note-button-20261227`).
 - **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.
+
+### Segment notes after a library change (2026-12-27)
+- Keep a synced segment pending when its quote no longer identifies a line. Reusing the old line solely by book number and title overwrote the chance to retry. Preserve the same-book fallback for legacy section notes, whose offsets are not line-relative. Covered by NotesSyncTests.

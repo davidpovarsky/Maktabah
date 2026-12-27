@@ -48,7 +48,8 @@ final class AnnotationBookResolver {
             }
             if places.count == 1 { return annotation.moved(to: places[0].book, line: places[0].line) }
         }
-        return isSameBook ? annotation : nil
+        // Only section notes lack line-local coordinates that can disprove the old place.
+        return isSameBook && !isOfOneLine ? annotation : nil
     }
 
     private static func isInLibraryFile(_ annotation: Annotation) -> Bool {

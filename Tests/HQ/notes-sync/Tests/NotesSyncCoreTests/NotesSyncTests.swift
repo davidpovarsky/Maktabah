@@ -280,6 +280,27 @@ final class NotesSyncTests: XCTestCase {
         XCTAssertEqual(try AnnotationJsonSerializer.decode(from: data, resolve: without.resolve).count, 0)
     }
 
+    func testASegmentWaitsWhenOnlyTheBookNumberAndTitleStillMatch() async throws {
+        let one = Device(first), two = Device(makeLibrary([7: ("ברכות", ["כותרת", "אמר אביי"])]))
+        one.store.write(makeNote(), at: 100)
+        try await one.sync(server)
+        try await two.sync(server)
+        XCTAssertNil(two.store.notes[recordName])
+        XCTAssertEqual(two.state.missing, [recordName])
+
+        two.libraryKey = "ambiguous"
+        two.library = makeLibrary([7: ("ברכות", ["אמר רבא", "אמר אביי", "אמר רבא"])])
+        try await two.sync(server)
+        XCTAssertNil(two.store.notes[recordName])
+        XCTAssertEqual(two.state.missing, [recordName])
+
+        two.libraryKey = "unique"
+        two.library = makeLibrary([7: ("ברכות", ["כותרת"] + text)])
+        try await two.sync(server)
+        XCTAssertEqual(two.store.notes[recordName]?.contentId, 2)
+        XCTAssertTrue(two.state.missing.isEmpty)
+    }
+
     func testAPlaceIsNeverGuessed() {
         let twice = AnnotationBookResolver(library: makeLibrary([1: ("ברכות", ["כותרת", "אמר רבא", "אמר רבא"]), 2: ("שבת", [])]))
         var note = makeNote(line: 0, words: "תנו")
