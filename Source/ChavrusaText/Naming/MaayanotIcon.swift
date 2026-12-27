@@ -464,7 +464,7 @@ extension Picker where Label == SwiftUI.Label<Text, Image> {
 /// Navon's app icon as a one-colour picture for menus and bars.
 enum NavonAppIcon {
     /// Nil when HanlinSDK's picture is missing, or has no transparent background to cut the shape from.
-    static let shape: UIImage? = picture.flatMap(shape(of:))
+    static let shape: UIImage? = picture.flatMap { NavonAppIcon.shape(of: $0) }
 
     /// The SDK's resources are in the app and in most of its extensions; the others read the app's copy.
     private static var picture: CGImage? {
@@ -506,7 +506,8 @@ enum NavonAppIcon {
 
 /// Lets `UIImage(icon:)` return a finished picture. An initializer of the class itself cannot,
 /// and a picture built inside it would lose the mode that makes it follow the text's colour.
-protocol MaayanotIconImage: UIImage {}
+/// Not limited to classes on purpose: only then may the initializer replace `self`.
+protocol MaayanotIconImage {}
 extension UIImage: MaayanotIconImage {}
 
 extension MaayanotIconImage {
