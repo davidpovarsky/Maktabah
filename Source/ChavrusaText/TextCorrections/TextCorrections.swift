@@ -237,6 +237,8 @@ final class TextCorrections {
         case "slow_down": return words("That was a lot in a short time. Try again in a minute.", "שלחתם הרבה תיקונים בזמן קצר. נסו שוב בעוד דקה.")
         case "invalid_photo", "photo_too_large", "too_big": return words("The photo can't be sent. Try another one.", "אי אפשר לשלוח את הצילום. נסו צילום אחר.")
         case "invalid_fields": return words("This change can't be sent. Try changing one word.", "אי אפשר לשלוח את השינוי הזה. נסו לשנות מילה אחת.")
+        case "no_text": return words("This book isn't open for corrections yet.", "הספר הזה עוד לא פתוח לתיקונים.")
+        case "temporarily_unavailable": return words("The service isn't available right now. Try again later.", "השירות לא זמין כרגע. נסו שוב מאוחר יותר.")
         // The server can admit appointed accounts only, and then refuses every request of the others.
         case "forbidden": return words("This account has no access to corrections.", "לחשבון הזה אין גישה לתיקונים.")
         case "access_denied", "expired_token": return words("The sign-in was not completed.", "הכניסה לא הושלמה.")

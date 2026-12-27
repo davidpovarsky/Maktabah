@@ -52,10 +52,13 @@ final class TextCorrectionTests: XCTestCase {
         XCTAssertEqual(links, ["correction", "annotation", "correction"])
     }
 
-    /// Trying again can't help an account that the server does not admit, so it must not be offered.
-    @MainActor func testAnAccountWithoutAccessIsToldSo() {
-        let refused = TextCorrections.explanation(NotesSyncError.server(code: "forbidden", status: 403))
-        XCTAssertNotEqual(refused, TextCorrections.explanation(NotesSyncError.server(code: "", status: 500)))
+    /// Trying again in a moment can't help an account that the server does not admit, a book that it does not have, or a
+    /// full storage, so it must not be offered.
+    @MainActor func testARefusalThatWillNotPassIsExplained() {
+        let general = TextCorrections.explanation(NotesSyncError.server(code: "", status: 500))
+        for (code, status) in [("forbidden", 403), ("no_text", 404), ("temporarily_unavailable", 503)] {
+            XCTAssertNotEqual(TextCorrections.explanation(NotesSyncError.server(code: code, status: status)), general, code)
+        }
     }
 
     /// The server refuses more than two megabytes.

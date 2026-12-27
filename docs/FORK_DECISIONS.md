@@ -1234,7 +1234,8 @@ first compiled and run in the second integration build. Until then they are unpr
   `MAAYANOT_CORRECTIONS_SERVER`.
 - **Who may send:** every iTorah account (the owner's decision, 2026-12-27; a closed trial was planned before). The server can
   still limit a library to appointed accounts and answers 403 to the others. The app then says that this account has no
-  access to corrections, and does not suggest trying again.
+  access to corrections, and does not suggest trying again. The server accepts only books that are in its library
+  (`no_text`), and stops accepting when its storage is full. Each has its own words.
 - **Edges of a line:** the reader puts invisible direction marks around every line. A selection of the last word of a line, or
   of a whole line, takes them along, and at first it had no "Suggest a Correction" (found in the simulator, 2026-12-27).
   `sourceLine(of:)` leaves the marks out. A selection that reaches into another line still has no such action.
