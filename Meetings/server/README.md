@@ -16,8 +16,8 @@ with `client_upgrade_required`, before consuming its invitation.
 
 ## Run on an existing authorized host
 
-Requires Python 3.11 or newer with SQLite. No third-party Python dependency is
-added. Use a new isolated staging database; existing production-broker database
+Requires Python 3.11 or newer with SQLite, `PyJWT`, and `cryptography` when
+account sign-in is on (pinned in `../deploy/site/requirements.txt`). Use a new isolated staging database; existing production-broker database
 migration has not been accepted.
 
 Store the configuration, database, uploads and owner tickets outside tracked

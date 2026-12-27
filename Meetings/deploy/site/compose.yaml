@@ -1,0 +1,118 @@
+# iTorah Meetings on one server. Written for the release folder that release.sh makes; run it with ./meetings.
+# Every service shares the network of "net". The only ways in are the
+# ports published here, so databases and internal routes are unreachable from outside without a firewall.
+name: itorah-meetings
+x-service: &service
+  network_mode: service:net
+  restart: unless-stopped
+  depends_on: {net: {condition: service_started}}
+  security_opt: [no-new-privileges:true]
+  logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+services:
+  net:
+    image: alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+    restart: unless-stopped
+    cap_drop: [ALL]
+    init: true
+    command: [sleep, infinity]
+    extra_hosts: ["${DOMAIN}:127.0.0.1", "${TURN_DOMAIN}:127.0.0.1"]
+    # The media server lets its TURN clients reach this address only; configure.py names it too.
+    networks: {site: {ipv4_address: 172.31.250.2}}
+    ports:
+      - "${BIND_IP:-0.0.0.0}:80:80/tcp"
+      - "${BIND_IP:-0.0.0.0}:443:443/tcp"
+      - "${BIND_IP:-0.0.0.0}:3478:3478/udp"
+      - "${BIND_IP:-0.0.0.0}:7881:7881/tcp"
+      - "${BIND_IP:-0.0.0.0}:7882:7882/udp"
+  gateway:
+    <<: *service
+    image: nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./app/adapters/pnm/staging.nginx.conf:/etc/nginx/meetings.conf:ro
+      - ./app/pnm:/srv/www/pnm:ro
+      - ./certs:/certs:ro
+      - ./acme:/srv/acme:ro
+  web:
+    <<: *service
+    image: node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+    user: "1000:1000"
+    cap_drop: [ALL]
+    command: [node, /app/apps/meetings/server.js]
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 127.0.0.1
+      PORT: "4317"
+      NEXT_TELEMETRY_DISABLED: "1"
+      MEETINGS_BROKER_ORIGIN: http://127.0.0.1:4318
+      MEETINGS_WEB_ORIGIN: https://${DOMAIN}
+    volumes: [./app/web:/app:ro]
+    tmpfs: ["/app/apps/meetings/.next/cache:uid=1000,gid=1000"]
+  broker:
+    <<: *service
+    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    user: "1000:1000"
+    cap_drop: [ALL]
+    environment: {PYTHONPATH: /app/python, PYTHONDONTWRITEBYTECODE: "1"}
+    command: [python, /app/server/broker.py, --db, /data/meetings.sqlite3, serve, --config, /config/broker.json, --storage, /data/files, --port, "4318"]
+    volumes:
+      - ./app:/app:ro
+      - ./config/broker:/config:ro
+      - ./data/broker:/data
+  uploads:
+    <<: *service
+    image: node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+    user: "1000:1000"
+    cap_drop: [ALL]
+    environment: {MEETINGS_SHARED_NETWORK: "1"}
+    command: [node, /app/guard/pnm-upload-policy.cjs, /app/guard]
+    volumes: [./app:/app:ro]
+  room:
+    <<: *service
+    image: mynaparrot/plugnmeet-server:v2.5.7@sha256:66eb8fcdeeae7516df2dabf86ed2f7e35b387db931ba089a620752691a47c3d2
+    depends_on:
+      net: {condition: service_started}
+      db: {condition: service_healthy}
+      valkey: {condition: service_started}
+      nats: {condition: service_started}
+      media: {condition: service_started}
+      gateway: {condition: service_started}
+    environment: {SSL_CERT_FILE: "${CA_FILE:-/etc/ssl/certs/ca-certificates.crt}"}
+    volumes:
+      - ./config/room.yaml:/app/config.yaml:ro
+      - ./app/pnm:/app/client/dist:ro
+      - ./certs:/certs:ro
+      - room-files:/app/upload
+  media:
+    <<: *service
+    image: livekit/livekit-server:v1.13@sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20
+    command: [--config, /config.yaml]
+    volumes:
+      - ./config/media.yaml:/config.yaml:ro
+      - ./certs:/certs:ro
+  db:
+    <<: *service
+    image: mariadb:10.11@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
+    command: [--bind-address=127.0.0.1]
+    env_file: [./config/db.env]
+    volumes:
+      - ./app/install.sql:/docker-entrypoint-initdb.d/install.sql:ro
+      - db:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      retries: 30
+  valkey:
+    <<: *service
+    image: valkey/valkey:8-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
+    command: [valkey-server, --bind, 127.0.0.1, --save, ""]
+  nats:
+    <<: *service
+    image: nats:2.11-alpine@sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00
+    command: [-c, /nats.conf]
+    volumes:
+      - ./config/nats.conf:/nats.conf:ro
+      - nats:/data
+networks:
+  site: {ipam: {config: [{subnet: 172.31.250.0/29}]}}
+volumes: {db: {}, nats: {}, room-files: {}}

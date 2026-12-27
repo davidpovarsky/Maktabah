@@ -48,12 +48,15 @@ async function reconcile(phase, req, command) {
 }
 module.exports = { checkedBody, endpoints, moderation };
 if (require.main === module) {
+  // deploy/site gives the services a network of their own, where only loopback reaches this port.
+  const shared = process.env.MEETINGS_SHARED_NETWORK === "1";
   if (
     process.getuid() === 0 ||
-    Object.keys(networkInterfaces()).some((k) => !["lo", "qapnm0"].includes(k)) ||
-    readFileSync("/proc/net/route", "utf8")
-      .split("\n")
-      .some((line) => /^\S+\s+00000000\s/.test(line))
+    (!shared &&
+      (Object.keys(networkInterfaces()).some((k) => !["lo", "qapnm0"].includes(k)) ||
+        readFileSync("/proc/net/route", "utf8")
+          .split("\n")
+          .some((line) => /^\S+\s+00000000\s/.test(line))))
   )
     throw Error("Requires the isolated staging namespace");
   createServer(async (req, res) => {

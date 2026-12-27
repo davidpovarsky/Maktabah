@@ -1,0 +1,82 @@
+from contextlib import closing
+import importlib.util, os, pathlib, sqlite3, subprocess, sys, tempfile, time, unittest
+from unittest import mock
+
+MEETINGS = pathlib.Path(__file__).parents[2]
+SERVER = MEETINGS / "server"
+spec = importlib.util.spec_from_file_location("keep", MEETINGS / "deploy/site/keep.py")
+keep = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(keep)
+
+
+class HostCode(unittest.TestCase):
+    def issue(self, folder, *extra):
+        return subprocess.run([sys.executable, str(SERVER / "broker.py"), "--db", f"{folder}/db", "issue-owner",
+                               "--output", "-", *extra], capture_output=True, text=True, cwd=folder)
+
+    def test_a_host_code_can_last_for_hours_but_not_longer_than_three_days(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for hours, seconds in ((None, 900), ("24", 86400), ("72", 259200)):
+                with self.subTest(hours=hours):
+                    before = time.time()
+                    result = self.issue(folder, *(["--hours", hours] if hours else []))
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertGreater(len(result.stdout.strip()), 20)
+                    with closing(sqlite3.connect(f"{folder}/db")) as db:
+                        expires = db.execute("SELECT max(expires) FROM codes").fetchone()[0]
+                    self.assertAlmostEqual(expires - before, seconds, delta=15)
+            for hours in ("0", "-1", "73", "nan"):
+                with self.subTest(hours=hours):
+                    self.assertNotEqual(self.issue(folder, "--hours", hours).returncode, 0)
+
+
+class Backup(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.old, self.new = pathlib.Path(folder.name, "old"), pathlib.Path(folder.name, "new")
+        (self.old / "config/broker").mkdir(parents=True)
+        (self.old / "data/broker").mkdir(parents=True)
+        self.new.mkdir()
+        (self.old / ".env").write_text("DOMAIN=meet.example.test\n")
+        (self.old / "config/broker/broker.json").write_text("{}")
+        with closing(sqlite3.connect(self.old / "data/broker/meetings.sqlite3")) as db, db:
+            for table, columns in keep.TABLES.items():
+                db.execute(f"CREATE TABLE {table} ({columns})")
+            db.execute("INSERT INTO m_account_hosts VALUES ('a-host',1)")
+            db.execute("CREATE TABLE m_messages (body TEXT)")
+            db.execute("INSERT INTO m_messages VALUES ('private words')")
+
+    def at(self, root):
+        return mock.patch.multiple(keep, ROOT=root, DATABASE=root / "data/broker/meetings.sqlite3")
+
+    def test_a_restore_brings_back_hosts_and_configuration_but_never_what_was_said(self):
+        with self.at(self.old):
+            keep.backup()
+        copy, = (self.old / "backups").iterdir()
+        self.assertEqual(copy.stat().st_mode & 0o077, 0)
+        with self.at(self.new), mock.patch.object(os, "chown"):
+            keep.restore(copy)
+            with self.assertRaises(SystemExit):
+                keep.restore(copy)
+        self.assertEqual((self.new / ".env").read_text(), "DOMAIN=meet.example.test\n")
+        self.assertTrue((self.new / "config/broker/broker.json").exists())
+        database = self.new / "data/broker/meetings.sqlite3"
+        with closing(sqlite3.connect(database)) as db:
+            self.assertEqual(db.execute("SELECT owner FROM m_account_hosts").fetchall(), [("a-host",)])
+        self.assertNotIn(b"private words", database.read_bytes())
+        self.assertNotIn("m_messages", keep.rows(database))
+
+    def test_only_the_newest_copies_are_kept(self):
+        (self.old / "backups").mkdir()
+        for day in range(10, 30):
+            (self.old / f"backups/meetings-202001{day}-000000.tar.gz").touch()
+        with self.at(self.old):
+            keep.backup()
+        names = sorted(path.name for path in (self.old / "backups").iterdir())
+        self.assertEqual(len(names), keep.KEEP)
+        self.assertEqual(names[0], "meetings-20200117-000000.tar.gz")
+
+
+if __name__ == "__main__":
+    unittest.main()

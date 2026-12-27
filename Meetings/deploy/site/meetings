@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Runs one installation of iTorah Meetings from its release folder.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+python_image=$(sed -n 's/.*image: \(python:.*\)/\1/p' compose.yaml)
+tool() { docker run --rm --network none -v "$PWD:/site" -e PYTHONPATH=/site/app/python -e PYTHONDONTWRITEBYTECODE=1 "${extra[@]}" "$python_image" python "$@"; }
+extra=()
+case "${1:-}" in
+  setup) # <site name> <TURN name> <public IPv4>
+    sha256sum --quiet -c SHA256SUMS
+    mkdir -p certs acme
+    tool /site/configure.py /site "${@:2}" ;;
+  up)
+    test -s certs/fullchain.pem && test -s certs/privkey.pem || { echo "Put fullchain.pem and privkey.pem in certs/"; exit 1; }
+    docker compose up -d --wait --wait-timeout 180
+    "$0" check ;;
+  down) docker compose down ;;
+  check)
+    docker compose exec -T broker python - <<'P'
+import json, socket, sys, time, urllib.error, urllib.request
+def get(url):
+    return urllib.request.urlopen(url, timeout=5).read()
+def refused(url):
+    try:
+        get(url)
+    except urllib.error.HTTPError as error:
+        return error.code in (401, 403)
+checks = {
+    "broker": lambda: json.loads(get("http://127.0.0.1:4318/healthz"))["status"] == "ok",
+    # Answers 403 to a stranger. 503 means that a part of the server itself is missing.
+    "permissions": lambda: refused("http://127.0.0.1:4318/internal/pnm-api"),
+    "web": lambda: b"iTorah" in get("http://127.0.0.1:4317/"),
+    "media": lambda: get("http://127.0.0.1:7880/") == b"OK",
+    **{name: (lambda port: lambda: socket.create_connection(("127.0.0.1", port), 3).close() is None)(port)
+       for name, port in {"room": 18080, "uploads": 4332, "gateway": 443, "turn": 5349}.items()},
+}
+deadline = time.time() + 60
+while checks:
+    for name, check in list(checks.items()):
+        try:
+            ok = check()
+        except (OSError, ValueError, KeyError):
+            ok = False
+        if ok:
+            print(name, "OK")
+            del checks[name]
+    if checks and time.time() > deadline:
+        sys.exit("NOT READY: " + ", ".join(checks))
+    if checks:
+        time.sleep(1)
+P
+    ;;
+  host-code) # [hours it stays valid]
+    docker compose exec -T broker python /app/server/broker.py --db /data/meetings.sqlite3 issue-owner --output - --hours "${2:-24}" ;;
+  new-certificate) docker compose exec -T gateway nginx -s reload; docker compose restart media ;;
+  backup) tool /site/keep.py backup ;;
+  restore) # <backup file>
+    extra=(-v "$(readlink -f "$2"):/backup.tar.gz:ro"); tool /site/keep.py restore /backup.tar.gz ;;
+  *) echo "Usage: $0 setup|up|down|check|host-code|new-certificate|backup|restore"; exit 1 ;;
+esac

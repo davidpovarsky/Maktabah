@@ -458,17 +458,24 @@ def main():
     serve.add_argument("--storage",required=True)
     serve.add_argument("--port",type=int,default=18487)
     issue=sub.add_parser("issue-owner")
-    issue.add_argument("--output",required=True)
+    issue.add_argument("--output",required=True,help="new protected file, or - to print")
+    issue.add_argument("--hours",type=float,help="how long the code stays valid, up to 72; the default is 15 minutes")
     cleanup=sub.add_parser("cleanup")
     cleanup.add_argument("--config",required=True)
     cleanup.add_argument("--storage",required=True)
     args=parser.parse_args()
     os.umask(0o077)
     if args.action=="issue-owner":
+        reject(args.hours is None or 0<args.hours<=72)
+        later=0 if args.hours is None else int(args.hours*3600)-authority.INVITE_TTL
+        clock=lambda:int(time.time())+later
+        if args.output=="-":
+            with authority.connect(args.db) as db:print(authority.issue_owner(db,clock))
+            return
         output=pathlib.Path(args.output)
         fd=os.open(output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         with os.fdopen(fd,"w") as stream, authority.connect(args.db) as db:
-            stream.write(authority.issue_owner(db)+"\n")
+            stream.write(authority.issue_owner(db,clock)+"\n")
         print("Owner ticket written to protected file.")
         return
     settings=json.loads(pathlib.Path(args.config).read_text())
