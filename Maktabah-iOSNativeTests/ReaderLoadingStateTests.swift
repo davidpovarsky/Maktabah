@@ -73,6 +73,20 @@ final class ReaderLoadingStateTests: XCTestCase {
         }
     }
 
+    /// The app stopped when the last reference to a book's contents went away on another thread.
+    @MainActor
+    func testTheContentsCanBeReleasedOffTheMainThread() async {
+        final class Holder: @unchecked Sendable {
+            var contents: BookTOCViewModel?
+            init(_ contents: BookTOCViewModel) { self.contents = contents }
+        }
+        let holder = Holder(BookTOCViewModel(connFactory: { BookConnection() }))
+        weak var released = holder.contents
+        XCTAssertNotNil(released)
+        await Task.detached { holder.contents = nil }.value
+        XCTAssertNil(released)
+    }
+
     func testSpinnerWaitsLongEnoughNotToFlash() {
         XCTAssertEqual(ReaderLoadingOverlay.spinnerDelay, .milliseconds(300))
     }
