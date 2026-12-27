@@ -31,7 +31,7 @@ final class SefariaMobileEmbeddedBackend {
         register(with: .shared)
     }
 
-    func register(with coordinator: BackendCoordinator) {
+    func register(with coordinator: BackendCoordinator, bridge: SefariaJSRPCBridge = .shared) {
         coordinator.register(LibraryBackendRegistration(
             id: .sefariaEmbedded,
             sourceDescription: "Read from embedded Sefaria-Mobile engine with full original React Native runtime.",
@@ -48,7 +48,7 @@ final class SefariaMobileEmbeddedBackend {
             offlineWorks: downloads,
             usesNativeMaayanotDataPath: false,
             invalidateTransientState: {
-                SefariaJSRPCBridge.shared.retireRequests()
+                bridge.retireRequests()
             }
         ))
     }

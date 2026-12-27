@@ -162,13 +162,17 @@ struct SefariaLateReplyDiagnosticEvidence: Codable, Sendable, Equatable {
 final class SefariaHostQueue: @unchecked Sendable {
     private let lock = NSLock()
     private var tail: Task<Void, Never>?
+    private var attachments = 0
+    var isAttaching: Bool { lock.withLock { attachments > 0 } }
 
     @discardableResult
-    func enqueue(_ operation: @escaping @Sendable () async -> Void) -> Task<Void, Never> {
+    func enqueue(attaching: Bool = false, _ operation: @escaping @Sendable () async -> Void) -> Task<Void, Never> {
         lock.withLock {
+            if attaching { attachments += 1 }
             let next = Task { [previous = tail] in
                 await previous?.value
                 await operation()
+                if attaching { self.lock.withLock { self.attachments -= 1 } }
             }
             tail = next
             return next
@@ -238,7 +242,7 @@ actor SefariaJSRPCBridge {
     }
 
     var isTransportReady: Bool {
-        return isReady && transport != nil && hasActiveListeners
+        return isReady && transport != nil && hasActiveListeners && !hostQueue.isAttaching
     }
 
     private nonisolated let hostQueue: SefariaHostQueue
@@ -254,7 +258,9 @@ actor SefariaJSRPCBridge {
     @discardableResult
     nonisolated func enqueue(_ message: HostMessage, from host: any SefariaJSTransport,
                              transition: SefariaEmbeddedSurfaceRuntimeTransition? = nil) -> Task<Void, Never> {
-        hostQueue.enqueue {
+        let attaching: Bool
+        if case .attach = message { attaching = true } else { attaching = false }
+        return hostQueue.enqueue(attaching: attaching) {
             defer { transition?.finish() }
             await self.receive(message, from: host)
         }
@@ -343,7 +349,7 @@ actor SefariaJSRPCBridge {
                 throw SefariaRPCError(code: "SESSION_REPLACED",
                     message: "The Sefaria runtime session \(expected) was replaced by \(sessionEpoch)", retryable: true)
             }
-            if isReady && transport != nil && hasActiveListeners {
+            if isTransportReady {
                 if let expected = expectedGeneration, sessionEpoch != expected {
                     // Waiting for matching epoch
                 } else {
@@ -354,7 +360,7 @@ actor SefariaJSRPCBridge {
             try await Task.sleep(nanoseconds: 100_000_000)
         }
 
-        if isReady && transport != nil && hasActiveListeners {
+        if isTransportReady {
             if let expected = expectedGeneration, sessionEpoch != expected {
                 // Mismatch
             } else {
@@ -405,7 +411,10 @@ actor SefariaJSRPCBridge {
             if mutatesResources {
                 epochAuthority.beginTransition()
                 resourceMutationInProgress = false
-                _ = bumpSessionEpoch()
+                // A retired mutation must not invalidate reads from a newer visit on this host.
+                if requestGroup == epochAuthority.currentRequestGroup() {
+                    _ = bumpSessionEpoch()
+                }
                 epochAuthority.endTransition()
             }
         }

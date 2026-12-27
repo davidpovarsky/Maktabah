@@ -60,8 +60,8 @@ final class SefariaBackend {
             usesNativeMaayanotDataPath: false,
             willActivate: { [self] in cleanup?.cancel() },
             invalidateTransientState: { [self] in
+                packages.retireInstall()
                 cleanup = Task {
-                    await whileRetired(self.packages) { $0.installOperation(matching: nil)?.task.cancel() }
                     await whileRetired(self.remote) { $0.clearTransientState() }
                     await whileRetired(self.offline) { $0.clearTransientState() }
                     await whileRetired(self.hybrid) { $0.clearTransientState() }
@@ -71,7 +71,7 @@ final class SefariaBackend {
     }
 }
 
-// Check after the actor hop so a quick return cannot cancel a new install or search.
+// Check after the actor hop so a quick return cannot cancel a new search.
 private func whileRetired<Store: Actor>(_ store: isolated Store, _ clear: @Sendable (isolated Store) -> Void) {
     guard !Task.isCancelled else { return }
     clear(store)

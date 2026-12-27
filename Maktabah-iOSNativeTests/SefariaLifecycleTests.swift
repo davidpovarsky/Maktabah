@@ -11,6 +11,20 @@ final class SefariaLifecycleTests: XCTestCase {
         }
     }
 
+    private func nextRequest(_ host: Host) async throws -> SefariaRPCEnvelope {
+        let arrived = expectation(description: "RPC dispatched to host")
+        let receive = Task {
+            var sent = host.requests.stream.makeAsyncIterator()
+            let request = await sent.next()
+            arrived.fulfill()
+            return request
+        }
+        await fulfillment(of: [arrived], timeout: 10)
+        receive.cancel()
+        let request = await receive.value
+        return try XCTUnwrap(request)
+    }
+
     private func json<T: Encodable>(_ value: T) throws -> String {
         String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
     }
@@ -30,6 +44,24 @@ final class SefariaLifecycleTests: XCTestCase {
         XCTAssertFalse(attached)
         let usable = await bridge.isTransportReady
         XCTAssertTrue(usable)
+    }
+
+    func testQueuedReplacementCannotBorrowOldReadiness() async throws {
+        let queue = SefariaHostQueue()
+        let bridge = SefariaJSRPCBridge(hostQueue: queue)
+        let host = Host()
+        bridge.enqueue(.attach, from: host)
+        bridge.enqueue(.listeners(true), from: host)
+        await bridge.enqueue(.event(try json(SefariaRPCEvent(event: "ready", sequence: 1))), from: host).value
+        let ready = await bridge.isTransportReady
+        XCTAssertTrue(ready)
+        let gate = AsyncStream.makeStream(of: Void.self)
+        queue.enqueue { for await _ in gate.stream {} }
+        let attached = bridge.enqueue(.attach, from: Host())
+        let borrowed = await bridge.isTransportReady
+        gate.continuation.finish()
+        await attached.value
+        XCTAssertFalse(borrowed)
     }
 
     func testReplacedHostCannotPublishOrClearReadiness() async throws {
@@ -73,7 +105,11 @@ final class SefariaLifecycleTests: XCTestCase {
         try await checkSwitch(asyncSwitch: true)
     }
 
-    private func checkSwitch(asyncSwitch: Bool) async throws {
+    func testRetiredMutationCannotCancelFreshRequest() async throws {
+        try await checkSwitch(asyncSwitch: false, method: "downloads.remove")
+    }
+
+    private func checkSwitch(asyncSwitch: Bool, method: String = "old") async throws {
         let suite = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -82,16 +118,14 @@ final class SefariaLifecycleTests: XCTestCase {
         let bridge = SefariaJSRPCBridge(hostQueue: queue)
         let host = Host()
         await bridge.enqueue(.attach, from: host).value
-        var sent = host.requests.stream.makeAsyncIterator()
-        var retirements = [Task<Void, Never>]()
         var targetRetired = false
-        coordinator.register(.init(id: .sefariaEmbedded, sourceDescription: "", capabilities: [],
-            usesNativeMaayanotDataPath: false, invalidateTransientState: { retirements.append(bridge.retireRequests()) }))
+        SefariaMobileEmbeddedBackend.shared.register(with: coordinator, bridge: bridge)
         coordinator.register(.init(id: .otzaria, sourceDescription: "", capabilities: [],
             usesNativeMaayanotDataPath: true, invalidateTransientState: { targetRetired = true }))
 
-        let old = Task { try await bridge.call(method: "old", paramsJson: nil) }
-        _ = await sent.next()
+        let old = Task { try await bridge.call(method: method, paramsJson: nil) }
+        defer { old.cancel() }
+        _ = try await nextRequest(host)
         let gate = AsyncStream.makeStream(of: Void.self)
         queue.enqueue { for await _ in gate.stream {} }
         defer { gate.continuation.finish() }
@@ -101,34 +135,32 @@ final class SefariaLifecycleTests: XCTestCase {
                 try await coordinator.commitCheckedAsync(.otzaria, beforeCommit: { throw Rejected() })
                 XCTFail("The switch should have failed")
             } catch is Rejected {}
-            XCTAssertTrue(retirements.isEmpty)
+            XCTAssertFalse(targetRetired)
             XCTAssertEqual(coordinator.activeBackendID, .sefariaEmbedded)
             try await coordinator.commitCheckedAsync(.otzaria)
         } else {
             try coordinator.commitChecked(.otzaria)
         }
         XCTAssertFalse(targetRetired)
-        XCTAssertEqual(retirements.count, 1)
 
         // Return before old cleanup runs. Both RPCs use the same Hermes host and session.
         try coordinator.commitChecked(.sefariaEmbedded)
         XCTAssertTrue(targetRetired)
-        XCTAssertEqual(retirements.count, 1)
         let fresh = Task { try await bridge.call(method: "new", paramsJson: nil) }
-        let next = await sent.next()
-        let request = try XCTUnwrap(next)
+        defer { fresh.cancel() }
+        let request = try await nextRequest(host)
         gate.continuation.finish()
-        for task in retirements { await task.value }
-        let reply = SefariaRPCResponse(requestID: request.requestID, status: "success",
-                                       sessionGeneration: request.sessionGeneration)
-        await bridge.enqueue(.response(try json(reply)), from: host).value
-        let response = try await fresh.value
-        XCTAssertEqual(response, reply)
+        await queue.enqueue {}.value
         do {
             _ = try await old.value
             XCTFail("The retiring request completed")
         } catch let error as SefariaRPCError {
             XCTAssertEqual(error.code, "CANCELLED")
         }
+        let reply = SefariaRPCResponse(requestID: request.requestID, status: "success",
+                                       sessionGeneration: request.sessionGeneration)
+        await bridge.enqueue(.response(try json(reply)), from: host).value
+        let response = try await fresh.value
+        XCTAssertEqual(response, reply)
     }
 }
