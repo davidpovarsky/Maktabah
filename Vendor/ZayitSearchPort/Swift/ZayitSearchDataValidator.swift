@@ -40,8 +40,10 @@ enum ZayitSearchDataValidator {
             throw Error.missing("zayit-search-index/zayit-index-metadata.json")
         }
         let metadataData = try readMetadata(metadata)
-        guard let decoded = try? JSONDecoder().decode(IndexMetadata.self, from: metadataData),
-              decoded.schemaVersion == currentIndexSchemaVersion else {
+        guard let decoded = try? JSONDecoder().decode(IndexMetadata.self, from: metadataData) else {
+            throw Error.damagedIndex
+        }
+        guard decoded.schemaVersion == currentIndexSchemaVersion else {
             throw Error.incompatibleIndex
         }
         return .init(seforimDb: seforim.path, lexicalDb: lexical.path, indexDir: index.path)
@@ -54,20 +56,20 @@ enum ZayitSearchDataValidator {
         guard attributes[.type] as? FileAttributeType == .typeRegular,
               let size = attributes[.size] as? NSNumber,
               size.uint64Value <= UInt64(maximumMetadataBytes) else {
-            throw Error.incompatibleIndex
+            throw Error.damagedIndex
         }
         let handle = try FileHandle(forReadingFrom: target)
         defer { try? handle.close() }
         let expectedBytes = try handle.seekToEnd()
         guard expectedBytes == size.uint64Value,
               expectedBytes <= UInt64(maximumMetadataBytes) else {
-            throw Error.incompatibleIndex
+            throw Error.damagedIndex
         }
         try handle.seek(toOffset: 0)
         guard let data = try handle.read(upToCount: maximumMetadataBytes + 1),
               data.count == Int(expectedBytes), data.count <= maximumMetadataBytes,
               try handle.seekToEnd() == expectedBytes else {
-            throw Error.incompatibleIndex
+            throw Error.damagedIndex
         }
         return data
     }
@@ -75,11 +77,12 @@ enum ZayitSearchDataValidator {
     enum Error: LocalizedError {
         case missing(String)
         case incompatibleIndex
+        case damagedIndex
         var errorDescription: String? {
             switch self {
             case let .missing(value):
                 return "Missing required item: \(value)"
-            case .incompatibleIndex:
+            case .incompatibleIndex, .damagedIndex:
                 return NSLocalizedString("This search index is out of date. Download the latest index or import an updated package.", comment: "Search index requires the current normalization contract")
             }
         }

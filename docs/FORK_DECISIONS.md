@@ -1250,3 +1250,6 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
 - **Commit:** the one that adds this entry (`claude/note-button-20261227`).
 - **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.
+
+### 2026-12-27 · Zayit folder admission
+Keep missing, damaged and incompatible metadata distinct at the validator boundary. Only a decoded version can establish a schema mismatch. Preserve the original size ceiling and displayed text.
