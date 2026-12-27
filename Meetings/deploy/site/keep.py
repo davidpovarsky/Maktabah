@@ -91,6 +91,7 @@ def secure_config(root):
         (config / "valkey.conf").write_text('bind 127.0.0.1\nsave ""\nrequirepass ' + password + '\n')
     broker = config / "broker/broker.json"
     settings = json.loads(broker.read_text())
+    settings["roomFiles"] = "/room-files"
     settings.setdefault("maxRoomBytes", 250 * 1024**2)
     settings.setdefault("maxSiteBytes", 2 * 1024**3)
     settings.setdefault("minFreeBytes", 4 * 1024**3)

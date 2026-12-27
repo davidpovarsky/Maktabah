@@ -32,7 +32,7 @@ class SiteSecurity(unittest.TestCase):
         result = subprocess.run(["docker", "compose", "config", "--format", "json"],
                                 cwd=self.root, capture_output=True, check=True)
         services = json.loads(result.stdout)["services"]
-        writable = {"db": {"/var/lib/mysql"}, "broker": {"/data"}, "nats": {"/data"}, "room": {"/app/upload"}}
+        writable = {"db": {"/var/lib/mysql"}, "broker": {"/data", "/room-files"}, "nats": {"/data"}, "room": {"/app/upload"}}
         for name, spec in services.items():
             with self.subTest(name=name):
                 self.assertRegex(spec.get("user", ""), r"^[1-9]\d*:[1-9]\d*$")
@@ -53,6 +53,8 @@ class SiteSecurity(unittest.TestCase):
                     if "/config/" in source:
                         self.assertEqual(self.owners[str(Path(source).relative_to(self.root))][1],
                                          int(spec["user"].split(":")[1]))
+        for binary in ("soffice", "mutool", "img2pdf"):
+            self.assertIn("/usr/local/bin/" + binary, {m["target"] for m in services["room"]["volumes"] if m.get("read_only")})
         self.assertEqual(len(services["net"]["ports"]), 5)
         self.assertEqual(services["net"]["sysctls"]["net.ipv4.ip_unprivileged_port_start"], "80")
         self.assertEqual(services["uploads"]["volumes"][0]["target"], "/app/guard")
@@ -85,3 +87,17 @@ class SiteSecurity(unittest.TestCase):
         with patch.object(os, "chown") as chown, self.assertRaisesRegex(SystemExit, "backup"):
             keep.prepare_volume(self.root, 12002)
         chown.assert_not_called()
+
+    def test_upload_filter_and_volume_cannot_be_skipped_by_default_route(self):
+        locations = (SITE.parents[1]/"adapters/pnm/staging.nginx.conf").read_text()
+        fallback = locations.split("location /pnm/api/ {",1)[1].split("}",1)[0]
+        self.assertIn("auth_request /_pnm_api;",fallback)
+        self.assertIn("proxy_pass http://127.0.0.1:4332/api/;",fallback)
+        self.assertNotIn("18080",fallback)
+        self.assertNotIn("proxy_pass http://127.0.0.1:18080/api/;",locations)
+        settings = json.loads((self.root/"config/broker/broker.json").read_text())
+        self.assertEqual(settings["roomFiles"],"/room-files")
+        self.assertEqual(settings["maxRoomBytes"],250*1024**2)
+        self.assertEqual(settings["maxSiteBytes"],2*1024**3)
+        self.assertEqual(settings["minFreeBytes"],4*1024**3)
+        self.assertIn("converter.py",(SITE/"release.sh").read_text())

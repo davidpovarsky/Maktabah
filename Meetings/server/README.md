@@ -338,3 +338,20 @@ Poll `GET /v2/rooms/:room/chat?afterRevision=N&limit=100` for changes. It return
 The revision IDs are durable monotonic event IDs, independent of original message sequence. Exact room and private-recipient filters apply to history, deltas and the initial high-water query. A room/revision index supports bounded keyset polling. The four dedicated delta tests cover old mutations beyond 50 messages, private isolation, edits between pages, and initial snapshot consistency under concurrent writes.
 
 Latest verification: 42 backend unittest methods passed together with ResourceWarning treated as an error; one method consumes all 33 shared Swift/TypeScript wire vectors. The original unmodified producer suite separately passed 7 tests. See `../tests/server/latest_result.json`, `chat_delta_result.json`, `wire_compatibility.json`, and `media-acceptance-summary.md` for exact scopes and hashes.
+
+### Installed room uploads
+
+The site sets `roomFiles` to the broker's mount of the dedicated upload
+volume. The signed create response binds the provider's session UUID to a
+broker room. The loopback guard asks the broker for a durable reservation
+using the same runtime credential it forwards. Never expose
+`/internal/pnm-storage` or forward unknown API paths directly to Fiber.
+Global and per-room totals include unsettled writes and measured directories.
+The guard keeps an uncertain reservation until expiry. End-of-room deletion
+by the provider is backed by the broker's expiry sweep, including late writes.
+
+When changing the pinned server, review its router, asynchronous writers,
+SID format and converter arguments together. The three PATH wrappers stage
+output on tmpfs and check the 96 MiB reservation before copying, allowing
+for concurrent page batches and metadata. Keep this bound synchronized
+with `pnm.reserve`. No room-file code path should write without admission.

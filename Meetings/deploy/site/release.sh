@@ -23,6 +23,7 @@ mkdir -p "$out/app/web/apps/meetings/.next/cache"  # the only place Next writes 
 PNM_SECURITY_OVERLAY=1 bash adapters/pnm/build.sh "$work/client"
 cp -r "$work/client/dist" "$out/app/pnm"
 node deploy/pnm/pnm-upload-policy-check.cjs "$work/client"
+node deploy/pnm/pnm-storage-check.cjs "$work/client"
 cp deploy/pnm/pnm-upload-policy.cjs "$out/app/guard/"
 cp -rL "$work/client/node_modules/@bufbuild/protobuf" "$out/app/guard/node_modules/@bufbuild/"
 cp -rL "$work/client/node_modules/plugnmeet-protocol-js" "$out/app/guard/node_modules/"
@@ -36,8 +37,8 @@ python3 -m pip install --quiet --target "$out/app/python" --only-binary :all: --
 curl -fsSL -o "$out/app/install.sql" \
   https://raw.githubusercontent.com/mynaparrot/plugnmeet-server/f84dd8b0144c64543ed0735daf19b6b6ec10c9a8/sql_dump/install.sql
 
-cp "$here"/{compose.yaml,nginx.conf,turn-tls.conf,configure.py,keep.py,meetings,install-certificate,README.md} "$out/"
-chmod 755 "$out/meetings" "$out/install-certificate"
+cp "$here"/{compose.yaml,nginx.conf,turn-tls.conf,converter.py,configure.py,keep.py,meetings,install-certificate,README.md} "$out/"
+chmod 755 "$out/converter.py" "$out/meetings" "$out/install-certificate"
 git rev-parse HEAD > "$out/VERSION"
 chmod -R go+rX "$out"
 cd "$out"

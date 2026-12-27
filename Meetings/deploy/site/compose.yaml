@@ -70,6 +70,7 @@ services:
       - ./app/server:/app/server:ro
       - ./config/broker/broker.json:/config/broker.json:ro
       - ./data/broker:/data
+      - room-files:/room-files
   uploads:
     <<: *service
     image: node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
@@ -94,6 +95,9 @@ services:
       gateway: {condition: service_started}
     environment: {HOME: /tmp, SSL_CERT_FILE: "${CA_FILE:-/etc/ssl/certs/ca-certificates.crt}"}
     volumes:
+      - ./converter.py:/usr/local/bin/soffice:ro
+      - ./converter.py:/usr/local/bin/mutool:ro
+      - ./converter.py:/usr/local/bin/img2pdf:ro
       - ./config/room.yaml:/app/config.yaml:ro
       - ./app/pnm:/app/client/dist:ro
       - ./certs/room-ca:/certs:ro

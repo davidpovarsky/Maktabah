@@ -4,12 +4,15 @@ import hmac
 import http.client
 import json
 import time
+import uuid
 import re
 from urllib.parse import urlsplit
 
 if __package__:
+    from . import storage
     from .store import APIError, compact, reject
 else:
+    import storage
     from store import APIError, compact, reject
 
 
@@ -69,7 +72,7 @@ def bootstrap(store, token, room):
         "room_title": "iTorah", "room_features": features}}
     deadline = time.monotonic() + 20
     try:
-        request(config, "create", creation, timeout=17)
+        created = request(config, "create", creation, timeout=17)
     except APIError as error:
         if error.code not in ("pnm_timeout", "pnm_transient"):
             raise
@@ -77,7 +80,7 @@ def bootstrap(store, token, room):
         reject(admitted() == member, 403, "membership_changed")
         remaining = deadline - time.monotonic()
         reject(remaining >= 1, 502, "pnm_timeout")
-        request(config, "create", creation, timeout=remaining)
+        created = request(config, "create", creation, timeout=remaining)
     reject(admitted() == member, 403, "membership_changed")
     user = {"user_id": member["identity"], "name": member["displayName"],
             "is_admin": member["role"] == "host"}
@@ -87,6 +90,13 @@ def bootstrap(store, token, room):
     with store.transaction() as db:
         current, _, session = store._auth(db, token, room)
         reject(member == store._member(current), 403, "membership_changed")
+        if store.room_files:
+            info = created.get("room_info") or created.get("roomInfo") or {}
+            sid = info.get("sid")
+            reject(isinstance(sid, str) and re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", sid), 502, "pnm_invalid_room")
+            db.execute("INSERT OR IGNORE INTO m_pnm_folders VALUES(?,?,0)", (sid, room))
+            reject(db.execute("SELECT room FROM m_pnm_folders WHERE sid=?", (sid,)).fetchone()[0] == room,
+                   502, "pnm_invalid_room")
         db.execute("DELETE FROM m_pnm_grants WHERE expires<=? OR session_hash NOT IN (SELECT hash FROM m_sessions)",
                    (store.clock(),))
         # A call that loses its network shows this grant again to come back, so it lasts as long as the
@@ -263,3 +273,39 @@ def media_credential(uri, authorization):
         candidates.append(authorization[7:])
     reject(len(candidates)==1 and candidates[0], 403, "invalid_runtime_token")
     return candidates[0]
+
+
+def reserve(store, room, kind, size):
+    """Commit a reservation before forwarding any write, even if the proxy later disappears."""
+    reject(store.room_files, 503, "service_unavailable")
+    reject(kind in {"chunk", "slice", "merge", "base64", "convert", "pdf"})
+    reject(type(size) is int and 0 < size <= 50 * storage.MIB, 413, "room_storage_limit")
+    receipt = uuid.uuid4().hex
+    with store.transaction() as db:
+        folders = db.execute("""SELECT sid FROM m_pnm_folders f JOIN m_rooms r ON f.room=r.id
+                               WHERE room=? AND r.ended=0 AND r.expires>?""", (room, store.clock())).fetchall()
+        reject(folders, 403, "room_ended")
+        # A merge copies parts before checking the final size. Freeze the source set.
+        active = {r[0] for r in db.execute("SELECT kind FROM m_pnm_pending WHERE room=?", (room,))}
+        if kind in ("chunk", "slice", "merge"):
+            reject("merge" not in active and (kind != "merge" or not active.intersection({"chunk","slice"})),
+                   413, "room_storage_limit")
+        if kind == "merge":
+            size = sum(storage.folder_bytes(store.room_files / sid / "tmp") for sid, in folders)
+        if kind in ("pdf", "convert"):
+            # The converter wrappers publish at most this much per request, including sidecars.
+            size = 96 * storage.MIB
+        db.execute("INSERT INTO m_pnm_pending VALUES(?,?,?,?)", (receipt, room, kind, size + 32768))
+    return receipt
+
+
+def settle(store, room, receipt):
+    # A lost reply or a still-running conversion keeps its reservation until expiry.
+    # Another request's bytes can already be on disk while its receipt is
+    # pending. Reconcile even if that conservative double count exceeds quota.
+    with store.db() as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        reject(db.execute("DELETE FROM m_pnm_pending WHERE room=? AND id=?", (room, receipt)).rowcount == 1)
+        for sid, in db.execute("SELECT sid FROM m_pnm_folders WHERE room=?", (room,)).fetchall():
+            used = storage.folder_bytes(store.room_files / sid)
+            db.execute("UPDATE m_pnm_folders SET bytes=? WHERE sid=?", (used, sid))

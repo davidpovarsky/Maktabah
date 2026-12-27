@@ -348,6 +348,9 @@ class Store:
                503,"invalid_configuration")
         self.settings=settings
         self.db_path=Path(db_path)
+        self.room_files=Path(settings["roomFiles"]) if "roomFiles" in settings else None
+        if self.room_files:
+            reject(self.room_files.is_dir() and not self.room_files.is_symlink(),503,"invalid_storage")
         self.storage=Path(storage_path)
         self.storage.mkdir(parents=True,exist_ok=True,mode=0o700)
         reject(not self.storage.is_symlink(),503,"invalid_storage")
@@ -1261,6 +1264,7 @@ class Store:
     def cleanup(self):
         with self.transaction() as db:
             now=self.clock()
+            storage.sweep_rooms(self,db,now)
             rows=db.execute("SELECT id FROM m_uploads WHERE expires<=? OR state='cancelled'",(now,)).fetchall()
             for row in rows:self._file_path(row["id"]).unlink(missing_ok=True)
             db.execute("UPDATE m_shares SET deleted=1 WHERE expires<=?",(now,))

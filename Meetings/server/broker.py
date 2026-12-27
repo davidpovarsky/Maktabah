@@ -294,6 +294,17 @@ class Handler(authority.Handler):
                 value=pnm.media_credential(self.headers.get("X-RTC-URI"),value)
             pnm.check_runtime(self.server.store,value,media=media)
             return {"ok":True}
+        if path=="/internal/pnm-storage" and method=="POST":
+            values=self.headers.get_all("Authorization",[])
+            reject(len(values)==1 and not query,401,"session_required")
+            room,*_=pnm.check_runtime(self.server.store,values[0])
+            command=self._body(512)
+            if "receipt" in command:
+                exact_keys(command,{"receipt"})
+                pnm.settle(self.server.store,room,command["receipt"])
+                return {"ok":True}
+            exact_keys(command,{"kind","size"})
+            return {"receipt":pnm.reserve(self.server.store,room,command["kind"],command["size"])}
         if path=="/internal/pnm-moderation" and method=="POST":
             values=self.headers.get_all("Authorization",[])
             reject(len(values)==1 and not query,401,"session_required")
