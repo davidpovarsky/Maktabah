@@ -131,6 +131,22 @@ struct ReaderState: Codable {
         searchNearDistance = try container.decodeIfPresent(Int.self, forKey: .searchNearDistance)
     }
 
+    // An address alone cannot distinguish a commentary from a deeper work.
+    // Keep the coordinates until the published section proves a unit change.
+    var unownedCoordinateGroup: TextLocator? {
+        guard currentID == nil, selectedRange != nil || scrollPosition != nil else { return nil }
+        return currentLocator?.commentaryGroup
+    }
+
+    /// A pixel or UTF-16 offset belongs to the saved content, even when
+    /// its canonical focus is also present in another reading unit.
+    var coordinateOwner: Int? {
+        guard selectedRange != nil || scrollPosition != nil, let currentID else { return nil }
+        let saved = LegacyIdentityRegistry.shared.locator(for: currentID)
+        guard (currentLocator ?? saved)?.commentaryPageCandidate != nil else { return nil }
+        return currentID
+    }
+
     mutating func edit(_ body: (inout ReaderState) -> Void) {
         body(&self)
     }

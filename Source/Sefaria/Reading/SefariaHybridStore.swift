@@ -36,9 +36,16 @@ actor SefariaHybridStore: LibraryVersionedTextProviding {
             print("[SefariaHybridStore] Local read failed for \(locator), falling back to remote: \(error)")
             #endif
             do {
+                if SefariaRef.probingPage == locator, let read = SefariaRef.commentaryRead,
+                   let group = read.focus.commentaryGroup, let cached = memoryCache[group.persistenceKey],
+                   read.cachedHit(cached) { return cached }
                 let fetched = try await remote.section(at: locator)
                 remember(fetched)
-                prefetch(fetched.next)
+                // Prefetch re-enters section(at:). Following commentary links here
+                // would download successive groups or whole pages without a page turn.
+                if SefariaRef.probingPage != locator, !fetched.isCommentaryPage, !fetched.isCommentaryGroup {
+                    prefetch(fetched.next)
+                }
                 return fetched
             } catch is URLError {
                 throw LibraryBackendError.unavailableOffline

@@ -19,22 +19,82 @@ actor SefariaOfflineStore: LibraryTextProviding {
             throw LibraryBackendError.invalidLocator
         }
         let bookDirectory = try expandedBook(title: locator.workKey)
-        let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: bookDirectory)
-        let versions = try loadVersions(metadata, title: locator.workKey, from: bookDirectory)
-        guard !versions.isEmpty else {
-            throw LibraryBackendError.corruptData("no readable version for \(metadata.sectionRef)")
+        let all = try cachedMetadata(title: locator.workKey, in: bookDirectory)
+        let indexURL = bookDirectory.appendingPathComponent("\(locator.workKey)_index.json")
+        let index = (try? Data(contentsOf: indexURL)).flatMap {
+            try? JSONDecoder().decode(SefariaOfflineIndexDTO.self, from: $0)
         }
-        return SefariaSection(
-            ref: metadata.ref,
-            heRef: metadata.heRef,
-            sectionRef: metadata.sectionRef,
-            indexTitle: metadata.indexTitle,
-            next: metadata.next,
-            prev: metadata.prev,
-            versions: versions,
-            linksBySegment: metadata.links ?? [],
-            origin: .offline
-        ).asLibrarySection()
+        let schema = commentarySchema(index)
+        // Each edition stores all groups in one file. Decode it once, then
+        // reuse the original per-group mapping so saved segment IDs stay intact.
+        var documents: [URL: SefariaJSONValue] = [:]
+        func read(_ metadata: SefariaOfflineMetadataDTO) throws -> LibraryTextSection {
+            let versions = loadVersions(metadata, index: index, from: bookDirectory, documents: &documents)
+            guard !versions.isEmpty else {
+                throw LibraryBackendError.corruptData("no readable version for \(metadata.sectionRef)")
+            }
+            return SefariaSection(
+                ref: metadata.ref, heRef: metadata.heRef, sectionRef: metadata.sectionRef,
+                indexTitle: metadata.indexTitle, next: metadata.next, prev: metadata.prev,
+                versions: versions, linksBySegment: metadata.links ?? [], origin: .offline,
+                commentarySchema: schema ?? (metadata.containerRef != nil ? true : nil)
+            ).asLibrarySection()
+        }
+        if let metadata = SefariaOfflineMetadataResolver.metadata(for: requestedRef, in: all) {
+            return try read(metadata)
+        }
+        let groups = commentaryGroups(for: locator, in: all, index: index)
+        // A partial edition can omit a group. Keep the other original addresses
+        // and use the metadata boundaries even when a boundary text is absent.
+        let sections = groups.compactMap { try? read($0) }
+        guard let first = sections.first,
+              sections.allSatisfy({ $0.segments.allSatisfy { SefariaRef.addressDepth(of: $0.locator.position.description) == 3 } })
+        else { throw LibraryBackendError.unavailableOffline }
+        func neighbor(_ ref: String) -> TextLocator? {
+            guard ref.hasPrefix(locator.workKey + " ") || ref.hasPrefix(locator.workKey + ",") else { return nil }
+            let target = TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(ref))
+            let adjacent = target.commentaryPageCandidate ?? target
+            return adjacent == locator ? nil : adjacent
+        }
+        let heRef = groups.first?.containerHeRef ?? first.heRef.map { ref in
+            ref.lastIndex(of: ":").map { String(ref[..<$0]) } ?? ref
+        }
+        var seen = Set<TextVersionMetadata>()
+        let versions = sections.flatMap(\.versions).filter { seen.insert($0).inserted }
+        return LibraryTextSection(locator: locator, displayRef: requestedRef, heRef: heRef,
+            segments: sections.flatMap(\.segments), previous: groups.first?.prev.flatMap(neighbor),
+            next: groups.last?.next.flatMap(neighbor), versions: versions, links: sections.flatMap(\.links), origin: .offline,
+            commentaryStructure: true)
+    }
+
+    private func commentarySchema(_ index: SefariaOfflineIndexDTO?) -> Bool? {
+        guard let index, index.schema != .null else { return nil }
+        guard case .object(var schema) = index.schema else { return false }
+        // A foreword can share the index with an unnamed default commentary.
+        if case .array(let nodes) = schema["nodes"] {
+            let defaults = nodes.compactMap { node -> [String: SefariaJSONValue]? in
+                guard case .object(let child) = node,
+                      child["default"] == .bool(true) || child["key"] == .string("default") else { return nil }
+                return child
+            }
+            guard defaults.count == 1 else { return false }
+            schema = defaults[0]
+        }
+        guard schema["depth"] == .number(3), schema["nodes"] == nil else { return false }
+        return SefariaRef.commentarySchema(depth: 3, names: schema["sectionNames"]?.flattenedStrings,
+            types: schema["addressTypes"]?.flattenedStrings)
+    }
+
+    private func commentaryGroups(for page: TextLocator, in all: [SefariaOfflineMetadataDTO],
+                                  index: SefariaOfflineIndexDTO?) -> [SefariaOfflineMetadataDTO] {
+        // The export itself can prove a simple page > leaf group > comment
+        // structure even for a work whose schema was unknown at search time.
+        let ref = page.position.description
+        guard page.commentaryPageCandidate == page, commentarySchema(index) != false else { return [] }
+        return all.filter {
+            $0.containerRef == ref && $0.indexTitle == page.workKey
+                && $0.sectionRef.hasPrefix(ref + ":") && SefariaRef.addressDepth(of: $0.sectionRef) == 2
+        }.sorted { $0.sectionRef.compare($1.sectionRef, options: .numeric) == .orderedAscending }
     }
 
     func contains(workKey: String) -> Bool {
@@ -63,17 +123,32 @@ actor SefariaOfflineStore: LibraryTextProviding {
             throw LibraryBackendError.invalidLocator
         }
         let directory = try expandedBook(title: locator.workKey)
-        let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: directory)
-        guard let links = metadata.links else { return .missing }
-        let knownTitles = Set(try loadAllMetadata(title: locator.workKey, from: directory).map(\.indexTitle))
-            .union([locator.workKey])
-        let sources = SefariaOfflineRelationshipMapper.sources(
-            linksBySegment: links,
-            requestedRef: requestedRef,
-            sectionRef: metadata.sectionRef,
-            knownTitles: knownTitles
-        )
-        return .available(sources)
+        let all = try cachedMetadata(title: locator.workKey, in: directory)
+        let knownTitles = Set(all.map(\.indexTitle)).union([locator.workKey])
+        if let metadata = SefariaOfflineMetadataResolver.metadata(for: requestedRef, in: all) {
+            guard let links = metadata.links else { return .missing }
+            return .available(SefariaOfflineRelationshipMapper.sources(linksBySegment: links,
+                requestedRef: requestedRef, sectionRef: metadata.sectionRef, knownTitles: knownTitles))
+        }
+        let groups = commentaryGroups(for: locator, in: all, index: try? index(for: locator.workKey))
+        guard !groups.isEmpty else { throw LibraryBackendError.unavailableOffline }
+        guard groups.contains(where: { $0.links != nil }) else { return .missing }
+        var seen = Set<String>()
+        let sources = groups.flatMap { group -> [LibraryRelatedSource] in
+            // Unlabelled export links are anchored by their row within the group.
+            // Preserve that address before the mapper deduplicates the sources.
+            let rows = (group.links ?? []).enumerated().map { index, row in
+                row.map { link in
+                    guard link.anchorRef == nil, link.anchorRefExpanded?.isEmpty != false else { return link }
+                    return SefariaLink(ref: link.ref, heRef: link.heRef, category: link.category, type: link.type,
+                        anchorRef: SefariaRef.segmentRef(sectionRef: group.sectionRef, offset: index + 1),
+                        anchorRefExpanded: nil, sourceRef: link.sourceRef)
+                }
+            }
+            return SefariaOfflineRelationshipMapper.sources(linksBySegment: rows,
+                requestedRef: group.sectionRef, sectionRef: group.sectionRef, knownTitles: knownTitles)
+        }
+        return .available(sources.filter { seen.insert($0.id).inserted })
     }
 
     func clearTransientState() {
@@ -142,18 +217,11 @@ actor SefariaOfflineStore: LibraryTextProviding {
         FileManager.default.fileExists(atPath: directory.appendingPathComponent("\(title)_index.json").path)
     }
 
-    private func findMetadata(for requestedRef: String, title: String, in directory: URL) throws -> SefariaOfflineMetadataDTO {
-        let all: [SefariaOfflineMetadataDTO]
-        if let cached = metadataByBook[title] {
-            all = cached
-        } else {
-            all = try loadAllMetadata(title: title, from: directory)
-            metadataByBook[title] = all
-        }
-        guard let result = SefariaOfflineMetadataResolver.metadata(for: requestedRef, in: all) else {
-            throw LibraryBackendError.unavailableOffline
-        }
-        return result
+    private func cachedMetadata(title: String, in directory: URL) throws -> [SefariaOfflineMetadataDTO] {
+        if let cached = metadataByBook[title] { return cached }
+        let all = try loadAllMetadata(title: title, from: directory)
+        metadataByBook[title] = all
+        return all
     }
 
     private func loadAllMetadata(title: String, from directory: URL) throws -> [SefariaOfflineMetadataDTO] {
@@ -171,22 +239,24 @@ actor SefariaOfflineStore: LibraryTextProviding {
 
     private func loadVersions(
         _ metadata: SefariaOfflineMetadataDTO,
-        title: String,
-        from directory: URL
-    ) throws -> [SefariaVersion] {
-        let indexURL = directory.appendingPathComponent("\(title)_index.json")
-        let index = (try? Data(contentsOf: indexURL)).flatMap {
-            try? JSONDecoder().decode(SefariaOfflineIndexDTO.self, from: $0)
-        }
+        index: SefariaOfflineIndexDTO?,
+        from directory: URL,
+        documents: inout [URL: SefariaJSONValue]
+    ) -> [SefariaVersion] {
         var result: [SefariaVersion] = []
         for pointer in metadata.versions {
             let hash = Self.shortMD5(pointer.versionTitle)
             let fileRef = metadata.containerRef ?? metadata.sectionRef
             let filename = "\(fileRef).\(hash).\(pointer.language).json"
             let url = directory.appendingPathComponent(filename)
-            guard let data = try? Data(contentsOf: url),
-                  let document = try? JSONDecoder().decode(SefariaJSONValue.self, from: data) else { continue }
+            if documents[url] == nil {
+                documents[url] = (try? Data(contentsOf: url)).flatMap {
+                    try? JSONDecoder().decode(SefariaJSONValue.self, from: $0)
+                } ?? .null
+            }
+            guard let document = documents[url], document != .null else { continue }
             let text = document.value(inSectionsFor: metadata.sectionRef) ?? document
+            if case .object = text { continue }
             let metadataVersion = index?.versions.first {
                 $0.versionTitle == pointer.versionTitle && $0.language == pointer.language
             }

@@ -254,8 +254,12 @@ class ArabicTextRenderer: @unchecked Sendable {
             let sourceRange = showHarakat ? ann.rangeDiacritics : ann.range
             #endif
             let range = renderResult.displayedRange(forSourceRange: sourceRange)
-            guard range.location + range.length <= textStorage.length else { continue }
-
+            guard range.location >= 0, range.location <= textStorage.length, range.length > 0,
+                  range.length <= textStorage.length - range.location else { continue }
+            #if !MAKTABAH_EXTENSION
+            // Never redraw a mark from another rendering over different words.
+            guard CrossBackendAnnotationResolver.canDraw(ann, at: range, in: textStorage.string) else { continue }
+            #endif
             applyAnnotation(ann, at: range, to: textStorage)
         }
     }

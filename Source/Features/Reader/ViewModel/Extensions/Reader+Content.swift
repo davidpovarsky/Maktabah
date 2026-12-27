@@ -134,7 +134,8 @@ extension ReaderViewModel {
                     guard initialLocator.backend == locator.backend, initialLocator.workKey == locator.workKey else {
                         request.invalidate(); return
                     }
-                    let resolved = ReaderDestinationResolver.resolve(locator: initialLocator)
+                    let resolved = ReaderDestinationResolver.resolve(locator: self.annotationPassage(
+                        initialLocator, contentID: initialContentId))
                     target = resolved.sectionLocator
                     targetFocus = resolved.focusLocator
                     if let focus = resolved.focusLocator {
@@ -236,7 +237,8 @@ extension ReaderViewModel {
               let request = claimContentRequest(initialRequest, input: .locator(locator), book: book) else { return }
         tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
-        let focus = currentDestination?.sectionLocator == locator ? currentDestination?.focusLocator : nil
+        let focus = ReaderDestinationResolver.inheritedFocus(for: locator, current: currentDestination,
+            model: backendRenderModel)
         guard contentLoadCoordinator.beginInitialContentHandoff(request,
             destination: LibraryReaderDestination(sectionLocator: locator, focusLocator: focus)) else { return }
         loadBackendContentInternal(locator: locator, focusLocator: focus, request: request, book: book)
@@ -365,7 +367,7 @@ extension ReaderViewModel {
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
-                let renderModel = try await MaayanotBackendAdapter.preparedRenderModel(from: section)
+                let renderModel = try await MaayanotBackendAdapter.preparedRenderModel(from: section, focus: effectiveFocus)
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
