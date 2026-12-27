@@ -34,3 +34,4 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 ## Imported libraries and local search (2026-12-27)
 
 - **Catalog link metadata.** The read-only catalog failed to prepare when an import lacked any of five book flags. Use the available flags and either direction of `book_has_links`. Keep books without hints, existing order, URL filtering and source bytes intact. Covered by `ImportedCatalogTests`.
+- **Single-book proximity.** Repetitions could never fill the second slot and one prefixed word could satisfy two terms. Assign distinct positions, allowing a later word to free a slot. Keep unordered matching, the total gap rule and literal phrase mode. Covered by `SingleBookLexicalTests`.

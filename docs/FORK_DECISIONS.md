@@ -1230,3 +1230,10 @@ first compiled and run in the second integration build. Until then they are unpr
   `book_has_links`. Use existing schema discovery and combine the available flags in the catalog SELECT.
 - Avoid a migration or a scan of actual links per book. Missing hints must never prevent reading a book.
   The hint does not authorize a link or change source resolution. `ImportedCatalogTests` covers four layouts.
+
+### Separate occurrences for proximity in an imported book (2026-12-27)
+
+- The index-free reader overwrote the first copy of a repeated term and counted one word twice for overlapping prefixes.
+  Reassign matching positions and keep the newest usable window. Deduplicating query terms would lose repetitions.
+- Preserve the reader's existing total extra-word allowance, minimum distance of one, unordered mode and exact phrase
+  behavior. Global indexed requests stay unchanged. Regression coverage lives in `SingleBookLexicalTests`.

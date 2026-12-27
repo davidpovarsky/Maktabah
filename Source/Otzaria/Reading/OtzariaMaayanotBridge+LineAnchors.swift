@@ -426,18 +426,44 @@ extension OtzariaMaayanotBridge {
         case .or:
             return terms.contains { term in words.contains { isWord($0, term) } }
         case .near:
-            // Each term's last position so far; the span between the first and
-            // the last of them may hold `distance` other words.
-            var last = [Int?](repeating: nil, count: terms.count)
-            for (index, word) in words.enumerated() {
-                guard let term = terms.indices.first(where: { isWord(word, terms[$0]) && last[$0] != index }) else { continue }
-                last[term] = index
-                for other in terms.indices where other != term && terms[other] != terms[term] && isWord(word, terms[other]) { last[other] = index }
-                let positions = last.compactMap { $0 }
-                if positions.count == terms.count, let first = positions.min(), index - first + 1 - terms.count <= max(1, distance) { return true }
-            }
-            return false
+            return nearMatch(words, terms: terms, gap: max(1, distance))
         }
+    }
+
+    private static func nearMatch(_ words: [String], terms: [String], gap: Int) -> Bool {
+        guard !terms.isEmpty, words.count >= terms.count else { return false }
+        // One slot per query occurrence. A prefixed word can fit several slots, but can fill only one.
+        var positions = Array(repeating: -1, count: terms.count)
+        for index in words.indices {
+            guard let first = terms.indices.first(where: { isWord(words[index], terms[$0]) }) else { continue }
+            var target = first
+            if positions[first] >= 0 {
+                // Follow reassignments to a free slot, or evict the oldest reachable position.
+                // A newer position fits every future window that would have kept the older one.
+                let incoming = terms.count
+                var parent = Array(repeating: -1, count: terms.count)
+                var queue = [incoming]
+                var cursor = 0
+                search: while cursor < queue.count {
+                    let source = queue[cursor]
+                    cursor += 1
+                    let word = words[source == incoming ? index : positions[source]]
+                    for slot in terms.indices where parent[slot] == -1 && isWord(word, terms[slot]) {
+                        parent[slot] = source
+                        if positions[slot] < positions[target] { target = slot }
+                        if positions[target] == -1 { break search }
+                        queue.append(slot)
+                    }
+                }
+                while parent[target] != incoming {
+                    positions[target] = positions[parent[target]]
+                    target = parent[target]
+                }
+            }
+            positions[target] = index
+            if let start = positions.min(), start >= 0, index - start + 1 - terms.count <= gap { return true }
+        }
+        return false
     }
 }
 
