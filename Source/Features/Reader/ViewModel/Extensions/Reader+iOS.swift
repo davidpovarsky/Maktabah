@@ -138,6 +138,18 @@ extension ReaderViewModel {
     }
 
     func didSelectAnnotation(_ ann: Annotation) {
+        // A stored group ID cannot be used as a page scroll target. Let the
+        // normal segment-focus path land on the original comment instead.
+        if let anchor = ann.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: ann.contentId),
+           let group = anchor.commentaryGroup, group != anchor || backendRenderModel?.commentaryPage != nil,
+           currentBook?.backendLocator?.workKey == anchor.workKey,
+           currentBook?.backendLocator?.backend == anchor.backend, currentBook?.id == ann.bkId {
+            targetAnnotation = nil
+            annotationEvent = ReaderAnnotationEvent(annotation: ann)
+            searchEvent = nil
+            loadBackendContent(ReaderDestinationResolver.resolve(locator: anchor).destination)
+            return
+        }
         targetAnnotation = ann
         annotationEvent = ReaderAnnotationEvent(annotation: ann)
         searchEvent = nil

@@ -43,6 +43,13 @@ class ReaderViewModel: ViewModelBase {
     /// macOS Annotations Support.
     var currentAnnotations: [Annotation] {
         guard let bkId = currentBook?.id else { return .init() }
+        if let section = backendSection, section.isCommentaryPage || section.isCommentaryGroup {
+            guard let model = backendRenderModel, let content = contentPayload.content,
+                  content.backendLocator == section.locator, model.text.utf8.elementsEqual(contentText.utf8) else { return [] }
+            return CrossBackendAnnotationResolver.annotations(forBookID: bkId,
+                contentID: content.id, text: contentText, locator: section.locator,
+                renderModel: model, repository: annotationStore.repository)
+        }
         return annotationStore.loadAnnotations(
             bkId: bkId, contentId: currentContentId
         )
@@ -208,6 +215,7 @@ class ReaderViewModel: ViewModelBase {
               section.locator.workKey == token.workKey,
               // A book without chapters loads whole, whichever paragraph was asked for.
               (section.locator == token.sectionLocator
+                || ReaderDestinationResolver.verifiedFallback(section, requested: token.sectionLocator, destination: currentDestination)
                 || section.segments.contains { $0.locator == token.sectionLocator }),
               content.id == currentContentId, content.nash == contentText else { return nil }
         return content
@@ -249,6 +257,11 @@ class ReaderViewModel: ViewModelBase {
 
     var currentNavigationIndex: Int? {
         guard let sectionLocator = backendSection?.locator else { return nil }
+        if let focus = backendRenderModel?.commentaryFocus(in: sectionLocator, requested: currentDestination?.focusLocator),
+           let index = ReaderBackendPagingCoordinator.findCurrentIndex(currentLocator: focus, in: navigationItems,
+               verifiedPage: backendRenderModel?.commentaryPage) {
+            return index
+        }
         if let exact = navigationItems.firstIndex(where: { $0.locator == sectionLocator }) {
             return exact
         }
@@ -516,8 +529,9 @@ class ReaderViewModel: ViewModelBase {
         guard isCurrent?() ?? true else { return }
 
         if recordHistory, let locator = content.backendLocator, let title = currentBook?.book {
+            let position = backendRenderModel?.commentaryFocus(in: locator, requested: currentDestination?.focusLocator) ?? locator
             Task {
-                try? await QualifiedLocatorStore.shared.record(locator, title: title)
+                try? await QualifiedLocatorStore.shared.record(position, title: title)
                 HistoryViewModel.shared.scheduleReloadBooksData()
             }
             guard isCurrent?() ?? true else { return }
@@ -549,7 +563,17 @@ class ReaderViewModel: ViewModelBase {
             self.searchEvent = nil
             guard isCurrent?() ?? true else { return }
         }
-        if let annotationEvent, annotationEvent.annotation.contentId != content.id {
+        if let model = backendRenderModel, let unit = content.backendLocator,
+           model.commentaryPage == unit || model.cachedGroup == unit, model.text.utf8.elementsEqual(content.nash.utf8),
+           let note = annotationEvent?.annotation ?? targetAnnotation, note.bkId == currentBook?.id {
+            // Scroll with a display-only copy. Editing still uses currentAnnotations,
+            // whose members retain the original storage IDs.
+            targetAnnotation = nil
+            guard isCurrent?() ?? true else { return }
+            annotationEvent = CrossBackendAnnotationResolver.scrollTarget(note, model: model, pageID: content.id)
+                .map { ReaderAnnotationEvent(annotation: $0) }
+            guard isCurrent?() ?? true else { return }
+        } else if let annotationEvent, annotationEvent.annotation.contentId != content.id {
             self.annotationEvent = nil
             guard isCurrent?() ?? true else { return }
         }

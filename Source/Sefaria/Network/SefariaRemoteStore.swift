@@ -120,10 +120,12 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
+                guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(cached.sectionRef)), redirectDepth: redirectDepth + 1)
             }
             return map(cached, origin: .diskCache).asLibrarySection()
         }
+        if let cached = await cachedCommentaryGroup(for: locator, version: nil) { return cached }
         let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref, queryItems: [
             URLQueryItem(name: "version", value: "source"),
             URLQueryItem(name: "version", value: "translation"),
@@ -132,10 +134,12 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             // it marks the words a commentary opens with.
             URLQueryItem(name: "return_format", value: "strip_only_footnotes")
         ])
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
+        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20,
+            maxAttempts: SefariaRef.probingPage == locator ? 1 : nil)
         try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
+            guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
         }
         return map(dto, origin: .remote).asLibrarySection()
@@ -169,18 +173,28 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             try SefariaSelectedVersionRequest.validate(cached, locator: locator, version: version)
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
+                guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                     position: .canonicalRef(cached.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
             }
             return map(cached, origin: .diskCache).asLibrarySection()
         }
+        if let cached = await cachedCommentaryGroup(for: locator, version: version) { return cached }
         let versionsURL = try configuration.apiURL(
             pathPrefix: "/api/texts/versions/", pathComponent: locator.workKey)
-        let versions = try await client.get([SefariaVersion].self, url: versionsURL)
+        let versions: [SefariaVersion]
+        if let read = SefariaRef.commentaryRead {
+            versions = try await read.editionList { [client] in
+                try await client.get([SefariaVersion].self, url: versionsURL)
+            }
+        } else {
+            versions = try await client.get([SefariaVersion].self, url: versionsURL)
+        }
         let metadata = try SefariaSelectedVersionRequest.metadata(for: version, in: versions)
         let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref,
             queryItems: try SefariaSelectedVersionRequest.queryItems(for: metadata))
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url)
+        let dto = try await client.get(SefariaTextsV3DTO.self, url: url,
+            maxAttempts: SefariaRef.probingPage == locator ? 1 : nil)
         try Task.checkCancellation()
         // A missing edition can be a successful HTTP response containing a warning.
         // Validate the response before caching or displaying a body under its title.
@@ -188,10 +202,32 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
+            guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                 position: .canonicalRef(dto.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
         }
         return map(dto, origin: .remote).asLibrarySection()
+    }
+
+    // Only the exact group and edition may satisfy a hit without networking.
+    private func cachedCommentaryGroup(for locator: TextLocator, version: LibraryTextVersionSelection?) async -> LibraryTextSection? {
+        guard SefariaRef.probingPage == locator, let read = SefariaRef.commentaryRead,
+              let group = read.focus.commentaryGroup, group != read.focus else { return nil }
+        let ref = group.position.description
+        let key: String
+        if let version {
+            guard let name = try? SefariaSelectedVersionRequest.cacheName(ref: ref, version: version) else { return nil }
+            key = name
+        } else {
+            key = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+        }
+        guard let dto: SefariaTextsV3DTO = await cache.decode(key), dto.sectionRef == ref else { return nil }
+        if let version {
+            do { try SefariaSelectedVersionRequest.validate(dto, locator: group, version: version) }
+            catch { return nil }
+        }
+        let section = map(dto, origin: .diskCache).asLibrarySection()
+        return read.cachedHit(section) ? section : nil
     }
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
@@ -1051,9 +1087,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     private func map(_ dto: SefariaTextsV3DTO, origin: LibraryTextSection.Origin) -> SefariaSection {
-        SefariaSection(ref: dto.ref, heRef: dto.heRef, sectionRef: dto.sectionRef,
-            indexTitle: dto.indexTitle, next: dto.next, prev: dto.prev,
-            versions: dto.versions, linksBySegment: [], origin: origin)
+        dto.section(origin: origin)
     }
 
     private func rememberTitles(_ entries: [SefariaTOCEntryDTO]) {

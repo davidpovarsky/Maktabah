@@ -189,6 +189,21 @@ enum SefariaJSONValue: Codable, Hashable, Sendable {
         }
     }
 
+    // Empty placeholders are common in bilingual editions. Reject an extra
+    // nesting level even if the affected group contains no printable lines.
+    var isCommentaryRows: Bool {
+        if self == .null || self == .string("") { return true }
+        guard case .array(let groups) = self else { return false }
+        return groups.allSatisfy { group in
+            if group == .null || group == .string("") { return true }
+            guard case .array(let lines) = group else { return false }
+            return lines.allSatisfy { line in
+                if case .string = line { return true }
+                return line == .null
+            }
+        }
+    }
+
     var isNestedText: Bool {
         guard case .array(let values) = self else { return false }
         return values.contains { if case .array = $0 { true } else { false } }
@@ -257,6 +272,7 @@ struct SefariaSection: Codable, Hashable, Sendable {
     let versions: [SefariaVersion]
     let linksBySegment: [[SefariaLink]]
     let origin: LibraryTextSection.Origin
+    var commentarySchema: Bool? = nil
 
     func asLibrarySection() -> LibraryTextSection {
         let source = versions.first(where: { $0.isSource == true })
@@ -316,16 +332,29 @@ struct SefariaSection: Codable, Hashable, Sendable {
 
     private func librarySection(segments: [LibraryTextSegment]) -> LibraryTextSection {
         let locator = TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(sectionRef))
+        // Cached responses can predate the schema fields. Check every populated
+        // address and the actual nesting, including pages made of empty groups.
+        let page = locator.commentaryPageCandidate == locator && ref == sectionRef && commentarySchema != false
+            && (versions.contains { $0.text?.isNestedText == true } || (commentarySchema == true && segments.isEmpty))
+            && versions.allSatisfy { $0.text?.isCommentaryRows != false }
+        let group = locator.commentaryGroup == locator && !versions.contains { $0.text?.isNestedText == true }
+        func neighbor(_ ref: String) -> TextLocator? {
+            let target = TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(ref))
+            guard page else { return target }
+            // A complex work may have an introduction outside the default branch.
+            let adjacent = target.commentaryPageCandidate ?? target
+            return adjacent == locator ? nil : adjacent
+        }
         return LibraryTextSection(
             locator: locator,
             displayRef: ref,
             heRef: heRef,
             segments: segments,
-            previous: prev.map { TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef($0)) },
-            next: next.map { TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef($0)) },
+            previous: prev.flatMap(neighbor),
+            next: next.flatMap(neighbor),
             versions: versions.map(\.metadata),
             links: linksBySegment.flatMap { $0 }.map(\.libraryLink),
-            origin: origin
+            origin: origin, commentaryStructure: group ? commentarySchema : page
         )
     }
 }
@@ -362,6 +391,56 @@ extension SefariaLink {
 }
 
 enum SefariaRef {
+    // Keep speculative reads bounded. A narrowed answer must not redirect or
+    // prefetch another section before the resolver chooses the original group.
+    @TaskLocal static var probingPage: TextLocator?
+    @TaskLocal static var commentaryRead: CommentaryRead?
+
+    // The page probe and the original fallback share one edition lookup,
+    // including its failed attempts. Never share metadata across invocations.
+    actor CommentaryRead {
+        let focus: TextLocator
+        private var versions: Result<[SefariaVersion], Error>?
+
+        init(focus: TextLocator) { self.focus = focus }
+
+        func editionList(_ fetch: @Sendable () async throws -> [SefariaVersion]) async throws -> [SefariaVersion] {
+            if let versions { return try versions.get() }
+            do {
+                let list = try await fetch()
+                versions = .success(list)
+                return list
+            } catch {
+                versions = .failure(error)
+                throw error
+            }
+        }
+
+        nonisolated func cachedHit(_ section: LibraryTextSection) -> Bool {
+            let start = LibraryCanonicalAddress.rangeStart(focus.position.description)
+            return section.locator == focus.commentaryGroup && section.segments.contains {
+                $0.locator.backend == focus.backend && $0.locator.workKey == focus.workKey &&
+                    $0.locator.position.description == start
+            }
+        }
+    }
+
+    static func commentarySchema(depth: Int?, names: [String]?, types: [String]?) -> Bool? {
+        guard depth != nil || names != nil || types != nil else { return nil }
+        if let depth, depth != 3 { return false }
+        if let names {
+            guard names.count == 3, names.last == "Comment",
+                  (names[0] == "Daf" && names[1] == "Line") ||
+                  (names[0] == "Chapter" && ["Verse", "Mishnah"].contains(names[1])) else { return false }
+        }
+        if let types {
+            guard types.count == 3, types.last == "Integer",
+                  ["Talmud", "Perek", "Integer"].contains(types[0]),
+                  ["Integer", "Pasuk", "Mishnah"].contains(types[1]) else { return false }
+        }
+        return true
+    }
+
     /// Sefaria files a few commentaries under the shelf of the book they explain,
     /// such as "David Zvi Hoffmann on Exodus" under Tanakh. No book of Tanakh is
     /// itself named "… on …"; a link that is not its comment on this verse quotes it.
@@ -428,6 +507,13 @@ enum SefariaRef {
         let lhs = canonicalInput(lhs)
         let rhs = canonicalInput(rhs)
         return lhs == rhs || lhs.hasPrefix(rhs + ":") || rhs.hasPrefix(lhs + ":")
+    }
+
+    // Both v3 and the export can name the first/last inner group of the neighboring page.
+    static func neighbor(_ ref: String, atLevelOf section: String) -> String {
+        let depth = addressDepth(of: section)
+        guard depth > 0, addressDepth(of: ref) > depth else { return ref }
+        return sectionAncestors(of: ref).first { addressDepth(of: $0) == depth } ?? ref
     }
 
     static func sectionAncestors(of input: String) -> [String] {

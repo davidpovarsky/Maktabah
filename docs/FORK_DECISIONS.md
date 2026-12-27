@@ -1223,3 +1223,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+### Commentary pages in the older Sefaria library (2026-12-27)
+- **What** — Open the verified page or chapter, keep the exact hit and follow page neighbors. A cached group
+  can serve the hit. Preserve downloaded segment addresses and links across missing groups.
+- **Why** — Removing one level left the reader inside a group. A title list misses works, and taking the first
+  level blindly can open a volume. Check the response or download. Never fetch the groups one by one.
+- **Marks** — Map the original group offsets past any line shown only for focus. Verify the words or require
+  a unique quote in the saved segment or group. Hide uncertain matches. Empty context keeps valid offsets.
+  Blank context draws nothing. Save edits with the stored ranges. Existing concurrent edit behavior remains.
+- **Limits** — Comma titles and embedded hits keep their previous routing. Older group-only readers may miss
+  page marks. Mac restores across content IDs and jumps from old notes can miss the exact position.
+  Mac history still lacks focus presentation. Explicit editions still bypass downloads.
+- **Tests** — `tools/test-sefaria-commentary.sh` and `SefariaOfflineCommentaryTests`.

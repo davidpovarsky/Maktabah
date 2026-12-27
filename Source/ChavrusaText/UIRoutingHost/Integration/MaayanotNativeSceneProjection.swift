@@ -262,7 +262,14 @@ struct MaayanotNativeSceneProjection {
                   tab.book.backendLocator?.workKey == actual.workKey,
                   !tab.viewModel.contentText.isEmpty else { return nil }
             let newlyCreated = workspace?.hasCommittedNativeReader(tabID: tab.id) == true
-            let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(actual),
+            // Keep the route's authorized spelling only after verifying the
+            // loaded content and rendered focus. Visibility is checked separately.
+            var witnessed = actual
+            if let requested = tab.viewModel.currentDestination, let section = tab.viewModel.backendSection,
+               let model = tab.viewModel.backendRenderModel, tab.viewModel.hasCurrentBackendContent {
+                witnessed = ReaderDestinationResolver.witnessedSection(section, model: model, destination: requested)
+            }
+            let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(witnessed),
                 focusLocator: try destination.focusLocator.map(ActionAppIdentityBridge.actionRef),
                 presentationMode: newlyCreated ? .newTab : .sameTab)
             let actualState = UIStateSpec(workspaceID: state.workspaceID, profileID: state.profileID,
