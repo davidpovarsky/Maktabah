@@ -9,15 +9,25 @@ struct LibraryStudyLinkedTexts: View {
     let width: CGFloat
     /// The commentator's name, when more than one speaks here.
     let showsNames: Bool
+    /// Set under the text itself: every commentary has its buttons, and a long one
+    /// scrolls in a box of its own, no higher than this, so that the page around it
+    /// can still be moved. nil in a pane beside the text, which already scrolls.
+    var boxLimit: CGFloat? = nil
     let onOpen: (TextLocator) -> Void
     @State private var snapshot: Snapshot?
     @State private var retry = 0
     @State private var expanded: Set<String> = []
     @State private var translated: Set<String> = []
+    /// Estimated as long, but the whole comment turned out to fit in its box.
+    @State private var fitting: Set<String> = []
+    @State private var copied: String?
     @State private var division = LibraryStudyColumns.Division()
     @State private var shared: LibraryStudySharedText?
+    private let bookmarks = LibraryStudyBookmarks.shared
     @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
     @State private var visiblePublications: [String: UUID] = [:]
+
+    private var isUnderText: Bool { boxLimit != nil }
 
     private struct Request: Hashable {
         let source: String
@@ -150,10 +160,12 @@ struct LibraryStudyLinkedTexts: View {
                 all.append((.text(fragment, lines: 0), count)); letters += count
             }
         }
-        guard columns > 1 || showsNames else { return (all.map(\.piece), false) }
+        guard columns > 1 || showsNames || isUnderText else { return (all.map(\.piece), false) }
         // Not worth a button for two or three more lines.
         let isLong = letters > letterLimit && (isWaiting || letters > letterLimit * 4 / 3)
-        if isLong, expanded.contains(speaker.id) { return (all.map(\.piece), true) }
+            && !(fitting.contains(fitKey(speaker)) && !isWaiting)
+        // A box holds the whole comment; what is out of sight in it loads on the way.
+        if isLong, isUnderText || expanded.contains(speaker.id) { return (all.map(\.piece), true) }
         guard isLong else {
             // One placeholder at a time while the length is still unknown.
             let end = all.firstIndex { if case .loading = $0.piece { true } else { false } }
@@ -185,14 +197,27 @@ struct LibraryStudyLinkedTexts: View {
         let content = pieces(speaker, accepted: accepted)
         return VStack(alignment: .leading, spacing: 4) {
             if showsNames { heading(speaker, accepted: accepted) }
-            texts(content.shown, accepted: accepted)
-            if content.isLong { lengthButton(speaker) }
+            else if isUnderText {
+                HStack(spacing: 0) { Spacer(minLength: 0); actionButtons(speaker, accepted: accepted) }
+            }
+            if !isFolded(speaker) {
+                if isUnderText, content.isLong, !expanded.contains(speaker.id) {
+                    let isComplete = !content.shown.contains { if case .loading = $0 { true } else { false } }
+                    LibraryStudyCommentBox(height: boxHeight, identifier: "study-commentary-box-\(speaker.id)",
+                                           isComplete: isComplete, onFit: { fitting.insert(fitKey(speaker)) }) {
+                        texts(content.shown, accepted: accepted, inBox: true)
+                    }
+                } else {
+                    texts(content.shown, accepted: accepted)
+                }
+                if content.isLong { lengthButton(speaker) }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
-    private func texts(_ shown: [Piece], accepted: Snapshot?) -> some View {
+    private func texts(_ shown: [Piece], accepted: Snapshot?, inBox: Bool = false) -> some View {
         let source = model.requestKey
         ForEach(shown) { piece in
             switch piece {
@@ -206,7 +231,7 @@ struct LibraryStudyLinkedTexts: View {
                     sourceIsCurrent: { accepted.map(isCurrent) ?? (model.requestKey == source && model.isCurrent(reader)) }, onTap: nil)
                     .accessibilityIdentifier("study-commentary-\(fragment.context.locator.persistenceKey)")
             case .loading(let link):
-                loadingPlaceholder(link, publication: accepted)
+                loadingPlaceholder(link, inBox: inBox, publication: accepted)
             case .failure(let link, let message):
                 VStack(alignment: .leading, spacing: 8) {
                     Text(message).font(.caption).foregroundStyle(.secondary)
@@ -224,8 +249,21 @@ struct LibraryStudyLinkedTexts: View {
     private var columnWidth: CGFloat { (width - CGFloat(columns - 1) * 24) / CGFloat(max(1, columns)) }
     /// About twelve lines at this width and size.
     private var letterLimit: Int {
-        let perLine = columnWidth / (CGFloat(reader.studyLayoutPreferences.commentarySize) * 0.45)
+        let perLine = columnWidth / ((isUnderText ? shownSize : CGFloat(reader.studyLayoutPreferences.commentarySize)) * 0.45)
         return Int(max(10, perLine) * CGFloat(Self.collapsedLines + 1))
+    }
+    /// With the system's text size, as `LibraryStudyTextBlock` draws it.
+    private var shownSize: CGFloat {
+        UIFontMetrics(forTextStyle: .body).scaledValue(for: CGFloat(reader.studyLayoutPreferences.commentarySize))
+    }
+    /// The same twelve lines, or what the screen has room for.
+    private var boxHeight: CGFloat {
+        let lines = shownSize * 1.2 * max(1.18, CGFloat(TextViewState.shared.lineHeight)) * CGFloat(Self.collapsedLines)
+        return min(lines, max(120, boxLimit ?? .infinity)).rounded()
+    }
+    /// What fits belongs to this very text at this very size.
+    private func fitKey(_ speaker: Speaker) -> String {
+        "\(speaker.id)|\(translated.contains(speaker.id))|\(reader.currentReaderTextMode)|\(letterLimit)|\(Int(boxHeight))"
     }
     /// Vowels and cantillation marks take no width.
     static func letterCount(_ text: String) -> Int {
@@ -238,8 +276,9 @@ struct LibraryStudyLinkedTexts: View {
         return Button {
             if isCut { expanded.insert(speaker.id) } else { expanded.remove(speaker.id) }
         } label: {
-            Label(isCut ? text("Continue Reading", "המשך הפירוש") : text("Show Less", "צמצום"),
-                  icon: isCut ? .expand : .collapse)
+            Label(isCut ? (isUnderText ? text("Show All", "הצגת הפירוש המלא") : text("Continue Reading", "המשך הפירוש"))
+                        : text("Show Less", "צמצום"),
+                  icon: isUnderText ? (isCut ? .showWhole : .showInBox) : (isCut ? .expand : .collapse))
                 .font(.footnote.weight(.medium))
         }
         .buttonStyle(.plain)
@@ -248,21 +287,24 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     @ViewBuilder
-    private func loadingPlaceholder(_ link: LibraryStudyLink, publication: Snapshot?) -> some View {
+    private func loadingPlaceholder(_ link: LibraryStudyLink, inBox: Bool, publication: Snapshot?) -> some View {
+        // Leaving the box makes a new placeholder before the old one disappears;
+        // the old one must not take the new one's place away.
+        let place = inBox ? "box|" + link.id : link.id
         if let publication {
             placeholderContent
                 .onScrollVisibilityChange(threshold: 0.01) { visible in
-                    setVisibility(visible, for: link.id, publication: publication)
+                    setVisibility(visible, for: place, publication: publication)
                 }
-                .task(id: isVisible(link.id, publication: publication)) {
-                    await hydrate(link, seenAs: link.id, publication: publication)
+                .task(id: isVisible(place, publication: publication)) {
+                    await hydrate(link, seenAs: place, publication: publication)
                 }
                 .onDisappear {
-                    setVisibility(false, for: link.id, publication: publication)
+                    setVisibility(false, for: place, publication: publication)
                 }
                 // A new publication gets a fresh native visibility observation,
                 // including when its placeholder is already inside the viewport.
-                .id(PlaceholderIdentity(publication: publication.id, link: link.id))
+                .id(PlaceholderIdentity(publication: publication.id, link: place))
         } else {
             placeholderContent
         }
@@ -338,14 +380,12 @@ struct LibraryStudyLinkedTexts: View {
 
     // MARK: Name and actions
 
-    /// The name opens every action; only the translation has a button of its own.
+    /// The name opens every action. Under the text the common ones have buttons of their own too.
     private func heading(_ speaker: Speaker, accepted: Snapshot?) -> some View {
         let text = StudyWorkspaceText(locale: .current)
         let size = CGFloat(reader.studyLayoutPreferences.commentarySize)
         let isTranslated = translated.contains(speaker.id)
-        let canTranslate = reader.currentReaderTextMode != .both && speaker.links.contains { link in
-            segments(link, accepted: accepted)?.contains { $0.translation?.isEmpty == false } == true
-        }
+        let canTranslate = canTranslate(speaker, accepted: accepted)
         return HStack(spacing: 0) {
             Menu {
                 Button { onOpen(speaker.links[0].source.locator) } label: {
@@ -392,21 +432,93 @@ struct LibraryStudyLinkedTexts: View {
             }
             .accessibilityIdentifier("study-commentary-name-\(speaker.id)")
             Spacer(minLength: 8)
-            if canTranslate {
-                Button { toggleTranslation(speaker) } label: {
-                    Image(icon: .translation)
-                        .font(.system(size: size * 0.85))
-                        .symbolVariant(isTranslated ? .fill : .none)
-                        .foregroundStyle(isTranslated ? AnyShapeStyle(Color.iosTint) : AnyShapeStyle(.tertiary))
-                        .frame(width: 44, height: 36)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(text("Translation", "תרגום"))
-                .accessibilityAddTraits(isTranslated ? .isSelected : [])
-                .accessibilityIdentifier("study-commentary-translation-\(speaker.id)")
+            actionButtons(speaker, accepted: accepted)
+        }
+    }
+
+    private func canTranslate(_ speaker: Speaker, accepted: Snapshot?) -> Bool {
+        reader.currentReaderTextMode != .both && speaker.links.contains { link in
+            segments(link, accepted: accepted)?.contains { $0.translation?.isEmpty == false } == true
+        }
+    }
+
+    private func actionButtons(_ speaker: Speaker, accepted: Snapshot?) -> some View {
+        let text = StudyWorkspaceText(locale: .current)
+        let isTranslated = translated.contains(speaker.id), isFolded = isFolded(speaker)
+        let isBookmarked = bookmarks.contains(speaker.links[0].source.locator)
+        return HStack(spacing: 0) {
+            // In a narrow column the name needs the room, and its menu has the translation too.
+            if canTranslate(speaker, accepted: accepted), !isFolded, !(isUnderText && showsNames && columnWidth < 300) {
+                actionButton(.translation, text("Translation", "תרגום"), isOn: isTranslated) { toggleTranslation(speaker) }
+                    .accessibilityIdentifier("study-commentary-translation-\(speaker.id)")
+            }
+            if isUnderText {
+                actionButton(.bookmark, isBookmarked ? text("Remove Bookmark", "הסרת הסימנייה") : text("Bookmark", "סימנייה"),
+                             isOn: isBookmarked) { toggleBookmark(speaker, accepted: accepted) }
+                    .accessibilityIdentifier("study-commentary-bookmark-\(speaker.id)")
+                actionButton(copied == speaker.id ? .selected : .copy, text("Copy with Source", "העתקה עם המקור"),
+                             isOn: copied == speaker.id) { copy(speaker) }
+                    .accessibilityIdentifier("study-commentary-copy-\(speaker.id)")
+                actionButton(isFolded ? .expand : .collapse,
+                             isFolded ? text("Open Commentary", "פתיחת הפירוש") : text("Fold Commentary", "קיפול הפירוש"),
+                             isOn: false) { toggleFold(speaker) }
+                    .accessibilityIdentifier("study-commentary-fold-\(speaker.id)")
             }
         }
+    }
+
+    private func actionButton(_ icon: MaayanotIcon, _ title: String, isOn: Bool,
+                              action: @escaping @MainActor () -> Void) -> some View {
+        Button(action: action) {
+            Image(icon: icon)
+                .font(.system(size: min(22, CGFloat(reader.studyLayoutPreferences.commentarySize) * 0.85)))
+                .symbolVariant(isOn ? .fill : .none)
+                .foregroundStyle(isOn ? AnyShapeStyle(Color.iosTint) : AnyShapeStyle(.tertiary))
+                // Three buttons and a name share a narrow column.
+                .frame(width: isUnderText && columnWidth < 300 ? 34 : 44, height: 36)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    /// Kept with the folded verses, so a tab opens again as it was left.
+    private static func foldKey(_ speaker: Speaker) -> String { "comment|" + speaker.id }
+
+    private func isFolded(_ speaker: Speaker) -> Bool {
+        isUnderText && reader.studyLayoutPreferences.collapsedSourceIDs.contains(Self.foldKey(speaker))
+    }
+
+    private func toggleFold(_ speaker: Speaker) {
+        guard model.isCurrent(reader) else { return }
+        var next = reader.studyLayoutPreferences
+        if next.collapsedSourceIDs.remove(Self.foldKey(speaker)) == nil { next.collapsedSourceIDs.insert(Self.foldKey(speaker)) }
+        reader.studyLayoutPreferences = next
+    }
+
+    private func copy(_ speaker: Speaker) {
+        withWholeText(of: speaker) { whole in
+            UIPasteboard.general.string = whole
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            copied = speaker.id
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                if copied == speaker.id { copied = nil }
+            }
+        }
+    }
+
+    private func toggleBookmark(_ speaker: Speaker, accepted: Snapshot?) {
+        let source = speaker.links[0].source
+        let words = speaker.links.lazy.compactMap { segments($0, accepted: accepted)?.first?.sourceText.readerPlainText }.first ?? ""
+        bookmarks.toggle(.init(locator: source.locator, title: title(of: speaker), excerpt: String(words.prefix(160))))
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+
+    private func title(of speaker: Speaker) -> String {
+        let source = speaker.links[0].source
+        return (LibraryPresentationPolicy.prefersHebrew() ? source.heRef : nil) ?? source.displayRef
     }
 
     private func toggleTranslation(_ speaker: Speaker) {
@@ -423,8 +535,7 @@ struct LibraryStudyLinkedTexts: View {
                 if segments == nil { segments = try? await repository.text(for: link) }
                 parts += (segments ?? []).map { LibraryPresentationPolicy.text(source: $0.sourceText, translation: $0.translation, mode: mode) }
             }
-            let source = speaker.links[0].source
-            let title = (LibraryPresentationPolicy.prefersHebrew() ? source.heRef : nil) ?? source.displayRef
+            let title = title(of: speaker)
             guard parts.contains(where: { !$0.isEmpty }) else { return }
             action(parts.filter { !$0.isEmpty }.joined(separator: "\n\n") + "\n\n(\(title))")
         }
@@ -462,6 +573,54 @@ struct LibraryStudyLinkedTexts: View {
                 snapshot?.failures[link.id] = error.localizedDescription
             }
         }
+    }
+}
+
+/// A long commentary scrolls here, inside the page. Nothing frames it: the last
+/// line only fades while there is more, and the system's indicator shows while it moves.
+struct LibraryStudyCommentBox<Content: View>: View {
+    let height: CGFloat
+    let identifier: String
+    /// Nothing of the content is still loading.
+    let isComplete: Bool
+    /// The whole content is laid out and needs no box.
+    let onFit: () -> Void
+    @ViewBuilder let content: Content
+    @State private var edges = Edges(above: false, below: true, fits: false)
+
+    struct Edges: Equatable {
+        var above, below, fits: Bool
+
+        init(above: Bool, below: Bool, fits: Bool) { self.above = above; self.below = below; self.fits = fits }
+        init(offset: CGFloat, content: CGFloat, box: CGFloat, isComplete: Bool = true) {
+            above = offset > 2
+            below = offset + box < content - 2
+            fits = isComplete && content > 0 && content <= box
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 4) { content }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(height: height)
+        .onScrollGeometryChange(for: Edges.self) {
+            Edges(offset: $0.contentOffset.y, content: $0.contentSize.height, box: $0.containerSize.height, isComplete: isComplete)
+        } action: { _, value in
+            edges = value
+            if value.fits { onFit() }
+        }
+        .mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.black.opacity(edges.above ? 0 : 1), .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 20)
+                Color.black
+                LinearGradient(colors: [.black, .black.opacity(edges.below ? 0 : 1)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 28)
+            }
+        }
+        .accessibilityIdentifier(identifier)
     }
 }
 

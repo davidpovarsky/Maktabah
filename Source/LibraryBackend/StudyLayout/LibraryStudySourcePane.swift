@@ -16,6 +16,7 @@ struct LibraryStudySourcePane: View {
     @State private var visibleSourceID: String?
     /// The verse just tapped: it is already on screen and must not jump to the top.
     @State private var tapped: TextLocator?
+    @State private var viewHeight: CGFloat = .infinity
     @State private var shared: LibraryStudySharedText?
     /// On a narrow screen each verse shows one commentator at a time ("" is all).
     @State private var chosenByVerse: [String: String] = [:]
@@ -59,6 +60,7 @@ struct LibraryStudySourcePane: View {
             .scrollTargetLayout()
         }
         .scrollPosition(id: $visibleSourceID, anchor: .top)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewHeight = $0 }
         // Above the text, not in it: a row that disappears would move the page.
         .overlay(alignment: .top) {
             if integrated, model.isLoadingLinks { loadingCommentaries }
@@ -244,7 +246,7 @@ struct LibraryStudySourcePane: View {
             if !links.isEmpty, !isFolded(block) {
                 LibraryStudyLinkedTexts(links: single.isEmpty ? links : links.filter { $0.groupID == single },
                     model: model, reader: reader, columns: columns, width: width - 40,
-                    showsNames: single.isEmpty, onOpen: onOpen)
+                    showsNames: single.isEmpty, boxLimit: viewHeight * 0.45, onOpen: onOpen)
             }
             let others = otherCommentators(of: block)
             if others > 0, !isFolded(block) {

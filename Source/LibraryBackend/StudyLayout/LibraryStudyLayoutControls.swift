@@ -10,7 +10,7 @@ extension LibraryStudyLayoutMode {
     func title(locale: Locale) -> String {
         let name: MaayanotName = switch self {
         case .book: .layoutBook
-        case .integrated: .layoutMikraotGedolot
+        case .integrated: .layoutCommentariesBelow
         case .page: .layoutPage
         case .parallel: .layoutParallel
         }
@@ -20,7 +20,7 @@ extension LibraryStudyLayoutMode {
     var icon: MaayanotIcon {
         switch self {
         case .book: .layoutBook
-        case .integrated: .layoutMikraotGedolot
+        case .integrated: .layoutCommentariesBelow
         case .page: .layoutPage
         case .parallel: .layoutParallel
         }
@@ -133,6 +133,7 @@ struct LibraryStudyLayoutMenu: View {
 /// remains in its original controls; only commentary typography is added here.
 struct LibraryStudyLayoutOptions: View {
     var viewModel: ReaderViewModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @State private var savedMessage: String?
 
@@ -152,13 +153,18 @@ struct LibraryStudyLayoutOptions: View {
     var body: some View {
         let work = viewModel.studyLayoutWorkIdentity
         ThemeSection(text(.studyLayout)) {
-            Picker(text("Layout", "פריסה"), selection: Binding(
+            Picker(selection: Binding(
                 get: { viewModel.studyLayoutPreferences.mode },
                 set: { viewModel.setStudyLayoutMode($0, for: work) }
             )) {
                 ForEach(viewModel.studyLayoutModes) { mode in
                     Label(mode.title(locale: locale), icon: mode.icon).tag(mode)
                 }
+            } label: {
+                Text(text("Layout", "פריסה"))
+            } currentValueLabel: {
+                // The word alone: with its icon, the largest text sizes cut the word.
+                Text(viewModel.studyLayoutPreferences.mode.title(locale: locale))
             }
             .accessibilityIdentifier("reader-study-layout-picker")
 
@@ -180,6 +186,8 @@ struct LibraryStudyLayoutOptions: View {
             Stepper(value: Binding(get: { viewModel.studyLayoutPreferences.commentarySize },
                                    set: { binding(\.commentaryFontSize).wrappedValue = $0 }), in: 12...48, step: 1) {
                 Text(text("Commentary Size", "גודל המפרשים") + ": " + Int(viewModel.studyLayoutPreferences.commentarySize).formatted())
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.75)
             }
             .accessibilityIdentifier("reader-study-commentary-font")
 

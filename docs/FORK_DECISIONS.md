@@ -1232,6 +1232,27 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
 
+### Commentaries below the text: buttons, a small box, and a name that describes it (2026-12-27)
+- **What:** The layout that was called "מקראות גדולות" is now "מפרשים מתחת לטקסט" (Commentaries Below the Text). The
+  saved value stays `integrated`. Each commentary there has buttons for a bookmark, copying with its source, and
+  folding, beside the translation's. A long commentary stands in a box of about twelve lines that scrolls by itself;
+  "הצגת הפירוש המלא" opens it in full height and "צמצום" returns it.
+- **Why:** Owner request. AlHaTorah keeps each commentary in a scrolling box of its own; its site was read only through
+  descriptions, so the buttons follow the owner's words and not a copy of the site.
+- **The box is almost invisible:** no frame and no colour. The last line fades while there is more below, the first one
+  while there is more above. A comment that fits after all stands without a box.
+- **Bookmarks are a list of their own** (`LibraryStudyBookmarks`), shown under Favorites in History. A favorite is one
+  star for a whole book, and starring or unstarring the book clears every star in it, so it cannot hold single comments.
+  They are kept on this device only.
+- **Folded commentaries** are kept with the folded verses in the tab (`collapsedSourceIDs`, key `comment|…`).
+- **Unchanged:** the pane beside the text has no boxes and no new buttons; it scrolls by itself already.
+- **Known limit:** in Otzaria a bookmark is a book number and a line, as its notes are; a new edition of the library can
+  move the line.
+- **If undone:** saved bookmarks stay in the device's settings but nothing shows them.
+- **Where:** `LibraryStudyLinkedTexts` (`boxLimit`), `LibraryStudyCommentBox`, `LibraryStudyBookmarks`,
+  `CommentaryBookmarksSection`.
+- **Test:** `StudyCommentaryToolsTests`.
+
 ## 2026-12-27 — Sefaria request lifetime and host startup
 
 - Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.

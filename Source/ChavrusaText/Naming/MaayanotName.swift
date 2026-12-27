@@ -70,7 +70,7 @@ enum MaayanotName: String, CaseIterable, Sendable {
     case studyLayout
     case layoutBook
     case layoutParallel
-    case layoutMikraotGedolot
+    case layoutCommentariesBelow
     case layoutPage
 
     // MARK: Study workspace

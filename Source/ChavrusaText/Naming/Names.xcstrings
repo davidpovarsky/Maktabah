@@ -297,19 +297,19 @@
         }
       }
     },
-    "name.layoutMikraotGedolot" : {
+    "name.layoutCommentariesBelow" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text and Commentaries"
+            "value" : "Commentaries Below the Text"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מקראות גדולות"
+            "value" : "מפרשים מתחת לטקסט"
           }
         }
       }
