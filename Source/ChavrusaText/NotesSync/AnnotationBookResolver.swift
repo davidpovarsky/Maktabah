@@ -66,7 +66,7 @@ final class AnnotationBookResolver {
     private func matches(_ annotation: Annotation, _ text: String?) -> Bool {
         guard let text, annotation.rangeDiacritics.length > 0, annotation.rangeDiacritics.location >= 0 else { return false }
         let line = text as NSString
-        guard NSMaxRange(annotation.rangeDiacritics) <= line.length else { return false }
+        guard annotation.rangeDiacritics.length <= line.length - annotation.rangeDiacritics.location else { return false }
         return line.substring(with: annotation.rangeDiacritics) == annotation.context
     }
 }

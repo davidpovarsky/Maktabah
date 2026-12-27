@@ -301,6 +301,16 @@ final class NotesSyncTests: XCTestCase {
         XCTAssertTrue(two.state.missing.isEmpty)
     }
 
+    func testAnOverflowingImportedRangeDoesNotStopTheNextNote() throws {
+        let resolver = AnnotationBookResolver(library: first)
+        var broken = makeNote()
+        broken.rangeDiacritics = NSRange(location: Int.max - 1, length: 3)
+        let data = try XCTUnwrap(AnnotationJsonSerializer.encodeToData(
+            annotations: [broken, makeNote("valid")], bookTitle: resolver.title))
+        let notes = try AnnotationJsonSerializer.decode(from: data, resolve: resolver.resolve)
+        XCTAssertEqual(notes.compactMap(\.ckRecordId), ["study.segment.v1.valid"])
+    }
+
     func testAPlaceIsNeverGuessed() {
         let twice = AnnotationBookResolver(library: makeLibrary([1: ("ברכות", ["כותרת", "אמר רבא", "אמר רבא"]), 2: ("שבת", [])]))
         var note = makeNote(line: 0, words: "תנו")

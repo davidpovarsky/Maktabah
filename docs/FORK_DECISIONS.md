@@ -1253,3 +1253,4 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Segment notes after a library change (2026-12-27)
 - Keep a synced segment pending when its quote no longer identifies a line. Reusing the old line solely by book number and title overwrote the chance to retry. Preserve the same-book fallback for legacy section notes, whose offsets are not line-relative. Covered by NotesSyncTests.
+- Check imported quote bounds against the remaining UTF-16 length before taking a substring. Computing the end first can trap even for a short line. Keep subsequent valid notes importable.
