@@ -94,7 +94,7 @@ struct UnifiedSearchWorkspaceView: View {
                     }
                     if !isSefaria, let message = searchErrorMessage {
                         Text(message).foregroundStyle(.secondary)
-                        Button("נסה לטעון שוב") {
+                        Button("נסה לטעון שוב", icon: .retry) {
                             if scope == .zayit { zayitSession.model.loadNextPage() }
                             else { otzaria.loadNextPage() }
                         }
@@ -118,7 +118,7 @@ struct UnifiedSearchWorkspaceView: View {
                 } description: {
                     Text("ניתן להתקין או לתקן את רכיב החיפוש במסך נתוני החיפוש.")
                 } actions: {
-                    Button("פתח \(MaayanotName.searchData.hebrew)") { showsSearchData = true }
+                    Button("פתח \(MaayanotName.searchData.hebrew)", icon: .searchData) { showsSearchData = true }
                         .buttonStyle(.borderedProminent)
                 }
             case .empty:
@@ -154,12 +154,14 @@ struct UnifiedSearchWorkspaceView: View {
         .safeAreaInset(edge: .top) {
             VStack(spacing: 8) {
                 if scope == .advanced {
-                    DisclosureGroup("אפשרויות חיפוש מתקדם", isExpanded: $showsAdvanced) {
+                    DisclosureGroup(isExpanded: $showsAdvanced) {
                         if isSefaria {
                             sefariaAdvancedControls(navigationManager.searchViewModel)
                         } else {
                             advancedControls
                         }
+                    } label: {
+                        Label("אפשרויות חיפוש מתקדם", icon: .searchOptions)
                     }
                 }
                 HStack {
@@ -200,21 +202,19 @@ struct UnifiedSearchWorkspaceView: View {
     private func sefariaAdvancedControls(_ viewModel: SearchViewModel) -> some View {
         @Bindable var viewModel = viewModel
         return VStack(alignment: .leading, spacing: 12) {
-            Picker("התאמת מילים", selection: $viewModel.backendSearchOptions.matchMode) {
-                Text("מדויק").tag(LibrarySearchMatchMode.exact)
-                Text("הטיות עבריות").tag(LibrarySearchMatchMode.hebrewLemmatized)
+            Picker("התאמת מילים", icon: .matchMode, selection: $viewModel.backendSearchOptions.matchMode) {
+                Label("מדויק", icon: .exactPhrase).tag(LibrarySearchMatchMode.exact)
+                Label("הטיות עבריות", icon: .wordForms).tag(LibrarySearchMatchMode.hebrewLemmatized)
             }
-            Stepper(
-                "מרחק בין מילים: \(viewModel.backendSearchOptions.wordDistance)",
-                value: $viewModel.backendSearchOptions.wordDistance,
-                in: 0...20
-            )
-            Picker("סדר תוצאות", selection: $viewModel.backendSearchOptions.sortOrder) {
-                Text("רלוונטיות").tag(LibrarySearchSortOrder.relevance)
-                Text("סדר הספרים").tag(LibrarySearchSortOrder.canonical)
-                Text("כרונולוגי").tag(LibrarySearchSortOrder.chronological)
+            Stepper(value: $viewModel.backendSearchOptions.wordDistance, in: 0...20) {
+                Label("מרחק בין מילים: \(viewModel.backendSearchOptions.wordDistance)", icon: .wordDistance)
             }
-            Toggle("סדר הפוך", isOn: $viewModel.backendSearchOptions.reverseSort)
+            Picker("סדר תוצאות", icon: .sort, selection: $viewModel.backendSearchOptions.sortOrder) {
+                Label("רלוונטיות", icon: .relevance).tag(LibrarySearchSortOrder.relevance)
+                Label("סדר הספרים", icon: .catalogueOrder).tag(LibrarySearchSortOrder.canonical)
+                Label("כרונולוגי", icon: .timeline).tag(LibrarySearchSortOrder.chronological)
+            }
+            Toggle("סדר הפוך", icon: .reverseOrder, isOn: $viewModel.backendSearchOptions.reverseSort)
             Button {
                 showsBookFilters = true
             } label: {
@@ -232,54 +232,60 @@ struct UnifiedSearchWorkspaceView: View {
 
     private var advancedControls: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Picker("סדר תוצאות", selection: $otzaria.order) {
-                Text("סדר הספרים").tag(OtzariaSearchOrder.catalogue)
-                Text("רלוונטיות").tag(OtzariaSearchOrder.relevance)
+            Picker("סדר תוצאות", icon: .sort, selection: $otzaria.order) {
+                Label("סדר הספרים", icon: .catalogueOrder).tag(OtzariaSearchOrder.catalogue)
+                Label("רלוונטיות", icon: .relevance).tag(OtzariaSearchOrder.relevance)
             }
             TextField("שאילתה שלילית", text: $otzaria.negativeQuery)
                 .textFieldStyle(.roundedBorder)
             HStack {
-                Picker("תחום חיובי", selection: $otzaria.scope) {
-                    Text("מרחק מילים").tag(OtzariaSearchScope.wordDistance)
-                    Text("אותה פסקה").tag(OtzariaSearchScope.sameParagraph)
-                    Text("אותו סעיף").tag(OtzariaSearchScope.sameSection)
+                Picker("תחום חיובי", icon: .searchScope, selection: $otzaria.scope) {
+                    Label("מרחק מילים", icon: .wordDistance).tag(OtzariaSearchScope.wordDistance)
+                    Label("אותה פסקה", icon: .sameParagraph).tag(OtzariaSearchScope.sameParagraph)
+                    Label("אותו סעיף", icon: .sameSection).tag(OtzariaSearchScope.sameSection)
                 }
-                Picker("מילים נדרשות", selection: $otzaria.wordMatchMode) {
-                    Text("כולן").tag(OtzariaWordMatchMode.all)
-                    Text("מילה כלשהי").tag(OtzariaWordMatchMode.anyWord)
-                    Text("רוב המילים").tag(OtzariaWordMatchMode.mostWords)
-                    Text("לפחות…").tag(OtzariaWordMatchMode.atLeast)
+                Picker("מילים נדרשות", icon: .matchMode, selection: $otzaria.wordMatchMode) {
+                    Label("כולן", icon: .allWords).tag(OtzariaWordMatchMode.all)
+                    Label("מילה כלשהי", icon: .anyWord).tag(OtzariaWordMatchMode.anyWord)
+                    Label("רוב המילים", icon: .mostWords).tag(OtzariaWordMatchMode.mostWords)
+                    Label("לפחות…", icon: .wordCount).tag(OtzariaWordMatchMode.atLeast)
                 }
             }
             if otzaria.wordMatchMode == .atLeast {
-                Stepper("לפחות \(otzaria.wordMatchCount) מילים", value: $otzaria.wordMatchCount, in: 1...100)
-            }
-            Stepper("מרחק חיובי: \(otzaria.distance)", value: $otzaria.distance, in: 0...20)
-            if !otzaria.negativeQuery.isEmpty {
-                Picker("תחום השאילתה השלילית", selection: $otzaria.negativeScope) {
-                    Text("מרחק מילים").tag(OtzariaSearchScope.wordDistance)
-                    Text("אותה פסקה").tag(OtzariaSearchScope.sameParagraph)
-                    Text("אותו סעיף").tag(OtzariaSearchScope.sameSection)
+                Stepper(value: $otzaria.wordMatchCount, in: 1...100) {
+                    Label("לפחות \(otzaria.wordMatchCount) מילים", icon: .wordCount)
                 }
-                Stepper("מרחק שלילי: \(otzaria.negativeDistance)", value: $otzaria.negativeDistance, in: 0...20)
             }
-            Picker("קיבוץ", selection: $otzaria.grouping) {
-                Text("ללא").tag(nil as OtzariaResultGrouping?)
-                Text("אותו סעיף").tag(OtzariaResultGrouping.sameSection as OtzariaResultGrouping?)
-                Text("טקסט זהה").tag(OtzariaResultGrouping.identicalText as OtzariaResultGrouping?)
+            Stepper(value: $otzaria.distance, in: 0...20) {
+                Label("מרחק חיובי: \(otzaria.distance)", icon: .wordDistance)
+            }
+            if !otzaria.negativeQuery.isEmpty {
+                Picker("תחום השאילתה השלילית", icon: .excludeWords, selection: $otzaria.negativeScope) {
+                    Label("מרחק מילים", icon: .wordDistance).tag(OtzariaSearchScope.wordDistance)
+                    Label("אותה פסקה", icon: .sameParagraph).tag(OtzariaSearchScope.sameParagraph)
+                    Label("אותו סעיף", icon: .sameSection).tag(OtzariaSearchScope.sameSection)
+                }
+                Stepper(value: $otzaria.negativeDistance, in: 0...20) {
+                    Label("מרחק שלילי: \(otzaria.negativeDistance)", icon: .wordDistance)
+                }
+            }
+            Picker("קיבוץ", icon: .groupBy, selection: $otzaria.grouping) {
+                Label("ללא", icon: .noChoice).tag(nil as OtzariaResultGrouping?)
+                Label("אותו סעיף", icon: .sameSection).tag(OtzariaResultGrouping.sameSection as OtzariaResultGrouping?)
+                Label("טקסט זהה", icon: .identicalText).tag(OtzariaResultGrouping.identicalText as OtzariaResultGrouping?)
             }
             HStack {
-                Toggle("ניקוד", isOn: $otzaria.matchNikud)
-                Toggle("טעמים", isOn: $otzaria.matchTaamim)
+                Toggle("ניקוד", icon: .vowels, isOn: $otzaria.matchNikud)
+                Toggle("טעמים", icon: .cantillation, isOn: $otzaria.matchTaamim)
             }
             HStack {
-                Toggle("קידומות", isOn: $enablesPrefixes)
-                Toggle("סיומות", isOn: $enablesSuffixes)
-                Toggle("כתיב מלא/חסר", isOn: $enablesSpellingVariants)
+                Toggle("קידומות", icon: .prefixes, isOn: $enablesPrefixes)
+                Toggle("סיומות", icon: .suffixes, isOn: $enablesSuffixes)
+                Toggle("כתיב מלא/חסר", icon: .spellingVariants, isOn: $enablesSpellingVariants)
             }
             HStack {
-                Toggle("ארמית", isOn: $enablesAramaic)
-                Toggle("התעלם מגרשיים", isOn: $ignoresQuotes)
+                Toggle("ארמית", icon: .aramaic, isOn: $enablesAramaic)
+                Toggle("התעלם מגרשיים", icon: .quotationMarks, isOn: $ignoresQuotes)
             }
             TextField("מרווחים מותאמים (למשל 0,2,1)", text: $customSpacingText)
                 .textFieldStyle(.roundedBorder)
@@ -570,13 +576,13 @@ struct SearchDataView: View {
     var body: some View {
         ThemeForm {
             ThemeSection {
-                componentRow(title: .Setting.searchDataBooks, status: status(isReady: hasBooks),
+                componentRow(title: .Setting.searchDataBooks, icon: .library, status: status(isReady: hasBooks),
                              statusIdentifier: "search-data-books-status")
-                componentRow(title: .Setting.searchDataDictionary, status: status(isReady: hasDictionary),
+                componentRow(title: .Setting.searchDataDictionary, icon: .searchDictionary, status: status(isReady: hasDictionary),
                              statusIdentifier: "search-data-lexical-status")
-                componentRow(title: .Setting.searchDataIndex(MaayanotName.otzaria.text), status: otzariaLabel,
+                componentRow(title: .Setting.searchDataIndex(MaayanotName.otzaria.text), icon: .searchInText, status: otzariaLabel,
                              statusIdentifier: "search-data-otzaria-status")
-                componentRow(title: .Setting.searchDataIndex(MaayanotName.zayit.text), status: zayitLabel,
+                componentRow(title: .Setting.searchDataIndex(MaayanotName.zayit.text), icon: .zayitSearch, status: zayitLabel,
                              statusIdentifier: "search-data-zayit-status")
             } footer: {
                 Text(.Setting.searchDataFooter)
@@ -624,7 +630,7 @@ struct SearchDataView: View {
                         }
                     } label: {
                         HStack {
-                            Text(.Setting.searchDataInstallMissing)
+                            Label(.Setting.searchDataInstallMissing, icon: .download)
                             if isInstallingAll {
                                 Spacer()
                                 ProgressView()
@@ -649,7 +655,7 @@ struct SearchDataView: View {
                             openResult: { _ in }
                         )
                     } label: {
-                        Text(.Setting.searchDataImportFolder(MaayanotName.zayit.text))
+                        Label(.Setting.searchDataImportFolder(MaayanotName.zayit.text), icon: .chooseFile)
                     }
                 }
             }
@@ -658,25 +664,25 @@ struct SearchDataView: View {
                 ThemeSection {
                     if needsOtzariaRepair {
                         Button { Task { _ = await otzaria.installManagedArtifactAndWait() } } label: {
-                            Text(.Setting.searchDataRepair(MaayanotName.otzaria.text))
+                            Label(.Setting.searchDataRepair(MaayanotName.otzaria.text), icon: .repair)
                         }
                         .accessibilityIdentifier("search-data-repair-otzaria")
                     }
                     if needsZayitRepair {
                         Button { Task { await zayit.refresh(discover: true); await zayit.install() } } label: {
-                            Text(.Setting.searchDataRepair(MaayanotName.zayit.text))
+                            Label(.Setting.searchDataRepair(MaayanotName.zayit.text), icon: .repair)
                         }
                         .accessibilityIdentifier("search-data-repair-zayit")
                     }
                     if otzaria.isReady || needsOtzariaRepair {
                         Button(role: .destructive) { removal = .otzaria } label: {
-                            Text(.Setting.searchDataRemove(MaayanotName.otzaria.text))
+                            Label(.Setting.searchDataRemove(MaayanotName.otzaria.text), icon: .delete)
                         }
                         .accessibilityIdentifier("search-data-remove-otzaria")
                     }
                     if zayit.state.isReady || needsZayitRepair {
                         Button(role: .destructive) { removal = .zayit } label: {
-                            Text(.Setting.searchDataRemove(MaayanotName.zayit.text))
+                            Label(.Setting.searchDataRemove(MaayanotName.zayit.text), icon: .delete)
                         }
                         .accessibilityIdentifier("search-data-remove-zayit")
                     }
@@ -738,15 +744,15 @@ struct SearchDataView: View {
         }
     }
 
-    private func componentRow(title: LocalizedStringResource, status: String, statusIdentifier: String) -> some View {
+    private func componentRow(title: LocalizedStringResource, icon: MaayanotIcon, status: String, statusIdentifier: String) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack {
-                Text(title)
+                Label(title, icon: icon)
                 Spacer()
                 statusText(status, identifier: statusIdentifier).lineLimit(1)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
+                Label(title, icon: icon)
                 statusText(status, identifier: statusIdentifier)
             }
         }
@@ -903,8 +909,8 @@ struct UnifiedSearchFeedbackView: View {
                 } description: {
                     Text(message)
                 } actions: {
-                    Button("נסה שוב") { session.runSearch() }
-                    Button(MaayanotName.searchData.hebrew) { session.showsSearchDataSheet = true }
+                    Button("נסה שוב", icon: .retry) { session.runSearch() }
+                    Button(MaayanotName.searchData.hebrew, icon: .searchData) { session.showsSearchDataSheet = true }
                 }
             case .missingIndex:
                 ContentUnavailableView {
@@ -912,8 +918,8 @@ struct UnifiedSearchFeedbackView: View {
                 } description: {
                     Text(session.statusText)
                 } actions: {
-                    Button(MaayanotName.searchData.hebrew) { session.showsSearchDataSheet = true }
-                    Button("נסה שוב") { session.runSearch() }
+                    Button(MaayanotName.searchData.hebrew, icon: .searchData) { session.showsSearchDataSheet = true }
+                    Button("נסה שוב", icon: .retry) { session.runSearch() }
                 }
             case .empty:
                 ContentUnavailableView {
@@ -922,7 +928,7 @@ struct UnifiedSearchFeedbackView: View {
                     Text("נסו לשנות את מילות החיפוש או את מסנן הספרים.")
                 } actions: {
                     if !session.selectedBookIds.isEmpty {
-                        Button("חפש בכל הספרים") {
+                        Button("חפש בכל הספרים", icon: .library) {
                             session.clearFilter()
                             session.runSearch()
                         }
@@ -947,7 +953,7 @@ struct UnifiedSearchPagingFeedbackView: View {
            !session.isLoadingMore, let message = session.errorMessage {
             VStack(spacing: 8) {
                 Text(message).font(.footnote).foregroundStyle(.secondary)
-                Button("נסה לטעון שוב") { session.loadNextPage() }
+                Button("נסה לטעון שוב", icon: .retry) { session.loadNextPage() }
             }
             .padding()
             .frame(maxWidth: .infinity)

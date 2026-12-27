@@ -66,7 +66,7 @@ struct GlobalSearchContent<Results: View>: View {
         ContentUnavailableView {
             Label(text("Search cancelled", "החיפוש בוטל"), icon: .stopSearch)
         } actions: {
-            Button(text("Search Again", "חפש מחדש"), action: onSubmit)
+            Button(text("Search Again", "חפש מחדש"), icon: .retry, action: onSubmit)
                 .accessibilityIdentifier("global-search-rerun")
         }
         .accessibilityElement(children: .contain)
@@ -91,7 +91,7 @@ struct GlobalSearchContent<Results: View>: View {
                     Text(text("The search itself found results; only the book filter hides them. Try another name or load more results.",
                               "החיפוש עצמו מצא תוצאות; רק הסינון לפי ספר מסתיר אותן. נסו שם אחר או טענו תוצאות נוספות."))
                 } actions: {
-                    Button(text("Clear Filter", "ניקוי הסינון")) { session.resultKitabFilter = "" }
+                    Button(text("Clear Filter", "ניקוי הסינון"), icon: .clearFilter) { session.resultKitabFilter = "" }
                         .accessibilityIdentifier("global-search-filter-clear")
                 }
                 .accessibilityIdentifier("global-search-filter-empty")
@@ -99,7 +99,7 @@ struct GlobalSearchContent<Results: View>: View {
             // The original list always remains mounted, including its Load More row at zero matches.
             results()
             if session.isLoadingMore {
-                Button(text("Stop Loading", "עצור טעינה")) { session.cancelSearch() }
+                Button(text("Stop Loading", "עצור טעינה"), icon: .stop) { session.cancelSearch() }
                     .accessibilityIdentifier("global-search-cancel")
             }
             GlobalSearchPagingFeedback(session: session)
@@ -156,7 +156,7 @@ private struct GlobalSearchLoadingContent: View {
     }
 
     private var stopButton: some View {
-        Button(text("Stop", "עצירה")) { session.cancelSearch() }
+        Button(text("Stop", "עצירה"), icon: .stop) { session.cancelSearch() }
             .font(.subheadline)
             .foregroundStyle(SearchCardTint())
             .frame(minHeight: 44)
@@ -185,9 +185,9 @@ private struct GlobalSearchEmptyFeedback: View {
                 ContentUnavailableView {
                     Label(text("The search failed", "החיפוש נכשל"), icon: .searchFailed)
                 } description: { Text(error) } actions: {
-                    Button(text("Try Again", "נסה שוב"), action: onSubmit).accessibilityIdentifier("global-search-retry")
+                    Button(text("Try Again", "נסה שוב"), icon: .retry, action: onSubmit).accessibilityIdentifier("global-search-retry")
                     if !session.isSefaria {
-                        Button(text(.searchData)) { session.showsSearchDataSheet = true }
+                        Button(text(.searchData), icon: .searchData) { session.showsSearchDataSheet = true }
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -196,7 +196,7 @@ private struct GlobalSearchEmptyFeedback: View {
                 ContentUnavailableView {
                     Label(text("The search data is not ready", "נתוני החיפוש אינם מוכנים"), icon: .searchDataMissing)
                 } description: { Text(session.statusText) } actions: {
-                    Button(text(.searchData)) { session.showsSearchDataSheet = true }
+                    Button(text(.searchData), icon: .searchData) { session.showsSearchDataSheet = true }
                         .accessibilityIdentifier("global-search-index-status")
                 }
                 .accessibilityElement(children: .contain)
@@ -217,7 +217,7 @@ private struct GlobalSearchPagingFeedback: View {
         if session.hasMore, !session.isLoadingMore, let message = session.errorMessage {
             VStack {
                 Text(message).font(.footnote).foregroundStyle(.secondary)
-                Button(text("Try Loading Again", "נסה לטעון שוב")) { session.loadNextPage() }
+                Button(text("Try Loading Again", "נסה לטעון שוב"), icon: .retry) { session.loadNextPage() }
                     .accessibilityIdentifier("global-search-page-retry")
             }
             .padding()

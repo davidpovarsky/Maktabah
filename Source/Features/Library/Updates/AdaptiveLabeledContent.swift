@@ -15,24 +15,30 @@ import AppKit
 
 struct AdaptiveLabeledContent<Content: View>: View {
     let title: Text
+    /// Shown beside the title on iOS only; the Mac form stays text.
+    let systemImage: String?
     @ViewBuilder let content: Content
 
-    init(_ title: Text, @ViewBuilder content: () -> Content) {
+    init(_ title: Text, systemImage: String? = nil, @ViewBuilder content: () -> Content) {
+        self.systemImage = systemImage
         self.title = title
         self.content = content()
     }
 
-    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+    init(_ title: LocalizedStringKey, systemImage: String? = nil, @ViewBuilder content: () -> Content) {
+        self.systemImage = systemImage
         self.title = Text(title)
         self.content = content()
     }
 
-    init(_ titleResource: LocalizedStringResource, @ViewBuilder content: () -> Content) {
+    init(_ titleResource: LocalizedStringResource, systemImage: String? = nil, @ViewBuilder content: () -> Content) {
+        self.systemImage = systemImage
         title = Text(titleResource)
         self.content = content()
     }
 
-    init(_ titleString: String, @ViewBuilder content: () -> Content) {
+    init(_ titleString: String, systemImage: String? = nil, @ViewBuilder content: () -> Content) {
+        self.systemImage = systemImage
         title = Text(LocalizedStringKey(titleString))
         self.content = content()
     }
@@ -46,7 +52,7 @@ struct AdaptiveLabeledContent<Content: View>: View {
         }
         #else
         VStack(alignment: .leading) {
-            title
+            FormFieldTitle(title: title, systemImage: systemImage)
                 .font(.caption)
                 .foregroundColor(.secondary)
             content
@@ -59,6 +65,8 @@ struct AdaptiveLabeledContent<Content: View>: View {
 struct AdaptiveMultilineField: View {
     let title: Text
     let prompt: Text
+    /// Shown beside the title on iOS only; the Mac form stays text.
+    let systemImage: String?
     @Binding var text: String
     #if os(macOS)
     @State private var isHovered = false
@@ -67,16 +75,19 @@ struct AdaptiveMultilineField: View {
 
     init(
         _ title: LocalizedStringKey,
+        systemImage: String? = nil,
         prompt: LocalizedStringKey = "Optional",
         text: Binding<String>
     ) {
         self.title = Text(title)
         self.prompt = Text(prompt)
+        self.systemImage = systemImage
         _text = text
     }
 
     init(
         _ titleResource: LocalizedStringResource,
+        systemImage: String? = nil,
         prompt: LocalizedStringResource? = nil,
         text: Binding<String>
     ) {
@@ -86,16 +97,19 @@ struct AdaptiveMultilineField: View {
         } else {
             self.prompt = Text("Optional")
         }
+        self.systemImage = systemImage
         _text = text
     }
 
     init(
         _ titleString: String,
+        systemImage: String? = nil,
         prompt: String = "Optional",
         text: Binding<String>
     ) {
         title = Text(LocalizedStringKey(titleString))
         self.prompt = Text(LocalizedStringKey(prompt))
+        self.systemImage = systemImage
         _text = text
     }
 
@@ -136,7 +150,7 @@ struct AdaptiveMultilineField: View {
             MultilineTextEditorView(title: title, text: $text)
         } label: {
             VStack(alignment: .leading, spacing: 4) {
-                title
+                FormFieldTitle(title: title, systemImage: systemImage)
                     .font(.caption)
                     .foregroundColor(.secondary)
                 if text.isEmpty {
@@ -157,6 +171,22 @@ struct AdaptiveMultilineField: View {
         #endif
     }
 }
+
+#if !os(macOS)
+/// A field's name, with its icon when it has one.
+private struct FormFieldTitle: View {
+    let title: Text
+    let systemImage: String?
+
+    var body: some View {
+        if let systemImage {
+            Label { title } icon: { Image(systemName: systemImage) }
+        } else {
+            title
+        }
+    }
+}
+#endif
 
 #if os(iOS)
 struct MultilineTextEditorView: View {

@@ -207,7 +207,9 @@ struct AnnotationCloudConflictReviewView<Snapshot: Sendable>: View {
                          tableName: "OriginalAnnotationEditor")
                 }
                 Button { requestReload() } label: {
-                    Text("Reload saved versions", tableName: "OriginalAnnotationEditor")
+                    Label {
+                        Text("Reload saved versions", tableName: "OriginalAnnotationEditor")
+                    } icon: { Image(icon: .retry) }
                 }
                 .disabled(busy)
             }
@@ -257,14 +259,18 @@ struct AnnotationCloudConflictReviewView<Snapshot: Sendable>: View {
             }
 
             Button { pending = .init(row: row, choice: .keepLocal) } label: {
-                Text("Keep the version on this device", tableName: "OriginalAnnotationEditor")
+                Label {
+                    Text("Keep the version on this device", tableName: "OriginalAnnotationEditor")
+                } icon: { Image(icon: .keepLocalVersion) }
             }
             .disabled(!canChoose || !row.canKeepLocal)
             .accessibilityIdentifier("annotation-icloud-conflict-keep-" + row.id)
 
             Button { pending = .init(row: row, choice: .acceptIncoming) } label: {
-                Text(row.kind == .deletion ? "Apply received deletion" : "Use received version",
-                     tableName: "OriginalAnnotationEditor")
+                Label {
+                    Text(row.kind == .deletion ? "Apply received deletion" : "Use received version",
+                         tableName: "OriginalAnnotationEditor")
+                } icon: { Image(icon: row.kind == .deletion ? .delete : .receive) }
             }
             .disabled(!canChoose || !row.canAcceptIncoming)
             .accessibilityIdentifier("annotation-icloud-conflict-accept-" + row.id)

@@ -186,13 +186,15 @@ struct UpdateView: View {
         Button {
             viewModel.performSelectedUpdates()
         } label: {
-            Text(
+            let title = Text(
                 verbatim: "\(buttonTitle) - \(viewModel.totalSelectedSizeFormatted)"
             )
             #if os(iOS)
-            .frame(maxWidth: .infinity)
+            Label { title } icon: { Image(systemName: "icloud.and.arrow.down") }
+                .frame(maxWidth: .infinity)
             #else
-            .padding(.horizontal, 6)
+            title
+                .padding(.horizontal, 6)
             #endif
         }
         #if os(iOS)
@@ -264,7 +266,11 @@ struct UpdateView: View {
             Button {
                 viewModel.loadAvailableUpdates()
             } label: {
+                #if os(iOS)
+                Label(.Library.checkAgain, systemImage: "arrow.triangle.2.circlepath")
+                #else
                 Text(.Library.checkAgain)
+                #endif
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)

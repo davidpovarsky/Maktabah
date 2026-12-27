@@ -10,7 +10,12 @@ struct MaayanotSharedInput: Sendable, Equatable {
     let sourceURL: URL?
 
     var initialQuery: String {
-        let candidate = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var candidate = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The reader shares a quotation, an empty line and "— its place". Nothing is found when the place is searched too.
+        if let place = candidate.range(of: "\n\n— ", options: .backwards),
+           !candidate[place.upperBound...].contains(where: \.isNewline) {
+            candidate = String(candidate[..<place.lowerBound])
+        }
         return candidate.isEmpty ? (title ?? "") : candidate
     }
 

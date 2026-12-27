@@ -167,7 +167,8 @@ struct LibraryBackendRegistration: Sendable {
     /// Existing Maktabah/Otzaria models remain the most compatible presentation path.
     /// Backends that return only neutral models opt into the narrow compatibility bridge.
     let usesNativeMaayanotDataPath: Bool
-    let invalidateTransientState: @Sendable () async -> Void
+    let willActivate: @MainActor @Sendable () -> Void
+    let invalidateTransientState: @MainActor @Sendable () -> Void
 
     init(
         id: BackendID,
@@ -184,7 +185,8 @@ struct LibraryBackendRegistration: Sendable {
         offline: (any OfflineLibraryProviding)? = nil,
         offlineWorks: (any OfflineWorkProviding)? = nil,
         usesNativeMaayanotDataPath: Bool,
-        invalidateTransientState: @escaping @Sendable () async -> Void
+        willActivate: @escaping @MainActor @Sendable () -> Void = {},
+        invalidateTransientState: @escaping @MainActor @Sendable () -> Void
     ) {
         self.id = id
         self.sourceDescription = sourceDescription
@@ -200,6 +202,7 @@ struct LibraryBackendRegistration: Sendable {
         self.offline = offline
         self.offlineWorks = offlineWorks
         self.usesNativeMaayanotDataPath = usesNativeMaayanotDataPath
+        self.willActivate = willActivate
         self.invalidateTransientState = invalidateTransientState
     }
 }

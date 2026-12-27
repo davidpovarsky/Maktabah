@@ -647,7 +647,7 @@ extension TabsBarViewController {
         guard let tab = tabsModel?.tabs.first(where: { $0.id == id }) else { return nil }
 
         let closeTab = UIAction(title: labels.closeTab,
-                                image: UIImage(icon: .close),
+                                image: UIImage(icon: .closeTab),
                                 attributes: .destructive) { [weak self] _ in
             self?.closeTabFromContextMenu(tab)
         }
