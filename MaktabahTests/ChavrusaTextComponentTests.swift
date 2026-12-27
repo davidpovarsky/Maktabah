@@ -538,6 +538,15 @@ struct ChavrusaTextComponentTests {
         #expect(errResponse.error?.code == "NOT_FOUND")
     }
 
+    @Test("Mac Sefaria downloads stay in the original Application Support directory")
+    func sefariaOfflineDirectory() throws {
+        let support = try #require(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first)
+        let paths = SefariaOfflinePaths()
+        #expect(paths.root == support.appendingPathComponent("Maktabah/SefariaOffline", isDirectory: true))
+        #expect(!paths.sharedStorageIsReady)
+        #expect(SefariaOfflinePaths(root: support).root == support)
+    }
+
     // MARK: - 13. SefariaEmbedded Offline & Search Models Conformance
     @Test("SefariaEmbedded: Offline & search models protocol conformance")
     func testSefariaEmbeddedOfflineAndSearchModels() {

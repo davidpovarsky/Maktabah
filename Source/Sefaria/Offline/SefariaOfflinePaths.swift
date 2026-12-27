@@ -1,5 +1,7 @@
 import Foundation
+#if os(iOS)
 import MaayanotBackgroundCore
+#endif
 
 struct SefariaOfflinePaths: Sendable {
     let root: URL
@@ -39,6 +41,7 @@ struct SefariaOfflinePaths: Sendable {
         }
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         let legacy = support.appendingPathComponent("Maktabah/SefariaOffline", isDirectory: true)
+        #if os(iOS)
         let namespace = ITorahSharedContainer.sharedRootURL.appendingPathComponent("Sefaria", isDirectory: true)
         let shared = namespace.appendingPathComponent("Offline", isDirectory: true)
         let receipt = namespace.appendingPathComponent("offline-sharing-v1.json")
@@ -60,6 +63,11 @@ struct SefariaOfflinePaths: Sendable {
             self.root = FileManager.default.fileExists(atPath: legacy.path) ? legacy : shared
             sharedStorageIsReady = false
         }
+        #else
+        // Neither Mac app has the iTorah App Group. Keep existing downloads in place.
+        self.root = legacy
+        sharedStorageIsReady = false
+        #endif
     }
 
     static func safeComponent(_ value: String) -> String {

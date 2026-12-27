@@ -1354,3 +1354,9 @@ A page total can hide a short group, and fetching each group separately makes lo
 ## 2026-12-27 — Mac annotation placement and selected Sefaria editions
 
 Reuse the segment resolver and store edit guard. Cache its results per published reader and invalidate on store events. A shared content ID cannot distinguish two editions, and an event can lack the locator needed for safe drawing. Use full offsets for reverse-mapped selections and stripped offsets for hidden-vowel drawing. Never fall back to the stored offset for an unplaced jump. For a selected Sefaria edition, retain the exact choice and skip empty companion versions within each group.
+
+## 2026-12-27 — Keep iOS dependencies out of Mac targets
+
+Guard Sefaria semantic navigation as a unit because its tickets require the routing host’s observation type. Linking that package on Mac would add an unused dependency. The embedded runtime storage helper and the reader’s two Otzaria line properties also have only iOS consumers. Keep the portable controls extracting the original bodies. Check active imports against each Mac target’s links in the source hygiene job.
+
+Keep Mac Sefaria downloads at `Application Support/Maktabah/SefariaOffline`. Neither Mac app has the iTorah App Group. Running the iOS migration against the container helper’s private fallback could relocate existing downloads without making them shared. Only iOS prepares shared storage.

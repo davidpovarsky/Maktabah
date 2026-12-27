@@ -1442,12 +1442,11 @@
 		E81109000000000000000002 /* ReaderOverviewPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81109000000000000000001; };
 		515C0D06F1D72B5BE7843829 /* ReaderOverviewPresentationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2BB889246ACD2F627735F0; };
 		2AFA9DDCD22B555F95D3101F /* ActionAppIdentityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD350FDBA74BE71A875EEC5; };
-		194BA2C5D63DD7A0E9C7CF99 /* ActionBackendCoordinatorFacade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7472B7F434959A9F0E806751; };
-		4F8A0BC7E981AEBBFFB4825A /* ActionLiveBackendBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2942E0C742F60E22D222A90; };
+		8F84EFDE6BF6ACE153C3C757 /* String+OtzariaText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7D30038F013E5A765F1081; };
 		FC6CF820BC9E44AE868BB8BC /* OtzariaActionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 582B5506A83D2F6132847CA7; };
 		6D44E07645CB357B0002F3B1 /* ActionAppIdentityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD350FDBA74BE71A875EEC5; };
-		5093AF69136F77C09B9B49C9 /* ActionBackendCoordinatorFacade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7472B7F434959A9F0E806751; };
-		A94DBD84766950781F6B9DE1 /* ActionLiveBackendBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2942E0C742F60E22D222A90; };
+		443B0CF7727767FDC7D7BCC8 /* String+OtzariaText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7D30038F013E5A765F1081; };
+		849A024B225C74A3FED9F429 /* ReaderNavigationChromeState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81108000000000000000001; };
 		08E82065938C41AB52292267 /* OtzariaActionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 582B5506A83D2F6132847CA7; };
 		29329543A6CFE5F569B0EF8A /* ActionAppIdentityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD350FDBA74BE71A875EEC5; };
 		9EE909C2BAB12E1FD38F399C /* ActionBackendCoordinatorFacade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7472B7F434959A9F0E806751; };
@@ -1479,6 +1478,7 @@
 		FBB04E8421920F230B29069D /* HanlinPlatformContracts in Frameworks */ = {isa = PBXBuildFile; productRef = AB1C35328B7CAAA7507D9019; };
 		98A05700AC19A0B451C190A6 /* OtzariaHanlinHostAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901E86F1554BCAB407B6A5A6; };
 		D9ABE98FD86C08EB2CD0E6E6 /* OtzariaHanlinChatOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E566DCD8C30AE14FE4CBEBA /* OtzariaHanlinChatOwner.swift */; };
+		6698ECFFA3AEDBEA3B187588 /* OtzariaHanlinInspectorEmbedding.swift in Sources */ = {isa = PBXBuildFile; fileRef = E389A0C1D65406422BDD16C0; };
 		C31B159BA33B25556FE52B07 /* OtzariaHanlinInspectorEmbedding.swift in Sources */ = {isa = PBXBuildFile; fileRef = E389A0C1D65406422BDD16C0 /* OtzariaHanlinInspectorEmbedding.swift */; };
 		A9D65D7E636EA0A17CE85A6B /* OtzariaHanlinExternalBridgeOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FA856DBBFD30DC41074FB6 /* OtzariaHanlinExternalBridgeOwner.swift */; };
 		7C1E5A40D3B94F0E8A6200A1 /* MaayanotHanlinAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1E5A40D3B94F0E8A6200A2 /* MaayanotHanlinAppearance.swift */; };
@@ -1520,17 +1520,9 @@
 		4C4E1E4F9DC2F168D2260AC8 /* AnnotationExchangeLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AA5DEFA4B1E2823A7CCD9A /* AnnotationExchangeLedger.swift */; };
 		7CFE6AEF1FAFD68BFCEEC502 /* AnnotationExchangeLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AA5DEFA4B1E2823A7CCD9A /* AnnotationExchangeLedger.swift */; };
 		D238792D20CAE8596B84D69F /* AnnotationExchangeLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AA5DEFA4B1E2823A7CCD9A /* AnnotationExchangeLedger.swift */; };
-		621609BD78BD7727EF7ABCE8 /* OtzariaExactOccurrenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D4379F1684D2EC923A5F45 /* OtzariaExactOccurrenceModels.swift */; };
-		1ECEA89930E2CB726019F133 /* OtzariaExactOccurrenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D4379F1684D2EC923A5F45 /* OtzariaExactOccurrenceModels.swift */; };
 		0D322D1D9F633A1AFE401074 /* OtzariaExactOccurrenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D4379F1684D2EC923A5F45 /* OtzariaExactOccurrenceModels.swift */; };
-		FF6F2C5D88653B72B6978794 /* OtzariaExactOccurrenceOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50DAE20D05123E43D5D4AC0E /* OtzariaExactOccurrenceOperation.swift */; };
-		77626BD0CAC8E2428A88F0BB /* OtzariaExactOccurrenceOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50DAE20D05123E43D5D4AC0E /* OtzariaExactOccurrenceOperation.swift */; };
 		BA9022BBA589D9AB7CB55EF6 /* OtzariaExactOccurrenceOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50DAE20D05123E43D5D4AC0E /* OtzariaExactOccurrenceOperation.swift */; };
-		94A3D0C76D647D289B857109 /* ActionOccurrenceCoveragePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0484FE7FC64F330F16C8C5A /* ActionOccurrenceCoveragePolicy.swift */; };
-		6D689CE9D7D7418D5F23E4DF /* ActionOccurrenceCoveragePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0484FE7FC64F330F16C8C5A /* ActionOccurrenceCoveragePolicy.swift */; };
 		F904F00CC96FE017113ADD55 /* ActionOccurrenceCoveragePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0484FE7FC64F330F16C8C5A /* ActionOccurrenceCoveragePolicy.swift */; };
-		D2F86FB13C3717CFF8A90CF5 /* ActionLiveOccurrenceCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1DBD3D3E948B3DD85ABEC2 /* ActionLiveOccurrenceCounter.swift */; };
-		AB5F4859B86BDD4C5689FBE1 /* ActionLiveOccurrenceCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1DBD3D3E948B3DD85ABEC2 /* ActionLiveOccurrenceCounter.swift */; };
 		CD43474CAD4598816EBBACB7 /* ActionLiveOccurrenceCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1DBD3D3E948B3DD85ABEC2 /* ActionLiveOccurrenceCounter.swift */; };
 		C4D9F799C43B95EC13DAFE68 /* AnnotationLocalEditorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3731254136642FE1C1A7A0 /* AnnotationLocalEditorModels.swift */; };
 		FDFFEE666030424CBE21238A /* AnnotationLocalEditorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3731254136642FE1C1A7A0 /* AnnotationLocalEditorModels.swift */; };
@@ -11768,12 +11760,7 @@
 				F3A0000A2FBB000100000001 /* SingleFlight.swift in Sources */,
 				F3A0000E2FBB000100000001 /* ZstdDecompressor.swift in Sources */,
 				2AFA9DDCD22B555F95D3101F /* ActionAppIdentityBridge.swift in Sources */,
-				194BA2C5D63DD7A0E9C7CF99 /* ActionBackendCoordinatorFacade.swift in Sources */,
-				4F8A0BC7E981AEBBFFB4825A /* ActionLiveBackendBridge.swift in Sources */,
-				D2F86FB13C3717CFF8A90CF5 /* ActionLiveOccurrenceCounter.swift in Sources */,
-				94A3D0C76D647D289B857109 /* ActionOccurrenceCoveragePolicy.swift in Sources */,
-				FF6F2C5D88653B72B6978794 /* OtzariaExactOccurrenceOperation.swift in Sources */,
-				621609BD78BD7727EF7ABCE8 /* OtzariaExactOccurrenceModels.swift in Sources */,
+				8F84EFDE6BF6ACE153C3C757 /* String+OtzariaText.swift in Sources */,
 				AA01C1D953C4895459DE0FFA /* LegacyIdentitySharedDatabase.swift in Sources */,
 				91389C4A26A8D3AD1C60DD51 /* MaayanotUserDataBootstrap.swift in Sources */,
 				E913CD11047BF6B5BF719909 /* MaayanotUserDataEnvironment.swift in Sources */,
@@ -12184,12 +12171,8 @@
 				EEBDF61480D82A1441EAF2DD /* AnnotationSnapshot.swift in Sources */,
 				BD5DF925F31DE6CC287FFC10 /* WidgetSnapshotRecord.swift in Sources */,
 				6D44E07645CB357B0002F3B1 /* ActionAppIdentityBridge.swift in Sources */,
-				5093AF69136F77C09B9B49C9 /* ActionBackendCoordinatorFacade.swift in Sources */,
-				A94DBD84766950781F6B9DE1 /* ActionLiveBackendBridge.swift in Sources */,
-				AB5F4859B86BDD4C5689FBE1 /* ActionLiveOccurrenceCounter.swift in Sources */,
-				6D689CE9D7D7418D5F23E4DF /* ActionOccurrenceCoveragePolicy.swift in Sources */,
-				77626BD0CAC8E2428A88F0BB /* OtzariaExactOccurrenceOperation.swift in Sources */,
-				1ECEA89930E2CB726019F133 /* OtzariaExactOccurrenceModels.swift in Sources */,
+				443B0CF7727767FDC7D7BCC8 /* String+OtzariaText.swift in Sources */,
+				849A024B225C74A3FED9F429 /* ReaderNavigationChromeState.swift in Sources */,
 				D5C26837CECB332DE1E26707 /* LegacyIdentitySharedDatabase.swift in Sources */,
 				4341D61A75965AA2A1956A1A /* MaayanotUserDataBootstrap.swift in Sources */,
 				C9D03389BED206A1A2C28E79 /* MaayanotUserDataEnvironment.swift in Sources */,
@@ -12217,6 +12200,7 @@
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				6698ECFFA3AEDBEA3B187588 /* OtzariaHanlinInspectorEmbedding.swift in Sources */,
 			);
 		};
 		F30576E22FA46222005732C6 /* Sources */ = {

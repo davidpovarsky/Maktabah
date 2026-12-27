@@ -25,3 +25,6 @@ jobs:
 
       - name: Run source hygiene guard
         run: python3 Scripts/CI/check_source_hygiene.py
+
+      - name: Check macOS target imports
+        run: python3 Scripts/CI/check_macos_imports.py

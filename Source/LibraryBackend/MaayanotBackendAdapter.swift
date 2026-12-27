@@ -57,11 +57,15 @@ enum MaayanotBackendAdapter {
     static func loadLibraryIfNeeded() async throws -> (roots: [CategoryData], books: [Int: BooksData])? {
         guard !BackendCoordinator.shared.usesNativeMaayanotDataPath else { return nil }
         let otzariaBooks: [BooksData]
+        #if os(iOS)
         if (try? OtzariaMaayanotBridge.shared.restoreDatabaseIfPossible()) == true {
             otzariaBooks = (try? OtzariaMaayanotBridge.shared.fetchAllBooks()) ?? []
         } else {
             otzariaBooks = []
         }
+        #else
+        otzariaBooks = []
+        #endif
         CrossBackendBookIdentityIndex.shared.prepare(
             otzariaBooks: otzariaBooks.map { (id: $0.id, title: $0.book) }
         )
@@ -296,6 +300,7 @@ enum MaayanotBackendAdapter {
             let numericId = locator.workKey.hasPrefix("book:")
                 ? Int(locator.workKey.dropFirst("book:".count))
                 : Int(locator.workKey)
+            #if os(iOS)
             if let resolved = try? OtzariaMaayanotBridge.shared.resolveBook(
                 stableKey: locator.workKey,
                 expectedBookId: numericId ?? 0
@@ -311,6 +316,7 @@ enum MaayanotBackendAdapter {
                 copy.totalLines = resolved.totalLines
                 return copy
             }
+            #endif
             if let numericId, let direct = manager.getBook([numericId]).first {
                 let copy = BooksData(
                     id: direct.id, book: direct.book, archive: direct.archive,
