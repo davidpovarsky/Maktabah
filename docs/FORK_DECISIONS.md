@@ -858,6 +858,14 @@ first compiled and run in the second integration build. Until then they are unpr
   `doc.on.clipboard`, as the original's "Copy with reference", so it differs from a passage (`text.quote`).
 - **Test:** `MaayanotIconTests`.
 
+### Every menu row has an icon
+- **What:** rows of menus, settings and option forms carry an icon; the same option has the same icon on every screen.
+  A row that can be chosen in a menu is a `Toggle` or a `Picker`, so its tick does not take the icon's place.
+- **Why:** the owner asked for icons in all menus, end to end (2026-12-27).
+- **Words on purpose:** alerts, Cancel, Done, Save and Close in bars, segmented choices, and rows that are data.
+- **If undone:** menus are again half words, half icons.
+- **Check:** `MaayanotIconTests`, `Scripts/check-icon-literals.py`.
+
 ### The note sheet's editor has no code tool
 - **What:** `.code` is left out of the commands given to the Notebook editor when it belongs to the note sheet.
 - **Why:** The owner asked for as few technical things as possible in notes.

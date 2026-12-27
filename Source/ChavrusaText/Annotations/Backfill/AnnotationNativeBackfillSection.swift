@@ -45,19 +45,25 @@ struct AnnotationNativeBackfillSection: View {
             }
             if model.state == .closeFailed {
                 Button { model.retryClose() } label: {
-                    Text("Finish closing the private editor", tableName: "AnnotationBackfill")
+                    Label {
+                        Text("Finish closing the private editor", tableName: "AnnotationBackfill")
+                    } icon: { Image(icon: .retry) }
                 }
                 .accessibilityIdentifier("annotation-native-backfill-close-retry")
             } else if model.isRunning {
                 Button(role: .cancel) { model.pause() } label: {
-                    Text("Pause conversion", tableName: "AnnotationBackfill")
+                    Label {
+                        Text("Pause conversion", tableName: "AnnotationBackfill")
+                    } icon: { Image(icon: .pause) }
                 }
                 .disabled(model.state == .closing || model.state == .pausing)
                 .accessibilityIdentifier("annotation-native-backfill-pause")
             } else {
                 Button { confirming = true } label: {
-                    Text(model.state == .ready ? "Convert saved notes" : "Check and continue conversion",
-                         tableName: "AnnotationBackfill")
+                    Label {
+                        Text(model.state == .ready ? "Convert saved notes" : "Check and continue conversion",
+                             tableName: "AnnotationBackfill")
+                    } icon: { Image(icon: model.state == .ready ? .convertNotes : .resume) }
                 }
                 .disabled(!preparationCompleted || workspace == nil)
                 .accessibilityIdentifier("annotation-native-backfill-start")

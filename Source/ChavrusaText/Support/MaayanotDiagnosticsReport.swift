@@ -157,8 +157,12 @@ struct ReportProblemRow: View {
             }
         } label: {
             HStack {
-                Text(.Setting.reportProblem)
-                    .foregroundStyle(Color.primary)
+                Label {
+                    Text(.Setting.reportProblem)
+                        .foregroundStyle(Color.primary)
+                } icon: {
+                    Image(icon: .reportProblem)
+                }
                 Spacer()
                 if isPreparing { ProgressView() }
             }

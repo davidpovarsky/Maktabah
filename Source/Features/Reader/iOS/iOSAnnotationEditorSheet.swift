@@ -165,7 +165,7 @@ struct iOSAnnotationEditorSheet: View {
                 #endif
 
                 ThemeSection("Style") {
-                    Toggle("Underline", isOn: underlineBinding)
+                    Toggle("Underline", systemImage: "underline", isOn: underlineBinding)
                         #if !MAKTABAH_EXTENSION
                         .modifier(MaayanotNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .style))
@@ -221,7 +221,7 @@ struct iOSAnnotationEditorSheet: View {
                         }) {
                             HStack {
                                 Spacer()
-                                Text(.Annotation.deleteAnnotation)
+                                Label { Text(.Annotation.deleteAnnotation) } icon: { Image(systemName: "trash") }
                                 Spacer()
                             }
                         }

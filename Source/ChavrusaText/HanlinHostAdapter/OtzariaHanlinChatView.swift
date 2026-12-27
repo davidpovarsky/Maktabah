@@ -92,7 +92,7 @@ struct OtzariaHanlinChatView: View {
                 if let scope = session.currentWorkReadScope {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(scope.title).font(.subheadline)
-                        Button(String(localized: "End book access")) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
+                        Button(String(localized: "End book access"), icon: .endAccess) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
                             .accessibilityIdentifier("otzaria-hanlin-end-book-access")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
@@ -500,7 +500,7 @@ struct OtzariaHanlinChatView: View {
             onBackgroundTap: { expanded = false },
             onToolbarHeightChange: { toolbarHeight = $0 },
             home: {
-                Picker(String(localized: "Appearance"), selection: $session.selectedProfile) {
+                Picker(String(localized: "Appearance"), icon: .appearance, selection: $session.selectedProfile) {
                     ForEach(session.presentationDescriptor.availableProfiles, id: \.reference) { profile in
                         Text(profile.shellID == "hanlin.research" ? String(localized: "Research") : String(localized: "Standard"))
                             .tag(profile.reference)
@@ -565,10 +565,10 @@ private struct OtzariaHanlinSetupRecoveryView: View {
             Text(String(localized: "The chat could not be connected with access to the open book."))
                 .font(.subheadline)
             if choices.contains(.retryWithBook) {
-                Button(String(localized: "Retry")) { choose(.retryWithBook) }
+                Button(String(localized: "Retry"), icon: .retry) { choose(.retryWithBook) }
                     .accessibilityIdentifier("otzaria-hanlin-setup-retry")
             }
-            Button(String(localized: "Continue without book access")) { choose(.continueWithoutBook) }
+            Button(String(localized: "Continue without book access"), icon: .noChoice) { choose(.continueWithoutBook) }
                 .accessibilityIdentifier("otzaria-hanlin-setup-without-book")
         }
         .buttonStyle(.bordered)
@@ -639,7 +639,7 @@ private struct OtzariaHanlinConnectionView: View {
                     } label: {
                         HStack {
                             Label { Text("Models", bundle: HanlinLocalization.bundle) } icon: {
-                                Image(icon: .assistant)
+                                Image(icon: .model)
                             }
                             Spacer()
                             if let catalogModel { Text(catalogModel.displayName).hanlinSecondaryForeground() }
@@ -654,7 +654,7 @@ private struct OtzariaHanlinConnectionView: View {
                                 .font(.footnote).hanlinSecondaryForeground()
                                 .accessibilityIdentifier("otzaria-hanlin-selected-text-only-model")
                         }
-                        Button(String(localized: "Connect")) {
+                        Button(String(localized: "Connect"), icon: .connect) {
                             session.configureCatalogModel(catalogModel.id, allowCurrentWorkRead: allowCurrentWorkRead)
                         }
                         .disabled(session.isConnecting || session.currentWorkReadScope != nil)
@@ -663,12 +663,14 @@ private struct OtzariaHanlinConnectionView: View {
                     HStack {
                         Button {
                             if session.prepareModelCatalog() { catalogSurface = .models }
-                        } label: { Text("Models", bundle: HanlinLocalization.bundle) }
+                        } label: {
+                            Label { Text("Models", bundle: HanlinLocalization.bundle) } icon: { Image(icon: .model) }
+                        }
                         .accessibilityIdentifier("otzaria-hanlin-original-models")
                         Spacer()
                         Button {
                             if session.prepareModelCatalog() { catalogSurface = .providers }
-                        } label: { Text(String(localized: "Providers")) }
+                        } label: { Label(String(localized: "Providers"), icon: .provider) }
                         .accessibilityIdentifier("otzaria-hanlin-original-providers")
                     }
                     .buttonStyle(.borderless)
@@ -680,7 +682,7 @@ private struct OtzariaHanlinConnectionView: View {
                 .disabled(session.isConnecting || session.currentWorkReadScope != nil)
             } else {
                 Section(header: Text(String(localized: "Model connection")).hanlinHostSecondaryText()) {
-                    Toggle(OtzariaHanlinSharedAccountConnection.text("Use a shared iTorah account"), isOn: $usesSharedAccount)
+                    Toggle(OtzariaHanlinSharedAccountConnection.text("Use a shared iTorah account"), icon: .sharedAccount, isOn: $usesSharedAccount)
                         .disabled(session.isConnecting || session.currentWorkReadScope != nil)
                         .accessibilityIdentifier("otzaria-hanlin-use-shared-account")
                     if usesSharedAccount {
@@ -701,7 +703,7 @@ private struct OtzariaHanlinConnectionView: View {
                             .modifier(OtzariaHanlinLatinField(text: credential))
                             .accessibilityIdentifier("otzaria-hanlin-api-key")
                     }
-                    Button(String(localized: "Connect")) {
+                    Button(String(localized: "Connect"), icon: .connect) {
                         if usesSharedAccount {
                             sharedConnection.connect(modelID: model) { connection in
                                 connection.withAPIKey { key in
@@ -725,7 +727,7 @@ private struct OtzariaHanlinConnectionView: View {
                 || MaayanotHanlinConnectionLifecycle.shared.errorMessage != nil {
                 Section(header: Text(String(localized: "Shortcuts and extensions", table: "SystemIntegration")).hanlinHostSecondaryText()) {
                     if !usesSavedModel && !usesSharedAccount {
-                        Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
+                        Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"), icon: .save,
                             isOn: $allowBackgroundUse)
                             .disabled(session.isConnecting)
                             .accessibilityIdentifier("system-hanlin-allow-background")
@@ -733,7 +735,7 @@ private struct OtzariaHanlinConnectionView: View {
                             .font(.footnote)
                     }
                     if hasBackgroundConnection {
-                        Button(String(localized: "Disable background use", table: "SystemIntegration"), role: .destructive) {
+                        Button(String(localized: "Disable background use", table: "SystemIntegration"), icon: .disconnect, role: .destructive) {
                             do {
                                 try session.disableBackgroundConnection()
                                 hasBackgroundConnection = false
@@ -749,7 +751,7 @@ private struct OtzariaHanlinConnectionView: View {
                     if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
                     if let error = MaayanotHanlinConnectionLifecycle.shared.errorMessage {
                         Text(error).font(.footnote).foregroundStyle(.red)
-                        Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
+                        Button(String(localized: "Retry updating saved connections", table: "SystemIntegration"), icon: .retry) {
                             MaayanotHanlinConnectionLifecycle.shared.retry()
                         }
                         .accessibilityIdentifier("system-hanlin-retry-connections")
@@ -761,7 +763,7 @@ private struct OtzariaHanlinConnectionView: View {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
                     Text(ActionAppIdentityBridge.appBackend(scope.workRef.backend).maayanotName.text).hanlinSecondaryForeground()
-                    Toggle(String(localized: "Let the assistant read and search the open book"), isOn: $readsOpenBook)
+                    Toggle(String(localized: "Let the assistant read and search the open book"), icon: .openBook, isOn: $readsOpenBook)
                         .disabled(session.isConnecting)
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
                 } header: {
@@ -904,7 +906,7 @@ private struct OtzariaHanlinHistoryView: View {
                 .accessibilityIdentifier("otzaria-hanlin-saved-" + row.id.uuidString)
                 .swipeActions {
                     if row.id != currentID {
-                        Button(String(localized: "Delete"), role: .destructive) { pendingDelete = row }
+                        Button(String(localized: "Delete"), icon: .delete, role: .destructive) { pendingDelete = row }
                     }
                 }
             }

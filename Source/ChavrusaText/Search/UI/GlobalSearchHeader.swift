@@ -96,17 +96,17 @@ struct GlobalSearchHeader: View {
         if session.supportsResultSorting {
             Menu {
                 if session.isSefaria {
-                    Picker(text("Sort", "מיון"), selection: $session.sefariaSortOrder) {
-                        Text(text("Relevance", "רלוונטיות")).tag(LibrarySearchSortOrder.relevance)
-                        Text(text("Canonical order", "סדר קנוני")).tag(LibrarySearchSortOrder.canonical)
+                    Picker(text("Sort", "מיון"), icon: .sort, selection: $session.sefariaSortOrder) {
+                        Label(text("Relevance", "רלוונטיות"), icon: .relevance).tag(LibrarySearchSortOrder.relevance)
+                        Label(text("Canonical order", "סדר קנוני"), icon: .catalogueOrder).tag(LibrarySearchSortOrder.canonical)
                             .accessibilityIdentifier("global-search-sort-canonical")
-                        Text(text("Chronological order", "סדר כרונולוגי")).tag(LibrarySearchSortOrder.chronological)
+                        Label(text("Chronological order", "סדר כרונולוגי"), icon: .timeline).tag(LibrarySearchSortOrder.chronological)
                     }
-                    Toggle(text("Reverse order", "סדר הפוך"), isOn: $session.sefariaReverseSort)
+                    Toggle(text("Reverse order", "סדר הפוך"), icon: .reverseOrder, isOn: $session.sefariaReverseSort)
                 } else {
-                    Picker(text("Sort", "מיון"), selection: $session.otzariaOrder) {
+                    Picker(text("Sort", "מיון"), icon: .sort, selection: $session.otzariaOrder) {
                         ForEach(OtzariaSearchOrder.allCases, id: \.self) { order in
-                            Text(order.label).tag(order)
+                            Label(order.label, icon: order.icon).tag(order)
                         }
                     }
                 }
@@ -123,12 +123,11 @@ struct GlobalSearchHeader: View {
     private var modeMenu: some View {
         Menu {
             ForEach(session.availableScopes) { scope in
-                Button {
-                    session.scope = scope
-                } label: {
-                    if session.scope == scope { Label(scope.title, icon: .selected) }
-                    else { Text(scope.title) }
-                }
+                // In a menu a Toggle shows the checkmark beside the item's own icon.
+                Toggle(scope.title, icon: scope.icon, isOn: Binding(
+                    get: { session.scope == scope },
+                    set: { _ in session.scope = scope }
+                ))
                 .accessibilityIdentifier("global-search-mode-\(scope.rawValue)")
             }
         } label: {

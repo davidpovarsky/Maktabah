@@ -240,7 +240,7 @@ struct SearchResultsListView: View {
             nativeContinuation?.originalPresentationWillChange()
             withAnimation(motion) { _ = unfoldedBookIDs.insert(section.id) }
         } label: {
-            Text(text("\(hidden) more places in this book", "עוד \(hidden) מקומות בספר"))
+            Label(text("\(hidden) more places in this book", "עוד \(hidden) מקומות בספר"), systemImage: "chevron.down")
                 .font(.subheadline)
                 .foregroundStyle(SearchCardTint())
                 .padding(.horizontal, 16)
@@ -357,7 +357,11 @@ struct SearchResultsListView: View {
                             .transition(.opacity)
                     } else {
                         Button(action: { onLoadMore?() }) {
-                            Text("Load more results", comment: "Load more search results button")
+                            Label {
+                                Text("Load more results", comment: "Load more search results button")
+                            } icon: {
+                                Image(systemName: "ellipsis.circle")
+                            }
                                 .font(.subheadline)
                                 .foregroundStyle(SearchCardTint())
                                 .frame(maxWidth: .infinity, minHeight: 46)

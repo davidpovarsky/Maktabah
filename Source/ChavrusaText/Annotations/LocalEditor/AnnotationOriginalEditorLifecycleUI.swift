@@ -24,6 +24,14 @@ enum AnnotationOriginalEditorManagedType: String, CaseIterable, Identifiable {
         case .research: String(localized: "Research", table: "OriginalAnnotationEditor")
         }
     }
+    var icon: MaayanotIcon {
+        switch self {
+        case .annotation: .plainNote
+        case .chiddush: .chiddush
+        case .article: .article
+        case .research: .research
+        }
+    }
     var choices: [AnnotationOriginalEditorLifecycleChoice] {
         self == .annotation ? [.archive, .restore, .promoteChiddush, .promoteArticle, .promoteResearch]
             : [.archive, .restore, .revertPromotion, .replaceDocument]
@@ -61,6 +69,17 @@ enum AnnotationOriginalEditorLifecycleChoice: String, Identifiable {
         case .promoteResearch: String(localized: "Turn into research", table: "OriginalAnnotationEditor")
         case .revertPromotion: String(localized: "Return to an annotation", table: "OriginalAnnotationEditor")
         case .replaceDocument: String(localized: "Update this document from the saved note", table: "OriginalAnnotationEditor")
+        }
+    }
+    var icon: MaayanotIcon {
+        switch self {
+        case .archive: .archive
+        case .restore: .restoreFromArchive
+        case .promoteChiddush: .chiddush
+        case .promoteArticle: .article
+        case .promoteResearch: .research
+        case .revertPromotion: .plainNote
+        case .replaceDocument: .synchronize
         }
     }
 }
@@ -406,13 +425,17 @@ struct AnnotationOriginalEditorLifecycleView: View {
                     } actions: {
                         if model.localStopNeedsRetry {
                             Button { model.retryLocalStop() } label: {
-                                Text("Retry closing the private editor", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Retry closing the private editor", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .retry) }
                             }
                         }
                     }
                 case .closeFailed:
                     Button { model.close(retrying: true) } label: {
-                        Text("Retry closing Anytype", tableName: "OriginalAnnotationEditor")
+                        Label {
+                            Text("Retry closing Anytype", tableName: "OriginalAnnotationEditor")
+                        } icon: { Image(icon: .retry) }
                     }
                 case .closed: EmptyView()
                 }
@@ -450,23 +473,25 @@ struct AnnotationOriginalEditorLifecycleView: View {
                     ForEach(Array(model.mappings.enumerated()), id: \.element.id) { index, mapping in
                         Text("Shared copy \(index + 1)", tableName: "OriginalAnnotationEditor").tag(Optional(mapping.id))
                     }
-                } label: { Text("Anytype copy", tableName: "OriginalAnnotationEditor") }
+                } label: { Label { Text("Anytype copy", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .sharedCopy) } }
                 .accessibilityIdentifier("annotation-anytype-manage-copy")
                 Picker(selection: $model.selectedType) {
                     ForEach(AnnotationOriginalEditorManagedType.allCases) { type in
-                        Text(verbatim: type.title).tag(type)
+                        Label(type.title, icon: type.icon).tag(type)
                     }
-                } label: { Text("Current type in Anytype", tableName: "OriginalAnnotationEditor") }
+                } label: { Label { Text("Current type in Anytype", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .documentType) } }
                 .accessibilityIdentifier("annotation-anytype-manage-type")
                 .onChange(of: model.selectedType) { _, _ in model.selectedTypeChanged() }
                 Picker(selection: $model.selectedChoice) {
                     ForEach(model.selectedType.choices) { choice in
-                        Text(verbatim: choice.title).tag(choice)
+                        Label(choice.title, icon: choice.icon).tag(choice)
                     }
-                } label: { Text("Action", tableName: "OriginalAnnotationEditor") }
+                } label: { Label { Text("Action", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .chooseAction) } }
                 .accessibilityIdentifier("annotation-anytype-manage-action")
                 Button { model.readSelected() } label: {
-                    Text("Read and review this copy", tableName: "OriginalAnnotationEditor")
+                    Label {
+                        Text("Read and review this copy", tableName: "OriginalAnnotationEditor")
+                    } icon: { Image(icon: .reviewVersion) }
                 }
                 .disabled(model.selectedMappingID == nil)
                 .accessibilityIdentifier("annotation-anytype-manage-read")
@@ -480,14 +505,14 @@ struct AnnotationOriginalEditorLifecycleView: View {
         Form {
             Section {
                 LabeledContent { Text(verbatim: model.observedTypeTitle) }
-                    label: { Text("Current type in Anytype", tableName: "OriginalAnnotationEditor") }
+                    label: { Label { Text("Current type in Anytype", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .documentType) } }
                 LabeledContent {
                     if model.isArchived { Text("Archived", tableName: "OriginalAnnotationEditor") }
                     else { Text("Active", tableName: "OriginalAnnotationEditor") }
-                } label: { Text("Status", tableName: "OriginalAnnotationEditor") }
+                } label: { Label { Text("Status", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .copyStatus) } }
                 if let choice = model.reviewedChoice {
                     LabeledContent { Text(verbatim: choice.title) }
-                        label: { Text("Requested action", tableName: "OriginalAnnotationEditor") }
+                        label: { Label { Text("Requested action", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .chooseAction) } }
                 }
             }
             if model.reviewedChoice == .replaceDocument {
@@ -503,12 +528,16 @@ struct AnnotationOriginalEditorLifecycleView: View {
                 header: { Text("Read from Anytype", tableName: "OriginalAnnotationEditor") }
             Section {
                 Button { confirmAction = true } label: {
-                    Text("Confirm the reviewed action", tableName: "OriginalAnnotationEditor")
+                    Label {
+                        Text("Confirm the reviewed action", tableName: "OriginalAnnotationEditor")
+                    } icon: { Image(icon: .done) }
                 }
                 .disabled(!model.canApply)
                 .accessibilityIdentifier("annotation-anytype-manage-apply")
                 Button { model.close() } label: {
-                    Text("Keep both versions unchanged", tableName: "OriginalAnnotationEditor")
+                    Label {
+                        Text("Keep both versions unchanged", tableName: "OriginalAnnotationEditor")
+                    } icon: { Image(icon: .keepBothVersions) }
                 }
                 if !model.canApply {
                     Text("Restore this copy before changing its content or type.", tableName: "OriginalAnnotationEditor")

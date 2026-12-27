@@ -194,14 +194,19 @@ struct OtzariaLibraryUpdateView: View {
         ThemeForm {
             ThemeSection {
                 if let tag = controller.installedTag {
-                    LabeledContent("otzaria.update.installedVersion", value: tag)
+                    LabeledContent { Text(tag) } label: {
+                        Label("otzaria.update.installedVersion", icon: .installedVersion)
+                    }
                 }
                 if let release = controller.availableRelease, !controller.isInstalling {
-                    LabeledContent("otzaria.update.availableVersion", value: release.tag)
-                    LabeledContent(
-                        "otzaria.update.downloadSize",
-                        value: ByteCountFormatter.string(fromByteCount: release.compressedSize, countStyle: .file)
-                    )
+                    LabeledContent { Text(release.tag) } label: {
+                        Label("otzaria.update.availableVersion", icon: .availableVersion)
+                    }
+                    LabeledContent {
+                        Text(ByteCountFormatter.string(fromByteCount: release.compressedSize, countStyle: .file))
+                    } label: {
+                        Label("otzaria.update.downloadSize", icon: .downloadSize)
+                    }
                 }
             } footer: {
                 Text(String(format: String(localized: "otzaria.update.explanation"), MaayanotName.otzaria.text))
@@ -215,21 +220,23 @@ struct OtzariaLibraryUpdateView: View {
                         .font(.callout)
                         .accessibilityIdentifier("otzaria-update-progress")
                     if controller.canCancel {
-                        Button("otzaria.update.cancel", role: .cancel) { controller.cancel() }
+                        Button("otzaria.update.cancel", icon: .cancel, role: .cancel) { controller.cancel() }
                             .accessibilityIdentifier("otzaria-update-cancel")
                     }
                 }
             } else {
                 if controller.availableRelease != nil {
                     ThemeSection {
-                        Button("otzaria.update.install") {
+                        Button("otzaria.update.install", icon: .installUpdate) {
                             startedPairedUpdate = zayit.state.isReady
                             controller.startUpdate(mode: zayit.state.isReady ? .databaseAndZayit : .databaseOnly)
                         }
                         .accessibilityIdentifier("otzaria-update-install")
                         // Offered only after the search data stopped the update.
                         if startedPairedUpdate, controller.errorMessage != nil {
-                            Button { controller.startUpdate() } label: { Text(.Setting.updateBooksOnly) }
+                            Button { controller.startUpdate() } label: {
+                                Label { Text(.Setting.updateBooksOnly) } icon: { Image(icon: .library) }
+                            }
                                 .accessibilityIdentifier("otzaria-update-library-only")
                         }
                     }
@@ -248,7 +255,7 @@ struct OtzariaLibraryUpdateView: View {
                     ThemeSection { Text("otzaria.update.cancelled") }
                 }
                 ThemeSection {
-                    Button("otzaria.update.check") {
+                    Button("otzaria.update.check", icon: .checkForUpdates) {
                         Task { await controller.checkForUpdate() }
                     }
                     .accessibilityIdentifier("otzaria-update-check")
