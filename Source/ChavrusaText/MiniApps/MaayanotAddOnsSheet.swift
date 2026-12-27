@@ -18,10 +18,16 @@ final class MaayanotAddOnsModel {
     static var companionURL: URL? { URL(string: MiniAppBridgeStore.urlScheme + "://") }
     static var isCompanionInstalled: Bool { companionURL.map(UIApplication.shared.canOpenURL) ?? false }
 
+    /// Only add-ons that declare Maayanot. The companion publishes one list for every app, and the window and Settings
+    /// both read it here. This decides what is listed, never what may run.
+    nonisolated static func listed(_ catalog: [MiniAppCatalogItem]) -> [MiniAppCatalogItem] {
+        catalog.filter { MiniAppCatalogHost.lists($0.hosts, in: .maayanot) }
+    }
+
     func refresh() async {
         let store = store
         do {
-            let loaded = try await Task.detached { (try store.loadCatalog(), try store.preferences()) }.value
+            let loaded = try await Task.detached { (Self.listed(try store.loadCatalog()), try store.preferences()) }.value
             (items, preferences) = loaded
         } catch { errorMessage = error.localizedDescription }
         isLoading = false

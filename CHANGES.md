@@ -1,5 +1,14 @@
 # Maayanot changes
 
+## Only add-ons made for Maayanot are listed (2026-12-27)
+
+- **Before:** the add-ons window, its settings list and the assistant's add-ons library showed every add-on, also those that make no sense in Maayanot, such as alarms.
+- **Now:** an add-on is listed only if `hosts` in its own manifest names `maayanot`. `MaayanotAddOnsModel.listed` filters the shared list once for the window and Settings, and `OtzariaMiniAppsCatalogSession` passes `.maayanot` to the library.
+- **Why:** David's decision of 2026-12-27, the same in Notebook and Anytype.
+- **Do not break:** the declaration decides only what is listed. It is never a permission, and a request already sent must still open. An add-on without a declaration stays out of the list.
+- **Before merging:** this needs a HanlinSDK with `MiniAppCatalogHost`; the version pinned today does not have it, so the app does not compile until the pin moves. The companion app must also publish `hosts`: a list from an older companion has none, and the window would be empty.
+- **Guarded by** `MaayanotAddOnsListingTests`.
+
 ## Embedded Sefaria after a library switch
 
 - **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The two switch tests in `SefariaLifecycleTests` cover this.

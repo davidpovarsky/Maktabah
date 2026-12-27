@@ -40,7 +40,7 @@ final class OtzariaMiniAppsCatalogSession: Identifiable {
             try await requireCurrent(expectedGeneration)
             await assistantServices.prepare()
             try await requireCurrent(expectedGeneration)
-            let original = HanlinMiniAppsServices.connectedToHanlin()
+            let original = HanlinMiniAppsServices.connectedToHanlin(host: .maayanot)
             try validateCurrent(expectedGeneration)
             services = scoped(original, generation: expectedGeneration)
         } catch {
