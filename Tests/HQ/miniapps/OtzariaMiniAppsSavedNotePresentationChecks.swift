@@ -140,8 +140,8 @@ struct OpenBookOptions {
     var onOpen: (() -> Void)?
     func openBook(_ book: TestBook, options: OpenBookOptions) { openedBooks += 1; onOpen?() }
 }
-@MainActor final class LibraryDataManager {
-    static let shared = LibraryDataManager()
+@MainActor final class LibraryCatalogStore {
+    static let shared = LibraryCatalogStore()
     func getBook(_ ids: [Int]) -> [TestBook] { ids.map(TestBook.init(id:)) }
 }
 @MainActor struct iOSAnnotationEditorSheet {

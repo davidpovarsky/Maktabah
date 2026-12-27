@@ -39,14 +39,19 @@ protocol NotesSyncServer: Sendable {
 
 enum NotesSyncOperation: String, Sendable { case upload, delete }
 
-/// The notes of this device, and the queue that the original keeps with them for iCloud.
+struct NotesSyncItem: Equatable, Sendable {
+    let change: Int64
+    let modified: Int64
+    var verifyPlace = false
+}
+
+/// The notes of this device, and their independent iTorah queue.
 protocol NotesSyncStore: AnyObject {
     func annotations(ids: [String]) throws -> [Annotation]
-    /// Record names with the second in which each was put in the queue.
-    func queue(_ operation: NotesSyncOperation) throws -> [String: Int64]
+    func queue(_ operation: NotesSyncOperation) throws -> [String: NotesSyncItem]
     func queueEverything() throws
-    func removeFromQueue(_ ids: [String], _ operation: NotesSyncOperation) throws
-    func apply(saves: [Annotation], deletes: [String]) throws
+    func acknowledge(_ items: [String: NotesSyncItem]) throws
+    func apply(saves: [Annotation], deletes: [String: Int64]) throws
 }
 
 struct NotesSyncState: Codable, Equatable, Sendable {
@@ -55,7 +60,7 @@ struct NotesSyncState: Codable, Equatable, Sendable {
     var library = ""
     /// Records without a certain place in this library. They wait on the server for one that has it.
     var missing: Set<String> = []
-    /// Notes deleted while iCloud was not used, for the day it is used again.
+    /// Read only for the upgrade from the old shared queue.
     var deleted: Set<String> = []
     var needsEverything = true
 }
@@ -74,6 +79,7 @@ struct NotesSyncEngine {
     /// Without a library file (only Sefaria, or before the library opens) notes of its books wait, here and on the server.
     func run(_ start: NotesSyncState, library: String?) async throws {
         var state = start
+        state.deleted.removeAll()
         if let library, state.library != library {
             state.library = library
             // Notes that had no place may have one in the new library.
@@ -106,42 +112,38 @@ struct NotesSyncEngine {
             if !page.hasMore { break }
         }
 
-        let deletions = try store.queue(.delete).map { id, queued in
-            NotesSyncRecord(id: id, modified: Self.deletionTime(queued), content: .deleted)
+        let deletes = try store.queue(.delete)
+        let deletions = deletes.map { id, queued in
+            NotesSyncRecord(id: id, modified: queued.modified, content: .deleted)
         }
-        try await send(deletions, .delete, &state)
+        try await send(deletions, deletes, &state)
 
-        let queued = Array(try store.queue(.upload).keys)
-        let annotations = try store.annotations(ids: queued)
+        let queued = try store.queue(.upload)
+        let annotations = try store.annotations(ids: Array(queued.keys))
+        // A CloudKit import between these reads can change which places must be verified.
+        let current = try store.queue(.upload)
         let found = Set(annotations.compactMap(\.ckRecordId))
-        try store.removeFromQueue(queued.filter { !found.contains($0) }, .upload)
+        try store.acknowledge(queued.filter { !found.contains($0.key) })
         let uploads = annotations.compactMap { annotation -> NotesSyncRecord? in
-            guard let id = annotation.ckRecordId, (annotation.note?.utf16.count ?? 0) <= Self.maxNoteLetters,
+            guard let id = annotation.ckRecordId, let item = queued[id], item == current[id],
+                  !item.verifyPlace || resolver.confirmsPlace(annotation),
+                  (annotation.note?.utf16.count ?? 0) <= Self.maxNoteLetters,
                   resolver.canBeSent(annotation) else { return nil }
             return NotesSyncRecord(id: id, modified: Self.milliseconds(annotation.lastModified),
                                    content: .written(annotation, bookTitle: resolver.title(of: annotation)))
         }
-        try await send(uploads, .upload, &state)
+        try await send(uploads, queued, &state)
     }
 
-    private func send(_ records: [NotesSyncRecord], _ operation: NotesSyncOperation, _ state: inout NotesSyncState) async throws {
+    private func send(_ records: [NotesSyncRecord], _ queued: [String: NotesSyncItem], _ state: inout NotesSyncState) async throws {
         for start in stride(from: 0, to: records.count, by: Self.batch) {
             let group = Array(records[start ..< min(start + Self.batch, records.count)])
             let later = try await server.push(group)
             try Task.checkCancellation()
-            var done = group.map(\.id)
-            if operation == .upload {
-                // What the learner changed while it was sent waits for the next time.
-                let now = try local(done)
-                done = group.filter { record in
-                    guard case let .written(sent, _) = record.content else { return true }
-                    return now[record.id] == sent
-                }.map(\.id)
-            } else {
-                state.deleted.formUnion(done)
-            }
-            try store.removeFromQueue(done, operation)
             try take(later.compactMap { $0 }, &state)
+            var sent: [String: NotesSyncItem] = [:]
+            for record in group { sent[record.id] = queued[record.id] }
+            try store.acknowledge(sent)
             save(state)
         }
     }
@@ -159,17 +161,17 @@ struct NotesSyncEngine {
         guard !records.isEmpty else { return }
         let local = try local(records.map(\.id))
         let deletions = try store.queue(.delete)
-        var saves: [Annotation] = [], deletes: [String] = [], restored: [String] = []
+        var saves: [Annotation] = [], deletes: [String: Int64] = [:]
 
         for record in records {
             switch record.content {
             case .deleted:
                 state.missing.remove(record.id)
-                if let note = local[record.id], Self.milliseconds(note.lastModified) <= record.modified { deletes.append(record.id) }
+                if let note = local[record.id], Self.milliseconds(note.lastModified) > record.modified { continue }
+                deletes[record.id] = record.modified
             case let .written(annotation, bookTitle):
                 if let queued = deletions[record.id] {
-                    if Self.deletionTime(queued) >= record.modified { continue }
-                    restored.append(record.id)
+                    if queued.modified >= record.modified { continue }
                 }
                 if let note = local[record.id], Self.milliseconds(note.lastModified) > record.modified { continue }
                 guard var placed = resolver.resolve(annotation, bookTitle: bookTitle) else {
@@ -183,16 +185,9 @@ struct NotesSyncEngine {
             }
         }
 
-        try store.removeFromQueue(restored, .delete)
         if !saves.isEmpty || !deletes.isEmpty { try store.apply(saves: saves, deletes: deletes) }
-        try store.removeFromQueue(deletes, .upload)
-        state.deleted.formUnion(deletes)
-        state.deleted.subtract(saves.compactMap(\.ckRecordId))
     }
 
     /// The original keeps seconds.
     static func milliseconds(_ seconds: Int64?) -> Int64 { (seconds ?? 0) * 1000 }
-
-    /// The end of the second, or a deletion would lose to a change of the same second.
-    private static func deletionTime(_ seconds: Int64) -> Int64 { seconds * 1000 + 999 }
 }

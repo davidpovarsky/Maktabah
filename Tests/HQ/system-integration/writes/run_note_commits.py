@@ -31,6 +31,7 @@ paths = [
     "Source/LibraryBackend/LegacyIdentityRegistry.swift",
     "Source/LibraryBackend/QualifiedLocatorStore.swift",
     "Source/Features/Annotations/Models/Annotation.swift",
+    "Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",

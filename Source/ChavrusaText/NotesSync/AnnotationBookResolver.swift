@@ -30,6 +30,10 @@ final class AnnotationBookResolver {
         !Self.isInLibraryFile(annotation) || title(of: annotation) != nil
     }
 
+    func confirmsPlace(_ annotation: Annotation) -> Bool {
+        !Self.isInLibraryFile(annotation) || matches(annotation, library.line(annotation.bkId, annotation.contentId))
+    }
+
     /// The same note in the place it has in this library, or nil when the place is not certain.
     func resolve(_ annotation: Annotation, bookTitle: String?) -> Annotation? {
         guard let bookTitle, !bookTitle.isEmpty, Self.isInLibraryFile(annotation) else { return annotation }
@@ -65,7 +69,7 @@ final class AnnotationBookResolver {
     private func matches(_ annotation: Annotation, _ text: String?) -> Bool {
         guard let text, annotation.rangeDiacritics.length > 0, annotation.rangeDiacritics.location >= 0 else { return false }
         let line = text as NSString
-        guard NSMaxRange(annotation.rangeDiacritics) <= line.length else { return false }
+        guard annotation.rangeDiacritics.location <= line.length - annotation.rangeDiacritics.length else { return false }
         return line.substring(with: annotation.rangeDiacritics) == annotation.context
     }
 }

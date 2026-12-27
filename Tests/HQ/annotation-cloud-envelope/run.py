@@ -14,6 +14,7 @@ import time
 
 SOURCES = [
     'Source/Features/Annotations/Models/Annotation.swift',
+    'Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift',
     'Source/Features/Annotations/Database/AnnotationRepository.swift',
     'Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift',
     'Source/Core/Database/SQLiteDatabase.swift',
