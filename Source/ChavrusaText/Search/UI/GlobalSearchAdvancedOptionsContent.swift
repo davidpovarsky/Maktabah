@@ -10,12 +10,14 @@ struct GlobalSearchAdvancedOptionsContent: View {
             ThemeForm {
                 if session.supportsSefariaOptions, session.scope == .advanced {
                     Section(text("Word matching and range", "התאמת מילים וטווח")) {
-                        Picker(text("Word matching", "התאמת מילים"), selection: $session.sefariaMatchMode) {
-                            Text(text("Exact", "מדויק")).tag(LibrarySearchMatchMode.exact)
-                            Text(text("Hebrew grammatical forms", "צורות דקדוקיות בעברית")).tag(LibrarySearchMatchMode.hebrewLemmatized)
+                        Picker(text("Word matching", "התאמת מילים"), icon: .matchMode, selection: $session.sefariaMatchMode) {
+                            Label(text("Exact", "מדויק"), icon: .exactPhrase).tag(LibrarySearchMatchMode.exact)
+                            Label(text("Hebrew grammatical forms", "צורות דקדוקיות בעברית"), icon: .wordForms).tag(LibrarySearchMatchMode.hebrewLemmatized)
                         }
                         .accessibilityIdentifier("global-search-sefaria-match")
-                        Stepper(text("Word distance: \(session.sefariaWordDistance)", "מרחק מילים: \(session.sefariaWordDistance)"), value: $session.sefariaWordDistance, in: 0...50)
+                        Stepper(value: $session.sefariaWordDistance, in: 0...50) {
+                            Label(text("Word distance: \(session.sefariaWordDistance)", "מרחק מילים: \(session.sefariaWordDistance)"), icon: .wordDistance)
+                        }
                             .accessibilityIdentifier("global-search-sefaria-distance")
                     }
                 } else if !session.isSefaria, session.scope == .advanced {
@@ -55,18 +57,22 @@ struct GlobalSearchAdvancedOptionsContent: View {
     private var otzariaOptions: some View {
         Group {
             Section(text("Word matching and range", "התאמת מילים וטווח")) {
-                scopePicker(text("Search range", "טווח חיובי"), selection: $session.otzariaScope)
+                scopePicker(text("Search range", "טווח חיובי"), icon: .searchScope, selection: $session.otzariaScope)
                     .accessibilityIdentifier("global-search-positive-scope")
                 if session.otzariaScope == .wordDistance {
-                    Stepper(text("Word distance: \(session.otzariaDistance)", "מרחק מילים: \(session.otzariaDistance)"), value: $session.otzariaDistance, in: 0...50)
+                    Stepper(value: $session.otzariaDistance, in: 0...50) {
+                        Label(text("Word distance: \(session.otzariaDistance)", "מרחק מילים: \(session.otzariaDistance)"), icon: .wordDistance)
+                    }
                         .accessibilityIdentifier("global-search-distance")
                 }
-                Picker(text("Word matching", "התאמת מילים"), selection: $session.otzariaWordMatchMode) {
-                    ForEach(OtzariaWordMatchMode.allCases) { mode in Text(mode.label).tag(mode) }
+                Picker(text("Word matching", "התאמת מילים"), icon: .matchMode, selection: $session.otzariaWordMatchMode) {
+                    ForEach(OtzariaWordMatchMode.allCases) { mode in Label(mode.label, icon: mode.icon).tag(mode) }
                 }
                 .accessibilityIdentifier("global-search-word-match")
                 if session.otzariaWordMatchMode == .atLeast {
-                    Stepper(text("Words to match: \(session.otzariaWordMatchCount)", "מילים להתאמה: \(session.otzariaWordMatchCount)"), value: $session.otzariaWordMatchCount, in: 1...50)
+                    Stepper(value: $session.otzariaWordMatchCount, in: 1...50) {
+                        Label(text("Words to match: \(session.otzariaWordMatchCount)", "מילים להתאמה: \(session.otzariaWordMatchCount)"), icon: .wordCount)
+                    }
                         .accessibilityIdentifier("global-search-word-count")
                 }
             }
@@ -74,24 +80,26 @@ struct GlobalSearchAdvancedOptionsContent: View {
                 TextField(text("Words to exclude", "מילים להחרגה"), text: $session.otzariaNegativeQuery)
                     .accessibilityIdentifier("global-search-negative-query")
                 if !session.otzariaNegativeQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    scopePicker(text("Exclusion range", "טווח שלילה"), selection: $session.otzariaNegativeScope)
+                    scopePicker(text("Exclusion range", "טווח שלילה"), icon: .excludeWords, selection: $session.otzariaNegativeScope)
                         .accessibilityIdentifier("global-search-negative-scope")
                     if session.otzariaNegativeScope == .wordDistance {
-                        Stepper(text("Exclusion distance: \(session.otzariaNegativeDistance)", "מרחק שלילה: \(session.otzariaNegativeDistance)"), value: $session.otzariaNegativeDistance, in: 0...50)
+                        Stepper(value: $session.otzariaNegativeDistance, in: 0...50) {
+                            Label(text("Exclusion distance: \(session.otzariaNegativeDistance)", "מרחק שלילה: \(session.otzariaNegativeDistance)"), icon: .wordDistance)
+                        }
                             .accessibilityIdentifier("global-search-negative-distance")
                     }
                 }
             }
             Section(text("Language options", "אפשרויות לשוניות")) {
-                Toggle(text("Prefixes", "קידומות"), isOn: $session.otzariaEnablesPrefixes)
-                Toggle(text("Suffixes", "סיומות"), isOn: $session.otzariaEnablesSuffixes)
-                Toggle(text("Full and defective spelling", "כתיב מלא וחסר"), isOn: $session.otzariaEnablesSpellingVariants)
-                Toggle(text("Aramaic", "ארמית"), isOn: $session.otzariaEnablesAramaic)
-                Toggle(text("Ignore quotation marks and abbreviations", "התעלמות מגרשיים וראשי תיבות"), isOn: $session.otzariaIgnoresQuotes)
+                Toggle(text("Prefixes", "קידומות"), icon: .prefixes, isOn: $session.otzariaEnablesPrefixes)
+                Toggle(text("Suffixes", "סיומות"), icon: .suffixes, isOn: $session.otzariaEnablesSuffixes)
+                Toggle(text("Full and defective spelling", "כתיב מלא וחסר"), icon: .spellingVariants, isOn: $session.otzariaEnablesSpellingVariants)
+                Toggle(text("Aramaic", "ארמית"), icon: .aramaic, isOn: $session.otzariaEnablesAramaic)
+                Toggle(text("Ignore quotation marks and abbreviations", "התעלמות מגרשיים וראשי תיבות"), icon: .quotationMarks, isOn: $session.otzariaIgnoresQuotes)
             }
             Section(text("Vowels and cantillation", "ניקוד וטעמים")) {
-                Toggle(text("Match vowels", "התאמת ניקוד"), isOn: $session.otzariaMatchNikud)
-                Toggle(text("Match cantillation", "התאמת טעמים"), isOn: $session.otzariaMatchTaamim)
+                Toggle(text("Match vowels", "התאמת ניקוד"), icon: .vowels, isOn: $session.otzariaMatchNikud)
+                Toggle(text("Match cantillation", "התאמת טעמים"), icon: .cantillation, isOn: $session.otzariaMatchTaamim)
             }
             Section {
                 TextField(text("Custom gaps", "מרווחים מותאמים"), text: $session.otzariaCustomSpacingText)
@@ -102,21 +110,21 @@ struct GlobalSearchAdvancedOptionsContent: View {
                 Text(text("Separate the gaps between words with commas. Separate alternatives for one word with commas, and the groups of each word position with semicolons. Empty places are kept.", "מרווחים בין מילים מופרדים בפסיק. חלופות לאותה מילה מופרדות בפסיק, וקבוצות לפי מיקום המילה בנקודה־פסיק. מקומות ריקים נשמרים."))
             }
             Section(text("Result grouping", "קיבוץ תוצאות")) {
-                Picker(text("Grouping", "קיבוץ"), selection: $session.otzariaGrouping) {
-                    Text(text("No grouping", "ללא קיבוץ")).tag(Optional<OtzariaResultGrouping>.none)
-                    Text(text("Same section", "אותו סעיף")).tag(Optional(OtzariaResultGrouping.sameSection))
-                    Text(text("Identical text", "טקסט זהה")).tag(Optional(OtzariaResultGrouping.identicalText))
+                Picker(text("Grouping", "קיבוץ"), icon: .groupBy, selection: $session.otzariaGrouping) {
+                    Label(text("No grouping", "ללא קיבוץ"), icon: .noChoice).tag(Optional<OtzariaResultGrouping>.none)
+                    Label(text("Same section", "אותו סעיף"), icon: .sameSection).tag(Optional(OtzariaResultGrouping.sameSection))
+                    Label(text("Identical text", "טקסט זהה"), icon: .identicalText).tag(Optional(OtzariaResultGrouping.identicalText))
                 }
                 .accessibilityIdentifier("global-search-grouping")
             }
         }
     }
 
-    private func scopePicker(_ title: String, selection: Binding<OtzariaSearchScope>) -> some View {
-        Picker(title, selection: selection) {
-            Text(text("Word distance", "מרחק מילים")).tag(OtzariaSearchScope.wordDistance)
-            Text(text("Same paragraph", "אותה פסקה")).tag(OtzariaSearchScope.sameParagraph)
-            Text(text("Same section", "אותו סעיף")).tag(OtzariaSearchScope.sameSection)
+    private func scopePicker(_ title: String, icon: MaayanotIcon, selection: Binding<OtzariaSearchScope>) -> some View {
+        Picker(title, icon: icon, selection: selection) {
+            Label(text("Word distance", "מרחק מילים"), icon: .wordDistance).tag(OtzariaSearchScope.wordDistance)
+            Label(text("Same paragraph", "אותה פסקה"), icon: .sameParagraph).tag(OtzariaSearchScope.sameParagraph)
+            Label(text("Same section", "אותו סעיף"), icon: .sameSection).tag(OtzariaSearchScope.sameSection)
         }
     }
 }
@@ -127,14 +135,48 @@ private struct GlobalSearchZayitMatchPicker: View {
     private var text: StudyWorkspaceText { .appLanguage }
 
     var body: some View {
-        Picker(text("Word matching", "התאמת מילים"), selection: Binding(
+        Picker(text("Word matching", "התאמת מילים"), icon: .matchMode, selection: Binding(
             get: { model.matchMode },
             set: { model.matchMode = $0; session.configurationDidChange() }
         )) {
             ForEach(ZayitSearchMatchMode.allCases) { mode in
-                Text(mode == .exact ? text("Exact", "מדויק") : text("Flexible – within 5 words", "גמיש — מרחק 5 מילים")).tag(mode)
+                Label(mode == .exact ? text("Exact", "מדויק") : text("Flexible – within 5 words", "גמיש — מרחק 5 מילים"),
+                      icon: mode == .exact ? .exactPhrase : .wordDistance)
+                    .tag(mode)
             }
         }
         .accessibilityIdentifier("global-search-zayit-match")
+    }
+}
+
+// One icon for an option on every search screen.
+extension UnifiedSearchScope {
+    var icon: MaayanotIcon {
+        switch self {
+        case .exact: .exactPhrase
+        case .advanced: .searchOptions
+        case .fuzzy: .fuzzySearch
+        case .zayit: .zayitSearch
+        }
+    }
+}
+
+extension OtzariaSearchOrder {
+    var icon: MaayanotIcon {
+        switch self {
+        case .catalogue: .catalogueOrder
+        case .relevance: .relevance
+        }
+    }
+}
+
+extension OtzariaWordMatchMode {
+    var icon: MaayanotIcon {
+        switch self {
+        case .all: .allWords
+        case .anyWord: .anyWord
+        case .mostWords: .mostWords
+        case .atLeast: .wordCount
+        }
     }
 }

@@ -14,10 +14,10 @@ struct MaayanotUserDataPreparationView: View {
                 ? String(localized: "Cannot verify the shared notes location.", table: "SystemIntegration")
                 : message)
         } actions: {
-            Button(String(localized: "Open Library", table: "SystemIntegration"), action: openLibrary)
+            Button(String(localized: "Open Library", table: "SystemIntegration"), icon: .library, action: openLibrary)
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("user-data-open-library")
-            Button(String(localized: "Try Again", table: "SystemIntegration"), action: retry)
+            Button(String(localized: "Try Again", table: "SystemIntegration"), icon: .retry, action: retry)
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("user-data-retry")
         }

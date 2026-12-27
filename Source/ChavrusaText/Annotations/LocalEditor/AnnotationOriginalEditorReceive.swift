@@ -539,9 +539,11 @@ struct AnnotationOriginalEditorReceiveView: View {
                                 ForEach(model.mappings) { mapping in
                                     Text(mapping.objectID).tag(Optional(mapping.id))
                                 }
-                            } label: { Text("Anytype copy", tableName: "OriginalAnnotationEditor") }
+                            } label: { Label { Text("Anytype copy", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .sharedCopy) } }
                             Button { model.readSelected() } label: {
-                                Text("Read saved changes", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Read saved changes", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .reviewVersion) }
                             }
                             .disabled(model.selectedMappingID == nil)
                             .accessibilityIdentifier("annotation-anytype-receive-read")
@@ -565,13 +567,17 @@ struct AnnotationOriginalEditorReceiveView: View {
                         if model.operationKind != .update {
                             Section {
                                 Toggle(isOn: $model.keepLinked) {
-                                    Text("Keep this note linked to this Anytype copy", tableName: "OriginalAnnotationEditor")
+                                    Label {
+                                        Text("Keep this note linked to this Anytype copy", tableName: "OriginalAnnotationEditor")
+                                    } icon: { Image(icon: .connect) }
                                 }
                                 .accessibilityIdentifier("annotation-anytype-link-toggle")
                                 .disabled(model.isSelectedCopyLinked)
                                 if model.isSelectedCopyLinked {
                                     Button { model.unlinkSelectedCopy() } label: {
-                                        Text("Unlink this copy", tableName: "OriginalAnnotationEditor")
+                                        Label {
+                                            Text("Unlink this copy", tableName: "OriginalAnnotationEditor")
+                                        } icon: { Image(icon: .disconnect) }
                                     }
                                     .accessibilityIdentifier("annotation-anytype-unlink")
                                 }
@@ -581,21 +587,27 @@ struct AnnotationOriginalEditorReceiveView: View {
                         }
                         Section {
                             Button { confirmReplacement = true } label: {
-                                if model.operationKind == .update {
-                                    Text("Update this copy in Anytype", tableName: "OriginalAnnotationEditor")
-                                } else {
-                                    Text("Use the Anytype version here", tableName: "OriginalAnnotationEditor")
-                                }
+                                Label {
+                                    if model.operationKind == .update {
+                                        Text("Update this copy in Anytype", tableName: "OriginalAnnotationEditor")
+                                    } else {
+                                        Text("Use the Anytype version here", tableName: "OriginalAnnotationEditor")
+                                    }
+                                } icon: { Image(icon: model.operationKind == .update ? .synchronize : .receive) }
                             }
                             .accessibilityIdentifier(model.operationKind == .update ? "annotation-anytype-update-accept" : "annotation-anytype-receive-accept")
                             if model.operationKind == .synchronize {
                                 Button { confirmUpdate = true } label: {
-                                    Text("Update this copy in Anytype", tableName: "OriginalAnnotationEditor")
+                                    Label {
+                                        Text("Update this copy in Anytype", tableName: "OriginalAnnotationEditor")
+                                    } icon: { Image(icon: .synchronize) }
                                 }
                                 .accessibilityIdentifier("annotation-anytype-linked-review-update")
                             }
                             Button { model.close() } label: {
-                                Text("Keep both versions unchanged", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Keep both versions unchanged", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .keepBothVersions) }
                             }
                         } footer: {
                             Text("The preview is plain text. The complete original formatting, objects and files are kept when you save.", tableName: "OriginalAnnotationEditor")
@@ -657,7 +669,9 @@ struct AnnotationOriginalEditorReceiveView: View {
                         Text("No shared copy of this note was found in the selected account and space. Check the selection or share the note from its original device.", tableName: "OriginalAnnotationEditor")
                     } actions: {
                         Button { model.refreshSharedCopies() } label: {
-                            Text("Refresh shared copies", tableName: "OriginalAnnotationEditor")
+                            Label {
+                                Text("Refresh shared copies", tableName: "OriginalAnnotationEditor")
+                            } icon: { Image(icon: .retry) }
                         }
                         .accessibilityIdentifier("annotation-anytype-refresh-copies")
                     }
@@ -675,13 +689,17 @@ struct AnnotationOriginalEditorReceiveView: View {
                     } actions: {
                         if model.localStopNeedsRetry {
                             Button { model.retryLocalStop() } label: {
-                                Text("Retry closing the private editor", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Retry closing the private editor", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .retry) }
                             }
                         }
                     }
                 case .closeFailed:
                     Button { model.close(retrying: true) } label: {
-                        Text("Retry closing Anytype", tableName: "OriginalAnnotationEditor")
+                        Label {
+                            Text("Retry closing Anytype", tableName: "OriginalAnnotationEditor")
+                        } icon: { Image(icon: .retry) }
                     }
                 case .closed: EmptyView()
                 }

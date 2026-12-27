@@ -66,7 +66,7 @@ struct StudyGroupsOverview: View {
                     ContentUnavailableView {
                         Label(localized("No tabs in this group", "אין כרטיסיות בקבוצה"), icon: .book)
                     } actions: {
-                        Button(localized("Open a book from the library", "פתח ספר מהספרייה")) { onClose(); onOpenLibrary() }
+                        Button(localized("Open a book from the library", "פתח ספר מהספרייה"), icon: .library) { onClose(); onOpenLibrary() }
                     }
                 }
             }
@@ -224,7 +224,7 @@ struct StudyGroupsOverview: View {
             title: localized("Move to Group", "העברה לקבוצה"),
             image: UIImage(icon: .moveToGroup),
             children: targets.map { target in
-                UIAction(title: target.name) { _ in
+                UIAction(title: target.name, image: UIImage(icon: .groups)) { _ in
                     workspace.moveTab(document.id, to: target.id, copy: false, manager: manager)
                 }
             }
@@ -233,12 +233,12 @@ struct StudyGroupsOverview: View {
             title: localized("Copy to Group", "העתקה לקבוצה"),
             image: UIImage(icon: .duplicate),
             children: targets.map { target in
-                UIAction(title: target.name) { _ in
+                UIAction(title: target.name, image: UIImage(icon: .groups)) { _ in
                     workspace.moveTab(document.id, to: target.id, copy: true, manager: manager)
                 }
             }
         )
-        let close = UIAction(title: localized("Close Tab", "סגירת כרטיסייה"), image: UIImage(icon: .close), attributes: .destructive) { _ in
+        let close = UIAction(title: localized("Close Tab", "סגירת כרטיסייה"), image: UIImage(icon: .closeTab), attributes: .destructive) { _ in
             closeDocument(document)
         }
         return UIMenu(children: targets.isEmpty ? [close] : [move, copy, close])

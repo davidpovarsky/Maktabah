@@ -84,7 +84,7 @@ struct StudyProfileManagementView: View {
                         .accessibilityIdentifier("study-profile-create")
                         .maayanotWorkspaceProfilesComponent(.newProfile, workspace: workspace, manager: manager)
                     NavigationLink(value: ManagementPage.groups) {
-                        Text(localized("Manage \(MaayanotName.tabGroups.english)", "ניהול \(MaayanotName.tabGroups.hebrew)"))
+                        Label(localized("Manage \(MaayanotName.tabGroups.english)", "ניהול \(MaayanotName.tabGroups.hebrew)"), icon: .groups)
                     }
                     .accessibilityIdentifier("study-profile-manage-groups")
                 }
@@ -222,11 +222,15 @@ private struct StudyGroupManagementView: View {
                             Spacer()
                             Menu {
                                 Button(localized("Rename", "שינוי שם"), icon: .edit) { name = group.name; renaming = group }
-                                Menu(localized("Move to Profile", "העברה לפרופיל")) {
+                                Menu(localized("Move to Profile", "העברה לפרופיל"), icon: .moveToProfile) {
                                     ForEach((workspace.store.snapshot?.profiles ?? []).filter { $0.id != profile.id }) { target in
-                                        Button(target.name) {
+                                        Button {
                                             do { try workspace.store.moveGroup(group.id, to: target.id) }
                                             catch { workspace.errorMessage = error.localizedDescription }
+                                        } label: {
+                                            Label { Text(target.name) } icon: {
+                                                StudyProfileIcon(symbol: target.symbol, color: target.color)
+                                            }
                                         }
                                     }
                                 }

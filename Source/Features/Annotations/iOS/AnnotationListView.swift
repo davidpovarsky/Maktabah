@@ -122,26 +122,26 @@ struct AnnotationListView: View {
         @Bindable var viewModel = viewModel
         Menu {
             // Submenus: with every choice in one list the iPad's menu was too tall and its last row began cut.
-            Picker("Group By", selection: $viewModel.groupingMode) {
-                Text("Book").tag(AnnotationGroupingMode.book)
-                Text("Tag").tag(AnnotationGroupingMode.tag)
-                Text(.Annotation.timeline).tag(AnnotationGroupingMode.timeline)
+            Picker("Group By", systemImage: "square.stack.3d.up", selection: $viewModel.groupingMode) {
+                Label("Book", systemImage: "book.closed").tag(AnnotationGroupingMode.book)
+                Label("Tag", systemImage: "tag").tag(AnnotationGroupingMode.tag)
+                Label(.Annotation.timeline, systemImage: "calendar.day.timeline.left").tag(AnnotationGroupingMode.timeline)
             }
             .pickerStyle(.menu)
 
             Divider()
 
-            Picker("Sort By", selection: $viewModel.sortField) {
-                Text("Date Created").tag(AnnotationSortField.createdAt)
-                Text("Context").tag(AnnotationSortField.context)
-                Text("Place in Book").tag(AnnotationSortField.page)
-                Text("Part").tag(AnnotationSortField.part)
+            Picker("Sort By", systemImage: "arrow.up.arrow.down", selection: $viewModel.sortField) {
+                Label("Date Created", systemImage: "calendar").tag(AnnotationSortField.createdAt)
+                Label("Context", systemImage: "text.quote").tag(AnnotationSortField.context)
+                Label("Place in Book", systemImage: "book.pages.fill").tag(AnnotationSortField.page)
+                Label("Part", systemImage: "text.book.closed.fill").tag(AnnotationSortField.part)
             }
             .pickerStyle(.menu)
 
-            Picker("Order", selection: $viewModel.sortAscending) {
-                Text("Ascending").tag(true)
-                Text("Descending").tag(false)
+            Picker("Order", systemImage: "arrow.up.arrow.down.circle", selection: $viewModel.sortAscending) {
+                Label("Ascending", systemImage: "arrow.up").tag(true)
+                Label("Descending", systemImage: "arrow.down").tag(false)
             }
             .pickerStyle(.menu)
 

@@ -79,7 +79,7 @@ struct MaayanotCompactHanlinView: View {
             onOpen: { expanded = true }, onBackgroundTap: { expanded = false },
             onToolbarHeightChange: { toolbarHeight = $0 },
             home: {
-                Picker(String(localized: "Saved model connection", table: "SystemIntegration"), selection: $model.connectionID) {
+                Picker(String(localized: "Saved model connection", table: "SystemIntegration"), icon: .connect, selection: $model.connectionID) {
                     Text(String(localized: "Choose a connection", table: "SystemIntegration")).tag("")
                     ForEach(model.connections) { item in
                         Text(item.title + " · " + item.configuration.modelID).tag(item.id)
@@ -88,7 +88,7 @@ struct MaayanotCompactHanlinView: View {
                 .disabled(model.isRunning)
                 .accessibilityIdentifier("system-hanlin-connection")
                 if model.connections.isEmpty {
-                    Button(String(localized: "Reload connections", table: "SystemIntegration")) { model.loadConnections() }
+                    Button(String(localized: "Reload connections", table: "SystemIntegration"), icon: .refresh) { model.loadConnections() }
                         .disabled(model.isRunning)
                 }
             }, detail: { _ in EmptyView() }, input: {
