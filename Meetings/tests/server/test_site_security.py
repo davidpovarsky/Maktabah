@@ -1,3 +1,4 @@
+import io
 import json
 import os
 from pathlib import Path
@@ -71,6 +72,24 @@ class SiteSecurity(unittest.TestCase):
         for name in ("broker/broker.json", "room.yaml", "media.yaml", "nats.conf", "valkey.conf", "db.env"):
             self.assertFalse((config / name).stat().st_mode & 0o007)
         self.assertEqual((config / "db.env").stat().st_mode & 0o777, 0o600)
+
+    def test_sign_in_settings_keep_the_secret_that_ties_rooms_to_accounts(self):
+        path = self.root / "config/broker/broker.json"
+        key = "-----BEGIN PUBLIC KEY-----\nQUJD\n-----END PUBLIC KEY-----\n"
+
+        def turn_on(text=key, client="c" * 43):
+            with patch.object(keep, "ROOT", self.root), patch.object(sys, "stdin", io.StringIO(text)):
+                keep.accounts("https://accounts.example.org/oauth/meetings", client)
+            return json.loads(path.read_text())["accounts"]
+        before = path.stat()
+        first = turn_on()
+        self.assertEqual(first["hosting"], "any")
+        self.assertTrue(first["callback"].endswith("/api/meetings/account/callback"))
+        self.assertEqual(turn_on(client="d" * 43)["secret"], first["secret"])
+        self.assertEqual((path.stat().st_mode, path.stat().st_gid), (before.st_mode, before.st_gid))
+        for wrong in ({"text": "-----BEGIN PRIVATE KEY-----\nQUJD\n-----END PRIVATE KEY-----"}, {"client": "short"}):
+            with self.assertRaises(SystemExit):
+                turn_on(**wrong)
 
     def test_only_public_ca_reaches_room(self):
         certs = self.root / "certs"

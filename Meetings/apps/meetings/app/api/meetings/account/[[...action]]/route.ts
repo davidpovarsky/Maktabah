@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {brokerOrigin,webOrigin} from '../../origins';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-const actions:Record<string,string[]>={GET:['','login','callback'],POST:['logout','rooms']};
+const actions:Record<string,string[]>={GET:['','login','callback'],POST:['logout','rooms','join']};
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const refuse=(error:string,status:number)=>NextResponse.json({error},{status,headers});
 

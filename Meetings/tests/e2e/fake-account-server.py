@@ -3,6 +3,7 @@
 Usage: python3 fake-account-server.py <port> <file for the public key>
 """
 import json
+import os
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,4 +48,4 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-HTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+HTTPServer((os.environ.get("BIND", "127.0.0.1"), PORT), Handler).serve_forever()

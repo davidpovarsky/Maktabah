@@ -167,7 +167,7 @@ class Server(ThreadingMixIn,authority.Server):
                 self.slots.release()
             pool[request]=(session,peer)
 
-    def rate_limit(self,key,limit):
+    def rate_limit(self,key,limit,count=True):
         now=time.monotonic()
         with self.rate_lock:
             if key not in self.rate_buckets and len(self.rate_buckets)>=4096:
@@ -176,7 +176,7 @@ class Server(ThreadingMixIn,authority.Server):
             bucket=self.rate_buckets.setdefault(key,collections.deque())
             while bucket and bucket[0]<now-60:bucket.popleft()
             reject(len(bucket)<limit,429,"try_later")
-            bucket.append(now)
+            if count:bucket.append(now)
 
     def serve_forever(self,poll_interval=0.5):
         # Idle rooms still expire. Keep SQLite and file I/O off the accept loop.
@@ -331,6 +331,9 @@ class Handler(authority.Handler):
             exact_keys(body,{"code","role","displayName"},{"title","admission"})
             return self.server.store.redeem(body["code"],body["role"],body["displayName"],
                        body.get("title","בית המדרש"),body.get("admission","hostApproval"))
+        if path=="/v2/join" and method=="POST":
+            reject(not query)
+            return self._join(self.server.store.join_meeting)
         if path=="/v2/account" or path.startswith("/v2/account/"):
             return self._account(method,path[len("/v2/account"):],query)
         if path in {"/internal/account/data","/internal/account/account"} and method=="DELETE":
@@ -388,6 +391,9 @@ class Handler(authority.Handler):
         if resource=="invites" and not tail and method=="POST":
             exact_keys(body,set(),{"expiresIn"})
             return store.invite(token,room,body.get("expiresIn",900))
+        if resource=="code" and not tail and method in {"GET","POST"}:
+            exact_keys(body,set());reject(not query)
+            return store.meeting_code(token,room,replace=method=="POST")
         if resource=="end" and not tail and method=="POST":
             exact_keys(body,set());return store.end_room(token,room)
         if resource=="leave" and not tail and method=="POST":
@@ -433,6 +439,18 @@ class Handler(authority.Handler):
             self._download(*store.download(token,room,tail[0]));return None
         raise APIError(404,"not_found")
 
+    def _join(self,enter):
+        client=self._client()
+        self.server.rate_limit("redeem:"+client,40)
+        body=self._body(2048)
+        exact_keys(body,{"code","displayName"})
+        # Meeting codes are short. Whoever keeps guessing waits, even if the next guess is right.
+        self.server.rate_limit("wrong:"+client,10,count=False)
+        try:return enter(body["code"],body["displayName"])
+        except APIError as error:
+            if error.code=="meeting_not_found":self.server.rate_limit("wrong:"+client,10)
+            raise
+
     def _account(self,method,action,query):
         accounts=self.server.accounts
         if (method,action)==("GET",""):
@@ -446,8 +464,10 @@ class Handler(authority.Handler):
             self._cookies(cookies)
             return None
         # The cookie travels by itself, so a page on another site must not be able to use it.
-        reject(method=="POST" and action in {"/logout","/rooms"} and not query,404,"not_found")
+        reject(method=="POST" and action in {"/logout","/rooms","/join"} and not query,404,"not_found")
         reject(self._origin() is not None,403,"origin_required")
+        if action=="/join":
+            return self._join(lambda code,name:accounts.join(self.headers,code,name))
         body=self._body(2048)
         if action=="/rooms":
             self.server.rate_limit("redeem:"+self._client(),40)

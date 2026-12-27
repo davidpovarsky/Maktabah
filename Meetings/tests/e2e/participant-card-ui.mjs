@@ -21,13 +21,12 @@ const tile=(page,name)=>page.locator('.video-camera-item-inner').filter({hasText
 try{
   const host=await open();
   await host.goto(origin);
-  await host.getByRole('button',{name:'פתיחת חדר'}).click();
-  await host.locator('input[name=invitation]').fill(readFileSync(ticket,'utf8').trim());
+  await host.getByTestId('new-meeting').click();
+  await host.locator('input[name=hostCode]').fill(readFileSync(ticket,'utf8').trim());
   await host.locator('input[name=displayName]').fill('מרים');
   await host.locator('.check-row input').uncheck();
   await host.locator('button[type=submit]').click();
   const hostTools=await enter(host);
-  await hostTools.getByTestId('room-invite').click();
   const link=await hostTools.locator('.invite-strip input').inputValue();
   const guest=await open();
   await guest.goto(link);

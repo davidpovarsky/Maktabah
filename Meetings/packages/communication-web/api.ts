@@ -17,7 +17,7 @@ export function isTerminalSessionError(error:unknown):error is ApiError {
   ['session_required','session_expired','room_forbidden','membership_revoked','room_ended','room_expired'].includes(error.code);
 }
 export type Account={enabled:boolean;signedIn:boolean;canHost:boolean};
-export async function accountRequest<T>(action:''|'/rooms'|'/logout',body?:unknown):Promise<T>{
+export async function accountRequest<T>(action:''|'/rooms'|'/join'|'/logout',body?:unknown):Promise<T>{
  return call<T>('/api/meetings/account'+action,undefined,body);
 }
 export async function libraryRequest<T>(params:Record<string,string>,token:string,signal?:AbortSignal):Promise<T>{
@@ -36,13 +36,15 @@ async function call<T>(url:string,token:string|undefined,body?:unknown,method?:s
 export const roomPath=(id:string,suffix:string)=>'rooms/'+encodeURIComponent(id)+'/'+suffix;
 export async function digest(bytes:Uint8Array):Promise<string>{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes as BufferSource))).map(n=>n.toString(16).padStart(2,'0')).join('');}
 // The room itself runs under /pnm and /study; invitations always open the entry page.
-export function roomInvitationURL(origin:string,code:string):string{return origin+'/#invite='+encodeURIComponent(code);}
 export function invitationURL(code:string):string{return location.origin+location.pathname+'#invite='+encodeURIComponent(code);}
 export function safeMessage(error:unknown,locale:Locale):string {
  const code=error instanceof ApiError?error.code:'request_failed';
  const messages:Record<string,[string,string]>={
  invalid_code:['ההזמנה אינה תקפה או שכבר מומשה. בקשו קישור חדש מהמארח.','This invitation is invalid or already used. Ask the host for a new link.'],
  invalid_or_expired_invitation:['ההזמנה אינה תקפה או שפג תוקפה. בקשו הזמנה חדשה.','The invitation is invalid or expired. Ask for a new one.'],
+ meeting_not_found:['לא נמצאה פגישה פתוחה עם הקוד הזה. בדקו את הקוד, או בקשו קוד חדש מהמארח.','No open meeting has this code. Check the code, or ask the host for a new one.'],
+ meeting_full:['הפגישה מלאה כרגע. נסו שוב בעוד כמה דקות.','This meeting is full right now. Try again in a few minutes.'],
+ try_later:['היו יותר מדי ניסיונות. חכו דקה ונסו שוב.','Too many attempts. Wait a minute and try again.'],
  invitation_expired:['תוקף ההזמנה הסתיים. בקשו הזמנה חדשה.','This invitation has expired. Ask for a new one.'],
  expired:['תוקף הגישה הסתיים. הצטרפו עם הזמנה חדשה.','Access has expired. Rejoin with a new invitation.'],
  forbidden:['אין לך הרשאה לפעולה הזאת.','You do not have permission for this action.'],
@@ -52,8 +54,8 @@ export function safeMessage(error:unknown,locale:Locale):string {
  file_too_large:['הקובץ גדול מדי. אפשר לשתף עד 20 MB.','This file is too large. Share up to 20 MB.'],
  service_unavailable:['השירות אינו זמין כרגע. אפשר לנסות שוב.','The service is temporarily unavailable. Please try again.'],
  sign_in_required:['צריך להיכנס שוב עם חשבון iTorah.','Sign in again with your iTorah account.'],
- host_code_required:['כדי לפתוח חדר בפעם הראשונה צריך קוד מארח.','Your first room needs a host code.'],
- too_many_rooms:['יש כרגע יותר מדי חדרים פתוחים. סיימו חדר קודם ונסו שוב.','Too many rooms are open. End an earlier room and try again.'],
+ host_code_required:['כדי לפתוח פגישה בפעם הראשונה צריך קוד מארח.','Your first room needs a host code.'],
+ too_many_rooms:['יש כרגע יותר מדי פגישות פתוחות. סיימו פגישה קודמת ונסו שוב.','Too many meetings are open. End an earlier one and try again.'],
  room_ended:['השיחה הסתיימה.','This meeting has ended.'],
  room_expired:['תוקף החדר הסתיים. אפשר להצטרף עם הזמנה חדשה.','This session has expired. Join with a new invitation.'],
  session_expired:['תוקף ההרשאה הסתיים. בקשו הזמנה חדשה מהמארח.','Your access has expired. Ask the host for a new invitation.'],

@@ -22,14 +22,13 @@ try{
   await host.goto(origin);
   const header=await host.locator('.site-header').boundingBox();
   assert.ok(header.y<5,'the entry page header stays at the top');
-  await host.getByRole('button',{name:'פתיחת חדר'}).click();
+  await host.getByTestId('new-meeting').click();
   assert.equal(await host.locator('.check-row input').isChecked(),true,'approval is on by default');
-  await host.locator('input[name=invitation]').fill(readFileSync(ticket,'utf8').trim());
+  await host.locator('input[name=hostCode]').fill(readFileSync(ticket,'utf8').trim());
   await host.locator('input[name=displayName]').fill('Host');
   await host.locator('button[type=submit]').click();
   await enter(host);
   const tools=await study(host);
-  await tools.getByTestId('room-invite').click();
   const link=await tools.locator('.invite-strip input').inputValue();
 
   const guest=await open({width:390,height:844});
@@ -40,15 +39,28 @@ try{
   await enter(guest);
   const guestTools=await study(guest);
   await guestTools.locator('.study-status').waitFor();
-  assert.equal(await tools.getByTestId('admit').count(),0,'nobody is waiting any more');
-  assert.equal(await tools.locator('.invite-strip').count(),0,'a used link is no longer shown');
+  await tools.getByTestId('admit').waitFor({state:'detached'});
   assert.equal(await guestTools.getByTestId('room-invite').count(),0,'guests cannot invite');
 
   const second=await open({width:900,height:700});
   await second.goto(link);
   await second.locator('input[name=displayName]').fill('Second');
-  const answer=second.waitForResponse(response=>response.url().includes('/redeem'));
   await second.locator('button[type=submit]').click();
-  assert.equal((await answer).status(),403,'a used link is refused');
+  await tools.getByTestId('admit').click();
+  await second.waitForURL('**/pnm/');
+
+  // The host can replace the code. The old one stops working for whoever is not inside yet.
+  if(!await tools.locator('.invite-strip input').isVisible())await tools.getByTestId('room-invite').click();
+  await tools.getByRole('button',{name:'החלפת קוד'}).click();
+  await tools.getByText('יפסיקו לעבוד').waitFor();
+  await tools.getByRole('button',{name:'החלפת קוד'}).click();
+  let fresh=link;
+  for(let i=0;i<50&&fresh===link;i++){await host.waitForTimeout(100);fresh=await tools.locator('.invite-strip input').inputValue();}
+  assert.notEqual(fresh,link);
+  const late=await open({width:900,height:700});
+  await late.goto(link);
+  await late.locator('input[name=displayName]').fill('Late');
+  await late.locator('button[type=submit]').click();
+  await late.getByText('לא נמצאה פגישה פתוחה').waitFor();
   console.log('room invite and admit: PASS');
 }finally{await browser.close();}

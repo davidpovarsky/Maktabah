@@ -40,14 +40,13 @@ const paths=page=>page.evaluate(async()=>{
 try{
   const host=await open();
   await host.goto(origin);
-  await host.getByRole('button',{name:'פתיחת חדר'}).click();
-  await host.locator('input[name=invitation]').fill(readFileSync(ticket,'utf8').trim());
+  await host.getByTestId('new-meeting').click();
+  await host.locator('input[name=hostCode]').fill(readFileSync(ticket,'utf8').trim());
   await host.locator('input[name=displayName]').fill('Host');
   await host.locator('.check-row input').uncheck();
   await host.locator('button[type=submit]').click();
   await enter(host);
   const tools=host.frameLocator('.external-display-link-wrapper iframe');
-  await tools.getByTestId('room-invite').click();
   const guest=await open();
   await guest.goto(await tools.locator('.invite-strip input').inputValue());
   await guest.locator('input[name=displayName]').fill('Guest');

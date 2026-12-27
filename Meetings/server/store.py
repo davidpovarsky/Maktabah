@@ -26,6 +26,9 @@ except ImportError:
 ROLES = {"host", "cohost", "presenter", "participant"}
 MAX_FILE = 25 * 1024 * 1024
 MAX_CHUNK = 256 * 1024
+MAX_WAITING = 50
+MAX_ADMITTED = 200
+MEETING_CODE = re.compile(r"\d{3}(?:-\d{3}){3}", re.ASCII)
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 DECIMAL = re.compile(r"^(0|[1-9][0-9]{0,19})$")
 MIME_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/webp",
@@ -36,6 +39,8 @@ CREATE TABLE IF NOT EXISTS m_rooms (
  id TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, admission TEXT NOT NULL,
  presenter TEXT NOT NULL, epoch INTEGER NOT NULL DEFAULT 1, study_seq TEXT NOT NULL DEFAULT '0',
  snapshot TEXT, created INTEGER NOT NULL, expires INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS m_meeting_codes (
+ room TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, FOREIGN KEY(room) REFERENCES m_rooms(id));
 CREATE TABLE IF NOT EXISTS m_members (
  room TEXT NOT NULL, identity TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL,
  status TEXT NOT NULL, created INTEGER NOT NULL, read_seq INTEGER NOT NULL DEFAULT 0,
@@ -472,6 +477,9 @@ class Store:
         reject(admission in {"hostApproval","open"})
         # Original authority owns code syntax, one-time consumption and identities.
         with self.db() as db:
+            if role=="host":
+                # The original allows 16 rooms a day. A room that has ended no longer takes a place.
+                db.execute("DELETE FROM rooms WHERE id IN (SELECT id FROM m_rooms WHERE ended=1 OR expires<=?)",(self.clock(),))
             if role=="guest" and isinstance(code,str) and authority.CODE.fullmatch(code):
                 row=db.execute("SELECT room FROM codes WHERE hash=?",(authority.digest(code),)).fetchone()
                 if row:
@@ -489,6 +497,7 @@ class Store:
                 db.execute("INSERT INTO m_rooms(id,host,title,admission,presenter,created,expires) VALUES(?,?,?,?,?,?,?)",
                            (grant["roomID"],grant["identity"],title,"open" if legacy else admission,
                             grant["identity"],now,now+self.room_ttl))
+                self._new_code(db,grant["roomID"])
             r=db.execute("SELECT * FROM m_rooms WHERE id=?",(grant["roomID"],)).fetchone()
             reject(r is not None and not r["ended"] and r["expires"]>now,403,"room_unavailable")
             status="admitted" if role=="host" or r["admission"]=="open" else "waiting"
@@ -506,6 +515,61 @@ class Store:
                       "admission":status,"role":assigned})
         if status!="admitted": grant["token"]=None
         return grant
+
+    def _new_code(self, db, room):
+        # 12 digits are easy to say and to type on any keyboard. Attempts are limited per visitor, and
+        # by default whoever enters still waits for the host.
+        while True:
+            digits=f"{secrets.randbelow(10**12):012}"
+            code="-".join(digits[i:i+3] for i in range(0,12,3))
+            if db.execute("SELECT 1 FROM m_meeting_codes WHERE code=?",(code,)).fetchone() is None:break
+        db.execute("INSERT OR REPLACE INTO m_meeting_codes VALUES(?,?)",(room,code))
+        return code
+
+    def find_meeting(self, code):
+        reject(isinstance(code,str) and MEETING_CODE.fullmatch(code) is not None,403,"meeting_not_found")
+        with self.db() as db:
+            row=db.execute("SELECT r.id FROM m_meeting_codes c JOIN m_rooms r ON r.id=c.room "
+                           "WHERE c.code=? AND r.ended=0 AND r.expires>?",(code,self.clock())).fetchone()
+        reject(row is not None,403,"meeting_not_found")
+        return row["id"]
+
+    def join_meeting(self, code, display_name):
+        """The same code serves everybody until the room ends or the host replaces it."""
+        room=self.find_meeting(code)
+        name=text(display_name,120)
+        with self.transaction() as db:
+            counts=dict(db.execute("SELECT status,count(*) FROM m_members WHERE room=? GROUP BY status",(room,)).fetchall())
+            reject(counts.get("waiting",0)<MAX_WAITING and counts.get("admitted",0)<MAX_ADMITTED,429,"meeting_full")
+            # Identities still come only from the original authority, through a code used here and now.
+            ticket=authority.fresh()
+            db.execute("INSERT INTO codes SELECT ?,'guest',id,host,? FROM m_rooms WHERE id=?",
+                       (authority.digest(ticket),self.clock()+60,room))
+        return self.redeem(ticket,"guest",name)
+
+    def resume_host(self, room, display_name):
+        """The room's owner comes back as its host. An earlier window of theirs stops working."""
+        name=text(display_name,120).strip()
+        session=authority.fresh()
+        with self.transaction() as db:
+            r=db.execute("SELECT * FROM m_rooms WHERE id=? AND ended=0 AND expires>?",(room,self.clock())).fetchone()
+            reject(r is not None,403,"meeting_not_found")
+            db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room,r["host"]))
+            db.execute("UPDATE m_members SET status='admitted',name=? WHERE room=? AND identity=?",(name,room,r["host"]))
+            db.execute("INSERT INTO m_sessions VALUES(?,?,?,?)",(authority.digest(session),room,r["host"],r["expires"]))
+            self._event(db,room,"member",r["host"],r["host"])
+            member=self._member(db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",(room,r["host"])).fetchone())
+        token=self._named_media_token(authority.jwt(self.settings,room,r["host"],self.clock),member)
+        return {"serverURL":self.settings["url"],"token":token,"roomID":room,"identity":r["host"],"hostIdentity":r["host"],
+                "inviteCode":None,"expiresIn":authority.TTL,"apiVersion":2,"sessionToken":session,
+                "sessionExpiresAt":r["expires"]*1000,"admission":"admitted","role":"host"}
+
+    def meeting_code(self, token, room_id, replace=False):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);self._moderator(m)
+            row=db.execute("SELECT code FROM m_meeting_codes WHERE room=?",(room_id,)).fetchone()
+            # A room opened before this table existed has no code yet.
+            return {"meetingCode":self._new_code(db,room_id) if replace or row is None else row["code"]}
 
     def session(self, token):
         with self.db() as db:
@@ -577,6 +641,8 @@ class Store:
                     reject(self.moderator is not None,503,"media_moderation_unavailable")
                     if pnm_session is None:
                         self.moderator("remove",room_id,target)
+                    # They still know the meeting code, so from now on the host decides who enters.
+                    db.execute("UPDATE m_rooms SET admission='hostApproval' WHERE id=?",(room_id,))
                 db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,target))
@@ -1275,7 +1341,7 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_cards","m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_meeting_codes","m_cards","m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
                 db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
             return {"removedFiles":len(rows)}

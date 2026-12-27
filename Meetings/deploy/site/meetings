@@ -92,6 +92,8 @@ P
     ;;
   host-code) # [hours it stays valid]
     docker compose exec -T broker python /app/server/broker.py --db /data/meetings.sqlite3 issue-owner --output - --hours "${2:-24}" ;;
+  accounts) # <account server address> <client ID> < public-key.pem
+    extra=(-i); tool /site/keep.py accounts "${@:2}" ;;
   new-certificate)
     grep -Fq 'include /etc/nginx/turn-tls.conf;' config/nginx.conf || { echo "Restore this installation with the new release first."; exit 1; }
     certificates
@@ -100,5 +102,5 @@ P
   backup) tool /site/keep.py backup ;;
   restore) # <backup file>
     extra=(-v "$(readlink -f "$2"):/backup.tar.gz:ro"); tool /site/keep.py restore /backup.tar.gz ;;
-  *) echo "Usage: $0 setup|up|down|check|host-code|new-certificate|backup|restore"; exit 1 ;;
+  *) echo "Usage: $0 setup|up|restart|down|check|accounts|host-code|new-certificate|backup|restore"; exit 1 ;;
 esac

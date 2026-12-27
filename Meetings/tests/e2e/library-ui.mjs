@@ -19,13 +19,12 @@ const shot=async(page,name)=>{if(shots)await page.screenshot({path:shots+'/'+nam
 try{
   const host=await open({width:1440,height:900});
   await host.goto(origin);
-  await host.getByRole('button',{name:'פתיחת חדר'}).click();
-  await host.locator('input[name=invitation]').fill(readFileSync(ticket,'utf8').trim());
+  await host.getByTestId('new-meeting').click();
+  await host.locator('input[name=hostCode]').fill(readFileSync(ticket,'utf8').trim());
   await host.locator('input[name=displayName]').fill('מרים');
   await host.locator('.check-row input').uncheck();
   await host.locator('button[type=submit]').click();
   const tools=await enter(host);
-  await tools.getByTestId('room-invite').click();
   const link=await tools.locator('.invite-strip input').inputValue();
   const guest=await open({width:390,height:844});
   await guest.goto(link);

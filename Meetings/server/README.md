@@ -74,7 +74,7 @@ Add `accounts` to the protected configuration:
 | `resource` | Audience of this service |
 | `callback` | `<web origin>/api/meetings/account/callback` |
 | `clientID` | Public client ID received at registration |
-| `publicKeyFile` | The account server's Ed25519 public key, PEM |
+| `publicKey` or `publicKeyFile` | The account server's Ed25519 public key: the PEM text itself, or a file with it |
 | `secret` | At least 32 characters. Changing it disconnects accounts from their hosting permission |
 | `hosting` | `invited` (default): an account's first room needs an operator ticket. `any`: every iTorah account may host |
 

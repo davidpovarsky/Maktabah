@@ -178,8 +178,29 @@ def restore(source):
     print("Restored " + ", ".join(f"{table}: {len(values)}" for table, values in state.items()))
 
 
+def accounts(issuer, client):
+    """Turns on sign-in: every iTorah account may open meetings. Reads the account server's public key from stdin."""
+    key = sys.stdin.read()
+    if not re.fullmatch(r"-----BEGIN PUBLIC KEY-----\s[A-Za-z0-9+/=\s]+-----END PUBLIC KEY-----\s*", key):
+        sys.exit("The account server's public key is needed on standard input (PEM).")
+    if not re.fullmatch(r"https?://[^/?#@\s]+/[^?#\s]+[^/?#\s]", issuer) or not re.fullmatch("[A-Za-z0-9_-]{43}", client):
+        sys.exit("Usage: accounts <account server address> <client ID> < public-key.pem")
+    path = ROOT / "config/broker/broker.json"
+    settings = json.loads(path.read_text())
+    origin = settings["pnm"]["studyOrigin"]
+    settings["accounts"] = {
+        "issuer": issuer, "resource": origin + "/v1", "callback": origin + "/api/meetings/account/callback",
+        "clientID": client, "publicKey": key, "hosting": "any",
+        # Rooms are tied to accounts through this secret, so a second run keeps it.
+        "secret": settings.get("accounts", {}).get("secret") or secrets.token_hex(32)}
+    path.write_text(json.dumps(settings, indent=1) + "\n")
+    print("Sign-in is set. Run: ./meetings restart")
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["check-network"]:
+    if sys.argv[1:2] == ["accounts"] and len(sys.argv) == 4:
+        accounts(*sys.argv[2:])
+    elif sys.argv[1:] == ["check-network"]:
         compose = json.load(sys.stdin)
         check_network(compose)
         if not (ROOT / "config/valkey.conf").is_file():

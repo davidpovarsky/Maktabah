@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {brokerOrigin,webOrigin} from '../../origins';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-const allowedRoot=new Set(['redeem','session','media-token','rooms']);
+const allowedRoot=new Set(['redeem','join','session','media-token','rooms']);
 async function forward(request:NextRequest,context:{params:Promise<{path:string[]}>}){
  const {path}=await context.params;
  if(!path.length||!allowedRoot.has(path[0])||path.some(segment=>!/^[-a-zA-Z0-9_.]+$/.test(segment)||segment==='.'||segment==='..'))return NextResponse.json({error:'not_found'},{status:404});
@@ -11,7 +11,7 @@ async function forward(request:NextRequest,context:{params:Promise<{path:string[
  const incomingOrigin=request.headers.get('origin');
  if(incomingOrigin&&incomingOrigin!==web)return NextResponse.json({error:'origin_forbidden'},{status:403});
  const auth=request.headers.get('authorization')??'';
- if(path[0]!=='redeem'&&!/^Bearer [A-Za-z0-9._~-]{16,4096}$/.test(auth))return NextResponse.json({error:'unauthorized'},{status:401});
+ if(!['redeem','join'].includes(path[0])&&!/^Bearer [A-Za-z0-9._~-]{16,4096}$/.test(auth))return NextResponse.json({error:'unauthorized'},{status:401});
  const contentLength=Number(request.headers.get('content-length')??0);
  if(contentLength>3*1024*1024)return NextResponse.json({error:'payload_too_large'},{status:413});
  const body=['GET','HEAD'].includes(request.method)?undefined:await request.arrayBuffer();

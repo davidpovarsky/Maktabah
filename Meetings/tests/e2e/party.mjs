@@ -39,20 +39,15 @@ const pages=[];
 try{
   const host=await open('host');pages.push(host);
   await host.goto(origin);
-  await host.getByRole('button',{name:'פתיחת חדר'}).click();
-  await host.locator('input[name=invitation]').fill(readFileSync(ticket,'utf8').trim());
+  await host.getByTestId('new-meeting').click();
+  await host.locator('input[name=hostCode]').fill(readFileSync(ticket,'utf8').trim());
   await host.locator('input[name=displayName]').fill('Host');
   await host.locator('.check-row input').uncheck();
   await host.locator('button[type=submit]').click();
   await enter(host);say('host is in');
   const tools=host.frameLocator('.external-display-link-wrapper iframe');
-  let used;
+  const address=await tools.locator('.invite-strip input').inputValue();
   for(let index=1;index<Number(people);index++){
-    const link=tools.locator('.invite-strip input');
-    if(!await link.isVisible())await tools.getByTestId('room-invite').click();
-    let address;
-    do{await host.waitForTimeout(200);address=await link.inputValue().catch(()=>used);}while(address===used);
-    used=address;
     const guest=await open('guest '+index);pages.push(guest);
     await guest.goto(address);
     await guest.locator('input[name=displayName]').fill('Guest '+index);

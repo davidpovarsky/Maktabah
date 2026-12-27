@@ -17,9 +17,10 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 try:
-    from . import upstream_broker as authority
+    from . import pnm, upstream_broker as authority
     from .store import APIError, exact_keys, reject
 except ImportError:
+    import pnm
     import upstream_broker as authority
     from store import APIError, exact_keys, reject
 
@@ -28,6 +29,7 @@ ACCESS_TTL = 900
 LOGIN_TTL = 600
 SESSION_TTL = 12 * 3600
 LIVE_ROOMS = 4
+IDLE_AFTER = 600
 SESSION = "__Host-meetings"
 LOGIN = "__Host-meetings-login"
 CALLBACK = "/api/meetings/account/callback"
@@ -71,7 +73,8 @@ class Accounts:
         # Only this module needs a third-party package, and only when sign-in is configured.
         from cryptography.hazmat.primitives.serialization import load_pem_public_key
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-        exact_keys(settings, {"issuer", "resource", "callback", "clientID", "publicKeyFile", "secret"}, {"hosting"})
+        exact_keys(settings, {"issuer", "resource", "callback", "clientID", "secret"}, {"hosting", "publicKey", "publicKeyFile"})
+        reject(("publicKey" in settings) != ("publicKeyFile" in settings), 503, "invalid_account_configuration")
         for name in ("issuer", "resource", "callback"):
             url = urlsplit(settings[name])
             local = url.scheme == "http" and url.hostname in {"127.0.0.1", "localhost"} \
@@ -82,7 +85,8 @@ class Accounts:
                and len(settings["secret"]) >= 32, 503, "invalid_account_configuration")
         self.hosting = settings.get("hosting", "invited")
         reject(self.hosting in {"invited", "any"}, 503, "invalid_account_configuration")
-        self.public_key = load_pem_public_key(Path(settings["publicKeyFile"]).read_bytes())
+        self.public_key = load_pem_public_key(
+            settings["publicKey"].encode() if "publicKey" in settings else Path(settings["publicKeyFile"]).read_bytes())
         reject(isinstance(self.public_key, Ed25519PublicKey), 503, "invalid_account_configuration")
         self.store = store
         self.issuer, self.resource = settings["issuer"], settings["resource"]
@@ -217,6 +221,39 @@ class Accounts:
                 db.execute("DELETE FROM m_account_sessions WHERE hash=?", (authority.digest(session),))
         return [_cookie(SESSION, "", 0)]
 
+    def join(self, headers, code, name):
+        """A signed-in owner who opens their own meeting's link comes back as its host."""
+        room, owner = self.store.find_meeting(code), self._owner(headers)
+        with self.store.db() as db:
+            own = owner and db.execute("SELECT 1 FROM m_account_rooms WHERE room=? AND owner=?", (room, owner)).fetchone()
+        return self.store.resume_host(room, name) if own else self.store.join_meeting(code, name)
+
+    def _in_use(self, room):
+        config = self.store.settings.get("pnm")
+        if not config:
+            return True
+        try:
+            return pnm.request(config, "isRoomActive", {"room_id": room}).get("is_active") is True
+        except APIError:
+            return True  # When unsure, never close a meeting.
+
+    def _make_place(self, owner):
+        """People leave a meeting without ending it. When there is no place for a new one, close the oldest
+        room that nobody is in: first this account's own rooms, then any room."""
+        for own, limit in ((True, LIVE_ROOMS), (False, 16)):
+            now = self.store.clock()
+            with self.store.db() as db:
+                live = db.execute("SELECT r.id,r.created FROM m_rooms r LEFT JOIN m_account_rooms a ON a.room=r.id "
+                                  "WHERE r.ended=0 AND r.expires>? AND (?=0 OR a.owner=?) ORDER BY r.created",
+                                  (now, own, owner)).fetchall()
+            if len(live) < limit:
+                continue
+            room = next((r["id"] for r in live if r["created"] <= now - IDLE_AFTER and not self._in_use(r["id"])), None)
+            reject(room is not None, 429, "too_many_rooms")
+            with self.store.transaction() as db:
+                db.execute("UPDATE m_rooms SET ended=1 WHERE id=?", (room,))
+                db.execute("DELETE FROM codes WHERE room=?", (room,))
+
     def open_room(self, headers, body):
         """A host code from the operator is needed once. After that the account itself may open rooms."""
         exact_keys(body, {"displayName"}, {"title", "admission", "code"})
@@ -225,12 +262,10 @@ class Accounts:
         code = body.get("code")
         with self._opening:
             now = self.store.clock()
-            with self.store.db() as db:
-                live = db.execute("SELECT count(*) FROM m_account_rooms a JOIN m_rooms r ON r.id=a.room "
-                                  "WHERE a.owner=? AND r.ended=0 AND r.expires>?", (owner, now)).fetchone()[0]
-                reject(live < LIVE_ROOMS, 429, "too_many_rooms")
-                if code is None:
-                    reject(self._may_host(owner), 403, "host_code_required")
+            reject(code is not None or self._may_host(owner), 403, "host_code_required")
+            self._make_place(owner)
+            if code is None:
+                with self.store.db() as db:
                     code = authority.issue_owner(db, self.store.clock)
             try:
                 grant = self.store.redeem(code, "host", body["displayName"], body.get("title", "בית המדרש"),
