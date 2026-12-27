@@ -157,7 +157,11 @@ struct OtzariaSearchPage: Codable, Sendable {
     let results: [OtzariaEngineSearchResult]
 
     func hasNextPage(consumed: Int) -> Bool {
-        !results.isEmpty && (truncated || consumed < Int(totalCount))
+        guard !results.isEmpty else { return false }
+        // Offsets count representatives, while totalCount includes their merged siblings.
+        // Keep the raw bound for ungrouped or inconsistent metadata.
+        let bound = groupCount.flatMap { $0 > 0 && $0 <= totalCount ? $0 : nil } ?? totalCount
+        return truncated || consumed < Int(bound)
     }
 }
 

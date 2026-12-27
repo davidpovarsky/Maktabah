@@ -1264,3 +1264,10 @@ first compiled and run in the second integration build. Until then they are unpr
   wasted work on interchangeable slots. Reject prefix candidates without the required suffix before counting letters.
 - Avoid truncating the query or treating repeats as one term. The same total gap boundary applies even on a later
   window. Covered by `SingleBookLexicalTests.longRepeatedQueriesStillCountInterveningWords`.
+
+### End a grouped search after the last representative (2026-12-27)
+
+- The bridge reports both raw hits and groups. Comparing a group offset to the raw count caused a redundant
+  fetch. Use a positive group count up to the raw total. Otherwise keep the original raw bound.
+- Do not replace the displayed total or count deduplicated rows as consumed. Preserve existing continuation for
+  truncated nonempty pages and stop on any empty page. See `OtzariaGroupedPageTests`.
