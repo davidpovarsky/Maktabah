@@ -337,7 +337,7 @@ class Fixture:
         for case, backend in gate.SPEECH_CASES.items():
             scenario = scenarios[backend]
             before = state(backend)
-            expected = {"layout-menu": ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"],
+            expected = {"layout-menu": ["ספר", "מפרשים מתחת לטקסט", "צורת הדף", "מקביל"],
                         "integrated-content": ["מפרשים", "הסתרת המפרשים", gate.spoken_phrase(scenario["first"]["sourceExcerpt"]),
                                                gate.spoken_phrase(scenario["first"]["targetExcerpt"])],
                         "commentary-menu": [scenario["groupTitle"], "ניקוי הבחירה"],

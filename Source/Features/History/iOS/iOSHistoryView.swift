@@ -13,6 +13,8 @@ struct iOSHistoryView: View {
     var body: some View {
         let filteredFavorites = viewModel.filteredFavorites
         let filteredHistory = viewModel.filteredHistory
+        let bookmarks = LibraryStudyBookmarks.shared.matching(viewModel.searchText,
+                                                              in: BackendCoordinator.shared.activeBackendID)
 
         ScrollViewReader { nativeRecordScroll in
         ThemeList {
@@ -30,8 +32,14 @@ struct iOSHistoryView: View {
                         navigationManager.openBook(book, options: OpenBookOptions(contentId: lastId))
                     }
                 )
-            } else if filteredHistory.isEmpty {
+            } else if filteredHistory.isEmpty, bookmarks.isEmpty {
                 HistoryEmptyState(searchText: viewModel.searchText)
+            }
+
+            if !bookmarks.isEmpty {
+                CommentaryBookmarksSection(bookmarks: bookmarks) {
+                    navigationManager.openTorahInspectorLocationInNewTab($0.locator)
+                }
             }
         }
         .refreshable {

@@ -10,7 +10,7 @@ extension LibraryStudyLayoutMode {
     func title(locale: Locale) -> String {
         let name: MaayanotName = switch self {
         case .book: .layoutBook
-        case .integrated: .layoutMikraotGedolot
+        case .integrated: .layoutCommentariesBelow
         case .page: .layoutPage
         case .parallel: .layoutParallel
         }
@@ -20,7 +20,7 @@ extension LibraryStudyLayoutMode {
     var icon: MaayanotIcon {
         switch self {
         case .book: .layoutBook
-        case .integrated: .layoutMikraotGedolot
+        case .integrated: .layoutCommentariesBelow
         case .page: .layoutPage
         case .parallel: .layoutParallel
         }

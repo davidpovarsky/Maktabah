@@ -577,7 +577,7 @@ def verify_study_interactions(root, source, result, package, device, guard):
         require(proof.get("schema") == "otzaria.study-voiceover-native/1" and proof.get("backend") == backend
                 and proof.get("workKey") == scenario["workKey"] and proof.get("oracleSHA256") == package["oracle"]["sha256"],
                 "Wrong native Study speech/source proof")
-        expected = {"layout-menu": ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"],
+        expected = {"layout-menu": ["ספר", "מפרשים מתחת לטקסט", "צורת הדף", "מקביל"],
                     "integrated-content": ["מפרשים", "הסתרת המפרשים", spoken_phrase(scenario["first"]["sourceExcerpt"]),
                                            spoken_phrase(scenario["first"]["targetExcerpt"])],
                     "commentary-menu": [scenario["groupTitle"], "ניקוי הבחירה"],
