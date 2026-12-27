@@ -129,6 +129,16 @@ class AccountMeetingTests(test_accounts.AccountTests):
         self.assertEqual(ended, [grants[1]["roomID"]])
         self.assertNotIn(other["roomID"], ended)
 
+    def test_after_a_day_nothing_ties_the_account_to_its_meetings(self):
+        self.room(self.sign_in(), title="נושא פרטי")
+        later = self.server.store.clock() + 86401
+        self.server.store.clock = lambda: later
+        self.server.store.cleanup()
+        with self.server.store.db() as db:
+            for table in ("m_account_rooms", "m_account_sessions", "m_account_logins", "m_account_hosts", "m_members"):
+                self.assertEqual(db.execute("SELECT count(*) FROM " + table).fetchone()[0], 0, table)
+            self.assertEqual([row["title"] for row in db.execute("SELECT title FROM m_rooms")], [""])
+
     def test_a_room_counts_as_used_when_the_room_server_does_not_answer(self):
         self.assertTrue(self.server.accounts._in_use("study-x"))
         self.server.store.settings = {**self.server.store.settings,

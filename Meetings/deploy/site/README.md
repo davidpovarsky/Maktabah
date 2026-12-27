@@ -33,7 +33,7 @@ sudo ./meetings host-code        # קוד מארח חד־פעמי, תקף 24 ש�
 ## כניסה עם חשבון iTorah
 
 ```sh
-sudo ./meetings accounts https://accounts.example.org/oauth/meetings <מזהה הלקוח> < public-key.pem
+sudo ./meetings accounts https://accounts.example.org/oauth/meetings https://accounts.example.org/meetings/v1 <מזהה הלקוח> < public-key.pem
 sudo ./meetings restart          # מנתק לרגע שיחות פעילות
 ```
 
@@ -95,8 +95,9 @@ sudo ./meetings restore meetings-….tar.gz # בתיקיית התקנה חדשה
 
 ## מגבלות ידועות
 
-- עד 16 חדרים חדשים ביממה בכל האתר, ועד יממה לחדר.
-- כניסה עם חשבון iTorah כבויה עד שהיא מחוברת לשרת החשבונות (`server/README.md`).
+- עד 16 פגישות פתוחות יחד בכל האתר, וארבע לחשבון. פגישה נשארת פתוחה עד יממה, גם אם כולם יצאו. כשאין מקום לחדשה, נסגרת הישנה ביותר שאין בה איש.
+- כניסה עם חשבון iTorah כבויה עד שמגדירים אותה, כמו למעלה.
+- מחיקת חשבון iTorah לא מודיעה לאתר. פגישות, שמות, תוכן והקשר לחשבון נמחקים בתוך יממה מפתיחת הפגישה.
 - חידוש אוטומטי של התעודה והרצה יומית של הגיבוי מוגדרים בשרת עצמו, ולא כאן.
 
 ## הרשאות ושדרוג התקנה ישנה

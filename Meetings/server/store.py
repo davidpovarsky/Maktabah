@@ -1343,5 +1343,10 @@ class Store:
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
                 for table in ("m_meeting_codes","m_cards","m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
-                db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
+                db.execute("UPDATE m_rooms SET snapshot=NULL,title='',ended=1 WHERE id=?",(rid,))
+            # Nothing ties a finished meeting, or a sign-in that is over, to an account.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='m_account_rooms'").fetchone():
+                db.execute("DELETE FROM m_account_rooms WHERE room IN (SELECT id FROM m_rooms WHERE expires<=?)",(now,))
+                for table in ("m_account_logins","m_account_sessions","m_account_erased"):
+                    db.execute("DELETE FROM "+table+" WHERE expires<=?",(now,))
             return {"removedFiles":len(rows)}

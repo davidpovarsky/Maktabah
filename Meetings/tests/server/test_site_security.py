@@ -79,7 +79,7 @@ class SiteSecurity(unittest.TestCase):
 
         def turn_on(text=key, client="c" * 43):
             with patch.object(keep, "ROOT", self.root), patch.object(sys, "stdin", io.StringIO(text)):
-                keep.accounts("https://accounts.example.org/oauth/meetings", client)
+                keep.accounts("https://accounts.example.org/oauth/meetings", "https://accounts.example.org/meetings/v1", client)
             return json.loads(path.read_text())["accounts"]
         before = path.stat()
         first = turn_on()

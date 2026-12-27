@@ -82,9 +82,8 @@ An account can have 4 live rooms. On account deletion the account server calls
 `DELETE /internal/account/data` and then `DELETE /internal/account/account` on loopback, with an `account-deletion`
 token. Both end the person's rooms and delete their content. Never proxy `/internal/` publicly.
 
-Not done yet: the account server does not offer `/oauth/meetings`, a client is not registered, and its deletion
-flow does not call this service. All three change a live service and need the owner's approval.
-Checked only against `tests/e2e/fake-account-server.py`.
+The live account server does not call these two routes, on purpose: a fault here would then block every account
+deletion. With `hosting: any` nothing about an account outlives its rooms, at most a day, or its 12-hour sign-in.
 
 ## Authorization and durability
 
