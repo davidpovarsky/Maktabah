@@ -337,6 +337,9 @@ class Handler(authority.Handler):
                 if len(tail)==2 and method=="GET":return store.notes(token,room,tail[0])
                 if len(tail)==2 and method=="POST":return store.write_note(token,room,tail[0],body)
                 if len(tail)==3 and method=="PATCH":return store.write_note(token,room,tail[0],body,tail[2])
+        if resource=="cards" and not tail:
+            if method=="GET":return store.cards(token,room)
+            if method=="POST":return store.set_card(token,room,body)
         if resource=="study" and not tail and method=="POST":return store.study(token,room,body)
         if resource=="uploads":
             if not tail and method=="POST":return store.create_upload(token,room,body)

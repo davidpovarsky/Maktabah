@@ -11,6 +11,7 @@ import RoomBoard from '../../components/board/RoomBoard';
 import RoomScene from '../../components/viz/RoomScene';
 import SourceReader from '../../components/SourceReader';
 import RoomInvite from '../../components/RoomInvite';
+import MyCard from '../../components/MyCard';
 import ShareDialog from '../../components/ShareDialog';
 
 export default function StudyFrame(){
@@ -232,6 +233,7 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
       <button className="button small" aria-pressed={mode==='board'} onClick={()=>setMode(mode==='board'?'reader':'board')}>{he?'לוח':'Board'}</button>
       <button className="button small" aria-pressed={mode==='scene'} onClick={()=>setMode(mode==='scene'?'reader':'scene')}>3D</button>
       <RoomInvite session={session} he={he} onError={setError}/>
+      <MyCard session={session} he={he} shares={shares} active={active} anchor={anchor} onError={setError}/>
     </div>
     {error && <button role="alert" onClick={()=>setError('')}>{error}</button>}
     <RoomBoard session={session} he={he} dark={dark} visible={mode==='board'}/>

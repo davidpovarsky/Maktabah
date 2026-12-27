@@ -56,7 +56,7 @@ test('chat retry reuses id after lost receipt, ignores foreign room',async()=>{
 test('only current authorized canonical study packets reach v2 and Swift v1',async()=>{
   const {registerHooks}=await import('node:module');
   const hooks=registerHooks({resolve(specifier,context,next){
-    return next(specifier==='./studyCore'?'./studyCore.ts':specifier,context);
+    return next(['./studyCore','./cards'].includes(specifier)?specifier+'.ts':specifier,context);
   }});
   const {packets,keepStarted}=await import(resolve('src/helpers/study.ts'));
   hooks.deregister();
@@ -153,4 +153,15 @@ test('manual sync wakes the active authenticated poll without asking peers or du
   requestChatSync();
   assert.equal(requests.length,2);
   assert.doesNotMatch(readFileSync('src/helpers/nats/ConnectNats.ts','utf8'),/REQ_PUBLIC_CHAT_DATA/);
+});
+
+test('a clicked tile leads to its owner by video, and by name only without one',async()=>{
+  const {matches}=await import(resolve('src/helpers/cards.ts'));
+  const video={};
+  const person=(identity,name,elements=[])=>({identity,name,videoTrackPublications:new Map([['v',{track:{attachedElements:elements}}]])});
+  const room={localParticipant:person('me','Dan'),remoteParticipants:new Map([['1',person('one','Dan',[video])],['2',person('two','Noa')]])};
+  assert.deepEqual(matches(room,video,'Dan'),['one']);
+  assert.deepEqual(matches(room,null,'Dan'),['me','one']);
+  assert.deepEqual(matches(room,null,'Noa'),['two']);
+  assert.deepEqual(matches(room,null,''),[]);
 });

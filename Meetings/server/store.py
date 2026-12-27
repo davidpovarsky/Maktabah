@@ -74,6 +74,8 @@ CREATE TABLE IF NOT EXISTS m_shares (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
  payload_hash TEXT NOT NULL, manifest TEXT NOT NULL, file_id TEXT, created INTEGER NOT NULL,
  expires INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_cards (
+ room TEXT NOT NULL, identity TEXT NOT NULL, items TEXT NOT NULL, PRIMARY KEY(room,identity));
 CREATE TABLE IF NOT EXISTS m_boards (
  room TEXT NOT NULL, board TEXT NOT NULL, snapshot TEXT NOT NULL,
  PRIMARY KEY(room,board));
@@ -318,6 +320,12 @@ def parse_event(raw):
     except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
         raise APIError(400,"invalid_request") from None
 
+def validate_link(value):
+    text(value,2048)
+    reject(not any(c.isspace() for c in value))
+    url=urlsplit(value)
+    reject(url.scheme=="https" and bool(url.hostname) and url.username is None and url.password is None)
+
 def validate_rights(value):
     exact_keys(value, {"canShare","canCopy","license"}, {"sourceURL"})
     reject(value["canShare"] is True,403,"sharing_not_permitted")
@@ -543,6 +551,7 @@ class Store:
                         self.moderator("remove",room_id,target)
                 db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
+                db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,target))
                 if r["presenter"]==target:
                     db.execute("UPDATE m_rooms SET presenter=host,epoch=epoch+1,study_seq='0' WHERE id=?",(room_id,))
             else: raise APIError(404,"not_found")
@@ -587,6 +596,7 @@ class Store:
                 self.moderator("leave",room_id,m["identity"])
             db.execute("UPDATE m_members SET status='left' WHERE room=? AND identity=?",(room_id,m["identity"]))
             db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,m["identity"]))
+            db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,m["identity"]))
             self._event(db,room_id,"member",m["identity"],m["identity"])
             return {"left":True}
 
@@ -810,6 +820,46 @@ class Store:
             db.execute("UPDATE m_shares SET deleted=1 WHERE id=?",(share_id,))
             self._event(db,room_id,"share",share_id,m["identity"])
             return {"deleted":True}
+
+    def set_card(self,token,room_id,body):
+        """Replace what this member chose to show on their participant card."""
+        exact_keys(body,{"items"});items=body["items"]
+        reject(isinstance(items,list) and len(items)<=20)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id)
+            seen=set()
+            for item in items:
+                reject(isinstance(item,dict))
+                if item.get("kind")=="link":
+                    exact_keys(item,{"kind","url","title"})
+                    validate_link(item["url"]);text(item["title"],240)
+                    key=item["url"]
+                else:
+                    exact_keys(item,{"kind","shareID","anchor"});reject(item["kind"]=="source")
+                    ident(item["shareID"]);validate_anchor(item["anchor"])
+                    # Only sources open to the whole room; a private source never reaches a card.
+                    shared=self._share(db,room_id,item["shareID"])
+                    self._same_content(json.loads(shared["manifest"])["anchor"],item["anchor"])
+                    key=item["shareID"]
+                reject(key not in seen);seen.add(key)
+            if items:db.execute("INSERT OR REPLACE INTO m_cards VALUES(?,?,?)",(room_id,m["identity"],compact(items)))
+            else:db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,m["identity"]))
+            return {"items":items}
+
+    def cards(self,token,room_id):
+        with self.db() as db:
+            self._auth(db,token,room_id)
+            rows=db.execute("SELECT m.identity,m.name,c.items FROM m_members m LEFT JOIN m_cards c ON c.room=m.room AND c.identity=m.identity WHERE m.room=? AND m.status='admitted' ORDER BY m.created,m.identity",(room_id,)).fetchall()
+            return {"cards":[{"identity":x["identity"],"displayName":x["name"],
+                    "items":[v for v in (self._card_item(db,room_id,i) for i in json.loads(x["items"] or "[]")) if v]} for x in rows]}
+
+    def _card_item(self,db,room_id,item):
+        if item["kind"]=="link":return item
+        try:manifest=json.loads(self._share(db,room_id,item["shareID"])["manifest"])
+        except APIError:return None  # The source was removed or expired since it was put on the card.
+        place=item["anchor"]["locationID"]
+        excerpt=next((s["text"] for s in manifest.get("segments",[]) if s["locationID"]==place),"")
+        return {**item,"title":manifest["title"],"excerpt":" ".join(excerpt.split())[:120]}
 
     def study(self, token, room_id, body):
         exact_keys(body,{"event","shareID"});event=validate_event(body["event"]);ident(body["shareID"])
@@ -1193,7 +1243,7 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_cards","m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
                 db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
             return {"removedFiles":len(rows)}

@@ -1,6 +1,7 @@
 import { RoomEvent, type Room } from 'livekit-client';
 import { create, toBinary } from '@bufbuild/protobuf';
 import { ExternalDisplayLinkReqSchema, ExternalDisplayLinkTask } from 'plugnmeet-protocol-js';
+import { attachCards } from './cards';
 import { encodeStudyEvent, parseStudyEvent, STUDY_TOPIC } from './studyCore';
 
 const v1 = 'itorah.study.anchor.v1';
@@ -133,7 +134,11 @@ export function attachStudy(room: Room) {
     void launch().catch(() => console.warn('Study launch unavailable'));
   });
   window.addEventListener('message', receive);
-  room.once(RoomEvent.Disconnected, () => window.removeEventListener('message', receive));
+  const detachCards = attachCards(room, session, active);
+  room.once(RoomEvent.Disconnected, () => {
+    window.removeEventListener('message', receive);
+    detachCards();
+  });
   let last = 0;
   room.on(RoomEvent.DataReceived, (_data, participant, _kind, topic) => {
     if (
