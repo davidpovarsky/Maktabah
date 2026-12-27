@@ -65,3 +65,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## 2026-12-27 • Signed device enrollment
 
 The account bridge previously supplied an installation label without proof of possession. Use AccountKit 920a9883c9b71efe6d5afc109edfbb921946eb99 to sign the issuer's challenge for the exact live namespace and scene. The same device digest must reach gateway registration. Preserve the app's own active-account checks, consent, dispatcher and unrelated transports. No screen or entitlement changes.
+
+## 2026-12-27 • Check Maayanot bridge projection for duplicate module definitions
+
+The existing four-file projection shared native code, but lacked a regression check for duplicate SDK targets. Exercise the real pinned manifests, module maps, Objective-C and Swift witnesses and the four bridge replacements on Linux. Keep the existing projection, native inventory and admission checks unchanged. Keep the host revision and each package product and module unique. Run `python3 -B Scripts/CI/test_maayanot_bridge.py` with the locked Hanlin Git objects in a sibling clone. An unsigned simulator build remains pending.

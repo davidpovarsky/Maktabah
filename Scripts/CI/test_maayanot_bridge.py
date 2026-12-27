@@ -10,6 +10,35 @@ import prepare_maayanot_bridge as bridge
 
 
 class BridgeProjectionTests(unittest.TestCase):
+    def test_single_sdk_definition(self):
+        from check_hanlin_graph import fixture, check, CORE, SUPPORT
+        repo = bridge.ROOT.parent / "hanlin-ai"
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work).resolve()
+            base, target = root / "original", root / "overlay"
+            fixture(repo, bridge.BASE, base)
+            bridge.project(base, target, bridge.overlay(repo))
+            check(base, target)
+            # An app may discover headers through either spelling of the original package.
+            for path in (*base.rglob("*.modulemap"), base / SUPPORT / "HanlinNativeScriptCompatibility.m",
+                         base / CORE / "HanlinBridgeOAuthClient.swift", base / "Package.swift"):
+                self.assertTrue(path.samefile(target / path.relative_to(base)), path)
+            changed = {p.name for p in (target / CORE).glob("*.swift") if not p.is_symlink()}
+            self.assertEqual(changed, {"HanlinBridgeHTTPTransport.swift", "HanlinBridgeWire.swift",
+                                       "HanlinExternalBridgeClient.swift", "HanlinExternalHostBridge.swift"})
+            # Each bridge filename occurs exactly once in the only active source directory.
+            self.assertEqual({p.name for p in (target / CORE).iterdir()}, {p.name for p in (base / CORE).iterdir()})
+            duplicate = target / "duplicate.modulemap"
+            duplicate.write_text("module NativeScriptEmbedder {}")
+            with self.assertRaisesRegex(ValueError, "module NativeScriptEmbedder"):
+                check(base, target)
+            duplicate.unlink()
+            extra = root / "extra"
+            extra.mkdir()
+            (extra / "Package.swift").write_text('        .target(name: "HanlinExternalBridge", dependencies: [])')
+            with self.assertRaisesRegex(ValueError, "target HanlinExternalBridge"):
+                check(base, target, extra)
+
     def test_preserves_original_ui_manifest_and_artifacts(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp, 'source')
@@ -97,6 +126,7 @@ class BridgeProjectionTests(unittest.TestCase):
     def test_project_and_dependency_pins(self):
         project = (bridge.ROOT / 'Maktabah.xcodeproj/project.pbxproj').read_text()
         self.assertEqual(project.count('relativePath = DerivedData/MaayanotBridge/HanlinSDK;'), 1)
+        self.assertNotIn('relativePath = Vendor/HanlinSDK;', project)
         self.assertEqual(project.count('iTorahAccountKit in Frameworks'), 2)
         self.assertIn('prepare_maayanot_bridge.py', (bridge.ROOT / 'Podfile').read_text())
         self.assertEqual(bridge.git(bridge.ROOT, 'rev-parse', 'HEAD:Vendor/HanlinSDK').decode().strip(),
