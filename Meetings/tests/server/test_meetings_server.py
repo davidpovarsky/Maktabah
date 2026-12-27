@@ -444,7 +444,7 @@ class HTTPTests(Fixture):
             self.store.member_action(self.ht,self.room,guest["identity"],"admit",{})
             status,headers,raw=self.request("POST",path,{},guest["sessionToken"])
             self.assertEqual((status,raw),(200,b'{"ok":true}'))
-            self.assertIn("Secure; SameSite=Strict; Path=/pnm/; Max-Age=120",headers["Set-Cookie"])
+            self.assertIn("Secure; SameSite=Strict; Path=/pnm/; Max-Age=86400",headers["Set-Cookie"])
             user=api.call_args.args[2]["user_info"]
             self.assertEqual(user["user_id"],guest["identity"])
             self.assertFalse(user["is_admin"])
@@ -460,7 +460,7 @@ class HTTPTests(Fixture):
         grants=[]
         for person in people:
             with patch.object(pnm,"request",return_value={"token":uuid.uuid4().hex}):
-                value=pnm.bootstrap(self.server.store,person["sessionToken"],self.room)
+                value,_=pnm.bootstrap(self.server.store,person["sessionToken"],self.room)
             grants.append((value,self.store.media_token(person["sessionToken"])["token"]))
 
         connect=socket.create_connection

@@ -24,7 +24,7 @@ class RuntimeAdmission(Fixture):
     def test_study_floor_preserves_only_nonadmin_media_channels(self):
         self.pnm["studyOrigin"]=SETTINGS["origins"][0]
         with patch.object(pnm,"request",return_value={"token":"x"*200}) as api:
-            value=pnm.bootstrap(self.store,self.client["sessionToken"],self.room)
+            value,_=pnm.bootstrap(self.store,self.client["sessionToken"],self.room)
             self.assertFalse(api.call_args.args[2]["user_info"]["is_admin"])
         grant=pnm.authorize(self.store,value)
         for target in (self.identity,self.host["identity"]):
@@ -46,6 +46,23 @@ class RuntimeAdmission(Fixture):
         self.denied("membership_revoked",pnm.check_runtime,reopened,self.media,media=True)
         self.denied("membership_revoked",pnm.check_runtime,reopened,self.web)
         self.denied("membership_revoked",pnm.check_runtime,reopened,self.issue(exp=self.time+300))
+
+    def test_a_long_call_can_reconnect_until_the_member_leaves(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        with patch.object(pnm,"request",return_value={"token":"x"*200}):
+            value,lifetime=pnm.bootstrap(self.store,self.client["sessionToken"],self.room)
+        self.assertEqual(lifetime,86400)
+        self.time+=3*3600
+        self.assertEqual(pnm.authorize(self.store,value)["identity"],self.identity)
+        self.store.leave(self.client["sessionToken"],self.room)
+        self.denied("membership_revoked",pnm.authorize,self.store,value)
+
+    def test_a_grant_ends_with_the_session(self):
+        self.pnm["studyOrigin"]=SETTINGS["origins"][0]
+        with patch.object(pnm,"request",return_value={"token":"x"*200}):
+            value,lifetime=pnm.bootstrap(self.store,self.client["sessionToken"],self.room)
+        self.time+=lifetime
+        self.denied("membership_revoked",pnm.authorize,self.store,value)
 
     def test_denies_after_room_end(self):
         self.store.end_room(self.ht,self.room)

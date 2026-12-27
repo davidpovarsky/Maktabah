@@ -342,12 +342,12 @@ class Handler(authority.Handler):
         if resource=="pnm" and not tail and method=="POST":
             exact_keys(body,set())
             reject(not query and self._origin() is not None,403,"origin_required")
-            value=pnm.bootstrap(store,token,room)
+            value,lifetime=pnm.bootstrap(store,token,room)
             payload=b'{"ok":true}'
             self.send_response(200)
             self._security_headers()
             self.send_header("Content-Type","application/json")
-            self.send_header("Set-Cookie","pnm_access_token="+value+"; Secure; SameSite=Strict; Path=/pnm/; Max-Age=120")
+            self.send_header("Set-Cookie","pnm_access_token="+value+"; Secure; SameSite=Strict; Path=/pnm/; Max-Age="+str(lifetime))
             self.send_header("Content-Length",str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)

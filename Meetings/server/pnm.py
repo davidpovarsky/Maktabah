@@ -87,11 +87,13 @@ def bootstrap(store, token, room):
     with store.transaction() as db:
         current, _, session = store._auth(db, token, room)
         reject(member == store._member(current), 403, "membership_changed")
-        db.execute("DELETE FROM m_pnm_grants WHERE expires<=?", (store.clock(),))
+        db.execute("DELETE FROM m_pnm_grants WHERE expires<=? OR session_hash NOT IN (SELECT hash FROM m_sessions)",
+                   (store.clock(),))
+        # A call that loses its network shows this grant again to come back, so it lasts as long as the
+        # session. Leaving, removal and the end of the room are checked on every use, not by its age.
         db.execute("INSERT OR REPLACE INTO m_pnm_grants VALUES(?,?,?,?)",
-                   (hashlib.sha256(value.encode()).hexdigest(), session["hash"], member["role"],
-                    min(session["expires"], store.clock()+120)))
-    return value
+                   (hashlib.sha256(value.encode()).hexdigest(), session["hash"], member["role"], session["expires"]))
+    return value, session["expires"]-store.clock()
 
 
 def same_transport_role(issued, current):
@@ -120,7 +122,7 @@ def authorize(store, value):
 
 
 def connected(store, grant):
-    """Revalidate a bound channel without relying on the short join cookie lifetime."""
+    """Revalidate a bound channel; membership may have changed since it was opened."""
     with store.db() as db:
         member = db.execute("""
             SELECT m.role FROM m_sessions s
