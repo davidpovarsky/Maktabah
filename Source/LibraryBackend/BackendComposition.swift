@@ -14,7 +14,11 @@ enum BackendComposition {
     /// Registering does not select a backend or create an application scene.
     static func registerAll(with coordinator: BackendCoordinator) {
         let otzaria = OtzariaGenericBackendAdapter()
+        #if os(iOS)
         let otzariaRelationships = OtzariaInspectorRelationshipsProvider()
+        #else
+        let otzariaRelationships: (any LibraryRelationshipsProviding)? = nil
+        #endif
         coordinator.register(.init(
             id: .otzaria,
             sourceDescription: "Use the existing local Otzaria library.",

@@ -80,7 +80,7 @@ struct iOSReaderSessionTests {
 
         #expect(decodedSession.schemaVersion == iOSReaderSession.currentSchemaVersion)
         #expect(decodedSession.activeTabId == tabId1)
-        #expect(decodedSession.selectedTabMode == .viewer)
+        #expect(decodedSession.selectedTabModeRaw == AppMode.viewer.rawValue)
         #expect(decodedSession.tabs.count == 2)
 
         let restoredTab1 = decodedSession.tabs[0]

@@ -4,6 +4,8 @@
 
 Both Mac apps compiled Sefaria navigation without its routing package. Gate that code, embedded runtime storage and two reader properties with their iOS callers. Keep iOS code and the standalone navigation controls intact. Run `python3 Scripts/CI/check_macos_imports.py` for both Mac apps and their tests.
 
+Both Mac targets also referenced the iOS Otzaria engine and lacked the shared search colour helper. Include the portable text helpers, keep the native library and Sefaria providers registered, and exclude the unused live action and occurrence code. Keep Mac downloads in `Application Support/Maktabah/SefariaOffline` without migration. The Direct host now includes reader chrome state. Mac tests compile the portable Hanlin dismissal state, check the stored tab mode directly and cover the original download path.
+
 ## 2026-12-27 — Mac marks across editions and Sefaria companion text
 
 Mac jumps and hidden-vowel highlights could miss the quoted words. Cache placed and unplaced marks per reader and map both ranges from the matched segment. A chosen Sefaria edition now pairs with the first nonempty companion so an empty version cannot hide available text. Keep saved coordinates, ambiguous notes, unlisted works and explicit choices intact. Covered by `MacReaderEditionTests` and `tools/test-sefaria-commentary.sh`.
