@@ -29,7 +29,7 @@ struct iOSLibraryView: View {
         libraryVC(viewModel: viewModel)
             // On iPhone the original list filter stays; a chapter or verse is
             // looked up as on iPad and shown above the filtered list.
-            .safeAreaInset(edge: .top, spacing: 0) {
+            .rowAboveUIKitList {
                 if horizontalSizeClass == .compact {
                     LibraryPassageLookupRow(query: viewModel.searchQuery, manager: navigationManager,
                                             libraryLoading: viewModel.state == .loading,
