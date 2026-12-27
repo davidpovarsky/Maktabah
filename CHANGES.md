@@ -34,3 +34,7 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 ## 2026-12-27 · Catalog14 relationship review
 
 The installed graph had no explicit way to review ambiguous publisher addresses across eligible editions. Ported the pinned citation and topic review components from fe32b3856, added a separately pinned SQLite input for the available Sefaria subset, and built a directed candidate resolver with explicit edition checks. This allows offline evaluation without changing graph v2. Preserve scope, provenance, exact references, ordered ranges, stale-generation rejection and the separate full topic/search gate. No review data belongs in the app.
+
+## 2026-12-27 · Outbound study links
+
+The current base lacked the external routes from ed6df06e. Ported the fe32b3856 provider and coordinator hooks, target registration and offline route/feed tests. Linux uses FoundationXML for the bounded parser and declines live requests where the Apple byte stream is unavailable. Keep canonical work checks, explicit YUTorah filters and provider attribution. Do not infer reader destinations from URLs or add automatic network activity.
