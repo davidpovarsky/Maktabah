@@ -1478,6 +1478,11 @@
 		5CA2D1241224000000000B02 /* NotesSyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A02 /* NotesSyncClient.swift */; };
 		5CA2D1241224000000000B03 /* NotesSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A03 /* NotesSync.swift */; };
 		5CA2D1241224000000000B04 /* NotesSyncSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */; };
+		5CA2D1241227000000000B01 /* CorrectionProposal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241227000000000A01 /* CorrectionProposal.swift */; };
+		5CA2D1241227000000000B02 /* CorrectionsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241227000000000A02 /* CorrectionsClient.swift */; };
+		5CA2D1241227000000000B03 /* TextCorrections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241227000000000A03 /* TextCorrections.swift */; };
+		5CA2D1241227000000000B04 /* CorrectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241227000000000A04 /* CorrectionCard.swift */; };
+		5CA2D1241227000000000B05 /* MyCorrectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241227000000000A05 /* MyCorrectionsView.swift */; };
 		5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */; };
 		5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A03 /* SearchFieldLens.swift */; };
 		F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */; };
@@ -6517,6 +6522,11 @@
 		5CA2D1241224000000000A02 /* NotesSyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncClient.swift; path = Source/ChavrusaText/NotesSync/NotesSyncClient.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A03 /* NotesSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSync.swift; path = Source/ChavrusaText/NotesSync/NotesSync.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncSettingsRow.swift; path = Source/ChavrusaText/NotesSync/NotesSyncSettingsRow.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241227000000000A01 /* CorrectionProposal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CorrectionProposal.swift; path = Source/ChavrusaText/TextCorrections/CorrectionProposal.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241227000000000A02 /* CorrectionsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CorrectionsClient.swift; path = Source/ChavrusaText/TextCorrections/CorrectionsClient.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241227000000000A03 /* TextCorrections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TextCorrections.swift; path = Source/ChavrusaText/TextCorrections/TextCorrections.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241227000000000A04 /* CorrectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CorrectionCard.swift; path = Source/ChavrusaText/TextCorrections/CorrectionCard.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1241227000000000A05 /* MyCorrectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MyCorrectionsView.swift; path = Source/ChavrusaText/TextCorrections/MyCorrectionsView.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlaceRow.swift; path = Source/ChavrusaText/Library/LibraryPlaceRow.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A03 /* SearchFieldLens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchFieldLens.swift; path = Source/ChavrusaText/Search/UI/SearchFieldLens.swift; sourceTree = SOURCE_ROOT; };
 		06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotBookCover.swift; sourceTree = SOURCE_ROOT; };
@@ -10211,6 +10221,11 @@
 				5CA2D1241224000000000A02 /* NotesSyncClient.swift */,
 				5CA2D1241224000000000A03 /* NotesSync.swift */,
 				5CA2D1241224000000000A04 /* NotesSyncSettingsRow.swift */,
+				5CA2D1241227000000000A01 /* CorrectionProposal.swift */,
+				5CA2D1241227000000000A02 /* CorrectionsClient.swift */,
+				5CA2D1241227000000000A03 /* TextCorrections.swift */,
+				5CA2D1241227000000000A04 /* CorrectionCard.swift */,
+				5CA2D1241227000000000A05 /* MyCorrectionsView.swift */,
 				5CA2D1220000000000000A02 /* LibraryPlaceRow.swift */,
 				06D1264C7AD26F7B3D61F9F9 /* MaayanotBookCover.swift */,
 				06D1264C7AD26F7B3D61F9FC /* MaayanotAddOnsSheet.swift */,
@@ -12289,6 +12304,11 @@
 				5CA2D1241224000000000B02 /* NotesSyncClient.swift in Sources */,
 				5CA2D1241224000000000B03 /* NotesSync.swift in Sources */,
 				5CA2D1241224000000000B04 /* NotesSyncSettingsRow.swift in Sources */,
+				5CA2D1241227000000000B01 /* CorrectionProposal.swift in Sources */,
+				5CA2D1241227000000000B02 /* CorrectionsClient.swift in Sources */,
+				5CA2D1241227000000000B03 /* TextCorrections.swift in Sources */,
+				5CA2D1241227000000000B04 /* CorrectionCard.swift in Sources */,
+				5CA2D1241227000000000B05 /* MyCorrectionsView.swift in Sources */,
 				5CA2D1220000000000000B02 /* LibraryPlaceRow.swift in Sources */,
 				5CA2D1220000000000000B03 /* SearchFieldLens.swift in Sources */,
 				F5B7AD9BDB9271AFAEEC9A49 /* MaayanotBookCover.swift in Sources */,

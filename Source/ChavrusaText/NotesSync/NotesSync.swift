@@ -291,8 +291,10 @@ final class NotesSyncAppStore: NotesSyncStore {
 }
 
 struct NotesSyncKeychain: NotesSyncSecretStore {
+    var service = "notes-sync"
+
     private var query: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: (Bundle.main.bundleIdentifier ?? "") + ".notes-sync",
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: (Bundle.main.bundleIdentifier ?? "") + ".\(service)",
          kSecAttrAccount: "iTorah"]
     }
 

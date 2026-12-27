@@ -1246,6 +1246,44 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
 
+### Learners suggest text corrections from the reader; the app never changes the text (2026-12-27)
+- **What:** Holding a word of an Otzaria book adds "Suggest a Correction" to the menu. A small card opens beside the word
+  with the words, a suggested correction when there is one clear answer, and Send. The kind of correction is found by
+  itself; a photo, a note and "another version" are folded. The book stays open. Words that wait for review have dots
+  under them, and a tap on them tells what became of them and offers to withdraw. "My Corrections" in the settings has
+  the account, the credits, the rank and everything that was sent.
+- **Why:** Owner request, 2026-12-26. He approved the sketch and an interactive demo of sending, and on 2026-12-27 asked
+  to build the screens that way. This is a deviation from the original that he asked for.
+- **State:** hidden everywhere. `TextCorrections.serverURL` is nil until the owner approves opening the service, and then
+  neither the menu, the marks nor the settings row exist. The simulator can be given an address with
+  `MAAYANOT_CORRECTIONS_SERVER`.
+- **Who may send:** every iTorah account (the owner's decision, 2026-12-27; a closed trial was planned before). The server can
+  still limit a library to appointed accounts and answers 403 to the others. The app then says that this account has no
+  access to corrections, and does not suggest trying again. The server accepts only books that are in its library
+  (`no_text`), and stops accepting when its storage is full. Each has its own words.
+- **Edges of a line:** the reader puts invisible direction marks around every line. A selection of the last word of a line, or
+  of a whole line, takes them along, and at first it had no "Suggest a Correction" (found in the simulator, 2026-12-27).
+  `sourceLine(of:)` leaves the marks out. A selection that reaches into another line still has no such action.
+- **My Corrections** opens from Settings and has its colours. At first it had the system's grey and white (seen in the
+  simulator, 2026-12-27).
+- **Icons:** the settings row, signing in and out, withdrawing and "another version" have icons, by "Every menu row has an icon".
+- **Version:** a report can name the edition the learner read (`CorrectionTarget.version`), so a reviewer knows it when the
+  text on the server differs. Nothing fills it yet: `ReaderViewModel.displayedTextVersion(for:)` is on another branch
+  (`claude/project-thread-fqhepg`). When the branches meet, both menus set the target's version to its `title`. When it
+  is nil the edition is unknown, and the field is left out, never guessed.
+- **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
+  highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
+  proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.
+  Nothing on screen tells how many reviewers looked or whether they disagreed.
+- **Only Otzaria books:** the server finds a place by the book's title and words in that library.
+- **Exchanging credits:** the app only says that it will open later, and has no button. Apple's rules for giving
+  subscription time are to be checked first.
+- **Rejected:** a full screen form (it hides the book, and the demo was faster); the camera (the app has no permission text
+  for it, and the photo picker needs none).
+- **Where:** `Source/ChavrusaText/TextCorrections`, `CorrectionMark` in `LibraryStudyTextBlock.swift`, the menus of
+  `iOSIbarotTextView` and `LibraryStudyAnnotatedText`. The sign-in is that of the notes sync, at a path of its own.
+- **Test:** `Tests/HQ/text-corrections`, `TextCorrectionTests`.
+
 ## 2026-12-27 — Sefaria request lifetime and host startup
 
 - Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
