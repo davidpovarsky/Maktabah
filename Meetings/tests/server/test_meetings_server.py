@@ -386,6 +386,31 @@ class StoreTests(Fixture):
         self.assertEqual(share["anchor"]["contentHash"],source["contentHash"])
         self.assertNotEqual(share["payloadHash"],source["contentHash"])
 
+class IdleCleanupTests(Fixture):
+    def test_idle_server_removes_expired_content_without_a_request(self):
+        self.message()
+        upload,data=self.upload()
+        self.fill(upload,data)
+        self.time+=86401
+        finished=threading.Event()
+        with Server(("127.0.0.1",0),SETTINGS,self.base/"state.sqlite3",self.base/"files",
+                    clock=lambda:self.time) as server:
+            cleanup=server.store.cleanup
+            def observed():
+                cleanup()
+                finished.set()
+            server.store.cleanup=observed
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                self.assertTrue(finished.wait(5),"no idle cleanup")
+            finally:
+                server.shutdown()
+                thread.join()
+        with self.store.db() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM m_messages").fetchone()[0],0)
+        self.assertFalse((self.store.storage/(upload["id"]+".part")).exists())
+
 class HTTPTests(Fixture):
     def setUp(self):
         super().setUp()

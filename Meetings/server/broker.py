@@ -14,6 +14,8 @@ import json
 import os
 import pathlib
 import re
+import sqlite3
+import sys
 import threading
 import time
 import urllib.error
@@ -115,7 +117,7 @@ class Server(ThreadingMixIn,authority.Server):
         self.rate_lock=threading.Lock()
         self.rate_buckets={}
         self.cleanup_lock=threading.Lock()
-        self.last_cleanup=0.0
+        self.last_cleanup=float("-inf")
         self.slots=threading.BoundedSemaphore(32)
         if moderator is None and settings.get("adminURL"):
             moderator=LiveKitModerator(settings)
@@ -146,6 +148,23 @@ class Server(ThreadingMixIn,authority.Server):
             while bucket and bucket[0]<now-60:bucket.popleft()
             reject(len(bucket)<limit,429,"try_later")
             bucket.append(now)
+
+    def serve_forever(self,poll_interval=0.5):
+        # Idle rooms still expire. Keep SQLite and file I/O off the accept loop.
+        stop=threading.Event()
+        def sweep():
+            while not stop.is_set():
+                try:
+                    self.cleanup_if_due()
+                except (OSError,sqlite3.Error):
+                    print("Room cleanup failed",file=sys.stderr)
+                stop.wait(60)
+        worker=threading.Thread(target=sweep,daemon=True)
+        worker.start()
+        try:super().serve_forever(poll_interval)
+        finally:
+            stop.set()
+            worker.join()
 
     def cleanup_if_due(self):
         if time.monotonic()-self.last_cleanup<60:return
