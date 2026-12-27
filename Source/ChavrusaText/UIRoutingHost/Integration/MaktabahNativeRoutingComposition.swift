@@ -1229,9 +1229,13 @@ extension MaktabahNativeRoutingComposition {
             // Otzaria loads the whole unit around the asked line, and the shared confirmation wants
             // the loaded place to equal the asked one, so it doubts a verse that is on screen.
             let sessions = scenes.values.filter { $0.managerID == ObjectIdentifier(manager) }.map(\.session)
-            guard sessions.count == 1, let session = sessions.first,
-                  let shown = try session.publicBindingPresentation().witnessedReader?.content,
-                  content.isShown(by: shown) else { throw error }
+            guard sessions.count == 1, let session = sessions.first else { throw error }
+            // A new tab may still be scrolling to the line when the confirmation gives up.
+            for _ in 0..<20 {
+                if let shown = try session.readerContentOnScreen(), content.isShown(by: shown) { return }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            throw error
         }
     }
 }

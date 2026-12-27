@@ -4464,6 +4464,17 @@ extension MaktabahNativeSceneSession {
         return try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
     }
 
+    /// What the reader really shows now: its own text on screen in this scene, with the asked line in
+    /// view. The marker's saved surface is not compared: a new tab's marker still says "new tab" for a
+    /// moment after its reservation ended, and the text itself is the stronger proof.
+    func readerContentOnScreen() throws -> ActionReaderDestination? {
+        guard mounted, foreground, let evidence = visibilityChecks[UIDestinationID(rawValue: "native.reader")!]?(),
+              evidence.isVisible, evidence.sceneID == sceneID else { return nil }
+        let projection = try project()
+        guard projection.hasRenderedReaderEvidence(sceneID: sceneID, includingContainingSection: true) else { return nil }
+        return try projection.surface(.reader)?.content
+    }
+
     func usesWorkspaceOwner(_ owner: MaktabahNativeWorkspaceOwner) -> Bool { workspaceProjectionSource?.uses(owner) == true }
     /// Passive independent evidence only. With the reader marker absent this
     /// stays nil even if a reader model contains the requested destination.

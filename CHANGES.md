@@ -7,6 +7,8 @@ Search this file for an area before changing it. Major choices are in `docs/FORK
 - **Was:** the verse opened and was marked, and then "the source is not available" appeared, for every Otzaria source.
 - **Changed:** `openNavonSource` asks the reader itself when the shared confirmation is in doubt (`native_effect_uncertain`).
 - **Why:** Otzaria loads the whole unit around a line, and the shared confirmation wants the loaded place to equal the asked one.
+- **Another book (new tab):** the first fix still gave the alert there. The reader is now asked for its text on screen without
+  the tab's saved marker, for up to a second (`readerContentOnScreen`). Not yet compiled or seen on screen.
 - **Keep:** the shared confirmation stays strict, and the line itself must be on screen (`ActionReaderDestination.isShown`).
 - **Test:** `testAVerseShownInsideItsChapterCountsAsOpened`.
 

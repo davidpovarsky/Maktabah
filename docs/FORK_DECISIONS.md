@@ -1097,3 +1097,11 @@ first compiled and run in the second integration build. Until then they are unpr
   the verse as focus (the reader binding refuses a destination it would have to change).
 - **Not changed:** an ordinary full link to a verse meets the same strict confirmation.
 - **Test:** `testAVerseShownInsideItsChapterCountsAsOpened`.
+
+### Navon's check of a new tab reads the text, not the tab's saved marker (2026-12-27)
+- **What:** `readerContentOnScreen` needs the reader's text visible in this scene with the asked line in view, and is
+  asked for up to a second. It does not compare the marker's saved surface.
+- **Why:** a source in another book opened in a new tab with the verse marked, and the alert still came. The likely
+  reason, from the code and not proven by a trace, is that the marker still says "new tab" for a moment.
+- **If undone:** the false alert returns for a source from another book.
+- **Status:** not yet compiled or seen on screen when written.
