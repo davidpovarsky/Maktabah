@@ -10,7 +10,8 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
-INTERNAL_IP = "172.31.250.2"  # the address of "net" in compose.yaml
+from keep import INTERNAL_IP
+
 ACCOUNT, USER, CURVE, SEED = 0, 20 << 3, 23 << 3, 18 << 3
 
 

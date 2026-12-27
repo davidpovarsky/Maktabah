@@ -16,8 +16,8 @@ services:
     init: true
     command: [sleep, infinity]
     extra_hosts: ["${DOMAIN}:127.0.0.1", "${TURN_DOMAIN}:127.0.0.1"]
-    # The media server lets its TURN clients reach this address only; configure.py names it too.
-    networks: {site: {ipv4_address: 172.31.250.2}}
+    # The media server lets its TURN clients reach this address only; checked before startup.
+    networks: {site: {ipv4_address: 10.213.77.2}}
     ports:
       - "${BIND_IP:-0.0.0.0}:80:80/tcp"
       - "${BIND_IP:-0.0.0.0}:443:443/tcp"
@@ -114,5 +114,5 @@ services:
       - ./config/nats.conf:/nats.conf:ro
       - nats:/data
 networks:
-  site: {ipam: {config: [{subnet: 172.31.250.0/29}]}}
+  site: {ipam: {config: [{subnet: 10.213.77.0/29}]}}
 volumes: {db: {}, nats: {}, room-files: {}}

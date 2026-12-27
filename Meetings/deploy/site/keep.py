@@ -12,6 +12,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+INTERNAL_IP = "10.213.77.2"
 ROOT, KEEP = Path("/site"), 14
 DATABASE = ROOT / "data/broker/meetings.sqlite3"
 TABLES = {"rooms": "id TEXT PRIMARY KEY, issued INTEGER NOT NULL",
@@ -43,6 +44,13 @@ def backup():
     print(target.name)
 
 
+def check_network(compose):
+    address = compose["services"]["net"]["networks"]["site"]["ipv4_address"]
+    media = json.loads((ROOT / "config/media.yaml").read_text())
+    if address != INTERNAL_IP or media["turn"]["allow_restricted_peer_cidrs"] != [f"{address}/32"]:
+        sys.exit("Compose and TURN must use the same site address.")
+
+
 def restore(source):
     if any(os.path.lexists(ROOT / name) for name in (".env", "config", "data")):
         sys.exit("Restore needs a folder without config and data. Nothing was changed.")
@@ -51,6 +59,12 @@ def restore(source):
         state = json.load(archive.extractfile("state.json"))
         members = [m for m in archive if m.name == ".env" or m.name == "config" or m.name.startswith("config/")]
         archive.extractall(ROOT, members, numeric_owner=True, filter="tar")
+    # Older releases generated JSON in media.yaml and used this one fixed address.
+    path = ROOT / "config/media.yaml"
+    media = json.loads(path.read_text())
+    if media["turn"]["allow_restricted_peer_cidrs"] == ["172.31.250.2/32"]:
+        media["turn"]["allow_restricted_peer_cidrs"] = [f"{INTERNAL_IP}/32"]
+        path.write_text(json.dumps(media, indent=1) + "\n")
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(DATABASE)) as db, db:
         for table, values in state.items():
@@ -63,4 +77,9 @@ def restore(source):
 
 
 if __name__ == "__main__":
-    backup() if sys.argv[1:] == ["backup"] else restore(sys.argv[2])
+    if sys.argv[1:] == ["check-network"]:
+        check_network(json.load(sys.stdin))
+    elif sys.argv[1:] == ["backup"]:
+        backup()
+    else:
+        restore(sys.argv[2])

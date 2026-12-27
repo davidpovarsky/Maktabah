@@ -1,4 +1,5 @@
 from contextlib import closing
+import json
 import importlib.util, os, pathlib, sqlite3, subprocess, sys, tempfile, time, unittest
 from unittest import mock
 
@@ -40,6 +41,8 @@ class Backup(unittest.TestCase):
         self.new.mkdir()
         (self.old / ".env").write_text("DOMAIN=meet.example.test\n")
         (self.old / "config/broker/broker.json").write_text("{}")
+        (self.old / "config/media.yaml").write_text(json.dumps({
+            "turn": {"allow_restricted_peer_cidrs": ["172.31.250.2/32"]}, "port": 7880}))
         with closing(sqlite3.connect(self.old / "data/broker/meetings.sqlite3")) as db, db:
             for table, columns in keep.TABLES.items():
                 db.execute(f"CREATE TABLE {table} ({columns})")
@@ -66,6 +69,25 @@ class Backup(unittest.TestCase):
             self.assertEqual(db.execute("SELECT owner FROM m_account_hosts").fetchall(), [("a-host",)])
         self.assertNotIn(b"private words", database.read_bytes())
         self.assertNotIn("m_messages", keep.rows(database))
+
+    def test_restore_migrates_only_the_old_turn_address(self):
+        with self.at(self.old):
+            keep.backup()
+        copy, = (self.old / "backups").iterdir()
+        with self.at(self.new), mock.patch.object(os, "chown"):
+            keep.restore(copy)
+            media = json.loads((self.new / "config/media.yaml").read_text())
+            self.assertEqual(media, {"turn": {"allow_restricted_peer_cidrs": ["10.213.77.2/32"]}, "port": 7880})
+            network = {"services": {"net": {"networks": {"site": {"ipv4_address": "10.213.77.2"}}}}}
+            keep.check_network(network)
+            network["services"]["net"]["networks"]["site"]["ipv4_address"] = "10.213.77.3"
+            with self.assertRaises(SystemExit):
+                keep.check_network(network)
+
+    def test_compose_uses_the_new_range(self):
+        compose = (MEETINGS / "deploy/site/compose.yaml").read_text()
+        self.assertIn("subnet: 10.213.77.0/29", compose)
+        self.assertIn("ipv4_address: " + keep.INTERNAL_IP, compose)
 
     def test_setup_refuses_partial_installations_before_writing(self):
         for name in (".env", "data/broker/files/existing"):
