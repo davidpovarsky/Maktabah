@@ -406,7 +406,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             sourceEvidence: .init(backend: .sefaria, rawHitCount: receivedCount,
                 allRowsMapped: hits.count == receivedCount,
                 // An unfinished search counted only what it reached, so its zero does not mean "nothing found".
-                totalRelation: response.timedOut == true ? "gte" : response.hits.total.relation))
+                totalRelation: response.isUnfinished ? "gte" : response.hits.total.relation))
     }
 
     /// The server answers about a hundred book paths slowly and three hundred

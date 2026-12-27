@@ -11,10 +11,17 @@ extension ReaderViewModel {
     // MARK: - Book Loading
 
     /// Only here does a 404 mean that the text is missing. In a search it is a fault of the service, so the shared
-    /// error keeps its status.
+    /// error keeps its status. The embedded library reports its failures in technical English.
     static func failureText(_ error: any Error) -> String {
-        error as? LibraryBackendError == .httpStatus(404)
-            ? NSLocalizedString("This text was not found in the library.", comment: "") : error.localizedDescription
+        if error as? LibraryBackendError == .httpStatus(404) {
+            return NSLocalizedString("This text was not found in the library.", comment: "")
+        }
+        #if os(iOS)
+        if error is SefariaRPCError {
+            return NSLocalizedString("The server could not answer right now. Try again.", comment: "")
+        }
+        #endif
+        return error.localizedDescription
     }
 
     /// Retain the exact original invocation before callbacks or suspension.
