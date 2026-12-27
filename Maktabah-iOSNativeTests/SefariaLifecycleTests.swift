@@ -92,7 +92,8 @@ final class SefariaLifecycleTests: XCTestCase {
     }
 
     private struct Snapshots: BackendSnapshotStaging {
-        func withSnapshotRollback(_ operation: () async throws -> Void) async throws { try await operation() }
+        // This target reads a plain async closure as nonisolated(nonsending); the app's protocol means @concurrent.
+        func withSnapshotRollback(_ operation: @concurrent () async throws -> Void) async throws { try await operation() }
         func withSynchronousSnapshotRollback(_ operation: () throws -> Void) throws { try operation() }
         func flushStagedSnapshots() throws {}
     }
