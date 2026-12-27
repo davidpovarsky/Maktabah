@@ -50,7 +50,7 @@ def source_sql(root):
     def substitute(sql):
         sql = re.sub(r'\\\(Self\.(\w+)\)', lambda m: names[m[1]], sql)
         return re.sub(r'\\\((\w+)\)', lambda m: columns[m[1]], sql)
-    install = ledger.split("let statements = [", 1)[1].split("for statement in statements", 1)[0]
+    install = ledger.split("var legacySchemaStatements:", 1)[1].split("private static func schemaDefinitions", 1)[0]
     all_ledger = list(statements(ledger))
     all_local = list(statements(local))
     all_queue = list(statements(queue))
@@ -69,7 +69,7 @@ def source_sql(root):
         "original": original,
         "install": [substitute(s) for s in statements(install)],
         "preview": exactly(all_local, "UPDATE annotations SET note"),
-        "delete_guard": exactly(all_local, "SELECT COUNT(*) FROM sync_pending"),
+        "delete_guard": exactly(all_local, "SELECT COUNT(*) FROM sync_pending WHERE ck_record_id"),
         "pending": exactly(all_queue, "INSERT OR REPLACE INTO sync_pending"),
         "version": substitute(exactly(all_ledger, "INSERT INTO \\(Self.versions)")),
         "head": substitute(exactly(all_ledger, "INSERT INTO \\(Self.heads)")),

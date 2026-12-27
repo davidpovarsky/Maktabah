@@ -112,6 +112,9 @@ enum OtzariaMiniAppsError: Error { case differentLibrary, missingDocument, chang
     var detents: [Detent] = []
 }
 extension String {
+    #if os(Linux)
+    init(localized key: String, table: String) { self = key }
+    #endif
     static var pageSheet: String { "pageSheet" }
 }
 @MainActor final class UIWindowScene {

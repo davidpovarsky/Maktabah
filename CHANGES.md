@@ -1,5 +1,13 @@
 # Maayanot changes
 
+## Annotation sync checks on Linux (2026-12-27)
+
+- **Before** the standalone tests could not compile the current repository or locate the ledger and pending-delete SQL.
+- **Now** the controls supply the missing localization, lifetime and logging boundaries and compile the identity source.
+  The Linux envelope tests use their existing OpenSSL digest for legacy IDs as well as UUIDs.
+- **Why** the two-channel tests need the original SQLite repository and exchange ledger.
+- **Do not break** the original pending ACK, immutable rich source or the production Apple digest.
+
 ## A private kit in the public project (2026-12-27)
 
 - **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.
