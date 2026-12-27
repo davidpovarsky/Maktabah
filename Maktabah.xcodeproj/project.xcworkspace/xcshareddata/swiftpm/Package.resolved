@@ -140,6 +140,14 @@
       }
     },
     {
+      "identity" : "itorahshortcutskit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/iTorahShortcutsKit.git",
+      "state" : {
+        "revision" : "b36a636cd5f382a42ccf5e5c09207ce977b941e5"
+      }
+    },
+    {
       "identity" : "latexswiftui",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/colinc86/LaTeXSwiftUI",

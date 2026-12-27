@@ -2,6 +2,7 @@ import CloudKit
 import SwiftUI
 
 #if !MAKTABAH_EXTENSION
+import iTorahWindowActions
 #if canImport(Expo)
 internal import Expo
 typealias MaayanotAppDelegateBase = ExpoAppDelegate
@@ -37,6 +38,8 @@ struct MaayanotApp: App {
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
 
     init() {
+        // Measures the iPad window, for the shortcuts and for a note opened beside the book.
+        AppWindowMonitor.shared.start()
         // Before any SDK screen or built-in add-on reads the names.
         MaayanotHanlinNames.giveToSDK()
         // Keep isolated original corpus diagnostics independent of user-data migration.
