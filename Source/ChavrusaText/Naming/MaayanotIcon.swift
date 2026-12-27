@@ -22,11 +22,11 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     case contents, studyPanel, studyPanelOpen
     case sidebarOnLeft, sidebarOnRight
     case commentators, passage, relatedSources, addLink, noLinks, morePassageSources
-    case foldPassage, unfoldPassage, translation, textSize, textIntegrity, board
+    case foldPassage, unfoldPassage, showWhole, showInBox, translation, textSize, textIntegrity, board
     // Kinds of linked sources
     case kindCommentary, kindCommentaryGroup, kindTranslation, kindReference, kindSource, kindOther, kindOtherGroup
     // Study layouts
-    case studyLayout, layoutBook, layoutMikraotGedolot, layoutPage, layoutParallel
+    case studyLayout, layoutBook, layoutCommentariesBelow, layoutPage, layoutParallel
     // Search
     case search, searchInText, searchOptions, filter, sort, stopSearch, searchFailed
     case searchData, searchDataMissing, rebuildIndex
@@ -99,6 +99,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .morePassageSources: (.system("plus.circle"), "מפרשים נוספים לקטע")
         case .foldPassage: (.system("rectangle.compress.vertical"), "קיפול קטע")
         case .unfoldPassage: (.system("rectangle.expand.vertical"), "פתיחת קטע מקופל")
+        case .showWhole: (.system("arrow.up.and.down"), "הצגת הפירוש המלא")
+        case .showInBox: (.system("arrow.down.and.line.horizontal.and.arrow.up"), "החזרת הפירוש לגובה קטן")
         case .translation: (.system("globe"), "תרגום")
         case .textSize: (.system("textformat.size"), "גודל הטקסט")
         case .textIntegrity: (.system("text.badge.checkmark"), "בדיקת הטקסט")
@@ -116,7 +118,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         // MARK: פריסות לימוד
         case .studyLayout: (.system("rectangle.3.group"), "פריסת הלימוד")
         case .layoutBook: (.system("book"), "פריסה: ספר")
-        case .layoutMikraotGedolot: (.system("text.alignright"), "פריסה: מקראות גדולות")
+        case .layoutCommentariesBelow: (.system("text.alignright"), "פריסה: מפרשים מתחת לטקסט")
         case .layoutPage: (.system("rectangle.split.3x1"), "פריסה: דף")
         case .layoutParallel: (.system("rectangle.split.2x1"), "פריסה: מקביל")
 

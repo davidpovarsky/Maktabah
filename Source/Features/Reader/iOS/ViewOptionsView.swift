@@ -161,11 +161,16 @@ struct ViewOptionsView: View {
 
                 ThemeSection("Display") {
                     if let modes = readerViewModel?.availableReaderTextModes, !modes.isEmpty {
-                        Picker("Text", systemImage: "character.book.closed.fill", selection: readerTextModeBinding) {
+                        Picker(selection: readerTextModeBinding) {
                             ForEach(modes) { mode in
                                 Label(readerModeTitle(mode), systemImage: readerModeSymbol(mode)).tag(mode)
                                     .accessibilityIdentifier("reader-text-mode-\(mode.rawValue)")
                             }
+                        } label: {
+                            Label("Text", systemImage: "character.book.closed.fill")
+                        } currentValueLabel: {
+                            // The word alone: the row sets a choice's icon against its word.
+                            Text(readerModeTitle(readerTextModeBinding.wrappedValue))
                         }
                         .accessibilityIdentifier("reader-text-mode")
                     }
