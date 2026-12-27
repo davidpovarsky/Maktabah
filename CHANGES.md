@@ -4,6 +4,12 @@
 
 Opening a whole commentary page could bypass the edition checks for each group. The reader now checks source and translation separately in each group and credits the text shown, including downloads. Keep the full page, the search hit and the reader’s edition choice. Count only quoted marks that cannot be placed. Chapter notes stay in the notes list with their saved text and coordinates.
 
+## Mac reader notes and search (2026-12-27)
+
+- **Before:** new notes lacked a segment, and search could replace the open work’s edition.
+- **Now:** notes use the reader’s draft so the resolver can place them. Edits keep stored ranges. A chosen or restored edition wins for the same backend and work.
+- **Do not break:** keep overlapping marks, other works’ search rules and a later hit’s ability to replace an earlier hit. Tested in `MacReaderEditionTests`.
+
 ## Source and licence in the book's details (2026-12-27)
 
 - **Before:** the details showed no licence, and a source only for books of the Otzaria library.

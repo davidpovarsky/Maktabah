@@ -26,6 +26,24 @@ struct ContentRenderPayload: Equatable, Sendable {
     }
 }
 
+// A search can set the same exact version tuple as a tab restore.
+struct MacReaderSearchEdition {
+    let intent: LibraryTextVersionIntent
+    let hitVersion: LibraryTextVersionSelection?
+
+    init(current: TextLocator?, selected: LibraryTextVersionSelection?, previousHit: LibraryTextVersionSelection?,
+         hit: TextLocator, title: String?, language: String?) {
+        if current?.backend == hit.backend, current?.workKey == hit.workKey,
+           let selected, selected != previousHit {
+            intent = .exact(selected)
+            hitVersion = nil
+        } else {
+            intent = .init(searchBackend: hit.backend, title: title, language: language, workKey: hit.workKey)
+            hitVersion = intent.resolved(preserving: nil)
+        }
+    }
+}
+
 /// A retained original invocation, including its existing resolver handoff.
 /// The selected tuple is captured before any suspension.
 struct MacReaderContentLoad: Sendable {
