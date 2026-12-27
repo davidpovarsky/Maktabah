@@ -10,6 +10,8 @@ struct iOSLibraryView: View {
     @Environment(\.readerSidebarCatalogToolbarHidden) private var sidebarHidesToolbar
     @Environment(\.otzariaHanlinChatOwner) private var studyChatOwner
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.libraryShowsShelves) private var showsShelves
+    @Environment(\.locale) private var locale
 
     var body: some View {
         @Bindable var viewModel = navigationManager.libraryViewModel
@@ -192,7 +194,7 @@ struct iOSLibraryView: View {
         CustomToolbarSpacer(placement: .topBarTrailing)
 
         // Without any of these the menu would open empty.
-        if viewModel.managesOfflineWorks || viewModel.canImportBooks || studyChatOwner != nil {
+        if viewModel.managesOfflineWorks || viewModel.canImportBooks || studyChatOwner != nil || showsShelves != nil {
             ToolbarItem(placement: .topBarTrailing) {
                 optionsMenu(viewModel: viewModel)
             }
@@ -234,6 +236,12 @@ struct iOSLibraryView: View {
 
     private func optionsMenu(viewModel: LibraryViewModel) -> some View {
         Menu {
+            if let showsShelves {
+                Button(action: showsShelves) {
+                    Label(StudyWorkspaceText(locale: locale)("Show Shelves", "תצוגת מדפים"), systemImage: "books.vertical")
+                }
+                .accessibilityIdentifier("library-layout-toggle")
+            }
             LibraryOptionsMenuItems(viewModel: viewModel)
         } label: {
             Image(systemName: "ellipsis")
@@ -243,6 +251,11 @@ struct iOSLibraryView: View {
         .accessibilityIdentifier("library-options")
         .background { MaayanotNativeLibraryComponentMarker(anchor: .options, model: viewModel) }
     }
+}
+
+extension EnvironmentValues {
+    /// Set where the list can give way to the shelves and the bar has no button for it.
+    @Entry var libraryShowsShelves: (@MainActor @Sendable () -> Void)?
 }
 
 /// The commands of the original options menu, for the list and the shelves.

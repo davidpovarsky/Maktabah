@@ -985,7 +985,8 @@ private struct LibrarySearchWindow: View {
 }
 
 /// How wide the library's search field may be beside the bar's buttons. A centred field that is wider than
-/// its room is not shortened by the system: it is drawn under the buttons (iPad, narrow window, 2026-12-27).
+/// its room is not shortened by the system: it is drawn under the buttons (2026-12-27).
+/// A narrow window has no such field: its search is below the title, as on iPhone.
 enum LibrarySearchFieldRoom {
     static let magnifierOnly: CGFloat = 44
     static let narrowestWithText: CGFloat = 130
@@ -995,8 +996,8 @@ enum LibrarySearchFieldRoom {
     static let menu: CGFloat = 74
     static let button: CGFloat = 59
 
-    static func width(window: CGFloat, isNarrow: Bool, buttonsBesideMenu: Int) -> CGFloat {
-        let centred = min(440, max(narrowestWithText, window - (isNarrow ? 270 : 360)))
+    static func width(window: CGFloat, buttonsBesideMenu: Int) -> CGFloat {
+        let centred = min(440, max(narrowestWithText, window - 360))
         let room = window - leadingSide - menu - button * CGFloat(buttonsBesideMenu)
         return room < narrowestWithText ? magnifierOnly : min(centred, room)
     }
