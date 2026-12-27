@@ -24,6 +24,8 @@ export async function request<T>(path:string,token:string|undefined,body?:unknow
 }
 export const roomPath=(id:string,suffix:string)=>'rooms/'+encodeURIComponent(id)+'/'+suffix;
 export async function digest(bytes:Uint8Array):Promise<string>{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes as BufferSource))).map(n=>n.toString(16).padStart(2,'0')).join('');}
+// The room itself runs under /pnm and /study; invitations always open the entry page.
+export function roomInvitationURL(origin:string,code:string):string{return origin+'/#invite='+encodeURIComponent(code);}
 export function invitationURL(code:string):string{return location.origin+location.pathname+'#invite='+encodeURIComponent(code);}
 export function safeMessage(error:unknown,locale:Locale):string {
  const code=error instanceof ApiError?error.code:'request_failed';

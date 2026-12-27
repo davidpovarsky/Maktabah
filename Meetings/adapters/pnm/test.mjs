@@ -58,8 +58,13 @@ test('only current authorized canonical study packets reach v2 and Swift v1',asy
   const hooks=registerHooks({resolve(specifier,context,next){
     return next(specifier==='./studyCore'?'./studyCore.ts':specifier,context);
   }});
-  const {packets}=await import(resolve('src/helpers/study.ts'));
+  const {packets,keepStarted}=await import(resolve('src/helpers/study.ts'));
   hooks.deregister();
+  // A stale upstream metadata write turned the study link off right after it started.
+  let on=false,starts=0,look=0;
+  const start=async()=>{starts++;on=true};
+  await keepStarted(()=>{if(++look===3)on=false;return on},start,{checks:20,settled:4,delay:1});
+  assert.equal(on,true);assert.equal(starts,2);
   const event={protocolVersion:2,eventID:'a',roomID:'r',presenterID:'p',presenterEpoch:'1',sequence:'2',kind:'anchor',
     anchor:{contentEngineID:'otorah',bookID:'book',editionID:'ed',sourceVersion:'1',contentHash:'a'.repeat(64),contentType:'text',locationID:'3'}};
   const state={roomID:'r',self:{identity:'p',admission:'admitted'},presenterIdentity:'p',presenterEpoch:'1',studySequence:'2',study:{event}};

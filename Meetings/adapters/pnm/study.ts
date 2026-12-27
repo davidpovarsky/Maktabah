@@ -37,6 +37,23 @@ export function packets(state: any, user: string, room: string, requested: unkno
     });
   return out;
 }
+// Upstream reads the whole room metadata and writes it back for every change. While a room starts,
+// its room_started webhook and whiteboard button do that too, and either can undo a link that has
+// just started. Start it again until it has stayed active for `settled` checks in a row.
+export async function keepStarted(
+  isActive: () => unknown,
+  start: () => Promise<unknown>,
+  { checks = 60, settled = 12, delay = 250 } = {},
+) {
+  for (let i = 0, quiet = 0; i < checks && quiet < settled; i++) {
+    if (isActive()) quiet++;
+    else {
+      quiet = 0;
+      await start();
+    }
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+}
 export function attachStudy(room: Room) {
   const session = JSON.parse(sessionStorage.getItem('itorah.meeting') || 'null');
   if (!session) return;
@@ -76,12 +93,13 @@ export function attachStudy(room: Room) {
       task: ExternalDisplayLinkTask.START_EXTERNAL_LINK,
       url: url.href,
     });
-    await api(
-      'externalDisplayLink',
-      toBinary(ExternalDisplayLinkReqSchema, body),
-      false,
-      'application/protobuf',
-      'arraybuffer',
+    const payload = toBinary(ExternalDisplayLinkReqSchema, body);
+    await keepStarted(
+      () =>
+        !active() ||
+        store.getState().session.currentRoom.metadata?.roomFeatures?.displayExternalLinkFeatures
+          ?.isActive,
+      () => api('externalDisplayLink', payload, false, 'application/protobuf', 'arraybuffer'),
     );
   };
   const publish = async (e: MessageEvent) => {
