@@ -301,6 +301,19 @@ final class NotesSyncTests: XCTestCase {
         XCTAssertTrue(two.state.missing.isEmpty)
     }
 
+    func testASegmentWithADeviceLocalContentIDUsesItsSavedLine() throws {
+        var object = AnnotationJsonSerializer.object(for: makeNote())
+        object["contentId"] = -42
+        let note = AnnotationJsonSerializer.annotation(from: object)
+        let repeated = makeLibrary([7: ("ברכות", text + ["אמר רבא עוד"])])
+        let placed = try XCTUnwrap(AnnotationBookResolver(library: repeated).resolve(note, bookTitle: "ברכות"))
+        XCTAssertEqual(placed.contentId, 1)
+        XCTAssertEqual(placed.backendLocator, note.backendLocator)
+
+        let shifted = makeLibrary([7: ("ברכות", ["כותרת"] + text + ["אמר רבא עוד"])])
+        XCTAssertNil(AnnotationBookResolver(library: shifted).resolve(note, bookTitle: "ברכות"))
+    }
+
     func testAnOverflowingImportedRangeDoesNotStopTheNextNote() throws {
         let resolver = AnnotationBookResolver(library: first)
         var broken = makeNote()

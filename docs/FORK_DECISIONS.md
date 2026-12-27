@@ -1261,3 +1261,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Zayit results and reader identity (2026-12-27)
 - Verify the current book with the index builder’s stable-key rule, then use its reader locator for the hit. The resolver’s expected-number fallback alone can accept a different book, and forcing a numeric locator fails the reader’s same-work check for paths. Keep both checks intact.
+
+### Device-local segment IDs in notes sync (2026-12-27)
+- A negative iOS content ID cannot identify a line on another device. Verify the original book and line from the locator and the quoted range before searching the whole book. Searching first lost valid notes when another line contained the same words. Keep the unique-match rule for moved lines.

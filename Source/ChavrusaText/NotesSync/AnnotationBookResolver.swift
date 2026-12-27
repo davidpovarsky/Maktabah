@@ -40,8 +40,15 @@ final class AnnotationBookResolver {
         let isSameBook = library.title(annotation.bkId) == bookTitle
         let books = isSameBook ? [annotation.bkId] : library.books(bookTitle)
 
-        let sameLine = books.filter { matches(annotation, library.line($0, annotation.contentId)) }
-        if sameLine.count == 1 { return annotation.moved(to: sameLine[0], line: annotation.contentId) }
+        // iOS segment IDs are local registry entries. Only the locator carries the original line.
+        var originalLine = annotation.contentId
+        if isOfOneLine, originalLine < 0, let locator = annotation.backendLocator,
+           Annotation.extractOtzariaBookId(from: locator.workKey) == annotation.bkId,
+           case .legacyLine(let line) = locator.position, line >= 0 {
+            originalLine = line
+        }
+        let sameLine = books.filter { matches(annotation, library.line($0, originalLine)) }
+        if sameLine.count == 1 { return annotation.moved(to: sameLine[0], line: originalLine) }
         if isOfOneLine, sameLine.isEmpty {
             let places = books.flatMap { book in
                 lines(of: book).filter { matches(annotation, $0.text) }.map { (book: book, line: $0.index) }

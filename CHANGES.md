@@ -85,6 +85,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 ## Notes after a library update (2026-12-27)
 
+- A repeated quote could leave an unchanged iOS segment pending because its negative content ID belongs to the sending device. Check the line in the matching Otzaria locator against the quote first. If that line changed, keep ambiguous matches pending. Covered by `testASegmentWithADeviceLocalContentIDUsesItsSavedLine`.
 - A segment note could land on unrelated words when the book kept its number and title but the quoted line disappeared or became ambiguous. Require a verified place for segment notes so sync can retry them after the next library change. Keep legacy section coordinates and other backends unchanged. Covered by `testASegmentWaitsWhenOnlyTheBookNumberAndTitleStillMatch`.
 - Adding an imported UTF-16 offset and length could overflow and abort the entire notes import. Check the remaining line length by subtraction so an invalid quote cannot stop the next valid note. Covered by `testAnOverflowingImportedRangeDoesNotStopTheNextNote`.
 
