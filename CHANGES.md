@@ -30,3 +30,15 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Saved books without a connection** (follow-up to the entry above). Only `URLError` counted as having no connection, but the Sefaria client turns it into `LibraryBackendError.unavailableOffline`. The page therefore stayed on its loading sign during the lookup, without the message and "Try Again". Both count now. Guarded by `ReaderLoadingStateTests.testNoConnectionIsSaidAtOnce`, which uses the error the client really throws.
 - **Missing text** (`76a83b56`, then changed). A reader saw "HTTP 404". That commit gave every 404 the words "This text was not found in the library", so a wrong search address was also called a missing text. The words are now chosen only where a text fails to open (`messageForText`); the general error keeps its status code. Guarded by `ReaderLoadingStateTests` and `SearchServerErrorMessageTests`.
+
+## 2026-12-27 · Semantic retrieval evaluation
+
+The two small historical question cohorts had different candidate pools. Added offline
+tools under `tools/semantic_eval` to verify the original cohorts and graph, freeze a
+shared sample with adjacent negatives, compare CPU encoders and test six E5 changes.
+Keep training works separate, preserve exact source addresses and report each query
+kind. Inputs, model weights, benchmark scores and internal licenses stay outside Git.
+This changes no app behavior, imports, UI or library assets.
+The offline follow-up replays existing Catalog14 vectors and conditionally weights
+lexical matches when four distinct content words agree. Keep its baseline separate
+from the re-encoded E5 sample to avoid attributing precision changes to ranking.

@@ -1223,3 +1223,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+## Offline semantic comparison on Catalog14 (2026-12-27)
+
+- The earlier scoped search and reranking figures used different candidates. Use
+  `tools/semantic_eval/freeze.py` and `metrics.py` to compare exact rankings on one
+  fixed sample, including the old cohorts. Keep graph v2 addresses and CleanRoom
+  normalization. Hold out whole work IDs at both ends of each link.
+- Use overall Recall@10 with a two percentage point maximum loss per kind against
+  both the prior retained step and starting E5. A pooled gain alone can hide losses
+  on learner questions. Keep the Sefaria translation task separate.
+- Rejected using published Meivin development metrics as a head-to-head result.
+  No application model, corpus, import behavior or navigation contract changes.
+  Guard with `test_eval.py` and the local frozen-input checks in `audit.py`.
+- `reuse.py` also tests a conditional lexical weight against the original Catalog14
+  vectors. Always preserve that separate comparator. Unconditional fusion can
+  demote answers with little word overlap. Guard with
+  `test_fusion_requires_distinct_content_words`.
