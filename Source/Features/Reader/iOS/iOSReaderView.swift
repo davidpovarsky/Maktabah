@@ -242,6 +242,17 @@ struct iOSReaderView: View {
             }
 
             MaayanotHanlinReaderMenuRow()
+
+            // Marks made on another edition whose words are not on this page: kept, and listed with the notes.
+            if !viewModel.unplacedAnnotations.isEmpty {
+                Section {
+                    Button { showingBookAnnotations = true } label: {
+                        Label(String(localized: "Marks from another edition: \(viewModel.unplacedAnnotations.count)"),
+                              icon: .highlight)
+                    }
+                    .accessibilityIdentifier("reader-unplaced-marks")
+                }
+            }
         } label: {
             Label("More Reader Actions", systemImage: "ellipsis")
                 .labelStyle(.iconOnly)

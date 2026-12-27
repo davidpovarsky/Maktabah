@@ -1,5 +1,16 @@
 # Maayanot changes
 
+## Source and licence in the book's details (2026-12-27)
+
+- **Before:** the details showed no licence, and a source only for books of the Otzaria library.
+- **Now:** the book's details have a third tab, "מקור ורישיון". From the reader it lists the editions drawn on the page;
+  from the library, the book's editions. It names the edition, its publisher, and what the licence allows, with links.
+- **Why:** David asked for source and licence in every book before the App Store release. CC BY and CC BY-SA require credit.
+- **Marks from another edition:** the reader's "…" menu shows how many marks of this page could not be placed, and opens the
+  notes list, where they are kept.
+- **Do not break:** an unknown edition or licence is stated as unknown, and an unrecognised label is shown as written. Never
+  fill in a licence. `BookCreditTextTests` guards the wording.
+
 ## 2026-12-27 — Mishnah editions, marks and book credits
 
 - **Reading.** A provider's ranking, old cache or search hit could choose the Hebrew Mishnah. `MishnahEditionPolicy` now selects Romm, Vilna 1913 for the 63 canonical works. `Scripts/build-mishnah.py` verifies the exact public-domain source and builds the checksum-bearing read-only resource for app and extension targets. The source is unpointed. Keep other works, Talmud, commentaries, translations, explicit choices and saved-tab choices intact. Default reads must never borrow missing lines. The downloaded Bikkurim appendix retains its original edition.

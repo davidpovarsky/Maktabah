@@ -1,6 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Marks from another edition: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks from another edition: %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדגשות מנוסח אחר: %lld"
+          }
+        }
+      }
+    },
     "Source and Licence": {
       "extractionState": "manual",
       "localizations": {
