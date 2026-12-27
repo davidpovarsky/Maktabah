@@ -1250,3 +1250,10 @@ first compiled and run in the second integration build. Until then they are unpr
 - Treat keyboard smart quotes like geresh and gershayim in both query and source tokens. Otherwise a pasted
   abbreviation occupies two positions and can miss a phrase or proximity match. Preserve actual separators and
   avoid rewriting the source or index. See `SingleBookLexicalTests.typographicQuotesInsideHebrewAbbreviations`.
+
+### Preserve the side of a quoted daf (2026-12-27)
+
+- The reference tokenizer handles a dot or colon after plain Hebrew numerals. Fold quotation marks in marked
+  numerals on typed input so י״ב: requests side ב. Leave a colon between address parts alone.
+- Changing the persisted reference keys would invalidate imports. Keep the existing work and structured address
+  lookup, without inferring positions across editions. See `ImportedAddressTests`.

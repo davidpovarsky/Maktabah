@@ -48,3 +48,19 @@ extension SingleBookLexicalTests {
         #expect(OtzariaMaayanotBridge.searchWords("אב“גד 12,ABC") == ["אבגד", "12", "abc"])
     }
 }
+
+struct ImportedAddressTests {
+    @Test func quotedDafRetainsItsSide() {
+        for quote in ["״", "\"", "”", "“", "„"] {
+            #expect(OtzariaMaayanotBridge.address(["דף", "י\(quote)ב:"]) == ["יב", "ב"])
+            #expect(OtzariaMaayanotBridge.address(["י\(quote)ב."]) == ["יב", "א"])
+            #expect(OtzariaMaayanotBridge.address(["י\(quote)ב", "ע\(quote)ב"]) == ["יב", "ב"])
+        }
+        #expect(OtzariaMaayanotBridge.address(["ב׳:"]) == ["ב", "ב"])
+        #expect(OtzariaMaayanotBridge.address(["ב."]) == ["ב", "א"])
+        #expect(OtzariaMaayanotBridge.address(["י״ב:ג"]) == ["יב", "ג"])
+        #expect(OtzariaMaayanotBridge.address(["12", "ע״א"]) == ["יב", "א"])
+        #expect(OtzariaMaayanotBridge.address(["פרק", "י״ב", "פסוק", "ג"]) == ["יב", "ג"])
+        #expect(OtzariaMaayanotBridge.address(["י״ב"]) == ["יב"])
+    }
+}

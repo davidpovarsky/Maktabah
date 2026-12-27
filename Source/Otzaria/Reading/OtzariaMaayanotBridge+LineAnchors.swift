@@ -278,8 +278,19 @@ extension OtzariaMaayanotBridge {
         return found
     }
 
-    private static func address(_ words: [String]) -> [String] {
-        OtzariaRefKey.tokens(words.joined(separator: " ")).map { token in
+    static func address(_ words: [String]) -> [String] {
+        // A trailing dot or colon names the amud. The stored-key tokenizer recognizes
+        // it only after unquoted numerals, so fold quotes on the input side first.
+        let parts = words.map { word -> String in
+            let normalized = String(word.map { "“”„‘’".contains($0) ? Character("״") : $0 })
+            guard let side = normalized.last, side == "." || side == ":" else { return normalized }
+            let numeral = normalized.dropLast().filter { !"\"'״׳".contains($0) }
+            guard (1...3).contains(numeral.count), numeral.allSatisfy({ ("א"..."ת").contains($0) }) else {
+                return normalized
+            }
+            return String(numeral) + String(side)
+        }
+        return OtzariaRefKey.tokens(parts.joined(separator: " ")).map { token in
             guard let number = Int(token), (1...999).contains(number) else { return token }
             return TalmudHebrewAddressFormatter.hebrewDafNumeral(from: number).filter { !"\"'״׳".contains($0) }
         }
