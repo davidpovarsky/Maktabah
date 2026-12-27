@@ -23,11 +23,44 @@ deploy/site/release.sh /path/to/new-release
 
 ```sh
 sudo ./meetings setup meet.example.org turn.example.org 203.0.113.10
+# אם עדיין אין תעודה, עוצרים כאן ועוברים להוראות ההנפקה למטה
 sudo ./meetings up
 sudo ./meetings host-code        # קוד מארח חד־פעמי, תקף 24 שעות
 ```
 
 `setup` יוצר סיסמאות ומפתחות חדשים בתוך השרת. הם לא יוצאים ממנו, ו-`setup` לא דורס התקנה קיימת.
+
+## תעודה ראשונה וחידוש אוטומטי עם Let's Encrypt
+
+בדוגמה תיקיית הגרסה היא `/opt/meetings`. מריצים כ־root אחרי `setup` ולפני `up`. צריך Certbot, ‏OpenSSL ו־`flock`. שני השמות צריכים להגיע לשרת בפתח 80 גם בזמן חידוש. מחליפים את השמות, הכתובת המקומית והדוא״ל בדוגמה.
+
+בלי תעודה האתר עדיין לא עולה. מפעילים לזמן קצר רק שרת קבצים בפתח 80, עם אותה תיקיית `acme` שתשמש את האתר בהמשך.
+
+```bash
+cd /opt/meetings
+(
+  set -eu
+  bind=192.0.2.10   # הכתובת המקומית של השרת
+  image=$(sed -n 's/.*image: \(nginx:.*\)/\1/p' compose.yaml)
+  chmod 755 acme
+  id=$(docker run -d --rm -p "$bind:80:80" -v "$PWD/acme:/usr/share/nginx/html:ro" "$image")
+  trap 'docker stop "$id" >/dev/null' EXIT
+  certbot certonly --webroot -w "$PWD/acme" --cert-name meetings \
+    -d meet.example.org -d turn.example.org -m admin@example.org --agree-tos
+  ./install-certificate /etc/letsencrypt/live/meetings/{fullchain,privkey}.pem
+)
+```
+
+רק אחרי הצלחה מריצים `./meetings up` ואז `./meetings check`. התעודה והמפתח נבדקים יחד מול שני השמות ושרשרת האמון, ונשמרים ב־`certs` בהרשאה 600. בהתקנה הראשונה אין הפעלה מחדש.
+
+מוסיפים ל־`crontab -e` של root. בזמן חידוש האתר עצמו מגיש את קובצי האימות. אם Certbot כבר רץ מטעם מערכת ההפעלה, אפשר להשאיר רק את פקודת ההתקנה בשורה הראשונה.
+
+```cron
+17 3,15 * * * cd /opt/meetings && certbot renew --cert-name meetings --quiet && ./install-certificate /etc/letsencrypt/live/meetings/fullchain.pem /etc/letsencrypt/live/meetings/privkey.pem
+35 2 * * * cd /opt/meetings && ./meetings backup
+```
+
+רק אם הקבצים השתנו, ההתקנה מפעילה את `./meetings new-certificate`. אם הטעינה נכשלה, מתקנים את התקלה ומריצים פקודה זו ידנית. בודקים את תוצאות המשימות. במעבר לתיקייה חדשה מעדכנים גם את הנתיב ב־cron ואת תיקיית האימות של Certbot, או שומרים על אותו נתיב קבוע.
 
 ## רשתות חסומות
 

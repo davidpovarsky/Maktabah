@@ -10,6 +10,46 @@ keep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(keep)
 
 
+class Certificates(unittest.TestCase):
+    def test_first_issue_then_only_reload_for_a_matching_changed_pair(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            (root / "certs").mkdir()
+            (root / ".env").write_text("DOMAIN=meet.example.test\nTURN_DOMAIN=turn.example.test\n")
+            (root / "meetings").write_text('#!/bin/sh\necho "$1" >> calls\n')
+            (root / "meetings").chmod(0o700)
+            hook = root / "install-certificate"
+            hook.write_bytes((MEETINGS / "deploy/site/install-certificate").read_bytes())
+
+            def issue(name, names):
+                subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                                "-subj", "/CN=meet.example.test", "-addext", "subjectAltName=" + names,
+                                "-keyout", name + ".key", "-out", name + ".pem"], cwd=root,
+                               check=True, capture_output=True)
+
+            both = "DNS:meet.example.test,DNS:turn.example.test"
+            issue("one", both)
+            issue("two", both)
+            issue("wrong", "DNS:meet.example.test")
+            trust = root / "trust.pem"
+            trust.write_bytes(b"".join((root / f"{n}.pem").read_bytes() for n in ("one", "two", "wrong")))
+
+            def install(chain, key):
+                return subprocess.run(["bash", str(hook), chain + ".pem", key + ".key"], cwd=root,
+                                      env={**os.environ, "SSL_CERT_FILE": str(trust)}, capture_output=True).returncode
+
+            self.assertEqual(install("one", "one"), 0)
+            self.assertEqual(install("one", "one"), 0)
+            self.assertNotEqual(install("wrong", "wrong"), 0)
+            self.assertNotEqual(install("two", "one"), 0)
+            self.assertFalse((root / "calls").exists())
+            self.assertEqual((root / "certs/fullchain.pem").read_bytes(), (root / "one.pem").read_bytes())
+            self.assertEqual(install("two", "two"), 0)
+            self.assertEqual(install("two", "two"), 0)
+            self.assertEqual((root / "calls").read_text(), "new-certificate\n")
+            self.assertEqual((root / "certs/privkey.pem").stat().st_mode & 0o777, 0o600)
+
+
 class HostCode(unittest.TestCase):
     def issue(self, folder, *extra):
         return subprocess.run([sys.executable, str(SERVER / "broker.py"), "--db", f"{folder}/db", "issue-owner",
