@@ -35,6 +35,51 @@ if [ "$1" = run ] || [ "$2" = exec ]; then cat >/dev/null; fi
 
 
 class Certificates(unittest.TestCase):
+    def test_new_certificate_only_checks_and_reloads_the_gateway(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            for name in ("meetings", "compose.yaml"):
+                (root / name).write_bytes((MEETINGS / "deploy/site" / name).read_bytes())
+            (root / "config").mkdir()
+            (root / "config/nginx.conf").write_bytes((MEETINGS / "deploy/site/nginx.conf").read_bytes())
+            docker = root / "docker"
+            docker.write_text('#!/bin/sh\necho "$@" >> calls\n')
+            docker.chmod(0o700)
+            subprocess.run(["bash", "./meetings", "new-certificate"], cwd=root, check=True,
+                           env={**os.environ, "PATH": folder + ":" + os.environ["PATH"]})
+            self.assertEqual((root / "calls").read_text().splitlines(),
+                             ["compose exec -T gateway nginx -t", "compose exec -T gateway nginx -s reload"])
+
+    def test_gateway_terminates_turn_tls_and_forwards_the_original_address(self):
+        site = MEETINGS / "deploy/site"
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            (root / "nginx.conf").write_bytes((site / "nginx.conf").read_bytes())
+            spec = importlib.util.spec_from_file_location("configure", site / "configure.py")
+            configure = importlib.util.module_from_spec(spec)
+            with mock.patch.object(sys, "path", [str(site), *sys.path]):
+                spec.loader.exec_module(configure)
+            previous = os.umask(0o077)
+            try:
+                with mock.patch.object(os, "chown"):
+                    configure.main(root, "meet.example.test", "turn.example.test", "203.0.113.10")
+            finally:
+                os.umask(previous)
+            turn = json.loads((root / "config/media.yaml").read_text())["turn"]
+            self.assertTrue(turn["external_tls"] and turn["proxy_protocol"])
+            self.assertNotIn("cert_file", turn)
+            self.assertNotIn("key_file", turn)
+            gateway = (root / "config/nginx.conf").read_text()
+            self.assertIn("turn.example.test 127.0.0.1:5349", gateway)
+            self.assertIn("include /etc/nginx/turn-tls.conf;", gateway)
+            relay = (site / "turn-tls.conf").read_text()
+            self.assertIn("listen 127.0.0.1:5349 ssl proxy_protocol;", relay)
+            self.assertIn("set_real_ip_from 127.0.0.1;", relay)
+            self.assertIn("proxy_protocol on;", relay)
+            self.assertIn(f"proxy_pass 127.0.0.1:{turn['tls_port']};", relay)
+            self.assertIn("turn-tls.conf:/etc/nginx/turn-tls.conf:ro", (site / "compose.yaml").read_text())
+            self.assertIn("turn-tls.conf", (site / "release.sh").read_text())
+
     def test_first_issue_then_only_reload_for_a_matching_changed_pair(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
@@ -136,6 +181,38 @@ class Backup(unittest.TestCase):
         self.assertNotIn(b"private words", database.read_bytes())
         self.assertNotIn("m_messages", keep.rows(database))
 
+    def test_start_refuses_unmigrated_turn_even_on_the_new_subnet(self):
+        path = self.old / "config/media.yaml"
+        media = json.loads(path.read_text())
+        media["turn"].update(allow_restricted_peer_cidrs=["10.213.77.2/32"], tls_port=5349)
+        path.write_text(json.dumps(media))
+        network = {"services": {"net": {"networks": {"site": {"ipv4_address": "10.213.77.2"}}}}}
+        with self.at(self.old), self.assertRaises(SystemExit):
+            keep.check_network(network)
+
+    def test_restore_moves_existing_turn_tls_to_gateway(self):
+        path = self.old / "config/media.yaml"
+        media = json.loads(path.read_text())
+        media["turn"].update(tls_port=5349, proxy_protocol=True, cert_file="/certs/fullchain.pem",
+                             key_file="/certs/privkey.pem", domain="turn.example.test")
+        path.write_text(json.dumps(media))
+        (self.old / "config/nginx.conf").write_text(
+            "stream {\n    map $ssl_preread_server_name $target { turn.example.test 127.0.0.1:5349; default 127.0.0.1:8443; }\n}\n# custom\n")
+        with self.at(self.old):
+            keep.backup()
+        copy, = (self.old / "backups").iterdir()
+        with self.at(self.new), mock.patch.object(os, "chown"):
+            keep.restore(copy)
+            turn = json.loads((self.new / "config/media.yaml").read_text())["turn"]
+            self.assertTrue(turn["external_tls"] and turn["proxy_protocol"])
+            self.assertEqual(turn["tls_port"], 5350)
+            self.assertEqual(turn["allow_restricted_peer_cidrs"], ["10.213.77.2/32"])
+            self.assertNotIn("key_file", turn)
+            gateway = (self.new / "config/nginx.conf").read_text()
+            self.assertIn("include /etc/nginx/turn-tls.conf;", gateway)
+            self.assertIn("# custom", gateway)
+            keep.check_network({"services": {"net": {"networks": {"site": {"ipv4_address": "10.213.77.2"}}}}})
+
     def test_restore_migrates_only_the_old_turn_address(self):
         with self.at(self.old):
             keep.backup()
@@ -145,6 +222,9 @@ class Backup(unittest.TestCase):
             media = json.loads((self.new / "config/media.yaml").read_text())
             self.assertEqual(media, {"turn": {"allow_restricted_peer_cidrs": ["10.213.77.2/32"]}, "port": 7880})
             network = {"services": {"net": {"networks": {"site": {"ipv4_address": "10.213.77.2"}}}}}
+            media["turn"].update(tls_port=5350, external_tls=True, proxy_protocol=True)
+            (self.new / "config/media.yaml").write_text(json.dumps(media))
+            (self.new / "config/nginx.conf").write_text("include /etc/nginx/turn-tls.conf;")
             keep.check_network(network)
             network["services"]["net"]["networks"]["site"]["ipv4_address"] = "10.213.77.3"
             with self.assertRaises(SystemExit):

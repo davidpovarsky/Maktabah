@@ -36,7 +36,7 @@ checks = {
     "web": lambda: b"iTorah" in get("http://127.0.0.1:4317/"),
     "media": lambda: get("http://127.0.0.1:7880/") == b"OK",
     **{name: (lambda port: lambda: socket.create_connection(("127.0.0.1", port), 3).close() is None)(port)
-       for name, port in {"room": 18080, "uploads": 4332, "gateway": 443, "turn": 5349}.items()},
+       for name, port in {"room": 18080, "uploads": 4332, "gateway": 443, "turn": 5350, "turn-tls": 5349}.items()},
 }
 deadline = time.time() + 60
 while checks:
@@ -56,7 +56,10 @@ P
     ;;
   host-code) # [hours it stays valid]
     docker compose exec -T broker python /app/server/broker.py --db /data/meetings.sqlite3 issue-owner --output - --hours "${2:-24}" ;;
-  new-certificate) docker compose exec -T gateway nginx -s reload; docker compose restart media ;;
+  new-certificate)
+    grep -Fq 'include /etc/nginx/turn-tls.conf;' config/nginx.conf || { echo "Restore this installation with the new release first."; exit 1; }
+    docker compose exec -T gateway nginx -t
+    docker compose exec -T gateway nginx -s reload ;;
   backup) tool /site/keep.py backup ;;
   restore) # <backup file>
     extra=(-v "$(readlink -f "$2"):/backup.tar.gz:ro"); tool /site/keep.py restore /backup.tar.gz ;;

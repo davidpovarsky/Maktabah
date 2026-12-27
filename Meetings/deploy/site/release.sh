@@ -36,7 +36,7 @@ python3 -m pip install --quiet --target "$out/app/python" --only-binary :all: --
 curl -fsSL -o "$out/app/install.sql" \
   https://raw.githubusercontent.com/mynaparrot/plugnmeet-server/f84dd8b0144c64543ed0735daf19b6b6ec10c9a8/sql_dump/install.sql
 
-cp "$here"/{compose.yaml,nginx.conf,configure.py,keep.py,meetings,install-certificate,README.md} "$out/"
+cp "$here"/{compose.yaml,nginx.conf,turn-tls.conf,configure.py,keep.py,meetings,install-certificate,README.md} "$out/"
 chmod 755 "$out/meetings" "$out/install-certificate"
 git rev-parse HEAD > "$out/VERSION"
 chmod -R go+rX "$out"

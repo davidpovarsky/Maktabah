@@ -142,11 +142,10 @@ def main(root, domain, turn_domain, public_ip):
                 # Media relayed by our own TURN server arrives here directly, without leaving the server.
                 "advertise_internal_ip": True,
                 "stun_servers": [f"{turn_domain}:3478"]},
-        "turn": {"enabled": True, "domain": turn_domain, "udp_port": 3478, "tls_port": 5349,
+        "turn": {"enabled": True, "domain": turn_domain, "udp_port": 3478, "tls_port": 5350, "external_tls": True,
                  # Through the gateway. Firefox refuses a relay that sees it as 127.0.0.1.
                  "proxy_protocol": True,
-                 "allow_restricted_peer_cidrs": [f"{INTERNAL_IP}/32"],
-                 "cert_file": "/certs/fullchain.pem", "key_file": "/certs/privkey.pem"},
+                 "allow_restricted_peer_cidrs": [f"{INTERNAL_IP}/32"]},
         "redis": {"address": "127.0.0.1:6379"}, "room": {"enable_remote_unmute": True},
         "keys": {keys["media"]: keys["mediaSecret"]}, "logging": {"level": "info"},
         "webhook": {"api_key": keys["media"], "urls": ["http://127.0.0.1:18080/webhook"]}})
