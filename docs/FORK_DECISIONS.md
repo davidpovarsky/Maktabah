@@ -1223,3 +1223,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+## 2026-12-27 · Keep candidate links and topic evidence separate
+
+Graph v2 cannot express a user choice between multiple installed editions at the same address. Reuse fe32b3856 for authenticated internal review and keep new candidates keyed by directed work IDs, references and raw type. Resolve each chosen edition independently. Reject inferred inverses, first-edition defaults and cross-edition alignment. Require every member of a local range in order. The available Sefaria resource sidecar lacks the original complete search receipt, so it has a distinct review schema and digest. Never replace the original pins, promote unverified topic rights or modify the installed graph.
