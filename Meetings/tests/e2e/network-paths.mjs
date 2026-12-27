@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from '@playwright/test';
 const [,,ticket,origin,expected]=process.argv;
+// Without UDP the browser takes whichever answers first, so TURN is a correct answer too.
+const accepted=expected==='tcp'?['tcp','relay']:[expected];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--no-proxy-server',...(process.env.CHROMIUM_FLAGS?.split('|')??[])]});
 const open=async()=>{
   const context=await browser.newContext({locale:'he-IL',viewport:{width:1280,height:800},permissions:['camera','microphone']});
@@ -60,7 +62,7 @@ try{
   console.log(JSON.stringify(seen));
   for(const side of seen){
     assert.ok(side.received>30,'video arrives');
-    assert.ok(side.paths.length && side.paths.every(path=>path===expected),'path is '+expected);
+    assert.ok(side.paths.length && side.paths.every(path=>accepted.includes(path)),'path is '+accepted.join(' or '));
     assert.ok(side.servers.length && side.servers.every(url=>url.includes(new URL(origin).hostname.replace(/^[^.]+/,'')) || /^turns?:\d+(\.\d+){3}:/.test(url)),'only our own servers are asked');
   }
   console.log('network path '+expected+': PASS');

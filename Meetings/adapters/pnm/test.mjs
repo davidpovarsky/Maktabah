@@ -165,3 +165,9 @@ test('a clicked tile leads to its owner by video, and by name only without one',
   assert.deepEqual(matches(room,null,'Noa'),['two']);
   assert.deepEqual(matches(room,null,''),[]);
 });
+test('a network that is gone for a while does not close the room for good',()=>{
+  // Upstream closed the connection on "staleConnection", which stops the library's own reconnects.
+  const source=readFileSync(resolve('src/helpers/nats/ConnectNats.ts'),'utf8');
+  assert.ok(!/=== 'staleConnection'/.test(source));
+  assert.match(source,/maxReconnectAttempts: MAX_RECONNECT_ATTEMPTS/);
+});
