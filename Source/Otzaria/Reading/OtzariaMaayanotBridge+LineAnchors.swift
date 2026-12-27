@@ -374,7 +374,10 @@ extension OtzariaMaayanotBridge {
                 let rows = try db.fetch(query: """
                     SELECT l.lineIndex, COALESCE(l.heRef, ''), \(content.expression)
                     FROM line l \(content.join)
-                    WHERE l.bookId = ? AND l.lineIndex >= ? ORDER BY l.lineIndex LIMIT 500
+                    -- SQLiteRow.int and the reader use signed 32-bit line indexes.
+                    WHERE l.bookId = ? AND l.lineIndex BETWEEN ? AND 2147483647
+                        AND typeof(l.lineIndex) = 'integer'
+                    ORDER BY l.lineIndex LIMIT 500
                     """, parameters: [bookID, next]) { row in
                         (index: row.int(at: 0), heRef: row.string(at: 1) ?? "", html: try decoder.decode(row: row, at: 2))
                     }

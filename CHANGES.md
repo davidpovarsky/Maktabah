@@ -91,3 +91,4 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Imported search references (2026-12-27)
 
 - Cyclic table-of-contents links blocked search results before the heading limit could apply. A malformed link could also label a hit with another book’s heading. Visit each entry once within the hit’s book, preserving heading order and the existing limit. `Tests/HQ/search/ImportedHeadingTests.swift` runs the query on four synthetic SQLite paths.
+- A nonnumeric or oversized imported line index could send the single-book search cursor back to the same page forever. Read only integer positions that the reader can address. Preserve sparse lines, the last signed 32-bit index and ordinary 500-row batches. Covered by `ImportedSearchPageTests.swift`.

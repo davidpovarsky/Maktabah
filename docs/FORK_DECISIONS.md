@@ -1257,3 +1257,4 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Imported heading paths (2026-12-27)
 - In `readableReference`, restrict both joins to the selected book and use recursive UNION with entry identity. A final LIMIT cannot stop a cycle while SQLite sorts the path. Preserve distinct entries with equal labels and the existing reference fallback.
+- Filter invalid line positions before paging single-book results. Breaking out after a wrapped cursor would already have published hits for unrelated lines. Keep all positions representable by the reader’s SQLite column accessor.
