@@ -75,6 +75,8 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - A broken metadata file was reported as an outdated schema. The Swift folder validator now distinguishes damaged metadata from an incompatible version so callers can tell these failures apart. Keep the existing message, bounded reads and schema 3 requirement. Covered by `ZayitIndexAdmissionTests`.
 
+- Negative and oversized versions were reported as incompatible even though Rust cannot decode them. Match its unsigned 32-bit field in `ZayitSearchDataValidator.swift` so they report damage. Preserve the schema 2 rejection and schema 3 acceptance in `ZayitIndexAdmissionTests`.
+
 ## Zayit package segment inventory (2026-12-27)
 
 - The installed-package check accepted a nonempty but incomplete or repeated Tantivy segment list even if it omitted indexed documents. Check unique segment IDs and total documents against the manifest before readiness. The original builder creates a fresh index without deletions. Preserve multi-segment indexes and count title and split documents, not just lines. Covered by `ZayitIndexSegmentTests`.

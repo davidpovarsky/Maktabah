@@ -1265,3 +1265,6 @@ Compare Tantivy UUIDs independent of case and hyphens. Raw strings can identify 
 
 ### 2026-12-27 · Zayit metadata ownership
 Require both metadata files in the package manifest. Checking only for files on disk lets undeclared files bypass the bounded layout checks during recovery.
+
+### 2026-12-27 · Zayit schema range
+Use the native unsigned 32-bit range for schema versions. A platform-sized signed integer can misclassify damaged metadata as a different index generation.

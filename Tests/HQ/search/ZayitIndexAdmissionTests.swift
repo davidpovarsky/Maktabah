@@ -25,7 +25,8 @@ struct ZayitIndexAdmissionTests {
               case .incompatibleIndex = try rejection(#"{"schema_version":2}"#) else {
             fatalError("missing or old index misclassified")
         }
-        for input in ["", "{", "{}", #"{"schema_version":"3"}"#] {
+        for input in ["", "{", "{}", #"{"schema_version":"3"}"#,
+                      #"{"schema_version":-1}"#, #"{"schema_version":4294967296}"#] {
             guard case .damagedIndex = try rejection(input) else {
                 print("FAIL damaged metadata reported as an old schema")
                 exit(1)

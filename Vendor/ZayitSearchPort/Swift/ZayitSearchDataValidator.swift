@@ -7,7 +7,7 @@ enum ZayitSearchDataValidator {
     private static let maximumMetadataBytes = 16 * 1_024 * 1_024
 
     private struct IndexMetadata: Decodable {
-        let schemaVersion: Int
+        let schemaVersion: UInt32 // Match the native IndexMetadataAdmission range.
         enum CodingKeys: String, CodingKey { case schemaVersion = "schema_version" }
     }
 
