@@ -1,3 +1,6 @@
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import Foundation
 
 public struct PDFBook: Codable, Identifiable, Hashable, Sendable {
