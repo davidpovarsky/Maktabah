@@ -7,8 +7,12 @@
   shortcut's actions. Each sends the words, the source and the link, as the note does. "Choose Notes App" in the
   settings will be named for all three apps.
 - **Hidden on purpose:** iTorah 3.0 answers these actions with an error. They appear only when `releasedShortcut` in
-  iTorahShortcutsKit is raised to 3.1 and its new revision is pinned here. In a debug build,
+  iTorahShortcutsKit is raised to 3.1 and its new revision is pinned here. In a debug build or a simulator,
   `-maayanot.shortcutActions.preview YES` shows them.
+- **Original files touched:** `iOSIbarotTextView.swift` (one block after the note's, and the icon of "Ask Navon") and
+  `SettingsView.swift` (the row's title now comes from `MaayanotShortcutNote`). The menu of selected words is built there,
+  so the rows cannot be added from outside. After an upstream merge, check that the menu still shows the note and the
+  assistant. Everything else is in our own files.
 - **Why:** David asked for the menus planned in Asana, after the note button.
 - **Do not break:** the AI app gets the words by copying and the learner pastes them, so no text may say "sent". Which app
   opens is chosen in the shortcut only.

@@ -1982,6 +1982,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 MaayanotShortcutNote.write(selected, source: source, locator: locator,
                                            in: textView?.window?.windowScene)
             })
+            // Our rows; they are made in MaayanotShortcutNote and absent until the shortcut knows them.
             if let more = MaayanotShortcutNote.menu(words, text: selected, perform: { [weak self, weak textView] action in
                 guard let self, self.miniAppsMenuLifetime === lifetime, lifetime.isCurrent,
                       self.parent.viewModel === reader else { return }
