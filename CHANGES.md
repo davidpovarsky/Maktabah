@@ -15,6 +15,8 @@
   (over 3,000 characters the action is disabled). The link opens a new tab, and one that is too long gives up its line
   before it is left out. The notes app is chosen in the shortcut only, never kept a second time here.
   The window is taken from a view inside it, because two iPad windows can be active together.
+- **Shortcut name:** the button asks the shortcut named `iTorah` (`iTorah Beta` until 2026-12-27; three shortcuts became one).
+  The name is written only in iTorahShortcutsKit, so a rename is a new kit revision here.
 - **Fixed with it:** "Copy with Source" in the study panel credited a commentary without a Hebrew name to the book it
   comments on. It, and the note, now keep the commentary's own reference.
 - **Guarded by** `MaayanotShortcutNoteTests`, `MaayanotIconTests` and the kit's own tests. Where the windows land
