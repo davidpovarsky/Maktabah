@@ -15,6 +15,19 @@ struct PDFPageSourceTests {
         return .init(pageIndex: 2, geometry: .init(source: text, glyphs: glyphs))
     }
 
+    // Correcting only the bracket shapes moves no offset, so the selected
+    // spaces at the edges stay in the copy and in the saved place.
+    @Test func bracketCorrectionKeepsTheSelectedEdgeSpaces() throws {
+        var layout = ReadrPDFLayoutReviewTests.Layout()
+        layout.add("אליעזר )פרק מו( וכו", 10, 80)
+        let page = ReadrPDFPageSource(pageIndex: 0, geometry: layout.page)
+        let (segment, _) = try #require(page.selection(native: [NSRange(location: 6, length: 10)]))
+        #expect(segment.quote == " (פרק מו) ")
+        #expect(segment.start == 6)
+        #expect(segment.length == segment.quote.utf16.count)
+        #expect(page.span(for: segment)?.text == segment.quote)
+    }
+
     @Test func digestOfChunkedOriginal() {
         var digest = PDFDigest()
         digest.update(Data("a".utf8))

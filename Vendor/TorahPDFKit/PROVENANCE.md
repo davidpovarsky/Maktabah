@@ -2,8 +2,8 @@
 
 All imported paths below use the read-only [vreader revision bc04f2939979e735c7caec3cec1480d47429e47b](https://github.com/davidpovarsky/vreader/tree/bc04f2939979e735c7caec3cec1480d47429e47b).
 The page text model, its reading order, spacing, glyph capture and their tests were then brought to
-[e448a42435521e02000c3cca64a7eaf4b8b1af5e](https://github.com/davidpovarsky/vreader/tree/e448a42435521e02000c3cca64a7eaf4b8b1af5e)
-(ReadrPDFJustifiedSpacing, ReadrPDFPageAssembly, ReadrPDFPageText, ReadrPDFReadingOrder, ReadrPDFPageGeometry). The JSON files in
+[1241239d453f71997ccc78e0af9a11a9a5d86e46](https://github.com/davidpovarsky/vreader/tree/1241239d453f71997ccc78e0af9a11a9a5d86e46)
+(ReadrPDFJustifiedSpacing, ReadrPDFPageAssembly, ReadrPDFPageText, ReadrPDFPageMapping, ReadrPDFReadingOrder, ReadrPDFPageGeometry). The JSON files in
 `Tests/PDFTextModelTests/Fixtures` come from its `vreaderTests/Fixtures/PDF` and hold synthetic text only.
 Every filename in the tables has extension `.swift`. The source directories are relative to that revision.
 An entry marked new was written for this package. The original API and package layout come from

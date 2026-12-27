@@ -42,6 +42,56 @@ struct ReadrPDFPageTextTests {
         #expect(model.selection(from: CGPoint(x: -200, y: 0), to: end) == nil)
     }
 
+    @Test func printedBracketShapesBecomeLogicalWithoutMovingOffsets() throws {
+        for (printed, logical) in [
+            ("גואל )זוה״ק ח״ב קטו:( והיות", "גואל (זוה״ק ח״ב קטו:) והיות"),
+            ("א( ב( ]שם[.", "א) ב) [שם]."),
+            ("תחילה )New York( ועוד )דף(", "תחילה (New York) ועוד (דף)"),
+            ("הנה )דף( וגם f(x) סוף )שם(", "הנה (דף) וגם f(x) סוף (שם)"),
+            ("הנה )דף( see (abc) here )שם(", "הנה (דף) see (abc) here (שם)"),
+            ("ראה )דף(ועוד f(x)כאן", "ראה (דף)ועוד f(x)כאן"),
+            (")דף( Smith (1990) Jones (1991) Levi (1992) )שם(", "(דף) Smith (1990) Jones (1991) Levi (1992) (שם)")
+        ] {
+            #expect(ReadrPDFBrackets.restored(in: printed) == logical)
+            #expect(ReadrPDFBrackets.restored(in: logical) == logical)
+            #expect(printed.utf16.count == logical.utf16.count)
+        }
+        for ambiguous in ["", "שלום", ")", "( )", "הנה )דף וגם (שם", "שלום ( א )עולם",
+                          "אם 3 >5 אז", "קובץ >שמור", "הנה (דף) f(x)כאן"] {
+            #expect(ReadrPDFBrackets.restored(in: ambiguous) == ambiguous)
+        }
+        let source = "אב )גד( הו"
+        let model = ReadrPDFPageText(source: source,
+            glyphs: glyphs(source, (0..<8).map { (100 - $0 * 7, 40) }))
+        #expect(model.text == "אב (גד) הו")
+        let quote = "(גד)"
+        let range = NSRange(location: 3, length: 4)
+        let span = try #require(model.selectionSpan(for: range))
+        #expect(span.text == quote)
+        #expect(model.canVerifyDrag(span))
+        // Quotes saved before and after the correction find the same place.
+        for saved in [quote, ")גד("] {
+            #expect(model.legacyRange(of: saved) == range)
+            #expect(model.span(rectangles: span.rectangles, quote: saved)?.range == range)
+        }
+    }
+
+    @Test func aSavedQuoteWithMixedBracketsNeverMovesToAnotherPlace() {
+        func model(_ source: String, _ columns: [Int]) -> ReadrPDFPageText {
+            ReadrPDFPageText(source: source, glyphs: glyphs(source, columns.map { (300 - $0 * 7, 40) }))
+        }
+        let mixed = model("גד )הו( f(x) זח", [0, 1, 2, 3, 4, 5, 9, 8, 7, 6, 10, 11])
+        #expect(mixed.text == "גד (הו) f(x) זח")
+        for saved in ["(הו) f(x)", ")הו( f(x)"] {
+            #expect(mixed.legacyRange(of: saved) == NSRange(location: 3, length: 9))
+        }
+        let twice = model("הנה )א( גד", Array(0..<8))
+        #expect(twice.text == "הנה (א) גד")
+        #expect(twice.legacyRange(of: "א)") == NSRange(location: 5, length: 2))
+        let ambiguous = model(")א( גד א) הו (ז)", Array(0..<12))
+        #expect(ambiguous.legacyRanges(of: "א)").isEmpty)
+    }
+
     @Test func snippetDoesNotCrossFromBottomOfRightColumnIntoLeftColumn() throws {
         let model = columns
         let matches = ReadrPDFSearchRanges.ranges(of: "זח", in: model.text, normalized: true)

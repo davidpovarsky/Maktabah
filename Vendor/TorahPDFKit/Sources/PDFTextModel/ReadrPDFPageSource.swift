@@ -63,7 +63,7 @@ package struct ReadrPDFPageSource: Sendable {
             $0.glyph.range.location..<NSMaxRange($0.glyph.range)) }
         guard let first = mapped.first, let last = mapped.last else { return nil }
         var range = NSUnionRange(first.logical, last.logical)
-        if !geometry.isRepaired, let start = selected.first, let end = selected.last {
+        if !geometry.needsRangeMapping, let start = selected.first, let end = selected.last {
             range = NSRange(location: start, length: end - start + 1)
         }
         guard let span = geometry.selectionSpan(for: range), geometry.canVerifyDrag(span) else { return nil }
