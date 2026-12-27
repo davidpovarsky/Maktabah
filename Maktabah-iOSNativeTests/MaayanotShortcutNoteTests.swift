@@ -52,6 +52,17 @@ final class MaayanotShortcutNoteTests: XCTestCase {
         XCTAssertFalse(MaayanotShortcutNote.accepts(full + "ב"))
     }
 
+    /// iTorah 3.0 answers these actions with an error, so they are absent until 3.1 is released.
+    func testTheOtherActionsWaitForTheShortcutThatKnowsThem() throws {
+        let words = StudyWorkspaceText(locale: Locale(identifier: "he"))
+        XCTAssertEqual(MaayanotShortcutNote.menu(words, text: "א") { _ in } == nil, AppActionRequest.releasedShortcut < 31)
+        let menu = try XCTUnwrap(MaayanotShortcutNote.menu(words, text: "א", isAvailable: { _ in true }) { _ in })
+        XCTAssertEqual(menu.children.map(\.title), ["שאלה באפליקציית ה-AI", "משימה חדשה", "כל הפעולות של iTorah"])
+        let long = String(repeating: "א", count: AppActionRequest.maximumText + 1)
+        let refused = try XCTUnwrap(MaayanotShortcutNote.menu(words, text: long, isAvailable: { _ in true }) { _ in })
+        XCTAssertTrue(refused.children.allSatisfy { ($0 as? UIAction)?.attributes == .disabled })
+    }
+
     /// Without these entries the two Shortcuts actions show in English on a Hebrew device.
     func testTheWindowActionsHaveHebrewNames() throws {
         let path = try XCTUnwrap(Bundle.main.path(forResource: "he", ofType: "lproj"))

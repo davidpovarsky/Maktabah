@@ -33,7 +33,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     case search, searchInText, searchOptions, filter, sort, stopSearch, searchFailed
     case searchData, searchDataMissing, rebuildIndex
     // Notes and marks
-    case addNote, noteDraft, noteElsewhere, notesUnavailable, highlight, underline, markColor
+    case addNote, noteDraft, noteElsewhere, askElsewhere, taskElsewhere, shortcutActions, notesUnavailable, highlight, underline, markColor
     // The note editor and its copies elsewhere
     case noteEditor, openLarge, hideNoteEditor, noteOwnerUnavailable, noteWindowClosed
     case iCloudInOrder, iCloudConflict, differentVersions, synchronize, synchronizeLinked, waitingForSync
@@ -136,6 +136,9 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .addNote: (.system("square.and.pencil"), "הוספת הערה")
         case .noteDraft: (.system("note.text.badge.plus"), "טיוטת הערה")
         case .noteElsewhere: (.system("note.text"), "הערה באפליקציית ההערות")
+        case .askElsewhere: (.system("questionmark.bubble"), "שאלה באפליקציית ה-AI")
+        case .taskElsewhere: (.system("checkmark.circle"), "משימה באפליקציית המשימות")
+        case .shortcutActions: (.system("square.stack.3d.up"), "הפעולות של הקיצור iTorah")
         case .notesUnavailable: (.system("folder.badge.questionmark"), "ההערות אינן זמינות")
         case .highlight: (.system("highlighter"), "הדגשה")
         case .underline: (.system("underline"), "קו תחתון")

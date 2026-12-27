@@ -41,7 +41,7 @@ final class MaayanotIconTests: XCTestCase {
                                       [.prefixes, .suffixes, .spellingVariants, .aramaic, .quotationMarks, .vowels, .cantillation],
                                       [.noChoice, .sameSection, .identicalText],
                                       [.plainNote, .formattedNote, .blockEditor, .appDefault],
-                                      [.addNote, .noteElsewhere, .copyWithSource, .search, .studyChat],
+                                      [.addNote, .noteElsewhere, .askElsewhere, .taskElsewhere, .shortcutActions, .copyWithSource, .search, .studyChat, .addOns],
                                       [.previousTab, .nextTab, .closeTab, .previousSection, .nextSection]] {
             XCTAssertEqual(Set(icons.map(\.systemName)).count, icons.count, "\(icons)")
         }

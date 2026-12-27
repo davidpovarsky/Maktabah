@@ -211,6 +211,15 @@ struct LibraryStudyAnnotatedText: View {
                     locator: locator, in: scene)
             }
         })
+        if let more = MaayanotShortcutNote.menu(words, text: selection.selectedText, perform: { [weak textView] action in
+            guard let textView, let scene = textView.window?.windowScene, owner.id == lifetimeID else { return }
+            perform {
+                try requireCurrent(owner: owner, locator: locator, source: source)
+                MaayanotShortcutNote.write(selection.selectedText, as: action,
+                    source: usesReaderCitation(locator) ? reader.getCopyCitation() : context.title,
+                    locator: locator, in: scene)
+            }
+        }) { result.append(more) }
         if let hanlinOwner {
             result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .assistant),
                                    identifier: .init("study-hanlin"),

@@ -1982,6 +1982,12 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 MaayanotShortcutNote.write(selected, source: source, locator: locator,
                                            in: textView?.window?.windowScene)
             })
+            if let more = MaayanotShortcutNote.menu(words, text: selected, perform: { [weak self, weak textView] action in
+                guard let self, self.miniAppsMenuLifetime === lifetime, lifetime.isCurrent,
+                      self.parent.viewModel === reader else { return }
+                MaayanotShortcutNote.write(selected, as: action, source: source, locator: locator,
+                                           in: textView?.window?.windowScene)
+            }) { result.append(more) }
             if let owner = original.hanlinOwner {
                 let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation(at: sourceRange)))
                 result.append(action(MaayanotHanlinNames.ask(words), .assistant, "reader-ask-assistant",

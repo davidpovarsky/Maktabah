@@ -1,5 +1,19 @@
 # Maayanot changes
 
+## Ask, task and more actions for selected words, still hidden (2026-12-27)
+
+- **Before:** the iTorah shortcut could be asked only for a note.
+- **Now:** the menu of selected words has "More Actions": a question in the learner's AI app, a new task, and all of the
+  shortcut's actions. Each sends the words, the source and the link, as the note does. "Choose Notes App" in the
+  settings will be named for all three apps.
+- **Hidden on purpose:** iTorah 3.0 answers these actions with an error. They appear only when `releasedShortcut` in
+  iTorahShortcutsKit is raised to 3.1 and its new revision is pinned here. In a debug build,
+  `-maayanot.shortcutActions.preview YES` shows them.
+- **Why:** David asked for the menus planned in Asana, after the note button.
+- **Do not break:** the AI app gets the words by copying and the learner pastes them, so no text may say "sent". Which app
+  opens is chosen in the shortcut only.
+- **Guarded by** `MaayanotShortcutNoteTests`.
+
 ## One icon for "Ask Navon", taken from Navon's app icon (2026-12-27)
 
 - **Before:** "Ask Navon" had a sparkle in the reader's "…" menu and chat bubbles in the menu of selected words.

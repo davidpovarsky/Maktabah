@@ -21,10 +21,42 @@ enum MaayanotShortcutNote {
     }
 
     /// `source` is the reader's citation; `locator` is where the link in the note leads.
-    static func write(_ text: String = "", source: String, locator: TextLocator?, in scene: UIWindowScene?) {
-        open(.init(.note, from: .maayanot, placement: placement(in: scene),
+    static func write(_ text: String = "", as action: AppActionRequest.Action = .note, source: String,
+                      locator: TextLocator?, in scene: UIWindowScene?) {
+        open(.init(action, from: .maayanot, placement: placement(in: scene),
                    reference: ReaderPassageText.sourceName(citation: ReaderPassageText.withoutDirectionMarks(source)),
                    link: link(to: locator), text: ReaderPassageText.withoutDirectionMarks(text)), in: scene)
+    }
+
+    /// What else the shortcut can do with selected words. Nil until a shortcut that knows these
+    /// actions is released (`AppActionRequest.releasedShortcut`), so no button ends in an error.
+    static func menu(_ words: StudyWorkspaceText, text: String, isAvailable: (AppActionRequest.Action) -> Bool = offers,
+                     perform: @escaping @MainActor (AppActionRequest.Action) -> Void) -> UIMenu? {
+        let rows: [(AppActionRequest.Action, String, MaayanotIcon)] = [
+            (.ask, words("Ask in AI App", "שאלה באפליקציית ה-AI"), .askElsewhere),
+            (.task, words("New Task", "משימה חדשה"), .taskElsewhere),
+            (.menu, words("All \(AppActionRequest.shortcutName) Actions", "כל הפעולות של \(AppActionRequest.shortcutName)"), .shortcutActions),
+        ].filter { isAvailable($0.0) }
+        guard !rows.isEmpty else { return nil }
+        return UIMenu(title: words("More Actions", "פעולות נוספות"), image: UIImage(icon: .shortcutActions),
+                      identifier: .init("reader-shortcut-actions"), children: rows.map { row in
+            UIAction(title: row.1, image: UIImage(icon: row.2), identifier: .init("reader-shortcut-\(row.0.rawValue)"),
+                     attributes: accepts(text) ? [] : .disabled) { _ in perform(row.0) }
+        })
+    }
+
+    static func offers(_ action: AppActionRequest.Action) -> Bool {
+        #if DEBUG
+        // To see the hidden buttons in a simulator: `-maayanot.shortcutActions.preview YES`.
+        if UserDefaults.standard.bool(forKey: "maayanot.shortcutActions.preview") { return true }
+        #endif
+        return action.isAvailable
+    }
+
+    /// The settings of the shortcut hold more than the notes app once it knows the other actions.
+    static func chooseTitle(_ words: StudyWorkspaceText = .init(locale: .current)) -> String {
+        offers(.ask) ? words("Choose Apps for Notes, AI and Tasks", "בחירת אפליקציות להערות, ל-AI ולמשימות")
+            : words("Choose Notes App", "בחירת אפליקציית ההערות")
     }
 
     /// The shortcut's settings, where the notes app is chosen.
