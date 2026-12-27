@@ -220,7 +220,7 @@ extension MacReaderEditionTests {
             store.events.send(.updated(updated))
             #expect(reader.currentAnnotations.first?.note == "Edited")
             let id = try #require(saved.id)
-            let row = try #require(store.repository.loadAnnotationById(id))
+            let row = try #require(try store.repository.loadAnnotationById(id))
             #expect(row.type == .underline && row.backendLocator == saved.backendLocator)
             let exported = AnnotationJsonSerializer.object(for: row)
             #expect(exported["rangeLocation"] as? Int == saved.range.location)
@@ -240,7 +240,7 @@ extension MacReaderEditionTests {
             incoming.lastModified = (saved.lastModified ?? 0) + 1
             try #require(store.applyCloudKitChanges(annotationsToSave: [incoming], recordIdsToDelete: []))
             let id = try #require(saved.id)
-            let stored = try #require(store.repository.loadAnnotationById(id))
+            let stored = try #require(try store.repository.loadAnnotationById(id))
             #expect(stored.range == incoming.range && stored.rangeDiacritics == incoming.rangeDiacritics)
             let after = try #require(reader.annotationForJump(stored))
             #expect(after.range != before.range)

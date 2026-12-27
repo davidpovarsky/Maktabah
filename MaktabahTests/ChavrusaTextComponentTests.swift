@@ -711,7 +711,7 @@ struct ChavrusaTextComponentTests {
             backendID: "sefariaEmbedded",
             payloadJson: jsonStr
         )
-        #expect(event.eventName == "downloadProgress")
+        #expect(event.event == "downloadProgress")
         #expect(event.backendID == "sefariaEmbedded")
 
         if let pData = event.payloadJson?.data(using: .utf8),
