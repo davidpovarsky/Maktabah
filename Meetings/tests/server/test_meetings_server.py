@@ -452,6 +452,28 @@ class HTTPTests(Fixture):
             self.denied("membership_revoked",pnm.authorize,self.store,"x"*200)
             self.assertEqual(self.request("POST",path,{},guest["sessionToken"])[0],401)
 
+    def test_simultaneous_polls_wait_for_a_busy_request_slot(self):
+        # Use a single worker to reproduce the final occupied slot of a busy room.
+        self.server.slots=threading.BoundedSemaphore(1)
+        busy=threading.Event()
+        finish=threading.Event()
+        cleanup=self.server.cleanup_if_due
+        def slow_poll():
+            busy.set()
+            finish.wait(5)
+            cleanup()
+        with patch.object(self.server,"cleanup_if_due",slow_poll),ThreadPoolExecutor(2) as pool:
+            first=pool.submit(self.request,"GET","/healthz")
+            try:
+                self.assertTrue(busy.wait(5))
+                second=pool.submit(self.request,"GET","/healthz")
+                with self.assertRaises(TimeoutError):
+                    second.result(timeout=0.1)
+            finally:
+                finish.set()
+            self.assertEqual(first.result()[0],200)
+            self.assertEqual(second.result()[0],200)
+
     def test_http_admission_and_session_flow(self):
         code=self.store.invite(self.ht,self.room)["inviteCode"]
         status,headers,raw=self.request("POST","/v2/redeem",{"code":code,"role":"guest","displayName":"Test"})

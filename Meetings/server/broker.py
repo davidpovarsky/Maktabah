@@ -126,7 +126,8 @@ class Server(ThreadingMixIn,authority.Server):
         HTTPServer.__init__(self,addr,Handler)
 
     def process_request(self,request,client_address):
-        if not self.slots.acquire(blocking=False):
+        # Simultaneous study polls can briefly occupy the last HTTP slot.
+        if not self.slots.acquire(timeout=1):
             request.close()
             return
         try:super().process_request(request,client_address)
