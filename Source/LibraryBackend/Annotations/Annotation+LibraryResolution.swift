@@ -204,7 +204,12 @@ enum CrossBackendAnnotationResolver {
         if let locator = locator ?? segments.first?.locator, locator.backend != .otzaria {
             return MishnahEditionPolicy.preferred(for: locator.workKey) != nil || DefaultEditionPolicy.contains(locator.workKey)
         }
-        return segments.contains {
+        return drawsOtzariaMishnah(segments)
+    }
+
+    private static func drawsOtzariaMishnah(_ segments: [LibraryRenderedSegment]) -> Bool {
+        // Otzaria uses numeric book keys. The rendered credit identifies the bundled Mishnah.
+        segments.contains {
             $0.locator.backend == .otzaria && $0.segment.sourceCredit?.title == MishnahEditionPolicy.edition.title
         }
     }
@@ -245,14 +250,14 @@ enum CrossBackendAnnotationResolver {
         let lines = Dictionary(grouping: renderedSegments, by: \.locator)
         let work = work ?? renderedSegments.first?.locator.workKey
         let listed = work.map(DefaultEditionPolicy.contains) == true
-        let mishnah = work.map(MishnahEditionPolicy.works.contains) == true
+        let mishnah = work.map(MishnahEditionPolicy.works.contains) == true || drawsOtzariaMishnah(renderedSegments)
         var result: Resolution = ([], [])
         for mark in stored {
             guard isEditionMark(mark) else {
                 guard !requireQuote, mark.context.isEmpty, !LibraryStudyAnnotationScope.isStudyRecord(mark.ckRecordId) else { continue }
                 // A zero-length legacy Mishnah record has no highlight to draw.
                 let placeholder = mishnah && mark.backendLocator == nil && mark.range.length == 0 && mark.rangeDiacritics.length == 0
-                if !listed || placeholder { result.placed.append(mark) }
+                if (!listed && !mishnah) || placeholder { result.placed.append(mark) }
                 continue
             }
             guard let locator = mark.backendLocator, let candidates = lines[locator], candidates.count == 1,

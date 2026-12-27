@@ -449,7 +449,8 @@ enum CommentaryTests {
         guard var edit = marks.placed.first else { throw LibraryBackendError.invalidLocator }
         edit.note = "edited"
         let store = CommentaryEditStore(stored)
-        var reader = CommentaryEditReader(annotationStore: store, currentBook: .init(id: -7, book: malbim, backendLocator: jonah.locator),
+        let book = BooksData(id: -7, book: malbim, backendLocator: jonah.locator)
+        var reader = CommentaryEditReader(annotationStore: store, currentBook: book,
             backendSection: jonah, backendRenderModel: model, currentContentId: -9, contentText: model.text)
         try reader.updateAnnotation(edit)
         check(store.sent?.range == range && store.sent?.rangeDiacritics == range && store.sent?.context == stored.context
@@ -463,6 +464,21 @@ enum CommentaryTests {
         check(reader.searchTextVersion(for: place(ibnEzra, "1:1:1"), title: "Hit", language: "en") == .providerDefault
             && reader.searchTextVersion(for: place(malbim, "1:1:1", .sefariaEmbedded), title: "Hit", language: "en") == .providerDefault,
               "a different work or backend does not inherit a tab edition")
+
+        func globalIntent(_ hit: TextLocator, id: Int = -7) -> LibraryTextVersionIntent {
+            let search = CommentaryGlobalSearch(item: (hit, "Hit", "en"), manager: .init(openTabs: [(book, reader)]))
+            return search.textVersionIntent(for: .init(id: id, book: hit.workKey, backendLocator: hit))
+        }
+        check(globalIntent(target).resolved(preserving: reader.selectedTextVersion) == reader.selectedTextVersion,
+              "global search reopens the listed tab with its chosen or restored edition")
+        check(globalIntent(target, id: -99).resolved(preserving: nil) == nil,
+              "a new tab does not inherit the active tab's edition or the listed hit's version")
+        check(globalIntent(place(ibnEzra, "1:1:1")).resolved(preserving: reader.selectedTextVersion) == nil
+            && globalIntent(place(malbim, "1:1:1", .sefariaEmbedded)).resolved(preserving: reader.selectedTextVersion) == nil,
+              "a shared numeric book ID cannot transfer an edition to another work or backend")
+        check(globalIntent(place("Rashi on Genesis", "1:1:1")) == .exact(.init(title: "Hit", language: "en"))
+            && globalIntent(place("Rashi on Genesis", "1:1:1", .sefariaEmbedded)) == .providerDefault,
+              "global search keeps the previous search intents outside the table")
 
         let partialTranslation = try v3(malbim, "1", #"[["א"],["ב"]]"#, translation: #"[["one"],[]]"#)
         let translated = LibraryReaderRenderModel(section: partialTranslation, preferredMode: .translation)
@@ -493,6 +509,31 @@ enum CommentaryTests {
               "unquoted Mishnah notes are neither drawn nor counted")
     }
 
+    static func otzariaMarkChecks() {
+        func line(_ number: Int, at offset: Int, credit: LibraryTextCredit?) -> LibraryRenderedSegment {
+            let locator = TextLocator(backend: .otzaria, workKey: "book:7", position: .legacyLine(number))
+            let segment = LibraryTextSegment(locator: locator, heRef: nil, primaryText: "שלום", translation: nil, sourceCredit: credit)
+            return LibraryRenderedSegment(rangeLocation: offset, rangeLength: 4, segment: segment)
+        }
+        let credit = LibraryTextCredit(title: MishnahEditionPolicy.edition.title, language: "he", role: .source)
+        let first = line(10, at: 0, credit: credit)
+        let second = line(11, at: 5, credit: credit)
+        let range = first.range
+        let mark = Annotation(id: 51, bkId: 7, contentId: 10, range: range, rangeDiacritics: range,
+            colorHex: "#ffff00", type: .highlight, note: "saved", createdAt: 1, context: "",
+            page: 1, part: 1, backendLocator: second.locator)
+        func resolve(_ rows: [LibraryRenderedSegment]) -> CrossBackendAnnotationResolver.Resolution {
+            CrossBackendAnnotationResolver.resolution(forBookID: 7, contentID: 10, text: "שלום\nשלום",
+                locator: first.locator, renderedSegments: rows, repository: .init(rows: [mark]))
+        }
+        let mishnah = resolve([first, second])
+        check(mishnah.placed.isEmpty && mishnah.unplaced.isEmpty,
+              "an unquoted Otzaria Mishnah mark on line 11 cannot draw at saved offsets on line 10 or count")
+        let ordinary = resolve([line(10, at: 0, credit: nil), line(11, at: 5, credit: nil)])
+        check(ordinary.placed == [mark] && ordinary.unplaced.isEmpty,
+              "ordinary Otzaria text keeps its original legacy offset placement")
+    }
+
     static func interruptedReads() async throws {
         let work = "Rashi on Genesis"
         let page = try v3(work, "1", #"[["other"]]"#)
@@ -520,6 +561,7 @@ enum CommentaryTests {
     }
 
     static func main() async throws {
+        otzariaMarkChecks()
         try await interruptedReads()
         try await editionChecks()
         try await structureChecks()

@@ -18,6 +18,9 @@ trap 'rm -rf "$scratch"' EXIT
     sed -n '/^    func cleanedText() -> String {/,/^    }/p' Source/Core/TextProcessing/String+TextCleaning.swift
     echo '}'
     sed -n '/^struct LibraryStudyAnnotationScope:/,/^}/p' Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift
+    echo 'extension CommentaryGlobalSearch {'
+    sed -n '/^        func textVersionIntent(for book:/,/^        }/p' Source/ZayitSearch/UnifiedSearchSessionController.swift
+    echo '}'
     echo 'extension CommentaryEditReader {'
     sed -n '/^    func searchTextVersion(/,/^    }/p' Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift
     sed -n '/^    func updateAnnotation(_ annotation: Annotation) throws {/,/^}/p' Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift

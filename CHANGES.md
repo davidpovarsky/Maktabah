@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — Commentary pages with audited editions
 
-Opening a whole commentary page could bypass the edition checks for each group. The reader now checks source and translation separately in each group and credits the text shown, including downloads. Keep the full page, the search hit and the reader’s edition choice. Count only quoted marks that cannot be placed. Chapter notes stay in the notes list with their saved text and coordinates.
+Opening a whole commentary page could bypass the edition checks for each group. The reader now checks source and translation separately in each group and credits the text shown, including downloads. Keep the full page, the search hit and the reader’s edition choice. Count only quoted marks that cannot be placed. Chapter notes stay in the notes list with their saved text and coordinates. Global search respects the reopened tab’s choice, and Otzaria identifies the bundled Mishnah by its displayed credit so empty notes cannot highlight unrelated lines.
 
 ## Mac reader notes and search (2026-12-27)
 

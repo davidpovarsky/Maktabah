@@ -69,6 +69,13 @@ final class CommentaryEditStore {
     init(_ row: Annotation) { repository = .init(rows: [row]) }
     func updateAnnotation(_ row: Annotation) throws { sent = row }
 }
+struct CommentaryGlobalSearch {
+    struct Manager {
+        let openTabs: [(book: BooksData, viewModel: CommentaryEditReader)]
+    }
+    let item: (backendLocator: TextLocator?, versionTitle: String?, resultLanguage: String?)
+    let manager: Manager
+}
 struct CommentaryEditReader {
     let annotationStore: CommentaryEditStore
     let currentBook: BooksData?
