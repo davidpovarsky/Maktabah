@@ -31,7 +31,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     case search, searchInText, searchOptions, filter, sort, stopSearch, searchFailed
     case searchData, searchDataMissing, rebuildIndex
     // Notes and marks
-    case addNote, noteDraft, notesUnavailable, highlight, underline, markColor
+    case addNote, noteDraft, noteElsewhere, notesUnavailable, highlight, underline, markColor
     // Corrections of the text
     case suggestCorrection, photo
     // The note editor and its copies elsewhere
@@ -137,6 +137,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         // MARK: הערות וסימונים
         case .addNote: (.system("square.and.pencil"), "הוספת הערה")
         case .noteDraft: (.system("note.text.badge.plus"), "טיוטת הערה")
+        case .noteElsewhere: (.system("note.text"), "הערה באפליקציית ההערות")
         case .notesUnavailable: (.system("folder.badge.questionmark"), "ההערות אינן זמינות")
         case .highlight: (.system("highlighter"), "הדגשה")
         case .underline: (.system("underline"), "קו תחתון")

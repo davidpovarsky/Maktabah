@@ -1959,7 +1959,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             )
             if !menuChildren.isEmpty { actions.insert(customMenu, at: 1) }
             #if !MAKTABAH_EXTENSION
-            var passage = passageActions(sourceText: sourceText, sourceRange: sourceRange,
+            var passage = passageActions(in: textView, sourceText: sourceText, sourceRange: sourceRange,
                 original: originalParent, lifetime: miniAppsLifetime)
             if let model = originalParent.viewModel.backendRenderModel, SourceTextIdentity.sameBytes(model.text, sourceText),
                let target = TextCorrections.shared.target(in: model, range: sourceRange, version: {
@@ -1981,7 +1981,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
 
         #if !MAKTABAH_EXTENSION
         /// Copy with source, search and ask, for the words selected on the book page.
-        private func passageActions(sourceText: String, sourceRange: NSRange, original: iOSIbarotTextView,
+        private func passageActions(in textView: UITextView, sourceText: String, sourceRange: NSRange, original: iOSIbarotTextView,
                                     lifetime: AnnotationLocalEditorLifetime) -> [UIMenuElement] {
             guard let selected = substring(sourceText, in: sourceRange)?
                 .trimmingCharacters(in: .whitespacesAndNewlines), !selected.isEmpty else { return [] }
@@ -2008,6 +2008,13 @@ struct iOSIbarotTextView: UIViewRepresentable {
                     manager.searchEverywhere(query)
                 })
             }
+            let source = reader.getCopyCitation(at: sourceRange)
+            let locator = MaayanotShortcutNote.locator(of: sourceRange, in: reader)
+            result.append(action(MaayanotShortcutNote.title(words), .noteElsewhere, "reader-shortcut-note",
+                                 attributes: MaayanotShortcutNote.accepts(selected) ? [] : .disabled) { [weak textView] in
+                MaayanotShortcutNote.write(selected, source: source, locator: locator,
+                                           in: textView?.window?.windowScene)
+            })
             if let owner = original.hanlinOwner {
                 let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation(at: sourceRange)))
                 result.append(action(MaayanotHanlinNames.ask(words), .studyChat, "reader-ask-assistant",

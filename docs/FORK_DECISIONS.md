@@ -1360,3 +1360,16 @@ Reuse the segment resolver and store edit guard. Cache its results per published
 Guard Sefaria semantic navigation as a unit because its tickets require the routing host’s observation type. Linking that package on Mac would add an unused dependency. The embedded runtime storage helper and the reader’s two Otzaria line properties also have only iOS consumers. Keep the portable controls extracting the original bodies. Check active imports against each Mac target’s links in the source hygiene job.
 
 Keep Mac Sefaria downloads at `Application Support/Maktabah/SefariaOffline`. Neither Mac app has the iTorah App Group. Running the iOS migration against the container helper’s private fallback could relocate existing downloads without making them shared. Only iOS prepares shared storage.
+## Working with other apps
+
+### Buttons for other apps go through the iTorah shortcut
+- **What:** The app sends one request (what to do, the words, the source, a link, and which half of the screen it is
+  in) to the iTorah shortcut. The shortcut knows the learner's apps and opens the right one beside ours.
+- **Why:** iPadOS lets an app open another app but not place it in a window beside itself; Shortcuts can. The
+  learner chooses the notes app once for all our apps.
+- **Ruled out:** opening the notes app directly by its URL (no side window, and a list of apps in every app), and a
+  separate setting in each app.
+- **If undone:** each app needs its own list of notes apps, and notes cover the book.
+- **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
+- **Commit:** the one that adds this entry (`claude/note-button-20261227`).
+- **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.
