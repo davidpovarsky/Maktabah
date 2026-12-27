@@ -177,6 +177,21 @@ final class SefariaTextBeforeContentsTests: XCTestCase {
         }
     }
 
+    func testBooleanPagesRetainBufferedHitsWhenTheNextBatchFails() async throws {
+        for mode in [LibrarySearchMode.contains, .or] {
+            let store = service.makeStore()
+            func request(_ offset: Int) -> LibrarySearchRequest {
+                .init(query: #""page one" partial"#, offset: offset, limit: 10, options: .init(searchMode: mode))
+            }
+            let first = try await store.search(request(0))
+            let second = try await store.search(request(10))
+            let partial = try await store.search(request(20))
+            XCTAssertEqual([first.hits.count, second.hits.count, partial.hits.count], [10, 10, 5])
+            XCTAssertEqual(Set((first.hits + second.hits + partial.hits).map(\.id)).count, 25)
+            XCTAssertEqual(partial.nextOffset, 25)
+        }
+    }
+
     func testBooleanReverseRelevance() async throws {
         for mode in [LibrarySearchMode.contains, .or] {
             let page = try await service.makeStore().search(.init(query: #""page one" two"#, offset: 0, limit: 25,
@@ -295,7 +310,8 @@ private final class HeldSefaria: @unchecked Sendable {
     /// One result in the first part of a hundred; every later part fails.
     private static func searchAnswer(_ body: Data) -> (Int, Any) {
         let sent = try? JSONSerialization.jsonObject(with: body) as? [String: Any]
-        if let query = sent?["query"] as? String, ["page one", "two"].contains(query) {
+        if let query = sent?["query"] as? String, ["page one", "two", "partial"].contains(query) {
+            if query == "partial", sent?["start"] as? Int != 0 { return (503, [:]) }
             // The next batch ties the first in score but sorts before it by reference.
             let chapter = sent?["start"] as? Int == 0 ? 2 : 1
             let hits: [[String: Any]] = (1...25).map { n in

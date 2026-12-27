@@ -615,7 +615,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         var iterations = 0
         let started = ContinuousClock.now
 
-        while session.streams.contains(where: { $0.hasMoreRemote }) {
+        while session.uniqueHitsMap.count < targetCount, session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
             let activeIndices = session.streams.indices.filter { session.streams[$0].hasMoreRemote }
             guard !activeIndices.isEmpty else { break }
@@ -734,11 +734,18 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         let maxBatchesPerCall = 15
 
         typealias BatchResult = (termIndex: Int, rawHits: [SefariaSearchResponseDTO.Hit], total: Int)
-        var candidateKeys: [String] = []
+        func commonKeys() -> [String] {
+            guard let first = session.streams.first else { return [] }
+            return first.orderedLocators.filter { key in
+                session.streams.dropFirst().allSatisfy { $0.hitsByLocator[key] != nil }
+            }
+        }
+        // A previous batch can already supply this page, even if the next request fails.
+        var candidateKeys = commonKeys()
         var iterations = 0
         let started = ContinuousClock.now
 
-        while session.streams.contains(where: { $0.hasMoreRemote }) {
+        while candidateKeys.count < targetCount, session.streams.contains(where: { $0.hasMoreRemote }) {
             try Task.checkCancellation()
             let activeIndices = session.streams.indices.filter { session.streams[$0].hasMoreRemote }
             guard !activeIndices.isEmpty else { break }
@@ -805,10 +812,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 }
             }
 
-            guard !session.streams.isEmpty else { break }
-            candidateKeys = session.streams[0].orderedLocators.filter { key in
-                session.streams.dropFirst().allSatisfy { $0.hitsByLocator[key] != nil }
-            }
+            candidateKeys = commonKeys()
 
             let hasReachedTarget = candidateKeys.count >= targetCount
             let hasAtLeastOneForOffset = candidateKeys.count > request.offset
@@ -820,12 +824,6 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             if hasAtLeastOneForOffset,
                iterations >= maxBatchesPerCall || ContinuousClock.now - started > Self.longestWaitForMore {
                 break
-            }
-        }
-
-        if !session.streams.isEmpty {
-            candidateKeys = session.streams[0].orderedLocators.filter { key in
-                session.streams.dropFirst().allSatisfy { $0.hitsByLocator[key] != nil }
             }
         }
 
