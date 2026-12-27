@@ -30,7 +30,14 @@ final class MaayanotShortcutNoteTests: XCTestCase {
             XCTAssertEqual(route.presentation, .newTab)
             let section = try ActionAppIdentityBridge.appLocator(XCTUnwrap(route.content).sectionLocator)
             XCTAssertEqual(section.position, .canonicalRef(page))
+            let focus = try XCTUnwrap(route.content?.focusLocator, "the link must keep its line")
+            XCTAssertEqual(try ActionAppIdentityBridge.appLocator(focus).position, .canonicalRef(line))
         }
+        let long = String(repeating: "Abcdefghij", count: 12)
+        let shortened = try destination(MaayanotShortcutNote.link(to: TextLocator(
+            backend: .sefariaEmbedded, workKey: long, position: .canonicalRef(long + " 1:3"))))
+        XCTAssertNil(shortened.content?.focusLocator)
+        XCTAssertNotNil(shortened.content)
         let line = TextLocator(backend: .otzaria, workKey: "1234", position: .legacyLine(1200))
         let content = try XCTUnwrap(destination(MaayanotShortcutNote.link(to: line)).content)
         XCTAssertEqual(try ActionAppIdentityBridge.appLocator(content.sectionLocator), line)
