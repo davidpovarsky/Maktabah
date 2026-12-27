@@ -79,8 +79,9 @@ struct MaayanotNavonChatView: View {
             }
             .padding()
             // The list scrolls under this row, so without a background two texts lie on each other.
+            // The bar material is almost white here, a pale band under a beige list.
             .frame(maxWidth: .infinity)
-            .background(.bar)
+            .background(Color(uiColor: .appBackground))
             .accessibilityIdentifier("navon-long-chats")
         }
     }
@@ -109,7 +110,11 @@ private struct MaayanotNavonLongChatView: View {
                 if message.role == "assistant" { Text(MaayanotName.hanlin.text).font(.caption).foregroundStyle(.secondary) }
                 Text(message.content).textSelection(.enabled)
             }
+            .listRowBackground(Color(uiColor: .appCellBackground))
         }
+        // This screen is the app's own, so the SDK does not colour it: it was white beside the beige chat.
+        .scrollContentBackground(.hidden)
+        .background(Color(uiColor: .appBackground))
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }

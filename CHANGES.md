@@ -3,12 +3,18 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it. Major choices are in `docs/FORK_DECISIONS.md`.
 
+## 2026-12-27: Navon, the long chats keep the app's colours
+- **Was:** a pale band stood behind the "long chats" button of the chat list, and a long old chat opened on white.
+- **Changed:** both use the app's own background colours (`appBackground`, `appCellBackground`).
+- **Keep:** the button's row needs a background, because the list scrolls under it.
+- **Test:** none; colours only. To be seen on screen in the next build.
+
 ## 2026-12-27: Navon, a tapped source no longer ends in a false alert
 - **Was:** the verse opened and was marked, and then "the source is not available" appeared, for every Otzaria source.
 - **Changed:** `openNavonSource` asks the reader itself when the shared confirmation is in doubt (`native_effect_uncertain`).
 - **Why:** Otzaria loads the whole unit around a line, and the shared confirmation wants the loaded place to equal the asked one.
 - **Another book (new tab):** the first fix still gave the alert there. The reader is now asked for its text on screen without
-  the tab's saved marker, for up to a second (`readerContentOnScreen`). Not yet compiled or seen on screen.
+  the tab's saved marker, for up to a second (`readerContentOnScreen`). Seen on iPhone from the same book and from another.
 - **Keep:** the shared confirmation stays strict, and the line itself must be on screen (`ActionReaderDestination.isShown`).
 - **Test:** `testAVerseShownInsideItsChapterCountsAsOpened`.
 
