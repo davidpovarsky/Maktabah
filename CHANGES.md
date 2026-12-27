@@ -2,6 +2,7 @@
 
 ## External library metadata (2026-12-27)
 
+- Preparing the native SDK writes a Widget receipt and an installation record, which previously stopped the bridge even for a verified install. Check their exact published bytes, installer ownership and complete source validation. Reject any other SDK edit, incomplete installation or missing Node host input. Covered by two portable controls.
 - The project and package lock used iTorahAccountKit `f25c8406`. Pin both to `93b94d5e` for the shared revocation and account-switch fixes. Keep the gateway corrections from the previous revision and the existing app screens. The portable pin test checks both files.
 - The native Hanlin connection had no default deployment. It now uses the active shared iTorah account and the original native scene, revalidating identity on every credential request. Keep explicit OAuth deployments, exact-session teardown and account isolation.
 - Siri and Shortcuts can call the same four metadata actions through the existing Hanlin dispatcher. The open-book switch remains local. Do not publish selections, notes or trusted native mutations through this grant.

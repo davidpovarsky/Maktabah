@@ -1,7 +1,8 @@
 """Project the original SDK and its prepared native artifacts into one SwiftPM root."""
+import hashlib
 import os
 from pathlib import Path
-import shutil
+import runpy
 import subprocess
 import tempfile
 
@@ -57,14 +58,49 @@ def project(sdk, output, replacements):
             raise RuntimeError('Missing Hanlin bridge replacement ' + name)
 
 
+RECEIPT = '.hanlin-sdk/native-artifacts-installed.json'
+WIDGET = ('Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/'
+          'ExpoWidgets.bundle/original-runtime-receipt.json')
+# The complete published fifteen frameworks and five support groups at BASE.
+# Pin both the installer record and the Widget file in the verified support ZIP.
+GENERATED = {
+    RECEIPT: '0a7e160b80fdc72e93d066b0b67570b26fc848c1971ca743053ae9669fd41a5b',
+    WIDGET: '7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60',
+}
+
+
+def verify_preparation(sdk):
+    changes = set(git(sdk, 'status', '--porcelain=v1', '-z', '--untracked-files=all').split(b'\0')) - {b''}
+    if not changes and not (sdk / RECEIPT).exists():
+        return
+    # The native installer itself updates a tracked Widget receipt. No other
+    # staged, unstaged or untracked edits are part of the SDK preparation.
+    if not changes.issubset({(' M ' + WIDGET).encode(), ('?? ' + RECEIPT).encode()}):
+        raise RuntimeError('Unreviewed Hanlin SDK changes')
+    for name, expected in GENERATED.items():
+        path = sdk / name
+        if (path.resolve() != path or not path.is_file() or path.stat().st_mode & 0o111
+                or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
+            raise RuntimeError('Invalid Hanlin installer output: ' + name)
+    helper = 'Scripts/SDK/native_artifacts.py'
+    if (sdk / helper).resolve() != sdk / helper or (sdk / helper).read_bytes() != git(sdk, 'show', 'HEAD:' + helper):
+        raise RuntimeError('Changed Hanlin native validator')
+    native = runpy.run_path(str(sdk / helper))
+    managed = native['managed_source_outputs'](sdk)
+    if managed.get(WIDGET) != GENERATED[WIDGET]:
+        raise RuntimeError('Missing verified Hanlin Widget ownership')
+    catalog = native['load_catalog'](sdk / 'docs/native-artifacts.json')
+    native['verify_installed_source'](catalog, sdk, None, True)
+
+
 def prepare():
     sdk = ROOT / 'Vendor/HanlinSDK'
     if (not (sdk / '.git').exists() or sdk.is_symlink()
             or git(ROOT, 'rev-parse', 'HEAD:Vendor/HanlinSDK').decode().strip() != BASE
             or git(ROOT, 'rev-parse', ':Vendor/HanlinSDK').decode().strip() != BASE
-            or git(sdk, 'rev-parse', 'HEAD').decode().strip() != BASE
-            or git(sdk, 'status', '--porcelain', '--untracked-files=all')):
-        raise RuntimeError('Initialize the clean pinned Vendor/HanlinSDK first')
+            or git(sdk, 'rev-parse', 'HEAD').decode().strip() != BASE):
+        raise RuntimeError('Initialize the pinned Vendor/HanlinSDK first')
+    verify_preparation(sdk)
     if subprocess.run(['git', 'cat-file', '-e', BRIDGE + '^{commit}'], cwd=sdk,
                       stderr=subprocess.DEVNULL).returncode:
         # A partial clone keeps its origin filter and lazily materializes the four blobs.

@@ -1,9 +1,10 @@
 """Portable controls for the app's immutable Hanlin SDK composition."""
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import prepare_maayanot_bridge as bridge
 
@@ -50,6 +51,48 @@ class BridgeProjectionTests(unittest.TestCase):
         requirement = source.split(f'repositoryURL = "{account["location"]}";')[1].split('};')[0]
         self.assertIn('kind = revision;', requirement)
         self.assertIn(f'revision = {revision};', requirement)
+
+    def test_no_implicit_approval_of_partial_install_or_source_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for change in (' M Other.swift', 'M  ' + bridge.WIDGET, '?? unrelated'):
+                with patch.object(bridge, 'git', return_value=change.encode() + b'\0'):
+                    with self.assertRaisesRegex(RuntimeError, 'Unreviewed'):
+                        bridge.verify_preparation(root)
+            receipt = root / bridge.RECEIPT
+            receipt.parent.mkdir()
+            receipt.write_bytes(b'{}')
+            with patch.object(bridge, 'git', return_value=b''):
+                with self.assertRaisesRegex(RuntimeError, 'installer output'):
+                    bridge.verify_preparation(root)
+
+    def test_installer_receipt_still_requires_native_source_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            status = (' M ' + bridge.WIDGET + '\0?? ' + bridge.RECEIPT + '\0').encode()
+            helper = root / 'Scripts/SDK/native_artifacts.py'
+            helper.parent.mkdir(parents=True)
+            helper.write_bytes(b'')
+            pins = {}
+            for name in bridge.GENERATED:
+                path = root / name
+                path.parent.mkdir(parents=True)
+                path.write_bytes(name.encode())
+                pins[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+            catalog = object()
+            check = Mock()
+            validator = {'managed_source_outputs': lambda _: pins, 'load_catalog': lambda _: catalog,
+                         'verify_installed_source': check}
+            with patch.object(bridge, 'GENERATED', pins), patch.object(bridge.runpy, 'run_path', return_value=validator), \
+                    patch.object(bridge, 'git', side_effect=[status, b'', status, b'', status]):
+                bridge.verify_preparation(root)
+                check.assert_called_once_with(catalog, root, None, True)
+                check.side_effect = ValueError('Missing SDK input')
+                with self.assertRaisesRegex(ValueError, 'Missing SDK input'):
+                    bridge.verify_preparation(root)
+                (root / bridge.WIDGET).write_bytes(b'edited')
+                with self.assertRaisesRegex(RuntimeError, 'installer output'):
+                    bridge.verify_preparation(root)
 
     def test_project_and_dependency_pins(self):
         project = (bridge.ROOT / 'Maktabah.xcodeproj/project.pbxproj').read_text()
