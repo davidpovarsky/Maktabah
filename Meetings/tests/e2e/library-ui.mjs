@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from '@playwright/test';
 const [,,ticket,origin='https://localhost:18496',shots]=process.argv;
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--allow-loopback-in-peer-connection']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--allow-loopback-in-peer-connection',...(process.env.CHROMIUM_FLAGS??'').split('|').filter(Boolean)]});
 const open=async viewport=>{
   const context=await browser.newContext({ignoreHTTPSErrors:true,locale:'he-IL',viewport,deviceScaleFactor:shots?2:1,permissions:['camera','microphone']});
   const page=await context.newPage();page.setDefaultTimeout(20000);return page;

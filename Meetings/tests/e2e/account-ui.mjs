@@ -13,8 +13,10 @@ const open=async viewport=>{
 const shot=(page,name)=>shots?page.screenshot({path:`${shots}/${name}.png`}):undefined;
 const enter=async page=>{
   await page.waitForURL('**/pnm/');
-  for(let step=0;step<2;step++){await page.locator('button.primary-button').first().click();await page.waitForTimeout(1800);}
-  await page.locator('.external-display-link-wrapper iframe').waitFor();
+  // Whoever has chosen their devices before is asked for less.
+  const study=page.locator('.external-display-link-wrapper iframe'),next=page.locator('button.primary-button').first();
+  for(let step=0;step<20&&!await study.isVisible();step++){if(await next.isVisible())await next.click().catch(()=>{});await page.waitForTimeout(1500);}
+  await study.waitFor();
   return page.frameLocator('.external-display-link-wrapper iframe');
 };
 const session=page=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('itorah.meeting')));
@@ -87,7 +89,7 @@ try{
   assert.notEqual((await session(host)).roomID,first.roomID);
 
   // A link that claims a finished sign-in does not open a meeting by itself.
-  const requests=[];host.on('request',request=>{if(request.method()==='POST')requests.push(request.url());});
+  const requests=[];host.on('request',request=>{if(request.method()==='POST'&&request.url().includes('/api/meetings/'))requests.push(request.url());});
   await host.goto(origin+'/#signin=done');await host.getByText('נכנסים בשם').waitFor();await host.waitForTimeout(500);
   assert.deepEqual(requests,[]);
   await host.getByRole('button',{name:'יציאה מהחשבון'}).click();

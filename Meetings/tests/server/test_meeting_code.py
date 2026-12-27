@@ -121,7 +121,7 @@ class AccountMeetingTests(test_accounts.AccountTests):
         used = {grants[0]["roomID"]}
         with patch.object(self.server.accounts, "_in_use", side_effect=lambda room: room in used):
             self.assertEqual(self.room(dana)[0], 429, "a room that has just been opened is never closed")
-            later = self.server.store.clock() + 700
+            later = self.server.store.clock() + 61
             self.server.store.clock = lambda: later
             self.assertEqual(self.room(dana)[0], 200)
         with self.server.store.db() as db:

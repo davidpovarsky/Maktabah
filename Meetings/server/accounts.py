@@ -29,7 +29,7 @@ ACCESS_TTL = 900
 LOGIN_TTL = 600
 SESSION_TTL = 12 * 3600
 LIVE_ROOMS = 4
-IDLE_AFTER = 600
+OWN_IDLE_AFTER, IDLE_AFTER = 60, 600
 SESSION = "__Host-meetings"
 LOGIN = "__Host-meetings-login"
 CALLBACK = "/api/meetings/account/callback"
@@ -240,7 +240,7 @@ class Accounts:
     def _make_place(self, owner):
         """People leave a meeting without ending it. When there is no place for a new one, close the oldest
         room that nobody is in: first this account's own rooms, then any room."""
-        for own, limit in ((True, LIVE_ROOMS), (False, 16)):
+        for own, limit, idle in ((True, LIVE_ROOMS, OWN_IDLE_AFTER), (False, 16, IDLE_AFTER)):
             now = self.store.clock()
             with self.store.db() as db:
                 live = db.execute("SELECT r.id,r.created FROM m_rooms r LEFT JOIN m_account_rooms a ON a.room=r.id "
@@ -248,7 +248,7 @@ class Accounts:
                                   (now, own, owner)).fetchall()
             if len(live) < limit:
                 continue
-            room = next((r["id"] for r in live if r["created"] <= now - IDLE_AFTER and not self._in_use(r["id"])), None)
+            room = next((r["id"] for r in live if r["created"] <= now - idle and not self._in_use(r["id"])), None)
             reject(room is not None, 429, "too_many_rooms")
             with self.store.transaction() as db:
                 db.execute("UPDATE m_rooms SET ended=1 WHERE id=?", (room,))
