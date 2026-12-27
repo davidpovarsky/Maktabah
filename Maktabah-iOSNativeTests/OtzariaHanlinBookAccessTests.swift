@@ -6,6 +6,23 @@ import OtzariaActionCore
 /// The assistant reads the open book by default, the user can turn that off,
 /// and the default never brings another permission with it.
 final class OtzariaHanlinBookAccessTests: XCTestCase {
+    func testGrantCannotCrossBundleOrNamespace() {
+        for bundle in ["com.davidpovarsky.chavrusatext", "com.itorah.maayanot"] {
+            XCTAssertTrue(OtzariaHanlinDeviceGrant.accepts(bundleID: bundle, namespace: "otzaria"))
+            XCTAssertFalse(OtzariaHanlinDeviceGrant.accepts(bundleID: bundle, namespace: "anytype"))
+        }
+        XCTAssertFalse(OtzariaHanlinDeviceGrant.accepts(bundleID: "com.itorah.other", namespace: "otzaria"))
+    }
+
+    func testSiriUsesOnlyCanonicalMetadataActions() {
+        let ids = Set(MaayanotLibraryMetadataAction.allCases.map(\.rawValue))
+        XCTAssertEqual(ids, OtzariaHanlinHostAdapter.metadataReadActions)
+        XCTAssertEqual(OtzariaHanlinHostAdapter.metadataAction(for: "catalog.list-authors"), "catalog.listAuthors")
+        XCTAssertNil(OtzariaHanlinHostAdapter.metadataAction(for: "search.query"))
+        XCTAssertNil(OtzariaHanlinHostAdapter.metadataAction(for: "reader.get-section"))
+        XCTAssertNil(OtzariaHanlinHostAdapter.metadataAction(for: "unknown"))
+    }
+
     private let suite = "OtzariaHanlinBookAccessTests"
     private var defaults: UserDefaults!
 

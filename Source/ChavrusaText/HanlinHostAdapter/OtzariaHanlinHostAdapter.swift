@@ -350,6 +350,12 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         toolIDs.contains("reader.get-section") || toolIDs.contains("torah_get_section")
     }
 
+    /// Resolve a canonical action only against the tools issued for this scene.
+    static func metadataAction(for wireName: String) -> String? {
+        guard let action = names[wireName], metadataReadActions.contains(action) else { return nil }
+        return action
+    }
+
     // Explicit transport names. Do not sanitize arbitrary untrusted identifiers.
     private static let names: [String: String] = [
         "system.list-backends": "system.listBackends",

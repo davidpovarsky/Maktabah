@@ -262,10 +262,13 @@ final class OtzariaHanlinChatOwner {
         open(initialDraft: composerText)
     }
 
-    /// Real deployment injection is observed at the original native root. Nil
-    /// has no connection factory. Replacement first joins the old exact native
-    /// authority, including an in-flight original installation factory.
-    func configureExternalDeployment(_ deployment: OtzariaHanlinExternalDeployment?) async {
+    /// Recheck shared sign-in on foreground without retiring an unchanged host.
+    func configureExternalDeployment(_ supplied: OtzariaHanlinExternalDeployment?) async {
+        let deployment = supplied ?? OtzariaHanlinExternalDeployment.currentAccount()
+        if supplied == nil, let current = externalDeployment, let deployment,
+           current.credentials is HanlinAccountBridgeCredentials,
+           current.id == deployment.id, current.device.deviceID == deployment.device.deviceID,
+           current.scope == deployment.scope, configurationInFlight == nil { return }
         if externalDeployment === deployment, configurationInFlight == nil { return }
         let ticket = UUID()
         configurationChange = ticket; configurationInFlight = ticket

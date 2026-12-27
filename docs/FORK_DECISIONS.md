@@ -1236,3 +1236,7 @@ first compiled and run in the second integration build. Until then they are unpr
 
 - Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
 - Queue native callbacks in call order and check host identity when applying them. Keeping ready flags across attachment could admit a replacement host before it is ready. Preserve the session replacement retry and its original deadline. `SefariaLifecycleTests` covers both decisions.
+
+### Shared account for the native library bridge (2026-12-27)
+- Reuse the original host authority, metadata catalog and Hanlin dispatcher. A shared account requests an enrolled device grant for the exact scene and profile. A separate privileged user-data session or reuse of the local book permission would broaden the original scope.
+- A whole SDK replacement would lose newer presentation and composer work. The Podfile prepares a single SDK root in DerivedData from the original clean submodule plus four pinned non-UI bridge files. Preserve both revisions and the checks in `Scripts/CI/prepare_maayanot_bridge.py` until the SDK lines converge.

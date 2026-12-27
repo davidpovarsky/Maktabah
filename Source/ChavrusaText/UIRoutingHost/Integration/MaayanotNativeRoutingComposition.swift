@@ -5,6 +5,7 @@ import OtzariaActionCore
 import OtzariaUIRouting
 import ChavrusaUIRoutingHost
 import HanlinHostContracts
+import HanlinAgentCore
 import HanlinPlatformContracts
 
 /// One process composition using S's real singleton, one Core actor and I's
@@ -78,6 +79,8 @@ final class MaayanotNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let locale: String
     }
     private struct HanlinRegistration {
+        weak var host: OtzariaHanlinHostAdapter?
+        weak var dispatcher: HanlinHostDispatcher?
         let session: HanlinHostSession
         let binding: OtzariaHanlinBinding
         let observed: HanlinSourceObservation
@@ -751,6 +754,44 @@ extension MaayanotNativeRoutingComposition {
         return prepared
     }
 
+    /// Keep the external dispatcher across an exact-session reconnect without retaining the scene.
+    func shareDispatcher(_ dispatcher: HanlinHostDispatcher, host: OtzariaHanlinHostAdapter,
+                         for session: HanlinHostSession) throws {
+        let (id, _, active) = try hanlinRegistration(for: session.context)
+        guard active.session == session else { throw HanlinHostError.staleContext }
+        scenes[id]?.hanlin?.host = host
+        scenes[id]?.hanlin?.dispatcher = dispatcher
+    }
+
+    func invokeLibraryMetadata(action: String, arguments: String) async throws -> String {
+        let available = scenes.values.filter { $0.session.mounted && $0.session.foreground }
+        guard available.count == 1, let entry = available.first, let manager = entry.manager,
+              entry.pendingHanlinReadConsent == nil,
+              OtzariaHanlinHostAdapter.metadataReadActions.contains(action) else { throw HanlinHostError.denied }
+        let issued: (host: OtzariaHanlinHostAdapter, session: HanlinHostSession)
+        if let active = entry.hanlin {
+            guard let host = active.host, active.navigation == nil else { throw HanlinHostError.staleContext }
+            issued = (host, active.session)
+        } else {
+            issued = try makeHanlinHostSession(manager: manager, conversationID: UUID())
+        }
+        defer { if entry.hanlin == nil { closeHanlinHostSession(issued.session) } }
+        let catalog = try await issued.host.catalog(for: issued.session.context)
+        try validateHanlinHostSession(issued.session)
+        guard let tool = catalog.tools.first(where: {
+            $0.writeGuarantee == .readOnly &&
+            OtzariaHanlinHostAdapter.metadataAction(for: $0.route.logicalToolID.localToolID.rawValue) == action
+        }) else { throw HanlinHostError.unknownTool }
+        let dispatcher = entry.hanlin?.dispatcher ?? HanlinHostDispatcher(host: issued.host)
+        let receipt = try await dispatcher.dispatch(alias: tool.route.alias, argumentsJSON: arguments,
+            providerCallID: UUID().uuidString, runID: UUID(), step: 0, session: issued.session,
+            catalog: catalog, limits: try HanlinToolInvocationLimits())
+        try validateHanlinHostSession(issued.session)
+        guard receipt.context == issued.session.context, case .completed(let content) = receipt.result.outcome,
+              content.count == 1, case .text(let result) = content[0] else { throw HanlinHostError.staleContext }
+        return result
+    }
+
     /// The existing profile/group and native mapping own the SDK namespace.
     /// The scene-owned chat composes the original SDK; this authority exposes
     /// metadata/navigation by default. Only the explicit current-work connection
@@ -819,7 +860,7 @@ extension MaayanotNativeRoutingComposition {
         // can exhaust unrelated scenes or later conversations.
         let adapter = try OtzariaHanlinHostAdapter(core: core, authority: self)
         invalidateHanlin(sceneID: sceneID)
-        scenes[sceneID]?.hanlin = .init(session: session, binding: binding, observed: observed,
+        scenes[sceneID]?.hanlin = .init(host: adapter, session: session, binding: binding, observed: observed,
             invalidated: invalidated, readScope: readScope,
             requiredConfigurationID: readConnection?.configurationID, configuredConnectionID: nil, navigation: nil)
         return (adapter, session)

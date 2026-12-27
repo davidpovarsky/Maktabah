@@ -1,24 +1,32 @@
 #if os(iOS)
 import Foundation
 import SwiftUI
+import UIKit
+import iTorahAccountKit
 import HanlinHostContracts
 import HanlinAgentCore
 import HanlinExternalBridge
 import HanlinExternalBridgeUI
 import HanlinPlatformContracts
 
-/// Installed by the original account/deployment owner. Its process-owned OAuth
-/// client already owns the verified issuer/subject/resource and Keychain actor.
+// The cov01 target projection only requests a grant. The gateway verifies enrollment.
+enum OtzariaHanlinDeviceGrant {
+    static func accepts(bundleID: String, namespace: String) -> Bool {
+        (bundleID == "com.davidpovarsky.chavrusatext" || bundleID == "com.itorah.maayanot")
+            && namespace == "otzaria"
+    }
+}
+
 /// A model endpoint/key is never a deployment or an external identity verifier.
 @MainActor
 final class OtzariaHanlinExternalDeployment {
     let id: String
     let gatewayURL: URL
-    let credentials: HanlinBridgeOAuthClient
+    let credentials: any HanlinBridgeCredentialProvider
     let device: HanlinBridgeDeviceIdentity
     let scope: HanlinBridgeScopeDisplay
-    let maximumAuthorityLifetime: TimeInterval
-    let authorizationSession: HanlinBridgeOAuthAuthorizationSession
+    let authorize: @MainActor @Sendable () async throws -> Date
+    let bind: @MainActor @Sendable (HanlinHostContext) async throws -> Void
     private let validateOriginalAccount: @MainActor @Sendable () throws -> Void
 
     init(id: String, gatewayURL: URL, credentials: HanlinBridgeOAuthClient,
@@ -41,9 +49,56 @@ final class OtzariaHanlinExternalDeployment {
         self.credentials = credentials
         self.device = device
         self.scope = scope
-        self.maximumAuthorityLifetime = maximumAuthorityLifetime
-        self.authorizationSession = authorizationSession
+        self.authorize = {
+            try await credentials.authorize(using: authorizationSession)
+            return Date().addingTimeInterval(maximumAuthorityLifetime)
+        }
+        self.bind = { _ in }
         self.validateOriginalAccount = validateOriginalAccount
+        try validateOriginalAccount()
+    }
+
+    static func currentAccount() -> OtzariaHanlinExternalDeployment? {
+        ITorahAccountStore.shared.reloadFromSharedKeychain()
+        guard let session = ITorahAccountStore.shared.activeSession,
+              let bundleID = Bundle.main.bundleIdentifier,
+              let deviceID = session.deviceID ?? UIDevice.current.identifierForVendor?.uuidString,
+              let gateway = URL(string: "https://mcp.itorah.pp.ua") else { return nil }
+        return try? OtzariaHanlinExternalDeployment(account: session.account, bundleID: bundleID,
+                                                     deviceID: deviceID, gateway: gateway)
+    }
+
+    private init(account: ITorahAccount, bundleID: String, deviceID: String, gateway: URL) throws {
+        guard !account.subject.isEmpty,
+              OtzariaHanlinDeviceGrant.accepts(bundleID: bundleID, namespace: "otzaria") else {
+            throw HanlinHostError.denied
+        }
+        id = account.subject
+        gatewayURL = gateway
+        scope = .init(account: account.username)
+        device = try .init(deviceID: deviceID, deviceName: UIDevice.current.name, appName: "מעיינות")
+        let currentToken: @MainActor @Sendable () throws -> String = {
+            let store = ITorahAccountStore.shared
+            store.reloadFromSharedKeychain()
+            guard let active = store.activeSession, !active.sessionToken.isEmpty,
+                  active.account.subject == account.subject,
+                  (active.deviceID ?? UIDevice.current.identifierForVendor?.uuidString) == deviceID else {
+                throw HanlinExternalBridgeError.unauthenticated
+            }
+            return active.sessionToken
+        }
+        let provider = HanlinAccountBridgeCredentials(service: "maayanot", appID: bundleID,
+            deviceID: deviceID, sessionToken: { try await currentToken() })
+        credentials = provider
+        validateOriginalAccount = { _ = try currentToken() }
+        // The SDK renews short device leases and checks the account on every request.
+        authorize = { _ = try currentToken(); return .distantFuture }
+        bind = { context in
+            guard OtzariaHanlinDeviceGrant.accepts(bundleID: bundleID, namespace: context.namespace.app)
+            else { throw HanlinHostError.denied }
+            _ = try currentToken()
+            await provider.bind(context)
+        }
         try validateOriginalAccount()
     }
 
@@ -104,13 +159,11 @@ final class OtzariaHanlinExternalAuthority {
             authorizeConnection: { [self] in
                 try validateSource()
                 let ticket = epoch
-                try await deployment.credentials.authorize(using: deployment.authorizationSession)
+                let expiration = try await deployment.authorize()
                 try Task.checkCancellation()
                 guard ticket == epoch else { throw HanlinHostError.staleContext }
                 try validateSource()
-                // Only this explicit original OAuth/Connect action renews the
-                // bounded opt-in. Automatic retry cannot extend its deadline.
-                authorizedUntil = Date().addingTimeInterval(deployment.maximumAuthorityLifetime)
+                authorizedUntil = expiration
             })
     }
 
@@ -212,7 +265,8 @@ final class OtzariaHanlinExternalAuthority {
                 // No local name/schema copy. The original native metadata-only
                 // binding and Core policy determine these actual current aliases.
                 let aliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
-                guard !aliases.isEmpty, aliases.count <= 128 else { throw HanlinHostError.denied }
+                guard !aliases.isEmpty else { throw HanlinHostError.denied }
+                try await deployment.bind(context)
                 try require(session, ticket: ticket)
                 guard authorizedUntil == expiration, expiration > Date() else {
                     throw HanlinExternalBridgeError.expiredLease
@@ -278,6 +332,8 @@ final class OtzariaHanlinExternalAuthority {
         do {
             guard !closed, ticket == epoch else { throw HanlinHostError.staleContext }
             try validateSource()
+            guard let host, let dispatcher else { throw HanlinHostError.staleContext }
+            try composition.shareDispatcher(dispatcher, host: host, for: issued.session)
             try composition.validateHanlinHostSession(issued.session)
             guard issued.session.conversationID == conversationID,
                   issued.session.context.selectionReferences.isEmpty,
@@ -318,7 +374,7 @@ private struct OtzariaHanlinBridgeSceneKey: EnvironmentKey {
 
 extension EnvironmentValues {
     /// The canonical native deployment/account owner supplies its real identity
-    /// and authorization session. Nil shows disabled original P3 settings.
+    /// and authorization session. With no override, resolve the shared account.
     var otzariaHanlinExternalDeployment: OtzariaHanlinExternalDeployment? {
         get { self[OtzariaHanlinExternalDeploymentKey.self] }
         set { self[OtzariaHanlinExternalDeploymentKey.self] = newValue }

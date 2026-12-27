@@ -21,6 +21,7 @@
 		95AC139B33AD4C11A14A5557 /* MaayanotSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaayanotSearchSnippetFormatter.swift */; };
 		DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */; };
 		DA1A20261225000000000002 /* MaayanotOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261225000000000001 /* MaayanotOpening.swift */; };
+		DA1A20261227000000000005 /* iTorahAccountKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A20261227000000000004 /* iTorahAccountKit */; };
 		DA1A20261221000000000005 /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A20261221000000000004 /* iTorahDiagnosticsKit */; };
 		F5B7AD9BDB9271AFAEECC004 /* Names.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */; };
 		F5B7AD9BDB9271AFAEECC003 /* MaayanotName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */; };
@@ -8324,6 +8325,7 @@
 		F30577472FA46222005732C6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				DA1A20261227000000000005 /* iTorahAccountKit in Frameworks */,
 				DA1A20261221000000000005 /* iTorahDiagnosticsKit in Frameworks */,
 				9DDFF1C69B69898A4BE82BCA /* HanlinHostContracts in Frameworks */,
 				D70A050AAEEBA3EE32684930 /* HanlinApplication in Frameworks */,
@@ -10682,6 +10684,7 @@
 			);
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
+				DA1A20261227000000000004 /* iTorahAccountKit */,
 				DA1A20261221000000000004 /* iTorahDiagnosticsKit */,
 				F4F6F6D782A07742DDB6DFC4 /* HanlinHostContracts */,
 				806C0D834E1B1ACFDEC8F0A7 /* HanlinApplication */,
@@ -10927,6 +10930,7 @@
 				0BB8AE99FA78D165FAA53520 /* MaayanotBackgroundCore */,
 				CD7A779DD168BF5661C8A6E6 /* Original NotebookKit package */,
 				4A9FE1115BECC35F51ABA805 /* Settings-iOS */,
+				DA1A20261227000000000003 /* XCRemoteSwiftPackageReference "iTorahAccountKit" */,
 				DA1A20261221000000000003 /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -15138,7 +15142,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK; };
+		7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */ = {isa = XCLocalSwiftPackageReference; relativePath = DerivedData/MaayanotBridge/HanlinSDK; };
 		AE1220261220000000000040 /* iTorahCommunicationKit */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/iTorahCommunicationKit; };
         66370DCD8947589AD0EB9BEB /* CommandPalette source fork */ = {
             isa = XCLocalSwiftPackageReference;
@@ -15230,6 +15234,14 @@
 				revision = 43824c32b71f11fa0f4052f57c745a78d3030baa;
 			};
 		};
+		DA1A20261227000000000003 /* XCRemoteSwiftPackageReference "iTorahAccountKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
+			requirement = {
+				kind = revision;
+				revision = f25c8406a9972933a48d7e978956da40006258bd;
+			};
+		};
 		DA1A20261221000000000003 /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/davidpovarsky/iTorahDiagnosticsKit.git";
@@ -15241,6 +15253,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DA1A20261227000000000004 /* iTorahAccountKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA1A20261227000000000003 /* XCRemoteSwiftPackageReference "iTorahAccountKit" */;
+			productName = iTorahAccountKit;
+		};
 		DA1A20261221000000000004 /* iTorahDiagnosticsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DA1A20261221000000000003 /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */;

@@ -31,6 +31,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
     private struct DeploymentObservation: Hashable {
         let owner: ObjectIdentifier?
         let deployment: ObjectIdentifier?
+        let active: Bool
     }
     private struct BridgeAvailability: Hashable {
         let scene: ObjectIdentifier
@@ -60,7 +61,8 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
             }
             .onDisappear { _ = scene.suspend() }
             .task(id: DeploymentObservation(owner: owner.map(ObjectIdentifier.init),
-                                           deployment: deployment.map(ObjectIdentifier.init))) {
+                                           deployment: deployment.map(ObjectIdentifier.init), active: phase == .active)) {
+                guard phase == .active else { return }
                 await owner?.configureExternalDeployment(deployment)
             }
             .modifier(MaayanotHanlinPresentationOverlay(owner: owner))

@@ -2,6 +2,10 @@ require_relative 'Scripts/CI/system-extension-pods'
 require_relative 'Scripts/CI/glog-textual-headers'
 require_relative 'Scripts/CI/original-expo-pods'
 
+raise 'Could not prepare the pinned Hanlin bridge' unless system(
+  'python3', File.join(__dir__, 'Scripts/CI/prepare_maayanot_bridge.py')
+)
+
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
 upstream_dir = File.expand_path('Vendor/SefariaMobile/Upstream', __dir__)

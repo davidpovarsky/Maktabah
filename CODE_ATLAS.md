@@ -102,6 +102,8 @@
 
 ## איפה משלבים שינוי
 
+- בענף `codex/external-agents`, הכנת חיבור נבון נעשית ב־`Scripts/CI/prepare_maayanot_bridge.py` והבדיקות ב־`Scripts/CI/test_maayanot_bridge.py`. החיבור משתמש ב־`HanlinHostAdapter` וב־`UIRoutingHost/Integration` הקיימים.
+
 | תפקיד | מקום בעץ | דוגמה או הצהרה | השוואת הדוגמה |
 |---|---|---|---|
 | מודל | [`Source/Otzaria/Domain`](https://github.com/davidpovarsky/Maktabah/tree/0fb345999ded39a2d68e91e348d449bd06b2408c/Source/Otzaria/Domain) | [`Source/Otzaria/Domain/OtzariaModels.swift`](https://github.com/davidpovarsky/Maktabah/blob/0fb345999ded39a2d68e91e348d449bd06b2408c/Source/Otzaria/Domain/OtzariaModels.swift)  | ללא התאמה במקור |

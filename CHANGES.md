@@ -1,5 +1,11 @@
 # Maayanot changes
 
+## External library metadata (2026-12-27)
+
+- The native Hanlin connection had no default deployment. It now uses the active shared iTorah account and the original native scene, revalidating identity on every credential request. Keep explicit OAuth deployments, exact-session teardown and account isolation.
+- Siri and Shortcuts can call the same four metadata actions through the existing Hanlin dispatcher. The open-book switch remains local. Do not publish selections, notes or trusted native mutations through this grant.
+- The app SDK had newer presentation fixes and lacked the gateway transport. During Pod preparation, verify the four reviewed bridge sources and compose one ignored SwiftPM tree over the pinned SDK. Preserve all other SDK sources, native inputs and UI. The portable composition controls and OtzariaHanlinBookAccessTests guard these boundaries.
+
 ## Embedded Sefaria after a library switch
 
 - **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The two switch tests in `SefariaLifecycleTests` cover this.
