@@ -469,6 +469,15 @@ struct iPadLayout: View {
     /// A narrow window has the iPhone's bar and its search field below the title (owner's choice, 2026-12-27).
     private var hasPhoneBar: Bool { horizontalSizeClass == .compact }
 
+    // Both have their types written out: inside the page's long expression the compiler has to guess them.
+    private var libraryBarBackground: Visibility { hasPhoneBar ? .automatic : .hidden }
+
+    /// The narrow bar has no button for the shelves, so the list's "…" menu offers them.
+    private var showShelvesFromMenu: (@MainActor @Sendable () -> Void)? {
+        guard hasPhoneBar, libraryShowsList else { return nil }
+        return { libraryShowsList = false }
+    }
+
     @ViewBuilder
     private var viewerTabContent: some View {
         if hasPhoneBar {
@@ -492,8 +501,7 @@ struct iPadLayout: View {
             Group {
                 if showsList {
                     iOSLibraryView()
-                        .environment(\.libraryShowsShelves,
-                                     hasPhoneBar && libraryShowsList ? { libraryShowsList = false } : nil)
+                        .environment(\.libraryShowsShelves, showShelvesFromMenu)
                 } else {
                     MaayanotLibraryHomeView(zoom: readerZoom, zoomSource: $pendingZoomSource)
                 }
@@ -541,7 +549,7 @@ struct iPadLayout: View {
             .background(Color.appBackground.ignoresSafeArea())
             .modifier(NarrowPageColouredBar(isNarrow: hasPhoneBar))
         }
-        .toolbarBackground(hasPhoneBar ? .automatic : .hidden, for: .navigationBar)
+        .toolbarBackground(libraryBarBackground, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
         .accessibilityElement(children: .contain)
