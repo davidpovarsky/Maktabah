@@ -114,7 +114,7 @@ struct LibraryLoadFailureView: View {
         ContentUnavailableView {
             Label(text("Library Unavailable", "הספרייה אינה זמינה"), icon: .library)
         } description: { Text(message) } actions: {
-            Button(text("Try Again", "ניסיון נוסף")) { Task { await retry() } }
+            Button(text("Try Again", "ניסיון נוסף"), icon: .retry) { Task { await retry() } }
         }
     }
 }

@@ -260,7 +260,8 @@ struct SefariaSearchResponseDTO: Decodable, Sendable {
                 if let container = try? decoder.container(keyedBy: CodingKeys.self),
                    let integer = try? container.decodeIfPresent(Int.self, forKey: .value), integer >= 0 {
                     self.value = integer
-                    self.relation = try container.decodeIfPresent(String.self, forKey: .relation)
+                    // Only the plain number above is exact without a word about it.
+                    self.relation = try container.decodeIfPresent(String.self, forKey: .relation) ?? "unknown"
                     return
                 }
                 throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
@@ -297,13 +298,12 @@ struct SefariaSearchResponseDTO: Decodable, Sendable {
         enum CodingKeys: String, CodingKey { case score = "_score", source = "_source", highlight }
     }
     let hits: Hits
+    /// The service gave up before it had looked everywhere.
     let timedOut: Bool?
     let shards: SefariaExactSearchStatusDTO.Shards?
-
+    /// Out of time, or a part of the index failed: what was not found may still exist.
+    var isUnfinished: Bool { timedOut == true || (shards?.failed ?? 0) > 0 }
     enum CodingKeys: String, CodingKey { case hits, timedOut = "timed_out", shards = "_shards" }
-
-    /// The server ran out of time, or a part of it failed: what it did not find may still exist.
-    var isIncomplete: Bool { timedOut == true || (shards?.failed ?? 0) > 0 }
 }
 
 struct SefariaRelatedDTO: Decodable, Sendable {

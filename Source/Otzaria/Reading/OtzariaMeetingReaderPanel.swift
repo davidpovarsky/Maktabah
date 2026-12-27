@@ -241,27 +241,27 @@ struct OtzariaMeetingReaderPanel: View {
         Form {
             if meeting.connected {
                 CommunicationRoomPanel(session:meeting.session) { throw StudySharingFailure.refused }
-                Button(he ? "חזרה למציג" : "Return to presenter") {
+                Button(he ? "חזרה למציג" : "Return to presenter", icon: .returnToPresenter) {
                     Task {
                         await meeting.returnToPresenter(navigation)
                         if !meeting.failed && meeting.connected { dismiss() }
                     }
                 }.disabled(meeting.busy)
                 if let invite = meeting.invite { ShareLink(item:invite) }
-                Button(he ? "הצגת מקור קיים" : "Present room source") { Task { await meeting.present(reader) } }.disabled(meeting.busy)
+                Button(he ? "הצגת מקור קיים" : "Present room source", icon: .present) { Task { await meeting.present(reader) } }.disabled(meeting.busy)
             } else if meeting.busy { ProgressView() }
             else {
-                Toggle(he ? "אירוח" : "Host",isOn:$host)
+                Toggle(he ? "אירוח" : "Host", icon: .host, isOn:$host)
                 TextField(he ? "שם" : "Name",text:$name)
                 SecureField(he ? "קוד" : "Code",text:$code)
-                Button(he ? "כניסה" : "Join") {
+                Button(he ? "כניסה" : "Join", icon: .join) {
                     let input = code.trimmingCharacters(in:.whitespacesAndNewlines)
                     code = ""
                     Task { await meeting.join(code:input,name:name,host:host,reader:reader) }
                 }
             }
             if meeting.busy || meeting.connected {
-                Button(he ? "יציאה" : "Leave",role:.destructive) { Task { await meeting.leave() } }
+                Button(he ? "יציאה" : "Leave", icon: .leave, role:.destructive) { Task { await meeting.leave() } }
             }
             if meeting.failed { Text(he ? "הפעולה נכשלה" : "Action failed").foregroundStyle(.red) }
         }

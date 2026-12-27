@@ -66,7 +66,9 @@ struct MaayanotPDFReadingScreen: View {
                 }
                 .pickerStyle(.inline)
                 if layout == .pages {
-                    Toggle(text("Turn from Right to Left", "דפדוף מימין לשמאל"), isOn: $turnsRightToLeft)
+                    Toggle(isOn: $turnsRightToLeft) {
+                        Label(text("Turn from Right to Left", "דפדוף מימין לשמאל"), icon: .pageTurnDirection)
+                    }
                 }
             } label: {
                 Label(text("More", "עוד"), icon: .more)

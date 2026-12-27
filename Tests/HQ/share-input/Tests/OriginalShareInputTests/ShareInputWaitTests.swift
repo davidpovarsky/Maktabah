@@ -55,8 +55,11 @@ final class ShareInputWaitTests: XCTestCase {
 
     /// What an app shares as a plain string reaches the extension like this: `loadObject` fails, `loadItem` has the text.
     private final class PlainStringFromAnotherApp: NSItemProvider, @unchecked Sendable {
+        private(set) var objectWasAskedFor = false
+        override func canLoadObject(ofClass aClass: any NSItemProviderReading.Type) -> Bool { true }
         override func loadObject(ofClass aClass: any NSItemProviderReading.Type,
                                  completionHandler: @escaping @Sendable ((any NSItemProviderReading)?, (any Error)?) -> Void) -> Progress {
+            objectWasAskedFor = true
             completionHandler(nil, CocoaError(.coderReadCorrupt))
             return Progress()
         }
@@ -68,6 +71,7 @@ final class ShareInputWaitTests: XCTestCase {
             completion?("In the beginning" as NSString, nil)
         }
         let input = try await MaayanotExtensionInputLoader.load(items: item([shared]))
+        XCTAssertTrue(shared.objectWasAskedFor, "the reading that fails was skipped, so this test proves nothing")
         XCTAssertEqual(input.text, "In the beginning")
     }
 

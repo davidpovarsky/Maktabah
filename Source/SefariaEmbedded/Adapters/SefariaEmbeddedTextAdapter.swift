@@ -47,6 +47,8 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
             "ref": canonicalRef,
             "context": true,
             "fallbackOnDefaultVersions": true,
+            // Sefaria's own alert would cover the reader's page and hold the request until a button is pressed.
+            "failSilently": true,
         ]
 
         let paramsData = try JSONSerialization.data(withJSONObject: params)

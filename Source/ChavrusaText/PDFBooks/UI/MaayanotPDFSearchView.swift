@@ -120,7 +120,7 @@ struct MaayanotPDFSearchView: View {
                 ContentUnavailableView {
                     Label(text("Search Failed", "החיפוש נכשל"), icon: .searchFailed)
                 } actions: {
-                    Button(text("Try Again", "ניסיון נוסף")) { model.search(in: session) }
+                    Button(text("Try Again", "ניסיון נוסף"), icon: .retry) { model.search(in: session) }
                 }
             } else {
                 ContentUnavailableView(text("No Results", "לא נמצאו תוצאות"), icon: .search,

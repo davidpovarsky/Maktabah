@@ -57,17 +57,16 @@ final class ShareFirstSearchTests: XCTestCase {
         XCTAssertTrue(plain.hits.isEmpty)
         let exact = try await page(#"{"value":0,"relation":"eq"}"#)
         XCTAssertTrue(exact.hits.isEmpty)
-        do {
-            _ = try await page(#"{"value":0,"relation":"gte"}"#)
-            XCTFail("a count that says \"at least\" does not prove that nothing was found")
-        } catch {}
-        do {
-            _ = try await page("0", timedOut: true)
-            XCTFail("a server that ran out of time did not look everywhere")
-        } catch {}
+        // "At least none", a count without its meaning, and a search that was cut short prove nothing.
+        for (total, timedOut) in [(#"{"value":0,"relation":"gte"}"#, false), (#"{"value":0}"#, false), ("0", true)] {
+            do {
+                _ = try await page(total, timedOut: timedOut)
+                XCTFail("taken for \"nothing found\": \(total), timed out: \(timedOut)")
+            } catch {}
+        }
         do {
             _ = try await page("0", failedParts: 1)
-            XCTFail("a part of the server that failed was not searched")
+            XCTFail("a part of the index that failed was not searched")
         } catch {}
     }
 

@@ -120,10 +120,10 @@ final class MaayanotPDFView: PDFView {
                 self?.actions.highlightInColor(color)
             }
         }
-        let highlight = UIAction(title: text("Highlight", "הדגשה")) { [weak self] _ in self?.actions.highlight() }
-        let note = UIAction(title: text("Add Note", "הוספת הערה")) { [weak self] _ in self?.actions.addNote() }
-        let menu = UIMenu(options: .displayInline,
-                          children: [highlight, note, UIMenu(title: text("Color", "צבע"), children: colors)])
+        let highlight = UIAction(title: text("Highlight", "הדגשה"), image: UIImage(icon: .highlight)) { [weak self] _ in self?.actions.highlight() }
+        let note = UIAction(title: text("Add Note", "הוספת הערה"), image: UIImage(icon: .addNote)) { [weak self] _ in self?.actions.addNote() }
+        let color = UIMenu(title: text("Color", "צבע"), image: UIImage(icon: .markColor), children: colors)
+        let menu = UIMenu(options: .displayInline, children: [highlight, note, color])
         builder.insertChild(menu, atStartOfMenu: .root)
     }
 

@@ -44,6 +44,23 @@ enum MaayanotSystemMenuCommand: String, CaseIterable {
         }
     }
 
+    var icon: MaayanotIcon {
+        switch self {
+        case .newWindow: .openWindow
+        case .library: .library
+        case .search: .search
+        case .history: .history
+        case .annotations: .annotations
+        case .settings: .settings
+        case .tableOfContents: .contents
+        case .previousSection: .previousSection
+        case .nextSection: .nextSection
+        case .previousTab: .previousTab
+        case .nextTab: .nextTab
+        case .closeTab: .closeTab
+        }
+    }
+
     @MainActor var shortcut: (String, UIKeyModifierFlags) {
         switch self {
         case .newWindow: ("n", [.command])
@@ -84,7 +101,7 @@ enum MaayanotSystemMenus {
         guard #available(iOS 26.0, *), builder.system == UIMenuSystem.main else { return }
         let library = UIMenu(title: MaayanotName.library.text, identifier: libraryMenu, children: [
             UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .annotations].map(keyCommand)),
-            UIMenu(title: MaayanotSystemMenuText.string("Book Tree"), image: UIImage(icon: .library), children: [
+            UIMenu(title: MaayanotSystemMenuText.string("Book Tree"), image: UIImage(icon: .folder), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.catalog, shouldCacheItems: false)
             ]),
             UIMenu(title: MaayanotName.history.text, image: UIImage(icon: .history), children: [
@@ -170,7 +187,7 @@ enum MaayanotSystemMenus {
 
     static func keyCommand(_ command: MaayanotSystemMenuCommand) -> UIKeyCommand {
         let (input, modifiers) = command.shortcut
-        return UIKeyCommand(title: command.localizedTitle,
+        return UIKeyCommand(title: command.localizedTitle, image: UIImage(icon: command.icon),
             action: #selector(AppDelegate.maayanotPerformSystemMenuCommand(_:)),
             input: input, modifierFlags: modifiers, propertyList: command.rawValue)
     }

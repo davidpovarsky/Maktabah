@@ -147,15 +147,19 @@ struct AnnotationBackfillView: View {
                     Button(role: .cancel) {
                         model.cancel()
                     } label: {
-                        Text("Pause preparation", tableName: "AnnotationBackfill")
+                        Label {
+                            Text("Pause preparation", tableName: "AnnotationBackfill")
+                        } icon: { Image(icon: .pause) }
                     }
                     .accessibilityIdentifier("annotation-backfill-pause")
                 } else {
                     Button {
                         model.start()
                     } label: {
-                        Text(model.state == .ready ? "Prepare notes" : "Check and continue",
-                             tableName: "AnnotationBackfill")
+                        Label {
+                            Text(model.state == .ready ? "Prepare notes" : "Check and continue",
+                                 tableName: "AnnotationBackfill")
+                        } icon: { Image(icon: model.state == .ready ? .prepareNotes : .resume) }
                     }
                     .accessibilityIdentifier("annotation-backfill-start")
                     #if canImport(AnytypeOriginalEditor)

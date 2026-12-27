@@ -38,7 +38,7 @@ struct MaayanotPDFAnnotationSheet: View {
                 }
                 ThemeSection(text("Color", "צבע")) { colors }
                 ThemeSection {
-                    Button(text("Delete Highlight", "מחיקת ההדגשה"), role: .destructive) { confirmsDeletion = true }
+                    Button(text("Delete Highlight", "מחיקת ההדגשה"), icon: .delete, role: .destructive) { confirmsDeletion = true }
                 }
             }
             .disabled(isSaving)

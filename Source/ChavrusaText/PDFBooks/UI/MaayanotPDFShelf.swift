@@ -141,7 +141,7 @@ struct MaayanotPDFLibraryView: View {
             } description: {
                 Text(text("Files you add stay on this device.", "הקבצים שתוסיף נשמרים במכשיר הזה."))
             } actions: {
-                Button(text.addPDF) { showsImporter = true }.disabled(model.isImporting)
+                Button(text.addPDF, icon: .add) { showsImporter = true }.disabled(model.isImporting)
             }
         }
     }

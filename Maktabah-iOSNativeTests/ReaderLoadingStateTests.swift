@@ -23,9 +23,9 @@ final class ReaderLoadingStateTests: XCTestCase {
             .of(contentIsEmpty: reader.contentText.isEmpty, state: reader.state, savedTab: reader.unopenedTab)
         }
         func fail(_ error: any Error) {
-            reader.contentText = error.messageForText
+            reader.contentText = ReaderViewModel.failureText(error)
             reader.noteSavedBookFailure(error)
-            reader.state = .error(error.messageForText)
+            reader.state = .error(ReaderViewModel.failureText(error))
         }
         reader.unopenedTab = .init(session: .init(bookId: -9100, bookTitle: "Test Book Gone"), bookIsMissing: false)
 
@@ -34,9 +34,10 @@ final class ReaderLoadingStateTests: XCTestCase {
         XCTAssertTrue(reader.savedBookNeedsLookup)
 
         reader.unopenedTab?.wasLookedFor = true // the library has the book, so the failure is shown
-        XCTAssertEqual(phase(), .failed(LibraryBackendError.httpStatus(404).messageForText))
+        let words = ReaderViewModel.failureText(LibraryBackendError.httpStatus(404))
+        XCTAssertEqual(phase(), .failed(words))
+        XCTAssertFalse(words.contains("404"), words)
         XCTAssertFalse(reader.savedBookNeedsLookup)
-        XCTAssertFalse(LibraryBackendError.httpStatus(404).messageForText.contains("404"))
 
         // A second try that fails is looked into again.
         fail(LibraryBackendError.httpStatus(404))
@@ -47,16 +48,28 @@ final class ReaderLoadingStateTests: XCTestCase {
 
     @MainActor
     func testNoConnectionIsSaidAtOnce() {
-        let raw = URLError(.notConnectedToInternet)
-        // What the Sefaria client really throws without a connection is its own error, not a URLError.
-        for offline in [raw, SefariaHTTPClient.userFacing(raw), LibraryBackendError.unavailableOffline] as [any Error] {
+        let lost = URLError(.notConnectedToInternet)
+        // The second is what the online library really reports; the page went on loading for it.
+        for offline in [lost, SefariaHTTPClient.userFacing(lost)] {
             let reader = ReaderViewModel()
             reader.unopenedTab = .init(session: .init(bookId: -9100, bookTitle: "Test Book Gone"), bookIsMissing: false)
             reader.noteSavedBookFailure(offline)
-            reader.state = .error(offline.messageForText)
+            reader.state = .error(ReaderViewModel.failureText(offline))
             XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: reader.state, savedTab: reader.unopenedTab),
                            .failed(offline.localizedDescription))
             XCTAssertTrue(reader.savedBookNeedsLookup, "A cached list can still show that the book is gone")
+        }
+    }
+
+    /// The page showed "[READY_TIMEOUT] Timed out waiting for Sefaria JS runtime…" to the learner.
+    @MainActor
+    func testAFailureOfTheEmbeddedLibraryIsSaidInPlainWords() {
+        for code in ["READY_TIMEOUT", "TIMEOUT", "RPC_ERROR"] {
+            let error = SefariaRPCError(code: code, message: "Return to Nav")
+            let words = ReaderViewModel.failureText(error)
+            XCTAssertFalse(words.contains(code), words)
+            XCTAssertFalse(words.contains(error.message), words)
+            XCTAssertFalse(words.isEmpty)
         }
     }
 

@@ -18,7 +18,7 @@ import SwiftUI
 enum MaayanotIcon: String, CaseIterable, Sendable {
     // Library and books
     case library, libraryFilled, book, bookFilled, bookLinked, openBook, continueReading, folder
-    case pdfBook, pdfLocked
+    case pdfBook, pdfLocked, pageTurnDirection
     // Reading and study
     case contents, studyPanel, studyPanelOpen
     case sidebarOnLeft, sidebarOnRight
@@ -53,6 +53,23 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     case back, backInHebrew, forward, returnToText, expand, collapse, collapsedInHebrew
     // State
     case selected, checked, unchecked, currentPage, otherPage, done, problem, warning, connectionProblem
+    // Rows of menus and settings
+    case groupBy, tag, timeline, bookPart, ascending, descending, reverseOrder
+    case catalogueOrder, relevance, matchMode, exactPhrase, wordDistance, wordCount, allWords
+    case anyWord, searchScope, sameParagraph, sameSection, excludeWords, prefixes, suffixes
+    case spellingVariants, aramaic, quotationMarks, vowels, cantillation, noChoice, clearFilter
+    case clearHistory, font, importFont, lineHeight, appearance, language, newFolder
+    case moveToProfile, profile, groups, closeTab, previousTab, nextTab, openWindow
+    case bookInfo, author, importBook, offlineLibrary, checkForUpdates, installUpdate, installedVersion
+    case connect, model, sharedAccount, disconnect, endAccess, playTour, practice
+    case resume, pause, stop, replay, explore, host, join
+    case leave, present, otherComputer, reportProblem, launcherInToolbar, launcherFloating, launcherQuestionField
+    case availableVersion, downloadSize, fuzzySearch, zayitSearch, mostWords, wordForms, identicalText
+    case searchDictionary, repair, returnToPresenter, annotations, previousSection, nextSection, tocStructure
+    case loadMore, refresh, provider, serviceAddress, openApp, appDefault, plainNote
+    case formattedNote, blockEditor, documentType, editorPlacement, editorInSidebar, prepareNotes, convertNotes
+    case reviewVersion, keepLocalVersion, keepBothVersions, sharedCopy, archive, restoreFromArchive, chiddush
+    case article, research, chooseAction, copyStatus
 
     /// The list. The words beside each icon are its meaning, for the owner.
     private var entry: (artwork: Artwork, meaning: String) {
@@ -68,6 +85,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .folder: (.system("folder"), "קטגוריה בספרייה")
         case .pdfBook: (.system("text.document"), "ספר PDF")
         case .pdfLocked: (.system("lock.document"), "ספר PDF שמוגן בסיסמה")
+        case .pageTurnDirection: (.system("arrow.left.arrow.right"), "כיוון הדפדוף")
 
         // MARK: קריאה ולימוד
         case .contents: (.system("list.bullet"), "תוכן עניינים")
@@ -212,6 +230,117 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .problem: (.system("exclamationmark.circle"), "תקלה")
         case .warning: (.system("exclamationmark.triangle"), "אזהרה")
         case .connectionProblem: (.system("wifi.exclamationmark"), "הטעינה נכשלה")
+
+        // MARK: שורות בתפריטים ובהגדרות
+        case .groupBy: (.system("square.stack.3d.up"), "קיבוץ לפי")
+        case .tag: (.system("tag"), "תגית")
+        case .timeline: (.system("calendar.day.timeline.left"), "ציר זמן")
+        case .bookPart: (.system("text.book.closed.fill"), "חלק בספר")
+        case .ascending: (.system("arrow.up"), "סדר עולה")
+        case .descending: (.system("arrow.down"), "סדר יורד")
+        case .reverseOrder: (.system("arrow.up.arrow.down.circle"), "סדר הפוך")
+        case .catalogueOrder: (.system("list.number"), "סדר הספרים")
+        case .relevance: (.system("chart.bar"), "רלוונטיות")
+        case .matchMode: (.system("text.badge.checkmark"), "אופן ההתאמה")
+        case .exactPhrase: (.system("text.quote"), "צירוף מדויק")
+        case .wordDistance: (.system("arrow.left.and.right"), "מרחק בין מילים")
+        case .wordCount: (.system("number"), "מספר מילים")
+        case .allWords: (.system("checklist"), "כל המילים")
+        case .anyWord: (.system("checklist.unchecked"), "מילה כלשהי")
+        case .searchScope: (.system("scope"), "טווח החיפוש")
+        case .sameParagraph: (.system("paragraphsign"), "אותה פסקה")
+        case .sameSection: (.system("list.bullet.indent"), "אותו סעיף")
+        case .excludeWords: (.system("minus.circle"), "מילים לשלילה")
+        case .prefixes: (.system("text.append"), "קידומות")
+        case .suffixes: (.system("text.insert"), "סיומות")
+        case .spellingVariants: (.system("character.cursor.ibeam"), "כתיב מלא וחסר")
+        case .aramaic: (.system("character.bubble"), "ארמית")
+        case .quotationMarks: (.system("quote.opening"), "גרשיים וראשי תיבות")
+        case .vowels: (.system("textformat.abc.dottedunderline"), "ניקוד")
+        case .cantillation: (.system("music.note"), "טעמים")
+        case .noChoice: (.system("circle.slash"), "ללא")
+        case .clearFilter: (.system("line.3.horizontal.decrease.circle"), "ניקוי הסינון")
+        case .clearHistory: (.system("trash"), "ניקוי הכול")
+        case .font: (.system("textformat"), "גופן")
+        case .importFont: (.system("square.and.arrow.down.on.square"), "ייבוא גופן")
+        case .lineHeight: (.system("arrow.up.and.down.text.horizontal"), "גובה השורה")
+        case .appearance: (.system("paintpalette"), "מראה")
+        case .language: (.system("character.book.closed.fill"), "שפה")
+        case .newFolder: (.system("folder.badge.plus"), "תיקייה חדשה")
+        case .moveToProfile: (.system("person.crop.circle.badge.checkmark"), "העברה לפרופיל")
+        case .profile: (.system("person.crop.circle"), "פרופיל")
+        case .groups: (.system("rectangle.stack"), "קבוצות")
+        case .closeTab: (.system("xmark.square"), "סגירת כרטיסייה")
+        case .previousTab: (.system("chevron.left.square"), "הכרטיסייה הקודמת")
+        case .nextTab: (.system("chevron.right.square"), "הכרטיסייה הבאה")
+        case .openWindow: (.system("macwindow.badge.plus"), "פתיחה בחלון חדש")
+        case .bookInfo: (.system("info.circle"), "פרטי הספר")
+        case .author: (.system("person"), "מחבר")
+        case .importBook: (.system("square.and.arrow.down"), "ייבוא ספר")
+        case .offlineLibrary: (.system("internaldrive"), "ספרייה ללא רשת")
+        case .checkForUpdates: (.system("arrow.triangle.2.circlepath"), "בדיקת עדכונים")
+        case .installUpdate: (.system("arrow.down.app"), "התקנת עדכון")
+        case .installedVersion: (.system("checkmark.seal"), "הגרסה המותקנת")
+        case .connect: (.system("link.circle"), "התחברות")
+        case .model: (.system("cpu"), "מודל")
+        case .sharedAccount: (.system("person.2"), "חשבון משותף")
+        case .disconnect: (.system("xmark.icloud"), "ביטול החיבור")
+        case .endAccess: (.system("lock"), "סיום הגישה לספר")
+        case .playTour: (.system("play.circle"), "הפעלה אוטומטית")
+        case .practice: (.system("hand.point.up.left"), "תרגול")
+        case .resume: (.system("play"), "המשך")
+        case .pause: (.system("pause"), "השהיה")
+        case .stop: (.system("stop"), "עצירה")
+        case .replay: (.system("arrow.counterclockwise"), "הפעלה מחדש")
+        case .explore: (.system("map"), "שיטוט חופשי")
+        case .host: (.system("person.wave.2"), "אירוח")
+        case .join: (.system("person.badge.plus"), "כניסה")
+        case .leave: (.system("rectangle.portrait.and.arrow.right"), "יציאה")
+        case .present: (.system("rectangle.on.rectangle"), "הצגת מקור")
+        case .otherComputer: (.system("desktopcomputer"), "הערות גם במחשב אחר")
+        case .reportProblem: (.system("exclamationmark.bubble"), "דיווח על בעיה")
+        case .launcherInToolbar: (.system("menubar.rectangle"), "כפתור העוזר: בסרגל הכלים")
+        case .launcherFloating: (.system("capsule"), "כפתור העוזר: צף")
+        case .launcherQuestionField: (.system("text.cursor"), "כפתור העוזר: שורת שאלה")
+        case .availableVersion: (.system("seal"), "גרסה זמינה")
+        case .downloadSize: (.system("arrow.down.doc"), "גודל ההורדה")
+        case .fuzzySearch: (.system("character.bubble"), "חיפוש מקורב")
+        case .zayitSearch: (.system("sparkles"), "חיפוש זית")
+        case .mostWords: (.system("chart.pie"), "רוב המילים")
+        case .wordForms: (.system("character.book.closed"), "צורות דקדוקיות של המילה")
+        case .identicalText: (.system("equal.circle"), "טקסט זהה")
+        case .searchDictionary: (.system("character.book.closed"), "מילון החיפוש")
+        case .repair: (.system("wrench.adjustable"), "תיקון")
+        case .returnToPresenter: (.system("arrow.uturn.backward"), "חזרה למציג")
+        case .annotations: (.system("quote.closing"), "הערות וסימונים, כשם המסך")
+        case .previousSection: (.system("chevron.up.square"), "הקטע הקודם בספר")
+        case .nextSection: (.system("chevron.down.square"), "הקטע הבא בספר")
+        case .tocStructure: (.system("list.bullet.indent"), "מבנה תוכן העניינים")
+        case .loadMore: (.system("ellipsis.circle"), "תוצאות נוספות")
+        case .refresh: (.system("arrow.clockwise"), "רענון הרשימה")
+        case .provider: (.system("building.2"), "ספק של מודלים")
+        case .serviceAddress: (.system("network"), "כתובת השירות")
+        case .openApp: (.system("arrow.up.forward.app"), "פתיחת אפליקציה אחרת")
+        case .appDefault: (.system("arrow.uturn.backward.circle"), "חזרה לברירת המחדל")
+        case .plainNote: (.system("note.text"), "הערה רגילה")
+        case .formattedNote: (.system("doc.richtext"), "הערה מעוצבת")
+        case .blockEditor: (.system("square.grid.3x1.below.line.grid.1x2"), "עורך בלוקים")
+        case .documentType: (.system("doc.text"), "סוג המסמך")
+        case .editorPlacement: (.system("macwindow"), "היכן נפתח העורך")
+        case .editorInSidebar: (.system("sidebar.trailing"), "העורך בחלונית הצד")
+        case .prepareNotes: (.system("doc.badge.gearshape"), "הכנת הערות קיימות")
+        case .convertNotes: (.system("arrow.2.squarepath"), "המרת הערות")
+        case .reviewVersion: (.system("doc.text.magnifyingglass"), "קריאה ובדיקה של גרסה")
+        case .keepLocalVersion: (.system("ipad.and.iphone"), "השארת הגרסה שבמכשיר")
+        case .keepBothVersions: (.system("equal.circle"), "השארת שתי הגרסאות")
+        case .sharedCopy: (.system("person.2.crop.square.stack"), "עותק משותף")
+        case .archive: (.system("archivebox"), "העברה לארכיון")
+        case .restoreFromArchive: (.system("tray.and.arrow.up"), "החזרה מהארכיון")
+        case .chiddush: (.system("lightbulb"), "חידוש")
+        case .article: (.system("newspaper"), "מאמר")
+        case .research: (.system("graduationcap"), "מחקר")
+        case .chooseAction: (.system("ellipsis.circle"), "הפעולה שתבוצע")
+        case .copyStatus: (.system("info.circle"), "מצב העותק")
         }
     }
 
@@ -279,6 +408,11 @@ extension Menu where Label == SwiftUI.Label<Text, Image> {
     init(_ title: LocalizedStringKey, icon: MaayanotIcon, @ViewBuilder content: () -> Content) {
         self.init(content: content) { SwiftUI.Label(title, icon: icon) }
     }
+
+    @_disfavoredOverload
+    init(_ title: some StringProtocol, icon: MaayanotIcon, @ViewBuilder content: () -> Content) {
+        self.init(content: content) { SwiftUI.Label(title, icon: icon) }
+    }
 }
 
 extension ContentUnavailableView where Label == SwiftUI.Label<Text, Image>, Description == Text?, Actions == EmptyView {
@@ -289,6 +423,30 @@ extension ContentUnavailableView where Label == SwiftUI.Label<Text, Image>, Desc
     @_disfavoredOverload
     init(_ title: some StringProtocol, icon: MaayanotIcon, description: Text? = nil) {
         self.init { SwiftUI.Label(title, icon: icon) } description: { description }
+    }
+}
+
+extension Toggle where Label == SwiftUI.Label<Text, Image> {
+    init(_ title: LocalizedStringKey, icon: MaayanotIcon, isOn: Binding<Bool>) {
+        self.init(isOn: isOn) { SwiftUI.Label(title, icon: icon) }
+    }
+
+    @_disfavoredOverload
+    init(_ title: some StringProtocol, icon: MaayanotIcon, isOn: Binding<Bool>) {
+        self.init(isOn: isOn) { SwiftUI.Label(title, icon: icon) }
+    }
+}
+
+extension Picker where Label == SwiftUI.Label<Text, Image> {
+    init(_ title: LocalizedStringKey, icon: MaayanotIcon, selection: Binding<SelectionValue>,
+         @ViewBuilder content: () -> Content) {
+        self.init(selection: selection, content: content) { SwiftUI.Label(title, icon: icon) }
+    }
+
+    @_disfavoredOverload
+    init(_ title: some StringProtocol, icon: MaayanotIcon, selection: Binding<SelectionValue>,
+         @ViewBuilder content: () -> Content) {
+        self.init(selection: selection, content: content) { SwiftUI.Label(title, icon: icon) }
     }
 }
 

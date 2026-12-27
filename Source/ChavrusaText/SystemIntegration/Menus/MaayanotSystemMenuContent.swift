@@ -47,7 +47,7 @@ enum MaayanotSystemMenuContent {
         guard !bounds.isEmpty else { return unavailable("No books") }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range),
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .folder),
                        identifier: .init(identity("catalog.page", path: path + [range.lowerBound, range.upperBound])),
                        children: [deferred {
                     catalog(nodes, bounds: range, path: path, source: source)
@@ -69,7 +69,7 @@ enum MaayanotSystemMenuContent {
                 }
             }
             if node.children.isEmpty {
-                return open ?? UIAction(title: label,
+                return open ?? UIAction(title: label, image: UIImage(icon: .folder),
                     identifier: .init(identity("catalog.empty", path: location)),
                     attributes: .disabled) { _ in }
             }
@@ -114,7 +114,8 @@ enum MaayanotSystemMenuContent {
         var result: [UIMenuElement] = []
         if model.navigationStructures.count > 1 {
             let items = structures(model.navigationStructures, bounds: model.navigationStructures.indices, lease: lease)
-            result.append(UIMenu(title: MaayanotSystemMenuText.string("Structure"), children: items))
+            result.append(UIMenu(title: MaayanotSystemMenuText.string("Structure"),
+                                 image: UIImage(icon: .tocStructure), children: items))
         }
         result += toc(model.tocNodes, bounds: model.tocNodes.indices, path: [], ancestors: [],
                       structure: model.selectedStructureID, lease: lease)
@@ -126,14 +127,14 @@ enum MaayanotSystemMenuContent {
         guard let reader = lease.reader() else { return unavailable() }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range), children: [deferred {
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .tocStructure), children: [deferred {
                     structures(values, bounds: range, lease: lease)
                 }])
             }
         }
         return bounds.map { index in
             let structure = values[index]
-            return UIAction(title: structure.title,
+            return UIAction(title: structure.title, image: UIImage(icon: .tocStructure),
                             state: reader.tocViewModel.selectedStructureID == structure.id ? .on : .off) { _ in
                 MaayanotSystemMenuActions.changeStructure(structure.id, reader: lease)
             }
@@ -149,7 +150,7 @@ enum MaayanotSystemMenuContent {
         }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range),
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .bookPart),
                        identifier: .init(identity("toc.page", path: path + [range.lowerBound, range.upperBound])),
                        children: [deferred {
                     toc(nodes, bounds: range, path: path, ancestors: ancestors, structure: structure, lease: lease)
@@ -161,18 +162,20 @@ enum MaayanotSystemMenuContent {
             let label = node.bab.isEmpty ? MaayanotSystemMenuText.string("Untitled") : node.bab
             guard !ancestors.contains(ObjectIdentifier(node)),
                   lease.node(at: location, expected: node, structure: structure) != nil else {
-                return UIAction(title: label, attributes: .disabled) { _ in }
+                return UIAction(title: label, image: UIImage(icon: .bookPart), attributes: .disabled) { _ in }
             }
             let selected: Bool
             if let locator = node.backendLocator { selected = lease.reader()?.currentLocator == locator }
             else { selected = lease.reader()?.currentContentId == node.id }
             let action = UIAction(title: node.children.isEmpty ? label : MaayanotSystemMenuText.string("Open section"),
+                                  image: UIImage(icon: node.children.isEmpty ? .bookPart : .openBook),
                                   identifier: .init(identity("toc.open", path: location)),
                                   state: selected ? .on : .off) { _ in
                 MaayanotSystemMenuActions.selectTOC(node, path: location, structure: structure, reader: lease)
             }
             if node.children.isEmpty { return action }
-            return UIMenu(title: label, identifier: .init(identity("toc.node", path: location)), children: [deferred {
+            return UIMenu(title: label, image: UIImage(icon: .bookPart),
+                          identifier: .init(identity("toc.node", path: location)), children: [deferred {
                 guard lease.node(at: location, expected: node, structure: structure) != nil else { return unavailable() }
                 return [UIMenu(options: .displayInline, children: [action])] +
                     toc(node.children, bounds: node.children.indices, path: location,
@@ -198,7 +201,7 @@ enum MaayanotSystemMenuContent {
         guard snapshot.isCurrent() else { return unavailable() }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range),
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: snapshot.kind == .history ? .history : .bookmark),
                        identifier: .init(identity(snapshot.kind.rawValue + ".page",
                                                   path: [range.lowerBound, range.upperBound])),
                        children: [deferred { savedLocations(snapshot, bounds: range) }])
@@ -260,7 +263,7 @@ enum MaayanotSystemMenuContent {
         guard passage.isCurrent() else { return unavailable() }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range),
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .commentators),
                        identifier: .init(identity("commentary.groups", path: [range.lowerBound, range.upperBound])),
                        children: [deferred { commentaryGroups(groups, bounds: range, passage: passage) }])
             }
@@ -285,7 +288,7 @@ enum MaayanotSystemMenuContent {
         guard passage.isCurrent() else { return unavailable() }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range),
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .passage),
                        identifier: .init(identity("commentary.page", path: [group, range.lowerBound, range.upperBound])),
                        children: [deferred { commentaryLinks(links, bounds: range, group: group, passage: passage) }])
             }
@@ -295,6 +298,7 @@ enum MaayanotSystemMenuContent {
             let title = LibraryPresentationPolicy.workTitle(title: link.displayRef, heTitle: link.heRef)
             let action = UIAction(
                 title: title.isEmpty ? MaayanotSystemMenuText.string("Untitled") : title,
+                image: UIImage(icon: .passage),
                 identifier: .init(identity("commentary.open", path: [group, index]))) { _ in
                 MaayanotSystemMenuActions.open(link.locator, title: title, source: passage.reader.source) {
                     passage.isCurrent()
@@ -316,7 +320,7 @@ enum MaayanotSystemMenuContent {
         guard let manager = source.owner() else { return unavailable() }
         if bounds.count > MaayanotSystemMenuPage.maximumItems {
             return MaayanotSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaayanotSystemMenuText.range(range), children: [deferred {
+                UIMenu(title: MaayanotSystemMenuText.range(range), image: UIImage(icon: .openBook), children: [deferred {
                     self.tabs(tabs, bounds: range, source: source)
                 }])
             }

@@ -333,33 +333,33 @@ struct OtzariaGuidedTourButton: View {
             let title = guideText("Guided tour", "סיור מודרך", language: language)
             Menu {
                 if run.phase == .exploring {
-                    Button(guideText("Resume", "המשך", language: language)) { run.resume() }
-                    Button(guideText("Stop", "סיום", language: language)) { Task { await run.stop() } }
+                    Button(guideText("Resume", "המשך", language: language), icon: .resume) { run.resume() }
+                    Button(guideText("Stop", "סיום", language: language), icon: .stop) { Task { await run.stop() } }
                 } else {
                     if run.phase == .completed || run.phase == .stopped {
-                        Button(guideText("Replay", "הפעלה מחדש", language: language)) { run.replay() }
+                        Button(guideText("Replay", "הפעלה מחדש", language: language), icon: .replay) { run.replay() }
                     }
-                    Button(guideText("Automatic", "אוטומטי", language: language)) {
+                    Button(guideText("Automatic", "אוטומטי", language: language), icon: .playTour) {
                         if let definition = try? OtzariaGuidedTourPanel.appTour() { run.start(.automatic, definition: definition) }
                     }
-                    Button(guideText("Practice", "תרגול", language: language)) {
+                    Button(guideText("Practice", "תרגול", language: language), icon: .practice) {
                         if let definition = try? OtzariaGuidedTourPanel.appTour() { run.start(.manual, definition: definition) }
                     }
-                    Menu(guideText("Find a text", "מציאת טקסט", language: language)) {
-                        Button(guideText("Automatic", "אוטומטי", language: language)) {
+                    Menu(guideText("Find a text", "מציאת טקסט", language: language), icon: .search) {
+                        Button(guideText("Automatic", "אוטומטי", language: language), icon: .playTour) {
                             if let definition = try? OtzariaGuidedTourPanel.searchTour() { run.start(.automatic, definition: definition) }
                         }
-                        Button(guideText("Practice", "תרגול", language: language)) {
+                        Button(guideText("Practice", "תרגול", language: language), icon: .practice) {
                             if let definition = try? OtzariaGuidedTourPanel.searchTour() { run.start(.manual, definition: definition) }
                         }
                     }
-                    Menu(guideText("Study the current text", "לימוד הטקסט הנוכחי", language: language)) {
-                        Button(guideText("Automatic", "אוטומטי", language: language)) {
+                    Menu(guideText("Study the current text", "לימוד הטקסט הנוכחי", language: language), icon: .continueReading) {
+                        Button(guideText("Automatic", "אוטומטי", language: language), icon: .playTour) {
                             if let readingDestination, let definition = try? OtzariaGuidedTourPanel.studyTour(readingDestination) {
                                 run.start(.automatic, definition: definition)
                             }
                         }
-                        Button(guideText("Practice", "תרגול", language: language)) {
+                        Button(guideText("Practice", "תרגול", language: language), icon: .practice) {
                             if let readingDestination, let definition = try? OtzariaGuidedTourPanel.studyTour(readingDestination) {
                                 run.start(.manual, definition: definition)
                             }
@@ -433,22 +433,23 @@ private struct OtzariaGuidedTourPanel: View {
 
     @ViewBuilder private var controls: some View {
         if run.phase == .awaitingUser {
-            Button(text("Open", "פתיחה")) { run.performManualNavigation() }
+            Button(text("Open", "פתיחה"), icon: .forward) { run.performManualNavigation() }
                 .accessibilityIdentifier("otzaria-guided-tour-open")
         }
         if run.phase == .coaching {
             if run.stepIndex > 0 {
-                Button(text("Back", "חזרה")) { run.back() }
+                Button(text("Back", "חזרה"), icon: .back) { run.back() }
                     .accessibilityIdentifier("otzaria-guided-tour-back")
             }
-            Button(run.isLastStep ? text("Finish", "סיום הסיור") : text("Next", "הבא")) { run.next() }
+            Button(run.isLastStep ? text("Finish", "סיום הסיור") : text("Next", "הבא"),
+                   icon: run.isLastStep ? .done : .forward) { run.next() }
                 .accessibilityIdentifier("otzaria-guided-tour-advance")
         }
         if run.phase != .navigating {
-            Button(text("Explore", "שיטוט חופשי")) { Task { await run.explore() } }
+            Button(text("Explore", "שיטוט חופשי"), icon: .explore) { Task { await run.explore() } }
                 .accessibilityIdentifier("otzaria-guided-tour-explore")
         }
-        Button(text("Stop", "סיום")) { Task { await run.stop() } }
+        Button(text("Stop", "סיום"), icon: .stop) { Task { await run.stop() } }
             .accessibilityIdentifier("otzaria-guided-tour-stop")
     }
 

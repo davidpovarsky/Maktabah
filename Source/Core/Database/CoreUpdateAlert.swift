@@ -182,7 +182,7 @@ struct CoreUpdateAlertView: View {
             #endif
             onDismiss()
         } label: {
-            Text("Later")
+            Label("Later", systemImage: "clock")
                 #if os(iOS)
                 .frame(maxWidth: .infinity)
                 #endif

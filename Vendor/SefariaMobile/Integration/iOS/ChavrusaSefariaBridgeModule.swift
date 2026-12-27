@@ -52,10 +52,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
         super.init()
         NSLog("[ChavrusaSefariaBridgeModule] init() called, registering transport with SefariaJSRPCBridge")
         let transition = SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition()
-        Task {
-            defer { transition.finish() }
-            await SefariaJSRPCBridge.shared.setTransport(self)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.attach, from: self, transition: transition)
     }
 
     override class func moduleName() -> String! {
@@ -78,19 +75,13 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
         NSLog("[ChavrusaSefariaBridgeModule] startObserving() called, active listeners wired")
         let transition = SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition()
         hasListeners = true
-        Task {
-            defer { transition.finish() }
-            await SefariaJSRPCBridge.shared.notifyListenersActive(true)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.listeners(true), from: self, transition: transition)
     }
 
     override func stopObserving() {
         let transition = SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition()
         hasListeners = false
-        Task {
-            defer { transition.finish() }
-            await SefariaJSRPCBridge.shared.notifyListenersActive(false)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.listeners(false), from: self, transition: transition)
     }
 
     override func invalidate() {
@@ -98,10 +89,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
         defer { nativeTransition.finish() }
         hasListeners = false
         let queuedTransition = SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition()
-        Task {
-            defer { queuedTransition.finish() }
-            await SefariaJSRPCBridge.shared.clearTransportIfMatches(self)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.detach, from: self, transition: queuedTransition)
         super.invalidate()
     }
 
@@ -163,9 +151,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
             NSLog("[ChavrusaSefariaBridgeModule] deliverResponse: %@", jsonString)
         }
         #endif
-        Task {
-            await SefariaJSRPCBridge.shared.handleIncomingResponse(jsonString: jsonString)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.response(jsonString), from: self)
     }
 
     @objc func deliverEvent(_ jsonString: String) {
@@ -182,10 +168,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
             NSLog("[ChavrusaSefariaBridgeModule] deliverEvent: %@", jsonString)
         }
         #endif
-        Task {
-            defer { transition?.finish() }
-            await SefariaJSRPCBridge.shared.handleIncomingEvent(jsonString: jsonString)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.event(jsonString), from: self, transition: transition)
     }
 
     @objc func echo(_ message: String, resolver: @escaping RCTPromiseResolveBlock, rejecter: @escaping RCTPromiseRejectBlock) {
@@ -218,10 +201,7 @@ final class ChavrusaSefariaBridgeModule: NSObject, SefariaJSTransport, @unchecke
         super.init()
         NSLog("[ChavrusaSefariaBridgeModule] init() called, registering transport with SefariaJSRPCBridge")
         let transition = SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition()
-        Task {
-            defer { transition.finish() }
-            await SefariaJSRPCBridge.shared.setTransport(self)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.attach, from: self, transition: transition)
     }
 
     func setJSExecutor(_ executor: @escaping @Sendable (String) async throws -> Void) {
@@ -245,19 +225,14 @@ final class ChavrusaSefariaBridgeModule: NSObject, SefariaJSTransport, @unchecke
     }
 
     func deliverResponse(_ jsonString: String) {
-        Task {
-            await SefariaJSRPCBridge.shared.handleIncomingResponse(jsonString: jsonString)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.response(jsonString), from: self)
     }
 
     func deliverEvent(_ jsonString: String) {
         let event = jsonString.data(using: .utf8).flatMap { try? JSONDecoder().decode(SefariaRPCEvent.self, from: $0) }
         let transition = event?.event == "ready" || event?.event == "bootstrapError"
             ? SefariaJSRPCBridge.shared.beginSurfaceLifecycleTransition() : nil
-        Task {
-            defer { transition?.finish() }
-            await SefariaJSRPCBridge.shared.handleIncomingEvent(jsonString: jsonString)
-        }
+        SefariaJSRPCBridge.shared.enqueue(.event(jsonString), from: self, transition: transition)
     }
 }
 
