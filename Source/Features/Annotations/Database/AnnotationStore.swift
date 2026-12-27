@@ -412,13 +412,19 @@ final class AnnotationStore: Sendable {
     #if !MAKTABAH_EXTENSION
     @discardableResult
     func applyCloudKitChanges(annotationsToSave: [Annotation], recordIdsToDelete: [String],
-                             envelopeBatch: AnnotationCloudImportBatch? = nil) -> Bool {
+                             envelopeBatch: AnnotationCloudImportBatch? = nil,
+                             accountDeletions: [String: Int64]? = nil) -> Bool {
         var deletedAnnotations: [Annotation] = []
         var addedAnnotations: [Annotation] = []
         var updatedAnnotations: [Annotation] = []
 
         do {
-            if let envelopeBatch {
+            // Account imports share the original cache and event updates.
+            if let accountDeletions {
+                guard let db = repository.db else { return false }
+                (addedAnnotations, updatedAnnotations, deletedAnnotations) = try AnnotationSyncQueue(db: db)
+                    .applyAccount(repository: repository, saves: annotationsToSave, deletes: accountDeletions)
+            } else if let envelopeBatch {
                 let changes = try envelopeBatch.apply(repository: repository, annotations: annotationsToSave, deletions: recordIdsToDelete)
                 deletedAnnotations = changes.deleted; addedAnnotations = changes.added; updatedAnnotations = changes.updated
             } else {

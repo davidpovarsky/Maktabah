@@ -516,13 +516,13 @@ enum AppConfig {
         set { UserDefaults.standard.set(newValue, forKey: useICloudKey) }
     }
 
-    /// The notes use one channel at a time. The rest of iCloud, as saved results and history, isn't changed by it.
+    /// The account has its own queue. It never changes the iCloud setting.
     static var syncsNotesWithITorah: Bool {
         get { UserDefaults.standard.bool(forKey: "sync_notes_with_itorah") }
         set { UserDefaults.standard.set(newValue, forKey: "sync_notes_with_itorah") }
     }
 
-    static var syncsNotesWithICloud: Bool { useICloud && !syncsNotesWithITorah }
+    static var syncsNotesWithICloud: Bool { useICloud }
 
     static var useCrossPlatformSync: Bool {
         get { UserDefaults.standard.bool(forKey: useCrossPlatformSyncKey) }
@@ -727,6 +727,10 @@ enum AppConfig {
         do {
             if let annotationsFolder = activeFolder {
                 try AnnotationStore.shared.setup(at: annotationsFolder)
+                #if os(iOS)
+                // The account run can retry without showing a database-open alert.
+                try? NotesSyncAppStore().configure()
+                #endif
             }
         } catch {
             ReusableFunc.showAlert(
@@ -803,6 +807,10 @@ enum AppConfig {
     ) {
         guard use else {
             useICloud = false
+            #if os(iOS)
+            // Let other processes bound the inactive queue.
+            try? NotesSyncAppStore().configure()
+            #endif
             // Reset flag agar saat re-enable, uploadAllLocalData jalan kembali
             // sehingga data yang dibuat saat CloudKit off tidak terlewat
             UserDefaults.standard.removeObject(forKey: "CloudKitSyncManager_InitialUploadDone")

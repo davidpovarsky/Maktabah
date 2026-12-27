@@ -226,7 +226,7 @@ enum AnnotationCloudPlainRecord {
 /// matching its digest proves that no body/preview write is being adopted.
 enum AnnotationOriginalTagBodyProjection {
     static func refresh(database: SQLiteDatabase, annotationID: Int64,
-                        recordID: String?, digest: any AnnotationExchangeDigesting) throws {
+                        recordID: String?, digest: any AnnotationExchangeDigesting, allowAppearance: Bool = false) throws {
         guard sqlite3_get_autocommit(database.dbPointer) == 0 else {
             throw AnnotationCloudEnvelopeError.unavailableOwner
         }
@@ -258,7 +258,11 @@ enum AnnotationOriginalTagBodyProjection {
             throw AnnotationCloudEnvelopeError.staleSource
         }
         var priorIdentity = oldFields, actualIdentity = actualFields
-        priorIdentity.removeValue(forKey: "lastModified"); actualIdentity.removeValue(forKey: "lastModified")
+        // Only the account path can rebind appearance. The original preview and all locator fields still have to match.
+        for key in allowAppearance ? ["lastModified", "color", "type"] : ["lastModified"] {
+            priorIdentity.removeValue(forKey: key)
+            actualIdentity.removeValue(forKey: key)
+        }
         guard try AnnotationExchangeValidation.canonical(.object(priorIdentity))
             == AnnotationExchangeValidation.canonical(.object(actualIdentity)) else {
             throw AnnotationCloudEnvelopeError.staleSource

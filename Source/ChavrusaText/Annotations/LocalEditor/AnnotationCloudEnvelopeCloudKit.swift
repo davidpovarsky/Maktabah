@@ -4,6 +4,46 @@ import Foundation
 /// CKAsset files belong to one actual operation and survive through its real
 /// completion. A rich record is never rebuilt from a subsequently selected DB.
 enum AnnotationCloudEnvelopeCloudKit {
+    static func deleteAnnotations(_ batch: [CKRecord.ID], core: CloudKitCoreManager) async throws {
+        guard let database = core.privateDatabase else { throw AnnotationCloudEnvelopeError.unavailableOwner }
+        let owner = try await AnnotationCloudImportOwner.capture(repository: .shared, zone: core.zoneId)
+        let queue = AnnotationSyncQueue(db: owner.store.connection.database)
+        var captured: [CKRecord.ID: AnnotationSyncQueue.CloudDelete] = [:]
+        for id in batch { captured[id] = try queue.cloudDelete(id.recordName) }
+        guard !captured.isEmpty else { return }
+        let fetched = try await database.records(for: Array(captured.keys), desiredKeys: nil)
+        try await owner.validate()
+        var approved: [CKRecord.ID: AnnotationSyncQueue.CloudDelete] = [:]
+        var failure: (any Error)?
+        for (id, item) in captured {
+            do {
+                guard try queue.cloudDelete(id.recordName) == item else { continue }
+                switch fetched[id] {
+                case .success(let record):
+                    guard record.recordType == AnnotationSyncHandler.recordType,
+                          let note = AnnotationSyncHandler.parse(from: record) else { throw AnnotationCloudEnvelopeError.invalidMetadata }
+                    let rich = try AnnotationCloudEnvelopeCloudKit.incoming([record], zone: core.zoneId)
+                    if item.protectsRemote(note) {
+                        guard AnnotationStore.shared.applyCloudKitChanges(annotationsToSave: [note], recordIdsToDelete: [],
+                            envelopeBatch: .init(owner: owner, incoming: rich)) else { throw AnnotationCloudEnvelopeError.staleSource }
+                    } else { approved[id] = item }
+                case .failure(let error):
+                    guard (error as? CKError)?.code == .unknownItem else { throw error }
+                    try queue.acknowledgeCloudDelete(id.recordName, item)
+                case nil: throw AnnotationCloudEnvelopeError.invalidMetadata
+                }
+            } catch { failure = error }
+        }
+        try await owner.validate()
+        let current = try approved.filter { try queue.cloudDelete($0.key.recordName) == $0.value }
+        if !current.isEmpty {
+            try await core.delete(recordIds: Array(current.keys))
+            try await owner.validate()
+            for (id, item) in current { try queue.acknowledgeCloudDelete(id.recordName, item) }
+        }
+        if let failure { throw failure }
+    }
+
     fileprivate final class Asset {
         let directory: URL
         let url: URL
@@ -156,10 +196,16 @@ enum AnnotationCloudEnvelopeCloudKit {
             guard Set(identifiers).count == identifiers.count else { throw AnnotationCloudEnvelopeError.duplicateRecord }
             try Task.checkCancellation()
             try await authorization.validate()
-            let fetched = try await transport.fetch(identifiers)
+            let fetched: [CKRecord.ID: Result<CKRecord, any Error>]
+            do { fetched = try await transport.fetch(identifiers) }
+            catch { return .notAttempted(.remoteFailure) }
             try await authorization.validate()
             try Task.checkCancellation()
-            guard Set(fetched.keys) == Set(identifiers) else { throw AnnotationCloudEnvelopeError.invalidMetadata }
+            guard Set(fetched.keys) == Set(identifiers) else { return .notAttempted(.remoteFailure) }
+            // Check every fetch before isolating a refusal earlier in this batch.
+            for case let .failure(error) in fetched.values where (error as? CKError)?.code != .unknownItem {
+                return .notAttempted(.remoteFailure)
+            }
             var existing: [String: CKRecord] = [:]
             for (value, identifier) in zip(values, identifiers) {
                 let observation: AnnotationCloudEnvelopeStore.RemoteObservation
@@ -167,16 +213,21 @@ enum AnnotationCloudEnvelopeCloudKit {
                 case .success(let record):
                     observation = try Self.observation(record, expected: identifier, zone: transport.zone)
                     existing[identifier.recordName] = record
-                case .failure(let error):
-                    guard let cloudError = error as? CKError, cloudError.code == .unknownItem else { throw error }
-                    observation = .missing
+                case .failure: observation = .missing
                 }
                 // A refusal writes the complete remote conflict and preserves
                 // sync_pending. A successful authorization performs NO write,
                 // preserving the exact original pending/source ACK witness.
                 guard try store.authorizeUpload(value, remote: observation, destination: authorization.destination,
                                                 account: authorization.account) else {
-                    return .notAttempted(.remoteFailure)
+                    if case let .plain(remote, _) = observation, value.envelope == nil,
+                       try AnnotationSyncQueue(db: authorization.connection.database).cloudWins(local: value.annotation, remote: remote) {
+                        try await authorization.validate()
+                        let result = try store.importChanges(annotations: [remote], incoming: [:], deletions: [],
+                            account: authorization.account, destination: authorization.destination, repository: .shared)
+                        if !result.updated.isEmpty { AnnotationStore.shared.reloadAfterExternalChanges() }
+                    }
+                    return .notAttempted(.invalidRecord)
                 }
             }
             prepared = try prepare(values, zone: transport.zone, fetchedRecords: existing)
@@ -222,7 +273,7 @@ enum AnnotationCloudEnvelopeCloudKit {
             case .unavailableOwner: return .ownerRetired
             case .staleSource: return .sourceChanged
             case .stalePending: return .pendingChanged
-            case .conflict: return .remoteFailure
+            case .unsafeStorage, .corruptReceipt: return .unavailable
             default: return .invalidRecord
             }
         }
@@ -365,9 +416,12 @@ enum AnnotationCloudUploadPipeline {
         Task.detached {
             let store = AnnotationCloudEnvelopeStore(connection: connection, digest: AnnotationExchangePlatformDigest())
             await AnnotationCloudUploadSerial.shared.enqueue {
-                    do {
-                        var shouldDebounce = debounce
-                        for annotations in annotations.chunked(into: 32) {
+                    var shouldDebounce = debounce
+                    var groups = Array(annotations.chunked(into: 32).reversed())
+                    var failure: (any Error)?
+                    while let annotations = groups.popLast() {
+                        var attempted = false
+                        do {
                             // This bounded operation freezes its rows, complete
                             // envelopes and pending witnesses before its first
                             // suspension. Expected rows and the original profile
@@ -391,9 +445,12 @@ enum AnnotationCloudUploadPipeline {
                             // result retains every exact pending row for replay.
                             switch await AnnotationCloudEnvelopeCloudKit.upload(values, core: core, authorization: authorization) {
                             case .succeeded: break
-                            case .notAttempted: throw AnnotationCloudEnvelopeError.unavailableOwner
-                            case .failed(let error): throw error
+                            case .notAttempted(let reason): throw reason
+                            case .failed(let error):
+                                attempted = true
+                                throw error
                             }
+                            attempted = true
                             try await requireAccount(client, identity: identity)
                             let acknowledged = try store.acknowledge(batch, account: client.account.lifetime, destination: destination)
                             if let worker {
@@ -410,9 +467,22 @@ enum AnnotationCloudUploadPipeline {
                                     } catch { /* The upload/ACK remains real; only this notification is deferred. */ }
                                 }
                             }
+                        } catch {
+                            switch AnnotationCloudUploadRecovery.decide(error, count: annotations.count,
+                                attempted: attempted || Task.isCancelled) {
+                            case .split: groups.append(contentsOf: annotations.reversed().map { [$0] })
+                            case .skip: failure = error
+                            case .stop:
+                                await MainActor.run { completion?(.failure(error)) }
+                                return
+                            }
                         }
+                    }
+                    if let failure {
+                        await MainActor.run { completion?(.failure(failure)) }
+                    } else {
                         await MainActor.run { completion?(.success(())) }
-                    } catch { await MainActor.run { completion?(.failure(error)) } }
+                    }
             }
         }
     }

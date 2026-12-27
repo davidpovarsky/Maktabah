@@ -78,6 +78,46 @@ Opening a whole commentary page could bypass the edition checks for each group. 
 - **Why:** David chose to keep the kit private and make this one exception. Other people cannot build the app from the public code alone.
 - **Do not break:** add no other private repository without David's decision. `Scripts/CI/check_source_hygiene.py` holds the list.
 
+## Concurrent notes sync review (2026-12-27)
+
+- **Before** an account change could never delete or retag a rich note. A section quote could wait forever.
+  A failed batch could issue one request per note while offline. A queued deletion could lose to an old echo.
+- **Now** keep the immutable body when deleting the row. Rebind same-text colour, type and tag edits to the original
+  body after verifying the prior source. Text edits from the plain account still cannot rewrite a rich body.
+  Check ordinary quotes within the reader section, isolate only record failures and compare normalized tags.
+- **Why** a CloudKit-only deletion covers the last version the learner saw. Remember the observed version underneath
+  a pending edit. An unseen later edit survives, and an offline copy older than a delivered deletion is removed again.
+- **Upstream connections** `AppConfig.swift` owns the startup alert. Keep queue configuration outside the database
+  error path and excluded in extensions. `AnnotationRepository.swift` passes its active repository into the import hook
+  for the original tag comparison and replacement. Check both hooks after a merge.
+- **Do not break** the two-channel deletion fence, iCloud-only reviewed restores, rich source bytes or the exact ACK.
+  Run `Tests/HQ/notes-sync` including the seeded four-device cases and `test_app_config.py`.
+
+## Notes through iCloud and the iTorah account together (2026-12-27)
+
+- **Before** one switch silenced the other channel. Sharing a queue lost acknowledgements and let deleted notes return.
+- **Now** each note transaction records iTorah work separately. A real incoming change goes to the other queue.
+  Deletion times survive delivery. The first upgrade copies outstanding work, restores missed iCloud work and replays the zone.
+- **Why** a learner can use both Apple devices and Maayanot on Linux. Their libraries can number the same book differently.
+- **Do not break** the original CloudKit pending rows, the rich body and its ledger, the title and quote checks, or the
+  iTorah wire format. The switches are independent. Results and history retain their original queues.
+  After reconnecting, offer a missed deletion only for an older record supplied by that account.
+- **Upstream connections to check after a merge**
+  - `AppConfig.swift` owns the iCloud switch and database startup. Restore the queue settings there before either channel runs.
+  - `CloudKitSyncManager.swift` owns deletion dispatch and the zone token. Keep the annotation preflight and finish replay only after the last successful page.
+  - `AnnotationRepository.swift` opens the database for every writer. Keep the trigger install, local purge bypass and transactional import hooks. Preserve a newer clock even for identical fields.
+  - `AnnotationStore.swift` owns cache updates and events. Route account changes through that same path once per transaction.
+  - `Maktabah.xcodeproj/project.pbxproj` lists sources per target. Keep `AnnotationSyncQueue.swift` beside the repository in all five source phases, including extensions.
+- **Tests** include the multi-device SQLite cases in `Tests/HQ/notes-sync`, the cloud-envelope controls and `NotesSyncStoreTests`.
+
+## Annotation sync checks on Linux (2026-12-27)
+
+- **Before** the standalone tests could not compile the current repository or locate the ledger and pending-delete SQL.
+- **Now** the controls supply the missing localization, lifetime and logging boundaries and compile the identity source.
+  The Linux envelope tests use their existing OpenSSL digest for legacy IDs as well as UUIDs.
+- **Why** the two-channel tests need the original SQLite repository and exchange ledger.
+- **Do not break** the original pending ACK, immutable rich source or the production Apple digest.
+
 ## A note in the learner's own notes app (2026-12-27)
 
 - **Before:** a note could be written only inside Maayanot. The app did not tell Shortcuts where its iPad window is.

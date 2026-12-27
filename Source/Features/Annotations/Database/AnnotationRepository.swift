@@ -136,6 +136,8 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         try createAnnotationsTableAndSchemaIfNeeded()
         try createTagsTablesIfNeeded()
         try createSyncPendingTableIfNeeded()
+        // The extension and the app must install the same notes-only triggers.
+        if let db { try AnnotationSyncQueue(db: db).install() }
 
         return isNewDatabase
     }
@@ -662,10 +664,12 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
     }
 
     func nukeDatabase() throws {
-        try transaction {
-            try exec("DELETE FROM \(annotationTagsTable);")
-            try exec("DELETE FROM \(annotationsTable);")
-            try exec("DELETE FROM \(tagsTable);")
+        // Clearing local storage must never publish deletions.
+        guard let db else { return }
+        try AnnotationSyncQueue(db: db).purge {
+            try db.execute(query: "DELETE FROM \(annotationTagsTable);")
+            try db.execute(query: "DELETE FROM \(annotationsTable);")
+            try db.execute(query: "DELETE FROM \(tagsTable);")
         }
     }
 
@@ -1040,7 +1044,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         return backfilledAnnotations
     }
 
-    func applyCloudKitDeletions(recordIdsToDelete: [String], database: SQLiteDatabase? = nil) throws -> [Annotation] {
+    func applyCloudKitDeletions(recordIdsToDelete: [String], database: SQLiteDatabase? = nil, accountTime: Int64? = nil) throws -> [Annotation] {
         guard let _db = database ?? self._db, !recordIdsToDelete.isEmpty else { return [] }
         var deletedAnnotations: [Annotation] = []
 
@@ -1056,14 +1060,18 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
                 let idPlaceholders = String(repeating: "?,", count: localIds.count).dropLast()
                 try _db.execute(query: "DELETE FROM \(annotationTagsTable) WHERE \(colAnnotationTagAnnotationId) IN (\(idPlaceholders));", parameters: localIds)
-                try _db.execute(query: "DELETE FROM \(annotationsTable) WHERE \(colAnnId) IN (\(idPlaceholders));", parameters: localIds)
+                // Forward the deletion with the pre-delete version, inside the import transaction.
+                try AnnotationSyncQueue(db: _db).remove(anns, accountTime: accountTime) {
+                    try _db.execute(query: "DELETE FROM \(annotationsTable) WHERE \(colAnnId) IN (\(idPlaceholders));", parameters: localIds)
+                }
             }
         }
 
         return deletedAnnotations
     }
 
-    func applyCloudKitSaves(annotationsToSave: [Annotation], database: SQLiteDatabase? = nil) throws -> (added: [Annotation], updated: [Annotation]) {
+    func applyCloudKitSaves(annotationsToSave: [Annotation], database: SQLiteDatabase? = nil,
+                            fromAccount: Bool = false, rich: Bool = false) throws -> (added: [Annotation], updated: [Annotation]) {
         guard let _db = database ?? self._db, !annotationsToSave.isEmpty else { return ([], []) }
 
         var addedAnnotations: [Annotation] = []
@@ -1075,7 +1083,11 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         for ann in annotationsToSave {
             guard let ckId = ann.ckRecordId else { continue }
             let existing = existingAnnotations[ckId]
-            let result = try processCloudKitSave(db: _db, ann: ann, existing: existing)
+            // Use this repository’s tag normalization for forwarding and rich metadata.
+            let result = try AnnotationSyncQueue(db: _db).save(ann, existing: existing, repository: self,
+                fromAccount: fromAccount, rich: rich) {
+                try processCloudKitSave(db: _db, ann: $0, existing: existing)
+            }
             if let added = result.added {
                 addedAnnotations.append(added)
             }
@@ -1136,8 +1148,8 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         if let existing, let existingId = existing.id {
             let remoteLastMod = ann.lastModified ?? 0
             let localLastMod = existing.lastModified ?? 0
-            if remoteLastMod >= localLastMod,
-               hasCloudKitContentChanged(local: existing, remote: ann)
+            // An identical newer version still fences out older deletions.
+            if remoteLastMod > localLastMod || remoteLastMod == localLastMod && hasCloudKitContentChanged(local: existing, remote: ann)
             {
                 let updated = try updateCloudKitAnnotation(db: db, ann: ann, existingId: existingId)
                 return (nil, updated)

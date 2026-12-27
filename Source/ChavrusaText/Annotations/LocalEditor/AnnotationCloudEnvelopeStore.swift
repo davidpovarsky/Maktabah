@@ -240,8 +240,12 @@ final class AnnotationCloudEnvelopeStore: Sendable {
         }
         return try withOwnedTransaction(account: account) {
             var changes = Changes()
+            let queue = AnnotationSyncQueue(db: connection.database)
             for record in deletions {
-                if let local = try annotation(record: record), try hasRichVersion(local) || pending(record) != nil {
+                guard let local = try annotation(record: record) else { continue }
+                let rich = try hasRichVersion(local)
+                if try rich || (pending(record) != nil && !queue.isCopy(record)) {
+                    if !rich { try queue.rememberDeletedBase(record, local: local) }
                     try retainReceipt(annotation: local, incoming: nil, changeTag: nil,
                         operation: "delete", destination: destination, messageID: nil, outcome: .deletionConflict)
                 } else {
@@ -251,12 +255,14 @@ final class AnnotationCloudEnvelopeStore: Sendable {
             for annotation in annotations {
                 guard let record = annotation.ckRecordId else { throw AnnotationCloudEnvelopeError.invalidMetadata }
                 let result: (added: [Annotation], updated: [Annotation])
+                // An unsent delete takes precedence over old zone events. Once delivered, iCloud-only restores are allowed.
+                if let item = try queue.cloudDelete(record), !item.protectsRemote(annotation) { continue }
                 if let incoming = incoming[record] {
                     guard try AnnotationCloudPlainRecord.bytes(incoming.annotation) == AnnotationCloudPlainRecord.bytes(annotation) else {
                         throw AnnotationCloudEnvelopeError.mismatchedAnnotation
                     }
                     result = try importEnvelope(incoming, destination: destination) {
-                        try repository.applyCloudKitSaves(annotationsToSave: [annotation], database: connection.database)
+                        try repository.applyCloudKitSaves(annotationsToSave: [annotation], database: connection.database, rich: true)
                     }
                 } else if let local = try self.annotation(record: record), try hasRichVersion(local) {
                     // A legacy client cannot overwrite a rich body with only
@@ -279,6 +285,10 @@ final class AnnotationCloudEnvelopeStore: Sendable {
         -> (added: [Annotation], updated: [Annotation]) {
         let envelope = incoming.envelope, meta = envelope.metadata
         guard let record = incoming.annotation.ckRecordId else { throw AnnotationCloudEnvelopeError.invalidMetadata }
+        // A deleted rich row leaves its immutable head behind. Replays must not become conflicts against that head.
+        let queue = AnnotationSyncQueue(db: connection.database)
+        if let time = try queue.deleted(record), (incoming.annotation.lastModified ?? 0) <= time / 1000,
+           try queue.both { return ([], []) }
         if !(try ledger.hasInstalledSchema()) { try ledger.installSchema() }
         let message = try messageID(destination: destination, record: record, metadata: meta)
         // This durable inbox retains the EXACT original bytes and unknown keys.
@@ -336,7 +346,12 @@ final class AnnotationCloudEnvelopeStore: Sendable {
             // comparison before a different complete body becomes current.
             return try retain(.conflict)
         }
-        if try pending(record) != nil { return try retain(.conflict) }
+        if let pending = try pending(record) {
+            let queue = AnnotationSyncQueue(db: connection.database)
+            if pending.operation == "delete", let deletion = try queue.deleted(record) {
+                if (incoming.annotation.lastModified ?? 0) <= deletion / 1000 { return try retain(.older) }
+            } else if try !queue.isCopy(record) { return try retain(.conflict) }
+        }
         if let previous = try ledger.version(mutationID: meta.mutationID) {
             // A mutation ID cannot be reused for different actual input bytes.
             _ = previous
@@ -458,9 +473,16 @@ final class AnnotationCloudEnvelopeStore: Sendable {
         try withOwnedTransaction(account: account) {
             try validateOutgoingLocked(value)
             guard let record = value.annotation.ckRecordId else { throw AnnotationCloudEnvelopeError.invalidMetadata }
+            if case let .plain(other, _) = remote, value.envelope == nil,
+               try AnnotationSyncQueue(db: connection.database).cloudWins(local: value.annotation, remote: other) {
+                return false
+            }
             if try explicitlyKept(value, remote: remote, destination: destination) { return true }
             switch remote {
             case .missing:
+                // A real deletion followed by a newer edit deliberately recreates this plain record.
+                if value.envelope == nil, let deleted = try AnnotationSyncQueue(db: connection.database).deleted(record),
+                   (value.annotation.lastModified ?? 0) > deleted / 1000 { return true }
                 let known = try hasKnownRemote(record: record, destination: destination)
                 if !known { return true }
             case .plain(let annotation, _):
@@ -631,6 +653,7 @@ final class AnnotationCloudEnvelopeStore: Sendable {
                     for link in links where link.active {
                         consent = try ledger.unlinkNativeCopy(link, expectedConsent: consent)
                     }
+                    try deleteReviewedPending(snapshot.pending)
                     let deleted = try repository.applyCloudKitDeletions(recordIdsToDelete: [snapshot.receipt.record],
                         database: connection.database)
                     guard deleted.count == 1, deleted[0].id == id, try annotation(id: id) == nil else {
@@ -657,7 +680,6 @@ final class AnnotationCloudEnvelopeStore: Sendable {
                             expectedSource: absent, expectedRevision: version.revision)
                         guard commit.deliveries.isEmpty else { throw AnnotationCloudEnvelopeError.corruptReceipt }
                     }
-                    try deleteReviewedPending(snapshot.pending)
                     try repository.deleteUnusedTags(database: connection.database)
                     result = nil
                     break
@@ -1079,5 +1101,22 @@ final class AnnotationCloudEnvelopeStore: Sendable {
             throw AnnotationCloudEnvelopeError.corruptReceipt
         }
         return value
+    }
+}
+
+enum AnnotationCloudUploadRecovery {
+    case stop, split, skip
+
+    static func decide(_ error: any Error, count: Int, attempted: Bool) -> Self {
+        // A fetch failure affects the whole run. Never retry an ambiguous save or ACK.
+        guard !attempted else { return .stop }
+        switch error {
+        case AnnotationLocalEditorCloudDeferral.invalidRecord, AnnotationLocalEditorCloudDeferral.sourceChanged,
+             AnnotationLocalEditorCloudDeferral.pendingChanged, AnnotationCloudEnvelopeError.staleSource,
+             AnnotationCloudEnvelopeError.stalePending, AnnotationCloudEnvelopeError.conflict,
+             AnnotationCloudEnvelopeError.unsupportedBody, AnnotationCloudEnvelopeError.invalidMetadata:
+            return count > 1 ? .split : .skip
+        default: return .stop
+        }
     }
 }

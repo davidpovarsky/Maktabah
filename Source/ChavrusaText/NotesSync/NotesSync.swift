@@ -6,9 +6,7 @@ import OSLog
 import Security
 
 /// The sync of the notes with Maayanot on Linux, as the app sees it. What to send is in NotesSyncEngine.
-///
-/// The notes use one channel at a time: iCloud, or the iTorah account. With both, a note deleted in one
-/// would return from the other.
+/// iCloud and the account acknowledge their own changes independently.
 @MainActor
 @Observable
 final class NotesSync {
@@ -52,7 +50,7 @@ final class NotesSync {
     private let transport: NotesSyncTransport
     private var connecting: Task<Void, Never>?
     private var running: Task<Void, Never>?
-    /// From the moment that it is turned off, until its last sync has stopped and iCloud has the notes again.
+    /// From the moment that it is turned off, until its last sync has stopped.
     private var leaving: Task<Void, Never>?
     private var needsAnotherRun = false
     private var delayed: Task<Void, Never>?
@@ -126,11 +124,14 @@ final class NotesSync {
 
     private nonisolated static func run(_ client: NotesSyncClient) async -> Status? {
         let connection = NotesSyncSavedState.connection
-        let engine = NotesSyncEngine(server: client, store: NotesSyncAppStore(),
+        let store = NotesSyncAppStore()
+        defer { store.wakeCloudIfWaiting() }
+        let engine = NotesSyncEngine(server: client, store: store,
                                      resolver: AnnotationBookResolver(library: .current)) { state in
             if NotesSyncSavedState.connection == connection { NotesSyncSavedState.state = state }
         }
         do {
+            try store.configure()
             try await engine.run(NotesSyncSavedState.state, library: NotesSyncLibrary.key())
             return NotesSyncSavedState.connection == connection ? .synced(.now) : nil
         } catch {
@@ -186,7 +187,7 @@ final class NotesSync {
         }
     }
 
-    /// The notes stay here, and return to iCloud if it is used.
+    /// The notes stay here. Only the account connection ends.
     func turnOff() {
         connecting?.cancel()
         connecting = nil
@@ -198,20 +199,12 @@ final class NotesSync {
         running?.cancel()
         leaving = Task { [running, account] in
             // An answer that is on its way changes nothing anymore, and what is being written is finished first.
-            // Until then iCloud stays out, or both would write the same notes.
             await running?.value
-            let deleted = Array(NotesSyncSavedState.state.deleted)
             AppConfig.syncsNotesWithITorah = false
             NotesSyncSavedState.begin()
             await Task.detached {
+                try? NotesSyncAppStore().configure()
                 await account?.signOut()
-                guard AppConfig.useICloud else { return }
-                // iCloud didn't hear of what was done meanwhile. The deletions go first, or their notes would return.
-                try? NotesSyncAppStore().queueEverything()
-                CloudKitSyncManager.shared.delete(ckRecordIds: deleted, target: .annotation) { _ in
-                    CloudKitSyncManager.shared.retryAllPendingOperations()
-                    CloudKitSyncManager.shared.resetChangeToken()
-                }
             }.value
             leaving = nil
         }
@@ -242,18 +235,32 @@ enum NotesSyncSavedState {
 /// The notes of the app. Every function fails when they are closed, so an empty answer is never taken for "no notes".
 final class NotesSyncAppStore: NotesSyncStore {
     private let repository: AnnotationRepository
+    private let database: SQLiteDatabase?
     private let store: AnnotationStore
 
     init(store: AnnotationStore = .shared) {
         self.store = store
         repository = store.repository
+        database = store.repository.db
     }
 
-    private func pending() throws -> SyncPendingStore {
-        guard !MaayanotUserDataEnvironment.isSuspended, repository.db != nil, let pending = repository.syncPendingStore else {
+    private func pending() throws -> AnnotationSyncQueue {
+        guard !MaayanotUserDataEnvironment.isSuspended, let db = database, db === repository.db else {
             throw NotesSyncError.notesUnavailable
         }
-        return pending
+        return AnnotationSyncQueue(db: db)
+    }
+
+    func configure() throws {
+        let on = AppConfig.syncsNotesWithITorah
+        try pending().configure(account: on ? NotesSyncSavedState.connection : nil, cloud: AppConfig.useICloud,
+                                legacy: on ? NotesSyncSavedState.state.deleted : nil)
+    }
+
+    func wakeCloudIfWaiting() {
+        guard AppConfig.useICloud, let db = try? pending().db,
+              (try? db.fetch(query: "SELECT 1 FROM sync_pending LIMIT 1") { _ in true }.first) == true else { return }
+        CloudKitSyncManager.shared.retryAllPendingOperations()
     }
 
     func annotations(ids: [String]) throws -> [Annotation] {
@@ -265,26 +272,23 @@ final class NotesSyncAppStore: NotesSyncStore {
         return notes
     }
 
-    func queue(_ operation: NotesSyncOperation) throws -> [String: Int64] {
-        try pending().pendingTimes(operation: operation.rawValue)
+    func queue(_ operation: NotesSyncOperation) throws -> [String: NotesSyncItem] {
+        try pending().pending(operation.rawValue).mapValues(NotesSyncItem.init)
     }
 
     func queueEverything() throws {
-        let pending = try pending()
+        let queue = try pending()
         _ = try repository.backfillCloudKitFieldsIfNeeded()
-        let names = try repository.loadAllAnnotations().compactMap(\.ckRecordId)
-        try repository.transaction {
-            for name in names { try pending.addPendingSync(ckRecordId: name, operation: NotesSyncOperation.upload.rawValue) }
-        }
+        try queue.queueEverything()
     }
 
-    func removeFromQueue(_ ids: [String], _ operation: NotesSyncOperation) throws {
-        try pending().removePendingSync(ckRecordIds: ids, operation: operation.rawValue)
+    func acknowledge(_ items: [String: NotesSyncItem]) throws {
+        try pending().acknowledge(items.mapValues(\.change))
     }
 
-    func apply(saves: [Annotation], deletes: [String]) throws {
+    func apply(saves: [Annotation], deletes: [String: Int64]) throws {
         _ = try pending()
-        guard store.applyCloudKitChanges(annotationsToSave: saves, recordIdsToDelete: deletes) else {
+        guard store.applyCloudKitChanges(annotationsToSave: saves, recordIdsToDelete: [], accountDeletions: deletes) else {
             throw NotesSyncError.notesUnavailable
         }
     }

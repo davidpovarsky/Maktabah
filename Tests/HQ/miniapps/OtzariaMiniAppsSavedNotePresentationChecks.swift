@@ -112,6 +112,9 @@ enum OtzariaMiniAppsError: Error { case differentLibrary, missingDocument, chang
     var detents: [Detent] = []
 }
 extension String {
+    #if os(Linux)
+    init(localized key: String, table: String) { self = key }
+    #endif
     static var pageSheet: String { "pageSheet" }
 }
 @MainActor final class UIWindowScene {
@@ -137,8 +140,8 @@ struct OpenBookOptions {
     var onOpen: (() -> Void)?
     func openBook(_ book: TestBook, options: OpenBookOptions) { openedBooks += 1; onOpen?() }
 }
-@MainActor final class LibraryDataManager {
-    static let shared = LibraryDataManager()
+@MainActor final class LibraryCatalogStore {
+    static let shared = LibraryCatalogStore()
     func getBook(_ ids: [Int]) -> [TestBook] { ids.map(TestBook.init(id:)) }
 }
 @MainActor struct iOSAnnotationEditorSheet {

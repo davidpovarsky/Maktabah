@@ -30,6 +30,17 @@ final class AnnotationBookResolver {
         !Self.isInLibraryFile(annotation) || title(of: annotation) != nil
     }
 
+    func confirmsPlace(_ annotation: Annotation) -> Bool {
+        guard Self.isInLibraryFile(annotation) else { return true }
+        if matches(annotation, library.line(annotation.bkId, annotation.contentId)) { return true }
+        guard annotation.ckRecordId?.hasPrefix("study.segment.v1.") != true, !annotation.context.isEmpty else { return false }
+        // Reading units join plain lines with newlines. This library has no unit boundary, so limit the proof to nearby lines.
+        let rows = lines(of: annotation.bkId)
+        guard let start = rows.firstIndex(where: { $0.index == annotation.contentId }) else { return false }
+        let text = rows[start...].prefix(64).map(\.text).joined(separator: "\n")
+        return matches(annotation, text) || text.contains(annotation.context)
+    }
+
     /// The same note in the place it has in this library, or nil when the place is not certain.
     func resolve(_ annotation: Annotation, bookTitle: String?) -> Annotation? {
         guard let bookTitle, !bookTitle.isEmpty, Self.isInLibraryFile(annotation) else { return annotation }
@@ -65,7 +76,7 @@ final class AnnotationBookResolver {
     private func matches(_ annotation: Annotation, _ text: String?) -> Bool {
         guard let text, annotation.rangeDiacritics.length > 0, annotation.rangeDiacritics.location >= 0 else { return false }
         let line = text as NSString
-        guard NSMaxRange(annotation.rangeDiacritics) <= line.length else { return false }
+        guard annotation.rangeDiacritics.location <= line.length - annotation.rangeDiacritics.length else { return false }
         return line.substring(with: annotation.rangeDiacritics) == annotation.context
     }
 }

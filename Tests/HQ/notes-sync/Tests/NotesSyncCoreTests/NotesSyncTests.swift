@@ -6,7 +6,7 @@ import FoundationNetworking
 import XCTest
 
 /// The rules of docs/PROTOCOL.md of itorah-sync-server, in memory.
-private final class MemoryServer: NotesSyncServer, @unchecked Sendable {
+final class MemoryServer: NotesSyncServer, @unchecked Sendable {
     var epoch = "a"
     var records: [String: (seq: Int, record: NotesSyncRecord)] = [:]
     var seq = 0
@@ -43,28 +43,37 @@ private final class MemoryServer: NotesSyncServer, @unchecked Sendable {
 /// The table of the notes and its queue, with the rules of AnnotationRepository.
 final class MemoryStore: NotesSyncStore {
     var notes: [String: Annotation] = [:]
-    var queues: [NotesSyncOperation: [String: Int64]] = [.upload: [:], .delete: [:]]
+    private var change: Int64 = 0
+    var queues: [NotesSyncOperation: [String: NotesSyncItem]] = [.upload: [:], .delete: [:]]
 
     func write(_ note: Annotation, at time: Int64) {
         var note = note
         note.lastModified = time
         notes[note.ckRecordId!] = note
-        queues[.upload]![note.ckRecordId!] = time
+        change += 1
+        queues[.upload]![note.ckRecordId!] = .init(change: change, modified: time * 1000)
     }
 
     func delete(_ id: String, at time: Int64) {
         notes[id] = nil
         queues[.upload]![id] = nil
-        queues[.delete]![id] = time
+        change += 1
+        queues[.delete]![id] = .init(change: change, modified: time * 1000 + 999)
     }
 
     func annotations(ids: [String]) -> [Annotation] { ids.compactMap { notes[$0] } }
-    func queue(_ operation: NotesSyncOperation) -> [String: Int64] { queues[operation]! }
-    func queueEverything() { for id in notes.keys { queues[.upload]![id] = 1 } }
-    func removeFromQueue(_ ids: [String], _ operation: NotesSyncOperation) { ids.forEach { queues[operation]![$0] = nil } }
-    func apply(saves: [Annotation], deletes: [String]) {
-        saves.forEach { notes[$0.ckRecordId!] = $0 }
-        deletes.forEach { notes[$0] = nil }
+    func queue(_ operation: NotesSyncOperation) -> [String: NotesSyncItem] { queues[operation]! }
+    func queueEverything() { for id in notes.keys { change += 1; queues[.upload]![id] = .init(change: change, modified: 0) } }
+    func acknowledge(_ items: [String: NotesSyncItem]) {
+        for (id, item) in items {
+            for operation in [NotesSyncOperation.upload, .delete] where queues[operation]![id] == item {
+                queues[operation]![id] = nil
+            }
+        }
+    }
+    func apply(saves: [Annotation], deletes: [String: Int64]) {
+        saves.forEach { notes[$0.ckRecordId!] = $0; queues[.delete]![$0.ckRecordId!] = nil }
+        deletes.keys.forEach { notes[$0] = nil; queues[.upload]![$0] = nil }
     }
 }
 
@@ -82,7 +91,7 @@ private final class Device {
     }
 }
 
-private func makeLibrary(_ books: [Int: (title: String, lines: [String])]) -> AnnotationBookResolver.Library {
+func makeLibrary(_ books: [Int: (title: String, lines: [String])]) -> AnnotationBookResolver.Library {
     .init(title: { books[$0]?.title },
           books: { title in books.filter { $0.value.title == title }.map(\.key).sorted() },
           line: { book, line in books[book].flatMap { $0.lines.indices.contains(line) ? $0.lines[line] : nil } },
@@ -90,19 +99,19 @@ private func makeLibrary(_ books: [Int: (title: String, lines: [String])]) -> An
 }
 
 private let text = ["תנו רבנן", "אמר רבא הלכה", "אמר אביי הלכה"]
-private let first = makeLibrary([7: ("ברכות", text), 8: ("שבת", ["במה מדליקין"])])
+let first = makeLibrary([7: ("ברכות", text), 8: ("שבת", ["במה מדליקין"])])
 /// Other numbers for the same books, and a line that was added.
-private let second = makeLibrary([70: ("ברכות", ["כותרת"] + text), 7: ("שבת", ["במה מדליקין"])])
+let second = makeLibrary([70: ("ברכות", ["כותרת"] + text), 7: ("שבת", ["במה מדליקין"])])
 
-private func makeNote(_ name: String = "a", book: Int = 7, line: Int = 1, words: String = "רבא", note: String? = nil) -> Annotation {
+func makeNote(_ name: String = "a", book: Int = 7, line: Int = 1, words: String = "רבא", note: String? = nil) -> Annotation {
     let range = (text[line] as NSString).range(of: words)
     return Annotation(id: nil, bkId: book, contentId: line, range: range, rangeDiacritics: range, colorHex: "#FFFF00",
                       type: .highlight, note: note, createdAt: 100, context: words, page: line, part: 1, tags: ["עיון"],
-                      ckRecordId: "study.segment.v1." + name, lastModified: 100,
+                      ckRecordId: name == "a" ? recordName : "study.segment.v1." + name, lastModified: 100,
                       backendLocator: TextLocator(backend: .otzaria, workKey: "book:\(book)", position: .legacyLine(line)))
 }
 
-private let recordName = "study.segment.v1.a"
+let recordName = LibraryStudyAnnotationScope(digest: String(repeating: "a", count: 64))!.recordID
 
 final class NotesSyncTests: XCTestCase {
     private let server = MemoryServer()
@@ -147,9 +156,7 @@ final class NotesSyncTests: XCTestCase {
         try await two.sync(server)
         try await one.sync(server)
         XCTAssertTrue(one.store.notes.isEmpty && two.store.notes.isEmpty)
-        // iCloud has to be told when it is used again.
-        XCTAssertEqual(one.state.deleted, [recordName])
-        XCTAssertEqual(two.state.deleted, [recordName])
+        XCTAssertTrue(two.store.queue(.delete).isEmpty)
     }
 
     func testTheLaterChangeWins() async throws {
@@ -204,7 +211,7 @@ final class NotesSyncTests: XCTestCase {
         XCTAssertTrue(two.store.notes.isEmpty)
         XCTAssertEqual(two.state.cursor, "")
 
-        // Sent, but still in the queue: iCloud takes it from there.
+        // Cancelled before acknowledgement.
         server.whileAsking = {}
         server.whilePushing = turnOff
         two.store.delete(recordName, at: 200)

@@ -12,6 +12,7 @@ extension Logger {
     static let annotations = Logger(subsystem: "org.otzaria.cloud-envelope-controls", category: "annotations")
 }
 enum ReusableFunc { static func showAlert(title: String, message: String) {} }
+#if !NOTES_SYNC_CONTROLS
 extension Array {
     func chunked(into size: Int) -> [[Element]] {
         guard size > 0 else { return [self] }
@@ -39,6 +40,7 @@ struct CrossBackendBookIdentityIndex: Sendable {
     func areEquivalent(_ a: TextLocator, _ b: TextLocator) -> Bool { a == b }
 }
 struct AnnotationManager: Sendable {}
+#endif
 
 #if os(Linux)
 // Actual system OpenSSL SHA-256; not a digest double. Production Apple builds
@@ -55,3 +57,10 @@ struct AnnotationExchangePlatformDigest: AnnotationExchangeDigesting {
     }
 }
 #endif
+
+#if os(Linux)
+extension String { init(localized key: String, table: String? = nil) { self = key } }
+#endif
+enum MaayanotUserDataEnvironment {
+    static func connectionLifetime(for url: URL) throws -> (any Sendable)? { nil }
+}

@@ -178,7 +178,7 @@ enum AnnotationExchangeIdentity {
     }
 
     private static func legacyDigest(_ input: Data) throws -> String {
-        #if canImport(CryptoKit)
+        #if canImport(CryptoKit) || ANNOTATION_OPENSSL_CONTROLS
         return AnnotationExchangePlatformDigest().sha256(input)
         #else
         // Native application migration requires the existing Apple digest.
