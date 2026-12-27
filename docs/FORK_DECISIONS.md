@@ -1257,3 +1257,10 @@ first compiled and run in the second integration build. Until then they are unpr
   numerals on typed input so י״ב: requests side ב. Leave a colon between address parts alone.
 - Changing the persisted reference keys would invalidate imports. Keep the existing work and structured address
   lookup, without inferring positions across editions. See `ImportedAddressTests`.
+
+### Bound work for repeated proximity terms (2026-12-27)
+
+- For identical terms retain a circular window of the last N matching positions. The general reassignment path
+  wasted work on interchangeable slots. Reject prefix candidates without the required suffix before counting letters.
+- Avoid truncating the query or treating repeats as one term. The same total gap boundary applies even on a later
+  window. Covered by `SingleBookLexicalTests.longRepeatedQueriesStillCountInterveningWords`.

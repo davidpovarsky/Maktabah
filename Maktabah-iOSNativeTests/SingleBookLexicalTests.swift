@@ -64,3 +64,17 @@ struct ImportedAddressTests {
         #expect(OtzariaMaayanotBridge.address(["י״ב"]) == ["יב"])
     }
 }
+
+extension SingleBookLexicalTests {
+    @Test func longRepeatedQueriesStillCountInterveningWords() {
+        let repeated = Array(repeating: "אור", count: 120)
+        let separated = repeated.flatMap { [$0, "אחר"] }
+        #expect(!OtzariaMaayanotBridge.matches(separated, terms: repeated, mode: .near, distance: 118))
+        #expect(OtzariaMaayanotBridge.matches(separated, terms: repeated, mode: .near, distance: 119))
+        #expect(OtzariaMaayanotBridge.matches(separated + repeated, terms: repeated, mode: .near, distance: 1))
+        #expect(!match("אבגדאור", "אור"))
+        #expect(!match("בבבבאור", "אור"))
+        #expect(!match("בא", "א"))
+        #expect(match("ובלאור", "אור"))
+    }
+}

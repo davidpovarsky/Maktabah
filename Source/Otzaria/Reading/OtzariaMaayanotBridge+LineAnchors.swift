@@ -425,7 +425,7 @@ extension OtzariaMaayanotBridge {
 
     /// The word itself, or with the letters Hebrew writes before it ("ובבית" for "בית").
     private static func isWord(_ word: String, _ term: String) -> Bool {
-        word == term || (term.count > 1 && word.count - term.count <= 3 && word.hasSuffix(term)
+        word == term || (word.hasSuffix(term) && term.count > 1 && word.count - term.count <= 3
             && word.dropLast(term.count).allSatisfy { "משהוכלב".contains($0) })
     }
 
@@ -448,6 +448,18 @@ extension OtzariaMaayanotBridge {
 
     private static func nearMatch(_ words: [String], terms: [String], gap: Int) -> Bool {
         guard !terms.isEmpty, words.count >= terms.count else { return false }
+        // Identical terms need only the last N hits. Avoid searching all permutations
+        // of interchangeable slots on a long repeated query.
+        if terms.dropFirst().allSatisfy({ $0 == terms[0] }) {
+            var hits = Array(repeating: 0, count: terms.count)
+            var count = 0
+            for index in words.indices where isWord(words[index], terms[0]) {
+                hits[count % terms.count] = index
+                count += 1
+                if count >= terms.count, index - hits[count % terms.count] + 1 - terms.count <= gap { return true }
+            }
+            return false
+        }
         // One slot per query occurrence. A prefixed word can fit several slots, but can fill only one.
         var positions = Array(repeating: -1, count: terms.count)
         for index in words.indices {
