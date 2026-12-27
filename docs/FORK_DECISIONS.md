@@ -1256,3 +1256,6 @@ Keep missing, damaged and incompatible metadata distinct at the validator bounda
 
 ### 2026-12-27 · Zayit segment inventory
 Check the read-only package's Tantivy segment list against the builder's document total. File lengths and the separate Zayit metadata alone do not show which segments the reader will search. Keep native index opening and database identity checks.
+
+### 2026-12-27 · Zayit bridge diagnostics
+Classify known message-only responses at the Swift ABI boundary so callers can distinguish index and source failures without parsing displayed text themselves. Unrecognized diagnostics remain errors. Stable native codes would remove the dependency on Rust's current messages.

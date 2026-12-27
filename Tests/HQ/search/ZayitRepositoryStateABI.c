@@ -62,7 +62,15 @@ char *mzayit_engine_create(const char *json) {
     counters[0]++;
     enter_gate(1);
     char *result;
-    if (strstr(json, "deliberately-missing") != NULL) {
+    if (strstr(json, "absent-index")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"invalid Zayit data folder: missing=[\\\"zayit-search-index\\\"], errors=[]\"}}");
+    } else if (strstr(json, "old-index")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"invalid Zayit data folder: missing=[], errors=[\\\"Zayit index schema 2 is incompatible with required schema 3; install an updated search package\\\"]\"}}");
+    } else if (strstr(json, "wrong-source")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"invalid Zayit data folder: missing=[], errors=[\\\"Search index does not match this library database; select a matching database or index\\\"]\"}}");
+    } else if (strstr(json, "broken-index")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"open prebuilt Zayit search index\"}}");
+    } else if (strstr(json, "deliberately-missing") != NULL) {
         result = response("{\"ok\":false,\"error\":{\"message\":\"fixture: missing index\"}}");
     } else {
         uint64_t identifier = ++next_id;
@@ -78,13 +86,18 @@ char *mzayit_engine_create(const char *json) {
     return result;
 }
 char *mzayit_engine_search(uint64_t identifier, const char *json) {
-    (void)json;
     pthread_mutex_lock(&lock);
     counters[1]++;
     enter_gate(2);
     char *result;
     if (identifier >= 64 || !(live_bits & (UINT64_C(1) << identifier))) {
         result = response("{\"ok\":false,\"error\":{\"message\":\"fixture: invalid handle\"}}");
+    } else if (strstr(json, "empty-query")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"empty search query\"}}");
+    } else if (strstr(json, "changed-source")) {
+        result = response("{\"ok\":false,\"error\":{\"message\":\"Library database changed after validation\"}}");
+    } else if (strstr(json, "no-match")) {
+        result = response("{\"hits\":[],\"total_hits\":0,\"is_last_page\":true}");
     } else {
         result = response(
             "{\"hits\":[{\"book_id\":1,\"stable_book_key\":\"fixture-book\","

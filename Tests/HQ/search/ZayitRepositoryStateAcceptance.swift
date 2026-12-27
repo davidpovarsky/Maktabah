@@ -144,6 +144,29 @@ struct ZayitRepositoryStateAcceptance {
         let finalConfigured = await repository.configured
         checks["repeated_reset_is_safe"] =
             !finalConfigured && count(2) == beforeReset + 1 && count(3) == 0 && count(4) == 0
+        // Native error envelopes carry the Rust diagnostic through the C ABI.
+        for name in ["absent-index", "old-index", "broken-index", "wrong-source", "changed-source", "empty-query"] {
+            let key = "distinguishes_" + name
+            checks[key] = false
+            do {
+                let paths = ZayitSearchDataPaths(seforimDb: valid.seforimDb, lexicalDb: valid.lexicalDb,
+                                                indexDir: "/fixture/" + name)
+                _ = try await repository.searchReadOnly(paths: paths, query: name, near: 0,
+                                                         offset: 0, limit: 50, filters: .init())
+            } catch let error as ZayitSearchEngineBridge.BridgeError {
+                switch (name, error) {
+                case ("absent-index", .missingIndex), ("old-index", .incompatibleIndex),
+                     ("broken-index", .unreadableIndex), ("wrong-source", .databaseMismatch),
+                     ("changed-source", .databaseChanged), ("empty-query", .emptyQuery):
+                    checks[key] = true
+                default: break
+                }
+            }
+        }
+        let empty = try await repository.searchReadOnly(paths: valid, query: "no-match", near: 0,
+                                                         offset: 0, limit: 50, filters: .init())
+        checks["real_zero_is_a_successful_page"] = empty.hits.isEmpty && empty.totalHits == 0 && empty.isLastPage
+
         checks["all_responses_freed_without_gate_timeout"] =
             count(5) > 0 && count(5) == count(6) && count(7) == 0
 

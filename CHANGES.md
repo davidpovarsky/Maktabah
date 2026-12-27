@@ -104,3 +104,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Zayit package segment inventory (2026-12-27)
 
 - The installed-package check accepted a nonempty but incomplete or repeated Tantivy segment list even if it omitted indexed documents. Check unique segment IDs and total documents against the manifest before readiness. The original builder creates a fresh index without deletions. Preserve multi-segment indexes and count title and split documents, not just lines. Covered by `ZayitIndexSegmentTests`.
+
+## Zayit native search failures (2026-12-27)
+
+- Swift callers received one generic engine error for unrelated failures. The bridge now distinguishes a missing, incompatible or unreadable index, a different or changed database, and an empty query using the current Rust ABI's message-only diagnostics. Keep the original message, unknown-error fallback, genuine zero pages, and cancellation/reset behavior. Recheck the diagnostic prefixes if Rust changes. Tested in `ZayitRepositoryStateAcceptance` with its C fixture.
