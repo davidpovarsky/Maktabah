@@ -140,6 +140,12 @@ struct LibraryStudyAnnotatedText: View {
               LibraryStudyTextRanges.sameBytes(source, context.text) else { throw LibraryStudyAnnotationActions.stale(context) }
     }
 
+    /// A bare reference is shown as the page's own citation, but a commentary without a Hebrew name
+    /// has a bare reference too, and must not be credited to the book it comments on.
+    private func usesReaderCitation(_ locator: TextLocator) -> Bool {
+        context.title == locator.position.description && locator.workKey == reader.currentLocator?.workKey
+    }
+
     private func perform(_ operation: () throws -> Void) {
         let feedback = UINotificationFeedbackGenerator()
         do { try operation(); feedback.notificationOccurred(.success) }
@@ -184,7 +190,7 @@ struct LibraryStudyAnnotatedText: View {
             perform {
                 try requireCurrent(owner: owner, locator: locator, source: source)
                 UIPasteboard.general.string = ReaderPassageText.quotation(selection.selectedText,
-                    source: context.title == locator.position.description ? ReaderPassageText.sourceName(citation: reader.getCopyCitation()) : context.title)
+                    source: usesReaderCitation(locator) ? ReaderPassageText.sourceName(citation: reader.getCopyCitation()) : context.title)
             }
         }]
         if let navigationManager, let query = ReaderPassageText.searchQuery(from: selection.selectedText) {
@@ -194,6 +200,17 @@ struct LibraryStudyAnnotatedText: View {
                 navigationManager.searchEverywhere(query)
             })
         }
+        result.append(UIAction(title: MaayanotShortcutNote.title(words), image: UIImage(icon: .noteElsewhere),
+                               identifier: .init("study-shortcut-note"),
+                               attributes: MaayanotShortcutNote.accepts(selection.selectedText) ? [] : [.disabled]) { [weak textView] _ in
+            guard let textView, let scene = textView.window?.windowScene, owner.id == lifetimeID else { return }
+            perform {
+                try requireCurrent(owner: owner, locator: locator, source: source)
+                MaayanotShortcutNote.write(selection.selectedText,
+                    source: usesReaderCitation(locator) ? reader.getCopyCitation() : context.title,
+                    locator: locator, in: scene)
+            }
+        })
         if let hanlinOwner {
             result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .studyChat),
                                    identifier: .init("study-hanlin"),

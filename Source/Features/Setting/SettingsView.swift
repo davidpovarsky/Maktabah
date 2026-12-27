@@ -13,6 +13,9 @@ struct SettingsView: View {
     var ftsManager = FtsMigrationManager.shared
     #if os(iOS)
     @State private var showFtsMigrationOverlay = false
+    #if os(iOS)
+    @State private var noteWindow = MaayanotShortcutNoteWindow()
+    #endif
     @Environment(\.maayanotNativeRoutingSession) private var nativeRoutingSession
     @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
     #endif
@@ -516,6 +519,11 @@ extension SettingsView {
 
             #if os(iOS)
             if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
+            Button { MaayanotShortcutNote.chooseNotesApp(in: noteWindow.scene) } label: {
+                Label(StudyWorkspaceText(locale: .current)("Choose Notes App", "בחירת אפליקציית ההערות"), icon: .noteElsewhere)
+            }
+            .accessibilityIdentifier("settings-notes-app")
+            .background { MaayanotShortcutNoteAnchor(window: noteWindow).accessibilityHidden(true) }
             #endif
 
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
