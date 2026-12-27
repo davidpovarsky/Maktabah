@@ -481,7 +481,7 @@ enum SefariaRelationshipMapper {
         let inferred = SefariaRef.inferredWorkKey(from: reference)
         let workKey = row.indexTitle?.nonEmpty
             ?? SefariaRef.workKey(from: reference, knownTitles: Array(knownTitles))
-            ?? (MishnahEditionPolicy.works.contains(inferred) ? inferred : reference)
+            ?? (DefaultEditionPolicy.contains(inferred) ? inferred : reference)
         return LibraryRelatedSource(
             locator: TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(reference)),
             displayRef: reference,

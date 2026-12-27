@@ -181,7 +181,7 @@ extension ReaderViewModel {
         }
         #if os(iOS)
         let lines = CrossBackendAnnotationResolver.renderedSegments(for: self)
-        if CrossBackendAnnotationResolver.isMishnah(nil, lines),
+        if CrossBackendAnnotationResolver.usesSegmentMatching(nil, lines),
            let line = lines.first(where: { $0.contains(characterIndex: offset) }) {
             return line.locator
         }
@@ -280,7 +280,7 @@ extension ReaderViewModel {
         var value = annotation
         #if os(iOS)
         if let id = annotation.id, currentAnnotations.contains(where: { $0.id == id && $0.rangeDiacritics == annotation.rangeDiacritics }),
-           CrossBackendAnnotationResolver.isMishnah(currentLocator, CrossBackendAnnotationResolver.renderedSegments(for: self)),
+           CrossBackendAnnotationResolver.usesSegmentMatching(currentLocator, CrossBackendAnnotationResolver.renderedSegments(for: self)),
            let stored = try annotationStore.repository.loadAnnotationById(id) {
             value = CrossBackendAnnotationResolver.preservingCoordinates(of: stored, in: annotation)
         }

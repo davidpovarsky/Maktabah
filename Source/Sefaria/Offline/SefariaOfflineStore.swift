@@ -31,7 +31,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
         }
         let bookDirectory = try expandedBook(title: locator.workKey)
         let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: bookDirectory)
-        if MishnahEditionPolicy.preferred(for: locator.workKey) != nil,
+        if DefaultEditionPolicy.contains(locator.workKey),
            !metadata.indexTitle.isEmpty, metadata.indexTitle != locator.workKey {
             throw LibraryBackendError.invalidLocator
         }
@@ -42,7 +42,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
         if let selected, !versions.contains(where: { $0.versionTitle == selected.title && $0.language == selected.language }) {
             throw LibraryBackendError.unavailableOffline
         }
-        return SefariaSection(
+        let page = SefariaSection(
             ref: metadata.ref,
             heRef: metadata.heRef,
             sectionRef: metadata.sectionRef,
@@ -53,6 +53,10 @@ actor SefariaOfflineStore: LibraryTextProviding {
             linksBySegment: metadata.links ?? [],
             origin: .offline
         ).asLibrarySection(selected: selected)
+        if DefaultEditionPolicy.contains(locator.workKey), !page.segments.contains(where: {
+            !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+        }) { throw LibraryBackendError.unavailableOffline }
+        return page
     }
 
     func contains(workKey: String) -> Bool {
@@ -214,6 +218,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
                 priority: metadataVersion?.priority, isPrimary: metadataVersion?.isPrimary ?? result.isEmpty,
                 isSource: metadataVersion?.isSource ?? (pointer.language == "he"),
                 direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text,
+                languageFamilyName: metadataVersion?.languageFamilyName,
                 versionTitleInHebrew: metadataVersion?.versionTitleInHebrew))
         }
         return result

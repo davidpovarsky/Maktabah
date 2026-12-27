@@ -30,9 +30,22 @@ actor SefariaHybridStore: LibraryVersionedTextProviding, LibraryMetadataProvidin
         do {
             // A source-only bundle must not preempt a cached or online translation.
             let local = try await offline.section(at: locator, selected: nil)
+            try Task.checkCancellation()
+            if !DefaultEditionPolicy.isPreferred(local) {
+                // Never pin a temporary package fallback over a future online read.
+                do {
+                    let online = try await remote.section(at: local.locator)
+                    return online.origin == .offline ? local : online
+                } catch is CancellationError { throw CancellationError() }
+                catch {
+                    try Task.checkCancellation()
+                    return local
+                }
+            }
             remember(local)
             return local
         } catch {
+            try Task.checkCancellation()
             #if DEBUG
             print("[SefariaHybridStore] Local read failed for \(locator), falling back to remote: \(error)")
             #endif
@@ -40,7 +53,7 @@ actor SefariaHybridStore: LibraryVersionedTextProviding, LibraryMetadataProvidin
                 let fetched = try await remote.section(at: locator)
                 // A network failure may have returned only the bundled source.
                 // Retry for the companion translation when connectivity returns.
-                if fetched.origin != .offline {
+                if fetched.origin != .offline && DefaultEditionPolicy.isPreferred(fetched) {
                     remember(fetched)
                     prefetch(fetched.next)
                 }
@@ -55,7 +68,7 @@ actor SefariaHybridStore: LibraryVersionedTextProviding, LibraryMetadataProvidin
         at locator: TextLocator, version: LibraryTextVersionSelection
     ) async throws -> LibraryTextSection {
         // Exact requests never consult the ordinary memory cache.
-        if MishnahEditionPolicy.preferred(for: locator.workKey) != nil,
+        if DefaultEditionPolicy.contains(locator.workKey),
            let local = try? await offline.section(at: locator, selected: version) {
             try Task.checkCancellation()
             return local

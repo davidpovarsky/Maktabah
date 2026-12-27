@@ -16,7 +16,7 @@ final class SefariaEmbeddedNavigationAdapter: LibraryNavigationProviding, Sendab
     func normalizedLocator(for input: String) async throws -> TextLocator {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = SefariaRef.inferredWorkKey(from: trimmed)
-        let work = MishnahEditionPolicy.preferred(for: key) == nil ? trimmed : key
+        let work = DefaultEditionPolicy.contains(key) ? key : trimmed
         return TextLocator(backend: .sefariaEmbedded, workKey: work, position: .canonicalRef(trimmed))
     }
 

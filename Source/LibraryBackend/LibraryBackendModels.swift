@@ -1052,7 +1052,7 @@ struct LibraryTextCredit: Codable, Hashable, Sendable {
         role: Role, publisher: String? = nil, sourceURL: URL? = nil,
         rawLicense: String? = nil, notes: String? = nil, licenseEvidenceURL: URL? = nil
     ) {
-        self.title = Self.nonempty(title)
+        self.title = Self.nonempty(title) == nil ? nil : title
         self.heTitle = Self.nonempty(heTitle)
         self.language = Self.nonempty(language)
         self.role = role
@@ -1076,7 +1076,8 @@ struct LibraryTextCredit: Codable, Hashable, Sendable {
         guard let label = Self.nonempty(rawLicense)?.uppercased() else { return (.unknown, nil) }
         switch label {
         case "PD", "PUBLIC DOMAIN": return (.publicDomain, nil)
-        case "COPYRIGHT", "ALL RIGHTS RESERVED", "כל הזכויות שמורות לתא שמע": return (.copyright, nil)
+        case "COPYRIGHT", "ALL RIGHTS RESERVED", "כל הזכויות שמורות לתא שמע",
+             "כל הזכויות שמורות למכון בית אהרן וישראל": return (.copyright, nil)
         default: break
         }
 
@@ -1121,25 +1122,27 @@ struct LibraryTextCredit: Codable, Hashable, Sendable {
                  rawLicense: label, licenseEvidenceURL: evidence.flatMap { URL(string: $0) })
         }
         switch project?.lowercased() {
-        case "sefaria", "ספריא":
+        case "sefaria", "sefariatootzaria", "ספריא":
             return source("https://www.sefaria.org/")
-        case "dicta", "דיקטה":
+        case "dicta", "dictatootzaria", "דיקטה":
             return source("https://library.dicta.org.il/", "CC BY-SA 4.0",
                           evidence: "https://github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download")
-        case "wikisource", "ויקיטקסט":
+        case "wikisource", "wikisourcetootzaria", "ויקיטקסט":
             return source("https://he.wikisource.org/", "CC BY-SA 4.0",
                           evidence: "https://he.wikisource.org/wiki/ויקיטקסט:זכויות_יוצרים")
-        case "toratemet", "torat emet", "תורת אמת":
+        case "toratemet", "toratemettootzaria", "torat emet", "תורת אמת":
             return source("https://www.toratemetfreeware.com/online/", "CC BY-NC-SA 2.5", evidence: terms)
-        case "tashma", "תא שמע":
+        case "tashma", "tashmatootzaria", "תא שמע":
             return source("https://tashma.co.il/", "כל הזכויות שמורות לתא שמע", evidence: terms)
-        case "pninim", "פנינים":
+        case "beit-aharon-veyisrael", "beitaharonveyisraeltootzaria":
+            return source("https://machon.co.il/", "כל הזכויות שמורות למכון בית אהרן וישראל", evidence: terms)
+        case "pninim", "pninimtootzaria", "פנינים":
             return source("https://pninim.org/", "GNU FDL v1.3", evidence: terms)
-        case "national-library", "הספרייה הלאומית":
+        case "national-library", "national-librarytootzaria", "הספרייה הלאומית":
             return source("https://www.nli.org.il/", "CC BY-NC-SA 4.0", evidence: terms)
-        case "wiki_jewish_books", "אוצר הספרים היהודי השיתופי":
+        case "wiki_jewish_books", "wikijewishbookstootzaria", "אוצר הספרים היהודי השיתופי":
             return source("https://wiki.jewishbooks.org.il/", evidence: terms)
-        case "ben-yehuda", "ben yehuda", "בן יהודה", "בן־יהודה":
+        case "ben-yehuda", "ben-yehudatootzaria", "ben yehuda", "בן יהודה", "בן־יהודה":
             return source("https://benyehuda.org/", evidence: "https://benyehuda.org/page/about")
         case "morebooks", "otzaria", "אוצריא":
             // The project's terms changed and the source field gives no release date.

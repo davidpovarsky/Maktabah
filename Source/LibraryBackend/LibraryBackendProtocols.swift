@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(ZIPFoundation)
+import ZIPFoundation
+#endif
 
 protocol LibraryCatalogProviding: Sendable {
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode]
@@ -40,6 +43,82 @@ protocol LibraryTextProviding: Sendable {
 struct LibraryTextVersionSelection: Hashable, Codable, Sendable {
     let title: String
     let language: String
+}
+
+/// Each role names one edition and only its audited sections. Counts are occupied
+/// addresses, so a title alone cannot authorize a partial download.
+enum DefaultEditionPolicy {
+    struct Entry: Decodable, Equatable, Sendable {
+        let role: LibraryTextCredit.Role
+        let selection: LibraryTextVersionSelection
+        let languageFamilyName: String
+        let license: String
+        let sourceURL: String
+        var expectedCount = 0
+        var sectionRef = ""
+
+        private enum CodingKeys: String, CodingKey {
+            case role, selection, languageFamilyName, license, sourceURL
+        }
+
+        func accepts(license actual: String?) -> Bool {
+            let label = LibraryTextCredit(role: role, rawLicense: actual)
+            let approved = LibraryTextCredit(role: role, rawLicense: license)
+            return [.publicDomain, .cc0, .ccBY, .ccBYSA].contains(label.license)
+                && label.license == approved.license && label.licenseVersion == approved.licenseVersion
+        }
+    }
+
+    private struct Rule: Decodable, Sendable {
+        let edition: Int
+        let sections: [String: Int]
+    }
+
+    private struct Table: Decodable, Sendable {
+        let editions: [Entry]
+        let works: [String: [Rule]]
+    }
+
+    private static let table: Table? = {
+        #if canImport(ZIPFoundation)
+        guard let url = Bundle.main.url(forResource: "DefaultEditions", withExtension: "bundledata"),
+              let archive = try? Archive(url: url, accessMode: .read, pathEncoding: nil),
+              let entry = archive["DefaultEditions.json"] else { return nil }
+        var data = Data()
+        guard let crc = try? archive.extract(entry, consumer: { data.append($0) }),
+              crc == entry.checksum, let decoded = try? JSONDecoder().decode(Table.self, from: data),
+              decoded.editions.allSatisfy({ $0.accepts(license: $0.license) }) else { return nil }
+        return decoded
+        #else
+        return nil
+        #endif
+    }()
+
+    static func contains(_ workKey: String) -> Bool { table?.works[workKey] != nil }
+
+    static func choices(for locator: TextLocator) -> [Entry] {
+        let key = locator.workKey
+        guard locator.backend != .otzaria, let table, let rules = table.works[key],
+              case .canonicalRef(let raw) = locator.position else { return [] }
+        let ref = SefariaRef.canonicalInput(raw)
+        guard ref == key || ref.hasPrefix(key + " ") || ref.hasPrefix(key + ", ") else { return [] }
+        let suffix = String(ref.dropFirst(key.count))
+        // An exact segment or range can request its owning section. Do not prefix-match
+        // a chapter number (1 vs 10), a named node, or a different work.
+        var candidates = [suffix]
+        if let end = suffix.range(of: #"[: ][0-9]+[ab]?(?:-[0-9]+[ab]?)?$"#, options: .regularExpression) {
+            candidates.append(String(suffix[..<end.lowerBound]))
+        }
+        return rules.compactMap { rule in
+            guard table.editions.indices.contains(rule.edition),
+                  let section = candidates.first(where: { rule.sections[$0] != nil }),
+                  let count = rule.sections[section], count > 0 else { return nil }
+            var entry = table.editions[rule.edition]
+            entry.expectedCount = count
+            entry.sectionRef = key + section
+            return entry
+        }
+    }
 }
 
 /// Exact index titles from /api/shape/Mishnah, including Pirkei Avot.
@@ -88,7 +167,7 @@ enum LibraryTextVersionIntent: Equatable, Sendable {
     }
 
     init(searchBackend: BackendID?, title: String?, language: String?, workKey: String? = nil) {
-        if let workKey, MishnahEditionPolicy.preferred(for: workKey) != nil {
+        if let workKey, DefaultEditionPolicy.contains(workKey) {
             self = .providerDefault
             return
         }

@@ -109,9 +109,9 @@ enum CrossBackendAnnotationResolver {
         renderedSegments: [LibraryRenderedSegment], repository: AnnotationRepository = .shared
     ) -> Resolution {
         let stored = (try? repository.getAnnotations(bkId: bookID, contentId: contentID)) ?? []
-        if isMishnah(locator, renderedSegments) {
-            // Work equivalence alone cannot identify a mishnah in another backend.
-            return resolveMishnah(stored, in: text, renderedSegments: renderedSegments)
+        if usesSegmentMatching(locator, renderedSegments) {
+            // Work equivalence alone cannot identify a segment in another backend.
+            return resolveSegments(stored, in: text, renderedSegments: renderedSegments)
         }
         guard !text.isEmpty else { return (stored, []) }
         let exact = stored.compactMap { placed($0, in: text) }
@@ -144,9 +144,9 @@ enum CrossBackendAnnotationResolver {
         return (result, [])
     }
 
-    static func isMishnah(_ locator: TextLocator?, _ segments: [LibraryRenderedSegment]) -> Bool {
+    static func usesSegmentMatching(_ locator: TextLocator?, _ segments: [LibraryRenderedSegment]) -> Bool {
         if let locator = locator ?? segments.first?.locator, locator.backend != .otzaria {
-            return MishnahEditionPolicy.preferred(for: locator.workKey) != nil
+            return MishnahEditionPolicy.preferred(for: locator.workKey) != nil || DefaultEditionPolicy.contains(locator.workKey)
         }
         return segments.contains {
             $0.locator.backend == .otzaria && $0.segment.sourceCredit?.title == MishnahEditionPolicy.edition.title
@@ -164,19 +164,25 @@ enum CrossBackendAnnotationResolver {
         return value
     }
 
-    private static func isSingleMishnah(_ line: LibraryRenderedSegment) -> Bool {
+    private static func isSingleSegment(_ line: LibraryRenderedSegment) -> Bool {
         let locator = line.locator
-        guard isMishnah(locator, [line]) else { return false }
+        guard usesSegmentMatching(locator, [line]) else { return false }
         if locator.backend == .otzaria {
             if case .legacyLine = locator.position { return true }
             return false
         }
-        guard case .canonicalRef(let ref) = locator.position, ref.hasPrefix(locator.workKey + " ") else { return false }
+        guard case .canonicalRef(let ref) = locator.position,
+              ref.hasPrefix(locator.workKey + " ") || ref.hasPrefix(locator.workKey + ", ") else { return false }
+        if MishnahEditionPolicy.preferred(for: locator.workKey) == nil {
+            // The address may include a folio or a named schema node. Only a leaf is a witness.
+            guard let address = ref.split(separator: " ").last, !address.contains("-") else { return false }
+            return address.last?.isNumber == true
+        }
         let parts = ref.dropFirst(locator.workKey.count + 1).split(separator: ":", omittingEmptySubsequences: false)
         return parts.count == 2 && parts.allSatisfy { (Int($0) ?? 0) > 0 }
     }
 
-    static func resolveMishnah(
+    static func resolveSegments(
         _ stored: [Annotation], in text: String, renderedSegments: [LibraryRenderedSegment]
     ) -> Resolution {
         let lines = Dictionary(grouping: renderedSegments, by: \.locator)
@@ -188,9 +194,9 @@ enum CrossBackendAnnotationResolver {
             }
             guard mark.quotedText != nil else { continue }
             guard let locator = mark.backendLocator, let candidates = lines[locator], candidates.count == 1,
-                  let line = candidates.first, isSingleMishnah(line),
+                  let line = candidates.first, isSingleSegment(line),
                   let range = Range(line.range, in: text),
-                  let match = mishnahRange(of: mark.context, in: String(text[range]), segment: line.segment) else {
+                  let match = segmentRange(of: mark.context, in: String(text[range]), segment: line.segment) else {
                 result.unplaced.append(mark)
                 continue
             }
@@ -209,11 +215,13 @@ enum CrossBackendAnnotationResolver {
         pattern: #"[\p{L}\p{M}\p{Nd}]+(?:['’״"׳][\p{L}\p{M}\p{Nd}]+)*['’׳]?"#
     )
 
-    private static func words(_ text: String) -> [(key: String, range: NSRange)] {
+    private static func words(_ text: String, exact: Bool) -> [(key: String, range: NSRange)] {
         let raw = text as NSString
         guard let token else { return [] }
         return token.matches(in: text, range: NSRange(location: 0, length: raw.length)).map { match in
-            var key = normalized(raw.substring(with: match.range)).text
+            let value = raw.substring(with: match.range)
+            if exact { return (value, match.range) }
+            var key = normalized(value).text
             if ["ר'", "ר׳", "ר’", "ור'", "ור׳", "ור’"].contains(key) {
                 key = String(key.dropLast()) + "בי"
             }
@@ -234,34 +242,52 @@ enum CrossBackendAnnotationResolver {
         }
     }
 
-    static func mishnahRange(of context: String, in line: String, segment: LibraryTextSegment) -> NSRange? {
+    static func segmentRange(of context: String, in line: String, segment: LibraryTextSegment) -> NSRange? {
+        // Legacy notes have no column field. The table changes Hebrew/Aramaic
+        // sources and English translations. Withhold scriptless or mixed selections.
         let hebrew = context.unicodeScalars.contains { (0x05D0...0x05EA).contains($0.value) }
-        var visible = line
-        if hebrew {
-            // A Hebrew quote inside a translation cannot witness the source.
-            let source = segment.sourceText.readerPlainText
-            let prefix = line.hasPrefix("\u{202B}") ? "\u{202B}" : ""
-            guard !source.isEmpty, line == source || line.hasPrefix(prefix + source + "\u{202C}")
-                || line.hasPrefix(source + "\n") else { return nil }
-            visible = prefix + source
-        }
-        let needle = words(context)
-        let haystack = words(visible)
-        guard !needle.isEmpty, needle.count <= haystack.count else { return nil }
+        let latin = context.utf8.contains { (65...90).contains($0) || (97...122).contains($0) }
+        guard hebrew != latin else { return nil }
+        let source = segment.sourceText.readerPlainText
+        let translation = segment.translation?.readerPlainText ?? ""
+        let visible = hebrew ? source : translation
+        let other = hebrew ? translation : source
+        guard !visible.isEmpty, let column = columnOffset(of: visible, in: line, source: hebrew) else { return nil }
+        let needle = words(context, exact: !hebrew)
+        guard !needle.isEmpty else { return nil }
         var match: NSRange?
-        for start in 0...(haystack.count - needle.count) {
-            var exact = 0
-            let compatible = needle.indices.allSatisfy { i in
-                let lhs = needle[i].key, rhs = haystack[start + i].key
-                if lhs == rhs { exact += 1; return true }
-                return hebrew && spellingVariant(lhs, rhs)
+        for field in [visible, other] where !field.isEmpty {
+            let haystack = words(field, exact: !hebrew)
+            if needle.count <= haystack.count {
+                for start in 0...(haystack.count - needle.count) {
+                    var exact = 0
+                    let compatible = needle.indices.allSatisfy { i in
+                        let lhs = needle[i].key, rhs = haystack[start + i].key
+                        if lhs == rhs { exact += 1; return true }
+                        return hebrew && spellingVariant(lhs, rhs)
+                    }
+                    guard compatible else { continue }
+                    // A second match in either field is ambiguous. A spelling
+                    // change needs two unchanged words of support.
+                    guard match == nil, exact >= min(2, needle.count) else { return nil }
+                    match = NSUnionRange(haystack[start].range, haystack[start + needle.count - 1].range)
+                }
             }
-            // A spelling change needs two unchanged words of support.
-            guard compatible else { continue }
-            guard match == nil, exact >= min(2, needle.count) else { return nil }
-            match = NSUnionRange(haystack[start].range, haystack[start + needle.count - 1].range)
+            guard match != nil else { return nil }
         }
-        return match
+        return match.map { NSRange(location: column + $0.location, length: $0.length) }
+    }
+
+    private static func columnOffset(of value: String, in line: String, source: Bool) -> Int? {
+        // The render model may wrap either column in a directional embedding.
+        // Match the complete field at its own edge, never a quote in the other column.
+        for prefix in ["", "\u{202A}", "\u{202B}"] {
+            let block = prefix + value + (prefix.isEmpty ? "" : "\u{202C}")
+            if line.utf8.elementsEqual(block.utf8) { return prefix.utf16.count }
+            if source, line.hasPrefix(block + "\n") { return prefix.utf16.count }
+            if !source, line.hasSuffix("\n" + block) { return line.utf16.count - block.utf16.count + prefix.utf16.count }
+        }
+        return nil
     }
 
     /// Where a stored mark goes in `text`, or nil when `text` is another version.

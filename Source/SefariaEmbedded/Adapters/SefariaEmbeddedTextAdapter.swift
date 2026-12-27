@@ -41,29 +41,118 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
     }
 
     private func load(at locator: TextLocator, version: LibraryTextVersionSelection?) async throws -> LibraryTextSection {
-        let preferred = MishnahEditionPolicy.preferred(for: locator.workKey)
-        // Keep the engine's downloaded translation even when its package lacks the bundled source.
-        let requested = version == preferred ? nil : version
+        let bundled = version == MishnahEditionPolicy.edition && MishnahEditionPolicy.bundledSection(at: locator) != nil
         do {
-            let section = try await engineSection(at: locator, version: requested)
-            return try Self.displayedSection(section, version: version)
-        } catch let error as SefariaRPCError where requested == nil && ["EXECUTION_ERROR", "TIMEOUT"].contains(error.code) {
+            try await SefariaRuntimeManager.shared.ensureReady()
+            let generation = await SefariaJSRPCBridge.shared.sessionEpoch
+            let section: LibraryTextSection
+            if let version, !bundled {
+                section = try await engineSection(at: locator, versions: [version], generation: generation)
+            } else {
+                section = try await Self.defaultSection(at: locator, online: { target in
+                    try await Self.onlineSection(at: target, generation: generation)
+                }) { versions in
+                    try await self.engineSection(at: locator, versions: versions, generation: generation)
+                }
+            }
             try Task.checkCancellation()
-            guard let bundled = MishnahEditionPolicy.bundledSection(at: locator) else { throw error }
-            return bundled
+            return try Self.displayedSection(section, version: version)
+        } catch let error as SefariaRPCError where (version == nil || bundled) && Self.canRetry(error) {
+            try Task.checkCancellation()
+            guard let local = MishnahEditionPolicy.bundledSection(at: locator) else { throw error }
+            return local
         }
+    }
+
+    private static func canRetry(_ error: SefariaRPCError) -> Bool {
+        // Pinned api._request rejects silent network/text failures with "Return to Nav"
+        // or the HTTP status text. Other EXECUTION_ERRORs can be corrupt package data.
+        if error.code == "TIMEOUT" { return true }
+        guard error.code == "EXECUTION_ERROR" else { return false }
+        return ["Return to Nav", "", "Bad Request", "Not Found", "Request Timeout", "Internal Server Error",
+                "Bad Gateway", "Service Unavailable", "Gateway Timeout"].contains(error.message)
+    }
+
+    static func defaults(at locator: TextLocator) -> [DefaultEditionPolicy.Entry] {
+        DefaultEditionPolicy.choices(for: locator).filter {
+            // Preserve the downloaded translation even if the engine lacks the bundled Hebrew.
+            $0.selection != MishnahEditionPolicy.edition || MishnahEditionPolicy.bundledSection(at: locator) == nil
+        }
+    }
+
+    static func defaultSection(
+        at locator: TextLocator, online: ((TextLocator) async throws -> LibraryTextSection?)? = nil,
+        read: ([LibraryTextVersionSelection]) async throws -> LibraryTextSection
+    ) async throws -> LibraryTextSection {
+        let choices = defaults(at: locator).map(\.selection)
+        var requests = choices.isEmpty ? [] : [choices]
+        var triedOnline = false
+        while !requests.isEmpty {
+            try Task.checkCancellation()
+            let requested = requests.removeFirst()
+            do {
+                let page = try await read(requested)
+                // A segment request can resolve to an excluded section. Retry whole roles only.
+                let allowed = defaults(at: page.locator).filter { requested.contains($0.selection) }
+                let matched = allowed.filter { $0.matches(page) }.map(\.selection)
+                if matched == requested { return page }
+                if page.origin == .offline, !triedOnline, matched.count < allowed.count, let online {
+                    triedOnline = true
+                    if let replacement = try await online(page.locator) { return replacement }
+                }
+                if !matched.isEmpty { requests = [matched] }
+            } catch let error as SefariaRPCError where canRetry(error) {
+                // Both titles were requested strictly. With no network, the package may still have one.
+                if requested.count > 1 { requests = requested.map { [$0] } }
+            }
+        }
+        try Task.checkCancellation()
+        return try await read([])
+    }
+
+    // text.load goes online itself for an absent title, but accepts partial package files.
+    private static func onlineSection(at locator: TextLocator, generation: UInt64) async throws -> LibraryTextSection? {
+        let bridge = SefariaJSRPCBridge.shared
+        try Task.checkCancellation()
+        guard await bridge.sessionEpoch == generation else { throw LibraryBackendError.staleRequest }
+        let target = TextLocator(backend: .sefaria, workKey: locator.workKey, position: locator.position)
+        let page: LibraryTextSection
+        do {
+            page = try await SefariaBackend.shared.remote.section(at: target)
+        } catch LibraryBackendError.unavailableOffline { return nil }
+        catch LibraryBackendError.httpStatus { return nil }
+        try Task.checkCancellation()
+        guard await bridge.sessionEpoch == generation else { throw LibraryBackendError.staleRequest }
+        guard page.origin != .offline else { return nil }
+        guard page.locator == target else { throw LibraryBackendError.invalidLocator }
+        return embeddedSection(page)
+    }
+
+    static func embeddedSection(_ page: LibraryTextSection) -> LibraryTextSection {
+        func embedded(_ ref: TextLocator) -> TextLocator {
+            .init(backend: .sefariaEmbedded, workKey: ref.workKey, position: ref.position)
+        }
+        return .init(locator: embedded(page.locator), displayRef: page.displayRef, heRef: page.heRef,
+                     segments: page.segments.map {
+                         .init(locator: embedded($0.locator), heRef: $0.heRef,
+                               primaryText: $0.primaryText, translation: $0.translation)
+                     }, previous: page.previous.map(embedded), next: page.next.map(embedded),
+                     versions: page.versions, links: page.links, origin: page.origin)
     }
 
     static func displayedSection(_ section: LibraryTextSection, version: LibraryTextVersionSelection?) throws -> LibraryTextSection {
         let keepSource = version?.language == "he" && version != MishnahEditionPolicy.preferred(for: section.locator.workKey)
         let result = keepSource ? section : MishnahEditionPolicy.applyingDefault(to: section)
+        if DefaultEditionPolicy.contains(result.locator.workKey), !result.segments.contains(where: {
+            !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+        }) { throw LibraryBackendError.invalidResponse("No readable edition for this section") }
         if let version, !result.versions.contains(where: { $0.title == version.title && $0.language == version.language }) {
             throw LibraryBackendError.invalidResponse("The selected edition was not returned")
         }
         return result
     }
 
-    static func textParameters(ref: String, version: LibraryTextVersionSelection?) throws -> String {
+    static func textParameters(ref: String, versions: [LibraryTextVersionSelection]) throws -> String {
         var params: [String: Any] = [
             "ref": ref,
             "context": true,
@@ -71,21 +160,26 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
             // Sefaria's own alert would cover the reader's page and hold the request until a button is pressed.
             "failSilently": true,
         ]
-        if let version {
-            guard ["he", "en"].contains(version.language), !version.title.isEmpty else {
-                throw LibraryBackendError.invalidLocator
+        if !versions.isEmpty {
+            var titles: [String: String] = [:]
+            for version in versions {
+                guard ["he", "en"].contains(version.language), !version.title.isEmpty, titles[version.language] == nil else {
+                    throw LibraryBackendError.invalidLocator
+                }
+                titles[version.language] = version.title
             }
-            params["versions"] = [version.language: version.title]
+            params["versions"] = titles
             params["fallbackOnDefaultVersions"] = false
         }
         return String(decoding: try JSONSerialization.data(withJSONObject: params), as: UTF8.self)
     }
 
-    private func engineSection(at locator: TextLocator, version: LibraryTextVersionSelection?) async throws -> LibraryTextSection {
-        try await SefariaRuntimeManager.shared.ensureReady()
+    private func engineSection(
+        at locator: TextLocator, versions: [LibraryTextVersionSelection], generation: UInt64
+    ) async throws -> LibraryTextSection {
         let canonicalRef: String
         if case .canonicalRef(let ref) = locator.position { canonicalRef = ref } else { canonicalRef = locator.workKey }
-        let paramsJson = try Self.textParameters(ref: canonicalRef, version: version)
+        let paramsJson = try Self.textParameters(ref: canonicalRef, versions: versions)
         await SefariaEmbeddedReadQueue.shared.enter()
         let response: SefariaRPCResponse
         do {
@@ -93,6 +187,7 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
             response = try await SefariaJSRPCBridge.shared.call(
                 method: "text.load",
                 paramsJson: paramsJson,
+                generation: generation,
                 timeoutMs: 15000
             )
         } catch {
@@ -111,14 +206,18 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
         let offline = json["origin"] as? String == "offline" || json["isOffline"] as? Bool == true
         let index = offline ? try await indexVersions(for: locator.workKey, generation: response.sessionGeneration) : []
         try Task.checkCancellation()
-        return try Self.decodeSection(json, at: locator, version: version, index: index)
+        return try Self.decodeSection(json, at: locator, versions: versions, index: index)
     }
 
     static func decodeSection(
-        _ json: [String: Any], at locator: TextLocator, version: LibraryTextVersionSelection?,
+        _ json: [String: Any], at locator: TextLocator, versions: [LibraryTextVersionSelection] = [],
         index: [TextVersionMetadata] = []
     ) throws -> LibraryTextSection {
         let textContent = (json["textContent"] as? [String: Any]) ?? json
+        if !versions.isEmpty, let title = textContent["indexTitle"] as? String, !title.isEmpty,
+           title != locator.workKey {
+            throw LibraryBackendError.invalidResponse("The selected edition returned a different work")
+        }
         let canonicalRef = locator.position.description
         let sectionRef = (textContent["sectionRef"] as? String) ?? canonicalRef
         let heSectionRef = textContent["heSectionRef"] as? String
@@ -204,10 +303,10 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
             origin = isOffline ? .offline : .remote
         }
 
-        if segments.isEmpty, version == nil, let local = MishnahEditionPolicy.bundledSection(at: locator) {
+        if segments.isEmpty, versions.isEmpty, let local = MishnahEditionPolicy.bundledSection(at: locator) {
             return local
         }
-        guard !segments.isEmpty else {
+        guard !segments.isEmpty || !versions.isEmpty else {
             throw LibraryBackendError.invalidResponse("No readable text segments found for ref '\(canonicalRef)'")
         }
 
@@ -225,7 +324,7 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
             previous: previousLocator,
             next: nextLocator,
             versions: displayedVersions(textContent, segments: segments, offline: origin == .offline,
-                                        version: version, index: index),
+                                        versions: versions, index: index),
             links: links,
             origin: origin
         )
@@ -235,7 +334,7 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
     // In the latter case loadTextOffline picks the first per language unless a strict title was sent.
     private static func displayedVersions(
         _ content: [String: Any], segments: [LibraryTextSegment], offline: Bool,
-        version: LibraryTextVersionSelection?, index: [TextVersionMetadata]
+        versions: [LibraryTextVersionSelection], index: [TextVersionMetadata]
     ) -> [TextVersionMetadata] {
         let pointers = offline ? content["versions"] as? [[String: Any]] : nil
         return ["he", "en"].compactMap { language -> TextVersionMetadata? in
@@ -244,7 +343,7 @@ final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMe
                 return nil
             }
             if let pointers, !pointers.isEmpty {
-                let selected = version?.language == language ? version?.title : nil
+                let selected = versions.first { $0.language == language }?.title
                 guard let pointer = pointers.first(where: {
                     ($0["language"] as? String) == language && (selected == nil || ($0["versionTitle"] as? String) == selected)
                 }), let title = pointer["versionTitle"] as? String, !title.isEmpty else { return nil }

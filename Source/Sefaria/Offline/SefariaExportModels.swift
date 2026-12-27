@@ -362,7 +362,7 @@ enum SefariaOfflineRelationshipMapper {
                     : [link.anchorRef].compactMap { $0 }
             )
             guard seen.insert(source.id).inserted else { return nil }
-            return MishnahEditionPolicy.applyingDefault(to: source)
+            return DefaultEditionPolicy.preview(source)
         }
     }
 }

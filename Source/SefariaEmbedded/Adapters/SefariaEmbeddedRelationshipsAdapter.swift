@@ -164,7 +164,7 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
                 primaryText: row.link.he, translation: row.link.text,
                 versionTitle: row.link.versionTitle, heVersionTitle: row.link.heVersionTitle,
                 license: row.link.license, anchorRefs: anchors)
-            result.append(MishnahEditionPolicy.applyingDefault(to: link))
+            result.append(DefaultEditionPolicy.preview(link))
         }
         if received > rows.count || !unknown.isEmpty {
             let skipped = unknown.sorted { $0.key < $1.key }.prefix(20).map { "\($0.key) ×\($0.value)" }.joined(separator: ", ")

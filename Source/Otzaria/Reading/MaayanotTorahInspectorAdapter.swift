@@ -825,9 +825,26 @@ final class MaayanotTorahInspectorSession {
         try requireCurrentGeneration(generation)
         if coordinator.activeBackendID == .sefaria || coordinator.activeBackendID == .sefariaEmbedded {
             var snippets: [TorahLinkedSource.ID: String] = [:]
+            // Linked rows lack edition metadata. Resolve only requested snippets,
+            // sharing a single edition-aware read for neighbours on the same page.
+            var pages: [TextLocator: LibraryTextSection] = [:]
+            var attempted = Set<TextLocator>()
             for source in sources {
                 if let text = source.hebrewText ?? source.englishText, !text.isEmpty {
                     snippets[source.id] = text
+                    continue
+                }
+                guard let target = locator(for: source.sourceRef, providerID: coordinator.activeBackendID.rawValue),
+                      let entry = DefaultEditionPolicy.choices(for: target).first else { continue }
+                let parent = TextLocator(backend: target.backend, workKey: target.workKey,
+                                         position: .canonicalRef(entry.sectionRef))
+                if attempted.insert(parent).inserted {
+                    do { pages[parent] = try await coordinator.section(at: parent) }
+                    catch { try Task.checkCancellation() }
+                    try requireCurrentGeneration(generation)
+                }
+                if let page = pages[parent] {
+                    snippets[source.id] = DefaultEditionPolicy.snippet(for: target, in: page)
                 }
             }
             return snippets

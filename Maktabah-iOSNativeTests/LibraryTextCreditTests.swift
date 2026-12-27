@@ -45,7 +45,10 @@ struct LibraryTextCreditTests {
             ("wikiSource", .ccBYSA, "4.0"), ("ויקיטקסט", .ccBYSA, "4.0"),
             (" Dicta ", .ccBYSA, "4.0"), ("דיקטה", .ccBYSA, "4.0"),
             ("ToratEmet", .ccBYNCSA, "2.5"), ("National-Library", .ccBYNCSA, "4.0"),
-            ("Tashma", .copyright, nil)
+            ("Tashma", .copyright, nil), ("tashmaToOtzaria", .copyright, nil),
+            ("BeitAharonVeYisraelToOtzaria", .copyright, nil), ("Beit-Aharon-VeYisrael", .copyright, nil),
+            ("ToratEmetToOtzaria", .ccBYNCSA, "2.5"), ("National-LibraryToOtzaria", .ccBYNCSA, "4.0"),
+            ("DictaToOtzaria", .ccBYSA, "4.0"), ("wikisourceToOtzaria", .ccBYSA, "4.0")
         ]
         for (name, license, version) in labels {
             let credit = LibraryTextCredit.otzaria(sourceName: name)
@@ -60,7 +63,7 @@ struct LibraryTextCreditTests {
     }
 
     @Test func aProjectAloneCannotIdentifyAnEdition() {
-        for name in ["Sefaria", "ספריא", "Ben-Yehuda", "MoreBooks", "Otzaria", "Dicta and others", "Unlisted"] {
+        for name in ["Sefaria", "sefariaToOtzaria", "wikiJewishBooksToOtzaria", "ספריא", "Ben-Yehuda", "MoreBooks", "Otzaria", "Dicta and others", "Unlisted"] {
             let credit = LibraryTextCredit.otzaria(sourceName: name)
             #expect(credit.publisher != nil)
             #expect(credit.title == nil)

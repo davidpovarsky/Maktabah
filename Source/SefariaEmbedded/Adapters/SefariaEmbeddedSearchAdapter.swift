@@ -52,7 +52,7 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
         // Without a title the JS facade can send the whole ref as its work key.
         if title == nil || title == ref {
             let key = SefariaRef.inferredWorkKey(from: ref)
-            if MishnahEditionPolicy.preferred(for: key) != nil { return key }
+            if DefaultEditionPolicy.contains(key) { return key }
         }
         return title ?? ref.components(separatedBy: " ").first ?? ref
     }
