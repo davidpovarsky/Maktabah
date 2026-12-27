@@ -89,6 +89,30 @@ struct TextLocator: Codable, Hashable, Sendable {
     }
 }
 
+extension TextLocator {
+    /// An address only identifies a possible page. Only a loaded section
+    /// can establish that the middle level groups comments.
+    var commentaryPageCandidate: TextLocator? {
+        guard backend == .sefaria, case .canonicalRef(let ref) = position,
+              workKey.contains(" on "), !workKey.contains(","), ref.hasPrefix(workKey + " ") else { return nil }
+        let address = LibraryCanonicalAddress.rangeStart(ref).dropFirst(workKey.count + 1)
+        let levels = address.split(separator: ":", omittingEmptySubsequences: false)
+        guard (1...3).contains(levels.count), let page = levels.first,
+              levels.dropFirst().allSatisfy({ (Int($0) ?? 0) > 0 }) else { return nil }
+        let number = page.last == "a" || page.last == "b" ? page.dropLast() : page
+        guard (Int(number) ?? 0) > 0 else { return nil }
+        return TextLocator(backend: backend, workKey: workKey, position: .canonicalRef(workKey + " " + page))
+    }
+
+    var commentaryGroup: TextLocator? {
+        guard let page = commentaryPageCandidate, case .canonicalRef(let ref) = position else { return nil }
+        let start = LibraryCanonicalAddress.rangeStart(ref)
+        let prefix = page.position.description + ":"
+        guard start.hasPrefix(prefix), let group = start.dropFirst(prefix.count).split(separator: ":").first else { return nil }
+        return TextLocator(backend: backend, workKey: workKey, position: .canonicalRef(prefix + group))
+    }
+}
+
 /// A canonical reader destination: load the section, optionally focus on a
 /// specific segment within it.  Used by TOC, search-hit-to-reader routing,
 /// and history restoration.
@@ -334,6 +358,14 @@ struct TextVersionMetadata: Codable, Hashable, Sendable {
     let license: String?
     let notes: String?
     let isPrimary: Bool
+    var heTitle: String? = nil
+    var isSource: Bool? = nil
+
+    var credit: LibraryTextCredit {
+        LibraryTextCredit(title: title, heTitle: heTitle, language: actualLanguage ?? language,
+            role: (isSource ?? (isPrimary || language == "he")) ? .source : .translation,
+            publisher: "Sefaria", sourceURL: sourceURL, rawLicense: license, notes: notes)
+    }
 }
 
 struct LibraryTextSegment: Codable, Hashable, Identifiable, Sendable {
@@ -341,6 +373,9 @@ struct LibraryTextSegment: Codable, Hashable, Identifiable, Sendable {
     let heRef: String?
     let primaryText: String
     let translation: String?
+    // Otzaria can mix the original lines and the bundled edition in a single unit.
+    var sourceCredit: LibraryTextCredit? = nil
+    var translationCredit: LibraryTextCredit? = nil
     var id: String { locator.persistenceKey }
 
     /// Backend-neutral name used by the reader. `primaryText` remains encoded for
@@ -496,17 +531,20 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
     let mode: LibraryReaderTextMode
     let capabilities: LibraryReaderCapabilities
     let renderedSegments: [LibraryRenderedSegment]
+    private(set) var commentaryPage: TextLocator?
+    private(set) var cachedGroup: TextLocator?
+    private(set) var focusInsertion: NSRange?
 
     /// Pure Foundation preprocessing runs outside the UI actor. UIKit/TextKit
     /// mutation stays with the original reader after its request-token fence.
     nonisolated static func prepare(
-        section: LibraryTextSection, preferredMode: LibraryReaderTextMode
+        section: LibraryTextSection, preferredMode: LibraryReaderTextMode, focus: TextLocator? = nil
     ) async throws -> LibraryReaderRenderModel {
         try Task.checkCancellation()
         let task = Task.detached(priority: .userInitiated) {
             try Task.checkCancellation()
             let model = try LibraryReaderRenderModel(
-                section: section, preferredMode: preferredMode, checkCancellation: Task.checkCancellation
+                section: section, preferredMode: preferredMode, focus: focus, checkCancellation: Task.checkCancellation
             )
             try Task.checkCancellation()
             return model
@@ -518,21 +556,19 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
         } onCancel: { task.cancel() }
     }
 
-    init(section: LibraryTextSection, preferredMode: LibraryReaderTextMode) {
-        self.init(section: section, preferredMode: preferredMode, checkCancellation: {})
+    init(section: LibraryTextSection, preferredMode: LibraryReaderTextMode, focus: TextLocator? = nil) {
+        self.init(section: section, preferredMode: preferredMode, focus: focus, checkCancellation: {})
     }
 
     init(
-        section: LibraryTextSection, preferredMode: LibraryReaderTextMode, checkCancellation: () throws -> Void
+        section: LibraryTextSection, preferredMode: LibraryReaderTextMode, focus: TextLocator? = nil, checkCancellation: () throws -> Void
     ) rethrows {
-        let hasSource = try section.segments.contains {
+        let rows = try section.segments.map { segment in
             try checkCancellation()
-            return !$0.sourceText.readerPlainText.isEmpty
+            return (segment.sourceText.readerPlainText, segment.translation?.readerPlainText ?? "")
         }
-        let hasTranslation = try section.segments.contains {
-            try checkCancellation()
-            return !($0.translation?.readerPlainText ?? "").isEmpty
-        }
+        let hasSource = rows.contains { !$0.0.isEmpty }
+        let hasTranslation = rows.contains { !$0.1.isEmpty }
         var modes: [LibraryReaderTextMode] = []
         if hasSource { modes.append(.source) }
         if hasTranslation { modes.append(.translation) }
@@ -540,10 +576,11 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
         if modes.isEmpty { modes = [.source] }
 
         let resolvedMode = modes.contains(preferredMode) ? preferredMode : (hasSource ? .source : .translation)
-        let sourceVersion = section.versions.first(where: { $0.isPrimary })
+        let sourceVersion = section.versions.first(where: { $0.isSource == true })
+            ?? section.versions.first(where: { $0.isPrimary })
             ?? section.versions.first(where: { LibraryTextDirection.inferred(from: $0.actualLanguage ?? $0.language) == .rightToLeft })
             ?? section.versions.first
-        let translationVersion = section.versions.first(where: { version in
+        let translationVersion = section.versions.first(where: { $0.isSource == false }) ?? section.versions.first(where: { version in
             guard let sourceVersion else { return true }
             return version.title != sourceVersion.title || version.language != sourceVersion.language
         })
@@ -557,16 +594,41 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
         var output = ""
         var currentUTF16Offset = 0
         var mappings: [LibraryRenderedSegment] = []
-        for segment in section.segments {
+        let commentaryPage = section.isCommentaryPage ? section.locator : nil
+        self.commentaryPage = commentaryPage
+        let cachedGroup = section.isCommentaryGroup ? section.locator : nil
+        self.cachedGroup = cachedGroup
+        let focusedIndex = focus.flatMap { target -> Int? in
+            guard (commentaryPage != nil && target.commentaryPageCandidate == commentaryPage)
+                || (cachedGroup != nil && target.commentaryGroup == cachedGroup) else { return nil }
+            return LibraryCanonicalAddress.index(of: target.position.description,
+                in: section.segments.map(\.locator.position.description))
+        }
+        // Resolve missing languages as when each group opened separately.
+        // A hit missing from that language is the sole exception within a mixed group.
+        var groupsWithText = Set<TextLocator>()
+        if commentaryPage != nil, resolvedMode != .both {
+            for (index, segment) in section.segments.enumerated() {
+                try checkCancellation()
+                let preferred = resolvedMode == .source ? rows[index].0 : rows[index].1
+                if !preferred.isEmpty, let group = segment.locator.commentaryGroup { groupsWithText.insert(group) }
+            }
+        }
+        for (index, segment) in section.segments.enumerated() {
             try checkCancellation()
-            let source = segment.sourceText.readerPlainText
-            let translation = segment.translation?.readerPlainText ?? ""
+            let (source, translation) = rows[index]
+            let fallback = index == focusedIndex || (commentaryPage != nil &&
+                segment.locator.commentaryGroup.map { !groupsWithText.contains($0) } == true)
             let block: String
             switch resolvedMode {
             case .source:
-                block = Self.directional(source, direction: capabilities.sourceDirection)
+                block = fallback && source.isEmpty
+                    ? Self.directional(translation, direction: capabilities.translationDirection)
+                    : Self.directional(source, direction: capabilities.sourceDirection)
             case .translation:
-                block = Self.directional(translation, direction: capabilities.translationDirection)
+                block = fallback && translation.isEmpty
+                    ? Self.directional(source, direction: capabilities.sourceDirection)
+                    : Self.directional(translation, direction: capabilities.translationDirection)
             case .both:
                 let parts = [
                     Self.directional(source, direction: capabilities.sourceDirection),
@@ -583,6 +645,13 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
             output += block
             let utf16 = block.utf16
             let fullLength = utf16.count
+            // A missing language supplied solely for focus was absent from
+            // the original group. Remember its block separately from the text.
+            if index == focusedIndex, (resolvedMode == .source && source.isEmpty ||
+                resolvedMode == .translation && translation.isEmpty),
+               cachedGroup != nil || segment.locator.commentaryGroup.map(groupsWithText.contains) == true {
+                focusInsertion = NSRange(location: location, length: fullLength)
+            }
             currentUTF16Offset += fullLength
 
             var leadTrim = 0
@@ -639,6 +708,42 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
             return "\(first)–\(last[last.index(after: two)...])"
         }
         return "\(first) – \(last)"
+    }
+
+    /// Group-relative UTF-16 coordinates start at the full first block,
+    /// including its direction marker, and end before the next group separator.
+    func groupRange(_ group: TextLocator?, visual: Bool = false) -> NSRange? {
+        guard let group, group == cachedGroup || (commentaryPage != nil && group.commentaryPageCandidate == commentaryPage),
+              let first = renderedSegments.first(where: { $0.locator.commentaryGroup == group }),
+              let last = renderedSegments.last(where: { $0.locator.commentaryGroup == group }) else { return nil }
+        // Quote recovery excludes the outer controls from the displayed selection.
+        return visual ? NSUnionRange(first.visualRange, last.visualRange) : NSUnionRange(first.range, last.range)
+    }
+
+    func storedGroupRange(_ range: NSRange, group: TextLocator?) -> NSRange? {
+        guard let bounds = groupRange(group), var mapped = pageRange(range, within: bounds) else { return nil }
+        if let extra = focusInsertion, NSLocationInRange(extra.location, bounds) {
+            // Each block adds one two-newline separator. A selection split
+            // by the extra block cannot safely be drawn as one range.
+            if mapped.location >= extra.location {
+                mapped.location += extra.length + 2
+                guard NSMaxRange(mapped) <= NSMaxRange(bounds) else { return nil }
+            } else if NSMaxRange(mapped) > extra.location { return nil }
+        }
+        return mapped
+    }
+
+    func pageRange(_ range: NSRange, within bounds: NSRange) -> NSRange? {
+        guard range.location >= 0, range.location < bounds.length, range.length > 0,
+              range.length <= bounds.length - range.location else { return nil }
+        return NSRange(location: bounds.location + range.location, length: range.length)
+    }
+
+    /// Use a rendered comment for history, mode changes and the contents slider.
+    func commentaryFocus(in section: TextLocator, requested: TextLocator?) -> TextLocator? {
+        guard (commentaryPage == section && requested?.commentaryPageCandidate == section)
+            || (cachedGroup == section && requested?.commentaryGroup == section) else { return nil }
+        return renderedSegment(for: requested)?.locator
     }
 
     func renderedSegment(for locator: TextLocator?) -> LibraryRenderedSegment? {
@@ -795,6 +900,32 @@ struct LibraryTextSection: Codable, Hashable, Sendable {
     let versions: [TextVersionMetadata]
     let links: [LibraryTextLink]
     let origin: Origin
+
+    // nil on older payloads. A negative schema must win even if a partial
+    // response happens to look like a page of comments.
+    var commentaryStructure: Bool? = nil
+    var fallbackPassage: TextLocator? = nil
+    // Display credits alone cannot prove language family or selector provenance.
+    var defaultEditionAuditPassed: Bool? = nil
+
+    var isCommentaryGroup: Bool {
+        guard locator.commentaryGroup == locator, commentaryStructure != false else { return false }
+        return !segments.isEmpty && segments.allSatisfy {
+            $0.locator != locator && $0.locator.commentaryGroup == locator
+        }
+    }
+
+    func replacesSavedGroup(_ group: TextLocator?) -> Bool {
+        isCommentaryPage && group?.commentaryPageCandidate == locator
+    }
+
+    var isCommentaryPage: Bool {
+        guard locator.commentaryPageCandidate == locator else { return false }
+        if let commentaryStructure { return commentaryStructure }
+        return !segments.isEmpty && segments.allSatisfy {
+            $0.locator.commentaryPageCandidate == locator && $0.locator.commentaryGroup != $0.locator
+        }
+    }
 }
 
 struct LibrarySearchRequest: Codable, Hashable, Sendable {
@@ -1008,5 +1139,188 @@ enum LibraryBackendError: LocalizedError, Equatable, Sendable {
                 "Not enough free space (requires %lld bytes; %lld available).", comment: ""
             ), required, available)
         }
+    }
+}
+
+/// A missing title means the edition is unknown, even when the project is known.
+struct LibraryTextCredit: Codable, Hashable, Sendable {
+    enum Role: String, Codable, Sendable { case source, translation }
+    enum License: String, Codable, Sendable {
+        case publicDomain = "Public Domain"
+        case cc0 = "CC0"
+        case ccBY = "CC BY"
+        case ccBYSA = "CC BY-SA"
+        case ccBYND = "CC BY-ND"
+        case ccBYNC = "CC BY-NC"
+        case ccBYNCSA = "CC BY-NC-SA"
+        case ccBYNCND = "CC BY-NC-ND"
+        case copyright = "Copyright"
+        case unknown = "Unknown"
+    }
+
+    let title: String?
+    let heTitle: String?
+    let language: String?
+    let role: Role
+    let publisher: String?
+    let sourceURL: URL?
+    let rawLicense: String?
+    let notes: String?
+    let licenseEvidenceURL: URL?
+
+    init(
+        title: String? = nil, heTitle: String? = nil, language: String? = nil,
+        role: Role, publisher: String? = nil, sourceURL: URL? = nil,
+        rawLicense: String? = nil, notes: String? = nil, licenseEvidenceURL: URL? = nil
+    ) {
+        self.title = Self.nonempty(title) == nil ? nil : title
+        self.heTitle = Self.nonempty(heTitle)
+        self.language = Self.nonempty(language)
+        self.role = role
+        self.publisher = Self.nonempty(publisher)
+        self.sourceURL = sourceURL
+        self.rawLicense = rawLicense
+        self.notes = notes
+        self.licenseEvidenceURL = licenseEvidenceURL
+    }
+
+    private static func nonempty(_ value: String?) -> String? {
+        guard let text = value?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !text.isEmpty, text.lowercased() != "unknown" else { return nil }
+        return text
+    }
+
+    var license: License { parsedLicense.0 }
+    var licenseVersion: String? { parsedLicense.1 }
+
+    private var parsedLicense: (License, String?) {
+        guard let label = Self.nonempty(rawLicense)?.uppercased() else { return (.unknown, nil) }
+        switch label {
+        case "PD", "PUBLIC DOMAIN": return (.publicDomain, nil)
+        case "COPYRIGHT", "ALL RIGHTS RESERVED", "כל הזכויות שמורות לתא שמע",
+             "כל הזכויות שמורות למכון בית אהרן וישראל": return (.copyright, nil)
+        default: break
+        }
+
+        // Require a whole label. Prefix matching could silently drop NC, ND or a custom restriction.
+        var parts = label.split { $0 == "-" || $0.isWhitespace }
+        var version: String?
+        if parts.last == "INTERNATIONAL" || parts.last == "UNIVERSAL" { parts.removeLast() }
+        if let last = parts.last, ["1.0", "2.0", "2.5", "3.0", "4.0"].contains(last) {
+            version = String(parts.removeLast())
+        }
+        let family: License
+        switch parts.joined(separator: "-") {
+        case "CC0", "CC-0": family = .cc0
+        case "CC-BY": family = .ccBY
+        case "CC-BY-SA": family = .ccBYSA
+        case "CC-BY-ND": family = .ccBYND
+        case "CC-BY-NC": family = .ccBYNC
+        case "CC-BY-NC-SA": family = .ccBYNCSA
+        case "CC-BY-NC-ND": family = .ccBYNCND
+        default: return (.unknown, nil)
+        }
+        return (family, version)
+    }
+
+    var licenseURL: URL? {
+        let (family, version) = parsedLicense
+        guard let version else { return nil }
+        if family == .cc0 {
+            return version == "1.0" ? URL(string: "https://creativecommons.org/publicdomain/zero/1.0/") : nil
+        }
+        guard family.rawValue.hasPrefix("CC "), version != "1.0" else { return nil }
+        let code = family.rawValue.dropFirst(3).lowercased()
+        return URL(string: "https://creativecommons.org/licenses/\(code)/\(version)/")
+    }
+
+    /// Exact source.name aliases only. Otzaria's metadata does not identify a Sefaria edition.
+    static func otzaria(sourceName: String?) -> Self {
+        let project = nonempty(sourceName)
+        let terms = "https://github.com/Otzaria/otzaria-library/blob/962105f5db6ec6e5d96c5eb2cb3654f8fd7916c3/README.md"
+        func source(_ site: String, _ label: String? = nil, evidence: String? = nil) -> Self {
+            Self(role: .source, publisher: project, sourceURL: URL(string: site),
+                 rawLicense: label, licenseEvidenceURL: evidence.flatMap { URL(string: $0) })
+        }
+        switch project?.lowercased() {
+        case "sefaria", "sefariatootzaria", "ספריא":
+            return source("https://www.sefaria.org/")
+        case "dicta", "dictatootzaria", "דיקטה":
+            return source("https://library.dicta.org.il/", "CC BY-SA 4.0",
+                          evidence: "https://github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download")
+        case "wikisource", "wikisourcetootzaria", "ויקיטקסט":
+            return source("https://he.wikisource.org/", "CC BY-SA 4.0",
+                          evidence: "https://he.wikisource.org/wiki/ויקיטקסט:זכויות_יוצרים")
+        case "toratemet", "toratemettootzaria", "torat emet", "תורת אמת":
+            return source("https://www.toratemetfreeware.com/online/", "CC BY-NC-SA 2.5", evidence: terms)
+        case "tashma", "tashmatootzaria", "תא שמע":
+            return source("https://tashma.co.il/", "כל הזכויות שמורות לתא שמע", evidence: terms)
+        case "beit-aharon-veyisrael", "beitaharonveyisraeltootzaria":
+            return source("https://machon.co.il/", "כל הזכויות שמורות למכון בית אהרן וישראל", evidence: terms)
+        case "pninim", "pninimtootzaria", "פנינים":
+            return source("https://pninim.org/", "GNU FDL v1.3", evidence: terms)
+        case "national-library", "national-librarytootzaria", "הספרייה הלאומית":
+            return source("https://www.nli.org.il/", "CC BY-NC-SA 4.0", evidence: terms)
+        case "wiki_jewish_books", "wikijewishbookstootzaria", "אוצר הספרים היהודי השיתופי":
+            return source("https://wiki.jewishbooks.org.il/", evidence: terms)
+        case "ben-yehuda", "ben-yehudatootzaria", "ben yehuda", "בן יהודה", "בן־יהודה":
+            return source("https://benyehuda.org/", evidence: "https://benyehuda.org/page/about")
+        case "morebooks", "otzaria", "אוצריא":
+            // The project's terms changed and the source field gives no release date.
+            return Self(role: .source, publisher: "Otzaria", sourceURL: URL(string: "https://otzaria.org/"),
+                        licenseEvidenceURL: URL(string: terms))
+        default:
+            return Self(role: .source, publisher: project)
+        }
+    }
+}
+
+struct LibraryDisplayedTextVersion: Hashable, Sendable {
+    let title: String
+    let language: String
+    let credit: LibraryTextCredit
+}
+
+extension LibraryTextSection {
+    func credits(mode: LibraryReaderTextMode, otzaria: LibraryTextCredit? = nil,
+                 rendered: LibraryReaderRenderModel? = nil) -> [LibraryTextCredit] {
+        var result: [LibraryTextCredit] = []
+        // A focused comment or a group missing one language may draw the other column.
+        let model = rendered ?? (isCommentaryPage || isCommentaryGroup
+            ? LibraryReaderRenderModel(section: self, preferredMode: mode) : nil)
+        let mode = model?.mode ?? mode
+        let rows = model?.renderedSegments.map(\.segment) ?? segments
+        let source = otzaria ?? soleCredit(for: .source) ?? LibraryTextCredit(role: .source)
+        let translation = soleCredit(for: .translation) ?? LibraryTextCredit(role: .translation)
+        for segment in rows where !segment.primaryText.readerPlainText.isEmpty {
+            if mode == .translation && (model == nil || segment.translation?.readerPlainText.isEmpty == false) { continue }
+            let credit = segment.sourceCredit ?? source
+            if !result.contains(credit) { result.append(credit) }
+        }
+        for segment in rows where segment.translation?.readerPlainText.isEmpty == false {
+            if mode == .source && (model == nil || !segment.primaryText.readerPlainText.isEmpty) { continue }
+            let credit = segment.translationCredit ?? translation
+            if !result.contains(credit) { result.append(credit) }
+        }
+        return result
+    }
+
+    // A page can identify a missing segment credit only when that role has one edition.
+    private func soleCredit(for role: LibraryTextCredit.Role) -> LibraryTextCredit? {
+        // The historic "Otzaria local library" placeholder is not an edition.
+        guard role != .source || locator.backend != .otzaria else { return nil }
+        let matches = versions.filter { $0.credit.role == role }
+        return matches.count == 1 ? matches.first?.credit : nil
+    }
+
+    func displayedTextVersion(for line: TextLocator, in model: LibraryReaderRenderModel) -> LibraryDisplayedTextVersion? {
+        guard line.backend == locator.backend, line.workKey == locator.workKey,
+              let segment = model.renderedSegments.first(where: { $0.locator == line })?.segment,
+              // A rendered row without a translation shows its source even in translation mode.
+              model.mode != .translation || segment.translation?.readerPlainText.isEmpty != false,
+              !segment.primaryText.readerPlainText.isEmpty, segments.contains(segment),
+              let credit = segment.sourceCredit ?? soleCredit(for: .source), let title = credit.title,
+              let language = credit.language else { return nil }
+        return .init(title: String(title.prefix(200)), language: language, credit: credit)
     }
 }

@@ -757,8 +757,15 @@ final class UnifiedSearchSessionController {
             return
         }
 
-        let textVersionIntent = LibraryTextVersionIntent(searchBackend: item.backendLocator?.backend,
-            title: item.versionTitle, language: item.resultLanguage)
+        @MainActor
+        func textVersionIntent(for book: BooksData) -> LibraryTextVersionIntent {
+            // Navigation reuses a numeric ID. The reader also checks the work and backend before preserving a choice.
+            if let tab = manager.openTabs.first(where: { $0.book.id == book.id }) {
+                return tab.viewModel.searchTextVersion(for: item.backendLocator, title: item.versionTitle, language: item.resultLanguage)
+            }
+            return .init(searchBackend: item.backendLocator?.backend, title: item.versionTitle,
+                         language: item.resultLanguage, workKey: item.backendLocator?.workKey)
+        }
         if let book = resolveBook(from: item) {
             let shouldRecord = UserDefaults.standard.recordSearchHistory
             let targetContentId: Int
@@ -782,7 +789,7 @@ final class UnifiedSearchSessionController {
                 recordHistory: shouldRecord,
                 highlightTerms: item.highlightTerms,
                 searchPassage: item.foundPassage(query: query),
-                textVersionIntent: textVersionIntent,
+                textVersionIntent: textVersionIntent(for: book),
                 presentingMode: .search
             )
             return
@@ -829,7 +836,7 @@ final class UnifiedSearchSessionController {
                         recordHistory: shouldRecord,
                         highlightTerms: item.highlightTerms,
                         searchPassage: item.foundPassage(query: selectedQuery),
-                        textVersionIntent: textVersionIntent,
+                        textVersionIntent: textVersionIntent(for: bookData),
                         presentingMode: .search
                     )
                 }

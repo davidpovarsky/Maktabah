@@ -46,6 +46,8 @@ struct iOSBookInfoView: View {
                 return meta.factualFields.map { "\($0.label): \($0.value)" }.joined(separator: "\n\n")
             case .description:
                 return meta.description ?? ""
+            case .credits:
+                return ""
             }
         }
         switch selectedSegment {
@@ -89,7 +91,9 @@ struct iOSBookInfoView: View {
                     .padding(.vertical, 8)
                 }
 
-                if currentText.isEmpty {
+                if isUnified, unifiedSegment == .credits {
+                    BookCreditsView(book: book)
+                } else if currentText.isEmpty {
                     VStack {
                         Spacer()
                         Group {

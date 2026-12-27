@@ -145,13 +145,24 @@ enum SefariaExactPayload {
 }
 
 struct SefariaTextsV3DTO: Codable, Sendable {
-    let versions: [SefariaVersion]
+    var versions: [SefariaVersion]
     let ref: String
     let heRef: String?
     let sectionRef: String
     let next: String?
     let prev: String?
     let indexTitle: String
+    var textDepth: Int?
+    var sectionNames: [String]?
+    var addressTypes: [String]?
+    var isDependant: Bool?
+
+    func section(origin: LibraryTextSection.Origin) -> SefariaSection {
+        let schema = SefariaRef.commentarySchema(depth: textDepth, names: sectionNames, types: addressTypes)
+        return SefariaSection(ref: ref, heRef: heRef, sectionRef: sectionRef, indexTitle: indexTitle,
+            next: next, prev: prev, versions: versions, linksBySegment: [], origin: origin,
+            commentarySchema: isDependant == false ? false : schema)
+    }
 }
 
 struct SefariaNameDTO: Decodable, Sendable {
@@ -481,9 +492,10 @@ enum SefariaRelationshipMapper {
         knownTitles: Set<String>
     ) -> LibraryRelatedSource? {
         guard let reference = (row.sourceRef ?? row.ref)?.nonEmpty else { return nil }
+        let inferred = SefariaRef.inferredWorkKey(from: reference)
         let workKey = row.indexTitle?.nonEmpty
             ?? SefariaRef.workKey(from: reference, knownTitles: Array(knownTitles))
-            ?? reference
+            ?? (DefaultEditionPolicy.contains(inferred) ? inferred : reference)
         return LibraryRelatedSource(
             locator: TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(reference)),
             displayRef: reference,

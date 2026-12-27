@@ -21,6 +21,42 @@
   in `iPadLayout.librarySearchWidth`.
 - **Test:** `LibraryListBarTests.testTheSearchFieldNeverReachesTheBarsButtons` checks the wide field's widths. The
   narrow bar has no automated test. Not yet built or seen on screen.
+## 2026-12-27 — Commentary pages with audited editions
+
+Opening a whole commentary page could bypass the edition checks for each group. The reader now checks source and translation separately in each group and credits the text shown, including downloads. Keep the full page, the search hit and the reader’s edition choice. Count only quoted marks that cannot be placed. Chapter notes stay in the notes list with their saved text and coordinates. Global search respects the reopened tab’s choice, and Otzaria identifies the bundled Mishnah by its displayed credit so empty notes cannot highlight unrelated lines.
+
+## Mac reader notes and search (2026-12-27)
+
+- **Before:** new notes lacked a segment, and search could replace the open work’s edition.
+- **Now:** notes use the reader’s draft so the resolver can place them. Edits keep stored ranges. A chosen or restored edition wins for the same backend and work.
+- **Do not break:** keep overlapping marks, other works’ search rules and a later hit’s ability to replace an earlier hit. Tested in `MacReaderEditionTests`.
+
+## Source and licence in the book's details (2026-12-27)
+
+- **Before:** the details showed no licence, and a source only for books of the Otzaria library.
+- **Now:** the book's details have a third tab, "מקור ורישיון". From the reader it lists the editions drawn on the page;
+  from the library, the book's editions. It names the edition, its publisher, and what the licence allows, with links.
+- **Why:** David asked for source and licence in every book before the App Store release. CC BY and CC BY-SA require credit.
+- **Marks from another edition:** the reader's "…" menu shows how many marks of this page could not be placed, and opens the
+  notes list, where they are kept.
+- **Do not break:** an unknown edition or licence is stated as unknown, and an unrecognised label is shown as written. Never
+  fill in a licence. `BookCreditTextTests` guards the wording.
+
+## 2026-12-27 — Audited defaults for Sefaria sources and English translations
+
+- **Scope.** Only the Mishnah had a preferred source. David extended this to flagged defaults with permitted alternatives that cover the same addresses. `Scripts/import-default-editions.py` validates the survey and builds `DefaultEditions.bundledata` for the app and reading extensions. `DefaultEditionPolicy` checks work, role and audited section. Keep unlisted works, unaudited sections, explicit versions and restored tab choices intact.
+- **Alignment.** Equal counts hid a different division of Pirkei Avot 6. Hebrew letter comparisons across all 524 bundled chapters identified that one failure. Keep its existing source and Bikkurim 4 under their own credits in both libraries. Keep Mishnah Shevuot 1 on its existing English translation. Otzaria still substitutes only confirmed Mishnah rows. Recognize the generator's exact project names as well as the CSV aliases, without guessing mixed or unknown rights.
+- **Reading.** Server priority, old caches and inline link text could reinstate a flagged edition. Request both roles together without gap filling. Validate each edition and use a whole provider role on failure. Try online for missing package editions and keep actual downloaded credits offline. Never cache a temporary fallback as the preferred pair. Preserve refs, search evidence, study and link anchors. Resolve requested snippets from the same page provider.
+- **Marks.** Page-wide matching could move a mark to unrelated words. Require one match on the stored segment for surveyed works, with exact words for English. Withhold ambiguity and expose unplaced marks. Never rewrite saved annotations. Regression tests exercise the importer, section scope, transport, caches, packages, embedded responses, credits and placement.
+
+## 2026-12-27 — Mishnah editions, marks and book credits
+
+- **Reading.** A provider's ranking, old cache or search hit could choose the Hebrew Mishnah. `MishnahEditionPolicy` now selects Romm, Vilna 1913 for the 63 canonical works. `Scripts/build-mishnah.py` verifies the exact public-domain source and builds the checksum-bearing read-only resource for app and extension targets. The source is unpointed. Keep explicit choices and saved tabs intact. The wider survey above governs other defaults, including English. Default reads must never borrow missing lines. The downloaded Bikkurim appendix retains its original edition.
+- **Navigation.** Sefaria requests now separate Mishnah caches, disable filling and pair by exact ref. Embedded Swift uses the engine's own answer and strict selections. Root opens and missing downloads can use the bundle. Reader search entry points keep the hit's own label and open its original location in the default edition. Search terms can be absent there. Preserve links, previews, study anchors, cancellation and extension routing.
+- **Otzaria.** The reader, inspector and study requests used SQLite words directly. Substitute only a confirmed book and full in-bounds mishnah ref. Recompute displayed ranges before selection, copy and annotation. Keep headings, opaque rows, IDs, indexes, refs, search records and database bytes intact. Count retained original words in cache costs. An older tab must still prove both the original row and the original rendering before discarding stale selection and scroll offsets.
+- **Marks.** Whole-page matching could miss small spelling changes or find words in a different mishnah. Require one supported match on the marked segment, expose withheld marks, preserve saved words and coordinates on edits, and leave study records under their existing digest rules. No migration or alignment data.
+- **Attribution.** Embedded pages lacked versions and work metadata alone could misidentify a line. Credits now follow the returned version, downloaded index, confirmed replacement or documented project terms. Keep unknown fields unknown, retain raw restrictions, and return a correction title of at most 200 characters only for an identified, visible source. Project attribution alone cannot establish a Sefaria edition.
+- **Regression coverage.** `MishnahEditionTests`, `EmbeddedTextCreditTests`, `LibraryTextCreditTests` and `AnnotationTextVersionTests` cover these contracts. The portable stabilization script lacked the parser and its dependencies. Include those sources to exercise the same reader implementation on Linux.
 
 ## Embedded Sefaria after a library switch
 
@@ -76,3 +112,4 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately, including the online library's own `unavailableOffline`. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Missing text** (`76a83b56`, corrected after the review of PR 161). The reader page showed HTTP 404. It now says that the text was not found in the library. Only the reader says so (`ReaderViewModel.failureText`): in a search a 404 is a fault of the service, so the shared error keeps its status. `ReaderLoadingStateTests.testASavedBookKeepsLoadingUntilItIsKnownWhetherItIsMissing` and `SearchServerErrorMessageTests` guard the two sides.
 - **Otzaria place in the bar** (2026-12-27, PR 162). The iPhone's bottom bar and slider heading showed the reference of the page's first line, "ברכות, ב., א", as if paragraph א had been chosen. They now show the page or chapter, as the iPad did, and a paragraph only while text is selected. A book whose contents name no unit keeps the line's reference, and VoiceOver still reads the full label. Decision in `docs/FORK_DECISIONS.md`. Guarded by `ReaderBottomBarTests.testTheBarNamesAParagraphOnlyWhenOneWasChosen`.
+- **Commentary pages in the older Sefaria library** (2026-12-27). Search opened one group and swipes moved one group at a time. Open the verified amud or chapter and focus the hit. Preserve segment locators, offline links and saved mark ranges. Account for extra lines shown for a hit and hide uncertain matches. Comma titles and embedded hits keep their old routing. Older apps can miss page marks. On Mac, restoring a different content ID or opening an old note may miss the exact spot. Guarded by `tools/test-sefaria-commentary.sh` and `SefariaOfflineCommentaryTests`.

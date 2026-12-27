@@ -181,8 +181,20 @@ enum OtzariaReaderSourceAnchorService {
         return .init(schemaVersion: 1, corpus: observation.corpus, bookID: bookID,
             canonicalTitle: identity.title, sourceName: identity.source, lineID: line.id,
             locator: locator, unitMode: mode.rawValue, textVersion: version,
-            lineTextSHA256: OtzariaReaderSourceAnchor.fingerprint(line.text),
+            lineTextSHA256: OtzariaReaderSourceAnchor.fingerprint(line.originalText ?? line.text),
             displayedTextSHA256: OtzariaReaderSourceAnchor.fingerprint(text))
+    }
+
+    // For a tab saved before the new default, prove the old rendering against the
+    // same rows too. Never accept a changed source or restore offsets into new words.
+    static func verifiesPreviousRendering(_ anchor: OtzariaReaderSourceAnchor, lineIndex: Int,
+                                          version: LibraryTextVersionSelection?) -> Bool {
+        guard version == nil, let mode = OtzariaUnitMode(rawValue: anchor.unitMode),
+              let unit = OtzariaMaayanotBridge.shared.cachedReadingUnit(bookId: anchor.bookID, contentId: lineIndex, mode: mode),
+              unit.lineAnchors.contains(where: { $0.originalText != nil }) else { return false }
+        let original = OtzariaInspectorDocumentMapper.section(from: unit,
+            previousStartLineIndex: nil, nextStartLineIndex: nil, originalRows: true)
+        return anchor.verifiesDisplayedText(LibraryReaderRenderModel(section: original, preferredMode: .source).text, version: version)
     }
 
     static func resolve(_ anchor: OtzariaReaderSourceAnchor, savedLocator: TextLocator?,
@@ -224,7 +236,7 @@ enum OtzariaReaderSourceAnchorService {
         }
         guard let unit = bridge.getReadingUnit(bookId: bookID, containingLineIndex: lineIndex, mode: mode),
               let line = unit.lineAnchors.first(where: { $0.id == anchor.lineID && $0.bookId == bookID && $0.lineIndex == lineIndex }),
-              OtzariaReaderSourceAnchor.fingerprint(line.text) == anchor.lineTextSHA256 else {
+              OtzariaReaderSourceAnchor.fingerprint(line.originalText ?? line.text) == anchor.lineTextSHA256 else {
             throw OtzariaReaderSourceAnchorError.unresolved
         }
         try requireCurrent(observation)

@@ -29,7 +29,8 @@ enum ReaderBackendPagingCoordinator: Sendable {
     /// Handles exact equality, Sefaria hierarchical refs, and Otzaria line anchors.
     static func findCurrentIndex(
         currentLocator: TextLocator,
-        in navigationItems: [LibraryNavigationItem]
+        in navigationItems: [LibraryNavigationItem],
+        verifiedPage: TextLocator? = nil
     ) -> Int? {
         guard !navigationItems.isEmpty else { return nil }
 
@@ -37,6 +38,12 @@ enum ReaderBackendPagingCoordinator: Sendable {
         if let exact = navigationItems.firstIndex(where: { $0.locator == currentLocator }) {
             return exact
         }
+
+        // A tree can include both the chapter and its groups. Prefer the
+        // closest parent of the selected comment over the first chapter row.
+        if let verifiedPage, currentLocator.commentaryPageCandidate == verifiedPage,
+           let group = currentLocator.commentaryGroup,
+           let index = navigationItems.firstIndex(where: { $0.locator == group }) { return index }
 
         switch currentLocator.backend {
         case .sefaria, .sefariaEmbedded:
@@ -79,38 +86,40 @@ enum ReaderBackendPagingCoordinator: Sendable {
         currentLocator: TextLocator?,
         backendSectionNext: TextLocator?,
         backendSectionPrevious: TextLocator?,
-        navigationItems: [LibraryNavigationItem]
+        navigationItems: [LibraryNavigationItem],
+        isCommentaryPage: Bool = false
     ) -> ReaderPagingAction {
         guard isBackendBook else {
             return .performLegacyFallback
         }
 
-        switch direction {
-        case .next:
-            if let nextLocator = backendSectionNext {
-                return .loadBackendLocator(nextLocator, scrollTarget: .top)
-            }
-            if let currentLocator, !navigationItems.isEmpty {
-                if let currentIndex = findCurrentIndex(currentLocator: currentLocator, in: navigationItems),
-                   currentIndex + 1 < navigationItems.count {
-                    return .loadBackendLocator(navigationItems[currentIndex + 1].locator, scrollTarget: .top)
-                }
-            }
-            // End of book boundary: safe no-op. Do NOT fall back to legacy or jump to beginning.
-            return .noOpBoundaryReached
-
-        case .previous:
-            if let prevLocator = backendSectionPrevious {
-                return .loadBackendLocator(prevLocator, scrollTarget: .bottom)
-            }
-            if let currentLocator, !navigationItems.isEmpty {
-                if let currentIndex = findCurrentIndex(currentLocator: currentLocator, in: navigationItems),
-                   currentIndex > 0 {
-                    return .loadBackendLocator(navigationItems[currentIndex - 1].locator, scrollTarget: .bottom)
-                }
-            }
-            // Start of book boundary: safe no-op. Do NOT fall back to legacy or wrap around.
-            return .noOpBoundaryReached
+        let forward = direction == .next
+        let scrollTarget: ReaderScrollTarget = forward ? .top : .bottom
+        if let neighbor = forward ? backendSectionNext : backendSectionPrevious,
+           neighbor != currentLocator || !isCommentaryPage {
+            return .loadBackendLocator(neighbor, scrollTarget: scrollTarget)
         }
+        guard let currentLocator, let index = findCurrentIndex(currentLocator: currentLocator, in: navigationItems)
+        else { return .noOpBoundaryReached }
+
+        // The contents can list each group even when the last page has no next link.
+        // Skip entries on this page without changing their exact destinations for taps.
+        let current = currentLocator.position.description
+        let step = forward ? 1 : -1
+        var candidate = index + step
+        while navigationItems.indices.contains(candidate) {
+            var target = navigationItems[candidate].locator
+            if isCommentaryPage, target.backend == currentLocator.backend, target.workKey == currentLocator.workKey,
+               case .canonicalRef(let ref) = target.position {
+                let neighbor = SefariaRef.neighbor(ref, atLevelOf: current)
+                if neighbor == current {
+                    candidate += step
+                    continue
+                }
+                target = TextLocator(backend: target.backend, workKey: target.workKey, position: .canonicalRef(neighbor))
+            }
+            return .loadBackendLocator(target, scrollTarget: scrollTarget)
+        }
+        return .noOpBoundaryReached
     }
 }

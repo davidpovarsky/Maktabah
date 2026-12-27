@@ -12,7 +12,7 @@ final class OtzariaReadingUnitService {
         let level: Int
     }
 
-    private struct SourceLine {
+    struct SourceLine {
         let id: Int
         let lineIndex: Int
         let html: String
@@ -485,6 +485,38 @@ final class OtzariaReadingUnitService {
         return result
     }
 
+    static func presentation(for lines: [SourceLine], bookID: Int, title: String?) throws
+        -> (html: String, plainText: String, anchors: [OtzariaLineAnchor]) {
+        var htmlSegments: [String] = []
+        var plainSegments: [String] = []
+        var lineAnchors: [OtzariaLineAnchor] = []
+        var currentOffset = 0
+
+        for line in lines {
+            try Task.checkCancellation()
+            let replacement = title.flatMap { MishnahEditionPolicy.otzariaLine(title: $0, heRef: line.heRef, original: line.html) }
+            let html = replacement?.text ?? line.html
+            htmlSegments.append(html)
+            let plain = html.otsariaPlainText
+            plainSegments.append(plain)
+            lineAnchors.append(
+                OtzariaLineAnchor(
+                    id: line.id,
+                    bookId: bookID,
+                    lineIndex: line.lineIndex,
+                    heRef: line.heRef,
+                    text: plain,
+                    range: NSRange(location: currentOffset, length: plain.utf16.count),
+                    originalText: replacement == nil ? nil : line.html.otsariaPlainText
+                )
+            )
+            currentOffset += plain.utf16.count + 1
+        }
+
+        let plainText = plainSegments.joined(separator: "\n")
+        return (htmlSegments.joined(separator: "\n"), plainText, lineAnchors)
+    }
+
     private func buildUnit(from summary: UnitSummary) throws -> OtzariaReadingUnit? {
         try Task.checkCancellation()
         let lines = try sourceLines(for: summary)
@@ -492,29 +524,13 @@ final class OtzariaReadingUnitService {
             throw OtzariaReadingUnitError.inconsistentSourceLines
         }
         guard !lines.isEmpty else { return nil }
-        let html = lines.map(\.html).joined(separator: "\n")
-        var plainSegments: [String] = []
-        var lineAnchors: [OtzariaLineAnchor] = []
-        var currentOffset = 0
-
-        for line in lines {
-            try Task.checkCancellation()
-            let plain = line.html.otsariaPlainText
-            plainSegments.append(plain)
-            lineAnchors.append(
-                OtzariaLineAnchor(
-                    id: line.id,
-                    bookId: summary.bookId,
-                    lineIndex: line.lineIndex,
-                    heRef: line.heRef,
-                    text: plain,
-                    range: NSRange(location: currentOffset, length: plain.utf16.count)
-                )
-            )
-            currentOffset += plain.utf16.count + 1
-        }
-
-        let plainText = plainSegments.joined(separator: "\n")
+        let title: String?
+        if lines.contains(where: { $0.heRef?.hasPrefix("משנה ") == true || $0.heRef?.hasPrefix("פרקי אבות") == true }) {
+            title = try? db.fetch(query: "SELECT title FROM book WHERE id = ?", parameters: [summary.bookId]) {
+                $0.string(at: 0) ?? ""
+            }.first
+        } else { title = nil }
+        let page = try Self.presentation(for: lines, bookID: summary.bookId, title: title)
         let firstRef = lines.first(where: { ($0.heRef ?? "").isEmpty == false })?.heRef
 
         return OtzariaReadingUnit(
@@ -527,9 +543,9 @@ final class OtzariaReadingUnitService {
             startLineIndex: lines.first?.lineIndex ?? summary.startLineIndex,
             endLineIndex: lines.last?.lineIndex ?? summary.endLineIndex,
             sourceLineIndices: lines.map(\.lineIndex),
-            lineAnchors: lineAnchors,
-            html: html,
-            plainText: plainText,
+            lineAnchors: page.anchors,
+            html: page.html,
+            plainText: page.plainText,
             heRef: firstRef
         )
     }

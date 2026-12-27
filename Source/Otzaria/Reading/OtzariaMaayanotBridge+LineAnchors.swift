@@ -13,8 +13,8 @@ final class OtzariaReadingUnitSideCache: @unchecked Sendable {
     private let maxCost = 20 * 1024 * 1024 // Estimated retained payload bytes, not process RSS.
 
     static func retainedCost(of unit: OtzariaReadingUnit) -> Int {
-        // Strings can retain UTF16 storage; account for anchor text/metadata too.
-        2 * (unit.plainText.utf16.count + unit.html.utf16.count
+        let originals = unit.lineAnchors.reduce(0) { $0 + ($1.originalText?.utf16.count ?? 0) }
+        return 2 * (originals + unit.plainText.utf16.count + unit.html.utf16.count
             + unit.id.utf16.count + (unit.title?.utf16.count ?? 0) + (unit.heRef?.utf16.count ?? 0)
             + unit.lineAnchors.reduce(0) { $0 + $1.text.utf16.count + ($1.heRef?.utf16.count ?? 0) })
             + MemoryLayout<OtzariaReadingUnit>.stride

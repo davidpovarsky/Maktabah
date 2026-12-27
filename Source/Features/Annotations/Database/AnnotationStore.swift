@@ -13,7 +13,26 @@ final class AnnotationStore: Sendable {
 
     // MARK: - Event Publisher
 
+    #if os(macOS) && !MAKTABAH_EXTENSION
+    // Conflict resolution also sends directly. Intercept both entry points
+    // before TextKit can apply a storage offset to a differently rendered page.
+    struct Events: Publisher, Sendable {
+        typealias Output = AnnotationEvent
+        typealias Failure = Never
+        private nonisolated(unsafe) let subject = PassthroughSubject<AnnotationEvent, Never>()
+
+        func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
+            subject.receive(subscriber: subscriber)
+        }
+
+        func send(_ event: AnnotationEvent) {
+            subject.send(event.requiresCommentaryRefresh ? .treeInvalidated : event)
+        }
+    }
+    let events = Events()
+    #else
     nonisolated(unsafe) let events = PassthroughSubject<AnnotationEvent, Never>()
+    #endif
 
     private func emit(_ event: AnnotationEvent) {
         events.send(event)
@@ -241,6 +260,17 @@ final class AnnotationStore: Sendable {
             return
         }
 
+        #if os(macOS) && !MAKTABAH_EXTENSION
+        // The Mac popover can bypass the reader and submit a display copy.
+        let owner = annotation.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: annotation.contentId)
+        var annotation = annotation
+        if owner?.commentaryPageCandidate != nil || CrossBackendAnnotationResolver.usesSegmentMatching(owner, []) {
+            guard let id = annotation.id, let original = try repository.loadAnnotationById(id),
+                  let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
+            else { throw LibraryBackendError.staleRequest }
+            annotation = edit
+        }
+        #endif
         let updated = try repository.updateAnnotationRow(annotation)
 
         updateCacheAfterUpdate(updated)

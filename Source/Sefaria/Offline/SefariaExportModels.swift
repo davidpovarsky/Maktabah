@@ -155,6 +155,7 @@ struct SefariaOfflineMetadataDTO: Codable, Sendable {
     let links: [[SefariaLink]]?
     let sections: [String: SefariaOfflineMetadataDTO]?
     let containerRef: String?
+    private(set) var containerHeRef: String?
 
     private enum CodingKeys: String, CodingKey {
         case ref, heRef, indexTitle, sectionRef, next, prev, versions, links, sections
@@ -191,7 +192,9 @@ struct SefariaOfflineMetadataDTO: Codable, Sendable {
         guard let sections, !sections.isEmpty else { return [self] }
         return sections.keys.sorted().flatMap { key -> [Self] in
             guard let child = sections[key] else { return [] }
-            return child.withContainerRef(containerRef ?? ref).flattenedSections
+            var grouped = child.withContainerRef(containerRef ?? ref)
+            grouped.containerHeRef = containerHeRef ?? heRef
+            return grouped.flattenedSections
         }
     }
 
@@ -362,7 +365,7 @@ enum SefariaOfflineRelationshipMapper {
                     : [link.anchorRef].compactMap { $0 }
             )
             guard seen.insert(source.id).inserted else { return nil }
-            return source
+            return DefaultEditionPolicy.preview(source)
         }
     }
 }

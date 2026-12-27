@@ -1,6 +1,6 @@
 import Foundation
 
-actor SefariaHybridStore: LibraryVersionedTextProviding {
+actor SefariaHybridStore: LibraryVersionedTextProviding, LibraryMetadataProviding {
     private let offline: SefariaOfflineStore
     private let remote: SefariaRemoteStore
     private let navigation: any LibraryNavigationProviding
@@ -28,17 +28,43 @@ actor SefariaHybridStore: LibraryVersionedTextProviding {
         }
         if let cached = memoryCache[locator.persistenceKey] { return cached }
         do {
-            let local = try await offline.section(at: locator)
+            // A source-only bundle must not preempt a cached or online translation.
+            let local = try await offline.section(at: locator, selected: nil)
+            try Task.checkCancellation()
+            if !DefaultEditionPolicy.isPreferred(local) {
+                // Never pin a temporary package fallback over a future online read.
+                do {
+                    let online = try await remote.section(at: local.locator)
+                    // A cached hit may answer the remote probe with just one group.
+                    if local.isCommentaryPage && !online.isCommentaryPage { return local }
+                    return online.origin == .offline ? local : online
+                } catch is CancellationError { throw CancellationError() }
+                catch {
+                    try Task.checkCancellation()
+                    return local
+                }
+            }
             remember(local)
             return local
         } catch {
+            try Task.checkCancellation()
             #if DEBUG
             print("[SefariaHybridStore] Local read failed for \(locator), falling back to remote: \(error)")
             #endif
             do {
+                if SefariaRef.probingPage == locator, let read = SefariaRef.commentaryRead,
+                   let group = read.focus.commentaryGroup, let cached = memoryCache[group.persistenceKey],
+                   read.cachedHit(cached) { return cached }
                 let fetched = try await remote.section(at: locator)
-                remember(fetched)
-                prefetch(fetched.next)
+                // A network failure may have returned only the bundled source.
+                // Retry for the companion translation when connectivity returns.
+                if fetched.origin != .offline && DefaultEditionPolicy.isPreferred(fetched) {
+                    remember(fetched)
+                    // A prefetch re-enters this method and would follow the whole commentary.
+                    if SefariaRef.probingPage != locator, !fetched.isCommentaryPage, !fetched.isCommentaryGroup {
+                        prefetch(fetched.next)
+                    }
+                }
                 return fetched
             } catch is URLError {
                 throw LibraryBackendError.unavailableOffline
@@ -49,13 +75,30 @@ actor SefariaHybridStore: LibraryVersionedTextProviding {
     func section(
         at locator: TextLocator, version: LibraryTextVersionSelection
     ) async throws -> LibraryTextSection {
-        // The embedded package and ordinary memory cache contain default editions.
-        // Only the exact-edition remote disk cache can satisfy this explicit tuple.
+        // Exact requests never consult the ordinary memory cache.
+        if DefaultEditionPolicy.contains(locator.workKey),
+           let local = try? await offline.section(at: locator, selected: version) {
+            try Task.checkCancellation()
+            return local
+        }
         do {
             return try await remote.section(at: locator, version: version)
         } catch is URLError {
             throw LibraryBackendError.unavailableOffline
         }
+    }
+
+    func versions(for workKey: String) async throws -> [TextVersionMetadata] {
+        do { return try await remote.versions(for: workKey) }
+        catch LibraryBackendError.unavailableOffline {
+            if let index = try? await offline.index(for: workKey) { return index.versions.map(\.metadata) }
+            if let local = MishnahEditionPolicy.metadata(for: workKey) { return [local] }
+            throw LibraryBackendError.unavailableOffline
+        }
+    }
+
+    func related(to locator: TextLocator) async throws -> [TextLocator] {
+        try await remote.related(to: locator)
     }
 
     func clearTransientState() {

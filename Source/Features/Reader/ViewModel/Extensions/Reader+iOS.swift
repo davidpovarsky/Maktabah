@@ -31,6 +31,7 @@ extension ReaderViewModel {
         backendSection = nil
         backendRenderModel = nil
         currentAnnotations = []
+        unplacedAnnotations = []
     }
 
     /// A chosen heading is shown from its beginning, also when it is the
@@ -105,14 +106,21 @@ extension ReaderViewModel {
             nearDistance: searchViewModel.nearDistance
         )
         annotationEvent = nil
-        applyTextVersion(.init(searchBackend: result.backendLocator?.backend,
-            title: result.versionTitle, language: result.resultLanguage))
+        applyTextVersion(searchTextVersion(for: result.backendLocator, title: result.versionTitle, language: result.resultLanguage))
         if let locator = result.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
             loadBackendContent(resolved.destination)
         } else {
             fetchContentById(result.bookId)
         }
+    }
+
+    func searchTextVersion(for hit: TextLocator?, title: String?, language: String?) -> LibraryTextVersionIntent {
+        if selectedTextVersion != nil, let hit, let current = currentBook?.backendLocator,
+           current.backend == hit.backend, current.workKey == hit.workKey, DefaultEditionPolicy.contains(hit.workKey) {
+            return .preserve
+        }
+        return .init(searchBackend: hit?.backend, title: title, language: language, workKey: hit?.workKey)
     }
 
     var hasActiveSearchHighlight: Bool {
@@ -138,6 +146,18 @@ extension ReaderViewModel {
     }
 
     func didSelectAnnotation(_ ann: Annotation) {
+        // A stored group ID cannot be used as a page scroll target. Let the
+        // normal segment-focus path land on the original comment instead.
+        if let anchor = ann.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: ann.contentId),
+           let group = anchor.commentaryGroup, group != anchor || backendRenderModel?.commentaryPage != nil,
+           currentBook?.backendLocator?.workKey == anchor.workKey,
+           currentBook?.backendLocator?.backend == anchor.backend, currentBook?.id == ann.bkId {
+            targetAnnotation = nil
+            annotationEvent = ReaderAnnotationEvent(annotation: ann)
+            searchEvent = nil
+            loadBackendContent(ReaderDestinationResolver.resolve(locator: anchor).destination)
+            return
+        }
         targetAnnotation = ann
         annotationEvent = ReaderAnnotationEvent(annotation: ann)
         searchEvent = nil
