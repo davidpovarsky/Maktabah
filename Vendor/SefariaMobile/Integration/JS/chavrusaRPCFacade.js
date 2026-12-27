@@ -13,7 +13,7 @@ import { ChavrusaVisibleSurfaces } from './ChavrusaVisibleSurfaceRegistry';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as OfflineOnline from '../../Upstream/offlineOnline';
 import * as DownloadControl from '../../Upstream/DownloadControl';
-import { loadTextOffline, textFromRefData } from '../../Upstream/offline';
+import { loadTextIndexOffline, loadTextOffline, textFromRefData } from '../../Upstream/offline';
 import { ERRORS } from '../../Upstream/errors';
 import api from '../../Upstream/api';
 import { OriginalTextReadControls, awaitOriginalTextApi } from './ChavrusaOriginalTextReadControls';
@@ -28,6 +28,22 @@ const originalTextReads = new OriginalTextReadControls({
     return active === true || active === 1;
   },
 });
+
+const tableOfContentsByTitle = new Map();
+
+/**
+ * The original textToc: downloaded index first, then the original request.
+ * It differs in one thing. The original shows its own alert when the request
+ * fails and then never answers; here the failure goes back to the native page.
+ */
+export async function loadTextToc(title) {
+  if (tableOfContentsByTitle.has(title)) { return tableOfContentsByTitle.get(title); }
+  const index = await loadTextIndexOffline(title)
+    || await api._request(title, 'index', true, {}, true);
+  tableOfContentsByTitle.set(title, index);
+  global.Sefaria.cacheVersionObjectByTitle(index.versions, title);
+  return index;
+}
 
 /**
  * Loads text while rigorously tracking provenance (offline vs remote).
@@ -368,7 +384,7 @@ export class ChavrusaRPCFacade {
 
         // --- NAVIGATION ---
         case 'navigation.textToc':
-          result = await OfflineOnline.textToc(params.title);
+          result = await loadTextToc(params.title);
           break;
 
         case 'navigation.refUpOne':
