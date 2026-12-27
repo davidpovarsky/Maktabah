@@ -1240,3 +1240,7 @@ first compiled and run in the second integration build. Until then they are unpr
   vectors. Always preserve that separate comparator. Unconditional fusion can
   demote answers with little word overlap. Guard with
   `test_fusion_requires_distinct_content_words`.
+- The follow-up in `storage.py` applies the existing CleanRoom signed-byte rule
+  to BGE documents. Compare both stored-vector trials with the original BGE
+  scores and Catalog14 before recommending a model change. An ONNX size alone
+  leaves out the index cost. Reuse the same seed and sample in `catalog.py`.

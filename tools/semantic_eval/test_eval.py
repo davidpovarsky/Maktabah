@@ -6,6 +6,7 @@ from freeze import disjoint
 from improve import expand, rerank, rrf, windows
 from lexical import BM25
 from reuse import strong
+from storage import compress
 from metrics import accept, measures, ranks, summary
 
 
@@ -26,6 +27,10 @@ class RetrievalTests(unittest.TestCase):
     def test_fusion_requires_distinct_content_words(self):
         self.assertFalse(strong('דין דין דין דין של מי', 'דין של מי'))
         self.assertTrue(strong('דין אכילת מצה בערב פסח', 'אכילת מצה בערב פסח'))
+
+    def test_signed_bytes_use_independent_document_scales(self):
+        matrix = np.array([[-1, .5], [0, .05]], dtype='f')
+        np.testing.assert_array_equal(compress(matrix), [[-127, 64], [0, 127]])
 
     def test_gate_uses_percentage_points_per_kind_and_cumulative_floor(self):
         queries = [{'kind': k} for k in 'ab' for _ in range(50)]

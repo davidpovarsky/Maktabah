@@ -26,6 +26,8 @@ done
 nice -n 10 python -m improve
 nice -n 10 python -m catalog "$STAGE/maayanot-combined-qa-evidence-1221/input/Catalog14"
 nice -n 10 python -m reuse "$STAGE/maayanot-combined-qa-evidence-1221/input/Catalog14"
+nice -n 10 python -m catalog "$STAGE/maayanot-combined-qa-evidence-1221/input/Catalog14" bge
+nice -n 10 python -m storage
 nice -n 10 python -m metrics
 nice -n 10 python -m encode e5 mini potion bge qwen gemma
 nice -n 10 python -m export
@@ -68,3 +70,8 @@ rank fusion (offset 60) only when the best BM25 passage shares four distinct
 non-stop tokens with the query. Its comparator is the original mixed-precision
 index, separate from the six trials on uniformly re-encoded passages. Confirm
 with unseen questions and the actual device before changing the app.
+
+The BGE byte trial uses the same conditional fusion rule, without fitting new
+parameters. Compare its byte-vector retrieval with BGE and with the existing
+Catalog14 vectors. Cost measurements cover only the encoder. The projected raw
+index excludes scales, metadata, search structures, packages and temporary files.

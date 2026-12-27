@@ -42,3 +42,6 @@ This changes no app behavior, imports, UI or library assets.
 The offline follow-up replays existing Catalog14 vectors and conditionally weights
 lexical matches when four distinct content words agree. Keep its baseline separate
 from the re-encoded E5 sample to avoid attributing precision changes to ranking.
+The leading encoder also has a signed-byte storage and conditional-fusion trial,
+with CPU cost measured on the same sample as E5. Preserve identical candidate
+addresses and distinguish model quantization from vector quantization.

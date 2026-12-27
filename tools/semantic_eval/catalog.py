@@ -1,4 +1,4 @@
-"""Measure the original mixed-precision baseline and estimate E5 CPU encoding cost."""
+"""Measure the original mixed-precision baseline and estimate CPU encoding cost."""
 from collections import defaultdict
 from pathlib import Path
 import json
@@ -64,11 +64,12 @@ def load_catalog(root, docs):
     return x, selected, by_edition, total
 
 
-def sample(root):
+def sample(root, name):
     qs, docs = frozen()
     x, selected, by_edition, total = load_catalog(root, docs)
-    v = np.load('e5/queries.npy')
-    np.save('variants/catalog14.npy', ranks(v @ x.T, targets(qs, docs)))
+    if name == 'e5':
+        v = np.load('e5/queries.npy')
+        np.save('variants/catalog14.npy', ranks(v @ x.T, targets(qs, docs)))
     texts = []
     for ed, refs in selected.items():
         fn, meta = by_edition[ed]
@@ -78,15 +79,16 @@ def sample(root):
             rows = {d['ref']: d['text'] for d in json.loads(z.read(fn[:-4]+'.segments.json'))}
         texts.extend(passage_text(rows[r]) for r in refs)
     assert len(texts) == 512
-    model = Encoder('e5', 256)
+    model = Encoder(name, 256)
     model.encode(['שלום'])
     start, cpu = time.monotonic(), time.process_time()
-    model.encode(texts)
+    vectors = model.encode(texts, progress=True)
     elapsed, used = time.monotonic()-start, time.process_time()-cpu
-    write('cost.json', dict(n=len(texts), segments=total, editions_sampled=len(selected),
+    output = 'cost.json' if name == 'e5' else name+'/cost.json'
+    write(output, dict(n=len(texts), segments=total, editions_sampled=len(selected),
                             latency_s=elapsed, cpu_s=used, wall_h=elapsed*total/len(texts)/3600,
-                            core_hours=used*total/len(texts)/3600, vector_bytes=total*384))
+                            core_hours=used*total/len(texts)/3600, vector_bytes=total*vectors.shape[1]))
 
 
 if __name__ == '__main__':
-    sample(Path(sys.argv[1]))
+    sample(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else 'e5')

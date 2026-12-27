@@ -25,6 +25,8 @@ def subset():
         license_id = 'CC BY 4.0' if q.get('machine_written') else provenance[source['edition']]['license']
         rows.append(dict(q, license=license_id, source_edition=source['edition']))
     assert len(rows) == 600
+    write('candidates.json', [dict(work=d['work'], edition=d['edition'], ref=d['ref'])
+                              for d in docs])
     write('open600.json', dict(queries=rows, sources={e: provenance[e] for e in editions},
                                credit='Sefaria links, CC BY, https://www.sefaria.org, filtered. '
                                'See edition attributions for source text. Quotes modified as marked. '
