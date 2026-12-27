@@ -59,6 +59,14 @@ import Foundation
             BackendCoordinator.shared.activeBackendID = active
             BackendCoordinator.shared.isTransitioning = false
             fixturePersistedBackend = active.rawValue
+            let settings = SettingsViewModel()
+            settings.setEnableAutoCoreVersionCheck(false)
+            precondition(!settings.enableAutoCoreVersionCheck && !UserDefaults.standard.enableAutoCoreVersionCheck)
+            precondition(fixtureVersionReads == 0 && !fixtureMarkedCurrent, "Disabling checks accessed a foreign version")
+            fixtureRefreshed = false
+            settings.setEnableAutoCoreVersionCheck(true)
+            precondition(settings.enableAutoCoreVersionCheck && UserDefaults.standard.enableAutoCoreVersionCheck && fixtureRefreshed)
+            checks += 1
             let files = CoreFile.allCases.map { root.appendingPathComponent($0.filename) }
             let original = Data("original".utf8)
             for file in files { try original.write(to: file) }

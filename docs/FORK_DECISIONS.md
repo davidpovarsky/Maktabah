@@ -1268,3 +1268,6 @@ Accept one book table with the original columns and an optional matching TOC. Ne
 
 ### 2026-12-27 · Bundle completion
 Check the active source before publishing a delayed bundle batch. A check during the write alone cannot protect the later integration cache update.
+
+### 2026-12-27 · Automatic check preference
+Save the preference regardless of source. Only the owning library can supply a legacy version or a completed-check timestamp. Guarding the entire setter would discard the preference.

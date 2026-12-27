@@ -312,6 +312,8 @@ final class SettingsViewModel {
         if on {
             AppConfig.forceRefreshCoreVersion()
         } else {
+            // Disabling checks must not probe or cache another library's version.
+            guard MaayanotBookUpdateSafety.isMaayanotActive, (try? MaayanotBookUpdateSafety.requireCurrent()) != nil else { return }
             AppConfig.markCoreVersionCheckDone(
                 newVersion: DatabaseManager.shared.getLocalVersionDisplay()
             )

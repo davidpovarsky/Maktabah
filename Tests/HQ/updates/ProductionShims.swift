@@ -5,6 +5,7 @@ nonisolated(unsafe) var fixturePersistedBackend: String?
 nonisolated(unsafe) var fixturePathReads = 0
 final class UserDefaults: @unchecked Sendable {
     static let standard = UserDefaults()
+    @MainActor var enableAutoCoreVersionCheck = true
     func string(forKey: String) -> String? { fixturePersistedBackend }
 }
 @MainActor final class BackendCoordinator {
@@ -49,14 +50,20 @@ extension AppConfig {
     static var coreDatabasePath: String? { fixtureCorePath }
     static let coreReleaseTagKey = "fixture"
     static let shouldCheckCoreVersion = true
+    static func forceRefreshCoreVersion() { fixtureRefreshed = true }
     static func markCoreVersionCheckDone(newVersion: String?) { fixtureMarkedCurrent = true }
 }
 extension UserDefaults {
     func set(_ value: String, forKey: String) { fixtureMarkedCurrent = true }
 }
+nonisolated(unsafe) var fixtureRefreshed = false
+nonisolated(unsafe) var fixtureVersionReads = 0
+@MainActor final class SettingsViewModel {
+    var enableAutoCoreVersionCheck = true
+}
 struct DatabaseManager {
     static let shared = Self()
-    func getLocalVersionDisplay() -> String? { "v1" }
+    func getLocalVersionDisplay() -> String? { fixtureVersionReads += 1; return "v1" }
 }
 final class CoreDatabaseDownloader: Sendable {
     typealias ProgressHandler = @Sendable (Double, String) -> Void

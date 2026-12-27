@@ -36,7 +36,10 @@ fetch_start = source.index("    private func fetchCSVString(")
 fetch_end = source.index("\n    }", fetch_start) + len("\n    }")
 core = (repo / "Source/Core/Database/CoreDatabaseDownloader.swift").read_text(encoding="utf-8")
 checker = (repo / "Source/Core/Database/CoreUpdateAlert.swift").read_text(encoding="utf-8")
-entries = [checker[checker.index("enum CoreUpdateCheckResult"):checker.index("enum CoreUpdateError")],
+settings = (repo / "Source/Features/Setting/SettingsViewModel.swift").read_text(encoding="utf-8")
+toggle = settings.index("    func setEnableAutoCoreVersionCheck(")
+entries = ["extension SettingsViewModel {", settings[toggle:settings.index("\n    }", toggle) + len("\n    }")], "}",
+           checker[checker.index("enum CoreUpdateCheckResult"):checker.index("enum CoreUpdateError")],
            core[core.index("enum CoreFile:"):core.index("// MARK: - CoreDownloadError")],
            "extension CoreDatabaseDownloader {",
            core[core.index("    func updateToVersion("):core.index("    private func fileExistsAndHasSize(")], "}",

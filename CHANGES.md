@@ -130,3 +130,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Delayed bundle completion (2026-12-27)
 
 - A queued bulk completion could mark old book IDs as integrated in the next library. Upstream `BookMutationEngine.swift` now checks ownership where the batch first updates the cache, because download checks cannot cover that delay. Keep both cache changes and events blocked on foreign sources and working in isolated configurations. Covered by `StorageChecks.swift`.
+
+## Turning off automatic core checks (2026-12-27)
+
+- Disabling checks could read and cache a foreign library's version. Upstream `SettingsViewModel.swift` now checks ownership after saving the preference, before its direct version lookup bypasses the checker. Keep disabling effective and re-enabling able to refresh. Covered by `AdapterMain.swift` on all registered sources.
