@@ -157,6 +157,35 @@ final class SefariaTextBeforeContentsTests: XCTestCase {
         XCTAssertGreaterThan(service.count("/api/search-wrapper"), 2)
     }
 
+    func testBooleanPagesKeepAlreadyShownHitsAndTheirEdition() async throws {
+        for mode in [LibrarySearchMode.contains, .or] {
+            let store = service.makeStore()
+            let request = LibrarySearchRequest(query: #""page one" two"#, offset: 0, limit: 25,
+                                               options: .init(searchMode: mode))
+            let first = try await store.search(request)
+            XCTAssertEqual(first.nextOffset, 25)
+            let next = LibrarySearchRequest(query: request.query, offset: 25, limit: 25, options: request.options)
+            let second = try await store.search(next)
+            let retry = try await store.search(next)
+            XCTAssertEqual(retry.hits, second.hits)
+            let restarted = try await store.search(request)
+            XCTAssertEqual(restarted.hits, first.hits)
+            let hits = first.hits + second.hits
+            XCTAssertEqual(Set(hits.map(\.id)).count, 50, "\(mode)")
+            XCTAssertTrue(hits.allSatisfy { $0.versionTitle == "Edition" && $0.language == "he" }, "\(mode)")
+            XCTAssertNil(second.nextOffset)
+        }
+    }
+
+    func testBooleanReverseRelevance() async throws {
+        for mode in [LibrarySearchMode.contains, .or] {
+            let page = try await service.makeStore().search(.init(query: #""page one" two"#, offset: 0, limit: 25,
+                options: .init(searchMode: mode, reverseSort: true)))
+            XCTAssertEqual(page.hits.first?.score, 1)
+            XCTAssertEqual(page.hits.last?.score, 25)
+        }
+    }
+
     func testTheWorkOfAResultIsItsLongestTitle() {
         let titles = ["Rashi", "Rashi on Genesis", "Genesis", "Shulchan Arukh, Yoreh De'ah"]
         for ref in ["Rashi on Genesis 1:1:1", "Genesis 1:1", "Genesis", "Genesis Rabbah 1", "Shulchan Arukh, Yoreh De'ah 96:5", "Exodus 1", ""] {
@@ -266,6 +295,16 @@ private final class HeldSefaria: @unchecked Sendable {
     /// One result in the first part of a hundred; every later part fails.
     private static func searchAnswer(_ body: Data) -> (Int, Any) {
         let sent = try? JSONSerialization.jsonObject(with: body) as? [String: Any]
+        if let query = sent?["query"] as? String, ["page one", "two"].contains(query) {
+            // The next batch ties the first in score but sorts before it by reference.
+            let chapter = sent?["start"] as? Int == 0 ? 2 : 1
+            let hits: [[String: Any]] = (1...25).map { n in
+                ["_score": sent?["sort_reverse"] as? Bool == true ? n : 1,
+                 "_source": ["ref": "Genesis \(chapter):\(n)", "index_title": "Genesis",
+                             "version": "Edition", "lang": "he", "content": "page one two"]]
+            }
+            return (200, ["hits": ["total": 50, "hits": hits]])
+        }
         guard sent?["start"] as? Int == 0 else { return (503, [:]) }
         return (200, ["hits": ["total": 100, "hits": [["_score": 1, "_source":
             ["ref": "Genesis 1:1", "index_title": "Genesis", "content": "alpha beta"]]]]])

@@ -91,3 +91,8 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Hebrew abbreviation highlights (2026-12-27)
 
 - Splitting a marked abbreviation like רש״י sent unrelated fragments to the reader. Keep internal quotes between Hebrew letters, including pointed letters. Preserve maqaf boundaries, outer punctuation and the original UTF-16 span. Covered by `HebrewSnippetTermsTests`.
+
+## Multi-term Sefaria pages (2026-12-27)
+
+- Re-sorting a growing union or intersection could repeat a whole page and hide later hits. Keep returned positions within a search, reset them on a new submission and check cancellation before advancing the streams. Respect reversed relevance and break ties by edition.
+- The intersection dropped the matching version and language, so the reader could open another edition. Carry both through with the locator. Keep partial results on later failure. Covered by the two Boolean page tests in `SefariaTextBeforeContentsTests`.

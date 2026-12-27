@@ -564,6 +564,25 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         let streams: [TermStreamState]
         var uniqueHitsMap: [String: LibrarySearchHit] = [:]
 
+        // Later batches can rank before an already returned page. Keep its positions
+        // (including on retry) and sort only the unserved hits by relevance.
+        private var positions: [String: Int] = [:]
+
+        func page(from hits: [LibrarySearchHit], request: LibrarySearchRequest) -> [LibrarySearchHit] {
+            let ranked = hits.map { (hit: $0, position: positions[$0.id] ?? Int.max) }.sorted { a, b in
+                if a.position != b.position { return a.position < b.position }
+                let sa = a.hit.score ?? 0, sb = b.hit.score ?? 0
+                if sa != sb { return key.sortOrder == .relevance && key.reverseSort ? sa < sb : sa > sb }
+                if a.hit.locator != b.hit.locator { return a.hit.locator.persistenceKey < b.hit.locator.persistenceKey }
+                return a.hit.id < b.hit.id
+            }
+            let page = ranked.dropFirst(request.offset).prefix(request.limit)
+            for index in positions.count..<max(positions.count, page.endIndex) {
+                positions[ranked[index].hit.id] = index
+            }
+            return page.map(\.hit)
+        }
+
         init(key: BooleanSearchSessionKey, terms: [String]) {
             self.key = key
             self.streams = terms.map { TermStreamState(term: $0) }
@@ -580,7 +599,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
         let key = BooleanSearchSessionKey(request: request)
         let session: BooleanSearchSession
-        if let existing = activeSession, activeSessionKey == key {
+        if request.offset > 0, let existing = activeSession, activeSessionKey == key {
             session = existing
         } else {
             session = BooleanSearchSession(key: key, terms: terms)
@@ -642,6 +661,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 break
             }
 
+            try Task.checkCancellation()
             for result in batchResults {
                 let idx = result.termIndex
                 let rawHits = result.rawHits
@@ -682,24 +702,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             }
         }
 
-        let sortedHits = session.uniqueHitsMap.values.sorted { a, b in
-            let sa = a.score ?? 0
-            let sb = b.score ?? 0
-            if sa != sb {
-                return sa > sb
-            }
-            return a.locator.persistenceKey < b.locator.persistenceKey
-        }
-
-        let slice = Array(sortedHits.dropFirst(min(request.offset, sortedHits.count)).prefix(request.limit))
+        let slice = session.page(from: Array(session.uniqueHitsMap.values), request: request)
         let anyStreamHasMore = session.streams.contains { $0.hasMoreRemote }
-        let hasMoreHits = (sortedHits.count > request.offset + slice.count) || anyStreamHasMore
+        let hasMoreHits = (session.uniqueHitsMap.count > request.offset + slice.count) || anyStreamHasMore
         let nextOffset = (hasMoreHits && !slice.isEmpty) ? request.offset + slice.count : nil
 
-        let maxTermTotal = session.streams.map(\.total).max() ?? sortedHits.count
+        let maxTermTotal = session.streams.map(\.total).max() ?? session.uniqueHitsMap.count
         let total = anyStreamHasMore
-            ? max(sortedHits.count + (hasMoreHits ? 1 : 0), maxTermTotal)
-            : sortedHits.count
+            ? max(session.uniqueHitsMap.count + (hasMoreHits ? 1 : 0), maxTermTotal)
+            : session.uniqueHitsMap.count
 
         return LibrarySearchPage(hits: slice, total: total, nextOffset: nextOffset)
     }
@@ -710,7 +721,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
         let key = BooleanSearchSessionKey(request: request)
         let session: BooleanSearchSession
-        if let existing = activeSession, activeSessionKey == key {
+        if request.offset > 0, let existing = activeSession, activeSessionKey == key {
             session = existing
         } else {
             session = BooleanSearchSession(key: key, terms: terms)
@@ -773,6 +784,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 break
             }
 
+            try Task.checkCancellation()
             for result in batchResults {
                 let idx = result.termIndex
                 let rawHits = result.rawHits
@@ -837,20 +849,12 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 snippet: SefariaSnippetMarks.combining(
                     session.streams.compactMap { $0.hitsByLocator[key]?.snippet }),
                 score: combinedScore,
+                versionTitle: first.versionTitle, language: first.language,
                 isTranslation: first.isTranslation
             ))
         }
 
-        commonHits.sort { a, b in
-            let sa = a.score ?? 0
-            let sb = b.score ?? 0
-            if sa != sb {
-                return sa > sb
-            }
-            return a.locator.persistenceKey < b.locator.persistenceKey
-        }
-
-        let slice = Array(commonHits.dropFirst(min(request.offset, commonHits.count)).prefix(request.limit))
+        let slice = session.page(from: commonHits, request: request)
         let anyStreamHasMore = session.streams.contains { $0.hasMoreRemote }
         let hasMoreCandidates = (commonHits.count > request.offset + slice.count) || anyStreamHasMore
         let nextOffset = (hasMoreCandidates && !slice.isEmpty) ? request.offset + slice.count : nil

@@ -1257,3 +1257,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Search terms from marked snippets (2026-12-27)
 - Retain quotes inside Hebrew abbreviations in the term passed to the reader. Removing the quote would make the term miss the original spelling. Keep ordinary punctuation as separators.
+
+### Sefaria multi-term pagination (2026-12-27)
+- Rank new candidates after the returned prefix, retaining the edition and language used for intersection. A global re-sort skips late arrivals ahead of the cursor. Fetching all matches before showing anything would defeat the existing partial-page timeout.
