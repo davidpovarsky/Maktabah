@@ -13,12 +13,18 @@ struct MyCorrectionsView: View {
 
     var body: some View {
         Form {
-            if let problem {
-                Section { Label(problem, icon: .problem) }
+            Group {
+                if let problem {
+                    Section { Label(problem, icon: .problem) }
+                }
+                if corrections.isSignedIn { signedIn } else { signedOut }
             }
-            if corrections.isSignedIn { signedIn } else { signedOut }
+            .listRowBackground(Color.appCellBackground)
         }
+        // The look of the settings that it opens from.
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .themeBackground()
         .navigationTitle(Self.title(words))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }

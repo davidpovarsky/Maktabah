@@ -1239,6 +1239,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Edges of a line:** the reader puts invisible direction marks around every line. A selection of the last word of a line, or
   of a whole line, takes them along, and at first it had no "Suggest a Correction" (found in the simulator, 2026-12-27).
   `sourceLine(of:)` leaves the marks out. A selection that reaches into another line still has no such action.
+- **My Corrections** opens from Settings and has its colours. At first it had the system's grey and white (seen in the
+  simulator, 2026-12-27).
 - **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
   highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
   proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.
