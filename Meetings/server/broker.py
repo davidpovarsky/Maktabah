@@ -218,6 +218,16 @@ class Handler(authority.Handler):
         reject(origin is None or origin in self.server.origins,403,"origin_forbidden")
         return origin
 
+    def _client(self):
+        """The visitor's address. Behind the site's own proxies every connection comes from loopback."""
+        address=ipaddress.ip_address(self.client_address[0])
+        if address.is_loopback:
+            values=self.headers.get_all("X-Real-IP",[])
+            try:address=ipaddress.ip_address(values[0]) if len(values)==1 else address
+            except ValueError:pass
+        # One IPv6 visitor holds a whole /64.
+        return str(ipaddress.ip_network((address,64),strict=False) if address.version==6 else address)
+
     def _security_headers(self):
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
@@ -302,7 +312,7 @@ class Handler(authority.Handler):
                     "recordingEnabled":False,"canonicalIssuerAccepted":False}
         if path in {"/v1/rooms","/v1/join","/v2/redeem"} and method=="POST":
             reject(not query)
-            self.server.rate_limit("redeem:"+self.client_address[0],40)
+            self.server.rate_limit("redeem:"+self._client(),40)
             body=self._body(1024 if path.startswith("/v1/") else 2048)
             if path.startswith("/v1/"):
                 exact_keys(body,{"code"})
@@ -316,6 +326,8 @@ class Handler(authority.Handler):
             reject(self.server.accounts is not None and not query,404,"not_found")
             return self.server.accounts.erase(self.headers)
         token=self._token()
+        # Only a real session gets a counter. Invented ones could fill the table and shut out everybody.
+        self.server.store.known(token)
         self.server.rate_limit("session:"+hashlib.sha256(token.encode()).hexdigest(),360)
         store=self.server.store
         if path=="/v2/session" and method=="GET":
@@ -416,7 +428,7 @@ class Handler(authority.Handler):
             return accounts.view(self.headers) if accounts else {"enabled":False,"signedIn":False,"canHost":False}
         reject(accounts is not None,404,"not_found")
         if method=="GET" and action in {"/login","/callback"}:
-            self.server.rate_limit("login",240)
+            self.server.rate_limit("login:"+self._client(),240)
             location,cookies=accounts.start() if action=="/login" else accounts.finish(query,self.headers)
             self.send_response(303)
             self.send_header("Location",location)
@@ -427,7 +439,7 @@ class Handler(authority.Handler):
         reject(self._origin() is not None,403,"origin_required")
         body=self._body(2048)
         if action=="/rooms":
-            self.server.rate_limit("redeem:"+self.client_address[0],40)
+            self.server.rate_limit("redeem:"+self._client(),40)
             return accounts.open_room(self.headers,body)
         exact_keys(body,set())
         self.send_response(204)

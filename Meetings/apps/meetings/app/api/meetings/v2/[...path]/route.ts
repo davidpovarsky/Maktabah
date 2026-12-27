@@ -19,7 +19,8 @@ async function forward(request:NextRequest,context:{params:Promise<{path:string[
  const target=new URL('/v2/'+path.map(encodeURIComponent).join('/'),origin);
  target.search=request.nextUrl.search;
  try{
-  const upstream=await fetch(target,{method:request.method,headers:{...(auth?{Authorization:auth}:{}),...(incomingOrigin?{Origin:web}:{}),'Content-Type':request.headers.get('content-type')??'application/json'},body,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
+  const visitor=request.headers.get('x-real-ip');
+  const upstream=await fetch(target,{method:request.method,headers:{...(visitor?{'X-Real-IP':visitor}:{}),...(auth?{Authorization:auth}:{}),...(incomingOrigin?{Origin:web}:{}),'Content-Type':request.headers.get('content-type')??'application/json'},body,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
   const headers=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
   for(const key of ['content-type','content-disposition','content-length']){const value=upstream.headers.get(key);if(value)headers.set(key,value);}
   if(request.method==='POST'&&path.length===3&&path[0]==='rooms'&&path[2]==='pnm'&&upstream.ok){

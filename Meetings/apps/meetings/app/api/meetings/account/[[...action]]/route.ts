@@ -18,8 +18,9 @@ async function forward(request:NextRequest,context:{params:Promise<{action?:stri
   const body=request.method==='POST'?await request.text():undefined;
   if(body&&body.length>2048)return refuse('payload_too_large',413);
   const cookie=(request.headers.get('cookie')??'').split(';').map(part=>part.trim()).filter(part=>part.startsWith('__Host-meetings')).join('; ');
+  const visitor=request.headers.get('x-real-ip');
   const answer=await fetch(target,{method:request.method,body,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(20000),
-   headers:{...(cookie?{Cookie:cookie}:{}),...(incoming?{Origin:web}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})}});
+   headers:{...(visitor?{'X-Real-IP':visitor}:{}),...(cookie?{Cookie:cookie}:{}),...(incoming?{Origin:web}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})}});
   const out=new Headers(headers);
   for(const name of ['content-type','location']){const value=answer.headers.get(name);if(value)out.set(name,value);}
   for(const value of answer.headers.getSetCookie())if(value.startsWith('__Host-meetings'))out.append('Set-Cookie',value);

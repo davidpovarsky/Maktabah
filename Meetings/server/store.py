@@ -380,6 +380,12 @@ class Store:
                 db.execute("ROLLBACK")
                 raise
 
+    def known(self, token):
+        reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
+        with self.db() as db:
+            reject(db.execute("SELECT 1 FROM m_sessions WHERE hash=? AND expires>?",
+                              (authority.digest(token),self.clock())).fetchone() is not None,401,"session_expired")
+
     def _auth(self, db, token, room_id=None, waiting=False, ended=False):
         reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
         return self._session_auth(db,authority.digest(token),room_id,waiting,ended)

@@ -595,6 +595,24 @@ class HTTPTests(Fixture):
             self.assertEqual(first.result()[0],200)
             self.assertEqual(second.result()[0],200)
 
+    def test_a_stranger_cannot_use_up_everybody_s_attempts(self):
+        def join(code,address):
+            return self.request("POST","/v2/redeem",{"code":code,"role":"guest","displayName":"Test"},
+                                headers={"X-Real-IP":address})[0]
+        code=self.store.invite(self.ht,self.room)["inviteCode"]
+        tries=[join(authority.fresh(),"198.51.100.9") for _ in range(41)]
+        self.assertEqual(tries,[403]*40+[429])
+        self.assertEqual(join(code,"203.0.113.5"),200)
+        # The addresses of one IPv6 network count as one visitor.
+        tries=[join(authority.fresh(),f"2001:db8::{i:x}") for i in range(41)]
+        self.assertEqual(tries[-1],429)
+
+    def test_invented_sessions_do_not_fill_the_counters(self):
+        for _ in range(20):
+            self.assertEqual(self.request("GET","/v2/session",token=authority.fresh())[0],401)
+        self.assertEqual(self.server.rate_buckets,{})
+        self.assertEqual(self.request("GET","/v2/session",token=self.ht)[0],200)
+
     def test_http_admission_and_session_flow(self):
         code=self.store.invite(self.ht,self.room)["inviteCode"]
         status,headers,raw=self.request("POST","/v2/redeem",{"code":code,"role":"guest","displayName":"Test"})

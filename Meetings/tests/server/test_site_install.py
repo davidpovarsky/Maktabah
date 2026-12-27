@@ -72,6 +72,8 @@ class Certificates(unittest.TestCase):
             gateway = (root / "config/nginx.conf").read_text()
             self.assertIn("turn.example.test 127.0.0.1:5349", gateway)
             self.assertIn("include /etc/nginx/turn-tls.conf;", gateway)
+            self.assertIn("proxy_set_header X-Real-IP $remote_addr;", gateway)
+            self.assertIn("client_max_body_size 4m;", gateway)
             relay = (site / "turn-tls.conf").read_text()
             self.assertIn("listen 127.0.0.1:5349 ssl proxy_protocol;", relay)
             self.assertIn("set_real_ip_from 127.0.0.1;", relay)
