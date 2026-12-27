@@ -409,7 +409,7 @@ extension ReaderViewModel {
     func noteSavedBookFailure(_ error: any Error) {
         guard unopenedTab != nil else { return }
         unopenedTab?.wasLookedFor = false
-        unopenedTab?.failedOffline = error is URLError
+        unopenedTab?.failedOffline = error.isMissingConnection
     }
 
     /// A saved tab failed to load: is the network at fault, or is the book gone?

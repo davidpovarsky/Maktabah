@@ -23,9 +23,9 @@ final class ReaderLoadingStateTests: XCTestCase {
             .of(contentIsEmpty: reader.contentText.isEmpty, state: reader.state, savedTab: reader.unopenedTab)
         }
         func fail(_ error: any Error) {
-            reader.contentText = error.localizedDescription
+            reader.contentText = error.messageForText
             reader.noteSavedBookFailure(error)
-            reader.state = .error(error.localizedDescription)
+            reader.state = .error(error.messageForText)
         }
         reader.unopenedTab = .init(session: .init(bookId: -9100, bookTitle: "Test Book Gone"), bookIsMissing: false)
 
@@ -34,9 +34,9 @@ final class ReaderLoadingStateTests: XCTestCase {
         XCTAssertTrue(reader.savedBookNeedsLookup)
 
         reader.unopenedTab?.wasLookedFor = true // the library has the book, so the failure is shown
-        XCTAssertEqual(phase(), .failed(LibraryBackendError.httpStatus(404).localizedDescription))
+        XCTAssertEqual(phase(), .failed(LibraryBackendError.httpStatus(404).messageForText))
         XCTAssertFalse(reader.savedBookNeedsLookup)
-        XCTAssertFalse(LibraryBackendError.httpStatus(404).localizedDescription.contains("404"))
+        XCTAssertFalse(LibraryBackendError.httpStatus(404).messageForText.contains("404"))
 
         // A second try that fails is looked into again.
         fail(LibraryBackendError.httpStatus(404))
@@ -47,14 +47,17 @@ final class ReaderLoadingStateTests: XCTestCase {
 
     @MainActor
     func testNoConnectionIsSaidAtOnce() {
-        let reader = ReaderViewModel()
-        reader.unopenedTab = .init(session: .init(bookId: -9100, bookTitle: "Test Book Gone"), bookIsMissing: false)
-        let offline = URLError(.notConnectedToInternet)
-        reader.noteSavedBookFailure(offline)
-        reader.state = .error(offline.localizedDescription)
-        XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: reader.state, savedTab: reader.unopenedTab),
-                       .failed(offline.localizedDescription))
-        XCTAssertTrue(reader.savedBookNeedsLookup, "A cached list can still show that the book is gone")
+        let raw = URLError(.notConnectedToInternet)
+        // What the Sefaria client really throws without a connection is its own error, not a URLError.
+        for offline in [raw, SefariaHTTPClient.userFacing(raw), LibraryBackendError.unavailableOffline] as [any Error] {
+            let reader = ReaderViewModel()
+            reader.unopenedTab = .init(session: .init(bookId: -9100, bookTitle: "Test Book Gone"), bookIsMissing: false)
+            reader.noteSavedBookFailure(offline)
+            reader.state = .error(offline.messageForText)
+            XCTAssertEqual(ReaderLoadingPhase.of(contentIsEmpty: false, state: reader.state, savedTab: reader.unopenedTab),
+                           .failed(offline.localizedDescription))
+            XCTAssertTrue(reader.savedBookNeedsLookup, "A cached list can still show that the book is gone")
+        }
     }
 
     func testSpinnerWaitsLongEnoughNotToFlash() {

@@ -404,7 +404,8 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             ? consumed.partialValue : nil
         return LibrarySearchPage(hits: hits, total: response.hits.total.value, nextOffset: next,
             sourceEvidence: .init(backend: .sefaria, rawHitCount: receivedCount,
-                allRowsMapped: hits.count == receivedCount, totalRelation: response.hits.total.relation))
+                allRowsMapped: hits.count == receivedCount, totalRelation: response.hits.total.relation,
+                isIncomplete: response.isIncomplete ? true : nil))
     }
 
     /// The server answers about a hundred book paths slowly and three hundred

@@ -297,6 +297,13 @@ struct SefariaSearchResponseDTO: Decodable, Sendable {
         enum CodingKeys: String, CodingKey { case score = "_score", source = "_source", highlight }
     }
     let hits: Hits
+    let timedOut: Bool?
+    let shards: SefariaExactSearchStatusDTO.Shards?
+
+    enum CodingKeys: String, CodingKey { case hits, timedOut = "timed_out", shards = "_shards" }
+
+    /// The server ran out of time, or a part of it failed: what it did not find may still exist.
+    var isIncomplete: Bool { timedOut == true || (shards?.failed ?? 0) > 0 }
 }
 
 struct SefariaRelatedDTO: Decodable, Sendable {
