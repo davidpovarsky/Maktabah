@@ -266,7 +266,9 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
                       trustedManifest: trustedManifest
                     )
                   : identity.database == currentDatabase
-                      && identity.upstreamCommit == currentBuild.upstreamCommit
+                      && OtzariaLexicalIndexReadCompatibility.acceptsLocalProducer(
+                          identity.upstreamCommit, consumer: currentBuild
+                      )
                       && identity.engineVersion == currentBuild.engineVersion
                       && identity.indexSchemaVersion == currentBuild.indexSchemaVersion
                       && identity.defaultGenerationOrder == currentBuild.defaultGenerationOrder

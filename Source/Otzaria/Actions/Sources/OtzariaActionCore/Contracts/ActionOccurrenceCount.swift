@@ -60,7 +60,7 @@ public struct ActionOccurrenceQuery: Sendable, Equatable, Codable {
 /// have no qualified coverage contract in this version.
 public struct ActionOccurrenceEvidence: Sendable, Equatable, Codable {
     public static let requiredContract = "otzaria-exact-token-positions-v1"
-    public static let requiredEngineRevision = "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+    public static let requiredEngineRevision = "8ea6259dd856f3f775a32325a851456219643d11"
     public let contract: String
     public let engineRevision: String
     public let engineSnapshotSHA256: String

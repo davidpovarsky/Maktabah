@@ -421,18 +421,18 @@ enum OtzariaPrebuiltSearchAcceptanceRunner {
     ) throws -> OtzariaExactOccurrenceSource {
         let producer = manifest.lexicalEngine
         let originalBase = "265a14ea54f959a3e266d6e8acfa3a3b98101d68"
-        let qualifiedOriginalProducer = OtzariaLexicalIndexReadCompatibility.qualifiedContract(
+        let qualifiedProducer = OtzariaLexicalIndexReadCompatibility.qualifiedContract(
             manifest: manifest, consumer: consumer
-        ) == .original265ToExactOccurrencesD5
+        ) != nil
         // The general package validator already checks schema, versions and resource hashes.
         let exactD5Producer = consumer.upstreamRepository == "davidpovarsky/otzaria_search_engine"
             && consumer.upstreamCommit == "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
             && consumer.upstreamBranch == "codex/otzaria-exact-occurrences-20261120"
             && producer.repository == consumer.upstreamRepository
             && producer.commit == consumer.upstreamCommit
-        guard qualifiedOriginalProducer || exactD5Producer else {
+        guard qualifiedProducer || exactD5Producer else {
             throw OtzariaSearchArtifactError.validationFailed(
-                "exact occurrence probe requires the qualified original265-to-d5 or exact d5 producer"
+                "exact occurrence probe requires a qualified producer or the exact d5 build"
             )
         }
         return try OtzariaExactOccurrenceSource(buildInfo: consumer, originalUpstreamBase: originalBase)

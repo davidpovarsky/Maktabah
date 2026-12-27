@@ -38,4 +38,20 @@ struct OtzariaAnyOrderBridgeTests {
         #expect(try bridge.facetCounts(request, prefix: "/").counts.contains { $0.path == "/test" && $0.count == 2 })
         #expect(try bridge.search(OtzariaSearchRequest(query: request.query)).totalCount == 1)
     }
+
+    @Test func onlyKnownLocalWritersCanBeReopened() throws {
+        let build = try OtzariaSearchEngineBridge.buildInfo()
+        let previous = "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+        #expect(build.indexSchemaVersion == 4)
+        #expect(OtzariaLexicalIndexReadCompatibility.acceptsLocalProducer(previous, consumer: build))
+        #expect(OtzariaLexicalIndexReadCompatibility.acceptsLocalProducer(build.upstreamCommit, consumer: build))
+        let unknown = String(repeating: "f", count: 40)
+        #expect(!OtzariaLexicalIndexReadCompatibility.acceptsLocalProducer(unknown, consumer: build))
+        let data = try JSONEncoder().encode(build)
+        var fields = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        fields["upstreamCommit"] = unknown
+        let changed = try JSONDecoder().decode(OtzariaSearchEngineBuildInfo.self,
+                                               from: JSONSerialization.data(withJSONObject: fields))
+        #expect(!OtzariaLexicalIndexReadCompatibility.acceptsLocalProducer(previous, consumer: changed))
+    }
 }

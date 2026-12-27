@@ -12,6 +12,8 @@ enum OtzariaManagedDiscoveryDisposition: Equatable, Sendable {
 /// Platform acceptance remains a separate gate before releasing the candidate.
 enum OtzariaLexicalIndexReadCompatibility {
     enum Contract: String, CaseIterable, Sendable {
+        case original265ToUnordered = "otzaria-265-to-unordered-lexical-read-v1"
+        case exactOccurrencesD5ToUnordered = "otzaria-d5-to-unordered-lexical-read-v1"
         case original265ToExactOccurrencesD5 = "otzaria-265-to-d5-lexical-read-v1"
     }
 
@@ -21,8 +23,28 @@ enum OtzariaLexicalIndexReadCompatibility {
     // Original Windows bytes: raw/QUALIFICATION_REVIEW.json.gz; SHA256 56fead3a78281ea6a1ba68d21806d5fa7505f2ba32b709fd03c1ce831c8fa3ca.
     // Apple full-v32 runtime acceptance remains a separate release gate.
     // Never populate this from a manifest, user default, environment variable,
-    // schema equality, or git ancestry; only this exact reviewed pair is admitted.
-    private static let qualifiedContracts: Set<Contract> = [.original265ToExactOccurrencesD5]
+    // schema equality or git ancestry. The fork's tool/test_unordered_compatibility.sh
+    // checks both previous writers against the pinned reader on synthetic indexes.
+    private static let qualifiedContracts: Set<Contract> = [
+        .original265ToExactOccurrencesD5, .original265ToUnordered, .exactOccurrencesD5ToUnordered,
+    ]
+    private static let previousFork = "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+
+    private static func isUnorderedReader(_ consumer: OtzariaSearchEngineBuildInfo) -> Bool {
+        consumer.upstreamRepository == "davidpovarsky/otzaria_search_engine"
+            && consumer.upstreamCommit == "8ea6259dd856f3f775a32325a851456219643d11"
+            && consumer.upstreamBranch == "codex/unordered-search-20261227"
+            && consumer.engineVersion == "0.1.0" && consumer.adapterVersion == "0.1.0"
+            && consumer.indexSchemaVersion == 4 && consumer.defaultGenerationOrder == 5
+            && consumer.semanticSidecarRevision == "e836ea6cac05e695efdb03ef227e78cd1a624149"
+            && consumer.resourceHashes == requiredRuntimeResourceHashes
+    }
+
+    // Local imports have no managed manifest. The index manager still checks
+    // database fingerprint, engine metadata, resources and the semantic sidecar.
+    static func acceptsLocalProducer(_ commit: String, consumer: OtzariaSearchEngineBuildInfo) -> Bool {
+        commit == consumer.upstreamCommit || (commit == previousFork && isUnorderedReader(consumer))
+    }
 
     // Exact required-resource projection reported by both real C binaries.
     // The published artifact additionally records optional lexical.db; claiming
@@ -57,11 +79,7 @@ enum OtzariaLexicalIndexReadCompatibility {
             "Vendor/OtzariaSearchEngine/Resources/dictionary.json":
                 "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69",
         ]
-        guard producer.repository == "Otzaria/otzaria_search_engine",
-              producer.commit == "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
-              consumer.upstreamRepository == "davidpovarsky/otzaria_search_engine",
-              consumer.upstreamCommit == "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
-              consumer.upstreamBranch == "codex/otzaria-exact-occurrences-20261120",
+        guard consumer.upstreamRepository == "davidpovarsky/otzaria_search_engine",
               producer.engineVersion == "0.1.0", consumer.engineVersion == "0.1.0",
               producer.indexSchemaVersion == 4, consumer.indexSchemaVersion == 4,
               producer.defaultGenerationOrder == 5, consumer.defaultGenerationOrder == 5,
@@ -71,6 +89,15 @@ enum OtzariaLexicalIndexReadCompatibility {
               consumer.semanticSidecarRevision == producer.semanticSidecarRevision,
               manifest.resources.mapValues(\.sha256) == resources,
               consumer.resourceHashes == requiredRuntimeResourceHashes else { return nil }
+        if producer.repository == consumer.upstreamRepository, producer.commit == previousFork,
+           isUnorderedReader(consumer) {
+            return .exactOccurrencesD5ToUnordered
+        }
+        guard producer.repository == "Otzaria/otzaria_search_engine",
+              producer.commit == "265a14ea54f959a3e266d6e8acfa3a3b98101d68" else { return nil }
+        if isUnorderedReader(consumer) { return .original265ToUnordered }
+        guard consumer.upstreamCommit == previousFork,
+              consumer.upstreamBranch == "codex/otzaria-exact-occurrences-20261120" else { return nil }
         return .original265ToExactOccurrencesD5
     }
 }

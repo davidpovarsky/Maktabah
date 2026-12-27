@@ -2224,7 +2224,7 @@ extension NativeRoutingAcceptanceTests {
 
         let evidence = try XCTUnwrap(data["evidence"] as? [String: Any])
         XCTAssertEqual(evidence["contract"] as? String, "otzaria-exact-token-positions-v1")
-        XCTAssertEqual(evidence["engineRevision"] as? String, "d5d59d1269bdf87fb0a6901cf31941726a0c699b")
+        XCTAssertEqual(evidence["engineRevision"] as? String, "8ea6259dd856f3f775a32325a851456219643d11")
         XCTAssertEqual(evidence["artifactIdentity"] as? String, "08a5ddf76ae187e3ca29c1b483637f1dc8e2a2dcb7001cdb7fe3327236234e83")
         XCTAssertEqual(evidence["databaseSHA256"] as? String, oracle.databaseSHA256)
         XCTAssertEqual(evidence["expectedIndexedDocuments"] as? Int, 18_879)
@@ -2519,7 +2519,7 @@ extension NativeRoutingAcceptanceTests {
         }
         let evidence = try XCTUnwrap(data["evidence"] as? [String: Any])
         XCTAssertEqual(evidence["contract"] as? String, "otzaria-exact-token-positions-v1")
-        XCTAssertEqual(evidence["engineRevision"] as? String, "d5d59d1269bdf87fb0a6901cf31941726a0c699b")
+        XCTAssertEqual(evidence["engineRevision"] as? String, "8ea6259dd856f3f775a32325a851456219643d11")
         XCTAssertEqual(evidence["artifactIdentity"] as? String, "08a5ddf76ae187e3ca29c1b483637f1dc8e2a2dcb7001cdb7fe3327236234e83")
         XCTAssertEqual(evidence["databaseSHA256"] as? String, oracle.databaseSHA256)
         XCTAssertEqual(evidence["expectedIndexedDocuments"] as? Int, 18_879)
