@@ -253,7 +253,7 @@ struct iOSReaderView: View {
                 .presentationCompactAdaptation(.popover)
         }
         .popover(isPresented: $showingBookInfo) {
-            iOSBookInfoCardView(book: book)
+            iOSBookInfoCardView(book: book, reader: viewModel)
                 .presentationCompactAdaptation(.popover)
                 .preferredColorScheme(isDarkMode ? .dark : .light)
         }
