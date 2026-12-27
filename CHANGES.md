@@ -1,5 +1,9 @@
 # Maayanot changes
 
+## 2026-12-27 — Mac target dependencies
+
+Both Mac apps compiled Sefaria navigation without its routing package. Gate that code, embedded runtime storage and two reader properties with their iOS callers. Keep iOS code and the standalone navigation controls intact. Run `python3 Scripts/CI/check_macos_imports.py` for both Mac apps and their tests.
+
 ## 2026-12-27 — Mac marks across editions and Sefaria companion text
 
 Mac jumps and hidden-vowel highlights could miss the quoted words. Cache placed and unplaced marks per reader and map both ranges from the matched segment. A chosen Sefaria edition now pairs with the first nonempty companion so an empty version cannot hide available text. Keep saved coordinates, ambiguous notes, unlisted works and explicit choices intact. Covered by `MacReaderEditionTests` and `tools/test-sefaria-commentary.sh`.

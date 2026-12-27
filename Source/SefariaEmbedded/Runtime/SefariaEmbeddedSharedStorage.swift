@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 import MaayanotBackgroundCore
 
@@ -140,3 +141,4 @@ enum SefariaEmbeddedSharedStorage {
         return ["originalLibraryStorage": storage]
     }
 }
+#endif

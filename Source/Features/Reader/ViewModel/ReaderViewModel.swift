@@ -123,8 +123,10 @@ class ReaderViewModel: ViewModelBase {
     }
     var backendRenderModel: LibraryReaderRenderModel?
     var selectedSegmentLocator: TextLocator?
+    #if os(iOS)
     var otzariaSelectedLineAnchor: OtzariaLineAnchor?
     var otzariaLinkedSources: [OtzariaLinkedSource] = []
+    #endif
     @ObservationIgnored
     private(set) var nativeInspectorPresentationRevision: UInt64? = 0
     /// The chooser of commentaries for the study layouts, opened from several places.

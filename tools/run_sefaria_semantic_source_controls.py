@@ -55,7 +55,8 @@ def main():
     models = texts['models']
     error = models[models.index('struct SefariaRPCError:'):models.index('\nstruct SefariaRPCEvent:')]
     observation = replace_once(texts['observation'], 'import OtzariaUIRouting\n', '')
-    semantic = replace_once(texts['semantic'], 'import ChavrusaUIRoutingHost\n', '')
+    semantic = texts['semantic'].removeprefix('#if os(iOS)\n').removesuffix('#endif\n')
+    semantic = replace_once(semantic, 'import ChavrusaUIRoutingHost\n', '')
     root_publication = texts['rootPublication']
     root_publication = root_publication[root_publication.index('@MainActor\nfinal class MaayanotNativeRootPublicationSource'):root_publication.index('/// Expected publications')]
     window_source = texts['windowSource']

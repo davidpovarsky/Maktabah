@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 import ChavrusaUIRoutingHost
 
@@ -199,3 +200,4 @@ struct SefariaEmbeddedSemanticAcceptanceEvidence: Codable, Sendable {
     let actualOriginalViewCount: Int
     let originalTarget: SefariaEmbeddedSemanticProof
 }
+#endif
