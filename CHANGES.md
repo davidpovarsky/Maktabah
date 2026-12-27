@@ -100,3 +100,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Zayit index metadata errors (2026-12-27)
 
 - A broken metadata file was reported as an outdated schema. The Swift folder validator now distinguishes damaged metadata from an incompatible version so callers can tell these failures apart. Keep the existing message, bounded reads and schema 3 requirement. Covered by `ZayitIndexAdmissionTests`.
+
+## Zayit package segment inventory (2026-12-27)
+
+- The installed-package check accepted a nonempty but incomplete or repeated Tantivy segment list even if it omitted indexed documents. Check unique segment IDs and total documents against the manifest before readiness. The original builder creates a fresh index without deletions. Preserve multi-segment indexes and count title and split documents, not just lines. Covered by `ZayitIndexSegmentTests`.

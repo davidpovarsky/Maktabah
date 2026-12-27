@@ -228,6 +228,22 @@ enum ZayitSearchArtifactValidation: Sendable {
               manifest.counts.documents == 0 || !segments.isEmpty else {
             throw ZayitSearchDistributionError.validationFailed("invalid Tantivy index metadata")
         }
+        // The builder creates a fresh index without deletions. A partial or repeated
+        // segment list can otherwise hide matches even with every file still present.
+        var segmentIDs = Set<String>()
+        var documents: UInt64 = 0
+        for segment in segments {
+            guard let id = segment["segment_id"] as? String, !id.isEmpty,
+                  segmentIDs.insert(id).inserted,
+                  let count = segment["max_doc"] as? UInt32,
+                  segment["deletes"] == nil || segment["deletes"] is NSNull else {
+                throw ZayitSearchDistributionError.validationFailed("invalid Tantivy index metadata")
+            }
+            documents += UInt64(count)
+        }
+        guard documents == manifest.counts.documents else {
+            throw ZayitSearchDistributionError.validationFailed("metadata identity/count mismatch")
+        }
         guard FileManager.default.fileExists(atPath: url.appendingPathComponent("meta.json").path),
               FileManager.default.fileExists(atPath: url.appendingPathComponent("zayit-index-metadata.json").path) else {
             throw ZayitSearchDistributionError.validationFailed("Tantivy metadata is missing")

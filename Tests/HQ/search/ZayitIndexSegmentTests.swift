@@ -1,0 +1,45 @@
+import Foundation
+
+@main
+struct ZayitIndexSegmentTests {
+    static func main() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+
+        let meta = root.appendingPathComponent("meta.json")
+        let valid = #"{"schema":[{"name":"text"}],"segments":[{"segment_id":"a","max_doc":4},{"segment_id":"b","max_doc":6}]}"#
+        let metadata = #"{"schema_version":3,"database_sha256":"test","index_documents":10}"#
+        try Data(metadata.utf8).write(to: root.appendingPathComponent("zayit-index-metadata.json"))
+        func part(_ name: String, _ text: String) -> ZayitSearchArtifactManifest.Part {
+            .init(assetName: name, packagedBytes: 1, sha256: "test", destinationPath: name,
+                  destinationOffset: 0, uncompressedBytes: Int64(text.utf8.count), compression: "zstd")
+        }
+        let manifest = ZayitSearchArtifactManifest(
+            manifestSchemaVersion: 1, artifactIdentity: "test", component: "zayitIndex", version: "test",
+            requiredDatabase: .init(releaseTag: "test", compressedAssetSHA256: "test", canonicalSHA256: "test", bytes: 1),
+            engine: .init(indexSchemaVersion: 3, builderVersion: "test", builderCommit: "test",
+                          upstreamCommit: "test", tantivyVersion: "0.22"),
+            counts: .init(books: 2, lines: 8, documents: 10, splitLines: 0),
+            stableBookIdentity: .init(field: "test", fallback: "test"),
+            sharedLexicalDatabase: .init(version: "test", sha256: "test", bytes: 1),
+            extractedBytes: Int64(valid.utf8.count + metadata.utf8.count), packagedBytes: 2,
+            parts: [part("meta.json", valid), part("zayit-index-metadata.json", metadata)])
+        try Data(valid.utf8).write(to: meta)
+        try ZayitSearchArtifactValidation.validate(root, manifest: manifest)
+
+        // Keep both file sizes and the package counts unchanged.
+        var accepted = 0
+        for damaged in [valid.replacingOccurrences(of: ":6", with: ":0"),
+                        valid.replacingOccurrences(of: #""b""#, with: #""a""#)] {
+            try Data(damaged.utf8).write(to: meta)
+            do {
+                try ZayitSearchArtifactValidation.validate(root, manifest: manifest)
+                accepted += 1
+            } catch ZayitSearchDistributionError.validationFailed {}
+        }
+        guard accepted == 0 else { print("FAIL accepted \(accepted) damaged segment lists"); exit(1) }
+        print("PASS distinct complete segments required")
+    }
+}

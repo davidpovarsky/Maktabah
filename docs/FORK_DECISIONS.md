@@ -1253,3 +1253,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### 2026-12-27 · Zayit folder admission
 Keep missing, damaged and incompatible metadata distinct at the validator boundary. Only a decoded version can establish a schema mismatch. Preserve the original size ceiling and displayed text.
+
+### 2026-12-27 · Zayit segment inventory
+Check the read-only package's Tantivy segment list against the builder's document total. File lengths and the separate Zayit metadata alone do not show which segments the reader will search. Keep native index opening and database identity checks.
