@@ -1260,3 +1260,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Sefaria multi-term pagination (2026-12-27)
 - Rank new candidates after the returned prefix, retaining the edition and language used for intersection. A global re-sort skips late arrivals ahead of the cursor. Fetching all matches before showing anything would defeat the existing partial-page timeout.
+
+### Literal fallback terms (2026-12-27)
+- Escape LIKE metacharacters in the bound value. Stripping them would lose the literal query, and the fallback must keep its existing case handling.

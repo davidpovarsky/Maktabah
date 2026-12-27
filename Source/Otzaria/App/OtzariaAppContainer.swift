@@ -1234,8 +1234,12 @@ final class OtzariaMaayanotBridge: @unchecked Sendable {
 
         var likeParameters: [Any] = []
         let likeClauses = terms.map { term -> String in
-            likeParameters.append("%\(term)%")
-            return "\(content.expression) LIKE ?"
+            // Binding prevents SQL syntax changes, but LIKE still interprets wildcards.
+            let literal = term.replacingOccurrences(of: "!", with: "!!")
+                .replacingOccurrences(of: "%", with: "!%")
+                .replacingOccurrences(of: "_", with: "!_")
+            likeParameters.append("%\(literal)%")
+            return "\(content.expression) LIKE ? ESCAPE '!'"
         }
         let joiner = mode == .or ? " OR " : " AND "
         let likeCondition = likeClauses.joined(separator: joiner)

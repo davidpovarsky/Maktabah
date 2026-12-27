@@ -96,3 +96,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - Re-sorting a growing union or intersection could repeat a whole page and hide later hits. Keep returned positions within a search, reset them on a new submission and check cancellation before advancing the streams. Respect reversed relevance and break ties by edition.
 - The intersection dropped the matching version and language, so the reader could open another edition. Carry both through with the locator. Keep partial results on later failure. Covered by the two Boolean page tests in `SefariaTextBeforeContentsTests`.
+
+## Literal Otzaria fallback search (2026-12-27)
+
+- Bound terms containing `%` or `_` still matched unrelated lines in the uncompressed LIKE fallback. Escape both wildcards and the escape character. Keep the surrounding substring match, parameter binding and FTS path. `Tests/HQ/search/OtzariaLiteralLike.sh` checks the generated SQL and values.
