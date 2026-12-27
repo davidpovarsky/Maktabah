@@ -46,6 +46,7 @@ struct iOSReaderView: View {
     }
 
     @State private var showingBookInfo = false
+    @State private var noteWindow = MaayanotShortcutNoteWindow()
     @State private var showingBookAnnotations = false
     /// Read only by the window itself, so opening it does not draw the page again.
     @State private var meetingWindow = ReaderMeetingWindow()
@@ -228,7 +229,8 @@ struct iOSReaderView: View {
                 // As the other rows: the menu closes before another app comes up.
                 DispatchQueue.main.async {
                     MaayanotShortcutNote.write(source: viewModel.getCopyCitation(),
-                                               locator: MaayanotShortcutNote.locator(of: nil, in: viewModel))
+                                               locator: MaayanotShortcutNote.locator(of: nil, in: viewModel),
+                                               in: noteWindow.scene)
                 }
             } label: {
                 Label(MaayanotShortcutNote.title(StudyWorkspaceText(locale: readerLocale)), icon: .noteElsewhere)
@@ -293,6 +295,7 @@ struct iOSReaderView: View {
             view.platformTabBarVisibility(hiddenOnPhone: true)
         })
         .background(backgroundColor.ignoresSafeArea())
+        .background { MaayanotShortcutNoteAnchor(window: noteWindow).accessibilityHidden(true) }
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarBackground(.hidden, for: .bottomBar)
         .toolbarBackground(.hidden, for: .tabBar)

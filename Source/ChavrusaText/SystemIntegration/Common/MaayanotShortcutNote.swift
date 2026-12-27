@@ -3,6 +3,7 @@ import ChavrusaUIRoutingHost
 import iTorahWindowActions
 import OtzariaActionCore
 import OtzariaUIRouting
+import SwiftUI
 import UIKit
 
 /// Asks the iTorah shortcut to write a note in the app the learner chose for notes. The
@@ -20,16 +21,14 @@ enum MaayanotShortcutNote {
     }
 
     /// `source` is the reader's citation; `locator` is where the link in the note leads.
-    static func write(_ text: String = "", source: String, locator: TextLocator?, in scene: UIWindowScene? = nil) {
-        let scene = scene ?? activeScene
+    static func write(_ text: String = "", source: String, locator: TextLocator?, in scene: UIWindowScene?) {
         open(.init(.note, from: .maayanot, placement: placement(in: scene),
                    reference: ReaderPassageText.sourceName(citation: ReaderPassageText.withoutDirectionMarks(source)),
                    link: link(to: locator), text: ReaderPassageText.withoutDirectionMarks(text)), in: scene)
     }
 
     /// The shortcut's settings, where the notes app is chosen.
-    static func chooseNotesApp() {
-        let scene = activeScene
+    static func chooseNotesApp(in scene: UIWindowScene?) {
         open(.init(.settings, from: .maayanot, placement: placement(in: scene)), in: scene)
     }
 
@@ -71,12 +70,6 @@ enum MaayanotShortcutNote {
         return AppWindowPlacement(AppWindowMonitor.shared.read(windowID: scene?.session.persistentIdentifier))
     }
 
-    private static var activeScene: UIWindowScene? {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            .filter { $0.activationState == .foregroundActive }
-        return scenes.first { $0.keyWindow?.isKeyWindow == true } ?? scenes.first
-    }
-
     private static func open(_ request: AppActionRequest, in scene: UIWindowScene?) {
         guard let url = request.url else { return showFailure(in: scene) }
         UIApplication.shared.open(url, options: [:]) { opened in
@@ -95,5 +88,26 @@ enum MaayanotShortcutNote {
         while let next = presenter?.presentedViewController { presenter = next }
         presenter?.present(alert, animated: true)
     }
+}
+
+/// The window a SwiftUI button is in. Several windows can be active together, and each has a key
+/// window of its own, so only a view inside the window tells which one was touched.
+@MainActor
+final class MaayanotShortcutNoteWindow {
+    fileprivate weak var view: UIView?
+    var scene: UIWindowScene? { view?.window?.windowScene }
+}
+
+struct MaayanotShortcutNoteAnchor: UIViewRepresentable {
+    let window: MaayanotShortcutNoteWindow
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        window.view = view
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) { window.view = view }
 }
 #endif

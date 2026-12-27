@@ -47,7 +47,7 @@ final class MaayanotShortcutNoteTests: XCTestCase {
     /// A selection is sent whole or not at all; direction marks the reader adds do not count.
     func testTextThatIsTooLongIsRefusedNotCut() {
         let full = String(repeating: "א", count: AppActionRequest.maximumText)
-        XCTAssertTrue(MaayanotShortcutNote.accepts("\u{200F}" + full))
+        XCTAssertTrue(MaayanotShortcutNote.accepts("\u{202B}" + full + "\u{202C}"))
         XCTAssertFalse(MaayanotShortcutNote.accepts(full + "ב"))
     }
 
