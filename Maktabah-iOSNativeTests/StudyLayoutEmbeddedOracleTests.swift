@@ -162,6 +162,25 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
         }
     }
 
+    /// Sefaria's own alert used to open here, and the request never answered.
+    @MainActor
+    func testContentsOfAMissingBookAnswerWithoutSefariasAlert() async throws {
+        executionTimeAllowance = 180
+        SefariaExpoLifecycleAdapter.shared.ensureHostStarted()
+        try await SefariaJSRPCBridge.shared.waitForReady(timeoutSeconds: 60)
+        try await BackendCoordinator.shared.commitCheckedAsync(.sefariaEmbedded)
+        try await SefariaRuntimeManager.shared.ensureReady()
+        let bridge = SefariaJSRPCBridge.shared
+        let epoch = await bridge.sessionEpoch
+        let missing = try await bridge.call(method: "navigation.textToc",
+            paramsJson: #"{"title":"No Such Book 7731"}"#, generation: epoch, timeoutMs: 30_000)
+        XCTAssertFalse(missing.isSuccess)
+        let known = try await bridge.call(method: "navigation.textToc",
+            paramsJson: #"{"title":"Genesis"}"#, generation: epoch, timeoutMs: 30_000)
+        XCTAssertTrue(known.isSuccess)
+        XCTAssertNotNil(known.resultJson)
+    }
+
     private struct ResourceProof: Decodable {
         let contract: String
         let searchFidelitySchema: Int
