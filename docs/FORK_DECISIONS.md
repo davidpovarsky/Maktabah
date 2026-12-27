@@ -1223,3 +1223,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+## 2026-12-27 — Sefaria request lifetime and host startup
+
+- Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
+- Queue native callbacks in call order and check host identity when applying them. Keeping ready flags across attachment could admit a replacement host before it is ready. Preserve the session replacement retry and its original deadline. `SefariaLifecycleTests` covers both decisions.

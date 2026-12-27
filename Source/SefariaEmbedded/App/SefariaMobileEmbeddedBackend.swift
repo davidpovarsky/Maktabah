@@ -48,7 +48,7 @@ final class SefariaMobileEmbeddedBackend {
             offlineWorks: downloads,
             usesNativeMaayanotDataPath: false,
             invalidateTransientState: {
-                await SefariaJSRPCBridge.shared.cancelAllInFlight()
+                SefariaJSRPCBridge.shared.retireRequests()
             }
         ))
     }

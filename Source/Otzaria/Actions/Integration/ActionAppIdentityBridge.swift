@@ -130,7 +130,7 @@ enum ActionLibraryProjection {
         if query.backend == .sefaria, page.hits.isEmpty {
             // Sefaria counts with a plain number ("total": 0), which has no relation and is exact. It was taken for an
             // unknown count, and a share window said "library not available" whenever nothing was found.
-            guard let source = page.sourceEvidence, source.rawHitCount == 0, source.isIncomplete != true,
+            guard let source = page.sourceEvidence, source.rawHitCount == 0,
                   (source.totalRelation ?? "eq") == "eq", page.total <= query.offset, page.nextOffset == nil else {
                 throw ActionPortError.unavailable
             }

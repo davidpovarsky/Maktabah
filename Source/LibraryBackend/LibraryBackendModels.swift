@@ -889,8 +889,6 @@ struct LibrarySearchPage: Codable, Hashable, Sendable {
         let allRowsMapped: Bool
         /// Verbatim source relation. Missing/unrecognized is never inferred eq.
         let totalRelation: String?
-        /// The source gave up before it had looked everywhere, so an empty page proves nothing.
-        var isIncomplete: Bool? = nil
     }
     let hits: [LibrarySearchHit]
     let total: Int
@@ -1010,21 +1008,5 @@ enum LibraryBackendError: LocalizedError, Equatable, Sendable {
                 "Not enough free space (requires %lld bytes; %lld available).", comment: ""
             ), required, available)
         }
-    }
-}
-
-extension Error {
-    /// What the reader's page says when a text did not load. Only there does a 404 mean that the text is
-    /// missing; for a search or a list it is a fault of the address, and keeps its exact message.
-    var messageForText: String {
-        if case .httpStatus(404)? = self as? LibraryBackendError {
-            return NSLocalizedString("This text was not found in the library.", comment: "")
-        }
-        return localizedDescription
-    }
-
-    /// Without a connection. `SefariaHTTPClient` turns most network errors into `unavailableOffline`.
-    var isMissingConnection: Bool {
-        self is URLError || (self as? LibraryBackendError) == .unavailableOffline
     }
 }
