@@ -43,6 +43,20 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Downloads after a switch.** Ending an embedded download in Swift does not stop its JavaScript side, which may go on writing (`SefariaJSRPCBridge.swift:413-418`, `596-601`, `635-644`).
 - **Calls from a replaced host.** A late call can still invalidate the current page's surface token, although readiness is protected (`ChavrusaSefariaBridgeModule.swift:82-92`, `161-171`).
 
+## First-run source screen (2026-12-27)
+
+- **Before:** on "בחירת מקור לספרייה" the names and descriptions in the two buttons were light blue on a pale fill:
+  2.64:1 and 1.68:1 in light mode. The grey lines above them were pale too.
+- **Now:** names use the label colour, and descriptions, the badge and the explanation use the quieter label the notes
+  list has (`BootstrapSourceText` in `BootstrapView.swift`). The explanation on the Sefaria confirmation does too.
+  Icons, arrows, fills, sizes and layout are unchanged.
+- **Why:** David asked for readable text there, 4.5:1 or more, without changing the original look.
+- **Original files touched:** `BootstrapView.swift` is an original file, but only the two source screens the fork added to
+  it changed; no original line did.
+- **After an upstream merge:** nothing special. If these screens move to a file of their own, `BootstrapSourceText` goes along.
+- **Do not break:** inside a bordered button `.primary` and `.secondary` mean shades of the tint, so the colours must be
+  given outright. `BootstrapSourceTextContrastTests` checks both appearances and both themes.
+
 ## Icons in every menu (2026-12-27)
 
 - **Before:** many menus, settings rows and search options were words only, beside others that had icons.
