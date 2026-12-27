@@ -31,6 +31,20 @@ struct ZayitIndexSegmentTests {
         try Data(valid.utf8).write(to: meta)
         try ZayitSearchArtifactValidation.validate(root, manifest: manifest)
 
+        // A stale file left on disk cannot substitute for a declared package part.
+        let encoded = String(decoding: try JSONEncoder().encode(manifest), as: UTF8.self)
+        for name in ["meta.json", "zayit-index-metadata.json"] {
+            let renamed = "other-" + name
+            try fm.copyItem(at: root.appendingPathComponent(name), to: root.appendingPathComponent(renamed))
+            let altered = encoded.replacingOccurrences(of: name, with: renamed)
+            let incomplete = try JSONDecoder().decode(ZayitSearchArtifactManifest.self, from: Data(altered.utf8))
+            do {
+                try ZayitSearchArtifactValidation.validate(root, manifest: incomplete)
+                print("FAIL trusted undeclared " + name)
+                exit(1)
+            } catch ZayitSearchDistributionError.validationFailed {}
+        }
+
         // Keep both file sizes and the package counts unchanged.
         var accepted = 0
         for damaged in [valid.replacingOccurrences(of: ":9", with: ":0"),

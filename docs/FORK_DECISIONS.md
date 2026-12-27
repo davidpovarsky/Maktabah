@@ -1262,3 +1262,6 @@ Classify known message-only responses at the Swift ABI boundary so callers can d
 
 ### 2026-12-27 · Zayit segment identity and counts
 Compare Tantivy UUIDs independent of case and hyphens. Raw strings can identify the same segment twice. Exclude JSON booleans because Foundation bridges them to integer counts of zero or one.
+
+### 2026-12-27 · Zayit metadata ownership
+Require both metadata files in the package manifest. Checking only for files on disk lets undeclared files bypass the bounded layout checks during recovery.

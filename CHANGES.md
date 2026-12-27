@@ -81,6 +81,8 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - Review found that two spellings of one segment UUID counted twice and JSON `true` counted as one document. Compare UUIDs without case or hyphens and exclude booleans before converting counts. Keep valid one-document segments and reject same-size corruption in `ZayitIndexSegmentTests`.
 
+- Stale metadata on disk could pass recovery even when omitted from the manifest, bypassing size and file checks. Require both metadata paths among the package parts before reading either. Keep split parts valid. Covered by `ZayitIndexSegmentTests`.
+
 ## Zayit native search failures (2026-12-27)
 
 - Swift callers received one generic engine error for unrelated failures. The bridge now distinguishes a missing, incompatible or unreadable index, a different or changed database, and an empty query using the current Rust ABI's message-only diagnostics. Keep the original message, unknown-error fallback, genuine zero pages, and cancellation/reset behavior. Recheck the diagnostic prefixes if Rust changes. Tested in `ZayitRepositoryStateAcceptance` with its C fixture.

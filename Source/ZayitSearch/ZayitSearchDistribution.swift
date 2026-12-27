@@ -182,6 +182,10 @@ enum ZayitSearchArtifactValidation: Sendable {
         }
         let root = url.standardizedFileURL.resolvingSymlinksInPath()
         let grouped = Dictionary(grouping: manifest.parts, by: \.destinationPath)
+        // Both metadata reads must pass the part size and file checks below.
+        guard grouped["meta.json"] != nil, grouped["zayit-index-metadata.json"] != nil else {
+            throw ZayitSearchDistributionError.validationFailed("Tantivy metadata is missing")
+        }
         var total: Int64 = 0
         for (path, parts) in grouped {
             guard OtzariaSearchArtifactPolicy.validateSafeRelativePath(path) else {
