@@ -13,6 +13,11 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 cd "$meetings"
+test -e upstream/livekit-meet/LICENSE || git submodule update --init --depth 1 upstream/livekit-meet
+# The build scripts call plain "pnpm", which a build machine may not have.
+printf '#!/bin/sh\nexec npx --yes pnpm@10.18.2 "$@"\n' > "$work/pnpm"
+chmod +x "$work/pnpm"
+export PATH="$work:$PATH"
 npx --yes pnpm@10.18.2 install --frozen-lockfile
 NEXT_PUBLIC_MEETINGS_CLIENT=pnm NEXT_TELEMETRY_DISABLED=1 npx --yes pnpm@10.18.2 build
 cp -r apps/meetings/.next/standalone "$out/app/web"
