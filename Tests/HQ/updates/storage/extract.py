@@ -18,7 +18,7 @@ models = read("Features/Library/Models/BookUpdateModels")
 parts += [models[models.index("struct BookUpdateResult:"):],
           cut(mutation,"struct StagedOnlineApplyReceipt:", "protocol BookMutationExecuting"),
           "extension BundleEntry {",cut(mutation,"    private func safetyPreflight", "    // MARK: - 1."),
-          fn(mutation,"func writeBundleBookToArchive"), fn(mutation,"func vacuumPendingArchives"),
+          fn(mutation,"func writeBundleBookToArchive"), fn(mutation,"func finalizeBatchBundleIntegrations"), fn(mutation,"func vacuumPendingArchives"),
           fn(mutation[mutation.index("final class BookMutationEngine"):],"func finalizeBatchOnlineUpdates"), "}", "extension DownloadEntry {",
           fn(read("Features/Library/Database/BookDownloadManager"),"func ensureBookDownloaded"), "}"]
 (b/'Engine.swift').write_text('\n'.join(parts).replace('import OSLog',''))

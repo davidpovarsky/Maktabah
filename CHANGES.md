@@ -126,3 +126,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 - A download containing `book` and `text` could be renamed as a Maktabah book. A second rename failure also left the first table changed.
 - Upstream `ArchiveSQLiteEngine.swift` owns table enumeration and ALTER. Require a complete read, validate both candidates in `MaayanotBookUpdateSafety` and rename inside one transaction. Keep generic and numbered book tables, including books without a TOC.
 - After merging, run the storage fixtures for foreign, missing, ambiguous and incompatible tables and a second-rename collision. Rejected files must remain byte-identical.
+
+## Delayed bundle completion (2026-12-27)
+
+- A queued bulk completion could mark old book IDs as integrated in the next library. Upstream `BookMutationEngine.swift` now checks ownership where the batch first updates the cache, because download checks cannot cover that delay. Keep both cache changes and events blocked on foreign sources and working in isolated configurations. Covered by `StorageChecks.swift`.

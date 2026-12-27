@@ -56,8 +56,9 @@ struct BooksData: Sendable {
     let compressedDownloadSize: Int64? = nil
 }
 
+nonisolated(unsafe) var fixtureInvalidated = false
 struct BundleEntry {
-    let configProvider: any ConfigurationProviding = LiveConfigurationProvider()
+    var configProvider: any ConfigurationProviding = LiveConfigurationProvider()
     let archiveEngine = ArchiveSQLiteEngine(persistVacuumState: false)
     let writeCoordinator = ArchiveWriteCoordinator.shared
     func resolveValidSourceURL(book: BooksData, onProgress: (@Sendable (Int64, Int64) -> Void)?) async throws -> URL {
@@ -88,13 +89,13 @@ struct BookCacheInvalidationPlan {
 }
 enum Event {
     case updated(bookIds: Set<Int>, oldArchiveIds: Set<Int>, newArchiveIds: Set<Int>)
-    case integrated(bookIds: Set<Int>, archiveIds: Set<Int>, insertedByCategory: [Int: [Int]])
+    case integrated(bookIds: Set<Int>, archiveIds: Set<Int>, insertedByCategory: [Int: [Int]] = [:])
 }
 extension BundleEntry {
     var cacheCoordinator: Self { self }
     var catalogStore: Self { self }
     var insertedBooks: [(categoryId: Int, book: BooksData)] { [] }
-    func invalidateSynchronously(plan: BookCacheInvalidationPlan) {}
+    func invalidateSynchronously(plan: BookCacheInvalidationPlan) { fixtureInvalidated = true }
     func applyBookUpdatesToMemory(_ results: [BookUpdateResult]) async throws -> Self { self }
     func emitLifecycleEvent(_ event: Event) async { fixtureMarkedCurrent = true }
 }

@@ -1265,3 +1265,6 @@ Validate downloaded revisions and archive numbers before SQLite conversion and o
 
 ### 2026-12-27 · Staging table ownership
 Accept one book table with the original columns and an optional matching TOC. Never infer ownership from the first letter of a table name. Rename both together to avoid publishing half a staged pair.
+
+### 2026-12-27 · Bundle completion
+Check the active source before publishing a delayed bundle batch. A check during the write alone cannot protect the later integration cache update.

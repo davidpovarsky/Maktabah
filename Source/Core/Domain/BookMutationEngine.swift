@@ -729,6 +729,8 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
 
     func finalizeBatchBundleIntegrations(_ books: [BooksData]) async {
         guard !books.isEmpty else { return }
+        // Bulk callers can hold completions across a source switch before marking the cache.
+        if configProvider is LiveConfigurationProvider, (try? await safetyPreflight()) == nil { return }
 
         let archiveChanges = books.map {
             BookCacheInvalidationPlan.ArchiveChange(bookId: $0.id, oldArchiveId: nil, newArchiveId: $0.archive)

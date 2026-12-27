@@ -59,6 +59,16 @@ import SQLite3
             if (try? catalog.authorNeedsUpdate(authId: 1, newVersion: 2)) != nil { bypasses.append("author") }
             if (try? catalog.bookNeedsUpdate(id: 7, newVersion: 2)) != nil { bypasses.append("version") }
         }
+        let completed = [BooksData(id: 7, archive: 1, backendLocator: nil)]
+        let isolated = BundleEntry(configProvider: LiveConfigurationProvider().current)
+        await isolated.finalizeBatchBundleIntegrations(completed)
+        precondition(fixtureInvalidated && fixtureMarkedCurrent)
+        fixtureInvalidated = false
+        fixtureMarkedCurrent = false
+        BackendCoordinator.shared.activeBackendID = .otzaria
+        fixturePersistedBackend = BackendID.otzaria.rawValue
+        await bundle.finalizeBatchBundleIntegrations(completed)
+        precondition(!fixtureInvalidated && !fixtureMarkedCurrent, "Stale bundle updated caches or published integration")
         let stale = StagedOnlineApplyReceipt(result: .init(bookId: 7, catId: 1, action: .updated),
                                              oldArchiveId: 1, newArchiveId: 1)
         BackendCoordinator.shared.activeBackendID = .otzaria
