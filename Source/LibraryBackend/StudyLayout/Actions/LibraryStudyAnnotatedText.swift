@@ -212,7 +212,7 @@ struct LibraryStudyAnnotatedText: View {
             }
         })
         if let hanlinOwner {
-            result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .studyChat),
+            result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .assistant),
                                    identifier: .init("study-hanlin"),
                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
                 guard let textView, textView.window != nil, owner.id == lifetimeID else { return }

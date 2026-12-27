@@ -1984,7 +1984,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             })
             if let owner = original.hanlinOwner {
                 let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation(at: sourceRange)))
-                result.append(action(MaayanotHanlinNames.ask(words), .studyChat, "reader-ask-assistant",
+                result.append(action(MaayanotHanlinNames.ask(words), .assistant, "reader-ask-assistant",
                                      attributes: draft.utf8.count <= 32_768 ? [] : .disabled) {
                     owner.openQuotation(draft)
                 })

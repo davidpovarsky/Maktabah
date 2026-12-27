@@ -1,5 +1,18 @@
 # Maayanot changes
 
+## One icon for "Ask Navon", taken from Navon's app icon (2026-12-27)
+
+- **Before:** "Ask Navon" had a sparkle in the reader's "…" menu and chat bubbles in the menu of selected words.
+- **Now:** `MaayanotIcon.assistant` is the shape of Navon's own app icon, in every place that shows it: both menus, the
+  toolbar, the settings row and the share screen. It follows the text's colour.
+- **Why:** David asked for one icon that is derived from Navon's, kept in one variable, so that a new Navon icon
+  reaches every place by itself.
+- **How:** `NavonAppIcon` cuts the shape out of HanlinSDK's `applogo` while the app runs. A new icon arrives with a new
+  HanlinSDK revision, with no change here.
+- **Do not break:** do not draw a copy of the icon in our own assets. An icon without a transparent background gives no
+  shape, so Apple's sparkle is shown and `MaayanotIconTests` fails. The floating button is HanlinSDK's own view and
+  still has the SDK's sparkle.
+
 ## A private kit in the public project (2026-12-27)
 
 - **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.

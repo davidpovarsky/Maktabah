@@ -11,6 +11,8 @@ import SwiftUI
 ///   set (`name.symbolset`) in an asset catalogue. It follows colour, text size and
 ///   weight as Apple's do. The fallback serves the few places that accept only
 ///   Apple's names (see `systemName`).
+/// - `.navonAppIcon` is the shape of Navon's own app icon, taken from HanlinSDK while the
+///   app runs. When Navon's icon changes there, it changes here with the SDK.
 ///
 /// Two lines may share a symbol: they are different meanings and can part later.
 /// Screens that come from the original Maktabah keep their own symbols, and
@@ -172,7 +174,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .showAsList: (.system("list.bullet"), "תצוגת רשימה")
 
         // MARK: נבון ותוספים
-        case .assistant: (.system("sparkles"), "נבון")
+        case .assistant: (.navonAppIcon, "נבון, וגם \"שאל את נבון\"")
         case .assistantSkills: (.system("sparkles"), "כלים ומיומנויות")
         case .studyChat: (.system("bubble.left.and.text.bubble.right"), "שיחת לימוד")
         case .conversations: (.system("bubble.left.and.bubble.right"), "שיחות")
@@ -344,6 +346,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     enum Artwork: Equatable, Sendable {
         case system(String)
         case drawn(String, fallback: String)
+        case navonAppIcon
     }
 
     var artwork: Artwork { entry.artwork }
@@ -355,6 +358,7 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     var systemName: String {
         switch artwork {
         case let .system(name), let .drawn(_, name): name
+        case .navonAppIcon: "sparkles"
         }
     }
 }
@@ -364,6 +368,12 @@ extension Image {
         switch icon.artwork {
         case let .system(name): self.init(systemName: name)
         case let .drawn(name, _): self.init(name)
+        case .navonAppIcon:
+            #if canImport(UIKit)
+            if let shape = NavonAppIcon.shape { self.init(uiImage: shape) } else { self.init(systemName: icon.systemName) }
+            #else
+            self.init(systemName: icon.systemName)
+            #endif
         }
     }
 }
@@ -448,13 +458,65 @@ extension Picker where Label == SwiftUI.Label<Text, Image> {
 }
 
 #if canImport(UIKit)
-extension UIImage {
-    /// Nil only when the name is wrong, which `MaayanotIconTests` prevents.
-    convenience init?(icon: MaayanotIcon, withConfiguration configuration: UIImage.Configuration? = nil) {
-        switch icon.artwork {
-        case let .system(name): self.init(systemName: name, withConfiguration: configuration)
-        case let .drawn(name, _): self.init(named: name, in: .main, with: configuration)
+/// Navon's app icon as a one-colour picture for menus and bars.
+enum NavonAppIcon {
+    /// Nil when HanlinSDK's picture is missing, or has no transparent background to cut the shape from.
+    static let shape: UIImage? = picture.flatMap(shape(of:))
+
+    /// The SDK's resources are in the app and in most of its extensions; the others read the app's copy.
+    private static var picture: CGImage? {
+        let own = Bundle.main.bundleURL
+        for place in [own, own.deletingLastPathComponent().deletingLastPathComponent()] {
+            if let sdk = Bundle(url: place.appendingPathComponent("HanlinSDK_HanlinLocalization.bundle")),
+               let image = UIImage(named: "applogo", in: sdk, compatibleWith: nil)?.cgImage { return image }
         }
+        return nil
+    }
+
+    static func shape(of picture: CGImage, width: CGFloat = 24) -> UIImage? {
+        // A small copy is enough to find where the drawing begins and ends.
+        let side = 256
+        var alpha = [UInt8](repeating: 0, count: side * side)
+        let drawn = alpha.withUnsafeMutableBytes { bytes in
+            guard let context = CGContext(data: bytes.baseAddress, width: side, height: side, bitsPerComponent: 8,
+                                          bytesPerRow: side, space: CGColorSpaceCreateDeviceGray(),
+                                          bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue) else { return false }
+            context.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+            return true
+        }
+        let filled = alpha.indices.filter { alpha[$0] > 8 }
+        // An icon without a transparent background would become a plain square.
+        guard drawn, !filled.isEmpty, filled.count < side * side * 9 / 10 else { return nil }
+        let columns = filled.map { $0 % side }, rows = filled.map { $0 / side }
+        let unit = CGFloat(picture.width) / CGFloat(side), unitY = CGFloat(picture.height) / CGFloat(side)
+        let box = CGRect(x: CGFloat(columns.min()!) * unit, y: CGFloat(rows.min()!) * unitY,
+                         width: CGFloat(columns.max()! - columns.min()! + 1) * unit,
+                         height: CGFloat(rows.max()! - rows.min()! + 1) * unitY)
+        guard let cut = picture.cropping(to: box) else { return nil }
+        let scale = width / max(box.width, box.height)
+        let size = CGSize(width: box.width * scale, height: box.height * scale)
+        return UIGraphicsImageRenderer(size: size).image { _ in
+            UIImage(cgImage: cut).draw(in: CGRect(origin: .zero, size: size))
+        }.withRenderingMode(.alwaysTemplate)
+    }
+}
+
+/// Lets `UIImage(icon:)` return a finished picture. An initializer of the class itself cannot,
+/// and a picture built inside it would lose the mode that makes it follow the text's colour.
+protocol MaayanotIconImage: UIImage {}
+extension UIImage: MaayanotIconImage {}
+
+extension MaayanotIconImage {
+    /// Nil only when the name is wrong, which `MaayanotIconTests` prevents.
+    init?(icon: MaayanotIcon, withConfiguration configuration: UIImage.Configuration? = nil) {
+        let image: UIImage? = switch icon.artwork {
+        case let .system(name): UIImage(systemName: name, withConfiguration: configuration)
+        case let .drawn(name, _): UIImage(named: name, in: .main, with: configuration)
+        case .navonAppIcon:
+            NavonAppIcon.shape ?? UIImage(systemName: icon.systemName, withConfiguration: configuration)
+        }
+        guard let image = image as? Self else { return nil }
+        self = image
     }
 }
 #endif
