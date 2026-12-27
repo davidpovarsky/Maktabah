@@ -128,6 +128,8 @@ class Backup(unittest.TestCase):
                 keep.restore(copy)
         self.assertEqual((self.new / ".env").read_text(), "DOMAIN=meet.example.test\n")
         self.assertTrue((self.new / "config/broker/broker.json").exists())
+        self.assertTrue((self.new / "certs").is_dir())
+        self.assertTrue((self.new / "acme").is_dir())
         database = self.new / "data/broker/meetings.sqlite3"
         with closing(sqlite3.connect(database)) as db:
             self.assertEqual(db.execute("SELECT owner FROM m_account_hosts").fetchall(), [("a-host",)])

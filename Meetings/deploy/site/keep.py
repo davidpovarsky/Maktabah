@@ -73,6 +73,12 @@ def restore(source):
                 db.execute(f"INSERT INTO {table} VALUES ({','.join('?' * len(row))})", row)
     for path in (DATABASE.parent, DATABASE):
         os.chown(path, 1000, 1000)
+    # Certificates are supplied separately. Leave any staged pair and webroot intact.
+    (ROOT / "certs").mkdir(exist_ok=True)
+    webroot = ROOT / "acme"
+    if not webroot.exists():
+        webroot.mkdir()
+        webroot.chmod(0o755)
     print("Restored " + ", ".join(f"{table}: {len(values)}" for table, values in state.items()))
 
 
