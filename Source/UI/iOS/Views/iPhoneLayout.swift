@@ -266,6 +266,15 @@ extension View {
     }
 }
 
+/// The iPhone's bar in a narrow iPad window; a wide one keeps its own.
+struct NarrowPageColouredBar: ViewModifier {
+    let isNarrow: Bool
+
+    func body(content: Content) -> some View {
+        if isNarrow { content.pageColouredBar() } else { content }
+    }
+}
+
 private struct LargeTitleOpening: UIViewControllerRepresentable {
     final class Controller: UIViewController {
         private var hasOpened = false
