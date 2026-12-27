@@ -17,10 +17,7 @@ APPLE_HOST = "#if canImport(SwiftUI) && os(macOS)"
 TASK = "        .task(id: requestKey) {"
 PROBE = """        .background(LabelPassiveProbe(fixtureID: viewModel.fixtureID,
             snapshot: LabelSnapshot(key: requestKey,
-                title: usesSemanticLabel ? ReaderNavigationDisplayPolicy.title(
-                    workTitle: viewModel.currentBook?.book ?? "",
-                    navigationUnitTitle: resolved?.key == requestKey ? resolved?.title : nil,
-                    explicitSelectionRef: explicitRef) : fallback,
+                title: title,
                 resolvedKey: resolved?.key)))
 """
 

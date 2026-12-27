@@ -50,6 +50,19 @@ enum ReaderNavigationDisplayPolicy {
         return unit.hasPrefix(workTitle) ? unit : "\(workTitle), \(unit)"
     }
 
+    /// What the bottom bar and its slider say in an Otzaria book: a paragraph only when one was chosen, otherwise
+    /// the page or chapter. `emptyFallback` is for a book whose contents name no unit: the place must not disappear.
+    static func label(workTitle: String, navigationUnitTitle: String?, explicitSelectionRef: String?,
+                      emptyFallback: String?, showsWorkTitle: Bool) -> String {
+        let isEmpty = { (text: String?) in text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true }
+        let full = if let emptyFallback, isEmpty(navigationUnitTitle), isEmpty(explicitSelectionRef), !isEmpty(emptyFallback) {
+            emptyFallback
+        } else {
+            title(workTitle: workTitle, navigationUnitTitle: navigationUnitTitle, explicitSelectionRef: explicitSelectionRef)
+        }
+        return showsWorkTitle ? full : place(full, in: workTitle)
+    }
+
     /// The place alone, where the book is already named beside it.
     static func place(_ title: String, in workTitle: String) -> String {
         guard !workTitle.isEmpty, title.hasPrefix(workTitle) else { return title }
@@ -72,7 +85,7 @@ struct ReaderNavigationDisplayLabel: View {
 
     private struct ResolvedTitle { let key: String; let title: String? }
     private var usesSemanticLabel: Bool {
-        ChavrusaTextReaderUI.isEnabled && UIDevice.current.userInterfaceIdiom == .pad && viewModel.isOtzariaReaderEnabled
+        ChavrusaTextReaderUI.isEnabled && viewModel.isOtzariaReaderEnabled
     }
     private var lineIndex: Int {
         if case .legacyLine(let index) = locator?.position { return index }
@@ -86,18 +99,21 @@ struct ReaderNavigationDisplayLabel: View {
         else { return nil }
         return viewModel.otzariaSelectedLineAnchor?.heRef
     }
-    private var title: String {
+    private var title: String { shownTitle(showsWorkTitle: showsWorkTitle) }
+    private func shownTitle(showsWorkTitle: Bool) -> String {
         let work = viewModel.currentBook?.book ?? ""
-        let unit = resolved?.key == requestKey ? resolved?.title : nil
-        guard showsWorkTitle else {
-            return ReaderNavigationDisplayPolicy.place((usesSemanticLabel ? unit : nil) ?? fallback, in: work)
+        guard usesSemanticLabel else {
+            return showsWorkTitle ? fallback : ReaderNavigationDisplayPolicy.place(fallback, in: work)
         }
-        return usesSemanticLabel ? ReaderNavigationDisplayPolicy.title(
-            workTitle: work, navigationUnitTitle: unit, explicitSelectionRef: explicitRef) : fallback
+        let answer = resolved?.key == requestKey ? resolved : nil
+        return ReaderNavigationDisplayPolicy.label(
+            workTitle: work, navigationUnitTitle: answer?.title, explicitSelectionRef: explicitRef,
+            emptyFallback: answer == nil ? nil : fallback, showsWorkTitle: showsWorkTitle)
     }
 
     var body: some View {
         Text(title)
+        .accessibilityLabel(shownTitle(showsWorkTitle: true))
         .task(id: requestKey) {
             guard usesSemanticLabel, !backendCoordinator.isTransitioning,
                   let book = viewModel.currentBook else { return }

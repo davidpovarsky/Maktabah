@@ -131,4 +131,18 @@ final class ReaderBottomBarTests: XCTestCase {
             }
         }
     }
+
+    /// The iPhone's bar and slider said "ברכות, ב., א" for a page with no paragraph chosen (bug check of 2a1bdb842).
+    func testTheBarNamesAParagraphOnlyWhenOneWasChosen() {
+        func label(unit: String?, chosen: String? = nil, fallback: String? = "ברכות, ב., א", work: Bool) -> String {
+            ReaderNavigationDisplayPolicy.label(workTitle: "ברכות", navigationUnitTitle: unit,
+                explicitSelectionRef: chosen, emptyFallback: fallback, showsWorkTitle: work)
+        }
+        XCTAssertEqual(label(unit: "דף ב.", work: true), "ברכות, דף ב.")
+        XCTAssertEqual(label(unit: "דף ב.", work: false), "דף ב.")
+        XCTAssertEqual(label(unit: "דף ב:", chosen: "ברכות, ב:, ב", work: true), "ברכות, ב:, ב")
+        XCTAssertEqual(label(unit: "דף ב:", chosen: "ברכות, ב:, ב", work: false), "ב:, ב")
+        XCTAssertEqual(label(unit: nil, work: true), "ברכות, ב., א", "contents without units: the place stays")
+        XCTAssertEqual(label(unit: nil, fallback: nil, work: true), "ברכות", "still looking: no paragraph meanwhile")
+    }
 }
