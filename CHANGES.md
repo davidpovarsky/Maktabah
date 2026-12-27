@@ -3,6 +3,17 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it. Major choices are in `docs/FORK_DECISIONS.md`.
 
+## 2026-12-27: Navon, HanlinSDK moves from c5a675bad to 9eafd8d2a
+- **Was:** with an account connected, nothing in the chat led to the providers screen, though the text for a refused key sends
+  the reader there. Links in answers were blue on dark paper. In the lowest window a waiting quotation was cut once a draft
+  was typed.
+- **Changed:** the pin only. The options menu has "Model providers", dark links use the app's accent, and the lowest window is
+  268 points high instead of 240.
+- **Seen on screen, iPhone and iPad:** all three, the low window also with a photo waiting.
+- **Keep:** the pin is on `codex/navon-maayanot-20261227`, which leaves out the standalone app's opening (PR #135). That opening
+  was never built in Maayanot: build it here before pinning a commit that has it.
+- **Test:** `lowWindowHoldsAOneLineQuotation` in the SDK. The menu item and the link colour were checked on screen only.
+
 ## 2026-12-27: Navon, HanlinSDK moves from 7819819b2 to c5a675bad
 - **Was:** the header of the model picker showed the internal identifier of a provider the reader had added.
 - **Changed:** the pin only. The header shows the provider's name.
