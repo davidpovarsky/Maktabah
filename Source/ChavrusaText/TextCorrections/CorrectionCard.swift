@@ -12,6 +12,7 @@ final class CorrectionCardModel {
 
     let place: CorrectionPlace
     private let book: Int
+    private let version: String?
     private let corrections = TextCorrections.shared
     /// The same proposal keeps its key when it is sent again after a lost answer.
     private var keys: [CorrectionProposal: String] = [:]
@@ -28,6 +29,7 @@ final class CorrectionCardModel {
     init(_ target: CorrectionTarget) {
         place = target.place
         book = target.book
+        version = target.version
         text = target.place.selected
         if target.place.isRepeatedWord { suggest("") }
     }
@@ -82,7 +84,7 @@ final class CorrectionCardModel {
             for proposal in proposals {
                 let key = keys[proposal, default: UUID().uuidString]
                 keys[proposal] = key
-                receipts.append(try await corrections.send(proposal, title: title, at: place, isVariant: isVariant,
+                receipts.append(try await corrections.send(proposal, title: title, version: version, at: place, isVariant: isVariant,
                                                            note: note.trimmingCharacters(in: .whitespacesAndNewlines),
                                                            photo: photo, key: key))
             }

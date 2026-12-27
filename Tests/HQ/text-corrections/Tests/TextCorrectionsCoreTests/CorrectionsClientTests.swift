@@ -41,7 +41,8 @@ final class CorrectionsClientTests: XCTestCase {
     func testWhatIsSent() async throws {
         let (client, server) = client([(#"{"error":"unauthorized"}"#, 401), (#"{"id":"1","others":2,"kind":"typo"}"#, 200)])
         let proposal = try XCTUnwrap(place.proposals(replacingWith: "ליהושע").first)
-        let receipt = try await client.send(proposal, title: "פרקי אבות", at: place, isVariant: false, note: "", photo: Data([1, 2]), key: "k")
+        let receipt = try await client.send(proposal, title: "פרקי אבות", version: nil, at: place, isVariant: false, note: "",
+                                            photo: Data([1, 2]), key: "k")
         XCTAssertEqual(receipt.others, 2)
 
         // The token had ended, so it was asked twice, with the same key.
@@ -51,6 +52,15 @@ final class CorrectionsClientTests: XCTestCase {
         let body = try XCTUnwrap(JSONSerialization.jsonObject(with: requests.last?.httpBody ?? Data()) as? [String: Any])
         XCTAssertEqual(body as NSDictionary, ["title": "פרקי אבות", "reference": "א, א", "old": "ליהשוע", "new": "ליהושע",
                                               "before": "ומסרה", "after": "ויהושע", "hint": 3, "photo": "AQI="] as NSDictionary)
+    }
+
+    func testTheVersionTheLearnerReadIsSent() async throws {
+        let (client, server) = client([(#"{"id":"1","others":0,"kind":"typo"}"#, 200)])
+        let proposal = try XCTUnwrap(place.proposals(replacingWith: "ליהושע").first)
+        _ = try await client.send(proposal, title: "משנה אבות", version: "דפוס וילנה", at: place, isVariant: false, note: "", photo: nil, key: "k")
+        let request = await server.requests.last
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: request?.httpBody ?? Data()) as? [String: Any])
+        XCTAssertEqual(body["version"] as? String, "דפוס וילנה")
     }
 
     func testARefusalKeepsItsReason() async throws {

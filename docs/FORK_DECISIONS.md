@@ -1241,6 +1241,10 @@ first compiled and run in the second integration build. Until then they are unpr
   `sourceLine(of:)` leaves the marks out. A selection that reaches into another line still has no such action.
 - **My Corrections** opens from Settings and has its colours. At first it had the system's grey and white (seen in the
   simulator, 2026-12-27).
+- **Version:** a report can name the edition the learner read (`CorrectionTarget.version`), so a reviewer knows it when the
+  text on the server differs. Nothing fills it yet: `ReaderViewModel.displayedTextVersion(for:)` is on another branch
+  (`claude/project-thread-fqhepg`). When the branches meet, both menus set the target's version to its `title`. When it
+  is nil the edition is unknown, and the field is left out, never guessed.
 - **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
   highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
   proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.

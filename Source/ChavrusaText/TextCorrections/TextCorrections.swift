@@ -129,10 +129,11 @@ final class TextCorrections {
         return try? await watching { try await $0.suggestion(for: place) }
     }
 
-    func send(_ proposal: CorrectionProposal, title: String, at place: CorrectionPlace, isVariant: Bool, note: String,
+    func send(_ proposal: CorrectionProposal, title: String, version: String?, at place: CorrectionPlace, isVariant: Bool, note: String,
               photo: Data?, key: String) async throws -> CorrectionsClient.Receipt {
         try await watching {
-            try await $0.send(proposal, title: title, at: place, isVariant: isVariant, note: note, photo: photo, key: key)
+            try await $0.send(proposal, title: title, version: version, at: place, isVariant: isVariant, note: note,
+                              photo: photo, key: key)
         }
     }
 
@@ -250,5 +251,7 @@ final class TextCorrections {
 struct CorrectionTarget: Equatable {
     let book: Int
     let place: CorrectionPlace
+    /// The name of the edition on screen, or nil when it isn't known.
+    var version: String?
 }
 #endif

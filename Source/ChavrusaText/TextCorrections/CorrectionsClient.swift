@@ -57,6 +57,7 @@ struct CorrectionsClient: Sendable {
     private struct Report: Encodable {
         let title: String, reference: String, old: String, new: String, before: String, after: String
         let hint: Int
+        let version: String?
         let variant: Bool?
         let note: String?
         let photo: Data?
@@ -80,11 +81,12 @@ struct CorrectionsClient: Sendable {
     }
 
     /// `key` stays the same when the same proposal is sent again, so a lost answer doesn't make two.
-    func send(_ proposal: CorrectionProposal, title: String, at place: CorrectionPlace, isVariant: Bool, note: String, photo: Data?,
-              key: String) async throws -> Receipt {
+    /// `version` is the edition the learner read, and is left out when it isn't known.
+    func send(_ proposal: CorrectionProposal, title: String, version: String?, at place: CorrectionPlace, isVariant: Bool, note: String,
+              photo: Data?, key: String) async throws -> Receipt {
         let report = Report(title: title, reference: CorrectionPlace.reference(place.reference, in: title), old: proposal.old, new: proposal.new,
                             before: proposal.before, after: proposal.after, hint: place.lineNumber,
-                            variant: isVariant ? true : nil, note: note.isEmpty ? nil : note, photo: photo)
+                            version: version, variant: isVariant ? true : nil, note: note.isEmpty ? nil : note, photo: photo)
         return try await ask("POST", "corrections", body: report, key: key)
     }
 
