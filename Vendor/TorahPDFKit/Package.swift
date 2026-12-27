@@ -21,7 +21,11 @@ let package = Package(
     targets: [
         .target(name: "PDFTextModel", dependencies: modelDependencies),
         .target(name: "TorahPDFKit", dependencies: ["PDFTextModel"]),
-        .testTarget(name: "PDFTextModelTests", dependencies: ["PDFTextModel"]),
+        .testTarget(
+            name: "PDFTextModelTests",
+            dependencies: ["PDFTextModel"],
+            resources: [.process("Fixtures")]
+        ),
         .testTarget(name: "TorahPDFKitTests", dependencies: ["TorahPDFKit", "PDFTextModel"])
     ],
     swiftLanguageModes: [.v6]

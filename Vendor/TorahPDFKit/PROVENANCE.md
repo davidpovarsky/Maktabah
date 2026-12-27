@@ -1,6 +1,10 @@
 # TorahPDFKit source map
 
 All imported paths below use the read-only [vreader revision bc04f2939979e735c7caec3cec1480d47429e47b](https://github.com/davidpovarsky/vreader/tree/bc04f2939979e735c7caec3cec1480d47429e47b).
+The page text model, its reading order, spacing, glyph capture and their tests were then brought to
+[e448a42435521e02000c3cca64a7eaf4b8b1af5e](https://github.com/davidpovarsky/vreader/tree/e448a42435521e02000c3cca64a7eaf4b8b1af5e)
+(ReadrPDFJustifiedSpacing, ReadrPDFPageAssembly, ReadrPDFPageText, ReadrPDFReadingOrder, ReadrPDFPageGeometry). The JSON files in
+`Tests/PDFTextModelTests/Fixtures` come from its `vreaderTests/Fixtures/PDF` and hold synthetic text only.
 Every filename in the tables has extension `.swift`. The source directories are relative to that revision.
 An entry marked new was written for this package. The original API and package layout come from
 `f101b139` in the host repository. See [LICENSES.md](LICENSES.md) for attribution.

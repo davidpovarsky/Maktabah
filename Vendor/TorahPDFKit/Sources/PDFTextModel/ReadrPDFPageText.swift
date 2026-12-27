@@ -15,6 +15,38 @@ package struct ReadrPDFGlyph: Sendable, Equatable {
     }
 }
 
+/// Shared cursor for live selections and recorded PDFKit responses. An
+/// empty selection for a separator does not mean a missing printed glyph.
+package struct ReadrPDFGlyphCapture {
+    private let source: String
+    private var index: String.Index
+    private var offset = 0
+    package private(set) var glyphs = [ReadrPDFGlyph]()
+
+    package init(_ source: String) {
+        self.source = source
+        index = source.startIndex
+    }
+
+    package mutating func advance(until deadline: ContinuousClock.Instant? = nil,
+                          selection: (NSRange) -> (String, CGRect)?) -> Bool {
+        var remaining = 64
+        while index < source.endIndex {
+            let character = source[index]
+            index = source.index(after: index)
+            let range = NSRange(location: offset, length: character.utf16.count)
+            offset += range.length
+            if !character.isWhitespace, let (text, bounds) = selection(range),
+               text.utf16.elementsEqual(character.utf16) {
+                glyphs.append(.init(text: text, range: range, bounds: bounds))
+            }
+            remaining -= 1
+            if let deadline, remaining == 0 || ContinuousClock.now >= deadline { return false }
+        }
+        return true
+    }
+}
+
 package struct ReadrPDFOrderedLine: Sendable {
     package let column: Int
     package let words: [[ReadrPDFGlyph]]

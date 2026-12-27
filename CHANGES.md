@@ -35,6 +35,8 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 
 - **Screens for the reader's own PDF books.** The app could not open a PDF. Added a shelf on the iPad library's home, an item in the library list's menu, and a reader with contents, page pictures, search in the book, highlights and notes. The list's menu now always appears, because it is never empty. The rest of that menu and the shelves around the new one must stay as they were. Copying from a page uses the session's text, since PDFKit can return Hebrew words in reverse order. Guarded by `MaayanotPDFBooksTests`.
 
+- **Hebrew columns in PDF text** (Asufot `ca8c3d36`, `59c0d84e`, `e448a424`). On a real PDFKit page, two justified Hebrew columns came out mixed: rows of both columns interleaved, joined words scrambled and spaces missing, so search lost hits and a drag lost lines. The model now settles the columns first, splits overlapping reversed runs and restores a space only with clear evidence on the page. Text that PDFKit already returns correctly must stay byte for byte the same; 884 recorded layouts guard it. Guarded by `ReadrPDFGlyphReplayTests` (two masked captures from a Mac), `ReadrPDFColumnLabelTests` and `ReadrPDFPreservationTests`. Asufot owns this model: take a further fix from there instead of changing it only here.
+
 ## PDF library API (2026-12-27)
 
 The iOS app had no shared PDF reader contract. Added the local TorahPDFKit package with public models and store

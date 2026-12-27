@@ -37,41 +37,14 @@ enum ReadrPDFPageGeometry {
     private static var texts = ReadrPDFByteCache<PageKey, Text>(limit: 8 * 1024 * 1024)
     private static let worker = ReadrPDFPageScan()
 
-    private struct Capture {
-        let source: String
-        var glyphs: [ReadrPDFGlyph] = []
-        var index: String.Index
-        var offset = 0
-
-        init(_ source: String) {
-            self.source = source
-            index = source.startIndex
-        }
-
-        // PDFPage.characterBounds(at:) can be in a different order from
-        // PDFPage.string. Require the literal selection for each grapheme.
-        @MainActor
-        mutating func advance(on page: PDFPage, until deadline: ContinuousClock.Instant? = nil) -> Bool {
-            var remaining = 64
-            while index < source.endIndex {
-                let character = source[index]
-                index = source.index(after: index)
-                let range = NSRange(location: offset, length: character.utf16.count)
-                offset += range.length
-                if !character.isWhitespace {
-                    let text = String(character)
-                    if let glyph = autoreleasepool(invoking: { () -> ReadrPDFGlyph? in
-                        guard let selection = native(range, on: page),
-                              selection.string?.utf16.elementsEqual(text.utf16) == true else { return nil }
-                        return ReadrPDFGlyph(text: text, range: range, bounds: selection.bounds(for: page))
-                    }) {
-                        glyphs.append(glyph)
-                    }
-                }
-                remaining -= 1
-                if let deadline, remaining == 0 || ContinuousClock.now >= deadline { return false }
+    // Only PDFSelection uses the same offsets as PDFPage.string here.
+    private static func advance(_ capture: inout ReadrPDFGlyphCapture, on page: PDFPage,
+                                until deadline: ContinuousClock.Instant? = nil) -> Bool {
+        capture.advance(until: deadline) { range in
+            autoreleasepool {
+                guard let selection = native(range, on: page), let text = selection.string else { return nil }
+                return (text, selection.bounds(for: page))
             }
-            return true
         }
     }
 
@@ -122,10 +95,10 @@ enum ReadrPDFPageGeometry {
         try validate()
         if let value = cached(page) { return value }
         let source = page.string ?? ""
-        var capture = Capture(source)
+        var capture = ReadrPDFGlyphCapture(source)
         while true {
             let before = capture.glyphs.count
-            let done = capture.advance(on: page, until: .now.advanced(by: .milliseconds(3)))
+            let done = advance(&capture, on: page, until: .now.advanced(by: .milliseconds(3)))
             didSlice(capture.glyphs.count - before)
             try validate()
             if done { break }
