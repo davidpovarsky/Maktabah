@@ -33,7 +33,7 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 
 ## PDF books
 
-- **Screens for the reader's own PDF books.** The app could not open a PDF. Added a shelf on the iPad library's home, an item in the library list's menu, and a reader with contents, page pictures, search in the book, highlights and notes. The list's menu now always appears, because it is never empty. The rest of that menu and the shelves around the new one must stay as they were. Copying from a page uses the session's text, since PDFKit can return Hebrew words in reverse order. No automated screen test yet.
+- **Screens for the reader's own PDF books.** The app could not open a PDF. Added a shelf on the iPad library's home, an item in the library list's menu, and a reader with contents, page pictures, search in the book, highlights and notes. The list's menu now always appears, because it is never empty. The rest of that menu and the shelves around the new one must stay as they were. Copying from a page uses the session's text, since PDFKit can return Hebrew words in reverse order. Guarded by `MaayanotPDFBooksTests`.
 
 ## PDF library API (2026-12-27)
 

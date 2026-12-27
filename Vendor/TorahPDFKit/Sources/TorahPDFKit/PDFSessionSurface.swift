@@ -122,7 +122,7 @@ final class PDFSessionSurface: NSObject {
         let native = view.currentDestination
         let point = native?.page === page ? native?.point : nil
         let zoom = view.scaleFactor
-        return PDFReadingPlace(pageIndex: index, pointX: point?.x, pointY: point?.y,
+        return PDFReadingPlace(pageIndex: index, pointX: point.map { Double($0.x) }, pointY: point.map { Double($0.y) },
                                scale: zoom > 0 && zoom.isFinite && !view.autoScales ? zoom : nil)
     }
 
