@@ -30,3 +30,11 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Saved books without a connection** (follow-up to the entry above). Only `URLError` counted as having no connection, but the Sefaria client turns it into `LibraryBackendError.unavailableOffline`. The page therefore stayed on its loading sign during the lookup, without the message and "Try Again". Both count now. Guarded by `ReaderLoadingStateTests.testNoConnectionIsSaidAtOnce`, which uses the error the client really throws.
 - **Missing text** (`76a83b56`, then changed). A reader saw "HTTP 404". That commit gave every 404 the words "This text was not found in the library", so a wrong search address was also called a missing text. The words are now chosen only where a text fails to open (`messageForText`); the general error keeps its status code. Guarded by `ReaderLoadingStateTests` and `SearchServerErrorMessageTests`.
+
+## PDF library API (2026-12-27)
+
+The iOS app had no shared PDF reader contract. Added the local TorahPDFKit package with public models and store
+and session stubs so the screens can compile while the engine is developed. The iOS target links the package,
+builds MaayanotPDFLibrary and picks up Swift files in PDFBooks/UI automatically. Keep the package independent
+of the app, reuse one store under AppConfig.appSupportDir/PDFBooks after successful setup, retry failed setup
+and preserve one result per input URL in order. The stubs do not import, display or persist PDFs.
