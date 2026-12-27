@@ -1254,3 +1254,6 @@ first compiled and run in the second integration build. Until then they are unpr
 ### Embedded reference identity (2026-12-27)
 - Round-trip the app’s daf labels in Talmud works only. Global substitution would turn a numbered section into a side.
 - Require a unique key for the longest Hebrew title. Catalogue order cannot identify the intended book. Keep the existing source validation after conversion.
+
+### Search terms from marked snippets (2026-12-27)
+- Retain quotes inside Hebrew abbreviations in the term passed to the reader. Removing the quote would make the term miss the original spelling. Keep ordinary punctuation as separators.

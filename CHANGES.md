@@ -87,3 +87,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - A displayed Talmud side became segment 71 or 72, and a segment after a dot disappeared. Read the separate side in a Talmud title’s address and keep the segment. Other works must retain numeric ע״ב.
 - An exact Hebrew title shared by different works picked the first catalogue row. Leave that ambiguity to the resolver and keep a unique longer title or repeated rows of one work. Covered in `PassageLookupGuardTests`.
+
+## Hebrew abbreviation highlights (2026-12-27)
+
+- Splitting a marked abbreviation like רש״י sent unrelated fragments to the reader. Keep internal quotes between Hebrew letters, including pointed letters. Preserve maqaf boundaries, outer punctuation and the original UTF-16 span. Covered by `HebrewSnippetTermsTests`.

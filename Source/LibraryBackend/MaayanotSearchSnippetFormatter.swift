@@ -342,10 +342,21 @@ public enum MaayanotSearchSnippetFormatter {
     }
     
     public static func extractWords(from text: String) -> [String] {
-        let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let words = cleaned.components(separatedBy: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+        let separators = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters)
+        let characters = Array(text)
+        func hebrewLetter(at index: Int) -> Bool {
+            guard characters.indices.contains(index), let base = characters[index].unicodeScalars.first else { return false }
+            return (0x05D0...0x05EA).contains(base.value)
+        }
+
+        // Splitting רש״י makes the reader mark unrelated occurrences of רש and י.
+        let words = characters.indices.split { index in
+            let character = characters[index]
+            if "׳״'\"‘’“”".contains(character), hebrewLetter(at: index - 1), hebrewLetter(at: index + 1) {
+                return false
+            }
+            return character.unicodeScalars.contains(where: separators.contains)
+        }.map { String(characters[$0]) }
         return words
     }
 }
