@@ -22,6 +22,9 @@ Open, all older than this fix and accepted for this version (found by reading th
   list has (`BootstrapSourceText` in `BootstrapView.swift`). The explanation on the Sefaria confirmation does too.
   Icons, arrows, fills, sizes and layout are unchanged.
 - **Why:** David asked for readable text there, 4.5:1 or more, without changing the original look.
+- **Original files touched:** `BootstrapView.swift` is an original file, but only the two source screens the fork added to
+  it changed; no original line did.
+- **After an upstream merge:** nothing special. If these screens move to a file of their own, `BootstrapSourceText` goes along.
 - **Do not break:** inside a bordered button `.primary` and `.secondary` mean shades of the tint, so the colours must be
   given outright. `BootstrapSourceTextContrastTests` checks both appearances and both themes.
 
