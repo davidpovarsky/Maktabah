@@ -22,8 +22,7 @@ author_start = models.index("struct AuthIndexEntry:")
 author_end = models.index("\n}", author_start) + 2
 drive = next(line.strip() for line in vm.splitlines() if "static let driveLink =" in line)
 parts = ["import Foundation", models[model_start:model_end], models[author_start:author_end], "enum BookUpdateViewModel { " + drive + " }",
-         "struct BookUpdateManager {", function("parseIndexCSV"), function("parseAuthIndexCSV"), function("trimHeaderIfNeeded"), "}",
-         source[source.index("private enum CSVParser"):]]
+         "struct BookUpdateManager {", function("parseIndexCSV"), function("parseAuthIndexCSV"), function("trimHeaderIfNeeded"), "}"]
 output.write_text("\n\n".join(parts), encoding="utf-8")
 print("Extracted production catalog parser into disposable compiler input")
 
@@ -35,7 +34,13 @@ def manager_function(name):
 
 fetch_start = source.index("    private func fetchCSVString(")
 fetch_end = source.index("\n    }", fetch_start) + len("\n    }")
-entries = ["import Foundation", "#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif",
+core = (repo / "Source/Core/Database/CoreDatabaseDownloader.swift").read_text(encoding="utf-8")
+checker = (repo / "Source/Core/Database/CoreUpdateAlert.swift").read_text(encoding="utf-8")
+entries = [checker[checker.index("enum CoreUpdateCheckResult"):checker.index("enum CoreUpdateError")],
+           core[core.index("enum CoreFile:"):core.index("// MARK: - CoreDownloadError")],
+           "extension CoreDatabaseDownloader {",
+           core[core.index("    func updateToVersion("):core.index("    private func fileExistsAndHasSize(")], "}",
+           "import Foundation", "#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif",
            "extension BookUpdateManager {", manager_function("downloadFile"), manager_function("cleanupWorkingDirectory"),
            manager_function("makeWorkingDirectory"), source[fetch_start:fetch_end].replace("private func", "func", 1), "}"]
 (allowed / "ProductionEntryPoints.swift").write_text("\n\n".join(entries), encoding="utf-8")

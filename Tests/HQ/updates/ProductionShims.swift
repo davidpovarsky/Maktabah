@@ -41,3 +41,27 @@ enum Logger {
         }
     }
 }
+
+// A stale core update would purge these disposable files before the failing download.
+nonisolated(unsafe) var fixtureCorePath: String?
+nonisolated(unsafe) var fixtureMarkedCurrent = false
+extension AppConfig {
+    static var coreDatabasePath: String? { fixtureCorePath }
+    static let coreReleaseTagKey = "fixture"
+    static let shouldCheckCoreVersion = true
+    static func markCoreVersionCheckDone(newVersion: String?) { fixtureMarkedCurrent = true }
+}
+extension UserDefaults {
+    func set(_ value: String, forKey: String) { fixtureMarkedCurrent = true }
+}
+struct DatabaseManager {
+    static let shared = Self()
+    func getLocalVersionDisplay() -> String? { "v1" }
+}
+final class CoreDatabaseDownloader: Sendable {
+    typealias ProgressHandler = @Sendable (Double, String) -> Void
+    typealias CompletionHandler = @Sendable (Error?) -> Void
+    static func fetchLatestCoreVersion() async throws -> String { "v1" }
+    func downloadMissingCoreFiles(onProgress: ProgressHandler) async throws { throw CocoaError(.fileWriteOutOfSpace) }
+    func fetchIndexJSON(forceRefresh: Bool, onProgress: ProgressHandler) async throws { fatalError() }
+}

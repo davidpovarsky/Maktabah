@@ -37,7 +37,10 @@ enum CoreUpdateChecker {
         // 2. Fetch version.txt dari GitHub
         let remoteVersion: String
         do {
+            // Bundle mode alone does not authorize legacy version SQL.
+            let context = try await MaayanotBookUpdateSafety.preflight()
             remoteVersion = try await CoreDatabaseDownloader.fetchLatestCoreVersion()
+            try await MaayanotBookUpdateSafety.revalidate(context)
         } catch {
             return .error(error)
         }

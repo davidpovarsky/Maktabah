@@ -96,3 +96,9 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Long passages and study links** (`8675a463`). The line-count fix and the app rename were on separate SDK branches. Pin HanlinSDK `803f167b` to include both. Count lines in the measured height so the last word remains visible, and keep study links on the registered `maayanot://` scheme. No direct app regression test found for either behaviour.
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately, including the online library's own `unavailableOffline`. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Missing text** (`76a83b56`, corrected after the review of PR 161). The reader page showed HTTP 404. It now says that the text was not found in the library. Only the reader says so (`ReaderViewModel.failureText`): in a search a 404 is a fault of the service, so the shared error keeps its status. `ReaderLoadingStateTests.testASavedBookKeepsLoadingUntilItIsKnownWhetherItIsMissing` and `SearchServerErrorMessageTests` guard the two sides.
+
+## Legacy core updates (2026-12-27)
+
+- A stale bundle choice let the original core checker read version SQL and mark a foreign library current. Applying an old alert could purge both files before download failed.
+- Keep the downstream preflight and revalidation in upstream `CoreUpdateAlert.swift` and `CoreDatabaseDownloader.swift` after merges. Those methods own the version lookup, purge and saved tag. None of the three registered sources owns this updater.
+- `AdapterMain.swift` checks both files and the marker for each source. Restored the portable fixture extractor after removal of the old CSV parser.

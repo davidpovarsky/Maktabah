@@ -50,6 +50,30 @@ import Foundation
         }
         checks += 1
         precondition(fixturePathReads == 0)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: root) }
+        fixtureCorePath = root.path
+        let downloader = CoreDatabaseDownloader()
+        for active in BackendID.allCases {
+            BackendCoordinator.shared.activeBackendID = active
+            BackendCoordinator.shared.isTransitioning = false
+            fixturePersistedBackend = active.rawValue
+            let files = CoreFile.allCases.map { root.appendingPathComponent($0.filename) }
+            let original = Data("original".utf8)
+            for file in files { try original.write(to: file) }
+            let check = await CoreUpdateChecker.checkAsync()
+            let failure: Error? = await withCheckedContinuation { continuation in
+                downloader.updateToVersion("v2", onProgress: { _, _ in }) { continuation.resume(returning: $0) }
+            }
+            let intact = files.allSatisfy { (try? Data(contentsOf: $0)) == original }
+            precondition(intact && !fixtureMarkedCurrent, "Foreign core update: intact=\(intact), marked=\(fixtureMarkedCurrent)")
+            guard case .error(MaayanotBookUpdateSafety.Failure.unsupportedBackend) = check,
+                  case MaayanotBookUpdateSafety.Failure.unsupportedBackend? = failure else {
+                fatalError("Core check and apply must both reject the foreign source")
+            }
+            checks += 1
+        }
         print("EXECUTED_PASS \(checks) production-adapter boundary combinations (compiler doubles; no Apple UI validation)")
     }
 }

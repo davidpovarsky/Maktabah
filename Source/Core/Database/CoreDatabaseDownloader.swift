@@ -290,11 +290,12 @@ final class CoreDatabaseDownloader: NSObject, Sendable {
     }
 
     func updateToVersion(_ newTag: String, onProgress: @escaping ProgressHandler, onCompletion: @escaping CompletionHandler) {
-        purgeExistingCoreFiles()
-
         Task.detached(priority: .userInitiated) { [weak self] in
             guard let self else { return }
             do {
+                // The alert can outlive the selected library. Check before removing either file.
+                let context = try await MaayanotBookUpdateSafety.preflight()
+                purgeExistingCoreFiles()
                 try await downloadMissingCoreFiles { progress, detail in
                     let adjustedProgress = progress * 0.45
                     Task { @MainActor in onProgress(adjustedProgress, "Core: \(detail)") }
@@ -307,6 +308,7 @@ final class CoreDatabaseDownloader: NSObject, Sendable {
                     Task { @MainActor in onProgress(adjustedProgress, idxDetail) }
                 }
 
+                try await MaayanotBookUpdateSafety.revalidate(context)
                 UserDefaults.standard.set(newTag, forKey: AppConfig.coreReleaseTagKey)
                 await MainActor.run { onCompletion(nil) }
             } catch {

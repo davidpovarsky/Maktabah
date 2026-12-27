@@ -1250,3 +1250,6 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
 - **Commit:** the one that adds this entry (`claude/note-button-20261227`).
 - **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.
+
+### 2026-12-27 · Legacy core updates
+Use the same backend gate for core version checks and alert callbacks as for book updates. A saved bundle preference or an earlier alert cannot authorize version SQL or deletion. Keep initial setup separate.
