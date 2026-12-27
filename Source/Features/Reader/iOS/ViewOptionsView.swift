@@ -76,6 +76,14 @@ struct ViewOptionsView: View {
         }
     }
 
+    private func readerModeSymbol(_ mode: LibraryReaderTextMode) -> String {
+        switch mode {
+        case .source: "doc.text"
+        case .translation: "globe"
+        case .both: "rectangle.split.2x1"
+        }
+    }
+
     private var enhancedUnderlineBinding: Binding<Bool> {
         Binding<Bool>(
             get: { state.enhancedUnderline },
@@ -90,14 +98,14 @@ struct ViewOptionsView: View {
                 }
 
                 ThemeSection("Typography") {
-                    Picker("Font", selection: fontNameBinding) {
+                    Picker("Font", systemImage: "textformat", selection: fontNameBinding) {
                         ForEach(fontOptions, id: \.self) { font in
                             Text(HebrewFont.title(for: font, hebrew: LibraryPresentationPolicy.prefersHebrew())).tag(font)
                         }
                     }
 
                     VStack(alignment: .leading) {
-                        Text("Font Size: \(Int(state.fontSize))")
+                        Label("Font Size: \(Int(state.fontSize))", systemImage: "textformat.size")
                         HStack {
                             Text("A").font(.system(size: 12))
                             Slider(value: fontSizeBinding, in: 14 ... 48, step: 2)
@@ -105,7 +113,7 @@ struct ViewOptionsView: View {
                         }
                     }
 
-                    Picker("Line Height", selection: lineHeightBinding) {
+                    Picker("Line Height", systemImage: "arrow.up.and.down.text.horizontal", selection: lineHeightBinding) {
                         ForEach(lineHeights, id: \.self) { height in
                             Text(String(format: "%.1f", height)).tag(height)
                         }
@@ -113,12 +121,12 @@ struct ViewOptionsView: View {
                 }
 
                 ThemeSection("Fonts") {
-                    Button("Import Font...") {
+                    Button("Import Font...", systemImage: "square.and.arrow.down.on.square") {
                         isImportingFont = true
                     }
 
                     if !userFontManager.userFontNames.isEmpty {
-                        Picker("Delete Font", selection: $fontToDelete) {
+                        Picker("Delete Font", systemImage: "minus.circle", selection: $fontToDelete) {
                             Text("Select Font...").tag("")
                             ForEach(userFontManager.userFontNames, id: \.self) { font in
                                 Text(font).tag(font)
@@ -153,17 +161,17 @@ struct ViewOptionsView: View {
 
                 ThemeSection("Display") {
                     if let modes = readerViewModel?.availableReaderTextModes, !modes.isEmpty {
-                        Picker("Text", selection: readerTextModeBinding) {
+                        Picker("Text", systemImage: "character.book.closed.fill", selection: readerTextModeBinding) {
                             ForEach(modes) { mode in
-                                Text(readerModeTitle(mode)).tag(mode)
+                                Label(readerModeTitle(mode), systemImage: readerModeSymbol(mode)).tag(mode)
                                     .accessibilityIdentifier("reader-text-mode-\(mode.rawValue)")
                             }
                         }
                         .accessibilityIdentifier("reader-text-mode")
                     }
-                    Toggle("Show Harakat", isOn: showHarakatBinding)
-                    Toggle("Clickable Annotations", isOn: clickableAnnotationBinding)
-                    Toggle("Enhanced Underline", isOn: enhancedUnderlineBinding)
+                    Toggle("Show Harakat", systemImage: "textformat.abc.dottedunderline", isOn: showHarakatBinding)
+                    Toggle("Clickable Annotations", systemImage: "hand.tap", isOn: clickableAnnotationBinding)
+                    Toggle("Enhanced Underline", systemImage: "underline", isOn: enhancedUnderlineBinding)
                 }
 
                 ThemeSection("Background") {

@@ -445,7 +445,7 @@ struct SearchResultPlaceRow: View, Equatable {
     }
 
     private var openButton: some View {
-        Button(text("Open", "פתיחה")) { actions.open(item, group) }
+        Button(text("Open", "פתיחה"), icon: .openBook) { actions.open(item, group) }
             .buttonStyle(SearchCardButtonStyle(prominent: true))
             .accessibilityIdentifier("search-result-open-\(item.stableID)")
     }
@@ -453,10 +453,10 @@ struct SearchResultPlaceRow: View, Equatable {
     @ViewBuilder
     private var secondButton: some View {
         if state.failure == nil {
-            Button(text("Copy", "העתקה")) { actions.copy(item) }
+            Button(text("Copy", "העתקה"), icon: .copy) { actions.copy(item) }
                 .buttonStyle(SearchCardButtonStyle())
         } else {
-            Button(text("Try Again", "ניסיון חוזר")) { state.retryToken += 1 }
+            Button(text("Try Again", "ניסיון חוזר"), icon: .retry) { state.retryToken += 1 }
                 .buttonStyle(SearchCardButtonStyle())
                 .accessibilityIdentifier("search-preview-retry-\(item.stableID)")
         }
@@ -642,7 +642,9 @@ private struct SearchResultPlacePreview: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(16)
-        .frame(idealWidth: 480, maxWidth: 560, alignment: .leading)
+        // The system narrows a wide preview (343 points on iPad, the screen on iPhone) but keeps the height it had at
+        // its own width: a wider one lost the book's name and the last lines. 320 fits every device.
+        .frame(width: 320, alignment: .leading)
         .background(Color.appCellBackground)
     }
 }

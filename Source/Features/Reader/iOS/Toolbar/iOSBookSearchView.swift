@@ -189,7 +189,11 @@ struct iOSBookSearchView: View {
                     Button {
                         showFtsMigrationOverlay = true
                     } label: {
-                        Text(ftsManager.isOptimizationOnly ? .ftsOptimizationBtn : .ftsMigrationUpdateBtn)
+                        Label {
+                            Text(ftsManager.isOptimizationOnly ? .ftsOptimizationBtn : .ftsMigrationUpdateBtn)
+                        } icon: {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.blue)

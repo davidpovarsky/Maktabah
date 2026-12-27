@@ -191,6 +191,6 @@ final class MissingBookSwitchTests: XCTestCase {
 
     private func phase(_ index: Int) -> ReaderLoadingPhase {
         let reader = manager.openTabs[index].viewModel
-        return .of(contentIsEmpty: reader.contentText.isEmpty, state: reader.state, bookIsMissing: reader.savedBookIsMissing)
+        return .of(contentIsEmpty: reader.contentText.isEmpty, state: reader.state, savedTab: reader.unopenedTab)
     }
 }

@@ -16,7 +16,16 @@ final class MaayanotIconTests: XCTestCase {
     /// These shared a symbol, sometimes in one menu, so the icon did not tell them apart.
     func testMeaningsThatStandSideBySideHaveTheirOwnSymbol() {
         for icons: [MaayanotIcon] in [[.copy, .copyWithSource, .passage, .commentators], [.continueReading, .studyLayout],
-                                      [.studyPanel, .studyPanelOpen, .layoutParallel]] {
+                                      [.studyPanel, .studyPanelOpen, .layoutParallel],
+                                      // Options of one menu or one form.
+                                      [.wordDistance, .sameParagraph, .sameSection],
+                                      [.allWords, .anyWord, .mostWords, .wordCount],
+                                      [.relevance, .catalogueOrder, .timeline, .reverseOrder],
+                                      [.exactPhrase, .searchOptions, .fuzzySearch, .zayitSearch],
+                                      [.prefixes, .suffixes, .spellingVariants, .aramaic, .quotationMarks, .vowels, .cantillation],
+                                      [.noChoice, .sameSection, .identicalText],
+                                      [.plainNote, .formattedNote, .blockEditor, .appDefault],
+                                      [.previousTab, .nextTab, .closeTab, .previousSection, .nextSection]] {
             XCTAssertEqual(Set(icons.map(\.systemName)).count, icons.count, "\(icons)")
         }
     }

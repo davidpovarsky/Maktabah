@@ -8,6 +8,14 @@ extension AnnotationEditorKind {
         case .pinkha: String(localized: "Pinkha / Anytype", table: "UnifiedAnnotationEditors")
         }
     }
+
+    var icon: MaayanotIcon {
+        switch self {
+        case .local: .plainNote
+        case .notebook: .formattedNote
+        case .pinkha: .blockEditor
+        }
+    }
 }
 
 /// The note editors that a build adds to the original one. A build without them
@@ -59,10 +67,12 @@ struct AnnotationEditorSettingsRows: View {
             set: { choice in update { try preferences.setDefault(choice) } }
         )) {
             ForEach(AnnotationEditorKind.allCases) { editor in
-                Text(editor.localizedTitle).tag(editor).disabled(!isAvailable(editor))
+                Label(editor.localizedTitle, icon: editor.icon).tag(editor).disabled(!isAvailable(editor))
             }
         } label: {
-            Text("Default note editor", tableName: "UnifiedAnnotationEditors")
+            Label {
+                Text("Default note editor", tableName: "UnifiedAnnotationEditors")
+            } icon: { Image(icon: .noteEditor) }
         }
         .disabled(!preferences.storageIsSupported)
         .accessibilityIdentifier("annotation-editor-default")
@@ -78,20 +88,26 @@ struct AnnotationEditorSettingsRows: View {
                         get: { preferences.typeOverride(for: type.id) },
                         set: { choice in update { try preferences.setEditor(choice, for: type.id) } }
                     )) {
-                        Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                        Label {
+                            Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                        } icon: { Image(icon: .appDefault) }
                             .tag(AnnotationEditorKind?.none)
                         ForEach(AnnotationEditorKind.allCases) { editor in
-                            Text(editor.localizedTitle).tag(Optional(editor))
+                            Label(editor.localizedTitle, icon: editor.icon).tag(Optional(editor))
                                 .disabled(!isAvailable(editor))
                         }
                     } label: {
-                        Text(LocalizedStringKey(type.title), tableName: "UnifiedAnnotationEditors")
+                        Label {
+                            Text(LocalizedStringKey(type.title), tableName: "UnifiedAnnotationEditors")
+                        } icon: { Image(icon: .documentType) }
                     }
                     .accessibilityIdentifier("annotation-editor-type-\(type.id)")
                     .disabled(!preferences.storageIsSupported)
                 }
             } label: {
-                Text("Editor by document type", tableName: "UnifiedAnnotationEditors")
+                Label {
+                    Text("Editor by document type", tableName: "UnifiedAnnotationEditors")
+                } icon: { Image(icon: .documentType) }
             }
         }
 
@@ -99,7 +115,9 @@ struct AnnotationEditorSettingsRows: View {
         NavigationLink {
             AnnotationBackfillView()
         } label: {
-            Text("Prepare existing notes", tableName: "AnnotationBackfill")
+            Label {
+                Text("Prepare existing notes", tableName: "AnnotationBackfill")
+            } icon: { Image(icon: .prepareNotes) }
         }
         .accessibilityIdentifier("annotation-backfill-settings")
         #endif
