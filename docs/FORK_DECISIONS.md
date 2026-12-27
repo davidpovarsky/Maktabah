@@ -1268,9 +1268,9 @@ first compiled and run in the second integration build. Until then they are unpr
   simulator, 2026-12-27).
 - **Icons:** the settings row, signing in and out, withdrawing and "another version" have icons, by "Every menu row has an icon".
 - **Version:** a report can name the edition the learner read (`CorrectionTarget.version`), so a reviewer knows it when the
-  text on the server differs. Nothing fills it yet: `ReaderViewModel.displayedTextVersion(for:)` is on another branch
-  (`claude/project-thread-fqhepg`). When the branches meet, both menus set the target's version to its `title`. When it
-  is nil the edition is unknown, and the field is left out, never guessed.
+  text on the server differs. Both menus fill it from the `title` of
+  `ReaderViewModel.displayedTextVersion(for:)` for the chosen line. When that is nil, as for a commentary beside the
+  book, the edition is unknown, and the field is left out, never guessed.
 - **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
   highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
   proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.

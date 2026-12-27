@@ -1962,7 +1962,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
             var passage = passageActions(sourceText: sourceText, sourceRange: sourceRange,
                 original: originalParent, lifetime: miniAppsLifetime)
             if let model = originalParent.viewModel.backendRenderModel, SourceTextIdentity.sameBytes(model.text, sourceText),
-               let target = TextCorrections.shared.target(in: model, range: sourceRange) {
+               let target = TextCorrections.shared.target(in: model, range: sourceRange, version: {
+                   originalParent.viewModel.displayedTextVersion(for: $0)?.title
+               }) {
                 passage.append(CorrectionPresenter.action(for: target, range: range, in: textView,
                                                           identifier: "reader-suggest-correction") { [weak self] in
                     guard let self else { return false }

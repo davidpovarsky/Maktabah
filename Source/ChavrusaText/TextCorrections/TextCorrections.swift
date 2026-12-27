@@ -212,15 +212,16 @@ final class TextCorrections {
     static var menuTitle: String { StudyWorkspaceText(locale: .current)("Suggest a Correction", "הצעת תיקון") }
 
     /// The chosen words of the book page, or nil when they aren't inside one line of the book itself.
-    func target(in model: LibraryReaderRenderModel?, range: NSRange) -> CorrectionTarget? {
+    /// `version` names the edition shown at a line, or nil when it isn't known.
+    func target(in model: LibraryReaderRenderModel?, range: NSRange, version: (TextLocator) -> String?) -> CorrectionTarget? {
         guard isAvailable, let (line, text, range) = model?.sourceLine(of: range) else { return nil }
-        return target(at: line.locator, reference: line.segment.heRef, text: text, range: range)
+        return target(at: line.locator, reference: line.segment.heRef, text: text, range: range, version: version(line.locator))
     }
 
-    func target(at locator: TextLocator, reference: String?, text: String, range: NSRange) -> CorrectionTarget? {
+    func target(at locator: TextLocator, reference: String?, text: String, range: NSRange, version: String?) -> CorrectionTarget? {
         guard isAvailable, let book = Self.book(of: locator), case let .legacyLine(line) = locator.position,
               let place = CorrectionPlace(reference: reference ?? "", lineNumber: line + 1, text: text, selection: range) else { return nil }
-        return CorrectionTarget(book: book, place: place)
+        return CorrectionTarget(book: book, place: place, version: version)
     }
 
     /// What went wrong, for the learner.
@@ -252,6 +253,6 @@ struct CorrectionTarget: Equatable {
     let book: Int
     let place: CorrectionPlace
     /// The name of the edition on screen, or nil when it isn't known.
-    var version: String?
+    let version: String?
 }
 #endif

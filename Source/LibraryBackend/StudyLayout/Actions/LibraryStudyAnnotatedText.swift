@@ -226,7 +226,8 @@ struct LibraryStudyAnnotatedText: View {
             })
         }
         if showsSourceText, let documentRange = context.documentRange(forFragmentRange: range),
-           let target = TextCorrections.shared.target(at: locator, reference: writtenReference, text: context.documentText, range: documentRange) {
+           let target = TextCorrections.shared.target(at: locator, reference: writtenReference, text: context.documentText, range: documentRange,
+                                                         version: reader.displayedTextVersion(for: locator)?.title) {
             result.append(CorrectionPresenter.action(for: target, range: textView.selectedRange, in: textView,
                                                      identifier: "study-suggest-correction") {
                 owner.id == lifetimeID && isCurrent(owner)
