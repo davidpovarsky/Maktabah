@@ -46,8 +46,8 @@ final class ShareFirstSearchTests: XCTestCase {
 
     /// Sefaria's own answer when nothing is found. It is "no results", not a missing library.
     func testNothingFoundIsNotAMissingLibrary() async throws {
-        func page(_ total: String, timedOut: Bool = false) async throws -> ActionSearchPage {
-            let json = #"{"took":398,"timed_out":\#(timedOut),"hits":{"total":\#(total),"max_score":null,"hits":[]}}"#
+        func page(_ total: String, timedOut: Bool = false, failedParts: Int = 0) async throws -> ActionSearchPage {
+            let json = #"{"took":398,"timed_out":\#(timedOut),"_shards":{"total":3,"failed":\#(failedParts)},"hits":{"total":\#(total),"max_score":null,"hits":[]}}"#
             let answer = try JSONDecoder().decode(SefariaSearchResponseDTO.self, from: Data(json.utf8))
             let found = try await slowStore().projectSearchResponse(answer, request: .init(query: "x", offset: 0, limit: 25))
             return try ActionLibraryProjection.searchPage(found, query: .init(backend: .sefaria, text: "x", searchMode: .phrase,
@@ -64,6 +64,10 @@ final class ShareFirstSearchTests: XCTestCase {
                 XCTFail("taken for \"nothing found\": \(total), timed out: \(timedOut)")
             } catch {}
         }
+        do {
+            _ = try await page("0", failedParts: 1)
+            XCTFail("a part of the index that failed was not searched")
+        } catch {}
     }
 
     /// The names of the books in a share window's results were the system's blue on the app's page. The window itself

@@ -171,7 +171,7 @@ struct OtzariaHanlinSharedAccountFields: View {
     let selectionChanged: () -> Void
 
     var body: some View {
-        Picker(OtzariaHanlinSharedAccountConnection.text("Shared provider"), selection: Binding(
+        Picker(OtzariaHanlinSharedAccountConnection.text("Shared provider"), icon: .provider, selection: Binding(
             get: { connection.providerID },
             set: { connection.selectProvider($0); selectionChanged() }
         )) {
@@ -181,7 +181,7 @@ struct OtzariaHanlinSharedAccountFields: View {
             }
         }
         .accessibilityIdentifier("otzaria-hanlin-shared-provider")
-        Picker(OtzariaHanlinSharedAccountConnection.text("Shared account"), selection: Binding(
+        Picker(OtzariaHanlinSharedAccountConnection.text("Shared account"), icon: .sharedAccount, selection: Binding(
             get: { connection.accountReference },
             set: { connection.selectAccount($0); selectionChanged() }
         )) {
@@ -194,8 +194,11 @@ struct OtzariaHanlinSharedAccountFields: View {
         .disabled(connection.providerID == nil)
         .accessibilityIdentifier("otzaria-hanlin-shared-account")
         if let account = connection.selectedAccount {
-            LabeledContent(OtzariaHanlinSharedAccountConnection.text("Approved service address"),
-                value: account.endpoint.absoluteString)
+            LabeledContent {
+                Text(account.endpoint.absoluteString)
+            } label: {
+                Label(OtzariaHanlinSharedAccountConnection.text("Approved service address"), icon: .serviceAddress)
+            }
                 .accessibilityIdentifier("otzaria-hanlin-shared-address")
         }
         Text(OtzariaHanlinSharedAccountConnection.text("Choose an OpenAI-compatible account. Gemini requires its approved /v1beta/openai address. Other login types stay in their original apps."))
@@ -208,7 +211,7 @@ struct OtzariaHanlinSharedAccountFields: View {
             Text(OtzariaHanlinSharedAccountConnection.text("No shared accounts are available for this provider. Add one in iTorah Settings, then refresh."))
                 .font(.footnote)
         }
-        Button(OtzariaHanlinSharedAccountConnection.text("Refresh shared accounts")) {
+        Button(OtzariaHanlinSharedAccountConnection.text("Refresh shared accounts"), icon: .refresh) {
             connection.refresh()
             selectionChanged()
         }

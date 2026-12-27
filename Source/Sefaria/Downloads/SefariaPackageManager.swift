@@ -12,7 +12,24 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
         let task: Task<Void, Error>
     }
 
-    private var activeInstall: InstallOperation?
+    // The switch commits synchronously. Capture the current task before another visit can start an install.
+    private final class InstallSlot: @unchecked Sendable {
+        private let lock = NSLock()
+        private var operation: InstallOperation?
+        var current: InstallOperation? {
+            get { lock.withLock { operation } }
+            set { lock.withLock { operation = newValue } }
+        }
+    }
+    private nonisolated let installSlot = InstallSlot()
+    private var activeInstall: InstallOperation? {
+        get { installSlot.current }
+        set { installSlot.current = newValue }
+    }
+    nonisolated func retireInstall() {
+        installSlot.current?.task.cancel()
+    }
+
     private var didCleanupStaging = false
 
     init(

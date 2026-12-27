@@ -36,13 +36,15 @@ struct AnnotationOriginalEditorReplayHost: ViewModifier {
                             }
                         }.font(.caption)
                         Button { open() } label: {
-                            Text("Continue note sync", tableName: "OriginalAnnotationEditor")
+                            Label {
+                                Text("Continue note sync", tableName: "OriginalAnnotationEditor")
+                            } icon: { Image(icon: .synchronizeLinked) }
                         }
                         .buttonStyle(.bordered)
                         .disabled(workspace == nil || model != nil || failed)
                         .accessibilityIdentifier("annotation-anytype-replay-open")
                         if failed {
-                            Button { refresh() } label: { Text("Retry", tableName: "OriginalAnnotationEditor") }
+                            Button { refresh() } label: { Label { Text("Retry", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .retry) } }
                         }
                     }
                     .padding(12)
@@ -120,18 +122,20 @@ private struct AnnotationOriginalEditorReplayView: View {
                     Form {
                         LabeledContent {
                             Text(model.verifiedCount, format: .number)
-                        } label: { Text("Verified updates", tableName: "OriginalAnnotationEditor") }
+                        } label: { Label { Text("Verified updates", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .done) } }
                         LabeledContent {
                             Text(model.reviewCount, format: .number)
-                        } label: { Text("Notes requiring review", tableName: "OriginalAnnotationEditor") }
+                        } label: { Label { Text("Notes requiring review", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .differentVersions) } }
                         LabeledContent {
                             Text(model.retainedCount, format: .number)
-                        } label: { Text("Notes still waiting", tableName: "OriginalAnnotationEditor") }
+                        } label: { Label { Text("Notes still waiting", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .waitingForSync) } }
                         Text("Pending notes remain saved. Open a note to review conflicting versions, or continue with its linked account.", tableName: "OriginalAnnotationEditor")
-                        Button { dismiss() } label: { Text("Done", tableName: "OriginalAnnotationEditor") }
+                        Button { dismiss() } label: { Label { Text("Done", tableName: "OriginalAnnotationEditor") } icon: { Image(icon: .selected) } }
                         if model.hasAccount {
                             Button { model.close() } label: {
-                                Text("Pause sync and close account", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Pause sync and close account", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .pause) }
                             }
                         }
                     }
@@ -139,7 +143,9 @@ private struct AnnotationOriginalEditorReplayView: View {
                     VStack(spacing: 16) {
                         Text("The original account could not finish closing. Retry before opening another editor.", tableName: "OriginalAnnotationEditor")
                         Button { model.close(retrying: true) } label: {
-                            Text("Retry closing", tableName: "OriginalAnnotationEditor")
+                            Label {
+                                Text("Retry closing", tableName: "OriginalAnnotationEditor")
+                            } icon: { Image(icon: .retry) }
                         }
                     }.padding()
                 case .failed:
@@ -147,7 +153,9 @@ private struct AnnotationOriginalEditorReplayView: View {
                         Text("Sync could not finish. Pending notes and uncertain operations remain saved for review.", tableName: "OriginalAnnotationEditor")
                         if model.localStopNeedsRetry {
                             Button { Task { await model.begin(retryingLocalStop: true) } } label: {
-                                Text("Retry", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Retry", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .retry) }
                             }
                         }
                     }.padding()

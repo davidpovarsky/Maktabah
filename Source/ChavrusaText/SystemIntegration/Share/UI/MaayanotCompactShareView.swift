@@ -96,7 +96,7 @@ struct MaayanotCompactShareView: View {
             if model.isSearching {
                 HStack {
                     ProgressView(MaayanotShareCopy.searching)
-                    Button(MaayanotShareCopy.stop) { model.stopSearch() }
+                    Button(MaayanotShareCopy.stop, icon: .stop) { model.stopSearch() }
                 }
                 .padding(8)
             }
@@ -120,7 +120,7 @@ struct MaayanotCompactShareView: View {
                         .listRowBackground(Color.appBackground)
                     }
                     if model.nextOffset != nil {
-                        Button(MaayanotShareCopy.more) { model.search(loadMore: true) }
+                        Button(MaayanotShareCopy.more, icon: .loadMore) { model.search(loadMore: true) }
                             .disabled(model.isSearching)
                             .accessibilityIdentifier("system-share-more")
                     }
@@ -140,7 +140,7 @@ struct MaayanotCompactShareView: View {
             } description: {
                 Text(error)
             } actions: {
-                Button(MaayanotShareCopy.retry) { model.loadCatalog() }
+                Button(MaayanotShareCopy.retry, icon: .retry) { model.loadCatalog() }
             }
         } else {
             MaayanotCompactCatalogList(nodes: model.catalog, model: model)
@@ -159,7 +159,7 @@ struct MaayanotCompactShareView: View {
                                 .accessibilityIdentifier("system-share-selection-witness")
                                 .accessibilityValue(model.selectionAccessibilityValue)
                             Spacer()
-                            Button(MaayanotShareCopy.clearSelection) { model.clearSelection() }
+                            Button(MaayanotShareCopy.clearSelection, icon: .cancel) { model.clearSelection() }
                                 .font(.caption)
                         }
                         .padding(.horizontal)
@@ -179,7 +179,7 @@ struct MaayanotCompactShareView: View {
                 } description: {
                     Text(model.readerError ?? "")
                 } actions: {
-                    Button(MaayanotShareCopy.retry) { model.retryReading() }
+                    Button(MaayanotShareCopy.retry, icon: .retry) { model.retryReading() }
                 }
             }
         }
@@ -197,7 +197,7 @@ struct MaayanotCompactShareView: View {
                     .accessibilityIdentifier("system-share-ask-passage")
                     // Saving retains the original read/copy action in this same host.
                     if saveNote != nil, let finish {
-                        Button(MaayanotShareCopy.copySource) {
+                        Button(MaayanotShareCopy.copySource, icon: .copyWithSource) {
                             if let text = model.returnedText { finish(text) }
                         }
                         .disabled(model.returnedText == nil)

@@ -66,7 +66,7 @@ struct SearchHistoryOverlay: View {
 
     private var historyHeader: some View {
         HStack {
-            Button("Clear All") {
+            Button("Clear All", systemImage: "trash") {
                 withAnimation(.easeOut(duration: 0.25)) {
                     viewModel.searchHistory.forEach { viewModel.removeFromHistory($0) }
                 }
@@ -693,16 +693,25 @@ struct SearchToolbar: ToolbarContent {
                         onSortChange?(key, true)
                     }
                 } label: {
+                    // The chosen key shows its direction, the others their kind.
                     Label(
                         key.label,
                         systemImage: sortKey == key
                             ? (sortAscending ? "chevron.up" : "chevron.down")
-                            : ""
+                            : kindImage(key)
                     )
                 }
             }
         } label: {
             Label("Sort By", systemImage: "arrow.up.arrow.down")
+        }
+    }
+
+    private func kindImage(_ key: SearchSortKey) -> String {
+        switch key {
+        case .bookTitle: "book.closed"
+        case .page: "book.pages.fill"
+        case .part: "text.book.closed.fill"
         }
     }
 }
@@ -857,49 +866,67 @@ struct UnifiedSearchToolbar: ToolbarContent {
     private var sortMenu: some View {
         if session.isSefaria {
             Menu {
-                Button {
-                    session.sefariaSortOrder = .relevance
-                    session.runSearch()
-                } label: {
-                    Label("Relevance", systemImage: session.sefariaSortOrder == .relevance ? "checkmark" : "")
+                Toggle(isOn: Binding(
+                    get: { session.sefariaSortOrder == .relevance },
+                    set: { _ in
+                        session.sefariaSortOrder = .relevance
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Relevance", systemImage: "chart.bar")
                 }
-                Button {
-                    session.sefariaSortOrder = .canonical
-                    session.runSearch()
-                } label: {
-                    Label("Canonical Order", systemImage: session.sefariaSortOrder == .canonical ? "checkmark" : "")
+                Toggle(isOn: Binding(
+                    get: { session.sefariaSortOrder == .canonical },
+                    set: { _ in
+                        session.sefariaSortOrder = .canonical
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Canonical Order", systemImage: "list.number")
                 }
-                Button {
-                    session.sefariaSortOrder = .chronological
-                    session.runSearch()
-                } label: {
-                    Label("Chronological", systemImage: session.sefariaSortOrder == .chronological ? "checkmark" : "")
+                Toggle(isOn: Binding(
+                    get: { session.sefariaSortOrder == .chronological },
+                    set: { _ in
+                        session.sefariaSortOrder = .chronological
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Chronological", systemImage: "calendar.day.timeline.left")
                 }
 
                 Divider()
 
-                Button {
-                    session.sefariaReverseSort.toggle()
-                    session.runSearch()
-                } label: {
-                    Label("Reverse Order", systemImage: session.sefariaReverseSort ? "checkmark.square" : "square")
+                Toggle(isOn: Binding(
+                    get: { session.sefariaReverseSort },
+                    set: {
+                        session.sefariaReverseSort = $0
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Reverse Order", systemImage: "arrow.up.arrow.down.circle")
                 }
             } label: {
                 Label("Sort By", systemImage: "arrow.up.arrow.down")
             }
         } else if session.scope != .zayit {
             Menu {
-                Button {
-                    session.otzariaOrder = .catalogue
-                    session.runSearch()
-                } label: {
-                    Label("Canonical Order", systemImage: session.otzariaOrder == .catalogue ? "checkmark" : "")
+                Toggle(isOn: Binding(
+                    get: { session.otzariaOrder == .catalogue },
+                    set: { _ in
+                        session.otzariaOrder = .catalogue
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Canonical Order", systemImage: "list.number")
                 }
-                Button {
-                    session.otzariaOrder = .relevance
-                    session.runSearch()
-                } label: {
-                    Label("Relevance", systemImage: session.otzariaOrder == .relevance ? "checkmark" : "")
+                Toggle(isOn: Binding(
+                    get: { session.otzariaOrder == .relevance },
+                    set: { _ in
+                        session.otzariaOrder = .relevance
+                        session.runSearch()
+                    }
+                )) {
+                    Label("Relevance", systemImage: "chart.bar")
                 }
             } label: {
                 Label("Sort By", systemImage: "arrow.up.arrow.down")
@@ -971,29 +998,31 @@ struct SearchAdvancedOptionsView: View {
     @ViewBuilder
     private var sefariaOptionsSection: some View {
         Section(header: Text(String(localized: "\(MaayanotName.sefaria.text) Settings"))) {
-            Picker(String(localized: "Match Mode"), selection: $session.sefariaMatchMode) {
-                Text(String(localized: "Exact")).tag(LibrarySearchMatchMode.exact)
-                Text(String(localized: "Lemmatized (Grammatical Forms)")).tag(LibrarySearchMatchMode.hebrewLemmatized)
+            Picker(String(localized: "Match Mode"), systemImage: "text.badge.checkmark", selection: $session.sefariaMatchMode) {
+                Label(String(localized: "Exact"), systemImage: "text.quote").tag(LibrarySearchMatchMode.exact)
+                Label(String(localized: "Lemmatized (Grammatical Forms)"), systemImage: "character.book.closed").tag(LibrarySearchMatchMode.hebrewLemmatized)
             }
 
-            Stepper("\(String(localized: "Maximum Word Distance")): \(session.sefariaWordDistance)", value: $session.sefariaWordDistance, in: 0...50)
-
-            Picker(String(localized: "Result Order"), selection: $session.sefariaSortOrder) {
-                Text(String(localized: "Relevance")).tag(LibrarySearchSortOrder.relevance)
-                Text(String(localized: "Canonical Order")).tag(LibrarySearchSortOrder.canonical)
-                Text(String(localized: "Chronological")).tag(LibrarySearchSortOrder.chronological)
+            Stepper(value: $session.sefariaWordDistance, in: 0...50) {
+                Label("\(String(localized: "Maximum Word Distance")): \(session.sefariaWordDistance)", systemImage: "arrow.left.and.right")
             }
 
-            Toggle(String(localized: "Reverse Order"), isOn: $session.sefariaReverseSort)
+            Picker(String(localized: "Result Order"), systemImage: "arrow.up.arrow.down", selection: $session.sefariaSortOrder) {
+                Label(String(localized: "Relevance"), systemImage: "chart.bar").tag(LibrarySearchSortOrder.relevance)
+                Label(String(localized: "Canonical Order"), systemImage: "list.number").tag(LibrarySearchSortOrder.canonical)
+                Label(String(localized: "Chronological"), systemImage: "calendar.day.timeline.left").tag(LibrarySearchSortOrder.chronological)
+            }
+
+            Toggle(String(localized: "Reverse Order"), systemImage: "arrow.up.arrow.down.circle", isOn: $session.sefariaReverseSort)
         }
     }
 
     @ViewBuilder
     private var otzariaOptionsSection: some View {
         Section(header: Text(String(localized: "Order and Sorting"))) {
-            Picker(String(localized: "Result Order"), selection: $session.otzariaOrder) {
+            Picker(String(localized: "Result Order"), systemImage: "arrow.up.arrow.down", selection: $session.otzariaOrder) {
                 ForEach(OtzariaSearchOrder.allCases, id: \.self) { order in
-                    Text(order.label).tag(order)
+                    Label(order.label, systemImage: order.icon.systemName).tag(order)
                 }
             }
         }
@@ -1003,27 +1032,31 @@ struct SearchAdvancedOptionsView: View {
         }
 
         Section(header: Text(String(localized: "Distance and Matching"))) {
-            Stepper("\(String(localized: "Word Distance")): \(session.otzariaDistance)", value: $session.otzariaDistance, in: 0...50)
+            Stepper(value: $session.otzariaDistance, in: 0...50) {
+                Label("\(String(localized: "Word Distance")): \(session.otzariaDistance)", systemImage: "arrow.left.and.right")
+            }
 
-            Picker(String(localized: "Word Matching"), selection: $session.otzariaWordMatchMode) {
+            Picker(String(localized: "Word Matching"), systemImage: "text.badge.checkmark", selection: $session.otzariaWordMatchMode) {
                 ForEach(OtzariaWordMatchMode.allCases, id: \.self) { mode in
-                    Text(mode.label).tag(mode)
+                    Label(mode.label, systemImage: mode.icon.systemName).tag(mode)
                 }
             }
 
             if session.otzariaWordMatchMode == .atLeast {
-                Stepper("\(String(localized: "Words to Match")): \(session.otzariaWordMatchCount)", value: $session.otzariaWordMatchCount, in: 1...20)
+                Stepper(value: $session.otzariaWordMatchCount, in: 1...20) {
+                    Label("\(String(localized: "Words to Match")): \(session.otzariaWordMatchCount)", systemImage: "number")
+                }
             }
         }
 
         Section(header: Text(String(localized: "Morphology and Grammar"))) {
-            Toggle(String(localized: "Prefixes"), isOn: $session.otzariaEnablesPrefixes)
-            Toggle(String(localized: "Suffixes"), isOn: $session.otzariaEnablesSuffixes)
-            Toggle(String(localized: "Spelling Variants"), isOn: $session.otzariaEnablesSpellingVariants)
-            Toggle(String(localized: "Aramaic (Translation and Suffixes)"), isOn: $session.otzariaEnablesAramaic)
-            Toggle(String(localized: "Ignore Quotation Marks and Acronyms"), isOn: $session.otzariaIgnoresQuotes)
-            Toggle(String(localized: "Match Vowels"), isOn: $session.otzariaMatchNikud)
-            Toggle(String(localized: "Match Cantillation"), isOn: $session.otzariaMatchTaamim)
+            Toggle(String(localized: "Prefixes"), systemImage: "text.append", isOn: $session.otzariaEnablesPrefixes)
+            Toggle(String(localized: "Suffixes"), systemImage: "text.insert", isOn: $session.otzariaEnablesSuffixes)
+            Toggle(String(localized: "Spelling Variants"), systemImage: "character.cursor.ibeam", isOn: $session.otzariaEnablesSpellingVariants)
+            Toggle(String(localized: "Aramaic (Translation and Suffixes)"), systemImage: "character.bubble", isOn: $session.otzariaEnablesAramaic)
+            Toggle(String(localized: "Ignore Quotation Marks and Acronyms"), systemImage: "quote.opening", isOn: $session.otzariaIgnoresQuotes)
+            Toggle(String(localized: "Match Vowels"), systemImage: "textformat.abc.dottedunderline", isOn: $session.otzariaMatchNikud)
+            Toggle(String(localized: "Match Cantillation"), systemImage: "music.note", isOn: $session.otzariaMatchTaamim)
         }
 
         Section(header: Text(String(localized: "Additional Advanced Settings"))) {

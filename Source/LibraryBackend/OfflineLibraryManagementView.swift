@@ -115,7 +115,7 @@ struct OfflineLibraryManagementView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button("Apply") { model.apply() }.disabled(model.isWorking || model.packages.isEmpty) }
             ToolbarItem(placement: .secondaryAction) {
-                Button("Check for Updates") { model.checkForUpdates() }
+                Button("Check for Updates", icon: .checkForUpdates) { model.checkForUpdates() }
             }
         }
         .task { model.load() }
@@ -129,7 +129,7 @@ struct OfflineLibraryManagementView: View {
         if let update = model.updateSummary, update.hasUpdates {
             Section("Updates") {
                 Text("\(update.changedWorkCount) downloaded works have updates.")
-                Button("Update Downloaded Library") { model.update() }
+                Button("Update Downloaded Library", icon: .installUpdate) { model.update() }
                     .disabled(model.isWorking)
             }
         }
@@ -141,7 +141,7 @@ struct OfflineLibraryManagementView: View {
                     Text(LibraryPresentationPolicy.workTitle(title: package.title, heTitle: package.heTitle))
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                Button("Cancel", role: .destructive) { model.cancel() }
+                Button("Cancel", icon: .cancel, role: .destructive) { model.cancel() }
             }
         }
         Section(String(localized: "\(MaayanotName.sefaria.text) Packages")) {

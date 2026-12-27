@@ -61,6 +61,18 @@ final class ReaderLoadingStateTests: XCTestCase {
         }
     }
 
+    /// The page showed "[READY_TIMEOUT] Timed out waiting for Sefaria JS runtime…" to the learner.
+    @MainActor
+    func testAFailureOfTheEmbeddedLibraryIsSaidInPlainWords() {
+        for code in ["READY_TIMEOUT", "TIMEOUT", "RPC_ERROR"] {
+            let error = SefariaRPCError(code: code, message: "Return to Nav")
+            let words = ReaderViewModel.failureText(error)
+            XCTAssertFalse(words.contains(code), words)
+            XCTAssertFalse(words.contains(error.message), words)
+            XCTAssertFalse(words.isEmpty)
+        }
+    }
+
     func testSpinnerWaitsLongEnoughNotToFlash() {
         XCTAssertEqual(ReaderLoadingOverlay.spinnerDelay, .milliseconds(300))
     }

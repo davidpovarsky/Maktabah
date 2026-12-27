@@ -270,9 +270,13 @@ struct SearchModeView: View {
                     Button {
                         nativePresentationBinding($showFtsMigrationOverlay).wrappedValue = true
                     } label: {
-                        Text(ftsManager.isOptimizationOnly
-                            ? .ftsOptimizationNowCountBtn(ftsManager.totalArchivesToMigrate)
-                            : .ftsMigrationUpdateNowCountBtn(ftsManager.totalArchivesToMigrate))
+                        Label {
+                            Text(ftsManager.isOptimizationOnly
+                                ? .ftsOptimizationNowCountBtn(ftsManager.totalArchivesToMigrate)
+                                : .ftsMigrationUpdateNowCountBtn(ftsManager.totalArchivesToMigrate))
+                        } icon: {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                        }
                             .frame(maxWidth: .infinity)
                     }
                     .tint(.green)
@@ -285,7 +289,7 @@ struct SearchModeView: View {
                             message: String(localized: .ftsMigrationAlertMessage)
                         )
                     } label: {
-                        Text(.ftsMigrationHideBannerBtn)
+                        Label(.ftsMigrationHideBannerBtn, systemImage: "eye.slash")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.plain)

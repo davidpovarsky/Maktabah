@@ -231,11 +231,13 @@ struct AnnotationEditorChoiceRow: View {
                 get: { presentationMode }, set: { selectedPresentation = $0 }
             )) {
                 ForEach(AnnotationEditorPresentationMode.allCases, id: \.self) { mode in
-                    Text(mode.localizedTitle).tag(mode)
+                    Label(mode.localizedTitle, icon: mode.icon).tag(mode)
                         .disabled(mode == .window && !supportsMultipleWindows)
                 }
             } label: {
-                Text("Open editor in", tableName: "UnifiedAnnotationEditors")
+                Label {
+                    Text("Open editor in", tableName: "UnifiedAnnotationEditors")
+                } icon: { Image(icon: .editorPlacement) }
             }
             .accessibilityIdentifier("annotation-editor-presentation")
             .disabled(draftSwitchID != nil)
@@ -246,7 +248,7 @@ struct AnnotationEditorChoiceRow: View {
                         if preferred == editor {
                             Label(editor.localizedTitle, icon: .selected)
                         } else {
-                            Text(editor.localizedTitle)
+                            Label(editor.localizedTitle, icon: editor.icon)
                         }
                     }
                     .disabled(!canChoose(editor))
@@ -262,7 +264,9 @@ struct AnnotationEditorChoiceRow: View {
                         }
                         catch { showPreferenceError() }
                     } label: {
-                        Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                        Label {
+                            Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                        } icon: { Image(icon: .appDefault) }
                     }
                 }
             } label: {
@@ -284,7 +288,7 @@ struct AnnotationEditorChoiceRow: View {
                     ProgressView()
                     Text("Opening the saved note…", tableName: "OriginalAnnotationEditor")
                     Spacer()
-                    Button("Cancel", action: cancelDraftSwitch)
+                    Button("Cancel", icon: .cancel, action: cancelDraftSwitch)
                 }
                 .accessibilityIdentifier("annotation-editor-draft-transfer")
             }
@@ -559,11 +563,13 @@ struct AnnotationEditorNextOpeningMenu: View {
         Menu {
             Section {
                 Button { setNextEditor(nil) } label: {
-                    Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                    Label {
+                        Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                    } icon: { Image(icon: .appDefault) }
                 }
                 .accessibilityIdentifier("annotation-editor-next-default")
                 ForEach(AnnotationEditorKind.allCases) { editor in
-                    Button { setNextEditor(editor) } label: { Text(editor.localizedTitle) }
+                    Button { setNextEditor(editor) } label: { Label(editor.localizedTitle, icon: editor.icon) }
                         .disabled(editor != .local && !registry.hasFactory(for: editor))
                         .accessibilityIdentifier("annotation-editor-next-\(editor.rawValue)")
                 }

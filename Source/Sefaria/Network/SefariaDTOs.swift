@@ -311,7 +311,10 @@ struct SefariaSearchResponseDTO: Decodable, Sendable {
     let hits: Hits
     /// The service gave up before it had looked everywhere.
     let timedOut: Bool?
-    enum CodingKeys: String, CodingKey { case hits, timedOut = "timed_out" }
+    let shards: SefariaExactSearchStatusDTO.Shards?
+    /// Out of time, or a part of the index failed: what was not found may still exist.
+    var isUnfinished: Bool { timedOut == true || (shards?.failed ?? 0) > 0 }
+    enum CodingKeys: String, CodingKey { case hits, timedOut = "timed_out", shards = "_shards" }
 }
 
 struct SefariaRelatedDTO: Decodable, Sendable {
