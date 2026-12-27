@@ -3,6 +3,19 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it. Major choices are in `docs/FORK_DECISIONS.md`.
 
+## 2026-12-27: Navon, HanlinSDK moves from 7819819b2 to c5a675bad
+- **Was:** the header of the model picker showed the internal identifier of a provider the reader had added.
+- **Changed:** the pin only. The header shows the provider's name.
+- **Seen on screen, iPhone and iPad:** the picker, a refused key in plain Hebrew, first questions on erased devices without a
+  freeze. On iPhone also: the long chats in the app's colours.
+- **Still open in this pin:** in the lowest window the one-line quotation is whole only while the draft is empty. The SDK
+  branch has the fix (0f4fc6172, e4040b183).
+- **Test:** the SDK's own suites, passed on iPhone and iPad with this commit.
+- **Not in this pin:** the "Model providers" item of the options menu and the accent colour of links in the dark (95881578c).
+  Both were seen and work, but on the SDK branch they sit above the standalone app's new opening (PR #135), which was never
+  built in Maayanot.
+- **Keep:** build Maayanot with PR #135 before pinning anything above it.
+
 ## 2026-12-27: Navon, HanlinSDK moves from 35d892d06 to 7819819b2
 - **Was:** the side column opened empty, a long draft was lost when the chat was closed and reopened, and some errors were
   in English or Chinese. On a new installation the first question could freeze the app.
