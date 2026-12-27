@@ -567,7 +567,7 @@ final class UnifiedSearchSessionController {
         otzaria.wordMatchMode = advanced ? otzariaWordMatchMode : .all
         otzaria.wordMatchCount = advanced ? otzariaWordMatchCount : 1
         otzaria.grouping = advanced ? otzariaGrouping : nil
-        otzaria.distance = advanced ? otzariaDistance : 0
+        otzaria.distance = otzaria.mode.unifiedDistance(advancedGap: otzariaDistance)
         otzaria.negativeDistance = advanced ? otzariaNegativeDistance : 0
         otzaria.matchNikud = advanced && otzariaMatchNikud
         otzaria.matchTaamim = advanced && otzariaMatchTaamim

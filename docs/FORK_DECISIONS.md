@@ -1237,3 +1237,10 @@ first compiled and run in the second integration build. Until then they are unpr
   Reassign matching positions and keep the newest usable window. Deduplicating query terms would lose repetitions.
 - Preserve the reader's existing total extra-word allowance, minimum distance of one, unordered mode and exact phrase
   behavior. Global indexed requests stay unchanged. Regression coverage lives in `SingleBookLexicalTests`.
+
+### A fuzzy request allows one edit (2026-12-27)
+
+- The unified Otzaria session reset distance to zero outside advanced mode. Its bridge reads fuzzy distance as
+  an edit allowance. Use one edit to allow a typo without the broader two-edit expansion of short Hebrew words.
+- Reusing advanced spacing could silently alternate between zero and the bridge maximum. Keep exact at zero,
+  preserve explicit lower-level requests and leave the other engines alone. See `OtzariaSearchDistanceTests`.
