@@ -141,11 +141,11 @@ final class CatalogSQLiteWriter: Sendable {
 
     func fetchAllBookVersions() throws -> [Int: Int64?] {
         guard let mainPath = configProvider.mainDatabasePath else {
-            return [:]
+            throw MaayanotBookUpdateSafety.Failure.missingFile
         }
         return try withReadOnlyDatabase(at: mainPath) { db in
             guard let versionColumn = resolveVersionColumn(in: db) else {
-                return [:]
+                throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
             }
             var map: [Int: Int64?] = [:]
             var stmt: OpaquePointer?
@@ -157,8 +157,9 @@ final class CatalogSQLiteWriter: Sendable {
 
             var rc = sqlite3_step(stmt)
             while rc == SQLITE_ROW {
-                let id = Int(sqlite3_column_int64(stmt, 0))
-                let ver: Int64? = sqlite3_column_type(stmt, 1) == SQLITE_NULL ? nil : sqlite3_column_int64(stmt, 1)
+                // Reject corrupt IDs and versions instead of treating them as installed matches.
+                let id = try Int(MaayanotBookUpdateSafety.catalogNumber(stmt, 0))
+                let ver: Int64? = sqlite3_column_type(stmt, 1) == SQLITE_NULL ? nil : try MaayanotBookUpdateSafety.catalogNumber(stmt, 1)
                 map[id] = .some(ver)
                 rc = sqlite3_step(stmt)
             }
@@ -170,23 +171,15 @@ final class CatalogSQLiteWriter: Sendable {
     }
 
     func bookNeedsUpdate(id: Int, newVersion: Int64) throws -> Bool {
-        guard let mainPath = configProvider.mainDatabasePath else { return true }
+        guard let mainPath = configProvider.mainDatabasePath else { throw MaayanotBookUpdateSafety.Failure.missingFile }
         return try withReadOnlyDatabase(at: mainPath) { db in
             guard let versionColumn = resolveVersionColumn(in: db) else {
-                return true
+                throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
             }
 
             let sql = "SELECT `\(versionColumn)` FROM `0bok` WHERE `bkid` = ? LIMIT 1;"
-            var stmt: OpaquePointer?
-            guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else {
-                return true
-            }
-            defer { sqlite3_finalize(stmt) }
-
-            sqlite3_bind_int64(stmt, 1, Int64(id))
-            guard sqlite3_step(stmt) == SQLITE_ROW else { return true }
-            if sqlite3_column_type(stmt, 0) == SQLITE_NULL { return true }
-            return sqlite3_column_int64(stmt, 0) != newVersion
+            let current = try MaayanotBookUpdateSafety.installedVersion(db: db, sql: sql, id: id)
+            return current != newVersion
         }
     }
 
@@ -229,6 +222,8 @@ final class CatalogSQLiteWriter: Sendable {
             sqlite3_bind_int64(stmt, 1, Int64(fallbackBookId))
             guard sqlite3_step(stmt) == SQLITE_ROW, let stmt else { return nil }
 
+            // Check the downloaded values before the offline parser applies its archive fallback.
+            if fallbackBookId > 0 { try MaayanotBookUpdateSafety.validateDownloadedMetadata(stmt) }
             return parseBookMetadata(stmt: stmt)
         }
     }
@@ -350,21 +345,15 @@ final class CatalogSQLiteWriter: Sendable {
     // MARK: - Auth (special.sqlite)
 
     func authorNeedsUpdate(authId: Int, newVersion: Int64) throws -> Bool {
-        guard let specialPath = configProvider.specialDatabasePath else { return true }
+        guard let specialPath = configProvider.specialDatabasePath else { throw MaayanotBookUpdateSafety.Failure.missingFile }
         return try withReadOnlyDatabase(at: specialPath) { db in
             let sql = "SELECT oVer FROM Auth WHERE authid = ? LIMIT 1;"
-            var stmt: OpaquePointer?
-            guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return true }
-            defer { sqlite3_finalize(stmt) }
-
-            sqlite3_bind_int64(stmt, 1, Int64(authId))
-            guard sqlite3_step(stmt) == SQLITE_ROW else { return true }
-            let currentVersion = Int(sqlite3_column_int64(stmt, 0))
-            return newVersion > currentVersion
+            guard let current = try MaayanotBookUpdateSafety.installedVersion(db: db, sql: sql, id: authId) else { return true }
+            return newVersion > current
         }
     }
 
-    func fetchAuthorRow(from url: URL, authId: Int) throws -> AuthorRowInput? {
+    func fetchAuthorRow(from url: URL, authId: Int, expectedVersion: Int64) throws -> AuthorRowInput? {
         try withReadOnlyDatabase(at: url.path) { db in
             let sql = "SELECT authid, auth, inf, Lng, HigriD, oVer FROM Auth WHERE authid = ? LIMIT 1;"
             var stmt: OpaquePointer?
@@ -372,7 +361,11 @@ final class CatalogSQLiteWriter: Sendable {
             defer { sqlite3_finalize(stmt) }
 
             sqlite3_bind_int64(stmt, 1, Int64(authId))
-            guard sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+            guard sqlite3_step(stmt) == SQLITE_ROW, let row = stmt else { return nil }
+            // A matching author ID alone does not identify the advertised revision.
+            guard try MaayanotBookUpdateSafety.catalogNumber(row, 5) == expectedVersion else {
+                throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
+            }
 
             return AuthorRowInput(
                 authId: Int(sqlite3_column_int64(stmt, 0)),

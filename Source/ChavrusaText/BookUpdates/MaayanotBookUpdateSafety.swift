@@ -130,6 +130,42 @@ enum MaayanotBookUpdateSafety {
         guard requiredBytes >= 0, !overflow, !overheadOverflow, availableBytes >= budget else { throw Failure.insufficientSpace }
     }
 
+    /// SQLite's integer conversion accepts a numeric prefix and maps NULL to zero.
+    static func catalogNumber(_ stmt: OpaquePointer, _ column: Int32) throws -> Int64 {
+        switch sqlite3_column_type(stmt, column) {
+        case SQLITE_INTEGER:
+            let value = sqlite3_column_int64(stmt, column)
+            if value >= 0 { return value }
+        case SQLITE_TEXT:
+            guard let bytes = sqlite3_column_text(stmt, column) else { throw Failure.incompatibleSchema }
+            let buffer = UnsafeBufferPointer(start: bytes, count: Int(sqlite3_column_bytes(stmt, column)))
+            if let value = Int64(String(decoding: buffer, as: UTF8.self)), value >= 0 { return value }
+        default: break
+        }
+        throw Failure.incompatibleSchema
+    }
+
+    static func validateDownloadedMetadata(_ stmt: OpaquePointer) throws {
+        guard try (1...20).contains(catalogNumber(stmt, 6)) else { throw Failure.invalidArchive }
+        _ = try catalogNumber(stmt, 8)
+    }
+
+    /// Missing rows and unknown installed versions remain eligible. Read errors must stop the update.
+    static func installedVersion(db: OpaquePointer, sql: String, id: Int) throws -> Int64? {
+        var statement: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK, let statement else {
+            throw Failure.incompatibleSchema
+        }
+        defer { sqlite3_finalize(statement) }
+        guard sqlite3_bind_int64(statement, 1, Int64(id)) == SQLITE_OK else { throw Failure.incompatibleSchema }
+        switch sqlite3_step(statement) {
+        case SQLITE_DONE: return nil
+        case SQLITE_ROW:
+            return sqlite3_column_type(statement, 0) == SQLITE_NULL ? nil : try catalogNumber(statement, 0)
+        default: throw Failure.incompatibleSchema
+        }
+    }
+
     static func validateBookIdentity(expected: Int, actual: Int, archive: Int) throws {
         guard expected > 0, actual == expected, archive > 0 else { throw Failure.incompatibleSchema }
     }

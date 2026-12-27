@@ -24,7 +24,8 @@ extension BookUpdateManager {
         let downloadedAuthURL = try await downloadFile(from: downloadURL, to: workingDirectory, SQLite: true)
         defer { FileManager.default.removeDatabaseAndSidecars(at: downloadedAuthURL) }
 
-        guard let row = try CatalogSQLiteWriter.shared.fetchAuthorRow(from: downloadedAuthURL, authId: authId) else {
+        // Bind the author download to the same catalog revision checked above.
+        guard let row = try CatalogSQLiteWriter.shared.fetchAuthorRow(from: downloadedAuthURL, authId: authId, expectedVersion: newVersion) else {
             throw NSError(domain: DatabaseError.authorNotFound(authId).localizedDescription, code: 1)
         }
 

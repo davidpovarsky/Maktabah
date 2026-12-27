@@ -86,6 +86,45 @@ import SQLite3
         }
         precondition(bypasses.isEmpty, "Foreign paths reached: \(bypasses)")
         print("PASS stale cache, bundle integration, missing archive and version reads blocked on all sources")
+        let writer = CatalogSQLiteWriter(configProvider: LiveConfigurationProvider().current)
+        let metadata = root.appendingPathComponent("metadata.sqlite")
+        create(metadata, """
+            CREATE TABLE main_update(bkid,bk,cat,betaka,inf,authno,archive,TafseerNam,bVer,link);
+            INSERT INTO main_update VALUES(7,'book',1,'','',1,1,'',2,'a'),
+              (8,'bad',1,'','',1,1,'','2junk','a'), (9,'bad',1,'','',1,1,'',NULL,'a'),
+              (10,'bad',1,'','',1,99,'',2,'a');
+            """)
+        let valid = try writer.readBookMetadata(from: metadata, fallbackBookId: 7)
+        precondition(valid?.bVer == 2)
+        var unsafe = [String]()
+        create(metadata, """
+            CREATE TABLE Auth(authid,auth,inf,Lng,HigriD,oVer);
+            INSERT INTO Auth VALUES(1,'name','','','',7);
+            """)
+        let correct = try writer.fetchAuthorRow(from: metadata, authId: 1, expectedVersion: 7)
+        precondition(correct?.oVer == 7)
+        if (try? writer.fetchAuthorRow(from: metadata, authId: 1, expectedVersion: 2)) != nil {
+            unsafe.append("wrong author release")
+        }
+        for id in 8...10 {
+            if let row = try? writer.readBookMetadata(from: metadata, fallbackBookId: id),
+               row.bVer == (id == 9 ? 0 : 2), row.archive > 0 {
+                unsafe.append("coerced metadata \(id)")
+            }
+        }
+        let matches = try writer.bookNeedsUpdate(id: 7, newVersion: 1)
+        let missingBook = try writer.bookNeedsUpdate(id: 9, newVersion: 1)
+        let newer = try writer.authorNeedsUpdate(authId: 1, newVersion: 2)
+        precondition(!matches && missingBook && newer)
+        create(main, "UPDATE '0bok' SET bver='2junk'")
+        create(special, "DROP TABLE Auth")
+        let corrupt = try [main, special, metadata].map { try Data(contentsOf: $0) }
+        if (try? writer.fetchAllBookVersions()) != nil { unsafe.append("bad catalog") }
+        if (try? writer.bookNeedsUpdate(id: 7, newVersion: 2)) != nil { unsafe.append("bad version") }
+        if (try? writer.authorNeedsUpdate(authId: 1, newVersion: 2)) != nil { unsafe.append("missing Auth") }
+        let unchanged = try [main, special, metadata].map { try Data(contentsOf: $0) }
+        precondition(unsafe.isEmpty && unchanged == corrupt, "Accepted invalid versions: \(unsafe)")
+        print("PASS malformed and absent versions, invalid archive and missing Auth fail closed")
 
         let values = root.appendingPathComponent("values.sqlite")
         create(values, """

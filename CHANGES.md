@@ -114,3 +114,9 @@ Open, all older than this fix and accepted for this version (found by reading th
 - Cached book numbers, bulk retries, queued updates and deferred maintenance could reach another source's files, create a missing archive or publish a stale result.
 - Upstream hooks needed at the entry points that own the work: `BookDownloadManager.swift` before a cache hit, `BookMutationEngine.swift` before bundle integration, lease callbacks, finalization and deferred vacuum, `CatalogSQLiteWriter.swift` before opening catalogs, and `ArchiveSQLiteEngine.swift` before creating, removing or vacuuming archive data.
 - Preserve isolated storage configurations. After merging, run `Tests/HQ/updates/storage/run-linux.sh` and verify that no real backend accepts a legacy retry, changes files, loses pending work or publishes a stale receipt.
+
+## Update versions and damaged catalogs (2026-12-27)
+
+- SQLite converted a broken version such as `2junk` to 2 and NULL to 0. A bad archive became 20, a failed author query could authorize a download and the downloaded author revision was unchecked.
+- Upstream `CatalogSQLiteWriter.swift` hands raw columns and version queries to `MaayanotBookUpdateSafety` before conversion loses the original values. Upstream `BookUpdateMgr+Metadata.swift` passes the advertised author version, available only at this call.
+- Preserve missing books and unknown installed book versions as update candidates, the offline import fallback and the exact online version comparison. Run the storage fixtures after merging.

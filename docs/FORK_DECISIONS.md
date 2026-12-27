@@ -1259,3 +1259,6 @@ Share the archive transaction with the attached search index. Deleting index row
 
 ### 2026-12-27 · Delayed legacy work
 Check ownership again at the download cache, archive lease, catalog open and publication boundaries. An existing book number and the bundle preference cannot identify the source. Preserve explicit isolated storage tests.
+
+### 2026-12-27 · Catalog revisions
+Validate downloaded revisions and archive numbers before SQLite conversion and offline defaults. Only a successful query can establish that an installed revision is absent.
