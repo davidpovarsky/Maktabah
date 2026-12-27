@@ -1236,3 +1236,17 @@ first compiled and run in the second integration build. Until then they are unpr
 
 - Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
 - Queue native callbacks in call order and check host identity when applying them. Keeping ready flags across attachment could admit a replacement host before it is ready. Preserve the session replacement retry and its original deadline. `SefariaLifecycleTests` covers both decisions.
+
+## Working with other apps
+
+### Buttons for other apps go through the iTorah shortcut
+- **What:** The app sends one request (what to do, the words, the source, a link, and which half of the screen it is
+  in) to the iTorah shortcut. The shortcut knows the learner's apps and opens the right one beside ours.
+- **Why:** iPadOS lets an app open another app but not place it in a window beside itself; Shortcuts can. The
+  learner chooses the notes app once for all our apps.
+- **Ruled out:** opening the notes app directly by its URL (no side window, and a list of apps in every app), and a
+  separate setting in each app.
+- **If undone:** each app needs its own list of notes apps, and notes cover the book.
+- **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
+- **Commit:** the one that adds this entry (`claude/note-button-20261227`).
+- **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.

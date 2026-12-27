@@ -224,6 +224,17 @@ struct iOSReaderView: View {
             .accessibilityLabel(String(localized: .Library.bookInfo))
             .help(String(localized: .Library.bookInfo))
 
+            Button {
+                // As the other rows: the menu closes before another app comes up.
+                DispatchQueue.main.async {
+                    MaayanotShortcutNote.write(source: viewModel.getCopyCitation(),
+                                               locator: MaayanotShortcutNote.locator(of: nil, in: viewModel))
+                }
+            } label: {
+                Label(MaayanotShortcutNote.title(StudyWorkspaceText(locale: readerLocale)), icon: .noteElsewhere)
+            }
+            .accessibilityIdentifier("reader-shortcut-note-menu")
+
             if let presentStudyProfiles {
                 Divider()
                 Button {

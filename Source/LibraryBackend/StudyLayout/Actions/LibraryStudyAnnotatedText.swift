@@ -194,6 +194,17 @@ struct LibraryStudyAnnotatedText: View {
                 navigationManager.searchEverywhere(query)
             })
         }
+        result.append(UIAction(title: MaayanotShortcutNote.title(words), image: UIImage(icon: .noteElsewhere),
+                               identifier: .init("study-shortcut-note"),
+                               attributes: MaayanotShortcutNote.accepts(selection.selectedText) ? [] : [.disabled]) { [weak textView] _ in
+            guard let textView, let scene = textView.window?.windowScene, owner.id == lifetimeID else { return }
+            perform {
+                try requireCurrent(owner: owner, locator: locator, source: source)
+                MaayanotShortcutNote.write(selection.selectedText,
+                    source: context.title == locator.position.description ? reader.getCopyCitation() : context.title,
+                    locator: locator, in: scene)
+            }
+        })
         if let hanlinOwner {
             result.append(UIAction(title: MaayanotHanlinNames.ask(words), image: UIImage(icon: .studyChat),
                                    identifier: .init("study-hanlin"),

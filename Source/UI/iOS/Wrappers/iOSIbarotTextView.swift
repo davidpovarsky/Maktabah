@@ -1975,6 +1975,13 @@ struct iOSIbarotTextView: UIViewRepresentable {
                     manager.searchEverywhere(query)
                 })
             }
+            let source = reader.getCopyCitation(at: sourceRange)
+            let locator = MaayanotShortcutNote.locator(of: sourceRange, in: reader)
+            result.append(action(MaayanotShortcutNote.title(words), .noteElsewhere, "reader-shortcut-note",
+                                 attributes: MaayanotShortcutNote.accepts(selected) ? [] : .disabled) { [weak self] in
+                MaayanotShortcutNote.write(selected, source: source, locator: locator,
+                                           in: self?.annotationMenuScene)
+            })
             if let owner = original.hanlinOwner {
                 let draft = ReaderPassageText.composerText(selected, source: ReaderPassageText.sourceName(citation: reader.getCopyCitation(at: sourceRange)))
                 result.append(action(MaayanotHanlinNames.ask(words), .studyChat, "reader-ask-assistant",

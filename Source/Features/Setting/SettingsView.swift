@@ -516,6 +516,10 @@ extension SettingsView {
 
             #if os(iOS)
             if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
+            Button { MaayanotShortcutNote.chooseNotesApp() } label: {
+                Label(StudyWorkspaceText(locale: .current)("Choose Notes App", "בחירת אפליקציית ההערות"), icon: .noteElsewhere)
+            }
+            .accessibilityIdentifier("settings-notes-app")
             #endif
 
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
