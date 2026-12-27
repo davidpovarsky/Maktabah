@@ -32,6 +32,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
     case searchData, searchDataMissing, rebuildIndex
     // Notes and marks
     case addNote, noteDraft, notesUnavailable, highlight, underline, markColor
+    // Corrections of the text
+    case suggestCorrection, photo
     // The note editor and its copies elsewhere
     case noteEditor, openLarge, hideNoteEditor, noteOwnerUnavailable, noteWindowClosed
     case iCloudInOrder, iCloudConflict, differentVersions, synchronize, synchronizeLinked, waitingForSync
@@ -168,6 +170,10 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         // MARK: הגדרות ופרופילים
         case .settings: (.system("gearshape"), "הגדרות")
         case .manageProfiles: (.system("person.crop.circle.badge.plus"), "ניהול פרופילים")
+
+        // MARK: תיקוני טקסט
+        case .suggestCorrection: (.system("character.cursor.ibeam"), "הצעת תיקון לטקסט")
+        case .photo: (.system("photo"), "צילום מהספר")
 
         // MARK: פעולות
         case .add: (.system("plus"), "הוספה")

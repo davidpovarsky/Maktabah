@@ -1220,3 +1220,27 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+### Learners suggest text corrections from the reader; the app never changes the text (2026-12-27)
+- **What:** Holding a word of an Otzaria book adds "Suggest a Correction" to the menu. A small card opens beside the word
+  with the words, a suggested correction when there is one clear answer, and Send. The kind of correction is found by
+  itself; a photo, a note and "another version" are folded. The book stays open. Words that wait for review have dots
+  under them, and a tap on them tells what became of them and offers to withdraw. "My Corrections" in the settings has
+  the account, the credits, the rank and everything that was sent.
+- **Why:** Owner request, 2026-12-26. He approved the sketch and an interactive demo of sending, and on 2026-12-27 asked
+  to build the screens that way. This is a deviation from the original that he asked for.
+- **State:** hidden everywhere. `TextCorrections.serverURL` is nil until the owner approves opening the service, and then
+  neither the menu, the marks nor the settings row exist. The simulator can be given an address with
+  `MAAYANOT_CORRECTIONS_SERVER`.
+- **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
+  highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
+  proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.
+  Nothing on screen tells how many reviewers looked or whether they disagreed.
+- **Only Otzaria books:** the server finds a place by the book's title and words in that library.
+- **Exchanging credits:** the app only says that it will open later, and has no button. Apple's rules for giving
+  subscription time are to be checked first.
+- **Rejected:** a full screen form (it hides the book, and the demo was faster); the camera (the app has no permission text
+  for it, and the photo picker needs none).
+- **Where:** `Source/ChavrusaText/TextCorrections`, `CorrectionMark` in `LibraryStudyTextBlock.swift`, the menus of
+  `iOSIbarotTextView` and `LibraryStudyAnnotatedText`. The sign-in is that of the notes sync, at a path of its own.
+- **Test:** `Tests/HQ/text-corrections`, `TextCorrectionTests`.

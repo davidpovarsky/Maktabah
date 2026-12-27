@@ -39,7 +39,8 @@ struct NotesSyncSettingsRow: View {
     }
 }
 
-private struct ApprovalPageView: UIViewControllerRepresentable {
+/// Where the learner approves a connection to the iTorah account.
+struct ApprovalPageView: UIViewControllerRepresentable {
     let url: URL
 
     func makeUIViewController(context _: Context) -> SFSafariViewController { SFSafariViewController(url: url) }

@@ -1,0 +1,117 @@
+import Foundation
+@testable import TextCorrectionsCore
+import XCTest
+
+/// The same cases as `tests/web/edits.test.mjs` of the corrections server: the two must give the same proposals.
+final class CorrectionProposalTests: XCTestCase {
+    private let line = "משה קבל תורה מסיני ומסרה ליהשוע, ויהושע לזקנים, וזקנים לנביאים, ונביאים מסרוה"
+
+    private func one(_ text: String, _ edited: String, file: StaticString = #filePath, at row: UInt = #line) throws -> CorrectionProposal {
+        let found = CorrectionEdits.proposals(from: text, to: edited)
+        XCTAssertEqual(found.count, 1, file: file, line: row)
+        return try XCTUnwrap(found.first, file: file, line: row)
+    }
+
+    private func place(_ text: String, _ word: String, last: Bool = false) throws -> CorrectionPlace {
+        let range = (text as NSString).range(of: word, options: last ? .backwards : [])
+        return try XCTUnwrap(CorrectionPlace(reference: "א", lineNumber: 1, text: text, selection: range))
+    }
+
+    func testOneWrongWordWithoutItsComma() throws {
+        let expected = CorrectionProposal(old: "ליהשוע", new: "ליהושע", before: "משה קבל תורה מסיני ומסרה",
+                                          after: "ויהושע לזקנים, וזקנים לנביאים, ונביאים")
+        XCTAssertEqual(try one(line, line.replacingOccurrences(of: "ליהשוע", with: "ליהושע")), expected)
+        XCTAssertEqual(try place(line, "ליהשוע").proposals(replacingWith: " ליהושע "), [expected])
+        XCTAssertEqual(expected.kind, .typo)
+    }
+
+    func testAnAddedWordHoldsOnToTheWordBeforeIt() throws {
+        let expected = CorrectionProposal(old: "על", new: "על מנת", before: "שלא", after: "לקבל פרס")
+        XCTAssertEqual(try one("שלא על לקבל פרס", "שלא על מנת לקבל פרס"), expected)
+        // The website edits the line, and here a word is held. Either neighbour gives the same.
+        XCTAssertEqual(try place("שלא על לקבל פרס", "על").proposals(replacingWith: "על מנת"), [expected])
+        XCTAssertEqual(try place("שלא על לקבל פרס", "לקבל").proposals(replacingWith: "מנת לקבל"), [expected])
+        XCTAssertEqual(expected.kind, .missingWord)
+    }
+
+    func testAWordAddedAtTheStartHoldsOnToTheWordAfterIt() throws {
+        XCTAssertEqual(try one("קבל תורה", "משה קבל תורה"),
+                       CorrectionProposal(old: "קבל", new: "משה קבל", before: "", after: "תורה"))
+    }
+
+    func testARepeatedWordIsAlwaysReportedAsTheLaterOne() throws {
+        let text = "מתאבק בעפר בעפר רגליהם"
+        let expected = CorrectionProposal(old: "בעפר", new: "", before: "מתאבק בעפר", after: "רגליהם")
+        XCTAssertEqual(try one(text, "מתאבק בעפר רגליהם"), expected)
+        for last in [false, true] {
+            let place = try place(text, "בעפר", last: last)
+            XCTAssertTrue(place.isRepeatedWord)
+            XCTAssertEqual(place.proposals(replacingWith: ""), [expected])
+        }
+        XCTAssertFalse(try place(text, "רגליהם").isRepeatedWord)
+        XCTAssertFalse(try place("כך אמר. אמר רבי יוסי", "אמר").isRepeatedWord, "A new sentence may begin with the same word")
+        XCTAssertEqual(expected.kind, .extraWord)
+    }
+
+    func testTwoSeparateMistakesAreTwoProposals() {
+        XCTAssertEqual(CorrectionEdits.changes(from: "אחד שנים שלש ארבע חמש", to: "אחת שנים שלש ארבעה חמש").map(\.new), ["אחת", "ארבעה"])
+    }
+
+    func testPointingAloneIsAChange() throws {
+        let found = try one("אָב גדול", "אֵב גדול")
+        XCTAssertEqual(found.new, "אֵב")
+        XCTAssertTrue(found.isOnlyPointing)
+    }
+
+    func testSpacesAloneAreNotAChange() {
+        XCTAssertEqual(CorrectionEdits.changes(from: "אחד שנים", to: " אחד   שנים "), [])
+    }
+
+    func testTheWordsAroundGrowOnlyWhenThePlaceRepeats() throws {
+        let text = "א ב ג ד ה טעות ו ז ח ט י כ א ב ג ד ה טעות ו ז ח ט י ל"
+        XCTAssertEqual(try place(text, "טעות", last: true).proposals(replacingWith: "נכון").map(\.after), ["ו ז ח ט י ל"])
+    }
+
+    func testAPlaceIsMarkedOnlyWhenItIsCertain() {
+        XCTAssertNil(CorrectionEdits.range(of: .init(old: "ב", new: "ג", before: "א", after: ""), in: "א ב א ב"))
+        XCTAssertEqual(CorrectionEdits.range(of: .init(old: "ב", new: "ג", before: "א", after: "ד"), in: "א ב א, בְּ ד"),
+                       NSRange(location: 7, length: 3))
+    }
+
+    func testAWordKeyHasNoVowelsAndNoFinalLetters() {
+        XCTAssertEqual(CorrectionWords.key("גַּן"), "גנ")
+    }
+
+    // MARK: The chosen words
+
+    func testPartOfAWordIsTheWholeWord() throws {
+        let place = try XCTUnwrap(CorrectionPlace(reference: "", lineNumber: 1, text: line,
+                                                 selection: (line as NSString).range(of: "השו")))
+        XCTAssertEqual(place.selected, "ליהשוע")
+        XCTAssertEqual(place.surroundings.before, "מסיני ומסרה ")
+        XCTAssertEqual(place.surroundings.after, ", ויהושע לזקנים")
+    }
+
+    /// The reader draws every line between two invisible marks. In a proposal they would hide the place from the server.
+    func testTheReadersDirectionMarksAreNotSent() throws {
+        let shown = "\u{202B}" + line + "\u{202C}"
+        for word in ["משה", "ליהשוע", "מסרוה"] {
+            let place = try place(shown, word)
+            XCTAssertEqual(place.selected, word)
+            XCTAssertEqual(place.text, line)
+        }
+    }
+
+    func testTheTitleIsNotSaidTwice() {
+        XCTAssertEqual(CorrectionPlace.reference("בראשית, א, ב", in: "בראשית"), "א, ב")
+        XCTAssertEqual(CorrectionPlace.reference("ברכותיך, א", in: "ברכות"), "ברכותיך, א")
+        XCTAssertEqual(CorrectionPlace.reference("ברכות", in: "ברכות"), "")
+        XCTAssertEqual(CorrectionPlace.reference(nil, in: "ברכות"), "")
+    }
+
+    func testOnlyPunctuationOrTooMuchIsNotAPlace() {
+        XCTAssertNil(CorrectionPlace(reference: "", lineNumber: 1, text: "אבג, דהו", selection: NSRange(location: 3, length: 2)))
+        let long = String(repeating: "מילה ", count: 200)
+        XCTAssertNil(CorrectionPlace(reference: "", lineNumber: 1, text: long, selection: NSRange(location: 0, length: 900)))
+    }
+}
