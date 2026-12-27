@@ -92,9 +92,20 @@ struct iPadLayout: View {
         bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
     }
 
-    /// Centred on the window, leaving the buttons their room on both sides.
+    /// The search field gets what the bar's buttons leave, so it never lies under them.
     private var librarySearchWidth: CGFloat {
-        min(440, max(130, windowWidth - (horizontalSizeClass == .compact ? 270 : 360)))
+        let library = bManager.libraryViewModel
+        var buttons = 1 // the assistant
+        if libraryShowsList { buttons += 1 }
+        if bManager.activeTab != nil { buttons += 1 }
+        if !library.searchQuery.isEmpty { buttons += 1 }
+        if library.isSelectionMode {
+            buttons += 1 // Done
+        } else if libraryShowsList || !library.searchQuery.isEmpty {
+            if library.supportsAuthorGrouping { buttons += 1 }
+            if library.supportsDownloadedFilter { buttons += 1 }
+        }
+        return LibrarySearchFieldRoom.width(window: windowWidth, buttonsBesideMenu: buttons)
     }
 
     /// The reader's bottom bar spans the window, also with the book in place:
@@ -455,9 +466,30 @@ struct iPadLayout: View {
 
     // MARK: - Tab Contents
 
+    /// A narrow window has the iPhone's bar and its search field below the title (owner's choice, 2026-12-27).
+    private var hasPhoneBar: Bool { horizontalSizeClass == .compact }
+
+    // Both have their types written out: inside the page's long expression the compiler has to guess them.
+    private var libraryBarBackground: Visibility { hasPhoneBar ? .automatic : .hidden }
+
+    /// The narrow bar has no button for the shelves, so the list's "…" menu offers them.
+    private var showShelvesFromMenu: (@MainActor @Sendable () -> Void)? {
+        guard hasPhoneBar, libraryShowsList else { return nil }
+        return { libraryShowsList = false }
+    }
+
     @ViewBuilder
     private var viewerTabContent: some View {
-        libraryBrowserContent
+        if hasPhoneBar {
+            libraryBrowserContent
+                .searchable(
+                    text: Bindable(bManager.libraryViewModel).searchQuery,
+                    placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: String(localized: .Library.searchLibrary)
+                )
+        } else {
+            libraryBrowserContent
+        }
     }
 
     /// Shelves are the resting state. The original catalogue list still owns
@@ -469,16 +501,19 @@ struct iPadLayout: View {
             Group {
                 if showsList {
                     iOSLibraryView()
+                        .environment(\.libraryShowsShelves, showShelvesFromMenu)
                 } else {
                     MaayanotLibraryHomeView(zoom: readerZoom, zoomSource: $pendingZoomSource)
                 }
             }
             .navigationTitle(iOSTab.viewer.title)
             .toolbar {
-                ToolbarItem(placement: .principal) {
-                    LibrarySearchToolbarField(search: librarySearch, width: librarySearchWidth)
+                if !hasPhoneBar {
+                    ToolbarItem(placement: .principal) {
+                        LibrarySearchToolbarField(search: librarySearch, width: librarySearchWidth)
+                    }
                 }
-                if !bManager.libraryViewModel.searchQuery.isEmpty {
+                if !hasPhoneBar, !bManager.libraryViewModel.searchQuery.isEmpty {
                     // A filter set from outside this screen, such as a shortcut.
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { bManager.libraryViewModel.searchQuery = "" } label: {
@@ -486,7 +521,7 @@ struct iPadLayout: View {
                         }
                     }
                 }
-                if libraryShowsList {
+                if libraryShowsList, !hasPhoneBar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { libraryShowsList = false } label: {
                             Label(localized("Show Shelves", "תצוגת מדפים"), systemImage: "books.vertical")
@@ -512,8 +547,9 @@ struct iPadLayout: View {
             }
             .toolbarGeneral(showSettings: $showSettings, offersSettings: !libraryOnly)
             .background(Color.appBackground.ignoresSafeArea())
+            .modifier(NarrowPageColouredBar(isNarrow: hasPhoneBar))
         }
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(libraryBarBackground, for: .navigationBar)
         .toolbarBackground(.hidden, for: .tabBar)
         .background(Color.appBackground.ignoresSafeArea())
         .accessibilityElement(children: .contain)

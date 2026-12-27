@@ -984,22 +984,45 @@ private struct LibrarySearchWindow: View {
     }
 }
 
+/// How wide the library's search field may be beside the bar's buttons. A centred field that is wider than
+/// its room is not shortened by the system: it is drawn under the buttons (2026-12-27).
+/// A narrow window has no such field: its search is below the title, as on iPhone.
+enum LibrarySearchFieldRoom {
+    static let magnifierOnly: CGFloat = 44
+    static let narrowestWithText: CGFloat = 130
+    /// The window's own controls and one button (Settings, or the sidebar's), measured on the owner's screenshot.
+    static let leadingSide: CGFloat = 132
+    /// The "…" menu with its margins, and each button beside it, from the same picture.
+    static let menu: CGFloat = 74
+    static let button: CGFloat = 59
+
+    static func width(window: CGFloat, buttonsBesideMenu: Int) -> CGFloat {
+        let centred = min(440, max(narrowestWithText, window - 360))
+        let room = window - leadingSide - menu - button * CGFloat(buttonsBesideMenu)
+        return room < narrowestWithText ? magnifierOnly : min(centred, room)
+    }
+}
+
 private struct LibrarySearchFieldLabel: View {
     let width: CGFloat
 
     var body: some View {
-        HStack(spacing: 10) {
-            if width >= 200 {
-                Image(icon: .library).foregroundStyle(.secondary)
-            }
-            Text("Search Library")
-                .font(.callout.weight(.medium))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity)
+        if width < LibrarySearchFieldRoom.narrowestWithText {
             Image(icon: .search).font(.system(size: 18)).foregroundStyle(.secondary)
+        } else {
+            HStack(spacing: 10) {
+                if width >= 200 {
+                    Image(icon: .library).foregroundStyle(.secondary)
+                }
+                Text("Search Library")
+                    .font(.callout.weight(.medium))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity)
+                Image(icon: .search).font(.system(size: 18)).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 14)
         }
-        .padding(.horizontal, 14)
     }
 }
 

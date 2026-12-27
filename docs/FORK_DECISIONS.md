@@ -1237,6 +1237,16 @@ first compiled and run in the second integration build. Until then they are unpr
 - Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
 - Queue native callbacks in call order and check host identity when applying them. Keeping ready flags across attachment could admit a replacement host before it is ready. Preserve the session replacement retry and its original deadline. `SefariaLifecycleTests` covers both decisions.
 
+### A narrow iPad window's library has the iPhone's bar (2026-12-27)
+- **What:** In a compact window the library uses the iPhone's own search field below the title, and Settings stands alone
+  on its side of the bar. "Show Shelves" moves into "…". The large search window stays in wide windows.
+- **Why:** Owner's choice from drawings. The field in the bar lay under Settings, and there were too many buttons.
+- **Rejected by the owner:** Settings as a tab; Settings inside "…"; only shortening the field.
+- **Cost:** a window that crosses between narrow and wide builds the library's stack anew, so its scroll place is lost.
+- **If undone:** the field lies under the buttons again.
+- **Where:** `iPadLayout.hasPhoneBar`, `viewerTabContent`; `libraryShowsShelves` in `iOSLibraryView.swift`.
+- **Test:** none for the narrow bar. Not yet built or seen on screen.
+
 ## Working with other apps
 
 ### Buttons for other apps go through the iTorah shortcut

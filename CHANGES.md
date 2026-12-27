@@ -1,5 +1,20 @@
 # Maayanot changes
 
+## The library in a narrow iPad window has the iPhone's bar (2026-12-27)
+
+- **Before:** the field was a button in the bar, the window's width less a fixed 270 pt. With the list's buttons beside
+  it, the system drew it under Settings on one side and the assistant on the other.
+- **Now, narrow window:** as on iPhone. Settings alone on one side; the assistant, the filter and "…" on the other; the
+  search field on its own line below the title, filtering the list. "Show Shelves" is in "…". The button back to the
+  book shows only while a book is open.
+- **Now, wide window:** the same buttons. The field takes only what they leave (`LibrarySearchFieldRoom`); without room
+  for the words, only its magnifier stays.
+- **Why:** David's screenshot of a split screen; he chose the iPhone's present bar (2026-12-27), not Settings as a tab.
+- **Do not break:** the iPhone's bar and the tabs are unchanged. A button added to the wide library bar must be counted
+  in `iPadLayout.librarySearchWidth`.
+- **Test:** `LibraryListBarTests.testTheSearchFieldNeverReachesTheBarsButtons` checks the wide field's widths. The
+  narrow bar has no automated test. Not yet built or seen on screen.
+
 ## A private kit in the public project (2026-12-27)
 
 - **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.
