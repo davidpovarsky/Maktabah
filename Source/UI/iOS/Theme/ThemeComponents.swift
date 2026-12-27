@@ -234,10 +234,24 @@ private struct ThemeTintModifier: ViewModifier {
     }
 }
 
+/// The app's own colour instead of the system's blue, for a page outside the app's own screens.
+private struct ThemeAccentAndTintModifier: ViewModifier {
+    @AppStorage("useDefaultTheme") private var useDefaultTheme = false
+
+    func body(content: Content) -> some View {
+        content.accentColor(useDefaultTheme ? nil : Color.iosTint).themeTint()
+    }
+}
+
 public extension View {
     /// Menerapkan warna tint secara dinamis sesuai preferensi tema.
     /// Gunakan pada level View atau NavigationStack untuk mengatasi bug iOS 26 di mana tint root tidak merambat ke toolbar.
     func themeTint() -> some View {
         self.modifier(ThemeTintModifier())
+    }
+
+    /// Also for `Color.accentColor`, which does not follow a tint: the names of the books in search results.
+    func themeAccentAndTint() -> some View {
+        self.modifier(ThemeAccentAndTintModifier())
     }
 }

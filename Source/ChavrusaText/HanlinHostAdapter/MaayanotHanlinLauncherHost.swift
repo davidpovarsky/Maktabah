@@ -234,11 +234,11 @@ struct MaayanotHanlinLauncherSettingsRow: View {
     }
 
     var body: some View {
-        Picker(text("\(MaayanotName.hanlin.english) Button", "הכפתור של \(MaayanotName.hanlin.hebrew)"), selection: choice) {
-            Text(text("In the Toolbar", "בסרגל הכלים")).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
-            Text(text("Floating", "צף")).tag(HanlinLauncherStyle?.some(.floatingCapsule))
-            Text(text("Question Field", "שורת שאלה")).tag(HanlinLauncherStyle?.some(.quickComposer))
-            Text(text("Hidden", "מוסתר")).tag(HanlinLauncherStyle?.none)
+        Picker(text("\(MaayanotName.hanlin.english) Button", "הכפתור של \(MaayanotName.hanlin.hebrew)"), icon: .assistant, selection: choice) {
+            Label(text("In the Toolbar", "בסרגל הכלים"), icon: .launcherInToolbar).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
+            Label(text("Floating", "צף"), icon: .launcherFloating).tag(HanlinLauncherStyle?.some(.floatingCapsule))
+            Label(text("Question Field", "שורת שאלה"), icon: .launcherQuestionField).tag(HanlinLauncherStyle?.some(.quickComposer))
+            Label(text("Hidden", "מוסתר"), icon: .hide).tag(HanlinLauncherStyle?.none)
         }
         .accessibilityIdentifier("settings-assistant-button")
     }

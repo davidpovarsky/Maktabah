@@ -14,6 +14,14 @@ extension AnnotationEditorPresentationMode {
         case .fullScreen: String(localized: "Full screen", table: "UnifiedAnnotationEditors")
         }
     }
+
+    var icon: MaayanotIcon {
+        switch self {
+        case .sidebar: .editorInSidebar
+        case .window: .openWindow
+        case .fullScreen: .openLarge
+        }
+    }
 }
 
 /// Retains an ORIGINAL editor model/controller while a presentation is hidden.
@@ -308,7 +316,9 @@ private struct AnnotationUnavailableEditorCloseAction: View {
 
     var body: some View {
         Button(role: .destructive) { confirmingDiscard = true } label: {
-            Text("Discard draft", tableName: "OriginalAnnotationEditor")
+            Label {
+                Text("Discard draft", tableName: "OriginalAnnotationEditor")
+            } icon: { Image(icon: .delete) }
         }
         .disabled(!presentation.mayDiscardUnavailableDraft)
         .accessibilityIdentifier("annotation-editor-unavailable-discard")

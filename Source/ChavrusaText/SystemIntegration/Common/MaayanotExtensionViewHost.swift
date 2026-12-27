@@ -6,7 +6,8 @@ import UIKit
 @MainActor
 enum MaayanotExtensionViewHost {
     static func install<Content: View>(_ root: Content, in controller: UIViewController) {
-        let host = UIHostingController(rootView: root)
+        // The app gives its windows this colour itself; without it a share window falls back to the system's blue.
+        let host = UIHostingController(rootView: root.themeAccentAndTint())
         controller.addChild(host)
         host.view.translatesAutoresizingMaskIntoConstraints = false
         controller.view.addSubview(host.view)

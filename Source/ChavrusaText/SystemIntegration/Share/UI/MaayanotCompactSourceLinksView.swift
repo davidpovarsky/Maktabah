@@ -17,7 +17,7 @@ struct MaayanotCompactSourceLinksView: View {
                 } description: {
                     Text(error)
                 } actions: {
-                    Button(MaayanotShareCopy.retry) { model.loadSourceEntries() }
+                    Button(MaayanotShareCopy.retry, icon: .retry) { model.loadSourceEntries() }
                 }
             } else if model.sourceEntries.isEmpty {
                 ContentUnavailableView(panel == .contents ? MaayanotShareCopy.noContents : MaayanotShareCopy.noRelated,
@@ -40,7 +40,7 @@ struct MaayanotCompactSourceLinksView: View {
                     }
                     if model.sourceEntriesTruncated {
                         if model.sourceEntryLimit < 100 {
-                            Button(MaayanotShareCopy.more) { model.loadSourceEntries(loadMore: true) }
+                            Button(MaayanotShareCopy.more, icon: .loadMore) { model.loadSourceEntries(loadMore: true) }
                                 .disabled(model.isLoadingSourceEntries)
                         } else {
                             Text(MaayanotShareCopy.boundedSources)

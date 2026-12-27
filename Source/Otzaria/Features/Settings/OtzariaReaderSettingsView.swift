@@ -23,7 +23,7 @@ struct OtzariaReaderSettingsView: View {
                     Text("ריווח שורות")
                 }
 
-                Toggle("הצג מראי מקום בעברית", isOn: $showHebrewReference)
+                Toggle("הצג מראי מקום בעברית", icon: .kindReference, isOn: $showHebrewReference)
             }
 
             Section("תצוגה מקדימה") {

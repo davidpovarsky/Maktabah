@@ -73,7 +73,7 @@ final class AdaptiveTabContent: ScrollableTabBarContent {
             children: items.enumerated().map { index, item in
                 let action = UIAction(
                     title: item.title,
-                    image: item.image,
+                    image: item.image ?? UIImage(icon: .groups),
                     state: index == selectedIndex ? .on : .off
                 ) { [weak self] _ in
                     self?.selectionHandler?(item.id)

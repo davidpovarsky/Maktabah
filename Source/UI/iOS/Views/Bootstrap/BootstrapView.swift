@@ -161,7 +161,7 @@ private struct BootstrapSefariaConfirmationView: View {
             Text(String(format: String(localized: "bootstrap.source.sefaria.confirmation"), MaayanotName.sefaria.text))
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            Button(String(format: String(localized: "bootstrap.source.sefaria.continue"), MaayanotName.sefaria.text), action: onContinue)
+            Button(String(format: String(localized: "bootstrap.source.sefaria.continue"), MaayanotName.sefaria.text), systemImage: "checkmark.circle", action: onContinue)
                 .buttonStyle(.borderedProminent)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }

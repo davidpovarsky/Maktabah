@@ -172,7 +172,7 @@ struct MaayanotAddOnsSheet: View {
             } actions: {
                 // Never offer a button that can only fail.
                 if MaayanotAddOnsModel.isCompanionInstalled, let url = MaayanotAddOnsModel.companionURL {
-                    Button(String(localized: "Open App")) { onOpen(url) }
+                    Button(String(localized: "Open App"), icon: .openApp) { onOpen(url) }
                         .prominentButtonStyleIfAvailable()
                 }
             }
@@ -266,7 +266,7 @@ struct MaayanotAddOnsSettingsList: View {
                 }
             }
             ThemeSection {
-                Toggle(String(localized: "Open in a New Window"),
+                Toggle(String(localized: "Open in a New Window"), icon: .openWindow,
                        isOn: Binding(get: { model.preferences.opensInNewWindow },
                                      set: { value in model.update { $0.opensInNewWindow = value } }))
                     .accessibilityIdentifier("miniapps-new-window")
