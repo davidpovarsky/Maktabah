@@ -126,6 +126,47 @@ final class CorrectionProposalTests: XCTestCase {
         }
     }
 
+    /// The menu had no "suggest a correction" when the last word of a line, or a whole line, was chosen.
+    func testASelectionUpToTheEdgeOfALineIsInThatLine() throws {
+        let page = try page(["בראשית ברא:", "והארץ היתה"], mode: .source)
+        let text = page.text as NSString
+        func chosen(_ start: Int, _ end: Int) -> String? {
+            page.sourceLine(of: NSRange(location: start, length: end - start)).map { ($0.text as NSString).substring(with: $0.range) }
+        }
+        let word = text.range(of: "ברא:"), second = text.range(of: "והארץ")
+        XCTAssertEqual(chosen(word.location, NSMaxRange(word)), "ברא:")
+        XCTAssertEqual(chosen(word.location, NSMaxRange(word) + 1), "ברא:", "with the mark at the end")
+        XCTAssertEqual(chosen(word.location, NSMaxRange(word) + 3), "ברא:", "with the line break too")
+        XCTAssertEqual(chosen(0, NSMaxRange(word) + 2), "בראשית ברא:", "the whole line")
+        XCTAssertEqual(chosen(second.location - 2, NSMaxRange(second)), "והארץ", "from the line break before")
+        XCTAssertEqual(page.sourceLine(of: second)?.line.locator.position, .legacyLine(1))
+        XCTAssertNil(chosen(word.location, NSMaxRange(second)), "two lines")
+        XCTAssertNil(chosen(NSMaxRange(word), NSMaxRange(word) + 3), "no words")
+        XCTAssertNil(chosen(word.location, text.length + 1))
+    }
+
+    func testTheTranslationBelowTheSourceIsNotCorrected() throws {
+        let page = try page(["בראשית ברא:"], translation: "In the beginning", mode: .both)
+        let text = page.text as NSString
+        XCTAssertNotNil(page.sourceLine(of: text.range(of: "ברא:")))
+        XCTAssertNil(page.sourceLine(of: text.range(of: "beginning")))
+        let word = text.range(of: "ברא:")
+        XCTAssertNil(page.sourceLine(of: NSRange(location: word.location, length: NSMaxRange(text.range(of: "In")) - word.location)))
+    }
+
+    private func page(_ lines: [String], translation: String? = nil, mode: LibraryReaderTextMode) throws -> LibraryReaderRenderModel {
+        func at(_ line: Int) -> TextLocator { TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(line)) }
+        let segments = lines.enumerated().map {
+            LibraryTextSegment(locator: at($0.offset), heRef: nil, primaryText: $0.element, translation: translation)
+        }
+        return LibraryReaderRenderModel(section: LibraryTextSection(
+            locator: at(0), displayRef: "", heRef: nil, segments: segments, previous: nil, next: nil,
+            versions: ["he", "en"].map {
+                TextVersionMetadata(title: $0, language: $0, actualLanguage: nil, sourceURL: nil, license: nil, notes: nil, isPrimary: $0 == "he")
+            },
+            links: [], origin: .offline), preferredMode: mode)
+    }
+
     func testTheTitleIsNotSaidTwice() {
         XCTAssertEqual(CorrectionPlace.reference("בראשית, א, ב", in: "בראשית"), "א, ב")
         XCTAssertEqual(CorrectionPlace.reference("ברכותיך, א", in: "ברכות"), "ברכותיך, א")

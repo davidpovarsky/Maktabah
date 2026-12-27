@@ -212,14 +212,8 @@ final class TextCorrections {
 
     /// The chosen words of the book page, or nil when they aren't inside one line of the book itself.
     func target(in model: LibraryReaderRenderModel?, range: NSRange) -> CorrectionTarget? {
-        guard isAvailable, let model, model.mode != .translation, range.length > 0,
-              let line = model.renderedSegments.first(where: { NSIntersectionRange($0.visualRange, range).length > 0 }) else { return nil }
-        let text = line.segment.sourceText.readerPlainText
-        let start = range.location - line.visualRange.location
-        // Below the source there may be its translation, which is not ours to correct.
-        guard start >= 0, start + range.length <= (text as NSString).length else { return nil }
-        return target(at: line.locator, reference: line.segment.heRef, text: text,
-                      range: NSRange(location: start, length: range.length))
+        guard isAvailable, let (line, text, range) = model?.sourceLine(of: range) else { return nil }
+        return target(at: line.locator, reference: line.segment.heRef, text: text, range: range)
     }
 
     func target(at locator: TextLocator, reference: String?, text: String, range: NSRange) -> CorrectionTarget? {

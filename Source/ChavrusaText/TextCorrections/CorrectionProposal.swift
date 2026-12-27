@@ -278,3 +278,25 @@ struct CorrectionPlace: Equatable, Sendable {
         return CorrectionEdits.proposals(from: text, to: (text as NSString).replacingCharacters(in: selection, with: new))
     }
 }
+
+extension LibraryReaderRenderModel {
+    /// The line of the book that a selection on the page is in, and the selection inside its text. Nil when it reaches
+    /// into another line, or into the translation below the source, which is not ours to correct.
+    ///
+    /// A selection up to the edge of a line, as of its last word, takes along the invisible marks around the line and the
+    /// line break after it. They are not of the text, so they are left out here.
+    func sourceLine(of range: NSRange) -> (line: LibraryRenderedSegment, text: String, range: NSRange)? {
+        guard mode != .translation, range.location >= 0, NSMaxRange(range) <= (text as NSString).length else { return nil }
+        let edges = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{202A}"..."\u{202E}"))
+        let chosen = (text as NSString).substring(with: range).unicodeScalars
+        guard let first = chosen.firstIndex(where: { !edges.contains($0) }),
+              let last = chosen.lastIndex(where: { !edges.contains($0) }) else { return nil }
+        let start = range.location + chosen[..<first].reduce(0) { $0 + $1.utf16.count }
+        let end = start + chosen[first...last].reduce(0) { $0 + $1.utf16.count }
+        guard let line = renderedSegments.first(where: { NSLocationInRange(start, $0.visualRange) }) else { return nil }
+        let source = line.segment.sourceText.readerPlainText
+        let inLine = NSRange(location: start - line.visualRange.location, length: end - start)
+        guard NSMaxRange(inLine) <= (source as NSString).length else { return nil }
+        return (line, source, inLine)
+    }
+}
