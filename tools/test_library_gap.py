@@ -1,9 +1,19 @@
 import unittest
 
-from library_gap import Works, decision, loose, otz, permission, stem, wiki_parent
+from library_gap import otz_series, family, is_note, link_publisher, Works, decision, loose, otz, permission, stem, wiki_parent
 
 
 class LibraryGapTests(unittest.TestCase):
+    def test_named_code_sections(self):
+        self.assertEqual(otz_series('Orayta/ספרים/אוצריא/הלכה/דוגמה.txt',
+                                    'קיצור שע ילקוט יוסף החדש - יורה דעה'), 'קיצור שולחן ערוך ילקוט יוסף החדש')
+        self.assertEqual(otz_series('MoreBooks/ספרים/אוצריא/הלכה/דוגמה.txt',
+                                    'דור המלקטים על אבן העזר'), 'דור המלקטים')
+
+    def test_nested_section_title(self):
+        self.assertEqual(otz_series('OnYourWay/ספרים/אוצריא/קבלה/דוגמה.txt',
+                                    'אור יקר על ענין הנבואה'), 'אור יקר')
+
     def test_flat_category(self):
         self.assertEqual(otz('OraytaToOtzaria/ספרים/לא ממויין/מפרשי מקרא/דוגמה - על התורה.txt')[0],
                          'דוגמה - על התורה')
@@ -24,6 +34,30 @@ class LibraryGapTests(unittest.TestCase):
         works = Works()
         works.add('key', 'בית אהרן', '', 'Chasidut', 'Sefaria', 'Beit Aharon')
         self.assertIsNone(works.choose('בית אהרן (כתובות)', '', {'Sefaria'})[0])
+
+    def test_distinct_byline(self):
+        works = Works()
+        works.add('a', 'בית אהרן', 'מחבר ראשון', 'Chasidut', 'Sefaria', 'A')
+        self.assertIsNone(works.choose('בית אהרן', 'מחבר אחר', {'Sefaria'})[0])
+
+    def test_unresolved_title_is_not_open(self):
+        self.assertEqual(decision('missing', [], [], [dict(license='unknown', source='',
+                            version='test', review='unreviewed')])[0], 'skip')
+
+    def test_auxiliary_file(self):
+        self.assertTrue(otz('MoreBooks/ספרים/אוצריא/הלכה/הערות על דוגמה.txt')[0].startswith('הערות'))
+
+    def test_base_corpus_distinguishes_series(self):
+        first = dict(categories=['Talmud', 'Bavli'], heTitle='דוגמה', heCollectiveTitle='דוגמה',
+                     dependence='Commentary')
+        second = dict(first, categories=['Mishnah'])
+        self.assertNotEqual(family(first), family(second))
+        self.assertTrue(is_note('MoreBooks/ספרים/הערות על דוגמה.txt'))
+
+    def test_no_homonym_without_support(self):
+        works = Works()
+        works.add('a', 'בית אהרן', '', 'Chasidut', 'Sefaria', 'A')
+        self.assertIsNone(link_publisher(works, 'בית אהרן', 'מחבר אחר')[0])
 
     def test_hold_beats_label(self):
         self.assertTrue(permission(dict(license='PD', review='friedberg-review-only',

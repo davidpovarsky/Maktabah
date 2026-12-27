@@ -20,7 +20,7 @@ PINS = {
 
 
 def disk():
-    check(shutil.disk_usage('/').free >= 10 * 1024**3, 'disk space')
+    check(shutil.disk_usage('/').free >= 30 * 1024**3, 'disk space')
 
 
 def audit_db(path):

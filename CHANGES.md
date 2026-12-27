@@ -34,3 +34,7 @@ Nothing recorded here is undone without the owner's approval. Deliberate decisio
 ## Library comparison A, 2026-12-27
 
 Catalog14 counts page IDs and editions separately. The offline tools in `tools/library_gap*.py` audit the sealed reader archives, graph and semantic references, then group publisher metadata for a work-level comparison. Keep ambiguous matches out of missing counts and licensing holds out of acquisition recommendations. Preserve the original source IDs and import behaviour. The synthetic regression suite covers title variants, folder depth, rights holds and fragments.
+
+## Library comparison A completion, 2026-12-27
+
+The first pass counted individual literary records, notes and commentary sections alongside missing Torah works. Group commentary by base corpus and series, retain source records separately, distinguish unresolved rights from permission requirements, and use publisher author evidence for homonyms. Verify full metadata coverage and the pinned review ledgers before writing the report. Preserve all admitted source identities and import behaviour. Synthetic tests in `tools/test_library_gap.py` cover the boundaries.

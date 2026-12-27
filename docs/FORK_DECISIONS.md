@@ -1227,3 +1227,7 @@ first compiled and run in the second integration build. Until then they are unpr
 ### Compare library coverage by work (2026-12-27)
 
 The sealed catalogue can have several editions or hundreds of page records for one work. Count coverage in a separate offline report using publisher identities and title evidence. A filename alone cannot grant distribution rights. Keep ambiguous matches separate and retain publisher review holds. Do not use these groups for navigation, change the internal data or restrict user imports. Rejected comparing file totals because the units differ between publishers. Guarded by `tools/test_library_gap.py`.
+
+### Library comparison A separates acquisition from title coverage (2026-12-27)
+
+The provisional total included individual literary items and filenames. Keep one comparison group per publisher work or named series within its base corpus, with a source inventory for parts, editions and auxiliary records. Keep uncertain identities separate. Reject using a folder label or a publisher licence alone to override a prior rights hold. These offline groups grant no import or release authority and never replace source addresses.
