@@ -140,6 +140,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 let previous = OtzariaMaayanotBridge.shared.getPreviousContent(bookId: bookID, before: content.id)
                 let next = OtzariaMaayanotBridge.shared.getNextContent(bookId: bookID, after: content.id)
                 // Newlines inside a SQLite row are not additional SQLite line IDs.
+                let unit = bridge.cachedReadingUnit(bookId: bookID, contentId: content.id, mode: mode)
                 let segments = [LibraryTextSegment(locator: current, heRef: content.heRef, primaryText: content.nash, translation: nil)]
                 try Task.checkCancellation()
                 guard generation == bridge.generationSnapshot(), mode == bridge.currentReadingUnitMode else {
@@ -151,6 +152,11 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 #if DEBUG
                 Self.debugLog("stage=fallback_hit bookId=\(bookID) lineIndex=\(line)")
                 #endif
+                if let unit, unit.plainText.utf8.elementsEqual(content.nash.utf8),
+                   unit.lineAnchors.contains(where: { $0.originalText != nil }) {
+                    return (OtzariaInspectorDocumentMapper.section(from: unit,
+                        previousStartLineIndex: previous?.id, nextStartLineIndex: next?.id), generation, mode)
+                }
                 return (LibraryTextSection(locator: current, displayRef: content.heRef ?? "\(content.id)",
                     heRef: content.heRef,
                     segments: segments,

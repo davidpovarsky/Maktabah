@@ -216,12 +216,13 @@ struct SefariaVersion: Codable, Hashable, Sendable {
     // The legacy language bucket is only "he"/"en"; e.g. French is "en".
     // The v3 endpoint requires this actual family name in an edition selector.
     var languageFamilyName: String? = nil
+    var versionTitleInHebrew: String? = nil
 }
 
 extension SefariaVersion {
     private enum CodingKeys: String, CodingKey {
         case versionTitle, language, actualLanguage, versionSource, license, versionNotes
-        case priority, isPrimary, isSource, direction, text, languageFamilyName
+        case priority, isPrimary, isSource, direction, text, languageFamilyName, versionTitleInHebrew
     }
 
     init(from decoder: Decoder) throws {
@@ -243,6 +244,7 @@ extension SefariaVersion {
         isSource = try values.decodeIfPresent(Bool.self, forKey: .isSource)
         direction = try values.decodeIfPresent(String.self, forKey: .direction)
         text = try values.decodeIfPresent(SefariaJSONValue.self, forKey: .text)
+        versionTitleInHebrew = try values.decodeIfPresent(String.self, forKey: .versionTitleInHebrew)
         languageFamilyName = try values.decodeIfPresent(String.self, forKey: .languageFamilyName)
     }
 }
@@ -258,17 +260,32 @@ struct SefariaSection: Codable, Hashable, Sendable {
     let linksBySegment: [[SefariaLink]]
     let origin: LibraryTextSection.Origin
 
-    func asLibrarySection() -> LibraryTextSection {
-        let source = versions.first(where: { $0.isSource == true })
-            ?? versions.first(where: { $0.isPrimary == true })
-            ?? versions.first(where: { $0.language == "he" })
-            ?? versions.first
-        let translation = versions.first {
-            ($0.versionTitle != source?.versionTitle || $0.language != source?.language)
-                && ($0.language == "en" || $0.isSource != true)
+    func asLibrarySection(selected: LibraryTextVersionSelection? = nil) -> LibraryTextSection {
+        let requested = selected ?? MishnahEditionPolicy.preferred(for: indexTitle)
+        let exact = versions.first { $0.versionTitle == requested?.title && $0.language == requested?.language }
+        let mishnah = MishnahEditionPolicy.works.contains(indexTitle)
+        let source: SefariaVersion?
+        if mishnah {
+            source = (exact?.language == "he" ? exact : nil) ?? versions.first { $0.language == "he" }
+        } else {
+            source = versions.first(where: { $0.isSource == true })
+                ?? versions.first(where: { $0.isPrimary == true })
+                ?? versions.first(where: { $0.language == "he" })
+                ?? versions.first
         }
+        let translation = (mishnah && exact?.language == "en" ? exact : nil) ?? versions.first {
+            ($0.versionTitle != source?.versionTitle || $0.language != source?.language)
+                && ($0.language == "en" || (!mishnah && $0.isSource != true))
+        }
+        let section = pairedSection(source: source, translation: translation)
+        if selected?.language == "he" { return section }
+        return MishnahEditionPolicy.applyingDefault(to: section)
+    }
+
+    private func pairedSection(source: SefariaVersion?, translation: SefariaVersion?) -> LibraryTextSection {
+        let displayed = [source?.metadata, translation?.metadata].compactMap { $0 }
         if source?.text?.isNestedText == true || translation?.text?.isNestedText == true {
-            return nestedLibrarySection(source: source?.text, translation: translation?.text)
+            return nestedLibrarySection(source: source?.text, translation: translation?.text, displayed: displayed)
         }
         let primary = source?.text?.segmentStrings ?? []
         let translated = translation?.text?.segmentStrings ?? []
@@ -286,11 +303,11 @@ struct SefariaSection: Codable, Hashable, Sendable {
                 translation: index < translated.count ? translated[index] : nil
             )
         }
-        return librarySection(segments: segments)
+        return librarySection(segments: segments, displayed: displayed)
     }
 
     /// Source and translation are paired by address: one of them may lack a line.
-    private func nestedLibrarySection(source: SefariaJSONValue?, translation: SefariaJSONValue?) -> LibraryTextSection {
+    private func nestedLibrarySection(source: SefariaJSONValue?, translation: SefariaJSONValue?, displayed: [TextVersionMetadata]) -> LibraryTextSection {
         let primary = source?.addressedStrings ?? []
         let translated = translation?.addressedStrings ?? []
         let translations = Dictionary(translated.map { ($0.address, $0.text) }, uniquingKeysWith: { first, _ in first })
@@ -311,10 +328,10 @@ struct SefariaSection: Codable, Hashable, Sendable {
                         .reduce(section) { SefariaRef.hebrewSegmentRef(section: $0, number: $1) }
                 },
                 primaryText: row.text ?? "", translation: translation)
-        })
+        }, displayed: displayed)
     }
 
-    private func librarySection(segments: [LibraryTextSegment]) -> LibraryTextSection {
+    private func librarySection(segments: [LibraryTextSegment], displayed: [TextVersionMetadata]) -> LibraryTextSection {
         let locator = TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef(sectionRef))
         return LibraryTextSection(
             locator: locator,
@@ -323,7 +340,7 @@ struct SefariaSection: Codable, Hashable, Sendable {
             segments: segments,
             previous: prev.map { TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef($0)) },
             next: next.map { TextLocator(backend: .sefaria, workKey: indexTitle, position: .canonicalRef($0)) },
-            versions: versions.map(\.metadata),
+            versions: displayed,
             links: linksBySegment.flatMap { $0 }.map(\.libraryLink),
             origin: origin
         )
@@ -339,7 +356,8 @@ extension SefariaVersion {
             sourceURL: versionSource.flatMap(URL.init(string:)),
             license: license,
             notes: versionNotes,
-            isPrimary: isPrimary == true || isSource == true
+            isPrimary: isPrimary == true || isSource == true,
+            heTitle: versionTitleInHebrew, isSource: isSource
         )
     }
 }
@@ -489,5 +507,192 @@ enum SefariaRef {
         guard let range = canonical.range(of: #"[0-9]+$"#, options: .regularExpression),
               let value = Int(canonical[range]) else { return nil }
         return (String(canonical[..<range.lowerBound]), value)
+    }
+}
+
+#if canImport(ZIPFoundation)
+import ZIPFoundation
+#endif
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
+
+/// A read-only snapshot indexed by the provider's unchanged one-based addresses.
+private struct BundledMishnah: Decodable, Sendable {
+    let title, heTitle, language, license, heWork: String
+    let sourceURL: URL
+    let chapters: [[String]]
+
+    var metadata: TextVersionMetadata {
+        .init(title: title, language: language, actualLanguage: language, sourceURL: sourceURL,
+              license: license, notes: nil, isPrimary: true, heTitle: heTitle, isSource: true)
+    }
+
+    static let books: [String: Self] = {
+        #if canImport(ZIPFoundation)
+        guard let url = Bundle.main.url(forResource: "Mishnah", withExtension: "bundledata"),
+              let archive = try? Archive(url: url, accessMode: .read, pathEncoding: nil) else { return [:] }
+        func read(_ name: String) throws -> Data {
+            guard let entry = archive[name] else { throw LibraryBackendError.invalidLocator }
+            var data = Data()
+            let crc = try archive.extract(entry) { data.append($0) }
+            guard crc == entry.checksum else { throw LibraryBackendError.invalidLocator }
+            return data
+        }
+        guard let data = try? read("books.json") else { return [:] }
+        #if canImport(CryptoKit)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard Data(digest.utf8) == (try? read("books.sha256")) else { return [:] }
+        #endif
+        guard let books = try? JSONDecoder().decode([String: Self].self, from: data),
+              Set(books.keys) == MishnahEditionPolicy.works,
+              books.values.allSatisfy({ $0.title == MishnahEditionPolicy.edition.title &&
+                  $0.language == MishnahEditionPolicy.edition.language && $0.license == "Public Domain" })
+        else { return [:] }
+        return books
+        #else
+        return [:]
+        #endif
+    }()
+
+    static let hebrewKeys = Dictionary(uniqueKeysWithValues: books.map { ($0.value.heWork, $0.key) })
+
+    func lines(_ chapter: Int) -> [String]? {
+        guard chapter > 0, chapter <= chapters.count else { return nil }
+        return chapters[chapter - 1]
+    }
+
+    func text(work: String, ref: String) -> String? {
+        guard ref.hasPrefix(work + " ") else { return nil }
+        let parts = ref.dropFirst(work.count + 1).split(separator: ":", omittingEmptySubsequences: false)
+        guard let first = parts.first, let n = Int(first), let lines = lines(n) else { return nil }
+        if parts.count == 1 { return lines.joined(separator: "\n") }
+        guard parts.count == 2 else { return nil }
+        let range = parts[1].split(separator: "-", omittingEmptySubsequences: false)
+        guard range.count <= 2, let start = Int(range[0]), let end = Int(range[range.count - 1]),
+              start > 0, start <= end, end <= lines.count else { return nil }
+        return lines[(start - 1)..<end].joined(separator: "\n")
+    }
+}
+
+extension MishnahEditionPolicy {
+    static var bundledMetadata: TextVersionMetadata? { BundledMishnah.books.values.first?.metadata }
+    static var bundledCredit: LibraryTextCredit? { bundledMetadata?.credit }
+
+    static func metadata(for workKey: String) -> TextVersionMetadata? {
+        guard works.contains(workKey) else { return nil }
+        return BundledMishnah.books[workKey]?.metadata
+    }
+
+    static func bundledSection(at locator: TextLocator) -> LibraryTextSection? {
+        let key = locator.workKey
+        guard locator.backend != .otzaria, works.contains(key), let book = BundledMishnah.books[key],
+              case .canonicalRef(let raw) = locator.position else { return nil }
+        let ref = SefariaRef.canonicalInput(raw)
+        guard ref == key || ref.hasPrefix(key + " ") else { return nil }
+        let address = ref == key ? "1" : String(ref.dropFirst(key.count + 1))
+        guard let first = address.split(separator: ":").first, let chapter = Int(first),
+              let lines = book.lines(chapter), ref == key || book.text(work: key, ref: ref) != nil else { return nil }
+        func at(_ number: Int) -> TextLocator {
+            .init(backend: locator.backend, workKey: key, position: .canonicalRef("\(key) \(number)"))
+        }
+        let sectionRef = "\(key) \(chapter)"
+        let heRef = book.heWork + " " + SefariaNavigationParser.hebrewNumeral(from: chapter)
+        let segments = lines.enumerated().map { index, text in
+            LibraryTextSegment(locator: .init(backend: locator.backend, workKey: key,
+                position: .canonicalRef("\(sectionRef):\(index + 1)")),
+                heRef: SefariaRef.hebrewSegmentRef(section: heRef, number: index + 1),
+                primaryText: text, translation: nil)
+        }
+        return .init(locator: at(chapter), displayRef: sectionRef, heRef: heRef, segments: segments,
+                     previous: chapter > 1 ? at(chapter - 1) : nil, next: chapter < book.chapters.count ? at(chapter + 1) : nil,
+                     versions: [book.metadata], links: [], origin: .offline)
+    }
+
+    static func applyingDefault(to section: LibraryTextSection) -> LibraryTextSection {
+        let key = section.locator.workKey
+        guard section.locator.backend != .otzaria, works.contains(key), let book = BundledMishnah.books[key] else { return section }
+        // Pair only by exact ref. Never carry an old primary line across an edition gap.
+        let local = bundledSection(at: section.locator)
+        // Bikkurim 4 is absent from Romm. A downloaded whole chapter keeps its own metadata.
+        if local == nil, section.origin == .offline, case .canonicalRef(let ref) = section.locator.position,
+           ref.hasPrefix(key + " "), let chapter = Int(ref.dropFirst(key.count + 1)),
+           book.lines(chapter) == nil { return section }
+        var rows = section.segments.map { row in
+            let text = book.text(work: key, ref: row.locator.position.description) ?? ""
+            return LibraryTextSegment(locator: row.locator, heRef: row.heRef, primaryText: text, translation: row.translation)
+        }
+        if let local, local.locator == section.locator {
+            let translations = Dictionary(rows.map { ($0.locator, $0) }, uniquingKeysWith: { first, _ in first })
+            let known = Set(local.segments.map(\.locator))
+            rows = local.segments.map { translations[$0.locator] ?? $0 } + rows.filter { !known.contains($0.locator) }
+        }
+        let source = rows.contains(where: { !$0.primaryText.isEmpty }) ? [book.metadata] : []
+        let versions = source + section.versions.filter { $0.isSource == false || ($0.isSource == nil && $0.language == "en") }
+        return .init(locator: section.locator, displayRef: section.displayRef, heRef: section.heRef, segments: rows,
+                     previous: section.previous, next: section.next, versions: versions, links: section.links, origin: section.origin)
+    }
+
+    static func applyingDefault(to source: LibraryRelatedSource) -> LibraryRelatedSource {
+        let key = source.locator.workKey
+        guard works.contains(key), let book = BundledMishnah.books[key],
+              case .canonicalRef(let ref) = source.locator.position else { return source }
+        let text = book.text(work: key, ref: SefariaRef.canonicalInput(ref))
+        return .init(locator: source.locator, displayRef: source.displayRef, heRef: source.heRef,
+                     category: source.category, type: source.type, collectiveTitle: source.collectiveTitle,
+                     heCollectiveTitle: source.heCollectiveTitle, primaryText: text, translation: source.translation,
+                     versionTitle: text == nil ? nil : book.title, heVersionTitle: text == nil ? nil : book.heTitle,
+                     license: text == nil ? nil : book.license, anchorRefs: source.anchorRefs)
+    }
+}
+
+extension MishnahEditionPolicy {
+    private static let numerals: [String: Int] = {
+        var result: [String: Int] = [:]
+        for n in 1...99 {
+            let marked = SefariaNavigationParser.hebrewNumeral(from: n)
+            result[marked] = n
+            result[marked.filter { !"׳״".contains($0) }] = n
+            result[String(n)] = n
+        }
+        return result
+    }()
+
+    // The ordinary reference search accepts prefixes and ranges. A replacement needs both
+    // the entire tractate title and exactly two complete, in-bounds address components.
+    static func otzariaRef(workKey: String, heRef: String) -> String? {
+        guard heRef.hasPrefix("משנה ") || heRef.hasPrefix("פרקי אבות ") || heRef.hasPrefix("פרקי אבות,") else { return nil }
+        let words = heRef.replacingOccurrences(of: "'", with: "׳").replacingOccurrences(of: "\"", with: "״")
+            .split { $0.isWhitespace || $0 == "," || $0 == ":" }.map(String.init)
+        guard words.count >= 4, let last = words.last, let line = numerals[last] else { return nil }
+        var title = words.dropLast()
+        let labelled = title.last == "משנה"
+        if labelled { title = title.dropLast() }
+        guard let number = title.last, let chapter = numerals[number] else { return nil }
+        title = title.dropLast()
+        if labelled {
+            guard title.last == "פרק" else { return nil }
+            title = title.dropLast()
+        }
+        let name = title.joined(separator: " ")
+        guard let key = otzariaWork(name), let book = BundledMishnah.books[key],
+              let lines = book.lines(chapter), line <= lines.count else { return nil }
+        // An opaque book id alone is never used to authorize a substitution.
+        guard otzariaWork(workKey) == key else { return nil }
+        return "\(key) \(chapter):\(line)"
+    }
+
+    static func otzariaWork(_ title: String) -> String? {
+        if title == "פרקי אבות" { return "Pirkei Avot" }
+        guard title.hasPrefix("משנה ") else { return nil }
+        return BundledMishnah.hebrewKeys[title.replacingOccurrences(of: "משנה מסכת ", with: "משנה ")]
+    }
+
+    static func otzariaLine(title: String, heRef: String?, original: String) -> (text: String, credit: LibraryTextCredit)? {
+        guard let heRef, let key = otzariaWork(title), let ref = otzariaRef(workKey: title, heRef: heRef),
+              let book = BundledMishnah.books[key], let text = book.text(work: key, ref: ref),
+              !original.localizedCaseInsensitiveContains("<h"),
+              !original.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return (text, book.metadata.credit)
     }
 }

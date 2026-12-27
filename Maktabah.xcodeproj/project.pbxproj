@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DCA272612270000000000007 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000006 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000005 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000004 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000003 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000002 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
+		DCA272612270000000000001 /* Mishnah.bundledata in Resources */ = {isa = PBXBuildFile; fileRef = DCA272612270000000000000 /* Mishnah.bundledata */; };
 		1C0A1C0A2026122300000001 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
 		1C0A1C0A2026122300000002 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
 		1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0A1C0A20261223000000F0 /* MaayanotIcon.swift */; };
@@ -5753,6 +5760,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DCA272612270000000000000 /* Mishnah.bundledata */ = {isa = PBXFileReference; lastKnownFileType = file; name = Mishnah.bundledata; path = Source/LibraryBackend/Mishnah.bundledata; sourceTree = SOURCE_ROOT; };
 		DA1A20261222000000000001 /* Credits.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Credits.xcstrings; path = Source/ChavrusaText/Support/Credits.xcstrings; sourceTree = SOURCE_ROOT; };
 		DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotDiagnosticsReport.swift; path = Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift; sourceTree = SOURCE_ROOT; };
 		DA1A20261225000000000001 /* MaayanotOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotOpening.swift; path = Source/ChavrusaText/Support/MaayanotOpening.swift; sourceTree = SOURCE_ROOT; };
@@ -10336,6 +10344,7 @@
 				1DF8EEBDD036DB9EC38DF135 /* LegacyIdentityRegistry.swift */,
 				0F53D0AC9EC93F10EB1BCEC6 /* LibraryBackendModels.swift */,
 				38601F82452AFEBB7E11213E /* LibraryBackendProtocols.swift */,
+				DCA272612270000000000000 /* Mishnah.bundledata */,
 				C61CECD35A0575ACBD6C2E4C /* LibraryPresentationPolicy+Display.swift */,
 				19E4ABCFECB2F74E2FE34B48 /* QualifiedLocatorStore.swift */,
 				770D8551AB88A022E0648A70 /* LibraryStudyModels.swift */,
@@ -10968,6 +10977,7 @@
 		4B3202262EDAFE85003B95D1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				DCA272612270000000000001 /* Mishnah.bundledata in Resources */,
 				F5B7AD9BDB9271AFAEECC002 /* Names.xcstrings in Resources */,
 				F3C507863044B64D00BBEC32 /* Fonts in Resources */,
 				4B0139E82EEB3CB000424CFA /* InitProgress.xib in Resources */,
@@ -11009,6 +11019,7 @@
 		4B7C910A2F83494200454BE1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				DCA272612270000000000002 /* Mishnah.bundledata in Resources */,
 				F5B7AD9BDB9271AFAEECC004 /* Names.xcstrings in Resources */,
 				4B7C910B2F83494200454BE1 /* InitProgress.xib in Resources */,
 				4B7C910C2F83494200454BE1 /* SidebarVC.xib in Resources */,
@@ -11055,6 +11066,7 @@
 		F305774A2FA46222005732C6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				DCA272612270000000000003 /* Mishnah.bundledata in Resources */,
 				DA1A20261222000000000002 /* Credits.xcstrings in Resources */,
 				F5B7AD9BDB9271AFAEEC9A4B /* Names.xcstrings in Resources */,
 				FF71BCC3BAEFD4862663EF5E /* TorahCorpusUpdate.xcstrings in Resources */,
@@ -11093,6 +11105,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCA272612270000000000004 /* Mishnah.bundledata in Resources */,
 				8C84A486FBC8B0A641966B1B /* Assets.xcassets in Resources */,
 				C4C0FA42634FF6EBC7092A47 /* SystemIntegration.xcstrings in Resources */,
 				2B1EF1235FAF82496F40E53D /* Lateef-Bold.ttf in Resources */,
@@ -11118,6 +11131,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCA272612270000000000005 /* Mishnah.bundledata in Resources */,
 				AA579FDBDB414BED3F52E542 /* Assets.xcassets in Resources */,
 				E1B8C978329FDA2AAB7DF65C /* SystemIntegration.xcstrings in Resources */,
 				A530A51E8BF1D308F19F1FBC /* InfoPlist.xcstrings in Resources */,
@@ -11145,6 +11159,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCA272612270000000000006 /* Mishnah.bundledata in Resources */,
 				6599B4C14370EFA64429DAFD /* Assets.xcassets in Resources */,
 				DF0BC30364ECA2DD15256FD7 /* SystemIntegration.xcstrings in Resources */,
 				7E798D39AA8F568982E6E269 /* InfoPlist.xcstrings in Resources */,
@@ -11171,6 +11186,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCA272612270000000000007 /* Mishnah.bundledata in Resources */,
 				CE8413D1B74002255C91AA51 /* Assets.xcassets in Resources */,
 				27DDC321073BB6C66354BDEB /* SystemIntegration.xcstrings in Resources */,
 				2D9AD6C0BA8E4E296112951E /* InfoPlist.xcstrings in Resources */,

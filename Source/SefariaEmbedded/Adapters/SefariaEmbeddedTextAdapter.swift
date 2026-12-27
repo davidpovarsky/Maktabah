@@ -25,7 +25,7 @@ private actor SefariaEmbeddedReadQueue {
     }
 }
 
-final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataProviding, Sendable {
+final class SefariaEmbeddedTextAdapter: LibraryVersionedTextProviding, LibraryMetadataProviding, Sendable {
     static let shared = SefariaEmbeddedTextAdapter()
 
     private init() {}
@@ -33,25 +33,59 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
     // MARK: - LibraryTextProviding
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
-        try await SefariaRuntimeManager.shared.ensureReady()
+        try await load(at: locator, version: nil)
+    }
 
-        let canonicalRef: String
-        switch locator.position {
-        case .canonicalRef(let ref):
-            canonicalRef = ref
-        default:
-            canonicalRef = locator.workKey
+    func section(at locator: TextLocator, version: LibraryTextVersionSelection) async throws -> LibraryTextSection {
+        try await load(at: locator, version: version)
+    }
+
+    private func load(at locator: TextLocator, version: LibraryTextVersionSelection?) async throws -> LibraryTextSection {
+        let preferred = MishnahEditionPolicy.preferred(for: locator.workKey)
+        // Keep the engine's downloaded translation even when its package lacks the bundled source.
+        let requested = version == preferred ? nil : version
+        do {
+            let section = try await engineSection(at: locator, version: requested)
+            return try Self.displayedSection(section, version: version)
+        } catch let error as SefariaRPCError where requested == nil && ["EXECUTION_ERROR", "TIMEOUT"].contains(error.code) {
+            try Task.checkCancellation()
+            guard let bundled = MishnahEditionPolicy.bundledSection(at: locator) else { throw error }
+            return bundled
         }
+    }
 
-        let params: [String: Any] = [
-            "ref": canonicalRef,
+    static func displayedSection(_ section: LibraryTextSection, version: LibraryTextVersionSelection?) throws -> LibraryTextSection {
+        let keepSource = version?.language == "he" && version != MishnahEditionPolicy.preferred(for: section.locator.workKey)
+        let result = keepSource ? section : MishnahEditionPolicy.applyingDefault(to: section)
+        if let version, !result.versions.contains(where: { $0.title == version.title && $0.language == version.language }) {
+            throw LibraryBackendError.invalidResponse("The selected edition was not returned")
+        }
+        return result
+    }
+
+    static func textParameters(ref: String, version: LibraryTextVersionSelection?) throws -> String {
+        var params: [String: Any] = [
+            "ref": ref,
             "context": true,
             "fallbackOnDefaultVersions": true,
+            // Sefaria's own alert would cover the reader's page and hold the request until a button is pressed.
+            "failSilently": true,
         ]
+        if let version {
+            guard ["he", "en"].contains(version.language), !version.title.isEmpty else {
+                throw LibraryBackendError.invalidLocator
+            }
+            params["versions"] = [version.language: version.title]
+            params["fallbackOnDefaultVersions"] = false
+        }
+        return String(decoding: try JSONSerialization.data(withJSONObject: params), as: UTF8.self)
+    }
 
-        let paramsData = try JSONSerialization.data(withJSONObject: params)
-        let paramsJson = String(data: paramsData, encoding: .utf8)
-
+    private func engineSection(at locator: TextLocator, version: LibraryTextVersionSelection?) async throws -> LibraryTextSection {
+        try await SefariaRuntimeManager.shared.ensureReady()
+        let canonicalRef: String
+        if case .canonicalRef(let ref) = locator.position { canonicalRef = ref } else { canonicalRef = locator.workKey }
+        let paramsJson = try Self.textParameters(ref: canonicalRef, version: version)
         await SefariaEmbeddedReadQueue.shared.enter()
         let response: SefariaRPCResponse
         do {
@@ -74,7 +108,18 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
             throw response.error ?? LibraryBackendError.invalidResponse("Sefaria loadText returned invalid payload")
         }
 
+        let offline = json["origin"] as? String == "offline" || json["isOffline"] as? Bool == true
+        let index = offline ? try await indexVersions(for: locator.workKey, generation: response.sessionGeneration) : []
+        try Task.checkCancellation()
+        return try Self.decodeSection(json, at: locator, version: version, index: index)
+    }
+
+    static func decodeSection(
+        _ json: [String: Any], at locator: TextLocator, version: LibraryTextVersionSelection?,
+        index: [TextVersionMetadata] = []
+    ) throws -> LibraryTextSection {
         let textContent = (json["textContent"] as? [String: Any]) ?? json
+        let canonicalRef = locator.position.description
         let sectionRef = (textContent["sectionRef"] as? String) ?? canonicalRef
         let heSectionRef = textContent["heSectionRef"] as? String
 
@@ -83,7 +128,8 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
         var segments: [LibraryTextSegment] = []
 
         for (idx, segDict) in rawContent.enumerated() {
-            let segNum = (segDict["segmentNumber"] as? String) ?? "\(idx + 1)"
+            let segNum = (segDict["segmentNumber"] as? String)
+                ?? (segDict["segmentNumber"] as? Int).map(String.init) ?? "\(idx + 1)"
             let heText = (segDict["he"] as? String) ?? ""
             let enText = (segDict["text"] as? String)
             let segRef = (segDict["ref"] as? String) ?? SefariaRef.childRef(of: sectionRef, address: segNum)
@@ -105,12 +151,12 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
 
         // If content array was missing, check legacy he/text string arrays
         if segments.isEmpty {
-            let heArray = (textContent["he"] as? [String]) ?? []
-            let enArray = (textContent["text"] as? [String]) ?? []
+            let heArray = (textContent["he"] as? [Any])?.map { $0 as? String } ?? []
+            let enArray = (textContent["text"] as? [Any])?.map { $0 as? String } ?? []
             let count = max(heArray.count, enArray.count)
 
             for i in 0..<count {
-                let he = i < heArray.count ? heArray[i] : ""
+                let he = i < heArray.count ? (heArray[i] ?? "") : ""
                 let en = i < enArray.count ? enArray[i] : nil
                 let segLocator = TextLocator(
                     backend: .sefariaEmbedded,
@@ -158,6 +204,9 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
             origin = isOffline ? .offline : .remote
         }
 
+        if segments.isEmpty, version == nil, let local = MishnahEditionPolicy.bundledSection(at: locator) {
+            return local
+        }
         guard !segments.isEmpty else {
             throw LibraryBackendError.invalidResponse("No readable text segments found for ref '\(canonicalRef)'")
         }
@@ -175,45 +224,79 @@ final class SefariaEmbeddedTextAdapter: LibraryTextProviding, LibraryMetadataPro
             segments: segments,
             previous: previousLocator,
             next: nextLocator,
-            versions: [],
+            versions: displayedVersions(textContent, segments: segments, offline: origin == .offline,
+                                        version: version, index: index),
             links: links,
             origin: origin
         )
     }
 
+    // text.load returns legacy fields online and a priority-ordered list of pointers offline.
+    // In the latter case loadTextOffline picks the first per language unless a strict title was sent.
+    private static func displayedVersions(
+        _ content: [String: Any], segments: [LibraryTextSegment], offline: Bool,
+        version: LibraryTextVersionSelection?, index: [TextVersionMetadata]
+    ) -> [TextVersionMetadata] {
+        let pointers = offline ? content["versions"] as? [[String: Any]] : nil
+        return ["he", "en"].compactMap { language -> TextVersionMetadata? in
+            let source = language == "he"
+            guard segments.contains(where: { source ? !$0.primaryText.isEmpty : $0.translation?.isEmpty == false }) else {
+                return nil
+            }
+            if let pointers, !pointers.isEmpty {
+                let selected = version?.language == language ? version?.title : nil
+                guard let pointer = pointers.first(where: {
+                    ($0["language"] as? String) == language && (selected == nil || ($0["versionTitle"] as? String) == selected)
+                }), let title = pointer["versionTitle"] as? String, !title.isEmpty else { return nil }
+                let matches = index.filter { $0.title == title && $0.language == language }
+                if matches.count == 1, var exact = matches.first {
+                    exact.isSource = source
+                    return exact
+                }
+                return TextVersionMetadata(title: title, language: language, actualLanguage: nil,
+                    sourceURL: nil, license: nil, notes: nil, isPrimary: source, isSource: source)
+            }
+            // api._toMobileFormat represents a mixture as "Merged from …". It cannot identify a line.
+            guard let title = content[source ? "heVersionTitle" : "versionTitle"] as? String,
+                  !title.isEmpty, !title.hasPrefix("Merged from ") else { return nil }
+            let url = content[source ? "heVersionSource" : "versionSource"] as? String
+            return TextVersionMetadata(title: title, language: language, actualLanguage: nil,
+                sourceURL: url.flatMap(URL.init(string:)), license: content[source ? "heLicense" : "license"] as? String,
+                notes: content[source ? "heVersionNotes" : "versionNotes"] as? String, isPrimary: source,
+                heTitle: content[source ? "heVersionTitleInHebrew" : "versionTitleInHebrew"] as? String,
+                isSource: source)
+        }
+    }
+
     // MARK: - LibraryMetadataProviding
+
+    private func indexVersions(for workKey: String, generation: UInt64) async throws -> [TextVersionMetadata] {
+        let params = String(decoding: try JSONEncoder().encode(["title": workKey]), as: UTF8.self)
+        let response: SefariaRPCResponse
+        do {
+            response = try await SefariaJSRPCBridge.shared.call(
+                method: "navigation.textToc", paramsJson: params, generation: generation, timeoutMs: 2_000)
+        } catch let error as SefariaRPCError where error.code == "TIMEOUT" {
+            // An unavailable index leaves the licence unknown. Keep the section and its own title.
+            return []
+        }
+        guard response.isSuccess, let index = try? response.decodeResult(SefariaOfflineIndexDTO.self),
+              index.title == workKey else { return [] }
+        return index.versions.map(\.metadata)
+    }
 
     func versions(for workKey: String) async throws -> [TextVersionMetadata] {
         try await SefariaRuntimeManager.shared.ensureReady()
-        let params = ["ref": workKey]
-        let paramsData = try JSONSerialization.data(withJSONObject: params)
-        let paramsJson = String(data: paramsData, encoding: .utf8)
-
-        let response = try await SefariaJSRPCBridge.shared.call(
-            method: "text.versions",
-            paramsJson: paramsJson
-        )
-
-        guard response.isSuccess,
-              let resultJson = response.resultJson,
-              let data = resultJson.data(using: .utf8),
-              let versionsArray = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
-            return []
+        let bridge = SefariaJSRPCBridge.shared
+        let generation = await bridge.sessionEpoch
+        if await SefariaEmbeddedDownloadAdapter.shared.installedWorkKeys().contains(workKey) {
+            let index = try await indexVersions(for: workKey, generation: generation)
+            if !index.isEmpty { return index }
         }
-
-        return versionsArray.compactMap { (dict: [String: Any]) -> TextVersionMetadata? in
-            guard let title = dict["versionTitle"] as? String else { return nil }
-            let lang = (dict["language"] as? String) ?? "he"
-            return TextVersionMetadata(
-                title: title,
-                language: lang,
-                actualLanguage: dict["actualLanguage"] as? String,
-                sourceURL: (dict["versionSource"] as? String).flatMap { URL(string: $0) },
-                license: dict["license"] as? String,
-                notes: dict["versionNotes"] as? String,
-                isPrimary: (dict["isPrimary"] as? Bool) ?? false
-            )
-        }
+        let params = String(decoding: try JSONEncoder().encode(["ref": workKey]), as: UTF8.self)
+        let response = try await bridge.call(method: "text.versions", paramsJson: params, generation: generation)
+        guard response.isSuccess else { return [] }
+        return try response.decodeResult([SefariaVersion].self).map(\.metadata)
     }
 
     func related(to locator: TextLocator) async throws -> [TextLocator] {

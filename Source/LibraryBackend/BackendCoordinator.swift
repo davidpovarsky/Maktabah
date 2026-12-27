@@ -978,3 +978,47 @@ final class BackendCoordinator {
 #if canImport(Combine)
 extension BackendCoordinator: ObservableObject {}
 #endif
+
+extension BackendCoordinator {
+    func credits(for workKey: String) async throws -> [LibraryTextCredit] {
+        if activeBackendID == .otzaria {
+            let metadata = try await workMetadata(for: workKey)
+            let source = metadata?.factualFields.first { $0.key == "source" }?.value
+            var credits: [LibraryTextCredit] = [.otzaria(sourceName: source)]
+            if let title = metadata?.title, let key = MishnahEditionPolicy.otzariaWork(title),
+               let bundled = MishnahEditionPolicy.metadata(for: key) {
+                credits.insert(bundled.credit, at: 0)
+            }
+            return credits
+        }
+        let bundled = MishnahEditionPolicy.metadata(for: workKey)?.credit
+        var result: [LibraryTextCredit]
+        do { result = try await versions(for: workKey).map(\.credit) }
+        catch LibraryBackendError.unavailableOffline {
+            guard let bundled else { throw LibraryBackendError.unavailableOffline }
+            return [bundled]
+        }
+        if let bundled, !result.contains(where: { $0.title == bundled.title && $0.language == bundled.language }) {
+            result.insert(bundled, at: 0)
+        }
+        return result.isEmpty ? [.init(role: .source, publisher: "Sefaria")] : result
+    }
+
+    func credits(for section: LibraryTextSection, mode: LibraryReaderTextMode = .both) async throws -> [LibraryTextCredit] {
+        guard section.locator.backend == activeBackendID else { throw LibraryBackendError.staleRequest }
+        guard activeBackendID == .otzaria else { return section.credits(mode: mode) }
+        let metadata = try await workMetadata(for: section.locator.workKey)
+        let source = metadata?.factualFields.first { $0.key == "source" }?.value
+        return section.credits(mode: mode, otzaria: .otzaria(sourceName: source))
+    }
+
+    #if (os(iOS) || os(macOS)) && !MAKTABAH_EXTENSION
+    func credits(on reader: ReaderViewModel) async throws -> [LibraryTextCredit] {
+        guard let page = reader.displayedCreditPage else { return [] }
+        let result = try await credits(for: page.section, mode: page.mode)
+        guard let current = reader.displayedCreditPage, current.section == page.section,
+              current.mode == page.mode else { throw LibraryBackendError.staleRequest }
+        return result
+    }
+    #endif
+}

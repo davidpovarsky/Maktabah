@@ -42,6 +42,39 @@ struct LibraryTextVersionSelection: Hashable, Codable, Sendable {
     let language: String
 }
 
+/// Exact index titles from /api/shape/Mishnah, including Pirkei Avot.
+/// Regenerate the bundled data with Scripts/build-mishnah.py when changing editions.
+enum MishnahEditionPolicy {
+    static let edition = LibraryTextVersionSelection(title: "Mishnah, ed. Romm, Vilna 1913", language: "he")
+    static let works: Set<String> = [
+        "Mishnah Berakhot", "Mishnah Peah", "Mishnah Demai",
+        "Mishnah Kilayim", "Mishnah Sheviit", "Mishnah Terumot",
+        "Mishnah Maasrot", "Mishnah Maaser Sheni", "Mishnah Challah",
+        "Mishnah Orlah", "Mishnah Bikkurim", "Mishnah Shabbat",
+        "Mishnah Eruvin", "Mishnah Pesachim", "Mishnah Shekalim",
+        "Mishnah Yoma", "Mishnah Sukkah", "Mishnah Beitzah",
+        "Mishnah Rosh Hashanah", "Mishnah Ta'anit", "Mishnah Megillah",
+        "Mishnah Moed Katan", "Mishnah Chagigah", "Mishnah Yevamot",
+        "Mishnah Ketubot", "Mishnah Nedarim", "Mishnah Nazir",
+        "Mishnah Sotah", "Mishnah Gittin", "Mishnah Kiddushin",
+        "Mishnah Bava Kamma", "Mishnah Bava Metzia", "Mishnah Bava Batra",
+        "Mishnah Sanhedrin", "Mishnah Makkot", "Mishnah Shevuot",
+        "Mishnah Eduyot", "Mishnah Avodah Zarah", "Pirkei Avot",
+        "Mishnah Horayot", "Mishnah Zevachim", "Mishnah Menachot",
+        "Mishnah Chullin", "Mishnah Bekhorot", "Mishnah Arakhin",
+        "Mishnah Temurah", "Mishnah Keritot", "Mishnah Meilah",
+        "Mishnah Tamid", "Mishnah Middot", "Mishnah Kinnim",
+        "Mishnah Kelim", "Mishnah Oholot", "Mishnah Negaim",
+        "Mishnah Parah", "Mishnah Tahorot", "Mishnah Mikvaot",
+        "Mishnah Niddah", "Mishnah Makhshirin", "Mishnah Zavim",
+        "Mishnah Tevul Yom", "Mishnah Yadayim", "Mishnah Oktzin"
+    ]
+
+    static func preferred(for workKey: String) -> LibraryTextVersionSelection? {
+        works.contains(workKey) ? edition : nil
+    }
+}
+
 /// A navigation command distinguishes leaving a tab's choice alone from
 /// explicitly returning to the provider default. Only the resolved optional
 /// selection is stored in the existing reader/session owners.
@@ -54,7 +87,11 @@ enum LibraryTextVersionIntent: Equatable, Sendable {
         self = selection.map(Self.exact) ?? .providerDefault
     }
 
-    init(searchBackend: BackendID?, title: String?, language: String?) {
+    init(searchBackend: BackendID?, title: String?, language: String?, workKey: String? = nil) {
+        if let workKey, MishnahEditionPolicy.preferred(for: workKey) != nil {
+            self = .providerDefault
+            return
+        }
         if searchBackend == .sefaria, let title, !title.isEmpty,
            let language, !language.isEmpty {
             self = .exact(.init(title: title, language: language))

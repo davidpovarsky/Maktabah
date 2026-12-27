@@ -591,7 +591,7 @@ extension IbarotTextVC: OptionSearchDelegate {
         didChangeBook(book: book)
         guard let load = viewModel.beginMacBackendContent(book: book, locator: locator,
             versionIntent: .init(searchBackend: locator.backend,
-                title: result.versionTitle, language: result.resultLanguage)) else { return }
+                title: result.versionTitle, language: result.resultLanguage, workKey: locator.workKey)) else { return }
         await awaitBackendPresentation(load, query: query, mode: mode, nearDistance: nearDistance)
     }
 

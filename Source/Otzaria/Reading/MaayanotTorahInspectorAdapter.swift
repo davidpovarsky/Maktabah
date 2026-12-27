@@ -1187,14 +1187,15 @@ final class MaayanotTorahInspectorSession {
                                             text: row.content.otsariaPlainText, ordinal: ordinal + 1)
                 }
                 locatorsToRemember.append((requestedReference, locator))
+                let credit = rows.allSatisfy { $0.credit == rows.first?.credit } ? rows.first?.credit : nil
                 let document = TorahTextDocument(
                     providerID: BackendID.otzaria.rawValue, requestedRef: requestedReference,
                     canonicalRef: requestedReference, hebrewRef: rows.first?.heRef,
                     sectionRef: requestedReference, hebrewSectionRef: rows.first?.heRef,
                     segments: segments,
                     version: .init(language: "he", actualLanguage: "he",
-                                   versionTitle: bridge.bookMetadata(for: bookID)?.title ?? "Otzaria local library",
-                                   direction: "rtl")
+                                   versionTitle: credit?.title ?? bridge.bookMetadata(for: bookID)?.title ?? "Otzaria local library",
+                                   license: credit?.rawLicense, direction: "rtl")
                 )
                 return (document, locatorsToRemember, nil)
             }
@@ -1225,8 +1226,8 @@ final class MaayanotTorahInspectorSession {
                         version: TorahTextVersionMetadata(
                             language: "he",
                             actualLanguage: "he",
-                            versionTitle: bookTitle,
-                            license: nil,
+                            versionTitle: lineData.credit?.title ?? bookTitle,
+                            license: lineData.credit?.rawLicense,
                             direction: "rtl"
                         ),
                         rawProviderPayload: "{\"bookId\":\(bookID),\"lineIndex\":\(lineIndex)}"

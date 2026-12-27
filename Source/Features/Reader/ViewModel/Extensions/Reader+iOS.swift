@@ -31,6 +31,7 @@ extension ReaderViewModel {
         backendSection = nil
         backendRenderModel = nil
         currentAnnotations = []
+        unplacedAnnotations = []
     }
 
     /// A chosen heading is shown from its beginning, also when it is the
@@ -106,7 +107,7 @@ extension ReaderViewModel {
         )
         annotationEvent = nil
         applyTextVersion(.init(searchBackend: result.backendLocator?.backend,
-            title: result.versionTitle, language: result.resultLanguage))
+            title: result.versionTitle, language: result.resultLanguage, workKey: result.backendLocator?.workKey))
         if let locator = result.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
             loadBackendContent(resolved.destination)

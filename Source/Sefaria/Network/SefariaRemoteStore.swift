@@ -98,7 +98,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
-        try await section(at: locator, redirectDepth: 0)
+        do {
+            return try await section(at: locator, redirectDepth: 0)
+        } catch LibraryBackendError.unavailableOffline {
+            try Task.checkCancellation()
+            guard let local = MishnahEditionPolicy.bundledSection(at: locator) else {
+                throw LibraryBackendError.unavailableOffline
+            }
+            return local
+        }
     }
 
     private func section(at locator: TextLocator, redirectDepth: Int) async throws -> LibraryTextSection {
@@ -115,9 +123,13 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 categories: [], description: nil)
             return try await section(at: firstReadingUnit(for: work), redirectDepth: redirectDepth)
         }
-        // "b": saved with the source's bold; copies without it are fetched again.
-        let cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
-        if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
+        // Leave other works in their existing provider-default cache.
+        let preferred = MishnahEditionPolicy.preferred(for: locator.workKey)
+        // Old default entries can contain unnamed gap fills. Never reuse them for an edition request.
+        let cacheName = try preferred.map { "default-" + (try SefariaSelectedVersionRequest.cacheName(ref: ref, version: $0)) }
+            ?? "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+        if let cached: SefariaTextsV3DTO = await cache.decode(cacheName),
+           preferred == nil || (cached.indexTitle == locator.workKey && cached.ref == ref) {
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(cached.sectionRef)), redirectDepth: redirectDepth + 1)
@@ -125,14 +137,18 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             return map(cached, origin: .diskCache).asLibrarySection()
         }
         let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref, queryItems: [
-            URLQueryItem(name: "version", value: "source"),
+            URLQueryItem(name: "version", value: preferred.map { "hebrew|" + $0.title } ?? "source"),
             URLQueryItem(name: "version", value: "translation"),
-            URLQueryItem(name: "fill_in_missing_segments", value: "1"),
+            URLQueryItem(name: "fill_in_missing_segments", value: preferred == nil ? "1" : "0"),
             // Same characters as "text_only", with the source's own bold kept:
             // it marks the words a commentary opens with.
             URLQueryItem(name: "return_format", value: "strip_only_footnotes")
         ])
         let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
+        if preferred != nil {
+            guard dto.indexTitle == locator.workKey, SefariaRef.canonicalInput(dto.ref) == SefariaRef.canonicalInput(ref)
+            else { throw LibraryBackendError.invalidLocator }
+        }
         try? await cache.encode(dto, as: cacheName)
         rememberSectionReferences(dto)
         if dto.sectionRef != ref {
@@ -146,7 +162,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     func section(
         at locator: TextLocator, version: LibraryTextVersionSelection
     ) async throws -> LibraryTextSection {
-        try await section(at: locator, version: version, redirectDepth: 0)
+        if version == MishnahEditionPolicy.preferred(for: locator.workKey),
+           MishnahEditionPolicy.bundledSection(at: locator) != nil {
+            return try await section(at: locator)
+        }
+        return try await section(at: locator, version: version, redirectDepth: 0)
     }
 
     private func section(
@@ -172,7 +192,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                     position: .canonicalRef(cached.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
             }
-            return map(cached, origin: .diskCache).asLibrarySection()
+            return map(cached, origin: .diskCache).asLibrarySection(selected: version)
         }
         let versionsURL = try configuration.apiURL(
             pathPrefix: "/api/texts/versions/", pathComponent: locator.workKey)
@@ -191,7 +211,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                 position: .canonicalRef(dto.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
         }
-        return map(dto, origin: .remote).asLibrarySection()
+        return map(dto, origin: .remote).asLibrarySection(selected: version)
     }
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
@@ -234,6 +254,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     /// text itself took 0.3; opening a book must not wait for it.
     func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
         guard LibraryReadingUnitPolicy.isWorkRoot(work.locator) else { return work.locator }
+        if let local = MishnahEditionPolicy.bundledSection(at: work.locator) { return local.locator }
         let workKey = work.locator.workKey
         let index: SefariaWorkContents
         if let kept = await keptContents(for: workKey) { index = kept }
@@ -865,7 +886,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit], wordCount: Int = 1) -> [LibrarySearchHit] {
         rawHits.compactMap { hit -> LibrarySearchHit? in
+            let inferred = SefariaRef.inferredWorkKey(from: hit.source.ref)
+            let tractate = MishnahEditionPolicy.works.contains(inferred) ? inferred : nil
             guard let work = SefariaRef.workKey(from: hit.source.ref, among: knownTitles)
+                ?? tractate
                 ?? hit.source.indexTitle
                 ?? hit.source.path?.split(separator: "/").last.map(String.init)
                 ?? hit.source.title else { return nil }
@@ -896,7 +920,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     func versions(for workKey: String) async throws -> [TextVersionMetadata] {
         let url = try configuration.apiURL(pathPrefix: "/api/texts/versions/", pathComponent: workKey)
-        return try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+        let name = "versions-" + SHA256.hash(data: Data(workKey.utf8)).map { String(format: "%02x", $0) }.joined()
+        do {
+            let values = try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+            try? await cache.encode(values, as: name)
+            return values
+        } catch LibraryBackendError.unavailableOffline {
+            if let values: [TextVersionMetadata] = await cache.decode(name) { return values }
+            throw LibraryBackendError.unavailableOffline
+        }
     }
 
     func related(to locator: TextLocator) async throws -> [TextLocator] {
@@ -925,7 +957,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         for row in matchingRows {
             if let source = SefariaRelationshipMapper.source(row, knownTitles: knownTitles),
                seen.insert(source.id).inserted {
-                results.append(source)
+                results.append(MishnahEditionPolicy.applyingDefault(to: source))
             }
         }
         return results

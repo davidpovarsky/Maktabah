@@ -48,6 +48,15 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
         )
     }
 
+    static func workKey(ref: String, title: String?) -> String {
+        // Without a title the JS facade can send the whole ref as its work key.
+        if title == nil || title == ref {
+            let key = SefariaRef.inferredWorkKey(from: ref)
+            if MishnahEditionPolicy.preferred(for: key) != nil { return key }
+        }
+        return title ?? ref.components(separatedBy: " ").first ?? ref
+    }
+
     private func executeSearch(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
         let options = request.options
         // Sefaria-Mobile's engine offers one way to search. Everything else goes
@@ -110,7 +119,7 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
             let version = hitDict["version"] as? String
             let language = hitDict["language"] as? String
 
-            let workKey = (hitDict["workKey"] as? String) ?? (hitDict["title"] as? String) ?? (ref.components(separatedBy: " ").first ?? ref)
+            let workKey = Self.workKey(ref: ref, title: (hitDict["workKey"] as? String) ?? (hitDict["title"] as? String))
             let locator = TextLocator(
                 backend: .sefariaEmbedded,
                 workKey: workKey,

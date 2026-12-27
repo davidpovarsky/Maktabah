@@ -155,7 +155,7 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
                 anchors = anchors.filter { $0 == section || $0.hasPrefix(section + ":") }
             }
             if anchors.isEmpty { anchors = [row.link.anchorRef].compactMap { $0 } }
-            result.append(LibraryRelatedSource(
+            let link = LibraryRelatedSource(
                 locator: .init(backend: .sefariaEmbedded, workKey: work, position: .canonicalRef(source)),
                 displayRef: source, heRef: row.link.sourceHeRef ?? row.link.heRef,
                 category: SefariaRef.linkCategory(row.link.category, type: row.link.type, book: work) ?? "Related",
@@ -163,7 +163,8 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
                 collectiveTitle: row.link.collectiveTitle?.en, heCollectiveTitle: row.link.collectiveTitle?.he,
                 primaryText: row.link.he, translation: row.link.text,
                 versionTitle: row.link.versionTitle, heVersionTitle: row.link.heVersionTitle,
-                license: row.link.license, anchorRefs: anchors))
+                license: row.link.license, anchorRefs: anchors)
+            result.append(MishnahEditionPolicy.applyingDefault(to: link))
         }
         if received > rows.count || !unknown.isEmpty {
             let skipped = unknown.sorted { $0.key < $1.key }.prefix(20).map { "\($0.key) ×\($0.value)" }.joined(separator: ", ")
