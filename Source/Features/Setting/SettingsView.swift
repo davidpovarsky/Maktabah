@@ -516,6 +516,12 @@ extension SettingsView {
 
             #if os(iOS)
             if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
+            if TextCorrections.shared.isAvailable {
+                NavigationLink { MyCorrectionsView() } label: {
+                    Label(MyCorrectionsView.title(StudyWorkspaceText(locale: .current)), icon: .suggestCorrection)
+                }
+                .accessibilityIdentifier("settings-my-corrections")
+            }
             #endif
 
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
