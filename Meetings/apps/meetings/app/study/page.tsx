@@ -11,6 +11,7 @@ import RoomBoard from '../../components/board/RoomBoard';
 import RoomScene from '../../components/viz/RoomScene';
 import SourceReader from '../../components/SourceReader';
 import RoomInvite from '../../components/RoomInvite';
+import LibraryPicker from '../../components/LibraryPicker';
 import MyCard from '../../components/MyCard';
 import ShareDialog from '../../components/ShareDialog';
 
@@ -50,6 +51,7 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
   const [shares,setShares]=useState<Share[]>([]);
   const [activeID,setActiveID]=useState('');
   const [sharing,setSharing]=useState(false);
+  const [library,setLibrary]=useState(false);
   const [attachment,setAttachment]=useState<{file:File;recipientIdentity?:string;audience:string}>();
   useEffect(()=>{
     if(sharing)return;
@@ -216,6 +218,7 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
         <option value="" disabled>{he?'מקורות':'Sources'}</option>
         {shares.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}
       </select>
+      <button className="button small primary" data-testid="library" disabled={!sync} onClick={()=>setLibrary(true)}>{he?'ספרייה':'Library'}</button>
       <button className="button small" disabled={!sync} onClick={()=>setSharing(true)}>{he?'שיתוף מקור':'Share source'}</button>
       {active && anchor && active.rights.canShare && (!active.recipientIdentity || active.ownerIdentity===identity) &&
         <button type="button" className="button small" data-share-chat disabled={cardStatus?.status==='sending'} onClick={()=>void sendCard()}>
@@ -243,6 +246,8 @@ function Study({session,he,revoke}:{session:Session;he:boolean;revoke:()=>void})
         if(current.current)update(setPrivateAnchor(current.current,value));
         if(presenter && state.current?.study?.shareID===active.id)publish(active,value);
       }}/>}
+    {library && <LibraryPicker session={session} locale={locale} shares={shares} onClose={()=>setLibrary(false)}
+      onChosen={source=>{setShares(old=>[...old.filter(s=>s.id!==source.id),source]);open(source);if(presenter)publish(source,source.anchor);}}/>}
     {sharing && <ShareDialog session={session} locale={locale} cache={cache} initialFile={attachment?.file} audience={attachment?.audience} recipientIdentity={attachment?.recipientIdentity} onClose={()=>{setSharing(false);setAttachment(undefined);}}
       onRestoreFocus={(_,target)=>target instanceof HTMLElement?target:null} onShared={source=>{setShares(old=>[...old.filter(s=>s.id!==source.id),source]);open(source);if(presenter&&!attachment)publish(source,source.anchor);}}/>}
   </main>;

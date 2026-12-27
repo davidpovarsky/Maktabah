@@ -16,8 +16,14 @@ export function isTerminalSessionError(error:unknown):error is ApiError {
  return error instanceof ApiError&&[401,403,410].includes(error.status)&&
   ['session_required','session_expired','room_forbidden','membership_revoked','room_ended','room_expired'].includes(error.code);
 }
+export async function libraryRequest<T>(params:Record<string,string>,token:string,signal?:AbortSignal):Promise<T>{
+ return call<T>('/api/meetings/library?'+new URLSearchParams(params),token,undefined,undefined,signal);
+}
 export async function request<T>(path:string,token:string|undefined,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
- const response=await fetch('/api/meetings/v2/'+path,{method:method??(body===undefined?'GET':'POST'),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal,redirect:'error'});
+ return call<T>('/api/meetings/v2/'+path,token,body,method,signal);
+}
+async function call<T>(url:string,token:string|undefined,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
+ const response=await fetch(url,{method:method??(body===undefined?'GET':'POST'),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal,redirect:'error'});
  let value:unknown;try{value=await response.json();}catch{throw new ApiError('service_unavailable',response.status);}
  if(!response.ok){const data=value as {error?:string|{code?:string};code?:string};const code=typeof data.error==='string'?data.error:data.error?.code??data.code??'request_failed';throw new ApiError(code,response.status);}
  return value as T;
@@ -44,6 +50,10 @@ export function safeMessage(error:unknown,locale:Locale):string {
  room_expired:['תוקף החדר הסתיים. אפשר להצטרף עם הזמנה חדשה.','This session has expired. Join with a new invitation.'],
  session_expired:['תוקף ההרשאה הסתיים. בקשו הזמנה חדשה מהמארח.','Your access has expired. Ask the host for a new invitation.'],
  membership_revoked:['הגישה שלך לחדר הסתיימה.','Your access to this room has ended.'],
+ book_not_found:['המקום הזה לא נמצא. נסו לבחור ספר מהרשימה, או להוסיף פרק או דף.','This place was not found. Pick a book from the list, or add a chapter or page.'],
+ no_permitted_edition:['אין לספר הזה מהדורה בעברית שמותר לשתף.','This book has no Hebrew edition that may be shared.'],
+ library_busy:['הספרייה עמוסה כרגע. נסו שוב בעוד כמה שניות.','The library is busy. Try again in a few seconds.'],
+ library_unavailable:['הספרייה לא זמינה כרגע. נסו שוב מאוחר יותר.','The library is unavailable right now. Try again later.'],
  request_failed:['הפעולה לא הושלמה. בדקו את החיבור ונסו שוב.','The action did not complete. Check your connection and try again.']
  };
  return (messages[code]??messages.request_failed)[locale==='he'?0:1];
