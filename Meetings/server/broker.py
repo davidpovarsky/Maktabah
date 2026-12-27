@@ -10,6 +10,7 @@ import base64
 import collections
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import pathlib
@@ -26,12 +27,12 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 try:
     from . import pnm
     from . import upstream_broker as authority
-    from .accounts import Accounts
+    from .accounts import Accounts, SESSION, read_cookie
     from .store import APIError, Store, compact, exact_keys, reject
 except ImportError:
     import pnm
     import upstream_broker as authority
-    from accounts import Accounts
+    from accounts import Accounts, SESSION, read_cookie
     from store import APIError, Store, compact, exact_keys, reject
 
 class LiveKitModerator:
@@ -101,6 +102,8 @@ class Server(ThreadingMixIn,authority.Server):
     daemon_threads=True
     block_on_close=True
     allow_reuse_address=True
+    request_queue_size=128
+    channel_limit=96
     def __init__(self,addr,settings,dbpath,storage_path,clock=None,moderator=None):
         self.settings=settings
         self.dbpath=dbpath
@@ -119,6 +122,9 @@ class Server(ThreadingMixIn,authority.Server):
         self.cleanup_lock=threading.Lock()
         self.last_cleanup=float("-inf")
         self.slots=threading.BoundedSemaphore(32)
+        self.worker_lock=threading.Lock()
+        self.requests={}
+        self.channels={}
         if moderator is None and settings.get("adminURL"):
             moderator=LiveKitModerator(settings)
         self.store=Store(dbpath,storage_path,settings,clock=clock,moderator=moderator)
@@ -137,7 +143,29 @@ class Server(ThreadingMixIn,authority.Server):
 
     def process_request_thread(self,request,client_address):
         try:super().process_request_thread(request,client_address)
-        finally:self.slots.release()
+        finally:
+            with self.worker_lock:
+                self.requests.pop(request,None)
+                if self.channels.pop(request,None) is None:
+                    self.slots.release()
+
+    def claim_worker(self,request,address,session,*,channel=False):
+        # The installed proxies share loopback. Only count direct, non-proxy peers by IP.
+        peer=None if ipaddress.ip_address(address).is_loopback else address
+        pool=self.channels if channel else self.requests
+        with self.worker_lock:
+            if session:
+                used=sum(key==session for key,_ in pool.values())
+                reject(used<(4 if channel else 8),429,"try_later")
+            if peer:
+                used=sum(ip==peer for _,ip in pool.values())
+                reject(used<(88 if channel else 24),429,"try_later")
+            if channel:
+                reject(len(pool)<self.channel_limit,503,"service_unavailable")
+                # Only a validated, single-use upgrade can transfer its worker.
+                del self.requests[request]
+                self.slots.release()
+            pool[request]=(session,peer)
 
     def rate_limit(self,key,limit):
         now=time.monotonic()
@@ -441,6 +469,9 @@ class Handler(authority.Handler):
 
     def _execute(self):
         try:
+            identity=self.headers.get("Authorization") or read_cookie(self.headers,SESSION)
+            key=hashlib.sha256(identity.encode()).digest() if identity else None
+            self.server.claim_worker(self.connection,self.client_address[0],key)
             if self.command=="GET" and self.path.startswith(("/internal/nats/","/internal/media/")):
                 return pnm.channel(self,self.server.store)
             result=self._route()

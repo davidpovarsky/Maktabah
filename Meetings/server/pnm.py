@@ -158,6 +158,7 @@ def channel(handler, store):
             reject("\r" not in value and "\n" not in value)
             headers.append(key+": "+value)
     handler.close_connection = True
+    handler.server.claim_worker(handler.connection, handler.client_address[0], grant["session_hash"], channel=True)
     with socket.create_connection(("127.0.0.1",port),timeout=5) as upstream:
         upstream.sendall(("\r\n".join(headers)+"\r\n\r\n").encode("ascii"))
         client = handler.connection
