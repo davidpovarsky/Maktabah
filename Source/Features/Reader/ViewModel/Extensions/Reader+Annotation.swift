@@ -154,16 +154,18 @@ extension ReaderViewModel {
 
         unplacedAnnotations = resolution.unplaced
         currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(resolution.placed, reader: self)
+        #elseif os(macOS)
+        // Resolve lazily when TextKit first needs the newly published page.
+        macAnnotationCache = nil
         #endif
     }
 
-    /// On iOS a selection is always mapped back to the full text, with its
-    /// vowels, before it arrives here, also while they are hidden.
+    /// TextKit reverses vowel removal before passing a selection to the reader.
     private var selectsInFullText: Bool {
         #if os(iOS)
         true
         #else
-        showHarakat
+        showHarakat || usesSegmentAnnotations
         #endif
     }
 

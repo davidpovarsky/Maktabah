@@ -312,7 +312,7 @@ struct SefariaSection: Codable, Hashable, Sendable {
             if let selected {
                 return candidates.first {
                     SefariaExactIdentity.equal($0.versionTitle, selected.title) && $0.language == selected.language
-                } ?? candidates.first
+                } ?? candidates.first(where: \.hasContent)
             }
             if let rule = choices.first(where: { $0.role == role }) {
                 let matches = candidates.filter { rule.matches($0) }

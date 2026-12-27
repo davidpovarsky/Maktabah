@@ -318,9 +318,15 @@ enum CommentaryTests {
             ["versionTitle": "Second", "language": "en", "license": "CC-BY", "text": [[], ["two"]]]
         ]
         let data = try JSONSerialization.data(withJSONObject: versions)
-        let page = SefariaSection(ref: ref, heRef: nil, sectionRef: ref, indexTitle: work, next: nil, prev: nil,
+        let section = SefariaSection(ref: ref, heRef: nil, sectionRef: ref, indexTitle: work, next: nil, prev: nil,
             versions: try JSONDecoder().decode([SefariaVersion].self, from: data), linksBySegment: [],
-            origin: .remote).asLibrarySection()
+            origin: .remote)
+        let chosen = section.asLibrarySection(selected: .init(title: "Current", language: "he"))
+        check(chosen.segments.map(\.primaryText) == ["א", "ב"]
+              && chosen.segments.compactMap(\.translation) == ["one", "two"]
+              && chosen.segments.last?.translationCredit?.title == "Second",
+              "a chosen source keeps the first nonempty translation in each group")
+        let page = section.asLibrarySection()
         let model = LibraryReaderRenderModel(section: page, preferredMode: .both)
         let sources = [rule.selection.title, "Current"]
         let translations = ["First", "Second"]

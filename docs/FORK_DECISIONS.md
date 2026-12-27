@@ -1350,3 +1350,7 @@ first compiled and run in the second integration build. Until then they are unpr
 ## 2026-12-27 — One commentary request, separate edition checks
 
 A page total can hide a short group, and fetching each group separately makes long pages slow. Request provider and listed editions together with gap filling off. Verify each group before joining it to the page. Use one edition per role within a group. Never use a named retry for unaudited groups or cache a temporary fallback as preferred. Allow one retry for missing editions and at most two extra requests in total, including fallback to the original group.
+
+## 2026-12-27 — Mac annotation placement and selected Sefaria editions
+
+Reuse the segment resolver and store edit guard. Cache its results per published reader and invalidate on store events. A shared content ID cannot distinguish two editions, and an event can lack the locator needed for safe drawing. Use full offsets for reverse-mapped selections and stripped offsets for hidden-vowel drawing. Never fall back to the stored offset for an unplaced jump. For a selected Sefaria edition, retain the exact choice and skip empty companion versions within each group.

@@ -16,7 +16,7 @@ final class AnnotationStore: Sendable {
     #if os(macOS) && !MAKTABAH_EXTENSION
     // Conflict resolution also sends directly. Intercept both entry points
     // before TextKit can apply a storage offset to a differently rendered page.
-    struct Events: Publisher, Sendable {
+    final class Events: Publisher, Sendable {
         typealias Output = AnnotationEvent
         typealias Failure = Never
         private nonisolated(unsafe) let subject = PassthroughSubject<AnnotationEvent, Never>()
@@ -25,7 +25,12 @@ final class AnnotationStore: Sendable {
             subject.receive(subscriber: subscriber)
         }
 
+        // Invalidate each reader before any subscriber can request a redraw.
+        private let generation = Mutex<UInt64>(0)
+        var revision: UInt64 { generation.withLock { $0 } }
+
         func send(_ event: AnnotationEvent) {
+            generation.withLock { $0 &+= 1 }
             subject.send(event.requiresCommentaryRefresh ? .treeInvalidated : event)
         }
     }
@@ -248,6 +253,20 @@ final class AnnotationStore: Sendable {
         emit(.added(saved))
     }
 
+    #if os(macOS) && !MAKTABAH_EXTENSION
+    func macAnnotationForUpdate(_ annotation: Annotation) throws -> Annotation {
+        // The Mac popover can bypass the reader and submit a display copy.
+        let owner = annotation.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: annotation.contentId)
+        if owner?.commentaryPageCandidate != nil || CrossBackendAnnotationResolver.usesSegmentMatching(owner, []) {
+            guard let id = annotation.id, let original = try repository.loadAnnotationById(id),
+                  let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
+            else { throw LibraryBackendError.staleRequest }
+            return edit
+        }
+        return annotation
+    }
+    #endif
+
     func updateAnnotation(_ annotation: Annotation) throws {
         if let id = annotation.id,
            let cached = cache.withLock({ $0.cacheById[id] }),
@@ -261,15 +280,7 @@ final class AnnotationStore: Sendable {
         }
 
         #if os(macOS) && !MAKTABAH_EXTENSION
-        // The Mac popover can bypass the reader and submit a display copy.
-        let owner = annotation.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: annotation.contentId)
-        var annotation = annotation
-        if owner?.commentaryPageCandidate != nil || CrossBackendAnnotationResolver.usesSegmentMatching(owner, []) {
-            guard let id = annotation.id, let original = try repository.loadAnnotationById(id),
-                  let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
-            else { throw LibraryBackendError.staleRequest }
-            annotation = edit
-        }
+        let annotation = try macAnnotationForUpdate(annotation)
         #endif
         let updated = try repository.updateAnnotationRow(annotation)
 

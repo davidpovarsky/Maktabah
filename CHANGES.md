@@ -21,6 +21,10 @@
   in `iPadLayout.librarySearchWidth`.
 - **Test:** `LibraryListBarTests.testTheSearchFieldNeverReachesTheBarsButtons` checks the wide field's widths. The
   narrow bar has no automated test. Not yet built or seen on screen.
+## 2026-12-27 — Mac marks across editions and Sefaria companion text
+
+Mac jumps and hidden-vowel highlights could miss the quoted words. Cache placed and unplaced marks per reader and map both ranges from the matched segment. A chosen Sefaria edition now pairs with the first nonempty companion so an empty version cannot hide available text. Keep saved coordinates, ambiguous notes, unlisted works and explicit choices intact. Covered by `MacReaderEditionTests` and `tools/test-sefaria-commentary.sh`.
+
 ## 2026-12-27 — Commentary pages with audited editions
 
 Opening a whole commentary page could bypass the edition checks for each group. The reader now checks source and translation separately in each group and credits the text shown, including downloads. Keep the full page, the search hit and the reader’s edition choice. Count only quoted marks that cannot be placed. Chapter notes stay in the notes list with their saved text and coordinates. Global search respects the reopened tab’s choice, and Otzaria identifies the bundled Mishnah by its displayed credit so empty notes cannot highlight unrelated lines.
